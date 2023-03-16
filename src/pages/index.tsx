@@ -1,19 +1,17 @@
 "use client";
 import { type NextPage } from "next";
 import Head from "next/head";
-import Link from "next/link";
-import { signIn, signOut, useSession } from "next-auth/react";
 import { api } from "@/utils/api";
 import { ReactElement } from "react";
 import Layout from "@/layout";
 import Loader from "@/components/ui-component/Loader";
-
+import Image from "next/image";
+const Logo = '/assets/images/logo.png';
 const Home = () => {
   const users = api.example.getAll.useQuery();
   if (users.isLoading) {
     return <Loader />;
   }
-  console.log({ users: users.data });
   return (
     <>
       <Head>
@@ -22,16 +20,17 @@ const Home = () => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
-      <h1 className="text-5xl font-extrabold tracking-tight text-white sm:text-[5rem]">
+      <h1 className="text-5xl font-extrabold tracking-tight sm:text-[5rem]">
         Universe
       </h1>
+      <Image src={Logo} alt="ideas4all" width={483} height={102}/>
       <div className="flex flex-col items-center gap-2">
-        <p className="text-2xl text-white">
+        <p className="text-xl">
           {users.data?.map((item) => {
             return (
-              <>
+              <p key={`user-${item.id}`}>
                 {item.name} - {item.email}
-              </>
+              </p>
             );
           })}
         </p>
@@ -45,27 +44,3 @@ Home.getLayout = function getLayout(page: ReactElement) {
 };
 
 export default Home;
-
-const AuthShowcase: React.FC = () => {
-  const { data: sessionData } = useSession();
-
-  const { data: secretMessage } = api.example.getSecretMessage.useQuery(
-    undefined, // no input
-    { enabled: sessionData?.user !== undefined }
-  );
-
-  return (
-    <div className="flex flex-col items-center justify-center gap-4">
-      <p className="text-center text-2xl text-white">
-        {sessionData && <span>Logged in as {sessionData.user?.name}</span>}
-        {secretMessage && <span> - {secretMessage}</span>}
-      </p>
-      <button
-        className="rounded-full bg-white/10 px-10 py-3 font-semibold text-white no-underline transition hover:bg-white/20"
-        onClick={sessionData ? () => void signOut() : () => void signIn()}
-      >
-        {sessionData ? "Sign out" : "Sign in"}
-      </button>
-    </div>
-  );
-};
