@@ -1,0 +1,28 @@
+import Loader from "@/components/ui-component/Loader";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/router";
+import { type ReactElement } from "react";
+
+export type GuardProps = {
+	children: ReactElement | null;
+  };
+
+/**
+ * Guest guard for routes having no auth required
+ * @param {ReactPropTypes.node} children children element/node
+ */
+const GuestGuard = ({children}: GuardProps) => {
+	const { status } = useSession();
+	const router = useRouter();
+
+	if (status === 'authenticated') {
+		router.push("/").catch((err) => {
+			console.error(err)
+		});
+	}
+
+	if (status === 'loading') return <Loader/>
+	return children;
+}
+
+export default GuestGuard;

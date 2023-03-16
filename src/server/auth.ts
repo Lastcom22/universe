@@ -45,6 +45,9 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
   },
+  pages: {
+    signIn: '/login',
+  },
   adapter: PrismaAdapter(prisma),
   providers: [
     GoogleProvider({
