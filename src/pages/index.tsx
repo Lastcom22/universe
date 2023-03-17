@@ -1,12 +1,10 @@
-"use client";
-import { type NextPage } from "next";
-import Head from "next/head";
-import { api } from "@/utils/api";
-import { ReactElement } from "react";
-import Layout from "@/layout";
-import Loader from "@/components/ui-component/Loader";
-import Image from "next/image";
-const Logo = '/assets/images/logo.png';
+import Head from 'next/head';
+import { api } from '@/utils/api';
+import type { ReactElement } from 'react';
+import Layout from '@/layout';
+import Loader from '@/components/ui-component/Loader';
+import Image from 'next/image';
+
 const Home = () => {
   const users = api.example.getAll.useQuery();
   if (users.isLoading) {
@@ -20,10 +18,8 @@ const Home = () => {
         <link rel="icon" href="/favicon.png" />
       </Head>
 
-      <h1 className="text-5xl font-extrabold tracking-tight sm:text-[5rem]">
-        Universe
-      </h1>
-      <Image src={Logo} alt="ideas4all" width={483} height={102}/>
+      <h1 className="text-5xl font-extrabold tracking-tight sm:text-[5rem]">Universe</h1>
+      
       <div className="flex flex-col items-center gap-2">
         <p className="text-xl">
           {users.data?.map((item) => {

@@ -7,8 +7,8 @@ export type OverrideIcon =
   | (OverridableComponent<SvgIconTypeMap<{}, 'svg'>> & {
       muiName: string;
     })
-  | ComponentClass<any>
-  | FunctionComponent<any>;
+  | ComponentClass<unknown>
+  | FunctionComponent<unknown>;
 
 export interface GenericCardProps {
 	title?: string;
