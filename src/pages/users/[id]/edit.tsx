@@ -11,7 +11,7 @@ interface InputTextProps {
   required?: boolean;
 	disabled?: boolean;
   defaultValue?: string | number | readonly string[];
-  onChange: (value: unknown) => void;
+  onChange: (value: any) => void;
 }
 const InputText = ({ id, label, type, required, disabled, defaultValue, onChange }: InputTextProps) => {
   const [value, setValue] = useState<string | number | readonly string[]>(defaultValue ?? '');
