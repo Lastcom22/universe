@@ -16,6 +16,16 @@ export const usersRouter = createTRPCRouter({
       }
     });
   }),
+  get: protectedProcedure.input(z.object({id: z.string()})).query(({ ctx, input }) => {
+    return ctx.prisma.user.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        details: true,
+      }
+    });
+  }),
   update: protectedProcedure
     .input(
       z.object({

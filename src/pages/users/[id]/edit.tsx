@@ -9,6 +9,7 @@ import { api } from '@/utils/api';
 import Button from '@/components/ui-component/Button';
 import Loader from '@/components/ui-component/Loader';
 import InputText from '@/components/ui-component/InputText';
+import { useRouter } from 'next/router';
 interface UserState {
   email?: string;
 	details?: Partial<UserDetails>
@@ -53,6 +54,8 @@ function reducer(state: UserState, action: StateAction) {
 }
 
 const Edit = () => {
+	const router = useRouter();
+	const id = router.query.id
   const [state, dispatch] = useReducer(reducer, {
     email: '',
     details: {}
@@ -60,19 +63,18 @@ const Edit = () => {
   const { data } = useSession();
   const user = data?.user;
 
-  const { data: userData, isLoading } = api.users.me.useQuery();
+  const { data: userData, isLoading, error } = api.users.get.useQuery({id: id as string});
   const updateUser = api.users.update.useMutation();
 
   useEffect(() => {
-		if (!isLoading && userData) {
+		if (!isLoading && userData && !error) {
 			dispatch({ 
 				type: 'init', 
 				email: userData?.email ?? '',
 				details: userData?.details ?? {}
 			});
 		}
-    
-  }, [userData, isLoading]);
+  }, [userData, isLoading, error]);
 
   const updateName = (val: string) => {
     dispatch({ type: 'change_name', details: {firstName: val} });
@@ -96,6 +98,10 @@ const Edit = () => {
 			}
     });
   };
+
+	if (error) {
+		router.push("/notFound").catch((err) => console.error(err))
+	}
 
   if (isLoading) {
     return <Loader />;
