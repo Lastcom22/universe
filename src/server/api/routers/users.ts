@@ -1,0 +1,50 @@
+import { z } from 'zod';
+
+import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+
+export const usersRouter = createTRPCRouter({
+  getAll: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.user.findMany();
+  }),
+  me: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.user.findUniqueOrThrow({
+      where: {
+        id: ctx.session.user.id
+      },
+      include: {
+        details: true,
+      }
+    });
+  }),
+  update: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        name: z.string().optional(),
+        email: z.string().optional(),
+        details: z.object({
+          firstName: z.string().optional()
+        })
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { id, details, ...data } = input;
+
+      return ctx.prisma.user.update({
+        data: {
+          ...data,
+          details: {
+            connectOrCreate: {
+              create: details,
+              where: {
+                userId: id
+              }
+            }
+          }
+        },
+        where: {
+          id
+        }
+      });
+    })
+});

@@ -7,7 +7,7 @@ const config = {
       primary: '#1CAFB5',
       secondary: '#ce3e13'
      }
-    },
+    }
   },
   plugins: [],
 };

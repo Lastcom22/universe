@@ -1,69 +1,156 @@
-import { type HTMLInputTypeAttribute, type ReactElement, useEffect, useRef } from 'react';
-import Layout from '@/layout/index';
-import { useState } from 'react';
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { type ReactElement, useEffect, useReducer } from 'react';
 import { useSession } from 'next-auth/react';
+import { type UserDetails } from '@prisma/client';
+import Layout from '@/layout/index';
+import { api } from '@/utils/api';
 import Button from '@/components/ui-component/Button';
-
-interface InputTextProps {
-  label: string;
-  id: string;
-  type: HTMLInputTypeAttribute;
-  required?: boolean;
-	disabled?: boolean;
-  defaultValue?: string | number | readonly string[];
-  onChange: (value: any) => void;
+import Loader from '@/components/ui-component/Loader';
+import InputText from '@/components/ui-component/InputText';
+interface UserState {
+  email?: string;
+	details?: Partial<UserDetails>
 }
-const InputText = ({ id, label, type, required, disabled, defaultValue, onChange }: InputTextProps) => {
-  const [value, setValue] = useState<string | number | readonly string[]>(defaultValue ?? '');
-
-  useEffect(() => {
-    onChange(value);
-  }, [value, onChange]);
-
-  return (
-    <div className='w-full my-5'>
-      <label htmlFor={id} className="block font-semibold">
-        {required ? <abbr title="necesario" className='cursor-help'>*</abbr> : ''}
-        {label}
-      </label>
-      <input 
-				className='border border-[#ccc] text-[#555] w-full block p-1 px-3 rounded my-2 disabled:bg-[#eee] disabled:cursor-not-allowed'
-				id={id} 
-				disabled={disabled}
-				type={type} 
-				value={value} 
-				onChange={(ev) => setValue(ev.target.value)} 
-			/>
-    </div>
-  );
-};
+interface StateAction extends UserState {
+  type: 'change_email' | 'change_name' | 'init' | 'change_firstLastName' | 'change_secondLastName';
+}
+function reducer(state: UserState, action: StateAction) {
+  switch (action.type) {
+    case 'change_email': {
+      return {
+        ...state,
+        email: action.email
+      };
+    }
+    case 'change_name': {
+      return {
+        ...state,
+				details: {...action.details, firstName: action.details?.firstName}
+      };
+    }
+		case 'change_firstLastName': {
+      return {
+        ...state,
+				details: {...action.details, firstLastName: action.details?.firstLastName}
+      };
+    }
+		case 'change_secondLastName': {
+      return {
+        ...state,
+				details: {...action.details, secondLastName: action.details?.secondLastName}
+      };
+    }
+    case 'init': {
+      return {
+        ...state,
+        email: action.email,
+				details: action.details
+      };
+    }
+  }
+}
 
 const Edit = () => {
+  const [state, dispatch] = useReducer(reducer, {
+    email: '',
+    details: {}
+  });
   const { data } = useSession();
-
   const user = data?.user;
 
+  const { data: userData, isLoading } = api.users.me.useQuery();
+  const updateUser = api.users.update.useMutation();
+
+  useEffect(() => {
+		if (!isLoading && userData) {
+			dispatch({ 
+				type: 'init', 
+				email: userData?.email ?? '',
+				details: userData?.details ?? {}
+			});
+		}
+    
+  }, [userData, isLoading]);
+
   const updateName = (val: string) => {
-    console.log({ name: val });
+    dispatch({ type: 'change_name', details: {firstName: val} });
+  };
+  const updateFirstLastName = (val: string) => {
+    dispatch({ type: 'change_firstLastName', details: {firstLastName: val} });
+  };
+	const updateSecondLastName = (val: string) => {
+    dispatch({ type: 'change_secondLastName', details: {secondLastName: val} });
   };
   const updateEmail = (val: string) => {
-    console.log({ email: val });
+    dispatch({ type: 'change_email', email: val });
   };
+
+  const doSave = () => {
+    updateUser.mutate({
+      id: user!.id,
+      email: state.email,
+			details: {
+				firstName: state.details?.firstName ?? ''
+			}
+    });
+  };
+
+  if (isLoading) {
+    return <Loader />;
+  }
 
   return (
     <>
-      <div className='w-1/2'>
-        <ul className='list-none flex gap-1 mb-5'>
-          <li className='px-5'>Cuenta</li>
-          <li className='px-5' >Perfil</li>
-          <li className='px-5' >Idioma</li>
+      <div className="w-1/2">
+        <ul className="mb-5 flex list-none gap-1">
+          <li className="px-5">Cuenta</li>
+          <li className="px-5">Perfil</li>
+          <li className="px-5">Idioma</li>
         </ul>
-        <div className='w-full'>
-          <InputText id={"user-name-inpt"} label="Nombre de usuario" type={'text'} required defaultValue={user?.name ?? ''} disabled onChange={updateName} />
-          <InputText id={"user-email-inpt"} label="Correo electrónico" type={'email'} required defaultValue={user?.email ?? ''} onChange={updateEmail} />
-					<Button label='Guardar cambios'/>
-				</div>
-
+        <div className="w-full">
+          <InputText
+            id={'user-username-inpt'}
+            label="Nombre de usuario"
+            type={'text'}
+            required
+            defaultValue={user?.name ?? ''}
+            disabled
+          />
+          <InputText
+            id={'user-email-inpt'}
+            label="Correo electrónico"
+            type={'email'}
+            required
+            defaultValue={state?.email ?? ''}
+            onChange={updateEmail}
+          />
+          <InputText
+            id={'user-firstName-inpt'}
+            label="Nombre"
+            type={'text'}
+            defaultValue={state?.details?.firstName ?? ''}
+            onChange={updateName}
+          />
+          <InputText
+            id={'user-firstLastName-inpt'}
+            label="Primer Apellido"
+            type={'text'}
+            defaultValue={state?.details?.firstLastName ?? ''}
+            onChange={updateFirstLastName}
+          />
+          <InputText
+            id={'user-secondLastName-inpt'}
+            label="Segundo Apellido"
+            type={'text'}
+            defaultValue={state?.details?.secondLastName ?? ''}
+            onChange={updateSecondLastName}
+          />
+					<div className='flex w-full justify-end'>
+          	<Button label="Guardar cambios" onClick={doSave} />
+					</div>
+        </div>
       </div>
     </>
   );
