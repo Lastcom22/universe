@@ -30,9 +30,13 @@ const GoogleButon = ({provider}: {provider: Provider}) => {
 	)
 }
 function getProviderButton(provider: Provider) {
+	console.log(provider);
 	switch (provider.id) {
 	  case 'google': {
 		return <GoogleButon key={provider.id} provider={provider} />;
+	  }
+	  case 'azure-ad': {
+		return <Button onClick={() => signIn(provider.id)}>Sign in with Azure</Button>
 	  }
 	  default:
 		return <></>;
@@ -47,9 +51,13 @@ const Login: React.FC<{providers: Provider[]}> = ({providers}) => {
 	if (!providersList.length) return null;
 	
 	const googleProvider: Provider|undefined = providersList.find((provider) => provider.id === 'google');
+	const azureProvider: Provider|undefined = providersList.find((provider) => provider.id === 'azure-ad');
 	
-	if (!googleProvider) return null
-	return <>{getProviderButton(googleProvider)}</>
+	if (!googleProvider || !azureProvider) return null
+	return <>
+	{getProviderButton(googleProvider)}
+	{getProviderButton(azureProvider)}
+	</>
 }
 
 export default Login
