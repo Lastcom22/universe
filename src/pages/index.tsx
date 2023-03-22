@@ -39,7 +39,7 @@ const Home = () => {
       <div className="flex flex-col items-center gap-2">
         <Button primary label={"Primario"}/>
         <Button label={"Ver todos los informes"}/>
-        <p className="text-xl">
+        <div className="text-xl">
           {users.data?.map((item) => {
             return (
               <p key={`user-${item.id}`}>
@@ -47,7 +47,7 @@ const Home = () => {
               </p>
             );
           })}
-        </p>
+        </div>
       </div>
     </>
   );

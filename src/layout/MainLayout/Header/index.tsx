@@ -7,25 +7,32 @@ import ProfileSection from "./ProfileSection"
 import MenuList from "./MenuList"
 
 
+
 const Header = () => {
 	const [open, setOpen] = useState(false)
 
 	return (
-		<div className="max-w-6xl w-full m-auto flex">
-			{/* logo */}
-			<Box sx={{
-				width: 228,
-				display: 'flex'
-			}}
-			>
-				<Box component={"span"} alignItems={'center'} justifyContent={'center'} sx={{display: { xs: 'none', md: 'flex' }, flexGrow: 1}}>
-					<Link href={"/"}><Logo/></Link>
-				</Box>			
-			</Box>
-			<Box sx={{ flexGrow: 1 }} />
-			<MenuList/>
-			<Box sx={{ flexGrow: 1 }} />
-			<ProfileSection/>	
+		<div className="justify-items-center w-full">
+			
+			<div className="max-w-6xl w-full m-auto flex">
+				{/* logo */}
+				<Box sx={{
+					width: 228,
+					display: 'flex'
+				}}
+				>
+					<Box component={"span"} alignItems={'center'} justifyContent={'center'} sx={{display: { xs: 'none', md: 'flex' }, flexGrow: 1}}>
+						<Link href={"/"}><Logo/></Link>
+					</Box>			
+				</Box>
+				<Box sx={{ flexGrow: 1 }} />
+				<MenuList/>
+				<Box sx={{ flexGrow: 1 }} />
+				<ProfileSection/>	
+			</div>
+			
+			
+			
 		</div>
 	)
 }
