@@ -1,9 +1,9 @@
 import Header from './Header';
 import { AppBar, Toolbar } from '@mui/material';
-import { type FC, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import Head from 'next/head';
 
-const MainLayout: FC<{ children: ReactNode }> = ({ children }) => {
+const MainLayout = ({ children }: { children: ReactNode }) => {
   return (
     <>
       <Head>
@@ -26,3 +26,4 @@ const MainLayout: FC<{ children: ReactNode }> = ({ children }) => {
 };
 
 export default MainLayout;
+MainLayout.messages = ['MainLayout']

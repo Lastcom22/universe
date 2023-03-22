@@ -4,11 +4,13 @@ import { type AppProps } from 'next/app';
 import { type Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
 import { Open_Sans } from 'next/font/google';
+import { type AbstractIntlMessages, NextIntlProvider } from 'next-intl';
 
 import { api } from '@/utils/api';
 
 import '@/styles/globals.css';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import { getLogger } from '@/utils/logging/logUtils';
 
 const openSans = Open_Sans({ subsets: ['latin'] });
 
@@ -16,18 +18,27 @@ export type LayoutProps = NextPage & {
   getLayout?: (page: ReactElement) => ReactNode;
 };
 
-interface Props {
-  Component: LayoutProps;
+type PageProps = {
+  messages: AbstractIntlMessages;
+  now: number;
+  session: any;
+}
+type NewAppProps = Omit<AppProps<PageProps>, 'pageProps'> & {
+  pageProps: PageProps,
+  Component: LayoutProps,  
 }
 
-function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps & Props) {
+function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } }: NewAppProps) {
   const getLayout = Component.getLayout ?? ((page: ReactElement) => page);
+
   return (
-    <ErrorBoundary>
-      <div className={openSans.className}>
-        <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
-      </div>
-    </ErrorBoundary>
+    <NextIntlProvider messages={messages} now={new Date(now)}>
+      <ErrorBoundary>
+        <div className={openSans.className}>
+          <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
+        </div>
+      </ErrorBoundary>
+    </NextIntlProvider>
   );
 }
 
