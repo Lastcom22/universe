@@ -35,7 +35,9 @@ function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } 
     <NextIntlProvider messages={messages} now={new Date(now)}>
       <ErrorBoundary>
         <div className={openSans.className}>
-          <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
+          <SessionProvider session={session as Session}>
+            {getLayout(<Component {...pageProps} />)}
+          </SessionProvider>
         </div>
       </ErrorBoundary>
     </NextIntlProvider>
