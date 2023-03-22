@@ -1,14 +1,13 @@
 import { useState } from "react"
 import { Box } from "@mui/material"
 import Link from "next/link"
-
+import {lazy} from 'react'
 import Logo from "../../../components/ui-component/Logo"
 import ProfileSection from "./ProfileSection"
-import MenuList from "./MenuList"
 
+const MenuList = lazy(() => import("./MenuList"))
 
-
-const Header = () => {
+const Header = ({empty}: {empty?: boolean}) => {
 	const [open, setOpen] = useState(false)
 
 	return (
@@ -26,7 +25,7 @@ const Header = () => {
 					</Box>			
 				</Box>
 				<Box sx={{ flexGrow: 1 }} />
-				<MenuList/>
+				{!empty && <MenuList/>}
 				<Box sx={{ flexGrow: 1 }} />
 				<ProfileSection/>	
 			</div>

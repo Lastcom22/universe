@@ -11,17 +11,19 @@ const instanciateWidget = (widgetName: string) => {
 };
 
 function Widgets() {
-	const logger = getLogger("widgets")
+  const logger = getLogger('widgets');
   const route = useRouter();
-	const [widgetEntries, setWidgetEntries] = useState<{[path: string]: string[]}>({})
-	
-	useEffect(() => {
-		fetch('/api/widgets').then(res => res.json())
-			.then((widgets: {[path: string]: string[]}) => setWidgetEntries(widgets))
-			.catch((err) => logger.error(err));
-	})
-	const widgetList = new Map<string, string[]>(Object.entries(widgetEntries));
-  const widgets = widgetList.get(route.pathname) ?? []; 
+  const [widgetEntries, setWidgetEntries] = useState<{ [path: string]: string[] }>({});
+
+  useEffect(() => {
+    fetch('/api/widgets')
+      .then((res) => res.json())
+      .then((widgets: { [path: string]: string[] }) => setWidgetEntries(widgets))
+      .catch((err) => logger.error(err));
+  }, []);
+
+  const widgetList = new Map<string, string[]>(Object.entries(widgetEntries));
+  const widgets = widgetList.get(route.pathname) ?? [];
 
   return <div className="py-4 ">{widgets.map((widget) => instanciateWidget(widget))}</div>;
 }

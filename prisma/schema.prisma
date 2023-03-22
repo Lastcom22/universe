@@ -57,14 +57,22 @@ model User {
     accounts      Account[]
     sessions      Session[]
     details       UserDetails?
+    ideas         Idea[]       @relation(name: "ideaAuthors")
+
+    Comment            Comment[]
+    IdeaToUser         IdeaToUser[]
+    createdByIdea      Idea[]              @relation(name: "createdByIdea")
+    updatedByIdea      Idea[]              @relation(name: "updatedByIdea")
+    viabilityRevisions ViabilityRevision[]
+    technicalRevisions  TechnicalRevision[]
 }
 
 model UserDetails {
     id String @id @default(cuid())
 
-    firstName        String?
-    firstLastName    String?
-    secondLastName   String?
+    firstName      String?
+    firstLastName  String?
+    secondLastName String?
 
     user   User   @relation(fields: [userId], references: [id])
     userId String @unique
@@ -76,4 +84,101 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+model IdeaCategory {
+    id String @id @default(cuid())
+
+    name String
+
+    ideas Idea[]
+}
+
+model LifeCycle {
+    id String @id @default(cuid())
+
+    name              String
+    ideas             Idea[]
+    lifeCycleHistoric LifeCycleHistoric[]
+}
+
+model LifeCycleHistoric {
+    id        String    @id @default(cuid())
+    statusId  String
+    status    LifeCycle @relation(fields: [statusId], references: [id])
+    ideaId    String
+    idea      Idea      @relation(fields: [ideaId], references: [id])
+    createdAt DateTime  @default(now())
+    userId    String
+}
+
+model Idea {
+    id String @id @default(cuid())
+
+    createdAt   DateTime @default(now())
+    createdById String
+    createdBy   User     @relation(name: "createdByIdea", fields: [createdById], references: [id])
+
+    updatedAt   DateTime @updatedAt
+    updatedById String
+    updatedBy   User     @relation(name: "updatedByIdea", fields: [updatedById], references: [id])
+
+    title       String
+    description String  @db.Text
+    image       String?
+
+    category   IdeaCategory @relation(fields: [categoryId], references: [id])
+    categoryId String
+
+    authors User[] @relation("ideaAuthors")
+
+    status   LifeCycle @relation(fields: [statusId], references: [id])
+    statusId String
+
+    comments          Comment[]
+    userInteractions  IdeaToUser[]
+    lifeCycleHistoric LifeCycleHistoric[]
+}
+
+model ViabilityRevision {
+    id String @id @default(cuid())
+
+    revisorId String
+    revisor   User   @relation(fields: [revisorId], references: [id])
+
+    // Pending
+}
+
+model TechnicalRevision {
+    id String @id @default(cuid())
+
+    revisorId String
+    revisor   User   @relation(fields: [revisorId], references: [id])
+
+    // Pending
+}
+
+model IdeaToUser {
+    userId String
+    ideaId String
+
+    hasLiked Boolean
+    hasView  Boolean
+
+    idea Idea @relation(fields: [ideaId], references: [id])
+    user User @relation(fields: [userId], references: [id])
+
+    @@id([userId, ideaId])
+}
+
+model Comment {
+    id String @id @default(cuid())
+
+    body String @db.Text
+
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    ideaId String
+    idea   Idea   @relation(fields: [ideaId], references: [id])
 }

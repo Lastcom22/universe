@@ -1,8 +1,9 @@
-import pages from "./pages";
-import type { NavItemType } from "@/types";
+import cmsMenu from './cms-menu';
+import ideaMenu from './idea-menu'
+import type { NavItemType } from '@/types';
 
 const menuItems: { items: NavItemType[] } = {
-	items: [pages]
-}
+  items: [ cmsMenu ]
+};
 
-export default menuItems
+export default menuItems;

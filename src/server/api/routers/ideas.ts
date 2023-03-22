@@ -1,0 +1,60 @@
+import { z } from 'zod';
+
+import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+
+export const ideasRouter = createTRPCRouter({
+  getAll: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.idea.findMany({
+		include: {
+			category: true,
+			status: true,
+			comments: true,
+			userInteractions: true,
+			createdBy: true
+		  }
+	});
+  }),
+  create: protectedProcedure
+    .input(
+      z.object({
+        title: z.string(),
+        description: z.string(),
+        categoryId: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { categoryId, ...data } = input;
+      const initialStatus = await ctx.prisma.lifeCycle.findFirst();
+
+      return ctx.prisma.idea.create({
+        data: {
+          ...data,
+          authors: {
+            connect: {
+              id: ctx.session.user.id
+            }
+          },
+          createdBy: {
+            connect: {
+              id: ctx.session.user.id
+            }
+          },
+          updatedBy: {
+            connect: {
+              id: ctx.session.user.id
+            }
+          },
+          category: {
+            connect: {
+              id: categoryId
+            }
+          },
+          status: {
+            connect: {
+				id: initialStatus.id
+			}
+          }
+        }
+      });
+    })
+});

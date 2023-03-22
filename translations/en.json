@@ -12,5 +12,9 @@
   },
   "Ideation": {
     "description": "Ahoy"
+  },
+  "NotFoundPage": {
+    "title": "Not found",
+    "message": "Lo sentimos, pero la página que estás buscando no existe."
   }
 }

@@ -1,36 +1,36 @@
 import { type NavItemType } from '@/types';
 
 const pages: NavItemType = {
-	id: 'pages',
+	id: 'ideas',
 	type: 'group',
 	children: [
 		{
-			id: 'programa',
-			title: 'El Programa',
+			id: 'explore',
+			title: 'Explorar Ideas',
 			type: 'item',
 			url: '/'
 		},
 		{
-			id: 'intraemprendimiento',
-			title: 'Intraemprendimiento',
+			id: 'councursos',
+			title: 'Concursos',
 			type: 'item',
 			url: '/'
 		},
 		{
-			id: 'proyectos',
-			title: 'Proyectos',
+			id: 'room',
+			title: 'Salas',
 			type: 'item',
 			url: '/'
 		},
 		{
-			id: 'informes',
-			title: 'Informes',
+			id: 'users',
+			title: 'Usuarios',
 			type: 'item',
 			url: '/'
 		},
 		{
-			id: 'hub',
-			title: 'Ideas Hub',
+			id: 'how-it-works',
+			title: '¿Cómo Funciona?',
 			type: 'item',
 			url: '/ideation'
 		}
