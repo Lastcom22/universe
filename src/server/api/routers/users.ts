@@ -33,7 +33,9 @@ export const usersRouter = createTRPCRouter({
         name: z.string().optional(),
         email: z.string().optional(),
         details: z.object({
-          firstName: z.string().optional()
+          firstName: z.string().optional(),
+          firstLastName: z.string().optional(),
+          secondLastName: z.string().optional(),
         })
       })
     )
@@ -44,11 +46,9 @@ export const usersRouter = createTRPCRouter({
         data: {
           ...data,
           details: {
-            connectOrCreate: {
+            upsert: {
               create: details,
-              where: {
-                userId: id
-              }
+              update: details,
             }
           }
         },

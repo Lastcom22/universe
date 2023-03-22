@@ -1,10 +1,12 @@
-import Video from '@/layout/SlideVideo/Video/Video';
+import Video from '@/components/ui-component/Video';
 import Button from '@/components/ui-component/Button';
+
+const videoUrl = '/assets/videos/video-slide.mp4'
 
 const SlideVideo = () => {
     return (
-        <div className="rounded-none bg-cover bg-no-repeat min-h-350 relative mt-20">
-        <Video url={'/assets/videos/video-slide.mp4'}/>
+        <div className="rounded-none bg-cover bg-no-repeat min-h-350 relative mt-20 z-10">
+        <Video url={videoUrl}/>
         <div className="video-slide-header max-w-6xl m-auto pt-10 pb-10">
             <div className="slide-text">
             <h1 className="text-5xl font-medium pt-8 pb-8 pl-5 border-l-8 border-cyan-500	">Te damos la bienvenida a #Innova</h1>

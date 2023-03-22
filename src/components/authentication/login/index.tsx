@@ -8,6 +8,7 @@ import {
   } from '@mui/material';
 import React from "react";
 import Image from "next/image";
+import EmailLogin from './EmailLogin'
 
 const Google = '/assets/images/icons/social-google.svg';
 
@@ -29,14 +30,18 @@ const GoogleButon = ({provider}: {provider: Provider}) => {
 			</Grid>
 	)
 }
+
+
 function getProviderButton(provider: Provider) {
-	console.log(provider);
 	switch (provider.id) {
 	  case 'google': {
 		return <GoogleButon key={provider.id} provider={provider} />;
 	  }
 	  case 'azure-ad': {
 		return <Button onClick={() => signIn(provider.id)}>Sign in with Azure</Button>
+	  }
+	  case 'email': {
+		return <EmailLogin provider={provider}/>		
 	  }
 	  default:
 		return <></>;
@@ -52,11 +57,13 @@ const Login: React.FC<{providers: Provider[]}> = ({providers}) => {
 	
 	const googleProvider: Provider|undefined = providersList.find((provider) => provider.id === 'google');
 	const azureProvider: Provider|undefined = providersList.find((provider) => provider.id === 'azure-ad');
+	const emailProvider: Provider|undefined = providersList.find((provider) => provider.id === 'email');
 	
-	if (!googleProvider || !azureProvider) return null
+	if (!googleProvider || !azureProvider || !emailProvider) return null
 	return <>
 	{getProviderButton(googleProvider)}
 	{getProviderButton(azureProvider)}
+	{getProviderButton(emailProvider)}
 	</>
 }
 

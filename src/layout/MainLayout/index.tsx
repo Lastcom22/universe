@@ -1,8 +1,7 @@
 import Header from './Header';
 import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
-import { type FC, type ReactNode } from 'react';
-import SlideVideo from '../SlideVideo';
+import { type ReactNode } from 'react';
 
 const MainLayout = ({ children }: { children: ReactNode }) => {
   return (
@@ -17,10 +16,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
           <Toolbar sx={{ p: '10px' }}>
             <Header />
           </Toolbar>
-        </AppBar>
-        
-        <SlideVideo/>
-
+        </AppBar>        
         <main className="flex min-h-screen flex-col items-center justify-center bg-white">
           <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16 ">{children}</div>
         </main>

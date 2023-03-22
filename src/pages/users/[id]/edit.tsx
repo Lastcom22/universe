@@ -18,6 +18,7 @@ interface StateAction extends UserState {
   type: 'change_email' | 'change_name' | 'init' | 'change_firstLastName' | 'change_secondLastName';
 }
 function reducer(state: UserState, action: StateAction) {
+  console.log(action);
   switch (action.type) {
     case 'change_email': {
       return {
@@ -28,19 +29,19 @@ function reducer(state: UserState, action: StateAction) {
     case 'change_name': {
       return {
         ...state,
-				details: {...action.details, firstName: action.details?.firstName}
+				details: {...state.details, firstName: action.details?.firstName}
       };
     }
 		case 'change_firstLastName': {
       return {
         ...state,
-				details: {...action.details, firstLastName: action.details?.firstLastName}
+				details: {...state.details, firstLastName: action.details?.firstLastName}
       };
     }
 		case 'change_secondLastName': {
       return {
         ...state,
-				details: {...action.details, secondLastName: action.details?.secondLastName}
+				details: {...state.details, secondLastName: action.details?.secondLastName}
       };
     }
     case 'init': {
@@ -94,11 +95,12 @@ const Edit = () => {
       id: user!.id,
       email: state.email,
 			details: {
-				firstName: state.details?.firstName ?? ''
+				firstName: state.details?.firstName ?? '',
+        firstLastName: state.details?.firstLastName ?? '',
+        secondLastName: state.details?.secondLastName ?? ''
 			}
     });
   };
-
 	if (error) {
 		router.push("/notFound").catch((err) => console.error(err))
 	}

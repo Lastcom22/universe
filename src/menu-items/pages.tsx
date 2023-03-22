@@ -1,4 +1,4 @@
-import { NavItemType } from '@/types';
+import { type NavItemType } from '@/types';
 
 const pages: NavItemType = {
 	id: 'pages',
@@ -32,7 +32,7 @@ const pages: NavItemType = {
 			id: 'hub',
 			title: 'Ideas Hub',
 			type: 'item',
-			url: '/'
+			url: '/ideation'
 		}
 	]
 }
