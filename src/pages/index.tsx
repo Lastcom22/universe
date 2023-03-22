@@ -9,7 +9,6 @@ import Button from '@/components/ui-component/Button';
 import { type GetStaticPropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import SlideVideo from '@/components/ui-component/SlideVideo';
 import { getLocaleMessages } from '@/utils/messages';
 
 const Home = () => {
@@ -22,8 +21,7 @@ const Home = () => {
   }
   return (
     <>
-      <SlideVideo />
-      <h1 className="text-5xl font-extrabold tracking-tight sm:text-[5rem]">Universe</h1>
+      <h1 className="tracking-tight sm:text-[5rem]">Universe</h1>
       <div>
         {t.rich('description', {
           locale,
@@ -56,7 +54,7 @@ const Home = () => {
 };
 
 Home.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout variant='widgets'>{page}</Layout>;
 };
 
 Home.messages = ['Home', ...Layout.messages];

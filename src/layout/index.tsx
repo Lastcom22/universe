@@ -17,6 +17,11 @@ export default function Layout({ variant = LAYOUT.main, children }: Props) {
       <AuthGuard>
         <MainLayout>{children}</MainLayout>
       </AuthGuard>
+    ),
+    [LAYOUT.widgets]: (
+      <AuthGuard>
+        <MainLayout widgets>{children}</MainLayout>
+      </AuthGuard>
     )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;

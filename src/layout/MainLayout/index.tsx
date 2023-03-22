@@ -1,9 +1,12 @@
 import Header from './Header';
 import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
-import { type ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
+import Loader from '@/components/ui-component/Loader';
 
-const MainLayout = ({ children }: { children: ReactNode }) => {
+const Widgets = lazy(() => import('@/components/widgets'));
+
+const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: boolean }) => {
   return (
     <>
       <Head>
@@ -12,12 +15,17 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
         <link rel="icon" href="/favicon.png" />
       </Head>
       <div className="m-auto w-full">
-        <AppBar enableColorOnDark position="fixed" color="inherit" elevation={0}>
+        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-background" elevation={0}>
           <Toolbar sx={{ p: '10px' }}>
             <Header />
           </Toolbar>
-        </AppBar>        
-        <main className="flex min-h-screen flex-col items-center justify-center bg-white">
+        </AppBar>
+        {widgets && (
+          <Suspense fallback={<Loader />}>
+            <Widgets />
+          </Suspense>
+        )}
+        <main className="flex min-h-screen flex-col items-center bg-background">
           <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16 ">{children}</div>
         </main>
       </div>
@@ -26,4 +34,4 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
 };
 
 export default MainLayout;
-MainLayout.messages = ['MainLayout']
+MainLayout.messages = ['MainLayout'];

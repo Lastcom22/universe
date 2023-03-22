@@ -1,10 +1,16 @@
 {
-	"Home": {
-		"title": "Universe",
-		"description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
-		"secondary": "Ver todos los informes"
-	},
-	"Ideation": {
-		"description": "Ahoy"
-	}
+  "Home": {
+    "title": "Universe",
+    "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
+    "secondary": "Ver todos los informes",
+    "video": {
+      "h1": "Te damos la bienvenida a #Innova",
+      "h2": "Bienvenido al programa corporativo de innovación de nuestra organización",
+      "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus ideas",
+      "button": "Descubre el programa de innovación >"
+    }
+  },
+  "Ideation": {
+    "description": "Ahoy"
+  }
 }
