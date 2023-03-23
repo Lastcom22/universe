@@ -1,17 +1,14 @@
 import Layout from '@/layout';
-import { type ReactElement, useEffect } from 'react';
-import { type GetStaticPropsContext, type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/server/auth';
-import { useRouter } from 'next/router';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
-import { prisma } from '@/server/db';
-import IdeaComponent, { type IdeaView } from '@/components/ui-component/Idea';
+import IdeaComponent from '@/components/ui-component/Idea';
 
 import Loader from '@/components/ui-component/Loader';
-
 
 const Ideation = ({}) => {
   const t = useTranslations('Ideation');
@@ -24,8 +21,8 @@ const Ideation = ({}) => {
   return (
     <>
       <p>{t('description')}</p>
-      <div className="w-full flex gap-5">
-        {data.map((idea, i) => {
+      <div className="flex w-full gap-5">
+        {data?.map((idea, i) => {
           return <IdeaComponent key={`idea-${i}`} idea={idea} />;
         })}
       </div>
