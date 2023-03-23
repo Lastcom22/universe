@@ -25,7 +25,7 @@ const Ideation = ({}) => {
     <>
       <p>{t('description')}</p>
       <div className="w-full flex gap-5">
-        {data.map((idea, i) => {
+        {data?.map((idea, i) => {
           return <IdeaComponent key={`idea-${i}`} idea={idea} />;
         })}
       </div>
