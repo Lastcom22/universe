@@ -90,6 +90,8 @@ model IdeaCategory {
     id String @id @default(cuid())
 
     name String
+    color String
+    image String?
 
     ideas Idea[]
 }
@@ -98,6 +100,8 @@ model LifeCycle {
     id String @id @default(cuid())
 
     name              String
+    isInitial Boolean
+
     ideas             Idea[]
     lifeCycleHistoric LifeCycleHistoric[]
 }
@@ -134,6 +138,10 @@ model Idea {
 
     status   LifeCycle @relation(fields: [statusId], references: [id])
     statusId String
+
+    totalComments Int @default(0)
+    totalViews Int @default(0)
+    totalLikes Int @default(0)
 
     comments          Comment[]
     userInteractions  IdeaToUser[]
