@@ -1,4 +1,6 @@
 import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@prisma/client';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 
 export type IdeaView = (Idea & {
 	createdBy: User;
@@ -13,9 +15,20 @@ const Idea = ({idea}: {idea: IdeaView}) => {
 	
 	return <div className="w-1/4 rounded border">
 		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
-			<div>{views}</div>
+			<div>
+				<span><FontAwesomeIcon icon={faEye} /> {idea.totalViews}</span>
+				{idea.category.image}
+				
+
+				<span><FontAwesomeIcon icon={faComment} /> {idea.totalComments}</span>
+
+				<FontAwesomeIcon icon={faThumbsUp} /> 
+				{idea.totalLikes}
+
+			</div>
 		</div>
-		<div>			
+		<div>		
+				
 		</div>
 		<div className="pt-3 h-72 bg-white px-4">
 			<p className="text-xs">{"categoria"}</p>

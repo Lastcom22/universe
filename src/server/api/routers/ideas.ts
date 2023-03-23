@@ -24,7 +24,15 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { categoryId, ...data } = input;
-      const initialStatus = await ctx.prisma.lifeCycle.findFirst();
+      const initialStatus = await ctx.prisma.lifeCycle.findFirst({
+        where: {
+          isInitial: true
+        }
+      });
+
+      if (!initialStatus) {
+        throw new Error("No initial status found")
+      }
 
       if (!initialStatus) {
         throw new Error("No initial status found")

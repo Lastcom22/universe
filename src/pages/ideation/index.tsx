@@ -1,5 +1,9 @@
 import Layout from '@/layout';
+<<<<<<< HEAD
 import { type ReactElement } from 'react';
+=======
+import { type ReactElement, useEffect } from 'react';
+>>>>>>> 4b7133c4767e8a244b6212b34facd2e74b084f3c
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getServerSession } from 'next-auth';
@@ -12,7 +16,8 @@ import Loader from '@/components/ui-component/Loader';
 
 const Ideation = ({}) => {
   const t = useTranslations('Ideation');
-  const { data, error, isLoading } = api.ideas.getAll.useQuery();
+
+  const { data, isLoading } = api.ideas.getAll.useQuery();
 
   if (isLoading) {
     return <Loader />;
@@ -21,7 +26,7 @@ const Ideation = ({}) => {
   return (
     <>
       <p>{t('description')}</p>
-      <div className="flex w-full gap-5">
+      <div className="w-full flex gap-5">
         {data?.map((idea, i) => {
           return <IdeaComponent key={`idea-${i}`} idea={idea} />;
         })}
@@ -47,6 +52,7 @@ export default Ideation;
 // messages are a good prop to pass through this function too.
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+
   const session = await getServerSession(context.req, context.res, authOptions);
   const messages = await getLocaleMessages('en', Ideation.messages);
 
