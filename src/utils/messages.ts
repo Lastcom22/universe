@@ -2,12 +2,14 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
-import { prisma } from '@/server/db';
+
 import pick from 'lodash/pick';
 import { type GetServerSidePropsContext } from 'next';
-import { getServerAuthSession } from '@/server/auth';
 
 export const getUserLocale = async (context: GetServerSidePropsContext) => {
+  const {getServerAuthSession} = await import('@/server/auth')
+  const {prisma} = await import('@/server/db')
+  
   const session = await getServerAuthSession(context);
   let userLocale = 'en';
   if (session?.user) {

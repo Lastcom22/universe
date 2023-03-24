@@ -7,7 +7,6 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { type Idea } from '@prisma/client';
 
 const AdminIdeas = () => {
   const ideas = api.ideas.getAll.useQuery();
