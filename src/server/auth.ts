@@ -4,6 +4,8 @@ import {
   getServerSession,
   type NextAuthOptions,
   type DefaultSession,
+  CallbacksOptions,
+  Profile,
 } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import AzureProvider from "next-auth/providers/azure-ad";
@@ -12,6 +14,7 @@ import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { env } from "@/env.mjs";
 import { prisma } from "@/server/db";
 import type { Role } from "@prisma/client";
+import { Account } from "next-auth";
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -34,29 +37,29 @@ declare module "next-auth" {
   }
 }
 
+export const authCallbacks: Partial<CallbacksOptions<Profile, Account>> = {
+  jwt({token, user}) {
+    if (user) {
+      token.role = user.role
+    }
+    return token;
+  },
+  session({ session, user }) {
+    if (session.user) {
+      session.user.id = user.id;
+      session.user.role = user.role;
+    }
+    return session;
+  },
+}
+
 /**
  * Options for NextAuth.js used to configure adapters, providers, callbacks, etc.
  *
  * @see https://next-auth.js.org/configuration/options
  */
 export const authOptions: NextAuthOptions = {
-  callbacks: {
-    jwt({token, user}) {
-      console.log({jwt:user, jwtT: token})
-      if (user) {
-        token.role = user.role
-      }
-      return token;
-    },
-    session({ session, user }) {
-      if (session.user) {
-        console.log({session, user})
-        session.user.id = user.id;
-        session.user.role = user.role;
-      }
-      return session;
-    },
-  },
+  callbacks: authCallbacks,
   pages: {
     signIn: '/login',
   },
@@ -71,10 +74,10 @@ export const authOptions: NextAuthOptions = {
       clientSecret: env.AZURE_CLIENT_SECRET,
       tenantId: env.AZURE_TENANT_ID
     }),
-    EmailProvider({
+    /*EmailProvider({
       server: env.EMAIL_SERVER,
       from: env.EMAIL_FROM
-    })
+    })*/
     /**
      * ...add more providers here.
      *

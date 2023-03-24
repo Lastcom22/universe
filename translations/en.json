@@ -10,6 +10,26 @@
       "button": "Descubre el programa de innovación >"
     }
   },
+  "Header": {
+    "withCms":{
+      "program": "The Program",
+      "intra": "Intraemprendimiento",
+      "projects": "Projects",
+      "reports": "Reports",
+      "hub": "Idea Hub"
+    },
+    "cms": {
+      "logo": "Innovation Community",
+      "users": "Users",
+      "ideas": "Ideas",
+      "categories": "Categories",
+      "comments": "Comments",
+      "expert-area": "Expert Area",
+      "cms": "Cms",
+      "config": "Config"
+    }
+
+  },
   "Ideation": {
     "description": "Ahoy"
   },
@@ -20,5 +40,8 @@
   "Unauthorized": {
     "title": "Unauthorized",
     "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
+  },
+  "Edit": {
+    "account": "Account"
   }
 }

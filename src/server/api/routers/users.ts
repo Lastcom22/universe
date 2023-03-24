@@ -36,12 +36,13 @@ export const usersRouter = createTRPCRouter({
           firstName: z.string().optional(),
           firstLastName: z.string().optional(),
           secondLastName: z.string().optional(),
+          language: z.string().optional()
         })
       })
     )
     .mutation(({ ctx, input }) => {
       const { id, details, ...data } = input;
-
+      
       return ctx.prisma.user.update({
         data: {
           ...data,

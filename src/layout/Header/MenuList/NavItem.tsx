@@ -2,6 +2,7 @@
 /* eslint-disable react/display-name */
 import type { LinkTarget, NavItemType } from '@/types';
 import { ListItemButton, ListItemText, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
 
@@ -11,6 +12,8 @@ interface NavItemProps {
   parentId: string;
 }
 const NavItem = ({ item, level, parentId }: NavItemProps) => {
+  const t = useTranslations(`Header.${parentId}`);
+  
   const isSelected = false;
   let itemTarget: LinkTarget = '_self';
   if (item.target) {
@@ -34,13 +37,13 @@ const NavItem = ({ item, level, parentId }: NavItemProps) => {
             <Typography variant={isSelected ? 'h5' : 'body1'} color="inherit" sx={{
 				textTransform: 'uppercase'
 			}}>
-              {item.title}
+              {t(item.id)}
             </Typography>
           }
           secondary={
             item.caption && (
               <Typography variant="caption" display={'block'} gutterBottom>
-                {item.caption}
+                {t(item.caption)}
               </Typography>
             )
           }

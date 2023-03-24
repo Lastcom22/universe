@@ -2,9 +2,9 @@ import Loader from '@/components/ui-component/Loader';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
-import { DataGrid, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid';
-import { getLocaleMessages } from '@/utils/messages';
-import { type GetStaticPropsContext } from 'next';
+import { DataGrid, type GridColDef } from '@mui/x-data-grid';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { type Idea } from '@prisma/client';
@@ -38,18 +38,18 @@ const AdminIdeas = () => {
 };
 
 export default AdminIdeas;
-
+AdminIdeas.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminIdeas.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.cms}>{page}</Layout>;
 };
 
-AdminIdeas.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
-
-export async function getStaticProps({ locale }: GetStaticPropsContext) {
-  const messages = await getLocaleMessages(locale, AdminIdeas.messages);
-  return {
-    props: {
-      messages
-    }
-  };
-}
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+	const messages = await getUserLocaleMessages(context, AdminIdeas.messages);
+  
+	return {
+	  props: {
+		messages
+	  }
+	};
+  }
+  

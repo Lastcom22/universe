@@ -1,7 +1,7 @@
 import { type NavItemType } from '@/types';
 
 const pages: NavItemType = {
-	id: 'ideas',
+	id: 'cms',
 	type: 'group',
 	children: [
 		{
