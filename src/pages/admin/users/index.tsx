@@ -3,8 +3,8 @@ import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
 import { DataGrid, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid';
-import { getLocaleMessages } from '@/utils/messages';
-import { type GetStaticPropsContext } from 'next';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { type User } from '@prisma/client';
@@ -46,11 +46,13 @@ AdminUsers.getLayout = function getLayout(page: ReactElement) {
 
 AdminUsers.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
 
-export async function getStaticProps({ locale }: GetStaticPropsContext) {
-  const messages = await getLocaleMessages(locale, AdminUsers.messages);
-  return {
-    props: {
-      messages
-    }
-  };
-}
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+	const messages = await getUserLocaleMessages(context, AdminUsers.messages);
+  
+	return {
+	  props: {
+		messages
+	  }
+	};
+  }
+  

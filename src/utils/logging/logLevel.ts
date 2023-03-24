@@ -1,7 +1,8 @@
 const logLevelData = {
 	"*": "silent",
 	"home": "info",
-	"widgets": "error"
+	"widgets": "error",
+	"vitals": "debug"
 }
 
 export default logLevelData

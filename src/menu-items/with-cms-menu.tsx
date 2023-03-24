@@ -1,29 +1,29 @@
 import { type NavItemType } from '@/types';
 
 const pages: NavItemType = {
-	id: 'cms',
+	id: 'withCms',
 	type: 'group',
 	children: [
 		{
-			id: 'programa',
+			id: 'program',
 			title: 'El Programa',
 			type: 'item',
 			url: '/'
 		},
 		{
-			id: 'intraemprendimiento',
+			id: 'intra',
 			title: 'Intraemprendimiento',
 			type: 'item',
 			url: '/'
 		},
 		{
-			id: 'proyectos',
+			id: 'projects',
 			title: 'Proyectos',
 			type: 'item',
 			url: '/'
 		},
 		{
-			id: 'informes',
+			id: 'reports',
 			title: 'Informes',
 			type: 'item',
 			url: '/'

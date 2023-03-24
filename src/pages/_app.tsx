@@ -1,6 +1,6 @@
 import type { NextPage } from 'next';
 import type { ReactElement, ReactNode } from 'react';
-import { type AppProps } from 'next/app';
+import { NextWebVitalsMetric, type AppProps } from 'next/app';
 import { type Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
 import { Open_Sans } from 'next/font/google';
@@ -26,6 +26,11 @@ type PageProps = {
 type NewAppProps = Omit<AppProps<PageProps>, 'pageProps'> & {
   pageProps: PageProps,
   Component: LayoutProps,  
+}
+
+export function reportWebVitals(metric: NextWebVitalsMetric) {
+  const logger = getLogger("vitals")
+  logger.debug(metric)
 }
 
 function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } }: NewAppProps) {

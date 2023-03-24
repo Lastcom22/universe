@@ -25,7 +25,7 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
             <Widgets />
           </Suspense>
         )}
-        <main className="flex min-h-screen flex-col items-center bg-background">
+        <main className="flex min-h-screen flex-col items-center bg-background mt-10">
           <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16 ">{children}</div>
         </main>
       </div>
@@ -34,4 +34,4 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
 };
 
 export default MainLayout;
-MainLayout.messages = ['MainLayout'];
+MainLayout.messages = ['MainLayout', 'Header'];
