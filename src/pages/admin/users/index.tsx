@@ -10,7 +10,7 @@ import Admin from '..';
 import { type User } from '@prisma/client';
 
 const AdminUsers = () => {
-  const users = api.example.getAll.useQuery();
+  const users = api.users.getAll.useQuery();
   if (users.isLoading) {
     return <Loader />;
   }
