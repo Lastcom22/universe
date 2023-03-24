@@ -1,12 +1,15 @@
+import { IconProp } from "@fortawesome/fontawesome-svg-core"
 import { type MouseEventHandler } from "react"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 interface Props {
 	label: string
 	primary?: boolean
 	onClick?: MouseEventHandler<HTMLButtonElement>
+	icon?: IconProp
 }
 
-const Button = ({label, primary, onClick}: Props) => {
+const Button = ({label, primary, onClick, icon}: Props) => {
 	return <button className={`
 		${primary ? 'bg-primary': 'bg-secondary'} 
 		${primary ? 'hover:bg-accent-primary':'bg-accent-secondary'}
@@ -14,7 +17,7 @@ const Button = ({label, primary, onClick}: Props) => {
 
 	`} 
 		onClick={onClick}
-	>{label}</button>
+	>{label}<span className="ml-2">{icon && <FontAwesomeIcon icon={icon}/>}</span></button>
 }
 
 export default Button

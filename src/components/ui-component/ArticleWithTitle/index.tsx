@@ -7,7 +7,7 @@ interface Props {
 const ArticleWithTitle = ({title,children}: Props) => {
     return <>
     <div className={`w-full`}>
-        <h1 className={`border-b mb-5 pb-5`}>{title}</h1>
+        <h2 className={`border-b mb-5 pb-5`}>{title}</h2>
 
         {children}
     </div>
