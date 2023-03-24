@@ -1,6 +1,12 @@
 {
-	"Home": {
-		"title": "Universe",
-		"description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>"
-	}
+  "Home": {
+    "title": "Universe",
+    "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
+    "video": {
+      "h1": "Te damos la bienvenida a #Innova",
+      "h2": "Bienvenido al programa corporativo de innovación de nuestra organización",
+      "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus ideas",
+      "button": "Descubre el programa de innovación >"
+    }
+  }
 }

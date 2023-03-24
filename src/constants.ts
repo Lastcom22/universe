@@ -1,11 +1,13 @@
 import { type ReactElement } from "react";
 
-type LAYOUT_OPTIONS = 'main' | 'minimal' | 'noauth'
+export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms'
 
 export const LAYOUT = {
+	widgets: 'widgets',
 	main: 'main',
 	noauth: 'noauth',
-	minimal: 'minimal'
+	minimal: 'minimal',
+	cms: 'cms'
 }
 
 export interface Props {

@@ -48,6 +48,10 @@ model Session {
     user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
+enum Role {
+    USER
+    ADMIN
+}
 model User {
     id            String       @id @default(cuid())
     name          String?
@@ -56,15 +60,24 @@ model User {
     image         String?
     accounts      Account[]
     sessions      Session[]
-    details       UserDetails?
+    details       UserDetails?    
+    role          Role @default(USER)
+    ideas         Idea[]       @relation(name: "ideaAuthors")
+
+    Comment            Comment[]
+    IdeaToUser         IdeaToUser[]
+    createdByIdea      Idea[]              @relation(name: "createdByIdea")
+    updatedByIdea      Idea[]              @relation(name: "updatedByIdea")
+    viabilityRevisions ViabilityRevision[]
+    technicalRevisions TechnicalRevision[]
 }
 
 model UserDetails {
     id String @id @default(cuid())
 
-    firstName        String?
-    firstLastName    String?
-    secondLastName   String?
+    firstName      String?
+    firstLastName  String?
+    secondLastName String?
 
     user   User   @relation(fields: [userId], references: [id])
     userId String @unique
@@ -76,4 +89,121 @@ model VerificationToken {
     expires    DateTime
 
     @@unique([identifier, token])
+}
+
+model IdeaCategory {
+    id String @id @default(cuid())
+
+    name String
+    color String
+    image String?
+
+    ideas Idea[]
+}
+
+model LifeCycleGroup {
+    id String @id @default(cuid())
+
+    name              String
+    lifeCycle         LifeCycle[]
+    
+}
+
+
+model LifeCycle {
+    id String @id @default(cuid())
+
+    name              String
+    isInitial Boolean
+
+    ideas             Idea[]
+    lifeCycleHistoric LifeCycleHistoric[]
+
+    LifeCycleGroupId    String
+    LifeCycleGroup      LifeCycleGroup      @relation(fields: [LifeCycleGroupId], references: [id])
+}
+
+model LifeCycleHistoric {
+    id        String    @id @default(cuid())
+    statusId  String
+    status    LifeCycle @relation(fields: [statusId], references: [id])
+    ideaId    String
+    idea      Idea      @relation(fields: [ideaId], references: [id])
+    createdAt DateTime  @default(now())
+    userId    String
+}
+
+model Idea {
+    id String @id @default(cuid())
+
+    createdAt   DateTime @default(now())
+    createdById String
+    createdBy   User     @relation(name: "createdByIdea", fields: [createdById], references: [id])
+
+    updatedAt   DateTime @updatedAt
+    updatedById String
+    updatedBy   User     @relation(name: "updatedByIdea", fields: [updatedById], references: [id])
+
+    title       String
+    description String  @db.Text
+    image       String?
+
+    category   IdeaCategory @relation(fields: [categoryId], references: [id])
+    categoryId String
+
+    authors User[] @relation("ideaAuthors")
+
+    status   LifeCycle @relation(fields: [statusId], references: [id])
+    statusId String
+
+    totalComments Int @default(0)
+    totalViews Int @default(0)
+    totalLikes Int @default(0)
+
+    comments          Comment[]
+    userInteractions  IdeaToUser[]
+    lifeCycleHistoric LifeCycleHistoric[]
+}
+
+model ViabilityRevision {
+    id String @id @default(cuid())
+
+    revisorId String
+    revisor   User   @relation(fields: [revisorId], references: [id])
+
+    // Pending
+}
+
+model TechnicalRevision {
+    id String @id @default(cuid())
+
+    revisorId String
+    revisor   User   @relation(fields: [revisorId], references: [id])
+
+    // Pending
+}
+
+model IdeaToUser {
+    userId String
+    ideaId String
+
+    hasLiked Boolean
+    hasView  Boolean
+
+    idea Idea @relation(fields: [ideaId], references: [id])
+    user User @relation(fields: [userId], references: [id])
+
+    @@id([userId, ideaId])
+}
+
+model Comment {
+    id String @id @default(cuid())
+
+    body String @db.Text
+
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    ideaId String
+    idea   Idea   @relation(fields: [ideaId], references: [id])
 }

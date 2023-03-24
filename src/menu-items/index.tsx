@@ -1,8 +1,16 @@
-import pages from "./pages";
-import type { NavItemType } from "@/types";
+import withCmsMenu from './with-cms-menu';
+import cmsMenu from './cms-menu';
+import ideaMenu from './idea-menu'
+import type { NavItemType } from '@/types';
+export const MENULIST = {
+  cms: 'cms',
+  default: 'default'
+};
+export type MenuListVariant = keyof typeof MENULIST;
 
-const menuItems: { items: NavItemType[] } = {
-	items: [pages]
-}
+const menuItems: {[key in MenuListVariant]: NavItemType[]} = {
+  default: [ withCmsMenu ],
+  cms: [ cmsMenu ]
+};
 
-export default menuItems
+export default menuItems;

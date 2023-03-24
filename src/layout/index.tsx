@@ -1,7 +1,9 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { LAYOUT, type Props } from '@/constants';
+import AdminGuard from '@/utils/route-guard/AdminGuard';
 import AuthGuard from '@/utils/route-guard/AuthGuard';
 import GuestGuard from '@/utils/route-guard/GuestGuard';
+import CmsLayout from './CmsLayout';
 import MainLayout from './MainLayout';
 import MinimalLayout from './MinimalLayout';
 
@@ -17,6 +19,16 @@ export default function Layout({ variant = LAYOUT.main, children }: Props) {
       <AuthGuard>
         <MainLayout>{children}</MainLayout>
       </AuthGuard>
+    ),
+    [LAYOUT.widgets]: (
+      <AuthGuard>
+        <MainLayout widgets>{children}</MainLayout>
+      </AuthGuard>
+    ),
+    [LAYOUT.cms]: (
+      <AdminGuard>
+        <CmsLayout>{children}</CmsLayout>
+      </AdminGuard>
     )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;

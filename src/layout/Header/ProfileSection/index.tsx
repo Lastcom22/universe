@@ -1,8 +1,8 @@
-import { Avatar, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
-import { useSession, signOut } from 'next-auth/react';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import Transitions from '../../../../components/ui-component/extended/Transitions';
+import { useSession, signOut } from 'next-auth/react';
+import { Avatar, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
+import Link from 'next/link';
+import Transitions from '../../../components/ui-component/extended/Transitions';
 
 const ProfileSection = () => {
   const [open, setOpen] = useState(false);
@@ -74,23 +74,33 @@ const ProfileSection = () => {
                 {open && (
                   <>
                     <List>
-											<ListItemButton>
-												<ListItemText primary={<Typography variant='body2'>Área de administración</Typography>} />
-											</ListItemButton>
-											<ListItemButton>
-												<ListItemText primary={<Typography variant='body2'>Tu área de expero</Typography>} />
-											</ListItemButton>
-											<ListItemButton>
-												<ListItemText primary={<Typography variant='body2'>Tu perfil</Typography>} />
-											</ListItemButton>
-											<ListItemButton>
-												<ListItemText primary={
-													<Link href={`/users/${user?.id ?? ""}/edit`}><Typography variant='body2'>Ajustes</Typography></Link>
-												} />
-											</ListItemButton>
-											<ListItemButton>
-												<ListItemText primary={<Typography variant='body2'>Ayuda</Typography>} />
-											</ListItemButton>
+                      <ListItemButton>
+                        <ListItemText
+                          primary={
+                            <Link href={`/admin`}>
+                              <Typography variant="body2">Área de administración</Typography>
+                            </Link>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText primary={<Typography variant="body2">Tu perfil</Typography>} />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText
+                          primary={
+                            <Link href={`/users/${user?.id ?? ''}/edit`}>
+                              <Typography variant="body2">Ajustes</Typography>
+                            </Link>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText primary={<Typography variant="body2">Ayuda</Typography>} />
+                      </ListItemButton>
                       <ListItemButton onClick={handleLogout}>
                         <ListItemText primary={<Typography variant="body2">Salir</Typography>} />
                       </ListItemButton>
