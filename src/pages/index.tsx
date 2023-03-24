@@ -17,6 +17,7 @@ import { LAYOUT } from '@/constants';
 import ImageTextComp from '@/components/ui-component/ImageTextComp';
 import { faFile } from '@fortawesome/free-solid-svg-icons';
 import { faDownload } from '@fortawesome/free-solid-svg-icons';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 
 const Home = () => {
   const users = api.example.getAll.useQuery();
@@ -42,7 +43,7 @@ const Home = () => {
           />
         </ArticleElementList>
         <ArticleElementList variant>
-        <ArticleContent
+          <ArticleContent
             image="/assets/images/noun_entrepreneur_2909308.png"
             title="Intraemprendimiento"
             description="Disponemos de un programa de intraemprendimiento para que puedas llevar a cabo proyectos con tus compañeros"
@@ -55,18 +56,22 @@ const Home = () => {
         </ArticleElementList>
       </ArticleWithTitle>
       <ArticleWithTitle title={'Informes destacados'}>
-        <ImageTextComp 
-          title={'Tendencias insurtech by Finnovating'} 
+        <ImageTextComp
+          title={'Tendencias insurtech by Finnovating'}
           description={'Conoce como están evolucionando el sector insurtech en España.'}
-          description2={'Un análisis sobre los sectores x-tech en España, así como la evolución y el estado actual del sector insurtech en España, y las principales tendencias y casos de éxito del sector y de la competencia.'}
-          image={'/assets/images/jason-corey-AqgmUPBEHKg-unsplash_(1).jpeg'} 
-          icon={faFile}>
-          <Button primary label={('Descargar informe')} icon={faDownload} />
+          description2={
+            'Un análisis sobre los sectores x-tech en España, así como la evolución y el estado actual del sector insurtech en España, y las principales tendencias y casos de éxito del sector y de la competencia.'
+          }
+          image={'/assets/images/jason-corey-AqgmUPBEHKg-unsplash_(1).jpeg'}
+          icon={faFile}
+        >
+          <Button primary label={'Descargar informe'} icon={faDownload} />
         </ImageTextComp>
+        <div className="mt-10 flex justify-end">
+          <Button label={'Ver todos los informes'} icon={faChevronRight} />
+        </div>
       </ArticleWithTitle>
-      <ArticleWithTitle title={'Comunidad de ideación'}>
-
-      </ArticleWithTitle>
+      <ArticleWithTitle title={'Comunidad de ideación'}></ArticleWithTitle>
       <h1 className="tracking-tight sm:text-[5rem]">Universe</h1>
       <div>
         {t.rich('description', {

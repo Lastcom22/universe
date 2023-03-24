@@ -27,6 +27,7 @@ export const ArticleContent = ({image, title, description}: ArticleContentProps)
                 <p>{description}</p>
             </div>
         </div>
+
     </div>
 
     </>

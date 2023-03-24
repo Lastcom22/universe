@@ -4,7 +4,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { IconProp } from "@fortawesome/fontawesome-svg-core"
 import { ReactElement } from "react"
 
-
 interface ImageTextCompProps {
     icon?: IconProp,
     title: string,
@@ -17,7 +16,7 @@ interface ImageTextCompProps {
 export const ImageTextComp = ({icon, title, description, image, description2, children}: ImageTextCompProps) => {
     return <>
         <div className={`
-        w-full rounded-md border-l-[6px] border-primary flex flex-row justify-between bg-neutral-200`
+        w-full rounded-md border-l-[6px] border-primary flex flex-row justify-between bg-neutral-200 pr-4`
     }>
         <div className="flex flex-1 m-4">
             <Image src={image} alt="Content Image" width={537} height={242} />
