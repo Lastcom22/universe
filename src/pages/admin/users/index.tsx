@@ -1,19 +1,28 @@
-import Loader from '@/components/ui-component/Loader';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
-import { DataGrid, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid';
+import {
+  DataGridPremium,
+  useKeepGroupedColumnsHidden,
+  type GridColDef,
+  type GridValueGetterParams
+} from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
+import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Admin from '..';
 import { type User } from '@prisma/client';
+import Toolbar from '@/components/ui-component/Table/Toolbar';
 
 const AdminUsers = () => {
   const users = api.users.getAll.useQuery();
-  if (users.isLoading) {
-    return <Loader />;
-  }
+  const apiRef = useGridApiRef();
+  const initialState = useKeepGroupedColumnsHidden({
+    apiRef,
+    initialState: {}
+  });
+
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 240 },
     {
@@ -32,7 +41,16 @@ const AdminUsers = () => {
   return (
     <>
       <div className="h-full min-h-fit w-full" style={{ height: 800 }}>
-        <DataGrid rows={rows ?? []} columns={columns} pagination checkboxSelection />
+        <DataGridPremium
+          apiRef={apiRef}
+          rows={rows ?? []}
+          loading={users.isLoading}
+          columns={columns}
+          initialState={initialState}
+          pagination
+          checkboxSelection
+          components={{ Toolbar: Toolbar }}
+        />
       </div>
     </>
   );
@@ -47,12 +65,11 @@ AdminUsers.getLayout = function getLayout(page: ReactElement) {
 AdminUsers.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-	const messages = await getUserLocaleMessages(context, AdminUsers.messages);
-  
-	return {
-	  props: {
-		messages
-	  }
-	};
-  }
-  
+  const messages = await getUserLocaleMessages(context, AdminUsers.messages);
+
+  return {
+    props: {
+      messages
+    }
+  };
+}
