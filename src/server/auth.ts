@@ -31,29 +31,27 @@ declare module 'next-auth' {
   }
 }
 
-export const authCallbacks: Partial<CallbacksOptions<Profile, Account>> = {
-  jwt({ token, user }) {
-    if (user) {
-      token.role = user.role;
-    }
-    return token;
-  },
-  session({ session, user }) {
-    if (session.user) {
-      session.user.id = user.id;
-      session.user.role = user.role;
-    }
-    return session;
-  }
-};
-
 /**
  * Options for NextAuth.js used to configure adapters, providers, callbacks, etc.
  *
  * @see https://next-auth.js.org/configuration/options
  */
 export const authOptions: NextAuthOptions = {
-  callbacks: authCallbacks,
+  callbacks: {
+    jwt({ token, user }) {
+      if (user) {
+        token.role = user.role;
+      }
+      return token;
+    },
+    session({ session, user }) {
+      if (session.user) {
+        session.user.id = user.id;
+        session.user.role = user.role;
+      }
+      return session;
+    }
+  },
   pages: {
     signIn: '/login'
   },
@@ -81,7 +79,8 @@ export const authOptions: NextAuthOptions = {
      *
      * @see https://next-auth.js.org/providers/github
      */
-  ]
+  ],
+  secret: env.NEXTAUTH_SECRET
 };
 
 /**
