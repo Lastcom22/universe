@@ -52,7 +52,7 @@ const Login: React.FC<{providers: Provider[]}> = ({providers}) => {
 
 	if (!providers) return null;
 	const providersList = Object.values(providers);
-	console.log(providersList);
+	
 	if (!providersList.length) return null;
 	
 	const googleProvider: Provider|undefined = providersList.find((provider) => provider.id === 'google');
