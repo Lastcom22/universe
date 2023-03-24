@@ -48,13 +48,10 @@ model Session {
     user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-model UserRole {
-    id   String @id @default(cuid())
-    name String
-
-    users User[]
+enum Role {
+    USER
+    ADMIN
 }
-
 model User {
     id            String       @id @default(cuid())
     name          String?
@@ -63,9 +60,8 @@ model User {
     image         String?
     accounts      Account[]
     sessions      Session[]
-    details       UserDetails?
-    rolId         String
-    rol           UserRole     @relation(fields: [rolId], references: [id])
+    details       UserDetails?    
+    role          Role @default(USER)
     ideas         Idea[]       @relation(name: "ideaAuthors")
 
     Comment            Comment[]

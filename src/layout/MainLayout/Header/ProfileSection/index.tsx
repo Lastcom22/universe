@@ -74,23 +74,33 @@ const ProfileSection = () => {
                 {open && (
                   <>
                     <List>
-											<ListItemButton>
-												<ListItemText primary={<Typography variant='body2'>Área de administración</Typography>} />
-											</ListItemButton>
-											<ListItemButton>
-												<ListItemText primary={<Typography variant='body2'>Tu área de expero</Typography>} />
-											</ListItemButton>
-											<ListItemButton>
-												<ListItemText primary={<Typography variant='body2'>Tu perfil</Typography>} />
-											</ListItemButton>
-											<ListItemButton>
-												<ListItemText primary={
-													<Link href={`/users/${user?.id ?? ""}/edit`}><Typography variant='body2'>Ajustes</Typography></Link>
-												} />
-											</ListItemButton>
-											<ListItemButton>
-												<ListItemText primary={<Typography variant='body2'>Ayuda</Typography>} />
-											</ListItemButton>
+                      <ListItemButton>
+                        <ListItemText
+                          primary={
+                            <Link href={`/admin`}>
+                              <Typography variant="body2">Área de administración</Typography>
+                            </Link>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText primary={<Typography variant="body2">Tu perfil</Typography>} />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText
+                          primary={
+                            <Link href={`/users/${user?.id ?? ''}/edit`}>
+                              <Typography variant="body2">Ajustes</Typography>
+                            </Link>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText primary={<Typography variant="body2">Ayuda</Typography>} />
+                      </ListItemButton>
                       <ListItemButton onClick={handleLogout}>
                         <ListItemText primary={<Typography variant="body2">Salir</Typography>} />
                       </ListItemButton>

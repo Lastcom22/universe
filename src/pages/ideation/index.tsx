@@ -1,9 +1,5 @@
 import Layout from '@/layout';
-<<<<<<< HEAD
 import { type ReactElement } from 'react';
-=======
-import { type ReactElement, useEffect } from 'react';
->>>>>>> 4b7133c4767e8a244b6212b34facd2e74b084f3c
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getServerSession } from 'next-auth';

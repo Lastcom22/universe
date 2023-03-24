@@ -10,6 +10,7 @@ import { type GetStaticPropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { getLocaleMessages } from '@/utils/messages';
+import { LAYOUT } from '@/constants';
 
 const Home = () => {
   const users = api.example.getAll.useQuery();
@@ -54,7 +55,7 @@ const Home = () => {
 };
 
 Home.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant='widgets'>{page}</Layout>;
+  return <Layout variant={LAYOUT.widgets}>{page}</Layout>;
 };
 
 Home.messages = ['Home', ...Layout.messages];
