@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useRouter } from 'next/router';
 // project imports
 import Loader from '@/components/ui-component/Loader';
@@ -27,9 +28,8 @@ const AdminGuard = ({ children }: GuardProps) => {
 		console.error(err)
 	});
   }
-  console.log(data?.user)
   if (data?.user.role !== Role.ADMIN) {
-	router.push('/unauthorized').catch((err) => {
+	router.push('/402').catch((err) => {
 		console.error(err)
 	})
   }

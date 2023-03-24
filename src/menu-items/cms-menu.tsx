@@ -1,38 +1,50 @@
 import { type NavItemType } from '@/types';
 
 const pages: NavItemType = {
-	id: 'cms',
+	id: 'ideas',
 	type: 'group',
 	children: [
 		{
-			id: 'programa',
-			title: 'El Programa',
+			id: 'users',
+			title: 'Usuarios',
 			type: 'item',
-			url: '/'
+			url: '/admin/users'
 		},
 		{
-			id: 'intraemprendimiento',
-			title: 'Intraemprendimiento',
+			id: 'ideas',
+			title: 'Ideas',
 			type: 'item',
-			url: '/'
+			url: '/admin/ideas'
 		},
 		{
-			id: 'proyectos',
-			title: 'Proyectos',
+			id: 'categories',
+			title: 'Categorías',
 			type: 'item',
-			url: '/'
+			url: '/admin/categories'
 		},
 		{
-			id: 'informes',
-			title: 'Informes',
+			id: 'comments',
+			title: 'Comentarios',
 			type: 'item',
-			url: '/'
+			url: '/admin/comments'
 		},
 		{
-			id: 'hub',
-			title: 'Ideas Hub',
+			id: 'expert-area',
+			title: 'Área de expertos',
 			type: 'item',
-			url: '/ideation'
+			url: '/admin/expert-area'
+		},
+		{
+			id: 'cms',
+			title: 'CMS',
+			type: 'item',
+			url: '/admin/cms'
+		},
+		{
+			id: 'config',
+			title: 'Configuración',
+			type: 'item',
+			url: '/admin/config'
 		}
 	]
 }
