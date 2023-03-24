@@ -101,6 +101,15 @@ model IdeaCategory {
     ideas Idea[]
 }
 
+model LifeCycleGroup {
+    id String @id @default(cuid())
+
+    name              String
+    lifeCycle         LifeCycle[]
+    
+}
+
+
 model LifeCycle {
     id String @id @default(cuid())
 
@@ -109,6 +118,9 @@ model LifeCycle {
 
     ideas             Idea[]
     lifeCycleHistoric LifeCycleHistoric[]
+
+    LifeCycleGroupId    String
+    LifeCycleGroup      LifeCycleGroup      @relation(fields: [LifeCycleGroupId], references: [id])
 }
 
 model LifeCycleHistoric {
