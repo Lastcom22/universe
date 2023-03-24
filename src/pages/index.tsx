@@ -13,6 +13,7 @@ import { getLocaleMessages } from '@/utils/messages';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import ArticleElementList from '@/components/ui-component/ArticleElementList';
 import ArticleContent from '@/components/ui-component/ArticleContent';
+import { LAYOUT } from '@/constants';
 
 const Home = () => {
   const users = api.example.getAll.useQuery();
@@ -86,7 +87,7 @@ const Home = () => {
 };
 
 Home.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant="widgets">{page}</Layout>;
+  return <Layout variant={LAYOUT.widgets}>{page}</Layout>;
 };
 
 Home.messages = ['Home', ...Layout.messages];

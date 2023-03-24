@@ -5,14 +5,14 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.idea.findMany({
-		include: {
-			category: true,
-			status: true,
-			comments: true,
-			userInteractions: true,
-			createdBy: true
-		  }
-	});
+      include: {
+        category: true,
+        status: true,
+        comments: true,
+        userInteractions: true,
+        createdBy: true
+      }
+    });
   }),
   create: protectedProcedure
     .input(
@@ -29,6 +29,10 @@ export const ideasRouter = createTRPCRouter({
           isInitial: true
         }
       });
+
+      if (!initialStatus) {
+        throw new Error("No initial status found")
+      }
 
       if (!initialStatus) {
         throw new Error("No initial status found")

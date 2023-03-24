@@ -1,4 +1,4 @@
-import Header from './Header';
+import Header from '@/layout/Header';
 import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
 import { lazy, Suspense, type ReactNode } from 'react';

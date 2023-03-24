@@ -16,5 +16,9 @@
   "NotFoundPage": {
     "title": "Not found",
     "message": "Lo sentimos, pero la página que estás buscando no existe."
+  },
+  "Unauthorized": {
+    "title": "Unauthorized",
+    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
   }
 }

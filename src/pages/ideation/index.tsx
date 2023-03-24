@@ -1,5 +1,5 @@
 import Layout from '@/layout';
-import { type ReactElement, useEffect } from 'react';
+import { type ReactElement } from 'react';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getServerSession } from 'next-auth';
@@ -9,7 +9,6 @@ import { api } from '@/utils/api';
 import IdeaComponent from '@/components/ui-component/Idea';
 
 import Loader from '@/components/ui-component/Loader';
-
 
 const Ideation = ({}) => {
   const t = useTranslations('Ideation');
