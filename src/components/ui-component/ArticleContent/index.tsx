@@ -17,12 +17,10 @@ export const ArticleContent = ({image, title, description}: ArticleContentProps)
         <div className={`
         flex flex-row my-4 gap-2`
         }>
-            <div className="pt-3 flex-none">
+            <div className=" flex-none">
                 {image && <Image src={image} alt="Content Image" width={70} height={70} />}
             </div>
-            <div className={
-                `flex flex-col mx-5 flex-1`
-            }>
+            <div className={`flex flex-col mx-5 flex-1`}>
                 <h3 className="pb-5">{title}</h3>
                 <p>{description}</p>
             </div>

@@ -15,9 +15,11 @@ import ArticleElementList from '@/components/ui-component/ArticleElementList';
 import ArticleContent from '@/components/ui-component/ArticleContent';
 import { LAYOUT } from '@/constants';
 import ImageTextComp from '@/components/ui-component/ImageTextComp';
-import { faFile } from '@fortawesome/free-solid-svg-icons';
+import { faFile, faLightbulb } from '@fortawesome/free-solid-svg-icons';
 import { faDownload } from '@fortawesome/free-solid-svg-icons';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import IconTextCol from '@/components/ui-component/IconTextCol';
+import ProgressBarCard from '@/components/ui-component/ProgressBarCard';
 
 const Home = () => {
   const users = api.example.getAll.useQuery();
@@ -71,7 +73,26 @@ const Home = () => {
           <Button label={'Ver todos los informes'} icon={faChevronRight} />
         </div>
       </ArticleWithTitle>
-      <ArticleWithTitle title={'Comunidad de ideación'}></ArticleWithTitle>
+      <ArticleWithTitle title={'Comunidad de ideación'}>
+        <div className='flex flex-row'>
+          <IconTextCol image='/assets/images/noun_Idea_2122987.png' title='Comaparte' description='Queremos escuchar tus ideas sobre cómo mejorar nuestros procesos de venta, qué nuevas líneas de negocio podríamos abordar, sobre cómo mejorar la experiencia de nuestros clientes y cómo hacer que tu día a día en la compañía sea cada vez mejor'></IconTextCol>
+          <IconTextCol image='/assets/images/noun_Plant_1013193.png' title='Hazlas Realidad' description='Queremos hacer realidad tus ideas. Por eso hemos diseñado un ciclo de vida de las ideas en el que tu idea pasará por diferentes estados, desde que se publique hasta que se lleve a cabo o se archive'></IconTextCol>
+          <IconTextCol image='/assets/images/noun_Prize_801320.png' title='Gana Premios' description='Queremos hacerte partícipe de las acciones que se toman en nuestra compañía, por eso al compartir tus ideas con nosotros, además de poder ver tu idea echa realidad, tienes la posibilidad de ganar premios'></IconTextCol>
+        </div>
+        <div className="mt-10 flex justify-end">
+          <Button label={'Participa'} icon={faChevronRight} />
+        </div>
+        <div >
+          <ProgressBarCard title='Titulo' title2='Titulo2'bar='Barra' image='/assets/images/joshua-sortino-LqKhnDzSF-8-unsplash.jpeg' icon={faLightbulb}>
+            <Button label={'Ver Concurso'} icon={faChevronRight} />
+          </ProgressBarCard>
+        </div>
+
+      </ArticleWithTitle>
+      <ArticleWithTitle title={'Idea destacada'}>
+          
+
+      </ArticleWithTitle>
       <h1 className="tracking-tight sm:text-[5rem]">Universe</h1>
       <div>
         {t.rich('description', {
