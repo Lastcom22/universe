@@ -15,11 +15,13 @@ import ArticleElementList from '@/components/ui-component/ArticleElementList';
 import ArticleContent from '@/components/ui-component/ArticleContent';
 import { LAYOUT } from '@/constants';
 import ImageTextComp from '@/components/ui-component/ImageTextComp';
-import { faFile, faLightbulb } from '@fortawesome/free-solid-svg-icons';
+import { faFile } from '@fortawesome/free-solid-svg-icons';
+import { faLightbulb } from '@fortawesome/free-regular-svg-icons';
 import { faDownload } from '@fortawesome/free-solid-svg-icons';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import IconTextCol from '@/components/ui-component/IconTextCol';
 import ProgressBarCard from '@/components/ui-component/ProgressBarCard';
+import FeaturedIdea from '@/components/ui-component/FeaturedIdea';
 
 const Home = () => {
   const users = api.example.getAll.useQuery();
@@ -83,15 +85,14 @@ const Home = () => {
           <Button label={'Participa'} icon={faChevronRight} />
         </div>
         <div >
-          <ProgressBarCard title='Titulo' title2='Titulo2'bar='Barra' image='/assets/images/joshua-sortino-LqKhnDzSF-8-unsplash.jpeg' icon={faLightbulb}>
-            <Button label={'Ver Concurso'} icon={faChevronRight} />
+          <ProgressBarCard title='Tenemos un reto activo en el que puedes compartir tus ideas:' title2='Transformacion digital en el sector 2021'bar='Final' image='/assets/images/joshua-sortino-LqKhnDzSF-8-unsplash.jpeg' icon={faLightbulb} ideasNum='0' likeNumb='0' commentNumb='0' viewNum='0' >
+            <Button label={'Ver Concurso'} icon={faChevronRight} largeBtn/>
           </ProgressBarCard>
         </div>
 
       </ArticleWithTitle>
       <ArticleWithTitle title={'Idea destacada'}>
           
-
       </ArticleWithTitle>
       <h1 className="tracking-tight sm:text-[5rem]">Universe</h1>
       <div>
