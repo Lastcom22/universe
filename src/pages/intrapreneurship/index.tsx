@@ -9,7 +9,9 @@ import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useRouter } from 'next/router';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
-
+import ImageWithCols from '@/components/ui-component/ImageWithCols';
+import TitleWithSubtitle from '@/components/ui-component/TitleWithSubtitle';
+import ArticleCols from '@/components/ui-component/ArticleCols';
 const Intrapreneurship = () => {
     const users = api.example.getAll.useQuery();
     const t = useTranslations('Home');
@@ -20,7 +22,26 @@ const Intrapreneurship = () => {
     }
     return (
       <>
-        <ArticleWithTitle title={'¿Qué hacemos?'}></ArticleWithTitle>
+      <TitleWithSubtitle Title='Intraemprendimiento' Subtitle='Disponemos de un programa de intraemprendimiento para que puedas conocer y llevar a cabo proyectos con tus compañeros'></TitleWithSubtitle>
+        <ArticleWithTitle title={'Proyectos 2019'}>
+            <ImageWithCols image='/assets/images/foto_grande_1.jpeg' subtitle='Conoce los proyectos en los que nuestros equipos están trabajando este año'></ImageWithCols>
+            <div className='flex flex-row'>
+              <ArticleCols link='#' title='Nueva Captacion' description='Adaptación del modelo de captación a recomendaciones' image='/assets/images/foto_peq_1.jpeg' ></ArticleCols>
+              <ArticleCols link='#' title='Data +' description='Monetizar los datos digitales de nuestros clientes a través de la identificación de datos que per...' image='/assets/images/foto_peq_2.jpeg'></ArticleCols>
+              <ArticleCols link='#' title='Aplicación de financiación' description='A través de esta aplicación aquellos clientes que tengan más de un servicio contratado puede fina...' image='/assets/images/foto_peq_3.jpeg'></ArticleCols>
+              <ArticleCols link='#' title='Aplicación de customer experience' description='A través de esta aplicación aquellos clientes que tengan más de un servicio contratado puede fina...' image='/assets/images/foto_peq_4.jpeg'></ArticleCols>
+            </div>
+        </ArticleWithTitle>
+        <ArticleWithTitle  title={'Proyectos 2018'}>
+            <ImageWithCols image='/assets/images/foto_grande_2.jpeg' subtitle='Conoce los proyectos en los que nuestros equipos están trabajando este año'></ImageWithCols>
+            <div className='flex flex-row'>
+              <ArticleCols link='#' title='As a service' description='Las grandes empresas se están APIficando, creando portales para APIs' image='/assets/images/foto_peq_5.jpeg'></ArticleCols>
+              <ArticleCols link='#' title='Agente virtual' description='Utilizamos la IA para dar servicio a nuestros clientes' image='/assets/images/foto_peq_6.jpeg'></ArticleCols>
+              <ArticleCols link='#' title='Fidelización' description='La fidelización de clientes está en nuestro ADN y ha sido uno de nuestros motores de crecimiento' image='/assets/images/foto_peq_7.jpeg'></ArticleCols>
+              <ArticleCols link='#' title='Open Data' description='El mundo empresarial ya habla abiertamente del valor de los datos' image='/assets/images/foto_peq_8.jpeg'></ArticleCols>
+            </div>
+        </ArticleWithTitle>
+        
       </>
     );
   };
