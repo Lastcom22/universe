@@ -14,7 +14,7 @@ const pages: NavItemType = {
 			id: 'intraemprendimiento',
 			title: 'Intraemprendimiento',
 			type: 'item',
-			url: '/'
+			url: '/intrapreneurship'
 		},
 		{
 			id: 'proyectos',

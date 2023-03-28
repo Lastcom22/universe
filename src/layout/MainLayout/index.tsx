@@ -26,7 +26,7 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
           </Suspense>
         )}
         <main className="flex min-h-screen flex-col items-center bg-background">
-          <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16 max-w-6xl">{children}</div>
+          <div className="container mt-20 flex flex-col items-center justify-center gap-12 px-4 py-16 max-w-6xl">{children}</div>
         </main>
       </div>
     </>
