@@ -8,7 +8,8 @@ import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useRouter } from 'next/router';
-import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
+import InvoiceContainer from '@/components/ui-component/InvoiceContainer';
+
 
 const Intrapreneurship = () => {
     const users = api.example.getAll.useQuery();
@@ -20,7 +21,7 @@ const Intrapreneurship = () => {
     }
     return (
       <>
-        <ArticleWithTitle title={'¿Qué hacemos?'}></ArticleWithTitle>
+        <InvoiceContainer></InvoiceContainer>
       </>
     );
   };
