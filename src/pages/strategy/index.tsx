@@ -14,7 +14,7 @@ import IconTextCol from '@/components/ui-component/IconTextCol';
 import Image from 'next/image';
 import ParagraphImg from '@/components/ui-component/ParagraphImg';
 
-const Intrapreneurship = () => {
+const Strategy = () => {
   const users = api.example.getAll.useQuery();
   const t = useTranslations('Home');
   const { locale } = useRouter();
@@ -69,14 +69,14 @@ const Intrapreneurship = () => {
 };
 
 // 1. getLayout, this defines the type of layout to use: main,minimal,noauth
-Intrapreneurship.getLayout = function getLayout(page: ReactElement) {
+Strategy.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
 // 2. messages, this is an array that defines the available list of namespaces for fetching messages
-Intrapreneurship.messages = ['Intrapreneurship', ...Layout.messages];
+Strategy.messages = ['Strategy', ...Layout.messages];
 
-export default Intrapreneurship;
+export default Strategy;
 
 // 3. getStaticProps, this allows us to provide props from the server
 // these props MUST be serializable, and are used to generate a static page
@@ -86,7 +86,7 @@ export default Intrapreneurship;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const session = await getServerSession(context.req, context.res, authOptions);
-  const messages = await getLocaleMessages('en', Intrapreneurship.messages);
+  const messages = await getLocaleMessages('en', Strategy.messages);
 
   return {
     props: {
