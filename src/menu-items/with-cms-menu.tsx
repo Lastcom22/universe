@@ -8,7 +8,7 @@ const pages: NavItemType = {
 			id: 'programa',
 			title: 'El Programa',
 			type: 'item',
-			url: '/'
+			url: '/strategy'
 		},
 		{
 			id: 'intraemprendimiento',
