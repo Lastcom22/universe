@@ -4,7 +4,7 @@ import Image from "next/image"
 interface IconTextColProps {
     image?: string
     title: string
-    description: string
+    description?: string
     
 }
 
