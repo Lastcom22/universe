@@ -8,5 +8,27 @@
       "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus ideas",
       "button": "Descubre el programa de innovación >"
     }
+  },
+  "Edit": {
+    "account": "Cuenta"
+  },
+  "Header": {
+    "withCms":{
+      "program": "El Programa",
+      "intra": "Intraemprendimiento",
+      "projects": "Proyectos",
+      "reports": "Informes",
+      "hub": "Ideas Hub"
+    },
+    "cms": {
+      "logo": "Comunidad de Innovación",
+      "users": "Usuarios",
+      "ideas": "Ideas",
+      "categories": "Categorias",
+      "comments": "Comentarios",
+      "expert-area": "Área de Expertos",
+      "cms": "Cms",
+      "config": "Configuración"
+    }
   }
 }

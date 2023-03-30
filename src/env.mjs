@@ -34,6 +34,8 @@ const server = z.object({
  */
 const client = z.object({
   // NEXT_PUBLIC_CLIENTVAR: z.string().min(1),
+
+  NEXT_PUBLIC_MUI_LICENCE: z.string()
 });
 
 /**
@@ -53,7 +55,8 @@ const processEnv = {
   AZURE_CLIENT_SECRET: process.env.AZURE_CLIENT_SECRET,
   AZURE_TENANT_ID: process.env.AZURE_TENANT_ID,
   EMAIL_SERVER: process.env.EMAIL_SERVER,
-  EMAIL_FROM: process.env.EMAIL_FROM
+  EMAIL_FROM: process.env.EMAIL_FROM,
+  NEXT_PUBLIC_MUI_LICENCE: process.env.NEXT_PUBLIC_MUI_LICENCE
   // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
 };
 

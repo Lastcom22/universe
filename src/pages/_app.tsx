@@ -1,6 +1,6 @@
 import type { NextPage } from 'next';
 import type { ReactElement, ReactNode } from 'react';
-import { type AppProps } from 'next/app';
+import { NextWebVitalsMetric, type AppProps } from 'next/app';
 import { type Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
 import { Open_Sans } from 'next/font/google';
@@ -11,6 +11,7 @@ import { api } from '@/utils/api';
 import '@/styles/globals.css';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { getLogger } from '@/utils/logging/logUtils';
+import MuiLicense from '@/contexts/MUILicense';
 
 const openSans = Open_Sans({ subsets: ['latin'] });
 
@@ -22,10 +23,15 @@ type PageProps = {
   messages: AbstractIntlMessages;
   now: number;
   session: any;
-}
+};
 type NewAppProps = Omit<AppProps<PageProps>, 'pageProps'> & {
-  pageProps: PageProps,
-  Component: LayoutProps,  
+  pageProps: PageProps;
+  Component: LayoutProps;
+};
+
+export function reportWebVitals(metric: NextWebVitalsMetric) {
+  const logger = getLogger('vitals');
+  logger.debug(metric);
 }
 
 function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } }: NewAppProps) {
@@ -33,13 +39,13 @@ function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } 
 
   return (
     <NextIntlProvider messages={messages} now={new Date(now)}>
-      <ErrorBoundary>
-        <div className={openSans.className}>
-          <SessionProvider session={session as Session}>
-            {getLayout(<Component {...pageProps} />)}
-          </SessionProvider>
-        </div>
-      </ErrorBoundary>
+      <MuiLicense>
+        <ErrorBoundary>
+          <div className={openSans.className}>
+            <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
+          </div>
+        </ErrorBoundary>
+      </MuiLicense>
     </NextIntlProvider>
   );
 }

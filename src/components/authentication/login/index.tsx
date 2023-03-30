@@ -52,18 +52,16 @@ const Login: React.FC<{providers: Provider[]}> = ({providers}) => {
 
 	if (!providers) return null;
 	const providersList = Object.values(providers);
-
+	
 	if (!providersList.length) return null;
 	
 	const googleProvider: Provider|undefined = providersList.find((provider) => provider.id === 'google');
 	const azureProvider: Provider|undefined = providersList.find((provider) => provider.id === 'azure-ad');
-	const emailProvider: Provider|undefined = providersList.find((provider) => provider.id === 'email');
 	
-	if (!googleProvider || !azureProvider || !emailProvider) return null
+	if (!googleProvider || !azureProvider) return null
 	return <>
 	{getProviderButton(googleProvider)}
 	{getProviderButton(azureProvider)}
-	{getProviderButton(emailProvider)}
 	</>
 }
 

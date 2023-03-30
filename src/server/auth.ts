@@ -1,17 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { type GetServerSidePropsContext } from "next";
-import {
-  getServerSession,
-  type NextAuthOptions,
-  type DefaultSession,
-} from "next-auth";
-import GoogleProvider from "next-auth/providers/google";
-import AzureProvider from "next-auth/providers/azure-ad";
-import EmailProvider from "next-auth/providers/email";
-import { PrismaAdapter } from "@next-auth/prisma-adapter";
-import { env } from "@/env.mjs";
-import { prisma } from "@/server/db";
-import type { Role } from "@prisma/client";
+import { type GetServerSidePropsContext } from 'next';
+import { getServerSession, type NextAuthOptions, type DefaultSession, CallbacksOptions, Profile } from 'next-auth';
+import GoogleProvider from 'next-auth/providers/google';
+import AzureProvider from 'next-auth/providers/azure-ad';
+import EmailProvider from 'next-auth/providers/email';
+import { PrismaAdapter } from '@next-auth/prisma-adapter';
+import { env } from '@/env.mjs';
+import { prisma } from '@/server/db';
+import type { Role } from '@prisma/client';
+import { Account } from 'next-auth';
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -19,18 +16,18 @@ import type { Role } from "@prisma/client";
  *
  * @see https://next-auth.js.org/getting-started/typescript#module-augmentation
  */
-declare module "next-auth" {
+declare module 'next-auth' {
   interface Session extends DefaultSession {
     user: {
       id: string;
       // ...other properties
       role: Role;
-    } & DefaultSession["user"];
+    } & DefaultSession['user'];
   }
 
   interface User {
-  //   // ...other properties
-     role: Role;
+    //   // ...other properties
+    role: Role;
   }
 }
 
@@ -41,40 +38,38 @@ declare module "next-auth" {
  */
 export const authOptions: NextAuthOptions = {
   callbacks: {
-    jwt({token, user}) {
-      console.log({jwt:user, jwtT: token})
+    jwt({ token, user }) {
       if (user) {
-        token.role = user.role
+        token.role = user.role;
       }
       return token;
     },
     session({ session, user }) {
       if (session.user) {
-        console.log({session, user})
         session.user.id = user.id;
         session.user.role = user.role;
       }
       return session;
-    },
+    }
   },
   pages: {
-    signIn: '/login',
+    signIn: '/login'
   },
   adapter: PrismaAdapter(prisma),
   providers: [
     GoogleProvider({
       clientId: env.GOOGLE_CLIENT_ID,
-      clientSecret: env.GOOGLE_CLIENT_SECRET,
+      clientSecret: env.GOOGLE_CLIENT_SECRET
     }),
     AzureProvider({
       clientId: env.AZURE_CLIENT_ID,
       clientSecret: env.AZURE_CLIENT_SECRET,
       tenantId: env.AZURE_TENANT_ID
-    }),
-    EmailProvider({
+    })
+    /*EmailProvider({
       server: env.EMAIL_SERVER,
       from: env.EMAIL_FROM
-    })
+    })*/
     /**
      * ...add more providers here.
      *
@@ -84,7 +79,8 @@ export const authOptions: NextAuthOptions = {
      *
      * @see https://next-auth.js.org/providers/github
      */
-  ]
+  ],
+  secret: env.NEXTAUTH_SECRET
 };
 
 /**
@@ -92,9 +88,6 @@ export const authOptions: NextAuthOptions = {
  *
  * @see https://next-auth.js.org/configuration/nextjs
  */
-export const getServerAuthSession = (ctx: {
-  req: GetServerSidePropsContext["req"];
-  res: GetServerSidePropsContext["res"];
-}) => {
+export const getServerAuthSession = (ctx: { req: GetServerSidePropsContext['req']; res: GetServerSidePropsContext['res'] }) => {
   return getServerSession(ctx.req, ctx.res, authOptions);
 };

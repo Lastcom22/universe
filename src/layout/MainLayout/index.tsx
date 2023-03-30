@@ -34,4 +34,4 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
 };
 
 export default MainLayout;
-MainLayout.messages = ['MainLayout'];
+MainLayout.messages = ['MainLayout', 'Header'];
