@@ -7,6 +7,8 @@ import { authOptions } from '@/server/auth';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import IdeaComponent from '@/components/ui-component/Idea';
+import Button from '@/components/ui-component/Button';
+import Link from 'next/link';
 
 import Loader from '@/components/ui-component/Loader';
 
@@ -14,18 +16,22 @@ const Ideation = ({}) => {
   const t = useTranslations('Ideation');
 
   const { data, isLoading } = api.ideas.getAll.useQuery();
+  const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
 
-  if (isLoading) {
+  if (isLoading || lifeCycleGroupIsLoading) {
     return <Loader />;
   }
 
   return (
     <>
       <p>{t('description')}</p>
-      <div className="w-full flex gap-5">
+      <div className="w-full flex gap-5"> 
         {data?.map((idea, i) => {
-          return <IdeaComponent key={`idea-${i}`} idea={idea} />;
+          return <IdeaComponent key={`idea-${i}`} idea={idea} lifeCycleGroup={lifeCycleGroupData!} />;
         })}
+        <Link href={`/ideas`}>
+          <Button label="ver mas ideas"/>
+        </Link>
       </div>
     </>
   );
@@ -48,8 +54,6 @@ export default Ideation;
 // messages are a good prop to pass through this function too.
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-
-  const session = await getServerSession(context.req, context.res, authOptions);
   const messages = await getLocaleMessages('en', Ideation.messages);
 
   return {
