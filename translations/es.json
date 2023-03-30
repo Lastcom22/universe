@@ -1,4 +1,26 @@
 {
+  "Edit": {
+    "account": "Cuenta"
+  },
+  "Header": {
+    "withCms":{
+      "program": "El Programa",
+      "intra": "Intraemprendimiento",
+      "projects": "Proyectos",
+      "reports": "Informes",
+      "hub": "Ideas Hub"
+    },
+    "cms": {
+      "logo": "Comunidad de Innovación",
+      "users": "Usuarios",
+      "ideas": "Ideas",
+      "categories": "Categorias",
+      "comments": "Comentarios",
+      "expert-area": "Área de Expertos",
+      "cms": "Cms",
+      "config": "Configuración"
+    }
+  },
   "Home": {
     "title": "Universe",
     "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
@@ -38,28 +60,66 @@
         "descriptionR":"Queremos hacerte partícipe de las acciones que se toman en nuestra compañía, por eso al compartir tus ideas con nosotros, además de poder ver tu idea echa realidad, tienes la posibilidad de ganar premios",
         "button":"Participa"
       }
-    }
-  },
-  "Edit": {
-    "account": "Cuenta"
-  },
-  "Header": {
-    "withCms":{
-      "program": "El Programa",
-      "intra": "Intraemprendimiento",
-      "projects": "Proyectos",
-      "reports": "Informes",
-      "hub": "Ideas Hub"
     },
-    "cms": {
-      "logo": "Comunidad de Innovación",
-      "users": "Usuarios",
-      "ideas": "Ideas",
-      "categories": "Categorias",
-      "comments": "Comentarios",
-      "expert-area": "Área de Expertos",
-      "cms": "Cms",
-      "config": "Configuración"
+    "challenge":{
+      "title":"Tenemos un reto activo en el que puedes compartir tus ideas:",
+      "box":{
+        "boxTitle":"TRANSFORMACIÓN DIGITAL EN EL SECTOR 2021",
+        "barTitle":"Final",
+        "idea": "Ideas",
+        "button":"Ver Concurso"
+      }
+    },
+    "featuredIdea":"Featured Idea"
+  },
+  "Intrapreneurship":{
+    "title":"Intraemprendimiento",
+    "subtitle": "Disponemos de un programa de intraemprendimiento para que puedas conocer y llevar a cabo proyectos con tus compañeros",
+    "section": {
+      "first":{
+        "title":"Proyectos 2019",
+        "subtitle":"Conoce los proyectos en los que nuestros equipos están trabajando este año",
+        "card":{
+          "first":{
+            "title":"Nueva captación",
+            "description":"Adaptación del modelo de captación a recomendaciones"
+          },
+          "second":{
+            "title":"Data +",
+            "description":"Monetizar los datos digitales de nuestros clientes a través de la identificación de datos que..."
+          },
+          "third":{
+            "title":"Aplicación de financiación",
+            "description":"A través de esta aplicación aquellos clientes que tengan más de un servicio contratado puede..."
+          },
+          "fourth":{
+            "title":"Aplicación de customer experience",
+            "description":"El objetivo de este proyecto es aprovechar el conocimiento del perfil de nuestros clientes para..."
+          }
+        }
+      },
+      "second": {
+        "title":"Proyectos 2018",
+        "subtitle":"Os presentamos los proyectos de Intraemprendimiento más destacados que hemos lanzado a lo largo del año 2018.",
+        "card":{
+          "first":{
+            "title":"As a service",
+            "description":"Las grandes empresas se están APIficando, creando portales para APIs"
+          },
+          "second":{
+            "title":"Agente virtual",
+            "description":"Utilizamos la IA para dar servicio a nuestros clientes"
+          },
+          "third":{
+            "title":"Fidelización",
+            "description":"La fidelización de clientes está en nuestro ADN y ha sido uno de nuestros motores de crecimiento"
+          },
+          "fourth":{
+            "title":"Open Data",
+            "description":"El mundo empresarial ya habla abiertamente del valor de los datos"
+          }
+        }
+      }
     }
   }
 }

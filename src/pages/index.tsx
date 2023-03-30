@@ -32,7 +32,7 @@ const Home = () => {
   }
   return (
     <>
-      <ArticleWithTitle title={'¿Qué hacemos?'}>
+      <ArticleWithTitle title={t("horizontalCards.title")}>
         <ArticleElementList>
           <ArticleContent
             image="/assets/images/noun_Unicorn_2061799_(1).png"
@@ -91,13 +91,22 @@ const Home = () => {
           <Button label={t('ideationCommunity.card.button')} icon={faChevronRight} />
         </div>
         <div >
-          <ProgressBarCard title='Tenemos un reto activo en el que puedes compartir tus ideas:' cardTitle='Transformacion digital en el sector 2021' progressBar='Final' image='/assets/images/joshua-sortino-LqKhnDzSF-8-unsplash.jpeg' icon={faLightbulb} ideasNum='0' likeNumb='0' commentNumb='0' viewNum='0' >
-            <Button label={'Ver Concurso'} icon={faChevronRight} largeBtn/>
+          <ProgressBarCard 
+          title={t('challenge.title')}
+          cardTitle={t('challenge.box.boxTitle')}
+          progressBar={t('challenge.box.barTitle')} 
+          image='/assets/images/joshua-sortino-LqKhnDzSF-8-unsplash.jpeg' 
+          icon={faLightbulb} 
+          ideasNum='0' 
+          likeNumb='0' 
+          commentNumb='0' 
+          viewNum='0' >
+            <Button label={t('challenge.box.button')} icon={faChevronRight} largeBtn/>
           </ProgressBarCard>
         </div>
 
       </ArticleWithTitle>
-      <ArticleWithTitle title={'Idea destacada'}>
+      <ArticleWithTitle title={t('featuredIdea')}>
           
       </ArticleWithTitle>
       <h1 className="tracking-tight sm:text-[5rem]">Universe</h1>

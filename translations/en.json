@@ -1,4 +1,38 @@
 {
+  "Header": {
+    "withCms":{
+      "program": "The Program",
+      "intra": "Intrapreneurship",
+      "projects": "Projects",
+      "reports": "Reports",
+      "hub": "Idea Hub"
+    },
+    "cms": {
+      "logo": "Innovation Community",
+      "users": "Users",
+      "ideas": "Ideas",
+      "categories": "Categories",
+      "comments": "Comments",
+      "expert-area": "Expert Area",
+      "cms": "Cms",
+      "config": "Config"
+    }
+
+  },
+  "Ideation": {
+    "description": "Ahoy"
+  },
+  "NotFoundPage": {
+    "title": "Not found",
+    "message": "Lo sentimos, pero la página que estás buscando no existe."
+  },
+  "Unauthorized": {
+    "title": "Unauthorized",
+    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
+  },
+  "Edit": {
+    "account": "Account"
+  },
   "Home": {
     "title": "Universe",
     "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
@@ -40,40 +74,66 @@
         "descriptionR":"We want to make you a participant in the actions that are taken in our company, so by sharing your ideas with us, in addition to being able to see your idea come true, you have the chance to win prizes",
         "button":"Participate"
       }
-    }
-  },
-  "Header": {
-    "withCms":{
-      "program": "The Program",
-      "intra": "Intrapreneurship",
-      "projects": "Projects",
-      "reports": "Reports",
-      "hub": "Idea Hub"
     },
-    "cms": {
-      "logo": "Innovation Community",
-      "users": "Users",
-      "ideas": "Ideas",
-      "categories": "Categories",
-      "comments": "Comments",
-      "expert-area": "Expert Area",
-      "cms": "Cms",
-      "config": "Config"
+    "challenge":{
+      "title":"We have an active challenge where you can share your ideas:",
+      "box":{
+        "boxTitle":"Digital transformation in the sector 2021",
+        "barTitle":"Final",
+        "idea":"Ideas",
+        "button":"See Contest"
+      }
+    },
+    "featuredIdea":"Featured Idea"
+  },
+  "Intrapreneurship":{
+    "title":"Intrapreneurship",
+    "subtitle": "We have an intrapreneurship program so you can meet and carry out projects with your colleagues",
+    "section": {
+      "first":{
+        "title":"Projects 2019",
+        "subtitle":"Learn about the projects our teams are working on this year",
+        "card":{
+          "first":{
+            "title":"New Recruitment",
+            "description":"Adaptation of the recruitment model to recommendations"
+          },
+          "second":{
+            "title":"Dates +",
+            "description":"Monetize the digital data of our clients through the identification of data that per..."
+          },
+          "third":{
+            "title":"Financing Application",
+            "description":"Through this application, those customers who have more than one contracted service can fin..."
+          },
+          "fourth":{
+            "title":"Customer Experience Application",
+            "description":"Through this application, those customers who have more than one contracted service can fin..."
+          }
+        }
+      },
+      "second": {
+        "title":"Proyects 2018 ",
+        "subtitle":"Learn about the projects our teams are working on this year",
+        "card":{
+          "first":{
+            "title":"As a service",
+            "description":"Large companies are APIfication, creating portals for APIs"
+          },
+          "second":{
+            "title":"Virtual agent",
+            "description":"We use AI to service our customers"
+          },
+          "third":{
+            "title":"Loyalty",
+            "description":"Customer loyalty is in our DNA and has been one of our drivers of growth"
+          },
+          "fourth":{
+            "title":"Open Data",
+            "description":"The business world is already openly talking about the value of data"
+          }
+        }
+      }
     }
-
-  },
-  "Ideation": {
-    "description": "Ahoy"
-  },
-  "NotFoundPage": {
-    "title": "Not found",
-    "message": "Lo sentimos, pero la página que estás buscando no existe."
-  },
-  "Unauthorized": {
-    "title": "Unauthorized",
-    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
-  },
-  "Edit": {
-    "account": "Account"
   }
 }
