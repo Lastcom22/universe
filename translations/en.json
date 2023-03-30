@@ -4,16 +4,48 @@
     "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
     "secondary": "Ver todos los informes",
     "video": {
-      "h1": "Te damos la bienvenida a #Innova",
-      "h2": "Bienvenido al programa corporativo de innovación de nuestra organización",
-      "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus ideas",
-      "button": "Descubre el programa de innovación >"
+      "h1": "Welcome to #Innova",
+      "h2": "Welcome to the corporate innovation program of our organization",
+      "h4": "Here you can access all the information on activities in the area as well as reports, events, the startup observatory and participate with your ideas.",
+      "button": "Discover the innovation program"
+    },
+    "horizontalCards": {
+      "title": "What are we doing?",
+      "first": { "title": "Startups", "description": "We have a list of startups with which we can collaborate to revolutionize our sector"},
+      "second": { "title": "Trend Reports", "description": "Check out the reports and get inspired by the latest innovation trends"},
+      "third": { "title": "Intrapreneurship", "description": "We have an intrapreneurship program so you can carry out projects with your colleagues"},
+      "fourth": { "title": "Events", "description": "Consult, train and participate in the most relevant events in our sector"}
+    },
+    "featuredReports":{
+      "title": "Featured Reports",
+      "card": {
+        "title":"Insurtech trends by Finnovating",
+        "description":"Find out how the insurtech sector in Spain is evolving.",
+        "description2":"An analysis of the x-tech sectors in Spain, as well as the evolution and current state of the insurtech sector in Spain, and the main trends and success stories of the sector and the competition.",
+        "button":"Download report",
+        "button2":"See all reports"
+      }
+    },
+
+    "ideationCommunity":{
+      "title":"Ideation Community",
+      "card":{
+
+        "titleL":"Share",
+        "titleM":"Make Them Real",
+        "titleR":"Win Prizes",
+
+        "descriptionL":"We want to hear your ideas on how to improve our sales processes, what new lines of business we could address, on how to improve the experience of our customers and how to make your day to day in the company better and better",
+        "descriptionM":"We want to make your ideas come true. That is why we have designed a life cycle of ideas in which your idea will go through different stages, from the moment it is published until it is carried out or archived",
+        "descriptionR":"We want to make you a participant in the actions that are taken in our company, so by sharing your ideas with us, in addition to being able to see your idea come true, you have the chance to win prizes",
+        "button":"Participate"
+      }
     }
   },
   "Header": {
     "withCms":{
       "program": "The Program",
-      "intra": "Intraemprendimiento",
+      "intra": "Intrapreneurship",
       "projects": "Projects",
       "reports": "Reports",
       "hub": "Idea Hub"

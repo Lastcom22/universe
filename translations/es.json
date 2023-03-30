@@ -6,7 +6,38 @@
       "h1": "Te damos la bienvenida a #Innova",
       "h2": "Bienvenido al programa corporativo de innovación de nuestra organización",
       "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus ideas",
-      "button": "Descubre el programa de innovación >"
+      "button": "Descubre el programa de innovación"
+    },
+    "horizontalCards": {
+      "title": "¿Qué hacemos?",
+      "first": { "title": "Startups", "description": "Disponemos de un listado de startups con las que podemos colaborar para revolucionar nuestro sector"},
+      "second": { "title": "Informes de tendencias", "description": "Consulta los informes e inspírate con las últimas tendencias de innovación"},
+      "third": { "title": "Intraemprendimiento", "description": "Disponemos de un programa de intraemprendimiento para que puedas llevar a cabo proyectos con tus compañeros"},
+      "fourth": { "title": "Eventos", "description": "Consulta, fórmate y participa en los eventos más relevantes de nuestro sector"}
+    },
+    "featuredReports":{
+      "title": "Informes destacados",
+      "card": {
+        "title":"Tendencias insurtech by Finnovating",
+        "description":"Conoce como están evolucionando el sector insurtech en España.",
+        "description2":"Un análisis sobre los sectores x-tech en España, así como la evolución y el estado actual del sector insurtech en España, y las principales tendencias y casos de éxito del sector y de la competencia.",
+        "button":"Descarcar informe",
+        "button2":"Ver todos los informes"
+      }
+    },
+    "ideationCommunity":{
+      "title":"Comunidad de ideación",
+      "card":{
+
+        "titleL":"Comparte tus ideas",
+        "titleM":"Hazlas realidad",
+        "titleR":"Gana premios",
+
+        "descriptionL":"Queremos escuchar tus ideas sobre cómo mejorar nuestros procesos de venta, qué nuevas líneas de negocio podríamos abordar, sobre cómo mejorar la experiencia de nuestros clientes y cómo hacer que tu día a día en la compañía sea cada vez mejor",
+        "descriptionM":"Queremos hacer realidad tus ideas. Por eso hemos diseñado un ciclo de vida de las ideas en el que tu idea pasará por diferentes estados, desde que se publique hasta que se lleve a cabo o se archive",
+        "descriptionR":"Queremos hacerte partícipe de las acciones que se toman en nuestra compañía, por eso al compartir tus ideas con nosotros, además de poder ver tu idea echa realidad, tienes la posibilidad de ganar premios",
+        "button":"Participa"
+      }
     }
   },
   "Edit": {
