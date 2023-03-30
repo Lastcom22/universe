@@ -2,6 +2,7 @@ import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export type IdeaView = (Idea & {
 	createdBy: User;
@@ -13,8 +14,9 @@ export type IdeaView = (Idea & {
 
 const Idea = ({idea}: {idea: IdeaView}) => {
 	const views = 0
-	
-	return <div className="w-1/4 rounded border">
+
+	return <div className="w-1/4 rounded border hover:shadow-md">
+		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
 		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
 			<div>
 				<span className="mr-1.5"><FontAwesomeIcon icon={faEye} size="xs" /> {idea.totalViews}</span>
@@ -29,7 +31,7 @@ const Idea = ({idea}: {idea: IdeaView}) => {
 		<div className="pt-3 h-72 bg-white px-4">
 			<p className="text-xs h-5">{idea.category.name}</p>
 			<h2 className="text-xl h-16">{idea.title}</h2>
-			<p>{idea.description}</p>
+			<p>{idea.id}</p>
 		</div>
 
         <div className="flex flex-row rounded-b bg-background h-14 rounderd-b border-t">
@@ -42,7 +44,9 @@ const Idea = ({idea}: {idea: IdeaView}) => {
                 <p className="text-xs">{idea.status.name}</p>
             </div>
         </div>
+		</Link>
 	</div>
+	
 };
 
 export default Idea;

@@ -30,5 +30,9 @@
       "cms": "Cms",
       "config": "Configuración"
     }
+  },
+  "IdeaDetails": {
+    "duplicated": "Reportar como duplicada",
+    "inappropriate": "Denunciar como inapropiado"
   }
 }

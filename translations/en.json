@@ -43,5 +43,9 @@
   },
   "Edit": {
     "account": "Account"
+  },
+  "IdeaDetails": {
+    "duplicated": "Reportar como duplicada",
+    "inappropriate": "Denunciar como inapropiado"
   }
 }

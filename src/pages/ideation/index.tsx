@@ -7,6 +7,7 @@ import { authOptions } from '@/server/auth';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import IdeaComponent from '@/components/ui-component/Idea';
+import Button from '@/components/ui-component/Button';
 
 import Loader from '@/components/ui-component/Loader';
 
@@ -22,6 +23,7 @@ const Ideation = ({}) => {
   return (
     <>
       <p>{t('description')}</p>
+
       <div className="w-full flex gap-5">
         {data?.map((idea, i) => {
           return <IdeaComponent key={`idea-${i}`} idea={idea} />;
