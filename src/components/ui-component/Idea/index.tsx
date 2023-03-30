@@ -2,6 +2,7 @@ import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
+import IdeaLifeCycle from './IdeaLifeCycle';
 
 export type IdeaView = (Idea & {
 	createdBy: User;
@@ -9,7 +10,7 @@ export type IdeaView = (Idea & {
 	status: LifeCycle;
 	comments: Comment[];
 	userInteractions: IdeaToUser[];
-  })
+})
 
 const Idea = ({idea}: {idea: IdeaView}) => {
 	const views = 0
@@ -23,7 +24,6 @@ const Idea = ({idea}: {idea: IdeaView}) => {
 			</div>
 		</div>
 		<div>		
-		
 			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
 		</div>
 		<div className="pt-3 h-72 bg-white px-4">
@@ -37,10 +37,7 @@ const Idea = ({idea}: {idea: IdeaView}) => {
                 <span className="h-6 w-6 rounded-full text-white bg-teal-600 m-1">A</span>
                 <p className="text-xs">{idea.createdBy.name}</p>
             </div>
-            <div className="flex flex-row items-center text-center border-l basis-1/2 p-2">
-                <span className="h-6 w-6 rounded-full text-white bg-slate-300 m-1">A</span>
-                <p className="text-xs">{idea.status.name}</p>
-            </div>
+            <IdeaLifeCycle currentCycle={idea.status.name} />
         </div>
 	</div>
 };
