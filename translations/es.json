@@ -10,7 +10,9 @@
     }
   },
   "Login": {
-    "title": "Iniciar Sesion"
+    "title": "Iniciar sesion",
+    "google": "Iniciar sesión con Google",
+    "azure": "Iniciar sesión con Azure"
   },
   "Edit": {
     "account": "Cuenta"

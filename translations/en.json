@@ -11,7 +11,9 @@
     }
   },
   "Login": {
-    "title": "Pepito el de los palotes"
+    "title": "Sign in",
+    "google": "Sign in with Google",
+    "azure": "Sign in with Azure"
   },
   "Header": {
     "withCms":{

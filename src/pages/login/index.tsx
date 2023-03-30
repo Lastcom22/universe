@@ -7,7 +7,6 @@ import LoginComponent from "@/components/authentication/login";
 import { getLocaleMessages } from "@/utils/messages";
 import { GetServerSidePropsContext } from "next";
 
-
 const Login = ({ providers }: { providers: Provider[] }) => {
   return <LoginComponent providers={providers} />;
 };
