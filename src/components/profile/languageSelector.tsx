@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 import { api } from '@/utils/api';
-import { TextField, MenuItem, Box } from '@mui/material';
+import { TextField, MenuItem } from '@mui/material';
 
 import { type User, type UserDetails } from '@prisma/client';
 import { useRouter } from 'next/router';
@@ -15,7 +16,7 @@ interface Props {
 
 const LanguageSelector = ({ user }: Props) => {
   const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? 'en');
-  const router = useRouter()
+  const router = useRouter();
   const languages = ['en', 'es'];
   const updateUser = api.users.update.useMutation();
 
@@ -32,10 +33,10 @@ const LanguageSelector = ({ user }: Props) => {
     }
   };
   useEffect(() => {
-	if (updateUser.isSuccess) {
-		router.reload()
-	} 
-  }, [updateUser.isSuccess, router])
+    if (updateUser.isSuccess) {
+      router.reload();
+    }
+  }, [updateUser.isSuccess, router]);
 
   return (
     <>

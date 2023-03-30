@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import InputText from '@/components/ui-component/InputText';
 import { api } from '@/utils/api';
 import { type User, type UserDetails } from '@prisma/client';
