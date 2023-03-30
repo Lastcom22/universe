@@ -9,7 +9,6 @@ import Layout from '@/layout/index';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useRouter } from 'next/router';
-import { getLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getUserLocaleMessages } from '../../../utils/messages';

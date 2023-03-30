@@ -1,6 +1,5 @@
-import React, { ReactElement } from "react"
+import { type ReactElement } from "react"
 import Image from "next/image"
-
 
 interface ArticleContentProps {
     image?: string
