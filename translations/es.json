@@ -9,6 +9,9 @@
       "button": "Descubre el programa de innovación >"
     }
   },
+  "Login": {
+    "title": "Iniciar Sesion"
+  },
   "Edit": {
     "account": "Cuenta"
   },

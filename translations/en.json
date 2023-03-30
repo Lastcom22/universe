@@ -10,6 +10,9 @@
       "button": "Descubre el programa de innovación >"
     }
   },
+  "Login": {
+    "title": "Pepito el de los palotes"
+  },
   "Header": {
     "withCms":{
       "program": "The Program",

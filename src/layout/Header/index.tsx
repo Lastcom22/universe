@@ -7,7 +7,7 @@ import ProfileSection from './ProfileSection';
 
 const MenuList = lazy(() => import('./MenuList'));
 
-const Header = ({ empty }: { empty?: boolean }) => {
+const Header = ({ empty, unauthorized}: { empty?: boolean, unauthorized?:boolean }) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -29,7 +29,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
         <Box sx={{ flexGrow: 1 }} />
         {!empty && <MenuList />}
         <Box sx={{ flexGrow: 1 }} />
-        <ProfileSection />
+        {!unauthorized && <ProfileSection />}
       </div>
     </div>
   );
