@@ -24,7 +24,7 @@ interface Props {
 const Idea = ({idea, lifeCycleGroup}: Props) => {
 	const views = 0
 	
-	return <div className="w-[22.5%] rounded border">
+	return <div className="border rounded">
 		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
 			<div>
 				<span className="mr-1.5"><FontAwesomeIcon icon={faEye} size="xs" /> {idea.totalViews}</span>
