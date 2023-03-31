@@ -31,8 +31,18 @@
       "config": "Configuración"
     }
   },
-  "IdeaDetails": {
+  "Idea": {
+    "title": "Idea"
+  },
+  "IdeaDetail": {
     "duplicated": "Reportar como duplicada",
-    "inappropriate": "Denunciar como inapropiado"
+    "inappropriate": "Denunciar como inapropiado",
+    "title": "Título",
+    "type": "Tipo",
+    "description": "Descripción",
+    "attachments": "Adjuntos"
+  },
+  "IdeaInfoAuthor": {
+    "created-by": "Creado por"
   }
 }

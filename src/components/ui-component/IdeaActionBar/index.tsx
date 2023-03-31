@@ -6,25 +6,25 @@ import type { IdeaView } from '../Idea';
 import ButtonCircle from '../ButtonCircle';
 
 const IdeaActionBar = ({idea}: {idea: IdeaView}) => {
-
-	return <div className='flex flex-row mb-6'>
-		<Link href={'/admin'}>
-			<ButtonCircle icon={faCertificate}/> 
+	// map??
+	return <div className='flex flex-row mb-6 justify-end'>
+		<Link href={'#'}>
+			<ButtonCircle icon={faCertificate} active={true} /> 
 		</Link>
 		<Link href={'/admin'}>
-			<ButtonCircle icon={faPencil}/> 
+			<ButtonCircle icon={faPencil} active={false}/> 
 		</Link>
 		<Link href={'/admin'}>
-			<ButtonCircle icon={faEnvelopeSquare}/> 
+			<ButtonCircle icon={faEnvelopeSquare} active={false}/> 
 		</Link>
 		<Link href={'/admin'}>
-			<ButtonCircle icon={faShareAlt}/> 
+			<ButtonCircle icon={faShareAlt} active={true}/> 
 		</Link>
 		<Link href={'/admin'}>
-			<ButtonCircle icon={faThumbsUp}/> 
+			<ButtonCircle icon={faThumbsUp} active={true}/> 
 		</Link>
 		<Link href={'/admin'}>
-			<ButtonCircle icon={faHeart}/> 
+			<ButtonCircle icon={faHeart} active={true}/> 
 		</Link>
 	</div>
 	

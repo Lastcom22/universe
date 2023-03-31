@@ -1,11 +1,63 @@
-import { Breadcrumbs } from '@mui/material/Breadcrumbs';
-import Link from 'next/link';
-import { Typography } from '@mui/material';
+import Breadcrumbs from '@mui/material/Breadcrumbs';
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
+import { useRouter } from 'next/router';
+import React from 'react';
 
 const BreadcrumbsIdea = () => {
+
+    const router = useRouter();
+
+    function generateBreadcrumbs() {
+        const asPathWithoutQuery = router.asPath.split("?")[0];
+        
+        const asPathNestedRoutes = asPathWithoutQuery?.split("/").filter(v => v.length > 0)  ?? [];    
+        
+        const crumblist = asPathNestedRoutes?.map((subpath, idx) => {
+          const href = "/" + asPathNestedRoutes.slice(0, idx + 1).join("/");
+          const text = subpath;
+          return { href, text }; 
+        })
+
+        // Add first link "Home" 
+        return [{ href: "/", text: "Home" }, ...crumblist];
+      }
+    
+      // generate the breadcrumbs list
+      const breadcrumbs = generateBreadcrumbs();
+
     return (
-        <p>breadcrumb</p>
+        <div className='mt-5 mb-5'>
+            <Breadcrumbs separator="›" aria-label="breadcrumb" >
+                {breadcrumbs.map((crumb, idx) => (
+                    <Crumb {...crumb} key={idx} text={crumb.text} href={crumb.href} last={idx === breadcrumbs.length - 1} />
+                ))}
+            </Breadcrumbs>
+        </div>
     );
 };
+
+
+interface ValuesCrumb {
+	text: string,
+	href: string,
+    last: boolean
+}
+
+
+// Each individual "crumb" in the breadcrumbs list
+function Crumb({ text, href, last=false } : ValuesCrumb) {
+// The last crumb is rendered as normal text since we are already on the page
+    if (last) {
+        return <Typography className='uppercase font-light text-xs'>{text}</Typography>
+    }
+
+    // All other crumbs will be rendered as links that can be visited 
+    return (
+        <Link className='uppercase no-underline font-light text-xs text-gray-500 hover:text-secondary' href={href}>
+        {text}
+        </Link>
+    );
+}
 
 export default BreadcrumbsIdea;

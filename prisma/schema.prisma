@@ -144,6 +144,8 @@ enum IdeaState {
 }
 
 model Idea {
+
+    // TODO add idea extra fields
     id String @id @default(cuid())
 
     createdAt   DateTime @default(now())
@@ -200,6 +202,7 @@ model IdeaToUser {
     userId String
     ideaId String
 
+    // TODO add favourite and change name like to vote
     hasLiked Boolean
     hasView  Boolean
 
