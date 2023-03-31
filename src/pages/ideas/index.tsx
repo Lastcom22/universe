@@ -7,11 +7,10 @@ import { authOptions } from '@/server/auth';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import IdeaComponent from '@/components/ui-component/Idea';
-
+import SearchIdea from '@/components/ui-component/Searcher/SearchIdea';
 import Loader from '@/components/ui-component/Loader';
 
-const Ideation = ({}) => {
-  const t = useTranslations('Ideation');
+const Ideas = ({}) => {
 
   const { data, isLoading } = api.ideas.getAll.useQuery();
   const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
@@ -20,28 +19,22 @@ const Ideation = ({}) => {
     return <Loader />;
   }
 
-
   return (
-    <>
-      <p>{t('description')}</p>
-      <div className="w-full flex flex-wrap flex-row place-content-around gap-4 gap-y-14">
-        {data?.map((idea, i) => {
-          return <IdeaComponent key={`idea-${i}`} idea={idea} lifeCycleGroup={lifeCycleGroupData!}/>;
-        })}
-      </div>
-    </>
+    <div className='w-full max-w-6xl'>
+      <SearchIdea details={data} lifeCycleGroupData={lifeCycleGroupData}></SearchIdea>
+    </div>
   );
 };
 
 // 1. getLayout, this defines the type of layout to use: main,minimal,noauth
-Ideation.getLayout = function getLayout(page: ReactElement) {
+Ideas.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
 // 2. messages, this is an array that defines the available list of namespaces for fetching messages
-Ideation.messages = ['Ideation', ...Layout.messages];
+Ideas.messages = ['Ideas', ...Layout.messages];
 
-export default Ideation;
+export default Ideas;
 
 // 3. getStaticProps, this allows us to provide props from the server
 // these props MUST be serializable, and are used to generate a static page
@@ -50,7 +43,7 @@ export default Ideation;
 // messages are a good prop to pass through this function too.
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getLocaleMessages('en', Ideation.messages);
+  const messages = await getLocaleMessages('en', Ideas.messages);
 
   return {
     props: {

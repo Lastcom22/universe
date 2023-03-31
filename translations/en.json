@@ -33,6 +33,9 @@
   "Ideation": {
     "description": "Ahoy"
   },
+  "Ideas": {
+    "description": "Explore ideas"
+  },
   "NotFoundPage": {
     "title": "Not found",
     "message": "Lo sentimos, pero la página que estás buscando no existe."
