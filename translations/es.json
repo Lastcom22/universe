@@ -49,5 +49,11 @@
     "created-at-title": "Estado del ciclo de vida",
     "created-at-since": "Hace",
     "created-at-months": "meses idea marcada como"
+  },
+  "IdeaEvaluations": {
+    "button-average-score": "Puntuación promedio",
+    "title-evaluation-viability": "Evaluación de viabilidad",
+    "title-evaluation-technical": "Evaluación técnica",
+    "no-evaluations": "Aún no hay evaluaciones"
   }
 }

@@ -44,11 +44,13 @@ const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 
         <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
             <div className="flex flex-row items-center text-center basis-1/2">
-                <span className="h-6 w-6 rounded-full text-white bg-teal-600 m-1">{idea.createdBy.name?.charAt(0)}</span>
+				<div className='w-1/4'>
+                	<div className="h-6 w-6 rounded-full text-white bg-teal-600 m-1">{idea.createdBy.name?.charAt(0)}</div>
+				</div>
                 <p className="text-xs">{idea.createdBy.name}</p>
             </div>
 			<div className='flex flex-col border-l'>
-				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} />
+				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>
 			</div>
         </div>
 		</Link>

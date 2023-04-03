@@ -9,6 +9,8 @@ import IdeaDetail from '@/components/ui-component/IdeaDetail';
 import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
 import SidebarIdeaDetail from '@/components/ui-component/SidebarIdeaDetail';
+import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
+
 
 const View = ({}) => {
   const t = useTranslations('Idea');
@@ -31,9 +33,12 @@ const View = ({}) => {
     <>
       <div className='w-full max-w-6xl flex flex-col'>
         <BreadcrumbsIdea />
-        <div className='flex flex-row'>
+        <div className='flex flex-row mb-5'>
           <IdeaDetail idea={ideaData}/>
           <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData} />
+        </div>
+        <div>
+          <IdeaEvaluations idea={ideaData}/>
         </div>
       </div>
     </>
@@ -44,7 +49,7 @@ View.getLayout = function getLayout(page: ReactElement) {
     return <Layout>{page}</Layout>;
 };
 
-View.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', ...Layout.messages];
+View.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', ...Layout.messages];
 
 export default View;
 
