@@ -17,15 +17,15 @@ export type LifeCycleGroupView = (LifeCycleGroup & {
     lifeCycle: LifeCycle[];
 })
 
-interface Props {
+export interface IdeaProps {
 	idea: IdeaView,
 	lifeCycleGroup: LifeCycleGroupView[]
 }
 
-const Idea = ({idea, lifeCycleGroup}: Props) => {
+const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 	const views = 0
 
-	return <div className="w-1/4 rounded border hover:shadow-md">
+	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
 		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
 			<div>
@@ -48,8 +48,8 @@ const Idea = ({idea, lifeCycleGroup}: Props) => {
                 <span className="h-6 w-6 rounded-full text-white bg-teal-600 m-1">{idea.createdBy.name?.charAt(0)}</span>
                 <p className="text-xs">{idea.createdBy.name}</p>
             </div>
-			<div className='flex flex-col'>
-				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup!} />
+			<div className='flex flex-col border-l'>
+				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} />
 			</div>
         </div>
 		</Link>

@@ -21,7 +21,9 @@ const View = ({}) => {
 
   const { data: ideaData, isLoading } = api.ideas.get.useQuery({ id: idIdea });
 
-  if (isLoading) {
+  const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
+
+  if (isLoading || lifeCycleGroupIsLoading) {
     return <Loader />;
   }
 
@@ -31,7 +33,7 @@ const View = ({}) => {
         <BreadcrumbsIdea />
         <div className='flex flex-row'>
           <IdeaDetail idea={ideaData}/>
-          <SidebarIdeaDetail idea={ideaData}/>
+          <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData} />
         </div>
       </div>
     </>

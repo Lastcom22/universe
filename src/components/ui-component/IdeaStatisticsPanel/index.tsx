@@ -8,10 +8,10 @@ import type { IdeaView } from '../Idea';
 const IdeaStatisticsBar = ({idea}: {idea: IdeaView}) => {
 
 	return (
-		<div className="rounded border shadow-md bg-white p-2 mb-5 flex justify-evenly">
-			<span className="mr-1.5"><FontAwesomeIcon icon={faEye} size="lg" /> {idea.totalViews}</span>
-			<span className="mr-1.5"><FontAwesomeIcon icon={faComment} size="lg" /> {idea.totalComments}</span>
-			<span className="mr-1.5"><FontAwesomeIcon icon={faThumbsUp} size="lg" /> {idea.totalLikes} </span>
+		<div className="rounded border shadow-md bg-white p-2 mb-5 flex flex-row justify-end">
+			<div><FontAwesomeIcon icon={faEye} size="lg" /> {idea.totalViews}</div>
+			<div><FontAwesomeIcon icon={faComment} size="lg" /> {idea.totalComments}</div>
+			<div><FontAwesomeIcon icon={faThumbsUp} size="lg" /> {idea.totalLikes} </div>
 		</div>
 	);
 };

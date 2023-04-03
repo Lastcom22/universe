@@ -8,14 +8,16 @@ import IdeaActionBar from '../IdeaActionBar';
 import IdeaStatisticsBar from '../IdeaStatisticsPanel';
 import IdeaInfoCreatedPanel from '../IdeaInfoCreatedPanel';
 import IdeaLifeCyclePanel from '../IdeaLifeCyclePanel';
+import type { LifeCycleGroupView } from '../Idea';
+import type { IdeaProps } from '../Idea';
 
-const SidebarIdeaDetail = ({idea}: {idea: IdeaView}) => {
+const SidebarIdeaDetail = ({idea, lifeCycleGroup}: IdeaProps) => {
 
 	return <div className="w-1/4 rounded flex flex-col">
 		<IdeaActionBar idea={idea}/>
 		<IdeaStatisticsBar idea={idea}/>
 		<IdeaInfoCreatedPanel idea={idea}/>
-		<IdeaLifeCyclePanel idea={idea}/>
+		<IdeaLifeCyclePanel idea={idea} groupCycles={lifeCycleGroup}/>
 	</div>
 	
 };
