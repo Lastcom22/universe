@@ -2,13 +2,11 @@ import Layout from '@/layout';
 import { type ReactElement } from 'react';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/server/auth';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
-import IdeaComponent from '@/components/ui-component/Idea';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
+import SearchList from '@/components/ui-component/Searcher/SearchList';
 
 import Loader from '@/components/ui-component/Loader';
 
@@ -24,15 +22,17 @@ const Ideation = ({}) => {
 
   return (
     <>
+    <div className='w-full max-w-6xl'>
       <p>{t('description')}</p>
       <div className="w-full flex gap-5"> 
-        {data?.map((idea, i) => {
-          return <IdeaComponent key={`idea-${i}`} idea={idea} lifeCycleGroup={lifeCycleGroupData!} />;
-        })}
-        <Link href={`/ideas`}>
-          <Button label="ver mas ideas"/>
+        <SearchList filteredIdeas={data} lifeCycleGroupData={lifeCycleGroupData} />
+      </div>
+      <div className="w-full flex gap-5 mt-4 justify-end"> 
+        <Link href={`/ideas`} >
+          <Button label={t("view_more_ideas")}/>
         </Link>
       </div>
+    </div>
     </>
   );
 };

@@ -30,5 +30,17 @@
       "cms": "Cms",
       "config": "Configuración"
     }
+  },
+  "Ideation": {
+    "description": "Ahoy",
+    "view_more_ideas": "Ver más ideas"
+  },
+  "Ideas": {
+    "description": "Explorar ideas",
+    "sort": {
+      "recent": "Ordenar por mas reciente",
+      "most_commented": "Ordenar por más comentada",
+      "least_commented": "Ordenar por menos comentada"
+    }
   }
 }

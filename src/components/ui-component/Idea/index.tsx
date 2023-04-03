@@ -25,12 +25,10 @@ const Idea = ({idea, lifeCycleGroup}: Props) => {
 	const views = 0
 	
 	return <div className="border rounded">
-		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
-			<div>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faEye} size="xs" /> {idea.totalViews}</span>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faComment} size="xs" /> {idea.totalComments}</span>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faThumbsUp} size="xs" /> {idea.totalLikes} </span>
-			</div>
+		<div className="bg-red-700 text-white flex  flex-row gap-2 justify-end rounded-t" >	
+				<div><FontAwesomeIcon icon={faEye} size="xs" /> {idea.totalViews}</div>
+				<div><FontAwesomeIcon icon={faComment} size="xs" /> {idea.totalComments}</div>
+				<div><FontAwesomeIcon icon={faThumbsUp} size="xs" /> {idea.totalLikes} </div>
 		</div>
 		<div>		
 			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>

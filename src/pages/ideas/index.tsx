@@ -1,12 +1,8 @@
 import Layout from '@/layout';
 import { type ReactElement } from 'react';
 import { type GetServerSidePropsContext } from 'next';
-import { useTranslations } from 'next-intl';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/server/auth';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
-import IdeaComponent from '@/components/ui-component/Idea';
 import SearchIdea from '@/components/ui-component/Searcher/SearchIdea';
 import Loader from '@/components/ui-component/Loader';
 

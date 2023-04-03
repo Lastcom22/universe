@@ -31,10 +31,16 @@
 
   },
   "Ideation": {
-    "description": "Ahoy"
+    "description": "Ahoy",
+    "view_more_ideas": "View more ideas"
   },
   "Ideas": {
-    "description": "Explore ideas"
+    "description": "Explore ideas",
+    "sort": {
+      "recent": "Order by recent",
+      "most_commented": "Order by more commented",
+      "least_commented": "Order by less commented"
+    }
   },
   "NotFoundPage": {
     "title": "Not found",

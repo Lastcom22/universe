@@ -1,4 +1,4 @@
-import React, { useState, BaseSyntheticEvent, ChangeEventHandler } from 'react';
+import React, { useState, useMemo, useRef, BaseSyntheticEvent, ChangeEventHandler } from 'react';
 import Scroll from './SearchScroll';
 import SearchList from './SearchList';
 import { IdeaView } from '../Idea';
@@ -9,6 +9,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 
+import InputText from '../InputText';
+import Select from '../Select';
 
 type IdeaProps = {
   createdBy: User;
@@ -26,86 +28,109 @@ interface Props {
   lifeCycleGroupData: LifeCycleProps[] | undefined
 }
 
-function SearchIdea({ details, lifeCycleGroupData }: Props) {
+const ASC = 1
+const DESC = -1
 
-  const t = useTranslations('Ideas');
-  const [searchField, setSearchField] = useState("");
+function ideaContainsText(text:string) {
+  const lowerText = text.toLowerCase()
 
-  const filteredIdeas = details?.filter(
-    idea => {
-      return (
-        idea
-          .title
-          .toLowerCase()
-          .includes(searchField.toLowerCase()) ||
-        idea
-          .description
-          .toLowerCase()
-          .includes(searchField.toLowerCase())
-      );
-    }
-  );
-
-  const orderedIdeasByRecent = () => { return filteredIdeas?.sort((ideaA, ideaB) => { return ideaA.title < ideaB.title ? -1 : (ideaA.title > ideaB.title ? 1 : 0) }); }
-  const orderedIdeasByComment = (increasing: boolean) => {
-    const order = increasing ? 1 : -1
-    return filteredIdeas?.sort((ideaA, ideaB) => { return ideaA.description < ideaB.description ? -order : (ideaA.description > ideaB.description ? order : 0) });
+  return (idea: Idea) => {
+    return (
+      idea
+        .title
+        .toLowerCase()
+        .includes(lowerText) ||
+      idea
+        .description
+        .toLowerCase()
+        .includes(lowerText)
+    );
   }
+}
+type OrderBy = {
+  field: (idea: Idea) => any,
+  direction: 1 | -1
+}
 
+function sortIdeas(order: OrderBy) {
+  return (ideaA: Idea, ideaB: Idea) => {
+    const fieldA = order.field(ideaA)
+    const fieldB = order.field(ideaB)
 
-  const handleSearch = (e: BaseSyntheticEvent) => {
-    const value = e.target.value
-    switch (value) {
-      case "more_comments":
-        orderedIdeasByComment(true);
-        break;
-      case "less_comments":
-        orderedIdeasByComment(false);
-        break;
-      case "recent":
-        orderedIdeasByRecent();
-        break;
+    return fieldA < fieldB ? (-1 * order.direction) : 
+            (fieldA > fieldB ? (1 * order.direction) : 
+                              0
+        ) 
+  }
+}
+
+function SearchIdea({ details, lifeCycleGroupData }: Props) {
+  const t = useTranslations('Ideas');
+  const textSearchInputRef = useRef<HTMLInputElement>(null)
+  const [searchField, setSearchField] = useState("");
+  const [order, setOrder] = useState<OrderBy>({field: (idea:Idea) => idea.title, direction: ASC}) 
+  
+  const filteredIdeas = useMemo(() => 
+      details?.filter(ideaContainsText(searchField))
+              .sort(sortIdeas(order)
+    ), [details, order, searchField]);
+ 
+  const orderedIdeasByRecent = () => { 
+    setOrder({field: (idea: Idea) => idea.createdAt, direction: ASC})
+  }
+  const orderedIdeasByComment = (increasing: boolean) => {
+    setOrder({field: (idea:Idea) => idea.totalComments, direction: increasing ? ASC : DESC})
+  }
+  
+  const orderOptions: {[option: string]: () => void} = {
+    more_comments: () => orderedIdeasByComment(true),
+    less_comments: () => orderedIdeasByComment(false),
+    recent: () => orderedIdeasByRecent()
+  }
+  const handleSortChange = (value: string) => {
+    if (orderOptions.hasOwnProperty(value)) {
+      orderOptions[value]!() 
     }
   };
 
   const handleFilter = () => {
-    setSearchField((document.getElementById("cuantity-filter") as HTMLInputElement).value);
+    if (!textSearchInputRef.current) {
+      return;
+    }
+    const value = textSearchInputRef.current.value
+    setSearchField(value);
   };
-
-  function searchList() {
-    return (
-      <SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />
-
-    );
-  }
 
   return (
     <>
       <div>
-        <div className='grid grid-cols-3 m-8 ml-2'>
-          <h1 className="my-8">{t('description')}</h1>
+        <div className='grid grid-cols-3 mb-8 ml-2'>
+          <h1 className="my-8 flex gap-0">{t('description')}</h1>
 
-          <div className="my-8">
-            <input
-              className="p-3"
+          <div className="my-8 flex gap-0">
+            <InputText         
+              ref={textSearchInputRef}
+              className="p-3 my-0"
+              containerClassName='my-0 flex-1'
               type="search"
-              id="searcher-input-id"
               placeholder="Search Idea"
+              id="search-idea-input"
               onChange={handleFilter}
             />
-            <IconButton className='mx-8' onClick={handleSearch} > <FontAwesomeIcon icon={faMagnifyingGlass} size="xs" /> </IconButton>
+            <IconButton className='mr-8' onClick={handleFilter}> <FontAwesomeIcon icon={faMagnifyingGlass} size="xs" /> </IconButton>
           </div>
-          <div className='mt-10'>
-            <select onChange={handleSearch} name="" id="cuantity-filter">
-              <option value="recent">Ordenar por mas reciente</option>
-              <option value="more_comments">Ordenar por mas comentada</option>
-              <option value="less_comments">Ordenar por menos comentada</option>
-              {/* <option value="more_votes">Ordenar por mas votada</option>
-              <option value="less_votes">Ordenar por menos votada</option> */}
-            </select>
+          <div className="my-8 flex gap-0">
+            <Select 
+              onChange={handleSortChange}
+              className="p-3 my-0"
+              containerClassName='my-0 flex-1'
+              id="sort-order-filter"
+              options={[{value:"recent", text:t("sort.recent")}, {value:"more_comments", text:t("sort.most_commented")}, {value:"less_comments", text:t("sort.least_commented")}]}
+            />
+            
           </div>
         </div>
-        {searchList()}
+        <SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />
       </div>
     </>
   );
