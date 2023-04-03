@@ -44,5 +44,10 @@
   },
   "IdeaInfoAuthor": {
     "created-by": "Creado por"
+  },
+  "IdeaLifeCycle": {
+    "created-at-title": "Estado del ciclo de vida",
+    "created-at-since": "Hace",
+    "created-at-months": "meses idea marcada como"
   }
 }

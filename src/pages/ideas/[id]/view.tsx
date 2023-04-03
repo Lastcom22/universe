@@ -44,7 +44,7 @@ View.getLayout = function getLayout(page: ReactElement) {
     return <Layout>{page}</Layout>;
 };
 
-View.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', ...Layout.messages];
+View.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', ...Layout.messages];
 
 export default View;
 

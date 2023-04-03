@@ -4,12 +4,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 const IdeaLifeCycle = ({currentCycle, groupCycles}: {currentCycle: string, groupCycles:LifeCycleGroupView[]}) => {
 	return (
-		<div className="flex flex-wrap flex-row place-content-around items-center text-center basis-1/2 p-2">
-			<div className="w-14">
+		<div className="flex flex-wrap flex-row items-center text-center basis-1/2 p-2">
+			<div className="w-1/4">
 				<div className="h-10 w-10 rounded-full text-white bg-teal-600 m-1 text-center py-2">A</div>
 			</div>
-			<div className="flex flex-col">
-				<p className="text-xs m-1 align-text-left">{currentCycle}</p>
+			<div className="flex flex-col w-3/4">
+				<p className="text-xs m-1 text-left">{currentCycle}</p>
 				<div className="flex flex-wrap flex-row place-content-stretch">
 					{groupCycles?.map((life, l) => {
 						return(

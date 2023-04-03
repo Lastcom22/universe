@@ -1,9 +1,10 @@
 import Layout from '@/layout';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-svg-icons';
+import { faCopy, faTriangleExclamation, faFile, faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '../Idea';
 import { type ReactElement } from 'react';
 import { useTranslations } from 'next-intl';
+import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
 
 const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 	const t = useTranslations('IdeaDetail');
@@ -50,6 +51,21 @@ const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 					{t("attachments")} 
 					</div>
 				</div>
+
+				<Accordion>
+					<AccordionSummary
+					expandIcon={<FontAwesomeIcon icon={faChevronDown} />}
+					aria-controls="panel1a-content"
+					id="panel1a-header"
+					>
+					<Typography>Evaluaciones de viabilidad</Typography>
+					</AccordionSummary>
+					<AccordionDetails>
+					<Typography>
+						Aún no hay evaluaciones
+					</Typography>
+					</AccordionDetails>
+				</Accordion>
 			</div>
 		</>
 	);

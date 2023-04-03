@@ -1,19 +1,16 @@
 import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
-import Image from 'next/image';
-import Link from 'next/link';
+import { faEye, faComment, faThumbsUp } from '@fortawesome/free-regular-svg-icons';
 import type { IdeaView } from '../Idea';
+import IdeaStatisticsBar from '../IdeaStatisticsBar';
 
-const IdeaStatisticsBar = ({idea}: {idea: IdeaView}) => {
+const IdeaStatisticsPanel = ({idea} : { idea: IdeaView}) => {
 
-	return (
-		<div className="rounded border shadow-md bg-white p-2 mb-5 flex flex-row justify-end">
-			<div><FontAwesomeIcon icon={faEye} size="lg" /> {idea.totalViews}</div>
-			<div><FontAwesomeIcon icon={faComment} size="lg" /> {idea.totalComments}</div>
-			<div><FontAwesomeIcon icon={faThumbsUp} size="lg" /> {idea.totalLikes} </div>
+	return <>
+		<div className="rounded border shadow-md bg-white mb-5 py-3">
+			<IdeaStatisticsBar idea={idea} size="lg" textBlack detailView/>
 		</div>
-	);
+	</>
 };
 
-export default IdeaStatisticsBar;
+export default IdeaStatisticsPanel;

@@ -60,5 +60,12 @@
   },
   "IdeaInfoAuthor": {
     "created-by": "Created by"
+  },
+  "IdeaLifeCycle": {
+    "created-at-title": "Life cycle state",
+    "created-at-since": "",
+    "created-at-months": "months ago idea marked as"
   }
 }
+
+

@@ -4,6 +4,8 @@ import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons'
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
+import IdeaStatisticsBar from '../IdeaStatisticsBar';
+
 
 export type IdeaView = (Idea & {
 	createdBy: User;
@@ -28,12 +30,9 @@ const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
 		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
-			<div>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faEye} size="xs" /> {idea.totalViews}</span>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faComment} size="xs" /> {idea.totalComments}</span>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faThumbsUp} size="xs" /> {idea.totalLikes} </span>
-			</div>
+			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
+		
 		<div>		
 			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
 		</div>
