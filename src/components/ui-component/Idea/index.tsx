@@ -2,7 +2,10 @@ import type { Idea, User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, Idea
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
+import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
+import IdeaStatisticsBar from '../IdeaStatisticsBar';
+
 
 export type IdeaView = (Idea & {
 	createdBy: User;
@@ -16,20 +19,20 @@ export type LifeCycleGroupView = (LifeCycleGroup & {
     lifeCycle: LifeCycle[];
 })
 
-interface Props {
+export interface IdeaProps {
 	idea: IdeaView,
 	lifeCycleGroup: LifeCycleGroupView[]
 }
 
-const Idea = ({idea, lifeCycleGroup}: Props) => {
+const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 	const views = 0
-	
-	return <div className="border rounded">
-		<div className="bg-red-700 text-white flex  flex-row gap-2 justify-end rounded-t" >	
-				<div><FontAwesomeIcon icon={faEye} size="xs" /> {idea.totalViews}</div>
-				<div><FontAwesomeIcon icon={faComment} size="xs" /> {idea.totalComments}</div>
-				<div><FontAwesomeIcon icon={faThumbsUp} size="xs" /> {idea.totalLikes} </div>
+
+	return <div className="rounded border hover:shadow-md">
+		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
+		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
+			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
+		
 		<div>		
 			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
 		</div>
@@ -44,11 +47,13 @@ const Idea = ({idea, lifeCycleGroup}: Props) => {
                 <span className="h-6 w-6 rounded-full text-white bg-teal-600 m-1">{idea.createdBy.name?.charAt(0)}</span>
                 <p className="text-xs">{idea.createdBy.name}</p>
             </div>
-			<div className='flex flex-col'>
-				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup!} />
+			<div className='flex flex-col border-l'>
+				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} />
 			</div>
         </div>
+		</Link>
 	</div>
+	
 };
 
 export default Idea;

@@ -52,5 +52,26 @@
   },
   "Edit": {
     "account": "Account"
+  },
+  "Idea": {
+    "title": "Idea"
+  },
+  "IdeaDetail": {
+    "duplicated": "Report as duplicate",
+    "inappropriate": "Denounce as inappropriate",
+    "title": "Title",
+    "type": "Type",
+    "description": "Description",
+    "attachments": "Attachments"
+  },
+  "IdeaInfoAuthor": {
+    "created-by": "Created by"
+  },
+  "IdeaLifeCycle": {
+    "created-at-title": "Life cycle state",
+    "created-at-since": "",
+    "created-at-months": "months ago idea marked as"
   }
 }
+
+

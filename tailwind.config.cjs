@@ -22,7 +22,9 @@ const config = {
     require('@tailwindcss/aspect-ratio'),
     plugin(function ({ addComponents, addBase, theme }) {
       addBase({
-        h1: { fontSize: theme('fontSize.xl') }
+        h1: { fontSize: theme('fontSize.xl') },
+        h3: { fontSize: theme('fontSize.lg') },
+        p: { fontSize: theme('fontSize.sm')}
       });
       addComponents({
         '.btn': {

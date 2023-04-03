@@ -42,5 +42,24 @@
       "most_commented": "Ordenar por más comentada",
       "least_commented": "Ordenar por menos comentada"
     }
+  },
+  "Idea": {
+    "title": "Idea"
+  },
+  "IdeaDetail": {
+    "duplicated": "Reportar como duplicada",
+    "inappropriate": "Denunciar como inapropiado",
+    "title": "Título",
+    "type": "Tipo",
+    "description": "Descripción",
+    "attachments": "Adjuntos"
+  },
+  "IdeaInfoAuthor": {
+    "created-by": "Creado por"
+  },
+  "IdeaLifeCycle": {
+    "created-at-title": "Estado del ciclo de vida",
+    "created-at-since": "Hace",
+    "created-at-months": "meses idea marcada como"
   }
 }

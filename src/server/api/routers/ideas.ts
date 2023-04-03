@@ -14,6 +14,20 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
+  get: protectedProcedure.input(z.object({id: z.string()})).query(({ ctx, input }) => {
+    return ctx.prisma.idea.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        category: true,
+        status: true,
+        comments: true,
+        userInteractions: true,
+        createdBy: true
+      }
+    });
+  }),
   create: protectedProcedure
     .input(
       z.object({
