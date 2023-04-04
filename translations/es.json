@@ -40,7 +40,9 @@
     "sort": {
       "recent": "Ordenar por mas reciente",
       "most_commented": "Ordenar por más comentada",
-      "least_commented": "Ordenar por menos comentada"
+      "least_commented": "Ordenar por menos comentada",
+      "most_viewed": "Ordenar por más visitada",
+      "least_viewed": "Ordenar por menos visitada"
     }
   },
   "Idea": {

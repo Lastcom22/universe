@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
 import IdeaStatisticsBar from '../IdeaStatisticsBar';
+import NameWithInitial from '../NameWithInitial';
 
 
 export type IdeaView = (Idea & {
@@ -27,9 +28,9 @@ export interface IdeaProps {
 const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 	const views = 0
 
-	return <div className="rounded border hover:shadow-md">
+	return <div className="border hover:shadow-md rounded-b-lg">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
-		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
+		<div className="bg-red-700 text-white grid justify-items-end rounded-t-lg" >
 			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
 		
@@ -42,12 +43,11 @@ const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 			<p className=''>{idea.description}</p>
 		</div>
 
-        <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
-            <div className="flex flex-row items-center text-center basis-1/2">
-                <span className="h-6 w-6 rounded-full text-white bg-teal-600 m-1">{idea.createdBy.name?.charAt(0)}</span>
-                <p className="text-xs">{idea.createdBy.name}</p>
-            </div>
-			<div className='flex flex-col border-l'>
+        <div className="flex flex-row rounded-b-xl bg-background h-18 border-t">
+			<div className="flex flex-wrap flex-row items-center text-center basis-1/2 p-2">
+				<NameWithInitial name={idea.createdBy.name!}/>			
+			</div>
+			<div className='flex flex-col border-l '>
 				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} />
 			</div>
         </div>

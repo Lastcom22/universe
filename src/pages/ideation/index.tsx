@@ -26,8 +26,10 @@ const Ideation = ({}) => {
       <p>{t('description')}</p>
       <div className="w-full flex gap-5">
       <SearchList filteredIdeas={data} lifeCycleGroupData={lifeCycleGroupData} />
-        <Link href={`/ideas`}>
-          <Button label="ver mas ideas"/>
+      </div>
+      <div className="w-full flex gap-5 mt-4 justify-end"> 
+        <Link href={`/ideas`} >
+          <Button label={t("view_more_ideas")}/>
         </Link>
       </div>
     </div>

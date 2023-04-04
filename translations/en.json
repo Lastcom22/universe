@@ -39,7 +39,9 @@
     "sort": {
       "recent": "Order by recent",
       "most_commented": "Order by more commented",
-      "least_commented": "Order by less commented"
+      "least_commented": "Order by less commented",
+      "most_viewed": "Order by more viewed",
+      "least_viewed": "Order by less viewed"
     }
   },
   "NotFoundPage": {

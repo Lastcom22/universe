@@ -81,10 +81,15 @@ function SearchIdea({ details, lifeCycleGroupData }: Props) {
   const orderedIdeasByComment = (increasing: boolean) => {
     setOrder({field: (idea:Idea) => idea.totalComments, direction: increasing ? ASC : DESC})
   }
+  const orderedIdeasByViews = (increasing: boolean) => {
+    setOrder({field: (idea:Idea) => idea.totalViews, direction: increasing ? ASC : DESC})
+  }
   
   const orderOptions: {[option: string]: () => void} = {
     more_comments: () => orderedIdeasByComment(true),
     less_comments: () => orderedIdeasByComment(false),
+    more_views: () => orderedIdeasByViews(true),
+    less_views: () => orderedIdeasByViews(false),
     recent: () => orderedIdeasByRecent()
   }
   const handleSortChange = (value: string) => {
@@ -104,10 +109,12 @@ function SearchIdea({ details, lifeCycleGroupData }: Props) {
   return (
     <>
       <div>
-        <div className='grid grid-cols-3 mb-8 ml-2'>
-          <h1 className="my-8 flex gap-0">{t('description')}</h1>
+        <div className='grid grid-cols-3 ml-2 mb-8'>
+          <h1 className="my-8 mt-10 flex gap-0">
+            {t('description')}
+          </h1>
 
-          <div className="my-8 flex gap-0">
+          <div className="flex gap-0">
             <InputText         
               ref={textSearchInputRef}
               className="p-3 my-0"
@@ -119,13 +126,19 @@ function SearchIdea({ details, lifeCycleGroupData }: Props) {
             />
             <IconButton className='mr-8' onClick={handleFilter}> <FontAwesomeIcon icon={faMagnifyingGlass} size="xs" /> </IconButton>
           </div>
-          <div className="my-8 flex gap-0">
+          <div className="flex gap-0">
             <Select 
               onChange={handleSortChange}
               className="p-3 my-0"
               containerClassName='my-0 flex-1'
               id="sort-order-filter"
-              options={[{value:"recent", text:t("sort.recent")}, {value:"more_comments", text:t("sort.most_commented")}, {value:"less_comments", text:t("sort.least_commented")}]}
+              options={[
+                {value:"recent", text:t("sort.recent")}, 
+                {value:"more_comments", text:t("sort.most_commented")}, 
+                {value:"less_comments", text:t("sort.least_commented")},
+                {value:"more_views", text:t("sort.most_viewed")}, 
+                {value:"less_views", text:t("sort.least_viewed")}
+              ]}
             />
             
           </div>
