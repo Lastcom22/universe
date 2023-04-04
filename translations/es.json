@@ -55,5 +55,8 @@
     "title-evaluation-viability": "Evaluación de viabilidad",
     "title-evaluation-technical": "Evaluación técnica",
     "no-evaluations": "Aún no hay evaluaciones"
+  },
+  "IdeaComment": {
+    "comment-title": "Comentarios"
   }
 }
