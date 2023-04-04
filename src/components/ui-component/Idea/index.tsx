@@ -43,12 +43,12 @@ const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 			<p className=''>{idea.description}</p>
 		</div>
 
-        <div className="flex flex-row rounded-b-xl bg-background h-18 border-t">
-			<div className="flex flex-wrap flex-row items-center text-center basis-1/2 p-2">
-				<NameWithInitial name={idea.createdBy.name!}/>			
-			</div>
-			<div className='flex flex-col border-l '>
-				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} />
+        <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
+            <div className="flex flex-row items-center text-center basis-1/2">
+				<NameWithInitial name={idea.createdBy.name!} />
+            </div>
+			<div className='flex flex-col border-l'>
+				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>
 			</div>
         </div>
 		</Link>

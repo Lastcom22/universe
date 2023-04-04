@@ -16,8 +16,7 @@ const IdeaInfoCreatedPanel = ({idea}: {idea: IdeaView}) => {
 			</div>
 
 			<div className="text-xs bg-gray-100 p-4 text-primary">
-				<FontAwesomeIcon icon={faCalendar} size="sm" />
-				{idea.createdAt.toLocaleString('es-ES')}
+				<FontAwesomeIcon icon={faCalendar} size="sm" /> {idea.createdAt.toLocaleDateString('es-ES')}
 			</div>
 		</div>
 	);

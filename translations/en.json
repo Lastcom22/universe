@@ -73,6 +73,12 @@
     "created-at-title": "Life cycle state",
     "created-at-since": "",
     "created-at-months": "months ago idea marked as"
+  },
+  "IdeaEvaluations": {
+    "button-average-score": "Average score",
+    "title-evaluation-viability": "Evaluación de viabilidad",
+    "title-evaluation-technical": "Evaluación técnica",
+    "no-evaluations": "No evaluations yet"
   }
 }
 
