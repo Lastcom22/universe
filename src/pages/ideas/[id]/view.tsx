@@ -11,19 +11,17 @@ import Loader from '@/components/ui-component/Loader';
 import SidebarIdeaDetail from '@/components/ui-component/SidebarIdeaDetail';
 import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 
-
 const View = ({}) => {
   const t = useTranslations('Idea');
 
   //const { data, isLoading } = api.ideas.getAll.useQuery();
-
 
   const router = useRouter();
   const idIdea = router.query.id;
 
   const { data: ideaData, isLoading } = api.ideas.get.useQuery({ id: idIdea });
 
-  const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
+  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   if (isLoading || lifeCycleGroupIsLoading) {
     return <Loader />;
@@ -31,14 +29,14 @@ const View = ({}) => {
 
   return (
     <>
-      <div className='w-full max-w-6xl flex flex-col'>
+      <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea />
-        <div className='flex flex-row mb-5'>
-          <IdeaDetail idea={ideaData}/>
+        <div className="mb-5 flex flex-row">
+          <IdeaDetail idea={ideaData} />
           <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData} />
         </div>
         <div>
-          <IdeaEvaluations idea={ideaData}/>
+          <IdeaEvaluations idea={ideaData} />
         </div>
       </div>
     </>
@@ -46,7 +44,7 @@ const View = ({}) => {
 };
 
 View.getLayout = function getLayout(page: ReactElement) {
-    return <Layout>{page}</Layout>;
+  return <Layout>{page}</Layout>;
 };
 
 View.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', ...Layout.messages];
@@ -54,9 +52,7 @@ View.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaE
 export default View;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-
   const messages = await getUserLocaleMessages(context, View.messages);
-
 
   return {
     props: {

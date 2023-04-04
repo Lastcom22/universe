@@ -7,16 +7,15 @@ import SearchIdea from '@/components/ui-component/Searcher/SearchIdea';
 import Loader from '@/components/ui-component/Loader';
 
 const Ideas = ({}) => {
-
   const { data, isLoading } = api.ideas.getAll.useQuery();
-  const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
+  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   if (isLoading || lifeCycleGroupIsLoading) {
     return <Loader />;
   }
 
   return (
-    <div className='w-full max-w-6xl'>
+    <div className="w-full max-w-6xl">
       <SearchIdea details={data} lifeCycleGroupData={lifeCycleGroupData}></SearchIdea>
     </div>
   );
