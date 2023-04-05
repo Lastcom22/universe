@@ -11,7 +11,6 @@ import { useTranslations } from 'next-intl';
 const Google = '/assets/images/icons/social-google.svg';
 const Azure = '/assets/images/icons/social-azure.svg';
 
-
 const GoogleButton = ({ provider }: { provider: Provider }) => {
   const t = useTranslations('Login');
   return (
@@ -28,26 +27,25 @@ const GoogleButton = ({ provider }: { provider: Provider }) => {
 
 const AzureButton = ({ provider }: { provider: Provider }) => {
   const t = useTranslations('Login');
-	return (
-	  <Grid item xs={12}>
-		<Button disableElevation fullWidth onClick={() => signIn(provider.id)} size="large" variant="outlined">
-		  <Box sx={{ display: 'flex', mr: { xs: 1, sm: 2 }, width: 20, height: 20, marginRight: 16 }}>
-			<Image src={Azure} alt="Berry Dashboard" layout="intrinsic" width={16} height={16} />
-		  </Box>
-		  {t('azure')}
-		</Button>
-	  </Grid>
-	);
-  };
-
+  return (
+    <Grid item xs={12}>
+      <Button disableElevation fullWidth onClick={() => signIn(provider.id)} size="large" variant="outlined">
+        <Box sx={{ display: 'flex', mr: { xs: 1, sm: 2 }, width: 20, height: 20, marginRight: 16 }}>
+          <Image src={Azure} alt="Berry Dashboard" layout="intrinsic" width={16} height={16} />
+        </Box>
+        {t('azure')}
+      </Button>
+    </Grid>
+  );
+};
 
 function getProviderButton(provider: Provider) {
   switch (provider.id) {
     case 'google': {
-     	return <GoogleButton key={provider.id} provider={provider} />;
+      return <GoogleButton key={provider.id} provider={provider} />;
     }
     case 'azure-ad': {
-		return <AzureButton key={provider.id} provider={provider} />;
+      return <AzureButton key={provider.id} provider={provider} />;
     }
     case 'email': {
       return <EmailLogin provider={provider} />;
@@ -56,8 +54,6 @@ function getProviderButton(provider: Provider) {
       return <></>;
   }
 }
-
-
 
 const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
   if (!providers) return null;
@@ -74,14 +70,15 @@ const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
 
   return (
     <>
-      <div className='w-[25%] bg-white px-10 py-10 flex justify-center flex-col gap-10'>
-        <h1 className={`w-full border-b mb-5 pb-5`}>{t('title')}</h1>
-        {getProviderButton(googleProvider)}
-        {getProviderButton(azureProvider)}
+      <div className="flex w-[25%] flex-col justify-center gap-5 bg-white px-10 py-10">
+        <h1 className={`w-full border-b pb-5`}>{t('title')}</h1>
+        <div className='pt-5 gap-5 flex flex-col'>
+          {getProviderButton(googleProvider)}
+          {getProviderButton(azureProvider)}
+        </div>
       </div>
     </>
   );
 };
-
 
 export default Login;
