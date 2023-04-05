@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Layout from '@/layout';
 import { type ReactElement } from 'react';
 import { type GetServerSidePropsContext } from 'next';
@@ -12,8 +13,7 @@ import SidebarIdeaDetail from '@/components/ui-component/SidebarIdeaDetail';
 import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 import { useSession } from 'next-auth/react';
 import IdeaComment from '@/components/ui-component/IdeaComment';
-import { useEffect } from 'react';
-import { IdeaView } from '@/components/ui-component/Idea';
+import useOnMountEffect from '@/hooks/useOnMountEffect';
 
 const View = ({}) => {
   const t = useTranslations('Idea');
@@ -24,40 +24,20 @@ const View = ({}) => {
   const { data } = useSession();
   const user = data?.user;
 
-  const idIdea = router.query.id;
+  const idIdea = router.query.id as string;
 
-  const { data: ideaData, isLoading } = api.ideas.get.useQuery({ id: idIdea });
+  const { data: ideaData, isLoading, refetch } = api.ideas.get.useQuery({ id: idIdea });
 
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
 
-	const { data: ideaToUserData, isLoading: ideaToUserIsLoading} = api.ideaToUser.get.useQuery({ userId: user.id, ideaId: idIdea });
+	const { data: ideaToUserData, isLoading: ideaToUserIsLoading} = api.ideaToUser.get.useQuery({ userId: user!.id, ideaId: idIdea });
   
+  const increaseViews = api.ideas.increaseViews.useMutation()
 
-  const updateViewsIdea = api.ideas.update.useMutation()
-
-  // if (!isLoading) {
-  //   const totalViews = ideaData?.totalViews;
-  //     console.log("Entrooooo")
-  //     console.log(totalViews)
-  //     updateViewsIdea.mutate({
-  //       id: idIdea,
-  //       totalViews: totalViews+1,
-  //     }); 
-  // }
-  //
-  // useEffect(() => {
-  //   const onCompleted = (ideaData: IdeaView) => { 
-  //     const totalViews = ideaData?.totalViews;
-  //     console.log("Entrooooo")
-  //     console.log(totalViews)
-  //     updateViewsIdea.mutate({
-  //       id: idIdea,
-  //       totalViews: totalViews+1,
-  //     }); 
-  //   };
-    
-  // }, [ideaData]);
-
+  useOnMountEffect(() => {
+    increaseViews.mutate({id: idIdea, userId: user!.id})
+    refetch().catch((err) => {console.log(err)})    
+  }, [])
   
 
   if (isLoading || lifeCycleGroupIsLoading || ideaToUserIsLoading) {
@@ -65,13 +45,17 @@ const View = ({}) => {
   }
   
 
+  if (!ideaData) {
+    return null
+  }
+
   return (
     <>
       <div className='w-full max-w-6xl flex flex-col'>
         <BreadcrumbsIdea />
         <div className='flex flex-row mb-5'>
           <IdeaDetail idea={ideaData}/>
-          <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData} ideaToUser={ideaToUserData} />
+          <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData ?? []} ideaToUser={ideaToUserData ?? undefined} />
         </div>
         <div>
           <IdeaEvaluations idea={ideaData}/>

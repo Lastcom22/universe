@@ -14,7 +14,7 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
-  get: protectedProcedure.input(z.object({id: z.string()})).query(({ ctx, input }) => {
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
@@ -45,11 +45,11 @@ export const ideasRouter = createTRPCRouter({
       });
 
       if (!initialStatus) {
-        throw new Error("No initial status found")
+        throw new Error('No initial status found');
       }
 
       if (!initialStatus) {
-        throw new Error("No initial status found")
+        throw new Error('No initial status found');
       }
 
       return ctx.prisma.idea.create({
@@ -83,6 +83,48 @@ export const ideasRouter = createTRPCRouter({
         }
       });
     }),
+  increaseViews: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        userId: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { id, userId } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        const idea = await tx.idea.findUniqueOrThrow({
+          where: {
+            id
+          }
+        });
+        
+        await tx.ideaToUser.upsert({
+          create: {
+            userId: userId,
+            ideaId: id,
+            hasView: true,
+            hasLiked: false,
+          },
+          update: {
+            hasView: true
+          },
+          where: {
+            userId_ideaId: {userId, ideaId: id}
+          }
+        })
+
+        return tx.idea.update({
+          data: {
+            totalViews: idea.totalViews + 1
+          },
+          where: {
+            id
+          }
+        });
+        
+      });
+    }),
   update: protectedProcedure
     .input(
       z.object({
@@ -97,15 +139,14 @@ export const ideasRouter = createTRPCRouter({
         isPromising: z.boolean().optional(),
         totalComments: z.number().optional(),
         totalViews: z.number().optional(),
-        totalLikes: z.number().optional(),
-
+        totalLikes: z.number().optional()
       })
     )
     .mutation(({ ctx, input }) => {
       const { id, ...data } = input; //category
       return ctx.prisma.idea.update({
         data: {
-          ...data,
+          ...data
           // category: {
           //   upsert: {
           //     create: category,

@@ -24,7 +24,7 @@ export type IdeaToUserView = (IdeaToUser)
 export interface IdeaProps {
 	idea: IdeaView,
 	lifeCycleGroup: LifeCycleGroupView[]
-	ideaToUser: IdeaToUser
+	ideaToUser?: IdeaToUser
 }
 
 const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {

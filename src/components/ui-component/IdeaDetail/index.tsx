@@ -44,7 +44,7 @@ const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 				
 				<div className="w-1/3 mt-7">
 					<h2 className="mb-2">{t("attachments")} </h2>
-					<div className="rounded border shadow-md bg-white p-3">
+					<div className="rounded border shadow-md bg-white p-3 text-gray-500 text-sm w-60">
 					<FontAwesomeIcon icon={faFile} />
 					{t("attachments")} 
 					</div>

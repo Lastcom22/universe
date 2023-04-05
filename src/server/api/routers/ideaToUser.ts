@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import {  z } from 'zod';
 
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
@@ -26,59 +27,89 @@ export const ideaToUserRouter = createTRPCRouter({
       }
     });
   }),
-  // create: protectedProcedure
-  //   .input(
-  //     z.object({
-  //       title: z.string(),
-  //       description: z.string(),
-  //       categoryId: z.string()
-  //     })
-  //   )
-  //   .mutation(async ({ ctx, input }) => {
-  //     const { categoryId, ...data } = input;
-  //     const initialStatus = await ctx.prisma.lifeCycle.findFirst({
-  //       where: {
-  //         isInitial: true
-  //       }
-  //     });
+  addVote: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        userId: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { id, userId } = input;
+      
+      return ctx.prisma.$transaction(async (tx) => {
+        const idea = await tx.idea.findUniqueOrThrow({
+          where: {
+            id
+          }
+        });
+        await tx.ideaToUser.upsert({
+          create: {
+            userId: userId,
+            ideaId: id,
+            hasView: true,
+            hasLiked: false, 
+            hasVoted: true,
+          },
+          update: {
+            hasVoted: true
+          },
+          where: {
+            userId_ideaId: {userId, ideaId: id}
+          }
+        })
+        return tx.idea.update({
+          data: {
+            // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
+            totalVotes: idea.totalVotes + 1
+          },
+          where: {
+            id
+          }
+        });
 
-  //     if (!initialStatus) {
-  //       throw new Error("No initial status found")
-  //     }
+      });
+    }),
+  addLike: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        userId: z.string(),
+        likeActivated: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { id, userId, likeActivated } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        const idea = await tx.idea.findUniqueOrThrow({
+          where: {
+            id
+          }
+        });
+        await tx.ideaToUser.upsert({
+          create: {
+            userId: userId,
+            ideaId: id,
+            hasView: true,
+            hasLiked: true, 
+            hasVoted: false,
+          },
+          update: {
+            hasLiked: !likeActivated
+          },
+          where: {
+            userId_ideaId: {userId, ideaId: id}
+          }
+        })
+        return tx.idea.update({
+          data: {
+            totalLikes: idea.totalLikes + 1
+          },
+          where: {
+            id
+          }
+        });
 
-  //     if (!initialStatus) {
-  //       throw new Error("No initial status found")
-  //     }
-
-  //     return ctx.prisma.idea.create({
-  //       data: {
-  //         ...data,
-  //         authors: {
-  //           connect: {
-  //             id: ctx.session.user.id
-  //           }
-  //         },
-  //         createdBy: {
-  //           connect: {
-  //             id: ctx.session.user.id
-  //           }
-  //         },
-  //         updatedBy: {
-  //           connect: {
-  //             id: ctx.session.user.id
-  //           }
-  //         },
-  //         category: {
-  //           connect: {
-  //             id: categoryId
-  //           }
-  //         },
-  //         status: {
-  //           connect: {
-  //             id: initialStatus.id
-  //           }
-  //         }
-  //       }
-  //     });
-  //   })
+      });
+    }),
 });

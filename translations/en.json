@@ -56,7 +56,7 @@
     "title": "Title",
     "type": "Type",
     "description": "Description",
-    "attachments": "Attachments"
+    "attachments": "Adjuntos"
   },
   "IdeaInfoAuthor": {
     "created-by": "Created by"
@@ -73,6 +73,10 @@
     "no-evaluations": "No evaluations yet"
   },
   "IdeaComment": {
+    "comment-info-additional":"Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
+    "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
+    "comment-placeholder":"Mi opinion sobre la idea es....",
+    "comment-send": "Enviar comentario",
     "comment-title": "Comentarios"
   }
 }
