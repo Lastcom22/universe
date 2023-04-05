@@ -41,10 +41,11 @@ const Select = React.forwardRef(
           }}
           name=""
           id={id}
+          defaultValue={defaultValue}
         >
           {options.map((elem: OptionType) => {
             return (
-              <option key={elem.value} value={elem.value} selected={defaultValue === elem.value}>
+              <option key={elem.value} value={elem.value} >
                 {elem.text}
               </option>
             );

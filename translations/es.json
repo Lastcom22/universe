@@ -36,6 +36,16 @@
     "view_more_ideas": "Ver más ideas"
   },
   "Ideas": {
+    "pagination": {
+      "button":{
+        "first": "Primera",
+        "prev":"Anterior",
+        "next":"Siguiente",
+        "last":"Última"
+      },
+      "show": "Mostrando",
+      "for": "ideas de"
+    },
     "description": "Explorar ideas",
     "sort": {
       "recent": "Ordenar por mas reciente",

@@ -27,28 +27,29 @@ export interface IdeaProps {
 
 const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 	const views = 0
+	const maxLengthDescription = 200;
 
-	return <div className="border hover:shadow-md rounded-b-lg">
+	return <div className="border hover:shadow-md rounded-lg">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
 		<div className="bg-red-700 text-white grid justify-items-end rounded-t-lg" >
 			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
 		
 		<div>		
-			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
+			<Image alt={idea.category?.name ?? "imagen"} src={idea.category?.image ?? ""} width={310} height={100}/>
 		</div>
 		<div className="pt-3 h-60 overflow-auto bg-white px-4">
-			<p className="text-xs h-5">{idea.category.name}</p>
+			<p className="text-xs h-5">{idea.category?.name}</p>
 			<h2 className="text-xl h-16">{idea.title}</h2>
-			<p className=''>{idea.description}</p>
+			<p className=''>{idea.description.slice(0,maxLengthDescription)}{idea.description.length>maxLengthDescription?"...":""}</p>
 		</div>
 
         <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
             <div className="flex flex-row items-center text-center basis-1/2">
-				<NameWithInitial name={idea.createdBy.name!} />
+				<NameWithInitial name={idea.createdBy?.name!} />
             </div>
 			<div className='flex flex-col border-l'>
-				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>
+				<IdeaLifeCycle currentCycle={idea.status?.name} groupCycles={lifeCycleGroup} size='xs'/>
 			</div>
         </div>
 		</Link>
