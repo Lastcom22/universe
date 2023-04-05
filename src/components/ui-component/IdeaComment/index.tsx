@@ -1,6 +1,6 @@
 import Layout from '@/layout';
 import Button from '../Button';
-import { TextField } from '@mui/material';
+import { TextareaAutosize } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { IdeaView } from '../Idea';
 
@@ -12,14 +12,14 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
             <h2 className="w-1/4 text-xl mb-5">{t("comment-title")}</h2>
             <div className="rounded border shadow-md bg-white p-5">
               <div className="flex flex-row">
-                  <TextField className="w-3/4" placeholder={"Mi opinion sobre la idea es...."} />
-                <div className="w-1/4 bg-blue-100 border-t border-b border-blue-500 decoration-cyan-300 px-4 py-3 ml-3" role="alert">
-                    <p className="font-bold">Informational message</p>
-                    <p className="text-sm">Some additional text to explain said message.</p>
+                  <TextareaAutosize className="w-3/4 text-xs" minRows={3} maxRows={5}placeholder={t("comment-placeholder")} />
+                <div className="w-1/4 bg-cyan-50 text-sky-600 px-4 py-3 ml-3" role="alert">
+                    <p className="text-xs border-b-1">{t("comment-info")}</p>
+                    <p className="text-xs">{t("comment-info-additional")}</p>
                 </div>
               </div>
               <div className="w-3/4 text-right">
-                <Button label="Enviar comentario" />
+                <Button label={t("comment-send")} />
               </div>
             </div>
         </div>
