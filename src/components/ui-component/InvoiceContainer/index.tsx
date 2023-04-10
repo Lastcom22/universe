@@ -1,6 +1,5 @@
-import React from "react"
 import Image from "next/image"
-import { ReactElement } from "react"
+import { type ReactElement } from "react"
 
 interface InvoiceContainerProps {
     image?: string
