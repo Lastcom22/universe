@@ -3,6 +3,7 @@ import { exampleRouter } from "@/server/api/routers/example";
 import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
 import { lifeCycleGroupRouter } from "./routers/lifeCycleGroup";
+import { ideaToUserRouter } from "./routers/ideaToUser";
 
 /**
  * This is the primary router for your server.
@@ -13,7 +14,8 @@ export const appRouter = createTRPCRouter({
   example: exampleRouter,
   users: usersRouter,
   ideas: ideasRouter,
-  lifeCycleGroup: lifeCycleGroupRouter
+  lifeCycleGroup: lifeCycleGroupRouter,
+  ideaToUser: ideaToUserRouter,
 });
 
 // export type definition of API

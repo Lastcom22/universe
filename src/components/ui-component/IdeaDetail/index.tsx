@@ -12,9 +12,7 @@ const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 				<div className="rounded border shadow-md bg-white p-10 mb-5">
 					<p>{idea.description}</p>
 				</div>
-				{/* if idea has idea extra fields show this box
 				
-					titulo, tipo, descripcion */}
 				<div className="rounded border shadow-md bg-white p-10">
 					<div className="mb-5">
 						<p>{t("title")} </p>
@@ -43,7 +41,7 @@ const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 				
 				<div className="w-1/3 mt-7">
 					<h2 className="mb-2">{t("attachments")} </h2>
-					<div className="rounded border shadow-md bg-white p-3">
+					<div className="rounded border shadow-md bg-white p-3 text-gray-500 text-sm w-60">
 					<FontAwesomeIcon icon={faFile} />
 					{t("attachments")} 
 					</div>

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type NavItemType } from '@/types';
 import { List, Typography } from '@mui/material';
 import NavItem from './NavItem';
@@ -11,7 +10,7 @@ const NavGroup = ({ item }: NavGroupProps) => {
   const items = item.children?.map((menu) => {
 	
     if (menu.type === 'item') {
-      return <NavItem key={menu.id} item={menu} level={1} parentId={item.id!} />;
+      return <NavItem key={menu.id} item={menu} level={1} parentId={item.id || ""} />;
     }
     return (
       <Typography key={item.id} variant="h6" color="error" align="center">

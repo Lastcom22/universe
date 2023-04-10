@@ -22,7 +22,7 @@ const IdeaLifeCycle = ({currentCycle, groupCycles, detailView, size} : Props ) =
 					{groupCycles?.map((life, l) => {
 						return(
 							<div key={life.lifeCycle[0]?.id} className="flex flex-row align-center items-center">
-								<div className={`rounded-full m-1 ${currentCycle == life.lifeCycle[0]?.name ? "bg-green-500" : "bg-gray-500"} ${detailView ? 'h-4 w-4':'h-2 w-2'}`}></div>
+								<div className={`rounded-full m-1 ${currentCycle == life.lifeCycle[0]?.name ? "bg-primary" : "bg-gray-500"} ${detailView ? 'h-4 w-4':'h-2 w-2'}`}></div>
 								<div className="self-center text-xs text-slate-400 m-1">{l !== groupCycles.length - 1 ? <FontAwesomeIcon icon={faChevronRight} size={size} /> : ''}</div>
 							</div>
 						)
