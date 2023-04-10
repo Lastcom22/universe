@@ -34,7 +34,7 @@ const Idea = ({ idea, lifeCycleGroup }: IdeaProps) => {
         </div>
 
         <div>
-          <Image alt={idea.category?.name} src={idea.category?.image ?? ''} width={310} height={100} />
+          <Image alt={idea.category?.name} src={idea.category?.image || ''} width={310} height={100} />
         </div>
         <div className="h-60 overflow-auto bg-white px-4 pt-3">
           <p className="h-5 text-xs">{idea.category?.name}</p>

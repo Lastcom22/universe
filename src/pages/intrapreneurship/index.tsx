@@ -1,13 +1,9 @@
 import Layout from '@/layout';
 import { type ReactElement } from 'react';
-import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/server/auth';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
-import { useRouter } from 'next/router';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import ImageWithCols from '@/components/ui-component/ImageWithCols';
 import TitleWithSubtitle from '@/components/ui-component/TitleWithSubtitle';
@@ -16,7 +12,6 @@ import ArticleCols from '@/components/ui-component/ArticleCols';
 const Intrapreneurship = () => {
   const users = api.example.getAll.useQuery();
   const t = useTranslations('Intrapreneurship');
-  const { locale } = useRouter();
 
   if (users.isLoading) {
     return <Loader />;
@@ -102,8 +97,7 @@ export default Intrapreneurship;
 // which will make the page static and cacheable
 // messages are a good prop to pass through this function too.
 
-export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const session = await getServerSession(context.req, context.res, authOptions);
+export async function getServerSideProps() {
   const messages = await getLocaleMessages('en', Intrapreneurship.messages);
 
   return {

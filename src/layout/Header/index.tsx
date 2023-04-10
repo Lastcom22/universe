@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Box } from '@mui/material';
 import Link from 'next/link';
 import { lazy } from 'react';
@@ -8,7 +7,6 @@ import ProfileSection from './ProfileSection';
 const MenuList = lazy(() => import('./MenuList'));
 
 const Header = ({ empty, unauthorized}: { empty?: boolean, unauthorized?:boolean }) => {
-  const [open, setOpen] = useState(false);
 
   return (
     <div className="w-full justify-items-center">

@@ -187,7 +187,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     if (!user.isBlocked) return acc;
     return acc + 1;
   }, 0);
-  const totalUsers = users.reduce((acc, user) => {
+  const totalUsers = users.reduce((acc, _) => {
     return acc + 1;
   }, 0);
 

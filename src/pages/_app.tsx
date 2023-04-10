@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { NextPage } from 'next';
 import type { ReactElement, ReactNode } from 'react';
 import { type NextWebVitalsMetric, type AppProps } from 'next/app';

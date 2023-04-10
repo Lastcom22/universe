@@ -11,7 +11,7 @@ interface NavItemProps {
   level: number;
   parentId: string;
 }
-const NavItem = ({ item, level, parentId }: NavItemProps) => {
+const NavItem = ({ item, parentId }: NavItemProps) => {
   const t = useTranslations(`Header.${parentId}`);
   
   const isSelected = false;
