@@ -75,6 +75,13 @@
     "title-evaluation-technical": "Evaluación técnica",
     "no-evaluations": "Aún no hay evaluaciones"
   },
+  "IdeaComment": {
+    "comment-info-additional":"Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
+    "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
+    "comment-placeholder":"Mi opinion sobre la idea es....",
+    "comment-send": "Enviar comentario",
+    "comment-title": "Comentarios"
+  },
   "Home": {
     "title": "Universe",
     "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
