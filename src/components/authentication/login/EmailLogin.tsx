@@ -1,5 +1,5 @@
 import React, { useState, type ChangeEvent } from 'react';
-import { TextField } from '@mui/material';
+import { Checkbox, FormControlLabel, TextField } from '@mui/material';
 import { signIn } from 'next-auth/react';
 import { type Provider } from 'next-auth/providers';
 import Button from '@/components/ui-component/Button';
@@ -26,14 +26,28 @@ const EmailLogin = ({ provider }: Props) => {
     } else {
       // update email
       setEmail(value);
-	  setEmailError('')
+      setEmailError('');
     }
   };
 
   return (
     <>
-      <TextField value={email} onChange={handleEmailChange} placeholder={'email'} error={!!emailError} helperText={emailError}/>
-      <Button label="Sign in" onClick={doLogin} />
+      <div>
+        <div className="pb-4">
+          <div className="flex w-full flex-col gap-4">
+            <TextField value={email} onChange={handleEmailChange} placeholder={'Email'} error={!!emailError} helperText={emailError} />
+            <TextField value={''} placeholder={'Contraseña'} />{' '}
+          </div>
+          <FormControlLabel
+            control={
+              <Checkbox size='small' />
+            }
+            label="Remember me"
+          />
+        </div>
+
+        <Button label="Sign in" onClick={doLogin} fullW />
+      </div>
     </>
   );
 };
