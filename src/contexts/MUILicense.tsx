@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
 import { LicenseInfo } from '@mui/x-license-pro';
 import { env } from '@/env.mjs';

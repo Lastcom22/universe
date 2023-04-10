@@ -20,7 +20,7 @@ function Widgets() {
       .then((res) => res.json())
       .then((widgets: { [path: string]: string[] }) => setWidgetEntries(widgets))
       .catch((err) => logger.error(err));
-  }, []);
+  }, [logger]);
 
   const widgetList = new Map<string, string[]>(Object.entries(widgetEntries));
   const widgets = widgetList.get(route.pathname) ?? [];

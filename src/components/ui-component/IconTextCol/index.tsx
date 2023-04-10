@@ -1,4 +1,3 @@
-import React, { ReactElement } from "react"
 import Image from "next/image"
 
 interface IconTextColProps {

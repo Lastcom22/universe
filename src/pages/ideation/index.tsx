@@ -1,6 +1,5 @@
 import Layout from '@/layout';
 import { type ReactElement } from 'react';
-import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
@@ -45,7 +44,7 @@ export default Ideation;
 // which will make the page static and cacheable
 // messages are a good prop to pass through this function too.
 
-export async function getServerSideProps(context: GetServerSidePropsContext) {
+export async function getServerSideProps() {
   const messages = await getLocaleMessages('en', Ideation.messages);
 
   return {

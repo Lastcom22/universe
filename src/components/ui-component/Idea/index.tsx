@@ -1,4 +1,5 @@
-import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@prisma/client';
+import { Idea} from '@prisma/client';
+import type { User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import Image from 'next/image';
@@ -12,7 +13,6 @@ export type IdeaView = (Idea & {
   })
 
 const Idea = ({idea}: {idea: IdeaView}) => {
-	const views = 0
 	
 	return <div className="w-1/4 rounded border">
 		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
