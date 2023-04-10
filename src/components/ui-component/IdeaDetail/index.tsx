@@ -1,0 +1,54 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-svg-icons';
+import type { IdeaView } from '../Idea';
+import { useTranslations } from 'next-intl';
+
+const IdeaDetail = ({idea}: {idea: IdeaView}) => {
+	const t = useTranslations('IdeaDetail');
+	return (
+		<>
+			<div className='w-3/4 flex flex-col mr-5'>
+				<h2 className="w-1/4 text-xl mb-5">{idea.title}</h2>
+				<div className="rounded border shadow-md bg-white p-10 mb-5">
+					<p>{idea.description}</p>
+				</div>
+				
+				<div className="rounded border shadow-md bg-white p-10">
+					<div className="mb-5">
+						<p>{t("title")} </p>
+						<p>{idea.title}</p>
+					</div>
+					<div className="mb-5">
+						<p>{t("type")} </p>
+						<p>{idea.category.name}</p>
+					</div>
+					<div className="mb-5">
+						<p>{t("description")} </p>
+						<p>{idea.description}</p>
+					</div>
+				</div>
+
+				<div className='flex flex-row mt-5'>
+					<div className="text-xs w-1/2">
+						{t("duplicated")} 
+						<span className='px-2'><FontAwesomeIcon icon={faCopy} /></span>
+					</div>
+					<div className="text-xs w-1/2 text-end">
+						{t("inappropriate")}
+						<span className='px-2'><FontAwesomeIcon icon={faTriangleExclamation} /></span>
+					</div>
+				</div>
+				
+				<div className="w-1/3 mt-7">
+					<h2 className="mb-2">{t("attachments")} </h2>
+					<div className="rounded border shadow-md bg-white p-3 text-gray-500 text-sm w-60">
+					<FontAwesomeIcon icon={faFile} />
+					{t("attachments")} 
+					</div>
+				</div>
+			</div>
+		</>
+	);
+};
+
+export default IdeaDetail;

@@ -1,7 +1,10 @@
-import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@prisma/client';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
+import { type Idea } from '@prisma/client';
+import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
 import Image from 'next/image';
+import Link from 'next/link';
+import IdeaLifeCycle from './IdeaLifeCycle';
+import IdeaStatisticsBar from '../IdeaStatisticsBar';
+import NameWithInitial from '../NameWithInitial';
 
 export type IdeaView = (Idea & {
 	createdBy: User;
@@ -9,40 +12,55 @@ export type IdeaView = (Idea & {
 	status: LifeCycle;
 	comments: Comment[];
 	userInteractions: IdeaToUser[];
-  })
+})
 
-const Idea = ({idea}: {idea: IdeaView}) => {
-	const views = 0
-	
-	return <div className="w-1/4 rounded border">
+export type LifeCycleGroupView = (LifeCycleGroup & {
+    lifeCycle: LifeCycle[];
+})
+
+export type IdeaToUserView = (IdeaToUser)
+
+export interface IdeaProps {
+	idea: IdeaView,
+	lifeCycleGroup: LifeCycleGroupView[]
+	ideaToUser?: IdeaToUser
+}
+
+const IdeaComponent = ({idea, lifeCycleGroup}: IdeaProps) => {
+	const maxLengthDescription = 200;
+
+	return <div className="rounded border hover:shadow-md">
+		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
 		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
-			<div>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faEye} size="xs" /> {idea.totalViews}</span>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faComment} size="xs" /> {idea.totalComments}</span>
-				<span className="mr-1.5"><FontAwesomeIcon icon={faThumbsUp} size="xs" /> {idea.totalLikes} </span>
-			</div>
+			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
-		<div>		
 		
+		<div>
 			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
 		</div>
-		<div className="pt-3 h-72 bg-white px-4">
+		<div className="pt-3 h-60 overflow-auto bg-white px-4">
 			<p className="text-xs h-5">{idea.category.name}</p>
 			<h2 className="text-xl h-16">{idea.title}</h2>
-			<p>{idea.description}</p>
+			<p className="">
+				{idea.description.slice(0, maxLengthDescription)}
+				{idea.description.length > maxLengthDescription ? '...' : ''}
+			</p>
 		</div>
 
-        <div className="flex flex-row rounded-b bg-background h-14 rounderd-b border-t">
+        <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
             <div className="flex flex-row items-center text-center basis-1/2">
-                <span className="h-6 w-6 rounded-full text-white bg-teal-600 m-1">A</span>
-                <p className="text-xs">{idea.createdBy.name}</p>
+				<div className="flex basis-1/2 flex-row items-center text-center">
+					<NameWithInitial name={idea.createdBy?.name || ''} />
+				</div>
+				<p className="text-xs">{idea.createdBy.name}</p>
             </div>
-            <div className="flex flex-row items-center text-center border-l basis-1/2 p-2">
-                <span className="h-6 w-6 rounded-full text-white bg-slate-300 m-1">A</span>
-                <p className="text-xs">{idea.status.name}</p>
-            </div>
+			<div className='flex flex-col border-l'>
+				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>
+			</div>
         </div>
+		</Link>
 	</div>
+	
 };
 
-export default Idea;
+export default IdeaComponent;

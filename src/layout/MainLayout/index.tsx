@@ -15,7 +15,7 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
         <link rel="icon" href="/favicon.png" />
       </Head>
       <div className="m-auto w-full">
-        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-background" elevation={0}>
+        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0}>
           <Toolbar sx={{ p: '10px' }}>
             <Header />
           </Toolbar>
@@ -25,8 +25,8 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
             <Widgets />
           </Suspense>
         )}
-        <main className="flex min-h-screen flex-col items-center bg-background mt-10">
-          <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16 ">{children}</div>
+        <main className="flex min-h-screen flex-col items-center bg-background">
+          <div className="container mt-20 flex flex-col items-center justify-center gap-12 px-4 py-16 max-w-6xl">{children}</div>
         </main>
       </div>
     </>

@@ -1,5 +1,5 @@
 /* eslint-disable react/display-name */
-import React, { Ref, ExoticComponent, ReactElement } from 'react';
+import React, { type Ref, type ExoticComponent, type ReactElement } from 'react';
 
 // material-ui
 import { Collapse, Fade, Box, Grow, Slide, Zoom } from '@mui/material';
@@ -13,10 +13,10 @@ interface TSProps {
   in?: boolean;
   type?: string;
   direction?: 'up' | 'right' | 'left' | 'down';
-  [others: string]: any;
+  [others: string]: unknown;
 }
 
-const Transitions = React.forwardRef(({ children, position, sx, type, direction, ...others }: TSProps, ref: Ref<ExoticComponent>) => {
+const Transitions = React.forwardRef(({ children, position, type, direction, ...others }: TSProps, ref: Ref<ExoticComponent>) => {
   let positionSX = {
     transformOrigin: '0 0 0'
   };

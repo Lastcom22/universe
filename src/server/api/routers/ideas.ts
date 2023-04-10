@@ -1,10 +1,54 @@
 import { z } from 'zod';
-
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
 export const ideasRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.idea.findMany({
+  getAll: protectedProcedure.input(z.object({
+    take: z.number().optional(),
+    skip: z.number().optional(),
+    filters: z.object({
+      AND: z.array(z.object({
+        OR: z.array(z.object({
+          title: z.object({
+            contains: z.string().optional()
+          }).optional(),
+          description: z.object({
+            contains: z.string().optional()
+          }).optional(),
+        })).optional(),
+        statusId: z.string().optional()
+      }))
+    }).optional(),
+    sort: z.object({
+      totalComments: z.enum(["asc", "desc"]).optional(),
+      totalViews: z.enum(["asc", "desc"]).optional(),
+      createdAt: z.enum(["asc", "desc"]).optional()
+    }).optional()
+  }).optional())
+  .query(({ ctx, input }) => {
+    return ctx.prisma.$transaction([
+      ctx.prisma.idea.findMany({      
+        take: input?.take ?? 100,
+        skip: input?.skip ?? 0,
+        where: input?.filters ?? undefined,
+        orderBy: input?.sort ?? undefined,
+        include: {
+          category: true,
+          status: true,
+          comments: true,
+          userInteractions: true,
+          createdBy: true
+        }
+      }),
+      ctx.prisma.idea.count({
+        where: input?.filters ?? undefined,
+      })
+    ])
+  }),
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+    return ctx.prisma.idea.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
       include: {
         category: true,
         status: true,
@@ -31,11 +75,11 @@ export const ideasRouter = createTRPCRouter({
       });
 
       if (!initialStatus) {
-        throw new Error("No initial status found")
+        throw new Error('No initial status found');
       }
 
       if (!initialStatus) {
-        throw new Error("No initial status found")
+        throw new Error('No initial status found');
       }
 
       return ctx.prisma.idea.create({
@@ -68,5 +112,47 @@ export const ideasRouter = createTRPCRouter({
           }
         }
       });
-    })
+    }),
+  increaseViews: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        userId: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { id, userId } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        const idea = await tx.idea.findUniqueOrThrow({
+          where: {
+            id
+          }
+        });
+        
+        await tx.ideaToUser.upsert({
+          create: {
+            userId: userId,
+            ideaId: id,
+            hasView: true,
+            hasLiked: false,
+          },
+          update: {
+            hasView: true
+          },
+          where: {
+            userId_ideaId: {userId, ideaId: id}
+          }
+        })
+
+        return tx.idea.update({
+          data: {
+            totalViews: idea.totalViews + 1
+          },
+          where: {
+            id
+          }
+        });
+        
+      });
+    }),
 });

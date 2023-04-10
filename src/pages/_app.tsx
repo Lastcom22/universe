@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { NextPage } from 'next';
 import type { ReactElement, ReactNode } from 'react';
-import { NextWebVitalsMetric, type AppProps } from 'next/app';
+import { type NextWebVitalsMetric, type AppProps } from 'next/app';
 import { type Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
 import { Open_Sans } from 'next/font/google';

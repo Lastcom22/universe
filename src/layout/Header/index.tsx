@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Box } from '@mui/material';
 import Link from 'next/link';
 import { lazy } from 'react';
@@ -7,8 +6,7 @@ import ProfileSection from './ProfileSection';
 
 const MenuList = lazy(() => import('./MenuList'));
 
-const Header = ({ empty }: { empty?: boolean }) => {
-  const [open, setOpen] = useState(false);
+const Header = ({ empty, unauthorized}: { empty?: boolean, unauthorized?:boolean }) => {
 
   return (
     <div className="w-full justify-items-center">
@@ -29,7 +27,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
         <Box sx={{ flexGrow: 1 }} />
         {!empty && <MenuList />}
         <Box sx={{ flexGrow: 1 }} />
-        <ProfileSection />
+        {!unauthorized && <ProfileSection />}
       </div>
     </div>
   );
