@@ -89,7 +89,12 @@
     "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
     "comment-placeholder":"Mi opinion sobre la idea es....",
     "comment-send": "Enviar comentario",
-    "comment-title": "Comentarios"
+    "comment-title": "Comentarios",
+    "contribution-info-additional":"Consejos para una buena contribución: Aporta sugerencias de mejora de forma clara y concreta. También puedes sugerir posibles aplicaciones de la idea a otros ámbitos o sectores.",
+    "contribution-info":"La contribución es una aportación relevante sobre el contenido de la idea para mejorarla e incrementar su valor. El autor de la idea revisará tu contribución y podrá validarla para que se muestre de una manera destacada. Si es aceptada, recibirás reconocimiento como contribuidor.",
+    "contribution-placeholder":"Mi contribución a la idea es....",
+    "contribution-send": "Enviar contribución",
+    "contribution-title": "Contribuciones"
   },
   "Home": {
     "title": "Universe",

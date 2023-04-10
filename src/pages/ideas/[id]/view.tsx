@@ -12,7 +12,6 @@ import Loader from '@/components/ui-component/Loader';
 import SidebarIdeaDetail from '@/components/ui-component/SidebarIdeaDetail';
 import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 import { useSession } from 'next-auth/react';
-import IdeaComment from '@/components/ui-component/IdeaComment';
 import useOnMountEffect from '@/hooks/useOnMountEffect';
 
 const View = ({}) => {

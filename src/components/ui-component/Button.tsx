@@ -10,9 +10,10 @@ interface Props {
 	icon?: IconProp
 	largeBtn?: boolean
 	fullW? : boolean
+	type?: 'submit' | 'reset' | 'button' | undefined
 }
 
-const Button = ({label, primary, disabled, onClick, icon, largeBtn, fullW}: Props) => {
+const Button = ({label, primary, disabled, onClick, icon, largeBtn, fullW, type}: Props) => {
 	return <button className={`
     ${disabled ? 'bg-slate-300' : primary ? 'bg-primary' : 'bg-secondary'} 
 		${disabled ? 'hover:bg-slate-300' : primary ? 'hover:bg-accent-primary' : 'bg-accent-secondary'}
@@ -21,6 +22,7 @@ const Button = ({label, primary, disabled, onClick, icon, largeBtn, fullW}: Prop
 		text-white px-3 py-2 rounded  text-xs font-normal shadow-md shadow-slate-600
 
 	`} 
+		type={type}
 		onClick={onClick}
 	>{label}<span className="ml-2">{icon && <FontAwesomeIcon icon={icon}/>}</span></button>
 }

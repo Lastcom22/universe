@@ -217,6 +217,7 @@ model Comment {
     id String @id @default(cuid())
 
     body String @db.Text
+    isContribution Boolean   @default(false)
 
     user   User   @relation(fields: [userId], references: [id])
     userId String

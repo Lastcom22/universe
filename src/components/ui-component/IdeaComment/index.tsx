@@ -1,43 +1,84 @@
 import Button from '../Button';
 import { TextareaAutosize } from '@mui/material';
 import { Box, Tabs, Tab } from '@mui/material';
-import { useState } from 'react';
+import { TabPanel, TabContext, TabList } from '@mui/lab';
+import { FormEvent, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { IdeaView } from '../Idea';
 
 const IdeaComment = ({idea}: {idea: IdeaView}) => {
     const t = useTranslations('IdeaComment');
-    const [value, setValue] = useState(0);
+    const [value, setValue] = useState('1');
 
+
+    const handleChange = (event: React.SyntheticEvent, newValue: string) => {
+        setValue(newValue);
+    };
+
+    const handleSubmit = (e: React.SyntheticEvent) => {
+        e.preventDefault();
+        const target = e.target as typeof e.target & {
+          isContribution: {value: number}
+          comment: { value: string }
+        };
+        const isContribution = !!target.isContribution.value
+        const comment = target.comment.value 
+
+        // mutation
+      }
     return (
-      <div className="mt-10">
-          <h2 className="w-1/4 text-xl mb-5">{t("comment-title")}</h2>
-          <div className="rounded border shadow-md bg-white p-5">
-            <div>
-              {!idea.status.isInitial &&
-              <Tabs
-                indicatorColor="primary"
-                textColor="primary"
-                value={value}
-                onChange={(e, val) => setValue(val)}
-              >
-                <Tab label="Comments" />
-                <Tab label="Contributions" />
-              </Tabs>
-            }
-            </div>
-              <div className="flex flex-row">
-                <TextareaAutosize className="w-3/4 text-xs resize-none h-1 min-h-fit border-2 p-2" minRows={10} placeholder={t("comment-placeholder")} />
-                <div className="w-1/4 bg-cyan-50 text-sky-600 px-4 py-3 ml-3" role="alert">
-                    <p className="text-xs border-b-2 border-sky-200 pb-2">{t("comment-info")}</p>
-                    <p className="text-xs pt-2">{t("comment-info-additional")}</p>
+    <>
+        <div className="mt-10">
+            <h2 className="w-1/4 text-xl mb-5">{t("comment-title")}</h2>
+            <div className="rounded border shadow-md bg-white p-5">
+                <div>
+                    <TabContext value={value}>
+                        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                        <TabList onChange={handleChange} aria-label="lab API tabs example">
+                            <Tab label="Comments" value="1"/>
+                            {!idea.status.isInitial &&
+                                <Tab label="Contributions" value="2" />
+                            }
+                        </TabList>
+                        </Box>
+                        <TabPanel value="1">
+                            <form onSubmit={handleSubmit}>
+                                <div className="flex flex-row">
+                                    <input type="hidden" name="isContribution" value={undefined} />
+                                    <TextareaAutosize name="comment" className="w-3/4 text-xs resize-none h-1 min-h-fit border-2 p-2" minRows={10} placeholder={t("comment-placeholder")} />
+                                    <div className="w-1/4 bg-cyan-50 text-sky-600 px-4 py-3 ml-3" role="alert">
+                                        <p className="text-xs border-b-2 border-sky-200 pb-2">{t("comment-info")}</p>
+                                        <p className="text-xs pt-2">{t("comment-info-additional")}</p>
+                                    </div>
+                                </div>
+                                <div className="w-3/4 text-right mt-2">
+                                    <Button type="submit" label={t("comment-send")} />
+                                </div>
+                            </form>
+                        </TabPanel>
+                        <TabPanel value="2">
+                            <form onSubmit={handleSubmit}>
+                                <div className="flex flex-row">
+                                    <input type="hidden" name="isContribution" value={1}/>
+                                    <TextareaAutosize name="comment" className="w-3/4 text-xs resize-none h-1 min-h-fit border-2 p-2" minRows={10} placeholder={t("contribution-placeholder")} />
+                                    <div className="w-1/4 bg-cyan-50 text-sky-600 px-4 py-3 ml-3" role="alert">
+                                        <p className="text-xs border-b-2 border-sky-200 pb-2">{t("contribution-info")}</p>
+                                        <p className="text-xs pt-2">{t("contribution-info-additional")}</p>
+                                    </div>
+                                </div>
+                                <div className="w-3/4 text-right mt-2">
+                                    <Button type="submit" label={t("contribution-send")} />
+                                </div>
+                            </form>
+                        </TabPanel>
+                    </TabContext>
                 </div>
-              </div>
-            <div className="w-3/4 text-right mt-2">
-              <Button label={t("comment-send")} />
             </div>
-          </div>
-      </div>
+        </div>
+        <div>
+            
+        </div>            
+    </>
     );
 };
 
