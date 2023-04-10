@@ -12,7 +12,7 @@ export default function Layout({ variant = LAYOUT.main, children }: Props) {
     [LAYOUT.minimal]: <MinimalLayout>{children}</MinimalLayout>,
     [LAYOUT.noauth]: (
       <GuestGuard>
-        <MinimalLayout>{children}</MinimalLayout>
+        <MinimalLayout unauthorized>{children}</MinimalLayout>
       </GuestGuard>
     ),
     [LAYOUT.main]: (
