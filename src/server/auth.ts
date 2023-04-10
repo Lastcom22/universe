@@ -1,14 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { type GetServerSidePropsContext } from 'next';
-import { getServerSession, type NextAuthOptions, type DefaultSession, CallbacksOptions, Profile } from 'next-auth';
+import { getServerSession, type NextAuthOptions, type DefaultSession } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
 import AzureProvider from 'next-auth/providers/azure-ad';
-import EmailProvider from 'next-auth/providers/email';
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
 import type { Role } from '@prisma/client';
-import { Account } from 'next-auth';
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`

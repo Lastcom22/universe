@@ -1,7 +1,7 @@
-import { ReactElement } from "react"
+import { type ReactElement } from "react"
 
 interface Props {
-    title: String
+    title: string
     children?: ReactElement | ReactElement[]
 } 
 const ArticleWithTitle = ({title,children}: Props) => {

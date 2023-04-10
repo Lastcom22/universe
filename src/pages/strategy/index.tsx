@@ -17,7 +17,6 @@ import ParagraphImg from '@/components/ui-component/ParagraphImg';
 const Strategy = () => {
   const users = api.example.getAll.useQuery();
   const t = useTranslations('Home');
-  const { locale } = useRouter();
 
   if (users.isLoading) {
     return <Loader />;
