@@ -19,7 +19,7 @@ const IdeaStatisticsBar = ({idea, textBlack, detailView, size} : Props) => {
 		flex flex-row"`}>
 			<div><FontAwesomeIcon icon={faEye} size={size} /> {idea.totalViews}</div>
 			<div><FontAwesomeIcon icon={faComment} size={size} /> {idea.totalComments}</div>
-			<div><FontAwesomeIcon icon={faThumbsUp} size={size} /> {idea.totalLikes} </div>
+			<div><FontAwesomeIcon icon={faThumbsUp} size={size} /> {idea.totalVotes} </div>
 		</div>
 	</>
 };
