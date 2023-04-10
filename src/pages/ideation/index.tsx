@@ -14,7 +14,7 @@ const Ideation = ({}) => {
 
   const { data, isLoading } = api.ideas.getAll.useQuery({take: 4});
 
-  const [ideas, totalIdeas] = isLoading ? [[], 0] : data!;
+  const [ideas] = isLoading ? [[], 0] : data ?? [[], 0] ;
 
   const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
 

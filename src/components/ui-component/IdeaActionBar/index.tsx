@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { IdeaView } from '../Idea';
 import ButtonCircle from '../ButtonCircle';
 
-const IdeaActionBar = ({ idea }: { idea: IdeaView }) => {
+const IdeaActionBar = ({}: { idea: IdeaView }) => {
   // map??
   return (
     <div className="mb-6 flex flex-row justify-end">

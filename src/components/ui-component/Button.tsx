@@ -1,6 +1,6 @@
 import { type IconProp } from "@fortawesome/fontawesome-svg-core"
 import { type MouseEventHandler } from "react"
-import { type FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 interface Props {
 	label: string

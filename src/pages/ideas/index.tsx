@@ -1,6 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import Layout from '@/layout';
 import { type ReactElement, useState, useMemo } from 'react';
-import { type GetServerSidePropsContext } from 'next';
 import { getLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
@@ -8,7 +8,10 @@ import SearchIdea from '@/components/ui-component/Searcher/SearchIdea';
 import PaginationButton from '@/components/ui-component/PaginationButton';
 import { faAngleRight, faAngleLeft, faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
-import { type IdeaWhereInput, type IdeaOrderByWithRelationInput } from '@prisma/client';
+import { type Prisma} from '@prisma/client';
+
+type IdeaWhereInput = Prisma.IdeaWhereInput
+type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput
 
 const Pagination = ({
   viewing,
@@ -74,19 +77,26 @@ const Pagination = ({
     </>
   );
 };
-
+type FilterType = {
+  AND: {
+    OR?: {
+      title?: {contains?: string},
+      description?: {contains?:string}
+    }[]
+  }[],
+  statusId?: string
+}
 const Ideas = ({}) => {
   const router = useRouter();
-  const [filters, setFilters] = useState<IdeaWhereInput>(undefined);
-  const [sort, setSort] = useState<IdeaOrderByWithRelationInput>(undefined);
+  const [filters, setFilters] = useState<IdeaWhereInput>({});
+  const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
   const elementsPerPage = 8;
-
-  const { data, isLoading } = api.ideas.getAll.useQuery({ take: elementsPerPage, skip: currentPage * elementsPerPage, filters, sort });
+  const { data, isLoading } = api.ideas.getAll.useQuery({ take: elementsPerPage, skip: currentPage * elementsPerPage, filters: filters as FilterType, sort });
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
-  const [ideas, totalIdeas] = isLoading ? [[], 0] : data!;
+  const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
 
   const viewing = elementsPerPage * (currentPage + 1);
 
@@ -104,7 +114,7 @@ const Ideas = ({}) => {
           <SearchIdea
             details={ideas}
             loading={isLoading || lifeCycleGroupIsLoading}
-            appliedFilters={filters?.AND ?? []}
+            appliedFilters={filters?.AND as IdeaWhereInput[] ?? []}
             lifeCycleGroupData={lifeCycleGroupData}
             handleFilterChange={handleFilterChange}
             handleSortChange={handleSortChange}
@@ -173,7 +183,7 @@ export default Ideas;
 // which will make the page static and cacheable
 // messages are a good prop to pass through this function too.
 
-export async function getServerSideProps(context: GetServerSidePropsContext) {
+export async function getServerSideProps() {
   const messages = await getLocaleMessages('en', Ideas.messages);
 
   return {

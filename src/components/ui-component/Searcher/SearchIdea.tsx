@@ -1,6 +1,9 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useState, useMemo, useRef, useEffect } from 'react';
 import SearchList from './SearchList';
-import { Idea, IdeaCategory, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, type IdeaWhereInput, type IdeaOrderByWithRelationInput } from '@prisma/client';
+import type { Idea, IdeaCategory, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
 import { IconButton } from '@mui/material';
 // import type { SearchIcon } from '@mui/icons-material/Search';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -10,6 +13,9 @@ import { useRouter } from 'next/router';
 
 import InputText from '../InputText';
 import Select from '../Select';
+
+type IdeaWhereInput = Prisma.IdeaWhereInput
+type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput
 
 type IdeaProps = {
   createdBy: User;
@@ -32,6 +38,8 @@ interface Props {
   handleSortChange: (newSort: IdeaOrderByWithRelationInput) => void;
 }
 
+type Indexable<T> = {[key:string]: T}
+
 const ASC = "asc";
 const DESC = "desc";
 
@@ -44,15 +52,15 @@ function ideaContainsText(text: string) {
 }
 
 type OrderBy = {
-  field: (idea: Idea) => any;
+  field: (idea: Idea) => unknown;
   fieldName: string;
   direction: "asc" | "desc";
 };
 
 function sortIdeas(order: OrderBy) {
   return (ideaA: Idea, ideaB: Idea) => {
-    const fieldA = order.field(ideaA);
-    const fieldB = order.field(ideaB);
+    const fieldA = order.field(ideaA) as string;
+    const fieldB = order.field(ideaB) as string;
 
     return fieldA < fieldB ? -1 * (order.direction === "asc" ? 1 : -1) : fieldA > fieldB ? 1 * (order.direction === "asc" ? 1 : -1)  : 0;
   };
@@ -63,7 +71,7 @@ const getFilteringFieldsFromApplied = (appliedFilters: IdeaWhereInput[]) => {
   const fields = appliedFilters.reduce((acc, filter) => {
     const filterName = Object.keys(filter)[0] ?? ''
     if (AVAILABLE_FILTER_FIELDS.includes(filterName)) {
-      return {...acc, statusId: filter[filterName]}
+      return {...acc, statusId: (filter as Indexable<any>)[filterName]}
     } 
     return acc
   }, {})
@@ -87,17 +95,15 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
 
   const [searchField, setSearchField] = useState(urlSearch);
   const [filters, setFilters] = useState<IdeaWhereInput[]>(appliedFilters);
-  const [filteringFields, setFilteringFields] = useState<{[field:string]: string}>(getFilteringFieldsFromApplied(appliedFilters));
+  const [filteringFields, setFilteringFields] = useState(getFilteringFieldsFromApplied(appliedFilters));
   const [order, setOrder] = useState<OrderBy>(orderOptions[urlOrder]!);
-
-
 
   const filteredIdeas = useMemo(() => details?.filter(ideaContainsText(searchField)).sort(sortIdeas(order)), [details, order, searchField]);
 
   const onSortChange = (value: string) => {
     if (orderOptions.hasOwnProperty(value)) {
       router.query.order = value;
-      router.push(router);
+      void router.push(router);
     
       const orderOpt = orderOptions[value]!
       handleSortChange({[orderOpt.fieldName]: orderOpt.direction ?? "asc"})
@@ -108,7 +114,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   const onFilterChange = (field: string) => (filterItemId: string) => {
     const newFilteringFields = Object.keys(filteringFields)
     .reduce((acc, f) => {
-      return {...acc, [f]: (f === field) ?filterItemId:filteringFields[f]}
+      return {...acc, [f]: (f === field) ?filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f]}
     }, {})
     setFilteringFields(newFilteringFields)
 
@@ -118,7 +124,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           return acc
         } 
         return [...acc, filter]
-      }, [])
+      }, [] as IdeaWhereInput[])
       return [...newFilters, {[field]: filterItemId}]
     })    
   }
@@ -131,40 +137,38 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
 
     if (value.length) {
       router.query.search = value;
-      router.push(router);
+      void router.push(router);
   
       setSearchField(value);
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
-          if (filter.hasOwnProperty("OR") && 
-              filter.OR.length === 2 && 
-              filter.OR[0].hasOwnProperty("title") && 
-              filter.OR[1].hasOwnProperty("description")
-            ) {
-            return acc
+          if (filter.hasOwnProperty("OR")){
+            const OR = filter.OR as IdeaWhereInput[]
+            if (OR.length === 2 && OR[0]!.hasOwnProperty("title") && OR[1]!.hasOwnProperty("description")) {
+              return acc
+            }
           }
           return [...acc, filter]
-        }, [])
+        }, [] as IdeaWhereInput[])
         return [...newFilters, {OR: [{title: {contains: value}}, {description: {contains:value}}]}]
       })
     } else {
-      const {pathname, query } = router
+      const {query } = router
       const params = {...query}
       delete params.search
-      router.push(params)
+      void router.push(params)
   
       setSearchField(value);
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
-          if (filter.hasOwnProperty("OR") && 
-              filter.OR.length === 2 && 
-              filter.OR[0].hasOwnProperty("title") && 
-              filter.OR[1].hasOwnProperty("description")
-            ) {
-            return acc
+          if (filter.hasOwnProperty("OR")){
+            const OR = filter.OR as IdeaWhereInput[]
+            if (OR.length === 2 && OR[0]!.hasOwnProperty("title") && OR[1]!.hasOwnProperty("description")) {
+              return acc
+            }
           }
           return [...acc, filter]
-        }, [])
+        }, [] as IdeaWhereInput[])
         return newFilters
       })
     }
@@ -174,7 +178,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
 
   useEffect(() => {
     handleFilterChange({AND: filters.filter((item) => Array.isArray(item) ? item.length : true)})
-  }, [filters])
+  }, [handleFilterChange, filters])
 
   interface OptionsProps{
     value: string,

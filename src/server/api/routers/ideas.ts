@@ -1,13 +1,5 @@
-import { number, z } from 'zod';
-
+import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
-import { Input } from 'postcss';
-
-interface PageInfoProps {
-  take: number,
-  skip: number
-}
-
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure.input(z.object({

@@ -1,4 +1,4 @@
-import type Idea from "../Idea";
+import {type Idea} from "@prisma/client";
 
 function SearchCard({idea}: {idea:Idea}) {
     return(

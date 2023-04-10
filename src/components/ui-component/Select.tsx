@@ -1,5 +1,4 @@
 import React from 'react';
-import { type HTMLInputTypeAttribute } from 'react';
 
 type OptionType = { value: string; text: string };
 
@@ -7,21 +6,19 @@ interface SelectProps {
   label?: string;
   id: string;
   required?: boolean;
-  disabled?: boolean;
-  placeholder?: string;
   className?: string;
   containerClassName?: string;
   options: OptionType[];
   defaultValue?: string;
-  onChange?: (value: any) => void;
+  onChange?: (value: string) => void;
 }
 const Select = React.forwardRef(
   (
-    { id, label, required, disabled, options, defaultValue, onChange, className, containerClassName, placeholder }: SelectProps,
-    ref: React.ForwardedRef<HTMLInputElement>
+    { id, label, required, options, defaultValue, onChange, className, containerClassName }: SelectProps,
+    ref: React.ForwardedRef<HTMLSelectElement>
   ) => {
     return (
-      <div className={`my-5 w-full ${containerClassName}`}>
+      <div className={`my-5 w-full ${containerClassName ?? ''}`}>
         {!!label && (
           <label htmlFor={id} className="block font-semibold">
             {required ? (
@@ -35,12 +32,13 @@ const Select = React.forwardRef(
           </label>
         )}
         <select
-          className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className}`}
+          className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''}`}
           onChange={(ev) => {
             if (onChange) onChange(ev.target.value);
           }}
           name=""
           id={id}
+          ref={ref}
           defaultValue={defaultValue}
         >
           {options.map((elem: OptionType) => {
@@ -55,5 +53,5 @@ const Select = React.forwardRef(
     );
   }
 );
-
+Select.displayName = 'Select'
 export default Select;

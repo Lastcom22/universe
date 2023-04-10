@@ -1,4 +1,4 @@
-import type { Idea, User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
+import type {Idea, User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
@@ -22,8 +22,7 @@ export interface IdeaProps {
   lifeCycleGroup: LifeCycleGroupView[];
 }
 
-const Idea = ({ idea, lifeCycleGroup }: IdeaProps) => {
-  const views = 0;
+const IdeaComponent = ({ idea, lifeCycleGroup }: IdeaProps) => {
   const maxLengthDescription = 200;
 
   return (
@@ -47,7 +46,7 @@ const Idea = ({ idea, lifeCycleGroup }: IdeaProps) => {
 
         <div className="h-18 rounderd-b flex flex-row rounded-b border-t bg-background">
           <div className="flex basis-1/2 flex-row items-center text-center">
-            <NameWithInitial name={idea.createdBy?.name!} />
+            <NameWithInitial name={idea.createdBy?.name || ''} />
           </div>
           <div className="flex flex-col border-l">
             <IdeaLifeCycle currentCycle={idea.status?.name} groupCycles={lifeCycleGroup} size="xs" />
@@ -58,4 +57,4 @@ const Idea = ({ idea, lifeCycleGroup }: IdeaProps) => {
   );
 };
 
-export default Idea;
+export default IdeaComponent;

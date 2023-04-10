@@ -16,7 +16,7 @@ interface InputTextProps {
 }
 const InputText = React.forwardRef(({ id, label, type, required, disabled, defaultValue, onChange, className,containerClassName, placeholder }: InputTextProps, ref: React.ForwardedRef<HTMLInputElement>) => {
   return (
-    <div className={`my-5 w-full ${containerClassName}`}>
+    <div className={`my-5 w-full ${containerClassName ?? ''}`}>
       {!!label && <label htmlFor={id} className="block font-semibold">
         {required ? (
           <abbr title="necesario" className="cursor-help">
@@ -28,7 +28,7 @@ const InputText = React.forwardRef(({ id, label, type, required, disabled, defau
         {label}
       </label>}
       <input
-        className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className}`}
+        className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''}`}
         id={id}
         ref={ref}
         disabled={disabled}
@@ -42,5 +42,7 @@ const InputText = React.forwardRef(({ id, label, type, required, disabled, defau
     </div>
   );
 });
+
+InputText.displayName = "InputText"
 
 export default InputText;
