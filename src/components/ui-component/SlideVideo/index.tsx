@@ -3,6 +3,7 @@ import Button from '@/components/ui-component/Button';
 import { useTranslations } from 'next-intl';
 import { type GetStaticPropsContext } from 'next';
 import { getLocaleMessages } from '@/utils/messages';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 
 const videoUrl = '/assets/videos/video-slide.mp4'
 
@@ -17,7 +18,7 @@ const SlideVideo = () => {
             <h1 className="text-5xl font-medium pt-8 pb-8 pl-5 border-l-8 border-cyan-500">{t("video.h1")}</h1>
             <h2 className="text-2xl pt-8 pb-8 border-b-[1px] border-gray-300">{t("video.h2")}</h2>
             <h4 className="text-lg pt-8 pb-8">{t("video.h4")}</h4>
-            <Button label={t("video.button")}/>
+            <Button label={t("video.button")} icon={faChevronRight}/>
             </div>
         </div>
     </div>

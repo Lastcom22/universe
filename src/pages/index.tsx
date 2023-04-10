@@ -32,65 +32,81 @@ const Home = () => {
   }
   return (
     <>
-      <ArticleWithTitle title={'¿Qué hacemos?'}>
+      <ArticleWithTitle title={t("horizontalCards.title")}>
         <ArticleElementList>
           <ArticleContent
             image="/assets/images/noun_Unicorn_2061799_(1).png"
-            title="Startups"
-            description="Disponemos de un listado de startups con las que podemos colaborar para revolucionar nuestro sector"
+            title={t("horizontalCards.first.title")}
+            description={t("horizontalCards.first.description")}
           />
           <ArticleContent
             image="/assets/images/noun_report_2430145.png"
-            title="Informes de tendencias"
-            description="Consulta los informes e inspírate con las últimas tendencias de innovación"
+            title={t("horizontalCards.second.title")}
+            description={t("horizontalCards.second.description")}
           />
         </ArticleElementList>
         <ArticleElementList variant>
           <ArticleContent
             image="/assets/images/noun_entrepreneur_2909308.png"
-            title="Intraemprendimiento"
-            description="Disponemos de un programa de intraemprendimiento para que puedas llevar a cabo proyectos con tus compañeros"
+            title={t("horizontalCards.third.title")}
+            description={t("horizontalCards.third.description")}
           />
           <ArticleContent
             image="/assets/images/noun_event_2405395.png"
-            title="Eventos"
-            description="Consulta, fórmate y participa en los eventos más relevantes de nuestro sector"
+            title={t("horizontalCards.fourth.title")}
+            description={t("horizontalCards.fourth.description")}
           />
         </ArticleElementList>
       </ArticleWithTitle>
-      <ArticleWithTitle title={'Informes destacados'}>
+      <ArticleWithTitle title={t('featuredReports.title')}>
         <ImageTextComp
-          title={'Tendencias insurtech by Finnovating'}
-          description={'Conoce como están evolucionando el sector insurtech en España.'}
-          description2={
-            'Un análisis sobre los sectores x-tech en España, así como la evolución y el estado actual del sector insurtech en España, y las principales tendencias y casos de éxito del sector y de la competencia.'
-          }
+          title={t("featuredReports.card.title")}
+          description={t("featuredReports.card.description")}
+          description2={t("featuredReports.card.description2")}
           image={'/assets/images/jason-corey-AqgmUPBEHKg-unsplash_(1).jpeg'}
           icon={faFile}
         >
-          <Button primary label={'Descargar informe'} icon={faDownload} />
+          <Button primary label={t("featuredReports.card.button")} icon={faDownload} />
         </ImageTextComp>
         <div className="mt-10 flex justify-end">
-          <Button label={'Ver todos los informes'} icon={faChevronRight} />
+          <Button label={t('featuredReports.card.button2')} icon={faChevronRight} />
         </div>
       </ArticleWithTitle>
-      <ArticleWithTitle title={'Comunidad de ideación'}>
+      <ArticleWithTitle title={t('ideationCommunity.title')}>
         <div className='flex flex-row'>
-          <IconTextCol image='/assets/images/noun_Idea_2122987.png' title='Comaparte' description='Queremos escuchar tus ideas sobre cómo mejorar nuestros procesos de venta, qué nuevas líneas de negocio podríamos abordar, sobre cómo mejorar la experiencia de nuestros clientes y cómo hacer que tu día a día en la compañía sea cada vez mejor'></IconTextCol>
-          <IconTextCol image='/assets/images/noun_Plant_1013193.png' title='Hazlas Realidad' description='Queremos hacer realidad tus ideas. Por eso hemos diseñado un ciclo de vida de las ideas en el que tu idea pasará por diferentes estados, desde que se publique hasta que se lleve a cabo o se archive'></IconTextCol>
-          <IconTextCol image='/assets/images/noun_Prize_801320.png' title='Gana Premios' description='Queremos hacerte partícipe de las acciones que se toman en nuestra compañía, por eso al compartir tus ideas con nosotros, además de poder ver tu idea echa realidad, tienes la posibilidad de ganar premios'></IconTextCol>
+          <IconTextCol 
+            image='/assets/images/noun_Idea_2122987.png' 
+            title={t('ideationCommunity.card.titleL')} 
+            description={t('ideationCommunity.card.descriptionL')}></IconTextCol>
+          <IconTextCol 
+            image='/assets/images/noun_Plant_1013193.png' 
+            title={t('ideationCommunity.card.titleM')} 
+            description={t('ideationCommunity.card.descriptionM')}></IconTextCol>
+          <IconTextCol 
+            image='/assets/images/noun_Prize_801320.png' 
+            title={t('ideationCommunity.card.titleR')} 
+            description={t('ideationCommunity.card.descriptionR')}></IconTextCol>
         </div>
         <div className="mt-10 flex justify-end">
-          <Button label={'Participa'} icon={faChevronRight} />
+          <Button label={t('ideationCommunity.card.button')} icon={faChevronRight} />
         </div>
         <div >
-          <ProgressBarCard title='Tenemos un reto activo en el que puedes compartir tus ideas:' cardTitle='Transformacion digital en el sector 2021' progressBar='Final' image='/assets/images/joshua-sortino-LqKhnDzSF-8-unsplash.jpeg' icon={faLightbulb} ideasNum='0' likeNumb='0' commentNumb='0' viewNum='0' >
-            <Button label={'Ver Concurso'} icon={faChevronRight} largeBtn/>
+          <ProgressBarCard 
+          title={t('challenge.title')}
+          cardTitle={t('challenge.box.boxTitle')}
+          progressBar={t('challenge.box.barTitle')} 
+          image='/assets/images/joshua-sortino-LqKhnDzSF-8-unsplash.jpeg' 
+          icon={faLightbulb} 
+          ideasNum='0' 
+          likeNumb='0' 
+          commentNumb='0' 
+          viewNum='0' >
+            <Button label={t('challenge.box.button')} icon={faChevronRight} largeBtn/>
           </ProgressBarCard>
         </div>
 
       </ArticleWithTitle>
-      <ArticleWithTitle title={'Idea destacada'}>
+      <ArticleWithTitle title={t('featuredIdea')}>
           
       </ArticleWithTitle>
       <h1 className="tracking-tight sm:text-[5rem]">Universe</h1>
