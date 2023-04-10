@@ -1,4 +1,87 @@
 {
+  "Login": {
+    "title": "Iniciar sesion",
+    "google": "Iniciar sesión con Google",
+    "azure": "Iniciar sesión con Azure"
+  },
+  "Edit": {
+    "account": "Cuenta"
+  },
+  "Header": {
+    "withCms":{
+      "program": "El Programa",
+      "intra": "Intraemprendimiento",
+      "projects": "Proyectos",
+      "reports": "Informes",
+      "hub": "Ideas Hub"
+    },
+    "cms": {
+      "logo": "Comunidad de Innovación",
+      "users": "Usuarios",
+      "ideas": "Ideas",
+      "categories": "Categorias",
+      "comments": "Comentarios",
+      "expert-area": "Área de Expertos",
+      "cms": "Cms",
+      "config": "Configuración"
+    }
+  },
+  "Ideation": {
+    "description": "Ahoy",
+    "view_more_ideas": "Ver más ideas"
+  },
+  "Ideas": {
+    "pagination": {
+      "button":{
+        "first": "Primera",
+        "prev":"Anterior",
+        "next":"Siguiente",
+        "last":"Última"
+      },
+      "show": "Mostrando",
+      "ideas_of": "ideas de"
+    },
+    "description": "Explorar ideas",
+    "sort": {
+      "recent": "Ordenar por mas reciente",
+      "most_commented": "Ordenar por más comentada",
+      "least_commented": "Ordenar por menos comentada",
+      "most_viewed": "Ordenar por más visitada",
+      "least_viewed": "Ordenar por menos visitada"
+    }
+  },
+  "Idea": {
+    "title": "Idea"
+  },
+  "IdeaDetail": {
+    "duplicated": "Reportar como duplicada",
+    "inappropriate": "Denunciar como inapropiado",
+    "title": "Título",
+    "type": "Tipo",
+    "description": "Descripción",
+    "attachments": "Adjuntos"
+  },
+  "IdeaInfoAuthor": {
+    "created-by": "Creado por"
+  },
+  "IdeaLifeCycle": {
+    "created-at-title": "Estado del ciclo de vida",
+    "created-at-since": "Hace",
+    "created-at-months": "meses idea marcada como"
+  },
+  "IdeaEvaluations": {
+    "button-average-score": "Puntuación promedio",
+    "title-evaluation-viability": "Evaluación de viabilidad",
+    "title-evaluation-technical": "Evaluación técnica",
+    "no-evaluations": "Aún no hay evaluaciones"
+  },
+  "IdeaComment": {
+    "comment-info-additional":"Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
+    "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
+    "comment-placeholder":"Mi opinion sobre la idea es....",
+    "comment-send": "Enviar comentario",
+    "comment-title": "Comentarios"
+  },
   "Home": {
     "title": "Universe",
     "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
@@ -99,78 +182,5 @@
         }
       }
     }
-  },
-  "Login": {
-    "title": "Iniciar sesion",
-    "google": "Iniciar sesión con Google",
-    "azure": "Iniciar sesión con Azure"
-  },
-  "Header": {
-    "withCms":{
-      "program": "El Programa",
-      "intra": "Intraemprendimiento",
-      "projects": "Proyectos",
-      "reports": "Informes",
-      "hub": "Ideas Hub"
-    },
-    "cms": {
-      "logo": "Comunidad de Innovación",
-      "users": "Usuarios",
-      "ideas": "Ideas",
-      "categories": "Categorias",
-      "comments": "Comentarios",
-      "expert-area": "Área de Expertos",
-      "cms": "Cms",
-      "config": "Configuración"
-    }
-  },
-  "Ideation": {
-    "description": "Ahoy"
-  },
-  "Ideas": {
-    "description": "Explorar ideas"
-  },
-  "NotFoundPage": {
-    "title": "No encontrado",
-    "message": "Lo sentimos, pero la página que estás buscando no existe."
-  },
-  "Unauthorized": {
-    "title": "No estas autorizado",
-    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
-  },
-  "Edit": {
-    "account": "Cuenta"
-  },
-  "Idea": {
-    "title": "Idea"
-  },
-  "IdeaDetail": {
-    "duplicated": "Reportar como duplicada",
-    "inappropriate": "Denunciar como inapropiado",
-    "title": "Título",
-    "type": "Tipo",
-    "description": "Descripción",
-    "attachments": "Adjuntos"
-  },
-  "IdeaInfoAuthor": {
-    "created-by": "Creado por"
-  },
-  "IdeaLifeCycle": {
-    "created-at-title": "Estado del ciclo de vida",
-    "created-at-since": "Hace",
-    "created-at-months": "meses idea marcada como"
-  },
-  "IdeaEvaluations": {
-    "button-average-score": "Puntuación promedio",
-    "title-evaluation-viability": "Evaluación de viabilidad",
-    "title-evaluation-technical": "Evaluación técnica",
-    "no-evaluations": "Aún no hay evaluaciones"
-  },
-  "IdeaComment": {
-    "comment-info-additional":"Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
-    "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
-    "comment-placeholder":"Mi opinion sobre la idea es....",
-    "comment-send": "Enviar comentario",
-    "comment-title": "Comentarios"
   }
 }

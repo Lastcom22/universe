@@ -39,22 +39,20 @@ const View = ({}) => {
   if (isLoading || lifeCycleGroupIsLoading || ideaToUserIsLoading) {
     return <Loader />;
   }
-  
-
   if (!ideaData) {
     return null
   }
 
   return (
     <>
-      <div className='w-full max-w-6xl flex flex-col'>
+      <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea />
         <div className='flex flex-row mb-5'>
           <IdeaDetail idea={ideaData}/>
           <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData ?? []} ideaToUser={ideaToUserData ?? undefined} />
         </div>
         <div>
-          <IdeaEvaluations idea={ideaData}/>
+          <IdeaEvaluations idea={ideaData} />
         </div>
         <div>
           <IdeaComment idea={ideaData}/>
@@ -65,7 +63,7 @@ const View = ({}) => {
 };
 
 View.getLayout = function getLayout(page: ReactElement) {
-    return <Layout>{page}</Layout>;
+  return <Layout>{page}</Layout>;
 };
 
 View.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', 'IdeaComment', ...Layout.messages];
@@ -73,9 +71,7 @@ View.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaE
 export default View;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-
   const messages = await getUserLocaleMessages(context, View.messages);
-
 
   return {
     props: {

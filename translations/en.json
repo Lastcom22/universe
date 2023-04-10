@@ -1,4 +1,96 @@
 {
+  "Login": {
+    "title": "Sign in",
+    "google": "Sign in with Google",
+    "azure": "Sign in with Azure"
+  },
+  "Header": {
+    "withCms":{
+      "program": "The Program",
+      "intra": "Intrapreneurship",
+      "projects": "Projects",
+      "reports": "Reports",
+      "hub": "Idea Hub"
+    },
+    "cms": {
+      "logo": "Innovation Community",
+      "users": "Users",
+      "ideas": "Ideas",
+      "categories": "Categories",
+      "comments": "Comments",
+      "expert-area": "Expert Area",
+      "cms": "Cms",
+      "config": "Config"
+    }
+
+  },
+  "Ideation": {
+    "description": "Ahoy",
+    "view_more_ideas": "View more ideas"
+  },
+  "Ideas": {
+    "pagination": {
+      "button":{
+        "first": "First",
+        "prev":"Previous",
+        "next":"Next",
+        "last":"Last"
+      },
+      "show": "Showing",
+      "ideas_of": "ideas of"
+    },
+    "description": "Explore ideas",
+    "sort": {
+      "recent": "Order by recent",
+      "most_commented": "Order by more commented",
+      "least_commented": "Order by less commented",
+      "most_viewed": "Order by more viewed",
+      "least_viewed": "Order by less viewed"
+    }
+  },
+  "NotFoundPage": {
+    "title": "Not found",
+    "message": "Lo sentimos, pero la página que estás buscando no existe."
+  },
+  "Unauthorized": {
+    "title": "Unauthorized",
+    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
+  },
+  "Edit": {
+    "account": "Account"
+  },
+  "Idea": {
+    "title": "Idea"
+  },
+  "IdeaDetail": {
+    "duplicated": "Report as duplicate",
+    "inappropriate": "Denounce as inappropriate",
+    "title": "Title",
+    "type": "Type",
+    "description": "Description",
+    "attachments": "Attachments"
+  },
+  "IdeaInfoAuthor": {
+    "created-by": "Created by"
+  },
+  "IdeaLifeCycle": {
+    "created-at-title": "Life cycle state",
+    "created-at-since": "",
+    "created-at-months": "months ago idea marked as"
+  },
+  "IdeaEvaluations": {
+    "button-average-score": "Average score",
+    "title-evaluation-viability": "Evaluación de viabilidad",
+    "title-evaluation-technical": "Evaluación técnica",
+    "no-evaluations": "No evaluations yet"
+  },
+  "IdeaComment": {
+    "comment-info-additional":"Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
+    "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
+    "comment-placeholder":"Mi opinion sobre la idea es....",
+    "comment-send": "Enviar comentario",
+    "comment-title": "Comentarios"
+  },
   "Home": {
     "title": "Universe",
     "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
@@ -101,81 +193,5 @@
         }
       }
     }
-  },
-  "Login": {
-    "title": "Sign in",
-    "google": "Sign in with Google",
-    "azure": "Sign in with Azure"
-  },
-  "Header": {
-    "withCms":{
-      "program": "The Program",
-      "intra": "Intrapreneurship",
-      "projects": "Projects",
-      "reports": "Reports",
-      "hub": "Idea Hub"
-    },
-    "cms": {
-      "logo": "Innovation Community",
-      "users": "Users",
-      "ideas": "Ideas",
-      "categories": "Categories",
-      "comments": "Comments",
-      "expert-area": "Expert Area",
-      "cms": "Cms",
-      "config": "Config"
-    }
-
-  },
-  "Ideation": {
-    "description": "Ahoy"
-  },
-  "Ideas": {
-    "description": "Explore ideas"
-  },
-  "NotFoundPage": {
-    "title": "Not found",
-    "message": "Lo sentimos, pero la página que estás buscando no existe."
-  },
-  "Unauthorized": {
-    "title": "Unauthorized",
-    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
-  },
-  "Edit": {
-    "account": "Account"
-  },
-  "Idea": {
-    "title": "Idea"
-  },
-  "IdeaDetail": {
-    "duplicated": "Report as duplicate",
-    "inappropriate": "Denounce as inappropriate",
-    "title": "Title",
-    "type": "Type",
-    "description": "Description",
-    "attachments": "Adjuntos"
-  },
-  "IdeaInfoAuthor": {
-    "created-by": "Created by"
-  },
-  "IdeaLifeCycle": {
-    "created-at-title": "Life cycle state",
-    "created-at-since": "",
-    "created-at-months": "months ago idea marked as"
-  },
-  "IdeaEvaluations": {
-    "button-average-score": "Average score",
-    "title-evaluation-viability": "Viability evaluation",
-    "title-evaluation-technical": "Technical evaluation",
-    "no-evaluations": "No evaluations yet"
-  },
-  "IdeaComment": {
-    "comment-info-additional":"Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
-    "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
-    "comment-placeholder":"Mi opinion sobre la idea es....",
-    "comment-send": "Enviar comentario",
-    "comment-title": "Comentarios"
   }
 }
-
-

@@ -13,11 +13,11 @@ function SearchList({filteredIdeas, lifeCycleGroupData}: {filteredIdeas:((Idea &
 lifeCycleGroupData: (LifeCycleGroup & {
   lifeCycle: LifeCycle[];
 })[] | undefined}) {
-
-  const filtered = filteredIdeas?.map(idea => <IdeaComponent key={`idea-${idea.id}`} idea={idea} lifeCycleGroup={lifeCycleGroupData!} />);
   return (
     <div className="w-full grid grid-cols-4 gap-x-4 gap-y-12">
-      {filtered}
+      {filteredIdeas?.map(idea => 
+        <IdeaComponent key={`idea-${idea.id}`} idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />
+      )}
     </div>
   );
 }

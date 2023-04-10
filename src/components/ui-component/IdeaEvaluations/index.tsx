@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
 import Button from '../Button';
 
-const IdeaEvaluations = ({idea}: {idea: IdeaView}) => {
+const IdeaEvaluations = ({}: {idea: IdeaView}) => {
 	const t = useTranslations('IdeaEvaluations');
 	return (
 		<>
