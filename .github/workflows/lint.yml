@@ -49,6 +49,7 @@ jobs:
         EMAIL_SERVER: ${{ secrets.EMAIL_SERVER }}
         EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
         NEXT_PUBLIC_MUI_LICENCE: ${{ secrets.NEXT_PUBLIC_MUI_LICENCE }}
+    - run: echo $DATABASE_URL
     - run: npm ci
     - run: npm install turbo --global
     - run: turbo lint
