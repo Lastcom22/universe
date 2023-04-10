@@ -12,10 +12,6 @@ import SidebarIdeaDetail from '@/components/ui-component/SidebarIdeaDetail';
 import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 
 const View = ({}) => {
-  const t = useTranslations('Idea');
-
-  //const { data, isLoading } = api.ideas.getAll.useQuery();
-
   const router = useRouter();
   const idIdea = router.query.id;
 

@@ -13,7 +13,10 @@ import Loader from '@/components/ui-component/Loader';
 const Ideation = ({}) => {
   const t = useTranslations('Ideation');
 
-  const { data, isLoading } = api.ideas.getAll.useQuery();
+  const { data, isLoading } = api.ideas.getAll.useQuery({take: 4});
+
+  const [ideas, totalIdeas] = isLoading ? [[], 0] : data!;
+
   const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
 
   if (isLoading || lifeCycleGroupIsLoading) {
@@ -25,7 +28,7 @@ const Ideation = ({}) => {
     <div className='w-full max-w-6xl'>
       <p>{t('description')}</p>
       <div className="w-full flex gap-5">
-      <SearchList filteredIdeas={data} lifeCycleGroupData={lifeCycleGroupData} />
+      <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
       </div>
       <div className="w-full flex gap-5 mt-4 justify-end"> 
         <Link href={`/ideas`} >

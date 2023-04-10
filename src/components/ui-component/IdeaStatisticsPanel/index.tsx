@@ -1,6 +1,3 @@
-import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@prisma/client';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faComment, faThumbsUp } from '@fortawesome/free-regular-svg-icons';
 import type { IdeaView } from '../Idea';
 import IdeaStatisticsBar from '../IdeaStatisticsBar';
 

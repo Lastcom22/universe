@@ -1,6 +1,5 @@
-import Layout from '@/layout';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCopy, faTriangleExclamation, faFile, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '../Idea';
 import { useTranslations } from 'next-intl';
 

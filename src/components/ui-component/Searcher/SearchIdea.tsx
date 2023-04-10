@@ -1,7 +1,5 @@
-import React, { useState, useMemo, useRef, BaseSyntheticEvent, ChangeEventHandler, useEffect } from 'react';
-import Scroll from './SearchScroll';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import SearchList from './SearchList';
-import { IdeaView } from '../Idea';
 import { Idea, IdeaCategory, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, type IdeaWhereInput, type IdeaOrderByWithRelationInput } from '@prisma/client';
 import { IconButton } from '@mui/material';
 // import type { SearchIcon } from '@mui/icons-material/Search';
@@ -50,10 +48,6 @@ type OrderBy = {
   fieldName: string;
   direction: "asc" | "desc";
 };
-
-type Filter = {
-  
-}
 
 function sortIdeas(order: OrderBy) {
   return (ideaA: Idea, ideaB: Idea) => {

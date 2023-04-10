@@ -5,11 +5,10 @@ import { getLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import SearchIdea from '@/components/ui-component/Searcher/SearchIdea';
-import Loader from '@/components/ui-component/Loader'
 import PaginationButton from '@/components/ui-component/PaginationButton';
 import { faAngleRight, faAngleLeft, faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
-import {type IdeaWhereInput, type IdeaOrderByWithRelationInput} from '@prisma/client'
+import { type IdeaWhereInput, type IdeaOrderByWithRelationInput } from '@prisma/client';
 
 const Pagination = ({
   viewing,
@@ -37,28 +36,39 @@ const Pagination = ({
   lastPage: () => void;
 }) => {
   const t = useTranslations('Ideas');
-  
-  const pages = useMemo(() => {
-    const arrLen = Math.ceil(total/elementsPerPage)
-    return new Array(arrLen > 0 ? arrLen : 0).fill(0)
-  }, [total, elementsPerPage])
+
+  const pages: Array<number> = useMemo(() => {
+    const arrLen = Math.ceil(total / elementsPerPage);
+    return new Array<number>(arrLen > 0 ? arrLen : 0).fill(0);
+  }, [total, elementsPerPage]);
 
   return (
     <>
-      <div className='w-full flex pt-10 flex-col items-end gap-10'>
+      <div className="flex w-full flex-col items-end gap-10 pt-10">
         <div>
-          {!isFirst && <PaginationButton label={t('pagination.button.first')}icon={faAnglesLeft} onClick={firstPage} iconStart/>}
-          {!isFirst && <PaginationButton label={t('pagination.button.prev')}icon={faAngleLeft} onClick={prevPage} iconStart/>}
+          {!isFirst && <PaginationButton label={t('pagination.button.first')} icon={faAnglesLeft} onClick={firstPage} iconStart />}
+          {!isFirst && <PaginationButton label={t('pagination.button.prev')} icon={faAngleLeft} onClick={prevPage} iconStart />}
 
-          {!(total<=elementsPerPage) && pages.map((_, pageNum) => (
-            <PaginationButton active={pageNum === currentPage} key={`page-btn-${pageNum}`} label={(pageNum + 1).toString()} icon={faAngleLeft} onClick={goToPage(pageNum)}/>
-          ))}
+          {!(total <= elementsPerPage) &&
+            pages.map((_, pageNum) => (
+              <PaginationButton
+                active={pageNum === currentPage}
+                key={`page-btn-${pageNum}`}
+                label={(pageNum + 1).toString()}
+                icon={faAngleLeft}
+                onClick={goToPage(pageNum)}
+              />
+            ))}
 
-          {!isLast && <PaginationButton label={t('pagination.button.next')}icon={faAngleRight} onClick={nextPage} iconEnd/>}
-          {!isLast && <PaginationButton label={t('pagination.button.last')}icon={faAnglesRight} onClick={lastPage} iconEnd/>}
+          {!isLast && <PaginationButton label={t('pagination.button.next')} icon={faAngleRight} onClick={nextPage} iconEnd />}
+          {!isLast && <PaginationButton label={t('pagination.button.last')} icon={faAnglesRight} onClick={lastPage} iconEnd />}
         </div>
         <p>
-          {t('pagination.show')} <b>{(currentPage*elementsPerPage)+1} - {viewing}</b> {t('pagination.for')} <b>{total}</b>
+          {t('pagination.show')}{' '}
+          <b>
+            {currentPage * elementsPerPage + 1} - {viewing}
+          </b>{' '}
+          {t('pagination.for')} <b>{total}</b>
         </p>
       </div>
     </>
@@ -67,9 +77,9 @@ const Pagination = ({
 
 const Ideas = ({}) => {
   const router = useRouter();
-  const [filters, setFilters] = useState<IdeaWhereInput>(undefined)
-  const [sort, setSort] = useState<IdeaOrderByWithRelationInput>(undefined)
-  const [currentPage, setCurrentPage] = useState(parseInt(router.query.page as string ?? 0));
+  const [filters, setFilters] = useState<IdeaWhereInput>(undefined);
+  const [sort, setSort] = useState<IdeaOrderByWithRelationInput>(undefined);
+  const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
   const elementsPerPage = 8;
 
@@ -77,72 +87,72 @@ const Ideas = ({}) => {
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   const [ideas, totalIdeas] = isLoading ? [[], 0] : data!;
-  
+
   const viewing = elementsPerPage * (currentPage + 1);
 
   const handleFilterChange = (newFilters: IdeaWhereInput) => {
-    setFilters(newFilters)
-  }
+    setFilters(newFilters);
+  };
   const handleSortChange = (newSort: IdeaOrderByWithRelationInput) => {
-    setSort(newSort)
-  }
-
+    setSort(newSort);
+  };
 
   return (
     <div className="w-full max-w-6xl">
-      {(<>
-      <SearchIdea details={ideas} 
-                loading={isLoading || lifeCycleGroupIsLoading}
-                appliedFilters={filters?.AND ?? [] }
-                lifeCycleGroupData={lifeCycleGroupData}
-                handleFilterChange={handleFilterChange}
-                handleSortChange={handleSortChange}
-        />
-      <Pagination
-        viewing={viewing > totalIdeas ? totalIdeas : viewing}
-        total={totalIdeas}
-        elementsPerPage={elementsPerPage}
-        currentPage={currentPage}
-        isFirst={currentPage === 0}
-        isLast={(currentPage + 1) * elementsPerPage >= totalIdeas}
-        goToPage={(pageNum: number) => () => {
-          router.query.page = pageNum.toString();
-          router.push(router);
-          setCurrentPage(pageNum)
-        }}
-        prevPage={() =>
-          setCurrentPage((prev) => {
-            const tmp = prev - 1;
-            const page = tmp < 0 ? 0 : tmp;
-            router.query.page = page.toString();
-            router.push(router);
-            return page
-          })
-        }
-        nextPage={() =>
-          setCurrentPage((prev) => {
-            const tmp = prev + 1;
-            const page = tmp * elementsPerPage > totalIdeas ? (totalIdeas / elementsPerPage) - 1 : tmp;
-            router.query.page = page.toString();
-            router.push(router);
-            return page
-          })
-        }
-        firstPage={() =>{
-          router.query.page = "0";
-          router.push(router);
-          setCurrentPage(0)
-        }
-        }
-        lastPage={() =>{
-          const page = Math.ceil(totalIdeas/elementsPerPage)-1
-          router.query.page = page.toString();
-          router.push(router);
-          setCurrentPage(page)
-        }
-        }
-      />
-    </>)}
+      {
+        <>
+          <SearchIdea
+            details={ideas}
+            loading={isLoading || lifeCycleGroupIsLoading}
+            appliedFilters={filters?.AND ?? []}
+            lifeCycleGroupData={lifeCycleGroupData}
+            handleFilterChange={handleFilterChange}
+            handleSortChange={handleSortChange}
+          />
+          <Pagination
+            viewing={viewing > totalIdeas ? totalIdeas : viewing}
+            total={totalIdeas}
+            elementsPerPage={elementsPerPage}
+            currentPage={currentPage}
+            isFirst={currentPage === 0}
+            isLast={(currentPage + 1) * elementsPerPage >= totalIdeas}
+            goToPage={(pageNum: number) => () => {
+              router.query.page = pageNum.toString();
+              void router.push(router);
+              setCurrentPage(pageNum);
+            }}
+            prevPage={() =>
+              setCurrentPage((prev) => {
+                const tmp = prev - 1;
+                const page = tmp < 0 ? 0 : tmp;
+                router.query.page = page.toString();
+                void router.push(router);
+                return page;
+              })
+            }
+            nextPage={() =>
+              setCurrentPage((prev) => {
+                const tmp = prev + 1;
+                const page = tmp * elementsPerPage > totalIdeas ? totalIdeas / elementsPerPage - 1 : tmp;
+                router.query.page = page.toString();
+                void router.push(router);
+                return page;
+              })
+            }
+            firstPage={() => {
+              router.query.page = '0';
+              void router.push(router);
+              setCurrentPage(0);
+            }}
+            lastPage={() => {
+              const page = Math.ceil(totalIdeas / elementsPerPage) - 1;
+              router.query.page = page.toString();
+              void router.push(router);
+              setCurrentPage(page);
+            }}
+          />
+        </>
+      }
     </div>
   );
 };
