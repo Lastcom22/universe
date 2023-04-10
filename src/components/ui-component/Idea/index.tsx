@@ -5,7 +5,6 @@ import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
 import IdeaStatisticsBar from '../IdeaStatisticsBar';
 
-
 export type IdeaView = (Idea & {
 	createdBy: User;
 	category: IdeaCategory;
@@ -34,7 +33,7 @@ const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
 			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
 		
-		<div>		
+		<div>
 			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
 		</div>
 		<div className="pt-3 h-60 overflow-auto bg-white px-4">

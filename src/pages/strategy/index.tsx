@@ -1,6 +1,5 @@
 import Layout from '@/layout';
 import { type ReactElement } from 'react'
-import { useTranslations } from 'next-intl';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
@@ -12,7 +11,6 @@ import ParagraphImg from '@/components/ui-component/ParagraphImg';
 
 const Strategy = () => {
   const users = api.example.getAll.useQuery();
-  const t = useTranslations('Home');
 
   if (users.isLoading) {
     return <Loader />;
