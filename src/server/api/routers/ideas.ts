@@ -125,38 +125,4 @@ export const ideasRouter = createTRPCRouter({
         
       });
     }),
-  update: protectedProcedure
-    .input(
-      z.object({
-        id: z.string(),
-        title: z.string().optional(),
-        image: z.string().optional(),
-        // category: z.object({
-        //   name: z.string().optional(),
-        //   color: z.string().optional(),
-        //   image: z.string().optional(),
-        // }),
-        isPromising: z.boolean().optional(),
-        totalComments: z.number().optional(),
-        totalViews: z.number().optional(),
-        totalLikes: z.number().optional()
-      })
-    )
-    .mutation(({ ctx, input }) => {
-      const { id, ...data } = input; //category
-      return ctx.prisma.idea.update({
-        data: {
-          ...data
-          // category: {
-          //   upsert: {
-          //     create: category,
-          //     update: category,
-          //   }
-          // }
-        },
-        where: {
-          id
-        }
-      });
-    })
 });

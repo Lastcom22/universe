@@ -15,10 +15,7 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 	const likeIdea = api.ideaToUser.addLike.useMutation()
 
 	const doVote = () => {
-		if (!user) {
-			return false
-		}
-		else {
+		if (user) {
 			voteIdea.mutate({
 				id: idea.id,
 				userId: user.id,
@@ -27,10 +24,7 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 		
 	};
 	const doLike = () => {
-		if (!user) {
-			return false
-		}
-		else {
+		if (user) {
 			likeIdea.mutate({
 				id: idea.id,
 				userId: user.id,
@@ -39,7 +33,6 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 		}
 	};
 	
-	// map??
 	return <div className='flex flex-row mb-6 justify-end'>
 		<Tooltip title="Gestionar">
 			<Link href={'#'}>

@@ -165,8 +165,8 @@
   },
   "IdeaEvaluations": {
     "button-average-score": "Average score",
-    "title-evaluation-viability": "Evaluación de viabilidad",
-    "title-evaluation-technical": "Evaluación técnica",
+    "title-evaluation-viability": "Viability evaluation",
+    "title-evaluation-technical": "Technical evaluation",
     "no-evaluations": "No evaluations yet"
   },
   "IdeaComment": {

@@ -23,7 +23,7 @@ const IdeaEvaluations = ({idea}: {idea: IdeaView}) => {
                         </div>
                         
                         <Typography>
-                        Aún no hay evaluaciones
+                        {t("no-evaluations")}
                         </Typography>
                     </AccordionDetails>
                 </Accordion>
@@ -41,7 +41,7 @@ const IdeaEvaluations = ({idea}: {idea: IdeaView}) => {
                             <Button primary label={t("button-average-score")}/>
                         </div>
                         <Typography>
-                        Aún no hay evaluaciones
+                        {t("no-evaluations")}
                         </Typography>
                     </AccordionDetails>
                 </Accordion>

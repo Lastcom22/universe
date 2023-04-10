@@ -10,7 +10,6 @@ interface PropsButtonCircle {
 }
 
 const ButtonCircle = ({icon, active, onClick, onlyOnceClick}: PropsButtonCircle) => {
-    //${disabled ? 'bg-slate-300' : primary ? 'bg-primary' : 'bg-secondary'} 
 	return (
 		<button className={`${active ? "bg-primary text-white" : "bg-white text-secondary"} h-8 w-8 rounded-full m-1  hover:bg-secondary hover:text-white shadow-md shadow-md `} 
 		onClick={onlyOnceClick && active ? ()=> false : onClick }>

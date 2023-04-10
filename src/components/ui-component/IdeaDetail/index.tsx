@@ -12,9 +12,7 @@ const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 				<div className="rounded border shadow-md bg-white p-10 mb-5">
 					<p>{idea.description}</p>
 				</div>
-				{/* if idea has idea extra fields show this box
 				
-					titulo, tipo, descripcion */}
 				<div className="rounded border shadow-md bg-white p-10">
 					<div className="mb-5">
 						<p>{t("title")} </p>
