@@ -56,6 +56,8 @@ function getProviderButton(provider: Provider) {
 }
 
 const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
+  const t = useTranslations('Login');
+  
   if (!providers) return null;
   const providersList = Object.values(providers);
 
@@ -66,7 +68,6 @@ const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
 
   if (!googleProvider || !azureProvider) return null;
 
-  const t = useTranslations('Login');
 
   return (
     <>

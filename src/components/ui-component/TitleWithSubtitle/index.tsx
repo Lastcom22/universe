@@ -1,6 +1,3 @@
-import { ReactElement } from "react"
-import Image from "next/image"
-
 interface TitleWithSubtitleProps {
     Title: string
     Subtitle: string

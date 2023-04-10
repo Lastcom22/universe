@@ -1,13 +1,9 @@
 import Layout from '@/layout';
-import { type ReactElement } from 'react';
-import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react'
 import { useTranslations } from 'next-intl';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/server/auth';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
-import { useRouter } from 'next/router';
 import InvoiceContainer from '@/components/ui-component/InvoiceContainer';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import IconTextCol from '@/components/ui-component/IconTextCol';
@@ -59,9 +55,12 @@ const Strategy = () => {
           ></IconTextCol>
         </div>
         <ParagraphImg text="#Innova profundiza en un modelo ágil de búsqueda y desarrollo de ideas que comienza en la propia compañía, de la mano de un plan estratégico, de la detección de las posibles barreras y debilidades que podrían ralentizar nuestra transformación, y de la escucha de tus ideas: sin ti y sin todo nuestro talento interno no podríamos emprender este viaje hacia la innovación, ni podremos hacerlo con rapidez."></ParagraphImg>
-        <ParagraphImg text='Con el objetivo de sumar, también incorporamos a esta primera fase a todo nuestro ecosistema de colaboradores, de cara a contar con distintos expertises y entregar en el mercado las mejores soluciones en el menor tiempo posible.' imageUp='/assets/images/jason-corey-AqgmUPBEHKg-unsplash_(1).jpeg'></ParagraphImg>
-        <ParagraphImg text='Nuestra estrategia de innovación busca transformar, ir más allá de la búsqueda de soluciones y enfocarse en la obtención de resultados, para promover cambios reales sobre nuestros clientes y sobre la propia compañía.'/>
-        <ParagraphImg text='Con toda esta estrategia, buscamos inocular una cultura y ADN de innovación a toda la compañía, que se nutra tanto del ecosistema emprendedor como de las ideas que podamos hallar a nivel interno.'/>
+        <ParagraphImg
+          text="Con el objetivo de sumar, también incorporamos a esta primera fase a todo nuestro ecosistema de colaboradores, de cara a contar con distintos expertises y entregar en el mercado las mejores soluciones en el menor tiempo posible."
+          imageUp="/assets/images/jason-corey-AqgmUPBEHKg-unsplash_(1).jpeg"
+        ></ParagraphImg>
+        <ParagraphImg text="Nuestra estrategia de innovación busca transformar, ir más allá de la búsqueda de soluciones y enfocarse en la obtención de resultados, para promover cambios reales sobre nuestros clientes y sobre la propia compañía." />
+        <ParagraphImg text="Con toda esta estrategia, buscamos inocular una cultura y ADN de innovación a toda la compañía, que se nutra tanto del ecosistema emprendedor como de las ideas que podamos hallar a nivel interno." />
       </InvoiceContainer>
     </>
   );
@@ -83,8 +82,7 @@ export default Strategy;
 // which will make the page static and cacheable
 // messages are a good prop to pass through this function too.
 
-export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const session = await getServerSession(context.req, context.res, authOptions);
+export async function getServerSideProps() {
   const messages = await getLocaleMessages('en', Strategy.messages);
 
   return {
