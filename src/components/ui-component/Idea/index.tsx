@@ -38,7 +38,7 @@ const IdeaComponent = ({idea, lifeCycleGroup}: IdeaProps) => {
 		<div>
 			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
 		</div>
-		<div className="pt-3 h-60 overflow-auto bg-white px-4">
+		<div className="pt-3 h-60 bg-white px-4">
 			<p className="text-xs h-5">{idea.category.name}</p>
 			<h2 className="text-xl h-16">{idea.title}</h2>
 			<p className="">
@@ -49,10 +49,7 @@ const IdeaComponent = ({idea, lifeCycleGroup}: IdeaProps) => {
 
         <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
             <div className="flex flex-row items-center text-center basis-1/2">
-				<div className="flex basis-1/2 flex-row items-center text-center">
-					<NameWithInitial name={idea.createdBy?.name || ''} />
-				</div>
-				<p className="text-xs">{idea.createdBy.name}</p>
+				<NameWithInitial name={idea.createdBy?.name || ''} />
             </div>
 			<div className='flex flex-col border-l'>
 				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>
