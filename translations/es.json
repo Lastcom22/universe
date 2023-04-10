@@ -1,14 +1,4 @@
 {
-  "Home": {
-    "title": "Universe",
-    "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
-    "video": {
-      "h1": "Te damos la bienvenida a #Innova",
-      "h2": "Bienvenido al programa corporativo de innovación de nuestra organización",
-      "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus ideas",
-      "button": "Descubre el programa de innovación >"
-    }
-  },
   "Login": {
     "title": "Iniciar sesion",
     "google": "Iniciar sesión con Google",
@@ -35,6 +25,55 @@
       "cms": "Cms",
       "config": "Configuración"
     }
+  },
+  "Ideation": {
+    "description": "Ahoy",
+    "view_more_ideas": "Ver más ideas"
+  },
+  "Ideas": {
+    "pagination": {
+      "button":{
+        "first": "Primera",
+        "prev":"Anterior",
+        "next":"Siguiente",
+        "last":"Última"
+      },
+      "show": "Mostrando",
+      "ideas_of": "ideas de"
+    },
+    "description": "Explorar ideas",
+    "sort": {
+      "recent": "Ordenar por mas reciente",
+      "most_commented": "Ordenar por más comentada",
+      "least_commented": "Ordenar por menos comentada",
+      "most_viewed": "Ordenar por más visitada",
+      "least_viewed": "Ordenar por menos visitada"
+    }
+  },
+  "Idea": {
+    "title": "Idea"
+  },
+  "IdeaDetail": {
+    "duplicated": "Reportar como duplicada",
+    "inappropriate": "Denunciar como inapropiado",
+    "title": "Título",
+    "type": "Tipo",
+    "description": "Descripción",
+    "attachments": "Adjuntos"
+  },
+  "IdeaInfoAuthor": {
+    "created-by": "Creado por"
+  },
+  "IdeaLifeCycle": {
+    "created-at-title": "Estado del ciclo de vida",
+    "created-at-since": "Hace",
+    "created-at-months": "meses idea marcada como"
+  },
+  "IdeaEvaluations": {
+    "button-average-score": "Puntuación promedio",
+    "title-evaluation-viability": "Evaluación de viabilidad",
+    "title-evaluation-technical": "Evaluación técnica",
+    "no-evaluations": "Aún no hay evaluaciones"
   },
   "Home": {
     "title": "Universe",

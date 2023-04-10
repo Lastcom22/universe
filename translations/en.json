@@ -1,15 +1,4 @@
 {
-  "Home": {
-    "title": "Universe",
-    "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
-    "secondary": "Ver todos los informes",
-    "video": {
-      "h1": "Te damos la bienvenida a #Innova",
-      "h2": "Bienvenido al programa corporativo de innovación de nuestra organización",
-      "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus ideas",
-      "button": "Descubre el programa de innovación >"
-    }
-  },
   "Login": {
     "title": "Sign in",
     "google": "Sign in with Google",
@@ -36,7 +25,28 @@
 
   },
   "Ideation": {
-    "description": "Ahoy"
+    "description": "Ahoy",
+    "view_more_ideas": "View more ideas"
+  },
+  "Ideas": {
+    "pagination": {
+      "button":{
+        "first": "First",
+        "prev":"Previous",
+        "next":"Next",
+        "last":"Last"
+      },
+      "show": "Showing",
+      "ideas_of": "ideas of"
+    },
+    "description": "Explore ideas",
+    "sort": {
+      "recent": "Order by recent",
+      "most_commented": "Order by more commented",
+      "least_commented": "Order by less commented",
+      "most_viewed": "Order by more viewed",
+      "least_viewed": "Order by less viewed"
+    }
   },
   "NotFoundPage": {
     "title": "Not found",
@@ -48,6 +58,31 @@
   },
   "Edit": {
     "account": "Account"
+  },
+  "Idea": {
+    "title": "Idea"
+  },
+  "IdeaDetail": {
+    "duplicated": "Report as duplicate",
+    "inappropriate": "Denounce as inappropriate",
+    "title": "Title",
+    "type": "Type",
+    "description": "Description",
+    "attachments": "Attachments"
+  },
+  "IdeaInfoAuthor": {
+    "created-by": "Created by"
+  },
+  "IdeaLifeCycle": {
+    "created-at-title": "Life cycle state",
+    "created-at-since": "",
+    "created-at-months": "months ago idea marked as"
+  },
+  "IdeaEvaluations": {
+    "button-average-score": "Average score",
+    "title-evaluation-viability": "Evaluación de viabilidad",
+    "title-evaluation-technical": "Evaluación técnica",
+    "no-evaluations": "No evaluations yet"
   },
   "Home": {
     "title": "Universe",
@@ -153,3 +188,5 @@
     }
   }
 }
+
+

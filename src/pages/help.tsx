@@ -2,7 +2,7 @@ import Layout from '@/layout';
 import { type ReactElement } from 'react';
 
 const Help = () => {
-	return <></>
+	return <>help</>
 }
 
 

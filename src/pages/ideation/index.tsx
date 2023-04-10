@@ -3,27 +3,38 @@ import { type ReactElement } from 'react';
 import { useTranslations } from 'next-intl';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
-import IdeaComponent from '@/components/ui-component/Idea';
+import Button from '@/components/ui-component/Button';
+import Link from 'next/link';
+import SearchList from '@/components/ui-component/Searcher/SearchList';
 
 import Loader from '@/components/ui-component/Loader';
 
 const Ideation = ({}) => {
   const t = useTranslations('Ideation');
 
-  const { data, isLoading } = api.ideas.getAll.useQuery();
+  const { data, isLoading } = api.ideas.getAll.useQuery({take: 4});
 
-  if (isLoading) {
+  const [ideas] = isLoading ? [[], 0] : data ?? [[], 0] ;
+
+  const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
+
+  if (isLoading || lifeCycleGroupIsLoading) {
     return <Loader />;
   }
 
   return (
     <>
+    <div className='w-full max-w-6xl'>
       <p>{t('description')}</p>
       <div className="w-full flex gap-5">
-        {data?.map((idea, i) => {
-          return <IdeaComponent key={`idea-${i}`} idea={idea} />;
-        })}
+      <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
       </div>
+      <div className="w-full flex gap-5 mt-4 justify-end"> 
+        <Link href={`/ideas`} >
+          <Button label={t("view_more_ideas")}/>
+        </Link>
+      </div>
+    </div>
     </>
   );
 };
