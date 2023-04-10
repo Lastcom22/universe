@@ -48,6 +48,9 @@
       "least_viewed": "Order by less viewed"
     }
   },
+  "IdeaCreate":{
+    "select_category": "Select category"
+  },
   "NotFoundPage": {
     "title": "Not found",
     "message": "Lo sentimos, pero la página que estás buscando no existe."

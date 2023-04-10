@@ -53,6 +53,9 @@
   "Idea": {
     "title": "Idea"
   },
+  "IdeaCreate":{
+    "select_category": "Select category"
+  },
   "IdeaDetail": {
     "duplicated": "Reportar como duplicada",
     "inappropriate": "Denunciar como inapropiado",
