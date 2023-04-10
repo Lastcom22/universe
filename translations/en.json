@@ -26,7 +26,8 @@
   },
   "Ideation": {
     "description": "Ahoy",
-    "view_more_ideas": "View more ideas"
+    "view_more_ideas": "View more ideas",
+    "create_idea": "Create an idea"
   },
   "Ideas": {
     "pagination": {

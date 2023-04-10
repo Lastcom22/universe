@@ -8,7 +8,7 @@ import Select from '@/components/ui-component/Select';
 
 const CreateIdea = ({}) => {
   // const t = useTranslations('IdeaCreate');
-  const { data: categoryData, isLoading: categoryIsLoading } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAll.useQuery();
   const createIdea = api.ideas.create.useMutation();
   interface OptionsProps {
     value: string;
@@ -27,7 +27,7 @@ const CreateIdea = ({}) => {
     <>
       <form
         className="flex gap-2"
-        onSubmit={(event) => {
+        onSubmit={() => {
           createIdea.mutate({
             categoryId: categoryName.current?.value!,
             title: textTitle.current?.value!,
