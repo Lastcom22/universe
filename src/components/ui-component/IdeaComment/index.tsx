@@ -3,7 +3,7 @@ import { TextareaAutosize } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import type { IdeaView } from '../Idea';
 
-const IdeaComment = ({idea}: {idea: IdeaView}) => {
+const IdeaComment = ({}: {idea: IdeaView}) => {
     const t = useTranslations('IdeaComment');
 
     return (
