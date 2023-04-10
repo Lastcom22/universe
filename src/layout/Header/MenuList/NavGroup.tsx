@@ -1,13 +1,11 @@
-import type { NavItemType } from '@/types';
+import { type NavItemType } from '@/types';
 import { List, Typography } from '@mui/material';
-import { useRouter } from 'next/router';
 import NavItem from './NavItem';
 
 interface NavGroupProps {
   item: NavItemType;
 }
 const NavGroup = ({ item }: NavGroupProps) => {
-  const { pathname } = useRouter();
 
   const items = item.children?.map((menu) => {
 	
