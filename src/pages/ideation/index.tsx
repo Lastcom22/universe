@@ -2,8 +2,6 @@ import Layout from '@/layout';
 import { type ReactElement } from 'react';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/server/auth';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import IdeaComponent from '@/components/ui-component/Idea';
@@ -48,8 +46,6 @@ export default Ideation;
 // messages are a good prop to pass through this function too.
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-
-  const session = await getServerSession(context.req, context.res, authOptions);
   const messages = await getLocaleMessages('en', Ideation.messages);
 
   return {

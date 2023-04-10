@@ -1,8 +1,7 @@
-import React from "react"
 import Image from "next/image"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { IconProp } from "@fortawesome/fontawesome-svg-core"
-import { ReactElement } from "react"
+import { type IconProp } from "@fortawesome/fontawesome-svg-core"
+import { type ReactElement } from "react"
 
 interface ImageTextCompProps {
     icon?: IconProp,
