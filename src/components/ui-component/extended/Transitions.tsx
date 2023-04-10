@@ -1,5 +1,5 @@
 /* eslint-disable react/display-name */
-import React, { Ref, ExoticComponent, ReactElement } from 'react';
+import React, { type Ref, type ExoticComponent, type ReactElement } from 'react';
 
 // material-ui
 import { Collapse, Fade, Box, Grow, Slide, Zoom } from '@mui/material';
