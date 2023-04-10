@@ -14,21 +14,29 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 	const voteIdea = api.ideaToUser.addVote.useMutation()
 	const likeIdea = api.ideaToUser.addLike.useMutation()
 
-	//increaseViews.mutate({id: idIdea, userId: user!.id})
-
 	const doVote = () => {
-		voteIdea.mutate({
-			id: idea.id,
-			userId: user!.id,
-		});
+		if (!user) {
+			return false
+		}
+		else {
+			voteIdea.mutate({
+				id: idea.id,
+				userId: user.id,
+			});
+		}
+		
 	};
-//= (e: BaseSyntheticEvent) => {
 	const doLike = () => {
-		likeIdea.mutate({
-			id: idea.id,
-			userId: user!.id,
-			likeActivated: ideaToUser?.hasLiked as boolean
-		});
+		if (!user) {
+			return false
+		}
+		else {
+			likeIdea.mutate({
+				id: idea.id,
+				userId: user.id,
+				likeActivated: ideaToUser?.hasLiked as boolean
+			});
+		}
 	};
 	
 	// map??

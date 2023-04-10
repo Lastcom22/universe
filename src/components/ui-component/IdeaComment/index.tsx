@@ -1,8 +1,7 @@
-import Layout from '@/layout';
 import Button from '../Button';
 import { TextareaAutosize } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { IdeaView } from '../Idea';
+import type { IdeaView } from '../Idea';
 
 const IdeaComment = ({idea}: {idea: IdeaView}) => {
     const t = useTranslations('IdeaComment');

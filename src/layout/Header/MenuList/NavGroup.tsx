@@ -1,4 +1,4 @@
-import { NavItemType } from '@/types';
+import type { NavItemType } from '@/types';
 import { List, Typography } from '@mui/material';
 import { useRouter } from 'next/router';
 import NavItem from './NavItem';

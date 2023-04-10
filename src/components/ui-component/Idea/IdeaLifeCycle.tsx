@@ -1,7 +1,7 @@
-import { LifeCycleGroupView } from "."
+import type { LifeCycleGroupView } from "."
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { SizeProp } from "@fortawesome/fontawesome-svg-core"
+import type { SizeProp } from "@fortawesome/fontawesome-svg-core"
 
 interface Props {
 	currentCycle: string, 

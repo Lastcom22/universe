@@ -1,6 +1,5 @@
-import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faComment, faThumbsUp,faCalendar } from '@fortawesome/free-solid-svg-icons';
+import { faCalendar } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '../Idea';
 import { useTranslations } from 'next-intl';
 

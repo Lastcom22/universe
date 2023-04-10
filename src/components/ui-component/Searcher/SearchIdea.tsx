@@ -1,8 +1,7 @@
-import React, { useState, BaseSyntheticEvent, ChangeEventHandler } from 'react';
-import Scroll from './SearchScroll';
+import React, { useState } from 'react';
+import type { BaseSyntheticEvent } from 'react';
 import SearchList from './SearchList';
-import { IdeaView } from '../Idea';
-import { Idea, IdeaCategory, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup } from '@prisma/client';
+import type { Idea, IdeaCategory, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup } from '@prisma/client';
 import { IconButton } from '@mui/material';
 // import type { SearchIcon } from '@mui/icons-material/Search';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';

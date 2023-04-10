@@ -1,6 +1,5 @@
-import type { Idea, User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faComment, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
+import { Idea } from '@prisma/client';
+import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
@@ -28,7 +27,6 @@ export interface IdeaProps {
 }
 
 const Idea = ({idea, lifeCycleGroup}: IdeaProps) => {
-	const views = 0
 
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 

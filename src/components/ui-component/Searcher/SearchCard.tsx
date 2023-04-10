@@ -1,4 +1,4 @@
-import Idea from "../Idea";
+import type Idea from "../Idea";
 
 function SearchCard({idea}: {idea:Idea}) {
     return(

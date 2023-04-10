@@ -2,7 +2,6 @@
 import Layout from '@/layout';
 import { type ReactElement } from 'react';
 import { type GetServerSidePropsContext } from 'next';
-import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import { useRouter } from 'next/router';
@@ -16,9 +15,6 @@ import IdeaComment from '@/components/ui-component/IdeaComment';
 import useOnMountEffect from '@/hooks/useOnMountEffect';
 
 const View = ({}) => {
-  const t = useTranslations('Idea');
-
-  //const { data, isLoading } = api.ideas.getAll.useQuery();
 
   const router = useRouter();
   const { data } = useSession();

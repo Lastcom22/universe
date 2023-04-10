@@ -1,5 +1,4 @@
-import React, { ReactElement } from "react"
-
+import type { ReactElement } from "react"
 
 interface ArticleElementListProps {
     variant?: boolean,

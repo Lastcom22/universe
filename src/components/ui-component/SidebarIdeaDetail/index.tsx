@@ -1,4 +1,3 @@
-import type { Idea, User, IdeaCategory, LifeCycle, Comment, IdeaToUser } from '@prisma/client';
 import IdeaActionBar from '../IdeaActionBar';
 import IdeaInfoCreatedPanel from '../IdeaInfoCreatedPanel';
 import IdeaLifeCyclePanel from '../IdeaLifeCyclePanel';

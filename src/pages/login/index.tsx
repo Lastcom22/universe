@@ -5,7 +5,7 @@ import type { ReactElement } from "react";
 import { getProviders } from "next-auth/react";
 import LoginComponent from "@/components/authentication/login";
 import { getLocaleMessages } from "@/utils/messages";
-import { GetServerSidePropsContext } from "next";
+import type { GetServerSidePropsContext } from "next";
 
 const Login = ({ providers }: { providers: Provider[] }) => {
   return <LoginComponent providers={providers} />;
