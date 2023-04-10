@@ -13,10 +13,10 @@ interface TSProps {
   in?: boolean;
   type?: string;
   direction?: 'up' | 'right' | 'left' | 'down';
-  [others: string]: any;
+  [others: string]: unknown;
 }
 
-const Transitions = React.forwardRef(({ children, position, sx, type, direction, ...others }: TSProps, ref: Ref<ExoticComponent>) => {
+const Transitions = React.forwardRef(({ children, position, type, direction, ...others }: TSProps, ref: Ref<ExoticComponent>) => {
   let positionSX = {
     transformOrigin: '0 0 0'
   };

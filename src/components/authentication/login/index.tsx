@@ -5,7 +5,6 @@ import { Box, Button, Grid } from '@mui/material';
 import React from 'react';
 import Image from 'next/image';
 import EmailLogin from './EmailLogin';
-import { getLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 
 const Google = '/assets/images/icons/social-google.svg';
@@ -57,7 +56,7 @@ function getProviderButton(provider: Provider) {
 
 const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
   const t = useTranslations('Login');
-  
+
   if (!providers) return null;
   const providersList = Object.values(providers);
 
