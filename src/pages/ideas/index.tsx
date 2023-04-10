@@ -71,7 +71,7 @@ const Pagination = ({
           <b>
             {currentPage * elementsPerPage + 1} - {viewing}
           </b>{' '}
-          {t('pagination.for')} <b>{total}</b>
+          {t('pagination.ideas_of')} <b>{total}</b>
         </p>
       </div>
     </>
