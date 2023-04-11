@@ -37,5 +37,33 @@ export const commentRouter = createTRPCRouter({
       }
     });
   }),
+  create: protectedProcedure
+    .input(
+      z.object({
+        body: z.string(),
+        isContribution: z.boolean(),
+        userId: z.string(),
+        ideaId: z.string(), 
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { userId, ideaId, ...data } = input;
+
+      return ctx.prisma.comment.create({
+        data: {
+          ...data,
+          user: {
+            connect: {
+              id: userId
+            }
+          },
+          idea: {
+            connect: {
+              id: ideaId
+            }
+          },
+        }
+      });
+    }),
   
 });

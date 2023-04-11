@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Button from '../Button';
 import { TextareaAutosize } from '@mui/material';
 import { Box, Tabs, Tab } from '@mui/material';
@@ -10,13 +11,19 @@ import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import CommentView, { CommentIdeaView } from '../CommentView';
 import ContributionView from '../ContributionView';
-import { access } from 'fs';
+import { useSession } from 'next-auth/react';
+
 
 const IdeaComment = ({idea}: {idea: IdeaView}) => {
     const t = useTranslations('IdeaComment');
     const [value, setValue] = useState('1');
 
+    const { data } = useSession();
+    const user = data?.user;
+
     const { data: ideaComments, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id });
+
+    const createComment = api.comment.create.useMutation()
 
     const parsedComments = ideaComments?.reduce((acc, comment) => {
 
@@ -42,7 +49,8 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
         const isContribution = !!target.isContribution.value
         const comment = target.comment.value
 
-        // mutation
+        createComment.mutate({body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id })
+        
       }
     return (
     <>
@@ -98,7 +106,9 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
                 </div>
             </div>
         </div>
-        <h2 className="border-black-200 mb-5 border-b-2 pb-2 text-xl">1 {t("comment-title")}</h2>
+        <div>
+            <h2 className="border-black-200 mb-5 border-b-2 pb-2 text-xl mt-7">{parsedComments?.comments.length} {t("comment-title")}</h2>
+        </div>
         {parsedComments?.comments?.map((comment, i) => {
             return(
                 <CommentView key={i} comment={comment} />

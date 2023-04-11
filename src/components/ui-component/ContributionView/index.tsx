@@ -1,4 +1,4 @@
-import type { User, Idea, Comment } from '@prisma/client';
+import type { Comment } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
