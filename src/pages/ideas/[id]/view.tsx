@@ -7,6 +7,7 @@ import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import { useRouter } from 'next/router';
 import IdeaDetail from '@/components/ui-component/IdeaDetail';
 import IdeaComment from '@/components/ui-component/IdeaComment';
+import CommentView from '@/components/ui-component/CommentView';
 import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
 import SidebarIdeaDetail from '@/components/ui-component/SidebarIdeaDetail';

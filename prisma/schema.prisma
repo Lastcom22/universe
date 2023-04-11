@@ -224,4 +224,6 @@ model Comment {
 
     ideaId String
     idea   Idea   @relation(fields: [ideaId], references: [id])
+
+    createdAt DateTime @default(now())
 }

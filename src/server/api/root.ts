@@ -1,3 +1,4 @@
+import { commentRouter } from './routers/comments';
 import { createTRPCRouter } from "@/server/api/trpc";
 import { exampleRouter } from "@/server/api/routers/example";
 import { usersRouter } from './routers/users';
@@ -16,6 +17,7 @@ export const appRouter = createTRPCRouter({
   ideas: ideasRouter,
   lifeCycleGroup: lifeCycleGroupRouter,
   ideaToUser: ideaToUserRouter,
+  comment: commentRouter,
 });
 
 // export type definition of API

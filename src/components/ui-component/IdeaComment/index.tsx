@@ -3,16 +3,32 @@ import { TextareaAutosize } from '@mui/material';
 import { Box, Tabs, Tab } from '@mui/material';
 import { TabPanel, TabContext, TabList } from '@mui/lab';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FormEvent, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { IdeaView } from '../Idea';
+import { api } from '@/utils/api';
+import Loader from '@/components/ui-component/Loader';
+import CommentView, { CommentIdeaView } from '../CommentView';
+import ContributionView from '../ContributionView';
+import { access } from 'fs';
 
 const IdeaComment = ({idea}: {idea: IdeaView}) => {
     const t = useTranslations('IdeaComment');
     const [value, setValue] = useState('1');
 
+    const { data: ideaComments, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id });
 
+    const parsedComments = ideaComments?.reduce((acc, comment) => {
+
+        return { comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])], 
+                contributions: [...acc.contributions, ...(comment.isContribution ? [comment] : [])]}
+
+    },{comments:[] as CommentIdeaView[], contributions:[] as CommentIdeaView[]})
+
+
+    if (isLoading) {
+        return <Loader />;
+    }
     const handleChange = (event: React.SyntheticEvent, newValue: string) => {
         setValue(newValue);
     };
@@ -30,6 +46,11 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
       }
     return (
     <>
+        {parsedComments?.contributions?.map((comment, i) => {
+            return(
+                <ContributionView key={i} comment={comment} />
+            )
+        })}
         <div className="mt-10">
             <h2 className="w-1/4 text-xl mb-5">{t("comment-title")}</h2>
             <div className="rounded border shadow-md bg-white p-5">
@@ -77,23 +98,12 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
                 </div>
             </div>
         </div>
-        <div className="mt-10">
-          <h2 className="text-xl mb-5 border-b-2 border-black-200 pb-2">1 comentario</h2>
-          <div className="flex flex-row">
-            <div className="h-20 w-20 rounded-full text-2xl text-white bg-teal-600 m-1 text-center py-5">A</div>
-            <div className="w-full rounded border shadow-md bg-white p-8 text-sm">
-              <div className="flex flex-row mb-2">
-                <div className="items-start text-secondary">{idea.createdBy.name}</div>
-                <div className="text-xs rounded bg-gray-100 p-2 text-black ml-auto">{idea.createdAt.toLocaleDateString('es-ES')}</div>
-              </div>
-              <hr />
-              <div className="mt-2 flex flex-row">
-                <p>lalala</p>
-                <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2" />
-              </div>
-            </div>
-          </div>
-        </div>
+        <h2 className="border-black-200 mb-5 border-b-2 pb-2 text-xl">1 {t("comment-title")}</h2>
+        {parsedComments?.comments?.map((comment, i) => {
+            return(
+                <CommentView key={i} comment={comment} />
+            )
+        })}
     </>
     );
 };
