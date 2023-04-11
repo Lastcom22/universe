@@ -1,4 +1,4 @@
-import { type ReactElement, useRef } from 'react';
+import { type ReactElement, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { getLocaleMessages } from '@/utils/messages';
@@ -13,7 +13,7 @@ import useAutocomplete, { AutocompleteGetTagProps } from '@mui/base/useAutocompl
 
 const CreateIdea = ({}) => {
   const t = useTranslations('CreateIdea');
-  const { data: categoryData, isLoading: categoryIsLoading } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tag.getAll.useQuery();
   const createIdea = api.ideas.create.useMutation();
@@ -37,7 +37,9 @@ const CreateIdea = ({}) => {
   const categoryName = useRef<HTMLSelectElement>(null);
   const languageName = useRef<HTMLSelectElement>(null);
   const autocompleteRef = useRef<HTMLInputElement>(null);
-  console.log(autocompleteRef.current)
+
+  const [autoCompleteValue, setAutoCompleteValue] = useState([] as string[]);
+
 
   return (
     <>
@@ -45,12 +47,12 @@ const CreateIdea = ({}) => {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            console.log(autocompleteRef.current?.value!)
             createIdea.mutate({
               categoryId: categoryName.current?.value!,
               title: textTitle.current?.value!,
               description: textArea.current?.value!,
-              languageId: languageName.current?.value!
+              languageId: languageName.current?.value!,
+              tags: autoCompleteValue
             });
           }}
         >
@@ -81,10 +83,13 @@ const CreateIdea = ({}) => {
             subtitle={t('addImage.Subtitle')}
           />
           <Select
+            label="asdasd"
+            required={true}
             ref={categoryName}
             className="rounded-md border-2 px-4 py-2 focus:outline-none"
             id="category-select"
             options={categories}
+            
           />
           <Select
             ref={languageName}
@@ -95,9 +100,12 @@ const CreateIdea = ({}) => {
           <Autocomplete
             id="free-solo-demo"
             freeSolo
+            ref={autocompleteRef}
+            onChange={(event, value) => {
+              setAutoCompleteValue([...autoCompleteValue, ...value]);}}
             multiple={true}
             options={tagData?.map((option) => option.name) ?? []}
-            renderInput={(params) => <TextField {...params} ref={autocompleteRef} label="Etiqueta - traducir" />}
+            renderInput={(params) => <TextField {...params} label="Etiqueta - traducir" />}
           />
           <Button label={t('send_idea')} />
         </form>

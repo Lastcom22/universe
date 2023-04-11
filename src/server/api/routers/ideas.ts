@@ -2,48 +2,67 @@ import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
 export const ideasRouter = createTRPCRouter({
-  getAll: protectedProcedure.input(z.object({
-    take: z.number().optional(),
-    skip: z.number().optional(),
-    filters: z.object({
-      AND: z.array(z.object({
-        OR: z.array(z.object({
-          title: z.object({
-            contains: z.string().optional()
-          }).optional(),
-          description: z.object({
-            contains: z.string().optional()
-          }).optional(),
-        })).optional(),
-        statusId: z.string().optional()
-      }))
-    }).optional(),
-    sort: z.object({
-      totalComments: z.enum(["asc", "desc"]).optional(),
-      totalViews: z.enum(["asc", "desc"]).optional(),
-      createdAt: z.enum(["asc", "desc"]).optional()
-    }).optional()
-  }).optional())
-  .query(({ ctx, input }) => {
-    return ctx.prisma.$transaction([
-      ctx.prisma.idea.findMany({      
-        take: input?.take ?? 100,
-        skip: input?.skip ?? 0,
-        where: input?.filters ?? undefined,
-        orderBy: input?.sort ?? undefined,
-        include: {
-          category: true,
-          status: true,
-          comments: true,
-          userInteractions: true,
-          createdBy: true
-        }
-      }),
-      ctx.prisma.idea.count({
-        where: input?.filters ?? undefined,
-      })
-    ])
-  }),
+  getAll: protectedProcedure
+    .input(
+      z
+        .object({
+          take: z.number().optional(),
+          skip: z.number().optional(),
+          filters: z
+            .object({
+              AND: z.array(
+                z.object({
+                  OR: z
+                    .array(
+                      z.object({
+                        title: z
+                          .object({
+                            contains: z.string().optional()
+                          })
+                          .optional(),
+                        description: z
+                          .object({
+                            contains: z.string().optional()
+                          })
+                          .optional()
+                      })
+                    )
+                    .optional(),
+                  statusId: z.string().optional()
+                })
+              )
+            })
+            .optional(),
+          sort: z
+            .object({
+              totalComments: z.enum(['asc', 'desc']).optional(),
+              totalViews: z.enum(['asc', 'desc']).optional(),
+              createdAt: z.enum(['asc', 'desc']).optional()
+            })
+            .optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.$transaction([
+        ctx.prisma.idea.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          where: input?.filters ?? undefined,
+          orderBy: input?.sort ?? undefined,
+          include: {
+            category: true,
+            status: true,
+            comments: true,
+            userInteractions: true,
+            createdBy: true
+          }
+        }),
+        ctx.prisma.idea.count({
+          where: input?.filters ?? undefined
+        })
+      ]);
+    }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {
@@ -64,11 +83,12 @@ export const ideasRouter = createTRPCRouter({
         title: z.string(),
         description: z.string(),
         categoryId: z.string(),
-        languageId: z.string()
+        languageId: z.string(),
+        tags: z.array(z.string())
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, languageId, ...data } = input;
+      const { categoryId, languageId, tags, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           isInitial: true
@@ -115,6 +135,14 @@ export const ideasRouter = createTRPCRouter({
             connect: {
               id: languageId
             }
+          },
+          tags: {
+            connectOrCreate: tags.map((t) => {
+              return {
+                where: { name: t },
+                create: { name: t }
+              };
+            })
           }
         }
       });
@@ -134,21 +162,21 @@ export const ideasRouter = createTRPCRouter({
             id
           }
         });
-        
+
         await tx.ideaToUser.upsert({
           create: {
             userId: userId,
             ideaId: id,
             hasView: true,
-            hasLiked: false,
+            hasLiked: false
           },
           update: {
             hasView: true
           },
           where: {
-            userId_ideaId: {userId, ideaId: id}
+            userId_ideaId: { userId, ideaId: id }
           }
-        })
+        });
 
         return tx.idea.update({
           data: {
@@ -158,7 +186,6 @@ export const ideasRouter = createTRPCRouter({
             id
           }
         });
-        
       });
-    }),
+    })
 });

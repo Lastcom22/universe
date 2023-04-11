@@ -226,6 +226,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           </div>
           <div className="flex gap-0">
             <Select
+            
               onChange={onSortChange}
               className="my-0 p-3"
               containerClassName="my-0 flex-1"
