@@ -63,11 +63,12 @@ export const ideasRouter = createTRPCRouter({
       z.object({
         title: z.string(),
         description: z.string(),
-        categoryId: z.string()
+        categoryId: z.string(),
+        languageId: z.string()
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, ...data } = input;
+      const { categoryId, languageId, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           isInitial: true
@@ -108,6 +109,11 @@ export const ideasRouter = createTRPCRouter({
           status: {
             connect: {
               id: initialStatus.id
+            }
+          },
+          language: {
+            connect: {
+              id: languageId
             }
           }
         }

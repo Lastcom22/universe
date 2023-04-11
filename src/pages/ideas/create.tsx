@@ -1,14 +1,21 @@
 import { type ReactElement, useRef } from 'react';
+import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
+import TextAreaWithTitle from '@/components/ui-component/TextAreaWithTitle';
 import Select from '@/components/ui-component/Select';
-// import { useTranslations } from 'next-intl';
+import Button from '@/components/ui-component/Button';
+import TextFields from '@/components/ui-component/TextField';
+import { Autocomplete, TextField } from '@mui/material';
+import useAutocomplete, { AutocompleteGetTagProps } from '@mui/base/useAutocomplete';
 
 const CreateIdea = ({}) => {
-  // const t = useTranslations('IdeaCreate');
-  const { data: categoryData } = api.category.getAll.useQuery();
+  const t = useTranslations('CreateIdea');
+  const { data: categoryData, isLoading: categoryIsLoading } = api.category.getAll.useQuery();
+  const { data: languageData } = api.language.getAll.useQuery();
+  const { data: tagData } = api.tag.getAll.useQuery();
   const createIdea = api.ideas.create.useMutation();
   interface OptionsProps {
     value: string;
@@ -20,35 +27,81 @@ const CreateIdea = ({}) => {
       return [...acc, { value: item.id, text: item.name }];
     }, [] as OptionsProps[]) ?? [];
 
+  const languages: OptionsProps[] =
+    languageData?.reduce((acc, item) => {
+      return [...acc, { value: item.id, text: item.name }];
+    }, [] as OptionsProps[]) ?? [];
+
   const textTitle = useRef<HTMLInputElement>(null);
+  const textArea = useRef<HTMLTextAreaElement>(null);
   const categoryName = useRef<HTMLSelectElement>(null);
+  const languageName = useRef<HTMLSelectElement>(null);
+  const autocompleteRef = useRef<HTMLInputElement>(null);
+  console.log(autocompleteRef.current)
 
   return (
     <>
-      <form
-        className="flex gap-2"
-        onSubmit={() => {
-          createIdea.mutate({
-            categoryId: categoryName.current?.value!,
-            title: textTitle.current?.value!,
-            description: (document.getElementById('b') as HTMLInputElement).value
-          });
-        }}
-      >
-        <InputText
-          id="create-idea-title"
-          ref={textTitle}
-          className="my-0 p-3"
-          containerClassName="my-0 flex-1"
-          type="search"
-          placeholder="Your message..."
-        />
-        <textarea id="b" className="rounded-md border-2 px-4 py-2 focus:outline-none" placeholder="Your message..." />
-        <Select ref={categoryName} className="my-0 p-3" containerClassName="my-0 flex-1" id="category-select" options={categories} />
-        <button type="submit" className="rounded-md border-2 border-zinc-800 p-2 focus:outline-none">
-          Submit
-        </button>
-      </form>
+      <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            console.log(autocompleteRef.current?.value!)
+            createIdea.mutate({
+              categoryId: categoryName.current?.value!,
+              title: textTitle.current?.value!,
+              description: textArea.current?.value!,
+              languageId: languageName.current?.value!
+            });
+          }}
+        >
+          <InputText
+            label={t('Title.Title')}
+            required={true}
+            id="create-idea-title"
+            ref={textTitle}
+            className="rounded-md border-2 px-4 py-2 focus:outline-none"
+            type="search"
+            placeholder={t('Title.Description')}
+            subtitle={t('Title.Subtitle')}
+          />
+          <TextAreaWithTitle
+            label={t('Body.Title')}
+            required={true}
+            id="create-idea-describe"
+            ref={textArea}
+            className="rounded-md border-2 px-4 py-2 focus:outline-none"
+            placeholder={t('Body.Description')}
+            subtitle={t('Body.Subtitle')}
+          />
+          <TextFields
+            label={t('addImage.Title')}
+            required={false}
+            id="b"
+            ButtonText={t('addImage.Description')}
+            subtitle={t('addImage.Subtitle')}
+          />
+          <Select
+            ref={categoryName}
+            className="rounded-md border-2 px-4 py-2 focus:outline-none"
+            id="category-select"
+            options={categories}
+          />
+          <Select
+            ref={languageName}
+            className="rounded-md border-2 px-4 py-2 focus:outline-none"
+            id="category-select"
+            options={languages}
+          />
+          <Autocomplete
+            id="free-solo-demo"
+            freeSolo
+            multiple={true}
+            options={tagData?.map((option) => option.name) ?? []}
+            renderInput={(params) => <TextField {...params} ref={autocompleteRef} label="Etiqueta - traducir" />}
+          />
+          <Button label={t('send_idea')} />
+        </form>
+      </div>
     </>
   );
 };

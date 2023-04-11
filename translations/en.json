@@ -49,8 +49,24 @@
       "least_viewed": "Order by less viewed"
     }
   },
-  "IdeaCreate":{
-    "select_category": "Select category"
+  "CreateIdea":{
+    "select_category": "Select category",
+    "send_idea": "create an idea",
+    "Title":{
+      "Title":"Title",
+      "Description":"Write the content of the Title",
+      "Subtitle":"We recommend you write a descriptive title and not too long."
+    },
+    "Body":{
+      "Title":"Body",
+      "Description":"Write the body content",
+      "Subtitle":"Remember that the search engine is oriented by words included in the description of your idea."
+    },
+    "addImage":{
+      "Title":"Add Main Image",
+      "Description":"Write the body content",
+      "Subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png"
+    }
   },
   "NotFoundPage": {
     "title": "Not found",
