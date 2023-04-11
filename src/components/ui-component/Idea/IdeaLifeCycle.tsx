@@ -22,7 +22,6 @@ const IdeaLifeCycle = ({currentCycle, groupCycles, detailView, size} : Props ) =
 				<div className="flex flex-wrap flex-row items-center">
 					
 					{groupCycles[0]?.lifeCycle?.map((life, l) => {
-						{life}
 						return(
 							<div key={life?.id} className="flex flex-row align-center items-center">
 								<div className={`rounded-full m-1 ${currentCycle == life?.name ? "bg-primary" : "bg-gray-500"} ${detailView ? 'h-4 w-4':'h-2 w-2'}`}></div>
