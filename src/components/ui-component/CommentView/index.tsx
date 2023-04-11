@@ -11,6 +11,10 @@ export type CommentIdeaView = (Comment & {
 const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const t = useTranslations('IdeaComment');
 
+  // const deleteComment = api.comment.delete.useMutation()
+  
+  // onClick
+
   return (
     <div className="mt-10">
       <div className="flex flex-row">

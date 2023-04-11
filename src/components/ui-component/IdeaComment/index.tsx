@@ -24,6 +24,7 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
     const { data: ideaComments, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id });
 
     const createComment = api.comment.create.useMutation()
+    
 
     const parsedComments = ideaComments?.reduce((acc, comment) => {
 
