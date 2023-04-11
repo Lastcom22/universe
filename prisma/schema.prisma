@@ -163,8 +163,7 @@ model Idea {
     categoryId String
     category   IdeaCategory @relation(fields: [categoryId], references: [id])
     
-    tagId String?
-    tag   IdeaTag? @relation(fields: [tagId], references: [id])
+    tags   IdeaTag[] 
     
     languageId String
     language Language @relation(fields: [languageId], references: [id])
@@ -246,7 +245,7 @@ model Language {
 model IdeaTag {
     id String @id @default(cuid())
 
-    name  String
+    name  String @unique
 
     ideas Idea[]
 }
