@@ -1,11 +1,13 @@
-import { commentRouter } from './routers/comments';
 import { createTRPCRouter } from "@/server/api/trpc";
 import { exampleRouter } from "@/server/api/routers/example";
 import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
 import { lifeCycleGroupRouter } from "./routers/lifeCycleGroup";
 import { ideaToUserRouter } from "./routers/ideaToUser";
-
+import { commentRouter } from './routers/comments';
+import { categoryRouter } from "./routers/category"
+import { languageRouter } from "./routers/language"
+import { tagRouter } from "./routers/tag"
 /**
  * This is the primary router for your server.
  *
@@ -18,6 +20,9 @@ export const appRouter = createTRPCRouter({
   lifeCycleGroup: lifeCycleGroupRouter,
   ideaToUser: ideaToUserRouter,
   comment: commentRouter,
+  category: categoryRouter,
+  language: languageRouter,
+  tag: tagRouter
 });
 
 // export type definition of API

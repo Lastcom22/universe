@@ -160,16 +160,22 @@ model Idea {
     description String  @db.Text
     image       String?
 
-    category   IdeaCategory @relation(fields: [categoryId], references: [id])
     categoryId String
+    category   IdeaCategory @relation(fields: [categoryId], references: [id])
+    
+    tagId String?
+    tag   IdeaTag? @relation(fields: [tagId], references: [id])
+    
+    languageId String
+    language Language @relation(fields: [languageId], references: [id])
 
     authors User[] @relation("ideaAuthors")
 
     state       IdeaState @default(DRAFT)
     isPromising Boolean   @default(false)
 
-    status   LifeCycle @relation(fields: [statusId], references: [id])
     statusId String
+    status   LifeCycle @relation(fields: [statusId], references: [id])
 
     totalComments Int @default(0)
     totalViews    Int @default(0)
@@ -226,4 +232,21 @@ model Comment {
     idea   Idea   @relation(fields: [ideaId], references: [id])
 
     createdAt DateTime @default(now())
+}
+
+model Language {
+    id String @id @default(cuid())
+
+    name String
+    abbreviation String
+
+    ideas Idea[]
+}
+
+model IdeaTag {
+    id String @id @default(cuid())
+
+    name  String
+
+    ideas Idea[]
 }

@@ -28,7 +28,8 @@
   },
   "Ideation": {
     "description": "Ahoy",
-    "view_more_ideas": "Ver más ideas"
+    "view_more_ideas": "Ver más ideas",
+    "create_idea": "Crear una idea"
   },
   "Ideas": {
     "pagination": {
@@ -52,6 +53,25 @@
   },
   "Idea": {
     "title": "Idea"
+  },
+  "CreateIdea":{
+    "select_category": "Select category",
+    "send_idea": "Crear una idea",
+    "Title":{
+      "Title":"Título",
+      "Description":"Escriba el contenido del Titulo",
+      "Subtitle":"Te recomendamos escribir un título descriptivo y no demasiado largo."
+    },
+    "Body":{
+      "Title":"Cuerpo",
+      "Description":"Escriba el contenido del cuerpo",
+      "Subtitle":"Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+    },
+    "addImage":{
+      "Title":"Añadir imagen principal",
+      "Description":"Escriba el contenido del cuerpo",
+      "Subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png      "
+    }
   },
   "IdeaDetail": {
     "duplicated": "Reportar como duplicada",

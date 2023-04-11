@@ -11,8 +11,10 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import InputText from '../InputText';
+import InputText from '@/components/ui-component/InputText';
 import Select from '../Select';
+
+
 
 type IdeaWhereInput = Prisma.IdeaWhereInput
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput
