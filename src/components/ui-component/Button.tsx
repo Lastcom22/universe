@@ -19,7 +19,7 @@ const Button = ({label, primary, disabled, onClick, icon, largeBtn, fullW, type}
 		${disabled ? 'hover:bg-slate-300' : primary ? 'hover:bg-accent-primary' : 'bg-accent-secondary'}
 		${largeBtn ? 'w-80' : ''}
 		${fullW ? 'w-full' : ''}
-		text-white px-3 py-2 rounded  text-xs font-normal shadow-md shadow-slate-600
+		text-white px-3 py-2 rounded text-xs font-normal shadow-md shadow-slate-600
 
 	`} 
 		type={type}

@@ -3,41 +3,90 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
+import ModalConfirmationDelete from '../ModalConfirmationDelete';
+import { useRef } from 'react';
+import { useSession } from 'next-auth/react';
+import { CircularProgress } from '@mui/material';
+import * as React from 'react';
 
-export type CommentIdeaView = (Comment & {
-	user: User,
-	idea: Idea
-})
+export type CommentIdeaView = Comment & {
+  user: User;
+  idea: Idea;
+};
 
 const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const t = useTranslations('IdeaComment');
 
-  const deleteComment = api.comment.delete.useMutation()
-  
-  const handleClick= (e: React.SyntheticEvent) => {
-    e.preventDefault();
-    const commentId = target.commentId.value
+  const [open, setOpen] = React.useState(false);
+  const [isDeleting, setIsDeleting] = React.useState(false)
 
-    deleteComment.mutate({id: commentId })
+  const { data } = useSession();
+  const user = data?.user;
+
+  const dialogRef = useRef();
+
+  const deleteCommentMutate = api.comment.delete.useMutation();
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const doDelete = () => {
+    handleClose();
+    const commentId = comment.id;
+    const ideaId = comment.ideaId
+
+    setIsDeleting(true)
+    deleteComment({commentId, ideaId})
+        .catch(() => console.error("refetch error"))
+        .finally(() => {
+          setIsDeleting(false)
+        })
+    
+  };
+
+  const deleteComment = async ({commentId, ideaId}: { commentId: string, ideaId: string}) => {
+    await deleteCommentMutate.mutateAsync({commentId: commentId, ideaId: ideaId })
+    await refetch()
   }
 
   return (
-    <div className="mt-10">
-      <div className="flex flex-row">
-        <div className="m-1 h-20 w-20 rounded-full bg-teal-600 py-5 text-center text-2xl text-white">A</div>
-        <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
-          <div className="mb-2 flex flex-row">
-            <div className="items-start text-secondary">{comment?.user.name}</div>
-            <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{comment?.createdAt.toLocaleDateString('es-ES')}</div>
-          </div>
-          <hr />
-          <div className="mt-2 flex flex-row">
-            <p>{comment?.body}</p>
-              <FontAwesomeIcon icon={faTrash}  size="xs" className="ml-auto mt-2 text-secondary" />
+    <>
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={doDelete}
+        messageDialog={t("comment-delete-message")}
+        textButton={t("comment-delete-button")}
+      />
+      <div className="mt-10">
+        <div className="flex flex-row">
+          <div className="m-1 h-20 w-20 rounded-full bg-teal-600 py-5 text-center text-2xl text-white">A</div>
+          <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
+            <div className="mb-2 flex flex-row">
+              <div className="items-start text-secondary">{comment?.user.name}</div>
+              <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{comment?.createdAt.toLocaleDateString('es-ES')}</div>
+            </div>
+            <hr />
+            <div className="mt-2 flex flex-row justify-between">
+              <p>{comment?.body}</p>
+              
+                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                  {isDeleting &&
+                    <span className="m-1 justify-end">
+                      <CircularProgress size={15} />
+                    </span>
+                  }
+                  {comment.userId == user?.id && 
+                    <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />
+                  }
+                </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

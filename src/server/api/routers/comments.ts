@@ -43,41 +43,73 @@ export const commentRouter = createTRPCRouter({
         body: z.string(),
         isContribution: z.boolean(),
         userId: z.string(),
-        ideaId: z.string(), 
+        ideaId: z.string(), // idea id
       })
     )
     .mutation(async ({ ctx, input }) => {
       const { userId, ideaId, ...data } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        const idea = await tx.idea.findUniqueOrThrow({
+          where: {
+            id: ideaId
+          }
+        });
 
-      return ctx.prisma.comment.create({
-        data: {
-          ...data,
-          user: {
-            connect: {
-              id: userId
-            }
+        await tx.comment.create({
+          data: {
+            ...data,
+            user: {
+              connect: {
+                id: userId
+              }
+            },
+            idea: {
+              connect: {
+                id: ideaId
+              }
+            },
+          }
+        })
+        return tx.idea.update({
+          data: {
+            totalComments: idea.totalComments + 1
           },
-          idea: {
-            connect: {
-              id: ideaId
-            }
-          },
-        }
+          where: {
+            id: ideaId
+          }
+        });
       });
     }),
   delete: protectedProcedure
   .input(
     z.object({
-      id: z.string()
+      commentId: z.string(),
+      ideaId: z.string()
     })
   )
   .mutation(async ({ ctx, input }) => {
-    const { id, ...data } = input;
+    const { commentId, ideaId, ...data } = input;
 
-    return ctx.prisma.comment.delete({
-      where: {
-        id: commentId
-      }
+    return ctx.prisma.$transaction(async (tx) => {
+      const idea = await tx.idea.findUniqueOrThrow({
+        where: {
+          id: ideaId
+        }
+      });
+
+      await tx.comment.delete({
+        where: {
+          id: commentId
+        }
+      })
+      return tx.idea.update({
+        data: {
+          totalComments: idea.totalComments - 1
+        },
+        where: {
+          id: ideaId
+        }
+      });
     });
   }),
 });

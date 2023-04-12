@@ -1,9 +1,13 @@
-import type { Comment } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
+import { type CommentIdeaView } from '../CommentView';
 
-const ContributionView = () => {
+interface Props {
+  comment: CommentIdeaView
+}
+
+const ContributionView = ({comment}: Props) => {
   const t = useTranslations('IdeaComment');
 
   return (
