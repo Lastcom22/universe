@@ -84,11 +84,12 @@ export const ideasRouter = createTRPCRouter({
         description: z.string(),
         categoryId: z.string(),
         languageId: z.string(),
-        tags: z.array(z.string())
+        tags: z.array(z.string()),
+        authors: z.array(z.string())
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, languageId, tags, ...data } = input;
+      const { categoryId, languageId, tags, authors, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           isInitial: true
@@ -106,11 +107,6 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.idea.create({
         data: {
           ...data,
-          authors: {
-            connect: {
-              id: ctx.session.user.id
-            }
-          },
           createdBy: {
             connect: {
               id: ctx.session.user.id
@@ -143,6 +139,17 @@ export const ideasRouter = createTRPCRouter({
                 create: { name: t }
               };
             })
+          },
+          authors: {
+            connectOrCreate: authors.map((a) => {
+              return {
+                where: { email: a },
+                create: { email: a }
+              };
+            }),
+            connect: {
+              id: ctx.session.user.id
+            }
           }
         }
       });

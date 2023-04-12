@@ -1,6 +1,6 @@
 import React from 'react';
 
-type OptionType = { value: string; text: string };
+type OptionType = { value: string|null; text: string };
 
 interface SelectProps {
   label?: string;
@@ -10,11 +10,12 @@ interface SelectProps {
   containerClassName?: string;
   options: OptionType[];
   defaultValue?: string;
+  subtitle?:string
   onChange?: (value: string) => void;
 }
 const Select = React.forwardRef(
   (
-    { id, label, required, options, defaultValue, onChange, className, containerClassName }: SelectProps,
+    { id, label, required, options, defaultValue, onChange, className,subtitle, containerClassName }: SelectProps,
     ref: React.ForwardedRef<HTMLSelectElement>
   ) => {
     return (
@@ -48,7 +49,11 @@ const Select = React.forwardRef(
               </option>
             );
           })}
+          
         </select>
+        <p className='text-primary text-[10px] text-right '>
+            {subtitle}
+        </p>
       </div>
     );
   }
