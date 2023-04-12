@@ -66,6 +66,15 @@
       "Title":"Add Main Image",
       "Description":"Write the body content",
       "Subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png"
+    },
+    "category":{
+      "Title":"Category",
+      "Description":"Select a Category",
+      "Subtitle":"Select the category that best classifies your idea."
+    },
+    "category2":{
+      "Title":"Language",
+      "Subtitle":"Language"
     }
   },
   "NotFoundPage": {

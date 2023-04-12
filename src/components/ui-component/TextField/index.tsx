@@ -33,7 +33,7 @@ export const TextFields = ({label,required,id,disabled,containerClassName,subtit
         
         <TextField type='file' className="w-full"></TextField>
         </div>
-        <p className='text-primary text-[10px] text-right'>
+        <p className='text-primary text-[10px] text-right border-b'>
         {subtitle}
       </p>
     

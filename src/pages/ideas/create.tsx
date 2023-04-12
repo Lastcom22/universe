@@ -16,29 +16,38 @@ const CreateIdea = ({}) => {
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tag.getAll.useQuery();
+  const { data: usersData } = api.users.getAll.useQuery();
   const createIdea = api.ideas.create.useMutation();
   interface OptionsProps {
-    value: string;
+    value: string|null;
     text: string;
   }
 
   const categories: OptionsProps[] =
     categoryData?.reduce((acc, item) => {
       return [...acc, { value: item.id, text: item.name }];
-    }, [] as OptionsProps[]) ?? [];
+      //TODO JAIME AQUI
+    }, [{value:null, text:t('category.Description')}] as OptionsProps[]) ?? [];
 
   const languages: OptionsProps[] =
     languageData?.reduce((acc, item) => {
       return [...acc, { value: item.id, text: item.name }];
-    }, [] as OptionsProps[]) ?? [];
+    }, [{value:null, text:t('category.language')}] as OptionsProps[]) ?? [];
+  
+  const users: OptionsProps[] =
+    usersData?.reduce((acc, item) => {
+      return [...acc, { value: item.id, text: item.email! }];
+    }, [{value:null, text:t('category.users')}] as OptionsProps[]) ?? [];
 
   const textTitle = useRef<HTMLInputElement>(null);
   const textArea = useRef<HTMLTextAreaElement>(null);
   const categoryName = useRef<HTMLSelectElement>(null);
   const languageName = useRef<HTMLSelectElement>(null);
   const autocompleteRef = useRef<HTMLInputElement>(null);
+  const autocompleteAuthorsRef = useRef<HTMLInputElement>(null);
 
-  const [autoCompleteValue, setAutoCompleteValue] = useState([] as string[]);
+  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState([] as string[]);
+  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState([] as string[]);
 
 
   return (
@@ -47,12 +56,14 @@ const CreateIdea = ({}) => {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            debugger;
             createIdea.mutate({
               categoryId: categoryName.current?.value!,
               title: textTitle.current?.value!,
               description: textArea.current?.value!,
               languageId: languageName.current?.value!,
-              tags: autoCompleteValue
+              tags: autoCompleteValueTag,
+              authors: autoCompleteValueAuthor
             });
           }}
         >
@@ -83,29 +94,41 @@ const CreateIdea = ({}) => {
             subtitle={t('addImage.Subtitle')}
           />
           <Select
-            label="asdasd"
+            label={t('category.Title')}
             required={true}
             ref={categoryName}
             className="rounded-md border-2 px-4 py-2 focus:outline-none"
             id="category-select"
             options={categories}
-            
+            subtitle={t('category.Subtitle')}
           />
-          <Select
+          <Select className=""
+          label={t('category2.Title')}
+          required={true}
             ref={languageName}
             className="rounded-md border-2 px-4 py-2 focus:outline-none"
             id="category-select"
             options={languages}
+            subtitle={t('category2.Subtitle')}
           />
           <Autocomplete
-            id="free-solo-demo"
+            id="tags-of-ideas"
             freeSolo
             ref={autocompleteRef}
             onChange={(event, value) => {
-              setAutoCompleteValue([...autoCompleteValue, ...value]);}}
+              setAutoCompleteValueTag(value);}}
             multiple={true}
             options={tagData?.map((option) => option.name) ?? []}
             renderInput={(params) => <TextField {...params} label="Etiqueta - traducir" />}
+          />
+          <Autocomplete
+            id="authors-of-ideas"
+            ref={autocompleteAuthorsRef}
+            onChange={(event, value) => {
+              setAutoCompleteValueAuthor(value);}}
+            multiple={true}
+            options={usersData?.map((option) =>  option.email! ) ?? []}
+            renderInput={(params) => <TextField {...params} label="Usuarios - traducir" />}
           />
           <Button label={t('send_idea')} />
         </form>

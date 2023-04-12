@@ -71,6 +71,16 @@
       "Title":"Añadir imagen principal",
       "Description":"Escriba el contenido del cuerpo",
       "Subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png      "
+    },
+    "category":{
+      "Title":"Categoría",
+      "Description":"Seleccione una Categoria",
+      "Subtitle":"Selecciona la categoría que mejor clasifique tu idea."
+    },
+    "category2":{
+      "Title":"Categoría",
+      "Description":"Seleccione una Categoria",
+      "Subtitle":"Selecciona la categoría que mejor clasifique tu idea."
     }
   },
   "IdeaDetail": {
