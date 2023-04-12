@@ -2,6 +2,7 @@ import type { User, Idea, Comment } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
+import { api } from '@/utils/api';
 
 export type CommentIdeaView = (Comment & {
 	user: User,
@@ -11,9 +12,14 @@ export type CommentIdeaView = (Comment & {
 const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const t = useTranslations('IdeaComment');
 
-  // const deleteComment = api.comment.delete.useMutation()
+  const deleteComment = api.comment.delete.useMutation()
   
-  // onClick
+  const handleClick= (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    const commentId = target.commentId.value
+
+    deleteComment.mutate({id: commentId })
+  }
 
   return (
     <div className="mt-10">
@@ -27,7 +33,7 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
           <hr />
           <div className="mt-2 flex flex-row">
             <p>{comment?.body}</p>
-            <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />
+              <FontAwesomeIcon icon={faTrash}  size="xs" className="ml-auto mt-2 text-secondary" />
           </div>
         </div>
       </div>

@@ -65,34 +65,19 @@ export const commentRouter = createTRPCRouter({
         }
       });
     }),
+  delete: protectedProcedure
+  .input(
+    z.object({
+      id: z.string()
+    })
+  )
+  .mutation(async ({ ctx, input }) => {
+    const { id, ...data } = input;
 
-
-    //const deleteUser = await prisma.user.delete({
-//   where: {
-//     email: 'bert@prisma.io',
-//   },
-// })
-
-
-    // delete: protectedProcedure.input(z.object({id: z.string()}))
-    // .mutation(async ({ ctx, input }) => {
-    //   const { userId, ideaId, ...data } = input;
-
-    //   return ctx.prisma.comment.delete({
-    //     data: {
-    //       ...data,
-    //       user: {
-    //         connect: {
-    //           id: userId
-    //         }
-    //       },
-    //       idea: {
-    //         connect: {
-    //           id: ideaId
-    //         }
-    //       },
-    //     }
-    //   });
-    // }),
-  
+    return ctx.prisma.comment.delete({
+      where: {
+        id: commentId
+      }
+    });
+  }),
 });
