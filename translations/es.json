@@ -76,6 +76,11 @@
       "Title":"Categoría",
       "Description":"Seleccione una Categoria",
       "Subtitle":"Selecciona la categoría que mejor clasifique tu idea."
+    },
+    "category2":{
+      "Title":"Categoría",
+      "Description":"Seleccione una Categoria",
+      "Subtitle":"Selecciona la categoría que mejor clasifique tu idea."
     }
   },
   "IdeaDetail": {

@@ -102,11 +102,14 @@ const CreateIdea = ({}) => {
             options={categories}
             subtitle={t('category.Subtitle')}
           />
-          <Select
+          <Select className=""
+          label={t('category2.Title')}
+          required={true}
             ref={languageName}
             className="rounded-md border-2 px-4 py-2 focus:outline-none"
             id="category-select"
             options={languages}
+            subtitle={t('category2.Subtitle')}
           />
           <Autocomplete
             id="tags-of-ideas"
