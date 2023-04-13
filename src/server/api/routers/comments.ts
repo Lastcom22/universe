@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import {  z } from 'zod';
-
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
 export const commentRouter = createTRPCRouter({
@@ -16,6 +15,9 @@ export const commentRouter = createTRPCRouter({
     return ctx.prisma.comment.findMany({
       where: {
         ideaId: input.ideaId,
+      },
+      orderBy: {
+        createdAt: "desc"
       },
       include: {
         idea: true,

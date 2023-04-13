@@ -74,9 +74,9 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
       }
     return (
     <>
-        {parsedComments?.contributions?.map((comment, i) => {
+        {parsedComments?.contributions?.map((contribution, i) => {
             return(
-                <ContributionView key={i} comment={comment} />
+                <ContributionView key={i} comment={contribution} />
             )
         })}
         <div className="mt-10">

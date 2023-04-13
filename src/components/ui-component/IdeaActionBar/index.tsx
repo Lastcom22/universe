@@ -6,6 +6,8 @@ import ButtonCircle from '../ButtonCircle';
 import { Tooltip } from '@mui/material';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
+import PopoverSocialMedia from '../PopoverSocialMedia';
+import React from 'react';
 
 const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToUserView}) => {
 
@@ -13,6 +15,20 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 	const user = data?.user;
 	const voteIdea = api.ideaToUser.addVote.useMutation()
 	const likeIdea = api.ideaToUser.addLike.useMutation()
+
+	const [openPopover, setOpenPopover] = React.useState(false);
+	const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
+
+
+	const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
+		setAnchorEl(e.currentTarget);
+		setOpenPopover(true);
+	  };
+
+	const handleClosePopover = () => {
+		setAnchorEl(null);
+		setOpenPopover(false);
+	  };
 
 	const doVote = () => {
 		if (user) {
@@ -49,11 +65,8 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 				<ButtonCircle onlyOnceClick={false} icon={faEnvelopeSquare} active={false}/> 
 			</Link>
 		</Tooltip>
-		<Tooltip title="Compartir vía...">
-			<Link href={'/admin'}>
-				<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true}/> 
-			</Link>
-		</Tooltip>
+		<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+		<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true} onClick={handleClickPopover}/> 
 		<Tooltip title="Votar idea">
 				<ButtonCircle onlyOnceClick={true} icon={faThumbsUp} active={!!ideaToUser?.hasVoted} onClick={doVote}/> 
 		</Tooltip>

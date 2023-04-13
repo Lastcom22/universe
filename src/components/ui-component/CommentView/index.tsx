@@ -1,6 +1,6 @@
 import type { User, Idea, Comment } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faTrash, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import ModalConfirmationDelete from '../ModalConfirmationDelete';
@@ -47,7 +47,6 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
 
   const deleteComment = async ({commentId, ideaId}: { commentId: string, ideaId: string}) => {
     await deleteCommentMutate.mutateAsync({commentId: commentId, ideaId: ideaId })
-    await refetch()
   }
 
   return (
@@ -69,9 +68,10 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
               <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{comment?.createdAt.toLocaleDateString('es-ES')}</div>
             </div>
             <hr />
-            <div className="mt-2 flex flex-row justify-between">
+            <div className="mt-2">
               <p>{comment?.body}</p>
-              
+              </div>
+              <div className='flex flex-row justify-end'>
                 <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
                   {isDeleting &&
                     <span className="m-1 justify-end">
@@ -82,6 +82,11 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
                     <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />
                   }
                 </p>
+                <p className="hover:cursor-pointer">
+                  {comment.userId !== user?.id && 
+                      <FontAwesomeIcon icon={faTriangleExclamation} size="xs" className="ml-auto mt-2 text-secondary" />
+                  }
+                  </p>
             </div>
           </div>
         </div>

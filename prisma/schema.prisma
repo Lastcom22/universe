@@ -74,6 +74,8 @@ model User {
     updatedByIdea      Idea[]              @relation(name: "updatedByIdea")
     viabilityRevisions ViabilityRevision[]
     technicalRevisions TechnicalRevision[]
+
+    subscriptions IdeaSubscription[]
 }
 
 model UserDetails {
@@ -184,6 +186,7 @@ model Idea {
     comments          Comment[]
     userInteractions  IdeaToUser[]
     lifeCycleHistoric LifeCycleHistoric[]
+    subscriptions IdeaSubscription[]
 }
 
 model ViabilityRevision {
@@ -249,3 +252,14 @@ model IdeaTag {
 
     ideas Idea[]
 }
+
+model IdeaSubscription {
+    id String @id @default(cuid())
+    
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    ideaId String
+    idea   Idea   @relation(fields: [ideaId], references: [id])
+}
+
