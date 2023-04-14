@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { faCertificate, faPencil, faEnvelopeSquare, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 import type { IdeaView } from '../Idea';
@@ -8,6 +9,7 @@ import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
 import PopoverSocialMedia from '../PopoverSocialMedia';
 import React from 'react';
+import Loader from '../Loader';
 
 const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToUserView}) => {
 
@@ -15,11 +17,19 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 	const user = data?.user;
 	const voteIdea = api.ideaToUser.addVote.useMutation()
 	const likeIdea = api.ideaToUser.addLike.useMutation()
+	const subscribeIdea = api.ideaSubscription.doSubscribe.useMutation()
+	const unSubscribeIdea = api.ideaSubscription.doUnSubscribe.useMutation()
 
 	const [openPopover, setOpenPopover] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
 
+	const { data:  ideaSubscription, isLoading, refetch } = api.ideaSubscription.getSubscriptionsIdeaUser.useQuery({ ideaId: idea.id , userId: user!.id});
 
+
+	if (isLoading) {
+        return <Loader />;
+    }
+	
 	const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
 		setAnchorEl(e.currentTarget);
 		setOpenPopover(true);
@@ -48,6 +58,19 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 			});
 		}
 	};
+
+	const doSubscribe = () => {
+		if (user) {
+			if(ideaSubscription?.id) {
+				console.log('dsd')
+				unSubscribeIdea.mutate({ id: ideaSubscription?.id });
+
+			} else {
+				subscribeIdea.mutate({ ideaId: idea.id, userId: user.id });
+			}
+			refetch
+		}
+	};
 	
 	return <div className='flex flex-row mb-6 justify-end'>
 		<Tooltip title="Gestionar">
@@ -61,9 +84,7 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 			</Link>
 		</Tooltip>
 		<Tooltip title="Suscribirse">
-			<Link href={'/admin'}>
-				<ButtonCircle onlyOnceClick={false} icon={faEnvelopeSquare} active={false}/> 
-			</Link>
+			<ButtonCircle onlyOnceClick={false} icon={faEnvelopeSquare} active={ideaSubscription?.id ? true : false} onClick={doSubscribe}/> 
 		</Tooltip>
 		<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
 		<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true} onClick={handleClickPopover}/> 
