@@ -1,0 +1,21 @@
+.quill {
+	margin-block-start: 2em;
+	flex: 1;
+}
+.quillBubble {
+	margin-block-start: 0em;
+}
+.quill :global(.ql-container) {
+	min-height: max(15vh, 7em);
+}
+.quillBubble :global(.ql-container) {
+	min-height: max(10vh, 5em);
+}
+
+.quill :global(.ql-editor) {
+	top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: absolute;
+}

@@ -25,7 +25,9 @@ const server = z.object({
   AZURE_CLIENT_SECRET: z.string(),
   AZURE_TENANT_ID: z.string(),
   EMAIL_SERVER: z.string(),
-  EMAIL_FROM: z.string()
+  EMAIL_FROM: z.string(),
+  GCS_BUCKET_NAME: z.string(),
+  GCS_CREDENTIALS: z.string()
 });
 
 /**
@@ -56,7 +58,9 @@ const processEnv = {
   AZURE_TENANT_ID: process.env.AZURE_TENANT_ID,
   EMAIL_SERVER: process.env.EMAIL_SERVER,
   EMAIL_FROM: process.env.EMAIL_FROM,
-  NEXT_PUBLIC_MUI_LICENCE: process.env.NEXT_PUBLIC_MUI_LICENCE
+  NEXT_PUBLIC_MUI_LICENCE: process.env.NEXT_PUBLIC_MUI_LICENCE,
+  GCS_BUCKET_NAME: process.env.GCS_BUCKET_NAME,
+  GCS_CREDENTIALS: process.env.GCS_CREDENTIALS
   // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
 };
 

@@ -57,30 +57,47 @@
   "CreateIdea":{
     "select_category": "Select category",
     "send_idea": "Crear una idea",
-    "Title":{
-      "Title":"Título",
-      "Description":"Escriba el contenido del Titulo",
-      "Subtitle":"Te recomendamos escribir un título descriptivo y no demasiado largo."
+    "save_draft":"Guardar borrador",
+    "title":{
+      "title":"Título",
+      "description":"Escriba el contenido del titulo",
+      "subtitle":"Te recomendamos escribir un título descriptivo y no demasiado largo."
     },
-    "Body":{
-      "Title":"Cuerpo",
-      "Description":"Escriba el contenido del cuerpo",
-      "Subtitle":"Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+    "body":{
+      "title":"Cuerpo",
+      "description":"Escriba el contenido del cuerpo",
+      "subtitle":"Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
     },
     "addImage":{
-      "Title":"Añadir imagen principal",
-      "Description":"Escriba el contenido del cuerpo",
-      "Subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png      "
+      "title":"Añadir imagen principal",
+      "description":"Escriba el contenido del cuerpo",
+      "subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png"
     },
     "category":{
-      "Title":"Categoría",
-      "Description":"Seleccione una Categoria",
-      "Subtitle":"Selecciona la categoría que mejor clasifique tu idea."
+      "title":"Categoría",
+      "description":"Seleccione una categoria",
+      "subtitle":"Selecciona la categoría que mejor clasifique tu idea."
     },
-    "category2":{
-      "Title":"Categoría",
-      "Description":"Seleccione una Categoria",
-      "Subtitle":"Selecciona la categoría que mejor clasifique tu idea."
+    "language":{
+      "title":"Idioma",
+      "description":"Seleccione un idioma",
+      "subtitle":"Idioma"
+    },
+    "tags":{
+      "title":"Tags",
+      "description":"Seleccione una etiqueta",
+      "subtitle":"Añade palabras clave, separadas por comas, para facilitar la búsqueda de tu idea."
+    },
+    "users":{
+      "title":"¿Estás compartiendo esta idea en nombre de un grupo?",
+      "description":"Añadir autores",
+      "subtitle":"Los usuarios agregados como autores pueden modificar o completar la idea y citar la atribución apropiada"
+      
+    },
+    "advice":{
+      "paraph_1":"Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
+      "strong":"Importante:",
+      "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
     }
   },
   "IdeaDetail": {

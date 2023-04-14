@@ -18,7 +18,7 @@ const IdeaComment = ({}: {idea: IdeaView}) => {
                   </div>
               </div>
               <div className="w-3/4 text-right mt-2">
-                <Button label={t("comment-send")} />
+                <Button classButton='text-white' label={t("comment-send")} />
               </div>
             </div>
         </div>

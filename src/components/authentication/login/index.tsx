@@ -14,7 +14,7 @@ const GoogleButton = ({ provider }: { provider: Provider }) => {
   const t = useTranslations('Login');
   return (
     <Grid item xs={12}>
-      <Button disableElevation fullWidth onClick={() => signIn(provider.id)} size="large" variant="outlined">
+      <Button  disableElevation fullWidth onClick={() => signIn(provider.id)} size="large" variant="outlined">
         <Box sx={{ display: 'flex', mr: { xs: 1, sm: 2 }, width: 20, height: 20, marginRight: 16 }}>
           <Image src={Google} alt="Berry Dashboard" layout="intrinsic" width={16} height={16} />
         </Box>
