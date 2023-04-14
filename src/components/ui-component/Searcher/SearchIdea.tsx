@@ -14,8 +14,6 @@ import { useRouter } from 'next/router';
 import InputText from '@/components/ui-component/InputText';
 import Select from '../Select';
 
-
-
 type IdeaWhereInput = Prisma.IdeaWhereInput
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput
 
@@ -92,6 +90,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     less_views: { field: (idea: Idea) => idea.totalViews, direction: ASC, fieldName: 'totalViews' },
     recent: { field: (idea: Idea) => idea.createdAt, direction: DESC, fieldName: 'createdAt' }
   };
+  
   const urlSearch = router.query.search !== undefined ? (router.query.search as string) : '';
   const urlOrder = router.query.order !== undefined ? (router.query.order as string) : 'recent'!;
 
@@ -114,6 +113,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   };
 
   const onFilterChange = (field: string) => (filterItemId: string) => {
+    
     const newFilteringFields = Object.keys(filteringFields)
     .reduce((acc, f) => {
       return {...acc, [f]: (f === field) ?filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f]}
@@ -132,6 +132,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   }
 
   const handleSearch = () => {
+
     if (!textSearchInputRef.current) {
       return;
     }
@@ -140,7 +141,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     if (value.length) {
       router.query.search = value;
       void router.push(router);
-  
+
       setSearchField(value);
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
@@ -157,9 +158,9 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     } else {
       const {query } = router
       const params = {...query}
-      delete params.search
+      delete router.query.search
       void router.push(params)
-  
+    
       setSearchField(value);
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
@@ -180,7 +181,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
 
   useEffect(() => {
     handleFilterChange({AND: filters.filter((item) => Array.isArray(item) ? item.length : true)})
-  }, [handleFilterChange, filters])
+  }, [filters])
 
   interface OptionsProps{
     value: string,

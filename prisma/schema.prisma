@@ -161,6 +161,7 @@ model Idea {
     title       String
     description String  @db.Text
     image       String?
+    attachments String[]
 
     categoryId String
     category   IdeaCategory @relation(fields: [categoryId], references: [id])

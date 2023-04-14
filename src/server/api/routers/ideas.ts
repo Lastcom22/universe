@@ -85,7 +85,9 @@ export const ideasRouter = createTRPCRouter({
         categoryId: z.string(),
         languageId: z.string(),
         tags: z.array(z.string()),
-        authors: z.array(z.string())
+        authors: z.array(z.string()),
+        state: z.string().optional(),
+        image: z.string().optional(),
       })
     )
     .mutation(async ({ ctx, input }) => {

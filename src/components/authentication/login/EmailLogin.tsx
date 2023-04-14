@@ -1,4 +1,4 @@
-import React, { useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import { Checkbox, FormControlLabel, TextField } from '@mui/material';
 import { signIn } from 'next-auth/react';
 import { type Provider } from 'next-auth/providers';
@@ -46,7 +46,7 @@ const EmailLogin = ({ provider }: Props) => {
           />
         </div>
 
-        <Button label="Sign in" onClick={doLogin} fullW />
+        <Button classButton='text-white w-full' label="Sign in" onClick={doLogin}  />
       </div>
     </>
   );

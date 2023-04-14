@@ -18,7 +18,7 @@ const SlideVideo = () => {
             <h1 className="text-5xl font-medium pt-8 pb-8 pl-5 border-l-8 border-cyan-500">{t("video.h1")}</h1>
             <h2 className="text-2xl pt-8 pb-8 border-b-[1px] border-gray-300">{t("video.h2")}</h2>
             <h4 className="text-lg pt-8 pb-8">{t("video.h4")}</h4>
-            <Button label={t("video.button")} icon={faChevronRight}/>
+            <Button classButton='text-white' label={t("video.button")} iconRight={faChevronRight}/>
             </div>
         </div>
     </div>

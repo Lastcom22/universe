@@ -51,30 +51,47 @@
   },
   "CreateIdea":{
     "select_category": "Select category",
-    "send_idea": "create an idea",
-    "Title":{
-      "Title":"Title",
-      "Description":"Write the content of the Title",
-      "Subtitle":"We recommend you write a descriptive title and not too long."
+    "send_idea": "Create an idea",
+    "save_draft":"Save Draft",
+    "title":{
+      "title":"Title",
+      "description":"Write the content of the Title",
+      "subtitle":"We recommend you write a descriptive title and not too long."
     },
-    "Body":{
-      "Title":"Body",
-      "Description":"Write the body content",
-      "Subtitle":"Remember that the search engine is oriented by words included in the description of your idea."
+    "body":{
+      "title":"Body",
+      "description":"Write the body content",
+      "subtitle":"Remember that the search engine is oriented by words included in the description of your idea."
     },
     "addImage":{
-      "Title":"Add Main Image",
-      "Description":"Write the body content",
-      "Subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png"
+      "title":"Add main image",
+      "description":"Write the body content",
+      "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png"
     },
     "category":{
-      "Title":"Category",
-      "Description":"Select a Category",
-      "Subtitle":"Select the category that best classifies your idea."
+      "title":"Category",
+      "description":"Select a category",
+      "subtitle":"Select the category that best classifies your idea."
     },
-    "category2":{
-      "Title":"Language",
-      "Subtitle":"Language"
+    "language":{
+      "title":"Language",
+      "description":"Select a language",
+      "subtitle":"Language"
+    },
+    "tags":{
+      "title":"Tags",
+      "description":"Select a tag",
+      "subtitle":"Add keywords, separated by commas, to make it easier to find your idea."
+    },
+    "users":{
+      "title":"Are you sharing this idea on behalf of a group?",
+      "description":"Add authors",
+      "subtitle":"Users added as authors may modify or complete the idea and recite the appropriate attribution"
+    },
+    "advice":{
+      "paraph_1":"The users added as authors will be notified and from that moment they will be able to edit the idea.",
+      "strong":"Important:",
+      "paraph_2":"You can not add new authors once the idea has been published."
     }
   },
   "NotFoundPage": {

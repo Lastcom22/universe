@@ -27,7 +27,7 @@ const Ideation = ({ }) => {
       <div className='w-full max-w-6xl'>
         <div className="w-full flex gap-5 mt-4 justify-end">
           <Link href={`/ideas/create`} >
-            <Button label={t("create_idea")} />
+            <Button classButton='text-white' label={t("create_idea")} />
           </Link>
         </div>
         <p>{t('description')}</p>
@@ -36,7 +36,7 @@ const Ideation = ({ }) => {
         </div>
         <div className="w-full flex gap-5 mt-4 justify-end">
           <Link href={`/ideas`} >
-            <Button label={t("view_more_ideas")} />
+            <Button classButton='text-white' label={t("view_more_ideas")} />
           </Link>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 
-type OptionType = { value: string|null; text: string };
+type OptionType = { value: string | null; text: string };
 
 interface SelectProps {
   label?: string;
@@ -10,12 +10,22 @@ interface SelectProps {
   containerClassName?: string;
   options: OptionType[];
   defaultValue?: string;
-  subtitle?:string
+  subtitle?: string;
   onChange?: (value: string) => void;
 }
 const Select = React.forwardRef(
   (
-    { id, label, required, options, defaultValue, onChange, className,subtitle, containerClassName }: SelectProps,
+    {
+      id,
+      label,
+      required,
+      options,
+      defaultValue,
+      onChange,
+      className,
+      subtitle,
+      containerClassName,
+    }: SelectProps,
     ref: React.ForwardedRef<HTMLSelectElement>
   ) => {
     return (
@@ -33,7 +43,9 @@ const Select = React.forwardRef(
           </label>
         )}
         <select
-          className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''}`}
+          className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${
+            className ?? ''
+          }`}
           onChange={(ev) => {
             if (onChange) onChange(ev.target.value);
           }}
@@ -44,19 +56,16 @@ const Select = React.forwardRef(
         >
           {options.map((elem: OptionType) => {
             return (
-              <option key={elem.value} value={elem.value} >
+              <option key={elem.value} value={elem.value}>
                 {elem.text}
               </option>
             );
           })}
-          
         </select>
-        <p className='text-primary text-[10px] text-right '>
-            {subtitle}
-        </p>
+        <p className="text-right text-[10px] text-primary ">{subtitle}</p>
       </div>
     );
   }
 );
-Select.displayName = 'Select'
+Select.displayName = 'Select';
 export default Select;
