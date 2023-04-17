@@ -64,12 +64,8 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
             .catch(() => console.error("refetch error"))
             .finally(() => {
                 setIsPosting(false)
-                if (contributionFormRef.current) {
                     contributionFormRef.current?.reset()
-                }
-                if (commentFormRef) {
                     commentFormRef.current?.reset()
-                }
             })
       }
     return (
