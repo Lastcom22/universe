@@ -27,7 +27,7 @@ const ModalConfirmationDelete = forwardRef(
             <DialogContentText id="alert-dialog-description">{messageDialog}</DialogContentText>
           </DialogContent>
           <DialogActions className="p-4">
-            <Button primary label={textButton} onClick={() => onConfirm()} />
+            <Button primary classButton='text-white' label={textButton} onClick={() => onConfirm()} />
           </DialogActions>
         </Dialog>
       </>

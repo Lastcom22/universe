@@ -35,7 +35,7 @@ const FormCommentContribution = React.forwardRef(({isContribution, isPosting, ha
                         <CircularProgress size={15} />
                     </span>
                 }
-                <Button disabled={isPosting} type="submit" label={textSend} />
+                <Button classButton='text-white' disabled={isPosting} type="submit" label={textSend} />
             </div>
         </form>
     </>
