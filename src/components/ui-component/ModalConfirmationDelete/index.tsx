@@ -13,7 +13,7 @@ export interface ModalConfirmationDeleteProps {
 }
 
 const ModalConfirmationDelete = forwardRef(
-  ({ messageDialog, open, closeModal, textButton, onConfirm }: ModalConfirmationDeleteProps, ref) => {
+  ({ messageDialog, open, closeModal, textButton, onConfirm }: ModalConfirmationDeleteProps) => {
 
     return (
       <>

@@ -62,7 +62,6 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 	const doSubscribe = () => {
 		if (user) {
 			if(ideaSubscription?.id) {
-				console.log('dsd')
 				unSubscribeIdea.mutate({ id: ideaSubscription?.id });
 
 			} else {
