@@ -1,21 +1,21 @@
 import { TextField } from '@mui/material';
-import { BaseSyntheticEvent } from 'react';
+import { type BaseSyntheticEvent } from 'react';
 
 interface TextFieldWithTitleProps {  
   description?: string;
   label?: string;
   id: string;
   required?: boolean;
-  disabled?: boolean;
   subtitle?: string;
   containerClassName?: string;
   type: string;
   onChange: (e: BaseSyntheticEvent) => void;
   value?: string;
   fileNames: string;
+  multiple?: boolean;
 }
 
-export const TextFieldWithTitle = ({label, onChange, required, id, disabled, containerClassName, subtitle, type, value, fileNames }: TextFieldWithTitleProps) => {
+export const TextFieldWithTitle = ({label, onChange, required, id, containerClassName, subtitle, type, value, fileNames, multiple }: TextFieldWithTitleProps) => {
   return (
       <div className={`my-5 w-full ${containerClassName ?? ''}`}>
       {!!label && <label htmlFor={id} className="block font-semibold">
@@ -31,7 +31,7 @@ export const TextFieldWithTitle = ({label, onChange, required, id, disabled, con
       
       <div className='w-full bg-slate-100 shadow shadow-slate-400 flex items-center my-3 rounded-lg'>
         
-        <TextField onChange={onChange} value={value} type={type} className="w-full" >
+        <TextField required={required} onChange={onChange} value={value} type={type} className="w-full" inputProps={{ multiple: multiple }} >
           {fileNames}
         </TextField>
         </div>

@@ -1,7 +1,6 @@
 import { type Idea } from '@prisma/client';
 import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
-import parse from 'html-react-parser'
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
@@ -29,7 +28,6 @@ export interface IdeaProps {
 }
 
 const IdeaComponent = ({idea, lifeCycleGroup}: IdeaProps) => {
-	const maxLengthDescription = 5;
 
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 

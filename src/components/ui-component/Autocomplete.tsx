@@ -1,5 +1,5 @@
 import React from 'react';
-import { Autocomplete as AutoCompleteMui, TextField } from '@mui/material';
+import { Autocomplete as AutoCompleteMui } from '@mui/material';
 
 interface AutocompleteProps {
   id: string;
@@ -7,8 +7,7 @@ interface AutocompleteProps {
   onChange: () => void;
   multiple: boolean;
   options: string[];
-  renderInput: () => any;
-  
+  renderInput: () => React.ReactNode;
 }
 
 const Autocomplete = React.forwardRef(
@@ -26,5 +25,5 @@ const Autocomplete = React.forwardRef(
     );
   }
 );
-
+Autocomplete.displayName = 'Autocomplete';
 export default Autocomplete;

@@ -1,22 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
-import { type HTMLInputTypeAttribute } from "react";
 import { TextareaAutosize } from '@mui/material';
 
 interface TextAreaWithTitleProps {
   label?: string;
   id: string;
   required?: boolean;
-  disabled?: boolean;
   placeholder?: string;
   className?: string;
   containerClassName?: string;
-  defaultValue?: string | number | readonly string[];
   rows?: number;
   subtitle?:string
-  onChange?: (value: any) => void;
 }
-const TextAreaWithTitle = React.forwardRef(({ id, label, required, disabled, defaultValue, onChange, className,containerClassName, placeholder, rows, subtitle }: TextAreaWithTitleProps, ref: React.ForwardedRef<HTMLTextAreaElement>) => {
+const TextAreaWithTitle = React.forwardRef(({ id, label, required, className, containerClassName, placeholder, rows, subtitle }: TextAreaWithTitleProps, ref: React.ForwardedRef<HTMLTextAreaElement>) => {
   return (
     <div className={`my-5 w-full ${containerClassName ?? ''}`}>
       {!!label && <label htmlFor={id} className="block font-semibold">

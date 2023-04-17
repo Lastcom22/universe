@@ -1,4 +1,4 @@
-import { Bucket, Storage } from "@google-cloud/storage";
+import { type Bucket, Storage } from "@google-cloud/storage";
 import { env } from "@/env.mjs";
 
 

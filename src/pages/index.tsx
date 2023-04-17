@@ -101,7 +101,7 @@ const Home = () => {
           likeNumb='0' 
           commentNumb='0' 
           viewNum='0' >
-            <Button classButton='text-white' label={t('challenge.box.button')} iconRight={faChevronRight} largeBtn/>
+            <Button classButton='text-white' label={t('challenge.box.button')} iconRight={faChevronRight} />
           </ProgressBarCard>
         </div>
 

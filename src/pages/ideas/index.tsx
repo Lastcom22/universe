@@ -88,7 +88,7 @@ type FilterType = {
 }
 const Ideas = ({}) => {
   const router = useRouter();
-  const [filters, setFilters] = useState<IdeaWhereInput>({});
+  const [filters, setFilters] = useState<IdeaWhereInput>({AND: []});
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
@@ -100,9 +100,6 @@ const Ideas = ({}) => {
 
   const viewing = elementsPerPage * (currentPage + 1);
 
-  const handleFilterChange = (newFilters: IdeaWhereInput) => {
-    setFilters(newFilters);
-  };
   const handleSortChange = (newSort: IdeaOrderByWithRelationInput) => {
     setSort(newSort);
   };
@@ -116,7 +113,7 @@ const Ideas = ({}) => {
             loading={isLoading || lifeCycleGroupIsLoading}
             appliedFilters={filters?.AND as IdeaWhereInput[] ?? []}
             lifeCycleGroupData={lifeCycleGroupData}
-            handleFilterChange={handleFilterChange}
+            handleFilterChange={setFilters}
             handleSortChange={handleSortChange}
           />
           <Pagination

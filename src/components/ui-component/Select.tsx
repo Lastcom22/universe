@@ -56,7 +56,7 @@ const Select = React.forwardRef(
         >
           {options.map((elem: OptionType) => {
             return (
-              <option key={elem.value} value={elem.value}>
+              <option key={elem.value} value={elem.value ?? ""}>
                 {elem.text}
               </option>
             );
