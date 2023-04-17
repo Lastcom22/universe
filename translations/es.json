@@ -28,7 +28,8 @@
   },
   "Ideation": {
     "description": "Ahoy",
-    "view_more_ideas": "Ver más ideas"
+    "view_more_ideas": "Ver más ideas",
+    "create_idea": "Crear una idea"
   },
   "Ideas": {
     "pagination": {
@@ -52,6 +53,56 @@
   },
   "Idea": {
     "title": "Idea"
+  },
+  "CreateIdea":{
+    "select_category": "Selecciona una categoria",
+    "send_idea": "Crear una idea",
+    "save_draft":"Guardar borrador",
+    "title":{
+      "title":"Título",
+      "description":"Escriba el contenido del titulo",
+      "subtitle":"Te recomendamos escribir un título descriptivo y no demasiado largo."
+    },
+    "body":{
+      "title":"Cuerpo",
+      "description":"Escriba el contenido del cuerpo",
+      "subtitle":"Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+    },
+    "addImage":{
+      "title":"Añadir imagen principal",
+      "description":"Escriba el contenido del cuerpo",
+      "subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png"
+    },
+    "addAttachment":{
+      "title":"Añadir adjuntos",
+      "subtitle":"Puedes añadir documentos que aporten más valor a tu idea."
+    },
+    "category":{
+      "title":"Categoría",
+      "description":"Seleccione una categoria",
+      "subtitle":"Selecciona la categoría que mejor clasifique tu idea."
+    },
+    "language":{
+      "title":"Idioma",
+      "description":"Seleccione un idioma",
+      "subtitle":"Idioma"
+    },
+    "tags":{
+      "title":"Tags",
+      "description":"Seleccione una etiqueta",
+      "subtitle":"Añade palabras clave, separadas por comas, para facilitar la búsqueda de tu idea."
+    },
+    "users":{
+      "title":"¿Estás compartiendo esta idea en nombre de un grupo?",
+      "description":"Añadir autores",
+      "subtitle":"Los usuarios agregados como autores pueden modificar o completar la idea y citar la atribución apropiada"
+      
+    },
+    "advice":{
+      "paraph_1":"Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
+      "strong":"Importante:",
+      "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
+    }
   },
   "IdeaDetail": {
     "duplicated": "Reportar como duplicada",

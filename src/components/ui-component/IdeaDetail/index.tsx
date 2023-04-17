@@ -1,4 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import parse from 'html-react-parser'
 import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '../Idea';
 import { useTranslations } from 'next-intl';
@@ -10,7 +11,7 @@ const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 			<div className='w-3/4 flex flex-col mr-5'>
 				<h2 className="w-1/4 text-xl mb-5">{idea.title}</h2>
 				<div className="rounded border shadow-md bg-white p-10 mb-5">
-					<p>{idea.description}</p>
+					{parse(idea.description)}
 				</div>
 				
 				<div className="rounded border shadow-md bg-white p-10">
@@ -24,7 +25,7 @@ const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 					</div>
 					<div className="mb-5">
 						<p>{t("description")} </p>
-						<p>{idea.description}</p>
+						{parse(idea.description)}
 					</div>
 				</div>
 

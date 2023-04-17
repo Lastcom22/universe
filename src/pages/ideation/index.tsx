@@ -9,14 +9,14 @@ import SearchList from '@/components/ui-component/Searcher/SearchList';
 
 import Loader from '@/components/ui-component/Loader';
 
-const Ideation = ({}) => {
+const Ideation = ({ }) => {
   const t = useTranslations('Ideation');
 
-  const { data, isLoading } = api.ideas.getAll.useQuery({take: 4});
+  const { data, isLoading } = api.ideas.getAll.useQuery({ take: 4 });
 
-  const [ideas] = isLoading ? [[], 0] : data ?? [[], 0] ;
+  const [ideas] = isLoading ? [[], 0] : data ?? [[], 0];
 
-  const {data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
+  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   if (isLoading || lifeCycleGroupIsLoading) {
     return <Loader />;
@@ -24,17 +24,22 @@ const Ideation = ({}) => {
 
   return (
     <>
-    <div className='w-full max-w-6xl'>
-      <p>{t('description')}</p>
-      <div className="w-full flex gap-5">
-      <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
+      <div className='w-full max-w-6xl'>
+        <div className="w-full flex gap-5 mt-4 justify-end">
+          <Link href={`/ideas/create`} >
+            <Button classButton='text-white' label={t("create_idea")} />
+          </Link>
+        </div>
+        <p>{t('description')}</p>
+        <div className="w-full flex gap-5">
+          <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
+        </div>
+        <div className="w-full flex gap-5 mt-4 justify-end">
+          <Link href={`/ideas`} >
+            <Button classButton='text-white' label={t("view_more_ideas")} />
+          </Link>
+        </div>
       </div>
-      <div className="w-full flex gap-5 mt-4 justify-end"> 
-        <Link href={`/ideas`} >
-          <Button label={t("view_more_ideas")}/>
-        </Link>
-      </div>
-    </div>
     </>
   );
 };

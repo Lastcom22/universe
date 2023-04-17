@@ -26,7 +26,8 @@
   },
   "Ideation": {
     "description": "Ahoy",
-    "view_more_ideas": "View more ideas"
+    "view_more_ideas": "View more ideas",
+    "create_idea": "Create an idea"
   },
   "Ideas": {
     "pagination": {
@@ -48,13 +49,61 @@
       "least_viewed": "Order by less viewed"
     }
   },
+  "CreateIdea":{
+    "select_category": "Select category",
+    "send_idea": "Create an idea",
+    "save_draft":"Save Draft",
+    "title":{
+      "title":"Title",
+      "description":"Write the content of the Title",
+      "subtitle":"We recommend you write a descriptive title and not too long."
+    },
+    "body":{
+      "title":"Body",
+      "description":"Write the body content",
+      "subtitle":"Remember that the search engine is oriented by words included in the description of your idea."
+    },
+    "addImage":{
+      "title":"Add main image",
+      "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png"
+    },
+    "addAttachment":{
+      "title":"Add attachments",
+      "subtitle":"You can add documents that add more value to your idea."
+    },
+    "category":{
+      "title":"Category",
+      "description":"Select a category",
+      "subtitle":"Select the category that best classifies your idea."
+    },
+    "language":{
+      "title":"Language",
+      "description":"Select a language",
+      "subtitle":"Language"
+    },
+    "tags":{
+      "title":"Tags",
+      "description":"Select a tag",
+      "subtitle":"Add keywords, separated by commas, to make it easier to find your idea."
+    },
+    "users":{
+      "title":"Are you sharing this idea on behalf of a group?",
+      "description":"Add authors",
+      "subtitle":"Users added as authors may modify or complete the idea and recite the appropriate attribution"
+    },
+    "advice":{
+      "paraph_1":"The users added as authors will be notified and from that moment they will be able to edit the idea.",
+      "strong":"Important:",
+      "paraph_2":"You can not add new authors once the idea has been published."
+    }
+  },
   "NotFoundPage": {
     "title": "Not found",
-    "message": "Lo sentimos, pero la página que estás buscando no existe."
+    "message": "We are sorry the page you are looking for does not exist."
   },
   "Unauthorized": {
     "title": "Unauthorized",
-    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
+    "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "Edit": {
     "account": "Account"

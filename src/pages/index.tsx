@@ -66,10 +66,10 @@ const Home = () => {
           image={'/assets/images/jason-corey-AqgmUPBEHKg-unsplash_(1).jpeg'}
           icon={faFile}
         >
-          <Button primary label={t("featuredReports.card.button")} icon={faDownload} />
+          <Button classButton='text-white' primary label={t("featuredReports.card.button")} iconRight={faDownload} />
         </ImageTextComp>
         <div className="mt-10 flex justify-end">
-          <Button label={t('featuredReports.card.button2')} icon={faChevronRight} />
+          <Button classButton='text-white' label={t('featuredReports.card.button2')} iconRight={faChevronRight} />
         </div>
       </ArticleWithTitle>
       <ArticleWithTitle title={t('ideationCommunity.title')}>
@@ -88,7 +88,7 @@ const Home = () => {
             description={t('ideationCommunity.card.descriptionR')}></IconTextCol>
         </div>
         <div className="mt-10 flex justify-end">
-          <Button label={t('ideationCommunity.card.button')} icon={faChevronRight} />
+          <Button classButton='text-white' label={t('ideationCommunity.card.button')} iconRight={faChevronRight} />
         </div>
         <div >
           <ProgressBarCard 
@@ -101,7 +101,7 @@ const Home = () => {
           likeNumb='0' 
           commentNumb='0' 
           viewNum='0' >
-            <Button label={t('challenge.box.button')} icon={faChevronRight} largeBtn/>
+            <Button classButton='text-white' label={t('challenge.box.button')} iconRight={faChevronRight} />
           </ProgressBarCard>
         </div>
 
@@ -125,8 +125,8 @@ const Home = () => {
         ))}
       </ul>
       <div className="flex flex-col items-center gap-2">
-        <Button primary label={'Primario'} />
-        <Button label={t('secondary')} />
+        <Button classButton='text-white' primary label={'Primario'} />
+        <Button classButton='text-white' label={t('secondary')} />
         <div className="text-xl">
           {users.data?.map((item) => {
             return (

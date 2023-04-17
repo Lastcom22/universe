@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import SearchList from './SearchList';
 import type { Idea, IdeaCategory, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
 import { IconButton } from '@mui/material';
@@ -11,7 +11,7 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-import InputText from '../InputText';
+import InputText from '@/components/ui-component/InputText';
 import Select from '../Select';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput
@@ -81,7 +81,7 @@ const getFilteringFieldsFromApplied = (appliedFilters: IdeaWhereInput[]) => {
 function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
-
+  
   const router = useRouter();
   const orderOptions: { [option: string]: OrderBy } = {
     more_comments: { field: (idea: Idea) => idea.totalComments, direction: DESC, fieldName: 'totalComments' },
@@ -90,6 +90,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     less_views: { field: (idea: Idea) => idea.totalViews, direction: ASC, fieldName: 'totalViews' },
     recent: { field: (idea: Idea) => idea.createdAt, direction: DESC, fieldName: 'createdAt' }
   };
+  
   const urlSearch = router.query.search !== undefined ? (router.query.search as string) : '';
   const urlOrder = router.query.order !== undefined ? (router.query.order as string) : 'recent'!;
 
@@ -112,6 +113,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   };
 
   const onFilterChange = (field: string) => (filterItemId: string) => {
+    
     const newFilteringFields = Object.keys(filteringFields)
     .reduce((acc, f) => {
       return {...acc, [f]: (f === field) ?filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f]}
@@ -130,6 +132,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   }
 
   const handleSearch = () => {
+
     if (!textSearchInputRef.current) {
       return;
     }
@@ -138,7 +141,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     if (value.length) {
       router.query.search = value;
       void router.push(router);
-  
+
       setSearchField(value);
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
@@ -155,9 +158,9 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     } else {
       const {query } = router
       const params = {...query}
-      delete params.search
+      delete router.query.search
       void router.push(params)
-  
+    
       setSearchField(value);
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
@@ -176,9 +179,10 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     
   };
 
+  const filterChangeCallback = useCallback(handleFilterChange, [handleFilterChange])
   useEffect(() => {
-    handleFilterChange({AND: filters.filter((item) => Array.isArray(item) ? item.length : true)})
-  }, [handleFilterChange, filters])
+    filterChangeCallback({AND: filters.filter((item) => Array.isArray(item) ? item.length : true)})
+  }, [filters, filterChangeCallback])
 
   interface OptionsProps{
     value: string,
@@ -224,6 +228,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           </div>
           <div className="flex gap-0">
             <Select
+            
               onChange={onSortChange}
               className="my-0 p-3"
               containerClassName="my-0 flex-1"
