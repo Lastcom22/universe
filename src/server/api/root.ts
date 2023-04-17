@@ -4,23 +4,28 @@ import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
 import { lifeCycleGroupRouter } from "./routers/lifeCycleGroup";
 import { ideaToUserRouter } from "./routers/ideaToUser";
+import { commentRouter } from './routers/comments';
 import { categoryRouter } from "./routers/category"
 import { languageRouter } from "./routers/language"
 import { tagRouter } from "./routers/tag"
+import { ideaSubscriptionRouter } from "./routers/ideaSubscription"
 /**
  * This is the primary router for your server.
  *
  * All routers added in /api/routers should be manually added here.
  */
+
 export const appRouter = createTRPCRouter({
   example: exampleRouter,
   users: usersRouter,
   ideas: ideasRouter,
   lifeCycleGroup: lifeCycleGroupRouter,
   ideaToUser: ideaToUserRouter,
+  comment: commentRouter,
   category: categoryRouter,
   language: languageRouter,
-  tag: tagRouter
+  tag: tagRouter,
+  ideaSubscription: ideaSubscriptionRouter
 });
 
 // export type definition of API

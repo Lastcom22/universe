@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React from 'react';
+import React from 'react'
 import { TextareaAutosize } from '@mui/material';
 import TitleRequired from './TitleRequired';
 

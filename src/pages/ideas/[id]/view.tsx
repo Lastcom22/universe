@@ -6,12 +6,12 @@ import { api } from '@/utils/api';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import { useRouter } from 'next/router';
 import IdeaDetail from '@/components/ui-component/IdeaDetail';
+import IdeaComment from '@/components/ui-component/IdeaComment';
 import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
 import SidebarIdeaDetail from '@/components/ui-component/SidebarIdeaDetail';
 import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 import { useSession } from 'next-auth/react';
-import IdeaComment from '@/components/ui-component/IdeaComment';
 import useOnMountEffect from '@/hooks/useOnMountEffect';
 
 const View = ({}) => {
@@ -55,7 +55,7 @@ const View = ({}) => {
           <IdeaEvaluations idea={ideaData} />
         </div>
         <div>
-          <IdeaComment idea={ideaData}/>
+          <IdeaComment idea={ideaData} />
         </div>
       </div>
     </>
