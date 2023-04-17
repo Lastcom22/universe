@@ -129,23 +129,23 @@
   },
   "IdeaEvaluations": {
     "button-average-score": "Average score",
-    "title-evaluation-viability": "Evaluación de viabilidad",
-    "title-evaluation-technical": "Evaluación técnica",
+    "title-evaluation-viability": "Viability evaluation",
+    "title-evaluation-technical": "Technical evaluation",
     "no-evaluations": "No evaluations yet"
   },
   "IdeaComment": {
-    "comment-delete-button": "Borrar",
-    "comment-delete-message":"Estás seguro que quieres eliminar el comentario?",
-    "comment-info-additional":"Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
-    "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
-    "comment-placeholder":"Mi opinion sobre la idea es....",
-    "comment-send": "Enviar comentario",
-    "comment-title": "Comentarios",
-    "contribution-info-additional":"Consejos para una buena contribución: Aporta sugerencias de mejora de forma clara y concreta. También puedes sugerir posibles aplicaciones de la idea a otros ámbitos o sectores.",
-    "contribution-info":"La contribución es una aportación relevante sobre el contenido de la idea para mejorarla e incrementar su valor. El autor de la idea revisará tu contribución y podrá validarla para que se muestre de una manera destacada. Si es aceptada, recibirás reconocimiento como contribuidor.",
-    "contribution-placeholder":"Mi contribución a la idea es....",
-    "contribution-send": "Enviar contribución",
-    "contribution-title": "Contribuciones"
+    "comment-delete-button": "Delete",
+    "comment-delete-message":"Are you sure you want to delete the comment?",
+    "comment-info-additional":"If you think you can contribute relevant content that increases the value of the idea, try sending a contribution.",
+    "comment-info":"Express your personal opinion here or show support on the idea. You can also ask the author for more information or details that help to better understand the idea.",
+    "comment-placeholder":"My opinion on the idea is....",
+    "comment-send": "Send comment",
+    "comment-title": "Comments",
+    "contribution-info-additional":"Tips for a good contribution: Contribute suggestions for improvement in a clear and concrete way. You can also suggest possible applications of the idea to other areas or sectors.",
+    "contribution-info":"The contribution is a relevant input on the content of the idea to improve it and increase its value. The author of the idea will review your contribution and can validate it so that it is displayed in a prominent way. If accepted, you will receive recognition as a contributor",
+    "contribution-placeholder":"My contribution to the idea is....",
+    "contribution-send": "Send contribution",
+    "contribution-title": "Contributions"
   },
   "Home": {
     "title": "Universe",
