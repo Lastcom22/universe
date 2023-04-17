@@ -1,6 +1,6 @@
-import React, { SyntheticEvent, useState } from 'react';
+import React, { type SyntheticEvent } from 'react';
 import { Autocomplete } from '@mui/material';
-import { AutocompleteRenderInputParams } from '@mui/material';
+import { type AutocompleteRenderInputParams } from '@mui/material';
 import Advice from './Advice';
 
 interface AutocompleteWithTitleProps {

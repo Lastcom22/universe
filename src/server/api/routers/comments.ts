@@ -90,7 +90,7 @@ export const commentRouter = createTRPCRouter({
     })
   )
   .mutation(async ({ ctx, input }) => {
-    const { commentId, ideaId, ...data } = input;
+    const { commentId, ideaId } = input;
 
     return ctx.prisma.$transaction(async (tx) => {
       const idea = await tx.idea.findUniqueOrThrow({

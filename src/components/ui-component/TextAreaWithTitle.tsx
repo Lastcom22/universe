@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
-import { type HTMLInputTypeAttribute } from "react";
 import { TextareaAutosize } from '@mui/material';
 
 interface TextAreaWithTitleProps {

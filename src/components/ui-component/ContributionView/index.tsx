@@ -1,6 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faCodeFork } from '@fortawesome/free-solid-svg-icons';
-import { useTranslations } from 'next-intl';
 import { type CommentIdeaView } from '../CommentView';
 
 interface Props {
@@ -8,7 +7,6 @@ interface Props {
 }
 
 const ContributionView = ({comment}: Props) => {
-  const t = useTranslations('IdeaComment');
 
   return (
     <div className="mt-10">

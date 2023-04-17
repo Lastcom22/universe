@@ -3,7 +3,6 @@ import Button from '@/components/ui-component/Button';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faClose } from '@fortawesome/free-solid-svg-icons';
 import React, { forwardRef } from 'react';
-import { useTranslations } from 'next-intl';
 
 export interface ModalConfirmationDeleteProps {
   messageDialog: string;

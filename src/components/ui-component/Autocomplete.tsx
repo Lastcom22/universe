@@ -1,5 +1,5 @@
 import React from 'react';
-import { Autocomplete as AutoCompleteMui, TextField } from '@mui/material';
+import { Autocomplete as AutoCompleteMui} from '@mui/material';
 
 interface AutocompleteProps {
   id: string;
