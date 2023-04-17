@@ -26,7 +26,7 @@ export const getBucketFiles = () => {
     return bucket.getFiles()
 }
 
-export const saveEasyWay = (filename: string, data: string) => {
+export const saveFile = (filename: string, data: string) => {
     const bucket = initBucket()()
     if (!bucket) {
         throw new Error("No bucket configured")

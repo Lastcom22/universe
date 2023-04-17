@@ -15,24 +15,7 @@ import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
-
-// convert to hook
-const uploadFile = async (files: File[]) => {
-  const formData = new FormData();
-  files.map((fl) => {
-    formData.append('file', fl);
-  });
-
-  const res: { url: string[] } = (await fetch('/api/upload', {
-    method: 'POST',
-    body: formData
-  }).then((res) => res.json())) as { url: string[] };
-
-  if (res.url && Array.isArray(res.url)) {
-    return res.url;
-  }
-  return [];
-};
+import uploadFile from '@/hooks/uploadFile';
 
 const CreateIdea = ({}) => {
   const t = useTranslations('CreateIdea');
@@ -121,14 +104,11 @@ const CreateIdea = ({}) => {
       // TOAST ERROR
       console.log({withImageSuccess, withAttachmentSuccess})
     }
-    
   };
 
   const advice = (
     <p>
-      {t('advice.paraph_1')}
-      <br />
-      <br />
+      {t('advice.paraph_1')}<br /><br />
       <b>{t('advice.strong')} </b> {t('advice.paraph_2')}
     </p>
   );
@@ -170,6 +150,7 @@ const CreateIdea = ({}) => {
           theme="snow"
           changeText={(txt) => setDescription(txt)}
           textValue={description}
+          id="create-idea-description"
           placeholder={t('body.description')}
           selectorContainer={t('body.description')}
           subtitle={t('body.subtitle')}

@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/require-await */
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { saveEasyWay } from '@/utils/google-cloud-storage/gcs';
+import { saveFile } from '@/utils/google-cloud-storage/gcs';
 import formidable from 'formidable';
 import fs from 'fs'
 
-const saveFileToGcsNowEasier = (file: formidable.File) => {
+const saveFileToGcs = (file: formidable.File) => {
   const data = fs.readFileSync(file.filepath)
-  return saveEasyWay(file.originalFilename ?? file.newFilename, data.toString())
+  return saveFile(file.originalFilename ?? file.newFilename, data.toString())
 }
 
 
@@ -22,7 +22,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       res.status(500).send(err)
     } else {
       if (Array.isArray(files.file)) {
-        Promise.all(files.file.map((it) => saveFileToGcsNowEasier(it)))
+        Promise.all(files.file.map((it) => saveFileToGcs(it)))
         .then((url) => {
           const flattenUrl = url.reduce((acc, item) => [...acc, ...item], [] as string[])
           res.status(201).send({url: flattenUrl})
@@ -31,7 +31,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           res.status(500).send(err)
         })
       }else{
-        saveFileToGcsNowEasier(files.file)
+        saveFileToGcs(files.file)
         .then((url) => res.status(201).send({url}))
         .catch((err) => {
           res.status(500).send(err)
