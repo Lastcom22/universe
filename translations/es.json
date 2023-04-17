@@ -55,7 +55,7 @@
     "title": "Idea"
   },
   "CreateIdea":{
-    "select_category": "Select category",
+    "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
     "save_draft":"Guardar borrador",
     "title":{
@@ -72,6 +72,10 @@
       "title":"Añadir imagen principal",
       "description":"Escriba el contenido del cuerpo",
       "subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png"
+    },
+    "addAttachment":{
+      "title":"Añadir adjuntos",
+      "subtitle":"Puedes añadir documentos que aporten más valor a tu idea."
     },
     "category":{
       "title":"Categoría",

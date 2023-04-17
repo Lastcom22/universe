@@ -29,6 +29,7 @@ const InputText = React.forwardRef(({ id, label, type, required, disabled, defau
         {label}
       </label>}
       <input
+        required= {required}
         className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''}`}
         id={id}
         ref={ref}

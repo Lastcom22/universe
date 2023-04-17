@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import SearchList from './SearchList';
 import type { Idea, IdeaCategory, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
 import { IconButton } from '@mui/material';
@@ -81,7 +81,7 @@ const getFilteringFieldsFromApplied = (appliedFilters: IdeaWhereInput[]) => {
 function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
-
+  
   const router = useRouter();
   const orderOptions: { [option: string]: OrderBy } = {
     more_comments: { field: (idea: Idea) => idea.totalComments, direction: DESC, fieldName: 'totalComments' },
@@ -179,9 +179,10 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     
   };
 
+  const filterChangeCallback = useCallback(handleFilterChange, [handleFilterChange])
   useEffect(() => {
-    handleFilterChange({AND: filters.filter((item) => Array.isArray(item) ? item.length : true)})
-  }, [filters])
+    filterChangeCallback({AND: filters.filter((item) => Array.isArray(item) ? item.length : true)})
+  }, [filters, filterChangeCallback])
 
   interface OptionsProps{
     value: string,

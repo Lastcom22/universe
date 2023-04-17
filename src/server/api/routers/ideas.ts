@@ -86,8 +86,9 @@ export const ideasRouter = createTRPCRouter({
         languageId: z.string(),
         tags: z.array(z.string()),
         authors: z.array(z.string()),
-        state: z.string().optional(),
+        state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
         image: z.string().optional(),
+        attachments: z.array(z.string()).optional(),
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -105,56 +106,57 @@ export const ideasRouter = createTRPCRouter({
       if (!initialStatus) {
         throw new Error('No initial status found');
       }
-
-      return ctx.prisma.idea.create({
-        data: {
-          ...data,
-          createdBy: {
-            connect: {
-              id: ctx.session.user.id
-            }
-          },
-          updatedBy: {
-            connect: {
-              id: ctx.session.user.id
-            }
-          },
-          category: {
-            connect: {
-              id: categoryId
-            }
-          },
-          status: {
-            connect: {
-              id: initialStatus.id
-            }
-          },
-          language: {
-            connect: {
-              id: languageId
-            }
-          },
-          tags: {
-            connectOrCreate: tags.map((t) => {
-              return {
-                where: { name: t },
-                create: { name: t }
-              };
-            })
-          },
-          authors: {
-            connectOrCreate: authors.map((a) => {
-              return {
-                where: { email: a },
-                create: { email: a }
-              };
-            }),
-            connect: {
-              id: ctx.session.user.id
-            }
+      const idea = {
+        ...data,
+        createdBy: {
+          connect: {
+            id: ctx.session.user.id
+          }
+        },
+        updatedBy: {
+          connect: {
+            id: ctx.session.user.id
+          }
+        },
+        category: {
+          connect: {
+            id: categoryId
+          }
+        },
+        status: {
+          connect: {
+            id: initialStatus.id
+          }
+        },
+        language: {
+          connect: {
+            id: languageId
+          }
+        },
+        tags: {
+          connectOrCreate: tags.map((t) => {
+            return {
+              where: { name: t },
+              create: { name: t }
+            };
+          })
+        },
+        authors: {
+          connectOrCreate: authors.map((a) => {
+            return {
+              where: { email: a },
+              create: { email: a }
+            };
+          }),
+          connect: {
+            id: ctx.session.user.id
           }
         }
-      });
+      };
+
+      return ctx.prisma.idea.create({
+          data: idea
+        })
     }),
   increaseViews: protectedProcedure
     .input(

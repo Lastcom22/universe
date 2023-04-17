@@ -65,8 +65,11 @@
     },
     "addImage":{
       "title":"Add main image",
-      "description":"Write the body content",
       "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png"
+    },
+    "addAttachment":{
+      "title":"Add attachments",
+      "subtitle":"You can add documents that add more value to your idea."
     },
     "category":{
       "title":"Category",
@@ -96,11 +99,11 @@
   },
   "NotFoundPage": {
     "title": "Not found",
-    "message": "Lo sentimos, pero la página que estás buscando no existe."
+    "message": "We are sorry the page you are looking for does not exist."
   },
   "Unauthorized": {
     "title": "Unauthorized",
-    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
+    "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "Edit": {
     "account": "Account"

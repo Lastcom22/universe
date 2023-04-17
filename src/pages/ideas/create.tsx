@@ -1,4 +1,5 @@
-import { type ReactElement, useRef, useState, type SyntheticEvent, BaseSyntheticEvent } from 'react';
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+import { type ReactElement, useRef, useState, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { getLocaleMessages } from '@/utils/messages';
@@ -13,9 +14,12 @@ import { type AutocompleteRenderInputParams } from '@mui/material';
 import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
+import { useRouter } from 'next/router';
+import uploadFile from '@/hooks/uploadFile';
 
 const CreateIdea = ({}) => {
   const t = useTranslations('CreateIdea');
+  const router = useRouter();
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
@@ -47,65 +51,85 @@ const CreateIdea = ({}) => {
 
   const textTitle = useRef<HTMLInputElement>(null);
   const [description, setDescription] = useState('');
+  const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
   const languageName = useRef<HTMLSelectElement>(null);
 
   const [image, setImage] = useState<File[]>([]);
+  const [attachment, setAttachment] = useState<File[]>([]);
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState([] as string[]);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState([] as string[]);
 
-  const createIdea = async (extraParams?: { state: string }) => {
+  const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
+    let imageUrl = '';
+    let attachmentUrls: string[] = [];
+    let withImageSuccess = true
+    let withAttachmentSuccess = true
 
-    let imageUrl = "";
-
-    if(image){
-      const formData = new FormData();
-      image.map((fl) => {
-        formData.append("file", fl);
-      })
-
-      const response = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      })
-      .then((res) => res.json());
-      
-      if(response.url && Array.isArray(response.url) && response.url.length > 0){
-        imageUrl = response.url[0]
-      }
+    if (image && image.length > 0) {
+      const uploadedFileUrl = await uploadFile(image).catch((err) => {
+        console.log(err)
+        withImageSuccess = false
+      });
+      imageUrl = (uploadedFileUrl && uploadedFileUrl.length > 0) ? uploadedFileUrl[0] ?? '' : '';
     }
 
-    createIdeaMutation.mutate({
-      categoryId: categoryName.current?.value!,
-      title: textTitle.current?.value!,
-      description: description,
-      languageId: languageName.current?.value!,
-      tags: autoCompleteValueTag,
-      authors: autoCompleteValueAuthor,
-      image: imageUrl,
-      ...extraParams
-    });
+    if (attachment && attachment.length > 0) {
+      attachmentUrls = await uploadFile(attachment).catch((err) => {
+        console.log(err)
+        withAttachmentSuccess = false
+      }) ?? [];
+    }
 
-    alert("ya ta")
+    if (withImageSuccess && withAttachmentSuccess) {
+      createIdeaMutation.reset();
+      setLoading(true);
+      await createIdeaMutation
+        .mutateAsync({
+          categoryId: categoryName.current?.value ?? '',
+          title: textTitle.current?.value ?? '',
+          description: description,
+          languageId: languageName.current?.value ?? '',
+          tags: autoCompleteValueTag,
+          authors: autoCompleteValueAuthor,
+          image: imageUrl,
+          attachments: attachmentUrls,
+          ...extraParams
+        })
+        .then((idea) => router.push(`/ideas/${idea.id}/view`))
+        .catch((err) => console.log(err))
+        .finally(() => setLoading(false));
+    } else {
+      // TOAST ERROR
+      console.log({withImageSuccess, withAttachmentSuccess})
+    }
   };
 
   const advice = (
     <p>
-      {t('advice.paraph_1')}<br/><br/>
+      {t('advice.paraph_1')}<br /><br />
       <b>{t('advice.strong')} </b> {t('advice.paraph_2')}
     </p>
   );
-  console.log(image)
-  
-  const onFileUpload = async (e: BaseSyntheticEvent) => {
+
+  const onImageUpload = (e: BaseSyntheticEvent) => {
     const value = e.target.files as FileList;
 
     if (!value) return;
 
-    const fileList = Array.from(value)
-    setImage(fileList)
-  }
+    const fileList = Array.from(value);
+    setImage(fileList);
+  };
+
+  const onAttachmentUpload = (e: BaseSyntheticEvent) => {
+    const value = e.target.files as FileList;
+
+    if (!value) return;
+
+    const fileList = Array.from(value);
+    setAttachment(fileList);
+  };
 
   return (
     <>
@@ -126,6 +150,7 @@ const CreateIdea = ({}) => {
           theme="snow"
           changeText={(txt) => setDescription(txt)}
           textValue={description}
+          id="create-idea-description"
           placeholder={t('body.description')}
           selectorContainer={t('body.description')}
           subtitle={t('body.subtitle')}
@@ -136,8 +161,11 @@ const CreateIdea = ({}) => {
           id="input-file-image-idea"
           subtitle={t('addImage.subtitle')}
           type={'file'}
-          onChange={onFileUpload}
-          fileNames={image.reduce(((acc, item) => {return acc + item.name}), " ")}
+          onChange={onImageUpload}
+          fileNames={image.reduce((acc, item) => {
+            return acc + item.name;
+          }, ' ')}
+          multiple={false}
         />
         <Select
           label={t('category.title')}
@@ -172,15 +200,18 @@ const CreateIdea = ({}) => {
           renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('tags.description')} />}
           subtitle={t('tags.subtitle')}
         />
-        
+
         <TextFieldWithTitle
-          label={t('addImage.title')}
+          label={t('addAttachment.title')}
           required={false}
-          id="input-file-image-idea"
-          subtitle={t('addImage.subtitle')}
+          id="input-file-attachment-idea"
+          subtitle={t('addAttachment.subtitle')}
           type={'file'}
-          onChange={onFileUpload}
-          fileNames={image.reduce(((acc, item) => {return acc + item.name}), " ")}
+          onChange={onAttachmentUpload}
+          fileNames={attachment.reduce((acc, item) => {
+            return acc + item.name;
+          }, ' ')}
+          multiple={true}
         />
 
         <div className="mb-2 border-b">
@@ -193,7 +224,7 @@ const CreateIdea = ({}) => {
               setAutoCompleteValueAuthor(value as string[]);
             }}
             multiple={true}
-            options={usersData?.map((option) => option.email!) ?? []}
+            options={usersData?.map((option) => option.email ?? "") ?? []}
             renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
             containerClassName=""
             subtitle={t('users.subtitle')}
@@ -201,32 +232,57 @@ const CreateIdea = ({}) => {
           />
         </div>
         <div className="flex flex-1 flex-row items-end">
-          <Button classButton='bg-white text-stone-950' iconLeft={faFileLines} label={t('save_draft')} onClick={() => createIdea({ state: 'DRAFT' })} />
+          <Button
+            classButton="bg-white text-stone-950"
+            iconLeft={faFileLines}
+            label={t('save_draft')}
+            onClick={() => {createIdea({ state: 'DRAFT' }).catch((err) => console.log(err))}}
+          />
 
           <div className="flex flex-1 flex-col items-end">
-            <Button classButton='w-56 text-white' label={t('send_idea')} onClick={() => createIdea({ state: 'PUBLISHED' })} />
+            <Button
+              classButton="w-56 text-white"
+              disabled={loading}
+              label={t('send_idea')}
+              onClick={() => {createIdea({ state: 'PUBLISHED' }).catch((err) => console.log(err))}}
+            />
           </div>
         </div>
       </div>
+      {loading && (
+        <div className="fixed top-0 z-50 h-full w-full backdrop-brightness-50">
+          <div role="status" className="absolute top-1/2 left-1/2">
+            <svg
+              aria-hidden="true"
+              className="mr-2 h-8 w-8 animate-spin fill-secondary text-gray-200 dark:text-primary"
+              viewBox="0 0 100 101"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+                fill="currentColor"
+              />
+              <path
+                d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+                fill="currentFill"
+              />
+            </svg>
+            <span className="sr-only">Loading...</span>
+          </div>
+        </div>
+      )}
     </>
   );
 };
 
-// 1. getLayout, this defines the type of layout to use: main,minimal,noauth
 CreateIdea.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-// 2. messages, this is an array that defines the available list of namespaces for fetching messages
 CreateIdea.messages = ['CreateIdea', ...Layout.messages];
 
 export default CreateIdea;
-
-// 3. getStaticProps, this allows us to provide props from the server
-// these props MUST be serializable, and are used to generate a static page
-// examples of this could be provide an idea data from database for the view page,
-// which will make the page static and cacheable
-// messages are a good prop to pass through this function too.
 
 export async function getServerSideProps() {
   const messages = await getLocaleMessages('en', CreateIdea.messages);

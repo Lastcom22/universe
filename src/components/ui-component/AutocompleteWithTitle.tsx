@@ -2,6 +2,7 @@ import React, { type SyntheticEvent } from 'react';
 import { Autocomplete } from '@mui/material';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import Advice from './Advice';
+import TitleRequired from './TitleRequired';
 
 interface AutocompleteWithTitleProps {
   id: string;
@@ -25,18 +26,7 @@ const AutocompleteWithTitle = React.forwardRef(
     
     return (
       <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-        {!!label && (
-          <label htmlFor={id} className="block font-semibold">
-            {required ? (
-              <abbr title="necesario" className="cursor-help">
-                *
-              </abbr>
-            ) : (
-              ''
-            )}
-            <div className='pb-2'>{label}</div>
-          </label>
-        )}
+        <TitleRequired id={id} label={label} required={required} />
 
         <Autocomplete
           id={id}
@@ -46,6 +36,7 @@ const AutocompleteWithTitle = React.forwardRef(
           multiple={multiple}
           options={options}
           renderInput={renderInput}
+          aria-required={required}
         />
          <p className="text-right text-[10px] text-primary ">{subtitle}</p>
               
@@ -56,4 +47,5 @@ const AutocompleteWithTitle = React.forwardRef(
   }
 );
 
+AutocompleteWithTitle.displayName = "AutocompleteWithTitle"
 export default AutocompleteWithTitle;

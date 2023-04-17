@@ -1,4 +1,4 @@
-import { Bucket, Storage } from "@google-cloud/storage";
+import { type Bucket, Storage } from "@google-cloud/storage";
 import { env } from "@/env.mjs";
 
 
@@ -26,7 +26,7 @@ export const getBucketFiles = () => {
     return bucket.getFiles()
 }
 
-export const saveEasyWay = (filename: string, data: string) => {
+export const saveFile = (filename: string, data: string) => {
     const bucket = initBucket()()
     if (!bucket) {
         throw new Error("No bucket configured")

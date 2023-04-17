@@ -1,5 +1,4 @@
-
-import { UserSearchData } from "@actions/User/User";
+import { type UserSearchData } from "@actions/User/User";
 
 declare module 'quill-mention' {
 	export interface SuggestedMention extends UserSearchData {
