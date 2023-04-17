@@ -71,7 +71,7 @@
     "addImage":{
       "title":"Add main image",
       "description":"Write the body content",
-      "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png"
+      "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png. Max size: 1MB"
     },
     "addAttachment":{
       "title":"Add attachments",

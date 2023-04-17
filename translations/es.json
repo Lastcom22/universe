@@ -71,7 +71,7 @@
     "addImage":{
       "title":"Añadir imagen principal",
       "description":"Escriba el contenido del cuerpo",
-      "subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png"
+      "subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png. Tamaño máximo: 1MB."
     },
     "addAttachment":{
       "title":"Añadir adjuntos",
