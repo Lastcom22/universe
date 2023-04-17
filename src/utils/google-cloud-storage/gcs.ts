@@ -7,7 +7,7 @@ const initBucket = () => {
   return () => {
     if (!alreadyInit) {
       const storage = new Storage(
-        env.GS_CREDS_FROM_FILE
+        env.GS_CREDS_FROM_FILE === "true" // this is junky buuuuuut, the env.mjs doesnt allow us to set this variable to boolean -_(' ')_-
           ? {
               keyFilename: env.GCS_CREDENTIALS
             }
