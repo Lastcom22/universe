@@ -55,7 +55,7 @@
     "title": "Idea"
   },
   "CreateIdea":{
-    "select_category": "Select category",
+    "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
     "save_draft":"Guardar borrador",
     "title":{

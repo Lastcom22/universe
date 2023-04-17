@@ -99,11 +99,11 @@
   },
   "NotFoundPage": {
     "title": "Not found",
-    "message": "Lo sentimos, pero la página que estás buscando no existe."
+    "message": "We are sorry the page you are looking for does not exist."
   },
   "Unauthorized": {
     "title": "Unauthorized",
-    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
+    "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "Edit": {
     "account": "Account"
