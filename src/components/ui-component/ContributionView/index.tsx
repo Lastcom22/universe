@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrash, faCodeFork } from '@fortawesome/free-solid-svg-icons';
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { type CommentIdeaView } from '../CommentView';
 
 interface Props {
@@ -16,8 +16,7 @@ const ContributionView = ({comment}: Props) => {
           <div className="mb-5 flex flex-row">
             <div className="items-start text-secondary flex-1">{comment?.user.name}</div>
             <div>
-                <span className="rounded bg-gray-100 p-1 text-xs text-black mr-1">
-                  <FontAwesomeIcon icon={faCodeFork} size="xs" /> contribucion</span>
+                <span className="rounded bg-gray-100 p-1 text-xs text-black mr-1"></span>
                 <span className="ml-auto rounded bg-gray-100 p-1 text-xs text-black">{comment?.createdAt.toLocaleDateString('es-ES')}</span>
             </div>
           </div>

@@ -13,7 +13,7 @@ import ContributionView from '../ContributionView';
 import { useSession } from 'next-auth/react';
 
 import * as React from 'react';
-import CircularProgress from '@mui/material/CircularProgress';
+import FormCommentContribution from './formCommentContribution';
 
 
 const IdeaComment = ({idea}: {idea: IdeaView}) => {
@@ -65,10 +65,10 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
             .finally(() => {
                 setIsPosting(false)
                 if (contributionFormRef.current) {
-                    contributionFormRef.current.reset()
+                    contributionFormRef.current?.reset()
                 }
-                if (commentFormRef.current) {
-                    commentFormRef.current.reset()
+                if (commentFormRef) {
+                    commentFormRef.current?.reset()
                 }
             })
       }
@@ -93,45 +93,24 @@ const IdeaComment = ({idea}: {idea: IdeaView}) => {
                         </TabList>
                         </Box>
                         <TabPanel value="1">
-                            <form onSubmit={handleSubmit} ref={commentFormRef}>
-                                <div className="flex flex-row">
-                                    <input type="hidden" name="isContribution" value={undefined} />
-                                    <TextareaAutosize disabled={isPosting} name="comment" className="w-3/4 text-xs resize-none h-1 min-h-fit border-2 p-2" minRows={10} placeholder={t("comment-placeholder")} />
-                                    <div className="w-1/4 bg-cyan-50 text-sky-600 px-4 py-3 ml-3" role="alert">
-                                        <p className="text-xs border-b-2 border-sky-200 pb-2">{t("comment-info")}</p>
-                                        <p className="text-xs pt-2">{t("comment-info-additional")}</p>
-                                    </div>
-                                </div>
-                                <div className="w-3/4 text-right mt-2 flex-row">
-                                    {isPosting &&
-                                        <span className="m-3">
-                                            <CircularProgress size={15} />
-                                        </span>
-                                    }
-                                    <Button disabled={isPosting} type="submit" label={t("comment-send")} />
-                                </div>
-                            </form>
+                            <FormCommentContribution ref={commentFormRef}
+                                isContribution={false}
+                                isPosting={isPosting}
+                                handleSubmit={handleSubmit}
+                                textPlaceholder={t("comment-placeholder")}
+                                textInfo={t("comment-info")}
+                                textInfoAdditional={t("comment-info-additional")}
+                                textSend= {t("comment-send")}/>
                         </TabPanel>
                         <TabPanel value="2">
-                            <form onSubmit={handleSubmit} ref={contributionFormRef}>
-                                <div className="flex flex-row">
-                                    <input type="hidden" name="isContribution" value={1}/>
-                                    <TextareaAutosize disabled={isPosting} name="comment" className="w-3/4 text-xs resize-none h-1 min-h-fit border-2 p-2" minRows={10} placeholder={t("contribution-placeholder")} />
-                                    
-                                    <div className="w-1/4 bg-cyan-50 text-sky-600 px-4 py-3 ml-3" role="alert">
-                                        <p className="text-xs border-b-2 border-sky-200 pb-2">{t("contribution-info")}</p>
-                                        <p className="text-xs pt-2">{t("contribution-info-additional")}</p>
-                                    </div>
-                                </div>
-                                <div className="w-3/4 text-right mt-2">
-                                    {isPosting &&
-                                        <span className="m-3">
-                                            <CircularProgress size={15} />
-                                        </span>
-                                    }
-                                    <Button disabled={isPosting} type="submit" label={t("contribution-send")} />
-                                </div>
-                            </form>
+                            <FormCommentContribution ref={contributionFormRef}
+                                isContribution={true}
+                                isPosting={isPosting}
+                                handleSubmit={handleSubmit}
+                                textPlaceholder={t("contribution-placeholder")}
+                                textInfo={t("contribution-info")}
+                                textInfoAdditional={t("contribution-info-additional")}
+                                textSend= {t("contribution-send")}/>
                         </TabPanel>
                     </TabContext>
                 </div>

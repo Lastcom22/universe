@@ -60,15 +60,13 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 	};
 
 	const doSubscribe = () => {
-		if (user) {
-			if(ideaSubscription?.id) {
-				unSubscribeIdea.mutate({ id: ideaSubscription?.id });
+		if(ideaSubscription?.id) {
+			unSubscribeIdea.mutate({ id: ideaSubscription?.id });
 
-			} else {
-				subscribeIdea.mutate({ ideaId: idea.id, userId: user.id });
-			}
-			refetch
+		} else {
+			subscribeIdea.mutate({ ideaId: idea.id, userId: user!.id });
 		}
+		refetch
 	};
 	
 	return <div className='flex flex-row mb-6 justify-end'>
