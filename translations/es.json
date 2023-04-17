@@ -96,13 +96,20 @@
       "title":"¿Estás compartiendo esta idea en nombre de un grupo?",
       "description":"Añadir autores",
       "subtitle":"Los usuarios agregados como autores pueden modificar o completar la idea y citar la atribución apropiada"
-      
     },
     "advice":{
       "paraph_1":"Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
       "strong":"Importante:",
       "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
     }
+  },
+  "NotFoundPage": {
+    "title": "No se ha encontrado",
+    "message": "Lo sentimos, pero la página que estás buscando no existe."
+  },
+  "Unauthorized": {
+    "title": "No autorizado",
+    "message": "Lo sentimos, no estás autorizado para ver la página que estás buscando."
   },
   "IdeaDetail": {
     "duplicated": "Reportar como duplicada",
@@ -143,6 +150,7 @@
   "Home": {
     "title": "Universe",
     "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
+    "secondary": "Ver todos los informes",
     "video": {
       "h1": "Te damos la bienvenida a #Innova",
       "h2": "Bienvenido al programa corporativo de innovación de nuestra organización",

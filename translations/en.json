@@ -4,6 +4,9 @@
     "google": "Sign in with Google",
     "azure": "Sign in with Azure"
   },
+  "Edit": {
+    "account": "Account"
+  },
   "Header": {
     "withCms":{
       "program": "The Program",
@@ -22,7 +25,6 @@
       "cms": "Cms",
       "config": "Config"
     }
-
   },
   "Ideation": {
     "description": "Ahoy",
@@ -49,6 +51,9 @@
       "least_viewed": "Order by less viewed"
     }
   },
+  "Idea": {
+    "title": "Idea"
+  },
   "CreateIdea":{
     "select_category": "Select category",
     "send_idea": "Create an idea",
@@ -65,6 +70,7 @@
     },
     "addImage":{
       "title":"Add main image",
+      "description":"Write the body content",
       "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png"
     },
     "addAttachment":{
@@ -105,12 +111,6 @@
     "title": "Unauthorized",
     "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
-  "Edit": {
-    "account": "Account"
-  },
-  "Idea": {
-    "title": "Idea"
-  },
   "IdeaDetail": {
     "duplicated": "Report as duplicate",
     "inappropriate": "Denounce as inappropriate",
@@ -150,7 +150,7 @@
   "Home": {
     "title": "Universe",
     "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
-    "secondary": "Ver todos los informes",
+    "secondary": "See all reports",
     "video": {
       "h1": "Welcome to #Innova",
       "h2": "Welcome to the corporate innovation program of our organization",
@@ -174,7 +174,6 @@
         "button2":"See all reports"
       }
     },
-
     "ideationCommunity":{
       "title":"Ideation Community",
       "card":{
