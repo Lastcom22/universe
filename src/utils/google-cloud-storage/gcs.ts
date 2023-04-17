@@ -29,9 +29,11 @@ const initBucket = () => {
     return bucket;
   };
 };
+// create the getBucket singleton
+const getBucket = initBucket()
 
 export const getBucketFiles = () => {
-  const bucket = initBucket()();
+  const bucket = getBucket();
   if (!bucket) {
     throw new Error('No bucket configured');
   }
@@ -39,7 +41,7 @@ export const getBucketFiles = () => {
 };
 
 export const saveFile = (filename: string, data: string) => {
-  const bucket = initBucket()();
+  const bucket = getBucket();
   if (!bucket) {
     throw new Error('No bucket configured');
   }
@@ -57,7 +59,7 @@ export const saveFile = (filename: string, data: string) => {
 };
 
 export const createWriteStream = (filename: string, contentType?: string) => {
-  const bucket = initBucket()();
+  const bucket = getBucket();
   if (!bucket) {
     throw new Error('No bucket configured');
   }
