@@ -27,7 +27,14 @@ const server = z.object({
   EMAIL_SERVER: z.string(),
   EMAIL_FROM: z.string(),
   GCS_BUCKET_NAME: z.string(),
-  GCS_CREDENTIALS: z.string()
+
+  GCS_CREDENTIALS: z.string().optional(),
+  GS_CREDS_TYPE: z.string().optional(),
+  GS_CREDS_PROJECT_ID: z.string().optional(), 
+  GS_CREDS_PRIVATE_KEY: z.string().optional(), 
+  GS_CREDS_CLIENT_EMAIL: z.string().optional(), 
+  GS_CREDS_CLIENT_ID: z.string().optional(), 
+  GS_CREDS_FROM_FILE: z.string()
 });
 
 /**
@@ -60,7 +67,13 @@ const processEnv = {
   EMAIL_FROM: process.env.EMAIL_FROM,
   NEXT_PUBLIC_MUI_LICENCE: process.env.NEXT_PUBLIC_MUI_LICENCE,
   GCS_BUCKET_NAME: process.env.GCS_BUCKET_NAME,
-  GCS_CREDENTIALS: process.env.GCS_CREDENTIALS
+  GCS_CREDENTIALS: process.env.GCS_CREDENTIALS,
+  GS_CREDS_TYPE: process.env.GS_CREDS_TYPE,
+  GS_CREDS_PROJECT_ID: process.env.GS_CREDS_PROJECT_ID,
+  GS_CREDS_PRIVATE_KEY: process.env.GS_CREDS_PRIVATE_KEY,
+  GS_CREDS_CLIENT_EMAIL: process.env.GS_CREDS_CLIENT_EMAIL,
+  GS_CREDS_CLIENT_ID: process.env.GS_CREDS_CLIENT_ID,
+  GS_CREDS_FROM_FILE: process.env.GS_CREDS_FROM_FILE
   // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
 };
 

@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import Button from '../Button';
-import { TextareaAutosize } from '@mui/material';
 import { Box, Tab } from '@mui/material';
 import { TabPanel, TabContext, TabList } from '@mui/lab';
 import { useState, useRef } from 'react';

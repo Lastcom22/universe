@@ -1,7 +1,8 @@
 import { TextField } from '@mui/material';
 import { type BaseSyntheticEvent } from 'react';
+import TitleRequired from '../TitleRequired';
 
-interface TextFieldWithTitleProps {  
+interface TextFieldWithTitleProps {
   description?: string;
   label?: string;
   id: string;
@@ -12,36 +13,33 @@ interface TextFieldWithTitleProps {
   onChange: (e: BaseSyntheticEvent) => void;
   value?: string;
   fileNames: string;
-  multiple?: boolean;
+  inputProps: { accept?: string[]; multiple: boolean };
 }
 
-export const TextFieldWithTitle = ({label, onChange, required, id, containerClassName, subtitle, type, value, fileNames, multiple }: TextFieldWithTitleProps) => {
+export const TextFieldWithTitle = ({
+  label,
+  onChange,
+  required,
+  id,
+  containerClassName,
+  subtitle,
+  type,
+  value,
+  fileNames,
+  inputProps
+}: TextFieldWithTitleProps) => {
   return (
-      <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-      {!!label && <label htmlFor={id} className="block font-semibold">
-        {required ? (
-          <abbr title="necesario" className="cursor-help">
-            *
-          </abbr>
-        ) : (
-          ''
-        )}
-        {label}
-      </label>}
-      
-      <div className='w-full bg-slate-100 shadow shadow-slate-400 flex items-center my-3 rounded-lg'>
-        
-        <TextField required={required} onChange={onChange} value={value} type={type} className="w-full" inputProps={{ multiple: multiple }} >
+
+    <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+      <TitleRequired id={id} label={label} required={required} />
+
+      <div className="my-3 flex w-full items-center rounded-lg bg-slate-100 shadow shadow-slate-400">
+        <TextField required={required} onChange={onChange} value={value} type={type} className="w-full" inputProps={inputProps}>
           {fileNames}
         </TextField>
-        </div>
-        <p className='text-primary text-[10px] text-right border-b'>
-        {subtitle}
-      </p>
-    
+      </div>
+      <p className="border-b text-right text-[10px] text-primary">{subtitle}</p>
     </div>
   );
 };
 export default TextFieldWithTitle;
-
-

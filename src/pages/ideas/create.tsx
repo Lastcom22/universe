@@ -165,7 +165,7 @@ const CreateIdea = ({}) => {
           fileNames={image.reduce((acc, item) => {
             return acc + item.name;
           }, ' ')}
-          multiple={false}
+          inputProps={{multiple: false, accept:["image/*"]}}
         />
         <Select
           label={t('category.title')}
@@ -211,7 +211,7 @@ const CreateIdea = ({}) => {
           fileNames={attachment.reduce((acc, item) => {
             return acc + item.name;
           }, ' ')}
-          multiple={true}
+          inputProps={{multiple:true, accept: ["application/pdf", "application/vnd.ms-excel", "application/msword", "application/vnd.ms-powerpoint", "application/zip", "application/x-7z-compressed"]}}
         />
 
         <div className="mb-2 border-b">
