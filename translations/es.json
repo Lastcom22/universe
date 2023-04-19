@@ -117,7 +117,8 @@
     "title": "Título",
     "type": "Tipo",
     "description": "Descripción",
-    "attachments": "Adjuntos"
+    "attachments": "Adjuntos",
+    "mute-notifications": "Silenciar notificaciones"
   },
   "IdeaInfoAuthor": {
     "created-by": "Creado por"
