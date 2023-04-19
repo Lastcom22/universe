@@ -264,3 +264,51 @@ model IdeaSubscription {
     idea   Idea   @relation(fields: [ideaId], references: [id])
 }
 
+enum ContestVisibility {
+    PUBLIC
+    PRIVATE
+}
+
+model Contest {
+    id String @id @default(cuid())
+
+    title String
+    description String @db.Text
+    additionalInformation String? @db.Text
+    privateIdeation Boolean @default(true)
+    
+    image String?
+    legalBases String?
+
+    roomId String
+    room Room @relation(fields: [roomId], references: [id])
+
+    categories ContestCategory[] 
+    visibility ContestVisibility @default(PRIVATE)
+
+    startDate DateTime
+    voteDate DateTime?
+    deliberationDate DateTime?
+    endDate DateTime
+
+}
+
+model ContestCategory {
+    id String @id @default(cuid())
+
+    image String?
+
+    contestExclusive Boolean
+    roomExclusive Boolean
+    selectable Boolean
+
+    contests Contest[]
+}
+
+// This is just a basic object so we can already write contest CRUD logic with rooms, but it has to be actually done
+model Room {
+    id String @id @default(cuid())
+    name String
+
+    contest Contest[]
+}

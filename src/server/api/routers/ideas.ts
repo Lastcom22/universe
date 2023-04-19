@@ -103,9 +103,6 @@ export const ideasRouter = createTRPCRouter({
         throw new Error('No initial status found');
       }
 
-      if (!initialStatus) {
-        throw new Error('No initial status found');
-      }
       const idea = {
         ...data,
         createdBy: {
