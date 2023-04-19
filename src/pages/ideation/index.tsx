@@ -5,7 +5,7 @@ import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
-import SearchList from '@/components/ui-component/Searcher/SearchList';
+import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
 
 import Loader from '@/components/ui-component/Loader';
 

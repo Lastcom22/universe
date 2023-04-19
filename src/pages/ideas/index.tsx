@@ -4,7 +4,7 @@ import { type ReactElement, useState, useMemo } from 'react';
 import { getLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import SearchIdea from '@/components/ui-component/Searcher/SearchIdea';
+import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
 import PaginationButton from '@/components/ui-component/PaginationButton';
 import { faAngleRight, faAngleLeft, faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
