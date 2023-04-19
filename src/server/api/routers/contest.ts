@@ -1,0 +1,99 @@
+import { z } from 'zod';
+import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+
+export const contestRouter = createTRPCRouter({
+  //filters will have to be added while doing the list feature
+  getAll: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.contest.findMany();
+  }),
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+    return ctx.prisma.contest.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        categories: true
+      }
+    });
+  }),
+  create: protectedProcedure
+    .input(
+      z.object({
+        title: z.string(),
+        description: z.string(),
+        additionalInformation: z.string().optional(),
+        privateIdeation: z.boolean(),
+        image: z.string().optional(),
+        legalBases: z.string().optional(),
+        roomId: z.string().optional(),
+        categories: z.array(z.string()),
+        visibility: z.enum(['PUBLIC', 'PRIVATE']).optional(),
+        startDate: z.date(),
+        voteDate: z.date().optional(),
+        deliberationDate: z.date().optional(),
+        endDate: z.date()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { roomId, categories, ...data } = input;
+
+      const contest = {
+        ...data,
+        room: {
+          connect: {
+            id: roomId
+          }
+        },
+        categories: {
+          connect: categories.map((c) => ({ id: c }))
+        }
+      };
+
+      return ctx.prisma.contest.create({ data: contest });
+    }),
+  update: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        title: z.string().optional(),
+        description: z.string().optional(),
+        additionalInformation: z.string().optional(),
+        privateIdeation: z.boolean().optional(),
+        image: z.string().optional().optional(),
+        legalBases: z.string().optional(),
+        roomId: z.string().optional(),
+        categories: z.array(z.string()).optional(),
+        visibility: z.enum(['PUBLIC', 'PRIVATE']).optional(),
+        startDate: z.date().optional(),
+        voteDate: z.date().optional(),
+        deliberationDate: z.date().optional(),
+        endDate: z.date().optional()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { id, roomId, categories, ...data } = input;
+
+      const contest = {
+        ...data,
+        room: {
+          connect: {
+            id: roomId
+          }
+        },
+        categories: {
+          connect: categories?.map((c) => ({ id: c }))
+        }
+      };
+
+      return ctx.prisma.contest.update({ data: contest, where: { id: id } });
+    }),
+  delete: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.contest.delete({ where: { id: input.id } });
+    })
+});
