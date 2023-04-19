@@ -30,8 +30,8 @@ const Ideation = ({ }) => {
             <Button classButton='text-white' label={t("create_idea")} />
           </Link>
         </div>
-        <h1>{t('description')}</h1>
-        <div className="w-full flex gap-5 mt-8">
+        <p>{t('description')}</p>
+        <div className="w-full flex gap-5">
           <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
         </div>
         <div className="w-full flex gap-5 mt-4 justify-end">
