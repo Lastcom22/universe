@@ -74,6 +74,8 @@ model User {
     updatedByIdea      Idea[]              @relation(name: "updatedByIdea")
     viabilityRevisions ViabilityRevision[]
     technicalRevisions TechnicalRevision[]
+
+    subscriptions IdeaSubscription[]
 }
 
 model UserDetails {
@@ -159,17 +161,23 @@ model Idea {
     title       String
     description String  @db.Text
     image       String?
+    attachments String[]
 
-    category   IdeaCategory @relation(fields: [categoryId], references: [id])
     categoryId String
+    category   IdeaCategory @relation(fields: [categoryId], references: [id])
+    
+    tags   IdeaTag[] 
+    
+    languageId String
+    language Language @relation(fields: [languageId], references: [id])
 
     authors User[] @relation("ideaAuthors")
 
     state       IdeaState @default(DRAFT)
     isPromising Boolean   @default(false)
 
-    status   LifeCycle @relation(fields: [statusId], references: [id])
     statusId String
+    status   LifeCycle @relation(fields: [statusId], references: [id])
 
     totalComments Int @default(0)
     totalViews    Int @default(0)
@@ -179,6 +187,7 @@ model Idea {
     comments          Comment[]
     userInteractions  IdeaToUser[]
     lifeCycleHistoric LifeCycleHistoric[]
+    subscriptions IdeaSubscription[]
 }
 
 model ViabilityRevision {
@@ -217,10 +226,89 @@ model Comment {
     id String @id @default(cuid())
 
     body String @db.Text
+    isContribution Boolean   @default(false)
 
     user   User   @relation(fields: [userId], references: [id])
     userId String
 
     ideaId String
     idea   Idea   @relation(fields: [ideaId], references: [id])
+
+    createdAt DateTime @default(now())
+}
+
+model Language {
+    id String @id @default(cuid())
+
+    name String
+    abbreviation String
+
+    ideas Idea[]
+}
+
+model IdeaTag {
+    id String @id @default(cuid())
+
+    name  String @unique
+
+    ideas Idea[]
+}
+
+model IdeaSubscription {
+    id String @id @default(cuid())
+    
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    ideaId String
+    idea   Idea   @relation(fields: [ideaId], references: [id])
+}
+
+enum ContestVisibility {
+    PUBLIC
+    PRIVATE
+}
+
+model Contest {
+    id String @id @default(cuid())
+
+    title String
+    description String @db.Text
+    additionalInformation String? @db.Text
+    privateIdeation Boolean @default(true)
+    
+    image String?
+    legalBases String?
+
+    roomId String
+    room Room @relation(fields: [roomId], references: [id])
+
+    categories ContestCategory[] 
+    visibility ContestVisibility @default(PRIVATE)
+
+    startDate DateTime
+    voteDate DateTime?
+    deliberationDate DateTime?
+    endDate DateTime
+
+}
+
+model ContestCategory {
+    id String @id @default(cuid())
+
+    image String?
+
+    contestExclusive Boolean
+    roomExclusive Boolean
+    selectable Boolean
+
+    contests Contest[]
+}
+
+// This is just a basic object so we can already write contest CRUD logic with rooms, but it has to be actually done
+model Room {
+    id String @id @default(cuid())
+    name String
+
+    contest Contest[]
 }

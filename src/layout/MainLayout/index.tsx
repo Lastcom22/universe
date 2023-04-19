@@ -15,7 +15,7 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
         <link rel="icon" href="/favicon.png" />
       </Head>
       <div className="m-auto w-full">
-        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0}>
+        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0} classes={{root: "z-40"}}>
           <Toolbar sx={{ p: '10px' }}>
             <Header />
           </Toolbar>

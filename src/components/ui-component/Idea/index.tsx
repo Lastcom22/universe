@@ -1,5 +1,6 @@
 import { type Idea } from '@prisma/client';
 import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
@@ -23,11 +24,11 @@ export type IdeaToUserView = (IdeaToUser)
 export interface IdeaProps {
 	idea: IdeaView,
 	lifeCycleGroup: LifeCycleGroupView[]
-	ideaToUser?: IdeaToUser
+	ideaToUser?: IdeaToUser,
+	numComments?: number,
 }
 
 const IdeaComponent = ({idea, lifeCycleGroup}: IdeaProps) => {
-	const maxLengthDescription = 200;
 
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
@@ -38,21 +39,15 @@ const IdeaComponent = ({idea, lifeCycleGroup}: IdeaProps) => {
 		<div>
 			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
 		</div>
-		<div className="pt-3 h-60 overflow-auto bg-white px-4">
+		<div className="pt-3 h-60 bg-white px-4">
 			<p className="text-xs h-5">{idea.category.name}</p>
 			<h2 className="text-xl h-16">{idea.title}</h2>
-			<p className="">
-				{idea.description.slice(0, maxLengthDescription)}
-				{idea.description.length > maxLengthDescription ? '...' : ''}
-			</p>
+			<HTMLEllipsis unsafeHTML={idea.description} maxLine={2} ellipsis='...' basedOn='letters'/>
 		</div>
 
         <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
             <div className="flex flex-row items-center text-center basis-1/2">
-				<div className="flex basis-1/2 flex-row items-center text-center">
-					<NameWithInitial name={idea.createdBy?.name || ''} />
-				</div>
-				<p className="text-xs">{idea.createdBy.name}</p>
+				<NameWithInitial name={idea.createdBy?.name || ''} />
             </div>
 			<div className='flex flex-col border-l'>
 				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>

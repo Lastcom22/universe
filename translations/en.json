@@ -4,6 +4,9 @@
     "google": "Sign in with Google",
     "azure": "Sign in with Azure"
   },
+  "Edit": {
+    "account": "Account"
+  },
   "Header": {
     "withCms":{
       "program": "The Program",
@@ -22,11 +25,11 @@
       "cms": "Cms",
       "config": "Config"
     }
-
   },
   "Ideation": {
     "description": "Ahoy",
-    "view_more_ideas": "View more ideas"
+    "view_more_ideas": "View more ideas",
+    "create_idea": "Create an idea"
   },
   "Ideas": {
     "pagination": {
@@ -48,19 +51,65 @@
       "least_viewed": "Order by less viewed"
     }
   },
+  "Idea": {
+    "title": "Idea"
+  },
+  "CreateIdea":{
+    "select_category": "Select category",
+    "send_idea": "Create an idea",
+    "save_draft":"Save Draft",
+    "title":{
+      "title":"Title",
+      "description":"Write the content of the Title",
+      "subtitle":"We recommend you write a descriptive title and not too long."
+    },
+    "body":{
+      "title":"Body",
+      "description":"Write the body content",
+      "subtitle":"Remember that the search engine is oriented by words included in the description of your idea."
+    },
+    "addImage":{
+      "title":"Add main image",
+      "description":"Write the body content",
+      "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png. Max size: 1MB"
+    },
+    "addAttachment":{
+      "title":"Add attachments",
+      "subtitle":"You can add documents that add more value to your idea."
+    },
+    "category":{
+      "title":"Category",
+      "description":"Select a category",
+      "subtitle":"Select the category that best classifies your idea."
+    },
+    "language":{
+      "title":"Language",
+      "description":"Select a language",
+      "subtitle":"Language"
+    },
+    "tags":{
+      "title":"Tags",
+      "description":"Select a tag",
+      "subtitle":"Add keywords, separated by commas, to make it easier to find your idea."
+    },
+    "users":{
+      "title":"Are you sharing this idea on behalf of a group?",
+      "description":"Add authors",
+      "subtitle":"Users added as authors may modify or complete the idea and recite the appropriate attribution"
+    },
+    "advice":{
+      "paraph_1":"The users added as authors will be notified and from that moment they will be able to edit the idea.",
+      "strong":"Important:",
+      "paraph_2":"You can not add new authors once the idea has been published."
+    }
+  },
   "NotFoundPage": {
     "title": "Not found",
-    "message": "Lo sentimos, pero la página que estás buscando no existe."
+    "message": "We are sorry the page you are looking for does not exist."
   },
   "Unauthorized": {
     "title": "Unauthorized",
-    "message": "Lo sentimos, pero no tienes permisos para ver la página que estás buscando."
-  },
-  "Edit": {
-    "account": "Account"
-  },
-  "Idea": {
-    "title": "Idea"
+    "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "IdeaDetail": {
     "duplicated": "Report as duplicate",
@@ -80,21 +129,28 @@
   },
   "IdeaEvaluations": {
     "button-average-score": "Average score",
-    "title-evaluation-viability": "Evaluación de viabilidad",
-    "title-evaluation-technical": "Evaluación técnica",
+    "title-evaluation-viability": "Viability evaluation",
+    "title-evaluation-technical": "Technical evaluation",
     "no-evaluations": "No evaluations yet"
   },
   "IdeaComment": {
-    "comment-info-additional":"Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
-    "comment-info":"Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
-    "comment-placeholder":"Mi opinion sobre la idea es....",
-    "comment-send": "Enviar comentario",
-    "comment-title": "Comentarios"
+    "comment-delete-button": "Delete",
+    "comment-delete-message":"Are you sure you want to delete the comment?",
+    "comment-info-additional":"If you think you can contribute relevant content that increases the value of the idea, try sending a contribution.",
+    "comment-info":"Express your personal opinion here or show support on the idea. You can also ask the author for more information or details that help to better understand the idea.",
+    "comment-placeholder":"My opinion on the idea is....",
+    "comment-send": "Send comment",
+    "comment-title": "Comments",
+    "contribution-info-additional":"Tips for a good contribution: Contribute suggestions for improvement in a clear and concrete way. You can also suggest possible applications of the idea to other areas or sectors.",
+    "contribution-info":"The contribution is a relevant input on the content of the idea to improve it and increase its value. The author of the idea will review your contribution and can validate it so that it is displayed in a prominent way. If accepted, you will receive recognition as a contributor",
+    "contribution-placeholder":"My contribution to the idea is....",
+    "contribution-send": "Send contribution",
+    "contribution-title": "Contributions"
   },
   "Home": {
     "title": "Universe",
     "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
-    "secondary": "Ver todos los informes",
+    "secondary": "See all reports",
     "video": {
       "h1": "Welcome to #Innova",
       "h2": "Welcome to the corporate innovation program of our organization",
@@ -118,7 +174,6 @@
         "button2":"See all reports"
       }
     },
-
     "ideationCommunity":{
       "title":"Ideation Community",
       "card":{

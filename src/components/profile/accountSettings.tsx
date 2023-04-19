@@ -128,7 +128,7 @@ const AccountSettings = ({ user }: Props) => {
         onChange={updateSecondLastName}
       />
       <div className="flex w-full justify-end">
-        <Button label="Guardar cambios" onClick={doSave} />
+        <Button classButton='text-white' label="Guardar cambios" onClick={doSave} />
       </div>
     </>
   );

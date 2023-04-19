@@ -1,0 +1,117 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import {  z } from 'zod';
+import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+
+export const commentRouter = createTRPCRouter({
+  getAll: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.comment.findMany({
+      include: {
+        idea: true,
+        user: true,
+      }
+    });
+  }),
+  getCommentsIdea: protectedProcedure.input(z.object({ideaId: z.string()})).query(({ ctx, input }) => {
+    return ctx.prisma.comment.findMany({
+      where: {
+        ideaId: input.ideaId,
+      },
+      orderBy: {
+        createdAt: "desc"
+      },
+      include: {
+        idea: true,
+        user: true,
+      }
+    });
+  }),
+  get: protectedProcedure.input(z.object({userId: z.string(), ideaId: z.string(), })).query(({ ctx, input }) => {
+    return ctx.prisma.ideaToUser.findUnique({
+      where: {
+        userId_ideaId: {
+          ideaId: input.ideaId,
+          userId: input.userId
+        }
+      },
+      include: {
+        idea: true,
+        user: true,
+      }
+    });
+  }),
+  create: protectedProcedure
+    .input(
+      z.object({
+        body: z.string(),
+        isContribution: z.boolean(),
+        userId: z.string(),
+        ideaId: z.string(), // idea id
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { userId, ideaId, ...data } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        const idea = await tx.idea.findUniqueOrThrow({
+          where: {
+            id: ideaId
+          }
+        });
+
+        await tx.comment.create({
+          data: {
+            ...data,
+            user: {
+              connect: {
+                id: userId
+              }
+            },
+            idea: {
+              connect: {
+                id: ideaId
+              }
+            },
+          }
+        })
+        return tx.idea.update({
+          data: {
+            totalComments: idea.totalComments + 1
+          },
+          where: {
+            id: ideaId
+          }
+        });
+      });
+    }),
+  delete: protectedProcedure
+  .input(
+    z.object({
+      commentId: z.string(),
+      ideaId: z.string()
+    })
+  )
+  .mutation(async ({ ctx, input }) => {
+    const { commentId, ideaId } = input;
+
+    return ctx.prisma.$transaction(async (tx) => {
+      const idea = await tx.idea.findUniqueOrThrow({
+        where: {
+          id: ideaId
+        }
+      });
+
+      await tx.comment.delete({
+        where: {
+          id: commentId
+        }
+      })
+      return tx.idea.update({
+        data: {
+          totalComments: idea.totalComments - 1
+        },
+        where: {
+          id: ideaId
+        }
+      });
+    });
+  }),
+});

@@ -8,7 +8,7 @@ const SidebarIdeaDetail = ({idea, lifeCycleGroup, ideaToUser}: IdeaProps) => {
 
 	return <div className="w-1/4 rounded flex flex-col">
 		<IdeaActionBar idea={idea} ideaToUser={ideaToUser} />
-		<IdeaStatisticsPanel idea={idea}/>
+		<IdeaStatisticsPanel idea={idea} />
 		<IdeaInfoCreatedPanel idea={idea}/>
 		<IdeaLifeCyclePanel idea={idea} groupCycles={lifeCycleGroup}/>
 	</div>

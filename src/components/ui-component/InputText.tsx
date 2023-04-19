@@ -12,9 +12,10 @@ interface InputTextProps {
   className?: string;
   containerClassName?: string;
   defaultValue?: string | number | readonly string[];
+  subtitle?: string
   onChange?: (value: any) => void;
 }
-const InputText = React.forwardRef(({ id, label, type, required, disabled, defaultValue, onChange, className,containerClassName, placeholder }: InputTextProps, ref: React.ForwardedRef<HTMLInputElement>) => {
+const InputText = React.forwardRef(({ id, label, type, required, disabled, defaultValue, onChange, className,containerClassName, placeholder,subtitle }: InputTextProps, ref: React.ForwardedRef<HTMLInputElement>) => {
   return (
     <div className={`my-5 w-full ${containerClassName ?? ''}`}>
       {!!label && <label htmlFor={id} className="block font-semibold">
@@ -28,6 +29,7 @@ const InputText = React.forwardRef(({ id, label, type, required, disabled, defau
         {label}
       </label>}
       <input
+        required= {required}
         className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''}`}
         id={id}
         ref={ref}
@@ -39,6 +41,9 @@ const InputText = React.forwardRef(({ id, label, type, required, disabled, defau
           if (onChange) onChange(ev.target.value);
         }}
       />
+      <p className='text-primary text-[10px] text-right'>
+        {subtitle}
+      </p>
     </div>
   );
 });
