@@ -9,6 +9,7 @@ import { categoryRouter } from "./routers/category"
 import { languageRouter } from "./routers/language"
 import { tagRouter } from "./routers/tag"
 import { ideaSubscriptionRouter } from "./routers/ideaSubscription"
+import { contestRouter } from "./routers/contest"
 /**
  * This is the primary router for your server.
  *
@@ -25,7 +26,8 @@ export const appRouter = createTRPCRouter({
   category: categoryRouter,
   language: languageRouter,
   tag: tagRouter,
-  ideaSubscription: ideaSubscriptionRouter
+  ideaSubscription: ideaSubscriptionRouter,
+  contest: contestRouter
 });
 
 // export type definition of API
