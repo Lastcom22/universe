@@ -254,17 +254,14 @@ model IdeaTag {
     ideas Idea[]
 }
 
-enum TypeSubscription {
-    HARD
-    SOFT
-}
-
 model IdeaSubscription {
     id String @id @default(cuid())
 
     active Boolean @default(false)
-    type TypeSubscription @default(SOFT)
-    
+
+    hard Boolean @default(false)
+    soft Boolean @default(false)
+
     user   User   @relation(fields: [userId], references: [id])
     userId String
 
