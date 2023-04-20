@@ -145,7 +145,7 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
           return <CommentView key={i} comment={comment} />;
         })}
         <div className='flex justify-center mb-7 mt-7'>
-            {<CircularProgress size={20} />}
+            {isLoading && <CircularProgress size={20} />}
         </div>
         <div ref={ref} />
       </div>
