@@ -288,8 +288,8 @@ model Contest {
     image String?
     legalBases String?
 
-    roomId String
-    room Room @relation(fields: [roomId], references: [id])
+    roomId String?
+    room Room? @relation(fields: [roomId], references: [id])
 
     categories ContestCategory[] 
     visibility ContestVisibility @default(PRIVATE)

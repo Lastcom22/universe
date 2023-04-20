@@ -17,15 +17,12 @@ const Contests = ({}) => {
 
   const { data, isLoading } = api.contest.getAll.useQuery();
 
-  const [contests, totalContests] = isLoading ? [[], 0] : data ?? [[], 0];
-
-
   return (
     <div className="w-full max-w-6xl">
       {
         <>
           <SearchContest
-            details={contests}
+            details={data!}
             loading={isLoading}
           />
         </>
