@@ -27,7 +27,7 @@ export const appRouter = createTRPCRouter({
   language: languageRouter,
   tag: tagRouter,
   ideaSubscription: ideaSubscriptionRouter,
-  contest: contestRouter
+  contest: contestRouter,
 });
 
 // export type definition of API

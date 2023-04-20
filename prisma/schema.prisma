@@ -208,21 +208,27 @@ model IdeaSubscription {
 }
 
 model Contest {
-  id                    String            @id @default(cuid())
-  title                 String
-  description           String
-  additionalInformation String?
-  privateIdeation       Boolean           @default(true)
-  image                 String?
-  legalBases            String?
-  roomId                String
-  visibility            ContestVisibility @default(PRIVATE)
-  startDate             DateTime
-  voteDate              DateTime?
-  deliberationDate      DateTime?
-  endDate               DateTime
-  room                  Room              @relation(fields: [roomId], references: [id])
-  categories            ContestCategory[] @relation("ContestToContestCategory")
+    id String @id @default(cuid())
+
+    title String
+    description String @db.Text
+    additionalInformation String? @db.Text
+    privateIdeation Boolean @default(true)
+    
+    image String?
+    legalBases String?
+
+    roomId String?
+    room Room? @relation(fields: [roomId], references: [id])
+
+    categories ContestCategory[] 
+    visibility ContestVisibility @default(PRIVATE)
+
+    startDate DateTime
+    voteDate DateTime?
+    deliberationDate DateTime?
+    endDate DateTime
+
 }
 
 model ContestCategory {
@@ -231,7 +237,7 @@ model ContestCategory {
   contestExclusive Boolean
   roomExclusive    Boolean
   selectable       Boolean
-  contests         Contest[] @relation("ContestToContestCategory")
+  contests         Contest[]
 }
 
 model Room {

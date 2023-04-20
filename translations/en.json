@@ -252,5 +252,11 @@
         }
       }
     }
+  },
+  "Contest":{
+    "active-concurso": "Active",
+    "planned-concurso": "Planned",
+    "finished-concurso": "Finished",
+    "finished":"Finished contest"
   }
 }
