@@ -1,12 +1,22 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { type CommentIdeaView } from '../CommentView';
+import Button from '../Button';
+import { api } from '@/utils/api';
 
 interface Props {
   comment: CommentIdeaView
 }
 
 const ContributionView = ({comment}: Props) => {
+
+  const ignoreContribution = api.comment.ignoreContribution.useMutation();
+
+  const doIgnoreContribution = () => {
+			ignoreContribution.mutate({
+				commentId: comment.id,
+			});
+	};
 
   return (
     <div className="mt-10">
@@ -23,6 +33,8 @@ const ContributionView = ({comment}: Props) => {
           <hr />
           <div className="mt-2 flex flex-row">
             <p>{comment?.body}</p>
+            <Button label='mergear' classButton="ml-auto rounded bg-gray-100 p-1 text-xs text-black" onClick={doIgnoreContribution} />
+            <Button label='rechazar' disabled onClick={doIgnoreContribution} />
             <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />
           </div>
         </div>

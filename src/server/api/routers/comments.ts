@@ -124,5 +124,27 @@ export const commentRouter = createTRPCRouter({
           }
         });
       });
-    })
+    }),
+  ignoreContribution: protectedProcedure
+    .input(
+      z.object({
+        commentId: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { commentId } = input;
+
+      return ctx.prisma.$transaction(async (tx) => {
+        
+        await tx.comment.update({
+          data: {
+            isContribution: false
+          },
+          where: {
+            id: commentId
+          }
+        });
+        
+      });
+    }),
 });
