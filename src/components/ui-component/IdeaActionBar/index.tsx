@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { faCertificate, faPencil, faEnvelopeSquare, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
+import { faCertificate, faPencil, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 import type { IdeaView } from '../Idea';
 import type { IdeaToUserView } from '../Idea';
@@ -9,7 +9,6 @@ import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
 import PopoverSocialMedia from '../PopoverSocialMedia';
 import React from 'react';
-import Loader from '../Loader';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
@@ -25,13 +24,6 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 
 	const [openPopover, setOpenPopover] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
-
-	const { data:  ideaSubscription, isLoading, refetch } = api.ideaSubscription.getSubscriptionsIdeaUser.useQuery({ ideaId: idea.id , userId: user!.id});
-
-
-	if (isLoading) {
-        return <Loader />;
-    }
 	
 	const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
 		setAnchorEl(e.currentTarget);
