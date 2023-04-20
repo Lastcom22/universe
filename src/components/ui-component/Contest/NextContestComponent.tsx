@@ -4,8 +4,10 @@ import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
 import { Contest } from '@prisma/client';
+import { useTranslations } from 'next-intl';
 
-const ContestComponent = ({contest}: {contest: Contest}) => {
+const NextContestComponent = ({contest}: {contest: Contest}) => {
+	const t = useTranslations('Contest');
 
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/contests/${contest?.id ?? ''}/view`}> 
@@ -20,4 +22,4 @@ const ContestComponent = ({contest}: {contest: Contest}) => {
 	
 };
 
-export default ContestComponent;
+export default NextContestComponent;

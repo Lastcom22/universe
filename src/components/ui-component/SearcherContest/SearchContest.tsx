@@ -5,7 +5,9 @@ import { useMemo } from 'react';
 
 import type { Prisma, Contest } from '@prisma/client';
 import { useTranslations } from 'next-intl';
-import ContestComponent from '../Contest';
+import PresentContestComponent from '../Contest/PresentContestComponent';
+import PastContestComponent from '../Contest/PastContestComponent';
+import NextContestComponent from '../Contest/NextContestComponent';
 
 interface Props {
   loading: boolean;
@@ -40,30 +42,30 @@ function SearchContest({ loading, details }: Props) {
           <>
             {(separatedContests?.active && separatedContests?.active.length>0) && 
               <div>
-                <h1>ACTIVOS TRADUCIR</h1>
-                <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12">
+                <h1 className="mb-4">{t('active-concurso')}</h1>
+                <div className={`grid w-full gap-x-4 gap-y-12 ${separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
                   {separatedContests?.active.map((contest) => {
-                    return <ContestComponent key={`contest-${contest.id}`} contest={contest} />;
+                    return <PresentContestComponent key={`contest-${contest.id}`} contest={contest} oneColumn={separatedContests?.active.length == 1} />;
                   })}
                 </div>
               </div>
             }
             {(separatedContests?.next && separatedContests?.next.length>0) && 
               <div>
-                <h1>PROXIMOS TRADUCIR</h1>
-                <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
+                <h1 className="my-4">{t('planned-concurso')}</h1>
+                <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12">
                   {separatedContests?.next.map((contest) => {
-                    return <ContestComponent key={`contest-${contest.id}`} contest={contest} />;
+                    return <NextContestComponent key={`contest-${contest.id}`} contest={contest} />;
                   })}
                 </div>
               </div>
             }
             {(separatedContests?.past && separatedContests?.past.length>0) &&
               <div>
-                <h1>TERMINADOS TRADUCIR</h1>
+                <h1 className="my-4">{t('finished-concurso')}</h1>
                 <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
                   {separatedContests?.past.map((contest) => {
-                    return <ContestComponent key={`contest-${contest.id}`} contest={contest} />;
+                    return <PastContestComponent key={`contest-${contest.id}`} contest={contest} />;
                   })}
                 </div>
               </div>

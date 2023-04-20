@@ -37,7 +37,7 @@ Contests.getLayout = function getLayout(page: ReactElement) {
 };
 
 // 2. messages, this is an array that defines the available list of namespaces for fetching messages
-Contests.messages = ['Contests', ...Layout.messages];
+Contests.messages = ['Contest', ...Layout.messages];
 
 export default Contests;
 
