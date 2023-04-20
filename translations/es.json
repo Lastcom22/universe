@@ -55,6 +55,9 @@
   "Idea": {
     "title": "Idea"
   },
+  "Contest":{
+    "ideaCounter":"Ideas"
+  },
   "CreateIdea":{
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",

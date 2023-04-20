@@ -196,24 +196,15 @@ model IdeaTag {
 }
 
 model IdeaSubscription {
+  userId String
+  ideaId String
+  active Boolean @default(false)
+  hard   Boolean @default(false)
+  soft   Boolean @default(false)
+  idea   Idea    @relation(fields: [ideaId], references: [id])
+  user   User    @relation(fields: [userId], references: [id])
 
-    active Boolean @default(false)
-
-    hard Boolean @default(false)
-    soft Boolean @default(false)
-
-    user   User   @relation(fields: [userId], references: [id])
-    userId String
-
-    ideaId String
-    idea   Idea   @relation(fields: [ideaId], references: [id])
-
-    @@id([userId, ideaId])
-}
-
-enum ContestVisibility {
-    PUBLIC
-    PRIVATE
+  @@id([userId, ideaId])
 }
 
 model Contest {
@@ -249,6 +240,11 @@ model Room {
   contest Contest[]
 }
 
+enum ContestVisibility {
+  PUBLIC
+  PRIVATE
+}
+
 enum Role {
   USER
   ADMIN
@@ -258,9 +254,4 @@ enum IdeaState {
   PUBLISHED
   DRAFT
   DELETED
-}
-
-enum ContestVisibility {
-  PUBLIC
-  PRIVATE
 }

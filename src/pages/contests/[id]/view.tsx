@@ -9,6 +9,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
 import SidebarContestDetail from '@/components/ui-component/SideBarContestDetail';
+import ContestDetail from '@/components/ui-component/ContestDetail';
 
 const ContestView = ({}) => {
 
@@ -18,7 +19,7 @@ const ContestView = ({}) => {
 
   const idContest = router.query.id as string;
 
-  const { data: contestData, isLoading, refetch } = api.contest.get.useQuery({ id: idContest });
+  const { data: contestData, isLoading } = api.contest.get.useQuery({ id: idContest });
 
   if (isLoading) {
     return <Loader />;
@@ -29,13 +30,13 @@ const ContestView = ({}) => {
 
   return (
     <>
-      {/* <div className="flex w-full max-w-6xl flex-col">
+      <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea />
         <div className='flex flex-row mb-5'>
-          <ContestDetail/>
-          <SidebarContestDetail/>
+          <ContestDetail contest={contestData} />
+          <SidebarContestDetail contest={contestData} />
         </div>
-      </div> */}
+      </div>
     </>
   );
 };
@@ -44,7 +45,7 @@ ContestView.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-ContestView.messages = ['Idea', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', 'IdeaComment', ...Layout.messages];
+ContestView.messages = ['Contest', ...Layout.messages];
 
 export default ContestView;
 
