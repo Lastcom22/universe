@@ -1,25 +1,36 @@
 import { type Idea } from '@prisma/client';
 import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
-import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Contest } from '@prisma/client';
 import { useTranslations } from 'next-intl';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCalendar, faLightbulb } from '@fortawesome/free-solid-svg-icons';
 
-const NextContestComponent = ({contest}: {contest: Contest}) => {
-	const t = useTranslations('Contest');
+const NextContestComponent = ({ contest }: { contest: Contest }) => {
+  const t = useTranslations('Contest');
 
-	return <div className="rounded border hover:shadow-md">
-		<Link href={`/contests/${contest?.id ?? ''}/view`}> 
-		
-		<div className="pt-3 h-60 bg-white px-4">
-			<h2 className="text-xl h-16">{contest.title}</h2>
-			<HTMLEllipsis unsafeHTML={contest.description} maxLine={2} ellipsis='...' basedOn='letters'/>
-		</div>
-
-		</Link>
-	</div>
-	
+  return (
+    <div className="rounded border hover:shadow-md">
+      <div className="bg-white">
+        <Link href={`/contests/${contest?.id ?? ''}/view`}>
+          <div className="h-48 overflow-hidden">
+            <Image alt={contest.title} src={contest.image || ''} width={600} height={0} className="w-full" />
+          </div>
+          <h3 className="h-12 px-3 py-2 text-secondary">{contest.title}</h3>
+        </Link>
+        <div className="pl-3 py-5 text-xs text-primary">
+          <FontAwesomeIcon icon={faCalendar} size="xs" className="m-auto" />
+          <span> x dias {t('contest-time-left')}</span>
+        </div>
+        <div className="border-t-2 border-t-sky-500 bg-slate-100 py-3 px-3 text-sm">
+          <FontAwesomeIcon icon={faLightbulb} size="xs" className="m-auto" />
+          <span> {t('next-concurso-ideas')}</span>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default NextContestComponent;

@@ -10,6 +10,7 @@ import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
 import SidebarContestDetail from '@/components/ui-component/SideBarContestDetail';
 import ContestDetail from '@/components/ui-component/ContestDetail';
+import type { Contest, Idea } from '@prisma/client';
 
 const ContestView = ({}) => {
 
@@ -20,6 +21,7 @@ const ContestView = ({}) => {
   const idContest = router.query.id as string;
 
   const { data: contestData, isLoading } = api.contest.get.useQuery({ id: idContest });
+  console.log({contestData})
 
   if (isLoading) {
     return <Loader />;

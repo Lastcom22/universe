@@ -1,28 +1,48 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp, faLightbulb } from '@fortawesome/free-regular-svg-icons';
-import type { Contest } from '@prisma/client';
+import type { Contest, Idea } from '@prisma/client';
 import { type SizeProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
+import type { ContestProps } from '../SideBarContestDetail';
+
 interface Props {
-	contest: Contest, 
-    textBlack?: boolean,
-	size: SizeProp | undefined,
+  contest: ContestProps;
+  textBlack?: boolean;
+  size: SizeProp | undefined;
 }
 
-const ContestStatisticsBar = ({ contest, textBlack, size } : Props) => {
-	const t = useTranslations('Contest');
-	return <>
-		<div className={ `
-		${textBlack ? 'text-black':'text-white'}`}>
-             <div className='mx-5 border-b pb-3'><FontAwesomeIcon icon={faLightbulb} size='xl'/> {t('ideaCounter')} {/*TODO insertar varliable nº Ideas*/}
-             </div>
-			 <div className='flex flex-1 flex-row justify-around pt-3'>
-				<div><FontAwesomeIcon icon={faEye} size={size} /> {contest.totalViews}</div>
-				<div><FontAwesomeIcon icon={faComment} size={size} /> {contest.totalComments}</div>
-				<div><FontAwesomeIcon icon={faThumbsUp} size={size} /> {contest.totalVotes} </div>
-			</div>
-		</div>
-	</>
+const ContestStatisticsBar = ({ contest, textBlack, size }: Props) => {
+  const t = useTranslations('Contest');
+  const totalInfo = contest.ideas?.reduce(
+    (acc, elem) => {
+      return { views: acc.views + elem.totalViews, comments: acc.comments + elem.totalComments, likes: acc.likes + elem.totalLikes };
+    },
+    { views: 0, comments: 0, likes: 0 }
+  );
+
+  return (
+    <>
+      <div
+        className={`
+		${textBlack ? 'text-black' : 'text-white'}`}
+      >
+        <div className="mx-5 border-b pb-3">
+          <FontAwesomeIcon icon={faLightbulb} size="xl" /> {t('ideaCounter')} {contest.ideas.length}
+        </div>
+        <div className="flex flex-1 flex-row justify-around pt-3">
+          <div>
+            <FontAwesomeIcon icon={faEye} size={size} /> {totalInfo.views}
+          </div>
+          <div>
+            <FontAwesomeIcon icon={faComment} size={size} /> {totalInfo.comments}
+          </div>
+          <div>
+            <FontAwesomeIcon icon={faThumbsUp} size={size} /> {totalInfo.likes}{' '}
+          </div>
+        </div>
+      </div>
+    </>
+  );
 };
 
 export default ContestStatisticsBar;

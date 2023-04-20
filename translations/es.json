@@ -55,9 +55,7 @@
   "Idea": {
     "title": "Idea"
   },
-  "Contest":{
-    "ideaCounter":"Ideas"
-  },
+  
   "CreateIdea":{
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
@@ -254,10 +252,13 @@
     }
   },
   "Contest":{
+    "ideaCounter":"Ideas",
     "active-concurso": "Activo",
     "planned-concurso": "Proximo",
     "finished-concurso": "Finalizado",
-    "finished":"Concurso finalizado"
-
+    "finished":"Concurso finalizado",
+    "next-concurso-ideas": "En breve podrás publicar tus ideas",
+    "contest-time-left": "para que empiece el concurso",
+    "button":"Comparte tu idea"
   }
 }

@@ -23,11 +23,11 @@ const PastContestComponent = ({contest}: {contest: Contest}) => {
 		</Link>
 			<div className="text-primary text-xs pl-3 pb-1">	
 					<FontAwesomeIcon icon={faCalendar} size="xs" className='m-auto'/>
-					{t('finished')}
+					<span> {t('finished')}</span>
 			</div>
-			<div className="text-xs border-t-2 border-t-sky-500 bg-slate-100 py-3 px-3">
+			<div className="text-sm border-t-2 border-t-sky-500 bg-slate-100 py-3 px-3">
 				<FontAwesomeIcon icon={faLightbulb} size="xs" className='m-auto'/>
-				ideas:
+				<span> ideas:</span>
 			</div>
 		</div>
 

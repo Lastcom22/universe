@@ -134,8 +134,10 @@ model Idea {
   totalVotes        Int                 @default(0)
   languageId        String
   attachments       String[]
+  contestId         String?
   comments          Comment[]
   category          IdeaCategory        @relation(fields: [categoryId], references: [id])
+  Contest           Contest?            @relation(fields: [contestId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
   language          Language            @relation(fields: [languageId], references: [id])
   status            LifeCycle           @relation(fields: [statusId], references: [id])
@@ -208,27 +210,22 @@ model IdeaSubscription {
 }
 
 model Contest {
-    id String @id @default(cuid())
-
-    title String
-    description String @db.Text
-    additionalInformation String? @db.Text
-    privateIdeation Boolean @default(true)
-    
-    image String?
-    legalBases String?
-
-    roomId String?
-    room Room? @relation(fields: [roomId], references: [id])
-
-    categories ContestCategory[] 
-    visibility ContestVisibility @default(PRIVATE)
-
-    startDate DateTime
-    voteDate DateTime?
-    deliberationDate DateTime?
-    endDate DateTime
-
+  id                    String            @id @default(cuid())
+  title                 String
+  description           String
+  additionalInformation String?
+  privateIdeation       Boolean           @default(true)
+  image                 String?
+  legalBases            String?
+  roomId                String?
+  visibility            ContestVisibility @default(PRIVATE)
+  startDate             DateTime
+  voteDate              DateTime?
+  deliberationDate      DateTime?
+  endDate               DateTime
+  room                  Room?             @relation(fields: [roomId], references: [id])
+  ideas                 Idea[]
+  categories            ContestCategory[] @relation("ContestToContestCategory")
 }
 
 model ContestCategory {
@@ -237,7 +234,7 @@ model ContestCategory {
   contestExclusive Boolean
   roomExclusive    Boolean
   selectable       Boolean
-  contests         Contest[]
+  contests         Contest[] @relation("ContestToContestCategory")
 }
 
 model Room {

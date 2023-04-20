@@ -12,7 +12,8 @@ export const contestRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        categories: true
+        categories: true,
+        ideas: true
       }
     });
   }),
