@@ -71,7 +71,7 @@ export const ideaSubscriptionRouter = createTRPCRouter({
 
       return ctx.prisma.ideaSubscription.delete({
         where: {
-          id: id
+          userId_ideaId: [userId,id]
         }
       });
     })
