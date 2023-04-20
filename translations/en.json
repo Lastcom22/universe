@@ -27,6 +27,7 @@
     }
   },
   "Ideation": {
+    "description": "",
     "most_recent": "Most recent",
     "view_more_ideas": "View more ideas",
     "create_idea": "Create an idea"
@@ -117,7 +118,8 @@
     "title": "Title",
     "type": "Type",
     "description": "Description",
-    "attachments": "Attachments"
+    "attachments": "Attachments",
+    "mute-notifications": "Mute notifications"
   },
   "IdeaInfoAuthor": {
     "created-by": "Created by"

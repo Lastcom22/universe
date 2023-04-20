@@ -255,7 +255,6 @@ model IdeaTag {
 }
 
 model IdeaSubscription {
-    id String @id @default(cuid())
 
     active Boolean @default(false)
 
@@ -267,6 +266,8 @@ model IdeaSubscription {
 
     ideaId String
     idea   Idea   @relation(fields: [ideaId], references: [id])
+
+    @@id([userId, ideaId])
 }
 
 enum ContestVisibility {

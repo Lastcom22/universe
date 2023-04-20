@@ -42,36 +42,23 @@ export const ideaSubscriptionRouter = createTRPCRouter({
       }
     });
   }),
-  doSubscribe: protectedProcedure
+  doSilence: protectedProcedure
     .input(
       z.object({
         ideaId: z.string(),
-        userId: z.string()
+        userId: z.string(),
       })
     )
     .mutation(({ ctx, input }) => {
-      const { ideaId, userId, ...data } = input;
+      const { ideaId, userId } = input
 
-      return ctx.prisma.ideaSubscription.create({
+      return ctx.prisma.ideaSubscription.update({
         data: {
-          ...data,
-          ideaId: ideaId,
-          userId: userId
-        }
-      });
-    }),
-  doUnSubscribe: protectedProcedure
-    .input(
-      z.object({
-        id: z.string()
-      })
-    )
-    .mutation(({ ctx, input }) => {
-      const { id } = input;
-
-      return ctx.prisma.ideaSubscription.delete({
+          hard: false,
+          soft: false
+        },
         where: {
-          userId_ideaId: [userId,id]
+          userId_ideaId: {userId, ideaId}
         }
       });
     })
