@@ -259,6 +259,12 @@
     "finished":"Finished contest",
     "next-concurso-ideas": "Soon you will be able to post your ideas",
     "contest-time-left": "for the contest to start",
-    "button":"Share idea"
+    "button":"Share idea",
+    "contestStage":{
+      "title":"",
+      "barTitle":"",
+      "bar":"",
+      "state":""
+    }
   }
 }
