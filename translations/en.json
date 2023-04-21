@@ -260,6 +260,12 @@
     "active-contest": "Active",
     "planned-contest": "Planned",
     "finished-contest": "Finished",
-    "by-contest-type": "By contest type"
+    "by-contest-type": "By contest type",
+    "start": "Start",
+    "vote": "Vote",
+    "deliberation": "Deliberation",
+    "end": "End",
+    "days_to_share_ideas": "days to share ideas",
+    "ideas": "Ideas"
   }
 }

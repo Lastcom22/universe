@@ -260,7 +260,12 @@
     "active-contest": "Activo",
     "planned-contest": "Proximo",
     "finished-contest": "Finalizado",
-    "by-contest-type": "Por tipo de concurso"
-
+    "by-contest-type": "Por tipo de concurso",
+    "start": "Comienzo",
+    "vote": "Votación",
+    "deliberation": "Deliberación",
+    "end": "Fin",
+    "days_to_share_ideas": "días para compartir ideas",
+    "ideas": "Ideas"
   }
 }
