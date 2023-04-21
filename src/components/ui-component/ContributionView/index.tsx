@@ -3,6 +3,7 @@ import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { type CommentIdeaView } from '../CommentView';
 import Button from '../Button';
 import { api } from '@/utils/api';
+import Link from 'next/link';
 
 interface Props {
   comment: CommentIdeaView
@@ -31,11 +32,15 @@ const ContributionView = ({comment}: Props) => {
             </div>
           </div>
           <hr />
-          <div className="mt-2 flex flex-row">
+          <div className="mt-2 flex flex-col">
             <p>{comment?.body}</p>
-            <Button label='mergear' classButton="ml-auto rounded bg-gray-100 p-1 text-xs text-black" onClick={doIgnoreContribution} />
-            <Button label='rechazar' disabled onClick={doIgnoreContribution} />
-            <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />
+            <div className="mt-2 flex flex-row ml-auto">
+              <Button label='Ignorar contribución' classButton="ml-auto bg-white mx-2" disabled onClick={doIgnoreContribution} />
+              <Link href={`/comments/${comment?.id}/acceptContribution`}>
+                <Button label='Aceptar la contribución y editar la idea' classButton="ml-auto rounded bg-secondary text-white p-1 text-xs text-black mx-2" />
+              </Link>
+              <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-3 text-secondary" />
+            </div>
           </div>
         </div>
       </div>

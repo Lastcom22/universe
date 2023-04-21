@@ -11,6 +11,7 @@ interface SelectProps {
   containerClassName?: string;
   options: OptionType[];
   defaultValue?: string;
+  value?: string;
   subtitle?: string;
   onChange?: (value: string) => void;
 }
@@ -22,6 +23,7 @@ const Select = React.forwardRef(
       required,
       options,
       defaultValue,
+      value,
       onChange,
       className,
       subtitle,
@@ -43,7 +45,7 @@ const Select = React.forwardRef(
           name=""
           id={id}
           ref={ref}
-          defaultValue={defaultValue}
+          value={value}
         >
           {options.map((elem: OptionType) => {
             return (

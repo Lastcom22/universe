@@ -73,7 +73,9 @@ export const ideasRouter = createTRPCRouter({
         status: true,
         comments: true,
         userInteractions: true,
-        createdBy: true
+        createdBy: true,
+        authors: true,
+        tags: true
       }
     });
   }),

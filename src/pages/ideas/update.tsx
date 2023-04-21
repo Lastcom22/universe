@@ -18,8 +18,12 @@ import { useRouter } from 'next/router';
 import uploadFile from '@/hooks/uploadFile';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import { type CommentIdeaView } from '@/components/ui-component/CommentView';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { GetServerSidePropsContext } from 'next';
 
-const UpdateIdea = ({idea, contribution} : {idea: IdeaView, contribution?: CommentIdeaView}) => {
+
+const UpdateIdea = ({idea} : {idea: IdeaView }) => {
+
   const t = useTranslations('UpdateIdea');
   const router = useRouter();
 
@@ -60,10 +64,14 @@ const UpdateIdea = ({idea, contribution} : {idea: IdeaView, contribution?: Comme
   const [image, setImage] = useState<File[]>([]);
   const [attachment, setAttachment] = useState<File[]>([]);
 
-  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState([] as string[]);
-  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState([] as string[]);
 
-  const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
+  const arrayAuthors = idea.authors.map((item) => { return item.name ?? ''})
+  const arrayTags = idea.tags.map((item) => { return item.name})
+
+  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(arrayTags ?? []);
+  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<string[]>(arrayAuthors ?? []);
+  
+  const updateIdea = async (extraParams: { state: 'PUBLISHED' }) => {
     let imageUrl = '';
     let attachmentUrls: string[] = [];
     let withImageSuccess = true
@@ -107,7 +115,6 @@ const UpdateIdea = ({idea, contribution} : {idea: IdeaView, contribution?: Comme
       console.log({withImageSuccess, withAttachmentSuccess})
     }
   };
-
   const advice = (
     <p>
       {t('advice.paraph_1')}<br /><br />
@@ -135,27 +142,29 @@ const UpdateIdea = ({idea, contribution} : {idea: IdeaView, contribution?: Comme
 
   return (
     <>
-      <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
+      <div className=" bg-white px-5 py-2 mt-5 pb-10 shadow shadow-gray-400">
         <InputText
           label={t('title.title')}
           required={true}
-          id="create-idea-title"
+          id="update-idea-title"
           ref={textTitle}
           className="rounded-md border-2 px-4 py-2 focus:outline-none"
           type="search"
           placeholder={t('title.description')}
           subtitle={t('title.subtitle')}
+          defaultValue={idea.title}
         />
         <SimpleTextInput
           label={t('body.title')}
           required={true}
           theme="snow"
           changeText={(txt) => setDescription(txt)}
-          textValue={description}
-          id="create-idea-description"
+          textValue={idea.description}
+          id="update-idea-description"
           placeholder={t('body.description')}
           selectorContainer={t('body.description')}
           subtitle={t('body.subtitle')}
+
         />
         <TextFieldWithTitle
           label={t('addImage.title')}
@@ -177,6 +186,7 @@ const UpdateIdea = ({idea, contribution} : {idea: IdeaView, contribution?: Comme
           id="Category-select"
           options={categories}
           subtitle={t('category.subtitle')}
+          value={idea.category.id}
         />
         <Select
           label={t('language.title')}
@@ -187,6 +197,7 @@ const UpdateIdea = ({idea, contribution} : {idea: IdeaView, contribution?: Comme
           options={languages}
           containerClassName="border-b"
           subtitle={t('language.subtitle')}
+          value={idea.languageId}
         />
         <AutocompleteWithTitle
           label={t('tags.title')}
@@ -234,19 +245,12 @@ const UpdateIdea = ({idea, contribution} : {idea: IdeaView, contribution?: Comme
           />
         </div>
         <div className="flex flex-1 flex-row items-end">
-          <Button
-            classButton="bg-white text-stone-950"
-            iconLeft={faFileLines}
-            label={t('save_draft')}
-            onClick={() => {createIdea({ state: 'DRAFT' }).catch((err) => console.log(err))}}
-          />
-
           <div className="flex flex-1 flex-col items-end">
             <Button
               classButton="w-56 text-white"
               disabled={loading}
               label={t('send_idea')}
-              onClick={() => {createIdea({ state: 'PUBLISHED' }).catch((err) => console.log(err))}}
+              onClick={() => {updateIdea({ state: 'PUBLISHED' }).catch((err) => console.log(err))}}
             />
           </div>
         </div>
@@ -286,8 +290,8 @@ UpdateIdea.messages = ['UpdateIdea', ...Layout.messages];
 
 export default UpdateIdea;
 
-export async function getServerSideProps() {
-  const messages = await getLocaleMessages('en', UpdateIdea.messages);
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, UpdateIdea.messages);
 
   return {
     props: {

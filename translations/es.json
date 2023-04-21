@@ -104,6 +104,61 @@
       "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
     }
   },
+  "UpdateIdea":{
+    "select_category": "Selecciona una categoria",
+    "send_idea": "Crear una idea",
+    "save_draft":"Guardar borrador",
+    "title":{
+      "title":"Título",
+      "description":"Escriba el contenido del titulo",
+      "subtitle":"Te recomendamos escribir un título descriptivo y no demasiado largo."
+    },
+    "body":{
+      "title":"Cuerpo",
+      "description":"Escriba el contenido del cuerpo",
+      "subtitle":"Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+    },
+    "addImage":{
+      "title":"Añadir imagen principal",
+      "description":"Escriba el contenido del cuerpo",
+      "subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png. Tamaño máximo: 1MB."
+    },
+    "addAttachment":{
+      "title":"Añadir adjuntos",
+      "subtitle":"Puedes añadir documentos que aporten más valor a tu idea."
+    },
+    "category":{
+      "title":"Categoría",
+      "description":"Seleccione una categoria",
+      "subtitle":"Selecciona la categoría que mejor clasifique tu idea."
+    },
+    "language":{
+      "title":"Idioma",
+      "description":"Seleccione un idioma",
+      "subtitle":"Idioma"
+    },
+    "tags":{
+      "title":"Tags",
+      "description":"Seleccione una etiqueta",
+      "subtitle":"Añade palabras clave, separadas por comas, para facilitar la búsqueda de tu idea."
+    },
+    "users":{
+      "title":"¿Estás compartiendo esta idea en nombre de un grupo?",
+      "description":"Añadir autores",
+      "subtitle":"Los usuarios agregados como autores pueden modificar o completar la idea y citar la atribución apropiada"
+    },
+    "advice":{
+      "paraph_1":"Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
+      "strong":"Importante:",
+      "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
+    }
+  },
+  "AcceptContribution": {
+    "title_alert":"Pasos para añadir una contribucion",
+    "paragraph_1_alert":"Edita alguno los campos de tu idea, intentando añadir los contenidos sugeridos.",
+    "paragraoh_2_alert":"Al actulaizar tu idea el autor de tu contribucion sera reconociido como contribuidor de la idea y su comentario se mostrará de manera resaltada.",
+    "sugested_contribution":"Contribucion Sugerida"
+  },
   "NotFoundPage": {
     "title": "No se ha encontrado",
     "message": "Lo sentimos, pero la página que estás buscando no existe."

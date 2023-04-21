@@ -36,13 +36,10 @@ export const commentRouter = createTRPCRouter({
         })
       ])
     }),
-  get: protectedProcedure.input(z.object({ userId: z.string(), ideaId: z.string() })).query(({ ctx, input }) => {
-    return ctx.prisma.ideaToUser.findUnique({
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+    return ctx.prisma.comment.findUniqueOrThrow({
       where: {
-        userId_ideaId: {
-          ideaId: input.ideaId,
-          userId: input.userId
-        }
+        id: input.id
       },
       include: {
         idea: true,
