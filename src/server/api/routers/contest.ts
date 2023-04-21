@@ -17,7 +17,6 @@ const zDatesFilter = {
 };
 
 export const contestRouter = createTRPCRouter({
-  //filters will have to be added while doing the list feature
   getAll: protectedProcedure
     .input(
       z

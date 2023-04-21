@@ -3,12 +3,10 @@ import Layout from '@/layout';
 import { type ReactElement, useState, useMemo } from 'react';
 import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
-import { type Prisma } from '@prisma/client';
 import SearchContest from '@/components/ui-component/SearcherContest/SearchContest';
-import { stat } from 'fs';
 
 const Contests = ({}) => {
-  const [status, setStatus] = useState([] as string[]);
+  const [status, setStatus] = useState<string[]>([]);
 
   const now = new Date();
 
@@ -31,9 +29,7 @@ const Contests = ({}) => {
   const queryFilter = useMemo(() => {
     return status.length > 0
       ? status.reduce(
-          (acc, st) => {
-            return { OR: [...acc.OR, queries[st] as StatusFilterType] };
-          },
+          (acc, st) => ({ OR: [...acc.OR, ...(([queries[st]] ?? []) as StatusFilterType[])]}),
           { OR: [] as StatusFilterType[] }
         )
       : undefined;
