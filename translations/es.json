@@ -253,12 +253,14 @@
   },
   "Contest":{
     "ideaCounter":"Ideas",
-    "active-concurso": "Activo",
-    "planned-concurso": "Proximo",
-    "finished-concurso": "Finalizado",
     "finished":"Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
     "contest-time-left": "para que empiece el concurso",
-    "button":"Comparte tu idea"
+    "button":"Comparte tu idea",
+    "active-contest": "Activo",
+    "planned-contest": "Proximo",
+    "finished-contest": "Finalizado",
+    "by-contest-type": "Por tipo de concurso"
+
   }
 }

@@ -1,11 +1,47 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
+const zDatesFilter = {
+  startDate: z
+    .object({
+      lte: z.date().optional(),
+      gte: z.date().optional()
+    })
+    .optional(),
+  endDate: z
+    .object({
+      lte: z.date().optional(),
+      gte: z.date().optional()
+    })
+    .optional()
+};
+
 export const contestRouter = createTRPCRouter({
   //filters will have to be added while doing the list feature
-  getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.contest.findMany();
-  }),
+  getAll: protectedProcedure
+    .input(
+      z
+        .object({
+          take: z.number().optional(),
+          skip: z.number().optional(),
+          filters: z
+            .object({
+              OR: z
+                .array(
+                  z.object({
+                    ...zDatesFilter,
+                    AND: z.array(z.object(zDatesFilter)).optional()
+                  })
+                )
+                .optional()
+            })
+            .optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.contest.findMany({ where: input?.filters });
+    }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.contest.findUniqueOrThrow({
       where: {

@@ -16,7 +16,7 @@ const PastContestComponent = ({contest}: {contest: Contest}) => {
 		
 		<div className="bg-white">
 		<Link href={`/contests/${contest?.id ?? ''}/view`}> 
-			<div className="h-90 overflow-hidden">
+			<div className="h-24 overflow-hidden">
 				<Image alt={contest.title} src={contest.image || ""} width={600} height={0} className="w-full" />
 			</div>
 			<h3 className="h-12 px-3 text-secondary">{contest.title}</h3>

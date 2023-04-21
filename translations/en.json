@@ -253,12 +253,13 @@
   },
   "Contest":{
     "ideaCounter":"Ideas",
-    "active-concurso": "Active",
-    "planned-concurso": "Planned",
-    "finished-concurso": "Finished",
     "finished":"Finished contest",
     "next-concurso-ideas": "Soon you will be able to post your ideas",
     "contest-time-left": "for the contest to start",
-    "button":"Share idea"
+    "button":"Share idea",
+    "active-contest": "Active",
+    "planned-contest": "Planned",
+    "finished-contest": "Finished",
+    "by-contest-type": "By contest type"
   }
 }

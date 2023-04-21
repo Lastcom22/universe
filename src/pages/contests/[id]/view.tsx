@@ -21,7 +21,6 @@ const ContestView = ({}) => {
   const idContest = router.query.id as string;
 
   const { data: contestData, isLoading } = api.contest.get.useQuery({ id: idContest });
-  console.log({contestData})
 
   if (isLoading) {
     return <Loader />;
