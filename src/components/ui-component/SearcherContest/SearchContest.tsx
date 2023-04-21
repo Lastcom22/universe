@@ -1,18 +1,18 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { useMemo, useState } from 'react';
-
-import type { Contest } from '@prisma/client';
+import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import PresentContestComponent from '../Contest/PresentContestComponent';
 import PastContestComponent from '../Contest/PastContestComponent';
 import NextContestComponent from '../Contest/NextContestComponent';
 import Button from '../Button';
+import { ContestProps } from '../SideBarContestDetail';
+import { faTimes } from '@fortawesome/free-solid-svg-icons';
 
 interface Props {
   loading: boolean;
-  details: Contest[] | undefined;
+  details: ContestProps[] | undefined;
   filterStatusChange: (value: string) => void;
   status: string[]
 }
@@ -36,7 +36,7 @@ function SearchContest({ loading, details, filterStatusChange, status }: Props) 
             next: status.length == 0 || status.includes('next') ? [...acc.next, ...(elem.startDate >= now ? [elem] : [])] : []
           };
         },
-        { active: [] as Contest[], past: [] as Contest[], next: [] as Contest[] }
+        { active: [] as ContestProps[], past: [] as ContestProps[], next: [] as ContestProps[] }
       ),
     [details]
   );
@@ -54,15 +54,16 @@ function SearchContest({ loading, details, filterStatusChange, status }: Props) 
   return (
     <>
       <div>
-        <div className="mb-8 grid grid-cols-3">
-          {filterStatus?.map((status) => {
+        <div className="mb-8 grid grid-cols-3 gap-12">
+          {filterStatus?.map((st) => {
             return (
               <Button
-                label={status.text}
+                label={st.text}
+                iconLeft={status.includes(st.value)? faTimes : undefined}
                 primary
-                classButton=""
+                classButton={`${status.includes(st.value) ? 'bg-primary text-white border-black' : 'bg-white text-black'}`} 
                 onClick={() => {
-                  filterStatusChange(status.value);
+                  filterStatusChange(st.value);
                 }}/>
             );
           })}
