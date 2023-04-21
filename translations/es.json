@@ -261,10 +261,17 @@
     "contest-time-left": "para que empiece el concurso",
     "button":"Comparte tu idea",
     "contestStage":{
-      "title":"",
-      "barTitle":"",
-      "bar":"",
-      "state":""
+      "title":"Fase del concurso",
+      "subtitleNext":" meses para el inicio del concurso",
+      "subtitleActive":" para que termine el concurso",
+      "subtitleFinished":"Concurso terminado ",
+      "minutes_to_finish":" minutos ",
+      "about_hours_to_finish":" horas ",
+      "about_hour_to_finish":" hora ",
+      "days":" dias",
+      "day":" dia",
+      "months":" meses",
+      "month":" mes"
     }
   }
 }

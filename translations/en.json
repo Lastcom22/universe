@@ -261,10 +261,17 @@
     "contest-time-left": "for the contest to start",
     "button":"Share idea",
     "contestStage":{
-      "title":"",
-      "barTitle":"",
-      "bar":"",
-      "state":""
+      "title":" Contest Phases",
+      "subtitleNext":"Contest ended",
+      "subtitleActive":" left for the contest to end",
+      "subtitleFinished":" Contest Phase",
+      "minutes_to_finish":" minutes ",
+      "about_hours_to_finish":" hours ",
+      "about_hour_to_finish":" hour",
+      "days":" days",
+      "day":" day",
+      "months":" months",
+      "month":" month"
     }
   }
 }
