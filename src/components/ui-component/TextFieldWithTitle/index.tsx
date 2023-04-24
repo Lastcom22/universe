@@ -11,9 +11,8 @@ interface TextFieldWithTitleProps {
   containerClassName?: string;
   type: string;
   onChange: (e: BaseSyntheticEvent) => void;
-  value?: string;
-  fileNames: string;
-  inputProps: { accept?: string[]; multiple: boolean };
+  defaultValue?: string;
+  inputProps: { accept?: string[]; multiple: boolean;};
 }
 
 export const TextFieldWithTitle = ({
@@ -24,8 +23,7 @@ export const TextFieldWithTitle = ({
   containerClassName,
   subtitle,
   type,
-  value,
-  fileNames,
+  defaultValue,
   inputProps
 }: TextFieldWithTitleProps) => {
   return (
@@ -34,9 +32,7 @@ export const TextFieldWithTitle = ({
       <TitleRequired id={id} label={label} required={required} />
 
       <div className="my-3 flex w-full items-center rounded-lg bg-slate-100 shadow shadow-slate-400">
-        <TextField required={required} onChange={onChange} value={value} type={type} className="w-full" inputProps={inputProps}>
-          {fileNames}
-        </TextField>
+        <TextField required={required} onChange={onChange} defaultValue={defaultValue} type={type} className="w-full" inputProps={inputProps} />
       </div>
       <p className="border-b text-right text-[10px] text-primary">{subtitle}</p>
     </div>

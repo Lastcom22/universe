@@ -18,16 +18,11 @@ const AcceptContribution = ({}) => {
   const { data } = useSession();
   const user = data?.user;
   const t = useTranslations("AcceptContribution");
-
   const [showAlert, setShowAlert] = useState(true);
-
+  
   const contributionId = router.query.id as string;
   const { data: commentData, isLoading: isLoadingComment } = api.comment.get.useQuery({ id: contributionId });
-
-  const { data: ideaData, isLoading: isLoadingIdea } = api.ideas.get.useQuery({ id: commentData?.idea.id ?? '' });
-
-
-
+  
   const hideAlert = () => {
     setShowAlert(false)
   }
@@ -71,9 +66,9 @@ const AcceptContribution = ({}) => {
               </div>
             </div>
             {
-              ideaData &&
+              commentData.idea &&
               <div className='w-3/5'>
-                <UpdateIdea idea={ideaData as IdeaView ?? undefined} />
+                <UpdateIdea idea={commentData.idea as IdeaView} />
               </div>
             }
           </div>

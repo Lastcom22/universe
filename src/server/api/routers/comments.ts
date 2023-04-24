@@ -42,7 +42,13 @@ export const commentRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        idea: true,
+        idea: {
+          include: {
+            category: true,
+            authors: true,
+            tags: true
+          },
+        },
         user: true
       }
     });

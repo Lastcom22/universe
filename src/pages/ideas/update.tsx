@@ -2,24 +2,24 @@
 import { type ReactElement, useRef, useState, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
-import { getLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
 import Select from '@/components/ui-component/Select';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
+import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import { TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
-import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
 import uploadFile from '@/hooks/uploadFile';
 import { type IdeaView } from '@/components/ui-component/Idea';
-import { type CommentIdeaView } from '@/components/ui-component/CommentView';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { GetServerSidePropsContext } from 'next';
+import { type GetServerSidePropsContext } from 'next';
+import React from 'react';
+import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 
 
 const UpdateIdea = ({idea} : {idea: IdeaView }) => {
@@ -62,16 +62,17 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
   const languageName = useRef<HTMLSelectElement>(null);
 
   const [image, setImage] = useState<File[]>([]);
+  const [uploadedImages, setUploadedImages] = useState<string[]>([...(idea.image ? [idea.image] : [])])
   const [attachment, setAttachment] = useState<File[]>([]);
-
 
   const arrayAuthors = idea.authors.map((item) => { return item.name ?? ''})
   const arrayTags = idea.tags.map((item) => { return item.name})
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(arrayTags ?? []);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<string[]>(arrayAuthors ?? []);
+
   
-  const updateIdea = async (extraParams: { state: 'PUBLISHED' }) => {
+  const updateIdea = async (extraParams: { state: 'PUBLISHED' | 'DELETED' }) => {
     let imageUrl = '';
     let attachmentUrls: string[] = [];
     let withImageSuccess = true
@@ -129,7 +130,28 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
 
     const fileList = Array.from(value);
     setImage(fileList);
+    // Display the new and old images
+    const urlPromises = fileList.map((file) => {
+      return new Promise((res, rej) => {
+        const reader = new FileReader()
+        reader.readAsDataURL(file)
+        reader.onload = () => {
+          res(reader?.result)
+        }
+      })
+    })
+    Promise.all(urlPromises).then((value) => {
+      setUploadedImages((prev) => {
+        return [...prev, ...value as  string[]]
+       })
+    }).catch((err) => console.log(err))
   };
+
+  const removeImgCallback = (imagePath: string) => {
+    setUploadedImages((prev) => {
+      return prev.filter((it) => it !== imagePath)
+    })
+  }
 
   const onAttachmentUpload = (e: BaseSyntheticEvent) => {
     const value = e.target.files as FileList;
@@ -142,6 +164,7 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
 
   return (
     <>
+      
       <div className=" bg-white px-5 py-2 mt-5 pb-10 shadow shadow-gray-400">
         <InputText
           label={t('title.title')}
@@ -166,17 +189,16 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
           subtitle={t('body.subtitle')}
 
         />
-        <TextFieldWithTitle
+        <InputFieldWithTitle        
           label={t('addImage.title')}
           required={false}
           id="input-file-image-idea"
           subtitle={t('addImage.subtitle')}
           type={'file'}
           onChange={onImageUpload}
-          fileNames={image.reduce((acc, item) => {
-            return acc + item.name;
-          }, ' ')}
           inputProps={{multiple: false, accept:["image/*"]}}
+          images={uploadedImages}
+          removeImgCallback={removeImgCallback}
         />
         <Select
           label={t('category.title')}
@@ -221,9 +243,7 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
           subtitle={t('addAttachment.subtitle')}
           type={'file'}
           onChange={onAttachmentUpload}
-          fileNames={attachment.reduce((acc, item) => {
-            return acc + item.name;
-          }, ' ')}
+          defaultValue=''
           inputProps={{multiple:true, accept: ["application/pdf", "application/vnd.ms-excel", "application/msword", "application/vnd.ms-powerpoint", "application/zip", "application/x-7z-compressed"]}}
         />
 

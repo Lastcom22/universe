@@ -1,4 +1,4 @@
-import { type Bucket, Storage } from '@google-cloud/storage';
+import { type Bucket, Storage, type SaveOptions } from '@google-cloud/storage';
 import { env } from '@/env.mjs';
 
 const initBucket = () => {
@@ -40,14 +40,24 @@ export const getBucketFiles = () => {
   return bucket.getFiles();
 };
 
-export const saveFile = (filename: string, data: string) => {
+export const saveFile = (filename: string, data: Buffer, contentType?: string | null) => {
   const bucket = getBucket();
   if (!bucket) {
     throw new Error('No bucket configured');
   }
+  let fileBuffer: string | Buffer = data
+  let extra: SaveOptions = {}
+  if (contentType === 'image/jpeg') {
+    const base64source = data.toString('base64').replace(/^data:image\/(png|gif|jpeg);base64,/,'')
+    fileBuffer = new Buffer(base64source, 'base64')
+    extra = {
+      contentType
+    }
+  } 
+
   return bucket
     .file(filename)
-    .save(data)
+    .save(fileBuffer, extra)
     .then(() => {
       const expirationDate = new Date();
       expirationDate.setFullYear(expirationDate.getFullYear() + 1);

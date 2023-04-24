@@ -202,7 +202,10 @@
     "contribution-info":"La contribución es una aportación relevante sobre el contenido de la idea para mejorarla e incrementar su valor. El autor de la idea revisará tu contribución y podrá validarla para que se muestre de una manera destacada. Si es aceptada, recibirás reconocimiento como contribuidor.",
     "contribution-placeholder":"Mi contribución a la idea es....",
     "contribution-send": "Enviar contribución",
-    "contribution-title": "Contribuciones"
+    "contribution-title": "Contribuciones",
+    "contribution-title-singular":"Contribución",
+    "accept_contributtion":"Aceptar la contribución y editar la idea",
+    "reject_contribution": "Ignorar contribución"
   },
   "Home": {
     "title": "Universe",
