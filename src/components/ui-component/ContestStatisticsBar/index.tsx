@@ -34,7 +34,7 @@ const ContestStatisticsBar = ({ contest, textBlack, size }: Props) => {
             <FontAwesomeIcon icon={faComment} size={size} /> {totalInfo.comments}
           </div>
           <div>
-            <FontAwesomeIcon icon={faThumbsUp} size={size} /> {totalInfo.likes}{' '}
+            <FontAwesomeIcon icon={faThumbsUp} size={size} /> {totalInfo.likes}
           </div>
         </div>
       </div>
