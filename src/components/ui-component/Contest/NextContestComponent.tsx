@@ -10,6 +10,8 @@ import { faCalendar, faLightbulb } from '@fortawesome/free-solid-svg-icons';
 
 const NextContestComponent = ({ contest }: { contest: Contest }) => {
   const t = useTranslations('Contest');
+  const now = new Date()
+  const daysLeft = Math.ceil(( contest.startDate.getTime() - now.getTime()) / (1000 * 3600 * 24));
 
   return (
     <div className="rounded border hover:shadow-md">
@@ -22,7 +24,7 @@ const NextContestComponent = ({ contest }: { contest: Contest }) => {
         </Link>
         <div className="pl-3 py-5 text-xs text-primary">
           <FontAwesomeIcon icon={faCalendar} size="xs" className="m-auto" />
-          <span> x dias {t('contest-time-left')}</span>
+          <span> {daysLeft} {t('contest-days-left')}</span>
         </div>
         <div className="border-t-2 border-t-sky-500 bg-slate-100 py-3 px-3 text-sm">
           <FontAwesomeIcon icon={faLightbulb} size="xs" className="m-auto" />

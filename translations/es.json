@@ -255,7 +255,7 @@
     "ideaCounter":"Ideas",
     "finished":"Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
-    "contest-time-left": "para que empiece el concurso",
+    "contest-days-left": "días para que empiece el concurso",
     "button":"Comparte tu idea",
     "active-contest": "Activo",
     "planned-contest": "Proximo",
@@ -266,6 +266,7 @@
     "deliberation": "Deliberación",
     "end": "Fin",
     "days_to_share_ideas": "días para compartir ideas",
-    "ideas": "Ideas"
+    "ideas": "Ideas",
+    "view_contest": "Ver concurso"
   }
 }

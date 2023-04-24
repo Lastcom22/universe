@@ -79,7 +79,7 @@ const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps
             </span>
           </div>
           <div className="text-right">
-            <Button classButton="text-white" label="ver concurso" />
+            <Button classButton="text-white" label={t('view_contest')} />
           </div>
         </div>
       </Link>
