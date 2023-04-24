@@ -22,9 +22,7 @@ const ContestStatisticsBar = ({ contest, textBlack, size }: Props) => {
   return (
     <>
       <div
-        className={`
-		${textBlack ? 'text-black' : 'text-white'}`}
-      >
+        className={`${textBlack ? 'text-black' : 'text-white'}`}>
         <div className="mx-5 border-b pb-3">
           <FontAwesomeIcon icon={faLightbulb} size="xl" /> {t('ideaCounter')} {contest.ideas.length}
         </div>
