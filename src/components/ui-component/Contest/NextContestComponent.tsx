@@ -38,7 +38,6 @@ const NextContestComponent = ({ contest }: { contest: ContestProps }) => {
         <div className="py-5 pl-3 text-xs text-primary">
           <FontAwesomeIcon icon={faCalendar} size="xs" className="m-auto" />
           <span>
-            {' '}
             {daysLeft} {t('contest-days-left')}
           </span>
         </div>
