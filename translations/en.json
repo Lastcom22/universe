@@ -27,8 +27,8 @@
     }
   },
   "Ideation": {
-    "description": "",
     "most_recent": "Most recent",
+    "description": "",
     "view_more_ideas": "View more ideas",
     "create_idea": "Create an idea"
   },
@@ -55,6 +55,7 @@
   "Idea": {
     "title": "Idea"
   },
+  
   "CreateIdea":{
     "select_category": "Select category",
     "send_idea": "Create an idea",
@@ -250,5 +251,24 @@
         }
       }
     }
+  },
+  "Contest":{
+    "ideaCounter":"Ideas",
+    "finished":"Finished contest",
+    "next-concurso-ideas": "Soon you will be able to post your ideas",
+    "contest-days-left": "days for the contest to start",
+    "button":"Share idea",
+    "active-contest": "Active",
+    "planned-contest": "Planned",
+    "finished-contest": "Finished",
+    "by-contest-type": "By contest type",
+    "start": "Start",
+    "vote": "Vote",
+    "deliberation": "Deliberation",
+    "end": "End",
+    "days_to_share_ideas": "days to share ideas",
+    "ideas": "Ideas: ",
+    "view_contest": "View contest",
+    "private": "Private"
   }
 }
