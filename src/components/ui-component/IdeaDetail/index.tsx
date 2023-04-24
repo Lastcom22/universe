@@ -30,11 +30,11 @@ const IdeaDetail = ({idea}: {idea: IdeaView}) => {
 				</div>
 
 				<div className='flex flex-row mt-5'>
-					<div className="text-xs w-1/2">
+					<div className="text-xs w-1/2 hover:cursor-pointer">
 						{t("duplicated")} 
 						<span className='px-2'><FontAwesomeIcon icon={faCopy} /></span>
 					</div>
-					<div className="text-xs w-1/2 text-end">
+					<div className="text-xs w-1/2 text-end hover:cursor-pointer">
 						{t("inappropriate")}
 						<span className='px-2'><FontAwesomeIcon icon={faTriangleExclamation} /></span>
 					</div>

@@ -119,7 +119,8 @@
     "title": "Title",
     "type": "Type",
     "description": "Description",
-    "attachments": "Attachments"
+    "attachments": "Attachments",
+    "mute-notifications": "Mute notifications"
   },
   "IdeaInfoAuthor": {
     "created-by": "Created by"
