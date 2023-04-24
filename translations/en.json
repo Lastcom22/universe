@@ -266,7 +266,8 @@
     "deliberation": "Deliberation",
     "end": "End",
     "days_to_share_ideas": "days to share ideas",
-    "ideas": "Ideas",
-    "view_contest": "View contest"
+    "ideas": "Ideas: ",
+    "view_contest": "View contest",
+    "private": "private"
   }
 }

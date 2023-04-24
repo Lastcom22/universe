@@ -252,7 +252,7 @@
     }
   },
   "Contest":{
-    "ideaCounter":"Ideas",
+    "ideaCounter":"Ideas ",
     "finished":"Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
     "contest-days-left": "días para que empiece el concurso",
@@ -266,7 +266,8 @@
     "deliberation": "Deliberación",
     "end": "Fin",
     "days_to_share_ideas": "días para compartir ideas",
-    "ideas": "Ideas",
-    "view_contest": "Ver concurso"
+    "ideas": "Ideas: ",
+    "view_contest": "Ver concurso",
+    "private": "privado"
   }
 }

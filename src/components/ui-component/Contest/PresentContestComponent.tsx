@@ -1,15 +1,16 @@
-import { type Idea } from '@prisma/client';
-import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Contest } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar, faLightbulb, faEye, faComment, faThumbsUp } from '@fortawesome/free-regular-svg-icons';
+import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
 import Button from '@/components/ui-component/Button';
 import { ContestProps } from '../SideBarContestDetail';
 import { LinearProgress } from '@mui/material';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import React from 'react';
+
 const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps; oneColumn: boolean }) => {
   const t = useTranslations('Contest');
 
@@ -36,6 +37,12 @@ const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps
         <div className={oneColumn ? "grid grid-cols-2 gap-4" : "grid grid-cols-1 mb-10"}>
           <div className="h-48 overflow-hidden">
             <Image alt={contest.title} src={contest.image || ''} width={600} height={0} className="w-full" />
+            <div className="flex justify-between">
+              <FontAwesomeIcon icon={faTrophy} size="sm" className="bg-primary text-white p-3 ml-4" />
+                <span className="text-xs bg-primary text-white">
+                  <FontAwesomeIcon icon={faLock} /> {t('private')}
+                </span>
+            </div>
           </div>
           <div>
             <h2 className={oneColumn ? "mt-2 h-16 text-xl" : "mt-2 ml-5 text-xl"}>{contest.title}</h2>
@@ -67,7 +74,7 @@ const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps
         <div className="grid grid-cols-2 border-t-2 border-t-sky-500 bg-slate-100 py-4 px-4">
           <div>
             <FontAwesomeIcon icon={faLightbulb} size="sm" className="m-auto" />
-            <span className="border-r-2 pr-5 font-bold"> {t('ideas')} {contest.ideas.length} </span>
+            <span className="border-r-2 border-gray-600 pr-5 font-bold"> {t('ideas')} {contest.ideas.length} </span>
             <span className="pr-5 pl-5">
               <FontAwesomeIcon icon={faEye} /> {totalInfo.views}
             </span>
