@@ -1,11 +1,12 @@
 import ContestActionBar from '../ContestActionBar';
-import type { Contest, Idea } from '@prisma/client';
+import type { Contest, Idea, Room } from '@prisma/client';
 import ContestStatisticsPanel from '../ContestStatisticsPanel';
 import Button from '../Button';
 import { useTranslations } from 'next-intl';
 
 export type ContestProps = {
-	ideas: Idea[]
+	ideas: Idea[],
+  room: Room | null
   } & Contest;
 
 const SidebarContestDetail = ({ contest }: { contest: ContestProps }) => {

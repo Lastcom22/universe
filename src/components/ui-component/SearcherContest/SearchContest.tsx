@@ -7,7 +7,7 @@ import PresentContestComponent from '../Contest/PresentContestComponent';
 import PastContestComponent from '../Contest/PastContestComponent';
 import NextContestComponent from '../Contest/NextContestComponent';
 import Button from '../Button';
-import { ContestProps } from '../SideBarContestDetail';
+import { type ContestProps } from '../SideBarContestDetail';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 
 interface Props {
@@ -21,11 +21,11 @@ function SearchContest({ loading, details, filterStatusChange, status }: Props) 
   const t = useTranslations('Contest');
 
   
-  const now = new Date();
-
+  
   const separatedContests = useMemo(
-    () =>
-      details?.reduce(
+    () => {
+      const now = new Date();
+      return details?.reduce(
         (acc, elem) => {
           return {
             active:
@@ -37,8 +37,8 @@ function SearchContest({ loading, details, filterStatusChange, status }: Props) 
           };
         },
         { active: [] as ContestProps[], past: [] as ContestProps[], next: [] as ContestProps[] }
-      ),
-    [details]
+      )},
+    [details, status]
   );
 
   interface OptionsProps {
@@ -58,6 +58,7 @@ function SearchContest({ loading, details, filterStatusChange, status }: Props) 
           {filterStatus?.map((st) => {
             return (
               <Button
+                key={st.value}
                 label={st.text}
                 iconLeft={status.includes(st.value)? faTimes : undefined}
                 primary

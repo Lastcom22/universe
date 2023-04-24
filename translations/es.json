@@ -261,13 +261,13 @@
     "planned-contest": "Proximo",
     "finished-contest": "Finalizado",
     "by-contest-type": "Por tipo de concurso",
-    "start": "Comienzo",
+    "start": "Inicio",
     "vote": "Votación",
     "deliberation": "Deliberación",
-    "end": "Fin",
+    "end": "Final",
     "days_to_share_ideas": "días para compartir ideas",
     "ideas": "Ideas: ",
     "view_contest": "Ver concurso",
-    "private": "privado"
+    "private": "Privado"
   }
 }

@@ -39,7 +39,7 @@ export const contestRouter = createTRPCRouter({
         .optional()
     )
     .query(({ ctx, input }) => {
-      return ctx.prisma.contest.findMany({ where: input?.filters, include: {ideas: true}});
+      return ctx.prisma.contest.findMany({ where: input?.filters, include: { ideas: true, room: true } });
     }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.contest.findUniqueOrThrow({
@@ -48,7 +48,8 @@ export const contestRouter = createTRPCRouter({
       },
       include: {
         categories: true,
-        ideas: true
+        ideas: true,
+        room : true
       }
     });
   }),

@@ -1,6 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp, faLightbulb } from '@fortawesome/free-regular-svg-icons';
-import type { Contest, Idea } from '@prisma/client';
 import { type SizeProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import type { ContestProps } from '../SideBarContestDetail';

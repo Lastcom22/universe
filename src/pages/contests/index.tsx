@@ -8,8 +8,6 @@ import SearchContest from '@/components/ui-component/SearcherContest/SearchConte
 const Contests = ({}) => {
   const [status, setStatus] = useState<string[]>([]);
 
-  const now = new Date();
-
   type DateFilter = { gte?: Date; lte?: Date };
   type StatusFilterType = {
     startDate?: DateFilter;
@@ -20,11 +18,14 @@ const Contests = ({}) => {
     }[];
   };
 
-  const queries: { [name: string]: StatusFilterType } = {
-    active: { AND: [{ startDate: { lte: now } }, { endDate: { gte: now } }] },
-    past: { endDate: { lte: now } },
-    next: { startDate: { gte: now } }
-  };
+  const queries = useMemo(() => {
+    const now = new Date();
+    return {
+      active: { AND: [{ startDate: { lte: now } }, { endDate: { gte: now } }] },
+      past: { endDate: { lte: now } },
+      next: { startDate: { gte: now } }
+    } as { [name: string]: StatusFilterType };
+  }, []);
 
   const queryFilter = useMemo(() => {
     return status.length > 0
@@ -33,7 +34,7 @@ const Contests = ({}) => {
           { OR: [] as StatusFilterType[] }
         )
       : undefined;
-  }, [status]);
+  }, [status, queries]);
 
   const { data, isLoading } = api.contest.getAll.useQuery({ filters: queryFilter });
 
@@ -44,7 +45,7 @@ const Contests = ({}) => {
   };
   return (
     <div className="w-full max-w-6xl">
-      <SearchContest details={data!} loading={isLoading} filterStatusChange={filterStatusChange} status={status} />
+      <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} />
     </div>
   );
 };

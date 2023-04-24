@@ -7,16 +7,12 @@ import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import { useRouter } from 'next/router';
 import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
-import { useSession } from 'next-auth/react';
 import SidebarContestDetail from '@/components/ui-component/SideBarContestDetail';
 import ContestDetail from '@/components/ui-component/ContestDetail';
-import type { Contest, Idea } from '@prisma/client';
 
 const ContestView = ({}) => {
 
   const router = useRouter();
-  const { data } = useSession();
-  const user = data?.user;
 
   const idContest = router.query.id as string;
 
