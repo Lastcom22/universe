@@ -4,15 +4,15 @@ import ContestStatisticsPanel from '../ContestStatisticsPanel';
 import Button from '../Button';
 import { useTranslations } from 'next-intl';
 import ContestStage from '../ContestStage';
+import { IdeaView } from '../Idea';
 
 export type ContestProps = {
-	ideas: Idea[]
+	ideas: IdeaView[]
   } & Contest;
 
 const SidebarContestDetail = ({ contest }: { contest: ContestProps }) => {
 	const t = useTranslations('Contest');
   const now = new Date();
-
 
   return (
     <>

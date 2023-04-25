@@ -1,11 +1,12 @@
 import { type Idea } from '@prisma/client';
-import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
+import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
 import IdeaStatisticsBar from '../IdeaStatisticsBar';
 import NameWithInitial from '../NameWithInitial';
+import { Contest } from '@prisma/client';
 
 export type IdeaView = (Idea & {
 	createdBy: User;

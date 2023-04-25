@@ -8,9 +8,11 @@ import { useRouter } from 'next/router';
 import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
-import SidebarContestDetail from '@/components/ui-component/SideBarContestDetail';
+import SidebarContestDetail, { ContestProps } from '@/components/ui-component/SideBarContestDetail';
 import ContestDetail from '@/components/ui-component/ContestDetail';
 import type { Contest, Idea } from '@prisma/client';
+import ContestLastestIdeas from '@/components/ui-component/ContestsLastestIdeas';
+
 
 const ContestView = ({}) => {
 
@@ -21,6 +23,8 @@ const ContestView = ({}) => {
   const idContest = router.query.id as string;
 
   const { data: contestData, isLoading } = api.contest.get.useQuery({ id: idContest });
+  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading} = api.lifeCycleGroup.getAll.useQuery();
+
   console.log({contestData})
 
   if (isLoading) {
@@ -36,8 +40,9 @@ const ContestView = ({}) => {
         <BreadcrumbsIdea />
         <div className='flex flex-row mb-5'>
           <ContestDetail contest={contestData} />
-          <SidebarContestDetail contest={contestData} />
+          <SidebarContestDetail contest={contestData} /> 
         </div>
+        <ContestLastestIdeas contest={contestData} lifeCycleGroupData={lifeCycleGroupData}/>
       </div>
     </>
   );

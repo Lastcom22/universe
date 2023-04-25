@@ -260,18 +260,21 @@
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
     "contest-time-left": "para que empiece el concurso",
     "button":"Comparte tu idea",
+    "lastest-ideas":"No results found",
+    "lastest-ideas-title":"Ideas más recientes",
     "contestStage":{
       "title":"Fase del concurso",
       "subtitleNext":" meses para el inicio del concurso",
       "subtitleActive":" para que termine el concurso",
-      "subtitleFinished":"Concurso terminado ",
+      "subtitleFinished":"Concurso finalizado ",
       "minutes_to_finish":" minutos ",
       "about_hours_to_finish":" horas ",
       "about_hour_to_finish":" hora ",
       "days":" dias",
       "day":" dia",
       "months":" meses",
-      "month":" mes"
+      "month":" mes",
+      "lastest-ideas":"Lo sentimos, no hay resultados para tu búsqueda"
     }
   }
 }
