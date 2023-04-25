@@ -39,7 +39,7 @@ const PastContestComponent = ({ contest }: { contest: ContestProps }) => {
         </div>
         <div className="border-t-2 border-t-sky-500 bg-slate-100 py-3 px-3 text-sm">
           <FontAwesomeIcon icon={faLightbulb} size="sm" className="m-auto" />
-          <span className="border-r-2 pr-5 font-bold">
+          <span className="pr-5 font-bold">
             {t('ideas')} {contest.ideas.length}
           </span>
         </div>

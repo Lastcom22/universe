@@ -181,7 +181,7 @@ const CreateIdea = ({}) => {
           required={true}
           ref={languageName}
           className="rounded-md border-2 px-4 py-2 focus:outline-none "
-          id="Category-select"
+          id="language-select"
           options={languages}
           containerClassName="border-b"
           subtitle={t('language.subtitle')}

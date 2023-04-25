@@ -270,5 +270,44 @@
     "ideas": "Ideas: ",
     "view_contest": "View contest",
     "private": "Private"
+  }, 
+  "CreateContest": {
+    "title": {
+      "title": "Title"
+    },
+    "description": {
+      "title": "Description",
+      "description": "Add contest description"
+    },
+    "additionalInformation": {
+      "title": "Additional information",
+      "description": "Add additional description"
+    },
+    "room": {
+      "title": "Room",
+      "description": "Choose a room",
+      "subtitle": "Select a room to restrict the contest to users in that room"
+    },
+    "addImage": {
+      "title": "Contest image",
+      "subtitle": "Recommended size 1280px x 450px"
+    },
+    "addLegalBases": {
+      "title": "Legal Bases"
+    },
+    "startDate": {
+      "title": "Start date"
+    },
+    "endDate": {
+      "title": "End date"
+    },
+    "voteDate": {
+      "title": "Vote date",
+      "subtitle": "(optional) In this phase you will not be able to share new ideas or modify the participating ideas. You will only be able to vote on ideas"
+    },
+    "deliberationDate": {
+      "title": "Deliberation Date",
+      "subtitle": "(optional): In this phase you will not be able to share new ideas, nor modify or vote on the participating ideas. During this phase the winners are decided."
+    }
   }
 }

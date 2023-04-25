@@ -270,5 +270,44 @@
     "ideas": "Ideas: ",
     "view_contest": "Ver concurso",
     "private": "Privado"
+  },
+  "CreateContest": {
+    "title": {
+      "title": "Título"
+    },
+    "description": {
+      "title": "Descripción",
+      "description": "Añadir descripción"
+    },
+    "additionalInformation": {
+      "title": "Información adicional",
+      "description": "Añadir información adicional"
+    },
+    "room": {
+      "title": "Sala",
+      "description": "Seleccionar sala",
+      "subtitle": "Seleccione una sala para restringir el concurso a los usuarios de esa sala"
+    },
+    "addImage": {
+      "title": "Imagen del concurso",
+      "subtitle": "Tamaño recomendado 1280px x 450px "
+    },
+    "addLegalBases": {
+      "title": "Bases legales"
+    },
+    "startDate": {
+      "title": "Fecha de inicio"
+    },
+    "endDate": {
+      "title": "Fecha de fin"
+    },
+    "voteDate": {
+      "title": "Fase de votación",
+      "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas ni modificar las ideas participantes. Únicamente se podrá votar las ideas."
+    },
+    "deliberationDate": {
+      "title": "Fase de deliberación",
+      "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas, ni modificar ni votar las ideas participantes. Durante esta fase se deciden los ganadores."
+    }
   }
 }
