@@ -308,6 +308,15 @@
     "deliberationDate": {
       "title": "Fase de deliberación",
       "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas, ni modificar ni votar las ideas participantes. Durante esta fase se deciden los ganadores."
-    }
+    },
+    "category": {
+      "title": "Categoría",
+      "description": "Escribe el nombre de la categoría"
+    },
+    "save": "Guardar",
+    "visibility_public": "Público",
+    "visibility_private": "Privado",
+    "privateIdeation_true" : "Sí",
+    "privateIdeation_false": "No"
   }
 }

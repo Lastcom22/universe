@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { type ReactElement, useRef, useState, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
+import { type ReactElement, useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { getLocaleMessages } from '@/utils/messages';
@@ -8,14 +8,16 @@ import InputText from '@/components/ui-component/InputText';
 import Select from '@/components/ui-component/Select';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { TextField } from '@mui/material';
-import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
-import { type AutocompleteRenderInputParams } from '@mui/material';
+import { RadioGroup, Radio, FormControlLabel, AutocompleteRenderInputParams, TextField } from '@mui/material';
 import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
 import uploadFile from '@/hooks/uploadFile';
+import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
+import { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
+import { ContestVisibility } from '@prisma/client';
+import { SelectInput } from '@/components/ui-component/Select';
 
 const CreateContest = ({}) => {
   const t = useTranslations('CreateContest');
@@ -23,20 +25,46 @@ const CreateContest = ({}) => {
 
   const createContestMutation = api.contest.create.useMutation();
   const { data: roomData } = api.room.getAll.useQuery();
+  const { data: categoryData } = api.category.getAll.useQuery();
 
-  
-  interface OptionsProps {
-    value: string | null;
-    text: string;
-  }
 
-  const rooms: OptionsProps[] =
-    roomData?.reduce(
-      (acc, item) => {
-        return [...acc, { value: item.id, text: item.name }];
-      },
-      [{ value: null, text: t('room.description') }] as OptionsProps[]
-    ) ?? [];
+  const categoryOptions: AutocompleteInput[] =
+    categoryData?.map((category) => {
+      return { id: category.id, label: category.name };
+    }) ?? [];
+
+  const rooms: SelectInput[] = useMemo(() => {
+    return (
+      roomData?.reduce(
+        (acc, item) => {
+          return [...acc, { value: item.id, text: item.name }];
+        },
+        [{ value: null, text: t('room.description') }] as SelectInput[]
+      ) ?? []
+    );
+  }, [roomData]);
+
+  const visibilities: {value:"PRIVATE"|"PUBLIC", text: string}[] = [
+    {
+      value: ContestVisibility.PRIVATE,
+      text: t('visibility_private')
+    },
+    {
+      value: ContestVisibility.PUBLIC,
+      text: t('visibility_public')
+    }
+  ];
+
+  const privateIdeationSelect: {value: boolean, text: string}[] = [
+    {
+      value: true,
+      text: t('privateIdeation_true')
+    },
+    {
+      value: false,
+      text: t('privateIdeation_false')
+    }
+  ];
 
   const textTitle = useRef<HTMLInputElement>(null);
   const startDate = useRef<HTMLInputElement>(null);
@@ -44,10 +72,13 @@ const CreateContest = ({}) => {
   const deliberationDate = useRef<HTMLInputElement>(null);
   const endDate = useRef<HTMLInputElement>(null);
   const room = useRef<HTMLSelectElement>(null);
+  const visibility = useRef<HTMLSelectElement>(null);
+  const privateIdeation = useRef<HTMLSelectElement>(null);
 
   const [description, setDescription] = useState('');
   const [additionalInfo, setAdditionalInfo] = useState('');
   const [loading, setLoading] = useState(false);
+  const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<{ id: string; label: string }[]>([]);
 
   const [image, setImage] = useState<File[]>([]);
   const [legalBases, setLegalBases] = useState<File[]>([]);
@@ -86,16 +117,15 @@ const CreateContest = ({}) => {
           image: imageUrl,
           legalBases: legalBaseUrl,
           roomId: room.current?.value,
-          //these fields are not in the form yet
-          categories: [],
-          startDate: new Date(),
-          endDate: new Date(),
-          voteDate: new Date(),
-          deliberationDate: new Date(),
-          privateIdeation: true,
-          visibility: 'PRIVATE'
+          categories: autoCompleteValueCategory.map((cat) => cat.id),
+          startDate: new Date(startDate.current!.value),
+          endDate: new Date(endDate.current!.value),
+          voteDate: voteDate.current?.value ? new Date(voteDate.current?.value) : undefined,
+          deliberationDate: deliberationDate.current?.value ? new Date(deliberationDate.current?.value) : undefined,
+          visibility: visibility.current?.value === "PUBLIC" ? ContestVisibility.PUBLIC : ContestVisibility.PRIVATE,
+          privateIdeation: privateIdeation.current?.value === "true"
         })
-        .then((contest) => router.push(`/contest/${contest.id}/view`))
+        .then((contest) => router.push(`/contests/${contest.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
@@ -153,9 +183,25 @@ const CreateContest = ({}) => {
           placeholder={t('additionalInformation.description')}
           selectorContainer={t('additionalInformation.description')}
         />
+        <div className="mb-2 border-b">
+          <AutocompleteWithTitle
+            label={t('category.title')}
+            id="category-of-contest"
+            freeSolo={false}
+            value={autoCompleteValueCategory}
+            onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+              setAutoCompleteValueCategory(value as AutocompleteInput[]);
+            }}
+            isOptionEqualToValue={(props, value) => value.id === props.id}
+            multiple={true}
+            options={categoryOptions}
+            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+            containerClassName=""
+          />
+        </div>
         <Select
           label={t('room.title')}
-          required={true}
+          required={false}
           ref={room}
           className="rounded-md border-2 px-4 py-2 focus:outline-none "
           id="room-select"
@@ -163,7 +209,16 @@ const CreateContest = ({}) => {
           containerClassName="border-b"
           subtitle={t('room.subtitle')}
         />
-        CATEGORIAS - HABLAR Visibilidad Ideacion privada
+        <RadioGroup aria-labelledby="demo-radio-buttons-group-label" defaultValue={ContestVisibility.PRIVATE} row name="radio-buttons-group" ref={visibility}>
+          {visibilities.map((x) => {
+            return <FormControlLabel key={x.value}value={x.value} control={<Radio />} label={x.text} />;
+          })}
+        </RadioGroup>
+        <RadioGroup aria-labelledby="demo-radio-buttons-group-label" defaultValue={true} row name="radio-buttons-group" ref={privateIdeation}>
+          {privateIdeationSelect.map((x) => {
+            return <FormControlLabel key={x.text} value={x.value} control={<Radio />} label={x.text} />;
+          })}
+        </RadioGroup>
         <TextFieldWithTitle
           label={t('addImage.title')}
           required={false}
@@ -249,7 +304,7 @@ const CreateContest = ({}) => {
         <Button
           classButton="bg-white text-stone-950"
           iconLeft={faFileLines}
-          label={t('save_draft')}
+          label={t('save')}
           onClick={() => {
             createContest().catch((err) => console.log(err));
           }}

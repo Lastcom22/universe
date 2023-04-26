@@ -16,6 +16,7 @@ import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
 import uploadFile from '@/hooks/uploadFile';
+import { SelectInput } from '@/components/ui-component/Select';
 
 const CreateIdea = ({}) => {
   const t = useTranslations('CreateIdea');
@@ -28,25 +29,20 @@ const CreateIdea = ({}) => {
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
-  interface OptionsProps {
-    value: string | null;
-    text: string;
-  }
-
-  const categories: OptionsProps[] =
+  const categories: SelectInput[] =
     categoryData?.reduce(
       (acc, item) => {
         return [...acc, { value: item.id, text: item.name }];
       },
-      [{ value: null, text: t('category.description') }] as OptionsProps[]
+      [{ value: null, text: t('category.description') }] as SelectInput[]
     ) ?? [];
 
-  const languages: OptionsProps[] =
+  const languages: SelectInput[] =
     languageData?.reduce(
       (acc, item) => {
         return [...acc, { value: item.id, text: item.name }];
       },
-      [{ value: null, text: t('language.description') }] as OptionsProps[]
+      [{ value: null, text: t('language.description') }] as SelectInput[]
     ) ?? [];
 
   const textTitle = useRef<HTMLInputElement>(null);
@@ -58,8 +54,8 @@ const CreateIdea = ({}) => {
   const [image, setImage] = useState<File[]>([]);
   const [attachment, setAttachment] = useState<File[]>([]);
 
-  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState([] as string[]);
-  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState([] as string[]);
+  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
+  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<string[]>([]);
 
   const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
     let imageUrl = '';

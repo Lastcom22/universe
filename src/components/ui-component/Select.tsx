@@ -1,7 +1,7 @@
 import React from 'react';
 import TitleRequired from './TitleRequired';
 
-type OptionType = { value: string | null; text: string };
+export type SelectInput = { value: string | null; text: string };
 
 interface SelectProps {
   label?: string;
@@ -9,7 +9,7 @@ interface SelectProps {
   required?: boolean;
   className?: string;
   containerClassName?: string;
-  options: OptionType[];
+  options: SelectInput[];
   defaultValue?: string;
   subtitle?: string;
   onChange?: (value: string) => void;
@@ -45,7 +45,7 @@ const Select = React.forwardRef(
           ref={ref}
           defaultValue={defaultValue}
         >
-          {options.map((elem: OptionType) => {
+          {options.map((elem: SelectInput) => {
             return (
               <option key={elem.value} value={elem.value ?? ""}>
                 {elem.text}

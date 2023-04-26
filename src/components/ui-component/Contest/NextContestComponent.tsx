@@ -21,7 +21,7 @@ const NextContestComponent = ({ contest }: { contest: ContestProps }) => {
             </div>
             {contest.visibility === 'PRIVATE' && (
               <div className="absolute top-5 bottom-5 right-4">
-                <span className="rounded bg-primary p-1 text-xs text-white">
+                <span className="rounded bg-primary p-2 text-white label-text">
                   <FontAwesomeIcon icon={faLock} /> {t('private')}
                 </span>
               </div>
