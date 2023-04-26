@@ -151,6 +151,10 @@
       "paraph_1":"Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
       "strong":"Importante:",
       "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
+    },
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
     }
   },
   "AcceptContribution": {

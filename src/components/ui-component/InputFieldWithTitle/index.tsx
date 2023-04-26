@@ -32,37 +32,8 @@ export const InputFieldWithTitle = ({
   removeImgCallback
 }: InputFieldWithTitleProps) => {
 
-    const [open, setOpen] = React.useState(false);
-    const [image, setImage] = React.useState('');
-
-    const dialogRef = useRef();
-
-    const openModal = (img: string) => {
-        setOpen(true)
-        setImage(img)
-    }
-
-    const handleClose = () => {
-        setOpen(false);
-        setImage('')
-    }
-
-    const deleteImage = () => {
-        //removeImgCallback(img)
-        setImage('')
-        setOpen(false);
-    }
-
   return (
     <>
-    <ModalConfirmationDelete
-        ref={dialogRef}
-        open={open}
-        closeModal={handleClose}
-        onConfirm={deleteImage}
-        messageDialog={'hola'}
-        textButton={'hhh'}
-    />
     <div className={`my-5 w-full ${containerClassName ?? ''}`}>
       <TitleRequired id={id} label={label} required={required} />
 
@@ -74,7 +45,7 @@ export const InputFieldWithTitle = ({
         <div className="mt-5 flex justify-center gap-2">
           {images.map((img: string) => (
             <div key={img}>
-				{removeImgCallback && <button className={"rounded-full bg-red-500 hover:cursor-pointer px-2 font-bold text-white"} onClick={() => openModal(img)}>x</button>}
+				{removeImgCallback && <button className={"rounded-full bg-red-500 hover:cursor-pointer px-2 font-bold text-white"} onClick={() => removeImgCallback(img)}>x</button>}
 				<Image src={img} width={200} height={150} alt="" />
 			</div>
           ))}

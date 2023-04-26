@@ -162,9 +162,6 @@ const CreateIdea = ({}) => {
           subtitle={t('addImage.subtitle')}
           type={'file'}
           onChange={onImageUpload}
-          fileNames={image.reduce((acc, item) => {
-            return acc + item.name;
-          }, ' ')}
           inputProps={{multiple: false, accept:["image/*"]}}
         />
         <Select
@@ -208,9 +205,6 @@ const CreateIdea = ({}) => {
           subtitle={t('addAttachment.subtitle')}
           type={'file'}
           onChange={onAttachmentUpload}
-          fileNames={attachment.reduce((acc, item) => {
-            return acc + item.name;
-          }, ' ')}
           inputProps={{multiple:true, accept: ["application/pdf", "application/vnd.ms-excel", "application/msword", "application/vnd.ms-powerpoint", "application/zip", "application/x-7z-compressed"]}}
         />
 

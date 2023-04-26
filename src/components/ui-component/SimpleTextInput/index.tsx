@@ -55,7 +55,7 @@ const SimpleTextInput = ({
         className={`${styles.quill ?? ''} ${theme === 'bubble' ? styles.quillBubble ?? '' : ''} ${className ?? ''}`}
         theme={theme ?? 'snow'}
         placeholder={placeholder}
-        value={textValue}
+        defaultValue={textValue}
         onChange={changeText}
         bounds={selectorContainer}
         onBlur={onBlur ?? emptyAction}

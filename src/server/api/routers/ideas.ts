@@ -1,5 +1,7 @@
+import { prisma } from '@/server/db';
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { IdeaView } from '@/components/ui-component/Idea';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -155,6 +157,103 @@ export const ideasRouter = createTRPCRouter({
 
       return ctx.prisma.idea.create({
           data: idea
+        })
+    }),
+  update: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        title: z.string(),
+        description: z.string(),
+        categoryId: z.string(),
+        languageId: z.string(),
+        tags: z.array(z.string()), // ['michis', 'michi']
+        authors: z.array(z.string()),
+        state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
+        image: z.string().optional(),
+        attachments: z.array(z.string()).optional(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { id, categoryId, languageId, tags, authors, ...data } = input;
+
+      const ideaInitial= await ctx.prisma.idea.findFirst({ 
+        where: {
+          id: id
+        },
+        include: {
+          authors: true,
+          tags: true
+        },
+      })
+      
+      const reduceAddTags = tags.reduce((acc, tag) => {
+        return [...acc, ...(ideaInitial?.tags.map((tag) => tag.name).includes(tag) ? [] : [tag]) ]
+      }, [] as string[])
+
+      const reduceDeleteTags = ideaInitial?.tags.reduce((acc, initialTag) => {
+        return [...acc, ...(tags.includes(initialTag.name) ? [] : [initialTag.name])]
+      }, [] as string[])
+      
+      const idea = {
+        ...data,
+        createdBy: {
+          connect: {
+            id: ctx.session.user.id
+          }
+        },
+        updatedBy: {
+          connect: {
+            id: ctx.session.user.id
+          }
+        },
+        category: {
+          connect: {
+            id: categoryId
+          }
+        },
+        language: {
+          connect: {
+            id: languageId
+          }
+        },
+        tags: {
+          connectOrCreate: reduceAddTags.map((t) => {
+            return {
+              where: { name: t },
+              create: { name: t }
+            };
+          }),
+          disconnect: reduceDeleteTags?.map((t) => {return {name: t}}),
+        },
+        authors: {
+          connectOrCreate: authors.map((a) => {
+            return {
+              where: { email: a },
+              create: { email: a }
+            };
+          }),
+          connect: {
+            id: ctx.session.user.id
+          }
+        }
+      };
+
+      return ctx.prisma.idea.update({
+          data: {
+            title: data.title,
+            description: data.description,
+            categoryId: categoryId,
+            languageId: languageId,
+            state: data.state,
+            image: data.image,
+            attachments: data.attachments,
+            tags: idea.tags
+          },
+          where: {
+            id: id
+          }
+
         })
     }),
   increaseViews: protectedProcedure

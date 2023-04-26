@@ -32,7 +32,6 @@ const Select = React.forwardRef(
     return (
       <div className={`my-5 w-full ${containerClassName ?? ''}`}>
         <TitleRequired id={id} label={label} required={required} />
-
         <select
           className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${
             className ?? ''

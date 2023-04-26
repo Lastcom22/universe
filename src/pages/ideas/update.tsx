@@ -32,7 +32,13 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
   const { data: tagData } = api.tag.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
 
-  const updateIdeaMutation = api.ideas.create.useMutation();
+  const dialogRef = useRef();
+  const [open, setOpen] = React.useState(false);
+  const [imagePath, setImagePath] = React.useState<string>('');
+  const [categoryId, setCategoryId] = React.useState<string>(idea.category.id)
+  const [languageId, setLanguageId] = React.useState<string>(idea.languageId)
+
+  const updateIdeaMutation = api.ideas.update.useMutation();
 
   interface OptionsProps {
     value: string | null;
@@ -56,7 +62,7 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
     ) ?? [];
 
   const textTitle = useRef<HTMLInputElement>(null);
-  const [description, setDescription] = useState('');
+  const [description, setDescription] = useState(idea.description);
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
   const languageName = useRef<HTMLSelectElement>(null);
@@ -72,7 +78,7 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<string[]>(arrayAuthors ?? []);
 
   
-  const updateIdea = async (extraParams: { state: 'PUBLISHED' | 'DELETED' }) => {
+  const updateIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
     let imageUrl = '';
     let attachmentUrls: string[] = [];
     let withImageSuccess = true
@@ -94,14 +100,16 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
     }
 
     if (withImageSuccess && withAttachmentSuccess) {
+
       updateIdeaMutation.reset();
       setLoading(true);
       await updateIdeaMutation
         .mutateAsync({
-          categoryId: categoryName.current?.value ?? '',
-          title: textTitle.current?.value ?? '',
-          description: description,
-          languageId: languageName.current?.value ?? '',
+          id: idea.id,
+          categoryId: categoryId ?? '',
+          title: textTitle.current?.value ?? idea.title,
+          description: description ,
+          languageId: languageId ?? '',
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor,
           image: imageUrl,
@@ -122,6 +130,14 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
       <b>{t('advice.strong')} </b> {t('advice.paraph_2')}
     </p>
   );
+
+  const onChangeCategory = (val: string) => {
+    setCategoryId(val)
+  }
+
+  const onChangeLanguage = (val: string) => {
+    setLanguageId(val)
+  }
 
   const onImageUpload = (e: BaseSyntheticEvent) => {
     const value = e.target.files as FileList;
@@ -148,9 +164,8 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
   };
 
   const removeImgCallback = (imagePath: string) => {
-    setUploadedImages((prev) => {
-      return prev.filter((it) => it !== imagePath)
-    })
+    setOpen(true)
+    setImagePath(imagePath)
   }
 
   const onAttachmentUpload = (e: BaseSyntheticEvent) => {
@@ -162,9 +177,27 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
     setAttachment(fileList);
   };
 
+  const handleClose = () => {
+      setOpen(false);
+  }
+
+  const deleteImage = () => {
+      setUploadedImages((prev) => {
+        return prev.filter((it) => it !== imagePath)
+      })
+      setOpen(false);
+  }
+
   return (
     <>
-      
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={deleteImage}
+        messageDialog={t('modalDelete.messageDialog')}
+        textButton={t('modalDelete.textButton')}
+      />
       <div className=" bg-white px-5 py-2 mt-5 pb-10 shadow shadow-gray-400">
         <InputText
           label={t('title.title')}
@@ -207,8 +240,9 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
           className="rounded-md border-2 px-4 py-2 focus:outline-none"
           id="Category-select"
           options={categories}
+          onChange={onChangeCategory}
           subtitle={t('category.subtitle')}
-          value={idea.category.id}
+          value={categoryId}
         />
         <Select
           label={t('language.title')}
@@ -217,9 +251,10 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
           className="rounded-md border-2 px-4 py-2 focus:outline-none "
           id="Category-select"
           options={languages}
+          onChange={onChangeLanguage}
           containerClassName="border-b"
           subtitle={t('language.subtitle')}
-          value={idea.languageId}
+          value={languageId}
         />
         <AutocompleteWithTitle
           label={t('tags.title')}
@@ -276,7 +311,7 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
         </div>
       </div>
       {loading && (
-        <div className="fixed top-0 z-50 h-full w-full backdrop-brightness-50">
+        <div className="fixed top-0 left-0 z-50 h-full w-full backdrop-brightness-50">
           <div role="status" className="absolute top-1/2 left-1/2">
             <svg
               aria-hidden="true"

@@ -151,6 +151,10 @@
       "paraph_1":"The users added as authors will be notified and from that moment they will be able to edit the idea.",
       "strong":"Important:",
       "paraph_2":"You can not add new authors once the idea has been published."
+    },
+    "modalDelete": {
+      "messageDialog": "Are you sure to delete the image?",
+      "textButton": "Confirm"
     }
   },
   "AcceptContribution": {
