@@ -41,7 +41,7 @@ export const RadioButtons = ({
         onChange={onChange}
       >
         {options.map((x) => {
-          return <FormControlLabel key={x.value} value={x.value} control={<Radio />} label={x.text} />;
+          return <FormControlLabel key={id+x.value} value={x.value} control={<Radio />} label={x.text} />;
         })}
       </RadioGroup>
       <p className="border-b text-right text-[10px] text-primary">{subtitle}</p>

@@ -4,7 +4,8 @@ import type { Provider } from "next-auth/providers";
 import type { ReactElement } from "react";
 import { getProviders } from "next-auth/react";
 import LoginComponent from "@/components/authentication/login";
-import { getLocaleMessages } from "@/utils/messages";
+import { getLocaleMessages, getUserLocaleMessages } from "@/utils/messages";
+import { GetServerSidePropsContext } from "next";
 
 const Login = ({ providers }: { providers: Provider[] }) => {
   return <LoginComponent providers={providers} />;
@@ -19,14 +20,12 @@ Login.messages = ['Login', ...Layout.messages];
 
 export default Login;
 
-
-export async function getServerSideProps() {
-
-  const messages = await getLocaleMessages('en', Login.messages);
-  const providers = await getProviders();
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, Login.messages);
 
   return {
-    props: { providers, messages }
+    props: {
+      messages
+    }
   };
-
 }
