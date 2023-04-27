@@ -159,7 +159,7 @@ export const ideasRouter = createTRPCRouter({
           data: idea
         })
     }),
-  update: protectedProcedure
+  updateWithContribution: protectedProcedure
     .input(
       z.object({
         id: z.string(),
@@ -172,29 +172,16 @@ export const ideasRouter = createTRPCRouter({
         state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
         image: z.string().optional(),
         attachments: z.array(z.string()).optional(),
+        contributionId: z.string(),
+        listToDeleteTags: z.array(z.string()),
+        listToAddTags: z.array(z.string()),
+        listToDeleteAuthors: z.array(z.string()),
+        listToAddAuthors: z.array(z.string()),
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, tags, authors, ...data } = input;
+      const { id, categoryId, languageId, contributionId, ...data } = input;
 
-      const ideaInitial= await ctx.prisma.idea.findFirst({ 
-        where: {
-          id: id
-        },
-        include: {
-          authors: true,
-          tags: true
-        },
-      })
-      
-      const reduceAddTags = tags.reduce((acc, tag) => {
-        return [...acc, ...(ideaInitial?.tags.map((tag) => tag.name).includes(tag) ? [] : [tag]) ]
-      }, [] as string[])
-
-      const reduceDeleteTags = ideaInitial?.tags.reduce((acc, initialTag) => {
-        return [...acc, ...(tags.includes(initialTag.name) ? [] : [initialTag.name])]
-      }, [] as string[])
-      
       const idea = {
         ...data,
         createdBy: {
@@ -218,28 +205,26 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         tags: {
-          connectOrCreate: reduceAddTags.map((t) => {
+          connectOrCreate: data.listToAddTags.map((t) => {
             return {
               where: { name: t },
               create: { name: t }
             };
           }),
-          disconnect: reduceDeleteTags?.map((t) => {return {name: t}}),
+          disconnect: data.listToDeleteTags?.map((t) => {return {name: t}}),
         },
         authors: {
-          connectOrCreate: authors.map((a) => {
+          connectOrCreate: data.listToAddAuthors.map((a) => {
             return {
               where: { email: a },
               create: { email: a }
             };
           }),
-          connect: {
-            id: ctx.session.user.id
-          }
+          disconnect: data.listToDeleteAuthors?.map((a) => {return {email: a}})
         }
       };
 
-      return ctx.prisma.idea.update({
+      await ctx.prisma.idea.update({
           data: {
             title: data.title,
             description: data.description,
@@ -248,12 +233,21 @@ export const ideasRouter = createTRPCRouter({
             state: data.state,
             image: data.image,
             attachments: data.attachments,
-            tags: idea.tags
+            tags: idea.tags,
+            authors: idea.authors
           },
           where: {
             id: id
           }
+        });
 
+        return ctx.prisma.comment.update({
+          data: {
+            accepted: true
+          },
+          where: {
+            id: contributionId
+          }
         })
     }),
   increaseViews: protectedProcedure

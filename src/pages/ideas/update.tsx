@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { type ReactElement, useRef, useState, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
+import { type ReactElement, useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
@@ -20,12 +20,16 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import React from 'react';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
+import { IdeaTag } from '@prisma/client';
+import { values } from 'lodash';
 
 
 const UpdateIdea = ({idea} : {idea: IdeaView }) => {
 
   const t = useTranslations('UpdateIdea');
   const router = useRouter();
+
+  const contributionId = router.query.id as string
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
@@ -38,7 +42,13 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
   const [categoryId, setCategoryId] = React.useState<string>(idea.category.id)
   const [languageId, setLanguageId] = React.useState<string>(idea.languageId)
 
-  const updateIdeaMutation = api.ideas.update.useMutation();
+  const [toAddTags, setToAddTags] = useState<string[]>([]);
+  const [deletedTags, setDeletedTags] = useState<string[]>([]);
+
+  const [toAddAuthors, setToAddAuthors] = useState<string[]>([]);
+  const [deletedAuthors, setDeletedAuthors] = useState<string[]>([]);
+  
+  const updateIdeaMutation = api.ideas.updateWithContribution.useMutation();
 
   interface OptionsProps {
     value: string | null;
@@ -71,7 +81,7 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(idea.image ? [idea.image] : [])])
   const [attachment, setAttachment] = useState<File[]>([]);
 
-  const arrayAuthors = idea.authors.map((item) => { return item.name ?? ''})
+  const arrayAuthors = idea.authors.map((item) => { return item.email ?? ''})
   const arrayTags = idea.tags.map((item) => { return item.name})
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(arrayTags ?? []);
@@ -103,6 +113,19 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
 
       updateIdeaMutation.reset();
       setLoading(true);
+      const operationsTags = {
+        toDelete: deletedTags,
+        toAdd: toAddTags.filter((tag) => !deletedTags.includes(tag)),
+      };
+      
+      const operationsAuthors = {
+        toDelete: deletedAuthors,
+        toAdd: toAddAuthors.filter((author) => !deletedAuthors.includes(author)),
+      };
+
+      console.log("users a borrar", operationsAuthors.toDelete)
+      console.log("users a agregar", operationsAuthors.toAdd)
+
       await updateIdeaMutation
         .mutateAsync({
           id: idea.id,
@@ -114,9 +137,14 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
           authors: autoCompleteValueAuthor,
           image: imageUrl,
           attachments: attachmentUrls,
+          contributionId: contributionId,
+          listToDeleteTags: operationsTags.toDelete,
+          listToAddTags: operationsTags.toAdd,
+          listToDeleteAuthors: operationsAuthors.toDelete,
+          listToAddAuthors: operationsAuthors.toAdd,
           ...extraParams
         })
-        .then((idea) => router.push(`/ideas/${idea.id}/view`))
+        .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
@@ -139,6 +167,28 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
     setLanguageId(val)
   }
 
+ 
+  const deleteTag = useCallback((val: string) => {
+    setDeletedTags((prev) => [...prev, val]);
+    setAutoCompleteValueTag((autoCompleteValueTag) => autoCompleteValueTag.filter((filtterTag) => val !== filtterTag))
+  }, [])
+
+  const addTag = useCallback((val: string | string[] | null) => {
+    setToAddTags(val as string[])
+    setAutoCompleteValueTag(val as string[]);
+  }, [])
+  
+  const deleteAuthor = useCallback((val: string) => {
+    setDeletedAuthors((prev) => [...prev, val]);
+    setAutoCompleteValueAuthor((autoCompleteValueTag) => autoCompleteValueTag.filter((filtterTag) => val !== filtterTag))
+  }, [])
+
+  const addAuthor = useCallback((val: string | string[] | null) => {
+    setToAddAuthors(val as string[])
+    setAutoCompleteValueAuthor(val as string[]);
+  }, [])
+
+  
   const onImageUpload = (e: BaseSyntheticEvent) => {
     const value = e.target.files as FileList;
 
@@ -263,8 +313,9 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
           freeSolo={true}
           value={autoCompleteValueTag}
           onChange={(event: SyntheticEvent, value: string | string[] | null) => {
-            setAutoCompleteValueTag(value as string[]);
+            addTag(value)
           }}
+          onDelete={deleteTag}
           multiple={true}
           options={tagData?.map((option) => option.name) ?? []}
           renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('tags.description')} />}
@@ -289,9 +340,10 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
             freeSolo={false}
             value={autoCompleteValueAuthor}
             onChange={(event: SyntheticEvent, value: string | string[] | null) => {
-              setAutoCompleteValueAuthor(value as string[]);
+              addAuthor(value)
             }}
             multiple={true}
+            onDelete={deleteAuthor}
             options={usersData?.map((option) => option.email ?? "") ?? []}
             renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
             containerClassName=""
