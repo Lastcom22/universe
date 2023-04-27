@@ -264,17 +264,21 @@
     "lastest-ideas-title":"Ideas más recientes",
     "contestStage":{
       "title":"Fase del concurso",
-      "subtitleNext":" meses para el inicio del concurso",
+      "subtitleNext":" para el inicio del concurso",
       "subtitleActive":" para que termine el concurso",
       "subtitleFinished":"Concurso finalizado ",
-      "minutes_to_finish":" minutos ",
-      "about_hours_to_finish":" horas ",
-      "about_hour_to_finish":" hora ",
+      "minutes":" minutos ",
+      "hours":" horas ",
+      "hour":" hora ",
       "days":" dias",
       "day":" dia",
       "months":" meses",
       "month":" mes",
       "lastest-ideas":"Lo sentimos, no hay resultados para tu búsqueda"
+    },
+    "visibilityStatus":{
+      "Button":"Privado",
+      "title":"Privacidad"
     }
   }
 }

@@ -264,16 +264,21 @@
     "lastest-ideas-title":"Latest ideas",
     "contestStage":{
       "title":" Contest Phases",
-      "subtitleNext":"Contest ended",
+      "subtitleNext":" for the start of the contest",
       "subtitleActive":" left for the contest to end",
       "subtitleFinished":" Contest ended",
-      "minutes_to_finish":" minutes ",
-      "about_hours_to_finish":" hours ",
-      "about_hour_to_finish":" hour",
+      "minutes":" minutes ",
+      "hours":" hours ",
+      "hour":" hour",
       "days":" days",
       "day":" day",
       "months":" months",
       "month":" month"
+    },
+    "visibilityStatus":{
+      "button":"Private",
+      "title":"Privacity"
+      
     }
   }
 }

@@ -1,5 +1,6 @@
 import parse from 'html-react-parser';
 import { Contest } from '@prisma/client';
+import AdviceTag from '../AdviceTag';
 
 const ContestDetail = ({ contest }: { contest: Contest }) => {
   return (
@@ -11,6 +12,10 @@ const ContestDetail = ({ contest }: { contest: Contest }) => {
           <div className="rounded-b border p-10">
             <div className="mb-5">{parse(contest.description)}</div>
           </div>
+        </div>
+      
+        <div className='my-5'>
+          {!!contest.additionalInformation  && <AdviceTag error_msg={contest.additionalInformation}/>}
         </div>
       </div>
     </>

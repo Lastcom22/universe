@@ -1,19 +1,63 @@
 import type { ContestProps } from '../SideBarContestDetail';
+
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarDays, faCalendarXmark, faCalendarPlus } from '@fortawesome/free-regular-svg-icons';
+import { useMemo } from 'react';
 
-const ContestStage = ({ contest }: { contest: ContestProps }) => {
+type DatesDifferenceInfo = {
+  time: number;
+  months: number;
+  days: number;
+  hours: number;
+  minutes: number;
+};
+
+const getStringDatesDifference = (info: DatesDifferenceInfo) => {
   const t = useTranslations('Contest');
-  const now = new Date();
-  const remainingTime = contest.endDate.getTime() - now.getTime();
+  return info.months === 0
+    ? info.days === 0
+      ? info.hours === 0
+        ? info.minutes + t('contestStage.minutes')
+        : info.hours + (info.hours > 1 ? t('contestStage.hours') : t('contestStage.hour'))
+      : info.days + (info.days > 1 ? t('contestStage.days') : t('contestStage.day'))
+    : info.months + (info.months > 1 ? t('contestStage.months') : t('contestStage.month'));
+};
+
+const getDatesDifferenceInfo = (date1: Date, date2: Date) => {
+  const remainingTime = date2.getTime() - date1.getTime();
   const remainingDays = remainingTime / 1000 / 60 / 60 / 24;
   const remainingDaysTruncated = Math.trunc(remainingDays);
   const remainingHours = (remainingDays % 1) * 24;
   const remainingHoursTruncated = Math.trunc(remainingHours);
   const remainingMinutes = (remainingHours % 1) * 60;
-  const remainingMinutesTruncated = Math.trunc(remainingMinutes)
-  const remainingMonths = now.getDate() < contest.endDate.getDate() ? contest.endDate.getMonth() - now.getMonth() : 0;
+  const remainingMinutesTruncated = Math.trunc(remainingMinutes);
+  const remainingMonths =
+    date1.getMonth() + 1 < date2.getMonth() || (date1.getMonth() + 1 === date2.getMonth() && date1.getDate() < date2.getDate())
+      ? date2.getMonth() - date1.getMonth()
+      : 0;
+
+  return {
+    time: remainingTime,
+    months: remainingMonths,
+    days: remainingDaysTruncated,
+    hours: remainingHoursTruncated,
+    minutes: remainingMinutesTruncated
+  };
+};
+
+const ContestStage = ({ contest }: { contest: ContestProps }) => {
+  const t = useTranslations('Contest');
+
+  const now = useMemo(() => new Date(), []);
+
+  const datesInfo = useMemo(() => {
+    return getDatesDifferenceInfo(now, contest.endDate);
+  }, [contest, now]);
+
+  const futureDatesInfo = useMemo(() => {
+    return getDatesDifferenceInfo(now, contest.startDate);
+  }, [contest, now]);
 
   const dateFutureContest = (
     <>
@@ -21,7 +65,10 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
         <FontAwesomeIcon icon={faCalendarPlus} className="pr-2" size="lg"></FontAwesomeIcon>
         {contest.startDate.toLocaleDateString('es-ES')}
       </div>
-      <div className="justify-end py-2 text-xs text-primary">{t('contestStage.subtitleNext')}</div>
+      <div className="justify-end py-2 text-xs text-primary">
+        {getStringDatesDifference(futureDatesInfo)}
+        {t('contestStage.subtitleNext')}
+      </div>
     </>
   );
 
@@ -29,18 +76,12 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
     <>
       <div>
         <FontAwesomeIcon icon={faCalendarDays} className="pr-2" size="lg"></FontAwesomeIcon>
-        {remainingDaysTruncated + 'd : ' + remainingHoursTruncated + 'h : ' + remainingMinutesTruncated + 'm'}
+        {datesInfo.days + 'd : ' + datesInfo.hours + 'h : ' + datesInfo.minutes + 'm'}
       </div>
       <div className="justify-end py-2 text-xs text-primary">
-        {remainingMonths === 0
-          ? remainingDaysTruncated === 0
-            ? remainingHoursTruncated === 0
-              ? remainingMinutesTruncated + t('contestStage.minutes_to_finish')
-              : remainingHoursTruncated + (remainingHoursTruncated > 1 ? t('contestStage.about_hours_to_finish') : t('contestStage.about_hour_to_finish'))
-            : remainingDaysTruncated + (remainingDaysTruncated > 1 ? t('contestStage.days') : t('contestStage.day'))
-          : remainingMonths + (remainingMonths > 1 ? t('contestStage.months') : t('contestStage.month'))}
-        {t('contestStage.subtitleActive')} 
-        </div>
+        {getStringDatesDifference(datesInfo)}
+        {t('contestStage.subtitleActive')}
+      </div>
     </>
   );
 
@@ -53,7 +94,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
       <div className="justify-end py-2 text-xs text-primary">{t('contestStage.subtitleFinished')}</div>
     </>
   );
-  
+
   return (
     <>
       <div className="flex w-full flex-col rounded border bg-white shadow-md">
