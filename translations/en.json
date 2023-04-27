@@ -316,7 +316,11 @@
     "save": "Save",
     "visibility_public": "Public",
     "visibility_private": "Private",
+    "visibility_title":"Visibility",
+    "visibility_subtitle":"A private contest will only be visible to users who have the access link to the contest.",
     "privateIdeation_true" : "Yes",
-    "privateIdeation_false": "No"
+    "privateIdeation_false": "No",
+    "privateIdeation_title": "Private ideation",
+    "privateIdeation_subtitle": "The ideas will only be shown to the admin and the owner of the contest, the rest will only see their own ideas"
   }
 }

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { type ReactElement, useRef, useState, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
+import { type ReactElement, useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { getLocaleMessages } from '@/utils/messages';
@@ -16,7 +16,9 @@ import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
 import uploadFile from '@/hooks/uploadFile';
-import { SelectInput } from '@/components/ui-component/Select';
+import { type SelectInput } from '@/components/ui-component/Select';
+import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
+import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 
 const CreateIdea = ({}) => {
   const t = useTranslations('CreateIdea');
@@ -29,22 +31,6 @@ const CreateIdea = ({}) => {
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
-  const categories: SelectInput[] =
-    categoryData?.reduce(
-      (acc, item) => {
-        return [...acc, { value: item.id, text: item.name }];
-      },
-      [{ value: null, text: t('category.description') }] as SelectInput[]
-    ) ?? [];
-
-  const languages: SelectInput[] =
-    languageData?.reduce(
-      (acc, item) => {
-        return [...acc, { value: item.id, text: item.name }];
-      },
-      [{ value: null, text: t('language.description') }] as SelectInput[]
-    ) ?? [];
-
   const textTitle = useRef<HTMLInputElement>(null);
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(false);
@@ -55,29 +41,78 @@ const CreateIdea = ({}) => {
   const [attachment, setAttachment] = useState<File[]>([]);
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
-  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<string[]>([]);
+  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>([]);
+
+  const categories: SelectInput[] = useMemo(() => {
+    return (
+      categoryData?.reduce(
+        (acc, item) => {
+          return [...acc, { value: item.id, text: item.name }];
+        },
+        [{ value: null, text: t('category.description') }] as SelectInput[]
+      ) ?? []
+    );
+  }, [categoryData, t]);
+
+  const languages: SelectInput[] = useMemo(() => {
+    return (
+      languageData?.reduce(
+        (acc, item) => {
+          return [...acc, { value: item.id, text: item.name }];
+        },
+        [{ value: null, text: t('language.description') }] as SelectInput[]
+      ) ?? []
+    );
+  }, [languageData, t]);
+
+  const optionsTags = useMemo(() => {
+    return (
+      tagData?.map((option) => option.name) ?? []
+    );
+  }, [tagData]);
+
+  const optionsAuthors = useMemo(() => {
+    return (
+      usersData?.map((option) => {
+        return { id: option.id, label: option.email ?? '' };
+      }) ?? []
+    );
+  }, [usersData]);
+
+  const fileNames = useMemo(() => {
+    return attachment.reduce((acc, item) => {
+      return acc + item.name;
+    }, ' ');
+  }, [attachment]);
+
+  const imagesNames = useMemo(() => {
+    return image.reduce((acc, item) => {
+      return acc + item.name;
+    }, ' ');
+  }, [image]);
 
   const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
     let imageUrl = '';
     let attachmentUrls: string[] = [];
-    let withImageSuccess = true
-    let withAttachmentSuccess = true
+    let withImageSuccess = true;
+    let withAttachmentSuccess = true;
 
     if (image && image.length > 0) {
       const uploadedFileUrl = await uploadFile(image).catch((err) => {
-        console.log(err)
-        withImageSuccess = false
+        console.log(err);
+        withImageSuccess = false;
       });
-      imageUrl = (uploadedFileUrl && uploadedFileUrl.length > 0) ? uploadedFileUrl[0] ?? '' : '';
+      imageUrl = uploadedFileUrl && uploadedFileUrl.length > 0 ? uploadedFileUrl[0] ?? '' : '';
     }
 
     if (attachment && attachment.length > 0) {
-      attachmentUrls = await uploadFile(attachment).catch((err) => {
-        console.log(err)
-        withAttachmentSuccess = false
-      }) ?? [];
+      attachmentUrls =
+        (await uploadFile(attachment).catch((err) => {
+          console.log(err);
+          withAttachmentSuccess = false;
+        })) ?? [];
     }
-
+    
     if (withImageSuccess && withAttachmentSuccess) {
       createIdeaMutation.reset();
       setLoading(true);
@@ -88,7 +123,7 @@ const CreateIdea = ({}) => {
           description: description,
           languageId: languageName.current?.value ?? '',
           tags: autoCompleteValueTag,
-          authors: autoCompleteValueAuthor,
+          authors: autoCompleteValueAuthor.map((x) => x.id),
           image: imageUrl,
           attachments: attachmentUrls,
           ...extraParams
@@ -98,13 +133,15 @@ const CreateIdea = ({}) => {
         .finally(() => setLoading(false));
     } else {
       // TOAST ERROR
-      console.log({withImageSuccess, withAttachmentSuccess})
+      console.log({ withImageSuccess, withAttachmentSuccess });
     }
   };
 
   const advice = (
     <p>
-      {t('advice.paraph_1')}<br /><br />
+      {t('advice.paraph_1')}
+      <br />
+      <br />
       <b>{t('advice.strong')} </b> {t('advice.paraph_2')}
     </p>
   );
@@ -158,10 +195,8 @@ const CreateIdea = ({}) => {
           subtitle={t('addImage.subtitle')}
           type={'file'}
           onChange={onImageUpload}
-          fileNames={image.reduce((acc, item) => {
-            return acc + item.name;
-          }, ' ')}
-          inputProps={{multiple: false, accept:["image/*"]}}
+          fileNames={imagesNames}
+          inputProps={{ multiple: false, accept: ['image/*'] }}
         />
         <Select
           label={t('category.title')}
@@ -182,17 +217,16 @@ const CreateIdea = ({}) => {
           containerClassName="border-b"
           subtitle={t('language.subtitle')}
         />
-        <AutocompleteWithTitle
+        <AutocompleteWithTitleFreesolo
           label={t('tags.title')}
           required={false}
           id="tags-of-ideas"
-          freeSolo={true}
           value={autoCompleteValueTag}
           onChange={(event: SyntheticEvent, value: string | string[] | null) => {
-            setAutoCompleteValueTag(value as string[]);
+           setAutoCompleteValueTag(value as string[]);
           }}
           multiple={true}
-          options={tagData?.map((option) => option.name) ?? []}
+          options={optionsTags}
           renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('tags.description')} />}
           subtitle={t('tags.subtitle')}
         />
@@ -204,23 +238,30 @@ const CreateIdea = ({}) => {
           subtitle={t('addAttachment.subtitle')}
           type={'file'}
           onChange={onAttachmentUpload}
-          fileNames={attachment.reduce((acc, item) => {
-            return acc + item.name;
-          }, ' ')}
-          inputProps={{multiple:true, accept: ["application/pdf", "application/vnd.ms-excel", "application/msword", "application/vnd.ms-powerpoint", "application/zip", "application/x-7z-compressed"]}}
+          fileNames={fileNames}
+          inputProps={{
+            multiple: true,
+            accept: [
+              'application/pdf',
+              'application/vnd.ms-excel',
+              'application/msword',
+              'application/vnd.ms-powerpoint',
+              'application/zip',
+              'application/x-7z-compressed'
+            ]
+          }}
         />
 
         <div className="mb-2 border-b">
           <AutocompleteWithTitle
             label={t('users.title')}
             id="authors-of-ideas"
-            freeSolo={false}
             value={autoCompleteValueAuthor}
-            onChange={(event: SyntheticEvent, value: string | string[] | null) => {
-              setAutoCompleteValueAuthor(value as string[]);
+            onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+              setAutoCompleteValueAuthor(value as AutocompleteInput[]);
             }}
             multiple={true}
-            options={usersData?.map((option) => option.email ?? "") ?? []}
+            options={optionsAuthors}
             renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
             containerClassName=""
             subtitle={t('users.subtitle')}
@@ -232,7 +273,9 @@ const CreateIdea = ({}) => {
             classButton="bg-white text-stone-950"
             iconLeft={faFileLines}
             label={t('save_draft')}
-            onClick={() => {createIdea({ state: 'DRAFT' }).catch((err) => console.log(err))}}
+            onClick={() => {
+              createIdea({ state: 'DRAFT' }).catch((err) => console.log(err));
+            }}
           />
 
           <div className="flex flex-1 flex-col items-end">
@@ -240,7 +283,9 @@ const CreateIdea = ({}) => {
               classButton="w-56 text-white"
               disabled={loading}
               label={t('send_idea')}
-              onClick={() => {createIdea({ state: 'PUBLISHED' }).catch((err) => console.log(err))}}
+              onClick={() => {
+                createIdea({ state: 'PUBLISHED' }).catch((err) => console.log(err));
+              }}
             />
           </div>
         </div>

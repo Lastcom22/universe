@@ -8,16 +8,18 @@ import InputText from '@/components/ui-component/InputText';
 import Select from '@/components/ui-component/Select';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { RadioGroup, Radio, FormControlLabel, AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
 import uploadFile from '@/hooks/uploadFile';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
-import { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
+import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import { ContestVisibility } from '@prisma/client';
-import { SelectInput } from '@/components/ui-component/Select';
+import { type SelectInput } from '@/components/ui-component/Select';
+import { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
+import RadioButtons from '@/components/ui-component/RadioButtons';
 
 const CreateContest = ({}) => {
   const t = useTranslations('CreateContest');
@@ -27,11 +29,13 @@ const CreateContest = ({}) => {
   const { data: roomData } = api.room.getAll.useQuery();
   const { data: categoryData } = api.category.getAll.useQuery();
 
-
-  const categoryOptions: AutocompleteInput[] =
-    categoryData?.map((category) => {
-      return { id: category.id, label: category.name };
-    }) ?? [];
+  const categoryOptions: AutocompleteInput[] = useMemo(() => {
+    return (
+      categoryData?.map((category) => {
+        return { id: category.id, label: category.name };
+      }) ?? []
+    );
+  }, [categoryData]);
 
   const rooms: SelectInput[] = useMemo(() => {
     return (
@@ -42,29 +46,33 @@ const CreateContest = ({}) => {
         [{ value: null, text: t('room.description') }] as SelectInput[]
       ) ?? []
     );
-  }, [roomData]);
+  }, [roomData, t]);
 
-  const visibilities: {value:"PRIVATE"|"PUBLIC", text: string}[] = [
-    {
-      value: ContestVisibility.PRIVATE,
-      text: t('visibility_private')
-    },
-    {
-      value: ContestVisibility.PUBLIC,
-      text: t('visibility_public')
-    }
-  ];
+  const visibilities: RadioButtonInput[] = useMemo(() => {
+    return [
+      {
+        value: ContestVisibility.PRIVATE,
+        text: t('visibility_private')
+      },
+      {
+        value: ContestVisibility.PUBLIC,
+        text: t('visibility_public')
+      }
+    ];
+  }, [t]);
 
-  const privateIdeationSelect: {value: boolean, text: string}[] = [
-    {
-      value: true,
-      text: t('privateIdeation_true')
-    },
-    {
-      value: false,
-      text: t('privateIdeation_false')
-    }
-  ];
+  const privateIdeationSelect: RadioButtonInput[] = useMemo(() => {
+    return [
+      {
+        value: 'true',
+        text: t('privateIdeation_true')
+      },
+      {
+        value: 'false',
+        text: t('privateIdeation_false')
+      }
+    ];
+  }, [t]);
 
   const textTitle = useRef<HTMLInputElement>(null);
   const startDate = useRef<HTMLInputElement>(null);
@@ -72,13 +80,13 @@ const CreateContest = ({}) => {
   const deliberationDate = useRef<HTMLInputElement>(null);
   const endDate = useRef<HTMLInputElement>(null);
   const room = useRef<HTMLSelectElement>(null);
-  const visibility = useRef<HTMLSelectElement>(null);
-  const privateIdeation = useRef<HTMLSelectElement>(null);
+  const [visibility, setVisibility] = useState<string>('PRIVATE');
+  const [privateIdeation, setPrivateIdeation] = useState<string>('true');
 
   const [description, setDescription] = useState('');
   const [additionalInfo, setAdditionalInfo] = useState('');
   const [loading, setLoading] = useState(false);
-  const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<{ id: string; label: string }[]>([]);
+  const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>([]);
 
   const [image, setImage] = useState<File[]>([]);
   const [legalBases, setLegalBases] = useState<File[]>([]);
@@ -105,6 +113,9 @@ const CreateContest = ({}) => {
         })) ?? [];
       legalBaseUrl = legalBasesUrls && legalBasesUrls.length > 0 ? legalBasesUrls[0] ?? '' : '';
     }
+    const now = new Date()
+    const week = new Date()
+    week.setDate(now.getDate()+7)
 
     if (withImageSuccess && withLegalBasesSuccess) {
       createContestMutation.reset();
@@ -118,12 +129,12 @@ const CreateContest = ({}) => {
           legalBases: legalBaseUrl,
           roomId: room.current?.value,
           categories: autoCompleteValueCategory.map((cat) => cat.id),
-          startDate: new Date(startDate.current!.value),
-          endDate: new Date(endDate.current!.value),
+          startDate: startDate.current?.value ? new Date(startDate.current.value) : now,
+          endDate: endDate.current?.value ? new Date(endDate.current.value) : week,
           voteDate: voteDate.current?.value ? new Date(voteDate.current?.value) : undefined,
           deliberationDate: deliberationDate.current?.value ? new Date(deliberationDate.current?.value) : undefined,
-          visibility: visibility.current?.value === "PUBLIC" ? ContestVisibility.PUBLIC : ContestVisibility.PRIVATE,
-          privateIdeation: privateIdeation.current?.value === "true"
+          visibility: visibility === 'PUBLIC' ? ContestVisibility.PUBLIC : ContestVisibility.PRIVATE,
+          privateIdeation: privateIdeation === 'true'
         })
         .then((contest) => router.push(`/contests/${contest.id}/view`))
         .catch((err) => console.log(err))
@@ -187,7 +198,6 @@ const CreateContest = ({}) => {
           <AutocompleteWithTitle
             label={t('category.title')}
             id="category-of-contest"
-            freeSolo={false}
             value={autoCompleteValueCategory}
             onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
               setAutoCompleteValueCategory(value as AutocompleteInput[]);
@@ -209,16 +219,29 @@ const CreateContest = ({}) => {
           containerClassName="border-b"
           subtitle={t('room.subtitle')}
         />
-        <RadioGroup aria-labelledby="demo-radio-buttons-group-label" defaultValue={ContestVisibility.PRIVATE} row name="radio-buttons-group" ref={visibility}>
-          {visibilities.map((x) => {
-            return <FormControlLabel key={x.value}value={x.value} control={<Radio />} label={x.text} />;
-          })}
-        </RadioGroup>
-        <RadioGroup aria-labelledby="demo-radio-buttons-group-label" defaultValue={true} row name="radio-buttons-group" ref={privateIdeation}>
-          {privateIdeationSelect.map((x) => {
-            return <FormControlLabel key={x.text} value={x.value} control={<Radio />} label={x.text} />;
-          })}
-        </RadioGroup>
+        <RadioButtons
+          options={visibilities}
+          title={t('privateIdeation_title')}
+          required={true}
+          id={'title-visibilities-id'}
+          defaultValue={ContestVisibility.PRIVATE}
+          row
+          value={visibility}
+          onChange={(ev, val) => setVisibility(val)}
+          subtitle={t('visibility_subtitle')}
+        />
+        <RadioButtons
+          containerClassName="mt-5"
+          options={privateIdeationSelect}
+          title={t('privateIdeation_title')}
+          required={true}
+          id={'title-privateIdeation-id'}
+          defaultValue={'true'}
+          row
+          value={'true'}
+          onChange={(ev, val) => setPrivateIdeation(val)}
+          subtitle={t('privateIdeation_subtitle')}
+        />
         <TextFieldWithTitle
           label={t('addImage.title')}
           required={false}
@@ -241,7 +264,7 @@ const CreateContest = ({}) => {
             return acc + item.name;
           }, ' ')}
           inputProps={{
-            multiple: true,
+            multiple: false,
             accept: [
               'application/pdf',
               'application/vnd.ms-excel',

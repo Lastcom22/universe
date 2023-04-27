@@ -11,7 +11,6 @@ export type AutocompleteInput = {
 
 interface AutocompleteWithTitleProps {
   id: string;
-  freeSolo: boolean;
   onChange: (event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => void;
   multiple: boolean;
   options: AutocompleteInput[];
@@ -29,7 +28,6 @@ const AutocompleteWithTitle = React.forwardRef(
   ({
     id,
     value,
-    freeSolo,
     onChange,
     multiple,
     options,
@@ -47,7 +45,6 @@ const AutocompleteWithTitle = React.forwardRef(
 
         <Autocomplete
           id={id}
-          freeSolo={freeSolo}
           value={value}
           isOptionEqualToValue={isOptionEqualToValue}
           onChange={onChange}

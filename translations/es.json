@@ -316,7 +316,11 @@
     "save": "Guardar",
     "visibility_public": "Público",
     "visibility_private": "Privado",
+    "visibility_title":"Visibilidad",
+    "visibility_subtitle": "Un concurso privado sólo será visible para los usuarios que tengan el link de acceso al concurso. ", 
     "privateIdeation_true" : "Sí",
-    "privateIdeation_false": "No"
+    "privateIdeation_false": "No",
+    "privateIdeation_title": "Ideación privada",
+    "privateIdeation_subtitle": "Las idea solo se mostraran al admin y al propietario del concurso, el resto solo veran sus ideas"
   }
 }
