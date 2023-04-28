@@ -262,6 +262,7 @@
     "button":"Share idea",
     "lastest-ideas":"No results found",
     "lastest-ideas-title":"Latest ideas",
+    "winner-idea-title":"Winner idea",
     "contestStage":{
       "title":" Contest Phases",
       "subtitleNext":" for the start of the contest",
@@ -273,7 +274,11 @@
       "days":" days",
       "day":" day",
       "months":" months",
-      "month":" month"
+      "month":" month",
+      "start":"Start, ",
+      "voting":"Voting, ",
+      "deliberation":"Deliberation, ",
+      "end":"End"
     },
     "visibilityStatus":{
       "button":"Private",

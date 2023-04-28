@@ -11,13 +11,14 @@ import { ContestProps } from '@/pages/contests/[id]/view';
 const SidebarContestDetail = ({ contest }: { contest: ContestProps }) => {
   const t = useTranslations('Contest');
   const now = new Date();
+  const endDate = contest.voteDate ?? contest.deliberationDate ?? contest.endDate
 
   return (
     <>
       <div className="flex w-1/4 flex-col gap-5 rounded">
         <ContestActionBar />
-        {!!contest.voteDate || !!contest.deliberationDate ? "aa": "eee"}
-        {contest.startDate <= now && contest.endDate >= now && <Button classButton="w-full text-white" label={t('button')} />}
+        
+        {contest.startDate <= now && endDate >= now && <Button classButton="w-full text-white" label={t('button')} />}
         <ContestStatisticsPanel contest={contest} />
         <ContestStage contest={contest} />
         {(contest.visibility === ContestVisibility.PRIVATE || !!contest.roomId) && <ContestVisibilityStatus contest={contest}/>}

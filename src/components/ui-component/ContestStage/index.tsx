@@ -1,6 +1,7 @@
 import type { ContestProps } from '@/pages/contests/[id]/view'; 
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { faCalendarDays, faCalendarXmark, faCalendarPlus } from '@fortawesome/free-regular-svg-icons';
 import { useMemo } from 'react';
 
@@ -105,10 +106,20 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
             ? dateActiveContest
             : datePastContest}
         </div>
-        <div className="flex w-full flex-row border bg-gray-200 p-3">
+        <div className="flex w-full flex-col border bg-gray-200 px-4 py-2 gap-2">
           <p className='text-xs text-primary'>
-            ayay
+          {t('contestStage.start')} {!!contest.voteDate ? `${t('contestStage.voting')}` : ""} {!!contest.deliberationDate ? `${t('contestStage.deliberation')}` : ""} {t('contestStage.end')}
           </p>
+          <div className="flex flex-row align-center items-center">
+								<div className={`rounded-full m-1 ${now >=contest.startDate ? "bg-primary" : "bg-gray-500"} h-4 w-4`}></div>
+								<div className={`self-center text-xs ${now >=contest.startDate ? "text-primary" : "text-gray-500"} m-1`}><FontAwesomeIcon icon={faChevronRight} size='xs' /></div>
+                {contest.voteDate && <div className={`rounded-full m-1 ${now >= contest.voteDate ? "bg-primary" : "bg-gray-500"} h-4 w-4`}></div>}
+								{contest.voteDate && <div className={`self-center text-xs  ${now >=contest.voteDate ? "text-primary" : "text-gray-500"} m-1`}><FontAwesomeIcon icon={faChevronRight} size='xs' /></div>}
+                {contest.deliberationDate && <div className={`rounded-full m-1 ${now >= contest.deliberationDate ? "bg-primary" : "bg-gray-500"} h-4 w-4`}></div>}
+								{contest.deliberationDate && <div className={`self-center text-xs  ${now >=contest.deliberationDate ? "text-primary" : "text-gray-500"} m-1`}><FontAwesomeIcon icon={faChevronRight} size='xs' /></div>}
+                <div className={`rounded-full m-1 ${now >=contest.endDate ? "bg-primary" : "bg-gray-500"} h-4 w-4`}></div>
+					</div>
+          
         </div> 
         
       </div>
