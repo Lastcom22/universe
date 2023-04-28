@@ -22,6 +22,7 @@ import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, {type WithSnackbarProps} from '@/hoc/withSnackbar';
 import withUploadFile, {type WithUploadFileProps} from '@/hof/withUploadFile';
+import { FILETYPES_DOC } from '@/utils/config';
 
 const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnackbarProps & WithUploadFileProps) => { 
 
@@ -153,9 +154,6 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
         .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
-    } else {
-      // TOAST ERROR
-      console.log({withImageSuccess, withAttachmentSuccess})
     }
   };
   const advice = (
@@ -176,7 +174,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
  
   const deleteTag = useCallback((val: string) => {
     setDeletedTags((prev) => [...prev, val]);
-    setAutoCompleteValueTag((autoCompleteValueTag) => autoCompleteValueTag.filter((filtterTag) => val !== filtterTag))
+    setAutoCompleteValueTag((autoCompleteValueTag) => autoCompleteValueTag.filter((filterTag) => val !== filterTag))
   }, [])
 
   const addTag = useCallback((val: string | string[]) => {
@@ -187,7 +185,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
   
   const deleteAuthor = useCallback((val: AutocompleteInput) => {
     setDeletedAuthors((prev) => [...prev, val]);
-    setAutoCompleteValueAuthor((autoCompleteValueTag) => autoCompleteValueTag.filter((filtterAuthors) => val.id !== filtterAuthors.id))
+    setAutoCompleteValueAuthor((autoCompleteValueTag) => autoCompleteValueTag.filter((filterAuthors) => val.id !== filterAuthors.id))
   }, [])
 
   const addAuthor = useCallback((val: AutocompleteInput | AutocompleteInput[]) => {
@@ -337,7 +335,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
           type={'file'}
           onChange={onAttachmentUpload}
           defaultValue=''
-          inputProps={{multiple:true, accept: ["application/pdf", "application/vnd.ms-excel", "application/msword", "application/vnd.ms-powerpoint", "application/zip", "application/x-7z-compressed"]}}
+          inputProps={{multiple:true, accept: FILETYPES_DOC}}
         />
 
         <div className="mb-2 border-b">
