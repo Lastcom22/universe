@@ -1,11 +1,11 @@
-import { ContestProps } from '../SideBarContestDetail';
+import { ContestProps } from '@/pages/contests/[id]/view';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import ArticleWithTitle from '../ArticleWithTitle';
 import AdviceTag from '../AdviceTag';
-import { type Idea, type LifeCycleGroup, type LifeCycle } from '@prisma/client';
+import type { Idea, LifeCycleGroup, LifeCycle, IdeaToContest, IdeaCategory, Comment, User, IdeaToUser } from '@prisma/client';
 import IdeaComponent from '../Idea';
 import { type IdeaView } from '../Idea';
 
@@ -13,17 +13,32 @@ const IdeasList = ({
   ideas,
   lifeCycleGroupData
 }: {
-  ideas: IdeaView[];
-  lifeCycleGroupData: (LifeCycleGroup & {
-    lifeCycle: LifeCycle[];
-  })[] | undefined;
+  ideas: (IdeaToContest & {
+    idea: Idea & {
+        comments: Comment[];
+        category: IdeaCategory;
+        createdBy: User;
+        status: LifeCycle;
+        userInteractions: IdeaToUser[];
+    };
+})[];
+  lifeCycleGroupData:
+    | (LifeCycleGroup & {
+        lifeCycle: LifeCycle[];
+      })[]
+    | undefined;
 }) => {
   return (
     <>
-      {ideas.map((idea) => {
+      {ideas.sort((a,b) => {
+        if (a.isWinner && b.isWinner) return 0
+        if (a.isWinner) return -1
+        if (b.isWinner) return 1
+        return -1 
+      }).map((idea) => {
         return (
           <>
-            <IdeaComponent key={`idea-${idea.id}`} idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />
+            <IdeaComponent key={`idea-${idea.idea.id}`} winner={idea.isWinner} idea={idea.idea} lifeCycleGroup={lifeCycleGroupData ?? []} />
           </>
         );
       })}
@@ -36,16 +51,20 @@ export const ContestLastestIdeas = ({
   lifeCycleGroupData
 }: {
   contest: ContestProps;
-  lifeCycleGroupData: (LifeCycleGroup & {
-    lifeCycle: LifeCycle[];
-  })[] | undefined;
+  lifeCycleGroupData:
+    | (LifeCycleGroup & {
+        lifeCycle: LifeCycle[];
+      })[]
+    | undefined;
 }) => {
   const t = useTranslations('Contest');
   return (
     <>
       <ArticleWithTitle title={t('lastest-ideas-title')} />
       {!contest.ideas.length && <AdviceTag error_msg={t('lastest-ideas')} />}
-      <IdeasList ideas={contest.ideas} lifeCycleGroupData={lifeCycleGroupData} />
+      <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
+        <IdeasList ideas={contest.ideas} lifeCycleGroupData={lifeCycleGroupData} />
+      </div>
     </>
   );
 };

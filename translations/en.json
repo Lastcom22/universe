@@ -277,7 +277,8 @@
     },
     "visibilityStatus":{
       "button":"Private",
-      "title":"Privacity"
+      "title":"Privacity",
+      "rooms":"Explore rooms"
       
     }
   }

@@ -7,6 +7,8 @@ import IdeaLifeCycle from './IdeaLifeCycle';
 import IdeaStatisticsBar from '../IdeaStatisticsBar';
 import NameWithInitial from '../NameWithInitial';
 import { Contest } from '@prisma/client';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faTrophy } from '@fortawesome/free-solid-svg-icons';
 
 export type IdeaView = (Idea & {
 	createdBy: User;
@@ -27,13 +29,15 @@ export interface IdeaProps {
 	lifeCycleGroup: LifeCycleGroupView[]
 	ideaToUser?: IdeaToUser,
 	numComments?: number,
+	winner?: boolean
 }
 
-const IdeaComponent = ({idea, lifeCycleGroup}: IdeaProps) => {
+const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
-		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
+		<div className={`${!!winner ? 'bg-violet-900 justify-between flex flex-row':'bg-red-700 justify-items-end'} text-white  rounded-t`} >
+			{!!winner && <div className='flex text-yellow-400 items-center'><FontAwesomeIcon icon={faTrophy} className='pl-2'/></div>}
 			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
 		

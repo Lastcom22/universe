@@ -134,10 +134,8 @@ model Idea {
   totalVotes        Int                 @default(0)
   languageId        String
   attachments       String[]
-  contestId         String?
   comments          Comment[]
   category          IdeaCategory        @relation(fields: [categoryId], references: [id])
-  contest           Contest?            @relation(fields: [contestId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
   language          Language            @relation(fields: [languageId], references: [id])
   status            LifeCycle           @relation(fields: [statusId], references: [id])
@@ -147,6 +145,7 @@ model Idea {
   lifeCycleHistoric LifeCycleHistoric[]
   tags              IdeaTag[]           @relation("IdeaToIdeaTag")
   authors           User[]              @relation("ideaAuthors")
+  ideaToContest     IdeaToContest[]
 }
 
 model ViabilityRevision {
@@ -224,8 +223,18 @@ model Contest {
   deliberationDate      DateTime?
   endDate               DateTime
   room                  Room?             @relation(fields: [roomId], references: [id])
-  ideas                 Idea[]
+  ideas                 IdeaToContest[]
   categories            ContestCategory[] @relation("ContestToContestCategory")
+}
+
+model IdeaToContest {
+  ideaId    String
+  idea      Idea    @relation(fields: [ideaId], references: [id])
+  contestId String
+  contest   Contest @relation(fields: [contestId], references: [id])
+  isWinner  Boolean @default(false)
+
+  @@id([ideaId, contestId])
 }
 
 model ContestCategory {

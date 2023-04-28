@@ -14,14 +14,19 @@ export const contestRouter = createTRPCRouter({
       include: {
         categories: true,
         ideas: {
-          include : {
-            category : true,
-            status : true,
-            comments : true,
-            userInteractions : true,
-            createdBy: true,
+          include: {
+            idea: {
+              include: {
+                category: true,
+                status: true,
+                comments: true,
+                userInteractions: true,
+                createdBy: true
+              }
+            }
           }
-        }
+        },
+        room: true
       }
     });
   }),

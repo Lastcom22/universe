@@ -278,7 +278,8 @@
     },
     "visibilityStatus":{
       "Button":"Privado",
-      "title":"Privacidad"
+      "title":"Privacidad",
+      "rooms":"Explorar salas"
     }
   }
 }

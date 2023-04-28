@@ -1,5 +1,4 @@
-import type { ContestProps } from '../SideBarContestDetail';
-
+import type { ContestProps } from '@/pages/contests/[id]/view'; 
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarDays, faCalendarXmark, faCalendarPlus } from '@fortawesome/free-regular-svg-icons';
@@ -98,15 +97,20 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
   return (
     <>
       <div className="flex w-full flex-col rounded border bg-white shadow-md">
-        <h2 className="px-5 py-3">{t('contestStage.title')}</h2>
-        <div className="mx-5 flex flex-col gap-2">
+        <h2 className="px-4 py-3">{t('contestStage.title')}</h2>
+        <div className="mx-4 flex flex-col gap-2">
           {contest.startDate > now
             ? dateFutureContest
             : contest.startDate <= now && contest.endDate >= now
             ? dateActiveContest
             : datePastContest}
         </div>
-        <div className="flex w-full flex-row border bg-gray-200">a</div>
+        <div className="flex w-full flex-row border bg-gray-200 p-3">
+          <p className='text-xs text-primary'>
+            ayay
+          </p>
+        </div> 
+        
       </div>
     </>
   );

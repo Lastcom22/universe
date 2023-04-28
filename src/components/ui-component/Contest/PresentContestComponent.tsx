@@ -25,7 +25,7 @@ const PresentContestComponent = ({contest, oneColumn}: {contest: Contest, oneCol
 			<div className="border-t-2 border-t-sky-500 bg-slate-100">
 				<div className="py-4 px-4">
 					<FontAwesomeIcon icon={faLightbulb} size="sm" className="m-auto" />
-					<span className="font-bold pr-3 border-r-2 pr-5"> ideas 0 </span>
+					<span className="font-bold border-r-2 pr-5"> ideas 0 </span>
 					<span className="pr-5 pl-5">
 						<FontAwesomeIcon icon={faEye}  /> 
 					</span>
