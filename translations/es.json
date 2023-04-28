@@ -103,7 +103,9 @@
       "paraph_1":"Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
       "strong":"Importante:",
       "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
-    }
+    },
+    "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+    "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez."
   },
   "NotFoundPage": {
     "title": "No se ha encontrado",
@@ -313,14 +315,20 @@
       "title": "Categoría",
       "description": "Escribe el nombre de la categoría"
     },
+    "visibility": {
+      "title": "Visibilidad",
+      "subtitle": "Un concurso privado sólo será visible para los usuarios que tengan el link de acceso al concurso.",
+      "public": "Público",
+      "private": "Privado"
+    },
+    "privateIdeation": {
+      "true" : "Sí",
+      "false": "No",
+      "title": "Ideación privada",
+      "subtitle": "Las idea solo se mostraran al admin y al propietario del concurso, el resto solo veran sus ideas."
+    },
     "save": "Guardar",
-    "visibility_public": "Público",
-    "visibility_private": "Privado",
-    "visibility_title":"Visibilidad",
-    "visibility_subtitle": "Un concurso privado sólo será visible para los usuarios que tengan el link de acceso al concurso. ", 
-    "privateIdeation_true" : "Sí",
-    "privateIdeation_false": "No",
-    "privateIdeation_title": "Ideación privada",
-    "privateIdeation_subtitle": "Las idea solo se mostraran al admin y al propietario del concurso, el resto solo veran sus ideas"
+    "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+    "upload_legal_bases_error": "Ocurrió un error subiendo las bases legales, por favor pruebe otra vez."
   }
 }

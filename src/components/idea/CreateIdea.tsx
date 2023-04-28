@@ -1,29 +1,27 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
 import Select from '@/components/ui-component/Select';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { Alert, Snackbar, TextField } from '@mui/material';
+import { TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
-import uploadFile from '@/hooks/uploadFile';
 import { type SelectInput } from '@/components/ui-component/Select';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { FILETYPES_DOC } from '@/utils/config';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
-
 import withSnackbar, {type WithSnackbarProps} from '@/hoc/withSnackbar';
+import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile'
 
-const CreateIdea = ({toggleToast}: WithSnackbarProps) => {
+const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
 
@@ -102,22 +100,18 @@ const CreateIdea = ({toggleToast}: WithSnackbarProps) => {
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
 
-    toggleToast(t('upload_file_error'))
-    return
     if (image && image.length > 0) {
-      const uploadedFileUrl = await uploadFile(image).catch((err) => {
+      imageUrl = (await uploadFn(image, () => {
         withImageSuccess = false;
-		toggleToast(t('upload_image_error'))
-      });
-      imageUrl = uploadedFileUrl && uploadedFileUrl.length > 0 ? uploadedFileUrl[0] ?? '' : '';
+        toggleToast(t('upload_image_error'))
+      }))[0] ?? ''
     }
 
     if (attachment && attachment.length > 0) {
-      attachmentUrls =
-        (await uploadFile(attachment).catch((err) => {
-          withAttachmentSuccess = false;
-          toggleToast(t('upload_file_error'))
-        })) ?? [];
+      attachmentUrls = (await uploadFn(image, () => {
+        withAttachmentSuccess = false;
+        toggleToast(t('upload_attachments_error'))
+      }))
     }
 
     if (withImageSuccess && withAttachmentSuccess) {
@@ -292,4 +286,4 @@ const CreateIdea = ({toggleToast}: WithSnackbarProps) => {
   );
 };
 
-export default withSnackbar(CreateIdea)
+export default withSnackbar(withUploadFile(CreateIdea))

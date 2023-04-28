@@ -1,7 +1,7 @@
 import CreateIdea from "@/components/idea/CreateIdea";
 import { getUserLocaleMessages } from "@/utils/messages";
-import { GetServerSidePropsContext } from "next";
-import { ReactElement } from "react";
+import { type GetServerSidePropsContext } from "next";
+import { type ReactElement } from "react";
 import Layout from "@/layout";
 
 function Page() {

@@ -103,7 +103,9 @@
       "paraph_1":"The users added as authors will be notified and from that moment they will be able to edit the idea.",
       "strong":"Important:",
       "paraph_2":"You can not add new authors once the idea has been published."
-    }
+    },
+    "upload_image_error": "There was an error uploading the image, please try again.",
+    "upload_attachments_error": "There was an error uploading the attachments, please try again."
   },
   "NotFoundPage": {
     "title": "Not found",
@@ -313,14 +315,20 @@
       "title": "Category",
       "description": "Write category name"
     },
+    "visibility": {
+      "title": "Visibility",
+      "subtitle": "A private contest will only be visible to users who have the access link to the contest.",
+      "public": "Public",
+      "private": "Private"
+    },
+    "privateIdeation": {
+      "true" : "Yes",
+      "false": "No",
+      "title": "Private ideation",
+      "subtitle": "The ideas will only be shown to the admin and the owner of the contest, the rest will only see their own ideas"
+    },
     "save": "Save",
-    "visibility_public": "Public",
-    "visibility_private": "Private",
-    "visibility_title":"Visibility",
-    "visibility_subtitle":"A private contest will only be visible to users who have the access link to the contest.",
-    "privateIdeation_true" : "Yes",
-    "privateIdeation_false": "No",
-    "privateIdeation_title": "Private ideation",
-    "privateIdeation_subtitle": "The ideas will only be shown to the admin and the owner of the contest, the rest will only see their own ideas"
+    "upload_image_error": "There was an error uploading the image, please try again.",
+    "upload_legal_bases_error": "There was an error uploading the legal bases, please try again."
   }
 }

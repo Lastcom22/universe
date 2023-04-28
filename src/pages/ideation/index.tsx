@@ -1,13 +1,13 @@
 import Layout from '@/layout';
 import { type ReactElement } from 'react';
 import { useTranslations } from 'next-intl';
-import { getLocaleMessages, getUserLocaleMessages } from '@/utils/messages';
+import { getUserLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
 import Loader from '@/components/ui-component/Loader';
-import { GetServerSidePropsContext } from 'next';
+import { type GetServerSidePropsContext } from 'next';
 
 const Ideation = ({ }) => {
   const t = useTranslations('Ideation');

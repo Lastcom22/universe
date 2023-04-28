@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import Layout from '@/layout';
 import { type ReactElement, useState, useMemo } from 'react';
-import { getLocaleMessages, getUserLocaleMessages } from '@/utils/messages';
+import { getUserLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
@@ -9,7 +9,7 @@ import PaginationButton from '@/components/ui-component/PaginationButton';
 import { faAngleRight, faAngleLeft, faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
 import { type Prisma} from '@prisma/client';
-import { GetServerSidePropsContext } from 'next';
+import { type GetServerSidePropsContext } from 'next';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput

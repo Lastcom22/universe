@@ -1,38 +1,43 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { Snackbar, Alert, type AlertColor } from '@mui/material';
 
 export type WithSnackbarProps = {
   toggleToast: (msg: string, severity?: AlertColor) => void;
 };
 
-const withSnackbar =
-  <P extends object>(WrappedComponent: React.ComponentType<P>): React.FC<Omit<P, "toggleToast">> =>
-  ({...props}: Omit<P, "toggleToast">) => {
-    const [open, setOpen] = useState(false);
-    const [message, setMessage] = useState('');
-    const [severity, setSeverity] = useState<AlertColor>('error');
+const withSnackbar = <P extends object>(WrappedComponent: React.ComponentType<P>): React.FC<Omit<P, 'toggleToast'>> => {
+  const Component = ({ ...props }: Omit<P, 'toggleToast'>) => {
+    const [state, setState] = useState<{ open: boolean; message: string; severity: AlertColor }>({
+      open: false,
+      message: '',
+      severity: 'error'
+    });
 
-    const toggleToast = (msg: string, sev?: AlertColor) => {
-      setSeverity(sev ?? 'error');
-      setMessage(msg);
-      setOpen(true)
-    };
+    const toggleToast = useCallback(
+      () => (msg: string, sev?: AlertColor) => {
+        setState({ open: true, message: msg, severity: sev ?? 'error' });
+      },
+      []
+    );
 
     return (
       <>
-        <WrappedComponent {...props as P} toggleToast={toggleToast} />
+        <WrappedComponent {...(props as P)} toggleToast={toggleToast} />
         <Snackbar
-          open={open}
+          open={state.open}
           autoHideDuration={6000}
           anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-          onClose={() => setOpen(false)}
+          onClose={() => setState((prev) => ({ ...prev, open: false }))}
         >
-          <Alert onClose={() => setOpen(false)} severity={severity} sx={{ width: '100%' }}>
-            {message}
+          <Alert onClose={() => setState((prev) => ({ ...prev, open: false }))} severity={state.severity} sx={{ width: '100%' }}>
+            {state.message}
           </Alert>
         </Snackbar>
       </>
     );
   };
+  Component.displayName = 'WithSnackbar';
+  return Component;
+};
 
 export default withSnackbar;
