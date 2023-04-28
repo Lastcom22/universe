@@ -43,7 +43,7 @@ export const ideaToUserRouter = createTRPCRouter({
             id
           }
         });
-        await tx.ideaToUser.upsert({
+        await tx.ideaToUser.upsert({ 
           create: {
             userId: userId,
             ideaId: id,
@@ -53,6 +53,20 @@ export const ideaToUserRouter = createTRPCRouter({
           },
           update: {
             hasVoted: true
+          },
+          where: {
+            userId_ideaId: {userId, ideaId: id}
+          }
+        })
+
+        await tx.ideaSubscription.upsert({
+          create: {
+            userId: userId,
+            ideaId: id,
+            soft: true
+          },
+          update: {
+            soft: true
           },
           where: {
             userId_ideaId: {userId, ideaId: id}
@@ -86,6 +100,7 @@ export const ideaToUserRouter = createTRPCRouter({
             id
           }
         });
+
         await tx.ideaToUser.upsert({
           create: {
             userId: userId,
@@ -101,9 +116,24 @@ export const ideaToUserRouter = createTRPCRouter({
             userId_ideaId: {userId, ideaId: id}
           }
         })
+
+        await tx.ideaSubscription.upsert({
+          create: {
+            userId: userId,
+            ideaId: id,
+            hard: true
+          },
+          update: {
+            hard: !likeActivated
+          },
+          where: {
+            userId_ideaId: {userId, ideaId: id}
+          }
+        })
+
         return tx.idea.update({
           data: {
-            totalLikes: idea.totalLikes + 1
+            totalLikes: likeActivated ? idea.totalLikes - 1 : idea.totalLikes + 1
           },
           where: {
             id

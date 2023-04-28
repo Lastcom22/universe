@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import SearchList from './SearchList';
-import type { Idea, IdeaCategory, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
+import type { Idea, Category, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
 import { IconButton } from '@mui/material';
 // import type { SearchIcon } from '@mui/icons-material/Search';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -19,7 +19,7 @@ type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput
 
 type IdeaProps = {
   createdBy: User;
-  category: IdeaCategory;
+  category: Category;
   status: LifeCycle;
   comments: prismaComment[];
   userInteractions: IdeaToUser[];

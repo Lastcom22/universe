@@ -1,14 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import Layout from '@/layout';
 import { type ReactElement, useState, useMemo } from 'react';
-import { getLocaleMessages } from '@/utils/messages';
+import { getUserLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import SearchIdea from '@/components/ui-component/Searcher/SearchIdea';
+import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
 import PaginationButton from '@/components/ui-component/PaginationButton';
 import { faAngleRight, faAngleLeft, faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
 import { type Prisma} from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput
@@ -180,8 +181,8 @@ export default Ideas;
 // which will make the page static and cacheable
 // messages are a good prop to pass through this function too.
 
-export async function getServerSideProps() {
-  const messages = await getLocaleMessages('en', Ideas.messages);
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, Ideas.messages);
 
   return {
     props: {

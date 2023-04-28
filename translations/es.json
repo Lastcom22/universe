@@ -29,6 +29,7 @@
   },
   "Ideation": {
     "most_recent": "Más recientes",
+    "description": "",
     "view_more_ideas": "Ver más ideas",
     "create_idea": "Crear una idea"
   },
@@ -55,6 +56,7 @@
   "Idea": {
     "title": "Idea"
   },
+  
   "CreateIdea":{
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
@@ -102,7 +104,9 @@
       "paraph_1":"Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
       "strong":"Importante:",
       "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
-    }
+    },
+    "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+    "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez."
   },
   "NotFoundPage": {
     "title": "No se ha encontrado",
@@ -118,7 +122,8 @@
     "title": "Título",
     "type": "Tipo",
     "description": "Descripción",
-    "attachments": "Adjuntos"
+    "attachments": "Adjuntos",
+    "mute-notifications": "Silenciar notificaciones"
   },
   "IdeaInfoAuthor": {
     "created-by": "Creado por"
@@ -249,5 +254,82 @@
         }
       }
     }
+  },
+  "Contest":{
+    "ideaCounter":"Ideas ",
+    "finished":"Concurso finalizado",
+    "next-concurso-ideas": "En breve podrás publicar tus ideas",
+    "contest-days-left": "días para que empiece el concurso",
+    "button":"Comparte tu idea",
+    "active-contest": "Activo",
+    "planned-contest": "Proximo",
+    "finished-contest": "Finalizado",
+    "by-contest-type": "Por tipo de concurso",
+    "start": "Inicio",
+    "vote": "Votación",
+    "deliberation": "Deliberación",
+    "end": "Final",
+    "days_to_share_ideas": "días para compartir ideas",
+    "ideas": "Ideas: ",
+    "view_contest": "Ver concurso",
+    "private": "Privado"
+  },
+  "CreateContest": {
+    "title": {
+      "title": "Título"
+    },
+    "description": {
+      "title": "Descripción",
+      "description": "Añadir descripción"
+    },
+    "additionalInformation": {
+      "title": "Información adicional",
+      "description": "Añadir información adicional"
+    },
+    "room": {
+      "title": "Sala",
+      "description": "Seleccionar sala",
+      "subtitle": "Seleccione una sala para restringir el concurso a los usuarios de esa sala"
+    },
+    "addImage": {
+      "title": "Imagen del concurso",
+      "subtitle": "Tamaño recomendado 1280px x 450px "
+    },
+    "addLegalBases": {
+      "title": "Bases legales"
+    },
+    "startDate": {
+      "title": "Fecha de inicio"
+    },
+    "endDate": {
+      "title": "Fecha de fin"
+    },
+    "voteDate": {
+      "title": "Fase de votación",
+      "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas ni modificar las ideas participantes. Únicamente se podrá votar las ideas."
+    },
+    "deliberationDate": {
+      "title": "Fase de deliberación",
+      "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas, ni modificar ni votar las ideas participantes. Durante esta fase se deciden los ganadores."
+    },
+    "category": {
+      "title": "Categoría",
+      "description": "Escribe el nombre de la categoría"
+    },
+    "visibility": {
+      "title": "Visibilidad",
+      "subtitle": "Un concurso privado sólo será visible para los usuarios que tengan el link de acceso al concurso.",
+      "public": "Público",
+      "private": "Privado"
+    },
+    "privateIdeation": {
+      "true" : "Sí",
+      "false": "No",
+      "title": "Ideación privada",
+      "subtitle": "Las idea solo se mostraran al admin y al propietario del concurso, el resto solo veran sus ideas."
+    },
+    "save": "Guardar",
+    "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+    "upload_legal_bases_error": "Ocurrió un error subiendo las bases legales, por favor pruebe otra vez."
   }
 }

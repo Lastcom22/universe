@@ -1,13 +1,13 @@
 import Layout from '@/layout';
 import { type ReactElement } from 'react';
 import { useTranslations } from 'next-intl';
-import { getLocaleMessages } from '@/utils/messages';
+import { getUserLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
-import SearchList from '@/components/ui-component/Searcher/SearchList';
-
+import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
 import Loader from '@/components/ui-component/Loader';
+import { type GetServerSidePropsContext } from 'next';
 
 const Ideation = ({ }) => {
   const t = useTranslations('Ideation');
@@ -60,8 +60,9 @@ export default Ideation;
 // which will make the page static and cacheable
 // messages are a good prop to pass through this function too.
 
-export async function getServerSideProps() {
-  const messages = await getLocaleMessages('en', Ideation.messages);
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, Ideation.messages);
 
   return {
     props: {
