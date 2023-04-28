@@ -90,7 +90,7 @@ export const ideasRouter = createTRPCRouter({
         authors: z.array(z.string()),
         state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
         image: z.string().optional(),
-        attachments: z.array(z.string()).optional(),
+        attachments: z.array(z.string()).optional()
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -141,21 +141,17 @@ export const ideasRouter = createTRPCRouter({
           })
         },
         authors: {
-          connectOrCreate: authors.map((a) => {
-            return {
-              where: { email: a },
-              create: { email: a }
-            };
-          }),
-          connect: {
-            id: ctx.session.user.id
+          connect: [...authors.map(
+            (a) => {
+              return { id: a };
+            },
+            ), { id: ctx.session.user.id }]
           }
-        }
       };
 
       return ctx.prisma.idea.create({
-          data: idea
-        })
+        data: idea
+      });
     }),
   updateWithContribution: protectedProcedure
     .input(

@@ -1,225 +1,168 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
-    provider = "prisma-client-js"
+  provider = "prisma-client-js"
 }
 
 datasource db {
-    provider = "postgresql"
-    // NOTE: When using postgresql, mysql or sqlserver, uncomment the @db.Text annotations in model Account below
-    // Further reading:
-    // https://next-auth.js.org/adapters/prisma#create-the-prisma-schema
-    // https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#string
-    url      = env("DATABASE_URL")
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Example {
-    id        String   @id @default(cuid())
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
-// Necessary for Next auth
 model Account {
-    id                String  @id @default(cuid())
-    userId            String
-    type              String
-    provider          String
-    providerAccountId String
-    refresh_token     String? // @db.Text
-    access_token      String? // @db.Text
-    expires_at        Int?
-    ext_expires_in    Int?
-    token_type        String?
-    scope             String?
-    id_token          String? // @db.Text
-    session_state     String?
-    user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  ext_expires_in    Int?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-    @@unique([provider, providerAccountId])
+  @@unique([provider, providerAccountId])
 }
 
 model Session {
-    id           String   @id @default(cuid())
-    sessionToken String   @unique
-    userId       String
-    expires      DateTime
-    user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-}
-
-enum Role {
-    USER
-    ADMIN
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model User {
-    id            String       @id @default(cuid())
-    name          String?
-    email         String?      @unique
-    emailVerified DateTime?
-    image         String?
-    accounts      Account[]
-    sessions      Session[]
-    details       UserDetails?
-    role          Role         @default(USER)
-    ideas         Idea[]       @relation(name: "ideaAuthors")
-    confirmed     Boolean      @default(false)
-    isBlocked     Boolean      @default(false)
-    anonymous     Boolean      @default(false)
-
-    Comment            Comment[]
-    IdeaToUser         IdeaToUser[]
-    createdByIdea      Idea[]              @relation(name: "createdByIdea")
-    updatedByIdea      Idea[]              @relation(name: "updatedByIdea")
-    viabilityRevisions ViabilityRevision[]
-    technicalRevisions TechnicalRevision[]
-
-    subscriptions IdeaSubscription[]
+  id                 String              @id @default(cuid())
+  name               String?
+  email              String?             @unique
+  emailVerified      DateTime?
+  image              String?
+  role               Role                @default(USER)
+  anonymous          Boolean             @default(false)
+  confirmed          Boolean             @default(false)
+  isBlocked          Boolean             @default(false)
+  accounts           Account[]
+  Comment            Comment[]
+  createdByIdea      Idea[]              @relation("createdByIdea")
+  updatedByIdea      Idea[]              @relation("updatedByIdea")
+  subscriptions      IdeaSubscription[]
+  IdeaToUser         IdeaToUser[]
+  sessions           Session[]
+  technicalRevisions TechnicalRevision[]
+  details            UserDetails?
+  viabilityRevisions ViabilityRevision[]
+  ideas              Idea[]              @relation("ideaAuthors")
 }
 
 model UserDetails {
-    id String @id @default(cuid())
-
-    firstName      String?
-    firstLastName  String?
-    secondLastName String?
-
-    language String @default("en")
-
-    user   User   @relation(fields: [userId], references: [id])
-    userId String @unique
+  id             String  @id @default(cuid())
+  firstName      String?
+  firstLastName  String?
+  secondLastName String?
+  userId         String  @unique
+  language       String  @default("en")
+  user           User    @relation(fields: [userId], references: [id])
 }
 
 model VerificationToken {
-    identifier String
-    token      String   @unique
-    expires    DateTime
+  identifier String
+  token      String   @unique
+  expires    DateTime
 
-    @@unique([identifier, token])
-}
-
-model IdeaCategory {
-    id String @id @default(cuid())
-
-    name  String
-    color String
-    image String?
-
-    ideas Idea[]
+  @@unique([identifier, token])
 }
 
 model LifeCycleGroup {
-    id String @id @default(cuid())
-
-    name      String
-    lifeCycle LifeCycle[]
+  id        String      @id @default(cuid())
+  name      String
+  lifeCycle LifeCycle[]
 }
 
 model LifeCycle {
-    id String @id @default(cuid())
-
-    name      String
-    isInitial Boolean
-
-    ideas             Idea[]
-    lifeCycleHistoric LifeCycleHistoric[]
-
-    LifeCycleGroupId String
-    LifeCycleGroup   LifeCycleGroup @relation(fields: [LifeCycleGroupId], references: [id])
+  id                String              @id @default(cuid())
+  name              String
+  isInitial         Boolean
+  LifeCycleGroupId  String
+  ideas             Idea[]
+  LifeCycleGroup    LifeCycleGroup      @relation(fields: [LifeCycleGroupId], references: [id])
+  lifeCycleHistoric LifeCycleHistoric[]
 }
 
 model LifeCycleHistoric {
-    id        String    @id @default(cuid())
-    statusId  String
-    status    LifeCycle @relation(fields: [statusId], references: [id])
-    ideaId    String
-    idea      Idea      @relation(fields: [ideaId], references: [id])
-    createdAt DateTime  @default(now())
-    userId    String
-}
-
-enum IdeaState {
-    PUBLISHED
-    DRAFT
-    DELETED
+  id        String    @id @default(cuid())
+  statusId  String
+  ideaId    String
+  createdAt DateTime  @default(now())
+  userId    String
+  idea      Idea      @relation(fields: [ideaId], references: [id])
+  status    LifeCycle @relation(fields: [statusId], references: [id])
 }
 
 model Idea {
-
-    // TODO add idea extra fields
-    id String @id @default(cuid())
-
-    createdAt   DateTime @default(now())
-    createdById String
-    createdBy   User     @relation(name: "createdByIdea", fields: [createdById], references: [id])
-
-    updatedAt   DateTime @updatedAt
-    updatedById String
-    updatedBy   User     @relation(name: "updatedByIdea", fields: [updatedById], references: [id])
-
-    title       String
-    description String  @db.Text
-    image       String?
-    attachments String[]
-
-    categoryId String
-    category   IdeaCategory @relation(fields: [categoryId], references: [id])
-    
-    tags   IdeaTag[] 
-    
-    languageId String
-    language Language @relation(fields: [languageId], references: [id])
-
-    authors User[] @relation("ideaAuthors")
-
-    state       IdeaState @default(DRAFT)
-    isPromising Boolean   @default(false)
-
-    statusId String
-    status   LifeCycle @relation(fields: [statusId], references: [id])
-
-    totalComments Int @default(0)
-    totalViews    Int @default(0)
-    totalLikes    Int @default(0)
-    totalVotes    Int @default(0)
-
-    comments          Comment[]
-    userInteractions  IdeaToUser[]
-    lifeCycleHistoric LifeCycleHistoric[]
-    subscriptions IdeaSubscription[]
+  id                String              @id @default(cuid())
+  createdAt         DateTime            @default(now())
+  createdById       String
+  updatedAt         DateTime            @updatedAt
+  updatedById       String
+  title             String
+  description       String
+  image             String?
+  categoryId        String
+  statusId          String
+  totalComments     Int                 @default(0)
+  totalLikes        Int                 @default(0)
+  totalViews        Int                 @default(0)
+  isPromising       Boolean             @default(false)
+  state             IdeaState           @default(DRAFT)
+  totalVotes        Int                 @default(0)
+  languageId        String
+  attachments       String[]
+  contestId         String?
+  comments          Comment[]
+  category          Category        @relation(fields: [categoryId], references: [id])
+  Contest           Contest?            @relation(fields: [contestId], references: [id])
+  createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
+  language          Language            @relation(fields: [languageId], references: [id])
+  status            LifeCycle           @relation(fields: [statusId], references: [id])
+  updatedBy         User                @relation("updatedByIdea", fields: [updatedById], references: [id])
+  subscriptions     IdeaSubscription[]
+  userInteractions  IdeaToUser[]
+  lifeCycleHistoric LifeCycleHistoric[]
+  tags              IdeaTag[]           @relation("IdeaToIdeaTag")
+  authors           User[]              @relation("ideaAuthors")
 }
 
 model ViabilityRevision {
-    id String @id @default(cuid())
-
-    revisorId String
-    revisor   User   @relation(fields: [revisorId], references: [id])
-
-    // Pending
+  id        String @id @default(cuid())
+  revisorId String
+  revisor   User   @relation(fields: [revisorId], references: [id])
 }
 
 model TechnicalRevision {
-    id String @id @default(cuid())
-
-    revisorId String
-    revisor   User   @relation(fields: [revisorId], references: [id])
-
-    // Pending
+  id        String @id @default(cuid())
+  revisorId String
+  revisor   User   @relation(fields: [revisorId], references: [id])
 }
 
 model IdeaToUser {
-    userId String
-    ideaId String
+  userId   String
+  ideaId   String
+  hasLiked Boolean
+  hasView  Boolean
+  hasVoted Boolean @default(false)
+  idea     Idea    @relation(fields: [ideaId], references: [id])
+  user     User    @relation(fields: [userId], references: [id])
 
-    hasLiked Boolean
-    hasView  Boolean
-    hasVoted Boolean @default(false)
-
-    idea Idea @relation(fields: [ideaId], references: [id])
-    user User @relation(fields: [userId], references: [id])
-
-    @@id([userId, ideaId])
+  @@id([userId, ideaId])
 }
 
 model Comment {
@@ -240,83 +183,81 @@ model Comment {
 }
 
 model Language {
-    id String @id @default(cuid())
-
-    name String
-    abbreviation String
-
-    ideas Idea[]
+  id           String @id @default(cuid())
+  name         String
+  abbreviation String
+  ideas        Idea[]
 }
 
 model IdeaTag {
-    id String @id @default(cuid())
-
-    name  String @unique
-
-    ideas Idea[]
+  id    String @id @default(cuid())
+  name  String @unique
+  ideas Idea[] @relation("IdeaToIdeaTag")
 }
 
 model IdeaSubscription {
+  userId String
+  ideaId String
+  active Boolean @default(false)
+  hard   Boolean @default(false)
+  soft   Boolean @default(false)
+  idea   Idea    @relation(fields: [ideaId], references: [id])
+  user   User    @relation(fields: [userId], references: [id])
 
-    active Boolean @default(false)
-
-    hard Boolean @default(false)
-    soft Boolean @default(false)
-
-    user   User   @relation(fields: [userId], references: [id])
-    userId String
-
-    ideaId String
-    idea   Idea   @relation(fields: [ideaId], references: [id])
-
-    @@id([userId, ideaId])
-}
-
-enum ContestVisibility {
-    PUBLIC
-    PRIVATE
+  @@id([userId, ideaId])
 }
 
 model Contest {
-    id String @id @default(cuid())
-
-    title String
-    description String @db.Text
-    additionalInformation String? @db.Text
-    privateIdeation Boolean @default(true)
-    
-    image String?
-    legalBases String?
-
-    roomId String
-    room Room @relation(fields: [roomId], references: [id])
-
-    categories ContestCategory[] 
-    visibility ContestVisibility @default(PRIVATE)
-
-    startDate DateTime
-    voteDate DateTime?
-    deliberationDate DateTime?
-    endDate DateTime
-
+  id                    String            @id @default(cuid())
+  title                 String
+  description           String
+  additionalInformation String?
+  privateIdeation       Boolean           @default(true)
+  image                 String?
+  legalBases            String?
+  roomId                String?
+  visibility            ContestVisibility @default(PRIVATE)
+  startDate             DateTime
+  voteDate              DateTime?
+  deliberationDate      DateTime?
+  endDate               DateTime
+  room                  Room?             @relation(fields: [roomId], references: [id])
+  ideas                 Idea[]
+  categories            Category[] 
 }
 
-model ContestCategory {
-    id String @id @default(cuid())
-
-    image String?
-
-    contestExclusive Boolean
-    roomExclusive Boolean
-    selectable Boolean
-
-    contests Contest[]
+model Category {
+  id               String    @id @default(cuid())
+  image            String?
+  name          String
+  contestExclusive Boolean
+  roomExclusive    Boolean
+  selectable       Boolean
+  color            String
+  contests         Contest[]
+  rooms            Room[]
+  ideas            Idea[] 
 }
 
-// This is just a basic object so we can already write contest CRUD logic with rooms, but it has to be actually done
 model Room {
-    id String @id @default(cuid())
-    name String
+  id      String    @id @default(cuid())
+  name    String
+  contest Contest[]
+  categories  Category[]
+}
 
-    contest Contest[]
+enum ContestVisibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum IdeaState {
+  PUBLISHED
+  DRAFT
+  DELETED
 }

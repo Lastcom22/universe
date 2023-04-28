@@ -1,0 +1,113 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCalendar, faLightbulb, faEye, faComment, faThumbsUp } from '@fortawesome/free-regular-svg-icons';
+import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
+import Button from '@/components/ui-component/Button';
+import { type ContestProps } from '../SideBarContestDetail';
+import { LinearProgress } from '@mui/material';
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+
+const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps; oneColumn: boolean }) => {
+  const t = useTranslations('Contest');
+
+  const totalInfo = contest.ideas?.reduce(
+    (acc, elem) => {
+      return { views: acc.views + elem.totalViews, comments: acc.comments + elem.totalComments, likes: acc.likes + elem.totalLikes };
+    },
+    { views: 0, comments: 0, likes: 0 }
+  );
+
+  const now = new Date();
+  const percent = ((now.getTime() - contest.startDate.getTime()) / (contest.endDate.getTime() - contest.startDate.getTime())) * 100;
+  const daysLeft = Math.ceil(( contest.endDate.getTime() - now.getTime()) / (1000 * 3600 * 24));
+
+  const contestCycle: ({ name: string; label: string, value: string } | undefined)[] = [
+    { name: 'start', label: t('start'), value: 'bg-primary' },
+    contest.voteDate ? { name: 'vote', label: t('vote'), value: contest.voteDate > now ? 'bg-primary' : 'bg-gray-500' } : undefined,
+    contest.deliberationDate ? { name: 'deliberation', label: t('deliberation'), value: contest.deliberationDate > now ? 'bg-primary' : 'bg-gray-500' } : undefined,
+    { name: 'end', label: t('end'), value: 'bg-gray-500' }
+  ];
+
+  const cicleInfo = contestCycle.reduce((acc, elem) => {
+    return elem !== undefined ? {
+      label: (acc.label + (acc.label !== "" ? "," : "") + elem?.label),
+      elements: [
+            ...acc.elements, 
+            <div key={elem.name} className="align-center flex flex-row items-center">
+              <span className={`m-1 rounded-full ${elem.value} h-2 w-2`}></span>
+              <span className="m-1 self-center text-xs text-slate-400">
+                {elem.name !== 'end' ? <FontAwesomeIcon icon={faChevronRight} /> : ''}
+              </span>
+            </div>
+            ]
+    } : acc
+
+  }, {label: "", elements: [] as JSX.Element[]})
+
+  return (
+    <div className="rounded border hover:shadow-md">
+      <Link href={`/contests/${contest?.id ?? ''}/view`}>
+        <div className={oneColumn ? "grid grid-cols-2 gap-4" : "grid grid-cols-1 mb-10"}>
+          <div className="h-48 overflow-hidden relative">
+            <div className="absolute top-5 rounded">
+                <FontAwesomeIcon icon={faTrophy} size="sm" className="bg-primary text-white p-3 ml-4" />
+            </div>
+            { contest.visibility === "PRIVATE" && 
+              <div className="absolute top-5 right-4">
+                  <span className="text-xs bg-primary text-white p-1 rounded">
+                    <FontAwesomeIcon icon={faLock} /> {t('private')}
+                  </span> 
+              </div>
+            }
+            { contest.room &&
+              <div className="absolute top-5  right-20 rounded">
+                <FontAwesomeIcon icon={faComment} size="sm" className="bg-primary text-white p-2 ml-4" title={contest.room.name} />
+             </div>
+            }
+            <Image alt={contest.title} src={contest.image || ''} width={600} height={0} className="w-full" />
+          </div>
+          <div>
+            <h2 className={oneColumn ? "mt-2 h-16 text-xl" : "mt-2 ml-5 text-xl"}>{contest.title}</h2>
+            <div className={oneColumn ? "mr-5 text-primary" : "mt-8 mx-auto text-primary w-11/12"}>
+              <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
+            </div>
+            <div className="flex flex-row justify-between	pr-8 pl-6 mt-3">
+              <div className="text-primary">
+                <FontAwesomeIcon icon={faCalendar} size="xs" className="m-auto" />
+                <span className="text-xs"> {daysLeft} {t('days_to_share_ideas')}</span>
+              </div>
+              <div className="flex flex-wrap flex-row items-center">
+                <span className={`m-1 h-2 w-2 text-xs mb-12`}>
+                  {cicleInfo.label}
+                </span>
+                {cicleInfo.elements}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 border-t-2 border-t-sky-500 bg-slate-100 py-4 px-4">
+          <div>
+            <FontAwesomeIcon icon={faLightbulb} size="sm" className="m-auto" />
+            <span className="border-r-2 border-gray-600 pr-5 font-bold"> {t('ideas')} {contest.ideas.length} </span>
+            <span className="pr-5 pl-5">
+              <FontAwesomeIcon icon={faEye} /> {totalInfo.views}
+            </span>
+            <span className="pr-5">
+              <FontAwesomeIcon icon={faComment} /> {totalInfo.comments}
+            </span>
+            <span>
+              <FontAwesomeIcon icon={faThumbsUp} /> {totalInfo.likes}
+            </span>
+          </div>
+          <div className="text-right">
+            <Button classButton="text-white" label={t('view_contest')} />
+          </div>
+        </div>
+      </Link>
+    </div>
+  );
+};
+
+export default PresentContestComponent;

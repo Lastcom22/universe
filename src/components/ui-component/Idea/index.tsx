@@ -1,5 +1,5 @@
 import { type Idea } from '@prisma/client';
-import type { User, IdeaCategory, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag } from '@prisma/client';
+import type { User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +9,7 @@ import NameWithInitial from '../NameWithInitial';
 
 export type IdeaView = (Idea & {
 	createdBy: User;
-	category: IdeaCategory;
+	category: Category;
 	status: LifeCycle;
 	comments: Comment[];
 	userInteractions: IdeaToUser[];
