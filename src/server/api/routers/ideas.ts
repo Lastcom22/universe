@@ -1,7 +1,5 @@
-import { prisma } from '@/server/db';
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
-import { IdeaView } from '@/components/ui-component/Idea';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure

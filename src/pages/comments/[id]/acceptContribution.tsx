@@ -4,7 +4,6 @@ import { type ReactElement } from 'react';
 import { type GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { useSession } from 'next-auth/react';
 import { api } from '@/utils/api';
 import UpdateIdea from '@/pages/ideas/update';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -15,13 +14,11 @@ import { type IdeaView } from '@/components/ui-component/Idea';
 
 const AcceptContribution = ({}) => {
   const router = useRouter();
-  const { data } = useSession();
-  const user = data?.user;
   const t = useTranslations("AcceptContribution");
   const [showAlert, setShowAlert] = useState(true);
   
   const contributionId = router.query.id as string;
-  const { data: commentData, isLoading: isLoadingComment } = api.comment.get.useQuery({ id: contributionId });
+  const { data: commentData } = api.comment.get.useQuery({ id: contributionId });
   
   const hideAlert = () => {
     setShowAlert(false)

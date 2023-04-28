@@ -20,8 +20,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import React from 'react';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
-import { IdeaTag } from '@prisma/client';
-import { values } from 'lodash';
+
 
 
 const UpdateIdea = ({idea} : {idea: IdeaView }) => {
@@ -198,7 +197,7 @@ const UpdateIdea = ({idea} : {idea: IdeaView }) => {
     setImage(fileList);
     // Display the new and old images
     const urlPromises = fileList.map((file) => {
-      return new Promise((res, rej) => {
+      return new Promise((res) => {
         const reader = new FileReader()
         reader.readAsDataURL(file)
         reader.onload = () => {

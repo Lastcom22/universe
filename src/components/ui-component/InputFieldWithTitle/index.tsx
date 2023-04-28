@@ -1,8 +1,7 @@
 import { TextField } from '@mui/material';
-import { useRef, type BaseSyntheticEvent } from 'react';
+import { type BaseSyntheticEvent } from 'react';
 import TitleRequired from '../TitleRequired';
 import Image from 'next/image';
-import ModalConfirmationDelete from '../ModalConfirmationDelete';
 import React from 'react';
 
 interface InputFieldWithTitleProps {
