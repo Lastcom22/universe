@@ -3,6 +3,7 @@ import { Autocomplete } from '@mui/material';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import Advice from './Advice';
 import TitleRequired from './TitleRequired';
+import Chip from '@mui/material/Chip';
 
 export type AutocompleteInput = {
   id: string;
@@ -11,7 +12,7 @@ export type AutocompleteInput = {
 
 interface AutocompleteWithTitleProps {
   id: string;
-  onChange: (event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => void;
+  onChange: (event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => void;
   multiple: boolean;
   options: AutocompleteInput[];
   value: AutocompleteInput[];
@@ -21,6 +22,7 @@ interface AutocompleteWithTitleProps {
   containerClassName?: string;
   required?: boolean;
   advice?: JSX.Element;
+  onDelete?: (value: AutocompleteInput) => void;
   isOptionEqualToValue?: (props: AutocompleteInput, value: AutocompleteInput) => boolean
 }
 
@@ -37,6 +39,7 @@ const AutocompleteWithTitle = React.forwardRef(
     containerClassName,
     required,
     advice,
+    onDelete,
     isOptionEqualToValue
   }: AutocompleteWithTitleProps) => {
     return (
@@ -52,6 +55,17 @@ const AutocompleteWithTitle = React.forwardRef(
           options={options}
           renderInput={renderInput}
           aria-required={required}
+
+          renderTags={(values) =>
+            values.map((value) => {
+              return <Chip
+                key={value.id}
+                label={value.label}
+                color={'secondary'}
+                onDelete={() => { onDelete?.(value); }}
+              />
+              }
+              )}
         />
         <p className="text-right text-[10px] text-primary ">{subtitle}</p>
 

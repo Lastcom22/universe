@@ -48,11 +48,11 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
   const categories: SelectInput[] = useMemo(() => {
     return (
       categoryData?.reduce(
-        (acc, item) => {
+        (acc: SelectInput[], item) => {
           return [...acc, { value: item.id, text: item.name }];
         },
         [{ value: null, text: t('category.description') }] as SelectInput[]
-      ) ?? []
+      ) ?? [] 
     );
   }, [categoryData, t]);
 
@@ -64,7 +64,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
           return [...acc, { value: item.id, text: item.name }];
         },
         [{ value: null, text: t('language.description') }] as SelectInput[]
-      ) ?? []
+      ) ?? [] 
     );
   }, [languageData, t]);
 
@@ -81,18 +81,6 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
       }) ?? []
     );
   }, [usersData]);
-
-  const fileNames = useMemo(() => {
-    return attachment.reduce((acc, item) => {
-      return acc + item.name;
-    }, ' ');
-  }, [attachment]);
-
-  const imagesNames = useMemo(() => {
-    return image.reduce((acc, item) => {
-      return acc + item.name;
-    }, ' ');
-  }, [image]);
 
   const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
     let imageUrl = '';
@@ -193,7 +181,6 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
           subtitle={t('addImage.subtitle')}
           type={'file'}
           onChange={onImageUpload}
-          fileNames={imagesNames}
           inputProps={{ multiple: false, accept: ['image/*'] }}
         />
         <Select
@@ -236,7 +223,6 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
           subtitle={t('addAttachment.subtitle')}
           type={'file'}
           onChange={onAttachmentUpload}
-          fileNames={fileNames}
           inputProps={{
             multiple: true,
             accept: FILETYPES_DOC

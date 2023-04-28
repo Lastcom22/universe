@@ -166,14 +166,20 @@ model IdeaToUser {
 }
 
 model Comment {
-  id             String   @id @default(cuid())
-  body           String
-  userId         String
-  ideaId         String
-  isContribution Boolean  @default(false)
-  createdAt      DateTime @default(now())
-  idea           Idea     @relation(fields: [ideaId], references: [id])
-  user           User     @relation(fields: [userId], references: [id])
+    id String @id @default(cuid())
+
+    body String @db.Text
+    isContribution Boolean   @default(false)
+
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    accepted Boolean @default(false)
+
+    ideaId String
+    idea   Idea   @relation(fields: [ideaId], references: [id])
+
+    createdAt DateTime @default(now())
 }
 
 model Language {
