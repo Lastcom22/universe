@@ -34,7 +34,7 @@ const AcceptContribution = ({}) => {
               <br/>
               <p>{t("paragraph_1_alert")}</p>
               <br/>
-              <p>{t("paragraoh_2_alert")}</p>
+              <p>{t("paragraph_2_alert")}</p>
             </div>
             <div>
               <FontAwesomeIcon onClick={hideAlert} icon={faXmark} className='text-cyan-700 hover:cursor-pointer' />
@@ -43,22 +43,18 @@ const AcceptContribution = ({}) => {
         </div>
         {commentData?.idea && (
           <div className="row flex">
-            <div className="w-2/5 mr-2 mt-5">
-              <div className="flex flex-row">
-                <div className="w-full rounded border border-l-4 border-y-0 border-r-0 border-primary bg-[#e8e8e8] p-8 text-sm shadow-md">
-                  <h1 className='pb-2'>{t("sugested_contribution")}</h1>
-                  <div className="mb-5 flex flex-row">
-                    <div className="flex-1 items-start text-secondary">{commentData?.user.name}</div>
-                    <div>
-                      <span className="ml-auto rounded bg-gray-100 p-1 text-xs text-black">
-                        {commentData?.createdAt.toLocaleDateString('es-ES')}
-                      </span>
-                    </div>
-                  </div>
-                  <hr />
-                  <div className="mt-2 flex flex-row">
-                    <p>{commentData?.body}</p>
-                  </div>
+            <div className="w-2/5 mr-2 mt-5 flex flex-row">
+              <div className="w-full rounded border border-l-4 border-y-0 border-r-0 border-primary bg-[#e8e8e8] p-8 text-sm shadow-md">
+                <h1 className='pb-2'>{t("sugested_contribution")}</h1>
+                <div className="mb-5 flex flex-row">
+                  <div className="flex-1 items-start text-secondary">{commentData?.user.name}</div>
+                  <span className="ml-auto rounded bg-gray-100 p-1 text-xs text-black">
+                    {commentData?.createdAt.toLocaleDateString('es-ES')}
+                  </span>
+                </div>
+                <hr />
+                <div className="mt-2 flex flex-row">
+                  <p>{commentData?.body}</p>
                 </div>
               </div>
             </div>

@@ -163,7 +163,7 @@
   "AcceptContribution": {
     "title_alert":"Pasos para añadir una contribucion",
     "paragraph_1_alert":"Edita alguno los campos de tu idea, intentando añadir los contenidos sugeridos.",
-    "paragraoh_2_alert":"Al actulaizar tu idea el autor de tu contribucion sera reconociido como contribuidor de la idea y su comentario se mostrará de manera resaltada.",
+    "paragraph_2_alert":"Al actualizar tu idea el autor de tu contribucion sera reconocido como contribuidor de la idea y su comentario se mostrará de manera resaltada.",
     "sugested_contribution":"Contribucion Sugerida"
   },
   "NotFoundPage": {

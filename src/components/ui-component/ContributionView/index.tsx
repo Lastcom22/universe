@@ -30,7 +30,7 @@ const ContributionView = ({comment}: Props) => {
           <div className="mb-5 flex flex-row">
             <div className="items-start text-secondary flex-1">{comment?.user.name}</div>
             <div>
-                {!comment?.accepted &&
+                {comment?.accepted &&
                   <span className="rounded bg-gray-100 p-1 px-2 text-xs text-black mr-1">{t("contribution-title-singular")} <FontAwesomeIcon icon={faCodePullRequest} size="xs" className="ml-auto mt-3 text-secondary" />
                   </span>
                 }

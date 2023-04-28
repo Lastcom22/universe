@@ -163,7 +163,7 @@
   "AcceptContribution": {
     "title_alert":"Steps to add a contribution",
     "paragraph_1_alert":"Edit some of the fields of your idea, trying to add the suggested content.",
-    "paragraoh_2_alert":"When updating your idea, the author of your contribution will be recognized as a contributor to the idea and their comment will be displayed in a highlighted way.",
+    "paragraph_2_alert":"When updating your idea, the author of your contribution will be recognized as a contributor to the idea and their comment will be displayed in a highlighted way.",
     "sugested_contribution":"Sugested Contribution"
   },
   "NotFoundPage": {

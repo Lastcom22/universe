@@ -134,12 +134,10 @@ export const commentRouter = createTRPCRouter({
         commentId: z.string(),
       })
     )
-    .mutation(async ({ ctx, input }) => {
+    .mutation(({ ctx, input }) => {
       const { commentId } = input;
 
-      return ctx.prisma.$transaction(async (tx) => {
-        
-        await tx.comment.update({
+        return ctx.prisma.comment.update({
           data: {
             isContribution: false
           },
@@ -148,6 +146,5 @@ export const commentRouter = createTRPCRouter({
           }
         });
         
-      });
     }),
 });
