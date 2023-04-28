@@ -8,7 +8,7 @@ import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import type { IdeaCategory } from '@prisma/client';
+import type { Category } from '@prisma/client';
 
 const AdminCategories = () => {
   const categories = api.category.getAll.useQuery();
@@ -42,7 +42,7 @@ const AdminCategories = () => {
       }
     }
   ];
-  const rows = categories.data as IdeaCategory[] | undefined;
+  const rows = categories.data as Category[] | undefined;
 
   return (
     <>
