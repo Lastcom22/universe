@@ -74,7 +74,10 @@ const AdminIdeas = () => {
     },
     { field: 'createdAt', headerName: 'Fecha de creación', type: 'Date' }
   ];
-  const rows = ideas.data;
+  let rows, total
+  if (ideas.data) {
+    [rows, total] = ideas.data;
+  }
 
   return (
     <>
@@ -87,6 +90,7 @@ const AdminIdeas = () => {
           initialState={initialState}
           pagination
           checkboxSelection
+          rowCount={total}
           columnVisibilityModel={{
             state: false
           }}

@@ -51,7 +51,7 @@ const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   );
 };
 
-const AdminDashboard = ({ ideasInfo, userInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo }) => {
+const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo, commentInfo: CommentInfo }) => {
   const items = [
     {
       title: 'ideas',
@@ -82,10 +82,9 @@ const AdminDashboard = ({ ideasInfo, userInfo }: { ideasInfo: IdeasInfo; userInf
       link: '/admin/comments',
       icon: <FontAwesomeIcon icon={faComment} />,
       info: [
-        { label: 'Comentarios totales', value: 24 },
-        { label: 'Comentarios publicados en perfiles de usuarios', value: 22 },
-        { label: 'Comentarios publicados en ideas', value: 2 },
-        { label: 'Comentarios publicados en problemas', value: 5 }
+        { label: 'Comentarios totales', value: commentInfo.total },
+        { label: 'Comentarios publicados en perfiles de usuarios', value: commentInfo.inUser },
+        { label: 'Comentarios publicados en ideas', value: commentInfo.inIdeas }
       ]
     },
     {
@@ -134,10 +133,16 @@ interface UserInfo {
   withSpecialRoles: number;
 }
 
-const Admin = ({ ideasInfo, userInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo }) => {
+interface CommentInfo {
+  total: number;
+  inUser: number;
+  inIdeas: number;
+}
+
+const Admin = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo, commentInfo: CommentInfo }) => {
   return (
     <>
-      <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} />
+      <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} />
     </>
   );
 };
@@ -170,6 +175,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       isBlocked: true
     }
   });
+
+  const comments = await prisma.comment.count()
 
   const confirmedUsers = users.reduce((acc, user) => {
     if (!user.confirmed) return acc;
@@ -207,11 +214,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     withSpecialRoles: 0
   };
 
+  const commentInfo: CommentInfo = {
+    total: comments,
+    inIdeas: comments,
+    inUser: 0
+  }
+
   return {
     props: {
       messages,
       ideasInfo,
-      userInfo
+      userInfo,
+      commentInfo
     }
   };
 }

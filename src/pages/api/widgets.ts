@@ -3,7 +3,7 @@ export const config = {
 }
 export default function handler() {
   const widgetsEntries = {
-    '/': ['slideVideo']
+    '/': [{type:'slideVideo', title: {es: "Bienvenido a #Innova", en: "Welcome to #Innova"}}]
   };
 
   return new Response(
