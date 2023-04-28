@@ -38,7 +38,7 @@ const Select = React.forwardRef(
             className ?? ''
           }`}
           onChange={(ev) => {
-            if (onChange) onChange(ev.target.value);
+            onChange?.(ev.target.value);
           }}
           name=""
           id={id}

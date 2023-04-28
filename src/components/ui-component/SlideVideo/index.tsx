@@ -8,8 +8,9 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 const videoUrl = '/assets/videos/video-slide.mp4'
 
 
-const SlideVideo = () => {
+const SlideVideo = ({widget}: {widget: {type: string, title: {es: string, en:string}}}) => {
     const t = useTranslations("Home")
+    
     return (
         <div className="rounded-none bg-cover bg-no-repeat mt-20 overflow-hidden">
         <Video url={videoUrl}/>
@@ -29,7 +30,6 @@ const SlideVideo = () => {
   
   SlideVideo.messages = ['Home'];
 
-  
   export async function getStaticProps({ locale }: GetStaticPropsContext) {
     const messages = await getLocaleMessages(locale, SlideVideo.messages);
     return {
