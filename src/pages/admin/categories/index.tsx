@@ -42,7 +42,7 @@ const AdminCategories = () => {
       }
     }
   ];
-  const rows = categories.data as Category[] | undefined;
+  const rows = categories.data;
 
   return (
     <>
