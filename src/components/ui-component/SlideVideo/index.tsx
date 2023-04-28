@@ -8,7 +8,7 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 const videoUrl = '/assets/videos/video-slide.mp4'
 
 
-const SlideVideo = ({widget}: {widget: {type: string, title: {es: string, en:string}}}) => {
+const SlideVideo = ({}: {widget: {type: string, title: {es: string, en:string}}}) => {
     const t = useTranslations("Home")
     
     return (

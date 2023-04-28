@@ -1,6 +1,5 @@
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { api } from '@/utils/api';
 import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -8,8 +7,6 @@ import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import type { Idea, User } from '@prisma/client';
-import Link from 'next/link';
 
 const AdminExpertArea = () => {
   const evaluations = {

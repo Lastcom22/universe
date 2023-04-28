@@ -8,7 +8,6 @@ import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import type { Category } from '@prisma/client';
 
 const AdminCategories = () => {
   const categories = api.category.getAll.useQuery();
