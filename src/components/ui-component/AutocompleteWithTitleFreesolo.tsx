@@ -3,6 +3,7 @@ import { Autocomplete } from '@mui/material';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import Advice from './Advice';
 import TitleRequired from './TitleRequired';
+import Chip from '@mui/material/Chip';
 
 interface AutocompleteWithTitleFreesoloProps {
   id: string;
@@ -16,6 +17,7 @@ interface AutocompleteWithTitleFreesoloProps {
   containerClassName?: string;
   required?: boolean;
   advice?: JSX.Element;
+  onDelete?: (value: string) => void;
   isOptionEqualToValue?: (props: string, value: string) => boolean
 }
 
@@ -32,6 +34,7 @@ const AutocompleteWithTitleFreesolo = React.forwardRef(
     containerClassName,
     required,
     advice,
+    onDelete,
     isOptionEqualToValue
   }: AutocompleteWithTitleFreesoloProps) => {
     return (
@@ -48,6 +51,17 @@ const AutocompleteWithTitleFreesolo = React.forwardRef(
           options={options}
           renderInput={renderInput}
           aria-required={required}
+
+          renderTags={(values) =>
+            values.map((value) => {
+              return <Chip
+                key={value}
+                label={value}
+                color={'secondary'}
+                onDelete={() => { onDelete?.(value); }}
+              />
+              }
+              )}
         />
         <p className="text-right text-[10px] text-primary ">{subtitle}</p>
 

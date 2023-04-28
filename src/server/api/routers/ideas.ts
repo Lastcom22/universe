@@ -210,11 +210,11 @@ export const ideasRouter = createTRPCRouter({
         authors: {
           connectOrCreate: data.listToAddAuthors.map((a) => {
             return {
-              where: { email: a },
-              create: { email: a }
+              where: { id: a },
+              create: { id: a }
             };
           }),
-          disconnect: data.listToDeleteAuthors?.map((a) => {return {email: a}})
+          disconnect: data.listToDeleteAuthors?.map((a) => {return {id: a}})
         }
       };
 
