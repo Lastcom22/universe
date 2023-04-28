@@ -49,7 +49,7 @@ export const contestRouter = createTRPCRouter({
       include: {
         categories: true,
         ideas: true,
-        room : true
+        room: true
       }
     });
   }),
@@ -76,17 +76,24 @@ export const contestRouter = createTRPCRouter({
 
       const contest = {
         ...data,
-        room: {
-          connect: {
-            id: roomId
-          }
-        },
         categories: {
           connect: categories.map((c) => ({ id: c }))
         }
       };
 
-      return ctx.prisma.contest.create({ data: contest });
+      const contestWithRoom =
+        roomId !== undefined && roomId !== ""
+          ? {
+              ...contest,
+              room: {
+                connect: {
+                  id: roomId
+                }
+              }
+            }
+          : contest;
+
+      return ctx.prisma.contest.create({ data: contestWithRoom });
     }),
   update: protectedProcedure
     .input(

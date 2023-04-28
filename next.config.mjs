@@ -20,5 +20,11 @@ const config = {
     locales: ["en"],
     defaultLocale: "en",
   },
+  images: {
+    domains: [
+      "storage.googleapis.com"
+    ],
+    minimumCacheTTL: 1500000
+  }
 };
 export default config;

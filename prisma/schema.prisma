@@ -81,14 +81,6 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-model IdeaCategory {
-  id    String  @id @default(cuid())
-  name  String
-  color String
-  image String?
-  ideas Idea[]
-}
-
 model LifeCycleGroup {
   id        String      @id @default(cuid())
   name      String
@@ -136,7 +128,7 @@ model Idea {
   attachments       String[]
   contestId         String?
   comments          Comment[]
-  category          IdeaCategory        @relation(fields: [categoryId], references: [id])
+  category          Category        @relation(fields: [categoryId], references: [id])
   Contest           Contest?            @relation(fields: [contestId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
   language          Language            @relation(fields: [languageId], references: [id])
@@ -225,22 +217,27 @@ model Contest {
   endDate               DateTime
   room                  Room?             @relation(fields: [roomId], references: [id])
   ideas                 Idea[]
-  categories            ContestCategory[] @relation("ContestToContestCategory")
+  categories            Category[] 
 }
 
-model ContestCategory {
+model Category {
   id               String    @id @default(cuid())
   image            String?
+  name          String
   contestExclusive Boolean
   roomExclusive    Boolean
   selectable       Boolean
-  contests         Contest[] @relation("ContestToContestCategory")
+  color            String
+  contests         Contest[]
+  rooms            Room[]
+  ideas            Idea[] 
 }
 
 model Room {
   id      String    @id @default(cuid())
   name    String
   contest Contest[]
+  categories  Category[]
 }
 
 enum ContestVisibility {

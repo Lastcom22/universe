@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import Layout from '@/layout';
 import { type ReactElement, useState, useMemo } from 'react';
-import { getLocaleMessages } from '@/utils/messages';
+import { getUserLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import SearchContest from '@/components/ui-component/SearcherContest/SearchContest';
+import { type GetServerSidePropsContext } from 'next';
 
 const Contests = ({}) => {
   const [status, setStatus] = useState<string[]>([]);
@@ -58,8 +59,8 @@ Contests.messages = ['Contest', ...Layout.messages];
 
 export default Contests;
 
-export async function getServerSideProps() {
-  const messages = await getLocaleMessages('en', Contests.messages);
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, Contests.messages);
 
   return {
     props: {

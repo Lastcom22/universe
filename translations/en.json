@@ -103,7 +103,9 @@
       "paraph_1":"The users added as authors will be notified and from that moment they will be able to edit the idea.",
       "strong":"Important:",
       "paraph_2":"You can not add new authors once the idea has been published."
-    }
+    },
+    "upload_image_error": "There was an error uploading the image, please try again.",
+    "upload_attachments_error": "There was an error uploading the attachments, please try again."
   },
   "NotFoundPage": {
     "title": "Not found",
@@ -270,5 +272,63 @@
     "ideas": "Ideas: ",
     "view_contest": "View contest",
     "private": "Private"
+  }, 
+  "CreateContest": {
+    "title": {
+      "title": "Title"
+    },
+    "description": {
+      "title": "Description",
+      "description": "Add contest description"
+    },
+    "additionalInformation": {
+      "title": "Additional information",
+      "description": "Add additional description"
+    },
+    "room": {
+      "title": "Room",
+      "description": "Choose a room",
+      "subtitle": "Select a room to restrict the contest to users in that room"
+    },
+    "addImage": {
+      "title": "Contest image",
+      "subtitle": "Recommended size 1280px x 450px"
+    },
+    "addLegalBases": {
+      "title": "Legal Bases"
+    },
+    "startDate": {
+      "title": "Start date"
+    },
+    "endDate": {
+      "title": "End date"
+    },
+    "voteDate": {
+      "title": "Vote date",
+      "subtitle": "(optional) In this phase you will not be able to share new ideas or modify the participating ideas. You will only be able to vote on ideas"
+    },
+    "deliberationDate": {
+      "title": "Deliberation Date",
+      "subtitle": "(optional): In this phase you will not be able to share new ideas, nor modify or vote on the participating ideas. During this phase the winners are decided."
+    },
+    "category": {
+      "title": "Category",
+      "description": "Write category name"
+    },
+    "visibility": {
+      "title": "Visibility",
+      "subtitle": "A private contest will only be visible to users who have the access link to the contest.",
+      "public": "Public",
+      "private": "Private"
+    },
+    "privateIdeation": {
+      "true" : "Yes",
+      "false": "No",
+      "title": "Private ideation",
+      "subtitle": "The ideas will only be shown to the admin and the owner of the contest, the rest will only see their own ideas"
+    },
+    "save": "Save",
+    "upload_image_error": "There was an error uploading the image, please try again.",
+    "upload_legal_bases_error": "There was an error uploading the legal bases, please try again."
   }
 }
