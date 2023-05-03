@@ -15,7 +15,7 @@ import { IdeaState } from '@prisma/client';
 interface DashboardItemInfo {
   label: string;
   value?: number;
-  link?: string
+  link?: string;
 }
 interface DashboardItemProps {
   title: string;
@@ -35,15 +35,22 @@ const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
         </div>
         <div>
           {info.map((item) => {
-            return <React.Fragment key={`${title}-${item.label}`}>
-              {item.link && ( 
-                <Link href={item.link} className={'m-2 text-sm block hover:underline hover:text-orange-400'}>
-                  {item.label}{item.value !== undefined ? ':':''} {item.value}
-                </Link>)}
-                {!item.link && (<p className={'m-2 text-sm'}>
-                  {item.label}{item.value !== undefined ? ':':''} {item.value}
-                </p>)}              
-            </React.Fragment>
+            return (
+              <React.Fragment key={`${title}-${item.label}`}>
+                {item.link && (
+                  <Link href={item.link} className={'m-2 block text-sm hover:text-orange-400 hover:underline'}>
+                    {item.label}
+                    {item.value !== undefined ? ':' : ''} {item.value}
+                  </Link>
+                )}
+                {!item.link && (
+                  <p className={'m-2 text-sm'}>
+                    {item.label}
+                    {item.value !== undefined ? ':' : ''} {item.value}
+                  </p>
+                )}
+              </React.Fragment>
+            );
           })}
         </div>
       </div>
@@ -58,10 +65,10 @@ const AdminDashboard = ({ ideasInfo, userInfo }: { ideasInfo: IdeasInfo; userInf
       link: '/admin/ideas',
       icon: <FontAwesomeIcon icon={faLightbulb} />,
       info: [
-        { label: 'Publicadas', value: ideasInfo.published, link: "/admin/ideas?published=true" },
-        { label: 'Ideas en borrador', value: ideasInfo.draft, link: "/admin/ideas?draft=true" },
-        { label: 'Borradas', value: ideasInfo.deleted, link: "/admin/ideas?deleted=true" },
-        { label: 'Ideas prometedoras', value: ideasInfo.promising, link: "/admin/ideas?promising=true" }
+        { label: 'Publicadas', value: ideasInfo.published, link: '/admin/ideas?published=true' },
+        { label: 'Ideas en borrador', value: ideasInfo.draft, link: '/admin/ideas?draft=true' },
+        { label: 'Borradas', value: ideasInfo.deleted, link: '/admin/ideas?deleted=true' },
+        { label: 'Ideas prometedoras', value: ideasInfo.promising, link: '/admin/ideas?promising=true' }
       ]
     },
     {
@@ -107,7 +114,7 @@ const AdminDashboard = ({ ideasInfo, userInfo }: { ideasInfo: IdeasInfo; userInf
         { label: 'Páginas' },
         { label: 'Repositorios' },
         { label: 'Elementos del menú' },
-        { label: 'Elementos del pie de página' },
+        { label: 'Elementos del pie de página' }
       ]
     }
   ];
@@ -171,25 +178,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const confirmedUsers = users.reduce((acc, user) => {
-    if (!user.confirmed) return acc;
-    return acc + 1;
-  }, 0);
-  const noConfirmedUsers = users.reduce((acc, user) => {
-    if (user.confirmed) return acc;
-    return acc + 1;
-  }, 0);
-  const anonymousUsers = users.reduce((acc, user) => {
-    if (!user.anonymous) return acc;
-    return acc + 1;
-  }, 0);
-  const blockedUsers = users.reduce((acc, user) => {
-    if (!user.isBlocked) return acc;
-    return acc + 1;
-  }, 0);
-  const totalUsers = users.reduce((acc, _) => {
-    return acc + 1;
-  }, 0);
+  const usersInfo: UserInfo = users.reduce(
+    (acc, user) => {
+      return {
+        confirmed: user.confirmed ? acc.confirmed + 1 : acc.confirmed,
+        noConfirmed: !user.confirmed ? acc.noConfirmed + 1 : acc.confirmed,
+        anonymous: user.anonymous ? acc.anonymous + 1 : acc.anonymous,
+        blocked: user.isBlocked ? acc.blocked + 1 : acc.blocked,
+        total: acc.total + 1,
+        withSpecialRoles: 0
+      };
+    },
+    { confirmed: 0, noConfirmed: 0, anonymous: 0, blocked: 0, total: 0, withSpecialRoles: 0 }
+  );
 
   const ideasInfo: IdeasInfo = {
     published: ideas.find((idea) => idea.state === IdeaState.PUBLISHED)?._count.state ?? 0,
@@ -198,20 +199,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     promising: 0
   };
 
-  const userInfo: UserInfo = {
-    total: totalUsers,
-    confirmed: confirmedUsers,
-    noConfirmed: noConfirmedUsers,
-    anonymous: anonymousUsers,
-    blocked: blockedUsers,
-    withSpecialRoles: 0
-  };
-
   return {
     props: {
       messages,
       ideasInfo,
-      userInfo
+      usersInfo
     }
   };
 }
