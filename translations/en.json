@@ -321,8 +321,12 @@
     "ideaCounter":"Ideas",
     "finished":"Finished contest",
     "next-concurso-ideas": "Soon you will be able to post your ideas",
-    "contest-days-left": "days for the contest to start",
+    "contest-time-left": "for the contest to start",
     "button":"Share idea",
+    "lastest-ideas":"No results found",
+    "lastest-ideas-title":"Latest ideas",
+    "winner-idea-title":"Winner idea",
+    "contest-days-left": "days for the contest to start",
     "active-contest": "Active",
     "planned-contest": "Planned",
     "finished-contest": "Finished",
@@ -334,7 +338,37 @@
     "days_to_share_ideas": "days to share ideas",
     "ideas": "Ideas: ",
     "view_contest": "View contest",
-    "private": "Private"
+    "private": "Private",
+    "contestStage":{
+      "title":" Contest Phases",
+      "subtitleNext":" for the start of the contest",
+      "subtitleActive":" left for the contest to end",
+      "subtitleFinished":" Contest ended",
+      "minutes":" minutes ",
+      "hours":" hours ",
+      "hour":" hour",
+      "days":" days",
+      "day":" day",
+      "months":" months",
+      "month":" month",
+      "start":"Start, ",
+      "voting":"Voting, ",
+      "deliberation":"Deliberation, ",
+      "end":"End",
+      "barTitle":{
+        "ended":"Ended",
+        "planned":"Planned",
+        "active":"Start Phase",
+        "vote":"Voting",
+        "deliberating":"Deliberation"
+      }
+    },
+    "visibilityStatus":{
+      "button":"Private",
+      "title":"Privacity",
+      "rooms":"Explore rooms"
+    }
+   
   }, 
   "CreateContest": {
     "title": {

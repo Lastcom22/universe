@@ -321,20 +321,53 @@
     "ideaCounter":"Ideas ",
     "finished":"Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
-    "contest-days-left": "días para que empiece el concurso",
+    "contest-time-left": "para que empiece el concurso",
     "button":"Comparte tu idea",
+    "lastest-ideas":"No results found",
+    "lastest-ideas-title":"Ideas más recientes",
+    "winner-idea-title":"Idea ganadora",
+    "contestStage":{
+      "title":"Fase del concurso",
+      "subtitleNext":" para el inicio del concurso",
+      "subtitleActive":" para que termine el concurso",
+      "subtitleFinished":"Concurso finalizado ",
+      "minutes":" minutos ",
+      "hours":" horas ",
+      "hour":" hora ",
+      "days":" dias",
+      "day":" dia",
+      "months":" meses",
+      "month":" mes",
+      "lastest-ideas":"Lo sentimos, no hay resultados para tu búsqueda",
+      "start":"Inicio, ",
+      "voting":"Votación, ",
+      "deliberation":"Deliberación, ",
+      "end":"Final",
+      "barTitle":{
+        "ended":"Final",
+        "planned":"Planificado",
+        "active":"Inicio"
+      }
+    },
+    "visibilityStatus":{
+      "Button":"Privado",
+      "title":"Privacidad",
+      "rooms":"Explorar salas"
+    },
+    "contest-days-left": "días para que empiece el concurso",
     "active-contest": "Activo",
     "planned-contest": "Proximo",
     "finished-contest": "Finalizado",
     "by-contest-type": "Por tipo de concurso",
     "start": "Inicio",
-    "vote": "Votación",
     "deliberation": "Deliberación",
     "end": "Final",
     "days_to_share_ideas": "días para compartir ideas",
     "ideas": "Ideas: ",
     "view_contest": "Ver concurso",
-    "private": "Privado"
+    "private": "Privado",
+    "vote": "Votación",
+    "deliberating":"Deliberación"
   },
   "CreateContest": {
     "title": {

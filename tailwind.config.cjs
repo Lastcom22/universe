@@ -14,6 +14,7 @@ const config = {
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']
       }
+      
     }
   },
   plugins: [
