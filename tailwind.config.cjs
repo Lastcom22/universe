@@ -30,6 +30,9 @@ const config = {
       addComponents({
         '.btn': {
           fontWeight: '600'
+        },
+        '.label-text': {
+          fontSize: '10px'
         }
       });
     })

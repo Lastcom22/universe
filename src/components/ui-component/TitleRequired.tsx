@@ -10,7 +10,7 @@ const TitleRequired = ({ id, label, required }: TitleRequiredProps) => {
   return (
     <>
       {!!label && (
-        <label htmlFor={id} className="block font-semibold">
+        <label htmlFor={id} className="block font-semibold mb-2">
           {required ? (
             <abbr title="necesario" className="cursor-help">
               *

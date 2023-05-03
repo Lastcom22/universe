@@ -12,7 +12,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { IdeaCategory, LifeCycle, User } from '@prisma/client';
+import type { Category, LifeCycle, User } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 
@@ -61,7 +61,7 @@ const AdminIdeas = () => {
     {
       field: 'category',
       headerName: 'Categoría',
-      valueFormatter(params: GridValueFormatterParams<IdeaCategory>) {
+      valueFormatter(params: GridValueFormatterParams<Category>) {
         return params.value.name;
       }
     },
@@ -74,7 +74,10 @@ const AdminIdeas = () => {
     },
     { field: 'createdAt', headerName: 'Fecha de creación', type: 'Date' }
   ];
-  const rows = ideas.data;
+  let rows, total
+  if (ideas.data) {
+    [rows, total] = ideas.data;
+  }
 
   return (
     <>
@@ -87,6 +90,7 @@ const AdminIdeas = () => {
           initialState={initialState}
           pagination
           checkboxSelection
+          rowCount={total}
           columnVisibilityModel={{
             state: false
           }}

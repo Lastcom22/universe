@@ -73,7 +73,9 @@ export const ideasRouter = createTRPCRouter({
         status: true,
         comments: true,
         userInteractions: true,
-        createdBy: true
+        createdBy: true,
+        authors: true,
+        tags: true
       }
     });
   }),
@@ -88,7 +90,7 @@ export const ideasRouter = createTRPCRouter({
         authors: z.array(z.string()),
         state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
         image: z.string().optional(),
-        attachments: z.array(z.string()).optional(),
+        attachments: z.array(z.string()).optional()
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -139,20 +141,107 @@ export const ideasRouter = createTRPCRouter({
           })
         },
         authors: {
-          connectOrCreate: authors.map((a) => {
-            return {
-              where: { email: a },
-              create: { email: a }
-            };
-          }),
-          connect: {
-            id: ctx.session.user.id
+          connect: [...authors.map(
+            (a) => {
+              return { id: a };
+            },
+            ), { id: ctx.session.user.id }]
           }
-        }
       };
 
       return ctx.prisma.idea.create({
-          data: idea
+        data: idea
+      });
+    }),
+  updateWithContribution: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        title: z.string(),
+        description: z.string(),
+        categoryId: z.string(),
+        languageId: z.string(),
+        tags: z.array(z.string()), // ['michis', 'michi']
+        authors: z.array(z.string()),
+        state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
+        image: z.string().optional(),
+        attachments: z.array(z.string()).optional(),
+        contributionId: z.string(),
+        listToDeleteTags: z.array(z.string()),
+        listToAddTags: z.array(z.string()),
+        listToDeleteAuthors: z.array(z.string()),
+        listToAddAuthors: z.array(z.string()),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { id, categoryId, languageId, contributionId, ...data } = input;
+
+      const idea = {
+        ...data,
+        createdBy: {
+          connect: {
+            id: ctx.session.user.id
+          }
+        },
+        updatedBy: {
+          connect: {
+            id: ctx.session.user.id
+          }
+        },
+        category: {
+          connect: {
+            id: categoryId
+          }
+        },
+        language: {
+          connect: {
+            id: languageId
+          }
+        },
+        tags: {
+          connectOrCreate: data.listToAddTags.map((t) => {
+            return {
+              where: { name: t },
+              create: { name: t }
+            };
+          }),
+          disconnect: data.listToDeleteTags?.map((t) => {return {name: t}}),
+        },
+        authors: {
+          connectOrCreate: data.listToAddAuthors.map((a) => {
+            return {
+              where: { id: a },
+              create: { id: a }
+            };
+          }),
+          disconnect: data.listToDeleteAuthors?.map((a) => {return {id: a}})
+        }
+      };
+
+      await ctx.prisma.idea.update({
+          data: {
+            title: data.title,
+            description: data.description,
+            categoryId: categoryId,
+            languageId: languageId,
+            state: data.state,
+            image: data.image,
+            attachments: data.attachments,
+            tags: idea.tags,
+            authors: idea.authors
+          },
+          where: {
+            id: id
+          }
+        });
+
+        return ctx.prisma.comment.update({
+          data: {
+            accepted: true
+          },
+          where: {
+            id: contributionId
+          }
         })
     }),
   increaseViews: protectedProcedure

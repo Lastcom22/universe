@@ -81,14 +81,6 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-model IdeaCategory {
-  id    String  @id @default(cuid())
-  name  String
-  color String
-  image String?
-  ideas Idea[]
-}
-
 model LifeCycleGroup {
   id        String      @id @default(cuid())
   name      String
@@ -135,7 +127,7 @@ model Idea {
   languageId        String
   attachments       String[]
   comments          Comment[]
-  category          IdeaCategory        @relation(fields: [categoryId], references: [id])
+  category          Category        @relation(fields: [categoryId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
   language          Language            @relation(fields: [languageId], references: [id])
   status            LifeCycle           @relation(fields: [statusId], references: [id])
@@ -173,14 +165,20 @@ model IdeaToUser {
 }
 
 model Comment {
-  id             String   @id @default(cuid())
-  body           String
-  userId         String
-  ideaId         String
-  isContribution Boolean  @default(false)
-  createdAt      DateTime @default(now())
-  idea           Idea     @relation(fields: [ideaId], references: [id])
-  user           User     @relation(fields: [userId], references: [id])
+    id String @id @default(cuid())
+
+    body String @db.Text
+    isContribution Boolean   @default(false)
+
+    user   User   @relation(fields: [userId], references: [id])
+    userId String
+
+    accepted Boolean @default(false)
+
+    ideaId String
+    idea   Idea   @relation(fields: [ideaId], references: [id])
+
+    createdAt DateTime @default(now())
 }
 
 model Language {
@@ -224,7 +222,7 @@ model Contest {
   endDate               DateTime
   room                  Room?             @relation(fields: [roomId], references: [id])
   ideas                 IdeaToContest[]
-  categories            ContestCategory[] @relation("ContestToContestCategory")
+  categories            Category[]
 }
 
 model IdeaToContest {
@@ -237,19 +235,25 @@ model IdeaToContest {
   @@id([ideaId, contestId])
 }
 
-model ContestCategory {
+
+model Category {
   id               String    @id @default(cuid())
   image            String?
+  name          String
   contestExclusive Boolean
   roomExclusive    Boolean
   selectable       Boolean
-  contests         Contest[] @relation("ContestToContestCategory")
+  color            String
+  contests         Contest[]
+  rooms            Room[]
+  ideas            Idea[] 
 }
 
 model Room {
   id      String    @id @default(cuid())
   name    String
   contest Contest[]
+  categories  Category[]
 }
 
 enum ContestVisibility {

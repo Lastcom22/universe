@@ -1,54 +1,66 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import Layout from '@/layout';
 import { type ReactElement, useState, useMemo } from 'react';
-import { getLocaleMessages } from '@/utils/messages';
-import { useTranslations } from 'next-intl';
+import { getUserLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
-import PaginationButton from '@/components/ui-component/PaginationButton';
-import { faAngleRight, faAngleLeft, faAnglesRight, faAnglesLeft } from '@fortawesome/free-solid-svg-icons';
-import { useRouter } from 'next/router';
-import { type Prisma} from '@prisma/client';
 import SearchContest from '@/components/ui-component/SearcherContest/SearchContest';
-
-type ContestWhereInput = Prisma.ContestWhereInput
-type ContestOrderByWithRelationInput = Prisma.ContestOrderByWithRelationInput
+import { type GetServerSidePropsContext } from 'next';
 
 const Contests = ({}) => {
+  const [status, setStatus] = useState<string[]>([]);
 
-  const { data, isLoading } = api.contest.getAll.useQuery();
+  type DateFilter = { gte?: Date; lte?: Date };
+  type StatusFilterType = {
+    startDate?: DateFilter;
+    endDate?: DateFilter;
+    AND?: {
+      startDate?: DateFilter;
+      endDate?: DateFilter;
+    }[];
+  };
 
+  const queries = useMemo(() => {
+    const now = new Date();
+    return {
+      active: { AND: [{ startDate: { lte: now } }, { endDate: { gte: now } }] },
+      past: { endDate: { lte: now } },
+      next: { startDate: { gte: now } }
+    } as { [name: string]: StatusFilterType };
+  }, []);
+
+  const queryFilter = useMemo(() => {
+    return status.length > 0
+      ? status.reduce(
+          (acc, st) => ({ OR: [...acc.OR, ...(([queries[st]] ?? []) as StatusFilterType[])]}),
+          { OR: [] as StatusFilterType[] }
+        )
+      : undefined;
+  }, [status, queries]);
+
+  const { data, isLoading } = api.contest.getAll.useQuery({ filters: queryFilter });
+
+  const filterStatusChange = (value: string) => {
+    setStatus((prevStatus) => {
+      return prevStatus.includes(value) ? prevStatus.filter((status) => status !== value) : [...prevStatus, value];
+    });
+  };
   return (
     <div className="w-full max-w-6xl">
-      {
-        <>
-          <SearchContest
-            details={data!}
-            loading={isLoading}
-          />
-        </>
-      }
+      <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} />
     </div>
   );
 };
 
-// 1. getLayout, this defines the type of layout to use: main,minimal,noauth
 Contests.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-// 2. messages, this is an array that defines the available list of namespaces for fetching messages
 Contests.messages = ['Contest', ...Layout.messages];
 
 export default Contests;
 
-// 3. getStaticProps, this allows us to provide props from the server
-// these props MUST be serializable, and are used to generate a static page
-// examples of this could be provide an idea data from database for the view page,
-// which will make the page static and cacheable
-// messages are a good prop to pass through this function too.
-
-export async function getServerSideProps() {
-  const messages = await getLocaleMessages('en', Contests.messages);
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, Contests.messages);
 
   return {
     props: {

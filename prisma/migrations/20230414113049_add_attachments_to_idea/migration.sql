@@ -1,2 +1,2 @@
--- AlterTable
--- ALTER TABLE "Idea" ADD COLUMN     "attachments" TEXT[];
+-- -- AlterTable
+ALTER TABLE "Idea" ADD COLUMN     "attachments" TEXT[];

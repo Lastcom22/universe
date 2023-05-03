@@ -1,6 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp, faLightbulb } from '@fortawesome/free-regular-svg-icons';
-import type { Contest, Idea } from '@prisma/client';
 import { type SizeProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import type { ContestProps } from '@/pages/contests/[id]/view'; 
@@ -37,7 +36,7 @@ const ContestStatisticsBar = ({ contest, textBlack, size }: Props) => {
             <FontAwesomeIcon icon={faComment} size={size} /> {totalInfo.comments}
           </div>
           <div>
-            <FontAwesomeIcon icon={faThumbsUp} size={size} /> {totalInfo.likes}{' '}
+            <FontAwesomeIcon icon={faThumbsUp} size={size} /> {totalInfo.likes}
           </div>
         </div>
       </div>

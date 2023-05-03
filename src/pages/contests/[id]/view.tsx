@@ -7,10 +7,9 @@ import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import { useRouter } from 'next/router';
 import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
-import { useSession } from 'next-auth/react';
 import SidebarContestDetail from '@/components/ui-component/SideBarContestDetail';
 import ContestDetail from '@/components/ui-component/ContestDetail';
-import type { Contest, Idea, Room , IdeaCategory, User, LifeCycle, IdeaToUser, IdeaToContest, ContestCategory, Comment} from '@prisma/client';
+import type { Contest, Idea, Room , Category, User, LifeCycle, IdeaToUser, IdeaToContest, ContestCategory, Comment} from '@prisma/client';
 import ContestLastestIdeas from '@/components/ui-component/ContestsLastestIdeas';
 
 export type ContestProps = Contest & {
@@ -18,7 +17,7 @@ export type ContestProps = Contest & {
   ideas: (IdeaToContest & {
       idea: Idea & {
           comments: Comment[];
-          category: IdeaCategory;
+          category: Category;
           createdBy: User;
           status: LifeCycle;
           userInteractions: IdeaToUser[];

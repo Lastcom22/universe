@@ -2,7 +2,7 @@ import parse from 'html-react-parser';
 import { Contest } from '@prisma/client';
 import AdviceTag from '../AdviceTag';
 
-const ContestDetail = ({ contest }: { contest: Contest }) => {
+const ContestDetail = ({ }: { contest: Contest }) => {
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col">
