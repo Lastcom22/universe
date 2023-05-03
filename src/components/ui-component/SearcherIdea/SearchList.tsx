@@ -1,16 +1,10 @@
-import type { Idea, Category, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup } from '@prisma/client';
+import type { LifeCycle, LifeCycleGroup } from '@prisma/client';
 import IdeaComponent from '@/components/ui-component/Idea';
-import { IdeaView } from '@/components/ui-component/Idea';
+import { type IdeaView } from '@/components/ui-component/Idea';
 
 
 
-function SearchList({filteredIdeas, lifeCycleGroupData}: {filteredIdeas:((Idea & {
-  createdBy: User;
-  category: Category;
-  status: LifeCycle;
-  comments: prismaComment[];
-  userInteractions: IdeaToUser[];
-})[] | undefined),
+function SearchList({filteredIdeas, lifeCycleGroupData}: {filteredIdeas:(IdeaView[] | undefined),
 lifeCycleGroupData: (LifeCycleGroup & {
   lifeCycle: LifeCycle[];
 })[] | undefined}) {

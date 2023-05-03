@@ -6,9 +6,9 @@ import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
 import IdeaStatisticsBar from '../IdeaStatisticsBar';
 import NameWithInitial from '../NameWithInitial';
-import { Contest } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrophy } from '@fortawesome/free-solid-svg-icons';
+
 
 export type IdeaView = (Idea & {
 	createdBy: User;

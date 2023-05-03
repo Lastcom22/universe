@@ -1,11 +1,9 @@
-import Button from '../Button';
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLock, faComments } from '@fortawesome/free-solid-svg-icons';
-import { type Contest, type Idea, ContestVisibility, type Room } from '@prisma/client';
-import { IdeaView } from '../Idea';
+import { ContestVisibility } from '@prisma/client';
 import Link from 'next/link';
-import { ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/pages/contests/[id]/view';
 
 export const ContestVisibilityStatus = ({ contest }: { contest: ContestProps }) => {
   const t = useTranslations('Contest');

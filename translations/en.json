@@ -354,7 +354,14 @@
       "start":"Start, ",
       "voting":"Voting, ",
       "deliberation":"Deliberation, ",
-      "end":"End"
+      "end":"End",
+      "barTitle":{
+        "ended":"Ended",
+        "planned":"Planned",
+        "active":"Start Phase",
+        "vote":"Voting",
+        "deliberating":"Deliberation"
+      }
     },
     "visibilityStatus":{
       "button":"Private",

@@ -1,29 +1,21 @@
-import { ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/pages/contests/[id]/view';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
-import { GetServerSidePropsContext } from 'next';
+import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import ArticleWithTitle from '../ArticleWithTitle';
 import AdviceTag from '../AdviceTag';
-import type { Idea, LifeCycleGroup, LifeCycle, IdeaToContest, IdeaCategory, Comment, User, IdeaToUser } from '@prisma/client';
+import type { LifeCycleGroup, LifeCycle } from '@prisma/client';
 import IdeaComponent from '../Idea';
-import { type IdeaView } from '../Idea';
 import { useMemo } from 'react';
-
-type IdeaFull = Idea & {
-  comments: Comment[];
-  category: IdeaCategory;
-  createdBy: User;
-  status: LifeCycle;
-  userInteractions: IdeaToUser[];
-};
+import type { IdeaView } from '../Idea';
 
 const IdeasList = ({
   ideas,
   isWinner,
   lifeCycleGroupData
 }: {
-  ideas: IdeaFull[];
+  ideas: IdeaView[];
   isWinner?: boolean;
   lifeCycleGroupData:
     | (LifeCycleGroup & {
@@ -66,7 +58,7 @@ export const ContestLastestIdeas = ({
             losser: [...acc.losser, ...(!idea.isWinner ? [idea.idea] : [])]
           };
         },
-        { winner: [], losser: [] } as { winner: IdeaFull[]; losser: IdeaFull[] }
+        { winner: [], losser: [] } as { winner: IdeaView[]; losser: IdeaView[] }
       ),
     [contest]
   );

@@ -1,14 +1,15 @@
 import parse from 'html-react-parser';
-import { Contest } from '@prisma/client';
+import { type Contest } from '@prisma/client';
 import AdviceTag from '../AdviceTag';
+import Image from 'next/image';
 
-const ContestDetail = ({ }: { contest: Contest }) => {
+const ContestDetail = ({ contest }: { contest: Contest }) => {
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col">
         <h2 className=" w-full pt-5 pb-8 text-xl">{contest.title}</h2>
         <div className='bg-white shadow-md'>
-          {contest.image && <img src={contest.image} className="rounded-t border w-full max-h-96"/>}
+          {contest.image && <Image alt={contest.title} src={contest.image} className="rounded-t border w-full max-h-96"/>}
           <div className="rounded-b border p-10">
             <div className="mb-5">{parse(contest.description)}</div>
           </div>

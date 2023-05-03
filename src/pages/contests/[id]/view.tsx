@@ -9,35 +9,27 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
 import SidebarContestDetail from '@/components/ui-component/SideBarContestDetail';
 import ContestDetail from '@/components/ui-component/ContestDetail';
-import type { Contest, Idea, Room , Category, User, LifeCycle, IdeaToUser, IdeaToContest, ContestCategory, Comment} from '@prisma/client';
+import type { Contest, Room, IdeaToContest, Category} from '@prisma/client';
 import ContestLastestIdeas from '@/components/ui-component/ContestsLastestIdeas';
+import { type IdeaView } from '@/components/ui-component/Idea';
 
 export type ContestProps = Contest & {
   room: Room | null;
   ideas: (IdeaToContest & {
-      idea: Idea & {
-          comments: Comment[];
-          category: Category;
-          createdBy: User;
-          status: LifeCycle;
-          userInteractions: IdeaToUser[];
-      };
+      idea: IdeaView
   })[];
-  categories: ContestCategory[];
+  categories: Category[];
 }
-
 
 const ContestView = ({}) => {
   const router = useRouter();
-  const { data } = useSession();
-  const user = data?.user;
   const now = new Date();
 
   const idContest = router.query.id as string;
   
   const { data: contestData, isLoading } = api.contest.get.useQuery({ id: idContest });
   
-  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
+  const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
 
   if (isLoading) {
     return <Loader />;

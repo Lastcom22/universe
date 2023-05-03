@@ -1,20 +1,11 @@
 import ContestActionBar from '../ContestActionBar';
-import  { type Contest, type Idea, ContestVisibility, Room } from '@prisma/client';
+import  { ContestVisibility } from '@prisma/client';
 import ContestStatisticsPanel from '../ContestStatisticsPanel';
 import Button from '../Button';
 import { useTranslations } from 'next-intl';
 import ContestStage from '../ContestStage';
-import { IdeaView } from '../Idea';
 import ContestVisibilityStatus from '@/components/ui-component/ContestVisibilityStatus';
-import { ContestProps } from '@/pages/contests/[id]/view';
-
-
-
-
-export type ContestProps = {
-	ideas: Idea[],
-  room: Room | null
-  } & Contest;
+import type { ContestProps } from '@/pages/contests/[id]/view';
 
 const SidebarContestDetail = ({ contest }: { contest: ContestProps }) => {
   const t = useTranslations('Contest');

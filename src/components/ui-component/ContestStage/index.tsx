@@ -1,9 +1,10 @@
-import type { ContestProps } from '@/pages/contests/[id]/view'; 
+import type { ContestProps } from '@/pages/contests/[id]/view';
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { faCalendarDays, faCalendarXmark, faCalendarPlus } from '@fortawesome/free-regular-svg-icons';
 import { useMemo } from 'react';
+import { LinearProgress } from '@mui/material';
 
 type DatesDifferenceInfo = {
   time: number;
@@ -13,15 +14,15 @@ type DatesDifferenceInfo = {
   minutes: number;
 };
 
-const getStringDatesDifference = (info: DatesDifferenceInfo) => {
+const GetStringDatesDifference = (info: DatesDifferenceInfo) => {
   const t = useTranslations('Contest');
   return info.months === 0
     ? info.days === 0
       ? info.hours === 0
-        ? info.minutes + t('contestStage.minutes')
-        : info.hours + (info.hours > 1 ? t('contestStage.hours') : t('contestStage.hour'))
-      : info.days + (info.days > 1 ? t('contestStage.days') : t('contestStage.day'))
-    : info.months + (info.months > 1 ? t('contestStage.months') : t('contestStage.month'));
+        ? info.minutes.toString() + t('contestStage.minutes')
+        : info.hours.toString() + (info.hours > 1 ? t('contestStage.hours') : t('contestStage.hour'))
+      : info.days.toString() + (info.days > 1 ? t('contestStage.days') : t('contestStage.day'))
+    : info.months.toString() + (info.months > 1 ? t('contestStage.months') : t('contestStage.month'));
 };
 
 const getDatesDifferenceInfo = (date1: Date, date2: Date) => {
@@ -59,6 +60,11 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
     return getDatesDifferenceInfo(now, contest.startDate);
   }, [contest, now]);
 
+  const percent =
+    now.getTime() < contest.endDate.getTime()
+      ? ((now.getTime() - contest.startDate.getTime()) / (contest.endDate.getTime() - contest.startDate.getTime())) * 100
+      : 100;
+
   const dateFutureContest = (
     <>
       <div>
@@ -66,7 +72,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
         {contest.startDate.toLocaleDateString('es-ES')}
       </div>
       <div className="justify-end py-2 text-xs text-primary">
-        {getStringDatesDifference(futureDatesInfo)}
+        {GetStringDatesDifference(futureDatesInfo)}
         {t('contestStage.subtitleNext')}
       </div>
     </>
@@ -76,10 +82,10 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
     <>
       <div>
         <FontAwesomeIcon icon={faCalendarDays} className="pr-2" size="lg"></FontAwesomeIcon>
-        {datesInfo.days + 'd : ' + datesInfo.hours + 'h : ' + datesInfo.minutes + 'm'}
+        {datesInfo.days.toString() + 'd : ' + datesInfo.hours.toString() + 'h : ' + datesInfo.minutes.toString() + 'm'}
       </div>
       <div className="justify-end py-2 text-xs text-primary">
-        {getStringDatesDifference(datesInfo)}
+        {GetStringDatesDifference(datesInfo)}
         {t('contestStage.subtitleActive')}
       </div>
     </>
@@ -99,29 +105,60 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
     <>
       <div className="flex w-full flex-col rounded border bg-white shadow-md">
         <h2 className="px-4 py-3">{t('contestStage.title')}</h2>
-        <div className="mx-4 flex flex-col gap-2">
-          {contest.startDate > now
-            ? dateFutureContest
-            : contest.startDate <= now && contest.endDate >= now
-            ? dateActiveContest
-            : datePastContest}
+        <div className="flex flex-col gap-4">
+          <div className="mx-4 text-primary">
+            <h2>
+              {contest.startDate > now
+                ? t('contestStage.barTitle.planned')
+                : contest.voteDate &&
+                  contest.voteDate < now &&
+                  ((contest.deliberationDate && contest.deliberationDate > now) || contest.endDate > now)
+                ? t('contestStage.barTitle.vote')
+                : contest.deliberationDate && contest.deliberationDate < now && contest.endDate > now
+                ? t('contestStage.barTitle.deliberating')
+                : contest.endDate < now
+                ? t('contestStage.barTitle.finished')
+                : t('contestStage.barTitle.active')}
+            </h2>
+            <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
+          </div>
+          <div className="mx-4 flex flex-col gap-2">
+            {contest.startDate > now
+              ? dateFutureContest
+              : contest.startDate <= now && contest.endDate >= now
+              ? dateActiveContest
+              : datePastContest}
+          </div>
         </div>
-        <div className="flex w-full flex-col border bg-gray-200 px-4 py-2 gap-2">
-          <p className='text-xs text-primary'>
-          {t('contestStage.start')} {!!contest.voteDate ? `${t('contestStage.voting')}` : ""} {!!contest.deliberationDate ? `${t('contestStage.deliberation')}` : ""} {t('contestStage.end')}
+        <div className="flex w-full flex-col gap-2 border bg-gray-200 px-4 py-2">
+          <p className="text-xs text-primary">
+            {t('contestStage.start')} {!!contest.voteDate ? `${t('contestStage.voting')}` : ''}{' '}
+            {!!contest.deliberationDate ? `${t('contestStage.deliberation')}` : ''} {t('contestStage.end')}
           </p>
-          <div className="flex flex-row align-center items-center">
-								<div className={`rounded-full m-1 ${now >=contest.startDate ? "bg-primary" : "bg-gray-500"} h-4 w-4`}></div>
-								<div className={`self-center text-xs ${now >=contest.startDate ? "text-primary" : "text-gray-500"} m-1`}><FontAwesomeIcon icon={faChevronRight} size='xs' /></div>
-                {contest.voteDate && <div className={`rounded-full m-1 ${now >= contest.voteDate ? "bg-primary" : "bg-gray-500"} h-4 w-4`}></div>}
-								{contest.voteDate && <div className={`self-center text-xs  ${now >=contest.voteDate ? "text-primary" : "text-gray-500"} m-1`}><FontAwesomeIcon icon={faChevronRight} size='xs' /></div>}
-                {contest.deliberationDate && <div className={`rounded-full m-1 ${now >= contest.deliberationDate ? "bg-primary" : "bg-gray-500"} h-4 w-4`}></div>}
-								{contest.deliberationDate && <div className={`self-center text-xs  ${now >=contest.deliberationDate ? "text-primary" : "text-gray-500"} m-1`}><FontAwesomeIcon icon={faChevronRight} size='xs' /></div>}
-                <div className={`rounded-full m-1 ${now >=contest.endDate ? "bg-primary" : "bg-gray-500"} h-4 w-4`}></div>
-					</div>
-          
-        </div> 
-        
+          <div className="align-center flex flex-row items-center">
+            <div className={`m-1 rounded-full ${now >= contest.startDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
+            <div className={`self-center text-xs ${now >= contest.startDate ? 'text-primary' : 'text-gray-500'} m-1`}>
+              <FontAwesomeIcon icon={faChevronRight} size="xs" />
+            </div>
+            {contest.voteDate && (
+              <div className={`m-1 rounded-full ${now >= contest.voteDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
+            )}
+            {contest.voteDate && (
+              <div className={`self-center text-xs  ${now >= contest.voteDate ? 'text-primary' : 'text-gray-500'} m-1`}>
+                <FontAwesomeIcon icon={faChevronRight} size="xs" />
+              </div>
+            )}
+            {contest.deliberationDate && (
+              <div className={`m-1 rounded-full ${now >= contest.deliberationDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
+            )}
+            {contest.deliberationDate && (
+              <div className={`self-center text-xs  ${now >= contest.deliberationDate ? 'text-primary' : 'text-gray-500'} m-1`}>
+                <FontAwesomeIcon icon={faChevronRight} size="xs" />
+              </div>
+            )}
+            <div className={`m-1 rounded-full ${now >= contest.endDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
+          </div>
+        </div>
       </div>
     </>
   );

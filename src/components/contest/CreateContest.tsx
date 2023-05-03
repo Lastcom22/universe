@@ -248,9 +248,6 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           subtitle={t('addImage.subtitle')}
           type={'file'}
           onChange={onImageUpload}
-          fileNames={image.reduce((acc, item) => {
-            return acc + item.name;
-          }, ' ')}
           inputProps={{ multiple: false, accept: ['image/*'] }}
         />
         <TextFieldWithTitle
@@ -259,9 +256,6 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           id="input-file-legalBases-contest"
           type={'file'}
           onChange={onLegalBasesUpload}
-          fileNames={legalBases.reduce((acc, item) => {
-            return acc + item.name;
-          }, ' ')}
           inputProps={{
             multiple: false,
             accept: FILETYPES_DOC

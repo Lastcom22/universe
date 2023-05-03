@@ -39,7 +39,27 @@ export const contestRouter = createTRPCRouter({
         .optional()
     )
     .query(({ ctx, input }) => {
-      return ctx.prisma.contest.findMany({ where: input?.filters, include: { ideas: true, room: true } });
+      return ctx.prisma.contest.findMany({ 
+          where: input?.filters, 
+          include: { 
+            ideas: {
+              include: {
+                idea: {
+                  include: {
+                    authors: true,
+                    createdBy: true,
+                    comments: true,
+                    category: true,
+                    status: true,
+                    tags: true,
+                    userInteractions: true
+                  }
+                }
+              }
+            },
+            room: true,
+            categories: true
+          } });
     }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.contest.findUniqueOrThrow({
@@ -52,11 +72,13 @@ export const contestRouter = createTRPCRouter({
           include: {
             idea: {
               include: {
+                authors: true,
+                createdBy: true,
+                comments: true,
                 category: true,
                 status: true,
-                comments: true,
-                userInteractions: true,
-                createdBy: true
+                tags: true,
+                userInteractions: true,   
               }
             }
           }
