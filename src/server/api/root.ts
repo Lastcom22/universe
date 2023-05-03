@@ -12,6 +12,7 @@ import { ideaSubscriptionRouter } from "./routers/ideaSubscription"
 import { contestRouter } from "./routers/contest"
 import { roomRouter } from "./routers/room"
 import { roleRouter } from "./routers/role";
+import { permissionRouter } from "./routers/permission";
 /**
  * This is the primary router for your server.
  *
@@ -31,7 +32,8 @@ export const appRouter = createTRPCRouter({
   ideaSubscription: ideaSubscriptionRouter,
   contest: contestRouter,
   room: roomRouter,
-  role: roleRouter
+  role: roleRouter,
+  permission: permissionRouter
 });
 
 // export type definition of API

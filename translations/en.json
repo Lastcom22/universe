@@ -427,5 +427,20 @@
     "save": "Save",
     "upload_image_error": "There was an error uploading the image, please try again.",
     "upload_legal_bases_error": "There was an error uploading the legal bases, please try again."
+  },
+  "CreatePermission": {
+    "title": {
+      "title": "Title"
+    },
+    "identification": {
+      "title": "Identification"
+    },
+    "roles": {
+      "title": "Select roles"
+    },
+    "description": {
+      "role": "Select a role"
+    },
+    "save": "Save"
   }
 }

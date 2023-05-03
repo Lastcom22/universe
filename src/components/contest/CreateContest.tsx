@@ -80,7 +80,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
   const deliberationDate = useRef<HTMLInputElement>(null);
   const endDate = useRef<HTMLInputElement>(null);
   const room = useRef<HTMLSelectElement>(null);
-  const [visibility, setVisibility] = useState<string>('PRIVATE');
+  const [visibility, setVisibility] = useState<string>(ContestVisibility.PRIVATE);
   const [privateIdeation, setPrivateIdeation] = useState<string>('true');
 
   const [description, setDescription] = useState('');
