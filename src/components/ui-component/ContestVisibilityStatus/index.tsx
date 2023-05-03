@@ -21,7 +21,7 @@ export const ContestVisibilityStatus = ({ contest }: { contest: ContestProps }) 
                 </div>
               )}
 
-              {!!contest.room && (
+              {contest.room && (
                 <Link href={`/rooms/${contest.room.id}/view`}>
                   <div className="flex w-fit items-center justify-start gap-1 rounded bg-primary px-2 py-1 text-xs text-white hover:bg-secondary duration-300">
                     <FontAwesomeIcon icon={faComments} size="xs" />
@@ -32,7 +32,7 @@ export const ContestVisibilityStatus = ({ contest }: { contest: ContestProps }) 
             </div>
           </div>
         </div>
-        {!!contest.roomId && (
+        {contest.roomId && (
           <div className="flex h-auto w-full  flex-col bg-gray-200 px-4 py-3 text-xs text-secondary">
             <Link href={`/rooms`}>{t('visibilityStatus.rooms')}</Link>
           </div>
