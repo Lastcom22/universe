@@ -1,11 +1,14 @@
 import { type Idea } from '@prisma/client';
-import type { User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser } from '@prisma/client';
+import type { User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
 import IdeaStatisticsBar from '../IdeaStatisticsBar';
 import NameWithInitial from '../NameWithInitial';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faTrophy } from '@fortawesome/free-solid-svg-icons';
+
 
 export type IdeaView = (Idea & {
 	createdBy: User;
@@ -13,6 +16,8 @@ export type IdeaView = (Idea & {
 	status: LifeCycle;
 	comments: Comment[];
 	userInteractions: IdeaToUser[];
+	authors: User[];
+	tags: IdeaTag[];
 })
 
 export type LifeCycleGroupView = (LifeCycleGroup & {
@@ -26,13 +31,15 @@ export interface IdeaProps {
 	lifeCycleGroup: LifeCycleGroupView[]
 	ideaToUser?: IdeaToUser,
 	numComments?: number,
+	winner?: boolean
 }
 
-const IdeaComponent = ({idea, lifeCycleGroup}: IdeaProps) => {
+const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
-		<div className="bg-red-700 text-white grid justify-items-end rounded-t" >
+		<div className={`${!!winner ? 'bg-violet-900 justify-between flex flex-row':'bg-red-700 justify-items-end'} text-white  rounded-t`} >
+			{!!winner && <div className='flex text-yellow-400 items-center'><FontAwesomeIcon icon={faTrophy} className='pl-2'/></div>}
 			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
 		

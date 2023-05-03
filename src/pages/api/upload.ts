@@ -6,7 +6,7 @@ import fs from 'fs'
 
 const saveFileToGcs = (file: formidable.File) => {
   const data = fs.readFileSync(file.filepath)
-  return saveFile(file.originalFilename ?? file.newFilename, data.toString())
+  return saveFile(file.originalFilename ?? file.newFilename, data, file.mimetype)
 }
 
 
@@ -21,6 +21,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (err || !files?.file) {
       res.status(500).send(err)
     } else {
+      
       if (Array.isArray(files.file)) {
         Promise.all(files.file.map((it) => saveFileToGcs(it)))
         .then((url) => {
@@ -30,7 +31,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         .catch((err) => {
           res.status(500).send(err)
         })
-      }else{
+      }else{        
         saveFileToGcs(files.file)
         .then((url) => res.status(201).send({url}))
         .catch((err) => {

@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar, faLightbulb, faComment } from '@fortawesome/free-solid-svg-icons';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
-import { type ContestProps } from '../SideBarContestDetail';
+import { type ContestProps } from '@/pages/contests/[id]/view';
 
 const NextContestComponent = ({ contest }: { contest: ContestProps }) => {
   const t = useTranslations('Contest');

@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar, faLightbulb, faEye, faComment, faThumbsUp } from '@fortawesome/free-regular-svg-icons';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
 import Button from '@/components/ui-component/Button';
-import { type ContestProps } from '../SideBarContestDetail';
+import { type ContestProps } from '@/pages/contests/[id]/view';
 import { LinearProgress } from '@mui/material';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 
@@ -14,10 +14,10 @@ const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps
 
   const totalInfo = contest.ideas?.reduce(
     (acc, elem) => {
-      return { views: acc.views + elem.totalViews, comments: acc.comments + elem.totalComments, likes: acc.likes + elem.totalLikes };
+      return { views: acc.views + elem.idea?.totalViews ?? 0, comments: acc.comments + elem.idea?.totalComments ?? 0, likes: acc.likes + elem.idea?.totalLikes ?? 0 };
     },
     { views: 0, comments: 0, likes: 0 }
-  );
+    );  
 
   const now = new Date();
   const percent = ((now.getTime() - contest.startDate.getTime()) / (contest.endDate.getTime() - contest.startDate.getTime())) * 100;

@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import SearchList from './SearchList';
-import type { Idea, Category, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
+import type { Idea, IdeaTag, Category, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
 import { IconButton } from '@mui/material';
 // import type { SearchIcon } from '@mui/icons-material/Search';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -23,6 +23,8 @@ type IdeaProps = {
   status: LifeCycle;
   comments: prismaComment[];
   userInteractions: IdeaToUser[];
+  authors: User[];
+  tags: IdeaTag[];
 } & Idea;
 
 type LifeCycleProps = {
@@ -204,7 +206,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
               containerClassName="my-0 flex-1"
               id="filter-status"
               options={lifeCycles}
-              defaultValue={filteringFields?.statusId ?? lifeCycles.length > 0 ? lifeCycles[0]?.value : undefined}
+              value={filteringFields?.statusId ?? lifeCycles.length > 0 ? lifeCycles[0]?.value : undefined}
             />
         </div>
         <div className="mb-8 grid grid-cols-3">
@@ -228,12 +230,11 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           </div>
           <div className="flex gap-0">
             <Select
-            
               onChange={onSortChange}
               className="my-0 p-3"
               containerClassName="my-0 flex-1"
               id="sort-order-filter"
-              defaultValue={urlOrder}
+              value={urlOrder}
               options={[
                 { value: 'recent', text: t('sort.recent') },
                 { value: 'more_comments', text: t('sort.most_commented') },

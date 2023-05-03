@@ -23,7 +23,8 @@
       "comments": "Comentarios",
       "expert-area": "Área de Expertos",
       "cms": "Cms",
-      "config": "Configuración"
+      "config": "Configuración",
+      "home": "Home"
     }
   },
   "Ideation": {
@@ -107,6 +108,65 @@
     "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
     "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez."
   },
+  "UpdateIdea":{
+    "select_category": "Selecciona una categoria",
+    "send_idea": "Crear una idea",
+    "save_draft":"Guardar borrador",
+    "title":{
+      "title":"Título",
+      "description":"Escriba el contenido del titulo",
+      "subtitle":"Te recomendamos escribir un título descriptivo y no demasiado largo."
+    },
+    "body":{
+      "title":"Cuerpo",
+      "description":"Escriba el contenido del cuerpo",
+      "subtitle":"Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+    },
+    "addImage":{
+      "title":"Añadir imagen principal",
+      "description":"Escriba el contenido del cuerpo",
+      "subtitle":"Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png. Tamaño máximo: 1MB."
+    },
+    "addAttachment":{
+      "title":"Añadir adjuntos",
+      "subtitle":"Puedes añadir documentos que aporten más valor a tu idea."
+    },
+    "category":{
+      "title":"Categoría",
+      "description":"Seleccione una categoria",
+      "subtitle":"Selecciona la categoría que mejor clasifique tu idea."
+    },
+    "language":{
+      "title":"Idioma",
+      "description":"Seleccione un idioma",
+      "subtitle":"Idioma"
+    },
+    "tags":{
+      "title":"Tags",
+      "description":"Seleccione una etiqueta",
+      "subtitle":"Añade palabras clave, separadas por comas, para facilitar la búsqueda de tu idea."
+    },
+    "users":{
+      "title":"¿Estás compartiendo esta idea en nombre de un grupo?",
+      "description":"Añadir autores",
+      "subtitle":"Los usuarios agregados como autores pueden modificar o completar la idea y citar la atribución apropiada"
+    },
+    "advice":{
+      "paraph_1":"Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
+      "strong":"Importante:",
+      "paraph_2":"No se pueden añadir nuevos autores una vez publicada la idea."
+    },
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    }
+  },
+  "AcceptContribution": {
+    "title_alert":"Pasos para añadir una contribucion",
+    "paragraph_1_alert":"Edita alguno los campos de tu idea, intentando añadir los contenidos sugeridos.",
+    "paragraph_2_alert":"Al actualizar tu idea el autor de tu contribucion sera reconocido como contribuidor de la idea y su comentario se mostrará de manera resaltada.",
+    "sugested_contribution":"Contribucion Sugerida"
+  },
   "NotFoundPage": {
     "title": "No se ha encontrado",
     "message": "Lo sentimos, pero la página que estás buscando no existe."
@@ -150,7 +210,10 @@
     "contribution-info":"La contribución es una aportación relevante sobre el contenido de la idea para mejorarla e incrementar su valor. El autor de la idea revisará tu contribución y podrá validarla para que se muestre de una manera destacada. Si es aceptada, recibirás reconocimiento como contribuidor.",
     "contribution-placeholder":"Mi contribución a la idea es....",
     "contribution-send": "Enviar contribución",
-    "contribution-title": "Contribuciones"
+    "contribution-title": "Contribuciones",
+    "contribution-title-singular":"Contribución",
+    "accept_contributtion":"Aceptar la contribución y editar la idea",
+    "reject_contribution": "Ignorar contribución"
   },
   "Home": {
     "title": "Universe",
@@ -258,20 +321,53 @@
     "ideaCounter":"Ideas ",
     "finished":"Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
-    "contest-days-left": "días para que empiece el concurso",
+    "contest-time-left": "para que empiece el concurso",
     "button":"Comparte tu idea",
+    "lastest-ideas":"No results found",
+    "lastest-ideas-title":"Ideas más recientes",
+    "winner-idea-title":"Idea ganadora",
+    "contestStage":{
+      "title":"Fase del concurso",
+      "subtitleNext":" para el inicio del concurso",
+      "subtitleActive":" para que termine el concurso",
+      "subtitleFinished":"Concurso finalizado ",
+      "minutes":" minutos ",
+      "hours":" horas ",
+      "hour":" hora ",
+      "days":" dias",
+      "day":" dia",
+      "months":" meses",
+      "month":" mes",
+      "lastest-ideas":"Lo sentimos, no hay resultados para tu búsqueda",
+      "start":"Inicio, ",
+      "voting":"Votación, ",
+      "deliberation":"Deliberación, ",
+      "end":"Final",
+      "barTitle":{
+        "ended":"Final",
+        "planned":"Planificado",
+        "active":"Inicio"
+      }
+    },
+    "visibilityStatus":{
+      "Button":"Privado",
+      "title":"Privacidad",
+      "rooms":"Explorar salas"
+    },
+    "contest-days-left": "días para que empiece el concurso",
     "active-contest": "Activo",
     "planned-contest": "Proximo",
     "finished-contest": "Finalizado",
     "by-contest-type": "Por tipo de concurso",
     "start": "Inicio",
-    "vote": "Votación",
     "deliberation": "Deliberación",
     "end": "Final",
     "days_to_share_ideas": "días para compartir ideas",
     "ideas": "Ideas: ",
     "view_contest": "Ver concurso",
-    "private": "Privado"
+    "private": "Privado",
+    "vote": "Votación",
+    "deliberating":"Deliberación"
   },
   "CreateContest": {
     "title": {
