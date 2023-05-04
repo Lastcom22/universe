@@ -3,7 +3,7 @@ import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticE
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
-import Select from '@/components/ui-component/Select';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
@@ -60,7 +60,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
       (acc, item) => {
         return [...acc, { value: item.id, text: item.name }];
       },
-      [{ value: null, text: t('category.description') }] as OptionsProps[]
+      [] as OptionsProps[]
     ) ?? [];
 
   const languages: OptionsProps[] =
@@ -68,7 +68,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
       (acc, item) => {
         return [...acc, { value: item.id, text: item.name }];
       },
-      [{ value: null, text: t('language.description') }] as OptionsProps[]
+      [] as OptionsProps[]
     ) ?? [];
 
     const arrayAuthors = useMemo(() => {
@@ -289,22 +289,24 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
           images={uploadedImages}
           removeImgCallback={removeImgCallback}
         />
-        <Select
-          label={t('category.title')}
+        <SelectWithTitle
+          title={t('category.title')}
+          label={t('category.description')}
           required={true}
           ref={categoryName}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none"
+          className="rounded-md border-2 px-4 focus:outline-none"
           id="Category-select"
           options={categories}
           onChange={onChangeCategory}
           subtitle={t('category.subtitle')}
           value={categoryId}
         />
-        <Select
-          label={t('language.title')}
+        <SelectWithTitle
+          title={t('language.title')}
+          label={t('language.description')}
           required={true}
           ref={languageName}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none "
+          className="rounded-md border-2 px-4 focus:outline-none "
           id="Category-select"
           options={languages}
           onChange={onChangeLanguage}

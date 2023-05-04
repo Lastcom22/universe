@@ -3,7 +3,7 @@ import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
-import Select from '@/components/ui-component/Select';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { TextField } from '@mui/material';
@@ -13,7 +13,7 @@ import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
-import { type SelectInput } from '@/components/ui-component/Select';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { FILETYPES_DOC } from '@/utils/config';
@@ -51,7 +51,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
         (acc: SelectInput[], item) => {
           return [...acc, { value: item.id, text: item.name }];
         },
-        [{ value: null, text: t('category.description') }] as SelectInput[]
+        [] as SelectInput[]
       ) ?? [] 
     );
   }, [categoryData, t]);
@@ -63,7 +63,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
         (acc, item) => {
           return [...acc, { value: item.id, text: item.name }];
         },
-        [{ value: null, text: t('language.description') }] as SelectInput[]
+        [] as SelectInput[]
       ) ?? [] 
     );
   }, [languageData, t]);
@@ -183,20 +183,22 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
           onChange={onImageUpload}
           inputProps={{ multiple: false, accept: ['image/*'] }}
         />
-        <Select
-          label={t('category.title')}
+        <SelectWithTitle
+          title={t('category.title')}
+          label={t('category.description')}
           required={true}
           ref={categoryName}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none"
+          className="rounded-md border-2 px-4 focus:outline-none"
           id="Category-select"
           options={categories}
           subtitle={t('category.subtitle')}
         />
-        <Select
-          label={t('language.title')}
+        <SelectWithTitle
+          title={t('language.title')}
+          label={t('language.description')}
           required={true}
           ref={languageName}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none "
+          className="rounded-md border-2 px-4 focus:outline-none "
           id="language-select"
           options={languages}
           containerClassName="border-b"

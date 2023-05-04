@@ -1,3 +1,4 @@
+
 import { z } from 'zod'
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
@@ -13,6 +14,28 @@ export const permissionRouter = createTRPCRouter({
         }
     }
     );
-  })
+  }),
+  create: protectedProcedure
+    .input(
+      z.object({
+        name: z.string(),
+        identification: z.string(),
+        rolesId: z.array((z.string()))
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { rolesId, ...data } = input;
+
+      const permission = {
+        ...data,
+        roles: {
+          connect: rolesId.map((r) => ({id: r}))
+        }
+      };
+
+      return ctx.prisma.permission.create({data: permission})
+    }
+
+    )
   
 }); 

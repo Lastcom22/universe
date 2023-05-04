@@ -3,7 +3,7 @@ import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
-import Select from '@/components/ui-component/Select';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
@@ -13,7 +13,7 @@ import { useRouter } from 'next/router';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import { ContestVisibility } from '@prisma/client';
-import { type SelectInput } from '@/components/ui-component/Select';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import RadioButtons from '@/components/ui-component/RadioButtons';
 import { FILETYPES_DOC } from '@/utils/config';
@@ -43,7 +43,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
         (acc, item) => {
           return [...acc, { value: item.id, text: item.name }];
         },
-        [{ value: null, text: t('room.description') }] as SelectInput[]
+        [] as SelectInput[]
       ) ?? []
     );
   }, [roomData, t]);
@@ -208,11 +208,12 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
             containerClassName=""
           />
         </div>
-        <Select
-          label={t('room.title')}
+        <SelectWithTitle
+          title={t('room.title')}
+          label={t('room.description')}
           required={false}
           ref={room}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none "
+          className="rounded-md border-2 px-4 focus:outline-none "
           id="room-select"
           options={rooms}
           containerClassName="border-b"
@@ -307,15 +308,15 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
             />
           </div>
         </div>
-      </div>
-      <div className="flex flex-1 flex-row items-end">
-        <Button
-          classButton="w-56 text-white"
-          label={t('save')}
-          onClick={() => {
-            createContest().catch((err) => console.log(err));
-          }}
-        />
+        <div className="flex flex-1 flex-row justify-end w-full">
+          <Button
+            classButton="w-56 text-white"
+            label={t('save')}
+            onClick={() => {
+              createContest().catch((err) => console.log(err));
+            }}
+          />
+        </div>
       </div>
       {loading && <LoadingCircle/>}
     </>

@@ -5,14 +5,13 @@ import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import SearchList from './SearchList';
 import type { Idea, IdeaTag, Category, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
 import { IconButton } from '@mui/material';
-// import type { SearchIcon } from '@mui/icons-material/Search';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import InputText from '@/components/ui-component/InputText';
-import Select from '../Select';
+import SelectWithTitle from '../SelectWithTitle';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput
@@ -200,7 +199,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     <>
       <div>
         <div className="mb-8 grid grid-cols-3">
-        <Select
+        <SelectWithTitle
               onChange={onFilterChange("statusId")}
               className="my-0 p-3"
               containerClassName="my-0 flex-1"
@@ -229,7 +228,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             </IconButton>
           </div>
           <div className="flex gap-0">
-            <Select
+            <SelectWithTitle
               onChange={onSortChange}
               className="my-0 p-3"
               containerClassName="my-0 flex-1"

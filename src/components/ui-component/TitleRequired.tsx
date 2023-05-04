@@ -3,13 +3,13 @@ import React from 'react';
 
 interface TitleRequiredProps {
   id: string;
-  label?: string;
+  title?: string;
   required?: boolean;
 }
-const TitleRequired = ({ id, label, required }: TitleRequiredProps) => {
+const TitleRequired = ({ id, title, required }: TitleRequiredProps) => {
   return (
     <>
-      {!!label && (
+      {!!title && (
         <label htmlFor={id} className="block font-semibold mb-2">
           {required ? (
             <abbr title="necesario" className="cursor-help">
@@ -18,7 +18,7 @@ const TitleRequired = ({ id, label, required }: TitleRequiredProps) => {
           ) : (
             ''
           )}
-          {label}
+          {title}
         </label>
       )}
     </>
