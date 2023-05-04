@@ -46,9 +46,7 @@ model User {
   email              String?             @unique
   emailVerified      DateTime?
   image              String?
-  roleId             String
-  role               Role                @relation(fields: [roleId], references: [id])
-  permissions        Permission[]
+  role               Role                @default(USER)
   anonymous          Boolean             @default(false)
   confirmed          Boolean             @default(false)
   isBlocked          Boolean             @default(false)
@@ -129,17 +127,17 @@ model Idea {
   languageId        String
   attachments       String[]
   comments          Comment[]
-  category          Category        @relation(fields: [categoryId], references: [id])
+  category          Category            @relation(fields: [categoryId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
   language          Language            @relation(fields: [languageId], references: [id])
   status            LifeCycle           @relation(fields: [statusId], references: [id])
   updatedBy         User                @relation("updatedByIdea", fields: [updatedById], references: [id])
   subscriptions     IdeaSubscription[]
+  ideaToContest     IdeaToContest[]
   userInteractions  IdeaToUser[]
   lifeCycleHistoric LifeCycleHistoric[]
   tags              IdeaTag[]           @relation("IdeaToIdeaTag")
   authors           User[]              @relation("ideaAuthors")
-  ideaToContest     IdeaToContest[]
 }
 
 model ViabilityRevision {
@@ -167,20 +165,15 @@ model IdeaToUser {
 }
 
 model Comment {
-    id String @id @default(cuid())
-
-    body String @db.Text
-    isContribution Boolean   @default(false)
-
-    user   User   @relation(fields: [userId], references: [id])
-    userId String
-
-    accepted Boolean @default(false)
-
-    ideaId String
-    idea   Idea   @relation(fields: [ideaId], references: [id])
-
-    createdAt DateTime @default(now())
+  id             String   @id @default(cuid())
+  body           String
+  userId         String
+  ideaId         String
+  isContribution Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  accepted       Boolean  @default(false)
+  idea           Idea     @relation(fields: [ideaId], references: [id])
+  user           User     @relation(fields: [userId], references: [id])
 }
 
 model Language {
@@ -224,53 +217,37 @@ model Contest {
   endDate               DateTime
   room                  Room?             @relation(fields: [roomId], references: [id])
   ideas                 IdeaToContest[]
-  categories            Category[]
+  categories            Category[]        @relation("CategoryToContest")
 }
 
 model IdeaToContest {
   ideaId    String
-  idea      Idea    @relation(fields: [ideaId], references: [id])
   contestId String
-  contest   Contest @relation(fields: [contestId], references: [id])
   isWinner  Boolean @default(false)
+  contest   Contest @relation(fields: [contestId], references: [id])
+  idea      Idea    @relation(fields: [ideaId], references: [id])
 
   @@id([ideaId, contestId])
 }
 
-
 model Category {
   id               String    @id @default(cuid())
   image            String?
-  name             String
   contestExclusive Boolean
   roomExclusive    Boolean
   selectable       Boolean
   color            String
-  contests         Contest[]
-  rooms            Room[]
+  name             String
   ideas            Idea[]
+  contests         Contest[] @relation("CategoryToContest")
+  rooms            Room[]    @relation("CategoryToRoom")
 }
 
 model Room {
   id         String     @id @default(cuid())
   name       String
   contest    Contest[]
-  categories Category[]
-}
-
-model Role {
-  id          String       @id @default(cuid())
-  name        String
-  users       User[]
-  permissions Permission[]
-}
-
-model Permission {
-  id             String @id @default(cuid())
-  name           String
-  identification String @unique
-  roles          Role[]
-  users          User[]
+  categories Category[] @relation("CategoryToRoom")
 }
 
 enum ContestVisibility {
@@ -282,4 +259,9 @@ enum IdeaState {
   PUBLISHED
   DRAFT
   DELETED
+}
+
+enum Role {
+  USER
+  ADMIN
 }
