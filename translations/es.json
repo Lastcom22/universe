@@ -448,6 +448,12 @@
     "description": {
       "role": "Selecciona un rol"
     },
-    "save": "Guardar"
+    "save": "Guardar",
+    "users": {
+      "description": "Selecciona un usuario"
+    },
+    "user-permission": {
+      "title": "Selecciona usuarios"
+    }
   }
 }

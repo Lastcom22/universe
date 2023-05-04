@@ -3,7 +3,7 @@ import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticE
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import SelectWithTitle, { SelectInput } from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
@@ -23,6 +23,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, {type WithSnackbarProps} from '@/hoc/withSnackbar';
 import withUploadFile, {type WithUploadFileProps} from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
+import { IdeaState } from '@prisma/client';
 
 const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnackbarProps & WithUploadFileProps) => { 
 
@@ -50,25 +51,20 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
   
   const updateIdeaMutation = api.ideas.updateWithContribution.useMutation();
 
-  interface OptionsProps {
-    value: string | null;
-    text: string;
-  }
-
-  const categories: OptionsProps[] =
+  const categories: SelectInput[] =
     categoryData?.reduce(
       (acc, item) => {
         return [...acc, { value: item.id, text: item.name }];
       },
-      [] as OptionsProps[]
+      [] as SelectInput[]
     ) ?? [];
 
-  const languages: OptionsProps[] =
+  const languages: SelectInput[] =
     languageData?.reduce(
       (acc, item) => {
         return [...acc, { value: item.id, text: item.name }];
       },
-      [] as OptionsProps[]
+      [] as SelectInput[]
     ) ?? [];
 
     const arrayAuthors = useMemo(() => {
@@ -256,7 +252,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
       />
       <div className=" bg-white px-5 py-2 mt-5 pb-10 shadow shadow-gray-400">
         <InputText
-          label={t('title.title')}
+          title={t('title.title')}
           required={true}
           id="update-idea-title"
           ref={textTitle}
@@ -267,7 +263,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
           defaultValue={idea.title}
         />
         <SimpleTextInput
-          label={t('body.title')}
+          title={t('body.title')}
           required={true}
           theme="snow"
           changeText={(txt) => setDescription(txt)}
@@ -279,7 +275,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
 
         />
         <InputFieldWithTitle        
-          label={t('addImage.title')}
+          title={t('addImage.title')}
           required={false}
           id="input-file-image-idea"
           subtitle={t('addImage.subtitle')}
@@ -315,7 +311,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
           value={languageId}
         />
         <AutocompleteWithTitleFreesolo
-          label={t('tags.title')}
+          title={t('tags.title')}
           required={false}
           id="tags-of-ideas"
           value={autoCompleteValueTag}
@@ -330,7 +326,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
         />
 
         <TextFieldWithTitle
-          label={t('addAttachment.title')}
+          title={t('addAttachment.title')}
           required={false}
           id="input-file-attachment-idea"
           subtitle={t('addAttachment.subtitle')}
@@ -342,7 +338,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
 
         <div className="mb-2 border-b">
           <AutocompleteWithTitle
-            label={t('users.title')}
+            title={t('users.title')}
             id="authors-of-ideas"
             value={autoCompleteValueAuthor}
             onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
@@ -363,7 +359,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
             iconLeft={faFileLines}
             label={t('save_draft')}
             onClick={() => {
-              updateIdea({ state: 'DRAFT' }).catch((err) => console.log(err));
+              updateIdea({ state: IdeaState.DRAFT }).catch((err) => console.log(err));
             }}
           />
 
@@ -373,7 +369,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
               disabled={loading}
               label={t('send_idea')}
               onClick={() => {
-                updateIdea({ state: 'PUBLISHED' }).catch((err) => console.log(err));
+                updateIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err));
               }}
             />
           </div>

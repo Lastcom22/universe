@@ -441,6 +441,12 @@
     "description": {
       "role": "Select a role"
     },
-    "save": "Save"
+    "save": "Save",
+    "users": {
+      "description": "Select a user"
+    },
+    "user-permission": {
+      "title": "Select users"
+    }
   }
 }

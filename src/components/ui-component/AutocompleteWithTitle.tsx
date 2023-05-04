@@ -17,7 +17,7 @@ interface AutocompleteWithTitleProps {
   options: AutocompleteInput[];
   value: AutocompleteInput[];
   renderInput: (params: AutocompleteRenderInputParams) => React.ReactNode;
-  label?: string;
+  title?: string;
   subtitle?: string;
   containerClassName?: string;
   required?: boolean;
@@ -34,7 +34,7 @@ const AutocompleteWithTitle = React.forwardRef(
     multiple,
     options,
     renderInput,
-    label,
+    title,
     subtitle,
     containerClassName,
     required,
@@ -44,7 +44,7 @@ const AutocompleteWithTitle = React.forwardRef(
   }: AutocompleteWithTitleProps) => {
     return (
       <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-        <TitleRequired id={id} label={label} required={required} />
+        <TitleRequired id={id} title={title} required={required} />
 
         <Autocomplete
           id={id}

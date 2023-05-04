@@ -4,7 +4,7 @@ import { TextareaAutosize } from '@mui/material';
 import TitleRequired from './TitleRequired';
 
 interface TextAreaWithTitleProps {
-  label?: string;
+  title?: string;
   id: string;
   required?: boolean;
   placeholder?: string;
@@ -15,12 +15,12 @@ interface TextAreaWithTitleProps {
 }
 const TextAreaWithTitle = React.forwardRef(
   (
-    { id, label, required, className, containerClassName, placeholder, rows, subtitle }: TextAreaWithTitleProps,
+    { id, title, required, className, containerClassName, placeholder, rows, subtitle }: TextAreaWithTitleProps,
     ref: React.ForwardedRef<HTMLTextAreaElement>
   ) => {
     return (
       <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-        <TitleRequired id={id} label={label} required={required} />
+        <TitleRequired id={id} title={title} required={required} />
         <TextareaAutosize
           minRows={rows}
           required={true}

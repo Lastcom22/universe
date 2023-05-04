@@ -166,7 +166,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
     <>
       <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
         <InputText
-          label={t('title.title')}
+          title={t('title.title')}
           required={true}
           id="create-contest-title"
           ref={textTitle}
@@ -174,7 +174,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           type="search"
         />
         <SimpleTextInput
-          label={t('description.title')}
+          title={t('description.title')}
           required={true}
           theme="snow"
           changeText={(txt) => setDescription(txt)}
@@ -184,7 +184,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           selectorContainer={t('description.description')}
         />
         <SimpleTextInput
-          label={t('additionalInformation.title')}
+          title={t('additionalInformation.title')}
           required={false}
           theme="snow"
           changeText={(txt) => setAdditionalInfo(txt)}
@@ -195,7 +195,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
         />
         <div className="mb-2 border-b">
           <AutocompleteWithTitle
-            label={t('category.title')}
+            title={t('category.title')}
             id="category-of-contest"
             value={autoCompleteValueCategory}
             onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
@@ -243,7 +243,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           subtitle={t('privateIdeation.subtitle')}
         />
         <TextFieldWithTitle
-          label={t('addImage.title')}
+          title={t('addImage.title')}
           required={false}
           id="input-file-image-contest"
           subtitle={t('addImage.subtitle')}
@@ -252,7 +252,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           inputProps={{ multiple: false, accept: ['image/*'] }}
         />
         <TextFieldWithTitle
-          label={t('addLegalBases.title')}
+          title={t('addLegalBases.title')}
           required={false}
           id="input-file-legalBases-contest"
           type={'file'}
@@ -265,7 +265,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
         <div className="flex">
           <div className="mr-2 w-2/4">
             <InputText
-              label={t('startDate.title')}
+              title={t('startDate.title')}
               required={true}
               id="create-contest-startDate"
               ref={startDate}
@@ -275,7 +275,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           </div>
           <div className="ml-2 w-2/4">
             <InputText
-              label={t('endDate.title')}
+              title={t('endDate.title')}
               required={true}
               id="create-contest-endDate"
               ref={endDate}
@@ -287,7 +287,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
         <div className="flex">
           <div className="mr-2 w-2/4">
             <InputText
-              label={t('voteDate.title')}
+              title={t('voteDate.title')}
               required={false}
               id="create-contest-voteDate"
               ref={voteDate}
@@ -298,7 +298,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           </div>
           <div className="ml-2 w-2/4">
             <InputText
-              label={t('deliberationDate.title')}
+              title={t('deliberationDate.title')}
               required={false}
               id="create-contest-deliberationDate"
               ref={deliberationDate}
