@@ -4,7 +4,8 @@ import { useRouter } from 'next/router';
 import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
 import { type ReactElement } from 'react';
-import { Role } from '@prisma/client';
+import { Role, RoleName } from '@prisma/client';
+import { api } from '../api';
 
 export type GuardProps = {
 	children: ReactElement | null;
@@ -19,6 +20,7 @@ export type GuardProps = {
 const AdminGuard = ({ children }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
+  const { data: roleDataAdmin } = api.role.get.useQuery({ name: RoleName.ADMIN})
 
   if (status === 'loading') {
     return <Loader />;
@@ -28,7 +30,7 @@ const AdminGuard = ({ children }: GuardProps) => {
 		console.error(err)
 	});
   }
-  if (data?.user.role !== Role.ADMIN) {
+  if (data?.user.role !== roleDataAdmin) {
 	router.push('/402').catch((err) => {
 		console.error(err)
 	})
