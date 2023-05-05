@@ -1,55 +1,69 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import parse from 'html-react-parser'
+import parse from 'html-react-parser';
 import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '../Idea';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
-const IdeaDetail = ({idea}: {idea: IdeaView}) => {
-	const t = useTranslations('IdeaDetail');
-	return (
-		<>
-			<div className='w-3/4 flex flex-col mr-5'>
-				<h2 className="w-1/4 text-xl mb-5">{idea.title}</h2>
-				<div className="rounded border shadow-md bg-white p-10 mb-5">
-					{parse(idea.description)}
-				</div>
-				
-				<div className="rounded border shadow-md bg-white p-10">
-					<div className="mb-5">
-						<p>{t("title")} </p>
-						<p>{idea.title}</p>
-					</div>
-					<div className="mb-5">
-						<p>{t("type")} </p>
-						<p>{idea.category.name}</p>
-					</div>
-					<div className="mb-5">
-						<p>{t("description")} </p>
-						{parse(idea.description)}
-					</div>
-				</div>
+const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
+  const t = useTranslations('IdeaDetail');
+  return (
+    <>
+      <div className="mr-5 flex w-3/4 flex-col">
+        <h2 className="mb-5 w-1/4 text-xl">{idea.title}</h2>
+        <div className="bg-white shadow-md">
+          {idea.image ? (
+            <Image alt={idea.title} src={idea.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
+          ) : idea.category.image ? (
+            <Image alt={idea.title} src={idea.category.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
+          ) : (
+            ''
+          )}
+          <div className="rounded-b border p-10">
+            <div className="mb-5">{parse(idea.description)}</div>
+          </div>
+        </div>
 
-				<div className='flex flex-row mt-5'>
-					<div className="text-xs w-1/2 hover:cursor-pointer">
-						{t("duplicated")} 
-						<span className='px-2'><FontAwesomeIcon icon={faCopy} /></span>
-					</div>
-					<div className="text-xs w-1/2 text-end hover:cursor-pointer">
-						{t("inappropriate")}
-						<span className='px-2'><FontAwesomeIcon icon={faTriangleExclamation} /></span>
-					</div>
-				</div>
-				
-				<div className="w-1/3 mt-7">
-					<h2 className="mb-2">{t("attachments")} </h2>
-					<div className="rounded border shadow-md bg-white p-3 text-gray-500 text-sm w-60">
-					<FontAwesomeIcon icon={faFile} />
-					{t("attachments")} 
-					</div>
-				</div>
-			</div>
-		</>
-	);
+        <div className="rounded border bg-white p-10 shadow-md">
+          <div className="mb-5">
+            <p>{t('title')} </p>
+            <p>{idea.title}</p>
+          </div>
+          <div className="mb-5">
+            <p>{t('type')} </p>
+            <p>{idea.category.name}</p>
+          </div>
+          <div className="mb-5">
+            <p>{t('description')} </p>
+            {parse(idea.description)}
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-row">
+          <div className="w-1/2 text-xs hover:cursor-pointer">
+            {t('duplicated')}
+            <span className="px-2">
+              <FontAwesomeIcon icon={faCopy} />
+            </span>
+          </div>
+          <div className="w-1/2 text-end text-xs hover:cursor-pointer">
+            {t('inappropriate')}
+            <span className="px-2">
+              <FontAwesomeIcon icon={faTriangleExclamation} />
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-7 w-1/3">
+          <h2 className="mb-2">{t('attachments')} </h2>
+          <div className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
+            <FontAwesomeIcon icon={faFile} className='pr-2'/>
+            {t('attachments')}
+          </div>
+        </div>
+      </div>
+    </>
+  );
 };
 
 export default IdeaDetail;

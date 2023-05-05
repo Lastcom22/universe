@@ -44,7 +44,7 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 		</div>
 		
 		<div>
-			<Image alt={idea.category.name} src={idea.category.image || ""} width={310} height={100}/>
+			<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={310} height={300} className='h-56 object-cover'/>
 		</div>
 		<div className="pt-3 h-60 bg-white px-4">
 			<p className="text-xs h-5">{idea.category.name}</p>

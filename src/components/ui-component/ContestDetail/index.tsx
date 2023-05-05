@@ -9,7 +9,7 @@ const ContestDetail = ({ contest }: { contest: Contest }) => {
       <div className="mr-5 flex w-3/4 flex-col">
         <h2 className=" w-full pt-5 pb-8 text-xl">{contest.title}</h2>
         <div className='bg-white shadow-md'>
-          {contest.image && <Image alt={contest.title} src={contest.image} className="rounded-t border w-full max-h-96"/>}
+          {contest.image && <Image alt={contest.title} src={contest.image} width={1980} height={1980} className="rounded-t border w-full max-h-96"/>}
           <div className="rounded-b border p-10">
             <div className="mb-5">{parse(contest.description)}</div>
           </div>
