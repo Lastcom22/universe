@@ -2,14 +2,56 @@ import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
 export const permissionRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.permission.findMany();
-  }),
+  getAll: protectedProcedure
+    .input(
+      z
+        .object({
+          take: z.number().optional(),
+          skip: z.number().optional(),
+          filters: z
+            .object({
+              OR: z
+                .array(
+                  z.object({
+                    name: z
+                      .object({
+                        contains: z.string().optional()
+                      })
+                      .optional(),
+                    identification: z
+                      .object({
+                        contains: z.string().optional()
+                      })
+                      .optional()
+                  })
+                )
+                .optional()
+            })
+            .optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.$transaction([
+        ctx.prisma.permission.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          where: input?.filters ?? undefined
+        }),
+        ctx.prisma.permission.count({
+          where: input?.filters ?? undefined
+        })
+      ]);
+    }),
 
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.permission.findUnique({
       where: {
         id: input.id
+      },
+      include: {
+        roles: true,
+        users: true
       }
     });
   }),
@@ -64,6 +106,6 @@ export const permissionRouter = createTRPCRouter({
         }
       };
 
-      return ctx.prisma.permission.update({ data: permission, where: {id: id} });
-    }),
+      return ctx.prisma.permission.update({ data: permission, where: { id: id } });
+    })
 });

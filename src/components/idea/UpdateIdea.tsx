@@ -170,7 +170,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
  
   const deleteTag = useCallback((val: string) => {
     setDeletedTags((prev) => [...prev, val]);
-    setAutoCompleteValueTag((autoCompleteValueTag) => autoCompleteValueTag.filter((filterTag) => val !== filterTag))
+    setAutoCompleteValueTag((autoCompleteValue) => autoCompleteValue.filter((filterTag) => val !== filterTag))
   }, [])
 
   const addTag = useCallback((val: string | string[]) => {
@@ -181,7 +181,7 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
   
   const deleteAuthor = useCallback((val: AutocompleteInput) => {
     setDeletedAuthors((prev) => [...prev, val]);
-    setAutoCompleteValueAuthor((autoCompleteValueTag) => autoCompleteValueTag.filter((filterAuthors) => val.id !== filterAuthors.id))
+    setAutoCompleteValueAuthor((autoCompleteValue) => autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id))
   }, [])
 
   const addAuthor = useCallback((val: AutocompleteInput | AutocompleteInput[]) => {

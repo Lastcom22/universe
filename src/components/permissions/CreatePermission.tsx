@@ -15,6 +15,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { SelectChangeEvent } from '@mui/material';
 import { TextField } from '@mui/material';
 import React from 'react';
+import { formatIdentification } from './UtilsPermissions';
 
 const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
   const t = useTranslations('CreatePermission');
@@ -55,18 +56,6 @@ const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
         console.log(err);
       })
       .finally(() => setLoading(false));
-  };
-
-  const formatIdentification = (val: string) => {
-    return val
-      .replaceAll(' ', '_')
-      .replaceAll('á', 'a')
-      .replaceAll('é', 'e')
-      .replaceAll('í', 'i')
-      .replaceAll('ó', 'o')
-      .replaceAll('ú', 'u')
-      .replaceAll('´', '')
-      .toLowerCase();
   };
 
   const permissionUsers = useMemo(() => {
