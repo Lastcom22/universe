@@ -14,6 +14,7 @@ import { useMemo } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { SelectChangeEvent } from '@mui/material';
 import { TextField } from '@mui/material';
+import React from 'react';
 
 const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
   const t = useTranslations('CreatePermission');
