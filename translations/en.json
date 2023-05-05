@@ -442,5 +442,22 @@
       "role": "Select a role"
     },
     "save": "Save"
+  },
+  "UpdateRole": {
+    "users": {
+      "title": "Users",
+      "subtitle": "Add here the users you want to get the role",
+      "description": "List of users"
+    },
+    "permissions": {
+      "title": "Select permissions",
+      "subtitle": "Add the permissions which you want the users to have",
+      "description": "List of permissions"
+    },
+    "save": "Guardar"
+  },
+  "ViewRole": {
+    "permission": "Permissions",
+    "user": "Users"
   }
 }
