@@ -32,7 +32,7 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
     )
   }, [dataRole])
 
-  const getPermisonsOfRoles = useMemo(() => {
+  const getPermissionsOfRoles = useMemo(() => {
     return(
       dataRole?.permissions.map((permission) => {
         return { id: permission.id, label: permission.name};
@@ -57,7 +57,7 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
     );
   }, [usersData]);
 
-  const [autoCompleteValuePermissions, setAutoCompleteValuePermissions] = useState<AutocompleteInput[]>(getPermisonsOfRoles ?? [] as AutocompleteInput[]);
+  const [autoCompleteValuePermissions, setAutoCompleteValuePermissions] = useState<AutocompleteInput[]>(getPermissionsOfRoles ?? [] as AutocompleteInput[]);
   const [toAddPermission, setToAddPermission] = useState<AutocompleteInput[]>([]);
   const [deletedPermission, setDeletedPermission] = useState<AutocompleteInput[]>([]);
   const [autoCompleteValueUser, setAutoCompleteValueUser] = useState<AutocompleteInput[]>(getUsersOfRoles ?? [] as AutocompleteInput[]);
