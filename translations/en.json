@@ -472,5 +472,12 @@
   },
   "Permissions": {
     "permissions": "Permissions"
+  },
+  "ViewPermission": {
+    "roles": {
+      "name": "Role",
+      "identification": "Identification"
+    },
+    "users": "Users"
   }
 }
