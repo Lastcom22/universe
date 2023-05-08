@@ -471,7 +471,8 @@
     }
   },
   "Permissions": {
-    "permissions": "Permissions"
+    "permissions": "Permissions",
+    "write_name_identifier_filter": "Write name or indentifier to filter"
   },
   "ViewPermission": {
     "roles": {

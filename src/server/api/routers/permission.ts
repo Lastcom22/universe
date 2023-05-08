@@ -8,38 +8,21 @@ export const permissionRouter = createTRPCRouter({
         .object({
           take: z.number().optional(),
           skip: z.number().optional(),
-          filters: z
-            .object({
-              OR: z
-                .array(
-                  z.object({
-                    name: z
-                      .object({
-                        contains: z.string().optional()
-                      })
-                      .optional(),
-                    identifier: z
-                      .object({
-                        contains: z.string().optional()
-                      })
-                      .optional()
-                  })
-                )
-                .optional()
-            })
-            .optional()
+          filterName: z.string().optional()
         })
         .optional()
     )
     .query(({ ctx, input }) => {
+      const where = input?.filterName ? {OR: [{name: {contains: input.filterName}}, {identifier: {contains: input.filterName}}]} : undefined
+
       return ctx.prisma.$transaction([
         ctx.prisma.permission.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
-          where: input?.filters ?? undefined
+          where 
         }),
         ctx.prisma.permission.count({
-          where: input?.filters ?? undefined
+          where
         })
       ]);
     }),

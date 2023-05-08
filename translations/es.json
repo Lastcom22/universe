@@ -478,7 +478,8 @@
     }
   },
   "Permissions": {
-    "permissions": "Permisos"
+    "permissions": "Permisos",
+    "write_name_identifier_filter": "Escribe nombre o identificador para filtrar"
   },
   "ViewPermission": {
     "roles": {

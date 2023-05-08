@@ -4,10 +4,10 @@ interface Props {
 const NameWithInitial = ({ name }: Props) => {
   return (
     <>
-      <div className="w-1/4">
-        <div className="m-1 h-6 w-6 rounded-full bg-teal-600 text-white">{name?.charAt(0)}</div>
+      <div className="w-full flex align-center">
+        <div className="m-1 h-6 w-6 rounded-full bg-teal-600 text-white px-1">{name?.charAt(0)}</div>
+        <p className="text-xs pt-2">{name}</p>
       </div>
-      <p className="text-xs">{name}</p>
     </>
   );
 };

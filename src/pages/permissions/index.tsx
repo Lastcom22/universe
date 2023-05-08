@@ -6,34 +6,25 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { faPencil, faEye } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
-import { type Prisma } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
-import { List, ListItem, ListItemButton, ListItemText } from '@mui/material';
+import { List, ListItem, ListItemText } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Pagination from '@/components/ui-component/Pagination';
-
-type PermissionWhereInput = Prisma.PermissionWhereInput;
-
-type FilterType = {
-    OR?: {
-      name?: { contains?: string };
-      identifier?: { contains?: string };
-    }[];
-  statusId?: string;
-};
+import InputText from '@/components/ui-component/InputText';
 
 const Permissions = ({}) => {
 
   const t = useTranslations('Permissions');
 
   const router = useRouter();
-  const [filters, setFilters] = useState<PermissionWhereInput>({ AND: [] });
+  const [filterName, setFilterName] = useState<string>();
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
   const elementsPerPage = 8;
   const { data, isLoading } = api.permission.getAll.useQuery({
     take: elementsPerPage,
-    skip: currentPage * elementsPerPage /* TODO CARLOS filters: {filters} as FilterType*/
+    skip: currentPage * elementsPerPage,
+    filterName: filterName 
   });
 
   const [permissions, totalPermissions] = isLoading ? [[], 0] : data ?? [[], 0];
@@ -41,27 +32,39 @@ const Permissions = ({}) => {
   const viewing = elementsPerPage * (currentPage + 1);
 
   const changeView = (id: string, view: string) => {
-    router.push(`/permissions/${id}/${view}`);
+    void router.push(`/permissions/${id}/${view}`);
   };
 
   return (
     <>
-      <h1 className="flex justify-first w-8/12">{t('permissions')}</h1>
+      <div className="flex justify-first w-2/3">
+        <h1 className="w-2/3 mt-7">
+          {t('permissions')}  
+        </h1>
+        <div className="w-1/3">
+          <InputText
+              type="text"
+              id="filter-permissions"
+              className="rounded-md px-4 py-2 focus:outline-none"
+              placeholder={t('write_name_identifier_filter')}
+              onChange={(val: string) => {
+                setFilterName(val)
+              }}
+            />
+          </div>
+      </div>
       <div className="flex w-4/6 flex-row bg-white px-5 pb-10 shadow shadow-gray-400">
         {!isLoading && (
           <List className='w-full'>
             {permissions.map((p) => {
               return (
-                <ListItem>
-                  <ListItemText className="grow w-60">{p.name} </ListItemText>
-                  <div className='w-full flex justify-end'>
-                    <ListItemButton className="flex-none" onClick={() => changeView(p.id, 'update')}>
-                      <FontAwesomeIcon icon={faPencil} size="xs" />
-                    </ListItemButton>
-                    <ListItemButton className="flex-none" onClick={() => changeView(p.id, 'view')}>
-                      <FontAwesomeIcon icon={faEye} size="xs" />
-                    </ListItemButton>
-                </div>
+                <ListItem key={p.id} secondaryAction={
+                  <>
+                    <FontAwesomeIcon icon={faPencil} size="xs" className="px-2" onClick={() => changeView(p.id, 'update')}/>
+                    <FontAwesomeIcon icon={faEye} size="xs" className="px-2" onClick={() => changeView(p.id, 'view')}/>
+                  </>
+                }> 
+                  <ListItemText>{p.name} ({p.identifier})</ListItemText>
                 </ListItem>
               );
             })}
