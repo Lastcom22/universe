@@ -432,8 +432,8 @@
     "title": {
       "title": "Title"
     },
-    "identification": {
-      "title": "Identification"
+    "identifier": {
+      "title": "identifier"
     },
     "roles": {
       "title": "Select roles"
@@ -453,8 +453,8 @@
     "title": {
       "title": "Title"
     },
-    "identification": {
-      "title": "Identification"
+    "identifier": {
+      "title": "identifier"
     },
     "roles": {
       "title": "Select roles"

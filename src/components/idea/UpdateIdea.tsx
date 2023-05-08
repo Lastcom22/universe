@@ -3,7 +3,7 @@ import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticE
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
-import SelectWithTitle, { SelectInput } from '@/components/ui-component/SelectWithTitle';
+import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';

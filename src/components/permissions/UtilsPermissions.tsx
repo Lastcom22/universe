@@ -1,4 +1,4 @@
-export const formatIdentification = (val: string) => {
+export const formatIdentifier = (val: string) => {
     return val
       .replaceAll(' ', '_')
       .replaceAll('á', 'a')

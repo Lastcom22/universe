@@ -1,10 +1,7 @@
-import { ReactElement, useMemo } from "react";
+import { useMemo } from "react";
 import PaginationButton from "./PaginationButton";
 import { useTranslations } from "next-intl";
 import { faAngleLeft, faAngleRight, faAnglesLeft, faAnglesRight } from "@fortawesome/free-solid-svg-icons";
-import { getUserLocaleMessages } from "@/utils/messages";
-import Layout from "@/layout";
-import { GetServerSidePropsContext } from "next";
 
 const Pagination = ({
     viewing,

@@ -46,7 +46,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
         [] as SelectInput[]
       ) ?? []
     );
-  }, [roomData, t]);
+  }, [roomData]);
 
   const visibilities: RadioButtonInput[] = useMemo(() => {
     return [

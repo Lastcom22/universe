@@ -18,7 +18,7 @@ export const permissionRouter = createTRPCRouter({
                         contains: z.string().optional()
                       })
                       .optional(),
-                    identification: z
+                    identifier: z
                       .object({
                         contains: z.string().optional()
                       })
@@ -59,7 +59,7 @@ export const permissionRouter = createTRPCRouter({
     .input(
       z.object({
         name: z.string(),
-        identification: z.string(),
+        identifier: z.string(),
         rolesId: z.array(z.string()),
         usersId: z.array(z.string())
       })
@@ -84,7 +84,7 @@ export const permissionRouter = createTRPCRouter({
       z.object({
         id: z.string(),
         name: z.string(),
-        identification: z.string(),
+        identifier: z.string(),
         rolesToDelete: z.array(z.string()),
         rolesToAdd: z.array(z.string()),
         usersToDelete: z.array(z.string()),
