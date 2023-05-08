@@ -31,7 +31,7 @@ export const RadioButtons = ({
 }: RadioButtonsProps) => {
   return (
     <div className={containerClassName}>
-      <TitleRequired id={id} label={title} required={required} />
+      <TitleRequired id={id} title={title} required={required} />
       <RadioGroup
         aria-labelledby="demo-radio-buttons-group-label"
         defaultValue={defaultValue}

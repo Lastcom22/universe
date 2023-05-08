@@ -34,16 +34,7 @@
     "create_idea": "Create an idea"
   },
   "Ideas": {
-    "pagination": {
-      "button":{
-        "first": "First",
-        "prev":"Previous",
-        "next":"Next",
-        "last":"Last"
-      },
-      "show": "Showing",
-      "ideas_of": "ideas of"
-    },
+    "filter_status": "Filter by status",
     "description": "Explore ideas",
     "sort": {
       "recent": "Order by recent",
@@ -56,7 +47,16 @@
   "Idea": {
     "title": "Idea"
   },
-  
+  "Pagination": {
+    "button": {
+      "first": "First",
+      "prev":"Previous",
+      "next":"Next",
+      "last":"Last"
+    },
+    "show": "Showing",
+    "of": "of"
+  },
   "CreateIdea":{
     "select_category": "Select category",
     "send_idea": "Create an idea",
@@ -427,5 +427,62 @@
     "save": "Save",
     "upload_image_error": "There was an error uploading the image, please try again.",
     "upload_legal_bases_error": "There was an error uploading the legal bases, please try again."
+  },
+  "CreatePermission": {
+    "title": {
+      "title": "Title"
+    },
+    "identifier": {
+      "title": "identifier"
+    },
+    "roles": {
+      "title": "Select roles"
+    },
+    "description": {
+      "role": "Select a role"
+    },
+    "save": "Save",
+    "users": {
+      "description": "Select a user"
+    },
+    "user-permission": {
+      "title": "Select users"
+    }
+  },
+  "UpdatePermission": {
+    "title": {
+      "title": "Title"
+    },
+    "identifier": {
+      "title": "identifier"
+    },
+    "roles": {
+      "title": "Select roles"
+    },
+    "description": {
+      "role": "Select a role"
+    },
+    "save": "Save",
+    "users": {
+      "description": "Select a user"
+    },
+    "user-permission": {
+      "title": "Select users"
+    }
+  },
+  "Permissions": {
+    "permissions": "Permissions",
+    "write_name_identifier_filter": "Write name or indentifier to filter",
+    "permission-delete-message":"Are you sure you want to delete the permission?",
+    "permission-delete-button": "Delete"
+  },
+  "ViewPermission": {
+    "roles": {
+      "name": "Role",
+      "identification": "Identification"
+    },
+    "permission-delete-message":"Are you sure you want to delete the permission?",
+    "permission-delete-button": "Delete",
+    "users": "Users"
   }
 }

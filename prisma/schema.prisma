@@ -46,8 +46,8 @@ model User {
   email              String?             @unique
   emailVerified      DateTime?
   image              String?
-  roleId             String
-  role               Role                @relation(fields: [roleId], references: [id])
+  roleId             String?
+  role               Role?                @relation(fields: [roleId], references: [id])
   permissions        Permission[]
   anonymous          Boolean             @default(false)
   confirmed          Boolean             @default(false)
@@ -268,7 +268,7 @@ model Role {
 model Permission {
   id             String @id @default(cuid())
   name           String
-  identification String @unique
+  identifier String @unique
   roles          Role[]
   users          User[]
 }

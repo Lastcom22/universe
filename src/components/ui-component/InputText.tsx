@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
 import { type HTMLInputTypeAttribute } from "react";
+import TitleRequired from './TitleRequired';
 
 interface InputTextProps {
-  label?: string;
+  title?: string;
   id: string;
   type: HTMLInputTypeAttribute;
   required?: boolean;
@@ -16,19 +17,10 @@ interface InputTextProps {
   value?: string
   onChange?: (value: any) => void;
 }
-const InputText = React.forwardRef(({ id, label, type, required, disabled, defaultValue, onChange, className,containerClassName, placeholder,subtitle, value }: InputTextProps, ref: React.ForwardedRef<HTMLInputElement>) => {
+const InputText = React.forwardRef(({ id, title, type, required, disabled, defaultValue, onChange, className,containerClassName, placeholder,subtitle, value }: InputTextProps, ref: React.ForwardedRef<HTMLInputElement>) => {
   return (
     <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-      {!!label && <label htmlFor={id} className="block font-semibold">
-        {required ? (
-          <abbr title="necesario" className="cursor-help">
-            *
-          </abbr>
-        ) : (
-          ''
-        )}
-        {label}
-      </label>}
+      <TitleRequired id={id} title={title} required={required} />
       <input
         required= {required}
         className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''}`}

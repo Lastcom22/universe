@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { IdeaState } from '@prisma/client';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -90,7 +91,7 @@ export const ideasRouter = createTRPCRouter({
         languageId: z.string(),
         tags: z.array(z.string()),
         authors: z.array(z.string()),
-        state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
+        state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
         attachments: z.array(z.string()).optional()
       })
@@ -163,9 +164,9 @@ export const ideasRouter = createTRPCRouter({
         description: z.string(),
         categoryId: z.string(),
         languageId: z.string(),
-        tags: z.array(z.string()), // ['michis', 'michi']
+        tags: z.array(z.string()), 
         authors: z.array(z.string()),
-        state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
+        state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
         attachments: z.array(z.string()).optional(),
         contributionId: z.string(),
