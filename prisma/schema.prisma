@@ -265,11 +265,11 @@ model Role {
 }
 
 model Permission {
-  id             String @id @default(cuid())
-  name           String
+  id         String @id @default(cuid())
+  name       String
   identifier String @unique
-  roles          Role[]
-  users          User[]
+  roles      Role[]
+  users      User[]
 }
 
 enum ContestVisibility {

@@ -100,10 +100,10 @@ const Permissions = ({}) => {
               return (
                 <ListItem key={p.id} secondaryAction={
                   <>
-                    <FontAwesomeIcon icon={faPencil} size="xs" className="px-2" onClick={() => changeView(p.id, 'update')}/>
-                    <FontAwesomeIcon icon={faEye} size="xs" className="px-2" onClick={() => changeView(p.id, 'view')}/>
+                    <FontAwesomeIcon icon={faPencil} size="xs" className="px-2 hover:cursor-pointer" onClick={() => changeView(p.id, 'update')}/>
+                    <FontAwesomeIcon icon={faEye} size="xs" className="px-2 hover:cursor-pointer" onClick={() => changeView(p.id, 'view')}/>
                     {isDeleting &&
-                    <span className="m-1 justify-end">
+                    <span className="m-1 hover:cursor-pointer justify-end">
                       <CircularProgress size={15} />
                     </span>
                   }
