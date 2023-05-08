@@ -55,7 +55,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
         [] as SelectInput[]
       ) ?? [] 
     );
-  }, [categoryData, t]);
+  }, [categoryData]);
 
   //Transform array of languages into an array of {value: string, text: string} since it is what select needs to work properly
   const languages: SelectInput[] = useMemo(() => {
@@ -67,7 +67,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
         [] as SelectInput[]
       ) ?? [] 
     );
-  }, [languageData, t]);
+  }, [languageData]);
 
   const optionsTags = useMemo(() => {
     return (

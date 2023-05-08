@@ -10,7 +10,6 @@ interface SelectWithTitleProps {
   label?: string;
   id: string;
   required?: boolean;
-  multiple?: boolean;
   className?: string;
   containerClassName?: string;
   value?: string;
@@ -20,7 +19,7 @@ interface SelectWithTitleProps {
 }
 const SelectWithTitle = React.forwardRef(
   (
-    { id, title, label, required, multiple, options, value, onChange, className, subtitle, containerClassName }: SelectWithTitleProps,
+    { id, title, label, required, options, value, onChange, className, subtitle, containerClassName }: SelectWithTitleProps,
     ref: React.ForwardedRef<HTMLSelectElement>
   ) => {
     return (

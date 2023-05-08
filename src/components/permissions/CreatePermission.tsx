@@ -1,4 +1,4 @@
-import withSnackbar, { WithSnackbarProps } from '@/hoc/withSnackbar';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/ui-component/Button';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
@@ -12,12 +12,11 @@ import { useRef, useState, type SyntheticEvent } from 'react';
 import { api } from '@/utils/api';
 import { useMemo } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
-import { SelectChangeEvent } from '@mui/material';
 import { TextField } from '@mui/material';
 import React from 'react';
 import { formatIdentifier } from './UtilsPermissions';
 
-const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
+const CreatePermission = ({ toggleToast }: WithSnackbarProps) => {
   const t = useTranslations('CreatePermission');
   const router = useRouter();
 
@@ -76,7 +75,7 @@ const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
           id="create-permission-title"
           ref={title}
           className="rounded-md px-4 py-2 focus:outline-none"
-          onChange={(val) => {
+          onChange={(val: string) => {
             setIdentifierDefault(formatIdentifier(val));
           }}
         />

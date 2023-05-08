@@ -1,16 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import Layout from '@/layout';
-import { type ReactElement, useState, useMemo } from 'react';
+import { type ReactElement, useState } from 'react';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import PaginationButton from '@/components/ui-component/PaginationButton';
-import { faAngleRight, faAngleLeft, faAnglesRight, faAnglesLeft, faEye } from '@fortawesome/free-solid-svg-icons';
+import { faPencil, faEye } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { List, ListItem, ListItemButton, ListItemText } from '@mui/material';
-import { faPencil } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Pagination from '@/components/ui-component/Pagination';
 

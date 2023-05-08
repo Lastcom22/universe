@@ -1,6 +1,6 @@
 import React from 'react';
 import TitleRequired from './TitleRequired';
-import { Select, MenuItem, SelectChangeEvent, Checkbox, ListItemText } from '@mui/material';
+import { Select, MenuItem, type SelectChangeEvent, Checkbox } from '@mui/material';
 import { InputLabel, FormControl } from '@mui/material';
 
 export type SelectMultipleInput = { value: string; text: string };
