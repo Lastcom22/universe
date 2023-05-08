@@ -43,7 +43,7 @@ const ViewRole = ({}) => {
           <h2 className="text-orange-500">{t('permission')}</h2>
           <ul>
             {roleData.permissions.map((permission) => {
-              return <li key={permission.identification}>{permission.name}</li>;
+              return <li key={permission.identifier}>{permission.name}</li>;
             })}
           </ul>
         </div>

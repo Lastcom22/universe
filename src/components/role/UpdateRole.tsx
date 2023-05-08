@@ -21,7 +21,7 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
 
   const { data: dataRole } = api.role.get.useQuery({ id: roleId })
   const updateRoleMutation = api.role.update.useMutation();
-  const { data: permissionData } = api.permission.getAll.useQuery();
+  const { data: permissionData, isLoading} = api.permission.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
 
   const getUsersOfRoles = useMemo(() => {
@@ -41,12 +41,13 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
   }, [dataRole])
 
   const permissionOptions = useMemo(() => {
+    const permissions = isLoading ? [] : permissionData?.[0];
     return (
-      permissionData?.map((permission) => {
+      permissions?.map((permission) => {
         return { id: permission.id, label: permission.name };
       }) ?? []
     );
-  }, [permissionData]);
+  }, [permissionData, isLoading]);
 
   const arrayUsers = useMemo(() => {
     return (
@@ -126,7 +127,7 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
       <p className="text-4xl text-center text-teal-600 mb-10">{dataRole?.name}</p>
       <div className="mb-2 border-b">
         <AutocompleteWithTitle
-          label={t('permissions.title')}
+          title={t('permissions.title')}
           id="premissions-of-roles"
           value={autoCompleteValuePermissions}
           onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
@@ -143,7 +144,7 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
 
       <div className="mb-2 border-b">
         <AutocompleteWithTitle
-          label={t('users.title')}
+          title={t('users.title')}
           id="users-of-roles"
           value={autoCompleteValueUser}
           onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {

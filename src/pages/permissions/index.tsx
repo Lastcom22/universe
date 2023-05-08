@@ -59,7 +59,7 @@ const Permissions = ({}) => {
         .catch(() => console.error("refetch error"))
         .finally(() => {
           setIsDeleting(false)
-          refetch()
+          void refetch()
         })
   };
 
@@ -103,11 +103,11 @@ const Permissions = ({}) => {
                     <FontAwesomeIcon icon={faPencil} size="xs" className="px-2 hover:cursor-pointer" onClick={() => changeView(p.id, 'update')}/>
                     <FontAwesomeIcon icon={faEye} size="xs" className="px-2 hover:cursor-pointer" onClick={() => changeView(p.id, 'view')}/>
                     {isDeleting &&
-                    <span className="m-1 hover:cursor-pointer justify-end">
+                    <span className="m-1 justify-end">
                       <CircularProgress size={15} />
                     </span>
                   }
-                    <FontAwesomeIcon icon={faTrash} size="xs" className='px-2' onClick={() => {setPermissionToDelete(p.id);setOpen(true)}} />
+                    <FontAwesomeIcon icon={faTrash} size="xs" className='px-2 hover:cursor-pointer' onClick={() => {setPermissionToDelete(p.id);setOpen(true)}} />
                   </>
                 }> 
                   <ListItemText>{p.name} ({p.identifier})</ListItemText>
