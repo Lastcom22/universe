@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useCallback } from 'react';
+import { useState, type SyntheticEvent, useMemo, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Button from '@/components/ui-component/Button';
@@ -7,8 +7,11 @@ import { useRouter } from 'next/router';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
-import { FormControlLabel, FormGroup, Checkbox, AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { AutocompleteRenderInputParams, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import ButtonCircle from '../ui-component/ButtonCircle';
+import Link from 'next/link';
 
 const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
   const t = useTranslations('UpdateRole');
@@ -117,6 +120,9 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
 
   return (
     <>
+      <Link href={`/role/${roleId}/view`}>
+        <ButtonCircle icon={faArrowLeft} onlyOnceClick={false} />
+      </Link>
       <div className="mb-2 border-b">
         <AutocompleteWithTitle
           label={t('permissions.title')}

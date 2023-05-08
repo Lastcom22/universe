@@ -9,7 +9,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
 import Link from 'next/link';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
-import { faPencil } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faPencil } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 
 
@@ -30,9 +30,12 @@ const ViewRole = ({}) => {
 
   return (
     <>
-      <div className="flex w-full max-w-6xl flex-col">
+      <div className="flex items-center w-full max-w-6xl flex-col">
         <Breadcrumbsrole />
         <div className='flex flex-col gap-6 mb-5'>
+            <Link href={'/role'}>
+              <ButtonCircle icon={faArrowLeft} onlyOnceClick={false} />
+            </Link>
             <div className='flex flex-row gap-4'>
                 <h1 className='text-teal-600'>{roleData.name}</h1>
                 <Link href={`/role/${roleData.id}/update`}>
