@@ -5,8 +5,12 @@ import Layout from '@/layout';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
-import { faPencil } from '@fortawesome/free-solid-svg-icons';
+import { faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useRef } from 'react';
+import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
+import { CircularProgress } from '@mui/material';
+import * as React from 'react';
 
 function ViewPermission() {
   const router = useRouter();
@@ -19,11 +23,45 @@ function ViewPermission() {
     void router.push(`/permissions/${id}/update`);
   };
 
+  const [open, setOpen] = React.useState(false);
+  const [isDeleting, setIsDeleting] = React.useState(false)
+
+  const dialogRef = useRef();
+
+  const deletePermissionMutate = api.permission.delete.useMutation();
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const doDelete = () => {
+    handleClose();
+
+    setIsDeleting(true)
+    deletePermission({permissionId: idPermission})
+        .catch(() => console.error("refetch error"))
+        .finally(() => {
+          setIsDeleting(false)
+        })
+  };
+
+  const deletePermission = async ({permissionId}: { permissionId: string}) => {
+    await deletePermissionMutate.mutateAsync({id: permissionId })
+  }
+
   return (
     <>
       {isLoading && <>...</>}
       {!isLoading && (
         <>
+          <ModalConfirmationDelete
+            ref={dialogRef}
+            open={open}
+            closeModal={handleClose}
+            onConfirm={doDelete}
+            messageDialog={t("permission-delete-message")}
+            textButton={t("permission-delete-button")}
+           />
           <h1 className="justify-first flex w-8/12">{permission?.name}</h1>
           <div className=" flex flex-row w-4/6 bg-white px-5 pt-5 pb-10 shadow shadow-gray-400">
             <div className='grow'>
@@ -51,7 +89,17 @@ function ViewPermission() {
             )}
             </div>
             <div className='grow-0'>
-              <FontAwesomeIcon icon={faPencil} size="xs" className='text-secondary shadow rounded-full p-2 hover:shadow-lg' onClick={() => changeView(permission?.id ?? "")} />
+              <FontAwesomeIcon icon={faPencil} size="xs" className='text-secondary p-2 hover:shadow-lg' onClick={() => changeView(permission?.id ?? "")} />
+            </div>
+            <div className='flex flex-row justify-end'>
+                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                {isDeleting &&
+                    <span className="m-1 justify-end">
+                      <CircularProgress size={15} />
+                    </span>
+                  }
+                    <FontAwesomeIcon icon={faTrash} size="xs" className='text-secondary p-2 hover:shadow-lg' />
+                </p>
             </div>
           </div>
         </>

@@ -4,13 +4,17 @@ import { type ReactElement, useState } from 'react';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import { faPencil, faEye } from '@fortawesome/free-solid-svg-icons';
+import { faPencil, faEye, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
 import { type GetServerSidePropsContext } from 'next';
 import { List, ListItem, ListItemText } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Pagination from '@/components/ui-component/Pagination';
 import InputText from '@/components/ui-component/InputText';
+import { useRef } from 'react';
+import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
+import { CircularProgress } from '@mui/material';
+import * as React from 'react';
 
 const Permissions = ({}) => {
 
@@ -21,7 +25,7 @@ const Permissions = ({}) => {
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
   const elementsPerPage = 8;
-  const { data, isLoading } = api.permission.getAll.useQuery({
+  const { data, isLoading, refetch } = api.permission.getAll.useQuery({
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
     filterName: filterName 
@@ -31,12 +35,48 @@ const Permissions = ({}) => {
 
   const viewing = elementsPerPage * (currentPage + 1);
 
+  const [open, setOpen] = React.useState(false);
+  const [isDeleting, setIsDeleting] = React.useState(false)
+  const [permissionToDelete, setPermissionToDelete] = useState<string>("")
+
+  const dialogRef = useRef();
+
+  const deletePermissionMutate = api.permission.delete.useMutation();
+
   const changeView = (id: string, view: string) => {
     void router.push(`/permissions/${id}/${view}`);
   };
 
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const doDelete = () => {
+    handleClose();
+
+    setIsDeleting(true)
+    deletePermission()
+        .catch(() => console.error("refetch error"))
+        .finally(() => {
+          setIsDeleting(false)
+          refetch()
+        })
+  };
+
+  const deletePermission = async () => {
+    await deletePermissionMutate.mutateAsync({id: permissionToDelete })
+  }
+
   return (
     <>
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={doDelete}
+        messageDialog={t("permission-delete-message")}
+        textButton={t("permission-delete-button")}
+      />
       <div className="flex justify-first w-2/3">
         <h1 className="w-2/3 mt-7">
           {t('permissions')}  
@@ -62,6 +102,12 @@ const Permissions = ({}) => {
                   <>
                     <FontAwesomeIcon icon={faPencil} size="xs" className="px-2" onClick={() => changeView(p.id, 'update')}/>
                     <FontAwesomeIcon icon={faEye} size="xs" className="px-2" onClick={() => changeView(p.id, 'view')}/>
+                    {isDeleting &&
+                    <span className="m-1 justify-end">
+                      <CircularProgress size={15} />
+                    </span>
+                  }
+                    <FontAwesomeIcon icon={faTrash} size="xs" className='px-2' onClick={() => {setPermissionToDelete(p.id);setOpen(true)}} />
                   </>
                 }> 
                   <ListItemText>{p.name} ({p.identifier})</ListItemText>

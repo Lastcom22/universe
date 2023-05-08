@@ -90,5 +90,14 @@ export const permissionRouter = createTRPCRouter({
       };
 
       return ctx.prisma.permission.update({ data: permission, where: { id: id } });
+    }),
+    delete: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.permission.delete({ where: { id: input.id } });
     })
 });

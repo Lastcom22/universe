@@ -472,13 +472,17 @@
   },
   "Permissions": {
     "permissions": "Permissions",
-    "write_name_identifier_filter": "Write name or indentifier to filter"
+    "write_name_identifier_filter": "Write name or indentifier to filter",
+    "permission-delete-message":"Are you sure you want to delete the permission?",
+    "permission-delete-button": "Delete"
   },
   "ViewPermission": {
     "roles": {
       "name": "Role",
       "identification": "Identification"
     },
+    "permission-delete-message":"Are you sure you want to delete the permission?",
+    "permission-delete-button": "Delete",
     "users": "Users"
   }
 }

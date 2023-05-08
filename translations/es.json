@@ -479,13 +479,17 @@
   },
   "Permissions": {
     "permissions": "Permisos",
-    "write_name_identifier_filter": "Escribe nombre o identificador para filtrar"
+    "write_name_identifier_filter": "Escribe nombre o identificador para filtrar",
+    "permission-delete-button": "Borrar",
+    "permission-delete-message": "Estás seguro que quieres eliminar el permiso?"
   },
   "ViewPermission": {
     "roles": {
       "name": "Rol",
       "identification": "Identificación"
   },
+    "permission-delete-button": "Borrar",
+    "permission-delete-message": "Estás seguro que quieres eliminar el permiso?",
     "users": "Usuarios"
   }
 }
