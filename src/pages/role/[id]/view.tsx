@@ -9,9 +9,8 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
 import Link from 'next/link';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
-import { faArrowLeft, faPencil } from '@fortawesome/free-solid-svg-icons';
+import { faPencil } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
-
 
 const ViewRole = ({}) => {
   const t = useTranslations('ViewRole');
@@ -25,39 +24,36 @@ const ViewRole = ({}) => {
     return <Loader />;
   }
   if (!roleData) {
-    return null
+    return null;
   }
 
   return (
     <>
-      <div className="flex items-center w-full max-w-6xl flex-col">
+      <div className="justify-first flex w-8/12">
         <Breadcrumbsrole />
-        <div className='flex flex-col gap-6 mb-5'>
-            <Link href={'/role'}>
-              <ButtonCircle icon={faArrowLeft} onlyOnceClick={false} />
-            </Link>
-            <div className='flex flex-row gap-4'>
-                <h1 className='text-teal-600'>{roleData.name}</h1>
-                <Link href={`/role/${roleData.id}/update`}>
-                    <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false}/> 
-                </Link>
-            </div>
-            <div>
-            <h2 className='text-orange-500'><u>{t('permission')}</u></h2>
-                <ul>
-                    {roleData.permissions.map((permission) => {
-                        return <li>{permission.name}</li>
-                    })}
-                </ul>
-            </div>
-            <div>
-                <h2 className='text-orange-500'><u>{t('user')}</u></h2>
-                <ul>
-                    {roleData.users.map((user) => {
-                        return <li>{user.email}</li>
-                    })}
-                </ul>
-            </div>
+      </div>
+      <div className="flex h-full w-4/6 max-w-6xl gap-2 flex-col rounded-xl bg-white p-10 drop-shadow-lg">
+        <div className="flex justify-between">
+          <h1 className="text-teal-600">{roleData.name}</h1>
+          <Link href={`/role/${roleData.id}/update`}>
+            <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false} />
+          </Link>
+        </div>
+        <div className="mb-6">
+          <h2 className="text-orange-500">{t('permission')}</h2>
+          <ul>
+            {roleData.permissions.map((permission) => {
+              return <li key={permission.identification}>{permission.name}</li>;
+            })}
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-orange-500">{t('user')}</h2>
+          <ul>
+            {roleData.users.map((user) => {
+              return <li key={user.email}>{user.email}</li>;
+            })}
+          </ul>
         </div>
       </div>
     </>

@@ -459,5 +459,8 @@
   "ViewRole": {
     "permission": "Permissions",
     "user": "Users"
+  },
+  "IndexRole": {
+    "title": "Roles"
   }
 }

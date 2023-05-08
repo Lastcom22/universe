@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
 import { type ReactElement } from 'react';
-import { Role, RoleName } from '@prisma/client';
+import { RoleName } from '@prisma/client';
 import { api } from '../api';
 
 export type GuardProps = {

@@ -326,7 +326,6 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
           renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('tags.description')} />}
           subtitle={t('tags.subtitle')}
         />
-
         <TextFieldWithTitle
           label={t('addAttachment.title')}
           required={false}

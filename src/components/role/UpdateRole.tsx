@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
-import { AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import ButtonCircle from '../ui-component/ButtonCircle';
@@ -110,7 +110,7 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
         listToAddUsers: operationsUsers.toAdd.map((user) => user.id),
         id: roleId
       })
-      .then((contest) => router.push(`/role/${roleId}/view`))
+      .then(() => router.push(`/role/${roleId}/view`))
       .catch((err) => { toggleToast(t('error_updating_role')); console.log(err) })
       .finally(() => setLoading(false));
   }
@@ -119,10 +119,11 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
   // }
 
   return (
-    <>
+    <div className="bg-white h-full w-4/6 p-10 rounded-xl drop-shadow-lg">
       <Link href={`/role/${roleId}/view`}>
         <ButtonCircle icon={faArrowLeft} onlyOnceClick={false} />
       </Link>
+      <p className="text-4xl text-center text-teal-600 mb-10">{dataRole?.name}</p>
       <div className="mb-2 border-b">
         <AutocompleteWithTitle
           label={t('permissions.title')}
@@ -166,7 +167,7 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
         />
       </div>
       {loading && <LoadingCircle />}
-    </>
+    </div>
   );
 };
 
