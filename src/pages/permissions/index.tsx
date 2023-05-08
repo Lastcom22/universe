@@ -19,7 +19,7 @@ type PermissionWhereInput = Prisma.PermissionWhereInput;
 type FilterType = {
     OR?: {
       name?: { contains?: string };
-      identification?: { contains?: string };
+      identifier?: { contains?: string };
     }[];
   statusId?: string;
 };

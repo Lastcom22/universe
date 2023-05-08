@@ -15,7 +15,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { SelectChangeEvent } from '@mui/material';
 import { TextField } from '@mui/material';
 import React from 'react';
-import { formatIdentification } from './UtilsPermissions';
+import { formatIdentifier } from './UtilsPermissions';
 import Loader from '../ui-component/Loader';
 
 const UpdatePermission = ({ id, toggleToast }: { id: string } & WithSnackbarProps) => {
@@ -30,14 +30,14 @@ const UpdatePermission = ({ id, toggleToast }: { id: string } & WithSnackbarProp
 
   const [loading, setLoading] = useState(false);
   const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
-  const [identificationDefault, setIdentificationDefault] = useState<string>('');
+  const [identifierDefault, setIdentifierDefault] = useState<string>('');
   const [autoCompleteUser, setAutoCompleteUser] = useState<AutocompleteInput[]>([]);
 
   const [addedUsers, setAddedUsers] = useState<AutocompleteInput[]>([]);
   const [deletedUsers, setDeletedUsers] = useState<AutocompleteInput[]>([]);
 
   const title = useRef<HTMLInputElement>(null);
-  const identification = useRef<HTMLInputElement>(null);
+  const identifier = useRef<HTMLInputElement>(null);
 
   useMemo(() => {
     const rolesFormatted = permission?.roles.map((x) => x.id);
@@ -52,7 +52,7 @@ const UpdatePermission = ({ id, toggleToast }: { id: string } & WithSnackbarProp
   }, [permission, usersData]);
 
   useMemo(() => {
-    setIdentificationDefault(permission?.identification ?? '');
+    setIdentifierDefault(permission?.identifier ?? '');
   }, [permission]);
 
   const updatePermission = async () => {
@@ -65,7 +65,7 @@ const UpdatePermission = ({ id, toggleToast }: { id: string } & WithSnackbarProp
       .mutateAsync({
         id: id,
         name: title.current?.value ?? '',
-        identification: identification.current?.value ? identification.current?.value : identificationDefault,
+        identifier: identifier.current?.value ? identifier.current?.value : identifierDefault,
         rolesToDelete: previousRoles.filter((role) => !selectedRoles.includes(role)) ?? [],
         rolesToAdd: selectedRoles.filter((role) => !previousRoles.includes(role)) ?? [],
         usersToDelete: deletedUsers.map((user) => user.id),
@@ -123,18 +123,18 @@ const UpdatePermission = ({ id, toggleToast }: { id: string } & WithSnackbarProp
           ref={title}
           className="rounded-md px-4 py-2 focus:outline-none"
           onChange={(val) => {
-            setIdentificationDefault(formatIdentification(val));
+            setIdentifierDefault(formatIdentifier(val));
           }}
           defaultValue={permission?.name}
         />
         <InputText
-          title={t('identification.title')}
+          title={t('identifier.title')}
           type="text"
           required={true}
-          id="create-permission-identification"
+          id="create-permission-identifier"
           className="rounded-md px-4 py-2 focus:outline-none"
-          placeholder={identificationDefault}
-          ref={identification}
+          placeholder={identifierDefault}
+          ref={identifier}
         />
         <SelectMultipleWithTitle
           title={t('roles.title')}

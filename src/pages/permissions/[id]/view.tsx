@@ -22,7 +22,7 @@ function ViewPermission() {
           <h1 className="justify-first flex w-8/12">{permission?.name}</h1>
           <div className=' bg-white w-4/6  px-5 pt-5 pb-10 shadow shadow-gray-400'>
             <div className="flex flex-row">
-              <p>{permission?.identification}</p>
+              <p>{permission?.identifier}</p>
             </div>
             {permission?.roles && permission?.roles.length > 0 && (
               <div className="justify-first flex flex-row">

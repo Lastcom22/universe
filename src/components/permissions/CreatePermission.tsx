@@ -15,7 +15,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { SelectChangeEvent } from '@mui/material';
 import { TextField } from '@mui/material';
 import React from 'react';
-import { formatIdentification } from './UtilsPermissions';
+import { formatIdentifier } from './UtilsPermissions';
 
 const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
   const t = useTranslations('CreatePermission');
@@ -24,13 +24,13 @@ const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
   const createPermissionMutation = api.permission.create.useMutation();
 
   const title = useRef<HTMLInputElement>(null);
-  const identification = useRef<HTMLInputElement>(null);
+  const identifier = useRef<HTMLInputElement>(null);
   const [selectedRoles, setSelectedRoles] = useState<string[]>([]);
   const { data: usersData } = api.users.getAll.useQuery();
 
   const { data: roleData } = api.role.getAll.useQuery();
   const [loading, setLoading] = useState(false);
-  const [identificationDefault, setIdentificationDefault] = useState<string>('');
+  const [identifierDefault, setIdentifierDefault] = useState<string>('');
   const [autoCompleteUser, setAutoCompleteUser] = useState<AutocompleteInput[]>([]);
 
   const roles = useMemo(() => {
@@ -46,7 +46,7 @@ const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
     await createPermissionMutation
       .mutateAsync({
         name: title.current?.value ?? '',
-        identification: identification.current?.value ? identification.current?.value : identificationDefault,
+        identifier: identifier.current?.value ? identifier.current?.value : identifierDefault,
         rolesId: selectedRoles,
         usersId: autoCompleteUser.map((x) => x.id)
       })
@@ -77,17 +77,17 @@ const CreatePermission = ({ toggleToast }: {} & WithSnackbarProps) => {
           ref={title}
           className="rounded-md px-4 py-2 focus:outline-none"
           onChange={(val) => {
-            setIdentificationDefault(formatIdentification(val));
+            setIdentifierDefault(formatIdentifier(val));
           }}
         />
         <InputText
-          title={t('identification.title')}
+          title={t('identifier.title')}
           type="text"
           required={true}
-          id="create-permission-identification"
+          id="create-permission-identifier"
           className="rounded-md px-4 py-2 focus:outline-none"
-          placeholder={identificationDefault}
-          ref={identification}
+          placeholder={identifierDefault}
+          ref={identifier}
         />
         <SelectMultipleWithTitle
           title={t('roles.title')}
