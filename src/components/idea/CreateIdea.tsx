@@ -3,7 +3,7 @@ import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
-import Select from '@/components/ui-component/Select';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { TextField } from '@mui/material';
@@ -13,13 +13,14 @@ import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
-import { type SelectInput } from '@/components/ui-component/Select';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { FILETYPES_DOC } from '@/utils/config';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, {type WithSnackbarProps} from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile'
+import { IdeaState } from '@prisma/client';
 
 const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('CreateIdea');
@@ -51,10 +52,10 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
         (acc: SelectInput[], item) => {
           return [...acc, { value: item.id, text: item.name }];
         },
-        [{ value: null, text: t('category.description') }] as SelectInput[]
+        [] as SelectInput[]
       ) ?? [] 
     );
-  }, [categoryData, t]);
+  }, [categoryData]);
 
   //Transform array of languages into an array of {value: string, text: string} since it is what select needs to work properly
   const languages: SelectInput[] = useMemo(() => {
@@ -63,10 +64,10 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
         (acc, item) => {
           return [...acc, { value: item.id, text: item.name }];
         },
-        [{ value: null, text: t('language.description') }] as SelectInput[]
+        [] as SelectInput[]
       ) ?? [] 
     );
-  }, [languageData, t]);
+  }, [languageData]);
 
   const optionsTags = useMemo(() => {
     return (
@@ -154,7 +155,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
     <>      
       <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
         <InputText
-          label={t('title.title')}
+          title={t('title.title')}
           required={true}
           id="create-idea-title"
           ref={textTitle}
@@ -164,7 +165,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
           subtitle={t('title.subtitle')}
         />
         <SimpleTextInput
-          label={t('body.title')}
+          title={t('body.title')}
           required={true}
           theme="snow"
           changeText={(txt) => setDescription(txt)}
@@ -175,7 +176,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
           subtitle={t('body.subtitle')}
         />
         <TextFieldWithTitle
-          label={t('addImage.title')}
+          title={t('addImage.title')}
           required={false}
           id="input-file-image-idea"
           subtitle={t('addImage.subtitle')}
@@ -183,27 +184,29 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
           onChange={onImageUpload}
           inputProps={{ multiple: false, accept: ['image/*'] }}
         />
-        <Select
-          label={t('category.title')}
+        <SelectWithTitle
+          title={t('category.title')}
+          label={t('category.description')}
           required={true}
           ref={categoryName}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none"
+          className="rounded-md border-2 px-4 focus:outline-none"
           id="Category-select"
           options={categories}
           subtitle={t('category.subtitle')}
         />
-        <Select
-          label={t('language.title')}
+        <SelectWithTitle
+          title={t('language.title')}
+          label={t('language.description')}
           required={true}
           ref={languageName}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none "
+          className="rounded-md border-2 px-4 focus:outline-none "
           id="language-select"
           options={languages}
           containerClassName="border-b"
           subtitle={t('language.subtitle')}
         />
         <AutocompleteWithTitleFreesolo
-          label={t('tags.title')}
+          title={t('tags.title')}
           required={false}
           id="tags-of-ideas"
           value={autoCompleteValueTag}
@@ -212,12 +215,12 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
           }}
           multiple={true}
           options={optionsTags}
-          renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('tags.description')} />}
+          renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} title={t('tags.description')} />}
           subtitle={t('tags.subtitle')}
         />
 
         <TextFieldWithTitle
-          label={t('addAttachment.title')}
+          title={t('addAttachment.title')}
           required={false}
           id="input-file-attachment-idea"
           subtitle={t('addAttachment.subtitle')}
@@ -231,7 +234,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
 
         <div className="mb-2 border-b">
           <AutocompleteWithTitle
-            label={t('users.title')}
+            title={t('users.title')}
             id="authors-of-ideas"
             value={autoCompleteValueAuthor}
             onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
@@ -251,7 +254,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
             iconLeft={faFileLines}
             label={t('save_draft')}
             onClick={() => {
-              createIdea({ state: 'DRAFT' }).catch((err) => console.log(err));
+              createIdea({ state: IdeaState.DRAFT }).catch((err) => console.log(err));
             }}
           />
 
@@ -261,7 +264,7 @@ const CreateIdea = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileP
               disabled={loading}
               label={t('send_idea')}
               onClick={() => {
-                createIdea({ state: 'PUBLISHED' }).catch((err) => console.log(err));
+                createIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err));
               }}
             />
           </div>

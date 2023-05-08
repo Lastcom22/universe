@@ -12,7 +12,7 @@ interface AutocompleteWithTitleFreesoloProps {
   options: string[];
   value: string[];
   renderInput: (params: AutocompleteRenderInputParams) => React.ReactNode;
-  label?: string;
+  title?: string;
   subtitle?: string;
   containerClassName?: string;
   required?: boolean;
@@ -29,7 +29,7 @@ const AutocompleteWithTitleFreesolo = React.forwardRef(
     multiple,
     options,
     renderInput,
-    label,
+    title,
     subtitle,
     containerClassName,
     required,
@@ -39,7 +39,7 @@ const AutocompleteWithTitleFreesolo = React.forwardRef(
   }: AutocompleteWithTitleFreesoloProps) => {
     return (
       <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-        <TitleRequired id={id} label={label} required={required} />
+        <TitleRequired id={id} title={title} required={required} />
 
         <Autocomplete
           id={id}

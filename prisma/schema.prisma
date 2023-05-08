@@ -267,7 +267,7 @@ model Role {
 model Permission {
   id             String @id @default(cuid())
   name           String
-  identification String @unique
+  identifier String @unique
   roles          Role[]
   users          User[]
 }
