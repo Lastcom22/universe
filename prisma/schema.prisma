@@ -63,6 +63,7 @@ model User {
   details            UserDetails?
   viabilityRevisions ViabilityRevision[]
   ideas              Idea[]              @relation("ideaAuthors")
+  rooms              Room[]
 }
 
 model UserDetails {
@@ -140,6 +141,8 @@ model Idea {
   tags              IdeaTag[]           @relation("IdeaToIdeaTag")
   authors           User[]              @relation("ideaAuthors")
   ideaToContest     IdeaToContest[]
+  Room              Room?               @relation(fields: [roomId], references: [id])
+  roomId            String?
 }
 
 model ViabilityRevision {
@@ -262,6 +265,8 @@ model Room {
   ideaOutOfContest   Boolean
   secret             Boolean
   withoutExtraFields Boolean
+  ideas              Idea[]
+  users              User[]
 }
 
 model Role {
