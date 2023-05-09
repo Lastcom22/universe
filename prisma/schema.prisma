@@ -261,10 +261,8 @@ model Room {
   description        String
   publicDescription  String
   image              String?
-  access             String
-  ideaOutOfContest   Boolean
+  access          RoomAccess
   secret             Boolean
-  withoutExtraFields Boolean
   ideas              Idea[]
   users              User[]
 }
@@ -301,4 +299,10 @@ enum IdeaState {
   PUBLISHED
   DRAFT
   DELETED
+}
+
+enum RoomAccess {
+  DIRECT
+  PETITION
+  INVITATION
 }
