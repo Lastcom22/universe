@@ -7,7 +7,6 @@ import Breadcrumbsrole from '@/components/ui-component/Breadcrumbs';
 import { useRouter } from 'next/router';
 import { getUserLocaleMessages } from '@/utils/messages';
 import Loader from '@/components/ui-component/Loader';
-import Link from 'next/link';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import { faPencil } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';

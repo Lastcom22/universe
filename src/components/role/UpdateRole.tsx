@@ -11,7 +11,6 @@ import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import ButtonCircle from '../ui-component/ButtonCircle';
-import Link from 'next/link';
 
 const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
   const t = useTranslations('UpdateRole');

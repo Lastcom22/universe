@@ -4,7 +4,6 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { type GetServerSidePropsContext } from 'next';
-import Link from 'next/link';
 import Button from '@/components/ui-component/Button';
 import { type ReactElement } from 'react'
 import { useRouter } from 'next/router';
@@ -15,7 +14,9 @@ const Roles = ({}) => {
   const { data } = api.role.getAll.useQuery();
   const router = useRouter();
 
-  const onCliclLink = (id: string) => router.push(`role/${id ?? ''}/view`)
+  const onCliclLink = (id: string) => {
+    void router.push(`role/${id ?? ''}/view`)
+  }
 
   return (
     <div className="flex flex-col gap-6 pt-10 max-w-6xl bg-white h-full w-4/6 p-10 rounded-xl drop-shadow-lg">

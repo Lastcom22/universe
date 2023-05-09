@@ -20,7 +20,7 @@ export type GuardProps = {
 const AdminGuard = ({ children }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
-  const { data: roleDataAdmin } = api.role.get.useQuery({ name: RoleName.ADMIN})
+  const { data: roleDataAdmin } = api.role.get.useQuery({ name: RoleName.ADMIN as ("ADMIN" | "USER" | "EXPERT" | "BACKOFFICE" | "CMS" | undefined)})
 
   if (status === 'loading') {
     return <Loader />;
