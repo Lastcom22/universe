@@ -7,7 +7,7 @@ interface Props {
 	idea: IdeaView, 
     textBlack?: boolean,
 	detailView?: boolean,
-	size: SizeProp | undefined,
+	size: SizeProp,
 }
 
 const IdeaStatisticsBar = ({idea, textBlack, detailView, size} : Props) => {

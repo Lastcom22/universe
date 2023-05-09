@@ -271,7 +271,7 @@ model Room {
 
 model Role {
   id          String       @id @default(cuid())
-  name        String
+  name        RoleName     @unique
   users       User[]
   permissions Permission[]
 }
@@ -287,6 +287,14 @@ model Permission {
 enum ContestVisibility {
   PUBLIC
   PRIVATE
+}
+
+enum RoleName {
+  ADMIN
+  EXPERT
+  BACKOFFICE
+  CMS
+  USER
 }
 
 enum IdeaState {
