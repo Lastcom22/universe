@@ -491,5 +491,25 @@
     "permission-delete-button": "Borrar",
     "permission-delete-message": "Estás seguro que quieres eliminar el permiso?",
     "users": "Usuarios"
+  },
+  "UpdateRole": {
+    "users": {
+      "title": "Usuarios",
+      "subtitle": "Añada aqui los usuarios que quieras",
+      "description": "Lista de usuarios"
+    },
+    "permissions": {
+      "title": "Selecciona permisos",
+      "subtitle": "Añada los permisos que quiera dejar a los usuarios",
+      "description": "Lsta de permisos"
+    },
+    "save": "Guardar"
+  },
+  "ViewRole": {
+    "permission": "Permisos",
+    "users": "Usuarios"
+  },
+  "IndexRole": {
+    "title": "Roles"
   }
 }

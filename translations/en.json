@@ -484,5 +484,25 @@
     "permission-delete-message":"Are you sure you want to delete the permission?",
     "permission-delete-button": "Delete",
     "users": "Users"
+  },
+  "UpdateRole": {
+    "users": {
+      "title": "Users",
+      "subtitle": "Add here the users you want to get the role",
+      "description": "List of users"
+    },
+    "permissions": {
+      "title": "Select permissions",
+      "subtitle": "Add the permissions which you want the users to have",
+      "description": "List of permissions"
+    },
+    "save": "Guardar"
+  },
+  "ViewRole": {
+    "permission": "Permissions",
+    "user": "Users"
+  },
+  "IndexRole": {
+    "title": "Roles"
   }
 }
