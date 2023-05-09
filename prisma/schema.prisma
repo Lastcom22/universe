@@ -47,7 +47,7 @@ model User {
   emailVerified      DateTime?
   image              String?
   roleId             String?
-  role               Role?                @relation(fields: [roleId], references: [id])
+  role               Role?               @relation(fields: [roleId], references: [id])
   permissions        Permission[]
   anonymous          Boolean             @default(false)
   confirmed          Boolean             @default(false)
@@ -129,7 +129,7 @@ model Idea {
   languageId        String
   attachments       String[]
   comments          Comment[]
-  category          Category        @relation(fields: [categoryId], references: [id])
+  category          Category            @relation(fields: [categoryId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
   language          Language            @relation(fields: [languageId], references: [id])
   status            LifeCycle           @relation(fields: [statusId], references: [id])
@@ -167,20 +167,20 @@ model IdeaToUser {
 }
 
 model Comment {
-    id String @id @default(cuid())
+  id String @id @default(cuid())
 
-    body String @db.Text
-    isContribution Boolean   @default(false)
+  body           String  @db.Text
+  isContribution Boolean @default(false)
 
-    user   User   @relation(fields: [userId], references: [id])
-    userId String
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
 
-    accepted Boolean @default(false)
+  accepted Boolean @default(false)
 
-    ideaId String
-    idea   Idea   @relation(fields: [ideaId], references: [id])
+  ideaId String
+  idea   Idea   @relation(fields: [ideaId], references: [id])
 
-    createdAt DateTime @default(now())
+  createdAt DateTime @default(now())
 }
 
 model Language {
@@ -237,7 +237,6 @@ model IdeaToContest {
   @@id([ideaId, contestId])
 }
 
-
 model Category {
   id               String    @id @default(cuid())
   image            String?
@@ -252,10 +251,17 @@ model Category {
 }
 
 model Room {
-  id         String     @id @default(cuid())
-  name       String
-  contest    Contest[]
-  categories Category[]
+  id                 String     @id @default(cuid())
+  name               String
+  contest            Contest[]
+  categories         Category[]
+  description        String
+  publicDescription  String
+  image              String?
+  access             String
+  ideaOutOfContest   Boolean
+  secret             Boolean
+  withoutExtraFields Boolean
 }
 
 model Role {
@@ -266,11 +272,11 @@ model Role {
 }
 
 model Permission {
-  id             String @id @default(cuid())
-  name           String
+  id         String @id @default(cuid())
+  name       String
   identifier String @unique
-  roles          Role[]
-  users          User[]
+  roles      Role[]
+  users      User[]
 }
 
 enum ContestVisibility {
