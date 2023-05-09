@@ -99,6 +99,10 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
     toAdd: toAddUsers.filter((User) => !deletedUsers.includes(User)),
   };
 
+  const onClickLink = (id: string) => {
+    void router.push(`/role/${id}/view`)
+  }
+
   const updateRole = async () => {
 
     updateRoleMutation.reset();
@@ -111,19 +115,13 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
         listToAddUsers: operationsUsers.toAdd.map((user) => user.id),
         id: roleId
       })
-      .then(() => router.push(`/role/${roleId}/view`))
+      .then((dataRole) => router.push(`/role/${dataRole.id}/view`))
       .catch((err) => { toggleToast(t('error_updating_role')); console.log(err) })
       .finally(() => setLoading(false));
   }
-  //   // TOAST ERROR
-  //   console.log({withLegalBasesSuccess });
-  // }
-
   return (
     <div className="bg-white h-full w-4/6 p-10 rounded-xl drop-shadow-lg">
-      <Link href={`/role/${roleId}/view`}>
-        <ButtonCircle icon={faArrowLeft} onlyOnceClick={false} />
-      </Link>
+      <ButtonCircle active={false} icon={faArrowLeft} onlyOnceClick={false} onClick={() => onClickLink(roleId)} />
       <p className="text-4xl text-center text-teal-600 mb-10">{dataRole?.name}</p>
       <div className="mb-2 border-b">
         <AutocompleteWithTitle

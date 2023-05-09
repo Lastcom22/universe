@@ -36,16 +36,12 @@ export const roleRouter = createTRPCRouter({
       const role = {
         ...data,
         users: {
-            connect: listToAddUsers.map((a) => {
-              return { id: a };
-            }),
-            disconnect: listToDeleteUsers?.map((a) => {return {id: a}})
+            connect: listToAddUsers.map((a) => ({ id: a })),
+            disconnect: listToDeleteUsers?.map((a) => ({id: a}))
           },
           permissions: {
-            connect: listToAddPermissions.map((a) => {
-              return { id: a };
-            }),
-            disconnect: listToDeletePermissions?.map((a) => {return {id: a}})
+            connect: listToAddPermissions.map((a) => ({ id: a })),
+            disconnect: listToDeletePermissions?.map((a) => ({id: a}))
           }
         }
 

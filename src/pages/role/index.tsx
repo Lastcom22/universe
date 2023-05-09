@@ -7,24 +7,26 @@ import { type GetServerSidePropsContext } from 'next';
 import Link from 'next/link';
 import Button from '@/components/ui-component/Button';
 import { type ReactElement } from 'react'
+import { useRouter } from 'next/router';
 
 
 const Roles = ({}) => {
   const t = useTranslations('IndexRole')
   const { data } = api.role.getAll.useQuery();
+  const router = useRouter();
+
+  const onCliclLink = (id: string) => router.push(`role/${id ?? ''}/view`)
 
   return (
-    <div className="flex bg-white h-full w-4/6 p-10 rounded-xl drop-shadow-lg">
-      <div className="flex flex-col gap-6 pt-10 w-full max-w-6xl">
-        <h1 className='text-6xl text-center text-teal-600 mb-10'>{t("title")}</h1>
-        <div className='flex justify-center gap-4'>
-          {
-            
-              data?.map((role) => 
-                  <Link key={role.name} href={`/role/${role?.id ?? ''}/view`}><Button classButton="text-white" label={role.name}/></Link>
-              )
-          }
-        </div>
+    <div className="flex flex-col gap-6 pt-10 max-w-6xl bg-white h-full w-4/6 p-10 rounded-xl drop-shadow-lg">
+      <h1 className='text-6xl text-center text-teal-600 mb-10'>{t("title")}</h1>
+      <div className='flex justify-center gap-4'>
+        {
+          
+            data?.map((role) => 
+              <Button key={role.name} classButton="text-white" label={role.name} onClick={() => onCliclLink(role.id)}/>
+            )
+        }
       </div>
     </div>
   );

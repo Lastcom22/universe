@@ -20,6 +20,10 @@ const ViewRole = ({}) => {
 
   const { data: roleData, isLoading } = api.role.get.useQuery({ id: idRole });
 
+  const onClickLink = (id: string) => {
+    void router.push(`/role/${id}/update`)
+  }
+
   if (isLoading) {
     return <Loader />;
   }
@@ -35,9 +39,7 @@ const ViewRole = ({}) => {
       <div className="flex h-full w-4/6 max-w-6xl gap-2 flex-col rounded-xl bg-white p-10 drop-shadow-lg">
         <div className="flex justify-between">
           <h1 className="text-teal-600">{roleData.name}</h1>
-          <Link href={`/role/${roleData.id}/update`}>
-            <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false} />
-          </Link>
+          <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false} onClick={() => onClickLink(roleData.id)} />
         </div>
         <div className="mb-6">
           <h2 className="text-orange-500">{t('permission')}</h2>
