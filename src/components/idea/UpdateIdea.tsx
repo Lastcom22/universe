@@ -24,8 +24,10 @@ import withSnackbar, {type WithSnackbarProps} from '@/hoc/withSnackbar';
 import withUploadFile, {type WithUploadFileProps} from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
 import { IdeaState } from '@prisma/client';
+import NotAuthorized from '../ui-component/NotAuthorized';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
-const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnackbarProps & WithUploadFileProps) => { 
+const UpdateIdea = ({idea, toggleToast, uploadFn, checkPermission} : {idea: IdeaView } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => { 
 
   const t = useTranslations('UpdateIdea');
   const router = useRouter();
@@ -240,143 +242,150 @@ const UpdateIdea = ({idea, toggleToast, uploadFn} : {idea: IdeaView } & WithSnac
       setOpen(false);
   }
 
+  const isAllowed = checkPermission('update_idea');
+
   return (
     <>
-      <ModalConfirmationDelete
-        ref={dialogRef}
-        open={open}
-        closeModal={handleClose}
-        onConfirm={deleteImage}
-        messageDialog={t('modalDelete.messageDialog')}
-        textButton={t('modalDelete.textButton')}
-      />
-      <div className=" bg-white px-5 py-2 mt-5 pb-10 shadow shadow-gray-400">
-        <InputText
-          title={t('title.title')}
-          required={true}
-          id="update-idea-title"
-          ref={textTitle}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none"
-          type="search"
-          placeholder={t('title.description')}
-          subtitle={t('title.subtitle')}
-          defaultValue={idea.title}
+      {!isAllowed && <NotAuthorized />}
+      {isAllowed && (
+        <>
+        <ModalConfirmationDelete
+          ref={dialogRef}
+          open={open}
+          closeModal={handleClose}
+          onConfirm={deleteImage}
+          messageDialog={t('modalDelete.messageDialog')}
+          textButton={t('modalDelete.textButton')}
         />
-        <SimpleTextInput
-          title={t('body.title')}
-          required={true}
-          theme="snow"
-          changeText={(txt) => setDescription(txt)}
-          textValue={idea.description}
-          id="update-idea-description"
-          placeholder={t('body.description')}
-          selectorContainer={t('body.description')}
-          subtitle={t('body.subtitle')}
-
-        />
-        <InputFieldWithTitle        
-          title={t('addImage.title')}
-          required={false}
-          id="input-file-image-idea"
-          subtitle={t('addImage.subtitle')}
-          type={'file'}
-          onChange={onImageUpload}
-          inputProps={{multiple: false, accept:["image/*"]}}
-          images={uploadedImages}
-          removeImgCallback={removeImgCallback}
-        />
-        <SelectWithTitle
-          title={t('category.title')}
-          label={t('category.description')}
-          required={true}
-          ref={categoryName}
-          className="rounded-md border-2 px-4 focus:outline-none"
-          id="Category-select"
-          options={categories}
-          onChange={onChangeCategory}
-          subtitle={t('category.subtitle')}
-          value={categoryId}
-        />
-        <SelectWithTitle
-          title={t('language.title')}
-          label={t('language.description')}
-          required={true}
-          ref={languageName}
-          className="rounded-md border-2 px-4 focus:outline-none "
-          id="Category-select"
-          options={languages}
-          onChange={onChangeLanguage}
-          containerClassName="border-b"
-          subtitle={t('language.subtitle')}
-          value={languageId}
-        />
-        <AutocompleteWithTitleFreesolo
-          title={t('tags.title')}
-          required={false}
-          id="tags-of-ideas"
-          value={autoCompleteValueTag}
-          onChange={(event: SyntheticEvent, value: string | string[] | null) => {
-            addTag(value ?? [])
-          }}
-          onDelete={deleteTag}
-          multiple={true}
-          options={tagData?.map((option) => option.name) ?? []}
-          renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('tags.description')} />}
-          subtitle={t('tags.subtitle')}
-        />
-        <TextFieldWithTitle
-          title={t('addAttachment.title')}
-          required={false}
-          id="input-file-attachment-idea"
-          subtitle={t('addAttachment.subtitle')}
-          type={'file'}
-          onChange={onAttachmentUpload}
-          defaultValue=''
-          inputProps={{multiple:true, accept: FILETYPES_DOC}}
-        />
-
-        <div className="mb-2 border-b">
-          <AutocompleteWithTitle
-            title={t('users.title')}
-            id="authors-of-ideas"
-            value={autoCompleteValueAuthor}
-            onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
-              addAuthor(value ?? [])
+        <div className=" bg-white px-5 py-2 mt-5 pb-10 shadow shadow-gray-400">
+          <InputText
+            title={t('title.title')}
+            required={true}
+            id="update-idea-title"
+            ref={textTitle}
+            className="rounded-md border-2 px-4 py-2 focus:outline-none"
+            type="search"
+            placeholder={t('title.description')}
+            subtitle={t('title.subtitle')}
+            defaultValue={idea.title}
+          />
+          <SimpleTextInput
+            title={t('body.title')}
+            required={true}
+            theme="snow"
+            changeText={(txt) => setDescription(txt)}
+            textValue={idea.description}
+            id="update-idea-description"
+            placeholder={t('body.description')}
+            selectorContainer={t('body.description')}
+            subtitle={t('body.subtitle')}
+  
+          />
+          <InputFieldWithTitle        
+            title={t('addImage.title')}
+            required={false}
+            id="input-file-image-idea"
+            subtitle={t('addImage.subtitle')}
+            type={'file'}
+            onChange={onImageUpload}
+            inputProps={{multiple: false, accept:["image/*"]}}
+            images={uploadedImages}
+            removeImgCallback={removeImgCallback}
+          />
+          <SelectWithTitle
+            title={t('category.title')}
+            label={t('category.description')}
+            required={true}
+            ref={categoryName}
+            className="rounded-md border-2 px-4 focus:outline-none"
+            id="Category-select"
+            options={categories}
+            onChange={onChangeCategory}
+            subtitle={t('category.subtitle')}
+            value={categoryId}
+          />
+          <SelectWithTitle
+            title={t('language.title')}
+            label={t('language.description')}
+            required={true}
+            ref={languageName}
+            className="rounded-md border-2 px-4 focus:outline-none "
+            id="Category-select"
+            options={languages}
+            onChange={onChangeLanguage}
+            containerClassName="border-b"
+            subtitle={t('language.subtitle')}
+            value={languageId}
+          />
+          <AutocompleteWithTitleFreesolo
+            title={t('tags.title')}
+            required={false}
+            id="tags-of-ideas"
+            value={autoCompleteValueTag}
+            onChange={(event: SyntheticEvent, value: string | string[] | null) => {
+              addTag(value ?? [])
             }}
+            onDelete={deleteTag}
             multiple={true}
-            onDelete={deleteAuthor}
-            options={arrayAuthors}
-            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-            containerClassName=""
-            subtitle={t('users.subtitle')}
-            advice={advice}
+            options={tagData?.map((option) => option.name) ?? []}
+            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('tags.description')} />}
+            subtitle={t('tags.subtitle')}
           />
-        </div>
-        <div className="flex flex-1 flex-row items-end">
-          <Button
-            classButton="bg-white text-stone-950"
-            iconLeft={faFileLines}
-            label={t('save_draft')}
-            onClick={() => {
-              updateIdea({ state: IdeaState.DRAFT }).catch((err) => console.log(err));
-            }}
+          <TextFieldWithTitle
+            title={t('addAttachment.title')}
+            required={false}
+            id="input-file-attachment-idea"
+            subtitle={t('addAttachment.subtitle')}
+            type={'file'}
+            onChange={onAttachmentUpload}
+            defaultValue=''
+            inputProps={{multiple:true, accept: FILETYPES_DOC}}
           />
-
-          <div className="flex flex-1 flex-col items-end">
-            <Button
-              classButton="w-56 text-white"
-              disabled={loading}
-              label={t('send_idea')}
-              onClick={() => {
-                updateIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err));
+  
+          <div className="mb-2 border-b">
+            <AutocompleteWithTitle
+              title={t('users.title')}
+              id="authors-of-ideas"
+              value={autoCompleteValueAuthor}
+              onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
+                addAuthor(value ?? [])
               }}
+              multiple={true}
+              onDelete={deleteAuthor}
+              options={arrayAuthors}
+              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+              containerClassName=""
+              subtitle={t('users.subtitle')}
+              advice={advice}
             />
           </div>
+          <div className="flex flex-1 flex-row items-end">
+            <Button
+              classButton="bg-white text-stone-950"
+              iconLeft={faFileLines}
+              label={t('save_draft')}
+              onClick={() => {
+                updateIdea({ state: IdeaState.DRAFT }).catch((err) => console.log(err));
+              }}
+            />
+  
+            <div className="flex flex-1 flex-col items-end">
+              <Button
+                classButton="w-56 text-white"
+                disabled={loading}
+                label={t('send_idea')}
+                onClick={() => {
+                  updateIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err));
+                }}
+              />
+            </div>
+          </div>
         </div>
-      </div>
-      {loading && <LoadingCircle/>}
+        {loading && <LoadingCircle/>}
+      </>
+      )}
     </>
   );
 };
 
-export default withSnackbar(withUploadFile(UpdateIdea))
+export default withSnackbar(withUploadFile(withPermission(UpdateIdea)))
