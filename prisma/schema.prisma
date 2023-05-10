@@ -63,6 +63,7 @@ model User {
   details            UserDetails?
   viabilityRevisions ViabilityRevision[]
   ideas              Idea[]              @relation("ideaAuthors")
+  rooms              Room[]
 }
 
 model UserDetails {
@@ -140,6 +141,8 @@ model Idea {
   tags              IdeaTag[]           @relation("IdeaToIdeaTag")
   authors           User[]              @relation("ideaAuthors")
   ideaToContest     IdeaToContest[]
+  Room              Room?               @relation(fields: [roomId], references: [id])
+  roomId            String?
 }
 
 model ViabilityRevision {
@@ -251,10 +254,17 @@ model Category {
 }
 
 model Room {
-  id         String     @id @default(cuid())
-  name       String
-  contest    Contest[]
-  categories Category[]
+  id                 String     @id @default(cuid())
+  name               String
+  contest            Contest[]
+  categories         Category[]
+  description        String
+  publicDescription  String
+  image              String?
+  access          RoomAccess
+  secret             Boolean
+  ideas              Idea[]
+  users              User[]
 }
 
 model Role {
@@ -289,4 +299,10 @@ enum IdeaState {
   PUBLISHED
   DRAFT
   DELETED
+}
+
+enum RoomAccess {
+  DIRECT
+  PETITION
+  INVITATION
 }
