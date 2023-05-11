@@ -4,7 +4,6 @@ import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React from 'react';
 import { useRef, useState, useMemo, SyntheticEvent, BaseSyntheticEvent, useEffect } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
@@ -12,11 +11,9 @@ import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import Button from '@/components/ui-component/Button';
-import SelectWithTitle from '../ui-component/SelectWithTitle';
 import { RoomAccess } from '@prisma/client';
 import RadioButtons, { RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import TextFieldWithTitle from '../ui-component/TextFieldWithTitle';
-import SelectInput from '@mui/material/Select/SelectInput';
 
 
 const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFileProps) => {
@@ -52,12 +49,20 @@ const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
         return [
             {
                 value: 'true',
-                text: t('true')
+                text: t('secret.true')
             },
             {
                 value: 'false',
-                text: t('false')
+                text: t('secret.false')
             }
+        ];
+    }, [t]);
+
+    const roomAccessTypes: RadioButtonInput[] = useMemo(() => {
+        return [
+            { value: RoomAccess.DIRECT, text: t('access.direct') },
+            { value: RoomAccess.INVITATION, text: t('access.invitation') },
+            { value: RoomAccess.PETITION, text: t('access.petition') }
         ];
     }, [t]);
 
@@ -84,7 +89,7 @@ const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
                     secret: secretRoom === "true",
                     categories: autoCompleteValueCategory.map((cat) => cat.id)
                 })
-                .then((room) => router.push(`/room/${room.id}/view`))
+                .then((room) => router.push(`/rooms/${room.id}/view`))
                 .catch((err) => {
                     toggleToast(t('create_room_error'));
                     console.log(err);
@@ -157,8 +162,8 @@ const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
                     inputProps={{ multiple: false, accept: ['image/*'] }}
                 />
                 <RadioButtons
-                    containerClassName='mb-3'
-                    options={[{ value: RoomAccess.DIRECT, text: RoomAccess.DIRECT }, { value: RoomAccess.INVITATION, text: RoomAccess.INVITATION }, { value: RoomAccess.PETITION, text: RoomAccess.PETITION }]}
+                    containerClassName='mb-3 border-b'
+                    options={roomAccessTypes}
                     title={'access.title'}
                     required={true}
                     defaultValue={'false'}
@@ -174,7 +179,7 @@ const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
                     defaultValue={'false'}
                     row
                     id={'title-secret-room'}
-                    value={secretRoomSelect}
+                    value={secretRoom}
                     onChange={(ev, val) => setSecretRoom(val)}
                 />
             </div>
