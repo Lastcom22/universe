@@ -519,22 +519,31 @@
       "title": "Title"
     },
     "description": {
-      "title": "Description"
+      "title": "Description",
+      "description": "Description only visible to room members"
     },
     "publicDescription": {
-      "title": "Public Description"
+      "title": "Public Description",
+      "description": "Visible description in room list"
     },
     "category": {
-      "title": "Category"
+      "title": "Category",
+      "description": "Select a category"
     },
     "image": {
       "title": "Room image"
     },
     "access": {
-      "title": "Access policy"
+      "title": "Access policy",
+      "direct": "Direct access",
+      "petition":"By request or invitation",
+      "invitation": "By invitation only"
     },
     "secret": {
-      "title": "Secret"
-    }
+      "title": "Secret",
+      "true": "Yes",
+      "false": "No"
+    },
+    "save": "Save"
   }
 }

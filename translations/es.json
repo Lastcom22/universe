@@ -519,22 +519,31 @@
       "title": "Título"
     },
     "description": {
-      "title": "Descripción"
+      "title": "Descripción",
+      "description": "Descripción sólo visible para los miembros de la sala"
     },
     "publicDescription": {
-      "title": "Descripción pública"
+      "title": "Descripción pública",
+      "description": "Descripción visible en los listados de salas"
     },
     "category": {
-      "title": "Categoría"
+      "title": "Categoría",
+      "description": "Selecciona una categoria"
     },
     "image": {
       "title": "Imagen de la sala"
     },
     "access": {
-      "title": "Política de acceso"
+      "title": "Política de acceso",
+      "direct": "Acceso directo",
+      "petition":"Mediante petición o invitación",
+      "invitation": "Solo mediante invitación"
     },
     "secret": {
-      "title": "Secreta"
-    }
+      "title": "Secreta",
+      "true": "Sí",
+      "false": "No"
+    },
+    "save": "Guardar"
   }
 }
