@@ -2,7 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp, faLightbulb } from '@fortawesome/free-regular-svg-icons';
 import { type SizeProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
-import type { ContestProps } from '@/pages/contests/[id]/view'; 
+import { type ContestProps } from '@/components/contest/DetailContest';
 
 interface Props {
   contest: ContestProps;

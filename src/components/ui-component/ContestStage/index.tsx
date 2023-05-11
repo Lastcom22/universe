@@ -1,4 +1,4 @@
-import type { ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/components/contest/DetailContest';
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';

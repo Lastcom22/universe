@@ -1,20 +1,15 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import Layout from '@/layout';
-import { type ReactElement, useState } from 'react';
-import { getUserLocaleMessages } from '@/utils/messages';
+import { useState, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { faPencil, faEye, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
-import { type GetServerSidePropsContext } from 'next';
 import { List, ListItem, ListItemText } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Pagination from '@/components/ui-component/Pagination';
 import InputText from '@/components/ui-component/InputText';
-import { useRef } from 'react';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import { CircularProgress } from '@mui/material';
-import { WithPermissionProps } from '@/hof/withPermission';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '../ui-component/NotAuthorized';
 
 const ListPermission = ({ checkPermission }: WithPermissionProps) => {
@@ -192,4 +187,4 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
   );
 };
 
-export default ListPermission;
+export default withPermission(ListPermission);

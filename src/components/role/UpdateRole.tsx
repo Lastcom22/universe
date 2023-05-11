@@ -11,7 +11,7 @@ import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import ButtonCircle from '../ui-component/ButtonCircle';
-import withPermission, { WithPermissionProps } from '@/hof/withPermission';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '../ui-component/NotAuthorized';
 
 const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
@@ -101,7 +101,7 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
     toAdd: toAddUsers.filter((User) => !deletedUsers.includes(User))
   };
 
-  const onClickLink = (id: string) => {
+  const goToView = (id: string) => {
     void router.push(`/role/${id}/view`);
   };
 
@@ -125,13 +125,14 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
   };
 
   const isAllowed = checkPermission('update_role');
+  const isAllowedToView = checkPermission('view_role');
 
   return (
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-          <ButtonCircle active={false} icon={faArrowLeft} onlyOnceClick={false} onClick={() => onClickLink(roleId)} />
+          {isAllowedToView && <ButtonCircle active={false} icon={faArrowLeft} onlyOnceClick={false} onClick={() => goToView(roleId)} />}
           <p className="mb-10 text-center text-4xl text-teal-600">{dataRole?.name}</p>
           <div className="mb-2 border-b">
             <AutocompleteWithTitle

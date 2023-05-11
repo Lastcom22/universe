@@ -15,7 +15,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { TextField } from '@mui/material';
 import React from 'react';
 import { formatIdentifier } from './UtilsPermissions';
-import withPermission, { WithPermissionProps } from '@/hof/withPermission';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '../ui-component/NotAuthorized';
 
 const CreatePermission = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {

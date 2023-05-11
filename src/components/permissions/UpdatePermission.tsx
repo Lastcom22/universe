@@ -16,7 +16,7 @@ import { TextField } from '@mui/material';
 import React from 'react';
 import { formatIdentifier } from './UtilsPermissions';
 import Loader from '../ui-component/Loader';
-import withPermission, { WithPermissionProps } from '@/hof/withPermission';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '../ui-component/NotAuthorized';
 
 const UpdatePermission = ({ id, toggleToast, checkPermission }: { id: string } & WithSnackbarProps & WithPermissionProps) => {

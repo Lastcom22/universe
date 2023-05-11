@@ -1,9 +1,8 @@
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import { type GetServerSidePropsContext } from 'next';
 import Button from '@/components/ui-component/Button';
 import { useRouter } from 'next/router';
-import withPermission, { WithPermissionProps } from '@/hof/withPermission';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '../ui-component/NotAuthorized';
 
 const ListRole = ({ checkPermission }: WithPermissionProps) => {
@@ -11,7 +10,7 @@ const ListRole = ({ checkPermission }: WithPermissionProps) => {
   const { data } = api.role.getAll.useQuery();
   const router = useRouter();
 
-  const onCliclLink = (id: string) => {
+  const goToView = (id: string) => {
     void router.push(`role/${id ?? ''}/view`);
   };
 
@@ -25,7 +24,7 @@ const ListRole = ({ checkPermission }: WithPermissionProps) => {
           <h1 className="mb-10 text-center text-6xl text-teal-600">{t('title')}</h1>
           <div className="flex justify-center gap-4">
             {data?.map((role) => (
-              <Button key={role.name} classButton="text-white" label={role.name} onClick={() => onCliclLink(role.id)} />
+              <Button key={role.name} classButton="text-white" label={role.name} onClick={() => goToView(role.id)} />
             ))}
           </div>
         </div>

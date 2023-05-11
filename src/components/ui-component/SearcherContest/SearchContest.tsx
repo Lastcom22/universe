@@ -7,7 +7,7 @@ import PresentContestComponent from '../Contest/PresentContestComponent';
 import PastContestComponent from '../Contest/PastContestComponent';
 import NextContestComponent from '../Contest/NextContestComponent';
 import Button from '../Button';
-import { type ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/components/contest/DetailContest';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 
 interface Props {

@@ -3,7 +3,6 @@ import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
-import { useRouter } from "next/router";
 
 function Page() {
 

@@ -5,7 +5,7 @@ import Button from '../Button';
 import { useTranslations } from 'next-intl';
 import ContestStage from '../ContestStage';
 import ContestVisibilityStatus from '@/components/ui-component/ContestVisibilityStatus';
-import type { ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/components/contest/DetailContest';
 
 const SidebarContestDetail = ({ contest }: { contest: ContestProps }) => {
   const t = useTranslations('Contest');
