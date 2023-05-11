@@ -4,6 +4,8 @@ import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
 import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import NotAuthorized from '../ui-component/NotAuthorized';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -17,7 +19,7 @@ type FilterType = {
   }[];
   statusId?: string;
 };
-const ListIdeas = ({}) => {
+const ListIdeas = ({ checkPermission }: WithPermissionProps) => {
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
@@ -40,61 +42,66 @@ const ListIdeas = ({}) => {
     setSort(newSort);
   };
 
+  const isAllowed = checkPermission('view_ideas');
   return (
-    <div className="w-full max-w-6xl">
-      <SearchIdea
-        details={ideas}
-        loading={isLoading || lifeCycleGroupIsLoading}
-        appliedFilters={(filters?.AND as IdeaWhereInput[]) ?? []}
-        lifeCycleGroupData={lifeCycleGroupData}
-        handleFilterChange={setFilters}
-        handleSortChange={handleSortChange}
-      />
-      <Pagination
-        viewing={viewing > totalIdeas ? totalIdeas : viewing}
-        total={totalIdeas}
-        elementsPerPage={elementsPerPage}
-        currentPage={currentPage}
-        isFirst={currentPage === 0}
-        isLast={(currentPage + 1) * elementsPerPage >= totalIdeas}
-        goToPage={(pageNum: number) => () => {
-          router.query.page = pageNum.toString();
-          void router.push(router);
-          setCurrentPage(pageNum);
-        }}
-        prevPage={() =>
-          setCurrentPage((prev) => {
-            const tmp = prev - 1;
-            const page = tmp < 0 ? 0 : tmp;
-            router.query.page = page.toString();
-            void router.push(router);
-            return page;
-          })
-        }
-        nextPage={() =>
-          setCurrentPage((prev) => {
-            const tmp = prev + 1;
-            const page = tmp * elementsPerPage > totalIdeas ? totalIdeas / elementsPerPage - 1 : tmp;
-            router.query.page = page.toString();
-            void router.push(router);
-            return page;
-          })
-        }
-        firstPage={() => {
-          router.query.page = '0';
-          void router.push(router);
-          setCurrentPage(0);
-        }}
-        lastPage={() => {
-          const page = Math.ceil(totalIdeas / elementsPerPage) - 1;
-          router.query.page = page.toString();
-          void router.push(router);
-          setCurrentPage(page);
-        }}
-      />
-    </div>
+    <>
+      {!isAllowed && <NotAuthorized />}
+      {isAllowed && (
+        <div className="w-full max-w-6xl">
+          <SearchIdea
+            details={ideas}
+            loading={isLoading || lifeCycleGroupIsLoading}
+            appliedFilters={(filters?.AND as IdeaWhereInput[]) ?? []}
+            lifeCycleGroupData={lifeCycleGroupData}
+            handleFilterChange={setFilters}
+            handleSortChange={handleSortChange}
+          />
+          <Pagination
+            viewing={viewing > totalIdeas ? totalIdeas : viewing}
+            total={totalIdeas}
+            elementsPerPage={elementsPerPage}
+            currentPage={currentPage}
+            isFirst={currentPage === 0}
+            isLast={(currentPage + 1) * elementsPerPage >= totalIdeas}
+            goToPage={(pageNum: number) => () => {
+              router.query.page = pageNum.toString();
+              void router.push(router);
+              setCurrentPage(pageNum);
+            }}
+            prevPage={() =>
+              setCurrentPage((prev) => {
+                const tmp = prev - 1;
+                const page = tmp < 0 ? 0 : tmp;
+                router.query.page = page.toString();
+                void router.push(router);
+                return page;
+              })
+            }
+            nextPage={() =>
+              setCurrentPage((prev) => {
+                const tmp = prev + 1;
+                const page = tmp * elementsPerPage > totalIdeas ? totalIdeas / elementsPerPage - 1 : tmp;
+                router.query.page = page.toString();
+                void router.push(router);
+                return page;
+              })
+            }
+            firstPage={() => {
+              router.query.page = '0';
+              void router.push(router);
+              setCurrentPage(0);
+            }}
+            lastPage={() => {
+              const page = Math.ceil(totalIdeas / elementsPerPage) - 1;
+              router.query.page = page.toString();
+              void router.push(router);
+              setCurrentPage(page);
+            }}
+          />
+        </div>
+      )}
+    </>
   );
 };
 
-
-export default ListIdeas;
+export default withPermission(ListIdeas);

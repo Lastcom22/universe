@@ -92,6 +92,6 @@ export const usersRouter = createTRPCRouter({
         })
         .then((val) => {
           return !!val;
-        })
+        });
     })
 });

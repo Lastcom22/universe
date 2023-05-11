@@ -1,8 +1,10 @@
 import { useState, useMemo } from 'react';
 import { api } from '@/utils/api';
 import SearchContest from '@/components/ui-component/SearcherContest/SearchContest';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import NotAuthorized from '../ui-component/NotAuthorized';
 
-const ListContests = ({}) => {
+const ListContests = ({ checkPermission }: WithPermissionProps) => {
   const [status, setStatus] = useState<string[]>([]);
 
   type DateFilter = { gte?: Date; lte?: Date };
@@ -26,10 +28,9 @@ const ListContests = ({}) => {
 
   const queryFilter = useMemo(() => {
     return status.length > 0
-      ? status.reduce(
-          (acc, st) => ({ OR: [...acc.OR, ...(([queries[st]] ?? []) as StatusFilterType[])]}),
-          { OR: [] as StatusFilterType[] }
-        )
+      ? status.reduce((acc, st) => ({ OR: [...acc.OR, ...(([queries[st]] ?? []) as StatusFilterType[])] }), {
+          OR: [] as StatusFilterType[]
+        })
       : undefined;
   }, [status, queries]);
 
@@ -40,13 +41,19 @@ const ListContests = ({}) => {
       return prevStatus.includes(value) ? prevStatus.filter((status) => status !== value) : [...prevStatus, value];
     });
   };
+
+  const isAllowed = checkPermission('view_contest');
+
   return (
-    <div className="w-full max-w-6xl">
-      <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} />
-    </div>
+    <>
+      {!isAllowed && <NotAuthorized />}
+      {isAllowed && (
+        <div className="w-full max-w-6xl">
+          <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} />
+        </div>
+      )}
+    </>
   );
 };
 
-export default ListContests;
-
-
+export default withPermission(ListContests);
