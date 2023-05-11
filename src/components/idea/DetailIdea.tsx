@@ -34,6 +34,8 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
     });
   }, []);
 
+  const isAllowed = checkPermission('view_idea');
+  
   if (isLoading || lifeCycleGroupIsLoading || ideaToUserIsLoading) {
     return <Loader />;
   }
@@ -41,7 +43,6 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
     return null;
   }
 
-  const isAllowed = checkPermission('view_idea');
 
   return (
     <>

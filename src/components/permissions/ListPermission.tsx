@@ -63,6 +63,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
   };
 
   const isAllowed = checkPermission('view_permission');
+  const isAllowedToUpdate = checkPermission('update_permission');
   return (
     <>
       {!isAllowed && <NotAuthorized />}
@@ -99,12 +100,12 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                       key={p.id}
                       secondaryAction={
                         <>
-                          <FontAwesomeIcon
+                          {isAllowedToUpdate && <FontAwesomeIcon
                             icon={faPencil}
                             size="xs"
                             className="px-2 hover:cursor-pointer"
                             onClick={() => changeView(p.id, 'update')}
-                          />
+                          />}
                           <FontAwesomeIcon
                             icon={faEye}
                             size="xs"
@@ -116,7 +117,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                               <CircularProgress size={15} />
                             </span>
                           )}
-                          <FontAwesomeIcon
+                          {isAllowedToUpdate && <FontAwesomeIcon
                             icon={faTrash}
                             size="xs"
                             className="px-2 hover:cursor-pointer"
@@ -124,7 +125,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                               setPermissionToDelete(p.id);
                               setOpen(true);
                             }}
-                          />
+                          />}
                         </>
                       }
                     >

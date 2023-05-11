@@ -42,7 +42,7 @@ const ListIdeas = ({ checkPermission }: WithPermissionProps) => {
     setSort(newSort);
   };
 
-  const isAllowed = checkPermission('view_ideas');
+  const isAllowed = checkPermission('view_idea');
   return (
     <>
       {!isAllowed && <NotAuthorized />}

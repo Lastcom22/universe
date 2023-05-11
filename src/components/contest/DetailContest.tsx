@@ -28,14 +28,14 @@ const DetailContest = ({ checkPermission }: WithPermissionProps) => {
 
   const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
 
+  const isAllowed = checkPermission('view_contest');
+
   if (isLoading) {
     return <Loader />;
   }
   if (!contestData) {
     return null;
   }
-
-  const isAllowed = checkPermission('view_contest');
 
   return (
     <>

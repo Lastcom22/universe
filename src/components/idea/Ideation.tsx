@@ -16,12 +16,13 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
 
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
+  const isAllowed = checkPermission('view_idea');
+  const isAllowedToCreate = checkPermission('create_idea');
+  
   if (isLoading || lifeCycleGroupIsLoading) {
     return <Loader />;
   }
 
-  const isAllowed = checkPermission('view_idea');
-  const isAllowedToCreate = checkPermission('create_idea');
 
   return (
     <>

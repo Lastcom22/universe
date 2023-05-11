@@ -109,11 +109,11 @@ const UpdatePermission = ({ id, toggleToast, checkPermission }: { id: string } &
     setAutoCompleteUser(newUser);
   }, []);
 
+  const isAllowed = checkPermission('update_permission');
+  
   if (isLoading) {
     return <Loader />;
   }
-
-  const isAllowed = checkPermission('update_permission');
 
   return (
     <>

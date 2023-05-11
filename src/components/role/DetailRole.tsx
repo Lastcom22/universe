@@ -20,6 +20,9 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
     void router.push(`/role/${id}/update`);
   };
 
+  const isAllowed = checkPermission('view_role');
+  const isAllowedToUpdate = checkPermission('update_role');
+
   if (isLoading) {
     return <Loader />;
   }
@@ -27,8 +30,6 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
     return null;
   }
 
-  const isAllowed = checkPermission('view_role');
-  const isAllowedToUpdate = checkPermission('update_role');
 
   return (
     <>

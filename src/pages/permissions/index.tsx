@@ -1,11 +1,11 @@
-import DetailPermission from '@/components/permissions/DetailPermission';
+import ListPermission from '@/components/permissions/ListPermission';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Layout from '@/layout';
 
 function Page() {
-  return <DetailPermission />;
+  return <ListPermission />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
