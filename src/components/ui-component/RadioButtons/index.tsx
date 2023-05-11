@@ -44,7 +44,7 @@ export const RadioButtons = ({
           return <FormControlLabel key={id+x.value} value={x.value} control={<Radio />} label={x.text} />;
         })}
       </RadioGroup>
-      <p className="border-b text-right text-[10px] text-primary">{subtitle}</p>
+      <p className="text-right text-[10px] text-primary">{subtitle}</p>
     </div>
   );
 };
