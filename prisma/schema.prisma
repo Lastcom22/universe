@@ -254,17 +254,17 @@ model Category {
 }
 
 model Room {
-  id                 String     @id @default(cuid())
-  name               String
-  contest            Contest[]
-  categories         Category[]
-  description        String
-  publicDescription  String
-  image              String?
-  access          RoomAccess
-  secret             Boolean
-  ideas              Idea[]
-  users              User[]
+  id                String     @id @default(cuid())
+  name              String
+  contest           Contest[]
+  categories        Category[]
+  description       String
+  publicDescription String
+  image             String?
+  access            RoomAccess
+  secret            Boolean    @default(false)
+  ideas             Idea[]
+  users             User[]
 }
 
 model Role {
