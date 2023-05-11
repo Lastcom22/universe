@@ -159,7 +159,7 @@ const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
                 <RadioButtons
                     containerClassName='mb-3'
                     options={[{ value: RoomAccess.DIRECT, text: RoomAccess.DIRECT }, { value: RoomAccess.INVITATION, text: RoomAccess.INVITATION }, { value: RoomAccess.PETITION, text: RoomAccess.PETITION }]}
-                    title={'ay ay ay aqui estan los accessos'}
+                    title={'access.title'}
                     required={true}
                     defaultValue={'false'}
                     row
@@ -169,7 +169,7 @@ const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
                 />
                 <RadioButtons
                     options={secretRoomSelect}
-                    title={t('title')}
+                    title={t('secret.title')}
                     required={true}
                     defaultValue={'false'}
                     row

@@ -239,7 +239,10 @@
         "title": "Intraemprendimiento",
         "description": "Disponemos de un programa de intraemprendimiento para que puedas llevar a cabo proyectos con tus compañeros"
       },
-      "fourth": { "title": "Eventos", "description": "Consulta, fórmate y participa en los eventos más relevantes de nuestro sector" }
+      "fourth": {
+        "title": "Eventos",
+        "description": "Consulta, fórmate y participa en los eventos más relevantes de nuestro sector"
+      }
     },
     "featuredReports": {
       "title": "Informes destacados",
@@ -257,7 +260,6 @@
         "titleL": "Comparte tus ideas",
         "titleM": "Hazlas realidad",
         "titleR": "Gana premios",
-
         "descriptionL": "Queremos escuchar tus ideas sobre cómo mejorar nuestros procesos de venta, qué nuevas líneas de negocio podríamos abordar, sobre cómo mejorar la experiencia de nuestros clientes y cómo hacer que tu día a día en la compañía sea cada vez mejor",
         "descriptionM": "Queremos hacer realidad tus ideas. Por eso hemos diseñado un ciclo de vida de las ideas en el que tu idea pasará por diferentes estados, desde que se publique hasta que se lleve a cabo o se archive",
         "descriptionR": "Queremos hacerte partícipe de las acciones que se toman en nuestra compañía, por eso al compartir tus ideas con nosotros, además de poder ver tu idea echa realidad, tienes la posibilidad de ganar premios",
@@ -487,7 +489,7 @@
     "roles": {
       "name": "Rol",
       "identification": "Identificación"
-  },
+    },
     "permission-delete-button": "Borrar",
     "permission-delete-message": "Estás seguro que quieres eliminar el permiso?",
     "users": "Usuarios"
@@ -511,5 +513,28 @@
   },
   "IndexRole": {
     "title": "Roles"
+  },
+  "CreateRoom": {
+    "title": {
+      "title": "Título"
+    },
+    "description": {
+      "title": "Descripción"
+    },
+    "publicDescription": {
+      "title": "Descripción pública"
+    },
+    "category": {
+      "title": "Categoría"
+    },
+    "image": {
+      "title": "Imagen de la sala"
+    },
+    "access": {
+      "title": "Política de acceso"
+    },
+    "secret": {
+      "title": "Secreta"
+    }
   }
 }
