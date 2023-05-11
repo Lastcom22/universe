@@ -6,6 +6,27 @@ export const roomRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.room.findMany();
   }),
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+    return ctx.prisma.room.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        ideas: {
+          include: {
+            authors: true,
+            createdBy: true,
+            comments: true,
+            category: true,
+            status: true,
+            tags: true,
+            userInteractions: true
+          }
+        },
+        users: true
+      }
+    })
+  }),
   create: protectedProcedure
     .input(
       z.object({
