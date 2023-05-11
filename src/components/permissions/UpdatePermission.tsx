@@ -16,8 +16,10 @@ import { TextField } from '@mui/material';
 import React from 'react';
 import { formatIdentifier } from './UtilsPermissions';
 import Loader from '../ui-component/Loader';
+import withPermission, { WithPermissionProps } from '@/hof/withPermission';
+import NotAuthorized from '../ui-component/NotAuthorized';
 
-const UpdatePermission = ({ id, toggleToast }: { id: string } & WithSnackbarProps) => {
+const UpdatePermission = ({ id, toggleToast, checkPermission }: { id: string } & WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('UpdatePermission');
   const router = useRouter();
 
@@ -111,71 +113,78 @@ const UpdatePermission = ({ id, toggleToast }: { id: string } & WithSnackbarProp
     return <Loader />;
   }
 
+  const isAllowed = checkPermission('update_permission');
+
   return (
     <>
-      <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
-        <InputText
-          title={t('title.title')}
-          type="text"
-          required={true}
-          id="update-permission-title"
-          ref={title}
-          className="rounded-md px-4 py-2 focus:outline-none"
-          onChange={(val: string) => {
-            setIdentifierDefault(formatIdentifier(val));
-          }}
-          defaultValue={permission?.name}
-        />
-        <InputText
-          title={t('identifier.title')}
-          type="text"
-          required={true}
-          id="create-permission-identifier"
-          className="rounded-md px-4 py-2 focus:outline-none"
-          placeholder={identifierDefault}
-          ref={identifier}
-        />
-        <SelectMultipleWithTitle
-          title={t('roles.title')}
-          label={t('description.role')}
-          required={true}
-          value={selectedRoles}
-          onChange={setSelectedRoles}
-          id="select"
-          options={roles}
-        />
-        <div className="mb-2">
-          <AutocompleteWithTitle
-            title={t('user-permission.title')}
-            id="permission-users"
-            required={true}
-            value={autoCompleteUser}
-            onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
-              addUser(value ?? []);
-            }}
-            onDelete={deleteUser}
-            multiple={true}
-            options={permissionUsers}
-            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-            containerClassName=""
-          />
-        </div>
-        <div className="flex w-full flex-1 flex-row justify-end">
-          <Button
-            classButton="w-56 text-white"
-            label={t('save')}
-            onClick={() => {
-              updatePermission().catch((err) => {
-                toggleToast(t('update_permission_error'));
-                console.log(err);
-              });
-            }}
-          />
-        </div>
-      </div>
-      {loading && <LoadingCircle />}
+      {!isAllowed && <NotAuthorized />}
+      {isAllowed && (
+        <>
+          <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
+            <InputText
+              title={t('title.title')}
+              type="text"
+              required={true}
+              id="update-permission-title"
+              ref={title}
+              className="rounded-md px-4 py-2 focus:outline-none"
+              onChange={(val: string) => {
+                setIdentifierDefault(formatIdentifier(val));
+              }}
+              defaultValue={permission?.name}
+            />
+            <InputText
+              title={t('identifier.title')}
+              type="text"
+              required={true}
+              id="create-permission-identifier"
+              className="rounded-md px-4 py-2 focus:outline-none"
+              placeholder={identifierDefault}
+              ref={identifier}
+            />
+            <SelectMultipleWithTitle
+              title={t('roles.title')}
+              label={t('description.role')}
+              required={true}
+              value={selectedRoles}
+              onChange={setSelectedRoles}
+              id="select"
+              options={roles}
+            />
+            <div className="mb-2">
+              <AutocompleteWithTitle
+                title={t('user-permission.title')}
+                id="permission-users"
+                required={true}
+                value={autoCompleteUser}
+                onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
+                  addUser(value ?? []);
+                }}
+                onDelete={deleteUser}
+                multiple={true}
+                options={permissionUsers}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                containerClassName=""
+              />
+            </div>
+            <div className="flex w-full flex-1 flex-row justify-end">
+              <Button
+                classButton="w-56 text-white"
+                label={t('save')}
+                onClick={() => {
+                  updatePermission().catch((err) => {
+                    toggleToast(t('update_permission_error'));
+                    console.log(err);
+                  });
+                }}
+              />
+            </div>
+          </div>
+          {loading && <LoadingCircle />}
+        </>
+      )}
     </>
   );
 };
 
-export default withSnackbar(UpdatePermission);
+export default withSnackbar(withPermission(UpdatePermission));

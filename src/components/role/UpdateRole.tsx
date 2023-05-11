@@ -11,33 +11,33 @@ import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import ButtonCircle from '../ui-component/ButtonCircle';
+import withPermission, { WithPermissionProps } from '@/hof/withPermission';
+import NotAuthorized from '../ui-component/NotAuthorized';
 
-const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
+const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('UpdateRole');
   const router = useRouter();
 
-  const roleId = router.query.id as string
+  const roleId = router.query.id as string;
 
-  const { data: dataRole } = api.role.get.useQuery({ id: roleId })
+  const { data: dataRole } = api.role.get.useQuery({ id: roleId });
   const updateRoleMutation = api.role.update.useMutation();
-  const { data: permissionData, isLoading} = api.permission.getAll.useQuery();
+  const { data: permissionData, isLoading } = api.permission.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
 
   const getUsersOfRoles = useMemo(() => {
     return (
       dataRole?.users.map((user) => {
-        return { id: user.id, label: user.email ?? ''};
-      }) ?? [] as AutocompleteInput[]
-    )
-  }, [dataRole])
+        return { id: user.id, label: user.email ?? '' };
+      }) ?? ([] as AutocompleteInput[])
+    );
+  }, [dataRole]);
 
   const getPermissionsOfRoles = useMemo(() => {
-    return(
-      dataRole?.permissions.map((permission) => {
-        return { id: permission.id, label: permission.name};
-      })
-    )
-  }, [dataRole])
+    return dataRole?.permissions.map((permission) => {
+      return { id: permission.id, label: permission.name };
+    });
+  }, [dataRole]);
 
   const permissionOptions = useMemo(() => {
     const permissions = isLoading ? [] : permissionData?.[0];
@@ -52,58 +52,60 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
     return (
       usersData?.map((option) => {
         return { id: option.id, label: option.email ?? '' };
-      }) ?? [] as AutocompleteInput[]
+      }) ?? ([] as AutocompleteInput[])
     );
   }, [usersData]);
 
-  const [autoCompleteValuePermissions, setAutoCompleteValuePermissions] = useState<AutocompleteInput[]>(getPermissionsOfRoles ?? [] as AutocompleteInput[]);
+  const [autoCompleteValuePermissions, setAutoCompleteValuePermissions] = useState<AutocompleteInput[]>(
+    getPermissionsOfRoles ?? ([] as AutocompleteInput[])
+  );
   const [toAddPermission, setToAddPermission] = useState<AutocompleteInput[]>([]);
   const [deletedPermission, setDeletedPermission] = useState<AutocompleteInput[]>([]);
-  const [autoCompleteValueUser, setAutoCompleteValueUser] = useState<AutocompleteInput[]>(getUsersOfRoles ?? [] as AutocompleteInput[]);
+  const [autoCompleteValueUser, setAutoCompleteValueUser] = useState<AutocompleteInput[]>(getUsersOfRoles ?? ([] as AutocompleteInput[]));
   const [toAddUsers, setToAddUsers] = useState<AutocompleteInput[]>([]);
   const [deletedUsers, setDeletedUsers] = useState<AutocompleteInput[]>([]);
-
 
   const [loading, setLoading] = useState(false);
 
   const deletePermission = useCallback((val: AutocompleteInput) => {
     setDeletedPermission((prev) => [...prev, val]);
-    setAutoCompleteValuePermissions((autoCompleteValuePermission) => autoCompleteValuePermission.filter((filterPermission) => val.id !== filterPermission.id))
-  }, [])
+    setAutoCompleteValuePermissions((autoCompleteValuePermission) =>
+      autoCompleteValuePermission.filter((filterPermission) => val.id !== filterPermission.id)
+    );
+  }, []);
 
   const addPermission = useCallback((val: AutocompleteInput | AutocompleteInput[]) => {
-    const newPermision = !Array.isArray(val) ? [val] : val
-    setToAddPermission(newPermision)
+    const newPermision = !Array.isArray(val) ? [val] : val;
+    setToAddPermission(newPermision);
     setAutoCompleteValuePermissions(newPermision);
-  }, [])
+  }, []);
 
   const deleteUser = useCallback((val: AutocompleteInput) => {
     setDeletedUsers((prev) => [...prev, val]);
-    setAutoCompleteValueUser((autoCompleteValueTag) => autoCompleteValueTag.filter((filterUsers) => val.id !== filterUsers.id))
-  }, [])
+    setAutoCompleteValueUser((autoCompleteValueTag) => autoCompleteValueTag.filter((filterUsers) => val.id !== filterUsers.id));
+  }, []);
 
   const addUser = useCallback((val: AutocompleteInput | AutocompleteInput[]) => {
-    const newUser = !Array.isArray(val) ? [val] : val
-    setToAddUsers(newUser)
+    const newUser = !Array.isArray(val) ? [val] : val;
+    setToAddUsers(newUser);
     setAutoCompleteValueUser(newUser);
-  }, [])
+  }, []);
 
   const operationsPermissions = {
     toDelete: deletedPermission,
-    toAdd: toAddPermission.filter((permission) => !deletedPermission.includes(permission)),
+    toAdd: toAddPermission.filter((permission) => !deletedPermission.includes(permission))
   };
-  
+
   const operationsUsers = {
     toDelete: deletedUsers,
-    toAdd: toAddUsers.filter((User) => !deletedUsers.includes(User)),
+    toAdd: toAddUsers.filter((User) => !deletedUsers.includes(User))
   };
 
   const onClickLink = (id: string) => {
-    void router.push(`/role/${id}/view`)
-  }
+    void router.push(`/role/${id}/view`);
+  };
 
   const updateRole = async () => {
-
     updateRoleMutation.reset();
     setLoading(true);
     await updateRoleMutation
@@ -115,58 +117,69 @@ const UpdateRole = ({ toggleToast }: WithSnackbarProps) => {
         id: roleId
       })
       .then((dataRole) => router.push(`/role/${dataRole.id}/view`))
-      .catch((err) => { toggleToast(t('error_updating_role')); console.log(err) })
+      .catch((err) => {
+        toggleToast(t('error_updating_role'));
+        console.log(err);
+      })
       .finally(() => setLoading(false));
-  }
-  return (
-    <div className="bg-white h-full w-4/6 p-10 rounded-xl drop-shadow-lg">
-      <ButtonCircle active={false} icon={faArrowLeft} onlyOnceClick={false} onClick={() => onClickLink(roleId)} />
-      <p className="text-4xl text-center text-teal-600 mb-10">{dataRole?.name}</p>
-      <div className="mb-2 border-b">
-        <AutocompleteWithTitle
-          title={t('permissions.title')}
-          id="premissions-of-roles"
-          value={autoCompleteValuePermissions}
-          onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
-            addPermission(value ?? [])
-          }}
-          multiple={true}
-          onDelete={deletePermission}
-          options={permissionOptions}
-          renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('permissions.description')} />}
-          containerClassName=""
-          subtitle={t('permissions.subtitle')}
-        />
-      </div>
+  };
 
-      <div className="mb-2 border-b">
-        <AutocompleteWithTitle
-          title={t('users.title')}
-          id="users-of-roles"
-          value={autoCompleteValueUser}
-          onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
-            addUser(value ?? [])
-          }}
-          multiple={true}
-          onDelete={deleteUser}
-          options={arrayUsers}
-          renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-          containerClassName=""
-          subtitle={t('users.subtitle')}
-        />
-      </div>
-      <div className="flex flex-1 flex-row items-end">
-        <Button
-          classButton="w-56 text-white"
-          label={t('save')}
-          onClick={() => {
-            updateRole().catch((err) => console.log(err));
-          }}
-        />
-      </div>
-      {loading && <LoadingCircle />}
-    </div>
+  const isAllowed = checkPermission('update_role');
+
+  return (
+    <>
+      {!isAllowed && <NotAuthorized />}
+      {isAllowed && (
+        <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
+          <ButtonCircle active={false} icon={faArrowLeft} onlyOnceClick={false} onClick={() => onClickLink(roleId)} />
+          <p className="mb-10 text-center text-4xl text-teal-600">{dataRole?.name}</p>
+          <div className="mb-2 border-b">
+            <AutocompleteWithTitle
+              title={t('permissions.title')}
+              id="premissions-of-roles"
+              value={autoCompleteValuePermissions}
+              onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
+                addPermission(value ?? []);
+              }}
+              multiple={true}
+              onDelete={deletePermission}
+              options={permissionOptions}
+              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('permissions.description')} />}
+              containerClassName=""
+              subtitle={t('permissions.subtitle')}
+            />
+          </div>
+
+          <div className="mb-2 border-b">
+            <AutocompleteWithTitle
+              title={t('users.title')}
+              id="users-of-roles"
+              value={autoCompleteValueUser}
+              onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
+                addUser(value ?? []);
+              }}
+              multiple={true}
+              onDelete={deleteUser}
+              options={arrayUsers}
+              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+              containerClassName=""
+              subtitle={t('users.subtitle')}
+            />
+          </div>
+          <div className="flex flex-1 flex-row items-end">
+            <Button
+              classButton="w-56 text-white"
+              label={t('save')}
+              onClick={() => {
+                updateRole().catch((err) => console.log(err));
+              }}
+            />
+          </div>
+          {loading && <LoadingCircle />}
+        </div>
+      )}
+    </>
   );
 };
 
-export default withSnackbar(UpdateRole)
+export default withSnackbar(withPermission(UpdateRole));
