@@ -36,24 +36,19 @@ const config = {
         },
         'h1': {
           fontSize: '1.7rem',
-          fontWeight:' bold',
           lineHeight: '1.75rem'
         },
         'h2': {
           fontSize: '1.5rem',
-          fontWeight:' bold'
         },
         'h3': {
           fontSize: '1.3rem',
-          fontWeight:' bold'
         },
         'h4': {
           fontSize: '1.12rem',
-          fontWeight:' bold'
         },
         'h5': {
           fontSize: '0.87rem',
-          fontWeight: 'bold'
         }
       });
     })
