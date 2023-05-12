@@ -545,5 +545,18 @@
       "false": "No"
     },
     "save": "Guardar"
+  },
+  "ViewRoom": {
+    "sidebar": {
+      "ideas": "Ideas",
+      "users": "Usuarios",
+      "see-all": "Ver todos",
+      "contest": "Concurso",
+      "addPartitcipantsTitle": "Añadir participantes",
+      "addPartitcipantsSubtitle": "Añadir participantes",
+      "addPartitcipantsDescription": "Aqui puedes añadir algunos participantes pero no quitarlos",
+      "leaveRoom": "Abandonar sala"
+    },
+    "button": "Compartir idea"
   }
 }
