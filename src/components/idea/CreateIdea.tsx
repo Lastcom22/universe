@@ -22,11 +22,13 @@ import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { IdeaState } from '@prisma/client';
-import NotAuthorized from '../ui-component/NotAuthorized';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
 const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
+
+  const roomId = router.query.roomId as string
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
@@ -38,9 +40,10 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const textTitle = useRef<HTMLInputElement>(null);
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(false);
-  const categoryName = useRef<HTMLSelectElement>(null);
-  const languageName = useRef<HTMLSelectElement>(null);
 
+  const [category, setCategory] = useState<string>('');
+  const [language, setLanguage] = useState<string>('');
+  
   const [image, setImage] = useState<File[]>([]);
   const [attachment, setAttachment] = useState<File[]>([]);
 
@@ -105,13 +108,14 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
       setLoading(true);
       await createIdeaMutation
         .mutateAsync({
-          categoryId: categoryName.current?.value ?? '',
+          categoryId: category,
           title: textTitle.current?.value ?? '',
           description: description,
-          languageId: languageName.current?.value ?? '',
+          languageId: language,
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((x) => x.id),
           image: imageUrl,
+          roomId: roomId,
           attachments: attachmentUrls,
           ...extraParams
         })
@@ -186,11 +190,12 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
               onChange={onImageUpload}
               inputProps={{ multiple: false, accept: ['image/*'] }}
             />
+
             <SelectWithTitle
               title={t('category.title')}
               label={t('category.description')}
               required={true}
-              ref={categoryName}
+              onChange={(val) => setCategory(val)}
               className="rounded-md border-2 px-4 focus:outline-none"
               id="Category-select"
               options={categories}
@@ -200,7 +205,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
               title={t('language.title')}
               label={t('language.description')}
               required={true}
-              ref={languageName}
+              onChange={(val) => setLanguage(val)}
               className="rounded-md border-2 px-4 focus:outline-none "
               id="language-select"
               options={languages}

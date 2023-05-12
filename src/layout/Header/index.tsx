@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import Link from 'next/link';
 import { lazy } from 'react';
-import Logo from '../../components/ui-component/Logo';
+import Logo from '@/components/ui-component/Logo';
 import ProfileSection from './ProfileSection';
 
 const MenuList = lazy(() => import('./MenuList'));

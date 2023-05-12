@@ -6,7 +6,7 @@ import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import { faPencil } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
 const DetailRole = ({ checkPermission }: WithPermissionProps) => {
   const t = useTranslations('ViewRole');

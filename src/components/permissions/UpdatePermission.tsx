@@ -15,9 +15,9 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { TextField } from '@mui/material';
 import React from 'react';
 import { formatIdentifier } from './UtilsPermissions';
-import Loader from '../ui-component/Loader';
+import Loader from '@/components/ui-component/Loader';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
 const UpdatePermission = ({ id, toggleToast, checkPermission }: { id: string } & WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('UpdatePermission');

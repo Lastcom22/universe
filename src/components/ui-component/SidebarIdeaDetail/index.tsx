@@ -1,8 +1,8 @@
-import IdeaActionBar from '../IdeaActionBar';
-import IdeaInfoCreatedPanel from '../IdeaInfoCreatedPanel';
-import IdeaLifeCyclePanel from '../IdeaLifeCyclePanel';
-import type { IdeaProps } from '../Idea';
-import IdeaStatisticsPanel from '../IdeaStatisticsPanel';
+import IdeaActionBar from '@/components/ui-component/IdeaActionBar';
+import IdeaInfoCreatedPanel from '@/components/ui-component/IdeaInfoCreatedPanel';
+import IdeaLifeCyclePanel from '@/components/ui-component/IdeaLifeCyclePanel';
+import type { IdeaProps } from '@/components/ui-component/Idea';
+import IdeaStatisticsPanel from '@/components/ui-component/IdeaStatisticsPanel';
 import { type WithPermissionProps } from '@/hof/withPermission';
 
 const SidebarIdeaDetail = ({idea, lifeCycleGroup, ideaToUser, checkPermission}: IdeaProps & WithPermissionProps) => {

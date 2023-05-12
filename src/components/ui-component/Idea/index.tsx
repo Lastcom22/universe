@@ -4,8 +4,8 @@ import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from './IdeaLifeCycle';
-import IdeaStatisticsBar from '../IdeaStatisticsBar';
-import NameWithInitial from '../NameWithInitial';
+import IdeaStatisticsBar from '@/components/ui-component/IdeaStatisticsBar';
+import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrophy } from '@fortawesome/free-solid-svg-icons';
 

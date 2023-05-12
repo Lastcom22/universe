@@ -1,9 +1,9 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
-import type { IdeaView } from '../Idea';
+import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
-import Button from '../Button';
+import Button from '@/components/ui-component/Button';
 
 const IdeaEvaluations = ({}: {idea: IdeaView}) => {
 	const t = useTranslations('IdeaEvaluations');

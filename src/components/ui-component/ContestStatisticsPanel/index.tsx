@@ -1,4 +1,4 @@
-import ContestStatisticsBar from '../ContestStatisticsBar';
+import ContestStatisticsBar from '@/components/ui-component/ContestStatisticsBar';
 import { type ContestProps } from '@/components/contest/DetailContest';
 
 const ContestStatisticsPanel = ({ contest }: { contest: ContestProps }) => {

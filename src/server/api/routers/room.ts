@@ -23,7 +23,8 @@ export const roomRouter = createTRPCRouter({
             userInteractions: true
           }
         },
-        users: true
+        users: true,
+        contest: true
       }
     })
   }),
@@ -50,5 +51,47 @@ export const roomRouter = createTRPCRouter({
         }
       };
       return ctx.prisma.room.create({ data: room });
+    }),
+  addParticipants: protectedProcedure.input(z.object({ id: z.string(), participants: z.array(z.string()) })).mutation(({ ctx, input }) => {
+    const { participants, ...data } = input;
+
+    const room = {
+      ...data,
+      participants: {
+        connect: participants.map((user) => { return { id: user } })
+      }
+    }
+    return ctx.prisma.room.update({
+      data: {
+        users: room.participants
+      },
+      where: {
+        id: data.id
+      }
+    })
+  }),
+  leaveRoom: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        user: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { user, ...data } = input;
+      const room = {
+        ...data,
+        user: {
+          disconnect: { id: user }
+        }
+      }
+      return ctx.prisma.room.update({
+        data: {
+          users: room.user
+        },
+        where: {
+          id: data.id
+        }
+      })
     })
 });

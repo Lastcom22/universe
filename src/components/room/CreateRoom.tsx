@@ -13,10 +13,12 @@ import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import Button from '@/components/ui-component/Button';
 import { RoomAccess } from '@prisma/client';
 import RadioButtons, { RadioButtonInput } from '@/components/ui-component/RadioButtons';
-import TextFieldWithTitle from '../ui-component/TextFieldWithTitle';
+import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
 
-const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFileProps) => {
+const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
     const t = useTranslations('CreateRoom');
     const router = useRouter();
 
@@ -109,92 +111,99 @@ const CreateRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
         setImage(fileList);
     };
 
+    const isAllowed = checkPermission('create_room')
+
     return (
         <>
-            <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
-                <InputText
-                    title={t('title.title')}
-                    required={true}
-                    id="create-room-title"
-                    ref={textName}
-                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
-                    type="search"
-                />
-                <SimpleTextInput
-                    title={t('description.title')}
-                    required={true}
-                    theme="snow"
-                    changeText={(txt) => setDescription(txt)}
-                    textValue={description}
-                    id="create-room-description"
-                    placeholder={t('description.description')}
-                    selectorContainer={t('description.description')}
-                />
-                <SimpleTextInput
-                    title={t('publicDescription.title')}
-                    required={false}
-                    theme="snow"
-                    changeText={(txt) => setPublicDescription(txt)}
-                    textValue={publicDescription}
-                    id="create-room-additional-info"
-                    placeholder={t('publicDescription.description')}
-                    selectorContainer={t('publicDescription.description')}
-                />
-                <AutocompleteWithTitle
-                    title={t('category.title')}
-                    id="category-of-room"
-                    value={autoCompleteValueCategory}
-                    onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                        setAutoCompleteValueCategory(value as AutocompleteInput[]);
-                    }}
-                    isOptionEqualToValue={(props, value) => value.id === props.id}
-                    multiple={true}
-                    options={categoryOptions}
-                    renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
-                    containerClassName=""
-                />
-                <TextFieldWithTitle
-                    title={t('image.title')}
-                    required={false}
-                    id="input-file-image-room"
-                    type={'file'}
-                    onChange={onImageUpload}
-                    inputProps={{ multiple: false, accept: ['image/*'] }}
-                />
-                <RadioButtons
-                    containerClassName='mb-3 border-b'
-                    options={roomAccessTypes}
-                    title={'access.title'}
-                    required={true}
-                    defaultValue={'false'}
-                    row
-                    id={'title-secret-room'}
-                    value={accessType}
-                    onChange={(ev, val) => setAccessType(val as RoomAccess)}
-                />
-                <RadioButtons
-                    options={secretRoomSelect}
-                    title={t('secret.title')}
-                    required={true}
-                    defaultValue={'false'}
-                    row
-                    id={'title-secret-room'}
-                    value={secretRoom}
-                    onChange={(ev, val) => setSecretRoom(val)}
-                />
-            </div>
-            <div className="flex flex-1 flex-row items-end">
-                <Button
-                    classButton="w-56 text-white"
-                    label={t('save')}
-                    onClick={() => {
-                        createRoom().catch((err) => console.log(err));
-                    }}
-                />
-            </div>
-            {loading && <LoadingCircle />}
+            {!isAllowed && <NotAuthorized />}
+            {isAllowed && (
+                <>
+                    <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
+                        <InputText
+                            title={t('title.title')}
+                            required={true}
+                            id="create-room-title"
+                            ref={textName}
+                            className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                            type="search"
+                        />
+                        <SimpleTextInput
+                            title={t('description.title')}
+                            required={true}
+                            theme="snow"
+                            changeText={(txt) => setDescription(txt)}
+                            textValue={description}
+                            id="create-room-description"
+                            placeholder={t('description.description')}
+                            selectorContainer={t('description.description')}
+                        />
+                        <SimpleTextInput
+                            title={t('publicDescription.title')}
+                            required={false}
+                            theme="snow"
+                            changeText={(txt) => setPublicDescription(txt)}
+                            textValue={publicDescription}
+                            id="create-room-additional-info"
+                            placeholder={t('publicDescription.description')}
+                            selectorContainer={t('publicDescription.description')}
+                        />
+                        <AutocompleteWithTitle
+                            title={t('category.title')}
+                            id="category-of-room"
+                            value={autoCompleteValueCategory}
+                            onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                                setAutoCompleteValueCategory(value as AutocompleteInput[]);
+                            }}
+                            isOptionEqualToValue={(props, value) => value.id === props.id}
+                            multiple={true}
+                            options={categoryOptions}
+                            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                            containerClassName=""
+                        />
+                        <TextFieldWithTitle
+                            title={t('image.title')}
+                            required={false}
+                            id="input-file-image-room"
+                            type={'file'}
+                            onChange={onImageUpload}
+                            inputProps={{ multiple: false, accept: ['image/*'] }}
+                        />
+                        <RadioButtons
+                            containerClassName='mb-3 border-b'
+                            options={roomAccessTypes}
+                            title={'access.title'}
+                            required={true}
+                            defaultValue={'false'}
+                            row
+                            id={'title-secret-room'}
+                            value={accessType}
+                            onChange={(ev, val) => setAccessType(val as RoomAccess)}
+                        />
+                        <RadioButtons
+                            options={secretRoomSelect}
+                            title={t('secret.title')}
+                            required={true}
+                            defaultValue={'false'}
+                            row
+                            id={'title-secret-room'}
+                            value={secretRoom}
+                            onChange={(ev, val) => setSecretRoom(val)}
+                        />
+                    </div>
+                    <div className="flex flex-1 flex-row items-end">
+                        <Button
+                            classButton="w-56 text-white"
+                            label={t('save')}
+                            onClick={() => {
+                                createRoom().catch((err) => console.log(err));
+                            }}
+                        />
+                    </div>
+                    {loading && <LoadingCircle />}
+                </>
+            )}
         </>
-    );
+    )
 };
 
-export default withSnackbar(withUploadFile(CreateRoom))
+export default withSnackbar(withUploadFile(withPermission(CreateRoom)))

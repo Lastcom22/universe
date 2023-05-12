@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { faCertificate, faPencil, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
-import type { IdeaView } from '../Idea';
-import type { IdeaToUserView } from '../Idea';
-import ButtonCircle from '../ButtonCircle';
+import type { IdeaView } from '@/components/ui-component/Idea';
+import type { IdeaToUserView } from '@/components/ui-component/Idea';
+import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import { Tooltip } from '@mui/material';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
-import PopoverSocialMedia from '../PopoverSocialMedia';
+import PopoverSocialMedia from '@/components/ui-component/PopoverSocialMedia';
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';

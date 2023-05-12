@@ -6,7 +6,7 @@ import { TextField, MenuItem } from '@mui/material';
 import { type User, type UserDetails } from '@prisma/client';
 import { useRouter } from 'next/router';
 import { lazy, useEffect, useState } from 'react';
-import Button from '../ui-component/Button';
+import Button from '@/components/ui-component/Button';
 
 const Loader = lazy(() => import('@/components/ui-component/Loader'));
 

@@ -10,9 +10,9 @@ import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import ButtonCircle from '../ui-component/ButtonCircle';
+import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
 const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('UpdateRole');

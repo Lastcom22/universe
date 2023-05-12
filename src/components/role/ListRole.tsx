@@ -3,7 +3,7 @@ import { api } from '@/utils/api';
 import Button from '@/components/ui-component/Button';
 import { useRouter } from 'next/router';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
 const ListRole = ({ checkPermission }: WithPermissionProps) => {
   const t = useTranslations('IndexRole');

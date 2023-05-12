@@ -78,7 +78,7 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarP
   const voteDate = useRef<HTMLInputElement>(null);
   const deliberationDate = useRef<HTMLInputElement>(null);
   const endDate = useRef<HTMLInputElement>(null);
-  const room = useRef<HTMLSelectElement>(null);
+  const [room, setRoom] = useState<string>('');
   const [visibility, setVisibility] = useState<string>(ContestVisibility.PRIVATE);
   const [privateIdeation, setPrivateIdeation] = useState<string>('true');
 
@@ -130,7 +130,7 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarP
           additionalInformation: additionalInfo,
           image: imageUrl,
           legalBases: legalBaseUrl,
-          roomId: room.current?.value,
+          roomId: room,
           categories: autoCompleteValueCategory.map((cat) => cat.id),
           startDate: startDate.current?.value ? new Date(startDate.current.value) : now,
           endDate: endDate.current?.value ? new Date(endDate.current.value) : week,
@@ -221,12 +221,12 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarP
               title={t('room.title')}
               label={t('room.description')}
               required={false}
-              ref={room}
               className="rounded-md border-2 px-4 focus:outline-none "
               id="room-select"
               options={rooms}
               containerClassName="border-b"
               subtitle={t('room.subtitle')}
+              onChange={(val) => { setRoom(val) }}
             />
             <RadioButtons
               options={visibilities}
@@ -247,7 +247,7 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarP
               id={'title-privateIdeation-id'}
               defaultValue={'true'}
               row
-              value={'true'}
+              value={privateIdeation}
               onChange={(ev, val) => setPrivateIdeation(val)}
               subtitle={t('privateIdeation.subtitle')}
             />
