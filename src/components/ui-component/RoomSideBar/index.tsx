@@ -1,46 +1,153 @@
-import { faPencil, faLightbulb, faUsers } from '@fortawesome/free-solid-svg-icons';
+import { faPencil, faLightbulb, faUsers, faTrophy } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { Tooltip } from "@mui/material";
+import { AutocompleteRenderInputParams, TextField, Tooltip } from "@mui/material";
 import { useTranslations } from 'next-intl';
-import ButtonCircle from '../ButtonCircle';
+import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { RoomProps } from '@/components/room/ViewRoom';
+import NameWithInitial from '@/components/ui-component/NameWithInitial'
+import AutocompleteWithTitle, { AutocompleteInput } from '../AutocompleteWithTitle';
+import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
+import { api } from '@/utils/api';
+import { useSession } from 'next-auth/react';
 
-
-const RoomSideBar = ({room} : {room: RoomProps}) => {
-    const t = useTranslations('RoomSideBar');
+const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRoom: () => void }) => {
+    const t = useTranslations('ViewRoom');
     const router = useRouter()
+    const { data: dataUser } = useSession();
+
+    const { data: usersData } = api.users.getAll.useQuery()
+    const addParticipantsToRoom = api.room.addParticipants.useMutation()
+    const leaveRoom = api.room.leaveRoom.useMutation()
+
+    const [autoCompleteValueParticipants, setAutoCompleteValueParticipants] = useState<AutocompleteInput[]>([])
+    const [loading, setLoading] = useState(false);
+
+    const deleteParticipants = useCallback((val: AutocompleteInput) => {
+        setAutoCompleteValueParticipants((autoCompleteValue) => autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id))
+    }, [])
 
     const goToCreateIdea = () => {
         //TODO pass id of room
-        void router.push(`/ideas/create`)
+        void router.push({
+            pathname: '/ideas/create',
+            query: { roomId: room.id }
+        })
+    }
+    console.log(autoCompleteValueParticipants)
+
+    const optionsParticipants = useMemo(() => {
+        return (
+            usersData?.map((option) => {
+                return { id: option.id, label: option.email ?? '' };
+            }) ?? []
+        );
+    }, [usersData]);
+
+    const updateRoom = () => {
+        addParticipantsToRoom.reset();
+        setLoading(true);
+
+        addParticipantsToRoom.mutateAsync({
+            id: room.id,
+            participants: autoCompleteValueParticipants.map((user) => user.id)
+        })
+            .then(() => refetchDataRoom())
+            .catch((err) => console.log(err))
+            .finally(() => setLoading(false))
+    }
+
+    const updateLeaveRoom = () => {
+        setLoading(true);
+
+        leaveRoom.mutateAsync({
+            id: room.id,
+            user: dataUser?.user.id ?? ''
+        })
+
+        .then(() => router.push('/'))
+        .catch((err) => console.log(err))
+        .finally(() => setLoading(false))
     }
 
     return (
         <>
             <div className="flex w-1/4 rounded flex-col pt-5 pb-8">
-                <div className='flex justify-end mb-5'>
-                <Tooltip title="edit room">
-                    <Link href={'/rooms/create'}>
-                        <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false} />
-                    </Link>
-                </Tooltip>
+                <div className='flex justify-end mb-7'>
+                    <Tooltip title="edit room">
+                        <Link href={'/rooms/create'}>
+                            <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false} />
+                        </Link>
+                    </Tooltip>
                 </div>
                 <div>
-                    <Button classButton="w-full text-white" onClick={() => {goToCreateIdea()}} label={t('button')} />
+                    <Button classButton="w-full text-white" onClick={() => { goToCreateIdea() }} label={t('button')} />
                 </div>
-                <div className='rounded shadow-md bg-white mt-3 px-2'>
-                    <h3>
-                    <FontAwesomeIcon icon={faLightbulb} size="xs" />
-                    Ideas {room.ideas.length}</h3>
-                </div>
-                <div className='rounded shadow-md bg-white mt-3 px-2'>
+                <div className='rounded flex flex-row shadow-md bg-white mt-3 px-3 py-3'>
                     <h4>
-                    <FontAwesomeIcon icon={faUsers} size="xs" />
-                        Miembros {room.users.length}
+                        <FontAwesomeIcon icon={faLightbulb} size="xs" className='mr-1' />
+                        {t('sidebar.ideas')}
+                        <h4 className='text-primary'> {room.ideas.length}</h4>
                     </h4>
+                </div>
+                <div className='rounded shadow-md bg-white mt-3'>
+                    <div className="px-3 py-3">
+                        <h4>
+                            <FontAwesomeIcon icon={faUsers} size="xs" className='mr-1' />
+                            {t('sidebar.users')} {room.users.length}
+                        </h4>
+                        <div className='flex flex-col gap-2 pt-3'>
+                            {room.users.slice(0, 3).map((user) => {
+                                return <NameWithInitial name={user.name ?? ''} />
+                            })}
+                        </div>
+                    </div>
+                    <div className="bg-gray-200 text-[14px] flex justify-end px-3 py-3">
+                        <Link href={'#'} className='text-secondary'>{t('sidebar.see-all')}</Link>
+                    </div>
+                </div>
+                <div className='rounded shadow-md bg-white mt-3 p-3'>
+                    <AutocompleteWithTitle
+                        title={t('sidebar.addPartitcipantsTitle')}
+                        id="authors-of-ideas"
+                        value={autoCompleteValueParticipants}
+                        onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                            setAutoCompleteValueParticipants(value as AutocompleteInput[]);
+                        }}
+                        onDelete={deleteParticipants}
+                        multiple={true}
+                        options={optionsParticipants}
+                        renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('sidebar.addPartitcipantsSubtitle')} />}
+                        containerClassName=""
+                        subtitle={t('sidebar.addPartitcipantsDescription')}
+                    />
+                    <Button
+                        classButton="w-56 text-white"
+                        label='añadir'
+                        disabled={loading}
+                        onClick={() => {
+                            updateRoom();
+                            setAutoCompleteValueParticipants([] as AutocompleteInput[])
+                        }}
+                    />
+                </div>
+                {room.contest?.length > 0 &&
+                    <div className='rounded shadow-md bg-white mt-3 px-3 py-3'>
+                        <div className='flex flex-row align-center'>
+                            <h4><FontAwesomeIcon icon={faTrophy} size="xs" className='mr-1' /></h4>
+                            <h4>{t('sidebar.contest')}</h4>
+                        </div>
+                        <div>
+                            {room.contest.map((contest) => {
+                                return <p> {contest.title} </p>
+                            })}
+                        </div>
+                    </div>
+                }
+                <div className='mt-2 flex justify-end'>
+                    <Button label={t('sidebar.leaveRoom')} classButton='text-white' onClick={() => updateLeaveRoom()}/>
                 </div>
             </div>
         </>
