@@ -17,7 +17,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['UpdatePermission', ...Layout.messages];
+Page.messages = ['UpdatePermission', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 

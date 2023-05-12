@@ -12,17 +12,17 @@ export const usersRouter = createTRPCRouter({
         id: ctx.session.user.id
       },
       include: {
-        details: true,
+        details: true
       }
     });
   }),
-  get: protectedProcedure.input(z.object({id: z.string()})).query(({ ctx, input }) => {
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.user.findUniqueOrThrow({
       where: {
         id: input.id
       },
       include: {
-        details: true,
+        details: true
       }
     });
   }),
@@ -42,14 +42,14 @@ export const usersRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       const { id, details, ...data } = input;
-      
+
       return ctx.prisma.user.update({
         data: {
           ...data,
           details: {
             upsert: {
               create: details,
-              update: details,
+              update: details
             }
           }
         },
@@ -57,5 +57,41 @@ export const usersRouter = createTRPCRouter({
           id
         }
       });
+    }),
+  isAuthorized: protectedProcedure
+    .input(
+      z.object({
+        permissionIdentifier: z.string()
+      })
+    )
+    .query(({ ctx, input }) => {
+      const { permissionIdentifier } = input;
+      return ctx.prisma.user
+        .findFirst({
+          where: {
+            id: ctx.session.user.id,
+            OR: [
+              {
+                permissions: {
+                  some: {
+                    identifier: permissionIdentifier
+                  }
+                }
+              },
+              {
+                role: {
+                  permissions: {
+                    some: {
+                      identifier: permissionIdentifier
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        })
+        .then((val) => {
+          return !!val;
+        });
     })
 });
