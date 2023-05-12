@@ -14,6 +14,7 @@ const RoomSideBar = ({room} : {room: RoomProps}) => {
     const router = useRouter()
 
     const goToCreateIdea = () => {
+        //TODO pass id of room
         void router.push(`/ideas/create`)
     }
 
