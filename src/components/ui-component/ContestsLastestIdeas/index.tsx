@@ -1,4 +1,4 @@
-import { type ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/components/contest/DetailContest';
 import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { type GetServerSidePropsContext } from 'next';

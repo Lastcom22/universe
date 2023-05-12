@@ -2,20 +2,63 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 async function main() {
+  
+  const adminPermissions = [
+    {
+      identifier: 'view_contest',
+      name: 'View contest'
+    },
+    {
+      identifier: 'create_contest',
+      name: 'Create contest'
+    },
+    {
+      identifier: 'update_contest',
+      name: 'Update contest'
+    },
+    {
+      identifier: 'view_idea',
+      name: 'View idea'
+    },
+    {
+      identifier: 'create_idea',
+      name: 'Create idea'
+    },
+    {
+      identifier: 'update_idea',
+      name: 'Update idea'
+    },
+    {
+      identifier: 'view_permission',
+      name: 'View permission'
+    },
+    {
+      identifier: 'create_permission',
+      name: 'Create permission'
+    },
+    {
+      identifier: 'update_permission',
+      name: 'Update permission'
+    },
+    {
+      identifier: 'view_role',
+      name: 'View role'
+    },
+    {
+      identifier: 'create_role',
+      name: 'Create role'
+    },
+    {
+      identifier: 'update_role',
+      name: 'Update role'
+    }
+  ]
+
   const admin = await prisma.role.create({
     data: {
       name: 'ADMIN',
       permissions: {
-        create: [
-          {
-            identifier: 'create_room',
-            name: 'Create Room'
-          },
-          {
-            identifier: 'create_contest',
-            name: 'Create Contest'
-          }
-        ]
+        create: adminPermissions
       }
     }
   });
@@ -26,20 +69,15 @@ async function main() {
     }
   });
 
+ 
+
   const adminUser = await prisma.user.create({
     data: {
       name: 'Admin',
       email: 'admin@admin.com',
       image: 'https://imagenes.diariodenavarra.es/files/image_645_359/uploads/2021/02/18/60ae5c9db9f42.jpeg',
       roleId: admin.id,
-      permissions: {
-        create: [
-          {
-            identifier: 'edit_home',
-            name: 'Edit Home'
-          }
-        ]
-      }
+ 
     }
   });
 

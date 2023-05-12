@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar, faLightbulb, faEye, faComment, faThumbsUp } from '@fortawesome/free-regular-svg-icons';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
 import Button from '@/components/ui-component/Button';
-import { type ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/components/contest/DetailContest';
 import { LinearProgress } from '@mui/material';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { ContestVisibility } from '@prisma/client';
