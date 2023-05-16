@@ -13,6 +13,7 @@ import { type SyntheticEvent, useCallback, useMemo, useState } from 'react';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
+import { WithSnackbarProps } from '@/hoc/withSnackbar';
 
 const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRoom: () => void }) => {
     const t = useTranslations('ViewRoom');
@@ -31,13 +32,11 @@ const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRo
     }, [])
 
     const goToCreateIdea = () => {
-        //TODO pass id of room
         void router.push({
             pathname: '/ideas/create',
             query: { roomId: room.id }
         })
     }
-    console.log(autoCompleteValueParticipants)
 
     const optionsParticipants = useMemo(() => {
         return (
