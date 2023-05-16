@@ -2,7 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
-import NameWithInitial from '../NameWithInitial';
+import NameWithInitial from '@/components/ui-component/NameWithInitial'
 
 const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaInfoAuthor');
