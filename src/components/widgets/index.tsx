@@ -3,7 +3,7 @@ import { lazy, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { useRouter } from 'next/router';
 import { getLogger } from '@/utils/logging/logUtils';
 
-const SlideVideo = lazy(() => import('../ui-component/SlideVideo'));
+const SlideVideo = lazy(() => import('@/components/ui-component/SlideVideo'));
 
 interface WidgetType {
   type: string

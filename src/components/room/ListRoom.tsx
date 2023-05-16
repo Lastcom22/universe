@@ -1,5 +1,5 @@
 import { api } from "@/utils/api";
-import Loader from "../ui-component/Loader";
+import Loader from "@/components/ui-component/Loader";
 import Link from "next/link";
 
 

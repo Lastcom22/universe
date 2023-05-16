@@ -9,6 +9,7 @@ import type { LifeCycleGroup, LifeCycle } from '@prisma/client';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { useMemo } from 'react';
 import type { IdeaView } from '@/components/ui-component/Idea';
+import Advice from '@/components/ui-component/Advice';
 
 const IdeasList = ({
   ideas,
@@ -75,7 +76,7 @@ export const ContestLastestIdeas = ({
       )}
 
       <ArticleWithTitle title={t('lastest-ideas-title')} />
-      {!contest.ideas.length && <AdviceTag error_msg={t('lastest-ideas')} />}
+      {!contest.ideas.length && <Advice advice={t('lastest-ideas')} />}
 
       <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
         <IdeasList ideas={classifiedIdeas.losser} lifeCycleGroupData={lifeCycleGroupData} />

@@ -2,6 +2,7 @@ import parse from 'html-react-parser';
 import { type Contest } from '@prisma/client';
 import AdviceTag from '@/components/ui-component/AdviceTag';
 import Image from 'next/image';
+import Advice from '@/components/ui-component/Advice';
 
 const ContestDetail = ({ contest }: { contest: Contest }) => {
   return (
@@ -16,7 +17,7 @@ const ContestDetail = ({ contest }: { contest: Contest }) => {
         </div>
       
         <div className='my-5'>
-          {!!contest.additionalInformation  && <AdviceTag error_msg={contest.additionalInformation}/>}
+          {!!contest.additionalInformation  && <Advice advice={contest.additionalInformation}/>}
         </div>
       </div>
     </>
