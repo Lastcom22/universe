@@ -12,6 +12,7 @@ import AutocompleteWithTitle, { AutocompleteInput } from '../AutocompleteWithTit
 import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
+import Image from 'next/image';
 
 const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRoom: () => void }) => {
     const t = useTranslations('ViewRoom');
@@ -88,8 +89,7 @@ const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRo
                 <div className='rounded flex flex-row shadow-md bg-white mt-3 px-3 py-3'>
                     <h4>
                         <FontAwesomeIcon icon={faLightbulb} size="xs" className='mr-1' />
-                        {t('sidebar.ideas')}
-                        <h4 className='text-primary'> {room.ideas.length}</h4>
+                        {t('sidebar.ideas')} <span className="text-primary"> {room.ideas.length} </span>
                     </h4>
                 </div>
                 <div className='rounded shadow-md bg-white mt-3'>
@@ -108,30 +108,37 @@ const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRo
                         <Link href={'#'} className='text-secondary'>{t('sidebar.see-all')}</Link>
                     </div>
                 </div>
-                <div className='rounded shadow-md bg-white mt-3 p-3'>
-                    <AutocompleteWithTitle
-                        title={t('sidebar.addPartitcipantsTitle')}
-                        id="authors-of-ideas"
-                        value={autoCompleteValueParticipants}
-                        onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                            setAutoCompleteValueParticipants(value as AutocompleteInput[]);
-                        }}
-                        onDelete={deleteParticipants}
-                        multiple={true}
-                        options={optionsParticipants}
-                        renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('sidebar.addPartitcipantsSubtitle')} />}
-                        containerClassName=""
-                        subtitle={t('sidebar.addPartitcipantsDescription')}
-                    />
-                    <Button
-                        classButton="w-56 text-white"
-                        label='añadir'
-                        disabled={loading}
-                        onClick={() => {
-                            updateRoom();
-                            setAutoCompleteValueParticipants([] as AutocompleteInput[])
-                        }}
-                    />
+                <div className='rounded shadow-md bg-white mt-3'>
+                    <div className="px-3 ">
+                        <AutocompleteWithTitle
+                            title={t('sidebar.addPartitcipantsTitle')}
+                            id="room-members"
+                            value={autoCompleteValueParticipants}
+                            onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                                setAutoCompleteValueParticipants(value as AutocompleteInput[]);
+                            }}
+                            onDelete={deleteParticipants}
+                            multiple={true}
+                            options={optionsParticipants}
+                            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('sidebar.addPartitcipantsSubtitle')} />}
+                            containerClassName=""
+                            subtitle={t('sidebar.addPartitcipantsDescription')}
+                        />
+                        <div className='flex justify-end'>
+                            <Button
+                                classButton="w-32 text-white"
+                                label={t("sidebar.addParticipant")}
+                                disabled={loading}
+                                onClick={() => {
+                                    updateRoom();
+                                    setAutoCompleteValueParticipants([] as AutocompleteInput[])
+                                }}
+                            />
+                            </div>
+                        </div>
+                    <div className="bg-gray-200 text-[14px] flex justify-end  mt-3 px-3 py-3">
+                        <Link href={'#'} className='text-secondary'>{t('sidebar.requests')}</Link>
+                    </div>
                 </div>
                 {room.contest?.length > 0 &&
                     <div className='rounded shadow-md bg-white mt-3 px-3 py-3'>
@@ -139,12 +146,15 @@ const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRo
                             <h4><FontAwesomeIcon icon={faTrophy} size="xs" className='mr-1' /></h4>
                             <h4>{t('sidebar.contest')}</h4>
                         </div>
-                        <div>
                             {room.contest.map((contest) => {
-                                return <p> {contest.title} </p>
+                                return (
+                                <div className=''>
+                                    <Image alt={contest?.title} src={contest?.image} width={100} height={100} />
+                                    <h4> {contest.title} </h4>
+                                </div>
+                                )
                             })}
                         </div>
-                    </div>
                 }
                 <div className='mt-2 flex justify-end'>
                     <Button label={t('sidebar.leaveRoom')} classButton='text-white' onClick={() => updateLeaveRoom()}/>

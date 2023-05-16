@@ -1,5 +1,4 @@
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
-import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import RoomDetail from '@/components/ui-component/RoomDetail';
 import RoomSideBar from '@/components/ui-component/RoomSideBar';
 import { useRouter } from "next/router";
@@ -8,6 +7,8 @@ import { Room, User, Contest } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
 import { IdeaView } from '@/components/ui-component/Idea';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
+import PresentContestComponent from '../ui-component/Contest/PresentContestComponent';
+import { useTranslations } from 'next-intl';
 
 export type RoomProps = Room & {
     ideas: IdeaView[],
@@ -15,8 +16,10 @@ export type RoomProps = Room & {
     contest: Contest[]
 }
 
-const ViewRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFileProps) => {
+const ViewRoom = ({ toggleToast }: WithSnackbarProps) => {
     const router = useRouter();
+    const t = useTranslations("ViewRoom");
+    
 
     const roomId = router.query.id as string
     const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
@@ -26,6 +29,7 @@ const ViewRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFileP
         return <Loader />;
     }
     if (!roomData) {
+        toggleToast(t("toogletoast"));
         return null;
     }
 
@@ -37,13 +41,16 @@ const ViewRoom = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFileP
                     <RoomSideBar room={roomData} refetchDataRoom={refetch} />
                 </div>
                 <div className='mt-14'>
-                    {roomData.ideas &&
-                        <SearchList filteredIdeas={roomData.ideas} lifeCycleGroupData={lifeCycleGroupData} />
-                    }
+                    <div className='my-6'>
+                        <h2>{t("sidebar.ideas")}</h2>
+                        {roomData.ideas &&
+                            <SearchList filteredIdeas={roomData.ideas} lifeCycleGroupData={lifeCycleGroupData} />
+                        }
+                    </div>
                  </div>
             </div>
         </>
     );
 };
 
-export default withSnackbar(withUploadFile(ViewRoom));
+export default withSnackbar(ViewRoom);
