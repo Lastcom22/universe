@@ -1,13 +1,14 @@
 interface Props {
   name: string;
+  onlyInitial?: boolean;
 }
-const NameWithInitial = ({ name }: Props) => {
+const NameWithInitial = ({ name, onlyInitial }: Props) => {
   return (
     <>
       <div className="w-1/4">
         <div className="m-1 h-6 w-6 rounded-full bg-teal-600 text-white">{name?.charAt(0)}</div>
       </div>
-      <p className="text-xs">{name}</p>
+      {!onlyInitial && <p className="text-xs">{name}</p>}
     </>
   );
 };

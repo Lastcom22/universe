@@ -38,8 +38,8 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
-		<div className={`${!!winner ? 'bg-violet-900 justify-between flex flex-row':'bg-red-700 justify-items-end'} text-white  rounded-t`} >
-			{!!winner && <div className='flex text-yellow-400 items-center'><FontAwesomeIcon icon={faTrophy} className='pl-2'/></div>}
+		<div className={`${winner ? 'bg-violet-900 justify-between flex flex-row':'bg-red-700 justify-items-end'} text-white  rounded-t`} >
+			{winner && <div className='flex text-yellow-400 items-center'><FontAwesomeIcon icon={faTrophy} className='pl-2'/></div>}
 			<IdeaStatisticsBar idea={idea} size="xs"/> 
 		</div>
 		
@@ -54,6 +54,7 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 
         <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
             <div className="flex flex-row items-center text-center basis-1/2">
+				
 				<NameWithInitial name={idea.createdBy?.name || ''} />
             </div>
 			<div className='flex flex-col border-l'>
