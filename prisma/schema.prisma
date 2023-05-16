@@ -136,11 +136,11 @@ model Idea {
   status            LifeCycle           @relation(fields: [statusId], references: [id])
   updatedBy         User                @relation("updatedByIdea", fields: [updatedById], references: [id])
   subscriptions     IdeaSubscription[]
+  ideaToContest     IdeaToContest[]
   userInteractions  IdeaToUser[]
   lifeCycleHistoric LifeCycleHistoric[]
   tags              IdeaTag[]           @relation("IdeaToIdeaTag")
   authors           User[]              @relation("ideaAuthors")
-  ideaToContest     IdeaToContest[]
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
 }
@@ -232,10 +232,10 @@ model Contest {
 
 model IdeaToContest {
   ideaId    String
-  idea      Idea    @relation(fields: [ideaId], references: [id])
   contestId String
-  contest   Contest @relation(fields: [contestId], references: [id])
   isWinner  Boolean @default(false)
+  contest   Contest @relation(fields: [contestId], references: [id])
+  idea      Idea    @relation(fields: [ideaId], references: [id])
 
   @@id([ideaId, contestId])
 }
@@ -243,14 +243,14 @@ model IdeaToContest {
 model Category {
   id               String    @id @default(cuid())
   image            String?
-  name             String
   contestExclusive Boolean
   roomExclusive    Boolean
   selectable       Boolean
   color            String
-  contests         Contest[]
-  rooms            Room[]
+  name             String
   ideas            Idea[]
+  contests         Contest[]
+  rooms            Room[]    
 }
 
 model Room {
