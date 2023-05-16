@@ -1,8 +1,8 @@
 import ListRoom from "@/components/room/ListRoom";
 import Layout from "@/layout";
 import { getUserLocaleMessages } from "@/utils/messages";
-import { GetServerSidePropsContext } from "next";
-import { ReactElement } from "react";
+import { type GetServerSidePropsContext } from "next";
+import { type ReactElement } from "react";
 
 function Page() {
     return <ListRoom/>
@@ -24,4 +24,4 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             messages
         }
     };
-};
+}

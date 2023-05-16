@@ -1,15 +1,15 @@
 import { faPencil, faLightbulb, faUsers, faTrophy } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { AutocompleteRenderInputParams, TextField, Tooltip } from "@mui/material";
+import { type AutocompleteRenderInputParams, TextField, Tooltip } from "@mui/material";
 import { useTranslations } from 'next-intl';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { RoomProps } from '@/components/room/ViewRoom';
+import type { RoomProps } from '@/components/room/ViewRoom';
 import NameWithInitial from '@/components/ui-component/NameWithInitial'
-import AutocompleteWithTitle, { AutocompleteInput } from '../AutocompleteWithTitle';
-import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
+import AutocompleteWithTitle, { type AutocompleteInput } from '../AutocompleteWithTitle';
+import { type SyntheticEvent, useCallback, useMemo, useState } from 'react';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
@@ -100,7 +100,7 @@ const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRo
                         </h4>
                         <div className='flex flex-col gap-2 pt-3'>
                             {room.users.slice(0, 3).map((user) => {
-                                return <NameWithInitial name={user.name ?? ''} />
+                                return <NameWithInitial name={user.name ?? ''} key={`user-${user.id}`}/>
                             })}
                         </div>
                     </div>
@@ -148,8 +148,8 @@ const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRo
                         </div>
                             {room.contest.map((contest) => {
                                 return (
-                                <div className=''>
-                                    <Image alt={contest?.title} src={contest?.image} width={100} height={100} />
+                                <div key={`contest-${contest.id}`}>
+                                    <Image alt={contest?.title} src={contest?.image ?? ''} width={100} height={100} />
                                     <h4> {contest.title} </h4>
                                 </div>
                                 )

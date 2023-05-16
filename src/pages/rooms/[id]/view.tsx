@@ -1,8 +1,8 @@
 import ViewRoom from "@/components/room/ViewRoom";
 import Layout from "@/layout";
 import { getUserLocaleMessages } from "@/utils/messages";
-import { GetServerSidePropsContext } from "next";
-import { ReactElement } from "react";
+import { type GetServerSidePropsContext } from "next";
+import { type ReactElement } from "react";
 
 function Page() {
     return <ViewRoom/>
@@ -24,4 +24,4 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             messages
         }
     };
-};
+}

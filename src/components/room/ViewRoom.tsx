@@ -3,11 +3,10 @@ import RoomDetail from '@/components/ui-component/RoomDetail';
 import RoomSideBar from '@/components/ui-component/RoomSideBar';
 import { useRouter } from "next/router";
 import { api } from "@/utils/api";
-import { Room, User, Contest } from '@prisma/client';
+import type { Room, User, Contest } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
-import { IdeaView } from '@/components/ui-component/Idea';
+import type { IdeaView } from '@/components/ui-component/Idea';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
-import PresentContestComponent from '../ui-component/Contest/PresentContestComponent';
 import { useTranslations } from 'next-intl';
 
 export type RoomProps = Room & {
@@ -38,7 +37,7 @@ const ViewRoom = ({ toggleToast }: WithSnackbarProps) => {
             <div className="flex w-full max-w-6xl flex-col">
                 <div className="mb-5 flex flex-row">
                     <RoomDetail room={roomData} />
-                    <RoomSideBar room={roomData} refetchDataRoom={refetch} />
+                    <RoomSideBar room={roomData} refetchDataRoom={() => {refetch}} />
                 </div>
                 <div className='mt-14'>
                     <div className='my-6'>

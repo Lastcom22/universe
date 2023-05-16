@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import { useRef, useState, useMemo, SyntheticEvent, BaseSyntheticEvent, useEffect } from 'react';
+import { useRef, useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent, useEffect } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
@@ -12,7 +13,7 @@ import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWi
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import Button from '@/components/ui-component/Button';
 import { RoomAccess } from '@prisma/client';
-import RadioButtons, { RadioButtonInput } from '@/components/ui-component/RadioButtons';
+import RadioButtons, { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import parse from 'html-react-parser';
-import { RoomProps } from '@/components/room/ViewRoom';
+import type { RoomProps } from '@/components/room/ViewRoom';
 
 
 const RoomDetail = ({room} : {room: RoomProps}) => {
