@@ -28,7 +28,7 @@ const ViewRoom = ({ toggleToast }: WithSnackbarProps) => {
         return <Loader />;
     }
     if (!roomData) {
-        toggleToast("toogletoast");
+        toggleToast("error_getting_room");
         return null;
     }
 

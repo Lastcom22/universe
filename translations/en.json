@@ -560,6 +560,7 @@
       "requests": "Awaiting requests"
     },
     "button": "Share idea",
-    "toogletoast": "No se ha cargado la sala"
+    "error_getting_room": "No se ha cargado la sala",
+    "error_update_room": "No se ha podido actualizar la sala"
   }
 }

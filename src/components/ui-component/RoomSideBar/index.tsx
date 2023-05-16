@@ -13,9 +13,9 @@ import { type SyntheticEvent, useCallback, useMemo, useState } from 'react';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
-import { WithSnackbarProps } from '@/hoc/withSnackbar';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
-const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRoom: () => void }) => {
+const RoomSideBar = ({ room, refetchDataRoom, toggleToast }: { room: RoomProps, refetchDataRoom: () => void } & WithSnackbarProps) => {
     const t = useTranslations('ViewRoom');
     const router = useRouter()
     const { data: dataUser } = useSession();
@@ -68,7 +68,7 @@ const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRo
         })
 
         .then(() => router.push('/'))
-        .catch((err) => console.log(err))
+        .catch((err) => {console.log(err); toggleToast(t("error_update_room"))})
         .finally(() => setLoading(false))
     }
 
@@ -163,4 +163,4 @@ const RoomSideBar = ({ room, refetchDataRoom }: { room: RoomProps, refetchDataRo
     )
 };
 
-export default RoomSideBar;
+export default withSnackbar(RoomSideBar);

@@ -560,6 +560,7 @@
       "leaveRoom": "Abandonar sala"
     },
     "button": "Compartir idea",
-    "toogletoast": "The room is not loaded"
+    "error_getting_room": "The room is not loaded",
+    "error_update_room": "The room cant be updated"
   }
 }

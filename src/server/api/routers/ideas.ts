@@ -105,10 +105,6 @@ export const ideasRouter = createTRPCRouter({
         }
       });
 
-      console.log("////////")
-      console.log({categoryId})
-      console.log({input})
-
       if (!initialStatus) {
         throw new Error('No initial status found');
       }
