@@ -14,7 +14,7 @@ const withPermission = <P extends object>(WrappedComponent: React.ComponentType<
 
     return <WrappedComponent {...(props as P)} checkPermission={checkPermission} />;
   };
-  Component.displayName = 'withUploadFile';
+  Component.displayName = 'withPermission';
   return Component;
 };
 
