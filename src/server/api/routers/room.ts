@@ -24,7 +24,27 @@ export const roomRouter = createTRPCRouter({
           }
         },
         users: true,
-        contest: true
+        contest: {
+          include: {
+            room: true,
+            ideas: {
+              include: {
+                idea: {
+                  include: {
+                    createdBy: true,
+                    category: true,
+                    status: true,
+                    comments: true,
+                    userInteractions: true,
+                    authors: true,
+                    tags: true
+                  }
+                }
+              }
+            },
+            categories: true
+          }
+        }
       }
     })
   }),
