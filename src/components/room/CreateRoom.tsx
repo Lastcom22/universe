@@ -5,7 +5,7 @@ import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import { useRef, useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent, useEffect } from 'react';
+import { useRef, useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
