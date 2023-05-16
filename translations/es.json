@@ -548,15 +548,18 @@
   },
   "ViewRoom": {
     "sidebar": {
-      "ideas": "Ideas",
+      "ideas": "Ideas:",
       "users": "Usuarios",
       "see-all": "Ver todos",
       "contest": "Concurso",
+      "addParticipant": "Añadir",
       "addPartitcipantsTitle": "Añadir participantes",
       "addPartitcipantsSubtitle": "Añadir participantes",
       "addPartitcipantsDescription": "Aqui puedes añadir algunos participantes pero no quitarlos",
+      "requests": "Solicitudes pendientes",
       "leaveRoom": "Abandonar sala"
     },
-    "button": "Compartir idea"
+    "button": "Compartir idea",
+    "toogletoast": "The room is not loaded"
   }
 }
