@@ -10,7 +10,7 @@ import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 import { useSession } from 'next-auth/react';
 import useOnMountEffect from '@/hooks/useOnMountEffect';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
+
 
 const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
   const router = useRouter();
@@ -34,7 +34,6 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
     });
   }, []);
 
-  const isAllowed = checkPermission('view_idea');
   
   if (isLoading || lifeCycleGroupIsLoading || ideaToUserIsLoading) {
     return <Loader />;
@@ -45,24 +44,20 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
 
 
   return (
-    <>
-      {!isAllowed && <NotAuthorized />}
-      {isAllowed && (
-        <div className="flex w-full max-w-6xl flex-col">
-          <BreadcrumbsIdea />
-          <div className="mb-5 flex flex-row">
-            <IdeaDetail idea={ideaData} />
-            <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData ?? []} ideaToUser={ideaToUserData ?? undefined} checkPermission={checkPermission} />
-          </div>
-          <div>
-            <IdeaEvaluations idea={ideaData} />
-          </div>
-          <div>
-            <IdeaComment idea={ideaData} />
-          </div>
+      <div className="flex w-full max-w-6xl flex-col">
+        <BreadcrumbsIdea />
+        <div className="mb-5 flex flex-row">
+          <IdeaDetail idea={ideaData} />
+          <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData ?? []} ideaToUser={ideaToUserData ?? undefined} checkPermission={checkPermission} />
         </div>
-      )}
-    </>
+        <div>
+          <IdeaEvaluations idea={ideaData} />
+        </div>
+        <div>
+          <IdeaComment idea={ideaData} />
+        </div>
+      </div>
+      
   );
 };
 

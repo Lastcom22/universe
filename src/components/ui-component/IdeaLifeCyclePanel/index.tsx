@@ -1,6 +1,6 @@
-import type { IdeaView } from '../Idea';
-import IdeaLifeCycle from '../Idea/IdeaLifeCycle';
-import type { LifeCycleGroupView } from '../Idea';
+import type { IdeaView } from '@/components/ui-component/Idea';
+import IdeaLifeCycle from '@/components/ui-component/Idea/IdeaLifeCycle';
+import type { LifeCycleGroupView } from '@/components/ui-component/Idea';
 import { getMonthsDiff } from '@/utils/dates/datesUtils';
 import { useTranslations } from 'next-intl';
 

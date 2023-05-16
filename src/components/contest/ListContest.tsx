@@ -1,10 +1,8 @@
 import { useState, useMemo } from 'react';
 import { api } from '@/utils/api';
 import SearchContest from '@/components/ui-component/SearcherContest/SearchContest';
-import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
 
-const ListContests = ({ checkPermission }: WithPermissionProps) => {
+const ListContests = () => {
   const [status, setStatus] = useState<string[]>([]);
 
   type DateFilter = { gte?: Date; lte?: Date };
@@ -42,18 +40,12 @@ const ListContests = ({ checkPermission }: WithPermissionProps) => {
     });
   };
 
-  const isAllowed = checkPermission('view_contest');
-
   return (
-    <>
-      {!isAllowed && <NotAuthorized />}
-      {isAllowed && (
-        <div className="w-full max-w-6xl">
-          <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} />
-        </div>
-      )}
-    </>
+    <div className="w-full max-w-6xl">
+      <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} />
+    </div>
+
   );
 };
 
-export default withPermission(ListContests);
+export default ListContests;

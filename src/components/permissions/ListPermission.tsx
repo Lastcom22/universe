@@ -10,7 +10,7 @@ import InputText from '@/components/ui-component/InputText';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import { CircularProgress } from '@mui/material';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
 const ListPermission = ({ checkPermission }: WithPermissionProps) => {
   const t = useTranslations('Permissions');

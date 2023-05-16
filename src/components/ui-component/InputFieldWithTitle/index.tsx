@@ -1,6 +1,6 @@
 import { TextField } from '@mui/material';
 import { type BaseSyntheticEvent } from 'react';
-import TitleRequired from '../TitleRequired';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 import Image from 'next/image';
 import React from 'react';
 

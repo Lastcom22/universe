@@ -1,6 +1,6 @@
 import parse from 'html-react-parser';
 import { type Contest } from '@prisma/client';
-import AdviceTag from '../AdviceTag';
+import AdviceTag from '@/components/ui-component/AdviceTag';
 import Image from 'next/image';
 
 const ContestDetail = ({ contest }: { contest: Contest }) => {

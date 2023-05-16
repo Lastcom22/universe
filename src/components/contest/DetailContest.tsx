@@ -7,8 +7,6 @@ import ContestDetail from '@/components/ui-component/ContestDetail';
 import type { Contest, Room, IdeaToContest, Category } from '@prisma/client';
 import ContestLastestIdeas from '@/components/ui-component/ContestsLastestIdeas';
 import { type IdeaView } from '@/components/ui-component/Idea';
-import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
 
 export type ContestProps = Contest & {
   room: Room | null;
@@ -18,7 +16,7 @@ export type ContestProps = Contest & {
   categories: Category[];
 };
 
-const DetailContest = ({ checkPermission }: WithPermissionProps) => {
+const DetailContest = () => {
   const router = useRouter();
   const now = new Date();
 
@@ -28,8 +26,6 @@ const DetailContest = ({ checkPermission }: WithPermissionProps) => {
 
   const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
 
-  const isAllowed = checkPermission('view_contest');
-
   if (isLoading) {
     return <Loader />;
   }
@@ -38,20 +34,15 @@ const DetailContest = ({ checkPermission }: WithPermissionProps) => {
   }
 
   return (
-    <>
-      {!isAllowed && <NotAuthorized />}
-      {isAllowed && (
-        <div className="flex w-full max-w-6xl flex-col">
-          <BreadcrumbsIdea />
-          <div className="mb-5 flex flex-row">
-            <ContestDetail contest={contestData} />
-            <SidebarContestDetail contest={contestData} />
-          </div>
-          {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} lifeCycleGroupData={lifeCycleGroupData} />}
-        </div>
-      )}
-    </>
+    <div className="flex w-full max-w-6xl flex-col">
+      <BreadcrumbsIdea />
+      <div className="mb-5 flex flex-row">
+        <ContestDetail contest={contestData} />
+        <SidebarContestDetail contest={contestData} />
+      </div>
+      {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} lifeCycleGroupData={lifeCycleGroupData} />}
+    </div>
   );
 };
 
-export default withPermission(DetailContest);
+export default DetailContest;

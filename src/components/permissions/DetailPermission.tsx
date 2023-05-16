@@ -8,7 +8,7 @@ import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmation
 import { CircularProgress } from '@mui/material';
 import { useState } from 'react';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
 function DetailPermission({ checkPermission }: WithPermissionProps) {
   const router = useRouter();

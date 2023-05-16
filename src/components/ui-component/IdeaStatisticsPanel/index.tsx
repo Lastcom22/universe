@@ -1,5 +1,5 @@
-import type { IdeaView } from '../Idea';
-import IdeaStatisticsBar from '../IdeaStatisticsBar';
+import type { IdeaView } from '@/components/ui-component/Idea';
+import IdeaStatisticsBar from '@/components/ui-component/IdeaStatisticsBar';
 
 const IdeaStatisticsPanel = ({idea} : { idea: IdeaView}) => {
 

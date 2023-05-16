@@ -51,6 +51,18 @@ async function main() {
     {
       identifier: 'update_role',
       name: 'Update role'
+    },
+    {
+      identifier: 'view_room',
+      name: 'View room'
+    },
+    {
+      identifier: 'create_room',
+      name: 'Create room'
+    },
+    {
+      identifier: 'update_room',
+      name: 'Update room'
     }
   ]
 

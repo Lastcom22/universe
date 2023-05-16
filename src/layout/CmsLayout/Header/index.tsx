@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { lazy } from 'react';
 import ProfileSection from '@/layout/Header/ProfileSection';
 import { MENULIST } from '@/menu-items';
-import { type MenuListVariant } from '../../../menu-items/index';
+import { type MenuListVariant } from '@/menu-items/index';
 import { useTranslations } from 'next-intl';
 
 const MenuList = lazy(() => import('@/layout/Header/MenuList'));

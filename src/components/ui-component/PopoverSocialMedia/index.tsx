@@ -1,4 +1,4 @@
-import type { IdeaView } from '../Idea';
+import type { IdeaView } from '@/components/ui-component/Idea';
 import { EmailShareButton,
          EmailIcon,
          FacebookShareButton, 

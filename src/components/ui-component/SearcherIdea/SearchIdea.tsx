@@ -21,7 +21,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import InputText from '@/components/ui-component/InputText';
-import SelectWithTitle from '../SelectWithTitle';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;

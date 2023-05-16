@@ -3,7 +3,7 @@ import 'react-quill/dist/quill.bubble.css';
 import 'quill-mention/dist/quill.mention.css';
 import styles from './SimpleTextInput.module.css';
 import dynamic from 'next/dynamic';
-import TitleRequired from '../TitleRequired';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 
 const ReactQuillDynamic = dynamic(() => import('react-quill'), { ssr: false });
 

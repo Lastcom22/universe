@@ -5,7 +5,7 @@ import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
 import { type ReactElement } from 'react';
 import { RoleName } from '@prisma/client';
-import { api } from '../api';
+import { api } from '@/utils/api';
 
 export type GuardProps = {
 	children: ReactElement | null;

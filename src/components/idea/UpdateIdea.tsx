@@ -24,7 +24,7 @@ import withSnackbar, {type WithSnackbarProps} from '@/hoc/withSnackbar';
 import withUploadFile, {type WithUploadFileProps} from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
 import { IdeaState } from '@prisma/client';
-import NotAuthorized from '../ui-component/NotAuthorized';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
 const UpdateIdea = ({idea, toggleToast, uploadFn, checkPermission} : {idea: IdeaView } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => { 

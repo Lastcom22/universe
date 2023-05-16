@@ -3,12 +3,12 @@ import { useTranslations } from 'next-intl';
 import Layout from '@/layout';
 import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
-import ArticleWithTitle from '../ArticleWithTitle';
-import AdviceTag from '../AdviceTag';
+import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
+import AdviceTag from '@/components/ui-component/AdviceTag';
 import type { LifeCycleGroup, LifeCycle } from '@prisma/client';
-import IdeaComponent from '../Idea';
+import IdeaComponent from '@/components/ui-component/Idea';
 import { useMemo } from 'react';
-import type { IdeaView } from '../Idea';
+import type { IdeaView } from '@/components/ui-component/Idea';
 
 const IdeasList = ({
   ideas,
