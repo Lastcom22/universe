@@ -227,7 +227,7 @@ model Contest {
   endDate               DateTime
   room                  Room?             @relation(fields: [roomId], references: [id])
   ideas                 IdeaToContest[]
-  categories            Category[]        @relation("CategoryToContest")
+  categories            Category[]
 }
 
 model IdeaToContest {
@@ -249,7 +249,7 @@ model Category {
   color            String
   name             String
   ideas            Idea[]
-  contests         Contest[] @relation("CategoryToContest")
+  contests         Contest[]
   rooms            Room[]    
 }
 
