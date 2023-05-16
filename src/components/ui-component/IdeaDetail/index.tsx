@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import parse from 'html-react-parser';
 import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-svg-icons';
-import type { IdeaView } from '../Idea';
+import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 

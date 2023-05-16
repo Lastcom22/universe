@@ -8,7 +8,7 @@
     "account": "Account"
   },
   "Header": {
-    "withCms":{
+    "withCms": {
       "program": "The Program",
       "intra": "Intrapreneurship",
       "projects": "Projects",
@@ -34,16 +34,7 @@
     "create_idea": "Create an idea"
   },
   "Ideas": {
-    "pagination": {
-      "button":{
-        "first": "First",
-        "prev":"Previous",
-        "next":"Next",
-        "last":"Last"
-      },
-      "show": "Showing",
-      "ideas_of": "ideas of"
-    },
+    "filter_status": "Filter by status",
     "description": "Explore ideas",
     "sort": {
       "recent": "Order by recent",
@@ -56,105 +47,114 @@
   "Idea": {
     "title": "Idea"
   },
-  
-  "CreateIdea":{
+  "Pagination": {
+    "button": {
+      "first": "First",
+      "prev": "Previous",
+      "next": "Next",
+      "last": "Last"
+    },
+    "show": "Showing",
+    "of": "of"
+  },
+  "CreateIdea": {
     "select_category": "Select category",
     "send_idea": "Create an idea",
-    "save_draft":"Save Draft",
-    "title":{
-      "title":"Title",
-      "description":"Write the content of the Title",
-      "subtitle":"We recommend you write a descriptive title and not too long."
+    "save_draft": "Save Draft",
+    "title": {
+      "title": "Title",
+      "description": "Write the content of the Title",
+      "subtitle": "We recommend you write a descriptive title and not too long."
     },
-    "body":{
-      "title":"Body",
-      "description":"Write the body content",
-      "subtitle":"Remember that the search engine is oriented by words included in the description of your idea."
+    "body": {
+      "title": "Body",
+      "description": "Write the body content",
+      "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
     },
-    "addImage":{
-      "title":"Add main image",
-      "description":"Write the body content",
-      "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png. Max size: 1MB"
+    "addImage": {
+      "title": "Add main image",
+      "description": "Write the body content",
+      "subtitle": "This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png. Max size: 1MB"
     },
-    "addAttachment":{
-      "title":"Add attachments",
-      "subtitle":"You can add documents that add more value to your idea."
+    "addAttachment": {
+      "title": "Add attachments",
+      "subtitle": "You can add documents that add more value to your idea."
     },
-    "category":{
-      "title":"Category",
-      "description":"Select a category",
-      "subtitle":"Select the category that best classifies your idea."
+    "category": {
+      "title": "Category",
+      "description": "Select a category",
+      "subtitle": "Select the category that best classifies your idea."
     },
-    "language":{
-      "title":"Language",
-      "description":"Select a language",
-      "subtitle":"Language"
+    "language": {
+      "title": "Language",
+      "description": "Select a language",
+      "subtitle": "Language"
     },
-    "tags":{
-      "title":"Tags",
-      "description":"Select a tag",
-      "subtitle":"Add keywords, separated by commas, to make it easier to find your idea."
+    "tags": {
+      "title": "Tags",
+      "description": "Select a tag",
+      "subtitle": "Add keywords, separated by commas, to make it easier to find your idea."
     },
-    "users":{
-      "title":"Are you sharing this idea on behalf of a group?",
-      "description":"Add authors",
-      "subtitle":"Users added as authors may modify or complete the idea and recite the appropriate attribution"
+    "users": {
+      "title": "Are you sharing this idea on behalf of a group?",
+      "description": "Add authors",
+      "subtitle": "Users added as authors may modify or complete the idea and recite the appropriate attribution"
     },
-    "advice":{
-      "paraph_1":"The users added as authors will be notified and from that moment they will be able to edit the idea.",
-      "strong":"Important:",
-      "paraph_2":"You can not add new authors once the idea has been published."
+    "advice": {
+      "paraph_1": "The users added as authors will be notified and from that moment they will be able to edit the idea.",
+      "strong": "Important:",
+      "paraph_2": "You can not add new authors once the idea has been published."
     },
     "upload_image_error": "There was an error uploading the image, please try again.",
     "upload_attachments_error": "There was an error uploading the attachments, please try again."
   },
-  "UpdateIdea":{
+  "UpdateIdea": {
     "select_category": "Select category",
     "send_idea": "Update an idea",
-    "save_draft":"Save Draft",
-    "title":{
-      "title":"Title",
-      "description":"Write the content of the Title",
-      "subtitle":"We recommend you write a descriptive title and not too long."
+    "save_draft": "Save Draft",
+    "title": {
+      "title": "Title",
+      "description": "Write the content of the Title",
+      "subtitle": "We recommend you write a descriptive title and not too long."
     },
-    "body":{
-      "title":"Body",
-      "description":"Write the body content",
-      "subtitle":"Remember that the search engine is oriented by words included in the description of your idea."
+    "body": {
+      "title": "Body",
+      "description": "Write the body content",
+      "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
     },
-    "addImage":{
-      "title":"Add main image",
-      "description":"Write the body content",
-      "subtitle":"This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png. Max size: 1MB"
+    "addImage": {
+      "title": "Add main image",
+      "description": "Write the body content",
+      "subtitle": "This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png. Max size: 1MB"
     },
-    "addAttachment":{
-      "title":"Add attachments",
-      "subtitle":"You can add documents that add more value to your idea."
+    "addAttachment": {
+      "title": "Add attachments",
+      "subtitle": "You can add documents that add more value to your idea."
     },
-    "category":{
-      "title":"Category",
-      "description":"Select a category",
-      "subtitle":"Select the category that best classifies your idea."
+    "category": {
+      "title": "Category",
+      "description": "Select a category",
+      "subtitle": "Select the category that best classifies your idea."
     },
-    "language":{
-      "title":"Language",
-      "description":"Select a language",
-      "subtitle":"Language"
+    "language": {
+      "title": "Language",
+      "description": "Select a language",
+      "subtitle": "Language"
     },
-    "tags":{
-      "title":"Tags",
-      "description":"Select a tag",
-      "subtitle":"Add keywords, separated by commas, to make it easier to find your idea."
+    "tags": {
+      "title": "Tags",
+      "description": "Select a tag",
+      "subtitle": "Add keywords, separated by commas, to make it easier to find your idea."
     },
-    "users":{
-      "title":"Are you sharing this idea on behalf of a group?",
-      "description":"Add authors",
-      "subtitle":"Users added as authors may modify or complete the idea and recite the appropriate attribution"
+    "users": {
+      "title": "Are you sharing this idea on behalf of a group?",
+      "description": "Add authors",
+      "subtitle": "Users added as authors may modify or complete the idea and recite the appropriate attribution"
     },
-    "advice":{
-      "paraph_1":"The users added as authors will be notified and from that moment they will be able to edit the idea.",
-      "strong":"Important:",
-      "paraph_2":"You can not add new authors once the idea has been published."
+    "advice": {
+      "paraph_1": "The users added as authors will be notified and from that moment they will be able to edit the idea.",
+      "strong": "Important:",
+      "paraph_2": "You can not add new authors once the idea has been published."
     },
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
@@ -162,10 +162,10 @@
     }
   },
   "AcceptContribution": {
-    "title_alert":"Steps to add a contribution",
-    "paragraph_1_alert":"Edit some of the fields of your idea, trying to add the suggested content.",
-    "paragraph_2_alert":"When updating your idea, the author of your contribution will be recognized as a contributor to the idea and their comment will be displayed in a highlighted way.",
-    "sugested_contribution":"Sugested Contribution"
+    "title_alert": "Steps to add a contribution",
+    "paragraph_1_alert": "Edit some of the fields of your idea, trying to add the suggested content.",
+    "paragraph_2_alert": "When updating your idea, the author of your contribution will be recognized as a contributor to the idea and their comment will be displayed in a highlighted way.",
+    "sugested_contribution": "Sugested Contribution"
   },
   "NotFoundPage": {
     "title": "Not found",
@@ -200,19 +200,19 @@
   },
   "IdeaComment": {
     "comment-delete-button": "Delete",
-    "comment-delete-message":"Are you sure you want to delete the comment?",
-    "comment-info-additional":"If you think you can contribute relevant content that increases the value of the idea, try sending a contribution.",
-    "comment-info":"Express your personal opinion here or show support on the idea. You can also ask the author for more information or details that help to better understand the idea.",
-    "comment-placeholder":"My opinion on the idea is....",
+    "comment-delete-message": "Are you sure you want to delete the comment?",
+    "comment-info-additional": "If you think you can contribute relevant content that increases the value of the idea, try sending a contribution.",
+    "comment-info": "Express your personal opinion here or show support on the idea. You can also ask the author for more information or details that help to better understand the idea.",
+    "comment-placeholder": "My opinion on the idea is....",
     "comment-send": "Send comment",
     "comment-title": "Comments",
-    "contribution-info-additional":"Tips for a good contribution: Contribute suggestions for improvement in a clear and concrete way. You can also suggest possible applications of the idea to other areas or sectors.",
-    "contribution-info":"The contribution is a relevant input on the content of the idea to improve it and increase its value. The author of the idea will review your contribution and can validate it so that it is displayed in a prominent way. If accepted, you will receive recognition as a contributor",
-    "contribution-placeholder":"My contribution to the idea is....",
+    "contribution-info-additional": "Tips for a good contribution: Contribute suggestions for improvement in a clear and concrete way. You can also suggest possible applications of the idea to other areas or sectors.",
+    "contribution-info": "The contribution is a relevant input on the content of the idea to improve it and increase its value. The author of the idea will review your contribution and can validate it so that it is displayed in a prominent way. If accepted, you will receive recognition as a contributor",
+    "contribution-placeholder": "My contribution to the idea is....",
     "contribution-send": "Send contribution",
     "contribution-title": "Contributions",
-    "contribution-title-singular":"Contribution",
-    "accept_contributtion":"Accept the contribution and edit the idea",
+    "contribution-title-singular": "Contribution",
+    "accept_contributtion": "Accept the contribution and edit the idea",
     "reject_contribution": "Ignore conttribution"
   },
   "Home": {
@@ -227,105 +227,115 @@
     },
     "horizontalCards": {
       "title": "What are we doing?",
-      "first": { "title": "Startups", "description": "We have a list of startups with which we can collaborate to revolutionize our sector"},
-      "second": { "title": "Trend Reports", "description": "Check out the reports and get inspired by the latest innovation trends"},
-      "third": { "title": "Intrapreneurship", "description": "We have an intrapreneurship program so you can carry out projects with your colleagues"},
-      "fourth": { "title": "Events", "description": "Consult, train and participate in the most relevant events in our sector"}
+      "first": {
+        "title": "Startups",
+        "description": "We have a list of startups with which we can collaborate to revolutionize our sector"
+      },
+      "second": {
+        "title": "Trend Reports",
+        "description": "Check out the reports and get inspired by the latest innovation trends"
+      },
+      "third": {
+        "title": "Intrapreneurship",
+        "description": "We have an intrapreneurship program so you can carry out projects with your colleagues"
+      },
+      "fourth": {
+        "title": "Events",
+        "description": "Consult, train and participate in the most relevant events in our sector"
+      }
     },
-    "featuredReports":{
+    "featuredReports": {
       "title": "Featured Reports",
       "card": {
-        "title":"Insurtech trends by Finnovating",
-        "description":"Find out how the insurtech sector in Spain is evolving.",
-        "description2":"An analysis of the x-tech sectors in Spain, as well as the evolution and current state of the insurtech sector in Spain, and the main trends and success stories of the sector and the competition.",
-        "button":"Download report",
-        "button2":"See all reports"
+        "title": "Insurtech trends by Finnovating",
+        "description": "Find out how the insurtech sector in Spain is evolving.",
+        "description2": "An analysis of the x-tech sectors in Spain, as well as the evolution and current state of the insurtech sector in Spain, and the main trends and success stories of the sector and the competition.",
+        "button": "Download report",
+        "button2": "See all reports"
       }
     },
-    "ideationCommunity":{
-      "title":"Ideation Community",
-      "card":{
-
-        "titleL":"Share",
-        "titleM":"Make Them Real",
-        "titleR":"Win Prizes",
-
-        "descriptionL":"We want to hear your ideas on how to improve our sales processes, what new lines of business we could address, on how to improve the experience of our customers and how to make your day to day in the company better and better",
-        "descriptionM":"We want to make your ideas come true. That is why we have designed a life cycle of ideas in which your idea will go through different stages, from the moment it is published until it is carried out or archived",
-        "descriptionR":"We want to make you a participant in the actions that are taken in our company, so by sharing your ideas with us, in addition to being able to see your idea come true, you have the chance to win prizes",
-        "button":"Participate"
+    "ideationCommunity": {
+      "title": "Ideation Community",
+      "card": {
+        "titleL": "Share",
+        "titleM": "Make Them Real",
+        "titleR": "Win Prizes",
+        "descriptionL": "We want to hear your ideas on how to improve our sales processes, what new lines of business we could address, on how to improve the experience of our customers and how to make your day to day in the company better and better",
+        "descriptionM": "We want to make your ideas come true. That is why we have designed a life cycle of ideas in which your idea will go through different stages, from the moment it is published until it is carried out or archived",
+        "descriptionR": "We want to make you a participant in the actions that are taken in our company, so by sharing your ideas with us, in addition to being able to see your idea come true, you have the chance to win prizes",
+        "button": "Participate"
       }
     },
-    "challenge":{
-      "title":"We have an active challenge where you can share your ideas:",
-      "box":{
-        "boxTitle":"Digital transformation in the sector 2021",
-        "barTitle":"Final",
-        "idea":"Ideas",
-        "button":"See Contest"
+    "challenge": {
+      "title": "We have an active challenge where you can share your ideas:",
+      "box": {
+        "boxTitle": "Digital transformation in the sector 2021",
+        "barTitle": "Final",
+        "idea": "Ideas",
+        "button": "See Contest"
       }
     },
-    "featuredIdea":"Featured Idea"
+    "featuredIdea": "Featured Idea"
   },
-  "Intrapreneurship":{
-    "title":"Intrapreneurship",
+  "Intrapreneurship": {
+    "title": "Intrapreneurship",
     "subtitle": "We have an intrapreneurship program so you can meet and carry out projects with your colleagues",
     "section": {
-      "first":{
-        "title":"Projects 2019",
-        "subtitle":"Learn about the projects our teams are working on this year",
-        "card":{
-          "first":{
-            "title":"New Recruitment",
-            "description":"Adaptation of the recruitment model to recommendations"
+      "first": {
+        "title": "Projects 2019",
+        "subtitle": "Learn about the projects our teams are working on this year",
+        "card": {
+          "first": {
+            "title": "New Recruitment",
+            "description": "Adaptation of the recruitment model to recommendations"
           },
-          "second":{
-            "title":"Dates +",
-            "description":"Monetize the digital data of our clients through the identification of data that per..."
+          "second": {
+            "title": "Dates +",
+            "description": "Monetize the digital data of our clients through the identification of data that per..."
           },
-          "third":{
-            "title":"Financing Application",
-            "description":"Through this application, those customers who have more than one contracted service can fin..."
+          "third": {
+            "title": "Financing Application",
+            "description": "Through this application, those customers who have more than one contracted service can fin..."
           },
-          "fourth":{
-            "title":"Customer Experience Application",
-            "description":"Through this application, those customers who have more than one contracted service can fin..."
+          "fourth": {
+            "title": "Customer Experience Application",
+            "description": "Through this application, those customers who have more than one contracted service can fin..."
           }
         }
       },
       "second": {
-        "title":"Proyects 2018 ",
-        "subtitle":"Learn about the projects our teams are working on this year",
-        "card":{
-          "first":{
-            "title":"As a service",
-            "description":"Large companies are APIfication, creating portals for APIs"
+        "title": "Proyects 2018 ",
+        "subtitle": "Learn about the projects our teams are working on this year",
+        "card": {
+          "first": {
+            "title": "As a service",
+            "description": "Large companies are APIfication, creating portals for APIs"
           },
-          "second":{
-            "title":"Virtual agent",
-            "description":"We use AI to service our customers"
+          "second": {
+            "title": "Virtual agent",
+            "description": "We use AI to service our customers"
           },
-          "third":{
-            "title":"Loyalty",
-            "description":"Customer loyalty is in our DNA and has been one of our drivers of growth"
+          "third": {
+            "title": "Loyalty",
+            "description": "Customer loyalty is in our DNA and has been one of our drivers of growth"
           },
-          "fourth":{
-            "title":"Open Data",
-            "description":"The business world is already openly talking about the value of data"
+          "fourth": {
+            "title": "Open Data",
+            "description": "The business world is already openly talking about the value of data"
           }
         }
       }
     }
   },
-  "Contest":{
-    "ideaCounter":"Ideas",
-    "finished":"Finished contest",
+  "Contest": {
+    "ideaCounter": "Ideas",
+    "finished": "Finished contest",
     "next-concurso-ideas": "Soon you will be able to post your ideas",
     "contest-time-left": "for the contest to start",
-    "button":"Share idea",
-    "lastest-ideas":"No results found",
-    "lastest-ideas-title":"Latest ideas",
-    "winner-idea-title":"Winner idea",
+    "button": "Share idea",
+    "lastest-ideas": "No results found",
+    "lastest-ideas-title": "Latest ideas",
+    "winner-idea-title": "Winner idea",
     "contest-days-left": "days for the contest to start",
     "active-contest": "Active",
     "planned-contest": "Planned",
@@ -339,37 +349,36 @@
     "ideas": "Ideas: ",
     "view_contest": "View contest",
     "private": "Private",
-    "contestStage":{
-      "title":" Contest Phases",
-      "subtitleNext":" for the start of the contest",
-      "subtitleActive":" left for the contest to end",
-      "subtitleFinished":" Contest ended",
-      "minutes":" minutes ",
-      "hours":" hours ",
-      "hour":" hour",
-      "days":" days",
-      "day":" day",
-      "months":" months",
-      "month":" month",
-      "start":"Start, ",
-      "voting":"Voting, ",
-      "deliberation":"Deliberation, ",
-      "end":"End",
-      "barTitle":{
-        "ended":"Ended",
-        "planned":"Planned",
-        "active":"Start Phase",
-        "vote":"Voting",
-        "deliberating":"Deliberation"
+    "contestStage": {
+      "title": " Contest Phases",
+      "subtitleNext": " for the start of the contest",
+      "subtitleActive": " left for the contest to end",
+      "subtitleFinished": " Contest ended",
+      "minutes": " minutes ",
+      "hours": " hours ",
+      "hour": " hour",
+      "days": " days",
+      "day": " day",
+      "months": " months",
+      "month": " month",
+      "start": "Start, ",
+      "voting": "Voting, ",
+      "deliberation": "Deliberation, ",
+      "end": "End",
+      "barTitle": {
+        "ended": "Ended",
+        "planned": "Planned",
+        "active": "Start Phase",
+        "vote": "Voting",
+        "deliberating": "Deliberation"
       }
     },
-    "visibilityStatus":{
-      "button":"Private",
-      "title":"Privacity",
-      "rooms":"Explore rooms"
+    "visibilityStatus": {
+      "button": "Private",
+      "title": "Privacity",
+      "rooms": "Explore rooms"
     }
-   
-  }, 
+  },
   "CreateContest": {
     "title": {
       "title": "Title"
@@ -419,7 +428,7 @@
       "private": "Private"
     },
     "privateIdeation": {
-      "true" : "Yes",
+      "true": "Yes",
       "false": "No",
       "title": "Private ideation",
       "subtitle": "The ideas will only be shown to the admin and the owner of the contest, the rest will only see their own ideas"
@@ -427,5 +436,131 @@
     "save": "Save",
     "upload_image_error": "There was an error uploading the image, please try again.",
     "upload_legal_bases_error": "There was an error uploading the legal bases, please try again."
+  },
+  "CreatePermission": {
+    "title": {
+      "title": "Title"
+    },
+    "identifier": {
+      "title": "identifier"
+    },
+    "roles": {
+      "title": "Select roles"
+    },
+    "description": {
+      "role": "Select a role"
+    },
+    "save": "Save",
+    "users": {
+      "description": "Select a user"
+    },
+    "user-permission": {
+      "title": "Select users"
+    }
+  },
+  "UpdatePermission": {
+    "title": {
+      "title": "Title"
+    },
+    "identifier": {
+      "title": "identifier"
+    },
+    "roles": {
+      "title": "Select roles"
+    },
+    "description": {
+      "role": "Select a role"
+    },
+    "save": "Save",
+    "users": {
+      "description": "Select a user"
+    },
+    "user-permission": {
+      "title": "Select users"
+    }
+  },
+  "Permissions": {
+    "permissions": "Permissions",
+    "write_name_identifier_filter": "Write name or indentifier to filter",
+    "permission-delete-message": "Are you sure you want to delete the permission?",
+    "permission-delete-button": "Delete"
+  },
+  "ViewPermission": {
+    "roles": {
+      "name": "Role",
+      "identification": "Identification"
+    },
+    "permission-delete-message": "Are you sure you want to delete the permission?",
+    "permission-delete-button": "Delete",
+    "users": "Users"
+  },
+  "UpdateRole": {
+    "users": {
+      "title": "Users",
+      "subtitle": "Add here the users you want to get the role",
+      "description": "List of users"
+    },
+    "permissions": {
+      "title": "Select permissions",
+      "subtitle": "Add the permissions which you want the users to have",
+      "description": "List of permissions"
+    },
+    "save": "Guardar"
+  },
+  "ViewRole": {
+    "permission": "Permissions",
+    "user": "Users"
+  },
+  "IndexRole": {
+    "title": "Roles"
+  },
+  "CreateRoom": {
+    "title": {
+      "title": "Title"
+    },
+    "description": {
+      "title": "Description",
+      "description": "Description only visible to room members"
+    },
+    "publicDescription": {
+      "title": "Public Description",
+      "description": "Visible description in room list"
+    },
+    "category": {
+      "title": "Category",
+      "description": "Select a category"
+    },
+    "image": {
+      "title": "Room image"
+    },
+    "access": {
+      "title": "Access policy",
+      "direct": "Direct access",
+      "petition":"By request or invitation",
+      "invitation": "By invitation only"
+    },
+    "secret": {
+      "title": "Secret",
+      "true": "Yes",
+      "false": "No"
+    },
+    "save": "Save"
+  },
+  "ViewRoom": {
+    "sidebar": {
+      "ideas": "Ideas: ",
+      "users": "Users",
+      "see-all": "See all",
+      "contest": "Contest",
+      "addParticipant": "Add",
+      "addPartitcipantsTitle": "Add participants",
+      "addPartitcipantsSubtitle": "Add participants",
+      "addPartitcipantsDescription": "Here you can add some partticipants to the room but not remove it",
+      "leaveRoom": "Abandonar sala",
+      "requests": "Awaiting requests"
+    },
+    "button": "Share idea",
+    "error_getting_room": "No se ha cargado la sala",
+    "error_update_room": "No se ha podido actualizar la sala"
   }
 }

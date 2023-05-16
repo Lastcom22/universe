@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faCodePullRequest } from '@fortawesome/free-solid-svg-icons';
-import { type CommentIdeaView } from '../CommentView';
-import Button from '../Button';
+import { type CommentIdeaView } from '@/components/ui-component/CommentView';
+import Button from '@/components/ui-component/Button';
 import { api } from '@/utils/api';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';

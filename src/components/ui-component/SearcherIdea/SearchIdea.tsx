@@ -3,19 +3,28 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import SearchList from './SearchList';
-import type { Idea, IdeaTag, Category, User, IdeaToUser, LifeCycle, Comment as prismaComment, LifeCycleGroup, Prisma } from '@prisma/client';
+import type {
+  Idea,
+  IdeaTag,
+  Category,
+  User,
+  IdeaToUser,
+  LifeCycle,
+  Comment as prismaComment,
+  LifeCycleGroup,
+  Prisma
+} from '@prisma/client';
 import { IconButton } from '@mui/material';
-// import type { SearchIcon } from '@mui/icons-material/Search';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import InputText from '@/components/ui-component/InputText';
-import Select from '../Select';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 
-type IdeaWhereInput = Prisma.IdeaWhereInput
-type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput
+type IdeaWhereInput = Prisma.IdeaWhereInput;
+type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
 type IdeaProps = {
   createdBy: User;
@@ -35,15 +44,15 @@ interface Props {
   loading: boolean;
   details: IdeaProps[] | undefined;
   lifeCycleGroupData: LifeCycleProps[] | undefined;
-  appliedFilters: IdeaWhereInput[],
+  appliedFilters: IdeaWhereInput[];
   handleFilterChange: (newFilters: IdeaWhereInput) => void;
   handleSortChange: (newSort: IdeaOrderByWithRelationInput) => void;
 }
 
-type Indexable<T> = {[key:string]: T}
+type Indexable<T> = { [key: string]: T };
 
-const ASC = "asc";
-const DESC = "desc";
+const ASC = 'asc';
+const DESC = 'desc';
 
 function ideaContainsText(text: string) {
   const lowerText = text.toLowerCase();
@@ -56,7 +65,7 @@ function ideaContainsText(text: string) {
 type OrderBy = {
   field: (idea: Idea) => unknown;
   fieldName: string;
-  direction: "asc" | "desc";
+  direction: 'asc' | 'desc';
 };
 
 function sortIdeas(order: OrderBy) {
@@ -64,26 +73,26 @@ function sortIdeas(order: OrderBy) {
     const fieldA = order.field(ideaA) as string;
     const fieldB = order.field(ideaB) as string;
 
-    return fieldA < fieldB ? -1 * (order.direction === "asc" ? 1 : -1) : fieldA > fieldB ? 1 * (order.direction === "asc" ? 1 : -1)  : 0;
+    return fieldA < fieldB ? -1 * (order.direction === 'asc' ? 1 : -1) : fieldA > fieldB ? 1 * (order.direction === 'asc' ? 1 : -1) : 0;
   };
 }
 
-const AVAILABLE_FILTER_FIELDS = ["statusId"]
+const AVAILABLE_FILTER_FIELDS = ['statusId'];
 const getFilteringFieldsFromApplied = (appliedFilters: IdeaWhereInput[]) => {
   const fields = appliedFilters.reduce((acc, filter) => {
-    const filterName = Object.keys(filter)[0] ?? ''
+    const filterName = Object.keys(filter)[0] ?? '';
     if (AVAILABLE_FILTER_FIELDS.includes(filterName)) {
-      return {...acc, statusId: (filter as Indexable<any>)[filterName]}
-    } 
-    return acc
-  }, {})
-  return fields
-}
+      return { ...acc, statusId: (filter as Indexable<any>)[filterName] };
+    }
+    return acc;
+  }, {});
+  return fields;
+};
 
 function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
-  
+
   const router = useRouter();
   const orderOptions: { [option: string]: OrderBy } = {
     more_comments: { field: (idea: Idea) => idea.totalComments, direction: DESC, fieldName: 'totalComments' },
@@ -92,7 +101,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     less_views: { field: (idea: Idea) => idea.totalViews, direction: ASC, fieldName: 'totalViews' },
     recent: { field: (idea: Idea) => idea.createdAt, direction: DESC, fieldName: 'createdAt' }
   };
-  
+
   const urlSearch = router.query.search !== undefined ? (router.query.search as string) : '';
   const urlOrder = router.query.order !== undefined ? (router.query.order as string) : 'recent'!;
 
@@ -107,34 +116,31 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     if (orderOptions.hasOwnProperty(value)) {
       router.query.order = value;
       void router.push(router);
-    
-      const orderOpt = orderOptions[value]!
-      handleSortChange({[orderOpt.fieldName]: orderOpt.direction ?? "asc"})
+
+      const orderOpt = orderOptions[value]!;
+      handleSortChange({ [orderOpt.fieldName]: orderOpt.direction ?? 'asc' });
       setOrder(orderOptions[value]!);
     }
   };
 
   const onFilterChange = (field: string) => (filterItemId: string) => {
-    
-    const newFilteringFields = Object.keys(filteringFields)
-    .reduce((acc, f) => {
-      return {...acc, [f]: (f === field) ?filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f]}
-    }, {})
-    setFilteringFields(newFilteringFields)
+    const newFilteringFields = Object.keys(filteringFields).reduce((acc, f) => {
+      return { ...acc, [f]: f === field ? filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f] };
+    }, {});
+    setFilteringFields(newFilteringFields);
 
     setFilters((old) => {
       const newFilters = old.reduce((acc, filter) => {
         if (filter.hasOwnProperty(field)) {
-          return acc
-        } 
-        return [...acc, filter]
-      }, [] as IdeaWhereInput[])
-      return [...newFilters, {[field]: filterItemId}]
-    })    
-  }
+          return acc;
+        }
+        return [...acc, filter];
+      }, [] as IdeaWhereInput[]);
+      return [...newFilters, { [field]: filterItemId }];
+    });
+  };
 
   const handleSearch = () => {
-
     if (!textSearchInputRef.current) {
       return;
     }
@@ -147,67 +153,64 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
       setSearchField(value);
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
-          if (filter.hasOwnProperty("OR")){
-            const OR = filter.OR as IdeaWhereInput[]
-            if (OR.length === 2 && OR[0]!.hasOwnProperty("title") && OR[1]!.hasOwnProperty("description")) {
-              return acc
+          if (filter.hasOwnProperty('OR')) {
+            const OR = filter.OR as IdeaWhereInput[];
+            if (OR.length === 2 && OR[0]!.hasOwnProperty('title') && OR[1]!.hasOwnProperty('description')) {
+              return acc;
             }
           }
-          return [...acc, filter]
-        }, [] as IdeaWhereInput[])
-        return [...newFilters, {OR: [{title: {contains: value}}, {description: {contains:value}}]}]
-      })
+          return [...acc, filter];
+        }, [] as IdeaWhereInput[]);
+        return [...newFilters, { OR: [{ title: { contains: value } }, { description: { contains: value } }] }];
+      });
     } else {
-      const {query } = router
-      const params = {...query}
-      delete router.query.search
-      void router.push(params)
-    
+      const { query } = router;
+      const params = { ...query };
+      delete router.query.search;
+      void router.push(params);
+
       setSearchField(value);
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
-          if (filter.hasOwnProperty("OR")){
-            const OR = filter.OR as IdeaWhereInput[]
-            if (OR.length === 2 && OR[0]!.hasOwnProperty("title") && OR[1]!.hasOwnProperty("description")) {
-              return acc
+          if (filter.hasOwnProperty('OR')) {
+            const OR = filter.OR as IdeaWhereInput[];
+            if (OR.length === 2 && OR[0]!.hasOwnProperty('title') && OR[1]!.hasOwnProperty('description')) {
+              return acc;
             }
           }
-          return [...acc, filter]
-        }, [] as IdeaWhereInput[])
-        return newFilters
-      })
+          return [...acc, filter];
+        }, [] as IdeaWhereInput[]);
+        return newFilters;
+      });
     }
-
-    
   };
 
-  const filterChangeCallback = useCallback(handleFilterChange, [handleFilterChange])
+  const filterChangeCallback = useCallback(handleFilterChange, [handleFilterChange]);
   useEffect(() => {
-    filterChangeCallback({AND: filters.filter((item) => Array.isArray(item) ? item.length : true)})
-  }, [filters, filterChangeCallback])
+    filterChangeCallback({ AND: filters.filter((item) => (Array.isArray(item) ? item.length : true)) });
+  }, [filters, filterChangeCallback]);
 
-  interface OptionsProps{
-    value: string,
-    text: string
+  interface OptionsProps {
+    value: string;
+    text: string;
   }
-  const lifeCycles:OptionsProps[] = lifeCycleGroupData?.reduce((acc, item) => {
-    return [...acc, ...item.lifeCycle.map((lc) => ({value: lc.id, text:lc.name}))]
-  }, [] as OptionsProps[]) ?? []
-                
+  const lifeCycles: OptionsProps[] =
+    lifeCycleGroupData?.reduce((acc, item) => {
+      return [...acc, ...item.lifeCycle.map((lc) => ({ value: lc.id, text: lc.name }))];
+    }, [] as OptionsProps[]) ?? [];
 
-  
   return (
     <>
       <div>
         <div className="mb-8 grid grid-cols-3">
-        <Select
-              onChange={onFilterChange("statusId")}
-              className="my-0 p-3"
-              containerClassName="my-0 flex-1"
-              id="filter-status"
-              options={lifeCycles}
-              value={filteringFields?.statusId ?? lifeCycles.length > 0 ? lifeCycles[0]?.value : undefined}
-            />
+          <SelectWithTitle
+            onChange={onFilterChange('statusId')}
+            containerClassName="my-0 flex-1"
+            id="filter-status"
+            options={lifeCycles}
+            value={filteringFields?.statusId ?? lifeCycles.length > 0 ? lifeCycles[0]?.value : undefined}
+            label={t('filter_status')}
+          />
         </div>
         <div className="mb-8 grid grid-cols-3">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
@@ -229,9 +232,8 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             </IconButton>
           </div>
           <div className="flex gap-0">
-            <Select
+            <SelectWithTitle
               onChange={onSortChange}
-              className="my-0 p-3"
               containerClassName="my-0 flex-1"
               id="sort-order-filter"
               value={urlOrder}

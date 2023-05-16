@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { ContestVisibility } from '@prisma/client';
 
 const zDatesFilter = {
   startDate: z
@@ -98,7 +99,7 @@ export const contestRouter = createTRPCRouter({
         legalBases: z.string().optional(),
         roomId: z.string().optional(),
         categories: z.array(z.string()),
-        visibility: z.enum(['PUBLIC', 'PRIVATE']).optional(),
+        visibility: z.enum([ContestVisibility.PUBLIC, ContestVisibility.PRIVATE]).optional(),
         startDate: z.date(),
         voteDate: z.date().optional(),
         deliberationDate: z.date().optional(),
@@ -141,7 +142,7 @@ export const contestRouter = createTRPCRouter({
         legalBases: z.string().optional(),
         roomId: z.string().optional(),
         categories: z.array(z.string()).optional(),
-        visibility: z.enum(['PUBLIC', 'PRIVATE']).optional(),
+        visibility: z.enum([ContestVisibility.PUBLIC, ContestVisibility.PRIVATE]).optional(),
         startDate: z.date().optional(),
         voteDate: z.date().optional(),
         deliberationDate: z.date().optional(),

@@ -3,7 +3,7 @@ import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
-import Select from '@/components/ui-component/Select';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
@@ -13,15 +13,17 @@ import { useRouter } from 'next/router';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import { ContestVisibility } from '@prisma/client';
-import { type SelectInput } from '@/components/ui-component/Select';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import RadioButtons from '@/components/ui-component/RadioButtons';
 import { FILETYPES_DOC } from '@/utils/config';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
-import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile'
+import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import NotAuthorized from '../ui-component/NotAuthorized';
 
-const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFileProps) => {
+const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
   const t = useTranslations('CreateContest');
   const router = useRouter();
 
@@ -39,14 +41,11 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
 
   const rooms: SelectInput[] = useMemo(() => {
     return (
-      roomData?.reduce(
-        (acc, item) => {
-          return [...acc, { value: item.id, text: item.name }];
-        },
-        [{ value: null, text: t('room.description') }] as SelectInput[]
-      ) ?? []
+      roomData?.reduce((acc, item) => {
+        return [...acc, { value: item.id, text: item.name }];
+      }, [] as SelectInput[]) ?? []
     );
-  }, [roomData, t]);
+  }, [roomData]);
 
   const visibilities: RadioButtonInput[] = useMemo(() => {
     return [
@@ -79,8 +78,8 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
   const voteDate = useRef<HTMLInputElement>(null);
   const deliberationDate = useRef<HTMLInputElement>(null);
   const endDate = useRef<HTMLInputElement>(null);
-  const room = useRef<HTMLSelectElement>(null);
-  const [visibility, setVisibility] = useState<string>('PRIVATE');
+  const [room, setRoom] = useState<string>('');
+  const [visibility, setVisibility] = useState<string>(ContestVisibility.PRIVATE);
   const [privateIdeation, setPrivateIdeation] = useState<string>('true');
 
   const [description, setDescription] = useState('');
@@ -92,29 +91,34 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
   const [legalBases, setLegalBases] = useState<File[]>([]);
 
   const createContest = async () => {
-
     let imageUrl = '';
     let legalBaseUrl = '';
     let withImageSuccess = true;
     let withLegalBasesSuccess = true;
 
     if (image && image.length > 0) {
-      imageUrl = (await uploadFn(image, () => {
-        withImageSuccess = false;
-        toggleToast(t('upload_image_error'))
-      }))[0] ?? ''
+      imageUrl =
+        (
+          await uploadFn(image, () => {
+            withImageSuccess = false;
+            toggleToast(t('upload_image_error'));
+          })
+        )[0] ?? '';
     }
 
     if (legalBases && legalBases.length > 0) {
-      legalBaseUrl = (await uploadFn(legalBases, () => {
-        withLegalBasesSuccess = false;
-        toggleToast(t('upload_legal_bases_error'))
-      }))[0] ?? ''
+      legalBaseUrl =
+        (
+          await uploadFn(legalBases, () => {
+            withLegalBasesSuccess = false;
+            toggleToast(t('upload_legal_bases_error'));
+          })
+        )[0] ?? '';
     }
 
-    const now = new Date()
-    const week = new Date()
-    week.setDate(now.getDate()+7)
+    const now = new Date();
+    const week = new Date();
+    week.setDate(now.getDate() + 7);
 
     if (withImageSuccess && withLegalBasesSuccess) {
       createContestMutation.reset();
@@ -126,7 +130,7 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
           additionalInformation: additionalInfo,
           image: imageUrl,
           legalBases: legalBaseUrl,
-          roomId: room.current?.value,
+          roomId: room,
           categories: autoCompleteValueCategory.map((cat) => cat.id),
           startDate: startDate.current?.value ? new Date(startDate.current.value) : now,
           endDate: endDate.current?.value ? new Date(endDate.current.value) : week,
@@ -162,164 +166,172 @@ const CreateContest = ({toggleToast, uploadFn}: WithSnackbarProps & WithUploadFi
     setLegalBases(fileList);
   };
 
+  const isAllowed = checkPermission('create_contest');
+
   return (
     <>
-      <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
-        <InputText
-          label={t('title.title')}
-          required={true}
-          id="create-contest-title"
-          ref={textTitle}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none"
-          type="search"
-        />
-        <SimpleTextInput
-          label={t('description.title')}
-          required={true}
-          theme="snow"
-          changeText={(txt) => setDescription(txt)}
-          textValue={description}
-          id="create-contest-description"
-          placeholder={t('description.description')}
-          selectorContainer={t('description.description')}
-        />
-        <SimpleTextInput
-          label={t('additionalInformation.title')}
-          required={false}
-          theme="snow"
-          changeText={(txt) => setAdditionalInfo(txt)}
-          textValue={additionalInfo}
-          id="create-contest-additional-info"
-          placeholder={t('additionalInformation.description')}
-          selectorContainer={t('additionalInformation.description')}
-        />
-        <div className="mb-2 border-b">
-          <AutocompleteWithTitle
-            label={t('category.title')}
-            id="category-of-contest"
-            value={autoCompleteValueCategory}
-            onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-              setAutoCompleteValueCategory(value as AutocompleteInput[]);
-            }}
-            isOptionEqualToValue={(props, value) => value.id === props.id}
-            multiple={true}
-            options={categoryOptions}
-            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
-            containerClassName=""
-          />
-        </div>
-        <Select
-          label={t('room.title')}
-          required={false}
-          ref={room}
-          className="rounded-md border-2 px-4 py-2 focus:outline-none "
-          id="room-select"
-          options={rooms}
-          containerClassName="border-b"
-          subtitle={t('room.subtitle')}
-        />
-        <RadioButtons
-          options={visibilities}
-          title={t('visibility.title')}
-          required={true}
-          id={'title-visibilities-id'}
-          defaultValue={ContestVisibility.PRIVATE}
-          row
-          value={visibility}
-          onChange={(ev, val) => setVisibility(val)}
-          subtitle={t('visibility.subtitle')}
-        />
-        <RadioButtons
-          containerClassName="mt-5"
-          options={privateIdeationSelect}
-          title={t('privateIdeation.title')}
-          required={true}
-          id={'title-privateIdeation-id'}
-          defaultValue={'true'}
-          row
-          value={'true'}
-          onChange={(ev, val) => setPrivateIdeation(val)}
-          subtitle={t('privateIdeation.subtitle')}
-        />
-        <TextFieldWithTitle
-          label={t('addImage.title')}
-          required={false}
-          id="input-file-image-contest"
-          subtitle={t('addImage.subtitle')}
-          type={'file'}
-          onChange={onImageUpload}
-          inputProps={{ multiple: false, accept: ['image/*'] }}
-        />
-        <TextFieldWithTitle
-          label={t('addLegalBases.title')}
-          required={false}
-          id="input-file-legalBases-contest"
-          type={'file'}
-          onChange={onLegalBasesUpload}
-          inputProps={{
-            multiple: false,
-            accept: FILETYPES_DOC
-          }}
-        />
-        <div className="flex">
-          <div className="mr-2 w-2/4">
+      {!isAllowed && <NotAuthorized />}
+      {isAllowed && (
+        <>
+          <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
             <InputText
-              label={t('startDate.title')}
+              title={t('title.title')}
               required={true}
-              id="create-contest-startDate"
-              ref={startDate}
+              id="create-contest-title"
+              ref={textTitle}
               className="rounded-md border-2 px-4 py-2 focus:outline-none"
-              type="datetime-local"
+              type="search"
             />
-          </div>
-          <div className="ml-2 w-2/4">
-            <InputText
-              label={t('endDate.title')}
+            <SimpleTextInput
+              title={t('description.title')}
               required={true}
-              id="create-contest-endDate"
-              ref={endDate}
-              className="rounded-md border-2 px-4 py-2 focus:outline-none"
-              type="datetime-local"
+              theme="snow"
+              changeText={(txt) => setDescription(txt)}
+              textValue={description}
+              id="create-contest-description"
+              placeholder={t('description.description')}
+              selectorContainer={t('description.description')}
             />
-          </div>
-        </div>
-        <div className="flex">
-          <div className="mr-2 w-2/4">
-            <InputText
-              label={t('voteDate.title')}
+            <SimpleTextInput
+              title={t('additionalInformation.title')}
               required={false}
-              id="create-contest-voteDate"
-              ref={voteDate}
-              className="rounded-md border-2 px-4 py-2 focus:outline-none"
-              type="datetime-local"
-              subtitle={t('voteDate.subtitle')}
+              theme="snow"
+              changeText={(txt) => setAdditionalInfo(txt)}
+              textValue={additionalInfo}
+              id="create-contest-additional-info"
+              placeholder={t('additionalInformation.description')}
+              selectorContainer={t('additionalInformation.description')}
             />
-          </div>
-          <div className="ml-2 w-2/4">
-            <InputText
-              label={t('deliberationDate.title')}
+            <div className="mb-2 border-b">
+              <AutocompleteWithTitle
+                title={t('category.title')}
+                id="category-of-contest"
+                value={autoCompleteValueCategory}
+                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                  setAutoCompleteValueCategory(value as AutocompleteInput[]);
+                }}
+                isOptionEqualToValue={(props, value) => value.id === props.id}
+                multiple={true}
+                options={categoryOptions}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                containerClassName=""
+              />
+            </div>
+            <SelectWithTitle
+              title={t('room.title')}
+              label={t('room.description')}
               required={false}
-              id="create-contest-deliberationDate"
-              ref={deliberationDate}
-              className="rounded-md border-2 px-4 py-2 focus:outline-none"
-              type="datetime-local" 
-              subtitle={t('deliberationDate.subtitle')}
+              className="rounded-md border-2 px-4 focus:outline-none "
+              id="room-select"
+              options={rooms}
+              containerClassName="border-b"
+              subtitle={t('room.subtitle')}
+              onChange={(val) => { setRoom(val) }}
             />
+            <RadioButtons
+              options={visibilities}
+              title={t('visibility.title')}
+              required={true}
+              id={'title-visibilities-id'}
+              defaultValue={ContestVisibility.PRIVATE}
+              row
+              value={visibility}
+              onChange={(ev, val) => setVisibility(val)}
+              subtitle={t('visibility.subtitle')}
+            />
+            <RadioButtons
+              containerClassName="mt-5"
+              options={privateIdeationSelect}
+              title={t('privateIdeation.title')}
+              required={true}
+              id={'title-privateIdeation-id'}
+              defaultValue={'true'}
+              row
+              value={privateIdeation}
+              onChange={(ev, val) => setPrivateIdeation(val)}
+              subtitle={t('privateIdeation.subtitle')}
+            />
+            <TextFieldWithTitle
+              title={t('addImage.title')}
+              required={false}
+              id="input-file-image-contest"
+              subtitle={t('addImage.subtitle')}
+              type={'file'}
+              onChange={onImageUpload}
+              inputProps={{ multiple: false, accept: ['image/*'] }}
+            />
+            <TextFieldWithTitle
+              title={t('addLegalBases.title')}
+              required={false}
+              id="input-file-legalBases-contest"
+              type={'file'}
+              onChange={onLegalBasesUpload}
+              inputProps={{
+                multiple: false,
+                accept: FILETYPES_DOC
+              }}
+            />
+            <div className="flex">
+              <div className="mr-2 w-2/4">
+                <InputText
+                  title={t('startDate.title')}
+                  required={true}
+                  id="create-contest-startDate"
+                  ref={startDate}
+                  className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                  type="datetime-local"
+                />
+              </div>
+              <div className="ml-2 w-2/4">
+                <InputText
+                  title={t('endDate.title')}
+                  required={true}
+                  id="create-contest-endDate"
+                  ref={endDate}
+                  className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                  type="datetime-local"
+                />
+              </div>
+            </div>
+            <div className="flex">
+              <div className="mr-2 w-2/4">
+                <InputText
+                  title={t('voteDate.title')}
+                  required={false}
+                  id="create-contest-voteDate"
+                  ref={voteDate}
+                  className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                  type="datetime-local"
+                  subtitle={t('voteDate.subtitle')}
+                />
+              </div>
+              <div className="ml-2 w-2/4">
+                <InputText
+                  title={t('deliberationDate.title')}
+                  required={false}
+                  id="create-contest-deliberationDate"
+                  ref={deliberationDate}
+                  className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                  type="datetime-local"
+                  subtitle={t('deliberationDate.subtitle')}
+                />
+              </div>
+            </div>
+            <div className="flex w-full flex-1 flex-row justify-end">
+              <Button
+                classButton="w-56 text-white"
+                label={t('save')}
+                onClick={() => {
+                  createContest().catch((err) => console.log(err));
+                }}
+              />
+            </div>
           </div>
-        </div>
-      </div>
-      <div className="flex flex-1 flex-row items-end">
-        <Button
-          classButton="w-56 text-white"
-          label={t('save')}
-          onClick={() => {
-            createContest().catch((err) => console.log(err));
-          }}
-        />
-      </div>
-      {loading && <LoadingCircle/>}
+          {loading && <LoadingCircle />}
+        </>
+      )}
     </>
   );
 };
 
-export default withSnackbar(withUploadFile(CreateContest))
+export default withSnackbar(withUploadFile(withPermission(CreateContest)));

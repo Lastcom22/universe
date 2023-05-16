@@ -3,11 +3,11 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import PresentContestComponent from '../Contest/PresentContestComponent';
-import PastContestComponent from '../Contest/PastContestComponent';
-import NextContestComponent from '../Contest/NextContestComponent';
-import Button from '../Button';
-import { type ContestProps } from '@/pages/contests/[id]/view';
+import PresentContestComponent from '@/components/ui-component/Contest/PresentContestComponent';
+import PastContestComponent from '@/components/ui-component/Contest/PastContestComponent';
+import NextContestComponent from '@/components/ui-component/Contest/NextContestComponent';
+import Button from '@/components/ui-component/Button';
+import { type ContestProps } from '@/components/contest/DetailContest';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 
 interface Props {

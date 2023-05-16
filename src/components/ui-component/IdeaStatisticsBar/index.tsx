@@ -1,13 +1,13 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faComment, faThumbsUp } from '@fortawesome/free-regular-svg-icons';
-import type { IdeaView } from '../Idea';
+import type { IdeaView } from '@/components/ui-component/Idea';
 import { type SizeProp } from '@fortawesome/fontawesome-svg-core';
 
 interface Props {
 	idea: IdeaView, 
     textBlack?: boolean,
 	detailView?: boolean,
-	size: SizeProp | undefined,
+	size: SizeProp,
 }
 
 const IdeaStatisticsBar = ({idea, textBlack, detailView, size} : Props) => {

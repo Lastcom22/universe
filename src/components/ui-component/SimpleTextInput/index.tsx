@@ -3,7 +3,7 @@ import 'react-quill/dist/quill.bubble.css';
 import 'quill-mention/dist/quill.mention.css';
 import styles from './SimpleTextInput.module.css';
 import dynamic from 'next/dynamic';
-import TitleRequired from '../TitleRequired';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 
 const ReactQuillDynamic = dynamic(() => import('react-quill'), { ssr: false });
 
@@ -19,7 +19,7 @@ type Props = {
   selectorContainer?: string;
   className?: string;
   onBlur?: () => void;
-  label?: string;
+  title?: string;
   containerClassName?: string;
   required?: boolean;
   id: string;
@@ -34,7 +34,7 @@ const SimpleTextInput = ({
   selectorContainer,
   className,
   onBlur,
-  label,
+  title,
   containerClassName,
   required,
   id,
@@ -49,7 +49,7 @@ const SimpleTextInput = ({
 
   return (
     <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-      <TitleRequired id={id} label={label} required={required} />
+      <TitleRequired id={id} title={title} required={required} />
       <ReactQuillDynamic
         modules={modules}
         className={`${styles.quill ?? ''} ${theme === 'bubble' ? styles.quillBubble ?? '' : ''} ${className ?? ''}`}

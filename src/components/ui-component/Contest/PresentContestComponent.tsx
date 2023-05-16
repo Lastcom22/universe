@@ -5,9 +5,10 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar, faLightbulb, faEye, faComment, faThumbsUp } from '@fortawesome/free-regular-svg-icons';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
 import Button from '@/components/ui-component/Button';
-import { type ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/components/contest/DetailContest';
 import { LinearProgress } from '@mui/material';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { ContestVisibility } from '@prisma/client';
 
 const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps; oneColumn: boolean }) => {
   const t = useTranslations('Contest');
@@ -54,7 +55,7 @@ const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps
             <div className="absolute top-5 rounded">
                 <FontAwesomeIcon icon={faTrophy} size="sm" className="bg-primary text-white p-3 ml-4" />
             </div>
-            { contest.visibility === "PRIVATE" && 
+            { contest.visibility === ContestVisibility.PRIVATE && 
               <div className="absolute top-5 right-4">
                   <span className="text-xs bg-primary text-white p-1 rounded">
                     <FontAwesomeIcon icon={faLock} /> {t('private')}

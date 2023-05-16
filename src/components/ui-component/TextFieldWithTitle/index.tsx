@@ -1,10 +1,10 @@
 import { TextField } from '@mui/material';
 import { type BaseSyntheticEvent } from 'react';
-import TitleRequired from '../TitleRequired';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 
 interface TextFieldWithTitleProps {
   description?: string;
-  label?: string;
+  title?: string;
   id: string;
   required?: boolean;
   subtitle?: string;
@@ -16,7 +16,7 @@ interface TextFieldWithTitleProps {
 }
 
 export const TextFieldWithTitle = ({
-  label,
+  title,
   onChange,
   required,
   id,
@@ -29,7 +29,7 @@ export const TextFieldWithTitle = ({
   return (
 
     <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-      <TitleRequired id={id} label={label} required={required} />
+      <TitleRequired id={id} title={title} required={required} />
 
       <div className="my-3 flex w-full items-center rounded-lg bg-slate-100 shadow shadow-slate-400">
         <TextField required={required} onChange={onChange} defaultValue={defaultValue} type={type} className="w-full" inputProps={inputProps} />

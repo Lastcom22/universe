@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLock, faComments } from '@fortawesome/free-solid-svg-icons';
 import { ContestVisibility } from '@prisma/client';
 import Link from 'next/link';
-import { type ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/components/contest/DetailContest';
 
 export const ContestVisibilityStatus = ({ contest }: { contest: ContestProps }) => {
   const t = useTranslations('Contest');

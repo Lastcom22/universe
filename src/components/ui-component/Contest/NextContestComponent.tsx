@@ -4,7 +4,8 @@ import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar, faLightbulb, faComment } from '@fortawesome/free-solid-svg-icons';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
-import { type ContestProps } from '@/pages/contests/[id]/view';
+import { type ContestProps } from '@/components/contest/DetailContest';
+import { ContestVisibility } from '@prisma/client';
 
 const NextContestComponent = ({ contest }: { contest: ContestProps }) => {
   const t = useTranslations('Contest');
@@ -19,7 +20,7 @@ const NextContestComponent = ({ contest }: { contest: ContestProps }) => {
             <div className="absolute top-5 rounded">
               <FontAwesomeIcon icon={faTrophy} size="sm" className="ml-4 bg-slate-500 p-3 text-white" />
             </div>
-            {contest.visibility === 'PRIVATE' && (
+            {contest.visibility === ContestVisibility.PRIVATE && (
               <div className="absolute top-5 bottom-5 right-4">
                 <span className="rounded bg-primary p-2 text-white label-text">
                   <FontAwesomeIcon icon={faLock} /> {t('private')}

@@ -1,19 +1,20 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { faCertificate, faPencil, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
-import type { IdeaView } from '../Idea';
-import type { IdeaToUserView } from '../Idea';
-import ButtonCircle from '../ButtonCircle';
+import type { IdeaView } from '@/components/ui-component/Idea';
+import type { IdeaToUserView } from '@/components/ui-component/Idea';
+import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import { Tooltip } from '@mui/material';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
-import PopoverSocialMedia from '../PopoverSocialMedia';
+import PopoverSocialMedia from '@/components/ui-component/PopoverSocialMedia';
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
+import { type WithPermissionProps } from '@/hof/withPermission';
 
-const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToUserView}) => {
+const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ideaToUser?: IdeaToUserView} & WithPermissionProps) => {
 
 	const t = useTranslations("IdeaDetail");
 	const { data } = useSession();
@@ -61,7 +62,7 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 			});
 		}
 	};
-	
+	const isAllowedToUpdate = checkPermission('update_idea')
 	return (
 	<>
 		<div className='flex flex-row mb-2 justify-end'>
@@ -70,11 +71,11 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 					<ButtonCircle onlyOnceClick={false} icon={faCertificate} active={true} /> 
 				</Link>
 			</Tooltip>
-			<Tooltip title="Editar">
+			{isAllowedToUpdate && <Tooltip title="Editar">
 				<Link href={'/admin'}>
 					<ButtonCircle onlyOnceClick={false} icon={faPencil} active={false}/> 
 				</Link>
-			</Tooltip>
+			</Tooltip>}
 			<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
 			<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true} onClick={handleClickPopover}/> 
 			<Tooltip title="Votar idea">

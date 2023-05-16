@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { IdeaState } from '@prisma/client';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -90,13 +91,14 @@ export const ideasRouter = createTRPCRouter({
         languageId: z.string(),
         tags: z.array(z.string()),
         authors: z.array(z.string()),
-        state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
+        state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
+        roomId: z.string().optional(),
         attachments: z.array(z.string()).optional()
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, languageId, tags, authors, ...data } = input;
+      const { categoryId, roomId, languageId, tags, authors, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           isInitial: true
@@ -147,12 +149,21 @@ export const ideasRouter = createTRPCRouter({
             (a) => {
               return { id: a };
             },
-            ), { id: ctx.session.user.id }]
-          }
+          ), { id: ctx.session.user.id }]
+        }
       };
 
+      const ideaWithRoom = roomId ? {
+        ...idea, 
+        Room: {
+          connect: {
+            id: roomId
+          }
+        }
+      } : idea
+
       return ctx.prisma.idea.create({
-        data: idea
+        data: ideaWithRoom
       });
     }),
   updateWithContribution: protectedProcedure
@@ -163,9 +174,9 @@ export const ideasRouter = createTRPCRouter({
         description: z.string(),
         categoryId: z.string(),
         languageId: z.string(),
-        tags: z.array(z.string()), // ['michis', 'michi']
+        tags: z.array(z.string()),
         authors: z.array(z.string()),
-        state: z.enum(['DRAFT', 'PUBLISHED', 'DELETED']),
+        state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
         attachments: z.array(z.string()).optional(),
         contributionId: z.string(),
@@ -207,7 +218,7 @@ export const ideasRouter = createTRPCRouter({
               create: { name: t }
             };
           }),
-          disconnect: data.listToDeleteTags?.map((t) => {return {name: t}}),
+          disconnect: data.listToDeleteTags?.map((t) => { return { name: t } }),
         },
         authors: {
           connectOrCreate: data.listToAddAuthors.map((a) => {
@@ -216,35 +227,35 @@ export const ideasRouter = createTRPCRouter({
               create: { id: a }
             };
           }),
-          disconnect: data.listToDeleteAuthors?.map((a) => {return {id: a}})
+          disconnect: data.listToDeleteAuthors?.map((a) => { return { id: a } })
         }
       };
 
       await ctx.prisma.idea.update({
-          data: {
-            title: data.title,
-            description: data.description,
-            categoryId: categoryId,
-            languageId: languageId,
-            state: data.state,
-            image: data.image,
-            attachments: data.attachments,
-            tags: idea.tags,
-            authors: idea.authors
-          },
-          where: {
-            id: id
-          }
-        });
+        data: {
+          title: data.title,
+          description: data.description,
+          categoryId: categoryId,
+          languageId: languageId,
+          state: data.state,
+          image: data.image,
+          attachments: data.attachments,
+          tags: idea.tags,
+          authors: idea.authors
+        },
+        where: {
+          id: id
+        }
+      });
 
-        return ctx.prisma.comment.update({
-          data: {
-            accepted: true
-          },
-          where: {
-            id: contributionId
-          }
-        })
+      return ctx.prisma.comment.update({
+        data: {
+          accepted: true
+        },
+        where: {
+          id: contributionId
+        }
+      })
     }),
   increaseViews: protectedProcedure
     .input(

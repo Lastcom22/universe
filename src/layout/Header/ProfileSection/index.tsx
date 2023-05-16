@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { Avatar, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
 import Link from 'next/link';
-import Transitions from '../../../components/ui-component/extended/Transitions';
+import Transitions from '@/components/ui-component/extended/Transitions';
 
 const ProfileSection = () => {
   const [open, setOpen] = useState(false);
