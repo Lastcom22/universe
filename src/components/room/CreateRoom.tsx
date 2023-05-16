@@ -25,7 +25,7 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
     const textName = useRef<HTMLInputElement>(null);
 
-    const [accessType, setAccessType] = useState<RoomAccess>('DIRECT')
+    const [accessType, setAccessType] = useState<RoomAccess>(RoomAccess.DIRECT)
     const [loading, setLoading] = useState(false);
     const [description, setDescription] = useState('');
     const [publicDescription, setPublicDescription] = useState('');
@@ -43,10 +43,6 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             }) ?? []
         );
     }, [categoryData]);
-
-    useEffect(() => {
-        console.log(accessType)
-    }, [accessType])
 
     const secretRoomSelect: RadioButtonInput[] = useMemo(() => {
         return [
@@ -98,8 +94,6 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                     console.log(err);
                 })
                 .finally(() => setLoading(false));
-        } else {
-            console.log({ withImageSuccess });
         }
     };
 
