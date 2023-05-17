@@ -1,6 +1,6 @@
 import { type FC, type ReactNode } from 'react';
 import { AppBar, Toolbar } from '@mui/material';
-import Header from './Header';
+import Header from '@/layout/Header';
 interface Props {
   children: ReactNode;
   unauthorized?: boolean;

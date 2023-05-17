@@ -1,7 +1,7 @@
 import { type NavItemType } from '@/types';
 import { List, Typography } from '@mui/material';
-import NavItem from './NavItem';
-import NavCollapse from './NavCollapse'
+import NavItem from '@/layout/Header/MenuList/NavItem';
+import NavCollapse from '@/layout/Header/MenuList/NavCollapse'
 
 interface NavGroupProps {
   item: NavItemType;

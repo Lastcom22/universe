@@ -1,7 +1,7 @@
 import type { NavItemType } from '@/types';
 import { Collapse, List, ListItemButton, ListItemText, Typography } from '@mui/material';
 import { useState } from 'react';
-import NavItem from './NavItem';
+import NavItem from '@/layout/Header/MenuList/NavItem';
 
 interface NavCollapseProps {
   menu: NavItemType;

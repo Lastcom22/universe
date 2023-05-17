@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
 import { TextareaAutosize } from '@mui/material';
-import TitleRequired from './TitleRequired';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 
 interface TextAreaWithTitleProps {
   title?: string;
