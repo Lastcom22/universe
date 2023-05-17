@@ -1,13 +1,18 @@
-import { type ReactNode } from "react"
+import { type ReactNode } from 'react';
 
 interface AdviceProps {
-    advice:ReactNode
-} 
+  advice: ReactNode;
+  className: string;
+  parentClassName: string;
+}
 
-export const Advice = ({advice}:AdviceProps) => {
-    return <div className=" w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border">
-        <div className="flex flex-1">{advice}</div>
+export const Advice = ({ advice, className, parentClassName }: AdviceProps) => {
+  return (
+    <div
+      className={`${parentClassName}`}>
+      <div className={`${className}`}>{advice}</div>
     </div>
-} 
+  );
+};
 
-export default Advice
+export default Advice;

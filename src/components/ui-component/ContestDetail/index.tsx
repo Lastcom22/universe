@@ -1,6 +1,5 @@
 import parse from 'html-react-parser';
 import { type Contest } from '@prisma/client';
-import AdviceTag from '@/components/ui-component/AdviceTag';
 import Image from 'next/image';
 import Advice from '@/components/ui-component/Advice';
 
@@ -17,8 +16,8 @@ const ContestDetail = ({ contest }: { contest: Contest }) => {
         </div>
       
         <div className='my-5'>
-          {!!contest.additionalInformation  && <Advice advice={contest.additionalInformation}/>}
-        </div>
+          {!!contest.additionalInformation  && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 py-4' className='flex-1' advice={contest.additionalInformation}/>}
+        </div> 
       </div>
     </>
   );
