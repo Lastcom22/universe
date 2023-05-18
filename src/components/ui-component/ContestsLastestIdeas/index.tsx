@@ -4,11 +4,11 @@ import Layout from '@/layout';
 import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
-import AdviceTag from '@/components/ui-component/AdviceTag';
 import type { LifeCycleGroup, LifeCycle } from '@prisma/client';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { useMemo } from 'react';
 import type { IdeaView } from '@/components/ui-component/Idea';
+import Advice from '@/components/ui-component/Advice';
 
 const IdeasList = ({
   ideas,
@@ -75,7 +75,7 @@ export const ContestLastestIdeas = ({
       )}
 
       <ArticleWithTitle title={t('lastest-ideas-title')} />
-      {!contest.ideas.length && <AdviceTag error_msg={t('lastest-ideas')} />}
+      {!contest.ideas.length && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 py-4' className='flex-1' advice={t('lastest-ideas')} />}
 
       <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
         <IdeasList ideas={classifiedIdeas.losser} lifeCycleGroupData={lifeCycleGroupData} />

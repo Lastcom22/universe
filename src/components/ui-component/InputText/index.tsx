@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
 import { type HTMLInputTypeAttribute } from "react";
-import TitleRequired from './TitleRequired';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 
 interface InputTextProps {
   title?: string;

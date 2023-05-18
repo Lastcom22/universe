@@ -14,7 +14,7 @@ import { useMemo } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { TextField } from '@mui/material';
 import React from 'react';
-import { formatIdentifier } from './UtilsPermissions';
+import { formatIdentifier } from '@/components/permissions/UtilsPermissions';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 

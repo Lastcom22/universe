@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import type { RoomProps } from '@/components/room/ViewRoom';
 import NameWithInitial from '@/components/ui-component/NameWithInitial'
-import AutocompleteWithTitle, { type AutocompleteInput } from '../AutocompleteWithTitle';
+import AutocompleteWithTitle, { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import { type SyntheticEvent, useCallback, useMemo, useState } from 'react';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';

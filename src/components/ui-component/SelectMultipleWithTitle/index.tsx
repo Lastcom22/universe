@@ -1,5 +1,5 @@
 import React from 'react';
-import TitleRequired from './TitleRequired';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 import { Select, MenuItem, type SelectChangeEvent, Checkbox } from '@mui/material';
 import { InputLabel, FormControl } from '@mui/material';
 

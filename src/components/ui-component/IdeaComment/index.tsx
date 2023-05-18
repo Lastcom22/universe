@@ -12,7 +12,7 @@ import { useInView } from 'react-intersection-observer';
 import CircularProgress from '@mui/material/CircularProgress';
 
 import * as React from 'react';
-import FormCommentContribution from './formCommentContribution';
+import FormCommentContribution from '@/components/ui-component/IdeaComment/formCommentContribution';
 
 const TAKE = 3;
 

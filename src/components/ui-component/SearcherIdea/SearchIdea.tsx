@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
-import SearchList from './SearchList';
+import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
 import type {
   Idea,
   IdeaTag,

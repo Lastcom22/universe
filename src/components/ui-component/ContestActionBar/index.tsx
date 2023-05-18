@@ -1,6 +1,6 @@
 import { Tooltip } from "@mui/material";
 import Link from "next/link";
-import ButtonCircle from "../ButtonCircle";
+import ButtonCircle from "@/components/ui-component/ButtonCircle";
 import { faPencil } from '@fortawesome/free-solid-svg-icons';
 
 
