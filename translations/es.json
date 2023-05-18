@@ -562,5 +562,10 @@
     "button": "Compartir idea",
     "error_getting_room": "The room is not loaded",
     "error_update_room": "The room cant be updated"
+  },
+  "RoomList": {
+    "view_room": "Ir a sala",
+    "users": "Usuarios",
+    "ideas": "Ideas"
   }
 }

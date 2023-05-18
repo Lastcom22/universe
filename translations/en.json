@@ -562,5 +562,10 @@
     "button": "Share idea",
     "error_getting_room": "No se ha cargado la sala",
     "error_update_room": "No se ha podido actualizar la sala"
+  },
+  "RoomList": {
+    "view_room": "Go to room",
+    "users": "Users",
+    "ideas": "Ideas"
   }
 }
