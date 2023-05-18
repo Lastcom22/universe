@@ -1,10 +1,25 @@
 import { api } from "@/utils/api";
 import Loader from "@/components/ui-component/Loader";
-import Link from "next/link";
+import RoomCard from "@/components/ui-component/RoomCard";
+import { RoomProps } from "./ViewRoom";
+import Pagination from "@/components/ui-component/Pagination";
+import { useState } from "react";
+import { useRouter } from "next/router";
 
 
 const ListRoom = () => {
-    const { data: roomsData, isLoading } = api.room.getAll.useQuery();
+    const router = useRouter();
+
+    const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
+
+    const elementsPerPage = 8;
+
+    const { data: roomsData, isLoading } = api.room.getAll.useQuery({
+        take: elementsPerPage,
+        skip: currentPage * elementsPerPage
+    });
+
+    const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
 
     if (isLoading) {
         return <Loader />;
@@ -13,12 +28,58 @@ const ListRoom = () => {
         return null;
     }
 
+    const viewing = elementsPerPage * (currentPage + 1);
+
     return (
-        <>
-            <ol>
-                {roomsData.map((room) => <li key={`room-${room.id}`}><Link href={`rooms/${room.id}/view`}>{room.name}</Link></li>)}
-            </ol>
-        </>
+        <div className="w-full max-w-6xl grid gap-x-4 gap-y-12 grid-cols-2">
+            <>
+                {rooms.map((room) => {
+                    return <RoomCard room={room as RoomProps} />
+                })}
+                <Pagination
+                    viewing={viewing > totalRooms ? totalRooms : viewing}
+                    total={totalRooms}
+                    elementsPerPage={elementsPerPage}
+                    currentPage={currentPage}
+                    isFirst={currentPage === 0}
+                    isLast={(currentPage + 1) * elementsPerPage >= totalRooms}
+                    goToPage={(pageNum: number) => () => {
+                        router.query.page = pageNum.toString();
+                        void router.push(router);
+                        setCurrentPage(pageNum);
+                    }}
+                    prevPage={() =>
+                        setCurrentPage((prev) => {
+                            const tmp = prev - 1;
+                            const page = tmp < 0 ? 0 : tmp;
+                            router.query.page = page.toString();
+                            void router.push(router);
+                            return page;
+                        })
+                    }
+                    nextPage={() =>
+                        setCurrentPage((prev) => {
+                            const tmp = prev + 1;
+                            const page = tmp * elementsPerPage > totalRooms ? totalRooms / elementsPerPage - 1 : tmp;
+                            router.query.page = page.toString();
+                            void router.push(router);
+                            return page;
+                        })
+                    }
+                    firstPage={() => {
+                        router.query.page = '0';
+                        void router.push(router);
+                        setCurrentPage(0);
+                    }}
+                    lastPage={() => {
+                        const page = Math.ceil(totalRooms / elementsPerPage) - 1;
+                        router.query.page = page.toString();
+                        void router.push(router);
+                        setCurrentPage(page);
+                    }}
+                />
+            </>
+        </div>
     )
 };
 
