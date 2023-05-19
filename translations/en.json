@@ -566,6 +566,12 @@
   "RoomList": {
     "view_room": "Go to room",
     "users": "Users",
-    "ideas": "Ideas"
+    "ideas": "Ideas",
+    "filterOfPolicyAccess": "Por politica de acceso",
+    "roomAccess": {
+      "direct": "If you feel like it you can participate without any wait",
+      "invitation": "You can only participate in this room via invitation",
+      "petition": "You can participate in this room via invitation or requesting access"
+    }
   }
 }
