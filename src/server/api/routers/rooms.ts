@@ -3,9 +3,10 @@ import { z } from 'zod';
 import { RoomAccess } from '@prisma/client';
 
 export const roomRouter = createTRPCRouter({
-  getAll: protectedProcedure.input( z.object({ take: z.number().optional(), skip: z.number().optional() })).query(({ ctx, input }) => {
+  getAll: protectedProcedure.input( z.object({ take: z.number().optional(), skip: z.number().optional(), filter: z.enum([RoomAccess.DIRECT, RoomAccess.INVITATION, RoomAccess.PETITION]).optional() })).query(({ ctx, input }) => {
     return ctx.prisma.$transaction([
       ctx.prisma.room.findMany({
+        where: {access: input.filter},
         take: input.take ?? 100,
         skip: input.skip ?? 0,
         include: {

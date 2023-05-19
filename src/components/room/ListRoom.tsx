@@ -5,18 +5,30 @@ import { RoomProps } from "./ViewRoom";
 import Pagination from "@/components/ui-component/Pagination";
 import { useState } from "react";
 import { useRouter } from "next/router";
+import SelectWithTitle from "../ui-component/SelectWithTitle";
+import { RoomAccess } from "@prisma/client";
+import { useTranslations } from "next-intl";
 
 
 const ListRoom = () => {
     const router = useRouter();
+    const t = useTranslations("RoomList");
 
     const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
+    const [filter, setFilter] = useState<RoomAccess>()
+
+    const filterOptions = [
+        { value: RoomAccess.DIRECT, text: "directo" },
+        { value: RoomAccess.INVITATION, text: "invitacion" },
+        { value: RoomAccess.PETITION, text: "peticion" }
+    ]
 
     const elementsPerPage = 8;
 
     const { data: roomsData, isLoading } = api.room.getAll.useQuery({
         take: elementsPerPage,
-        skip: currentPage * elementsPerPage
+        skip: currentPage * elementsPerPage,
+        filter: filter
     });
 
     const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
@@ -31,11 +43,23 @@ const ListRoom = () => {
     const viewing = elementsPerPage * (currentPage + 1);
 
     return (
-        <div className="w-full max-w-6xl grid gap-x-4 gap-y-12 grid-cols-2">
-            <>
+        <div className="w-full max-w-6xl">
+            <SelectWithTitle
+                title={t("filterOfPolicyAccess")}
+                label={t("filterOfPolicyAccess")}
+                onChange={(val) => setFilter(val as RoomAccess)}
+                value={filter}
+                key="filter-room"
+                id="1"
+                required={false}
+                options={filterOptions}
+            />
+            <div className="grid gap-x-4 gap-y-12 grid-cols-2">
                 {rooms.map((room) => {
                     return <RoomCard room={room as RoomProps} />
                 })}
+            </div>
+            <div className="flex justify-end mt-5">
                 <Pagination
                     viewing={viewing > totalRooms ? totalRooms : viewing}
                     total={totalRooms}
@@ -78,7 +102,7 @@ const ListRoom = () => {
                         setCurrentPage(page);
                     }}
                 />
-            </>
+            </div>
         </div>
     )
 };
