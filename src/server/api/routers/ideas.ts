@@ -101,7 +101,7 @@ export const ideasRouter = createTRPCRouter({
       const { categoryId, roomId, languageId, tags, authors, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
-          isInitial: true
+          order: 0
         }
       });
 

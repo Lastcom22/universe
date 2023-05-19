@@ -87,13 +87,14 @@ model VerificationToken {
 model LifeCycleGroup {
   id        String      @id @default(cuid())
   name      String
+  order     Int         @default(0)
   lifeCycle LifeCycle[]
 }
 
 model LifeCycle {
   id                String              @id @default(cuid())
   name              String
-  isInitial         Boolean
+  order             Int                 @default(0)
   LifeCycleGroupId  String
   ideas             Idea[]
   LifeCycleGroup    LifeCycleGroup      @relation(fields: [LifeCycleGroupId], references: [id])
@@ -250,7 +251,7 @@ model Category {
   name             String
   ideas            Idea[]
   contests         Contest[]
-  rooms            Room[]    
+  rooms            Room[]
 }
 
 model Room {
