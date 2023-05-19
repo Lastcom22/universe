@@ -1,7 +1,7 @@
 import { api } from "@/utils/api";
 import Loader from "@/components/ui-component/Loader";
 import RoomCard from "@/components/ui-component/RoomCard";
-import { RoomProps } from "./ViewRoom";
+import type { RoomProps } from "./ViewRoom";
 import Pagination from "@/components/ui-component/Pagination";
 import { useState } from "react";
 import { useRouter } from "next/router";
@@ -18,9 +18,9 @@ const ListRoom = () => {
     const [filter, setFilter] = useState<RoomAccess>()
 
     const filterOptions = [
-        { value: RoomAccess.DIRECT, text: "directo" },
-        { value: RoomAccess.INVITATION, text: "invitacion" },
-        { value: RoomAccess.PETITION, text: "peticion" }
+        { value: RoomAccess.DIRECT, text: t("optonsRoomAccess.direct") },
+        { value: RoomAccess.INVITATION, text: t("optonsRoomAccess.invitation") },
+        { value: RoomAccess.PETITION, text: t("optonsRoomAccess.petition") }
     ]
 
     const elementsPerPage = 8;
@@ -56,7 +56,7 @@ const ListRoom = () => {
             />
             <div className="grid gap-x-4 gap-y-12 grid-cols-2">
                 {rooms.map((room) => {
-                    return <RoomCard room={room as RoomProps} />
+                    return <RoomCard key={`room-${room.id}`} room={room as RoomProps} />
                 })}
             </div>
             <div className="flex justify-end mt-5">

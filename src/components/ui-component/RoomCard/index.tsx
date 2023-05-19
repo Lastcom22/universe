@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLightbulb, faUsers, faComment } from '@fortawesome/free-solid-svg-icons';
-import { RoomProps } from "@/components/room/ViewRoom";
+import type { RoomProps } from "@/components/room/ViewRoom";
 import Image from "next/image";
 import Link from "next/link";
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
