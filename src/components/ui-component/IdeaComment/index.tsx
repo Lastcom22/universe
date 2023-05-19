@@ -104,7 +104,7 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
               <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleChange} aria-label="lab API tabs example">
                   <Tab label="Comments" value="1" />
-                  {!idea.status.isInitial && <Tab label="Contributions" value="2" />}
+                  {!(idea.status.order === 0) && <Tab label="Contributions" value="2" />}
                 </TabList>
               </Box>
               <TabPanel value="1">

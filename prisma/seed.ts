@@ -149,7 +149,7 @@ async function main() {
   const lifeCycleInitial = await prisma.lifeCycle.create({
     data: {
       name: 'received',
-      isInitial: true,
+      order: 0,
       LifeCycleGroup: {
         connect: {
           id: lifeCycleGroup.id
@@ -161,7 +161,7 @@ async function main() {
   const lifeCycledDelivered = await prisma.lifeCycle.create({
     data: {
       name: 'delivered',
-      isInitial: false,
+      order: 1,
       LifeCycleGroup: {
         connect: {
           id: lifeCycleGroup.id
