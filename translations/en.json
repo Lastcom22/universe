@@ -568,6 +568,11 @@
     "users": "Users",
     "ideas": "Ideas",
     "filterOfPolicyAccess": "Por politica de acceso",
+    "optonsRoomAccess": {
+      "direct": "Acceso directo",
+      "invitation": "Por invitación",
+      "petition": "Por petición"
+    },
     "roomAccess": {
       "direct": "If you feel like it you can participate without any wait",
       "invitation": "You can only participate in this room via invitation",
