@@ -562,5 +562,21 @@
     "button": "Share idea",
     "error_getting_room": "No se ha cargado la sala",
     "error_update_room": "No se ha podido actualizar la sala"
+  },
+  "RoomList": {
+    "view_room": "Go to room",
+    "users": "Users",
+    "ideas": "Ideas",
+    "filterOfPolicyAccess": "Por politica de acceso",
+    "optonsRoomAccess": {
+      "direct": "Acceso directo",
+      "invitation": "Por invitación",
+      "petition": "Por petición"
+    },
+    "roomAccess": {
+      "direct": "If you feel like it you can participate without any wait",
+      "invitation": "You can only participate in this room via invitation",
+      "petition": "You can participate in this room via invitation or requesting access"
+    }
   }
 }

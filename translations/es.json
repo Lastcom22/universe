@@ -562,5 +562,21 @@
     "button": "Compartir idea",
     "error_getting_room": "The room is not loaded",
     "error_update_room": "The room cant be updated"
+  },
+  "RoomList": {
+    "view_room": "Ir a sala",
+    "users": "Usuarios",
+    "ideas": "Ideas",
+    "filterOfPolicyAccess": "Access Policy",
+    "optonsRoomAccess": {
+      "direct": "Direct Access",
+      "invitation": "By invitation",
+      "petition": "By petition"
+    },
+    "roomAccess": {
+      "direct": "Si te apetece puedes participar sin espera alguna",
+      "invitation": "Solamente se puede participar en esta sala vía invitación",
+      "petition": "Puedes participar en esta sala vía invitación o pidiendo acceso"
+    }
   }
 }

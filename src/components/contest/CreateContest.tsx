@@ -28,8 +28,10 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarP
   const router = useRouter();
 
   const createContestMutation = api.contest.create.useMutation();
-  const { data: roomData } = api.room.getAll.useQuery();
+  const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
   const { data: categoryData } = api.category.getAll.useQuery();
+
+  const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
@@ -41,11 +43,11 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarP
 
   const rooms: SelectInput[] = useMemo(() => {
     return (
-      roomData?.reduce((acc, item) => {
+      roomsList?.reduce((acc, item) => {
         return [...acc, { value: item.id, text: item.name }];
       }, [] as SelectInput[]) ?? []
     );
-  }, [roomData]);
+  }, [roomsList]);
 
   const visibilities: RadioButtonInput[] = useMemo(() => {
     return [

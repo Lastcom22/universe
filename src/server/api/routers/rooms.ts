@@ -3,8 +3,50 @@ import { z } from 'zod';
 import { RoomAccess } from '@prisma/client';
 
 export const roomRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.room.findMany();
+  getAll: protectedProcedure.input( z.object({ take: z.number().optional(), skip: z.number().optional(), filter: z.enum([RoomAccess.DIRECT, RoomAccess.INVITATION, RoomAccess.PETITION]).optional() })).query(({ ctx, input }) => {
+    return ctx.prisma.$transaction([
+      ctx.prisma.room.findMany({
+        where: {access: input.filter},
+        take: input.take ?? 100,
+        skip: input.skip ?? 0,
+        include: {
+          ideas: {
+            include: {
+              authors: true,
+              createdBy: true,
+              comments: true,
+              category: true,
+              status: true,
+              tags: true,
+              userInteractions: true
+            }
+          },
+          users: true,
+          contest: {
+            include: {
+              room: true,
+              ideas: {
+                include: {
+                  idea: {
+                    include: {
+                      createdBy: true,
+                      category: true,
+                      status: true,
+                      comments: true,
+                      userInteractions: true,
+                      authors: true,
+                      tags: true
+                    }
+                  }
+                }
+              },
+              categories: true
+            }
+          }
+        }
+      }),
+      ctx.prisma.room.count()
+    ])
   }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.room.findUniqueOrThrow({

@@ -13,7 +13,7 @@ interface Props {
 const PaginationButton = ({label, icon, onClick, iconEnd, iconStart, active}: Props) => {
 	return <>
         <button onClick={onClick}>
-            <div className={`${active ? 'bg-primary text-white':'bg-white text'} py-2 px-4 ml-2  border rounded`}>
+            <div className={`${active ? 'bg-primary text-white':'bg-white text'} py-2 px-2 ml-2 text-sm border rounded`}>
                 {iconStart && <FontAwesomeIcon icon={icon} size="xs" />}
                 <span className="px-2">{label}</span>
                 {iconEnd && <FontAwesomeIcon icon={icon} size="xs" />}

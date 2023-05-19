@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import PaginationButton from "./PaginationButton";
+import PaginationButton from "@/components/ui-component/PaginationButton";
 import { useTranslations } from "next-intl";
 import { faAngleLeft, faAngleRight, faAnglesLeft, faAnglesRight } from "@fortawesome/free-solid-svg-icons";
 
