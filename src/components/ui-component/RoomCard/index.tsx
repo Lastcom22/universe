@@ -17,9 +17,15 @@ const RoomCard = ({ room }: { room: RoomProps }) => {
         void router.push(`/rooms/${id}/view`)
     }
 
+    const roomAccessTypeText = {
+        DIRECT: "roomAccess.direct",
+        INVITATION: "roomAccess.invitation",
+        PETITION: "roomAccess.petition"
+    }
+
     return (
-        <div className="rounded shadow-md bg-white border">
-            <div className="relative h-48 overflow-hidden bg-cover bg-center">
+        <div className="rounded shadow-md bg-white border relative">
+            <div className="relative h-64 overflow-hidden bg-cover bg-center">
                 <Link href={`/rooms/${room.id ?? ' '}/view`}>
                     <Image alt={room.name} src={room.image || '/assets/images/pollo-lolo.jpg'} width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
@@ -27,18 +33,21 @@ const RoomCard = ({ room }: { room: RoomProps }) => {
                     </div>
                 </Link>
             </div>
-            <div className="py-9 pl-3">
-                <h3 className="text-secondary mb-5">{room.name}</h3>
-                <HTMLEllipsis unsafeHTML={room.description} maxLine={2} ellipsis='...' basedOn='letters' />
+            <div className="bg-primary label-text absolute text-white top-60 p-1 rounded right-1">
+                {t(roomAccessTypeText[room.access])}
             </div>
-            <div className="text-xs grid border-t-slate-400 grid-cols-2 bg-slate-100 py-4 px-4">
+            <div className="py-8 pl-3 mb-8">
+                <h3 className="text-secondary mb-5">{room.name}</h3>
+                <HTMLEllipsis unsafeHTML={room.description} maxLine={2} ellipsis='...' basedOn='letters' className="mb-10"/>
+            </div>
+            <div className="text-sm grid border-t-slate-400 grid-cols-2 bg-slate-100 py-4 px-4 absolute w-full bottom-0">
                 <div className="pt-2">
                     <span className="mr-2">
-                        <FontAwesomeIcon icon={faLightbulb} size="xs" className="" />
+                        <FontAwesomeIcon icon={faLightbulb} size="xs"  />
                         {t('ideas')} {room.ideas.length}
                     </span>
                     <span>
-                        <FontAwesomeIcon icon={faUsers} size="xs" className="" />
+                        <FontAwesomeIcon icon={faUsers} size="xs" />
                         {t('users')} {room.users.length}
                     </span>
                 </div>
