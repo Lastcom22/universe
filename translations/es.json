@@ -578,5 +578,8 @@
       "invitation": "Solamente se puede participar en esta sala vía invitación",
       "petition": "Puedes participar en esta sala vía invitación o pidiendo acceso"
     }
+  },
+  "AdminCms": {
+    "add_page_btn": "Añadir Pagina"
   }
 }

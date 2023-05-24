@@ -307,3 +307,18 @@ enum RoomAccess {
   PETITION
   INVITATION
 }
+
+// ADMIN CMS
+
+model Widget {
+  id String @id @default(cuid())
+  name String
+  pages Page[]
+}
+
+model Page {
+  id String @id @default(cuid())
+  title String
+  
+  widgets Widget[]
+}

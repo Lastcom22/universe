@@ -578,5 +578,8 @@
       "invitation": "You can only participate in this room via invitation",
       "petition": "You can participate in this room via invitation or requesting access"
     }
+  },
+  "AdminCms": {
+    "add_page_btn": "Add Page"
   }
 }
