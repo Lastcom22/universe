@@ -578,5 +578,28 @@
       "invitation": "You can only participate in this room via invitation",
       "petition": "You can participate in this room via invitation or requesting access"
     }
-  }
+  },
+  "ViewUser": {
+    "points": "Your points",
+    "views": "Views",
+    "comments": "Comments",
+    "contributions": "Accepted contributions",
+    "ideas": "Published ideas",
+    "featured": "Featured ideas",
+    "winner": "Winner ideas",
+    "favorite": "Favorites",
+    "vote": "Votes",
+    "room": "Room partitipation",
+    "report": "Report as inappropriate",
+    "tab": {
+      "ideas": "Ideas",
+      "rooms": "Rooms",
+      "favorites": "Favorites",
+      "draft": "Drafts",
+      "comments": "Comments"
+    }
+  },
+    "ListUser": {
+      "ideas": "Published ideas"
+    }
 }

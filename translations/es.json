@@ -578,5 +578,28 @@
       "invitation": "Solamente se puede participar en esta sala vía invitación",
       "petition": "Puedes participar en esta sala vía invitación o pidiendo acceso"
     }
+  },
+  "ViewUser": {
+    "points": "Tus puntos",
+    "views": "Vistas",
+    "comments": "Comentarios",
+    "contributions": "Contribuciones aceptada",
+    "ideas": "Ideas publicadas",
+    "featured": "Ideas destacadas",
+    "winner": "Ideas ganadoras",
+    "favorite": "Favoritas",
+    "vote": "Votos",
+    "room": "Participación en Salas",
+    "report": "Denunciar como inapropiado",
+    "tab": {
+      "ideas": "Ideas",
+      "rooms": "Salas",
+      "favorites": "Favoritos",
+      "draft": "Borradores",
+      "comments": "Comentarios"
+    }
+  },
+  "ListUser": {
+    "ideas": "Ideas publicadas"
   }
 }
