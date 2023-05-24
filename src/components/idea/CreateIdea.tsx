@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
+import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';

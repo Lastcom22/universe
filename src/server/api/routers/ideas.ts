@@ -32,7 +32,7 @@ export const ideasRouter = createTRPCRouter({
                         )
                         .optional()
                     })
-                  }),
+                  }).optional(),
                   statusId: z.string().optional()
                 })
               )

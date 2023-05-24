@@ -21,12 +21,15 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 
-const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
+const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('CreateContest');
+  
   const router = useRouter();
-
+  const language = getLanguageId()
+  
   const createContestMutation = api.contest.create.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
   const { data: categoryData } = api.category.getAll.useQuery();
@@ -44,7 +47,10 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarP
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
-        return [...acc, { value: item.id, text: item.name }];
+        //TODO CARLOS PARA MAÑANA
+        console.log({1: language})
+
+        return [...acc, { value: item.id, text: item.roomInfo.find(x=>x.languageId===language)?.name ?? '' }];
       }, [] as SelectInput[]) ?? []
     );
   }, [roomsList]);
@@ -336,4 +342,4 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarP
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(CreateContest)));
+export default withSnackbar(withUploadFile(withPermission(withLanguage(CreateContest))));

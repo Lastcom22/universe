@@ -10,6 +10,7 @@ export const roomRouter = createTRPCRouter({
         take: input.take ?? 100,
         skip: input.skip ?? 0,
         include: {
+          roomInfo:true,
           ideas: {
             include: {
               authors: true,

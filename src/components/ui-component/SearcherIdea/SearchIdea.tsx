@@ -130,6 +130,9 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     const newFilteringFields = Object.keys(filteringFields).reduce((acc, f) => {
       return { ...acc, [f]: f === field ? filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f] };
     }, {});
+    console.log({filteringFields, filterItemId})
+    console.log({newFilteringFields})
+    console.log({appliedFilters})
     setFilteringFields(newFilteringFields);
 
     setFilters((old) => {
@@ -157,7 +160,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
           if (filter.hasOwnProperty('OR')) {
-            const OR = filter.OR as IdeaWhereInput[];
+            const OR = filter.ideaInfo?.some?.OR as IdeaWhereInput[];
             if (OR.length === 2 && OR[0]!.hasOwnProperty('title') && OR[1]!.hasOwnProperty('description')) {
               return acc;
             }
