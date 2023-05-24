@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useRouter } from 'next/router';
 // project imports
@@ -20,8 +21,13 @@ export type GuardProps = {
 const AdminGuard = ({ children }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
-  const { data: roleDataAdmin } = api.role.get.useQuery({ name: RoleName.ADMIN as ("ADMIN" | "USER" | "EXPERT" | "BACKOFFICE" | "CMS" | undefined)})
+  const { data: roleDataAdmin } = api.role.get.useQuery({ name: RoleName.ADMIN })
 
+  if (!roleDataAdmin) {
+    router.push("/500").catch((err) => {
+      console.error(err)
+    })
+  }
   if (status === 'loading') {
     return <Loader />;
   }
@@ -30,7 +36,7 @@ const AdminGuard = ({ children }: GuardProps) => {
 		console.error(err)
 	});
   }
-  if (data?.user.role !== roleDataAdmin) {
+  if (data?.user.role?.id !== roleDataAdmin?.id) {
 	router.push('/402').catch((err) => {
 		console.error(err)
 	})

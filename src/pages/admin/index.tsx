@@ -76,12 +76,12 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
       link: '/admin/users',
       icon: <FontAwesomeIcon icon={faUser} />,
       info: [
-        { label: 'Usuarios totales', value: userInfo.total },
-        { label: 'Usuarios confirmados', value: userInfo.confirmed },
-        { label: 'Usuarios no confirmados', value: userInfo.noConfirmed },
-        { label: 'Usuarios anonimizados', value: userInfo.anonymous },
-        { label: 'Usuarios bloqueados', value: userInfo.blocked },
-        { label: 'Usuarios con roles especiales', value: userInfo.withSpecialRoles }
+        { label: 'Usuarios totales', value: userInfo?.total ?? 0 },
+        { label: 'Usuarios confirmados', value: userInfo?.confirmed ?? 0 },
+        { label: 'Usuarios no confirmados', value: userInfo?.noConfirmed ?? 0 },
+        { label: 'Usuarios anonimizados', value: userInfo?.anonymous ?? 0 },
+        { label: 'Usuarios bloqueados', value: userInfo?.blocked ?? 0 },
+        { label: 'Usuarios con roles especiales', value: userInfo?.withSpecialRoles ?? 0 }
       ]
     },
     {
@@ -89,9 +89,9 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
       link: '/admin/comments',
       icon: <FontAwesomeIcon icon={faComment} />,
       info: [
-        { label: 'Comentarios totales', value: commentInfo.total },
-        { label: 'Comentarios publicados en perfiles de usuarios', value: commentInfo.inUser },
-        { label: 'Comentarios publicados en ideas', value: commentInfo.inIdeas }
+        { label: 'Comentarios totales', value: commentInfo?.total ?? 0 },
+        { label: 'Comentarios publicados en perfiles de usuarios', value: commentInfo?.inUser ?? 0 },
+        { label: 'Comentarios publicados en ideas', value: commentInfo?.inIdeas ?? 0 }
       ]
     },
     {
