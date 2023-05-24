@@ -1,7 +1,7 @@
 import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
 import { type ReactNode } from 'react';
-import Header from '@/layout/Header';
+import Header from './Header';
 
 const CmsLayout = ({ children }: { children: ReactNode }) => {
   return (

@@ -23,12 +23,8 @@ const AdminGuard = ({ children }: GuardProps) => {
   const router = useRouter();
   const { data: roleDataAdmin } = api.role.get.useQuery({ name: RoleName.ADMIN })
 
-  if (!roleDataAdmin) {
-    router.push("/500").catch((err) => {
-      console.error(err)
-    })
-  }
-  if (status === 'loading') {
+  
+  if (status === 'loading' || typeof roleDataAdmin === 'undefined') {
     return <Loader />;
   }
   if (status === 'unauthenticated') {
@@ -37,9 +33,9 @@ const AdminGuard = ({ children }: GuardProps) => {
 	});
   }
   if (data?.user.role?.id !== roleDataAdmin?.id) {
-	router.push('/402').catch((err) => {
-		console.error(err)
-	})
+    router.push('/402').catch((err) => {
+      console.error(err)
+    })
   }
 
   return children
