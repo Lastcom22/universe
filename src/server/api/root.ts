@@ -2,13 +2,17 @@ import { createTRPCRouter } from "@/server/api/trpc";
 import { exampleRouter } from "@/server/api/routers/example";
 import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
-import { lifeCycleGroupRouter } from "./routers/lifeCycleGroup";
-import { ideaToUserRouter } from "./routers/ideaToUser";
+import { lifeCycleGroupRouter } from "./routers/lifeCycleGroups";
+import { ideaToUserRouter } from "./routers/ideasToUsers";
 import { commentRouter } from './routers/comments';
-import { categoryRouter } from "./routers/category"
-import { languageRouter } from "./routers/language"
-import { tagRouter } from "./routers/tag"
-import { ideaSubscriptionRouter } from "./routers/ideaSubscription"
+import { categoryRouter } from "./routers/categories"
+import { languageRouter } from "./routers/languages"
+import { tagRouter } from "./routers/tags"
+import { ideaSubscriptionRouter } from "./routers/ideaSubscriptions"
+import { contestRouter } from "./routers/contests"
+import { roomRouter } from "./routers/rooms"
+import { roleRouter } from "./routers/roles";
+import { permissionRouter } from "./routers/permissions";
 /**
  * This is the primary router for your server.
  *
@@ -25,7 +29,11 @@ export const appRouter = createTRPCRouter({
   category: categoryRouter,
   language: languageRouter,
   tag: tagRouter,
-  ideaSubscription: ideaSubscriptionRouter
+  ideaSubscription: ideaSubscriptionRouter,
+  contest: contestRouter,
+  room: roomRouter,
+  role: roleRouter,
+  permission: permissionRouter
 });
 
 // export type definition of API

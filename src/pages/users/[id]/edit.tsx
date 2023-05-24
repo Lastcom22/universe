@@ -11,7 +11,7 @@ import Loader from '@/components/ui-component/Loader';
 import { useRouter } from 'next/router';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
-import { getUserLocaleMessages } from '../../../utils/messages';
+import { getUserLocaleMessages } from '@/utils/messages';
 
 const LanguageSelector = lazy(() => import('@/components/profile/languageSelector'));
 const AccountSettings = lazy(() => import('@/components/profile/accountSettings'));

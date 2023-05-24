@@ -97,10 +97,10 @@ const AccountSettings = ({ user }: Props) => {
 
   return (
     <>
-      <InputText id={'user-username-inpt'} label="Nombre de usuario" type={'text'} required defaultValue={user?.name ?? ''} disabled />
+      <InputText id={'user-username-inpt'} title="Nombre de usuario" type={'text'} required defaultValue={user?.name ?? ''} disabled />
       <InputText
         id={'user-email-inpt'}
-        label="Correo electrónico"
+        title="Correo electrónico"
         type={'email'}
         required
         defaultValue={state?.email ?? ''}
@@ -108,21 +108,21 @@ const AccountSettings = ({ user }: Props) => {
       />
       <InputText
         id={'user-firstName-inpt'}
-        label="Nombre"
+        title="Nombre"
         type={'text'}
         defaultValue={state?.details?.firstName ?? ''}
         onChange={updateName}
       />
       <InputText
         id={'user-firstLastName-inpt'}
-        label="Primer Apellido"
+        title="Primer Apellido"
         type={'text'}
         defaultValue={state?.details?.firstLastName ?? ''}
         onChange={updateFirstLastName}
       />
       <InputText
         id={'user-secondLastName-inpt'}
-        label="Segundo Apellido"
+        title="Segundo Apellido"
         type={'text'}
         defaultValue={state?.details?.secondLastName ?? ''}
         onChange={updateSecondLastName}

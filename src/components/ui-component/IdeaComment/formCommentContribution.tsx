@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import Button from '../Button';
+import Button from '@/components/ui-component/Button';
 import { TextareaAutosize } from '@mui/material';
 
 import * as React from 'react';

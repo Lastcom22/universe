@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Typography } from '@mui/material';
-import menuItems, { MENULIST, type MenuListVariant } from '../../../menu-items/index';
-import NavGroup from './NavGroup';
+import menuItems, { MENULIST, type MenuListVariant } from '@/menu-items/index';
+import NavGroup from '@/layout/Header/MenuList/NavGroup';
 
 
 const MenuList = ({ variant }: { variant?: MenuListVariant }) => {

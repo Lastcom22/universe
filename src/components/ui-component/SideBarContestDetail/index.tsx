@@ -1,0 +1,31 @@
+import ContestActionBar from '@/components/ui-component/ContestActionBar';
+import { ContestVisibility } from '@prisma/client';
+import Button from '@/components/ui-component/Button';
+import { useTranslations } from 'next-intl';
+import ContestStage from '@/components/ui-component/ContestStage';
+import ContestVisibilityStatus from '@/components/ui-component/ContestVisibilityStatus';
+import { type ContestProps } from '@/components/contest/DetailContest';
+import ContestStatisticsBar from '@/components/ui-component/ContestStatisticsBar';
+
+const SidebarContestDetail = ({ contest }: { contest: ContestProps }) => {
+  const t = useTranslations('Contest');
+  const now = new Date();
+  const endDate = contest.voteDate ?? contest.deliberationDate ?? contest.endDate;
+
+  return (
+    <>
+      <div className="flex w-1/4 flex-col gap-5 rounded">
+        <ContestActionBar />
+
+        {contest.startDate <= now && endDate >= now && <Button classButton="w-full text-white" label={t('button')} />}
+        <div className="rounded border bg-white py-5 shadow-md">
+          <ContestStatisticsBar contest={contest} size="lg" textBlack />
+        </div>
+        <ContestStage contest={contest} />
+        {(contest.visibility === ContestVisibility.PRIVATE || !!contest.roomId) && <ContestVisibilityStatus contest={contest} />}
+      </div>
+    </>
+  );
+};
+
+export default SidebarContestDetail;

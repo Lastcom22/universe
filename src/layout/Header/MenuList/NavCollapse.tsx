@@ -1,0 +1,64 @@
+import type { NavItemType } from '@/types';
+import { Collapse, List, ListItemButton, ListItemText, Typography } from '@mui/material';
+import { useState } from 'react';
+import NavItem from '@/layout/Header/MenuList/NavItem';
+
+interface NavCollapseProps {
+  menu: NavItemType;
+  level: number;
+  parentId: string;
+}
+const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
+  const [open, setOpen] = useState(false);
+
+  const menus = menu.children?.map((item) => {
+    if (item.type === 'collapse') {
+      return <NavCollapse key={item.id} menu={item} level={level + 1} parentId={parentId} />;
+    } else if (item.type === 'item') {
+      return <NavItem key={item.id} item={item} level={level + 1} parentId={parentId} />;
+    } else {
+      return (
+        <Typography key={item.id} variant="h6" color="error" align="center">
+          Menu Items Error
+        </Typography>
+      );
+    }
+  });
+
+  return (
+    <>
+      <ListItemButton onClick={() => setOpen((prev) => !prev)}>
+        <ListItemText
+          primary={<Typography>{menu.title}</Typography>}
+          secondary={
+            menu.caption && (
+              <Typography variant="caption" display={'block'} gutterBottom>
+                {menu.caption}
+              </Typography>
+            )
+          }
+        />
+      </ListItemButton>
+      <Collapse in={open} timeout="auto" unmountOnExit>
+        <List
+          component="div"
+          sx={{
+            position: 'relative',
+            '&:after': {
+              content: "''",
+              position: 'absolute',
+              left: '32px',
+              top: 0,
+              height: '100%',
+              width: '1px',
+            }
+          }}
+        >
+          {menus}
+        </List>
+      </Collapse>
+    </>
+  );
+};
+
+export default NavCollapse;

@@ -1,34 +1,30 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { faCertificate, faPencil, faEnvelopeSquare, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
+import { faCertificate, faPencil, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
-import type { IdeaView } from '../Idea';
-import type { IdeaToUserView } from '../Idea';
-import ButtonCircle from '../ButtonCircle';
+import type { IdeaView } from '@/components/ui-component/Idea';
+import type { IdeaToUserView } from '@/components/ui-component/Idea';
+import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import { Tooltip } from '@mui/material';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
-import PopoverSocialMedia from '../PopoverSocialMedia';
+import PopoverSocialMedia from '@/components/ui-component/PopoverSocialMedia';
 import React from 'react';
-import Loader from '../Loader';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
+import { useTranslations } from 'next-intl';
+import { type WithPermissionProps } from '@/hof/withPermission';
 
-const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToUserView}) => {
+const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ideaToUser?: IdeaToUserView} & WithPermissionProps) => {
 
+	const t = useTranslations("IdeaDetail");
 	const { data } = useSession();
 	const user = data?.user;
 	const voteIdea = api.ideaToUser.addVote.useMutation()
 	const likeIdea = api.ideaToUser.addLike.useMutation()
-	const subscribeIdea = api.ideaSubscription.doSubscribe.useMutation()
-	const unSubscribeIdea = api.ideaSubscription.doUnSubscribe.useMutation()
+	const silenceIdea = api.ideaSubscription.doSilence.useMutation();
 
 	const [openPopover, setOpenPopover] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
-
-	const { data:  ideaSubscription, isLoading, refetch } = api.ideaSubscription.getSubscriptionsIdeaUser.useQuery({ ideaId: idea.id , userId: user!.id});
-
-
-	if (isLoading) {
-        return <Loader />;
-    }
 	
 	const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
 		setAnchorEl(e.currentTarget);
@@ -58,40 +54,45 @@ const IdeaActionBar = ({idea, ideaToUser}: {idea: IdeaView, ideaToUser?: IdeaToU
 			});
 		}
 	};
-
-	const doSubscribe = () => {
-		if(ideaSubscription?.id) {
-			unSubscribeIdea.mutate({ id: ideaSubscription?.id });
-
-		} else {
-			subscribeIdea.mutate({ ideaId: idea.id, userId: user!.id });
+	const doSilence = () => {
+		if (user) {
+			silenceIdea.mutate({
+				ideaId: idea.id,
+				userId: user.id,
+			});
 		}
-		refetch
 	};
-	
-	return <div className='flex flex-row mb-6 justify-end'>
-		<Tooltip title="Gestionar">
-			<Link href={'#'}>
-				<ButtonCircle onlyOnceClick={false} icon={faCertificate} active={true} /> 
-			</Link>
-		</Tooltip>
-		<Tooltip title="Editar">
-			<Link href={'/admin'}>
-				<ButtonCircle onlyOnceClick={false} icon={faPencil} active={false}/> 
-			</Link>
-		</Tooltip>
-		<Tooltip title="Suscribirse">
-			<ButtonCircle onlyOnceClick={false} icon={faEnvelopeSquare} active={ideaSubscription?.id ? true : false} onClick={doSubscribe}/> 
-		</Tooltip>
-		<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
-		<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true} onClick={handleClickPopover}/> 
-		<Tooltip title="Votar idea">
-				<ButtonCircle onlyOnceClick={true} icon={faThumbsUp} active={!!ideaToUser?.hasVoted} onClick={doVote}/> 
-		</Tooltip>
-		<Tooltip title="Marcar como favorita">
-				<ButtonCircle onlyOnceClick={false} icon={faHeart} active={!!ideaToUser?.hasLiked} onClick={doLike}/> 
-		</Tooltip>
-	</div>
+	const isAllowedToUpdate = checkPermission('update_idea')
+	return (
+	<>
+		<div className='flex flex-row mb-2 justify-end'>
+			<Tooltip title="Gestionar">
+				<Link href={'#'}>
+					<ButtonCircle onlyOnceClick={false} icon={faCertificate} active={true} /> 
+				</Link>
+			</Tooltip>
+			{isAllowedToUpdate && <Tooltip title="Editar">
+				<Link href={'/admin'}>
+					<ButtonCircle onlyOnceClick={false} icon={faPencil} active={false}/> 
+				</Link>
+			</Tooltip>}
+			<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+			<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true} onClick={handleClickPopover}/> 
+			<Tooltip title="Votar idea">
+					<ButtonCircle onlyOnceClick={true} icon={faThumbsUp} active={!!ideaToUser?.hasVoted} onClick={doVote}/> 
+			</Tooltip>
+			<Tooltip title="Marcar como favorita">
+					<ButtonCircle onlyOnceClick={false} icon={faHeart} active={!!ideaToUser?.hasLiked} onClick={doLike}/> 
+			</Tooltip>
+		</div>
+		{ ideaToUser?.hasVoted || ideaToUser?.hasLiked &&
+			<div className='flex flex-row mb-6 justify-end text-xs hover:cursor-pointer' onClick={doSilence}>
+				{t("mute-notifications")} 
+				<span className='px-2'><FontAwesomeIcon icon={faVolumeXmark} /></span>
+			</div>
+		}
+	</>
+	)
 	
 };
 

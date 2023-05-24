@@ -4,7 +4,7 @@ import { signIn } from 'next-auth/react';
 import { Box, Button, Grid } from '@mui/material';
 import React from 'react';
 import Image from 'next/image';
-import EmailLogin from './EmailLogin';
+import EmailLogin from '@/components/authentication/login/EmailLogin';
 import { useTranslations } from 'next-intl';
 
 const Google = '/assets/images/icons/social-google.svg';

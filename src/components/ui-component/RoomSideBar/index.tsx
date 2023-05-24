@@ -1,0 +1,166 @@
+import { faPencil, faLightbulb, faUsers, faTrophy } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type AutocompleteRenderInputParams, TextField, Tooltip } from "@mui/material";
+import { useTranslations } from 'next-intl';
+import ButtonCircle from '@/components/ui-component/ButtonCircle';
+import Button from '@/components/ui-component/Button';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import type { RoomProps } from '@/components/room/ViewRoom';
+import NameWithInitial from '@/components/ui-component/NameWithInitial'
+import AutocompleteWithTitle, { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
+import { type SyntheticEvent, useCallback, useMemo, useState } from 'react';
+import { api } from '@/utils/api';
+import { useSession } from 'next-auth/react';
+import Image from 'next/image';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+
+const RoomSideBar = ({ room, refetchDataRoom, toggleToast }: { room: RoomProps, refetchDataRoom: () => void } & WithSnackbarProps) => {
+    const t = useTranslations('ViewRoom');
+    const router = useRouter()
+    const { data: dataUser } = useSession();
+
+    const { data: usersData } = api.users.getAll.useQuery()
+    const addParticipantsToRoom = api.room.addParticipants.useMutation()
+    const leaveRoom = api.room.leaveRoom.useMutation()
+
+    const [autoCompleteValueParticipants, setAutoCompleteValueParticipants] = useState<AutocompleteInput[]>([])
+    const [loading, setLoading] = useState(false);
+
+    const deleteParticipants = useCallback((val: AutocompleteInput) => {
+        setAutoCompleteValueParticipants((autoCompleteValue) => autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id))
+    }, [])
+
+    const goToCreateIdea = () => {
+        void router.push({
+            pathname: '/ideas/create',
+            query: { roomId: room.id }
+        })
+    }
+
+    const optionsParticipants = useMemo(() => {
+        return (
+            usersData?.map((option) => {
+                return { id: option.id, label: option.email ?? '' };
+            }) ?? []
+        );
+    }, [usersData]);
+
+    const updateRoom = () => {
+        addParticipantsToRoom.reset();
+        setLoading(true);
+
+        addParticipantsToRoom.mutateAsync({
+            id: room.id,
+            participants: autoCompleteValueParticipants.map((user) => user.id)
+        })
+            .then(() => refetchDataRoom())
+            .catch((err) => console.log(err))
+            .finally(() => setLoading(false))
+    }
+
+    const updateLeaveRoom = () => {
+        setLoading(true);
+
+        leaveRoom.mutateAsync({
+            id: room.id,
+            user: dataUser?.user.id ?? ''
+        })
+
+        .then(() => router.push('/'))
+        .catch((err) => {console.log(err); toggleToast(t("error_update_room"))})
+        .finally(() => setLoading(false))
+    }
+
+    return (
+        <>
+            <div className="flex w-1/4 rounded flex-col pt-5 pb-8">
+                <div className='flex justify-end mb-7'>
+                    <Tooltip title="edit room">
+                        <Link href={'/rooms/create'}>
+                            <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false} />
+                        </Link>
+                    </Tooltip>
+                </div>
+                <div>
+                    <Button classButton="w-full text-white" onClick={() => { goToCreateIdea() }} label={t('button')} />
+                </div>
+                <div className='rounded flex flex-row shadow-md bg-white mt-3 px-3 py-3'>
+                    <h4>
+                        <FontAwesomeIcon icon={faLightbulb} size="xs" className='mr-1' />
+                        {t('sidebar.ideas')} <span className="text-primary"> {room.ideas.length} </span>
+                    </h4>
+                </div>
+                <div className='rounded shadow-md bg-white mt-3'>
+                    <div className="px-3 py-3">
+                        <h4>
+                            <FontAwesomeIcon icon={faUsers} size="xs" className='mr-1' />
+                            {t('sidebar.users')} {room.users.length}
+                        </h4>
+                        <div className='flex flex-col gap-2 pt-3'>
+                            {room.users.slice(0, 3).map((user) => {
+                                return <NameWithInitial name={user.name ?? ''} key={`user-${user.id}`}/>
+                            })}
+                        </div>
+                    </div>
+                    <div className="bg-gray-200 text-[14px] flex justify-end px-3 py-3">
+                        <Link href={'#'} className='text-secondary'>{t('sidebar.see-all')}</Link>
+                    </div>
+                </div>
+                <div className='rounded shadow-md bg-white mt-3'>
+                    <div className="px-3 ">
+                        <AutocompleteWithTitle
+                            title={t('sidebar.addPartitcipantsTitle')}
+                            id="room-members"
+                            value={autoCompleteValueParticipants}
+                            onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                                setAutoCompleteValueParticipants(value as AutocompleteInput[]);
+                            }}
+                            onDelete={deleteParticipants}
+                            multiple={true}
+                            options={optionsParticipants}
+                            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('sidebar.addPartitcipantsSubtitle')} />}
+                            containerClassName=""
+                            subtitle={t('sidebar.addPartitcipantsDescription')}
+                        />
+                        <div className='flex justify-end'>
+                            <Button
+                                classButton="w-32 text-white"
+                                label={t("sidebar.addParticipant")}
+                                disabled={loading}
+                                onClick={() => {
+                                    updateRoom();
+                                    setAutoCompleteValueParticipants([] as AutocompleteInput[])
+                                }}
+                            />
+                            </div>
+                        </div>
+                    <div className="bg-gray-200 text-[14px] flex justify-end  mt-3 px-3 py-3">
+                        <Link href={'#'} className='text-secondary'>{t('sidebar.requests')}</Link>
+                    </div>
+                </div>
+                {room.contest?.length > 0 &&
+                    <div className='rounded shadow-md bg-white mt-3 px-3 py-3'>
+                        <div className='flex flex-row align-center'>
+                            <h4><FontAwesomeIcon icon={faTrophy} size="xs" className='mr-1' /></h4>
+                            <h4>{t('sidebar.contest')}</h4>
+                        </div>
+                            {room.contest.map((contest) => {
+                                return (
+                                <div key={`contest-${contest.id}`}>
+                                    <Image alt={contest?.title} src={contest?.image ?? ''} width={100} height={100} />
+                                    <h4> {contest.title} </h4>
+                                </div>
+                                )
+                            })}
+                        </div>
+                }
+                <div className='mt-2 flex justify-end'>
+                    <Button label={t('sidebar.leaveRoom')} classButton='text-white' onClick={() => updateLeaveRoom()}/>
+                </div>
+            </div>
+        </>
+    )
+};
+
+export default withSnackbar(RoomSideBar);

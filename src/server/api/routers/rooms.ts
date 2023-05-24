@@ -1,0 +1,152 @@
+import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { z } from 'zod';
+import { RoomAccess } from '@prisma/client';
+
+export const roomRouter = createTRPCRouter({
+  getAll: protectedProcedure.input( z.object({ take: z.number().optional(), skip: z.number().optional(), filter: z.enum([RoomAccess.DIRECT, RoomAccess.INVITATION, RoomAccess.PETITION]).optional() })).query(({ ctx, input }) => {
+    return ctx.prisma.$transaction([
+      ctx.prisma.room.findMany({
+        where: {access: input.filter},
+        take: input.take ?? 100,
+        skip: input.skip ?? 0,
+        include: {
+          ideas: {
+            include: {
+              authors: true,
+              createdBy: true,
+              comments: true,
+              category: true,
+              status: true,
+              tags: true,
+              userInteractions: true
+            }
+          },
+          users: true,
+          contest: {
+            include: {
+              room: true,
+              ideas: {
+                include: {
+                  idea: {
+                    include: {
+                      createdBy: true,
+                      category: true,
+                      status: true,
+                      comments: true,
+                      userInteractions: true,
+                      authors: true,
+                      tags: true
+                    }
+                  }
+                }
+              },
+              categories: true
+            }
+          }
+        }
+      }),
+      ctx.prisma.room.count()
+    ])
+  }),
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+    return ctx.prisma.room.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        ideas: {
+          include: {
+            authors: true,
+            createdBy: true,
+            comments: true,
+            category: true,
+            status: true,
+            tags: true,
+            userInteractions: true
+          }
+        },
+        users: true,
+        contest: {
+          include: {
+            room: true,
+            ideas: {
+              include: {
+                idea: {
+                  include: {
+                    createdBy: true,
+                    category: true,
+                    status: true,
+                    comments: true,
+                    userInteractions: true,
+                    authors: true,
+                    tags: true
+                  }
+                }
+              }
+            },
+            categories: true
+          }
+        }
+      }
+    })
+  }),
+  create: protectedProcedure
+    .input(
+      z.object({
+        name: z.string(),
+        description: z.string(),
+        publicDescription: z.string(),
+        image: z.string().optional(),
+        secret: z.boolean(),
+        contestId: z.string().optional(),
+        categories: z.array(z.string()),
+        access: z.enum([RoomAccess.DIRECT, RoomAccess.PETITION, RoomAccess.INVITATION]),
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { categories, ...data } = input;
+
+      const room = {
+        ...data,
+        categories: {
+          connect: categories.map((c) => ({ id: c }))
+        }
+      };
+      return ctx.prisma.room.create({ data: room });
+    }),
+  addParticipants: protectedProcedure.input(z.object({ id: z.string(), participants: z.array(z.string()) })).mutation(({ ctx, input }) => {
+    const { participants } = input;
+
+    return ctx.prisma.room.update({
+      data: {
+        users: {
+          connect: participants.map((user) => { return { id: user } })
+        }
+      },
+      where: {
+        id: input.id
+      }
+    })
+  }),
+  leaveRoom: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        user: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { user } = input;
+
+      return ctx.prisma.room.update({
+        data: {
+          users: {
+            disconnect: { id: user}
+          }
+        },
+        where: {
+          id: input.id
+        }
+      })
+    })
+});

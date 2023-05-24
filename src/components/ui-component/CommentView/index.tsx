@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import ModalConfirmationDelete from '../ModalConfirmationDelete';
+import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import { useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import { CircularProgress } from '@mui/material';

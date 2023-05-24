@@ -1,42 +1,38 @@
 import { TextField } from '@mui/material';
 import { type BaseSyntheticEvent } from 'react';
-import TitleRequired from '../TitleRequired';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 
 interface TextFieldWithTitleProps {
   description?: string;
-  label?: string;
+  title?: string;
   id: string;
   required?: boolean;
   subtitle?: string;
   containerClassName?: string;
   type: string;
   onChange: (e: BaseSyntheticEvent) => void;
-  value?: string;
-  fileNames: string;
-  inputProps: { accept?: string[]; multiple: boolean };
+  defaultValue?: string;
+  inputProps: { accept?: string[]; multiple: boolean;};
 }
 
 export const TextFieldWithTitle = ({
-  label,
+  title,
   onChange,
   required,
   id,
   containerClassName,
   subtitle,
   type,
-  value,
-  fileNames,
+  defaultValue,
   inputProps
 }: TextFieldWithTitleProps) => {
   return (
 
     <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-      <TitleRequired id={id} label={label} required={required} />
+      <TitleRequired id={id} title={title} required={required} />
 
       <div className="my-3 flex w-full items-center rounded-lg bg-slate-100 shadow shadow-slate-400">
-        <TextField required={required} onChange={onChange} value={value} type={type} className="w-full" inputProps={inputProps}>
-          {fileNames}
-        </TextField>
+        <TextField required={required} onChange={onChange} defaultValue={defaultValue} type={type} className="w-full" inputProps={inputProps} />
       </div>
       <p className="border-b text-right text-[10px] text-primary">{subtitle}</p>
     </div>

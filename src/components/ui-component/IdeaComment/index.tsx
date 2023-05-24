@@ -1,125 +1,156 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { Box, Tab } from '@mui/material';
 import { TabPanel, TabContext, TabList } from '@mui/lab';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import type { IdeaView } from '../Idea';
+import type { IdeaView } from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
-import Loader from '@/components/ui-component/Loader';
-import CommentView, { type CommentIdeaView } from '../CommentView';
-import ContributionView from '../ContributionView';
+import CommentView, { type CommentIdeaView } from '@/components/ui-component/CommentView';
+import ContributionView from '@/components/ui-component/ContributionView';
 import { useSession } from 'next-auth/react';
+import { useInView } from 'react-intersection-observer';
+import CircularProgress from '@mui/material/CircularProgress';
 
 import * as React from 'react';
-import FormCommentContribution from './formCommentContribution';
+import FormCommentContribution from '@/components/ui-component/IdeaComment/formCommentContribution';
 
+const TAKE = 3;
 
-const IdeaComment = ({idea}: {idea: IdeaView}) => {
-    const t = useTranslations('IdeaComment');
-    const [value, setValue] = useState('1');
-    const [isPosting, setIsPosting] = useState(false)
+const IdeaComment = ({ idea }: { idea: IdeaView }) => {
+  const t = useTranslations('IdeaComment');
+  const [value, setValue] = useState('1');
+  const [isPosting, setIsPosting] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[]; contributions: CommentIdeaView[] }>({comments: [], contributions: []});
+  const [count, setCount] = useState(0)
+  const { ref, inView } = useInView({
+    threshold: 0.7
+  });
 
-    const { data } = useSession();
-    const user = data?.user;
-    const contributionFormRef = useRef<HTMLFormElement>(null)
-    const commentFormRef = useRef<HTMLFormElement>(null)
+  const { data } = useSession();
+  const user = data?.user;
+  const contributionFormRef = useRef<HTMLFormElement>(null);
+  const commentFormRef = useRef<HTMLFormElement>(null);
 
-    const { data: ideaComments, isLoading, refetch } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id });
+  const { data: commentsData, isLoading, refetch } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
 
-    const createComment = api.comment.create.useMutation()
+  const createComment = api.comment.create.useMutation();
+
+  useEffect(() => {
+    if (!commentsData || !commentsData[0]) {
+        return
+    }
+    const [comments, count] = commentsData
+    setCount(count)
     
-
-    const parsedComments = ideaComments?.reduce((acc, comment) => {
-
-        return { comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])], 
-                contributions: [...acc.contributions, ...(comment.isContribution ? [comment] : [])]}
-
-    },{comments:[] as CommentIdeaView[], contributions:[] as CommentIdeaView[]})
-
-
-    if (isLoading) {
-        return <Loader />;
-    }
-    const handleChange = (event: React.SyntheticEvent, newValue: string) => {
-        setValue(newValue);
-    };
-
-    const postComment = async ({comment, isContribution}: {comment: string, isContribution: boolean}) => {
-        await createComment.mutateAsync({body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id })
-        await refetch()
-    }
-
-    const handleSubmit = (e: React.SyntheticEvent) => {
-        e.preventDefault();
-        const target = e.target as typeof e.target & {
-          isContribution: {value: number}
-          comment: { value: string }
+    const newParsed = comments.reduce(
+      (acc, comment) => {
+        return {
+          comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])],
+          contributions: [...acc.contributions, ...(comment.isContribution ? [comment] : [])]
         };
-        const isContribution = !!target.isContribution.value
-        const comment = target.comment.value
-        setIsPosting(true)
-        postComment({comment, isContribution})
-            .catch(() => console.error("refetch error"))
-            .finally(() => {
-                setIsPosting(false)
-                    contributionFormRef.current?.reset()
-                    commentFormRef.current?.reset()
-            })
-      }
-    return (
+      },
+      { comments: [] as CommentIdeaView[], contributions: [] as CommentIdeaView[] }
+    )
+    setParsedComments((oldParsed) => ({
+      comments: [...oldParsed.comments, ...newParsed.comments],
+      contributions: [...oldParsed.contributions, ...newParsed.contributions]
+    }));
+  }, [commentsData]);
+
+  useEffect(() => {
+    if (inView) {
+      setOffset((oft) => oft + TAKE);
+    }
+  }, [inView]);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: string) => {
+    setValue(newValue);
+  };
+
+  const postComment = async ({ comment, isContribution }: { comment: string; isContribution: boolean }) => {
+    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id });
+    await refetch();
+  };
+
+  const handleSubmit = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    const target = e.target as typeof e.target & {
+      isContribution: { value: number };
+      comment: { value: string };
+    };
+    const isContribution = !!target.isContribution.value;
+    const comment = target.comment.value;
+    setIsPosting(true);
+    postComment({ comment, isContribution })
+      .catch(() => console.error('refetch error'))
+      .finally(() => {
+        setIsPosting(false);
+        contributionFormRef.current?.reset();
+        commentFormRef.current?.reset();
+      });
+  };
+
+  return (
     <>
-        {parsedComments?.contributions?.map((contribution, i) => {
-            return(
-                <ContributionView key={i} comment={contribution} />
-            )
-        })}
-        <div className="mt-10">
-            <h2 className="w-1/4 text-xl mb-5">{t("comment-title")}</h2>
-            <div className="rounded border shadow-md bg-white p-5">
-                <div>
-                    <TabContext value={value}>
-                        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                        <TabList onChange={handleChange} aria-label="lab API tabs example">
-                            <Tab label="Comments" value="1"/>
-                            {!idea.status.isInitial &&
-                                <Tab label="Contributions" value="2" />
-                            }
-                        </TabList>
-                        </Box>
-                        <TabPanel value="1">
-                            <FormCommentContribution ref={commentFormRef}
-                                isContribution={false}
-                                isPosting={isPosting}
-                                handleSubmit={handleSubmit}
-                                textPlaceholder={t("comment-placeholder")}
-                                textInfo={t("comment-info")}
-                                textInfoAdditional={t("comment-info-additional")}
-                                textSend= {t("comment-send")}/>
-                        </TabPanel>
-                        <TabPanel value="2">
-                            <FormCommentContribution ref={contributionFormRef}
-                                isContribution={true}
-                                isPosting={isPosting}
-                                handleSubmit={handleSubmit}
-                                textPlaceholder={t("contribution-placeholder")}
-                                textInfo={t("contribution-info")}
-                                textInfoAdditional={t("contribution-info-additional")}
-                                textSend= {t("contribution-send")}/>
-                        </TabPanel>
-                    </TabContext>
-                </div>
-            </div>
+      {parsedComments?.contributions?.map((contribution, i) => {
+        return <ContributionView key={i} comment={contribution} />;
+      })}
+      <div className="mt-10">
+        <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
+        <div className="rounded border bg-white p-5 shadow-md">
+          <div>
+            <TabContext value={value}>
+              <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                <TabList onChange={handleChange} aria-label="lab API tabs example">
+                  <Tab label="Comments" value="1" />
+                  {!(idea.status.order === 0) && <Tab label="Contributions" value="2" />}
+                </TabList>
+              </Box>
+              <TabPanel value="1">
+                <FormCommentContribution
+                  ref={commentFormRef}
+                  isContribution={false}
+                  isPosting={isPosting}
+                  handleSubmit={handleSubmit}
+                  textPlaceholder={t('comment-placeholder')}
+                  textInfo={t('comment-info')}
+                  textInfoAdditional={t('comment-info-additional')}
+                  textSend={t('comment-send')}
+                />
+              </TabPanel>
+              <TabPanel value="2">
+                <FormCommentContribution
+                  ref={contributionFormRef}
+                  isContribution={true}
+                  isPosting={isPosting}
+                  handleSubmit={handleSubmit}
+                  textPlaceholder={t('contribution-placeholder')}
+                  textInfo={t('contribution-info')}
+                  textInfoAdditional={t('contribution-info-additional')}
+                  textSend={t('contribution-send')}
+                />
+              </TabPanel>
+            </TabContext>
+          </div>
         </div>
-        <div>
-            <h2 className="border-black-200 mb-5 border-b-2 pb-2 text-xl mt-7">{parsedComments?.comments.length} {t("comment-title")}</h2>
-        </div>
+      </div>
+      <div>
+        <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
+          {count} {t('comment-title')}
+        </h2>
+      </div>
+      <div>
         {parsedComments?.comments?.map((comment, i) => {
-            return(
-                <CommentView key={i} comment={comment} />
-            )
+          return <CommentView key={i} comment={comment} />;
         })}
+        <div className='flex justify-center mb-7 mt-7'>
+            {isLoading && <CircularProgress size={20} />}
+        </div>
+        <div ref={ref} />
+      </div>
     </>
-    );
+  );
 };
 
 export default IdeaComment;

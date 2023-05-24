@@ -14,6 +14,7 @@ const config = {
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']
       }
+      
     }
   },
   plugins: [
@@ -29,6 +30,25 @@ const config = {
       addComponents({
         '.btn': {
           fontWeight: '600'
+        },
+        '.label-text': {
+          fontSize: '10px'
+        },
+        'h1': {
+          fontSize: '1.7rem',
+          lineHeight: '1.75rem'
+        },
+        'h2': {
+          fontSize: '1.5rem',
+        },
+        'h3': {
+          fontSize: '1.3rem',
+        },
+        'h4': {
+          fontSize: '1.12rem',
+        },
+        'h5': {
+          fontSize: '0.87rem',
         }
       });
     })
