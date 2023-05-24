@@ -19,13 +19,13 @@ declare module 'next-auth' {
     user: {
       id: string;
       // ...other properties
-      role: Role;
+      role: Role | null;
     } & DefaultSession['user'];
   }
 
   interface User {
     //   // ...other properties
-    role: Role;
+    role: Role | null;
   }
 }
 
@@ -42,10 +42,11 @@ export const authOptions: NextAuthOptions = {
       }
       return token;
     },
-    session({ session, user }) {
+    async session({ session, user }) {
       if (session.user) {
+        const dbUser = await prisma.user.findUniqueOrThrow({where: {id: user.id}, include: {role: true}})
         session.user.id = user.id;
-        session.user.role = user.role;
+        session.user.role =  dbUser.role;
       }
       return session;
     }
