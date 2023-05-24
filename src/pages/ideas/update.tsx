@@ -6,6 +6,7 @@ import Layout from "@/layout";
 import { type IdeaView } from "@/components/ui-component/Idea";
 
 function Page ({idea} : {idea: IdeaView }) {
+  
   return <UpdateIdea idea={idea} />
 }
 
