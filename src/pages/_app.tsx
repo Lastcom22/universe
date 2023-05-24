@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { NextPage } from 'next';
-import type { ReactElement, ReactNode } from 'react';
+import { ReactElement, ReactNode, Suspense } from 'react';
 import { type NextWebVitalsMetric, type AppProps } from 'next/app';
 import { type Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
@@ -13,6 +13,7 @@ import '@/styles/globals.css';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { getLogger } from '@/utils/logging/logUtils';
 import MuiLicense from '@/contexts/MUILicense';
+import Loader from '@/components/ui-component/Loader';
 
 const openSans = Open_Sans({ subsets: ['latin'] });
 
@@ -43,7 +44,9 @@ function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } 
       <MuiLicense>
         <ErrorBoundary>
           <div className={openSans.className}>
+            <Suspense fallback={<Loader/>}>
             <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
+            </Suspense>
           </div>
         </ErrorBoundary>
       </MuiLicense>
