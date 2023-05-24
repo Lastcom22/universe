@@ -64,6 +64,8 @@ model User {
   viabilityRevisions ViabilityRevision[]
   ideas              Idea[]              @relation("ideaAuthors")
   rooms              Room[]
+  categories         Category[]
+  languages          Language[]
 }
 
 model UserDetails {
@@ -206,6 +208,7 @@ model Language {
   ideasInfo    IdeaToLanguage[]
   contestsInfo ContestToLanguage[]
   roomsInfo    RoomToLanguage[]
+  users        User[]
 }
 
 model IdeaTag {
@@ -277,6 +280,7 @@ model Category {
   ideas            Idea[]
   contests         Contest[]
   rooms            Room[]
+  users            User[]
 }
 
 model Room {
