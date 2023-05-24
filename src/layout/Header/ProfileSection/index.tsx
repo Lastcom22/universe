@@ -3,6 +3,8 @@ import { useSession, signOut } from 'next-auth/react';
 import { Avatar, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBell } from '@fortawesome/free-regular-svg-icons';
 
 const ProfileSection = () => {
   const [open, setOpen] = useState(false);
@@ -37,6 +39,7 @@ const ProfileSection = () => {
 
   return (
     <>
+    <FontAwesomeIcon icon={faBell} className='flex self-center text-secondary bg-white shadow-lg shadow-black-400 rounded-full p-3 hover:bg-secondary hover:text-white duration-200'/>
       <Avatar
         src={user?.image ?? ''}
         sx={{
@@ -50,7 +53,9 @@ const ProfileSection = () => {
         aria-haspopup="true"
         color="inherit"
         onClick={handleToggle}
+        className='flex self-center'
       />
+      
       <Popper
         placement="bottom-end"
         open={open}
