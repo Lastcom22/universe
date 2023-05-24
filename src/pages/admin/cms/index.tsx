@@ -5,7 +5,7 @@ import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { DataGridPremium, type GridColDef, useGridApiRef, useKeepGroupedColumnsHidden } from '@mui/x-data-grid-premium';
+import { DataGridPremium, type GridColDef, useGridApiRef, useKeepGroupedColumnsHidden, GridActionsCell, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import type { Page } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
@@ -26,12 +26,25 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
     }
   });
 
+  const redirect = (url: string) => () => {
+    router.push(url).catch((err) => {
+      console.error(err)
+    })
+  }
+
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     {
       field: 'title',
       headerName: 'Title'
     },
+    {
+      field: 'actions',
+      type: 'actions',
+      getActions: (params) => [
+        <GridActionsCellItem showInMenu key={"edit"} label="Edit" onClick={redirect(`cms/edit/${params.id}`)} />
+      ]
+    }
   ];
   const createPage = () => {
     router.push("/admin/cms/create").catch((err) => {console.error(err)})

@@ -26,7 +26,7 @@ interface DashboardItemProps {
 const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   return (
     <>
-      <div className="flex flex-1 flex-col justify-start border  bg-white p-3 text-blue-700 shadow">
+      <div className="flex flex-col justify-start border  bg-white p-3 text-blue-700 shadow">
         <div className="group mb-5">
           <Link href={link} className="text-sm font-semibold uppercase group-hover:text-orange-400">
             <span className="mr-2 rounded bg-blue-700 px-2 py-1 text-white group-hover:bg-orange-400 group-hover:text-white">{icon}</span>
@@ -58,7 +58,8 @@ const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   );
 };
 
-const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo, commentInfo: CommentInfo }) => {
+const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo }) => {
+  console.log({ userInfo });
   const items = [
     {
       title: 'ideas',
@@ -146,7 +147,8 @@ interface CommentInfo {
   inIdeas: number;
 }
 
-const Admin = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo, commentInfo: CommentInfo }) => {
+const Admin = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo }) => {
+  
   return (
     <>
       <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} />
@@ -183,7 +185,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const usersInfo: UserInfo = users.reduce(
+  const userInfo: UserInfo = users.reduce(
     (acc, user) => {
       return {
         confirmed: user.confirmed ? acc.confirmed + 1 : acc.confirmed,
@@ -208,7 +210,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       ideasInfo,
-      usersInfo
+      userInfo
     }
   };
 }

@@ -2,34 +2,50 @@
 import { lazy, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { useRouter } from 'next/router';
 import { getLogger } from '@/utils/logging/logUtils';
+import { api } from '@/utils/api';
+import { router } from '@trpc/server';
+import Loader from '../ui-component/Loader';
 
 const SlideVideo = lazy(() => import('@/components/ui-component/SlideVideo'));
+const HTMLWidget = lazy(() => import('@/components/ui-component/HTMLWidget'));
 
 interface WidgetType {
-  type: string
+  type: string;
+  content: any;
+  widgetId: string;
 }
 
-const instanciateWidget = (widget: WidgetType) => {
-  const widgets = new Map<string, ReactElement>([['slideVideo', <SlideVideo key={'slideVideo'} widget={widget as WidgetType & {title: {es:string, en:string}}} />]]);
+const instanciateWidget = (widget: WidgetType, local: string) => {
+  const widgets = new Map<string, ReactElement>([
+    ['slideVideo', <SlideVideo key={'slideVideo'} widget={widget} />],
+    ['HTML', <HTMLWidget key={'HTMLWidget'} widget={widget} />]
+  ]);
   return widgets.get(widget.type) ?? null;
 };
 
 function Widgets() {
   const logger = useMemo(() => getLogger('widgets'), []);
   const route = useRouter();
-  const [widgetEntries, setWidgetEntries] = useState<{ [path: string]: WidgetType[] }>({});
+  const [widgetEntries, setWidgetEntries] = useState<WidgetType[]>([]);
+
+  const { data, isLoading } = api.pages.getAll.useQuery({
+    path: route.basePath.length ? route.basePath : '/'
+  });
 
   useEffect(() => {
-    fetch('/api/widgets')
-      .then((res) => res.json())
-      .then((widgets: { [path: string]: WidgetType[] }) => setWidgetEntries(widgets))
-      .catch((err) => logger.error(err));
-  }, [logger]);
+    if (data && data.length) {
+      setWidgetEntries(
+        data[0].widgets.map((w) => ({
+          content: w.content,
+          type: w.widget.name,
+          widgetId: w.widgetId
+        }))
+      );
+    }
+  }, [data]);
 
-  const widgetList = useMemo(() => new Map<string, WidgetType[]>(Object.entries(widgetEntries)), [widgetEntries]);
-  const widgets = widgetList.get(route.pathname) ?? [];
-
-  return <div className="py-4 ">{widgets.map((widget) => instanciateWidget(widget))}</div>;
+  if (isLoading) return <Loader />
+  return <div className="py-4 ">{widgetEntries.map((widget) => instanciateWidget(widget))}</div>;
 }
 
 export default Widgets;

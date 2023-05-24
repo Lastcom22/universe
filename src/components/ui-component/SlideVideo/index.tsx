@@ -1,41 +1,43 @@
 import Video from '@/components/ui-component/Video';
 import Button from '@/components/ui-component/Button';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { type GetStaticPropsContext } from 'next';
 import { getLocaleMessages } from '@/utils/messages';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import parse from 'html-react-parser';
 
-const videoUrl = '/assets/videos/video-slide.mp4'
+import './SlideVideo.module.css';
 
+const videoUrl = '/assets/videos/video-slide.mp4';
 
-const SlideVideo = ({}: {widget: {type: string, title: {es: string, en:string}}}) => {
-    const t = useTranslations("Home")
-    
-    return (
-        <div className="rounded-none bg-cover bg-no-repeat mt-20 overflow-hidden">
-        <Video url={videoUrl}/>
-        <div className="video-slide-header max-w-6xl m-auto pt-10 pb-10">
-            <div className="slide-text">
-            <h1 className="text-5xl font-medium pt-8 pb-8 pl-5 border-l-8 border-cyan-500">{t("video.h1")}</h1>
-            <h2 className="text-2xl pt-8 pb-8 border-b-[1px] border-gray-300">{t("video.h2")}</h2>
-            <h4 className="text-lg pt-8 pb-8">{t("video.h4")}</h4>
-            <Button classButton='text-white' label={t("video.button")} iconRight={faChevronRight}/>
-            </div>
+const SlideVideo = ({ widget }: { widget: { type: string; content: any } }) => {
+  const t = useTranslations('Home');
+
+  const locale = useLocale().toUpperCase();
+  const content = widget.content.hasOwnProperty(locale) ? widget.content[locale] : { title: '', desc: '' };
+
+  return (
+    <div className="mt-20 overflow-hidden rounded-none bg-cover bg-no-repeat">
+      <Video url={videoUrl} />
+      <div className="video-slide-header m-auto max-w-6xl pt-10 pb-10">
+        <div className="slide-text">
+          <h1 className="border-l-8 border-cyan-500 pt-8 pb-8 pl-5 text-5xl font-medium">{content.title}</h1>
+          <div className="video-desc">{parse(content.desc)}</div>
         </div>
+      </div>
     </div>
-    );
+  );
 };
 
-  export default SlideVideo;
-  
-  SlideVideo.messages = ['Home'];
+export default SlideVideo;
 
-  export async function getStaticProps({ locale }: GetStaticPropsContext) {
-    const messages = await getLocaleMessages(locale, SlideVideo.messages);
-    return {
-      props: {
-        messages
-      }
-    };
-  }
-  
+SlideVideo.messages = ['Home'];
+
+export async function getStaticProps({ locale }: GetStaticPropsContext) {
+  const messages = await getLocaleMessages(locale, SlideVideo.messages);
+  return {
+    props: {
+      messages
+    }
+  };
+}

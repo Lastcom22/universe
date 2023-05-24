@@ -258,7 +258,14 @@ async function main() {
       contestId: contest.id
     }
   });
+
+  const homePageCMS = await prisma.page.create({
+    data: {
+      title: "Home"
+    }
+  })
 }
+
 
 main()
   .then(async () => {

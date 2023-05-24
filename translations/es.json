@@ -580,6 +580,11 @@
     }
   },
   "AdminCms": {
-    "add_page_btn": "Añadir Pagina"
+    "update_btn": "Actualizar",
+    "add_page_btn": "Añadir Pagina",
+    "add_widget_title": "Widgets",
+    "add_widget_cancel": "Cancel",
+    "select_widget": "Selecciona Widget",
+    "add_widget_btn": "Añadir Widget"
   }
 }

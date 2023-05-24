@@ -37,15 +37,8 @@ const pages: NavItemType = {
 		{
 			id: 'cms',
 			title: 'CMS',
-			type: 'collapse',
-			children: [
-				{
-					id: 'home',
-					title: 'Home',
-					type: 'item',
-					url: '/admin/cms'
-				}
-			]
+			type: 'item',
+			url: '/admin/cms'
 		},
 		{
 			id: 'config',
