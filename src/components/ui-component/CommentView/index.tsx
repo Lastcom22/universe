@@ -64,7 +64,7 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
           <div className="m-1 h-20 w-20 rounded-full bg-teal-600 py-5 text-center text-2xl text-white">A</div>
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
             <div className="mb-2 flex flex-row">
-              <div className="items-start text-secondary">{comment?.user.name}</div>
+              <div className="items-start text-secondary">{comment?.user?.name}</div>
               <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{comment?.createdAt.toLocaleDateString('es-ES')}</div>
             </div>
             <hr />

@@ -1,0 +1,92 @@
+import Badge, { BadgeProps } from '@mui/material/Badge';
+import { styled } from "@mui/material/styles";
+import { useTranslations } from 'next-intl';
+import { api } from '@/utils/api';
+import { useState, Suspense } from 'react';
+import { IdeaView } from '../Idea';
+import CommentView, { CommentIdeaView } from '../CommentView'
+import RoomListOfCards from '../RoomList';
+import { Idea, Room, User } from '@prisma/client';
+import SearchList from '../SearcherIdea/SearchList';
+
+type sections = 'ideas' | 'fav' | 'rooms' | 'comments' | 'draft' ;
+
+const Tab = ({
+    label,
+    section,
+    sectionTarget,
+    onClick
+}: {
+    label: string;
+    section: sections;
+    sectionTarget: sections;
+    onClick: (section: sections) => void;
+}) => {
+    return (
+        <li
+            className={`
+                flex-1 cursor-pointer px-5 py-2 text-center rounded-t
+                hover:bg-slate-100 hover:text-secondary
+                ${section === sectionTarget ? 'bg-slate-100 ' : 'bg-slate-200'}
+        `}
+            onClick={() => onClick(sectionTarget)}
+        >
+            {label}
+        </li>
+    );
+};
+
+const StyledBadge = styled(Badge)<BadgeProps>(({ theme }) => ({
+    "& .MuiBadge-badge": {
+        color: "#fff",
+        backgroundColor: "#202020"
+    }
+}));
+
+interface UserProps {
+    user: User & { ideas: Idea[], rooms: Room[]},
+    subscriptionIdeas: Idea[] | undefined,
+    draftIdeas: Idea[] | undefined
+}
+
+const UserTabs = ({user, subscriptionIdeas, draftIdeas}: UserProps) => {
+    const t = useTranslations('ViewUser');
+    const [section, setSection] = useState<sections>('ideas');
+
+    const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
+    
+    const { data: commentsOfUser } = api.comment.getCommentsUser.useQuery({ userId: user?.id ?? ''}) ;
+
+    return (
+        <>
+            <ul className="mb-10 border-t-2 border-l-2 flex list-none">
+                <StyledBadge className="basis-1/5 border-r-2"  badgeContent={user.ideas.length}>
+                    <Tab label={t('tab.ideas')} onClick={setSection} section={section} sectionTarget={'ideas'} />
+                </StyledBadge>
+                <StyledBadge className="basis-1/5" badgeContent={user.rooms.length}>
+                    <Tab label={t('tab.rooms')} onClick={setSection} section={section} sectionTarget={'rooms'} />
+                </StyledBadge>
+                <StyledBadge className="basis-1/5"  badgeContent={subscriptionIdeas?.length}>
+                    <Tab label={t('tab.favorites')} onClick={setSection} section={section} sectionTarget={'fav'} />
+                </StyledBadge>
+                <StyledBadge className="basis-1/5"  badgeContent={draftIdeas?.length}>
+                    <Tab label={t('tab.draft')} onClick={setSection} section={section} sectionTarget={'draft'} />
+                </StyledBadge>
+                <StyledBadge className="basis-1/5"  badgeContent={commentsOfUser?.length}>
+                    <Tab label={t('tab.comments')} onClick={setSection} section={section} sectionTarget={'comments'} />
+                </StyledBadge>
+            </ul>
+            <div className="w-full">
+                <Suspense>
+                    {section === 'ideas' && <SearchList filteredIdeas={user.ideas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
+                    {section === 'rooms' && <RoomListOfCards rooms={user.rooms} />}
+                    {section === 'fav' && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
+                    {section === 'draft' && <SearchList filteredIdeas={draftIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
+                    {section === 'comments' &&  commentsOfUser?.map((comment) => <CommentView comment={comment as CommentIdeaView} />) }
+                </Suspense>
+            </div>
+        </>
+    );
+};
+
+export default UserTabs;
