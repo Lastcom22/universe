@@ -1,12 +1,12 @@
-import Badge, { BadgeProps } from '@mui/material/Badge';
+import Badge, { type BadgeProps } from '@mui/material/Badge';
 import { styled } from "@mui/material/styles";
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { useState, Suspense } from 'react';
-import { IdeaView } from '../Idea';
-import CommentView, { CommentIdeaView } from '../CommentView'
+import { type IdeaView } from '../Idea';
+import CommentView, { type CommentIdeaView } from '../CommentView'
 import RoomListOfCards from '../RoomList';
-import { Idea, Room, User } from '@prisma/client';
+import type { Idea, Room, User } from '@prisma/client';
 import SearchList from '../SearcherIdea/SearchList';
 
 type sections = 'ideas' | 'fav' | 'rooms' | 'comments' | 'draft' ;
@@ -36,7 +36,7 @@ const Tab = ({
     );
 };
 
-const StyledBadge = styled(Badge)<BadgeProps>(({ theme }) => ({
+const StyledBadge = styled(Badge)<BadgeProps>(() => ({
     "& .MuiBadge-badge": {
         color: "#fff",
         backgroundColor: "#202020"
@@ -82,7 +82,7 @@ const UserTabs = ({user, subscriptionIdeas, draftIdeas}: UserProps) => {
                     {section === 'rooms' && <RoomListOfCards rooms={user.rooms} />}
                     {section === 'fav' && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
                     {section === 'draft' && <SearchList filteredIdeas={draftIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
-                    {section === 'comments' &&  commentsOfUser?.map((comment) => <CommentView comment={comment as CommentIdeaView} />) }
+                    {section === 'comments' &&  commentsOfUser?.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />) }
                 </Suspense>
             </div>
         </>

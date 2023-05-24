@@ -2,7 +2,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { lazy, useState, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
@@ -18,7 +17,7 @@ import UserTabs from '@/components/ui-component/UserTabs';
 
 const ViewUser = () => {
     const t = useTranslations('ViewUser');
-    const router = useRouter();    
+    const router = useRouter();
     const { data: session } = useSession();
     
     const { data: userData, isLoading, error } = api.users.get.useQuery({ id: session?.user.id! });

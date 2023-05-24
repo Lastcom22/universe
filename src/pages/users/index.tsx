@@ -2,8 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { type ReactElement, lazy, useState, Suspense } from 'react';
-import { useSession } from 'next-auth/react';
+import { type ReactElement } from 'react';
 
 import Layout from '@/layout/index';
 import { type GetServerSidePropsContext } from 'next';

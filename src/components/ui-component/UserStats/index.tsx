@@ -1,14 +1,12 @@
 import { useTranslations } from "next-intl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faComment, faHeart, faCodeFork, faEye, faLightbulb, faStar, faTrophy, faThermometer, faComments } from "@fortawesome/free-solid-svg-icons";
-import NameWithInitial from "../NameWithInitial";
-import { User } from "@prisma/client";
-import ButtonCircle from "../ButtonCircle";
-import Link from "next/link";
-
+import type { Idea, User } from "@prisma/client";
 
 interface UserStatsProps {
-    user: User
+    user: User & {
+        ideas: Idea[]
+    }
 }
 
 const UserStats = ({user} : UserStatsProps) => {
@@ -37,7 +35,7 @@ const UserStats = ({user} : UserStatsProps) => {
             <div className="flex flex-col basis-1/3 border-r-2 border-slate-200 mr-6">
                 <div>
                     <FontAwesomeIcon icon={faLightbulb} size="xs" className='mr-1 text-primary' />
-                    <span>{t('ideas')}</span>
+                    <span>{t('ideas') + `: ${user.ideas.length}`}</span>
                 </div>
                 <div>
                     <FontAwesomeIcon icon={faStar} size="xs" className='mr-1 text-primary' />

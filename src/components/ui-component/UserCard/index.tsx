@@ -1,6 +1,5 @@
-import { User, Idea } from "@prisma/client";
+import { type User } from "@prisma/client";
 import NameWithInitial from "../NameWithInitial";
-import { IdeaView } from "../Idea";
 import { useTranslations } from 'next-intl';
 import Link from "next/link";
 

@@ -1,6 +1,6 @@
 import { faGear } from "@fortawesome/free-solid-svg-icons";
 import NameWithInitial from "../NameWithInitial";
-import { User } from "@prisma/client";
+import type { User } from "@prisma/client";
 import ButtonCircle from "../ButtonCircle";
 import { useRouter } from "next/router";
 
@@ -14,7 +14,7 @@ const UserInfo = ({user} : UserInfoProps) => {
     const router = useRouter();
 
     const editUserUrl = (id: string) => {
-        router.push(`/users/${id}/edit`)
+        void router.push(`/users/${id}/edit`)
     }
 
     return (
