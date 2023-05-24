@@ -64,6 +64,8 @@ model User {
   viabilityRevisions ViabilityRevision[]
   ideas              Idea[]              @relation("ideaAuthors")
   rooms              Room[]
+  categories         Category[]
+  languages          Language[]
 }
 
 model UserDetails {
@@ -117,9 +119,8 @@ model Idea {
   createdById       String
   updatedAt         DateTime            @updatedAt
   updatedById       String
-  title             String
-  description       String
   image             String?
+  ideaInfo          IdeaToLanguage[]
   categoryId        String
   statusId          String
   totalComments     Int                 @default(0)
@@ -144,6 +145,18 @@ model Idea {
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
+}
+
+model IdeaToLanguage {
+  id          String @id @default(cuid())
+  title       String
+  description String
+
+  ideaId String
+  idea   Idea   @relation(fields: [ideaId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
 }
 
 model ViabilityRevision {
@@ -188,10 +201,14 @@ model Comment {
 }
 
 model Language {
-  id           String @id @default(cuid())
+  id           String              @id @default(cuid())
   name         String
   abbreviation String
   ideas        Idea[]
+  ideasInfo    IdeaToLanguage[]
+  contestsInfo ContestToLanguage[]
+  roomsInfo    RoomToLanguage[]
+  users        User[]
 }
 
 model IdeaTag {
@@ -213,22 +230,33 @@ model IdeaSubscription {
 }
 
 model Contest {
-  id                    String            @id @default(cuid())
+  id               String              @id @default(cuid())
+  contestInfo      ContestToLanguage[]
+  privateIdeation  Boolean             @default(true)
+  image            String?
+  legalBases       String?
+  roomId           String?
+  visibility       ContestVisibility   @default(PRIVATE)
+  startDate        DateTime
+  voteDate         DateTime?
+  deliberationDate DateTime?
+  endDate          DateTime
+  room             Room?               @relation(fields: [roomId], references: [id])
+  ideas            IdeaToContest[]
+  categories       Category[]
+}
+
+model ContestToLanguage {
+  id                    String  @id @default(cuid())
   title                 String
   description           String
   additionalInformation String?
-  privateIdeation       Boolean           @default(true)
-  image                 String?
-  legalBases            String?
-  roomId                String?
-  visibility            ContestVisibility @default(PRIVATE)
-  startDate             DateTime
-  voteDate              DateTime?
-  deliberationDate      DateTime?
-  endDate               DateTime
-  room                  Room?             @relation(fields: [roomId], references: [id])
-  ideas                 IdeaToContest[]
-  categories            Category[]
+
+  contestId String
+  contest   Contest @relation(fields: [contestId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
 }
 
 model IdeaToContest {
@@ -252,20 +280,32 @@ model Category {
   ideas            Idea[]
   contests         Contest[]
   rooms            Room[]
+  users            User[]
 }
 
 model Room {
-  id                String     @id @default(cuid())
+  id         String           @id @default(cuid())
+  roomInfo   RoomToLanguage[]
+  contest    Contest[]
+  categories Category[]
+  image      String?
+  access     RoomAccess
+  secret     Boolean          @default(false)
+  ideas      Idea[]
+  users      User[]
+}
+
+model RoomToLanguage {
+  id                String  @id @default(cuid())
   name              String
-  contest           Contest[]
-  categories        Category[]
   description       String
-  publicDescription String
-  image             String?
-  access            RoomAccess
-  secret            Boolean    @default(false)
-  ideas             Idea[]
-  users             User[]
+  publicDescription String?
+
+  roomId String
+  room   Room   @relation(fields: [roomId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
 }
 
 model Role {
