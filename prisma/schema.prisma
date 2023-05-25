@@ -66,6 +66,7 @@ model User {
   rooms              Room[]
   categories         Category[]
   languages          Language[]
+  roomInvitation RoomInvitation[]
 }
 
 model UserDetails {
@@ -293,6 +294,18 @@ model Room {
   secret     Boolean          @default(false)
   ideas      Idea[]
   users      User[]
+  roomInvtations RoomInvitation[]
+}
+
+model RoomInvitation {
+  id String @id @default(cuid())
+  type RoomAccess
+
+  user User @relation(fields: [userId], references: [id])
+  userId String
+
+  room Room @relation(fields: [roomId], references: [id])
+  roomId String
 }
 
 model RoomToLanguage {
