@@ -5,7 +5,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
-import UpdateIdea from '@/pages/ideas/update';
+import UpdateIdea from "@/components/idea/UpdateIdea";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';

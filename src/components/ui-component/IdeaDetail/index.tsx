@@ -7,28 +7,30 @@ import Image from 'next/image';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
-  console.log(idea);
+
+  const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
+
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col">
-        <h2 className="mb-5 w-1/4 text-xl">{idea.title}</h2>
+        <h2 className="mb-5 w-1/4 text-xl">{ideaInfo?.title}</h2>
         <div className="bg-white shadow-md">
           {idea.image ? (
-            <Image alt={idea.title} src={idea.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
+            <Image alt={ideaInfo?.title ?? ''} src={idea.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
           ) : idea.category.image ? (
-            <Image alt={idea.title} src={idea.category.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
+            <Image alt={ideaInfo?.title ?? ''} src={idea.category.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
           ) : (
             ''
           )}
           <div className="rounded-b border p-10">
-            <div className="mb-5">{parse(idea?.description ?? "")}</div>
+            <div className="mb-5">{parse(ideaInfo?.description ?? '')}</div>
           </div>
         </div>
 
         <div className="rounded border bg-white p-10 shadow-md">
           <div className="mb-5">
             <p>{t('title')} </p>
-            <p>{idea.title}</p>
+            <p>{ideaInfo?.title}</p>
           </div>
           <div className="mb-5">
             <p>{t('type')} </p>
@@ -36,7 +38,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           </div>
           <div className="mb-5">
             <p>{t('description')} </p>
-            {parse(idea.description)}
+            {parse(ideaInfo?.description ?? '')}
           </div>
         </div>
 

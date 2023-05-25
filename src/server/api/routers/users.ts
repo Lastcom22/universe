@@ -6,9 +6,9 @@ export const usersRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(
       z.object({
-        take: z.number(),
-        skip: z.number()
-      })
+        take: z.number().optional(),
+        skip: z.number().optional()
+      }).optional()
     )
     .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([

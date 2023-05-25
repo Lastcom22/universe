@@ -8,9 +8,10 @@ import { useRouter } from "next/router";
 import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { RoomAccess } from "@prisma/client";
 import { useTranslations } from "next-intl";
+import withLanguage, { type WithLanguageProps } from "@/hof/withLanguage";
 
 
-const ListRoom = () => {
+const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     const router = useRouter();
     const t = useTranslations("RoomList");
 
@@ -56,7 +57,7 @@ const ListRoom = () => {
             />
             <div className="grid gap-x-4 gap-y-12 grid-cols-2">
                 {rooms.map((room) => {
-                    return <RoomCard key={`room-${room.id}`} room={room as RoomProps} />
+                    return <RoomCard key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />
                 })}
             </div>
             <div className="flex justify-end mt-5">
@@ -107,4 +108,4 @@ const ListRoom = () => {
     )
 };
 
-export default ListRoom;
+export default withLanguage(ListRoom);

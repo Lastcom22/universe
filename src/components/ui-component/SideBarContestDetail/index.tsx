@@ -6,8 +6,9 @@ import ContestStage from '@/components/ui-component/ContestStage';
 import ContestVisibilityStatus from '@/components/ui-component/ContestVisibilityStatus';
 import { type ContestProps } from '@/components/contest/DetailContest';
 import ContestStatisticsBar from '@/components/ui-component/ContestStatisticsBar';
+import { type WithLanguageProps } from '@/hof/withLanguage';
 
-const SidebarContestDetail = ({ contest }: { contest: ContestProps }) => {
+const SidebarContestDetail = ({ contest, getLanguageId}: { contest: ContestProps } & WithLanguageProps) => {
   const t = useTranslations('Contest');
   const now = new Date();
   const endDate = contest.voteDate ?? contest.deliberationDate ?? contest.endDate;
@@ -22,7 +23,7 @@ const SidebarContestDetail = ({ contest }: { contest: ContestProps }) => {
           <ContestStatisticsBar contest={contest} size="lg" textBlack />
         </div>
         <ContestStage contest={contest} />
-        {(contest.visibility === ContestVisibility.PRIVATE || !!contest.roomId) && <ContestVisibilityStatus contest={contest} />}
+        {(contest.visibility === ContestVisibility.PRIVATE || !!contest.roomId) && <ContestVisibilityStatus contest={contest} getLanguageId={getLanguageId}/>}
       </div>
     </>
   );
