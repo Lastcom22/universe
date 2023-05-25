@@ -10,7 +10,7 @@ import type { Idea, Room, User } from '@prisma/client';
 import SearchList from '../SearcherIdea/SearchList';
 import React from 'react';
 
-type sections = 'ideas' | 'fav' | 'rooms' | 'comments' | 'draft';
+enum Sections {'ideas', 'fav', 'rooms', 'comments', 'draft'}
 
 const Tab = ({
     label,
@@ -19,9 +19,9 @@ const Tab = ({
     onClick
 }: {
     label: string;
-    section: sections;
-    sectionTarget: sections;
-    onClick: (section: sections) => void;
+    section: Sections;
+    sectionTarget: Sections;
+    onClick: (section: Sections) => void;
 }) => {
     return (
         <li
@@ -52,7 +52,7 @@ interface UserProps {
 
 const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
     const t = useTranslations('ViewUser');
-    const [section, setSection] = useState<sections>('ideas');
+    const [section, setSection] = useState<Sections>(Sections.ideas);
 
     const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
 
@@ -62,28 +62,28 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
         <>
             <ul className="mb-10 border-t-2 border-l-2 flex list-none">
                 <StyledBadge className="basis-1/5 border-r-2" badgeContent={user.ideas.length}>
-                    <Tab label={t('tab.ideas')} onClick={setSection} section={section} sectionTarget={'ideas'} />
+                    <Tab label={t('tab.ideas')} onClick={setSection} section={section} sectionTarget={Sections.ideas} />
                 </StyledBadge>
                 <StyledBadge className="basis-1/5" badgeContent={user.rooms.length}>
-                    <Tab label={t('tab.rooms')} onClick={setSection} section={section} sectionTarget={'rooms'} />
+                    <Tab label={t('tab.rooms')} onClick={setSection} section={section} sectionTarget={Sections.rooms} />
                 </StyledBadge>
                 <StyledBadge className="basis-1/5" badgeContent={subscriptionIdeas?.length}>
-                    <Tab label={t('tab.favorites')} onClick={setSection} section={section} sectionTarget={'fav'} />
+                    <Tab label={t('tab.favorites')} onClick={setSection} section={section} sectionTarget={Sections.fav} />
                 </StyledBadge>
                 <StyledBadge className="basis-1/5" badgeContent={draftIdeas?.length}>
-                    <Tab label={t('tab.draft')} onClick={setSection} section={section} sectionTarget={'draft'} />
+                    <Tab label={t('tab.draft')} onClick={setSection} section={section} sectionTarget={Sections.draft} />
                 </StyledBadge>
                 <StyledBadge className="basis-1/5" badgeContent={commentsOfUser?.length}>
-                    <Tab label={t('tab.comments')} onClick={setSection} section={section} sectionTarget={'comments'} />
+                    <Tab label={t('tab.comments')} onClick={setSection} section={section} sectionTarget={Sections.comments} />
                 </StyledBadge>
             </ul>
             <div className="w-full">
                 <Suspense>
-                    {section === 'ideas' && <SearchList filteredIdeas={user.ideas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
-                    {section === 'rooms' && <RoomListOfCards rooms={user.rooms} />}
-                    {section === 'fav' && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
-                    {section === 'draft' && <SearchList filteredIdeas={draftIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
-                    {section === 'comments' && commentsOfUser?.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />)}
+                    {section === Sections.ideas && <SearchList filteredIdeas={user.ideas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
+                    {section === Sections.rooms && <RoomListOfCards rooms={user.rooms} />}
+                    {section === Sections.fav && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
+                    {section === Sections.draft && <SearchList filteredIdeas={draftIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
+                    {section === Sections.comments && commentsOfUser?.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />)}
                 </Suspense>
             </div>
         </>

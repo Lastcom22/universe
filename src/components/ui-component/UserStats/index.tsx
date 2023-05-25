@@ -35,7 +35,7 @@ const UserStats = ({user} : UserStatsProps) => {
             <div className="flex flex-col basis-1/3 border-r-2 border-slate-200 mr-6">
                 <div>
                     <FontAwesomeIcon icon={faLightbulb} size="xs" className='mr-1 text-primary' />
-                    <span>{t('ideas') + `: ${user.ideas.length}`}</span>
+                    <span>{`${t('ideas')}: ${user.ideas.length}`}</span>
                 </div>
                 <div>
                     <FontAwesomeIcon icon={faStar} size="xs" className='mr-1 text-primary' />

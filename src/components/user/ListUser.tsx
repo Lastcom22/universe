@@ -1,7 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useRouter } from 'next/router';
@@ -10,7 +6,6 @@ import UserCard from '@/components/ui-component/UserCard';
 import Pagination from '@/components/ui-component/Pagination';
 import { useState } from 'react';
 import React from 'react';
-
 
 const ListUser = () => {
   const t = useTranslations('ListUser');

@@ -15,6 +15,9 @@ export const usersRouter = createTRPCRouter({
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
+          include: {
+            ideas: true
+          }
         }),
         ctx.prisma.user.count()
       ])
