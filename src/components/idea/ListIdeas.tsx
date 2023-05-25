@@ -10,12 +10,16 @@ type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
 type FilterType = {
   AND: {
-    OR?: {
-      title?: { contains?: string };
-      description?: { contains?: string };
-    }[];
+    ideaInfo:{
+      some: {
+        OR?: {
+          title?: { contains?: string };
+          description?: { contains?: string };
+        }[];
+      }
+    },
+    statusId?: string;
   }[];
-  statusId?: string;
 };
 const ListIdeas = () => {
   const router = useRouter();
