@@ -3,6 +3,15 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const pageRouter = createTRPCRouter({
+  create: protectedProcedure.input(z.object({
+    title: z.string()
+  })).mutation(({ctx, input}) => {
+    return ctx.prisma.page.create({
+      data: {
+        title: input.title
+      }
+    })
+  }),
   getByPath: protectedProcedure
     .input(
       z.object({
