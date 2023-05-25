@@ -8,8 +8,9 @@ import CommentView, { type CommentIdeaView } from '../CommentView'
 import RoomListOfCards from '../RoomList';
 import type { Idea, Room, User } from '@prisma/client';
 import SearchList from '../SearcherIdea/SearchList';
+import React from 'react';
 
-type sections = 'ideas' | 'fav' | 'rooms' | 'comments' | 'draft' ;
+type sections = 'ideas' | 'fav' | 'rooms' | 'comments' | 'draft';
 
 const Tab = ({
     label,
@@ -44,35 +45,35 @@ const StyledBadge = styled(Badge)<BadgeProps>(() => ({
 }));
 
 interface UserProps {
-    user: User & { ideas: Idea[], rooms: Room[]},
+    user: User & { ideas: Idea[], rooms: Room[] },
     subscriptionIdeas: Idea[] | undefined,
     draftIdeas: Idea[] | undefined
 }
 
-const UserTabs = ({user, subscriptionIdeas, draftIdeas}: UserProps) => {
+const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
     const t = useTranslations('ViewUser');
     const [section, setSection] = useState<sections>('ideas');
 
     const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
-    
-    const { data: commentsOfUser } = api.comment.getCommentsUser.useQuery({ userId: user?.id ?? ''}) ;
+
+    const { data: commentsOfUser } = api.comment.getCommentsUser.useQuery({ userId: user?.id ?? '' });
 
     return (
         <>
             <ul className="mb-10 border-t-2 border-l-2 flex list-none">
-                <StyledBadge className="basis-1/5 border-r-2"  badgeContent={user.ideas.length}>
+                <StyledBadge className="basis-1/5 border-r-2" badgeContent={user.ideas.length}>
                     <Tab label={t('tab.ideas')} onClick={setSection} section={section} sectionTarget={'ideas'} />
                 </StyledBadge>
                 <StyledBadge className="basis-1/5" badgeContent={user.rooms.length}>
                     <Tab label={t('tab.rooms')} onClick={setSection} section={section} sectionTarget={'rooms'} />
                 </StyledBadge>
-                <StyledBadge className="basis-1/5"  badgeContent={subscriptionIdeas?.length}>
+                <StyledBadge className="basis-1/5" badgeContent={subscriptionIdeas?.length}>
                     <Tab label={t('tab.favorites')} onClick={setSection} section={section} sectionTarget={'fav'} />
                 </StyledBadge>
-                <StyledBadge className="basis-1/5"  badgeContent={draftIdeas?.length}>
+                <StyledBadge className="basis-1/5" badgeContent={draftIdeas?.length}>
                     <Tab label={t('tab.draft')} onClick={setSection} section={section} sectionTarget={'draft'} />
                 </StyledBadge>
-                <StyledBadge className="basis-1/5"  badgeContent={commentsOfUser?.length}>
+                <StyledBadge className="basis-1/5" badgeContent={commentsOfUser?.length}>
                     <Tab label={t('tab.comments')} onClick={setSection} section={section} sectionTarget={'comments'} />
                 </StyledBadge>
             </ul>
@@ -82,7 +83,7 @@ const UserTabs = ({user, subscriptionIdeas, draftIdeas}: UserProps) => {
                     {section === 'rooms' && <RoomListOfCards rooms={user.rooms} />}
                     {section === 'fav' && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
                     {section === 'draft' && <SearchList filteredIdeas={draftIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
-                    {section === 'comments' &&  commentsOfUser?.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />) }
+                    {section === 'comments' && commentsOfUser?.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />)}
                 </Suspense>
             </div>
         </>

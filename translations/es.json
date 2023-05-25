@@ -536,7 +536,7 @@
     "access": {
       "title": "Política de acceso",
       "direct": "Acceso directo",
-      "petition":"Mediante petición o invitación",
+      "petition": "Mediante petición o invitación",
       "invitation": "Solo mediante invitación"
     },
     "secret": {
@@ -600,6 +600,7 @@
     }
   },
   "ListUser": {
-    "ideas": "Ideas publicadas"
+    "ideas": "Ideas publicadas: ",
+    "users": "Usuarios"
   }
 }

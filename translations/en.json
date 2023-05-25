@@ -536,7 +536,7 @@
     "access": {
       "title": "Access policy",
       "direct": "Direct access",
-      "petition":"By request or invitation",
+      "petition": "By request or invitation",
       "invitation": "By invitation only"
     },
     "secret": {
@@ -599,7 +599,8 @@
       "comments": "Comments"
     }
   },
-    "ListUser": {
-      "ideas": "Published ideas"
-    }
+  "ListUser": {
+    "ideas": "Published ideas: ",
+    "users": "Users"
+  }
 }
