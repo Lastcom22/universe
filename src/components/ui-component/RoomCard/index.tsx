@@ -44,11 +44,11 @@ const RoomCard = ({ room }: { room: RoomProps }) => {
                 <div className="pt-2">
                     <span className="mr-2">
                         <FontAwesomeIcon icon={faLightbulb} size="xs"  />
-                        {t('ideas')} {room.ideas.length}
+                        {t('ideas')} {room.ideas?.length ?? '0'}
                     </span>
                     <span>
                         <FontAwesomeIcon icon={faUsers} size="xs" />
-                        {t('users')} {room.users.length}
+                        {t('users')} {room.users?.length ?? '0'}
                     </span>
                 </div>
                 <div className="text-right">
