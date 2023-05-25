@@ -31,13 +31,15 @@ export const pageRouter = createTRPCRouter({
       z.object({
         id: z.string(),
         widgetId: z.string(),
-        content: z.any()
+        content: z.any().optional(),
+		position: z.number().optional()
       })
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.pageToWidget.update({
         data: {
-          content: input.content
+          ...(input.hasOwnProperty("content") ? {content: input.content}: {}),
+          ...(input.hasOwnProperty("position") ? {position: input.position}: {}),
         },
         where: {
           pageId_widgetId: {

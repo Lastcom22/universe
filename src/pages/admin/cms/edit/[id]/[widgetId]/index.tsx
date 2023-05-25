@@ -13,12 +13,14 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState, type ReactElement } from 'react';
 
-
 import Admin from '../../../';
 import dynamic from 'next/dynamic';
 
 const SlideVideoWidget = dynamic(() => import('./SlideVideoWidget'));
-const HTMLWidget = dynamic(() => import('./HTMLWidget'), { ssr: false});
+const HTMLWidget = dynamic(() => import('./HTMLWidget'), { ssr: false });
+const ContestsWidget = dynamic(() => import('./ContestsWidget'), { ssr: false });
+const SpotlightWidget = dynamic(() => import('./SpotlightWidget'), { ssr: false });
+
 const EditPage = ({
   id,
   widgetId,
@@ -56,6 +58,44 @@ const EditPage = ({
           }
         />
       ),
+      spotlight: (
+        <SpotlightWidget
+          content={widget.content}
+          updateFn={(content) =>
+            update
+              .mutateAsync({
+                id: id,
+                widgetId: widgetId,
+                content
+              })
+              .then(() => {
+                router.back();
+              })
+              .catch((err) => {
+                console.error(err);
+              })
+          }
+        />
+      ),
+      contests: (
+        <ContestsWidget
+          content={widget.content}
+          updateFn={(content) =>
+            update
+              .mutateAsync({
+                id: id,
+                widgetId: widgetId,
+                content
+              })
+              .then(() => {
+                router.back();
+              })
+              .catch((err) => {
+                console.error(err);
+              })
+          }
+        />
+      ),
       HTML: (
         <HTMLWidget
           content={widget.content}
@@ -77,7 +117,7 @@ const EditPage = ({
         />
       )
     };
-    return options.hasOwnProperty(widget.widget.name) ? options[widget.widget.name] : null;
+    return options.hasOwnProperty(widget.widget.label) ? options[widget.widget.label] : null;
   };
   return (
     <>

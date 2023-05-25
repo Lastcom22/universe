@@ -11,6 +11,7 @@ export const ideasRouter = createTRPCRouter({
           skip: z.number().optional(),
           filters: z
             .object({
+              id: z.union([z.string(), z.object({in: z.array(z.string())})]).optional(),
               AND: z.array(
                 z.object({
                   OR: z
@@ -31,7 +32,7 @@ export const ideasRouter = createTRPCRouter({
                     .optional(),
                   statusId: z.string().optional()
                 })
-              )
+              ).optional()
             })
             .optional(),
           sort: z

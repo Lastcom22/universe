@@ -216,6 +216,8 @@
     "reject_contribution": "Ignorar contribución"
   },
   "Home": {
+    "last_ideas_header": "Última Ideas",
+    "featured_ideas_header": "Ideas Destacadas",
     "title": "Universe",
     "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
     "secondary": "Ver todos los informes",
@@ -585,6 +587,9 @@
     "add_widget_title": "Widgets",
     "add_widget_cancel": "Cancel",
     "select_widget": "Selecciona Widget",
-    "add_widget_btn": "Añadir Widget"
+    "add_widget_btn": "Añadir Widget",
+    "select_contest_label": "Selecciona Concurso",
+    "select_spotlight_label": "Selecciona ideas destacadas",
+    "select_spotlight_max_label": "Selecciona ideas destacadas, máximo 4"
   }
 }

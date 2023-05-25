@@ -27,6 +27,7 @@ const EditPage = ({
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const update = api.pages.update.useMutation();
+	const updateWidget = api.pages.updateWidget.useMutation();
   const [open, setOpen] = useState(false);
   const [widgetId, setWidgetId] = useState<string>('-1');
 
@@ -45,6 +46,11 @@ const EditPage = ({
         return params.value.name;
       }
     },
+		{
+			field: 'position',
+			headerName: 'Order',
+			editable: true,
+		},
     {
       field: 'actions',
       type: 'actions',
@@ -109,7 +115,26 @@ const EditPage = ({
             setOpen(true);
           }}
         />
-        <DataGridPremium columns={columns} rows={page.widgets.map((w) => ({ ...w, id: w.widgetId }))} />
+        <DataGridPremium 
+					columns={columns} 
+					rows={page.widgets.map((w) => ({ ...w, id: w.widgetId }))} 
+					processRowUpdate={(newRow, oldRow) => {
+						console.log({newRow, oldRow});
+						if (isNaN(newRow.position)) {
+							return
+						}
+						updateWidget.mutateAsync({
+							id: newRow.pageId,
+							widgetId: newRow.widgetId,
+							position: parseInt(newRow.position)
+						}).then(() => {
+							router.reload()
+						})
+					}}
+					onProcessRowUpdateError={(err) => {
+						console.log(err);
+					}}
+				/>
         <Dialog open={open} onClose={handleClose}>
           <DialogTitle>{t('add_widget_title')}</DialogTitle>
           <DialogContent>

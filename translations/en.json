@@ -1,4 +1,4 @@
-{
+{  
   "Login": {
     "title": "Sign in",
     "google": "Sign in with Google",
@@ -216,6 +216,8 @@
     "reject_contribution": "Ignore conttribution"
   },
   "Home": {
+    "last_ideas_header": "Last Ideas",
+    "featured_ideas_header": "Featured Ideas",
     "title": "Universe",
     "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
     "secondary": "See all reports",
@@ -585,6 +587,9 @@
     "add_widget_title": "Widgets",
     "add_widget_cancel": "Cancel",
     "select_widget": "Select Widget",
-    "add_widget_btn": "Add Widget"
+    "add_widget_btn": "Add Widget",
+    "select_contest_label": "Select Contest",
+    "select_spotlight_label": "Select Featured Ideas",
+    "select_spotlight_max_label": "Select Featured Ideas, max 4"
   }
 }

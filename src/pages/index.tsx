@@ -5,22 +5,12 @@ import { api } from '@/utils/api';
 import type { ReactElement } from 'react';
 import Layout from '@/layout';
 import Loader from '@/components/ui-component/Loader';
-import Button from '@/components/ui-component/Button';
 import { type GetStaticPropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { getLocaleMessages } from '@/utils/messages';
-import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
-import ArticleElementList from '@/components/ui-component/ArticleElementList';
-import ArticleContent from '@/components/ui-component/ArticleContent';
 import { LAYOUT } from '@/constants';
-import ImageTextComp from '@/components/ui-component/ImageTextComp';
-import { faFile } from '@fortawesome/free-solid-svg-icons';
-import { faLightbulb } from '@fortawesome/free-regular-svg-icons';
-import { faDownload } from '@fortawesome/free-solid-svg-icons';
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
-import IconTextCol from '@/components/ui-component/IconTextCol';
-import ProgressBarCard from '@/components/ui-component/ProgressBarCard';
+import Head from 'next/head';
 
 const Home = () => {
   const users = api.example.getAll.useQuery();
@@ -33,34 +23,6 @@ const Home = () => {
   return (
     <>
       
-      <h1 className="tracking-tight sm:text-[5rem]">Universe</h1>
-      <div>
-        {t.rich('description', {
-          locale,
-          p: (children) => <p>{children}</p>,
-          code: (children) => <code>{children}</code>
-        })}
-      </div>
-      <ul>
-        {Home.messages.map((componentName) => (
-          <li key={componentName} className={'mb-2'}>
-            <code>{componentName}</code>
-          </li>
-        ))}
-      </ul>
-      <div className="flex flex-col items-center gap-2">
-        <Button classButton='text-white' primary label={'Primario'} />
-        <Button classButton='text-white' label={t('secondary')} />
-        <div className="text-xl">
-          {users.data?.map((item) => {
-            return (
-              <p key={`user-${item.id}`}>
-                {item.name} - {item.email}
-              </p>
-            );
-          })}
-        </div>
-      </div>
     </>
   );
 };
@@ -69,7 +31,7 @@ Home.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.widgets}>{page}</Layout>;
 };
 
-Home.messages = ['Home', ...Layout.messages];
+Home.messages = ['Home', 'Contest', ...Layout.messages];
 
 export default Home;
 

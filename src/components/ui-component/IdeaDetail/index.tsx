@@ -7,6 +7,7 @@ import Image from 'next/image';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
+  console.log(idea);
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col">
@@ -20,7 +21,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
             ''
           )}
           <div className="rounded-b border p-10">
-            <div className="mb-5">{parse(idea.description)}</div>
+            <div className="mb-5">{parse(idea?.description ?? "")}</div>
           </div>
         </div>
 

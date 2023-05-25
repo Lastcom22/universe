@@ -69,8 +69,9 @@ const HTMLWidget = ({ content, langs, updateFn }: { content: any; langs: Languag
               </ToggleButtonGroup>
               {viewing === 'code' && (
                 <TextareaAutosize
+
 					value={getDataForLan(data, lan)}
-                  className={`my-2 block w-full rounded-md border-2 border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
+                  className={`my-2 block w-full rounded-md border-2 border-[#ccc] p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
                   onChange={(ev) => {
                     setData({...data, [lan.abbreviation]: ev.target.value})
                   }}

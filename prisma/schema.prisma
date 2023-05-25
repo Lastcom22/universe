@@ -353,6 +353,7 @@ enum RoomAccess {
 model Widget {
   id String @id @default(cuid())
   name String
+  label String?
   pages PageToWidget[]
 }
 
@@ -370,6 +371,7 @@ model PageToWidget {
   widgetId String
   widget Widget @relation(fields: [widgetId], references: [id])
   content Json
+  position Int @default(0)
   
   @@id([pageId, widgetId])
 }
