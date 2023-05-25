@@ -23,18 +23,35 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
+import CreateContestInfo from './CreateContestInfo';
 
-const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+type ContestLanguageInputInfo = {
+  languageId: string;
+  info: {
+    title: string | undefined;
+    description: string | undefined;
+    additionalInformation: string | undefined;
+  };
+};
+
+const CreateContest = ({
+  toggleToast,
+  uploadFn,
+  checkPermission,
+  getLanguageId
+}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('CreateContest');
-  
+
   const router = useRouter();
-  const language = getLanguageId()
-  
+  const language = getLanguageId();
+
   const createContestMutation = api.contest.create.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
   const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: languageData } = api.language.getAll.useQuery();
 
   const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
+  const [languageInputs, setLanguageInputs] = useState<ContestLanguageInputInfo[]>([]);
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
@@ -43,17 +60,14 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}:
       }) ?? []
     );
   }, [categoryData]);
-
+  
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
-        //TODO CARLOS PARA MAÑANA
-        console.log({1: language})
-
-        return [...acc, { value: item.id, text: item.roomInfo.find(x=>x.languageId===language)?.name ?? '' }];
+        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? '' }];
       }, [] as SelectInput[]) ?? []
     );
-  }, [roomsList]);
+  }, [roomsList, language]);
 
   const visibilities: RadioButtonInput[] = useMemo(() => {
     return [
@@ -81,7 +95,6 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}:
     ];
   }, [t]);
 
-  const textTitle = useRef<HTMLInputElement>(null);
   const startDate = useRef<HTMLInputElement>(null);
   const voteDate = useRef<HTMLInputElement>(null);
   const deliberationDate = useRef<HTMLInputElement>(null);
@@ -90,8 +103,6 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}:
   const [visibility, setVisibility] = useState<string>(ContestVisibility.PRIVATE);
   const [privateIdeation, setPrivateIdeation] = useState<string>('true');
 
-  const [description, setDescription] = useState('');
-  const [additionalInfo, setAdditionalInfo] = useState('');
   const [loading, setLoading] = useState(false);
   const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>([]);
 
@@ -133,9 +144,7 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}:
       setLoading(true);
       await createContestMutation
         .mutateAsync({
-          title: textTitle.current?.value ?? '',
-          description: description,
-          additionalInformation: additionalInfo,
+          languagesInfo: languageInputs,
           image: imageUrl,
           legalBases: legalBaseUrl,
           roomId: room,
@@ -174,6 +183,40 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}:
     setLegalBases(fileList);
   };
 
+  function manageLanguageInputs({
+    langId,
+    title,
+    description,
+    additionalInformation
+  }: {
+    langId: string;
+    title?: string;
+    description?: string;
+    additionalInformation?: string;
+  }) {
+    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+
+    if (!langInput) {
+      const input = [
+        ...languageInputs,
+        { languageId: langId, info: { title: title, description: description, additionalInformation: additionalInformation } }
+      ];
+      setLanguageInputs(input);
+    } else {
+      const newLangInput = {
+        languageId: langInput.languageId,
+        info: {
+          title: title || langInput.info.title,
+          description: description || langInput.info.description,
+          additionalInformation: additionalInformation || langInput.info.additionalInformation
+        }
+      };
+      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
+      const input = [...inputClean, newLangInput];
+      setLanguageInputs(input);
+    }
+  }
+
   const isAllowed = checkPermission('create_contest');
 
   return (
@@ -181,35 +224,14 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}:
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
-            <InputText
-              title={t('title.title')}
-              required={true}
-              id="create-contest-title"
-              ref={textTitle}
-              className="rounded-md border-2 px-4 py-2 focus:outline-none"
-              type="search"
-            />
-            <SimpleTextInput
-              title={t('description.title')}
-              required={true}
-              theme="snow"
-              changeText={(txt) => setDescription(txt)}
-              textValue={description}
-              id="create-contest-description"
-              placeholder={t('description.description')}
-              selectorContainer={t('description.description')}
-            />
-            <SimpleTextInput
-              title={t('additionalInformation.title')}
-              required={false}
-              theme="snow"
-              changeText={(txt) => setAdditionalInfo(txt)}
-              textValue={additionalInfo}
-              id="create-contest-additional-info"
-              placeholder={t('additionalInformation.description')}
-              selectorContainer={t('additionalInformation.description')}
-            />
+          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            {languageData?.map((lang) => {
+              return (
+                <div key={`${lang.id}`}>
+                  <CreateContestInfo language={lang} manageValues={manageLanguageInputs} />
+                </div>
+              );
+            })}
             <div className="mb-2 border-b">
               <AutocompleteWithTitle
                 title={t('category.title')}
@@ -234,7 +256,9 @@ const CreateContest = ({ toggleToast, uploadFn, checkPermission, getLanguageId}:
               options={rooms}
               containerClassName="border-b"
               subtitle={t('room.subtitle')}
-              onChange={(val) => { setRoom(val) }}
+              onChange={(val) => {
+                setRoom(val);
+              }}
             />
             <RadioButtons
               options={visibilities}

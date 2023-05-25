@@ -26,7 +26,7 @@ import { FILETYPES_DOC } from '@/utils/config';
 import { IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { LanguageInputInfo } from './IdeaUtils';
+import { IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
 
 const UpdateIdea = ({
@@ -81,7 +81,7 @@ const UpdateIdea = ({
     return item.name;
   });
   
-  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>(idea.ideaInfo.map(info => {return {languageId: info.languageId, info: {title: info.title, description: info.description}}}));
+  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(idea.ideaInfo.map(info => {return {languageId: info.languageId, info: {title: info.title, description: info.description}}}));
 
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);

@@ -1,4 +1,4 @@
-export type LanguageInputInfo = {
+export type IdeaLanguageInputInfo = {
   languageId: string;
   info: {
     title: string | undefined;

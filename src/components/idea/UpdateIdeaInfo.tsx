@@ -21,7 +21,6 @@ const UpdateIdeaInfo = ({
 
   const t = useTranslations('UpdateIdea');
   const [open, setOpen] = useState(false);
-  console.log({languageInfo})
   return (
     <>
       <div

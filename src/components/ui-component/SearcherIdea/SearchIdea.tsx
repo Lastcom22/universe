@@ -130,9 +130,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     const newFilteringFields = Object.keys(filteringFields).reduce((acc, f) => {
       return { ...acc, [f]: f === field ? filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f] };
     }, {});
-    console.log({filteringFields, filterItemId})
-    console.log({newFilteringFields})
-    console.log({appliedFilters})
+  
     setFilteringFields(newFilteringFields);
 
     setFilters((old) => {

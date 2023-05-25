@@ -22,7 +22,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateIdeaInfo from './CreateIdeaInfo';
-import { LanguageInputInfo } from './IdeaUtils';
+import { IdeaLanguageInputInfo } from './IdeaUtils';
 
 
 const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
@@ -38,7 +38,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
-  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([])
+  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([])
 
   const [loading, setLoading] = useState(false);
 
@@ -81,7 +81,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     );
   }, [usersData]);
 
-  function manageLanguageInputs(langId: string, title?: string, description?: string){
+  function manageLanguageInputs({langId, title, description}: {langId: string, title?: string, description?: string}){
     const langInput = languageInputs.find(lang => lang.languageId === langId)
 
     if(!langInput){
@@ -121,7 +121,6 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     if (withImageSuccess && withAttachmentSuccess) {
       createIdeaMutation.reset();
       setLoading(true);
-      console.log({languageInputs})
       await createIdeaMutation
         .mutateAsync({
           categoryId: category,
@@ -175,7 +174,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
       {isAllowed && (
         <>
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-          {languageData?.map(lang => {
+            {languageData?.map(lang => {
               return <div key={`${lang.id}`}><CreateIdeaInfo language={lang} manageValues={manageLanguageInputs}/></div>
             })}
               

@@ -13,7 +13,7 @@ const CreateIdeaInfo = ({
   manageValues
 }: {
   language: Language;
-  manageValues: (langId: string, title?: string, description?: string) => void;
+  manageValues: ({langId, title, description}: {langId: string, title?: string, description?: string}) => void;
 }) => {
   const t = useTranslations('CreateIdea');
   const [open, setOpen] = useState(false);
@@ -37,7 +37,7 @@ const CreateIdeaInfo = ({
           required={true}
           id={`create-idea-title-${language.id}`}
           onChange={(val: string) => {
-            manageValues(language.id, val, undefined);
+            manageValues({langId: language.id, title:val});
           }}
           className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
           type="search"
@@ -49,7 +49,7 @@ const CreateIdeaInfo = ({
           required={true}
           theme="snow"
           changeText={(val: string) => {
-            manageValues(language.id, undefined, val);
+            manageValues({langId: language.id, description: val});
           }}
           id={`create-idea-description-${language.id}`}
           placeholder={t('body.description')}
