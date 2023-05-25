@@ -11,10 +11,10 @@ const IdeaLifeCyclePanel = ({idea, groupCycles}: {idea: IdeaView, groupCycles:Li
 
 	return <div className="rounded border shadow-md bg-white">
 		<p className='p-2'>{t("created-at-title")}</p>
-		<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={groupCycles} detailView size='lg'/>
+		<IdeaLifeCycle currentCycle={idea.status?.name ?? ''} groupCycles={groupCycles} detailView size='lg'/>
 		<div className="text-xs bg-gray-100 p-4 text-primary">
 			<p className="text-[10px] text-gray-600">{t("created-at-since")} {monthsDiff} {t("created-at-months")}</p>
-			<span className="text-[10px]">{idea.status.name}</span>
+			<span className="text-[10px]">{idea.status?.name ?? ''}</span>
 		</div>
 	</div>
 	

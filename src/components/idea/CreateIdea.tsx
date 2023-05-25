@@ -75,7 +75,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
   const optionsAuthors = useMemo(() => {
     return (
-      usersData?.map((option) => {
+      usersData?.[0].map((option) => {
         return { id: option.id, label: option.email ?? '' };
       }) ?? []
     );

@@ -43,7 +43,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
 
     const optionsParticipants = useMemo(() => {
         return (
-            usersData?.map((option) => {
+            usersData?.[0].map((option) => {
                 return { id: option.id, label: option.email ?? '' };
             }) ?? []
         );

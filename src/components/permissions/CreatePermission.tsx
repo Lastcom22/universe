@@ -61,7 +61,7 @@ const CreatePermission = ({ toggleToast, checkPermission }: WithSnackbarProps & 
 
   const permissionUsers = useMemo(() => {
     return (
-      usersData?.map((option) => {
+      usersData?.[0].map((option) => {
         return { id: option.id, label: option.email ?? '' };
       }) ?? []
     );
