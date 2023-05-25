@@ -13,7 +13,7 @@ import { faTrophy } from '@fortawesome/free-solid-svg-icons';
 export type IdeaView = (Idea & {
 	createdBy: User;
 	category: Category;
-	status: LifeCycle;
+	status?: LifeCycle;
 	comments: Comment[];
 	userInteractions: IdeaToUser[];
 	authors: User[];
@@ -58,7 +58,7 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 				<NameWithInitial name={idea.createdBy?.name || ''} />
             </div>
 			<div className='flex flex-col border-l'>
-				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>
+				{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/> }
 			</div>
         </div>
 		</Link>
