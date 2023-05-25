@@ -50,8 +50,15 @@ const pages: NavItemType = {
 		{
 			id: 'config',
 			title: 'Configuración',
-			type: 'item',
-			url: '/admin/config'
+			type: 'collapse',
+			children: [
+				{
+					id: 'cities',
+					title: 'Cities',
+					type: 'item',
+					url: '/admin/config/cities'
+				}
+			]
 		}
 	]
 }

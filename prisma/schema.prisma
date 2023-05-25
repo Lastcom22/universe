@@ -323,6 +323,20 @@ model Permission {
   users      User[]
 }
 
+model Cities {
+  id        String @id @default(cuid())
+  name      String
+  country   String
+  latitude  Float
+  longitude Float
+}
+
+model Tags {
+  id        String @id @default(cuid())
+  name      String
+  color     String
+}
+
 enum ContestVisibility {
   PUBLIC
   PRIVATE
