@@ -3,19 +3,21 @@ import RoomDetail from '@/components/ui-component/RoomDetail';
 import RoomSideBar from '@/components/ui-component/RoomSideBar';
 import { useRouter } from "next/router";
 import { api } from "@/utils/api";
-import type { Room, User, Contest } from '@prisma/client';
+import type { Room, User, Contest, RoomToLanguage, ContestToLanguage } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
 import { useTranslations } from 'next-intl';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
 export type RoomProps = Room & {
     ideas: IdeaView[],
     users: User[],
-    contest: Contest[]
+    contest: (Contest & {contestInfo: ContestToLanguage[]})[]
+    roomInfo: RoomToLanguage[]
 }
 
-const ViewRoom = ({ toggleToast }: WithSnackbarProps) => {
+const ViewRoom = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLanguageProps) => {
     const router = useRouter();
     const t = useTranslations("ViewRoom");
     
@@ -36,8 +38,8 @@ const ViewRoom = ({ toggleToast }: WithSnackbarProps) => {
         <>
             <div className="flex w-full max-w-6xl flex-col">
                 <div className="mb-5 flex flex-row">
-                    <RoomDetail room={roomData} />
-                    <RoomSideBar room={roomData} refetchDataRoom={() => {refetch}} />
+                    <RoomDetail room={roomData} getLanguageId={getLanguageId} />
+                    <RoomSideBar room={roomData} refetchDataRoom={() => {refetch}} getLanguageId={getLanguageId} />
                 </div>
                 <div className='mt-14'>
                     <div className='my-6'>
@@ -52,4 +54,4 @@ const ViewRoom = ({ toggleToast }: WithSnackbarProps) => {
     );
 };
 
-export default withSnackbar(ViewRoom);
+export default withSnackbar(withLanguage(ViewRoom));

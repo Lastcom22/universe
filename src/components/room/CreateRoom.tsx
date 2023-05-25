@@ -2,40 +2,45 @@
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { api } from '@/utils/api';
-import InputText from '@/components/ui-component/InputText';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import { useRef, useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
+import { useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import Button from '@/components/ui-component/Button';
 import { RoomAccess } from '@prisma/client';
 import RadioButtons, { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
+import CreateRoomInfo from './CreateRoomInfo';
 
+type RoomLanguageInputInfo = {
+    languageId: string;
+    info: {
+      name: string | undefined;
+      description: string | undefined;
+      publicDescription: string | undefined;
+    };
+  };
 
 const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
     const t = useTranslations('CreateRoom');
     const router = useRouter();
 
-    const textName = useRef<HTMLInputElement>(null);
-
     const [accessType, setAccessType] = useState<RoomAccess>(RoomAccess.DIRECT)
     const [loading, setLoading] = useState(false);
-    const [description, setDescription] = useState('');
-    const [publicDescription, setPublicDescription] = useState('');
     const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>([]);
     const [secretRoom, setSecretRoom] = useState<string>('false');
     const [image, setImage] = useState<File[]>([]);
 
     const createRoomMutation = api.room.create.useMutation();
     const { data: categoryData } = api.category.getAll.useQuery();
+    const { data: languageData } = api.language.getAll.useQuery();
 
+    const [languageInputs, setLanguageInputs] = useState<RoomLanguageInputInfo[]>([]);
     const categoryOptions: AutocompleteInput[] = useMemo(() => {
         return (
             categoryData?.map((category) => {
@@ -80,9 +85,7 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             setLoading(true);
             await createRoomMutation
                 .mutateAsync({
-                    name: textName.current?.value ?? '',
-                    description: description,
-                    publicDescription: publicDescription,
+                    languagesInfo: languageInputs,
                     image: imageUrl,
                     access: accessType,
                     secret: secretRoom === "true",
@@ -106,6 +109,40 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
         setImage(fileList);
     };
 
+    function manageLanguageInputs({
+        langId,
+        name,
+        description,
+        publicDescription
+      }: {
+        langId: string;
+        name?: string;
+        description?: string;
+        publicDescription?: string;
+      }) {
+        const langInput = languageInputs.find((lang) => lang.languageId === langId);
+    
+        if (!langInput) {
+          const input = [
+            ...languageInputs,
+            { languageId: langId, info: { name: name, description: description, publicDescription: publicDescription } }
+          ];
+          setLanguageInputs(input);
+        } else {
+          const newLangInput = {
+            languageId: langInput.languageId,
+            info: {
+              name: name || langInput.info.name,
+              description: description || langInput.info.description,
+              publicDescription: publicDescription || langInput.info.publicDescription
+            }
+          };
+          const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
+          const input = [...inputClean, newLangInput];
+          setLanguageInputs(input);
+        }
+      }
+
     const isAllowed = checkPermission('create_room')
 
     return (
@@ -113,35 +150,14 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             {!isAllowed && <NotAuthorized />}
             {isAllowed && (
                 <>
-                    <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
-                        <InputText
-                            title={t('title.title')}
-                            required={true}
-                            id="create-room-title"
-                            ref={textName}
-                            className="rounded-md border-2 px-4 py-2 focus:outline-none"
-                            type="search"
-                        />
-                        <SimpleTextInput
-                            title={t('description.title')}
-                            required={true}
-                            theme="snow"
-                            changeText={(txt) => setDescription(txt)}
-                            textValue={description}
-                            id="create-room-description"
-                            placeholder={t('description.description')}
-                            selectorContainer={t('description.description')}
-                        />
-                        <SimpleTextInput
-                            title={t('publicDescription.title')}
-                            required={false}
-                            theme="snow"
-                            changeText={(txt) => setPublicDescription(txt)}
-                            textValue={publicDescription}
-                            id="create-room-additional-info"
-                            placeholder={t('publicDescription.description')}
-                            selectorContainer={t('publicDescription.description')}
-                        />
+                    <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+                        {languageData?.map((lang) => {
+                            return (
+                                <div key={`${lang.id}`}>
+                                <CreateRoomInfo language={lang} manageValues={manageLanguageInputs} />
+                                </div>
+                            );
+                        })}
                         <AutocompleteWithTitle
                             title={t('category.title')}
                             id="category-of-room"

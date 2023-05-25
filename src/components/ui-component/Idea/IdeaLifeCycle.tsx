@@ -11,8 +11,6 @@ interface Props {
 }
 
 const IdeaLifeCycle = ({currentCycle, groupCycles, detailView, size} : Props ) => {
-	console.log({groupCycles})
-	console.log({currentCycle})
 	return (
 		<div className="flex flex-wrap flex-row items-center text-center basis-1/2 p-2">
 			<div className="w-1/4">

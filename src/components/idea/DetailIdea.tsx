@@ -11,8 +11,7 @@ import { useSession } from 'next-auth/react';
 import useOnMountEffect from '@/hooks/useOnMountEffect';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
-
-const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
+const DetailIdea = ({ checkPermission }: WithPermissionProps ) => {
   const router = useRouter();
   const { data } = useSession();
   const user = data?.user;

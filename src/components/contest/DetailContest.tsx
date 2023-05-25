@@ -4,19 +4,21 @@ import { useRouter } from 'next/router';
 import Loader from '@/components/ui-component/Loader';
 import SidebarContestDetail from '@/components/ui-component/SideBarContestDetail';
 import ContestDetail from '@/components/ui-component/ContestDetail';
-import type { Contest, Room, IdeaToContest, Category } from '@prisma/client';
+import type { Contest, Room, IdeaToContest, Category, ContestToLanguage, RoomToLanguage } from '@prisma/client';
 import ContestLastestIdeas from '@/components/ui-component/ContestsLastestIdeas';
 import { type IdeaView } from '@/components/ui-component/Idea';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
 export type ContestProps = Contest & {
-  room: Room | null;
+  contestInfo: ContestToLanguage[];
   ideas: (IdeaToContest & {
     idea: IdeaView;
   })[];
+  room: (Room & {roomInfo: RoomToLanguage[]} | null)
   categories: Category[];
 };
 
-const DetailContest = () => {
+const DetailContest = ({ getLanguageId }: WithLanguageProps) => {
   const router = useRouter();
   const now = new Date();
 
@@ -37,12 +39,12 @@ const DetailContest = () => {
     <div className="flex w-full max-w-6xl flex-col">
       <BreadcrumbsIdea />
       <div className="mb-5 flex flex-row">
-        <ContestDetail contest={contestData} />
-        <SidebarContestDetail contest={contestData} />
+        <ContestDetail contest={contestData} getLanguageId={getLanguageId} />
+        <SidebarContestDetail contest={contestData} getLanguageId={getLanguageId}/>
       </div>
       {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} lifeCycleGroupData={lifeCycleGroupData} />}
     </div>
   );
 };
 
-export default DetailContest;
+export default withLanguage(DetailContest);

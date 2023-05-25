@@ -9,8 +9,10 @@ import { type ContestProps } from '@/components/contest/DetailContest';
 import { LinearProgress } from '@mui/material';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { ContestVisibility } from '@prisma/client';
+import { type WithLanguageProps } from '@/hof/withLanguage';
+import { useMemo } from 'react';
 
-const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps; oneColumn: boolean }) => {
+const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contest: ContestProps; oneColumn: boolean } & WithLanguageProps) => {
   const t = useTranslations('Contest');
 
   const totalInfo = contest.ideas?.reduce(
@@ -19,6 +21,16 @@ const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps
     },
     { views: 0, comments: 0, likes: 0 }
     );  
+
+    const language = getLanguageId();
+
+    const { contestInfo, roomInfo } = useMemo(() => {
+      return {
+        contestInfo: contest?.contestInfo.find((x) => x.languageId === language) || contest?.contestInfo[0],
+        roomInfo: contest?.room?.roomInfo.find((x) => x.languageId === language) || contest?.room?.roomInfo[0]
+      };
+    }, [language, contest]);
+
 
   const now = new Date();
   const percent = ((now.getTime() - contest.startDate.getTime()) / (contest.endDate.getTime() - contest.startDate.getTime())) * 100;
@@ -64,13 +76,13 @@ const PresentContestComponent = ({ contest, oneColumn }: { contest: ContestProps
             }
             { contest.room &&
               <div className="absolute top-5  right-20 rounded">
-                <FontAwesomeIcon icon={faComment} size="sm" className="bg-primary text-white p-2 ml-4" title={contest.room.name} />
+                <FontAwesomeIcon icon={faComment} size="sm" className="bg-primary text-white p-2 ml-4" title={roomInfo?.name} />
              </div>
             }
-            <Image alt={contest.title} src={contest.image || ''} width={600} height={0} className="w-full" />
+            <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />
           </div>
           <div>
-            <h2 className={oneColumn ? "mt-2 h-16 text-xl" : "mt-2 ml-5 text-xl"}>{contest.title}</h2>
+            <h2 className={oneColumn ? "mt-2 h-16 text-xl" : "mt-2 ml-5 text-xl"}>{contestInfo?.title}</h2>
             <div className={oneColumn ? "mr-5 text-primary" : "mt-8 mx-auto text-primary w-11/12"}>
               <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
             </div>
