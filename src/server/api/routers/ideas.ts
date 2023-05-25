@@ -2,6 +2,21 @@ import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { IdeaState } from '@prisma/client';
 
+const zDatesFilter = {
+  startDate: z
+    .object({
+      lte: z.date().optional(),
+      gte: z.date().optional()
+    })
+    .optional(),
+  endDate: z
+    .object({
+      lte: z.date().optional(),
+      gte: z.date().optional()
+    })
+    .optional()
+};
+
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(
@@ -25,7 +40,8 @@ export const ideasRouter = createTRPCRouter({
                           .object({
                             contains: z.string().optional()
                           })
-                          .optional()
+                          .optional(),
+                        ...zDatesFilter,
                       })
                     )
                     .optional(),
@@ -49,7 +65,8 @@ export const ideasRouter = createTRPCRouter({
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
-          where: input?.filters ?? undefined,
+          // TODO revision con Carlos
+          //where: input?.filters ?? undefined,
           orderBy: input?.sort ?? undefined,
           include: {
             category: true,
@@ -62,7 +79,7 @@ export const ideasRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.idea.count({
-          where: input?.filters ?? undefined
+          //where: input?.filters ?? undefined
         })
       ]);
     }),

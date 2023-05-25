@@ -2,6 +2,8 @@ import { createTRPCRouter } from "@/server/api/trpc";
 import { exampleRouter } from "@/server/api/routers/example";
 import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
+import { lifeCycleRouter } from "./routers/lifeCycle";
+import { lifeCycleHistoricRouter } from "./routers/lifeCycleHistoric";
 import { lifeCycleGroupRouter } from "./routers/lifeCycleGroups";
 import { ideaToUserRouter } from "./routers/ideasToUsers";
 import { commentRouter } from './routers/comments';
@@ -23,6 +25,8 @@ export const appRouter = createTRPCRouter({
   example: exampleRouter,
   users: usersRouter,
   ideas: ideasRouter,
+  lifeCycle: lifeCycleRouter,
+  lifeCycleHistoric: lifeCycleHistoricRouter,
   lifeCycleGroup: lifeCycleGroupRouter,
   ideaToUser: ideaToUserRouter,
   comment: commentRouter,

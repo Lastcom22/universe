@@ -84,7 +84,9 @@ const ProfileSection = () => {
                         />
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
+                        <Link href={`/expert-area`}>
+                          <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
+                        </Link>
                       </ListItemButton>
                       <ListItemButton>
                         <ListItemText primary={<Typography variant="body2">Tu perfil</Typography>} />

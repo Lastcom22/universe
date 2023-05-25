@@ -578,5 +578,10 @@
       "invitation": "You can only participate in this room via invitation",
       "petition": "You can participate in this room via invitation or requesting access"
     }
+  },
+  "ExpertArea": {
+    "title": "Expert Area",
+    "tag-advance": "Etiquetar y avanzar de estado"
   }
+
 }
