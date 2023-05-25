@@ -14,8 +14,8 @@ export type IdeaView = (Idea & {
 	authors: User[];
 	createdBy: User;
 	category: Category;
+	status?: LifeCycle;
 	comments: Comment[];
-	status: LifeCycle;
 	tags: IdeaTag[];
 	userInteractions: IdeaToUser[];
 })
@@ -60,7 +60,7 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 				<NameWithInitial name={idea.createdBy?.name || ''} />
             </div>
 			<div className='flex flex-col border-l'>
-				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>
+				{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/> }
 			</div>
         </div>
 		</Link>
