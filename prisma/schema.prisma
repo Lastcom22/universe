@@ -203,14 +203,15 @@ model Comment {
 }
 
 model Language {
-  id           String              @id @default(cuid())
+  id           String                    @id @default(cuid())
   name         String
-  abbreviation String @unique
+  abbreviation String                    @unique
   ideas        Idea[]
   ideasInfo    IdeaToLanguage[]
   contestsInfo ContestToLanguage[]
   roomsInfo    RoomToLanguage[]
   users        User[]
+  menuItems    CmsMenuItemTranslations[]
 }
 
 model IdeaTag {
@@ -407,27 +408,54 @@ enum RoomAccess {
 // ADMIN CMS
 
 model Widget {
-  id String @id @default(cuid())
-  name String
+  id    String         @id @default(cuid())
+  name  String
   label String?
   pages PageToWidget[]
 }
 
 model Page {
-  id String @id @default(cuid())
+  id    String  @id @default(cuid())
   title String
-  path String?
+  path  String?
 
   widgets PageToWidget[]
 }
 
 model PageToWidget {
-  pageId String 
-  page Page @relation(fields: [pageId], references: [id])
+  pageId   String
+  page     Page   @relation(fields: [pageId], references: [id])
   widgetId String
-  widget Widget @relation(fields: [widgetId], references: [id])
-  content Json
-  position Int @default(0)
-  
+  widget   Widget @relation(fields: [widgetId], references: [id])
+  content  Json
+  position Int    @default(0)
+
   @@id([pageId, widgetId])
+}
+
+enum CmsMenuItemType {
+  MENU_ITEM
+  IDEATION_ITEM
+}
+
+model CmsMenuItem {
+  id           String                    @id @default(cuid())
+  type         CmsMenuItemType           @default(MENU_ITEM)
+  title        String
+  url          String?
+  position     Int                       @default(0)
+  parentId     String?
+  parent       CmsMenuItem?              @relation("parent", fields: [parentId], references: [id])
+  children     CmsMenuItem[]             @relation("parent")
+  translations CmsMenuItemTranslations[]
+}
+
+model CmsMenuItemTranslations {
+  itemId   String
+  menuItem CmsMenuItem @relation(fields: [itemId], references: [id])
+  langId   String
+  lang     Language    @relation(fields: [langId], references: [id])
+  text     String
+
+  @@id([itemId, langId])
 }

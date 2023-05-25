@@ -23,6 +23,7 @@
       "comments": "Comments",
       "expert-area": "Expert Area",
       "cms": "Cms",
+      "cms-menu": "Cms Menu",
       "config": "Config",
       "home": "Home"
     }
@@ -608,12 +609,20 @@
   "AdminCms": {
     "update_btn": "Update",
     "add_page_btn": "Add Page",
+    "add_menu_item_btn": "Add menu item",
     "add_widget_title": "Widgets",
     "add_widget_cancel": "Cancel",
     "select_widget": "Select Widget",
     "add_widget_btn": "Add Widget",
     "select_contest_label": "Select Contest",
     "select_spotlight_label": "Select Featured Ideas",
-    "select_spotlight_max_label": "Select Featured Ideas, max 4"
+    "select_spotlight_max_label": "Select Featured Ideas, max 4",
+    "menu-item-title": "Title",
+    "menu-item-url": "Url",
+    "menu-item-position": "Position",
+    "menu-item-type-select": "Select Menu Item Type",
+    "menu-item-parent-select": "Select Menu Item Parent",
+    "menu-item-type-menu-item": "Menu Item",
+    "menu-item-type-ideation": "Ideation"
   }
 }

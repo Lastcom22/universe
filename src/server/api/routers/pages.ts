@@ -1,7 +1,29 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const pageRouter = createTRPCRouter({
+  getByPath: protectedProcedure
+    .input(
+      z.object({
+        id: z.string().optional(),
+        path: z.string().optional()
+      })
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.page.findFirst({
+        where: {
+          OR: [{ id: input.id }, { path: input.path }]
+        },
+        include: {
+          widgets: {
+            include: {
+              widget: true
+            }
+          }
+        }
+      });
+    }),
   getAll: protectedProcedure
     .input(
       z.object({
@@ -11,11 +33,8 @@ export const pageRouter = createTRPCRouter({
     )
     .query(({ ctx, input }) => {
       return ctx.prisma.page.findMany({
-        where: {			
-			OR: [
-				{id: input.id},
-				{path: input.path}
-			]
+        where: {
+          OR: [{ id: input.id }, { path: input.path }]
         },
         include: {
           widgets: {
@@ -32,14 +51,14 @@ export const pageRouter = createTRPCRouter({
         id: z.string(),
         widgetId: z.string(),
         content: z.any().optional(),
-		position: z.number().optional()
+        position: z.number().optional()
       })
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.pageToWidget.update({
         data: {
-          ...(input.hasOwnProperty("content") ? {content: input.content}: {}),
-          ...(input.hasOwnProperty("position") ? {position: input.position}: {}),
+          ...(input.hasOwnProperty('content') ? { content: input.content } : {}),
+          ...(input.hasOwnProperty('position') ? { position: input.position } : {})
         },
         where: {
           pageId_widgetId: {

@@ -5,6 +5,10 @@ import { getLogger } from '@/utils/logging/logUtils';
 import { api } from '@/utils/api';
 import { router } from '@trpc/server';
 import Loader from '../ui-component/Loader';
+import withLanguage from '@/hof/withLanguage';
+import type { PageToWidget, Prisma, Widget } from '@prisma/client';
+import {type ContestContent } from '@/components/ui-component/Widgets/Contests';
+import { type FeaturedContent } from '@/components/ui-component/Widgets/FeaturedIdeas';
 
 const SlideVideo = lazy(() => import('@/components/ui-component/Widgets/SlideVideo'));
 const HTMLWidget = lazy(() => import('@/components/ui-component/Widgets/HTMLWidget'));
@@ -12,48 +16,52 @@ const LastIdeas = lazy(() => import('@/components/ui-component/Widgets/LastIdeas
 const Contest = lazy(() => import('@/components/ui-component/Widgets/Contests'));
 const FeaturedIdeas = lazy(() => import('@/components/ui-component/Widgets/FeaturedIdeas'));
 
-interface WidgetType {
+export interface WidgetType {
   type: string;
-  content: any;
+  content: Prisma.JsonValue;
   position: number;
   widgetId: string;
+  pageId: string
 }
 
-const instanciateWidget = (widget: WidgetType, local: string) => {
+const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => string }) => {
   const widgets = new Map<string, ReactElement>([
     ['lastIdeas', <LastIdeas key={'lastIdeas'} widget={widget} />],
     ['slideVideo', <SlideVideo key={'slideVideo'} widget={widget} />],
     ['HTML', <HTMLWidget key={'HTMLWidget'} widget={widget} />],
-    ['contests', <Contest key={'contests'} widget={widget} />],
-    ['spotlight', <FeaturedIdeas key={'contests'} widget={widget} />]
+    ['contests', <Contest key={'contests'} widget={widget as WidgetType & {content: ContestContent}} config={config} />],
+    ['spotlight', <FeaturedIdeas key={'contests'} widget={widget as WidgetType & {content: FeaturedContent}} />]
   ]);
   return widgets.get(widget.type) ?? null;
 };
 
-function Widgets() {
+function Widgets({ getLanguageId }: { getLanguageId: () => string }) {
   const logger = useMemo(() => getLogger('widgets'), []);
   const route = useRouter();
   const [widgetEntries, setWidgetEntries] = useState<WidgetType[]>([]);
 
-  const { data, isLoading } = api.pages.getAll.useQuery({
-    path: route.basePath.length ? route.basePath : '/',
+  const { data, isLoading } = api.pages.getByPath.useQuery({
+    path: route.basePath.length ? route.basePath : '/'
   });
 
   useEffect(() => {
-    if (data && data.length) {
+    if (data) {      
       setWidgetEntries(
-        data[0].widgets.map((w) => ({
-          content: w.content,
-          type: w.widget.label,
-          position: w.position,
-          widgetId: w.widgetId
-        })).sort((a, b) => a.position - b.position)
+        data.widgets
+          .map((w: PageToWidget & {widget: Widget}) => ({
+            content: w.content,
+            type: w.widget.label ?? "",
+            position: w.position,
+            widgetId: w.widgetId,
+            pageId: w.pageId
+          }))
+          .sort((a, b) => a.position - b.position)
       );
     }
   }, [data]);
 
-  if (isLoading) return <Loader />
-  return <div className="w-full max-w-6xl mx-auto">{widgetEntries.map((widget) => instanciateWidget(widget))}</div>;
+  if (isLoading) return <Loader />;
+  return <div className="mx-auto w-full max-w-6xl">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>;
 }
 
-export default Widgets;
+export default withLanguage(Widgets);

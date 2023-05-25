@@ -2,9 +2,18 @@ import { useLocale, useTranslations } from 'next-intl';
 import parse, { domToReact, Element } from 'html-react-parser';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
+import {type WidgetType } from '@/components/widgets';
 
-const FeaturedIdeas = ({ widget }: { widget: {} }) => {
+export interface FeaturedContent {
+  ids: {
+    id: string
+    label: string
+  }[]
+}
+
+const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedContent} }) => {
   const t = useTranslations('Home');
+  
   const { data } = api.ideas.getAll.useQuery({
     filters: {
       id: { in: widget.content.ids.map((idea) => idea.id) }

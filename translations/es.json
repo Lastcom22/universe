@@ -23,6 +23,7 @@
       "comments": "Comentarios",
       "expert-area": "Área de Expertos",
       "cms": "Cms",
+      "cms-menu": "Cms Menu",
       "config": "Configuración",
       "home": "Home"
     }
@@ -609,11 +610,19 @@
     "update_btn": "Actualizar",
     "add_page_btn": "Añadir Pagina",
     "add_widget_title": "Widgets",
+    "add_menu_item_btn": "Añadir elemento de menu",
     "add_widget_cancel": "Cancel",
     "select_widget": "Selecciona Widget",
     "add_widget_btn": "Añadir Widget",
     "select_contest_label": "Selecciona Concurso",
     "select_spotlight_label": "Selecciona ideas destacadas",
-    "select_spotlight_max_label": "Selecciona ideas destacadas, máximo 4"
+    "select_spotlight_max_label": "Selecciona ideas destacadas, máximo 4",
+    "menu-item-title": "Titulo",
+    "menu-item-url": "Url",
+    "menu-item-position": "Posición",
+    "menu-item-parent-select": "Selecciona el elemento de menu padre",
+    "menu-item-type-select": "Selecciona el tipo de elemento de menu",
+    "menu-item-type-menu-item": "Elemento de menu",
+    "menu-item-type-ideation": "Ideación"
   }
 }

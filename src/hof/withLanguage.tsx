@@ -13,7 +13,6 @@ const withLanguage = <P extends object>(WrappedComponent: React.ComponentType<P>
     const { data: details } = api.userDetails.get.useQuery({ userId: session?.user.id ?? '' });
     const { data: language } = api.language.getId.useQuery({ abbreviation: details?.language ?? 'en'});
 
-
     const getLanguageId = useCallback(() => {
       return language;
     }, [language]);

@@ -15,6 +15,7 @@ import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
 import { pageRouter } from "./routers/pages";
 import { userDetailsRouter } from "./routers/userDetails";
+import { cmsMenuItemRouter } from "./routers/cmsMenuItem";
 /**
  * This is the primary router for your server.
  *
@@ -36,8 +37,9 @@ export const appRouter = createTRPCRouter({
   room: roomRouter,
   role: roleRouter,
   permission: permissionRouter,
-  pages: pageRouter
-  userDetails: userDetailsRouter
+  pages: pageRouter,
+  userDetails: userDetailsRouter,
+  cmsMenuItem:cmsMenuItemRouter
 });
 
 // export type definition of API

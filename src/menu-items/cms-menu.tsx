@@ -41,6 +41,12 @@ const pages: NavItemType = {
 			url: '/admin/cms'
 		},
 		{
+			id: 'cms-menu',
+			title: 'CMS Menu',
+			type: 'item',
+			url: '/admin/cms/menu'
+		},
+		{
 			id: 'config',
 			title: 'Configuración',
 			type: 'item',
