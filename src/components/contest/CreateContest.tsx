@@ -8,7 +8,6 @@ import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
-import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';

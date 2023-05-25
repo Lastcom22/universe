@@ -1,5 +1,5 @@
 import { api } from '@/utils/api';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 
 export interface WithLanguageProps {
@@ -9,7 +9,7 @@ export interface WithLanguageProps {
 const withLanguage = <P extends object>(WrappedComponent: React.ComponentType<P>): React.FC<Omit<P, 'getLanguageId'>> => {
   const Component = ({ ...props }: Omit<P, 'getLanguageId'>) => {
     
-    const { data: session, status } = useSession();
+    const { data: session } = useSession();
     const { data: details } = api.userDetails.get.useQuery({ userId: session?.user.id ?? '' });
     const { data: language } = api.language.getId.useQuery({ abbreviation: details?.language ?? 'en'});
 

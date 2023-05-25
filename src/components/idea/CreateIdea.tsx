@@ -22,7 +22,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateIdeaInfo from './CreateIdeaInfo';
-import { IdeaLanguageInputInfo } from './IdeaUtils';
+import { type IdeaLanguageInputInfo } from './IdeaUtils';
 
 
 const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {

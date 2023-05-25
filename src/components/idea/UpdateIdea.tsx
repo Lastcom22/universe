@@ -2,7 +2,6 @@
 import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import InputText from '@/components/ui-component/InputText';
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
@@ -11,7 +10,6 @@ import { TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
-import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import React from 'react';
@@ -26,7 +24,7 @@ import { FILETYPES_DOC } from '@/utils/config';
 import { IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { IdeaLanguageInputInfo } from './IdeaUtils';
+import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
 
 const UpdateIdea = ({

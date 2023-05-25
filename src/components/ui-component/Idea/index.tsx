@@ -10,14 +10,14 @@ import { faTrophy } from '@fortawesome/free-solid-svg-icons';
 
 
 export type IdeaView = (Idea & {
+	ideaInfo: IdeaToLanguage[];
+	authors: User[];
 	createdBy: User;
 	category: Category;
-	status: LifeCycle;
 	comments: Comment[];
-	userInteractions: IdeaToUser[];
-	authors: User[];
+	status: LifeCycle;
 	tags: IdeaTag[];
-	ideaInfo: IdeaToLanguage[];
+	userInteractions: IdeaToUser[];
 })
 
 export type LifeCycleGroupView = (LifeCycleGroup & {
@@ -36,7 +36,7 @@ export interface IdeaProps {
 
 const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 
-	const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]!
+	const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
 
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
@@ -50,8 +50,8 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 		</div>
 		<div className="pt-3 h-60 bg-white px-4">
 			<p className="text-xs h-5">{idea.category.name}</p>
-			<h2 className="text-xl h-16">{ideaInfo.title}</h2>
-			<HTMLEllipsis unsafeHTML={ideaInfo.description} maxLine={2} ellipsis='...' basedOn='letters'/>
+			<h2 className="text-xl h-16">{ideaInfo?.title}</h2>
+			<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters'/>
 		</div>
 
         <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">

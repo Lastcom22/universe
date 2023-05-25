@@ -6,9 +6,19 @@ import { useTranslations } from 'next-intl';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
 import { type ContestProps } from '@/components/contest/DetailContest';
 import { ContestVisibility } from '@prisma/client';
+import { type WithLanguageProps } from '@/hof/withLanguage';
+import { useMemo } from 'react';
 
-const PastContestComponent = ({ contest }: { contest: ContestProps }) => {
+const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProps } & WithLanguageProps) => {
   const t = useTranslations('Contest');
+  const language = getLanguageId();
+
+  const { contestInfo, roomInfo } = useMemo(() => {
+    return {
+      contestInfo: contest?.contestInfo.find((x) => x.languageId === language) || contest?.contestInfo[0],
+      roomInfo: contest?.room?.roomInfo.find((x) => x.languageId === language) || contest?.room?.roomInfo[0]
+    };
+  }, [language, contest]);
 
   return (
     <div className="rounded border hover:shadow-md">
@@ -27,12 +37,12 @@ const PastContestComponent = ({ contest }: { contest: ContestProps }) => {
             )}
             {contest.room && (
               <div className="absolute top-5  right-20 rounded">
-                <FontAwesomeIcon icon={faComment} size="sm" className="ml-4 bg-primary p-2 text-white" title={contest.room.name} />
+                <FontAwesomeIcon icon={faComment} size="sm" className="ml-4 bg-primary p-2 text-white" title={roomInfo?.name} />
               </div>
             )}
-            <Image alt={contest.title} src={contest.image || ''} width={600} height={0} className="w-full" />
+            <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />
           </div>
-          <h3 className="h-12 px-3 text-secondary">{contest.title}</h3>
+          <h3 className="h-12 px-3 text-secondary">{contestInfo?.title}</h3>
         </Link>
         <div className="pl-3 pb-1 text-xs text-primary">
           <FontAwesomeIcon icon={faCalendar} size="xs" className="m-auto" />

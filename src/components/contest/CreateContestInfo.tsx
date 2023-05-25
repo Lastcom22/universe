@@ -7,7 +7,7 @@ import TitleRequired from '../ui-component/TitleRequired';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Collapse } from '@mui/material';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
-import { Language } from '@prisma/client';
+import { type Language } from '@prisma/client';
 
 
 const CreateContestInfo = ({
@@ -41,7 +41,7 @@ const CreateContestInfo = ({
           required={true}
           id={`create-contest-title-${language.id}`}
           className="rounded-md border-2 px-4 py-2 bg-inherit focus:outline-none"
-          onChange={(val) => manageValues({langId: language.id, title: val})}
+          onChange={(val: string) => manageValues({langId: language.id, title: val})}
           type="search"
         />
         <SimpleTextInput

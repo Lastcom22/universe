@@ -43,10 +43,12 @@ export const contestRouter = createTRPCRouter({
       return ctx.prisma.contest.findMany({
         where: input?.filters,
         include: {
+          contestInfo: true,
           ideas: {
             include: {
               idea: {
                 include: {
+                  ideaInfo: true,
                   authors: true,
                   createdBy: true,
                   comments: true,
@@ -58,7 +60,11 @@ export const contestRouter = createTRPCRouter({
               }
             }
           },
-          room: true,
+          room: {
+            include: {
+              roomInfo: true
+            }
+          },
           categories: true
         }
       });
@@ -69,25 +75,29 @@ export const contestRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        categories: true,
         contestInfo: true,
         ideas: {
           include: {
             idea: {
               include: {
+                ideaInfo: true,
                 authors: true,
                 createdBy: true,
                 comments: true,
                 category: true,
                 status: true,
                 tags: true,
-                userInteractions: true,
-                ideaInfo: true
+                userInteractions: true
               }
             }
           }
         },
-        room: true
+        room: {
+          include: {
+            roomInfo: true
+          }
+        },
+        categories: true
       }
     });
   }),

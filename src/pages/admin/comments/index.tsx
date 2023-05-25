@@ -8,8 +8,9 @@ import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import type { Idea, User } from '@prisma/client';
+import type { User } from '@prisma/client';
 import Link from 'next/link';
+import { type IdeaView } from '@/components/ui-component/Idea';
 
 const AdminComments = () => {
   const comments = api.comment.getAll.useQuery();
@@ -26,12 +27,14 @@ const AdminComments = () => {
     }
   });
 
+  
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     { field: 'body', headerName: 'Comment', width: 200 },
-	{ field: 'idea', headerName: 'Idea', width: 200, renderCell(params) {
-		const idea = (params.formattedValue as Idea)
-		return <Link href={`/ideas/${idea.id}/view`} className={'text-secondary'}>{idea.title}</Link>
+    { field: 'idea', headerName: 'Idea', width: 200, renderCell(params) {
+      const idea = (params.formattedValue as IdeaView)
+      const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
+		return <Link href={`/ideas/${idea.id}/view`} className={'text-secondary'}>{ideaInfo?.title}</Link>
 	},},
 	{ field: 'user', headerName: 'Creador del comentario', width: 200, renderCell(params) {
 		const user = params.formattedValue as User

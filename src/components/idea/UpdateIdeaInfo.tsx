@@ -6,8 +6,8 @@ import { faPlus, faMinus } from '@fortawesome/free-solid-svg-icons';
 import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
-import { IdeaToLanguage, Language } from '@prisma/client';
-import { LanguageInputInfo } from './IdeaUtils';
+import { type Language } from '@prisma/client';
+import { type IdeaLanguageInputInfo } from './IdeaUtils';
 
 const UpdateIdeaInfo = ({
   language,
@@ -16,7 +16,7 @@ const UpdateIdeaInfo = ({
 }: {
   language: Language;
   manageValues: (langId: string, title?: string, description?: string) => void;
-  languageInfo: LanguageInputInfo | undefined
+  languageInfo: IdeaLanguageInputInfo | undefined
 }) => {
 
   const t = useTranslations('UpdateIdea');
