@@ -608,6 +608,9 @@
   "ListRoomInvitation": {
     "approve": "Aceptar",
     "reject": "Rechazar",
-    "publishedIdeas": "Ideas publicadas"
+    "publishedIdeas": "Ideas publicadas: ",
+    "roomRequests": "Solicitudes pendientes",
+    "sinceInvitation": "Hace ",
+    "timeInvitation": " días"
   }
 }

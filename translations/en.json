@@ -608,6 +608,9 @@
   "ListRoomInvitation": {
     "approve": "Accept",
     "reject": "Reject",
-    "publishedIdeas": "Published ideas"
+    "publishedIdeas": "Published ideas: ",
+    "roomRequests": "Pending requests",
+    "sinceInvitation": " ",
+    "timeInvitation": " days ago"
   }
 }
