@@ -3,11 +3,8 @@ import Loader from "@/components/ui-component/Loader";
 import Pagination from "@/components/ui-component/Pagination";
 import { useState } from "react";
 import { useRouter } from "next/router";
-import SelectWithTitle from "../ui-component/SelectWithTitle";
-import { RoomAccess } from "@prisma/client";
 import { useTranslations } from "next-intl";
 import InvitationRoomCard from "../ui-component/InvitationRoomCard";
-import { Breadcrumbs } from "@mui/material";
 import BreadcrumbsIdea from "../ui-component/Breadcrumbs";
 
 // esa es la lista de las invitaciones
@@ -18,12 +15,6 @@ const InvitationRoomList = () => {
     const t = useTranslations("");
 
     const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
-    const [filter, setFilter] = useState<RoomAccess>()
-
-    const filterOptions = [
-        { value: RoomAccess.INVITATION, text: t("optonsRoomAccess.invitation") },
-        { value: RoomAccess.PETITION, text: t("optonsRoomAccess.petition") }
-    ]
 
     const elementsPerPage = 8;
 
@@ -33,6 +24,7 @@ const InvitationRoomList = () => {
     });
 
     const [invitationsRooms, totalInvitationsRooms] = isLoading ? [[], 0] : invitationsRoomsData ?? [[], 0];
+
 
     if (isLoading) {
         return <Loader />;
@@ -46,7 +38,7 @@ const InvitationRoomList = () => {
     return (
         <div className="w-full max-w-6xl">
             <BreadcrumbsIdea />
-            <div className="grid gap-x-4 gap-y-12 grid-cols-2">
+            <div className="grid gap-4 grid-cols-4">
                 {invitationsRooms.map((invitation) => {
                     return <InvitationRoomCard invitation={invitation}/>
                 })}
