@@ -3,7 +3,7 @@ import Loader from "@/components/ui-component/Loader";
 import RoomCard from "@/components/ui-component/RoomCard";
 import type { RoomProps } from "./ViewRoom";
 import Pagination from "@/components/ui-component/Pagination";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { RoomAccess } from "@prisma/client";
@@ -18,6 +18,8 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
     const [filter, setFilter] = useState<RoomAccess>()
 
+    const { data: invitationsListData } = api.invitationRooms.getALL.useQuery({})
+    
     const filterOptions = [
         { value: RoomAccess.DIRECT, text: t("optonsRoomAccess.direct") },
         { value: RoomAccess.INVITATION, text: t("optonsRoomAccess.invitation") },
@@ -25,14 +27,15 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     ]
 
     const elementsPerPage = 8;
-
+    
     const { data: roomsData, isLoading } = api.room.getAll.useQuery({
         take: elementsPerPage,
         skip: currentPage * elementsPerPage,
         filter: filter
     });
-
+    
     const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
+    const [invitationList, invitationCount] = isLoading ? [[], 0] : invitationsListData ?? [[], 0]
 
     if (isLoading) {
         return <Loader />;
@@ -57,7 +60,8 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
             />
             <div className="grid gap-x-4 gap-y-12 grid-cols-2">
                 {rooms.map((room) => {
-                    return <RoomCard key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />
+                    const invitationsOfRoom = invitationList?.filter((invitation) => invitation.roomId === room.id)
+                    return <RoomCard key={`room-${room.id}`} room={room as RoomProps} invitations={invitationsOfRoom} getLanguageId={getLanguageId} />
                 })}
             </div>
             <div className="flex justify-end mt-5">
