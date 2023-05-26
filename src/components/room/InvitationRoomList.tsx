@@ -3,16 +3,14 @@ import Loader from "@/components/ui-component/Loader";
 import Pagination from "@/components/ui-component/Pagination";
 import { useState } from "react";
 import { useRouter } from "next/router";
-import { useTranslations } from "next-intl";
 import InvitationRoomCard from "../ui-component/InvitationRoomCard";
 import BreadcrumbsIdea from "../ui-component/Breadcrumbs";
-
-// esa es la lista de las invitaciones
+import { useTranslations } from "next-intl";
 
 
 const InvitationRoomList = () => {
     const router = useRouter();
-    const t = useTranslations("");
+    const t = useTranslations('ListRoomInvitation')
 
     const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
@@ -38,9 +36,10 @@ const InvitationRoomList = () => {
     return (
         <div className="w-full max-w-6xl">
             <BreadcrumbsIdea />
+            <h2 className="mb-5">{t('roomRequests')}</h2>
             <div className="grid gap-4 grid-cols-4">
                 {invitationsRooms.map((invitation) => {
-                    return <InvitationRoomCard invitation={invitation}/>
+                    return <InvitationRoomCard key={`invitation-${invitation.id}`} invitation={invitation}/>
                 })}
             </div>
             <div className="flex justify-end mt-5">

@@ -3,7 +3,7 @@ import Loader from "@/components/ui-component/Loader";
 import RoomCard from "@/components/ui-component/RoomCard";
 import type { RoomProps } from "./ViewRoom";
 import Pagination from "@/components/ui-component/Pagination";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/router";
 import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { RoomAccess } from "@prisma/client";
@@ -35,7 +35,7 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     });
     
     const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
-    const [invitationList, invitationCount] = isLoading ? [[], 0] : invitationsListData ?? [[], 0]
+    const [invitationList] = isLoading ? [[], 0] : invitationsListData ?? [[], 0]
 
     if (isLoading) {
         return <Loader />;

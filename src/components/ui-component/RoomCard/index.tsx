@@ -8,9 +8,10 @@ import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Button from '../Button';
 import { useRouter } from 'next/router';
 import { type WithLanguageProps } from '@/hof/withLanguage';
+
 import { useMemo, useState } from 'react';
-import { useSession } from "next-auth/react";;
-import { RoomAccess, RoomInvitation } from "@prisma/client";
+import { useSession } from "next-auth/react";
+import { RoomAccess, type RoomInvitation } from "@prisma/client";
 import { api } from "@/utils/api";
 
 const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invitations: RoomInvitation[] } & WithLanguageProps) => {
@@ -18,11 +19,10 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
   const t = useTranslations('RoomList');
   const { data: userSession } = useSession();
   
-  if(!userSession) return null;
-  const [petitionButtton, setPetitionButton] = useState(invitations.map((invitation) => invitation.userId).includes(userSession?.user.id))
+  const [petitionButtton, setPetitionButton] = useState(invitations.map((invitation) => invitation.userId).includes(userSession?.user.id ?? ''))
 
   const goToRoom = (id: string) => {
-    void router.push(`/rooms/${id}/view`);
+    router.push(`/rooms/${id}/view`).catch((err) => console.log(err));
   };
 
   const roomAccessTypeText = {
@@ -34,6 +34,7 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
   const petition = api.invitationRooms.create.useMutation();
 
   const language = getLanguageId();
+  
   const roomInfo = useMemo(() => room?.roomInfo.find((x) => x.languageId === language) || room?.roomInfo[0], [language, room]);
 
   const accessPetition = async (roomId: string, userId: string) => {
@@ -75,7 +76,7 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
                     </span>
                 </div>
                 {userSession && <div className="text-right">
-                    {room.access === RoomAccess.DIRECT ? <Button classButton="text-white" onClick={() => goToRoom(room.id)} label={t("view_room")} /> : <Button classButton="text-white" disabled={petitionButtton} onClick={() => !petitionButtton ? accessPetition(room.id, userSession?.user.id) : null} label={petitionButtton ? t('requestAlready') : t('requestAccess')} />}
+                    {room.access === RoomAccess.DIRECT ? <Button classButton="text-white" onClick={() => goToRoom(room.id)} label={t("view_room")} /> : <Button classButton="text-white" disabled={petitionButtton} onClick={() => void accessPetition(room.id, userSession?.user.id)} label={petitionButtton ? t('requestAlready') : t('requestAccess')} />}
                 </div>}
             </div>
         </div>

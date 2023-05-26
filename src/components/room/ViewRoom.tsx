@@ -3,7 +3,7 @@ import RoomDetail from '@/components/ui-component/RoomDetail';
 import RoomSideBar from '@/components/ui-component/RoomSideBar';
 import { useRouter } from "next/router";
 import { api } from "@/utils/api";
-import type { Room, User, Contest, RoomToLanguage, ContestToLanguage, RoomInvitation } from '@prisma/client';
+import type { Room, User, Contest, RoomToLanguage, ContestToLanguage } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
