@@ -295,12 +295,13 @@ model Room {
   secret         Boolean          @default(false)
   ideas          Idea[]
   users          User[]
-  roomInvtations RoomInvitation[]
+  roomInvitations RoomInvitation[]
 }
 
 model RoomInvitation {
-  id   String     @id @default(cuid())
-  type RoomAccess
+  id        String     @id @default(cuid())
+  type      RoomAccess
+  createdAt DateTime
 
   user   User   @relation(fields: [userId], references: [id])
   userId String
