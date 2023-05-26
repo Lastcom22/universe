@@ -1,0 +1,55 @@
+import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { z } from 'zod';
+
+export const notificationUserRouter = createTRPCRouter({
+  getByUser: protectedProcedure
+    .input(
+      z.object({
+        userId: z.string().optional()
+      })
+    )
+    .query(({ ctx, input }) => {
+      if (!input.userId) return;
+
+      const where = { AND: [{ userId: input.userId }, { seen: false }] };
+      return ctx.prisma.$transaction([ctx.prisma.notificationUser.findMany({ where }), ctx.prisma.notificationUser.count({ where })]);
+    }),
+  createMany: protectedProcedure
+    .input(
+      z.object({
+        users: z.array(z.string()).optional(),
+        link: z.string(),
+        text: z.string(),
+        notificationId: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { users, ...data } = input;
+      if (!users || users.length === 0) return;
+
+      return ctx.prisma.notificationUser.createMany({
+        data: [
+          ...users.map((u) => ({
+            ...data,
+            userId: u
+          }))
+        ]
+      });
+    }),
+  markAsSeen: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const date = new Date()
+      return ctx.prisma.notificationUser.update({
+        data: {
+          seen: true,
+          seenAt: date
+        },
+        where: { id: input.id }
+      });
+    })
+});

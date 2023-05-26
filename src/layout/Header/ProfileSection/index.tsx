@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
-import { Avatar, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
+import { Avatar, ClickAwayListener, Collapse, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
+import NotificationList from '@/components/notification/ListNotification';
+import { api } from '@/utils/api';
 
 const ProfileSection = () => {
   const [open, setOpen] = useState(false);
+  const [openNotifications, setOpenNotifications] = useState(false);
   const { data } = useSession();
 
   const user = data?.user;
@@ -37,9 +40,29 @@ const ProfileSection = () => {
     prevOpen.current = open;
   }, [open]);
 
+  const { data: session } = useSession();
+  const { data: notificationsData, isLoading } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
+  const [notifications, notificationsCount] = isLoading ? [[], 0] : notificationsData ?? [[], 0];
   return (
     <>
-    <FontAwesomeIcon icon={faBell} className='flex cursor-pointer self-center text-secondary bg-white shadow-lg shadow-black-400 rounded-full p-3 hover:bg-secondary hover:text-white duration-200'/>
+      <div className="relative pt-4">
+        <FontAwesomeIcon
+          icon={faBell}
+          className="shadow-black-400 flex cursor-pointer self-center rounded-full bg-white p-3 text-secondary shadow-lg duration-200 hover:bg-secondary hover:text-white"
+          onClick={() => setOpenNotifications((prev) => !prev)}
+        />
+        <div className="absolute top-10 right-0">{notificationsCount}</div>
+      </div>
+      {notificationsCount > 0 && (
+        <Collapse
+          orientation="vertical"
+          in={openNotifications}
+          timeout="auto"
+          className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4"
+        >
+          <NotificationList notifications={notifications} callback={() => setOpenNotifications(false)} />
+        </Collapse>
+      )}
       <Avatar
         src={user?.image ?? ''}
         sx={{
@@ -91,7 +114,13 @@ const ProfileSection = () => {
                         <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={<Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}><Typography variant="body2">Tu perfil</Typography></Link>} />
+                        <ListItemText
+                          primary={
+                            <Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}>
+                              <Typography variant="body2">Tu perfil</Typography>
+                            </Link>
+                          }
+                        />
                       </ListItemButton>
                       <ListItemButton>
                         <ListItemText

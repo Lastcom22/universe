@@ -68,6 +68,7 @@ model User {
   languages          Language[]
   roomInvitation     RoomInvitation[]
   extraFields        ValueExtraField[]
+  notifications      NotificationUser[]
 }
 
 model UserDetails {
@@ -205,7 +206,7 @@ model Comment {
 model Language {
   id           String              @id @default(cuid())
   name         String
-  abbreviation String @unique
+  abbreviation String              @unique
   ideas        Idea[]
   ideasInfo    IdeaToLanguage[]
   contestsInfo ContestToLanguage[]
@@ -370,6 +371,39 @@ model ValueExtraField {
   userId           String
 }
 
+model Notification {
+  id String @id @default(cuid())
+
+  active Boolean
+
+  name String
+  code NotificationCode @unique
+
+  defaultText String
+  emailText        String
+
+  defaultLink String
+
+  sent NotificationUser[]
+}
+
+model NotificationUser {
+  id String @id @default(cuid())
+
+  createdAt DateTime @default(now())
+
+  seen   Boolean   @default(false)
+  seenAt DateTime?
+  text   String
+  link   String
+
+  notificationId String
+  notificacion   Notification @relation(fields: [notificationId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}
+
 enum ContestVisibility {
   PUBLIC
   PRIVATE
@@ -402,4 +436,27 @@ enum RoomAccess {
   DIRECT
   PETITION
   INVITATION
+}
+
+enum NotificationCode {
+  AcceptedContributionOnIdea
+  AddedAsAuthorOnIdea
+  CreateCommentOnIdeaForSubscriber
+  CreateFollower
+  CreateIdeaByFollowed
+  CreateIdeaInRoom
+  DeleteAbuseReportOnComment 
+  DeleteAbuseReportOnIdea 
+  DeleteAbuseReportOnUser
+  IAbandonedRoom
+  ReceiveCommentOnIdea
+  ReceiveContributionOnIdea
+  ReceiveVoteOnIdea
+  RoomAccessRequestAdded
+  RoomAccessRequestRejected
+  RoomMembershipForYouAdded 
+  UpdateIdeaByFollowed
+  UpdateIdeaForSubscriber
+  UpdateIdeaForExperts
+
 }

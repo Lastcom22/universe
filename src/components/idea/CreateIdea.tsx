@@ -19,17 +19,23 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { IdeaState } from '@prisma/client';
+import { IdeaState, NotificationCode } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 
-
-const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
+const CreateIdea = ({
+  toggleToast,
+  uploadFn,
+  checkPermission,
+  setNotificationCode,
+  sendNotification
+}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
 
-  const roomId = router.query.roomId as string
+  const roomId = router.query.roomId as string;
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
@@ -38,18 +44,23 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
-  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([])
+  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([]);
 
   const [loading, setLoading] = useState(false);
 
   const [category, setCategory] = useState<string>('');
   const [language, setLanguage] = useState<string>('');
-  
+
   const [image, setImage] = useState<File[]>([]);
   const [attachment, setAttachment] = useState<File[]>([]);
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>([]);
+
+  //TODO CARLOS PENSAR ESTO
+  setNotificationCode(NotificationCode.AcceptedContributionOnIdea);
+  //TODO CARLOS ESTO ES UNA PRUEBA, HAY QUE REPENSAR
+  const { data: notificationUsers } = api.users.getAll.useQuery();
 
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
@@ -81,17 +92,20 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     );
   }, [usersData]);
 
-  function manageLanguageInputs({langId, title, description}: {langId: string, title?: string, description?: string}){
-    const langInput = languageInputs.find(lang => lang.languageId === langId)
+  function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
+    const langInput = languageInputs.find((lang) => lang.languageId === langId);
 
-    if(!langInput){
-      const input = [...languageInputs, {languageId: langId, info: {title: title, description: description}}]
-      setLanguageInputs(input)
+    if (!langInput) {
+      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }];
+      setLanguageInputs(input);
     } else {
-      const newLangInput = {languageId: langInput.languageId, info: {title: title || langInput.info.title, description: description || langInput.info.description}}
-      const inputClean = languageInputs.filter(lang => lang.languageId !== langId)
-      const input = [...inputClean, newLangInput]
-      setLanguageInputs(input)
+      const newLangInput = {
+        languageId: langInput.languageId,
+        info: { title: title || langInput.info.title, description: description || langInput.info.description }
+      };
+      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
+      const input = [...inputClean, newLangInput];
+      setLanguageInputs(input);
     }
   }
 
@@ -133,7 +147,11 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           attachments: attachmentUrls,
           ...extraParams
         })
-        .then((idea) => router.push(`/ideas/${idea.id}/view`))
+        .then((idea) => {
+          const ideaInfo = languageInputs.find((lang) => lang.languageId === language) ?? languageInputs[0];
+          sendNotification({ users: notificationUsers?.[0].map((x) => x.id) ?? [], info: { objectId: idea.id, objectName: ideaInfo?.info.title } });
+          router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err));
+        })
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     }
@@ -167,17 +185,21 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   };
 
   const isAllowed = checkPermission('create_idea');
-  
+
   return (
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            {languageData?.map(lang => {
-              return <div key={`${lang.id}`}><CreateIdeaInfo language={lang} manageValues={manageLanguageInputs}/></div>
+            {languageData?.map((lang) => {
+              return (
+                <div key={`${lang.id}`}>
+                  <CreateIdeaInfo language={lang} manageValues={manageLanguageInputs} />
+                </div>
+              );
             })}
-              
+
             <TextFieldWithTitle
               title={t('addImage.title')}
               required={false}
@@ -197,7 +219,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
               id="Category-select"
               options={categories}
               subtitle={t('category.subtitle')}
-              />
+            />
             <SelectWithTitle
               title={t('language.title')}
               label={t('language.description')}
@@ -281,4 +303,4 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(CreateIdea)));
+export default withSnackbar(withUploadFile(withPermission(withNotification(CreateIdea))));
