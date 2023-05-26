@@ -1,0 +1,125 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import Button from '@/components/ui-component/Button';
+import Toolbar from '@/components/ui-component/Table/Toolbar';
+import { LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { prisma } from '@/server/db';
+import { getUserLocaleMessages } from '@/utils/messages';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useGridApiRef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem
+} from '@mui/x-data-grid-premium';
+import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import React, { type ReactElement } from 'react';
+import Admin from '..';
+
+const AdminCmsMenu = ({ cmsMenuItems }: { cmsMenuItems: (CmsMenuItem & {translations: CmsMenuItemTranslations & {lang: Language}})[] }) => {
+  const t = useTranslations('AdminCms');
+  const router = useRouter();
+  const apiRef = useGridApiRef();
+
+  const initialState = useKeepGroupedColumnsHidden({
+    apiRef,
+    initialState: {
+      pinnedColumns: {
+        left: ['__check__', 'id']
+      }
+    }
+  });
+
+  const redirect = (url: string) => () => {
+    router.push(url).catch((err) => {
+      console.error(err);
+    });
+  };
+
+  const columns: GridColDef[] = [
+    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    {
+      field: 'title',
+      headerName: 'Title'
+    },
+    {
+      field: 'type',
+      headerName: 'Type'
+    },
+    {
+      field: 'url',
+      headerName: 'Url',
+      renderCell(params) {
+          return <Link className='text-blue-600' href={params.value}>{params.value}</Link>
+      },
+    },
+    {
+      field: 'position',
+      headerName: 'Position'
+    },
+
+    {
+      field: 'actions',
+      type: 'actions',
+      getActions: (params) => [<GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />]
+    }
+  ];
+
+  const createPage = () => {
+    router.push('/admin/cms/menu/create').catch((err) => {
+      console.error(err);
+    });
+  };
+
+  return (
+    <>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+        <Button primary onClick={createPage} label={t('add_menu_item_btn')} />
+        <DataGridPremium
+          apiRef={apiRef}
+          rows={cmsMenuItems ?? []}
+          columns={columns}
+          initialState={initialState}
+          pagination
+          checkboxSelection
+          rowCount={cmsMenuItems.length}
+          columnVisibilityModel={{
+            state: false
+          }}
+          components={{ Toolbar: Toolbar }}
+        />
+      </div>
+    </>
+  );
+};
+
+export default AdminCmsMenu;
+AdminCmsMenu.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+AdminCmsMenu.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, AdminCmsMenu.messages);
+
+  const cmsMenuItems = await prisma.cmsMenuItem.findMany({
+	include: {
+		translations: {
+			include: {
+				lang: true
+			}
+		}
+	}
+  });
+
+  return {
+    props: {
+      messages,
+      cmsMenuItems
+    }
+  };
+}
