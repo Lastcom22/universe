@@ -1,12 +1,11 @@
 import Button from '@/components/ui-component/Button';
-import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { Box, Dialog, DialogActions, DialogContent, DialogTitle, Modal } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef } from '@mui/x-data-grid-premium';
 import type { Page, PageToWidget, Widget } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
@@ -129,7 +128,9 @@ const EditPage = ({
 							position: parseInt(newRow.position)
 						}).then(() => {
 							router.reload()
-						})
+						}).catch((err) => {
+              console.error(err)
+            })
 					}}
 					onProcessRowUpdateError={(err) => {
 						console.log(err);

@@ -4,11 +4,13 @@ import { z } from 'zod';
 
 export const pageRouter = createTRPCRouter({
   create: protectedProcedure.input(z.object({
-    title: z.string()
+    title: z.string(),
+    path: z.string(),
   })).mutation(({ctx, input}) => {
     return ctx.prisma.page.create({
       data: {
-        title: input.title
+        title: input.title,
+        path: input.path,
       }
     })
   }),

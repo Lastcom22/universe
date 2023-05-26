@@ -6,18 +6,23 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { TextField } from '@mui/material';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
 
 const CreatePage = () => {
   const t = useTranslations('AdminCms');
+  const router = useRouter();
   const [title, setTitle] = useState('');
-  const save = api.page.create.useMutation();
+  const [slug, setSlug] = useState('');
+
+  const save = api.pages.create.useMutation();
 
   const handleClick = () => {
     save
       .mutateAsync({
-        title
+        title,
+        path: slug
       })
       .then(() => {
         router.back();
@@ -29,8 +34,9 @@ const CreatePage = () => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white">
+      <div className="h-full min-h-fit w-full flex gap-4 bg-white">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
+        <TextField value={slug} variant="standard" label={t('menu-item-slug')} onChange={(ev) => setSlug(ev.target.value)} />
         <Button label="Add" primary onClick={handleClick} />
       </div>
     </>

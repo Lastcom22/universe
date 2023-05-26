@@ -42,7 +42,7 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={"edit"} label="Edit" onClick={redirect(`cms/edit/${params.id}`)} />
+        <GridActionsCellItem showInMenu key={"edit"} label="Edit" onClick={redirect(`/admin/cms/edit/${params.id}`)} />
       ]
     }
   ];

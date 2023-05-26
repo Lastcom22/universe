@@ -623,6 +623,7 @@
     "menu-item-type-select": "Select Menu Item Type",
     "menu-item-parent-select": "Select Menu Item Parent",
     "menu-item-type-menu-item": "Menu Item",
-    "menu-item-type-ideation": "Ideation"
+    "menu-item-type-ideation": "Ideation",
+    "menu-item-slug": "Slug"
   }
 }

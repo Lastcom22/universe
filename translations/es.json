@@ -623,6 +623,7 @@
     "menu-item-parent-select": "Selecciona el elemento de menu padre",
     "menu-item-type-select": "Selecciona el tipo de elemento de menu",
     "menu-item-type-menu-item": "Elemento de menu",
-    "menu-item-type-ideation": "Ideación"
+    "menu-item-type-ideation": "Ideación",
+    "menu-item-slug": "Ruta"
   }
 }
