@@ -581,7 +581,18 @@
   },
   "ExpertArea": {
     "title": "Expert Area",
-    "tag-advance": "Etiquetar y avanzar de estado"
+    "tag-advance": "Label and advance state",
+    "test": "Test",
+    "review": "Review",
+    "ideas": "ideas",
+    "ideas-in-status": "ideas en estado ",
+    "untested-ideas": "untested ideas",
+    "idea-suggestions": "idea suggestions",
+    "new-ideas": "New ideas",
+    "of-total-ideas-received": "of the total ideas received",
+    "new-comments-on": "New comments on",
+    "new-votes-in": "New votes in",
+    "changed-state": "have changed state"
   }
 
 }

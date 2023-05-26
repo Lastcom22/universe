@@ -12,7 +12,9 @@ export const usersRouter = createTRPCRouter({
         id: ctx.session.user.id
       },
       include: {
-        details: true
+        details: true,
+        ideas: true,
+        categories: true,
       }
     });
   }),
@@ -22,7 +24,9 @@ export const usersRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        details: true
+        details: true,
+        ideas: true,
+        categories: true,
       }
     });
   }),
