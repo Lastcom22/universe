@@ -568,6 +568,8 @@
     "users": "Users",
     "ideas": "Ideas",
     "filterOfPolicyAccess": "Por politica de acceso",
+    "requestAccess": "Request Access",
+    "requestAlready": "You have already requested access",
     "optonsRoomAccess": {
       "direct": "Acceso directo",
       "invitation": "Por invitación",
@@ -602,5 +604,13 @@
   "ListUser": {
     "ideas": "Published ideas: ",
     "users": "Users"
+  },
+  "ListRoomInvitation": {
+    "approve": "Accept",
+    "reject": "Reject",
+    "publishedIdeas": "Published ideas: ",
+    "roomRequests": "Pending requests",
+    "sinceInvitation": " ",
+    "timeInvitation": " days ago"
   }
 }

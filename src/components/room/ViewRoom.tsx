@@ -13,7 +13,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 export type RoomProps = Room & {
     ideas: IdeaView[],
     users: User[],
-    contest: (Contest & {contestInfo: ContestToLanguage[]})[]
+    contest: (Contest & {contestInfo: ContestToLanguage[]})[],
     roomInfo: RoomToLanguage[]
 }
 

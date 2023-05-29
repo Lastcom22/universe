@@ -23,12 +23,18 @@ export const roomRouter = createTRPCRouter({
               ideaInfo: true
             }
           },
+          roomInvitations:{
+            include: {
+              user: true
+            }
+          },
           users: true,
           contest: {
             include: {
               contestInfo: true,
               room: true,
               ideas: {
+                // y esto tmb
                 include: {
                   idea: {
                     include: {
@@ -173,6 +179,27 @@ export const roomRouter = createTRPCRouter({
         data: {
           users: {
             disconnect: { id: user}
+          }
+        },
+        where: {
+          id: input.id
+        }
+      })
+    }),
+    addUserToRoom: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        user: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { user } = input;
+
+      return ctx.prisma.room.update({
+        data: {
+          users: {
+            connect: { id: user}
           }
         },
         where: {
