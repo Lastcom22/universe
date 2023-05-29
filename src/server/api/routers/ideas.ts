@@ -2,21 +2,6 @@ import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { IdeaState } from '@prisma/client';
 
-const zDatesFilter = {
-  startDate: z
-    .object({
-      lte: z.date().optional(),
-      gte: z.date().optional()
-    })
-    .optional(),
-  endDate: z
-    .object({
-      lte: z.date().optional(),
-      gte: z.date().optional()
-    })
-    .optional()
-};
-
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(

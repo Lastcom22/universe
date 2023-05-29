@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
-import type { LifeCycle } from '@prisma/client';
-import NameWithInitial from '../NameWithInitial';
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { IconProp } from '@fortawesome/fontawesome-svg-core';
+import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 
 const CardSummaryIdeas = ({
   icon,
@@ -27,7 +25,6 @@ const CardSummaryIdeas = ({
   numPercent?: number;
   textPercent?: string;
 }) => {
-  const t = useTranslations('ExpertArea');
 
   return (
     <div className="m-1 flex w-1/4 flex-row rounded border bg-white py-3 shadow-md">

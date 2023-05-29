@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type ReactElement } from 'react';
 import Layout from '@/layout/index';
 import { api } from '@/utils/api';
@@ -13,15 +15,15 @@ import { faMagnifyingGlass, faCertificate, faComment, faThumbsUp, faRightLeft } 
 import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
 import CardSummaryIdeas from '@/components/ui-component/CardSummaryIdeas';
 import Button from '@/components/ui-component/Button';
-import { useSession } from 'next-auth/react';
+//import { useSession } from 'next-auth/react';
 
 const ExpertArea = () => {
   const t = useTranslations('ExpertArea');
 
-  const { data: session } = useSession();
-  const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
-  
-  //console.log(userData?.categories)
+  //const { data: session } = useSession();
+
+  //const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
+
 
   const pastDate = new Date();
   pastDate.setDate(pastDate.getDate() - 7);
@@ -61,7 +63,7 @@ const ExpertArea = () => {
   const ideasWithIteractions = lastIdeas?.filter((idea: IdeaView) => lastIdeaToUser?.find((itu) => itu.idea.id === idea.id));
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call
-  const ideasUserCategory = ideasData?.[0].filter((idea: IdeaView) => userData?.categories?.find((category) => category.id === idea.categoryId));
+  //const ideasUserCategory = ideasData?.[0].filter((idea: IdeaView) => userData?.categories?.find((category) => category.id === idea.categoryId));
 
 
   const labels = Array.from(new Set(lifecycles));
