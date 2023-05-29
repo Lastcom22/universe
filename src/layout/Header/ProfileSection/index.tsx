@@ -5,8 +5,10 @@ import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
+import { useTranslations } from 'next-intl';
 
 const ProfileSection = () => {
+  const t = useTranslations(`Header.ProfileSection`);
   const [open, setOpen] = useState(false);
   const { data } = useSession();
 
@@ -82,33 +84,33 @@ const ProfileSection = () => {
                         <ListItemText
                           primary={
                             <Link href={`/admin`}>
-                              <Typography variant="body2">Área de administración</Typography>
+                              <Typography variant="body2">{t('admin-area')}</Typography>
                             </Link>
                           }
                         />
                       </ListItemButton>
                       <ListItemButton>
                         <Link href={`/expert-area`}>
-                          <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
+                          <ListItemText primary={<Typography variant="body2">{t('expert-area')}</Typography>} />
                         </Link>
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={<Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}><Typography variant="body2">Tu perfil</Typography></Link>} />
+                        <ListItemText primary={<Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}><Typography variant="body2">{t('profile')}</Typography></Link>} />
                       </ListItemButton>
                       <ListItemButton>
                         <ListItemText
                           primary={
                             <Link href={`/users/${user?.id ?? ''}/edit`}>
-                              <Typography variant="body2">Ajustes</Typography>
+                              <Typography variant="body2">{t('settings')}</Typography>
                             </Link>
                           }
                         />
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">Ayuda</Typography>} />
+                        <ListItemText primary={<Typography variant="body2">{t('help')}</Typography>} />
                       </ListItemButton>
                       <ListItemButton onClick={handleLogout}>
-                        <ListItemText primary={<Typography variant="body2">Salir</Typography>} />
+                        <ListItemText primary={<Typography variant="body2">{t('exit')}</Typography>} />
                       </ListItemButton>
                     </List>
                   </>

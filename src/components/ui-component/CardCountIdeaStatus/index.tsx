@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
 import type { LifeCycle } from '@prisma/client';
 import NameWithInitial from '../NameWithInitial';

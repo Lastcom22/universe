@@ -25,7 +25,15 @@
       "cms": "Cms",
       "config": "Config",
       "home": "Home"
-    }
+    },
+    "ProfileSection": {
+      "admin-area": "Admin Area",
+      "expert-area": "Expert Area",
+      "profile": "Your profile",
+      "settings": "Settings",
+      "help": "Help",
+      "exit": "Exit"
+  }
   },
   "Ideation": {
     "most_recent": "Most recent",

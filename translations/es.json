@@ -25,6 +25,14 @@
       "cms": "Cms",
       "config": "Configuración",
       "home": "Home"
+    },
+    "ProfileSection": {
+      "admin-area": "Área de administración",
+      "expert-area": "Tu área de experto",
+      "profile": "Tu perfil",
+      "settings": "Ajustes",
+      "help": "Ayuda",
+      "exit": "Salir"
     }
   },
   "Ideation": {
