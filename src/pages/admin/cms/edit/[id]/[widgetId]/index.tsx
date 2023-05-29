@@ -1,20 +1,18 @@
-import Button from '@/components/ui-component/Button';
-import InputText from '@/components/ui-component/InputText';
 import 'react-quill/dist/quill.snow.css';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { Box, InputLabel, Tab, Tabs, Typography } from '@mui/material';
-import type { Language, Page, PageToWidget, Widget } from '@prisma/client';
+import type { Language, PageToWidget, Widget } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React, { useEffect, useState, type ReactElement } from 'react';
+import React, { type ReactElement } from 'react';
 
 import Admin from '../../../';
 import dynamic from 'next/dynamic';
+import type { ContestContent } from '@/components/ui-component/Widgets/Contests';
 
 const SlideVideoWidget = dynamic(() => import('./SlideVideoWidget'));
 const HTMLWidget = dynamic(() => import('./HTMLWidget'), { ssr: false });
@@ -42,7 +40,7 @@ const EditPage = ({
         <SlideVideoWidget
           content={widget.content}
           langs={langs}
-          updateFn={(content) =>
+          updateFn={(content) => {
             update
               .mutateAsync({
                 id: id,
@@ -54,14 +52,14 @@ const EditPage = ({
               })
               .catch((err) => {
                 console.error(err);
-              })
-          }
+              });
+          }}
         />
       ),
       spotlight: (
         <SpotlightWidget
           content={widget.content}
-          updateFn={(content) =>
+          updateFn={(content) => {
             update
               .mutateAsync({
                 id: id,
@@ -73,14 +71,14 @@ const EditPage = ({
               })
               .catch((err) => {
                 console.error(err);
-              })
-          }
+              });
+          }}
         />
       ),
       contests: (
         <ContestsWidget
-          content={widget.content}
-          updateFn={(content) =>
+          content={widget.content as ContestContent}
+          updateFn={(content) => {
             update
               .mutateAsync({
                 id: id,
@@ -92,15 +90,15 @@ const EditPage = ({
               })
               .catch((err) => {
                 console.error(err);
-              })
-          }
+              });
+          }}
         />
       ),
       HTML: (
         <HTMLWidget
           content={widget.content}
           langs={langs}
-          updateFn={(content) =>
+          updateFn={(content) => {
             update
               .mutateAsync({
                 id: id,
@@ -112,8 +110,8 @@ const EditPage = ({
               })
               .catch((err) => {
                 console.error(err);
-              })
-          }
+              });
+          }}
         />
       )
     };

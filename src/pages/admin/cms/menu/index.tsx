@@ -20,7 +20,11 @@ import { useRouter } from 'next/router';
 import React, { type ReactElement } from 'react';
 import Admin from '..';
 
-const AdminCmsMenu = ({ cmsMenuItems }: { cmsMenuItems: (CmsMenuItem & {translations: CmsMenuItemTranslations & {lang: Language}})[] }) => {
+const AdminCmsMenu = ({
+  cmsMenuItems
+}: {
+  cmsMenuItems: (CmsMenuItem & { translations: CmsMenuItemTranslations & { lang: Language } })[];
+}) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const apiRef = useGridApiRef();
@@ -51,11 +55,19 @@ const AdminCmsMenu = ({ cmsMenuItems }: { cmsMenuItems: (CmsMenuItem & {translat
       headerName: 'Type'
     },
     {
+      field: 'createdAt',
+      headerName: 'Created At'
+    },
+    {
       field: 'url',
       headerName: 'Url',
       renderCell(params) {
-          return <Link className='text-blue-600' href={params.value}>{params.value}</Link>
-      },
+        return (
+          <Link className="text-blue-600" href={params.value}>
+            {params.value}
+          </Link>
+        );
+      }
     },
     {
       field: 'position',
@@ -65,7 +77,9 @@ const AdminCmsMenu = ({ cmsMenuItems }: { cmsMenuItems: (CmsMenuItem & {translat
     {
       field: 'actions',
       type: 'actions',
-      getActions: (params) => [<GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />]
+      getActions: (params) => [
+        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />
+      ]
     }
   ];
 
@@ -107,19 +121,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCmsMenu.messages);
 
   const cmsMenuItems = await prisma.cmsMenuItem.findMany({
-	include: {
-		translations: {
-			include: {
-				lang: true
-			}
-		}
-	}
+    include: {
+      translations: {
+        include: {
+          lang: true
+        }
+      }
+    }
   });
+
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  const formattedItems = cmsMenuItems.map((menu) => ({
+    ...menu,
+    createdAt: formatter.format(menu.createdAt),
+    updatedAt: formatter.format(menu.updatedAt)
+  }));
 
   return {
     props: {
       messages,
-      cmsMenuItems
+      cmsMenuItems: formattedItems
     }
   };
 }

@@ -1,9 +1,8 @@
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
 import Loader from '@/components/ui-component/Loader';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle/index';

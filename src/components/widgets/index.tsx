@@ -35,13 +35,13 @@ const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => st
   return widgets.get(widget.type) ?? null;
 };
 
-function Widgets({ getLanguageId }: { getLanguageId: () => string }) {
+function Widgets({ getLanguageId, slug }: { getLanguageId: () => string, slug?: string }) {
   const logger = useMemo(() => getLogger('widgets'), []);
   const route = useRouter();
   const [widgetEntries, setWidgetEntries] = useState<WidgetType[]>([]);
 
   const { data, isLoading } = api.pages.getByPath.useQuery({
-    path: route.basePath.length ? route.basePath : '/'
+    path: slug ?? '/'
   });
 
   useEffect(() => {

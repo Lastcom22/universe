@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { CmsMenuItemType } from '@prisma/client';
@@ -64,8 +67,9 @@ export const cmsMenuItemRouter = createTRPCRouter({
         parent: z.string().optional()
       })
     )
-    .mutation(({ ctx, input }) => {
-      const res = ctx.prisma.cmsMenuItem.update({
+    .mutation(({ ctx, input }) => {      
+      return ctx.prisma.$transaction([
+        ctx.prisma.cmsMenuItem.update({
         where: { id: input.id },
         data: {
           title: input.title,
@@ -79,25 +83,26 @@ export const cmsMenuItemRouter = createTRPCRouter({
                   }
                 }
               }
-            : {}),
-          ...(input.hasOwnProperty('translations') && input.translations
-            ? {
-                translations: {
-                  updateMany: {
-                    data: input.translations.map((tr: { text: string; langId: string }) => ({
-                      text: tr.text,
-                      langId: tr.langId
-                    })),
-                    where: {
-                      itemId: input.id
-                    }
+            : {})          
+        }
+      }),
+      ...(input.hasOwnProperty('translations') && input.translations
+            ? input.translations.map((tr: {text: string, langId: string}) =>
+              ctx.prisma.cmsMenuItemTranslations.update({
+                data: {
+                  text: tr.text,
+                  langId: tr.langId
+                },
+                where: {
+                  itemId_langId: {
+                    itemId:input.id,
+                    langId:tr.langId
                   }
                 }
-              }
-            : {})
-        }
-      });
-      console.log(res)
-      return res
+              })
+            )
+            : [])
+      
+    ]);
     })
 });

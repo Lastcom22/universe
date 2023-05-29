@@ -1,45 +1,17 @@
 import Button from '@/components/ui-component/Button';
 import InputText from '@/components/ui-component/InputText';
 import 'react-quill/dist/quill.snow.css';
-import { Box, InputLabel, Tab, Tabs, Typography } from '@mui/material';
-import type { Language, Page, PageToWidget, Widget } from '@prisma/client';
-import { type GetServerSidePropsContext } from 'next';
+import { InputLabel, Tab, Tabs } from '@mui/material';
+import type { Language } from '@prisma/client';
 import { useTranslations } from 'next-intl';
-import React, { useEffect, useState, type ReactElement } from 'react';
-import htmlEditButton from "quill-html-edit-button";
+import React, { useState } from 'react';
 
 import dynamic from 'next/dynamic';
+import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-function TabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div role="tabpanel" hidden={value !== index} id={`simple-tabpanel-${index}`} aria-labelledby={`simple-tab-${index}`} {...other}>
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
-        </Box>
-      )}
-    </div>
-  );
-}
-
-function a11yProps(index: number) {
-  return {
-    id: `simple-tab-${index}`,
-    'aria-controls': `simple-tabpanel-${index}`
-  };
-}
 
 const SlideVideoWidget = ({ content, langs, updateFn }: { content: any; langs: Language[]; updateFn: (content: any) => void }) => {
   // [{type:'slideVideo', title: {es: "Bienvenido a #Innova", en: "Welcome to #Innova"}}]

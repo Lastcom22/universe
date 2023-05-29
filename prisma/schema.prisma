@@ -212,6 +212,8 @@ model Language {
   roomsInfo    RoomToLanguage[]
   users        User[]
   menuItems    CmsMenuItemTranslations[]
+  pageItems    PageItemToTranslation[]
+  repositoryCategories RepositoryCategoryToTranslation[]
 }
 
 model IdeaTag {
@@ -414,12 +416,90 @@ model Widget {
   pages PageToWidget[]
 }
 
+enum PageTypes {
+  PAGE
+  REPOSITORY
+}
+
 model Page {
   id    String  @id @default(cuid())
   title String
   path  String?
 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @default(now())
+
+  type PageTypes @default(PAGE)
+
   widgets PageToWidget[]
+  repositoryItems PageRepositoryItem[]
+  categories PageRepositoryCategory[]
+}
+
+enum PageRepositoryItemType {
+  LINK
+  ATTACHMENT
+}
+model PageRepositoryItem {
+  id String @id @default(cuid())
+
+  image String?
+  position Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @default(now())
+
+  pageId String
+  page Page @relation(fields: [pageId], references: [id])
+
+  type PageRepositoryItemType @default(LINK)
+  
+  attachments PageRepositoryItemAttachment[]
+  translations PageItemToTranslation[]
+}
+
+model PageRepositoryCategory {
+  id String @id @default(cuid())
+  translations RepositoryCategoryToTranslation[]
+  pageId String
+  page Page @relation(fields: [pageId], references: [id])
+}
+
+model RepositoryCategoryToTranslation {
+  categoryId String
+  category PageRepositoryCategory @relation(fields: [categoryId], references: [id])
+  langId String
+  lang Language @relation(fields: [langId], references: [id])
+  title String
+
+  @@id([categoryId, langId])
+}
+
+model PageItemToTranslation {
+  itemId   String
+  pageItem PageRepositoryItem @relation(fields: [itemId], references: [id])
+  langId   String
+  lang     Language    @relation(fields: [langId], references: [id])
+  title     String
+  body     String
+  url     String?
+
+  @@id([itemId, langId])
+}
+
+model PageRepositoryItemAttachment {
+  id String @id @default(cuid())
+
+  name String
+  size String
+  type String
+  path String
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @default(now())
+
+  itemId String 
+  item PageRepositoryItem @relation(fields: [itemId], references: [id])
 }
 
 model PageToWidget {
@@ -448,6 +528,9 @@ model CmsMenuItem {
   parent       CmsMenuItem?              @relation("parent", fields: [parentId], references: [id])
   children     CmsMenuItem[]             @relation("parent")
   translations CmsMenuItemTranslations[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @default(now())
 }
 
 model CmsMenuItemTranslations {

@@ -39,6 +39,14 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
       headerName: 'Title'
     },
     {
+      field: 'createdAt',
+      headerName: 'Created At'
+    },
+    {
+      field: 'updatedAt',
+      headerName: 'Updated At'
+    },
+    {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
@@ -81,11 +89,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCms.messages);
 
   const pages = await prisma.page.findMany()
+
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  const formattedPages = pages.map((page) => ({
+    ...page,
+    createdAt: formatter.format(page.createdAt),
+    updatedAt: formatter.format(page.updatedAt)
+  }));
   
   return {
     props: {
       messages,
-      pages
+      pages: formattedPages
     }
   };
 }

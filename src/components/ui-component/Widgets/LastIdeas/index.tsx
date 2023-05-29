@@ -3,7 +3,7 @@ import parse, { domToReact, Element } from 'html-react-parser';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { api } from "@/utils/api";
 
-const LastIdeas = ({widget}: {widget: {}}) => {
+const LastIdeas = ({widget}: {widget: {type: string, content: any}}) => {
 	const t = useTranslations('Home')
 	const {data} = api.ideas.getAll.useQuery({
 		take: 4,

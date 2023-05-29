@@ -609,8 +609,12 @@
   "AdminCms": {
     "update_btn": "Actualizar",
     "add_page_btn": "Añadir Pagina",
+    "add_repository_item_btn": "Añadir elemento de repositorio",
+    "select_repository_item_type": "Selecciona el tipo de elemento",
     "add_widget_title": "Widgets",
     "add_menu_item_btn": "Añadir elemento de menu",
+    "add_file_btn": "Añadir archivo a repositorio",
+    "add_link_btn": "Añadir link a repositorio",
     "add_widget_cancel": "Cancel",
     "select_widget": "Selecciona Widget",
     "add_widget_btn": "Añadir Widget",
@@ -624,6 +628,18 @@
     "menu-item-type-select": "Selecciona el tipo de elemento de menu",
     "menu-item-type-menu-item": "Elemento de menu",
     "menu-item-type-ideation": "Ideación",
-    "menu-item-slug": "Ruta"
+    "menu-item-slug": "Ruta",
+    "title": "Titulo",
+    "body": "Cuerpo",
+    "url": "Url",
+    "position": "Posición",
+    "max_100_chars": "Maximo 100 caracteres",
+    "remove_repository_item_title": "Borrando elemento de repositorio",
+    "remove_repository_item": "¿Seguro que quieres borrar '{name}'?",
+    "remove_repository_item_cancel": "Cancelar",
+    "remove_repository_item_remove": "Borrar",
+    "link": {
+      "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
+    } 
   }
 }

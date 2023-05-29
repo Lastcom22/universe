@@ -609,7 +609,11 @@
   "AdminCms": {
     "update_btn": "Update",
     "add_page_btn": "Add Page",
+    "add_repository_item_btn": "Add repository item",
+    "select_repository_item_type": "Select Repository Item Type",
     "add_menu_item_btn": "Add menu item",
+    "add_file_btn": "Add file to repository",
+    "add_link_btn": "Add link to repository",
     "add_widget_title": "Widgets",
     "add_widget_cancel": "Cancel",
     "select_widget": "Select Widget",
@@ -624,6 +628,18 @@
     "menu-item-parent-select": "Select Menu Item Parent",
     "menu-item-type-menu-item": "Menu Item",
     "menu-item-type-ideation": "Ideation",
-    "menu-item-slug": "Slug"
+    "menu-item-slug": "Slug",
+    "title": "Title",
+    "body": "Body",
+    "url": "Url",
+    "position": "position",
+    "max_100_chars": "Max 100 characters",
+    "remove_repository_item_title": "Deleting Repository Item",
+    "remove_repository_item": "Are you sure you want to remove {name}?",
+    "remove_repository_item_cancel": "Cancel",
+    "remove_repository_item_remove": "Remove",
+    "link": {
+      "url_helper": "The URL can be an absolute address (https://example.com/to/path) or relative (/to/path)"
+    } 
   }
 }
