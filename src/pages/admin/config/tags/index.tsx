@@ -26,7 +26,7 @@ const ConfigTags = () => {
       headerName: 'Name',
       width: 300,
       renderCell(params) {
-        return <div className={`bg-[${params.row.color}]`}>{params.value ?? ''}</div>;
+        return <div style={{backgroundColor: params.row.color}} className={`p-2`}>{params.value ?? ''}</div>;
       }
     }
   ];

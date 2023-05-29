@@ -57,6 +57,18 @@ const pages: NavItemType = {
 					title: 'Cities',
 					type: 'item',
 					url: '/admin/config/cities'
+				},
+				{
+					id: 'tags',
+					title: 'Tags',
+					type: 'item',
+					url: '/admin/config/tags'
+				},
+				{
+					id: 'language',
+					title: 'Languages',
+					type: 'item',
+					url: '/admin/config/languages'
 				}
 			]
 		}

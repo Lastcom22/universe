@@ -204,6 +204,7 @@ model Language {
   id           String              @id @default(cuid())
   name         String
   abbreviation String
+  active       Boolean
   ideas        Idea[]
   ideasInfo    IdeaToLanguage[]
   contestsInfo ContestToLanguage[]
