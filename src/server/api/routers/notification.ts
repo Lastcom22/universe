@@ -25,11 +25,12 @@ export const notificationRouter = createTRPCRouter({
           'UpdateIdeaByFollowed',
           'UpdateIdeaForSubscriber',
           'UpdateIdeaForExperts'
-        ]).optional()
+        ]).optional(),
+        active: z.boolean().optional()
       })
     )
     .query(({ ctx, input }) => {
       if(!input.code) return
-      return ctx.prisma.notification.findUniqueOrThrow({ where: { code: input.code } });
+      return ctx.prisma.notification.findFirst({ where: { code: input.code, active: input.active } });
     })
 });

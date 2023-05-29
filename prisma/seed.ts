@@ -174,7 +174,13 @@ async function main() {
   const languageTest = await prisma.language.create({
     data: {
       name: 'Español',
-      abbreviation: 'ES'
+      abbreviation: 'es'
+    }
+  });
+  const language = await prisma.language.create({
+    data: {
+      name: 'English',
+      abbreviation: 'en'
     }
   });
 

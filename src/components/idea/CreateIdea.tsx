@@ -59,8 +59,6 @@ const CreateIdea = ({
 
   //TODO CARLOS PENSAR ESTO
   setNotificationCode(NotificationCode.AcceptedContributionOnIdea);
-  //TODO CARLOS ESTO ES UNA PRUEBA, HAY QUE REPENSAR
-  const { data: notificationUsers } = api.users.getAll.useQuery();
 
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
@@ -149,7 +147,7 @@ const CreateIdea = ({
         })
         .then((idea) => {
           const ideaInfo = languageInputs.find((lang) => lang.languageId === language) ?? languageInputs[0];
-          sendNotification({ users: notificationUsers?.[0].map((x) => {return {id: x.id, email: x.email}}) ?? [], info: { objectId: idea.id, objectName: ideaInfo?.info.title } });
+          sendNotification({ objectId: idea.id, objectName: ideaInfo?.info.title } );
           router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err));
         })
         .catch((err) => console.log(err))
@@ -208,7 +206,7 @@ const CreateIdea = ({
               onChange={onImageUpload}
               inputProps={{ multiple: false, accept: ['image/*'] }}
             />
-
+            
             <SelectWithTitle
               title={t('category.title')}
               label={t('category.description')}

@@ -4,11 +4,9 @@ import { type NotificationCode } from '@prisma/client';
 
 export interface WithNotificationProps {
   sendNotification: ({
-    users,
-    info
+    objectId, objectName
   }: {
-    users: { id: string; email: string | null }[];
-    info: { objectId?: string; objectName?: string };
+    objectId?: string; objectName?: string;
   }) => void;
   setNotificationCode: (code: string) => void;
 }
@@ -39,28 +37,31 @@ const withNotification = <P extends object>(
   const Component = ({ ...props }: Omit<Omit<P, 'setNotificationCode'>, 'sendNotification'>) => {
     const [notificationCode, setNotificationCode] = useState<NotificationCode>();
 
-    const { data: notification } = api.notification.get.useQuery({ code: notificationCode });
+    const { data: notification } = api.notification.get.useQuery({ code: notificationCode, active: true});
 
     const creationMutation = api.notificationUser.createMany.useMutation();
+    const {data: userData, isLoading} = api.users.getAll.useQuery({where: notification?.userQuery})
+    const [users, totalUsers] = isLoading ? [[], 0] : userData ?? [[], 0]; 
+
+    console.log({query: notification?.userQuery})
+    console.log({users})
 
     const sendNotification = ({
-      users,
-      info
+      objectId, objectName
     }: {
-      users: { id: string; email: string }[];
-      info: { objectId?: string; objectName?: string };
+      objectId?: string; objectName?: string;
     }) => {
-      if (!notification || users.length === 0) return;
+      if (!notification || totalUsers === 0) return;
 
-      const [text, textEmail, subject, link] = [notification.defaultText, notification.defaultEmailText, notification.defaultLink, notification.defaultLink].map((x) =>
-        replace(x, [
-          { initial: '%id', final: info.objectId },
-          { initial: '%title', final: info.objectName }
+      const [text, textEmail, subject, link] = [notification.defaultText, notification.defaultEmailText, notification.defaultLink, notification.defaultLink].map((text) =>
+        replace(text, [
+          { initial: '%id', final: objectId },
+          { initial: '%title', final: objectName }
         ])
       );
       creationMutation
-        .mutateAsync({ users: users.map((x) => x.id), link: link ?? '', notificationId: notification.id, text: text ?? '' })
-        .then(() => sendEmail({ users: users.map((x) => x.email), textEmail: textEmail ?? '', link: link ?? '', subject: subject ?? '' }))
+        .mutateAsync({ users: users.map((user) => user.id), link: link ?? '', notificationId: notification.id, text: text ?? '' })
+        .then(() => sendEmail({ users: users.map((user) => user.email), textEmail: textEmail ?? '', link: link ?? '', subject: subject ?? '' }))
         .catch((err) => console.log(err));
     };
 

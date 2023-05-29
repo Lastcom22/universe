@@ -7,7 +7,47 @@ export const usersRouter = createTRPCRouter({
     .input(
       z.object({
         take: z.number().optional(),
-        skip: z.number().optional()
+        skip: z.number().optional(),
+        where: z.object({
+          email: z.object({contains: z.string()}).optional(),
+
+          // Begin filter by experts
+          categories: z.object({
+            some: z.object({
+              id: z.object({
+                in: z.array(z.string()).optional()
+              }).optional()
+            }).optional()
+          }).optional(),
+          // End filter by experts
+
+          // Begin filter by being part of the object
+          OR: z.array(z.object({
+            rooms: z.object({
+              some: z.object({
+                id: z.object({
+                  in: z.array(z.string()).optional()
+                }).optional()
+              }).optional()
+            }).optional(),
+            contests: z.object({
+              some: z.object({
+                id: z.object({
+                  in: z.array(z.string()).optional()
+                }).optional()
+              }).optional()
+            }).optional(),
+            ideas: z.object({
+              some: z.object({
+                id: z.object({
+                  in: z.array(z.string()).optional()
+                }).optional()
+              }).optional()
+            }).optional()
+          })).optional()
+          // End filter by being part of the object
+
+        }).optional()
       }).optional()
     )
     .query(({ ctx, input }) => {
@@ -15,6 +55,7 @@ export const usersRouter = createTRPCRouter({
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
+          where: input?.where,
           include: {
             ideas: true
           }

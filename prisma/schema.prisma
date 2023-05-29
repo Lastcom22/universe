@@ -376,13 +376,14 @@ model Notification {
 
   active Boolean
 
-  name String
-  code NotificationCode @unique
+  name      String
+  code      NotificationCode @unique
+  userQuery Json
 
-  defaultText String
-  defaultEmailText        String
-  defaultSubject        String
-  defaultLink String
+  defaultText      String
+  defaultEmailText String
+  defaultSubject   String
+  defaultLink      String
 
   sent NotificationUser[]
 }
@@ -445,8 +446,8 @@ enum NotificationCode {
   CreateFollower
   CreateIdeaByFollowed
   CreateIdeaInRoom
-  DeleteAbuseReportOnComment 
-  DeleteAbuseReportOnIdea 
+  DeleteAbuseReportOnComment
+  DeleteAbuseReportOnIdea
   DeleteAbuseReportOnUser
   IAbandonedRoom
   ReceiveCommentOnIdea
@@ -454,7 +455,7 @@ enum NotificationCode {
   ReceiveVoteOnIdea
   RoomAccessRequestAdded
   RoomAccessRequestRejected
-  RoomMembershipForYouAdded 
+  RoomMembershipForYouAdded
   UpdateIdeaByFollowed
   UpdateIdeaForSubscriber
   UpdateIdeaForExperts
