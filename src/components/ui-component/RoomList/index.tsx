@@ -7,7 +7,7 @@ const RoomListOfCards = ({rooms, getLanguageId}: {rooms: Room[]} & WithLanguageP
     return (
         <>
             <div className="grid gap-x-4 gap-y-12 grid-cols-2">
-                {rooms.map((room) => {return <RoomCard key={`room-${room.id}`} invitations={[]} room={room as RoomProps} getLanguageId={getLanguageId} />})}
+                {rooms.map((room) => {return <RoomCard key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />})}
             </div>
         </>
     );

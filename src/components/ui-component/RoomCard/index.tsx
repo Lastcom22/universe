@@ -14,12 +14,12 @@ import { useSession } from "next-auth/react";
 import { RoomAccess, type RoomInvitation } from "@prisma/client";
 import { api } from "@/utils/api";
 
-const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invitations: RoomInvitation[] } & WithLanguageProps) => {
+const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invitations?: RoomInvitation[] } & WithLanguageProps) => {
   const router = useRouter();
   const t = useTranslations('RoomList');
   const { data: userSession } = useSession();
   
-  const [petitionButtton, setPetitionButton] = useState(invitations.map((invitation) => invitation.userId).includes(userSession?.user.id ?? ''))
+  const [petitionButtton, setPetitionButton] = useState(invitations?.find((inv) => inv.userId === userSession?.user.id) !== undefined)
 
   const goToRoom = (id: string) => {
     router.push(`/rooms/${id}/view`).catch((err) => console.log(err));
