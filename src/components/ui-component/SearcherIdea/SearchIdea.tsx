@@ -12,7 +12,8 @@ import type {
   LifeCycle,
   Comment as prismaComment,
   LifeCycleGroup,
-  Prisma
+  Prisma,
+  IdeaToLanguage
 } from '@prisma/client';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -34,6 +35,7 @@ type IdeaProps = {
   userInteractions: IdeaToUser[];
   authors: User[];
   tags: IdeaTag[];
+  ideaInfo: IdeaToLanguage[];
 } & Idea;
 
 type LifeCycleProps = {
@@ -57,8 +59,9 @@ const DESC = 'desc';
 function ideaContainsText(text: string) {
   const lowerText = text.toLowerCase();
 
-  return (idea: Idea) => {
-    return idea.title.toLowerCase().includes(lowerText) || idea.description.toLowerCase().includes(lowerText);
+  return (idea: IdeaProps) => {
+    const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]!
+    return ideaInfo.title.toLowerCase().includes(lowerText) || ideaInfo.description.toLowerCase().includes(lowerText);
   };
 }
 
@@ -127,6 +130,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     const newFilteringFields = Object.keys(filteringFields).reduce((acc, f) => {
       return { ...acc, [f]: f === field ? filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f] };
     }, {});
+  
     setFilteringFields(newFilteringFields);
 
     setFilters((old) => {
@@ -154,14 +158,15 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
       setFilters((old) => {
         const newFilters = old.reduce((acc, filter) => {
           if (filter.hasOwnProperty('OR')) {
-            const OR = filter.OR as IdeaWhereInput[];
+            const OR = filter.ideaInfo?.some?.OR as IdeaWhereInput[];
             if (OR.length === 2 && OR[0]!.hasOwnProperty('title') && OR[1]!.hasOwnProperty('description')) {
               return acc;
             }
           }
           return [...acc, filter];
+
         }, [] as IdeaWhereInput[]);
-        return [...newFilters, { OR: [{ title: { contains: value } }, { description: { contains: value } }] }];
+        return [...newFilters, {ideaInfo: {some: { OR: [{ title: { contains: value } }, { description: { contains: value } }] }}}];
       });
     } else {
       const { query } = router;

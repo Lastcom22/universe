@@ -1,5 +1,4 @@
-import { type Idea } from '@prisma/client';
-import type { User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag } from '@prisma/client';
+import type { IdeaToLanguage, Idea, User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -11,13 +10,14 @@ import { faTrophy } from '@fortawesome/free-solid-svg-icons';
 
 
 export type IdeaView = (Idea & {
+	ideaInfo: IdeaToLanguage[];
+	authors: User[];
 	createdBy: User;
 	category: Category;
-	status: LifeCycle;
+	status?: LifeCycle;
 	comments: Comment[];
-	userInteractions: IdeaToUser[];
-	authors: User[];
 	tags: IdeaTag[];
+	userInteractions: IdeaToUser[];
 })
 
 export type LifeCycleGroupView = (LifeCycleGroup & {
@@ -36,6 +36,8 @@ export interface IdeaProps {
 
 const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 
+	const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
+
 	return <div className="rounded border hover:shadow-md">
 		<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
 		<div className={`${winner ? 'bg-violet-900 justify-between flex flex-row':'bg-red-700 justify-items-end'} text-white  rounded-t`} >
@@ -48,8 +50,8 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 		</div>
 		<div className="pt-3 h-60 bg-white px-4">
 			<p className="text-xs h-5">{idea.category.name}</p>
-			<h2 className="text-xl h-16">{idea.title}</h2>
-			<HTMLEllipsis unsafeHTML={idea.description} maxLine={2} ellipsis='...' basedOn='letters'/>
+			<h2 className="text-xl h-16">{ideaInfo?.title}</h2>
+			<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters'/>
 		</div>
 
         <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
@@ -58,7 +60,7 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 				<NameWithInitial name={idea.createdBy?.name || ''} />
             </div>
 			<div className='flex flex-col border-l'>
-				<IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/>
+				{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/> }
 			</div>
         </div>
 		</Link>

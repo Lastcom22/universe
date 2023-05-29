@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react';
 import { api } from '@/utils/api';
 import SearchContest from '@/components/ui-component/SearcherContest/SearchContest';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
-const ListContests = () => {
+const ListContests = ({getLanguageId}: WithLanguageProps) => {
   const [status, setStatus] = useState<string[]>([]);
 
   type DateFilter = { gte?: Date; lte?: Date };
@@ -42,10 +43,10 @@ const ListContests = () => {
 
   return (
     <div className="w-full max-w-6xl">
-      <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} />
+      <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} getLanguageId={getLanguageId} />
     </div>
 
   );
 };
 
-export default ListContests;
+export default withLanguage(ListContests);

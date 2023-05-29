@@ -46,7 +46,8 @@ export const commentRouter = createTRPCRouter({
           include: {
             category: true,
             authors: true,
-            tags: true
+            tags: true,
+            ideaInfo: true
           },
         },
         user: true
@@ -147,4 +148,20 @@ export const commentRouter = createTRPCRouter({
         });
         
     }),
+  getCommentsUser: protectedProcedure
+    .input(
+      z.object({
+        userId: z.string()
+      })
+    )
+    .query(({ctx, input}) => {
+      return ctx.prisma.comment.findMany({
+        where: {
+          userId: input.userId
+        },
+        include: {
+          user: true
+        }
+      })
+    })
 });
