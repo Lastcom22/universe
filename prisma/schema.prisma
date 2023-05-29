@@ -380,8 +380,8 @@ model Notification {
   code NotificationCode @unique
 
   defaultText String
-  emailText        String
-
+  defaultEmailText        String
+  defaultSubject        String
   defaultLink String
 
   sent NotificationUser[]
@@ -458,5 +458,4 @@ enum NotificationCode {
   UpdateIdeaByFollowed
   UpdateIdeaForSubscriber
   UpdateIdeaForExperts
-
 }

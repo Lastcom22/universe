@@ -23,7 +23,7 @@ const NotificationList = ({ notifications, callback }: { notifications: Notifica
         return (
           <>
             <div onClick={() => goToNotificationObject({ id: not.id, link: not.link })}>
-              <p>{not.text}</p>
+              <p className="py-2 text-xs">{not.text}</p>
             </div>
             {index !== notifications.length - 1 && <Divider />}
           </>

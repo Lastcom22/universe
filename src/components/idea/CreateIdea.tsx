@@ -149,7 +149,7 @@ const CreateIdea = ({
         })
         .then((idea) => {
           const ideaInfo = languageInputs.find((lang) => lang.languageId === language) ?? languageInputs[0];
-          sendNotification({ users: notificationUsers?.[0].map((x) => x.id) ?? [], info: { objectId: idea.id, objectName: ideaInfo?.info.title } });
+          sendNotification({ users: notificationUsers?.[0].map((x) => {return {id: x.id, email: x.email}}) ?? [], info: { objectId: idea.id, objectName: ideaInfo?.info.title } });
           router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err));
         })
         .catch((err) => console.log(err))
@@ -199,7 +199,6 @@ const CreateIdea = ({
                 </div>
               );
             })}
-
             <TextFieldWithTitle
               title={t('addImage.title')}
               required={false}

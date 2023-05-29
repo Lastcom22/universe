@@ -45,107 +45,110 @@ const ProfileSection = () => {
   const [notifications, notificationsCount] = isLoading ? [[], 0] : notificationsData ?? [[], 0];
   return (
     <>
-      <div className="relative pt-4">
-        <FontAwesomeIcon
-          icon={faBell}
-          className="shadow-black-400 flex cursor-pointer self-center rounded-full bg-white p-3 text-secondary shadow-lg duration-200 hover:bg-secondary hover:text-white"
-          onClick={() => setOpenNotifications((prev) => !prev)}
+        <div className="relative w-max">    
+          <div className="absolute right-0 pt-4 pr-2">
+            <FontAwesomeIcon
+              icon={faBell}
+              className="flex cursor-pointer self-center w-5 h-5 rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
+              onClick={() => setOpenNotifications((prev) => !prev)}
+              size='lg'
+            />
+            <div className="absolute top-10 left-6 text-xs bg-secondary pl-1 w-4 h-4 rounded-lg text-white">{notificationsCount}</div>
+              {notificationsCount > 0 && (
+                <Collapse
+                  orientation="vertical"
+                  in={openNotifications}
+                  timeout="auto"
+                  className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
+                >
+                  <NotificationList notifications={notifications} callback={() => setOpenNotifications(false)} />
+                </Collapse>
+              )}
+          </div>
+        </div>
+        <Avatar
+          src={user?.image ?? ''}
+          sx={{
+            margin: '8px 0 8px 8px !important',
+            cursor: 'pointer',
+            borderRadius: '27px',
+            transition: 'all .2s ease-in-out'
+          }}
+          ref={anchorRef}
+          aria-controls={open ? 'menu-list-grow' : undefined}
+          aria-haspopup="true"
+          color="inherit"
+          onClick={handleToggle}
+          className="self-center"
         />
-        <div className="absolute top-10 right-0">{notificationsCount}</div>
-      </div>
-      {notificationsCount > 0 && (
-        <Collapse
-          orientation="vertical"
-          in={openNotifications}
-          timeout="auto"
-          className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4"
-        >
-          <NotificationList notifications={notifications} callback={() => setOpenNotifications(false)} />
-        </Collapse>
-      )}
-      <Avatar
-        src={user?.image ?? ''}
-        sx={{
-          margin: '8px 0 8px 8px !important',
-          cursor: 'pointer',
-          borderRadius: '27px',
-          transition: 'all .2s ease-in-out'
-        }}
-        ref={anchorRef}
-        aria-controls={open ? 'menu-list-grow' : undefined}
-        aria-haspopup="true"
-        color="inherit"
-        onClick={handleToggle}
-        className="self-center"
-      />
-      <Popper
-        placement="bottom-end"
-        open={open}
-        anchorEl={anchorRef.current}
-        role={undefined}
-        transition
-        disablePortal
-        modifiers={[
-          {
-            name: 'offset',
-            options: {
-              offset: [0, 14]
+        <Popper
+          placement="bottom-end"
+          open={open}
+          anchorEl={anchorRef.current}
+          role={undefined}
+          transition
+          disablePortal
+          modifiers={[
+            {
+              name: 'offset',
+              options: {
+                offset: [0, 14]
+              }
             }
-          }
-        ]}
-      >
-        {({ TransitionProps }) => (
-          <ClickAwayListener onClickAway={handleClose}>
-            <Transitions in={open} {...TransitionProps}>
-              <Paper>
-                {open && (
-                  <>
-                    <List>
-                      <ListItemButton>
-                        <ListItemText
-                          primary={
-                            <Link href={`/admin`}>
-                              <Typography variant="body2">Área de administración</Typography>
-                            </Link>
-                          }
-                        />
-                      </ListItemButton>
-                      <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
-                      </ListItemButton>
-                      <ListItemButton>
-                        <ListItemText
-                          primary={
-                            <Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}>
-                              <Typography variant="body2">Tu perfil</Typography>
-                            </Link>
-                          }
-                        />
-                      </ListItemButton>
-                      <ListItemButton>
-                        <ListItemText
-                          primary={
-                            <Link href={`/users/${user?.id ?? ''}/edit`}>
-                              <Typography variant="body2">Ajustes</Typography>
-                            </Link>
-                          }
-                        />
-                      </ListItemButton>
-                      <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">Ayuda</Typography>} />
-                      </ListItemButton>
-                      <ListItemButton onClick={handleLogout}>
-                        <ListItemText primary={<Typography variant="body2">Salir</Typography>} />
-                      </ListItemButton>
-                    </List>
-                  </>
-                )}
-              </Paper>
-            </Transitions>
-          </ClickAwayListener>
-        )}
-      </Popper>
-    </>
+          ]}
+        >
+          {({ TransitionProps }) => (
+            <ClickAwayListener onClickAway={handleClose}>
+              <Transitions in={open} {...TransitionProps}>
+                <Paper>
+                  {open && (
+                    <>
+                      <List>
+                        <ListItemButton>
+                          <ListItemText
+                            primary={
+                              <Link href={`/admin`}>
+                                <Typography variant="body2">Área de administración</Typography>
+                              </Link>
+                            }
+                          />
+                        </ListItemButton>
+                        <ListItemButton>
+                          <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
+                        </ListItemButton>
+                        <ListItemButton>
+                          <ListItemText
+                            primary={
+                              <Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}>
+                                <Typography variant="body2">Tu perfil</Typography>
+                              </Link>
+                            }
+                          />
+                        </ListItemButton>
+                        <ListItemButton>
+                          <ListItemText
+                            primary={
+                              <Link href={`/users/${user?.id ?? ''}/edit`}>
+                                <Typography variant="body2">Ajustes</Typography>
+                              </Link>
+                            }
+                          />
+                        </ListItemButton>
+                        <ListItemButton>
+                          <ListItemText primary={<Typography variant="body2">Ayuda</Typography>} />
+                        </ListItemButton>
+                        <ListItemButton onClick={handleLogout}>
+                          <ListItemText primary={<Typography variant="body2">Salir</Typography>} />
+                        </ListItemButton>
+                      </List>
+                    </>
+                  )}
+                </Paper>
+              </Transitions>
+            </ClickAwayListener>
+          )}
+        </Popper>
+      </>
   );
 };
 
