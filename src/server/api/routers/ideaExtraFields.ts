@@ -1,0 +1,54 @@
+import { z } from "zod";
+import { createTRPCRouter, protectedProcedure } from "../trpc";
+import { ExtraFieldType } from "@prisma/client";
+
+export const ideaExtraFieldRouter = createTRPCRouter({
+    getAll: protectedProcedure
+        .query(({ ctx }) => {
+            return ctx.prisma.ideaExtraField.findMany();
+        }),
+    get: protectedProcedure
+        .input(
+            z.object({
+                id: z.string()
+            })
+        )
+        .query(({ ctx, input }) => {
+            return ctx.prisma.ideaExtraField.findUniqueOrThrow({
+                where: { id: input.id }
+            })
+        }),
+    create: protectedProcedure
+        .input(
+            z.object({
+                title: z.string(),
+                description: z.string(),
+                placeholder: z.string(),
+                identification: z.string(),
+                required: z.boolean(),
+                type: z.enum([ExtraFieldType.AUTOCOMPLETE, ExtraFieldType.BOOLEAN, ExtraFieldType.DATE, ExtraFieldType.NUMBER, ExtraFieldType.NUMBER, ExtraFieldType.STRING])
+            })
+        )
+        .mutation(({ ctx, input }) => {
+            return ctx.prisma.ideaExtraField.create({ data: input })
+        }),
+    edit: protectedProcedure
+        .input(
+            z.object({
+                title: z.string(),
+                description: z.string(),
+                placeholder: z.string(),
+                identification: z.string(),
+                required: z.boolean(),
+                type: z.enum([ExtraFieldType.AUTOCOMPLETE, ExtraFieldType.BOOLEAN, ExtraFieldType.DATE, ExtraFieldType.NUMBER, ExtraFieldType.NUMBER, ExtraFieldType.STRING]),
+                id: z.string()
+            })
+        )
+        .mutation(({ ctx, input }) => {
+            const {id, ...data} = input
+            return ctx.prisma.ideaExtraField.update({
+                where: { id: id},
+                data:  data
+            })
+        })
+})

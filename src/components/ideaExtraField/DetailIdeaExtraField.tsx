@@ -1,0 +1,23 @@
+import { api } from "@/utils/api";
+import { useRouter } from "next/router";
+import Button from "../ui-component/Button";
+
+const DetailIdeaExtraField = () => {
+    const router = useRouter();
+    const ideaExtraFieldId = router.query.id as string;
+
+    const editIdeaExtraField = (id: string) => {
+        router.push(`/ideaExtraFields/${id}/edit`)
+    }
+
+    const { data: IdeaExtraFieldData } = api.ideaExtraField.get.useQuery({id: ideaExtraFieldId})
+
+    return(
+        <>
+            {IdeaExtraFieldData?.title}
+            <Button label="editar" onClick={() => editIdeaExtraField(ideaExtraFieldId)} />
+        </>
+    )
+}
+
+export default DetailIdeaExtraField;
