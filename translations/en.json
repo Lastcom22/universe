@@ -536,7 +536,7 @@
     "access": {
       "title": "Access policy",
       "direct": "Direct access",
-      "petition":"By request or invitation",
+      "petition": "By request or invitation",
       "invitation": "By invitation only"
     },
     "secret": {
@@ -593,6 +593,30 @@
     "new-comments-on": "New comments on",
     "new-votes-in": "New votes in",
     "changed-state": "have changed state"
+  },
+  "ViewUser": {
+    "points": "Your points",
+    "views": "Views",
+    "comments": "Comments",
+    "contributions": "Accepted contributions",
+    "ideas": "Published ideas",
+    "featured": "Featured ideas",
+    "winner": "Winner ideas",
+    "favorite": "Favorites",
+    "vote": "Votes",
+    "room": "Room partitipation",
+    "report": "Report as inappropriate",
+    "tab": {
+      "ideas": "Ideas",
+      "rooms": "Rooms",
+      "favorites": "Favorites",
+      "draft": "Drafts",
+      "comments": "Comments"
+    }
+  },
+  "ListUser": {
+    "ideas": "Published ideas: ",
+    "users": "Users"
   }
 
 }

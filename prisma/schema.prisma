@@ -66,6 +66,8 @@ model User {
   rooms              Room[]
   categories         Category[]
   languages          Language[]
+  roomInvitation     RoomInvitation[]
+  extraFields        ValueExtraField[]
 }
 
 model UserDetails {
@@ -204,7 +206,7 @@ model Comment {
 model Language {
   id           String              @id @default(cuid())
   name         String
-  abbreviation String
+  abbreviation String @unique
   ideas        Idea[]
   ideasInfo    IdeaToLanguage[]
   contestsInfo ContestToLanguage[]
@@ -285,15 +287,27 @@ model Category {
 }
 
 model Room {
-  id         String           @id @default(cuid())
-  roomInfo   RoomToLanguage[]
-  contest    Contest[]
-  categories Category[]
-  image      String?
-  access     RoomAccess
-  secret     Boolean          @default(false)
-  ideas      Idea[]
-  users      User[]
+  id             String           @id @default(cuid())
+  roomInfo       RoomToLanguage[]
+  contest        Contest[]
+  categories     Category[]
+  image          String?
+  access         RoomAccess
+  secret         Boolean          @default(false)
+  ideas          Idea[]
+  users          User[]
+  roomInvtations RoomInvitation[]
+}
+
+model RoomInvitation {
+  id   String     @id @default(cuid())
+  type RoomAccess
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+
+  room   Room   @relation(fields: [roomId], references: [id])
+  roomId String
 }
 
 model RoomToLanguage {
@@ -324,6 +338,39 @@ model Permission {
   users      User[]
 }
 
+model UserExtraField {
+  id             String            @id @default(cuid())
+  title          String
+  value          ValueExtraField[]
+  type           ExtraFieldType
+  placeholder    String
+  identification String
+  description    String
+  required       Boolean
+}
+
+model IdeaExtraField {
+  id             String            @id @default(cuid())
+  title          String
+  value          ValueExtraField[]
+  type           ExtraFieldType
+  placeholder    String
+  identification String
+  description    String
+  required       Boolean
+}
+
+model ValueExtraField {
+  id               String         @id @default(cuid())
+  value            String
+  userExtraField   UserExtraField @relation(fields: [userExtraFieldId], references: [id])
+  userExtraFieldId String
+  ideaExtraField   IdeaExtraField @relation(fields: [ideaExtraFieldId], references: [id])
+  ideaExtraFieldId String
+  user             User           @relation(fields: [userId], references: [id])
+  userId           String
+}
+
 enum ContestVisibility {
   PUBLIC
   PRIVATE
@@ -335,6 +382,15 @@ enum RoleName {
   BACKOFFICE
   CMS
   USER
+}
+
+enum ExtraFieldType {
+  STRING
+  LONGTEXT
+  AUTOCOMPLETE
+  DATE
+  NUMBER
+  BOOLEAN
 }
 
 enum IdeaState {

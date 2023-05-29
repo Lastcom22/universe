@@ -28,23 +28,26 @@ export const ideasRouter = createTRPCRouter({
             .object({
               AND: z.array(
                 z.object({
-                  OR: z
-                    .array(
-                      z.object({
-                        title: z
-                          .object({
-                            contains: z.string().optional()
+                  ideaInfo: z.object({
+                    some: z.object({
+                      OR: z
+                        .array(
+                          z.object({
+                            title: z
+                              .object({
+                                contains: z.string().optional()
+                              })
+                              .optional(),
+                            description: z
+                              .object({
+                                contains: z.string().optional()
+                              })
+                              .optional()
                           })
-                          .optional(),
-                        description: z
-                          .object({
-                            contains: z.string().optional()
-                          })
-                          .optional(),
-                        ...zDatesFilter,
-                      })
-                    )
-                    .optional(),
+                        )
+                        .optional()
+                    })
+                  }).optional(),
                   statusId: z.string().optional()
                 })
               )
@@ -75,7 +78,8 @@ export const ideasRouter = createTRPCRouter({
             userInteractions: true,
             createdBy: true,
             authors: true,
-            tags: true
+            tags: true,
+            ideaInfo: true
           }
         }),
         ctx.prisma.idea.count({
@@ -95,15 +99,14 @@ export const ideasRouter = createTRPCRouter({
         userInteractions: true,
         createdBy: true,
         authors: true,
-        tags: true
+        tags: true,
+        ideaInfo: true
       }
     });
   }),
   create: protectedProcedure
     .input(
       z.object({
-        title: z.string(),
-        description: z.string(),
         categoryId: z.string(),
         languageId: z.string(),
         tags: z.array(z.string()),
@@ -111,11 +114,21 @@ export const ideasRouter = createTRPCRouter({
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
         roomId: z.string().optional(),
-        attachments: z.array(z.string()).optional()
+        attachments: z.array(z.string()).optional(),
+        languagesInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              title: z.string().optional(),
+              description: z.string().optional()
+            })
+          })
+        )
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, roomId, languageId, tags, authors, ...data } = input;
+      const { categoryId, roomId, languageId, tags, authors, languagesInfo, ...data } = input;
+
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -162,33 +175,41 @@ export const ideasRouter = createTRPCRouter({
           })
         },
         authors: {
-          connect: [...authors.map(
-            (a) => {
+          connect: [
+            ...authors.map((a) => {
               return { id: a };
-            },
-          ), { id: ctx.session.user.id }]
+            }),
+            { id: ctx.session.user.id }
+          ]
+        },
+        ideaInfo: {
+          createMany: {
+            data: languagesInfo.map((lang) => {
+              return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
+            })
+          }
         }
       };
 
-      const ideaWithRoom = roomId ? {
-        ...idea, 
-        Room: {
-          connect: {
-            id: roomId
+      const ideaWithRoom = roomId
+        ? {
+            ...idea,
+            Room: {
+              connect: {
+                id: roomId
+              }
+            }
           }
-        }
-      } : idea
+        : idea;
 
       return ctx.prisma.idea.create({
-        data: ideaWithRoom
+        data: { ...ideaWithRoom }
       });
     }),
   updateWithContribution: protectedProcedure
     .input(
       z.object({
         id: z.string(),
-        title: z.string(),
-        description: z.string(),
         categoryId: z.string(),
         languageId: z.string(),
         tags: z.array(z.string()),
@@ -201,10 +222,19 @@ export const ideasRouter = createTRPCRouter({
         listToAddTags: z.array(z.string()),
         listToDeleteAuthors: z.array(z.string()),
         listToAddAuthors: z.array(z.string()),
+        languagesInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              title: z.string().optional(),
+              description: z.string().optional()
+            })
+          })
+        )
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, contributionId, ...data } = input;
+      const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
 
       const idea = {
         ...data,
@@ -235,7 +265,9 @@ export const ideasRouter = createTRPCRouter({
               create: { name: t }
             };
           }),
-          disconnect: data.listToDeleteTags?.map((t) => { return { name: t } }),
+          disconnect: data.listToDeleteTags?.map((t) => {
+            return { name: t };
+          })
         },
         authors: {
           connectOrCreate: data.listToAddAuthors.map((a) => {
@@ -244,21 +276,31 @@ export const ideasRouter = createTRPCRouter({
               create: { id: a }
             };
           }),
-          disconnect: data.listToDeleteAuthors?.map((a) => { return { id: a } })
+          disconnect: data.listToDeleteAuthors?.map((a) => {
+            return { id: a };
+          })
         }
       };
 
+      //There is no upsertMany so we have to delete all of them and createMany
+      await ctx.prisma.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+
       await ctx.prisma.idea.update({
         data: {
-          title: data.title,
-          description: data.description,
           categoryId: categoryId,
           languageId: languageId,
           state: data.state,
           image: data.image,
           attachments: data.attachments,
           tags: idea.tags,
-          authors: idea.authors
+          authors: idea.authors,
+          ideaInfo: {
+            createMany: {
+              data: languagesInfo.map((lang) => {
+                return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
+              })
+            }
+          }
         },
         where: {
           id: id
@@ -272,7 +314,7 @@ export const ideasRouter = createTRPCRouter({
         where: {
           id: contributionId
         }
-      })
+      });
     }),
   increaseViews: protectedProcedure
     .input(

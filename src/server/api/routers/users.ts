@@ -3,9 +3,25 @@ import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
 export const usersRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.user.findMany();
-  }),
+  getAll: protectedProcedure
+    .input(
+      z.object({
+        take: z.number().optional(),
+        skip: z.number().optional()
+      }).optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.$transaction([
+        ctx.prisma.user.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          include: {
+            ideas: true
+          }
+        }),
+        ctx.prisma.user.count()
+      ])
+    }),
   me: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.user.findUniqueOrThrow({
       where: {
@@ -25,8 +41,37 @@ export const usersRouter = createTRPCRouter({
       },
       include: {
         details: true,
-        ideas: true,
         categories: true,
+        rooms: true,
+        subscriptions: {
+          include: {
+            idea: {
+              include: {
+                authors: true,
+                createdBy: true,
+                comments: {
+                  include: {
+                    user: true,
+                    idea: true
+                  }
+                },
+                category: true,
+                tags: true,
+                userInteractions: true
+              }
+            }
+          }
+        },
+        ideas: {
+          include: {
+            authors: true,
+            createdBy: true,
+            comments: true,
+            category: true,
+            tags: true,
+            userInteractions: true
+          }
+        }
       }
     });
   }),

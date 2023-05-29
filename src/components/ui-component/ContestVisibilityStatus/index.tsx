@@ -4,9 +4,17 @@ import { faLock, faComments } from '@fortawesome/free-solid-svg-icons';
 import { ContestVisibility } from '@prisma/client';
 import Link from 'next/link';
 import { type ContestProps } from '@/components/contest/DetailContest';
+import { type WithLanguageProps } from '@/hof/withLanguage';
+import { useMemo } from 'react';
 
-export const ContestVisibilityStatus = ({ contest }: { contest: ContestProps }) => {
+export const ContestVisibilityStatus = ({ contest, getLanguageId }: { contest: ContestProps } & WithLanguageProps) => {
   const t = useTranslations('Contest');
+  const language = getLanguageId();
+  
+  const roomInfo = useMemo(() => {
+    return contest?.room?.roomInfo.find((x) => x.languageId === language) || contest?.room?.roomInfo[0];
+  }, [language, contest]);
+
   return (
     <>
       <div className="flex w-full flex-col rounded bg-white  shadow-md">
@@ -25,7 +33,7 @@ export const ContestVisibilityStatus = ({ contest }: { contest: ContestProps }) 
                 <Link href={`/rooms/${contest.room.id}/view`}>
                   <div className="flex w-fit items-center justify-start gap-1 rounded bg-primary px-2 py-1 text-xs text-white hover:bg-secondary duration-300">
                     <FontAwesomeIcon icon={faComments} size="xs" />
-                    {contest.room.name}
+                    {roomInfo?.name}
                   </div>
                 </Link>
               )}

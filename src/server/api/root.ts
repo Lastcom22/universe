@@ -15,6 +15,7 @@ import { contestRouter } from "./routers/contests"
 import { roomRouter } from "./routers/rooms"
 import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
+import { userDetailsRouter } from "./routers/userDetails";
 /**
  * This is the primary router for your server.
  *
@@ -37,7 +38,8 @@ export const appRouter = createTRPCRouter({
   contest: contestRouter,
   room: roomRouter,
   role: roleRouter,
-  permission: permissionRouter
+  permission: permissionRouter,
+  userDetails: userDetailsRouter
 });
 
 // export type definition of API

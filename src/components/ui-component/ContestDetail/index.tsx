@@ -1,22 +1,31 @@
 import parse from 'html-react-parser';
-import { type Contest } from '@prisma/client';
 import Image from 'next/image';
 import Advice from '@/components/ui-component/Advice';
+import { type ContestProps } from '@/components/contest/DetailContest';
+import { type WithLanguageProps } from '@/hof/withLanguage';
+import { useMemo } from 'react';
 
-const ContestDetail = ({ contest }: { contest: Contest }) => {
+const ContestDetail = ({ contest, getLanguageId }: { contest: ContestProps } & WithLanguageProps) => {
+  
+  const language = getLanguageId();
+  
+  const contestInfo = useMemo(() => {
+    return contest?.contestInfo.find((x) => x.languageId === language) || contest?.contestInfo[0];
+  }, [language, contest]);
+
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col">
-        <h2 className=" w-full pt-5 pb-8 text-xl">{contest.title}</h2>
+        <h2 className=" w-full pt-5 pb-8 text-xl">{contestInfo?.title}</h2>
         <div className='bg-white shadow-md'>
-          {contest.image && <Image alt={contest.title} src={contest.image} width={1980} height={1980} className="rounded-t border w-full max-h-96"/>}
+          {contest.image && <Image alt={contestInfo?.title ?? ''} src={contest.image} width={1980} height={1980} className="rounded-t border w-full max-h-96"/>}
           <div className="rounded-b border p-10">
-            <div className="mb-5">{parse(contest.description)}</div>
+            <div className="mb-5">{parse(contestInfo?.description ?? '')}</div>
           </div>
         </div>
       
         <div className='my-5'>
-          {!!contest.additionalInformation  && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 py-4' className='flex-1' advice={contest.additionalInformation}/>}
+          {!!contestInfo?.additionalInformation  && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 py-4' className='flex-1' advice={contestInfo.additionalInformation}/>}
         </div> 
       </div>
     </>

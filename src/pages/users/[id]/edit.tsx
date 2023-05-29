@@ -32,9 +32,9 @@ const Tab = ({
   return (
     <li
       className={`
-        flex-1 cursor-pointer px-5 py-2 text-center
-        hover:bg-slate-600 hover:text-white
-        ${section === sectionTarget ? 'bg-slate-400 font-bold text-white' : 'bg-slate-200'}
+        flex-1 cursor-pointer px-5 py-2 text-center rounded-t
+        hover:bg-slate-100 hover:text-secondary
+        ${section === sectionTarget ? 'bg-slate-100 ' : 'bg-slate-200'}
       `}
       onClick={() => onClick(sectionTarget)}
     >
@@ -62,7 +62,7 @@ const Edit = () => {
 
   return (
     <>
-      <div className="w-1/2">
+      <div className="w-1/2 rounded shadow-md bg-white border p-5">
         <ul className="mb-5 flex list-none">
           <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
           <Tab label="Perfil" onClick={setSection} section={section} sectionTarget={'profile'} />
