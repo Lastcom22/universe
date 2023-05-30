@@ -44,7 +44,7 @@ const ExpertArea = ({checkPermission}: WithPermissionProps) => {
     (acc, idea: IdeaView) => {
       return {
         // get lifecycles ideas
-        lifecycles: [...acc.lifecycles, idea.status?.name],
+        lifecycles: [...acc.lifecycles, idea.status?.name ?? ""],
         //get ideas last week
         lastIdeas: [...acc.lastIdeas, ...(idea.createdAt > pastDate ? [idea] : [])]
       };
@@ -127,7 +127,7 @@ const ExpertArea = ({checkPermission}: WithPermissionProps) => {
   return (
     <>
     {!isAllowed && <NotAuthorized />}
-    {isAllowed && userData?.categories.length > 0 &&  (
+    {isAllowed && (userData?.categories.length ?? 0) > 0 &&  (
       <>
       <div className="mr-5 flex w-full max-w-6xl flex-col p-2">
         <h1 className="mb-5 w-1/4 text-xl">{t('title')}</h1>
