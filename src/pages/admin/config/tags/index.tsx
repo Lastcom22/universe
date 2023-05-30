@@ -10,6 +10,7 @@ import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type Gri
 import { type Tags } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { ClassRegistry } from 'superjson/dist/class-registry';
+import { Button } from '@mui/material';
 
 const ConfigTags = () => {
   const Tags = api.tag.getAll.useQuery();
@@ -34,6 +35,7 @@ const ConfigTags = () => {
 
   return (
     <>
+      <div className='w-full flex justify-end'><Button>Add</Button></div>
       <div className="h-full min-h-fit w-full" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}

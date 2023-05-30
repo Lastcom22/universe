@@ -10,6 +10,7 @@ import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type Gri
 import { type Language } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { ClassRegistry } from 'superjson/dist/class-registry';
+import { Button } from '@mui/material';
 
 const ConfigLanguages = () => {
   const Language = api.language.getAll.useQuery();
