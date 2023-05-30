@@ -42,9 +42,9 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
             )
           }
         />
-      </ListItemButton>
+
       <Collapse in={open} timeout="auto" unmountOnExit>
-        <List
+        <List className='absolute bg-white text-black top-[125%] left-0 shadow-md border-2'
           component="div"
           sx={{
             position: 'relative',
@@ -61,6 +61,8 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
           {menus}
         </List>
       </Collapse>
+      </ListItemButton>
+      
     </>
   );
 };
