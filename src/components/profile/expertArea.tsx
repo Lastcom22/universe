@@ -44,7 +44,7 @@ const ExpertArea = ({checkPermission}: WithPermissionProps) => {
     (acc, idea: IdeaView) => {
       return {
         // get lifecycles ideas
-        lifecycles: [...acc.lifecycles, idea.status.name],
+        lifecycles: [...acc.lifecycles, idea.status?.name],
         //get ideas last week
         lastIdeas: [...acc.lastIdeas, ...(idea.createdAt > pastDate ? [idea] : [])]
       };
