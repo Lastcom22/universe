@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { Avatar, ClickAwayListener, Collapse, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
@@ -6,14 +8,19 @@ import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
+import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 
 const ProfileSection = () => {
+  const t = useTranslations(`Header.ProfileSection`);
   const [open, setOpen] = useState(false);
   const [openNotifications, setOpenNotifications] = useState(false);
   const { data } = useSession();
 
   const user = data?.user;
+
+  const { data: userData } = api.users.get.useQuery({ id: data?.user.id! });
+
   /**
    * anchorRef is used on different components and specifying one type leads to other components throwing an error
    * */
@@ -95,60 +102,59 @@ const ProfileSection = () => {
                 offset: [0, 14]
               }
             }
-          ]}
-        >
-          {({ TransitionProps }) => (
-            <ClickAwayListener onClickAway={handleClose}>
-              <Transitions in={open} {...TransitionProps}>
-                <Paper>
-                  {open && (
-                    <>
-                      <List>
-                        <ListItemButton>
-                          <ListItemText
-                            primary={
-                              <Link href={`/admin`}>
-                                <Typography variant="body2">Área de administración</Typography>
-                              </Link>
-                            }
-                          />
-                        </ListItemButton>
-                        <ListItemButton>
-                          <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
-                        </ListItemButton>
-                        <ListItemButton>
-                          <ListItemText
-                            primary={
-                              <Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}>
-                                <Typography variant="body2">Tu perfil</Typography>
-                              </Link>
-                            }
-                          />
-                        </ListItemButton>
-                        <ListItemButton>
-                          <ListItemText
-                            primary={
-                              <Link href={`/users/${user?.id ?? ''}/edit`}>
-                                <Typography variant="body2">Ajustes</Typography>
-                              </Link>
-                            }
-                          />
-                        </ListItemButton>
-                        <ListItemButton>
-                          <ListItemText primary={<Typography variant="body2">Ayuda</Typography>} />
-                        </ListItemButton>
-                        <ListItemButton onClick={handleLogout}>
-                          <ListItemText primary={<Typography variant="body2">Salir</Typography>} />
-                        </ListItemButton>
-                      </List>
-                    </>
-                  )}
-                </Paper>
-              </Transitions>
-            </ClickAwayListener>
-          )}
-        </Popper>
-      </>
+          
+        ]}
+      >
+        {({ TransitionProps }) => (
+          <ClickAwayListener onClickAway={handleClose}>
+            <Transitions in={open} {...TransitionProps}>
+              <Paper>
+                {open && (
+                  <>
+                    <List>
+                      <ListItemButton>
+                        <ListItemText
+                          primary={
+                            <Link href={`/admin`}>
+                              <Typography variant="body2">{t('admin-area')}</Typography>
+                            </Link>
+                          }
+                        />
+                      </ListItemButton>
+                      { (userData?.categories.length ?? 0) > 0 &&
+                      <ListItemButton>
+                        <Link href={`/expert-area`}>
+                          <ListItemText primary={<Typography variant="body2">{t('expert-area')}</Typography>} />
+                        </Link>
+                      </ListItemButton>
+                      }
+                      <ListItemButton>
+                        <ListItemText primary={<Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}><Typography variant="body2">{t('profile')}</Typography></Link>} />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText
+                          primary={
+                            <Link href={`/users/${user?.id ?? ''}/edit`}>
+                              <Typography variant="body2">{t('settings')}</Typography>
+                            </Link>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText primary={<Typography variant="body2">{t('help')}</Typography>} />
+                      </ListItemButton>
+                      <ListItemButton onClick={handleLogout}>
+                        <ListItemText primary={<Typography variant="body2">{t('exit')}</Typography>} />
+                      </ListItemButton>
+                    </List>
+                  </>
+                )}
+              </Paper>
+            </Transitions>
+          </ClickAwayListener>
+        )}
+      </Popper>
+    </>
   );
 };
 

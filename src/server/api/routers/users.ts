@@ -70,7 +70,8 @@ export const usersRouter = createTRPCRouter({
       },
       include: {
         details: true,
-        ideas: true
+        ideas: true,
+        categories: true,
       }
     });
   }),
@@ -81,6 +82,7 @@ export const usersRouter = createTRPCRouter({
       },
       include: {
         details: true,
+        categories: true,
         rooms: true,
         subscriptions: {
           include: {

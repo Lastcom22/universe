@@ -25,7 +25,15 @@
       "cms": "Cms",
       "config": "Config",
       "home": "Home"
-    }
+    },
+    "ProfileSection": {
+      "admin-area": "Admin Area",
+      "expert-area": "Expert Area",
+      "profile": "Your profile",
+      "settings": "Settings",
+      "help": "Help",
+      "exit": "Exit"
+  }
   },
   "Ideation": {
     "most_recent": "Most recent",
@@ -568,6 +576,8 @@
     "users": "Users",
     "ideas": "Ideas",
     "filterOfPolicyAccess": "Por politica de acceso",
+    "requestAccess": "Request Access",
+    "requestAlready": "You have already requested access",
     "optonsRoomAccess": {
       "direct": "Acceso directo",
       "invitation": "Por invitación",
@@ -578,6 +588,21 @@
       "invitation": "You can only participate in this room via invitation",
       "petition": "You can participate in this room via invitation or requesting access"
     }
+  },
+  "ExpertArea": {
+    "title": "Expert Area",
+    "tag-advance": "Label and advance state",
+    "test": "Test",
+    "review": "Review",
+    "ideas": "ideas",
+    "ideas-in-status": "ideas en estado ",
+    "untested-ideas": "untested ideas",
+    "idea-suggestions": "idea suggestions",
+    "new-ideas": "New ideas",
+    "of-total-ideas-received": "of the total ideas received",
+    "new-comments-on": "New comments on",
+    "new-votes-in": "New votes in",
+    "changed-state": "have changed state"
   },
   "ViewUser": {
     "points": "Your points",
@@ -642,5 +667,14 @@
     "notifications": "Notifications",
     "notification-delete-message": "Are you sure you want to delete the notification?",
     "notification-delete-button": "Delete"
+  },
+  "ListRoomInvitation": {
+    "approve": "Accept",
+    "reject": "Reject",
+    "publishedIdeas": "Published ideas: ",
+    "roomRequests": "Pending requests",
+    "sinceInvitation": " ",
+    "timeInvitation": " days ago"
   }
+
 }

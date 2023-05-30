@@ -64,6 +64,10 @@ async function main() {
     {
       identifier: 'update_room',
       name: 'Update room'
+    },
+    {
+      identifier: 'view_expert_area',
+      name: 'View expert area'
     }
   ]
 

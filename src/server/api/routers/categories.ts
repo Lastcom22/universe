@@ -2,7 +2,12 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
 export const categoryRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.category.findMany();
+    return ctx.prisma.category.findMany({
+      include: {
+          ideas: true,
+          users: true,
+          contests: true,          
+      }});
   }),
   
 });

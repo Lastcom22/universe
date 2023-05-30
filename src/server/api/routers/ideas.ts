@@ -55,8 +55,8 @@ export const ideasRouter = createTRPCRouter({
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
-          where: input?.filters ?? undefined,
           orderBy: input?.sort ?? undefined,
+          where: input?.filters ?? undefined,
           include: {
             category: true,
             status: true,
