@@ -92,20 +92,22 @@ const AdminCmsMenu = ({
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
-        <Button primary onClick={createPage} label={t('add_menu_item_btn')} />
-        <DataGridPremium
-          apiRef={apiRef}
-          rows={cmsMenuItems ?? []}
-          columns={columns}
-          initialState={initialState}
-          pagination
-          checkboxSelection
-          rowCount={cmsMenuItems.length}
-          columnVisibilityModel={{
-            state: false
-          }}
-          components={{ Toolbar: Toolbar }}
-        />
+      <div className='text-right mb-3'>
+          <Button  onClick={createPage} label={t('add_menu_item_btn')} classButton='w-36 text-white' />
+        </div>
+          <DataGridPremium
+            apiRef={apiRef}
+            rows={cmsMenuItems ?? []}
+            columns={columns}
+            initialState={initialState}
+            pagination
+            checkboxSelection
+            rowCount={cmsMenuItems.length}
+            columnVisibilityModel={{
+              state: false
+            }}
+            components={{ Toolbar: Toolbar }}
+          />
       </div>
     </>
   );

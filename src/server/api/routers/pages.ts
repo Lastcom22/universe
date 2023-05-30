@@ -148,6 +148,12 @@ export const pageRouter = createTRPCRouter({
         pageId: z.string(),
         position: z.number().optional(),
         image: z.string().optional(),
+        selectedCategories: z.array(
+          z.object({
+            id: z.string(),
+            label: z.string()
+          })
+        ),
         translations: z
           .array(
             z.object({
@@ -166,22 +172,116 @@ export const pageRouter = createTRPCRouter({
           position: input?.position,
           image: input?.image,
           pageId: input?.pageId,
-          type: 'LINK'
+          type: 'LINK',
+          ...(input.selectedCategories.length
+            ? {
+                categories: {
+                  createMany: {
+                    data: input.selectedCategories.map((cat) => ({ categoryId: cat.id }))
+                  }
+                }
+              }
+            : {})
         }
       });
-      return ctx.prisma.$transaction(
-        input?.translations?.map((tr) =>
-          ctx.prisma.pageItemToTranslation.create({
-            data: {
-              body: tr.body,
-              title: tr.title,
-              url: tr.url ?? undefined,
-              itemId: repositoryItem.id,
-              langId: tr.lang
-            }
+      return ctx.prisma.$transaction([
+        ...(input.translations
+          ? input.translations?.map((tr) =>
+              ctx.prisma.pageItemToTranslation.create({
+                data: {
+                  body: tr.body,
+                  title: tr.title,
+                  ...(tr.url ? { url: tr.url } : {}),
+                  itemId: repositoryItem.id,
+                  langId: tr.lang
+                }
+              })
+            )
+          : [])
+      ]);
+    }),
+  updateRepositoryItem: protectedProcedure
+    .input(
+      z.object({
+        linkId: z.string(),
+        pageId: z.string(),
+        position: z.number().optional(),
+        image: z.string().optional(),
+        selectedCategories: z.array(
+          z.object({
+            id: z.string(),
+            action: z.enum(['ADD', 'DEL'])
           })
-        )
+        ),
+        translations: z
+          .array(
+            z.object({
+              title: z.string(),
+              body: z.string(),
+              url: z.string().optional(),
+              lang: z.string()
+            })
+          )
+          .optional()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const categoriesActions = input.selectedCategories.reduce(
+        (acc, item) => {
+          return {
+            ...acc,
+            createMany: { data: [...acc.createMany.data, { categoryId: item.id }] },
+            deleteMany: [
+              ...acc.deleteMany,
+              ...(item.action === 'DEL'
+                ? [{ categoryId: item.id, itemId: input.linkId }]
+                : ([] as { categoryId: string; itemId: string }[]))
+            ]
+          };
+        },
+        { createMany: { data: [] as { categoryId: string }[] }, deleteMany: [] as { categoryId: string; itemId: string }[] }
       );
+
+      const repositoryItem = await ctx.prisma.pageRepositoryItem.update({
+        where: {
+          id: input.linkId
+        },
+        data: {
+          position: input?.position,
+          image: input?.image,
+          pageId: input?.pageId,
+          type: 'LINK',
+          ...(categoriesActions.createMany.data.length || categoriesActions.deleteMany.length
+            ? {
+                categories: {
+                  ...(categoriesActions.createMany.data.length ? { createMany: categoriesActions.createMany } : {}),
+                  ...(categoriesActions.deleteMany.length ? { deleteMany: categoriesActions.deleteMany } : {})
+                }
+              }
+            : {})
+        }
+      });
+      return ctx.prisma.$transaction([
+        ...(input.translations
+          ? input.translations.map((tr) =>
+              ctx.prisma.pageItemToTranslation.update({
+                where: {
+                  itemId_langId: {
+                    itemId: input.linkId,
+                    langId: tr.lang
+                  }
+                },
+                data: {
+                  body: tr.body,
+                  title: tr.title,
+                  ...(tr.url ? { url: tr.url } : {}),
+                  itemId: repositoryItem.id,
+                  langId: tr.lang
+                }
+              })
+            )
+          : [])
+      ]);
     }),
   addRepositoryFile: protectedProcedure
     .input(
@@ -194,6 +294,12 @@ export const pageRouter = createTRPCRouter({
           type: z.string(),
           path: z.string()
         }),
+        selectedCategories: z.array(
+          z.object({
+            id: z.string(),
+            label: z.string()
+          })
+        ),
         translations: z
           .array(
             z.object({
@@ -211,21 +317,32 @@ export const pageRouter = createTRPCRouter({
         data: {
           position: input?.position,
           pageId: input?.pageId,
-          type: 'ATTACHMENT'
+          type: 'ATTACHMENT',
+          ...(input.selectedCategories.length
+            ? {
+                categories: {
+                  createMany: {
+                    data: input.selectedCategories.map((cat) => ({ categoryId: cat.id }))
+                  }
+                }
+              }
+            : {})
         }
       });
       return ctx.prisma.$transaction([
-        ...input?.translations?.map((tr) =>
-          ctx.prisma.pageItemToTranslation.create({
-            data: {
-              body: tr.body,
-              title: tr.title,
-              url: tr.url ?? undefined,
-              itemId: repositoryItem.id,
-              langId: tr.lang
-            }
-          })
-        ),
+        ...(input.translations
+          ? input.translations?.map((tr) =>
+              ctx.prisma.pageItemToTranslation.create({
+                data: {
+                  body: tr.body,
+                  title: tr.title,
+                  ...(tr.url ? { url: tr.url } : {}),
+                  itemId: repositoryItem.id,
+                  langId: tr.lang
+                }
+              })
+            )
+          : []),
         ctx.prisma.pageRepositoryItemAttachment.create({
           data: {
             name: input.attachment.name,
@@ -237,15 +354,171 @@ export const pageRouter = createTRPCRouter({
         })
       ]);
     }),
+  updateRepositoryFile: protectedProcedure
+    .input(
+      z.object({
+        pageId: z.string(),
+        attachmentId: z.string(),
+        position: z.number().optional(),
+        attachment: z
+          .object({
+            name: z.string(),
+            size: z.string(),
+            type: z.string(),
+            path: z.string()
+          })
+          .optional(),
+        selectedCategories: z.array(
+          z.object({
+            id: z.string(),
+            action: z.enum(['ADD', 'DEL'])
+          })
+        ),
+        translations: z
+          .array(
+            z.object({
+              title: z.string(),
+              body: z.string(),
+              url: z.string().optional(),
+              lang: z.string()
+            })
+          )
+          .optional()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const categoriesActions = input.selectedCategories.reduce(
+        (acc, item) => {
+          return {
+            ...acc,
+            createMany: { data: [...acc.createMany.data, { categoryId: item.id }] },
+            deleteMany: [
+              ...acc.deleteMany,
+              ...(item.action === 'DEL'
+                ? [{ categoryId: item.id, itemId: input.attachmentId }]
+                : ([] as { categoryId: string; itemId: string }[]))
+            ]
+          };
+        },
+        { createMany: { data: [] as { categoryId: string }[] }, deleteMany: [] as { categoryId: string; itemId: string }[] }
+      );
+
+      const repositoryItem = await ctx.prisma.pageRepositoryItem.update({
+        where: {
+          id: input.attachmentId
+        },
+        data: {
+          position: input?.position,
+          pageId: input?.pageId,
+          type: 'ATTACHMENT',
+          ...(categoriesActions.createMany.data.length || categoriesActions.deleteMany.length
+            ? {
+                categories: {
+                  ...(categoriesActions.createMany.data.length ? { createMany: categoriesActions.createMany } : {}),
+                  ...(categoriesActions.deleteMany.length ? { deleteMany: categoriesActions.deleteMany } : {})
+                }
+              }
+            : {}),
+          ...(input.selectedCategories.length
+            ? {
+                categories: {
+                  createMany: {
+                    data: input.selectedCategories.map((cat) => ({ categoryId: cat.id }))
+                  }
+                }
+              }
+            : {})
+        }
+      });
+      return ctx.prisma.$transaction([
+        ...(input.translations
+          ? input.translations?.map((tr) =>
+              ctx.prisma.pageItemToTranslation.update({
+                where: {
+                  itemId_langId: {
+                    itemId: input.attachmentId,
+                    langId: tr.lang
+                  }
+                },
+                data: {
+                  body: tr.body,
+                  title: tr.title,
+                  ...(tr.url ? { url: tr.url } : {}),
+                  itemId: repositoryItem.id,
+                  langId: tr.lang
+                }
+              })
+            )
+          : []),
+        ...(input.attachment
+          ? [
+              ctx.prisma.pageRepositoryItemAttachment.create({
+                data: {
+                  name: input.attachment.name,
+                  size: input.attachment.size,
+                  type: input.attachment.type,
+                  path: input.attachment.path,
+                  itemId: repositoryItem.id
+                }
+              })
+            ]
+          : [])
+      ]);
+    }),
   removeRepositoryItem: protectedProcedure
-    .input(z.object({
-      id: z.string()
-    }))
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.pageRepositoryItem.delete({
         where: {
           id: input.id
         }
       });
+    }),
+  removeRepositoryCategory: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.pageRepositoryCategory.delete({
+        where: {
+          id: input.id
+        }
+      });
+    }),
+  createCategory: protectedProcedure
+    .input(
+      z.object({
+        pageId: z.string(),
+        translations: z.array(
+          z.object({
+            title: z.string(),
+            lang: z.string()
+          })
+        )
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const category = await ctx.prisma.pageRepositoryCategory.create({
+        data: {
+          pageId: input.pageId
+        }
+      });
+      return ctx.prisma.$transaction(
+        input.translations.map((tr) => {
+          return ctx.prisma.repositoryCategoryToTranslation.create({
+            data: {
+              title: tr.title,
+              langId: tr.lang,
+              categoryId: category.id
+            }
+          });
+        })
+      );
     })
 });

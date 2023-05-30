@@ -119,14 +119,21 @@ CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreateMenuItem.messages);
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const cmsMenuItems = await prisma.cmsMenuItem.findMany();
   const languages = await prisma.language.findMany();
+
+  const formattedItems = cmsMenuItems.map((menu) => ({
+    ...menu,
+    createdAt: formatter.format(menu.createdAt),
+    updatedAt: formatter.format(menu.updatedAt)
+  }));
   return {
     props: {
       messages,
       languages,
-      cmsMenuItems
+      cmsMenuItems: formattedItems
     }
   };
 }

@@ -1,13 +1,16 @@
+import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
+import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { api } from '@/utils/api';
+import { extractValueOrDefault, getUpdatedCategories } from '@/utils/cms/utils';
 import { FILETYPES_DOC } from '@/utils/config';
 import { Tab, Tabs, TextField } from '@mui/material';
-import type { Language } from '@prisma/client';
+import type { Language, PageItemToTranslation, PageRepositoryItem, PageRepositoryItemCategory } from '@prisma/client';
 import { useRouter } from 'next/router';
 import { useState, type ChangeEvent } from 'react';
 import TagCategories, { type FullRepositoryCategory } from './TagCategories';
@@ -17,82 +20,117 @@ const AttachmentItem = ({
   pageId,
   categories,
   languages,
+  item,
   toggleToast,
   uploadFn
 }: {
   pageId: string;
-  categories: FullRepositoryCategory[]
+  item?: PageRepositoryItem & { translations: (PageItemToTranslation & { lang: Language })[]; categories: PageRepositoryItemCategory[] };
+  categories: FullRepositoryCategory[];
   t: (str: string) => string;
   languages: Language[];
 } & WithSnackbarProps &
   WithUploadFileProps) => {
-  const [position, setPosition] = useState(0);
   const [tab, setTab] = useState(0);
 
   const [loading, setLoading] = useState(false);
 
+  const translate = useLocalizeOrDefault();
   const router = useRouter();
 
-  const [title, setTitle] = useState(languages.reduce((acc, lan) => ({ ...acc, [lan.abbreviation]: '' }), {} as { [key: string]: string }));
-  const [body, setBody] = useState(languages.reduce((acc, lan) => ({ ...acc, [lan.abbreviation]: '' }), {} as { [key: string]: string }));
+  const defaultSelectedCategory =
+    item?.categories?.map((it) => {
+      const category = categories.find((ct) => ct.id === it.categoryId);
+      return {
+        id: it.categoryId,
+        label: translate<PageItemToTranslation & { lang: Language }>(category!).title
+      };
+    }) ?? [];
+
+  const [selectedCategories, setCategories] = useState<AutocompleteInput[]>(defaultSelectedCategory);
+
+  const translatedDefault = languages.reduce((acc, lan) => ({ ...acc, [lan.abbreviation]: '' }), {} as { [key: string]: string });
+  const [position, setPosition] = useState(item?.position ?? 0);
+  const [title, setTitle] = useState(extractValueOrDefault(item, 'title', translatedDefault));
+  const [body, setBody] = useState(extractValueOrDefault(item, 'body', translatedDefault));
 
   const create = api.pages.addRepositoryFile.useMutation();
+  const update = api.pages.updateRepositoryFile.useMutation();
 
-  const [image, setImage] = useState<File[]>([]);
+  const [file, setFile] = useState<File[]>([]);
 
-  const createLink = async () => {
-
-		setLoading(true);
-    const file = {
-			path: '',
-			name: '',
-			size: '',
-			type: ''
-		}
+  const createFile = async (action: 'ADD' | 'UPD' = 'ADD') => {
+    setLoading(true);
+    const processedFile = {
+      path: '',
+      name: '',
+      size: '',
+      type: ''
+    };
     let withAttachments = true;
 
-    if (image && image.length > 0) {
-			file.name = image[0]?.name ?? ""
-			file.size = `${image[0]?.size ?? ""}`
-			file.type = image[0]?.type ?? ""
+    if (file && file.length > 0) {
+      processedFile.name = file[0]?.name ?? '';
+      processedFile.size = `${file[0]?.size ?? ''}`;
+      processedFile.type = file[0]?.type ?? '';
 
-			file.path =
+      processedFile.path =
         (
-          await uploadFn(image, () => {
+          await uploadFn(file, () => {
             withAttachments = false;
-            toggleToast(t('upload_image_error'));
+            toggleToast(t('upload_file_error'));
           })
         )[0] ?? '';
     }
 
     if (withAttachments) {
       create.reset();
-      await create
-        .mutateAsync({
-          pageId,
-          attachment: file,
-          position,
-          translations: languages.map((lang) => {
-            return {
-              body: body[lang.abbreviation] ?? '',
-              lang: lang.id,
-              title: title[lang.abbreviation] ?? ''
-            };
+      await (action === 'ADD'
+        ? create.mutateAsync({
+            pageId,
+            attachment: processedFile,
+            position,
+            selectedCategories,
+            translations: languages.map((lang) => {
+              return {
+                body: body[lang.abbreviation] ?? '',
+                lang: lang.id,
+                title: title[lang.abbreviation] ?? ''
+              };
+            })
           })
-        })
+        : update.mutateAsync({
+            attachmentId: item!.id,
+            pageId,
+            attachment: processedFile,
+            position,
+            selectedCategories: getUpdatedCategories(selectedCategories, item?.categories ?? []) as { id: string; action: 'ADD' | 'DEL' }[],
+            translations: languages.map((lang) => {
+              return {
+                body: body[lang.abbreviation] ?? '',
+                lang: lang.id,
+                title: title[lang.abbreviation] ?? ''
+              };
+            })
+          })
+      )
         .then(() => router.back())
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     }
   };
 
-  const onImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
+  const updateCategories = (selected: AutocompleteInput[]) => {
+    setCategories(selected);
+  };
+
+  const onfileUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.files as FileList;
 
     if (!value) return;
 
     const fileList = Array.from(value);
-    setImage(fileList);
+    setFile(fileList);
   };
 
   return (
@@ -126,11 +164,12 @@ const AttachmentItem = ({
         id="input-file-attachments"
         inputProps={{ multiple: false, accept: FILETYPES_DOC }}
         required
-        onChange={onImageUpload}
+        onChange={onfileUpload}
       />
-      <TagCategories categories={categories} t={t}/>
+      <TagCategories categories={categories} t={t} selectedCategories={selectedCategories} updateCategories={updateCategories} />
       {loading && <LoadingCircle />}
-      <Button primary disabled={loading} onClick={() => void createLink()} label={t('add_file_btn')} />
+      {item && <Button primary disabled={loading} onClick={() => void createFile('UPD')} label={t('update_file_btn')} />}
+      {!item && <Button primary disabled={loading} onClick={() => void createFile()} label={t('add_file_btn')} />}
     </>
   );
 };

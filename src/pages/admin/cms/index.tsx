@@ -60,20 +60,22 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
-        <Button primary onClick={createPage} label={t("add_page_btn")}/>
-        <DataGridPremium
-          apiRef={apiRef}
-          rows={pages ?? []}
-          columns={columns}
-          initialState={initialState}
-          pagination
-          checkboxSelection
-          rowCount={pages.length}
-          columnVisibilityModel={{
-            state: false
-          }}
-          components={{ Toolbar: Toolbar }}
-        />
+        <div className='text-right mb-3'>
+          <Button onClick={createPage} label={t("add_page_btn")} classButton="w-36 text-white" />
+        </div>
+          <DataGridPremium
+            apiRef={apiRef}
+            rows={pages ?? []}
+            columns={columns}
+            initialState={initialState}
+            pagination
+            checkboxSelection
+            rowCount={pages.length}
+            columnVisibilityModel={{
+              state: false
+            }}
+            components={{ Toolbar: Toolbar }}
+          />
       </div>
     </>
   );

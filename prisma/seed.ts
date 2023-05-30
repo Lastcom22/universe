@@ -274,7 +274,7 @@ async function main() {
         label: 'lastIdeas'
       },
       {
-        name: 'Spotlight Ideas',
+        name: 'Featured Ideas',
         label: 'spotlight'
       },
       {
@@ -293,7 +293,8 @@ async function main() {
   });
   const homePageCMS = await prisma.page.create({
     data: {
-      title: 'Home'
+      title: 'Home',
+      type: 'PAGE',    
     }
   });
 }

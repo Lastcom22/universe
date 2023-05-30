@@ -1,35 +1,66 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
+import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { api } from '@/utils/api';
+import { extractValueOrDefault, getUpdatedCategories } from '@/utils/cms/utils';
 import { Tab, Tabs, TextField } from '@mui/material';
-import type { Language } from '@prisma/client';
+import type { Language, PageItemToTranslation, PageRepositoryItem, PageRepositoryItemCategory } from '@prisma/client';
 import { useRouter } from 'next/router';
 import { useState, type ChangeEvent } from 'react';
 import TagCategories, { type FullRepositoryCategory } from './TagCategories';
 
-const LinkItem = ({ t, pageId, categories, languages, toggleToast, uploadFn }: { pageId: string, categories: FullRepositoryCategory[], t: (str: string) => string; languages: Language[] } & WithSnackbarProps & WithUploadFileProps ) => {
-  const [position, setPosition] = useState(0);
+interface Props extends WithSnackbarProps, WithUploadFileProps {
+  pageId: string;
+  categories: FullRepositoryCategory[];
+  t: (str: string) => string;
+  languages: Language[];
+  item?: PageRepositoryItem & { translations: (PageItemToTranslation & { lang: Language })[]; categories: PageRepositoryItemCategory[] };
+}
+
+const LinkItem = ({ t, pageId, categories, languages, item, toggleToast, uploadFn }: Props) => {
   const [tab, setTab] = useState(0);
 
-  const [loading, setLoading] = useState(false)
+  const translate = useLocalizeOrDefault();
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  const router = useRouter()
+  const translatedDefault = languages.reduce((acc, lan) => ({ ...acc, [lan.abbreviation]: '' }), {} as { [key: string]: string });
 
-  const [title, setTitle] = useState(languages.reduce((acc, lan) => ({ ...acc, [lan.abbreviation]: '' }), {} as { [key: string]: string }));
-  const [body, setBody] = useState(languages.reduce((acc, lan) => ({ ...acc, [lan.abbreviation]: '' }), {} as { [key: string]: string }));
-  const [url, setUrl] = useState(languages.reduce((acc, lan) => ({ ...acc, [lan.abbreviation]: '' }), {} as { [key: string]: string }));
+  const [position, setPosition] = useState(item?.position ?? 0);
+  const [title, setTitle] = useState(extractValueOrDefault(item, 'title', translatedDefault));
+  const [body, setBody] = useState(extractValueOrDefault(item, 'body', translatedDefault));
+  const [url, setUrl] = useState(extractValueOrDefault(item, 'url', translatedDefault));
 
-	const create = api.pages.addRepositoryItem.useMutation()
+  const defaultSelectedCategory =
+    item?.categories?.map((it) => {
+      const category = categories.find((ct) => ct.id === it.categoryId)
+      return {
+        id: it.categoryId,
+        label: translate<PageItemToTranslation & { lang: Language }>(category!).title
+      };
+    }) ?? [];
+
+  const [selectedCategories, setCategories] = useState<AutocompleteInput[]>(defaultSelectedCategory);
+
+  const create = api.pages.addRepositoryItem.useMutation();
+  const update = api.pages.updateRepositoryItem.useMutation();
 
   const [image, setImage] = useState<File[]>([]);
 
-  const createLink = async () => {
-    let imageUrl = '';
-	let withImageSuccess = true;
+  const updateCategories = (selected: AutocompleteInput[]) => {
+    setCategories(selected);
+  };
+
+  const createLink = async (action: 'ADD' | 'UPD' = 'ADD') => {
+    let imageUrl = item?.image ?? '';
+    let withImageSuccess = true;
 
     if (image && image.length > 0) {
       imageUrl =
@@ -41,27 +72,45 @@ const LinkItem = ({ t, pageId, categories, languages, toggleToast, uploadFn }: {
         )[0] ?? '';
     }
 
-	if (withImageSuccess) {
-		create.reset();
-		setLoading(true);
-		await create
-		  .mutateAsync({
-			pageId,
-			image: imageUrl,
-			position,
-			translations: languages.map((lang) => {
-				return {
-					body: body[lang.abbreviation] ?? "",
-					lang: lang.id,
-					title: title[lang.abbreviation] ?? "",
-					url: url[lang.abbreviation] ?? ""
-				}
-			})		
-		  })
-		  .then(() => router.back())
-		  .catch((err) => console.log(err))
-		  .finally(() => setLoading(false));
-	  }
+    if (withImageSuccess) {
+      create.reset();
+      setLoading(true);
+
+      await (action === 'ADD'
+        ? create.mutateAsync({
+            pageId,
+            image: imageUrl,
+            position,
+            selectedCategories,
+            translations: languages.map((lang) => {
+              return {
+                body: body[lang.abbreviation] ?? '',
+                lang: lang.id,
+                title: title[lang.abbreviation] ?? '',
+                url: url[lang.abbreviation] ?? ''
+              };
+            })
+          })
+        : update.mutateAsync({
+            pageId,
+            linkId: item!.id,
+            image: imageUrl,
+            position,
+            selectedCategories: getUpdatedCategories(selectedCategories, item?.categories ?? []) as { id: string; action: 'ADD' | 'DEL' }[],
+            translations: languages.map((lang) => {
+              return {
+                body: body[lang.abbreviation] ?? '',
+                lang: lang.id,
+                title: title[lang.abbreviation] ?? '',
+                url: url[lang.abbreviation] ?? ''
+              };
+            })
+          })
+      )
+        .then(() => router.back())
+        .catch((err) => console.log(err))
+        .finally(() => setLoading(false));
+    }
   };
 
   const onImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -105,7 +154,7 @@ const LinkItem = ({ t, pageId, categories, languages, toggleToast, uploadFn }: {
       })}
 
       <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
-      <TagCategories categories={categories} t={t}/>
+      <TagCategories categories={categories} selectedCategories={selectedCategories} t={t} updateCategories={updateCategories} />
       <TextFieldWithTitle
         type="file"
         id="input-file-link-image"
@@ -113,8 +162,10 @@ const LinkItem = ({ t, pageId, categories, languages, toggleToast, uploadFn }: {
         required
         onChange={onImageUpload}
       />
-	  {loading && <LoadingCircle />}
-      <Button primary disabled={loading} onClick={() => void createLink()} label={t('add_link_btn')} />
+      {item && item.image && <img src={item.image} />}
+      {loading && <LoadingCircle />}
+      {item && <Button primary disabled={loading} onClick={() => void createLink('UPD')} label={t('update_link_btn')} />}
+      {!item && <Button primary disabled={loading} onClick={() => void createLink()} label={t('add_link_btn')} />}
     </>
   );
 };

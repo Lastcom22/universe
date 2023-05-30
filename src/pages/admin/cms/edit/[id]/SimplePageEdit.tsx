@@ -6,20 +6,12 @@ import { DataGridPremium, GridActionsCellItem, type GridColDef } from '@mui/x-da
 import type { Page, PageToWidget, Widget } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
-type WidgetType = PageToWidget & { widget: Widget }
-type PageType = Page & { widgets: WidgetType }
+type WidgetType = PageToWidget & { widget: Widget };
+type PageType = Page & { widgets: WidgetType[] };
 
-const SimplePageEdit = ({
-  id,
-  page,
-  widgets
-}: {
-  id: string;
-  page: PageType;
-  widgets: Widget[];
-}) => {
+const SimplePageEdit = ({ id, page, widgets }: { id: string; page: PageType; widgets: Widget[] }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const update = api.pages.update.useMutation();
@@ -79,7 +71,7 @@ const SimplePageEdit = ({
       field: 'widget',
       headerName: 'Name',
       renderCell(params) {
-        return (params as {value: Widget}).value.name;
+        return (params as { value: Widget }).value.name;
       }
     },
     {
@@ -91,7 +83,7 @@ const SimplePageEdit = ({
       field: 'createdAt',
       headerName: 'Created At',
       renderCell(params) {
-        return new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' }).format(params.value as string);
+        return new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' }).format(params.value as Date);
       }
     },
     {
@@ -110,6 +102,8 @@ const SimplePageEdit = ({
     setOpen(false);
   };
 
+  const formattedRows = useMemo(() => page.widgets.map((w) => ({ ...w, id: w.widgetId })), [page]);
+
   return (
     <>
       <Button
@@ -121,16 +115,17 @@ const SimplePageEdit = ({
       />
       <DataGridPremium
         columns={columns}
-        rows={page.widgets.map((w) => ({ ...w, id: w.widgetId }))}
-        processRowUpdate={(newRow: WidgetType & {id: string}) => {
-          if (isNaN(newRow.position)) {
+        rows={formattedRows}
+        processRowUpdate={(newRow) => {
+          const castedRow = newRow as WidgetType & { id: string };
+          if (isNaN(castedRow.position)) {
             return;
           }
           updateWidget
             .mutateAsync({
-              id: newRow.pageId,
-              widgetId: newRow.widgetId,
-              position: parseInt(newRow.position)
+              id: castedRow.pageId,
+              widgetId: castedRow.widgetId,
+              position: castedRow.position
             })
             .then(() => {
               router.reload();

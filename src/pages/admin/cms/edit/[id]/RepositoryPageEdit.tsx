@@ -1,23 +1,25 @@
 /* eslint-disable @typescript-eslint/no-unsafe-return */
+import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import Button from '@/components/ui-component/Button';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
-import { Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Tab, Tabs, TextField } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid-premium';
-import type { Page, PageRepositoryItem, PageRepositoryItemAttachment, PageItemToTranslation } from '@prisma/client';
+import { Page, PageRepositoryItem, PageRepositoryItemAttachment, PageItemToTranslation, PageTypes } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import EditIcon from '@mui/icons-material/Edit';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 
-type Repository = { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
+export type Repository = { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
 
-const RepositoryPageEdit = ({ id, page }: { id: string; page: Page & Repository }) => {
+const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Repository; setLoading: (it: boolean) => void }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState({ name: '', id: '' });
   const [action, setAction] = useState<'DEL' | null>(null);
 
@@ -30,21 +32,19 @@ const RepositoryPageEdit = ({ id, page }: { id: string; page: Page & Repository 
   };
 
   const doRemove = () => {
-		setOpen(false)
-		setLoading(true)
-		if (selected.id) {
-			deleteMutation
-      .mutateAsync({
-        id: selected.id
-      })
-      .catch((err) => {
-        console.error(err);
-      }).finally(() => {
-				setLoading(false)
-				router.reload()
-			});
-		}
-    
+    setOpen(false);
+    setLoading(true);
+    if (selected.id) {
+      deleteMutation
+        .mutateAsync({ id: selected.id })
+        .catch((err) => {
+          console.error(err);
+        })
+        .finally(() => {
+          setLoading(false);
+          router.reload();
+        });
+    }
   };
 
   const deleteRow = (itemId: string) => {
@@ -90,18 +90,8 @@ const RepositoryPageEdit = ({ id, page }: { id: string; page: Page & Repository 
   ];
 
   return (
-    <>
-      <Button
-        primary
-        label={t('add_repository_item_btn')}
-        onClick={() => {
-          router.push(`${id}/repository`).catch((err) => {
-            console.error(err);
-          });
-        }}
-      />
+    <div className="" style={{ height: 800 }}>
       <DataGridPremium columns={columns} rows={page.repositoryItems} />
-
       {action === 'DEL' && (
         <Dialog open={open} onClose={() => setOpen(false)}>
           <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
@@ -112,7 +102,211 @@ const RepositoryPageEdit = ({ id, page }: { id: string; page: Page & Repository 
           </DialogActions>
         </Dialog>
       )}
-			{loading && <LoadingCircle />}
+    </div>
+  );
+};
+
+const RepositoryCategories = ({
+  id,
+  page,
+  setLoading
+}: {
+  id: string;
+  page: Page & Repository & { categories: FullRepositoryCategory[] };
+  setLoading: (it: boolean) => void;
+}) => {
+  const t = useTranslations();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState({ name: '', id: '' });
+  const [action, setAction] = useState<'DEL' | null>(null);
+  const deleteMutation = api.pages.removeRepositoryCategory.useMutation();
+
+  const doRemove = () => {
+    setOpen(false);
+    setLoading(true);
+    if (selected.id) {
+      deleteMutation
+        .mutateAsync({ id: selected.id })
+        .catch((err) => {
+          console.error(err);
+        })
+        .finally(() => {
+          setLoading(false);
+          router.reload();
+        });
+    }
+  };
+  const deleteRow = (itemId: string) => {
+    setSelected({ id: itemId, name: itemId });
+    setAction('DEL');
+    setOpen(true);
+  };
+
+  const columns: GridColDef[] = [
+    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    {
+      field: 'name',
+      headerName: 'Category',
+      width: 200,
+      filterable: false,
+      pinnable: true,
+      renderCell(params: GridRenderCellParams<PageRepositoryItem & { translations: PageItemToTranslation[] }>) {
+        return params.row.translations.length ? params.row.translations[0]?.title : '';
+      }
+    },
+    {
+      field: 'actions',
+      type: 'actions',
+      headerName: 'Actions',
+      getActions(params) {
+        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string)} />];
+      }
+    }
+  ];
+
+  return (
+    <>
+      <div className="" style={{ height: 800 }}>
+        <DataGridPremium columns={columns} rows={page.categories} />
+      </div>
+      {action === 'DEL' && (
+        <Dialog open={open} onClose={() => setOpen(false)}>
+          <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
+          <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
+          <DialogActions>
+            <Button onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
+            <Button primary onClick={doRemove} label={t('remove_repository_item_remove')} />
+          </DialogActions>
+        </Dialog>
+      )}
+    </>
+  );
+};
+
+const RepositoryDetails = ({
+  id,
+  page,
+  setLoading
+}: {
+  id: string;
+  page: Page & Repository & { categories: FullRepositoryCategory[] };
+  setLoading: (it: boolean) => void;
+}) => {
+  const t = useTranslations('AdminCms');
+  const [title, setTitle] = useState(page.title);
+  const update = api.pages.update.useMutation();
+  const [type, setType] = useState(page.type);
+  const [path, setPath] = useState(page.path);
+
+  const [updating, setUpdating] = useState(false);
+
+  return (
+    <>
+      <IconButton color={updating ? 'secondary' : 'primary'} aria-label="delete" size="small" onClick={() => setUpdating(!updating)}>
+        <EditIcon fontSize="inherit" />
+      </IconButton>
+      {updating && (
+        <Button
+          primary
+          label={t('update_btn')}
+          onClick={() => {
+            setLoading(true);
+            update
+              .mutateAsync({
+                id,
+                title,
+                path: path ?? undefined,
+                type: type
+              })
+              .catch((err) => {
+                console.error(err);
+              })
+              .finally(() => setLoading(false));
+          }}
+        />
+      )}
+      <div className='flex flex-col gap-5'>
+        {!updating && <div className='flex align-middle gap-5'>
+            <h3>{t('page.title')}</h3>
+            <p>{page.title}</p>
+          </div>}
+        {updating && <TextField value={title} onChange={(ev) => setTitle(ev.target.value)} />}
+
+        {!updating && (
+          <div className='flex align-middle gap-5'>
+            <h3>{t('page.path')}</h3>
+            <p>{page.path}</p>
+          </div>
+        )}
+        {updating && <TextField value={path} onChange={(ev) => setPath(ev.target.value)} />}
+
+        {!updating && (
+          <div className='flex align-middle gap-5'>
+            <h3>{t('page.type')}</h3>
+            <p>{type === 'PAGE' ? 'Page' : 'Repository'}</p>
+          </div>
+        )}
+        {<div className='flex align-middle gap-5'>
+          <h3>{t('page.createdAt')}</h3>
+          <p>{page.createdAt as unknown as string}</p>
+        </div>}
+        {<div className='flex align-middle gap-5'>
+          <h3>{t('page.updatedAt')}</h3>
+          <p>{page.updatedAt as unknown as string}</p>
+        </div>}
+      </div>
+      {updating && (
+        <SelectWithTitle
+          id="edit-cms-page-type"
+          options={[
+            { text: 'Page', value: 'PAGE' },
+            { text: 'Repository', value: 'REPOSITORY' }
+          ]}
+          value={type}
+          onChange={(value) => {
+            setType(value as 'PAGE' | 'REPOSITORY');
+          }}
+        />
+      )}
+    </>
+  );
+};
+
+const RepositoryPageEdit = ({ id, page }: { id: string; page: Page & Repository & { categories: FullRepositoryCategory[] } }) => {
+  const t = useTranslations('AdminCms');
+  const router = useRouter();
+
+  const [tab, setTab] = useState(0);
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <>
+      <Button
+        primary
+        classButton='mb-10'
+        label={t('add_repository_item_btn')}
+        onClick={() => {
+          router.push(`${id}/repository`).catch((err) => {
+            console.error(err);
+          });
+        }}
+      />
+      <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
+        <Tab label={t('content')} />
+        <Tab label={t('categories')} />
+        <Tab label={t('details')} />
+      </Tabs>
+      <TabPanel value={tab} index={0}>
+        <RepositoryContents page={page} setLoading={setLoading} id={id} />
+      </TabPanel>
+      <TabPanel value={tab} index={1}>
+        <RepositoryCategories page={page} setLoading={setLoading} id={id} />
+      </TabPanel>
+      <TabPanel value={tab} index={2}>
+        <RepositoryDetails page={page} setLoading={setLoading} id={id} />
+      </TabPanel>
+      {loading && <LoadingCircle />}
     </>
   );
 };

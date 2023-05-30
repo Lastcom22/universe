@@ -1,5 +1,4 @@
-import { useLocale, useTranslations } from 'next-intl';
-import parse, { domToReact, Element } from 'html-react-parser';
+import { useTranslations } from 'next-intl';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
 import {type WidgetType } from '@/components/widgets';
@@ -25,12 +24,14 @@ const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedCon
     return <></>;
   }
   const [ideas, total] = data
+
+
   return (
     <div className="mt-16">
       <h2 className="mb-5 border-b pb-5">{t('featured_ideas_header')}</h2>
       <div className={`grid w-full grid-cols-${total} gap-x-4 gap-y-12`}>
         {ideas.map((idea) => {
-          return <IdeaComponent key={`idea-${idea.id}`} idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />;
+          return <IdeaComponent fullWidth={ideas.length === 1} key={`idea-${idea.id}`} idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />;
         })}
       </div>
     </div>

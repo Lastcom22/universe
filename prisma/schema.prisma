@@ -456,6 +456,16 @@ model PageRepositoryItem {
   
   attachments PageRepositoryItemAttachment[]
   translations PageItemToTranslation[]
+  categories PageRepositoryItemCategory[]
+}
+
+model PageRepositoryItemCategory {
+  itemId String
+  item PageRepositoryItem @relation(fields: [itemId], references: [id])
+  categoryId String
+  category PageRepositoryCategory @relation(fields: [categoryId], references: [id])
+
+  @@id([itemId, categoryId])
 }
 
 model PageRepositoryCategory {
@@ -463,6 +473,7 @@ model PageRepositoryCategory {
   translations RepositoryCategoryToTranslation[]
   pageId String
   page Page @relation(fields: [pageId], references: [id])
+  repositoryItems PageRepositoryItemCategory[]
 }
 
 model RepositoryCategoryToTranslation {

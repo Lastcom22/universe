@@ -1,13 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { lazy, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { useRouter } from 'next/router';
 import { getLogger } from '@/utils/logging/logUtils';
 import { api } from '@/utils/api';
-import { router } from '@trpc/server';
 import Loader from '../ui-component/Loader';
 import withLanguage from '@/hof/withLanguage';
 import type { PageToWidget, Prisma, Widget } from '@prisma/client';
-import {type ContestContent } from '@/components/ui-component/Widgets/Contests';
+import { type ContestContent } from '@/components/ui-component/Widgets/Contests';
 import { type FeaturedContent } from '@/components/ui-component/Widgets/FeaturedIdeas';
 
 const SlideVideo = lazy(() => import('@/components/ui-component/Widgets/SlideVideo'));
@@ -21,23 +19,26 @@ export interface WidgetType {
   content: Prisma.JsonValue;
   position: number;
   widgetId: string;
-  pageId: string
+  pageId: string;
 }
 
 const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => string }) => {
   const widgets = new Map<string, ReactElement>([
-    ['lastIdeas', <LastIdeas key={'lastIdeas'} widget={widget} />],
-    ['slideVideo', <SlideVideo key={'slideVideo'} widget={widget} />],
-    ['HTML', <HTMLWidget key={'HTMLWidget'} widget={widget} />],
-    ['contests', <Contest key={'contests'} widget={widget as WidgetType & {content: ContestContent}} config={config} />],
-    ['spotlight', <FeaturedIdeas key={'contests'} widget={widget as WidgetType & {content: FeaturedContent}} />]
+    ['lastIdeas', <LastIdeas key={`lastIdeas-${widget.widgetId}`} widget={widget} />],
+    ['slideVideo', <SlideVideo key={`slideVideo-${widget.widgetId}`} widget={widget} />],
+    ['HTML', <HTMLWidget key={`HTMLWidget-${widget.widgetId}`} widget={widget} />],
+    [
+      'contests',
+      <Contest key={`contests-${widget.widgetId}`} widget={widget as WidgetType & { content: ContestContent }} config={config} />
+    ],
+    ['spotlight', <FeaturedIdeas key={`featured-${widget.widgetId}`} widget={widget as WidgetType & { content: FeaturedContent }} />]
   ]);
+
   return widgets.get(widget.type) ?? null;
 };
 
-function Widgets({ getLanguageId, slug }: { getLanguageId: () => string, slug?: string }) {
+function Widgets({ getLanguageId, slug }: { getLanguageId: () => string; slug?: string }) {
   const logger = useMemo(() => getLogger('widgets'), []);
-  const route = useRouter();
   const [widgetEntries, setWidgetEntries] = useState<WidgetType[]>([]);
 
   const { data, isLoading } = api.pages.getByPath.useQuery({
@@ -45,12 +46,12 @@ function Widgets({ getLanguageId, slug }: { getLanguageId: () => string, slug?: 
   });
 
   useEffect(() => {
-    if (data) {      
-      setWidgetEntries(
+    if (data) {
+      setWidgetEntries(() =>
         data.widgets
-          .map((w: PageToWidget & {widget: Widget}) => ({
+          .map((w: PageToWidget & { widget: Widget }) => ({
             content: w.content,
-            type: w.widget.label ?? "",
+            type: w.widget.label ?? '',
             position: w.position,
             widgetId: w.widgetId,
             pageId: w.pageId

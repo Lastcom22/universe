@@ -7,15 +7,33 @@ import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Language } from '@prisma/client';
+
+import type {
+  Language,
+  PageItemToTranslation,
+  PageRepositoryItem,
+  PageRepositoryItemCategory,
+} from '@prisma/client';
+import {PageRepositoryItemType} from '@prisma/client'
+
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '../../../..';
 
-const CreateRepositoryItem = ({ languages, pageId, categories }: { languages: Language[], pageId: string, categories: FullRepositoryCategory }) => {
+const CreateRepositoryItem = ({
+  languages,
+  pageId,
+  categories,
+  item
+}: {
+  languages: Language[];
+  pageId: string;
+  categories: FullRepositoryCategory[];
+  item: PageRepositoryItem & { translations: (PageItemToTranslation & { lang: Language })[]; categories: PageRepositoryItemCategory[] };
+}) => {
   const t = useTranslations('AdminCms');
-  const [type, setType] = useState<'LINK' | 'FILE'>('LINK');
+  const [type, setType] = useState<'LINK' | 'FILE'>(item?.type === PageRepositoryItemType.LINK ? 'LINK' : 'FILE');
 
   return (
     <>
@@ -29,8 +47,8 @@ const CreateRepositoryItem = ({ languages, pageId, categories }: { languages: La
         id="select_type_repository_item"
         label={t('select_repository_item_type')}
       />
-      {type === 'LINK' && <LinkItem t={t} languages={languages} pageId={pageId} categories={[]}/>}
-      {type === 'FILE' && <AttachmentItem t={t} languages={languages} pageId={pageId} categories={[]}/>}
+      {type === 'LINK' && <LinkItem t={t} item={item} languages={languages} pageId={pageId} categories={categories} />}
+      {type === 'FILE' && <AttachmentItem t={t} item={item} languages={languages} pageId={pageId} categories={categories} />}
     </>
   );
 };
@@ -45,26 +63,62 @@ CreateRepositoryItem.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreateRepositoryItem.messages);
 
-	const {id} = context.query
+  const { id, item } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
     where: {
-      id: id as string ?? ""
+      id: (id as string) ?? ''
     },
     include: {
-      categories: true
+      categories: {
+        include: {
+          translations: {
+            include: {
+              lang: true
+            }
+          }
+        }
+      },
+      repositoryItems: {
+        include: {
+          translations: {
+            include: {
+              lang: true
+            }
+          },
+          categories: {
+            include: {
+              category: {
+                include: {
+                  translations: {
+                    include: {
+                      lang: true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
-  })
-
+  });
 
   const languages = await prisma.language.findMany();
-
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   return {
     props: {
       messages,
       languages,
-			pageId: id,
-      categories: page.categories
+      pageId: id,
+      categories: page.categories as FullRepositoryCategory[],
+      item: page.repositoryItems
+        .map((it) => ({
+          ...it,
+          createdAt: formatter.format(it.createdAt),
+          updatedAt: formatter.format(it.updatedAt)
+        }))
+        .find((ri) => ri.id === item)
     }
   };
 }

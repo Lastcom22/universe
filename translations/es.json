@@ -614,8 +614,11 @@
     "add_widget_title": "Widgets",
     "add_menu_item_btn": "Añadir elemento de menu",
     "add_file_btn": "Añadir archivo a repositorio",
-    "add_link_btn": "Añadir link a repositorio",
+    "add_link_btn": "Añadir enlace a repositorio",
+    "update_link_btn": "Actualizar enlace",
+    "update_file_btn": "Actualizar archivo",
     "add_widget_cancel": "Cancel",
+    "tag-categories-select":"Selecciona Categoría",
     "select_widget": "Selecciona Widget",
     "add_widget_btn": "Añadir Widget",
     "select_contest_label": "Selecciona Concurso",
@@ -631,6 +634,7 @@
     "menu-item-slug": "Ruta",
     "title": "Titulo",
     "body": "Cuerpo",
+    "name": "Nombre",
     "url": "Url",
     "position": "Posición",
     "max_100_chars": "Maximo 100 caracteres",
@@ -638,8 +642,23 @@
     "remove_repository_item": "¿Seguro que quieres borrar '{name}'?",
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
+    "category": {
+      "create_category": "Creat Categoría",
+      "description":"Categoria"
+    },
+    "featuredIdea": "Idea Destacada",
+    "content": "Contenido",
+    "categories": "Categorias",
+    "details": "Detalles",
+    "page": {
+      "path": "Ruta",
+      "title": "Titulo",
+      "type": "Tipo",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At"
+    },
     "link": {
       "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
-    } 
+    }
   }
 }

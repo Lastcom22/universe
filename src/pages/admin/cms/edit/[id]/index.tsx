@@ -15,7 +15,9 @@ import { useTranslations } from 'next-intl';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '../../';
 import SimplePageEdit from './SimplePageEdit';
-import RepositoryPageEdit from './RepositoryPageEdit';
+import RepositoryPageEdit, { type Repository } from './RepositoryPageEdit';
+import { useRouter } from 'next/router';
+import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 
 const EditPage = ({
   id,
@@ -23,64 +25,29 @@ const EditPage = ({
   widgets
 }: {
   id: string;
-  page: Page & { widgets: PageToWidget & { widget: Widget } };
+  page: Page & { widgets: (PageToWidget & { widget: Widget })[] } & Repository & {categories:FullRepositoryCategory[]};
   widgets: Widget[];
 }) => {
   const t = useTranslations('AdminCms');
-  const update = api.pages.update.useMutation();
+ 
+  const router = useRouter();
 
-  const [title, setTitle] = useState(page.title);
+
   const [type, setType] = useState<string>(page.type === PageTypes.PAGE ? 'PAGE' : 'REPOSITORY');
-  const [path, setPath] = useState(page.path);
-
   const [updating, setUpdating] = useState(false);
 
   return (
     <>
-      <div>
-        <IconButton color={updating ? 'secondary' : 'primary'} aria-label="delete" size="small" onClick={() => setUpdating(!updating)}>
-          <EditIcon fontSize="inherit" />
-        </IconButton>
-        {updating && (
-          <Button
-            primary
-            label={t('update_btn')}
-            onClick={() => {
-              update
-                .mutateAsync({
-                  id,
-                  title,
-                  path: path ?? undefined,
-                  type: type as 'PAGE' | 'REPOSITORY'
-                })
-                .catch((err) => {
-                  console.error(err);
-                });
-            }}
-          />
-        )}
+      <div>        
+        <Button
+          primary
+          label={t('category.create_category')}
+          onClick={() => void router.push(`${id}/categories/create`)}
+        />
+        
       </div>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
-        {!updating && <h1>{page.title}</h1>}
-        {updating && <TextField value={title} onChange={(ev) => setTitle(ev.target.value)} />}
-
-        {!updating && <p>{page.path}</p>}
-        {updating && <TextField value={path} onChange={(ev) => setPath(ev.target.value)} />}
-
-        {!updating && <p>{type === 'PAGE' ? 'Page' : 'Repository'}</p>}
-        {updating && (
-          <SelectWithTitle
-            id="edit-cms-page-type"
-            options={[
-              { text: 'Page', value: 'PAGE' },
-              { text: 'Repository', value: 'REPOSITORY' }
-            ]}
-            value={type}
-            onChange={(value) => {
-              setType(value);
-            }}
-          />
-        )}
+        <h1 className='mb-10'>{page.title}</h1>
         {type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} />}
         {type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} />}
       </div>
@@ -114,9 +81,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           attachments: true,
           translations: true
         }
+      },
+      categories: {
+        include: {
+          translations: {
+            include: {
+              lang: true
+            }
+          }
+        }
       }
     }
   });
+
 
   const widgets = await prisma.widget.findMany();
 
