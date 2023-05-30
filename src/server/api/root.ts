@@ -44,9 +44,8 @@ export const appRouter = createTRPCRouter({
   permission: permissionRouter,
   userDetails: userDetailsRouter,
   notification: notificationRouter,
-  notificationUser: notificationUserRouter
+  notificationUser: notificationUserRouter,
   invitationRooms: inivitationRoomRouter,
-  userDetails: userDetailsRouter
 });
 
 // export type definition of API

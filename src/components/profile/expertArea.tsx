@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useTranslations } from 'next-intl';
