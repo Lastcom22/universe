@@ -22,6 +22,13 @@ const ConfigLanguages = () => {
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 240 },
     {
+      field: 'active',
+      headerName: 'Active',
+      renderCell(params) {
+        return <>{params.value === true ? 'YES' : 'NO'}</>;
+      }
+    },
+    {
       field: 'name',
       headerName: 'Name',
       width: 300,
@@ -30,6 +37,7 @@ const ConfigLanguages = () => {
       }
     },
     { field: 'abbreviation', headerName: 'Abbreviation' }
+    
   ];
   const rows = Language.data;
 

@@ -49,7 +49,7 @@ const pages: NavItemType = {
 		},
 		{
 			id: 'config',
-			title: 'Configuración',
+			title: 'Configuraaaación',
 			type: 'collapse',
 			children: [
 				{

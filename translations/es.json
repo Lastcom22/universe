@@ -25,7 +25,9 @@
       "cms": "Cms",
       "config": "Configuración",
       "home": "Home",
-      "cities": "Ciudades"
+      "cities": "Ciudades",
+      "tags": "Etiquetas",
+      "language": "Idiomas"
     }
   },
   "Ideation": {

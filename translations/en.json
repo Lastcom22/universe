@@ -22,10 +22,12 @@
       "categories": "Categories",
       "comments": "Comments",
       "expert-area": "Expert Area",
-      "cms": "Cms",
-      "config": "Config",
+      "cms": "CMS",
+      "config": "Configuration",
       "home": "Home",
-      "cities": "Cities"
+      "cities": "Cities",
+      "tags": "Tags",
+      "language": "Languages"
     }
   },
   "Ideation": {
