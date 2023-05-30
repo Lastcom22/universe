@@ -157,13 +157,24 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cmsMenuItems = await prisma.cmsMenuItem.findMany();
   const languages = await prisma.language.findMany();
 
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const formattedItems = cmsMenuItems.map((menu) => ({
+    ...menu,
+    createdAt: formatter.format(menu.createdAt),
+    updatedAt: formatter.format(menu.updatedAt)
+  }));
+
+  const formattedMenuItem = {...menuItem, 
+    createdAt: formatter.format(menuItem.createdAt),
+    updatedAt: formatter.format(menuItem.updatedAt),
+  }
   return {
     props: {
       messages,
       id,
-      menuItem,
+      menuItem: formattedMenuItem,
       languages,
-      cmsMenuItems
+      cmsMenuItems: formattedItems
     }
   };
 }

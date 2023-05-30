@@ -76,7 +76,7 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
             }}
             components={{ Toolbar: Toolbar }}
           />
-      </div>
+        </div>
     </>
   );
 };

@@ -693,5 +693,8 @@
     "link": {
       "url_helper": "The URL can be an absolute address (https://example.com/to/path) or relative (/to/path)"
     } 
+  },
+  "Cms": {
+    "open_link": "Open Link"
   }
 }
