@@ -25,7 +25,7 @@ const RoomCard = ({ room, getLanguageId }: { room: RoomProps } & WithLanguagePro
   };
 
   const language = getLanguageId();
-  const roomInfo = useMemo(() => room?.roomInfo.find((x) => x.languageId === language) || room?.roomInfo[0], [language, room]);
+  const roomInfo = useMemo(() => room?.roomInfo.find((x) => x.languageId === language) ?? room?.roomInfo[0], [language, room]);
 
   return (
       <div className="rounded shadow-md bg-white border relative">

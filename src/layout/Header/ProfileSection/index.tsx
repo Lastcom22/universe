@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
-import NotificationList from '@/components/notification/ListNotification';
+import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { api } from '@/utils/api';
 
 const ProfileSection = () => {
@@ -61,7 +61,7 @@ const ProfileSection = () => {
                   timeout="auto"
                   className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
                 >
-                  <NotificationList notifications={notifications} callback={() => setOpenNotifications(false)} />
+                  <WidgetNotificationList notifications={notifications} callback={() => setOpenNotifications(false)} />
                 </Collapse>
               )}
           </div>

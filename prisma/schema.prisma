@@ -211,6 +211,7 @@ model Language {
   ideasInfo    IdeaToLanguage[]
   contestsInfo ContestToLanguage[]
   roomsInfo    RoomToLanguage[]
+  notificationsInfo NotificationToLanguage[]
   users        User[]
 }
 
@@ -380,12 +381,23 @@ model Notification {
   code      NotificationCode @unique
   userQuery Json
 
+  info NotificationToLanguage[]
+  sent NotificationUser[]
+}
+
+model NotificationToLanguage {
+  id String @id @default(cuid())
+  
   defaultText      String
   defaultEmailText String
   defaultSubject   String
   defaultLink      String
 
-  sent NotificationUser[]
+  notificationId String
+  notification   Notification   @relation(fields: [notificationId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
 }
 
 model NotificationUser {

@@ -1,36 +1,69 @@
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import NotAuthorized from '../ui-component/NotAuthorized';
 import { api } from '@/utils/api';
-import { Divider } from '@mui/material';
-import { type NotificationUser } from '@prisma/client';
+import { List, ListItem, ListItemText } from '@mui/material';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPencil, faEye } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
+import { useTranslations } from 'next-intl';
 
-const NotificationList = ({ notifications, callback }: { notifications: NotificationUser[]; callback: () => void }) => {
+const ListNotification = ({ checkPermission }: WithPermissionProps) => {
+  const t = useTranslations('Notifications');
   const router = useRouter();
 
-  const goToNotificationObject = ({ id, link }: { id: string; link: string }) => {
-    router
-      .push(link)
-      .then(() => {
-        callback();
-        markAsSeen.mutateAsync({ id: id }).catch((err) => console.log(err));})
-      .catch((err) => console.log(err));
-  };
+  const isAllowed = checkPermission('view_notification');
+  const isAllowedToUpdate = checkPermission('update_notification');
+  const { data: notifications } = api.notification.getAll.useQuery();
 
-  const markAsSeen = api.notificationUser.markAsSeen.useMutation();
+  const changeView = (id: string, view: string) => {
+    void router.push(`/notifications/${id}/${view}`);
+  };
 
   return (
     <>
-      {notifications.map((not, index) => {
-        return (
-          <>
-            <div onClick={() => goToNotificationObject({ id: not.id, link: not.link })}>
-              <p className="py-2 text-xs">{not.text}</p>
-            </div>
-            {index !== notifications.length - 1 && <Divider />}
-          </>
-        );
-      })}
+      {!isAllowed && <NotAuthorized />}
+      {isAllowed && (
+        <>
+          <div className="justify-first flex w-2/3">
+            <h1 className="mt-7 w-2/3">{t('notifications')}</h1>
+          </div>
+          <div className="flex w-4/6 flex-row bg-white px-5 pb-10 shadow shadow-gray-400">
+            <List className="w-full">
+              {notifications?.map((not) => {
+                return (
+                  <ListItem
+                    key={not.id}
+                    secondaryAction={
+                      <>
+                        {isAllowedToUpdate && (
+                          <FontAwesomeIcon
+                            icon={faPencil}
+                            size="xs"
+                            className="px-2 hover:cursor-pointer"
+                            onClick={() => changeView(not.id, 'update')}
+                          />
+                        )}
+                        <FontAwesomeIcon
+                          icon={faEye}
+                          size="xs"
+                          className="px-2 hover:cursor-pointer"
+                          onClick={() => changeView(not.id, 'view')}
+                        />
+                      </>
+                    }
+                  >
+                    <ListItemText>
+                      {not.name} ({not.code})
+                    </ListItemText>
+                  </ListItem>
+                );
+              })}
+            </List>
+          </div>
+        </>
+      )}
     </>
   );
 };
 
-export default NotificationList;
+export default withPermission(ListNotification);

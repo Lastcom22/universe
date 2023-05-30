@@ -23,7 +23,7 @@ import { IdeaState, NotificationCode } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
-import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import withNotificationAndLanguage, { type WithNotificationAndLanguageProps } from '@/hof/withNotificationAndLanguage';
 
 const CreateIdea = ({
   toggleToast,
@@ -31,7 +31,7 @@ const CreateIdea = ({
   checkPermission,
   setNotificationCode,
   sendNotification
-}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps) => {
+}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationAndLanguageProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
 
@@ -57,7 +57,6 @@ const CreateIdea = ({
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>([]);
 
-  //TODO CARLOS PENSAR ESTO
   setNotificationCode(NotificationCode.AcceptedContributionOnIdea);
 
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
@@ -300,4 +299,4 @@ const CreateIdea = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withNotification(CreateIdea))));
+export default withSnackbar(withUploadFile(withPermission(withNotificationAndLanguage(CreateIdea))));
