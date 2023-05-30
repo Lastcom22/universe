@@ -174,13 +174,14 @@ model TechnicalRevision {
 }
 
 model IdeaToUser {
-  userId   String
-  ideaId   String
-  hasLiked Boolean
-  hasView  Boolean
-  hasVoted Boolean @default(false)
-  idea     Idea    @relation(fields: [ideaId], references: [id])
-  user     User    @relation(fields: [userId], references: [id])
+  userId    String
+  ideaId    String
+  createdAt DateTime            @default(now())
+  hasLiked  Boolean
+  hasView   Boolean
+  hasVoted  Boolean @default(false)
+  idea      Idea    @relation(fields: [ideaId], references: [id])
+  user      User    @relation(fields: [userId], references: [id])
 
   @@id([userId, ideaId])
 }
