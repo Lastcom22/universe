@@ -24,7 +24,10 @@
       "expert-area": "Expert Area",
       "cms": "Cms",
       "config": "Config",
-      "home": "Home"
+      "home": "Home",
+      "cities": "Cities",
+      "tags": "Tags",
+      "language": "Languages"
     },
     "ProfileSection": {
       "admin-area": "Admin Area",

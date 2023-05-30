@@ -24,7 +24,10 @@
       "expert-area": "Área de Expertos",
       "cms": "Cms",
       "config": "Configuración",
-      "home": "Home"
+      "home": "Home",
+      "cities": "Ciudades",
+      "tags": "Etiquetas",
+      "language": "Idiomas"
     },
     "ProfileSection": {
       "admin-area": "Área de administración",
