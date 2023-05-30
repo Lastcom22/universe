@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useTranslations } from 'next-intl';
@@ -9,14 +11,16 @@ import { faMagnifyingGlass, faCertificate, faComment, faThumbsUp, faRightLeft } 
 import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
 import CardSummaryIdeas from '@/components/ui-component/CardSummaryIdeas';
 import Button from '@/components/ui-component/Button';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import NotAuthorized from '../ui-component/NotAuthorized';
+import { useSession } from 'next-auth/react';
 //import { useSession } from 'next-auth/react';
 
-const ExpertArea = () => {
+const ExpertArea = ({checkPermission}: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
 
-  //const { data: session } = useSession();
-  //const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
-
+  const { data: session } = useSession();
+  const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
 
   const pastDate = new Date();
   pastDate.setDate(pastDate.getDate() - 7);
@@ -115,12 +119,16 @@ const ExpertArea = () => {
     ]
   };
 
+  const isAllowed = checkPermission('view_expert_area');
+
   if (ideasIsLoading || lifeCycleIsLoading || lifeCycleHistoricIsLoading || commentsIsLoading || interactionsIsLoading) {
     return <Loader />;
   }
-
   return (
     <>
+    {!isAllowed && <NotAuthorized />}
+    {isAllowed && userData?.categories.length > 0 &&  (
+      <>
       <div className="mr-5 flex w-full max-w-6xl flex-col p-2">
         <h1 className="mb-5 w-1/4 text-xl">{t('title')}</h1>
         <div className="bg-white p-3 shadow-md">
@@ -182,8 +190,9 @@ const ExpertArea = () => {
 
         <CardSummaryIdeas icon={faRightLeft} numElements={ideaslfhistoric.length} text={t('changed-state')} textSecondary={t('ideas')} textSecondaryLeft={true} hasInfoPercent={false} />
       </div>
+      </>)}
     </>
   );
 };
 
-export default ExpertArea;
+export default withPermission(ExpertArea);

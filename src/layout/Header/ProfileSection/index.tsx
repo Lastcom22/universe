@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { Avatar, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
@@ -6,6 +8,7 @@ import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
 import { useTranslations } from 'next-intl';
+import { api } from '@/utils/api';
 
 const ProfileSection = () => {
   const t = useTranslations(`Header.ProfileSection`);
@@ -13,6 +16,9 @@ const ProfileSection = () => {
   const { data } = useSession();
 
   const user = data?.user;
+
+  const { data: userData } = api.users.get.useQuery({ id: data?.user.id! });
+
   /**
    * anchorRef is used on different components and specifying one type leads to other components throwing an error
    * */
@@ -89,11 +95,13 @@ const ProfileSection = () => {
                           }
                         />
                       </ListItemButton>
+                      { userData?.categories.length > 0 &&
                       <ListItemButton>
                         <Link href={`/expert-area`}>
                           <ListItemText primary={<Typography variant="body2">{t('expert-area')}</Typography>} />
                         </Link>
                       </ListItemButton>
+                      }
                       <ListItemButton>
                         <ListItemText primary={<Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}><Typography variant="body2">{t('profile')}</Typography></Link>} />
                       </ListItemButton>
