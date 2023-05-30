@@ -2,6 +2,8 @@ import { createTRPCRouter } from "@/server/api/trpc";
 import { exampleRouter } from "@/server/api/routers/example";
 import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
+import { lifeCycleRouter } from "./routers/lifeCycle";
+import { lifeCycleHistoricRouter } from "./routers/lifeCycleHistoric";
 import { lifeCycleGroupRouter } from "./routers/lifeCycleGroups";
 import { ideaToUserRouter } from "./routers/ideasToUsers";
 import { commentRouter } from './routers/comments';
@@ -14,6 +16,7 @@ import { roomRouter } from "./routers/rooms"
 import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
 import { pageRouter } from "./routers/pages";
+import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
 import { cmsMenuItemRouter } from "./routers/cmsMenuItem";
 /**
@@ -26,6 +29,8 @@ export const appRouter = createTRPCRouter({
   example: exampleRouter,
   users: usersRouter,
   ideas: ideasRouter,
+  lifeCycle: lifeCycleRouter,
+  lifeCycleHistoric: lifeCycleHistoricRouter,
   lifeCycleGroup: lifeCycleGroupRouter,
   ideaToUser: ideaToUserRouter,
   comment: commentRouter,
@@ -39,7 +44,8 @@ export const appRouter = createTRPCRouter({
   permission: permissionRouter,
   pages: pageRouter,
   userDetails: userDetailsRouter,
-  cmsMenuItem:cmsMenuItemRouter
+  cmsMenuItem:cmsMenuItemRouter,
+  invitationRooms: inivitationRoomRouter
 });
 
 // export type definition of API
