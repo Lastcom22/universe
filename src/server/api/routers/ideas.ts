@@ -54,6 +54,7 @@ export const ideasRouter = createTRPCRouter({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
           orderBy: input?.sort ?? undefined,
+          where: input?.filters ?? undefined,
           include: {
             category: true,
             status: true,
@@ -66,7 +67,7 @@ export const ideasRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.idea.count({
-          //where: input?.filters ?? undefined
+          where: input?.filters ?? undefined
         })
       ]);
     }),
