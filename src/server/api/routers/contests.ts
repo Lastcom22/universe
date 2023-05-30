@@ -40,27 +40,34 @@ export const contestRouter = createTRPCRouter({
         .optional()
     )
     .query(({ ctx, input }) => {
-      return ctx.prisma.contest.findMany({ 
-          where: input?.filters, 
-          include: { 
-            ideas: {
-              include: {
-                idea: {
-                  include: {
-                    authors: true,
-                    createdBy: true,
-                    comments: true,
-                    category: true,
-                    status: true,
-                    tags: true,
-                    userInteractions: true
-                  }
+      return ctx.prisma.contest.findMany({
+        where: input?.filters,
+        include: {
+          contestInfo: true,
+          ideas: {
+            include: {
+              idea: {
+                include: {
+                  ideaInfo: true,
+                  authors: true,
+                  createdBy: true,
+                  comments: true,
+                  category: true,
+                  status: true,
+                  tags: true,
+                  userInteractions: true
                 }
               }
-            },
-            room: true,
-            categories: true
-          } });
+            }
+          },
+          room: {
+            include: {
+              roomInfo: true
+            }
+          },
+          categories: true
+        }
+      });
     }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.contest.findUniqueOrThrow({
@@ -68,32 +75,45 @@ export const contestRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        categories: true,
+        contestInfo: true,
         ideas: {
           include: {
             idea: {
               include: {
+                ideaInfo: true,
                 authors: true,
                 createdBy: true,
                 comments: true,
                 category: true,
                 status: true,
                 tags: true,
-                userInteractions: true,   
+                userInteractions: true
               }
             }
           }
         },
-        room: true
+        room: {
+          include: {
+            roomInfo: true
+          }
+        },
+        categories: true
       }
     });
   }),
   create: protectedProcedure
     .input(
       z.object({
-        title: z.string(),
-        description: z.string(),
-        additionalInformation: z.string().optional(),
+        languagesInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              title: z.string().optional(),
+              description: z.string().optional(),
+              additionalInformation: z.string().optional()
+            })
+          })
+        ),
         privateIdeation: z.boolean(),
         image: z.string().optional(),
         legalBases: z.string().optional(),
@@ -107,17 +127,29 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const { roomId, categories, ...data } = input;
+      const { roomId, categories, languagesInfo, ...data } = input;
 
       const contest = {
         ...data,
         categories: {
           connect: categories.map((c) => ({ id: c }))
+        },
+        contestInfo: {
+          createMany: {
+            data: languagesInfo.map((lang) => {
+              return { 
+                  languageId: lang.languageId, 
+                  title: lang.info.title || '', 
+                  description: lang.info.description || '',
+                  additionalInformation: lang.info.additionalInformation || '' 
+                };
+            })
+          }
         }
       };
 
       const contestWithRoom =
-        roomId !== undefined && roomId !== ""
+        roomId !== undefined && roomId !== ''
           ? {
               ...contest,
               room: {
@@ -129,42 +161,6 @@ export const contestRouter = createTRPCRouter({
           : contest;
 
       return ctx.prisma.contest.create({ data: contestWithRoom });
-    }),
-  update: protectedProcedure
-    .input(
-      z.object({
-        id: z.string(),
-        title: z.string().optional(),
-        description: z.string().optional(),
-        additionalInformation: z.string().optional(),
-        privateIdeation: z.boolean().optional(),
-        image: z.string().optional().optional(),
-        legalBases: z.string().optional(),
-        roomId: z.string().optional(),
-        categories: z.array(z.string()).optional(),
-        visibility: z.enum([ContestVisibility.PUBLIC, ContestVisibility.PRIVATE]).optional(),
-        startDate: z.date().optional(),
-        voteDate: z.date().optional(),
-        deliberationDate: z.date().optional(),
-        endDate: z.date().optional()
-      })
-    )
-    .mutation(({ ctx, input }) => {
-      const { id, roomId, categories, ...data } = input;
-
-      const contest = {
-        ...data,
-        room: {
-          connect: {
-            id: roomId
-          }
-        },
-        categories: {
-          connect: categories?.map((c) => ({ id: c }))
-        }
-      };
-
-      return ctx.prisma.contest.update({ data: contest, where: { id: id } });
     }),
   delete: protectedProcedure
     .input(

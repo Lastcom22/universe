@@ -50,7 +50,7 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
 
   const arrayUsers = useMemo(() => {
     return (
-      usersData?.map((option) => {
+      usersData?.[0].map((option) => {
         return { id: option.id, label: option.email ?? '' };
       }) ?? ([] as AutocompleteInput[])
     );

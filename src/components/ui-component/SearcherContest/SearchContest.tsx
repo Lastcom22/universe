@@ -9,6 +9,7 @@ import NextContestComponent from '@/components/ui-component/Contest/NextContestC
 import Button from '@/components/ui-component/Button';
 import { type ContestProps } from '@/components/contest/DetailContest';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
+import { type WithLanguageProps } from '@/hof/withLanguage';
 
 interface Props {
   loading: boolean;
@@ -17,11 +18,8 @@ interface Props {
   status: string[]
 }
 
-function SearchContest({ loading, details, filterStatusChange, status }: Props) {
+function SearchContest({ loading, details, filterStatusChange, status, getLanguageId }: Props & WithLanguageProps) {
   const t = useTranslations('Contest');
-
-  
-  
   const separatedContests = useMemo(
     () => {
       const now = new Date();
@@ -82,6 +80,7 @@ function SearchContest({ loading, details, filterStatusChange, status }: Props) 
                         key={`contest-${contest.id}`}
                         contest={contest}
                         oneColumn={separatedContests?.active.length == 1}
+                        getLanguageId={getLanguageId}
                       />
                     );
                   })}
@@ -93,7 +92,7 @@ function SearchContest({ loading, details, filterStatusChange, status }: Props) 
                 <h1 className="my-4">{t('planned-contest')}</h1>
                 <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12">
                   {separatedContests?.next.map((contest) => {
-                    return <NextContestComponent key={`contest-${contest.id}`} contest={contest} />;
+                    return <NextContestComponent key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId}/>;
                   })}
                 </div>
               </div>
@@ -103,7 +102,7 @@ function SearchContest({ loading, details, filterStatusChange, status }: Props) 
                 <h1 className="my-4">{t('finished-contest')}</h1>
                 <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
                   {separatedContests?.past.map((contest) => {
-                    return <PastContestComponent key={`contest-${contest.id}`} contest={contest} />;
+                    return <PastContestComponent key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId}/>;
                   })}
                 </div>
               </div>

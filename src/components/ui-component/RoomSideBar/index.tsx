@@ -14,8 +14,9 @@ import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import { type WithLanguageProps } from '@/hof/withLanguage';
 
-const RoomSideBar = ({ room, refetchDataRoom, toggleToast }: { room: RoomProps, refetchDataRoom: () => void } & WithSnackbarProps) => {
+const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { room: RoomProps, refetchDataRoom: () => void } & WithSnackbarProps & WithLanguageProps) => {
     const t = useTranslations('ViewRoom');
     const router = useRouter()
     const { data: dataUser } = useSession();
@@ -26,6 +27,8 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast }: { room: RoomProps, 
 
     const [autoCompleteValueParticipants, setAutoCompleteValueParticipants] = useState<AutocompleteInput[]>([])
     const [loading, setLoading] = useState(false);
+
+    const language = getLanguageId();
 
     const deleteParticipants = useCallback((val: AutocompleteInput) => {
         setAutoCompleteValueParticipants((autoCompleteValue) => autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id))
@@ -40,7 +43,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast }: { room: RoomProps, 
 
     const optionsParticipants = useMemo(() => {
         return (
-            usersData?.map((option) => {
+            usersData?.[0].map((option) => {
                 return { id: option.id, label: option.email ?? '' };
             }) ?? []
         );
@@ -146,10 +149,11 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast }: { room: RoomProps, 
                             <h4>{t('sidebar.contest')}</h4>
                         </div>
                             {room.contest.map((contest) => {
+                                const contestInfo = contest.contestInfo.find((x) => x.languageId === language) || contest.contestInfo[0]
                                 return (
                                 <div key={`contest-${contest.id}`}>
-                                    <Image alt={contest?.title} src={contest?.image ?? ''} width={100} height={100} />
-                                    <h4> {contest.title} </h4>
+                                    <Image alt={contestInfo?.title ?? ''} src={contest?.image ?? ''} width={100} height={100} />
+                                    <h4> {contestInfo?.title} </h4>
                                 </div>
                                 )
                             })}

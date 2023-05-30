@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
+import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import InputText from '@/components/ui-component/InputText';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
@@ -11,7 +10,6 @@ import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTit
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
-import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { useRouter } from 'next/router';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
@@ -23,6 +21,9 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
+import CreateIdeaInfo from './CreateIdeaInfo';
+import { type IdeaLanguageInputInfo } from './IdeaUtils';
+
 
 const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
   const t = useTranslations('CreateIdea');
@@ -37,8 +38,8 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
-  const textTitle = useRef<HTMLInputElement>(null);
-  const [description, setDescription] = useState('');
+  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([])
+
   const [loading, setLoading] = useState(false);
 
   const [category, setCategory] = useState<string>('');
@@ -74,11 +75,25 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
   const optionsAuthors = useMemo(() => {
     return (
-      usersData?.map((option) => {
+      usersData?.[0].map((option) => {
         return { id: option.id, label: option.email ?? '' };
       }) ?? []
     );
   }, [usersData]);
+
+  function manageLanguageInputs({langId, title, description}: {langId: string, title?: string, description?: string}){
+    const langInput = languageInputs.find(lang => lang.languageId === langId)
+
+    if(!langInput){
+      const input = [...languageInputs, {languageId: langId, info: {title: title, description: description}}]
+      setLanguageInputs(input)
+    } else {
+      const newLangInput = {languageId: langInput.languageId, info: {title: title || langInput.info.title, description: description || langInput.info.description}}
+      const inputClean = languageInputs.filter(lang => lang.languageId !== langId)
+      const input = [...inputClean, newLangInput]
+      setLanguageInputs(input)
+    }
+  }
 
   const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
     let imageUrl = '';
@@ -109,8 +124,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
       await createIdeaMutation
         .mutateAsync({
           categoryId: category,
-          title: textTitle.current?.value ?? '',
-          description: description,
+          languagesInfo: languageInputs,
           languageId: language,
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((x) => x.id),
@@ -159,28 +173,11 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
-            <InputText
-              title={t('title.title')}
-              required={true}
-              id="create-idea-title"
-              ref={textTitle}
-              className="rounded-md border-2 px-4 py-2 focus:outline-none"
-              type="search"
-              placeholder={t('title.description')}
-              subtitle={t('title.subtitle')}
-            />
-            <SimpleTextInput
-              title={t('body.title')}
-              required={true}
-              theme="snow"
-              changeText={(txt) => setDescription(txt)}
-              textValue={description}
-              id="create-idea-description"
-              placeholder={t('body.description')}
-              selectorContainer={t('body.description')}
-              subtitle={t('body.subtitle')}
-            />
+          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            {languageData?.map(lang => {
+              return <div key={`${lang.id}`}><CreateIdeaInfo language={lang} manageValues={manageLanguageInputs}/></div>
+            })}
+              
             <TextFieldWithTitle
               title={t('addImage.title')}
               required={false}
@@ -200,7 +197,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
               id="Category-select"
               options={categories}
               subtitle={t('category.subtitle')}
-            />
+              />
             <SelectWithTitle
               title={t('language.title')}
               label={t('language.description')}

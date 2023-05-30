@@ -1,14 +1,24 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { Avatar, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBell } from '@fortawesome/free-regular-svg-icons';
+import { useTranslations } from 'next-intl';
+import { api } from '@/utils/api';
 
 const ProfileSection = () => {
+  const t = useTranslations(`Header.ProfileSection`);
   const [open, setOpen] = useState(false);
   const { data } = useSession();
 
   const user = data?.user;
+
+  const { data: userData } = api.users.get.useQuery({ id: data?.user.id! });
+
   /**
    * anchorRef is used on different components and specifying one type leads to other components throwing an error
    * */
@@ -37,6 +47,7 @@ const ProfileSection = () => {
 
   return (
     <>
+    <FontAwesomeIcon icon={faBell} className='flex cursor-pointer self-center text-secondary bg-white shadow-lg shadow-black-400 rounded-full p-3 hover:bg-secondary hover:text-white duration-200'/>
       <Avatar
         src={user?.image ?? ''}
         sx={{
@@ -50,6 +61,7 @@ const ProfileSection = () => {
         aria-haspopup="true"
         color="inherit"
         onClick={handleToggle}
+        className="self-center"
       />
       <Popper
         placement="bottom-end"
@@ -78,31 +90,35 @@ const ProfileSection = () => {
                         <ListItemText
                           primary={
                             <Link href={`/admin`}>
-                              <Typography variant="body2">Área de administración</Typography>
+                              <Typography variant="body2">{t('admin-area')}</Typography>
                             </Link>
                           }
                         />
                       </ListItemButton>
+                      { userData?.categories.length > 0 &&
                       <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">Tu área de expero</Typography>} />
+                        <Link href={`/expert-area`}>
+                          <ListItemText primary={<Typography variant="body2">{t('expert-area')}</Typography>} />
+                        </Link>
                       </ListItemButton>
+                      }
                       <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">Tu perfil</Typography>} />
+                        <ListItemText primary={<Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}><Typography variant="body2">{t('profile')}</Typography></Link>} />
                       </ListItemButton>
                       <ListItemButton>
                         <ListItemText
                           primary={
                             <Link href={`/users/${user?.id ?? ''}/edit`}>
-                              <Typography variant="body2">Ajustes</Typography>
+                              <Typography variant="body2">{t('settings')}</Typography>
                             </Link>
                           }
                         />
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">Ayuda</Typography>} />
+                        <ListItemText primary={<Typography variant="body2">{t('help')}</Typography>} />
                       </ListItemButton>
                       <ListItemButton onClick={handleLogout}>
-                        <ListItemText primary={<Typography variant="body2">Salir</Typography>} />
+                        <ListItemText primary={<Typography variant="body2">{t('exit')}</Typography>} />
                       </ListItemButton>
                     </List>
                   </>

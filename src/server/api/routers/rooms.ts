@@ -10,6 +10,7 @@ export const roomRouter = createTRPCRouter({
         take: input.take ?? 100,
         skip: input.skip ?? 0,
         include: {
+          roomInfo:true,
           ideas: {
             include: {
               authors: true,
@@ -18,17 +19,26 @@ export const roomRouter = createTRPCRouter({
               category: true,
               status: true,
               tags: true,
-              userInteractions: true
+              userInteractions: true,
+              ideaInfo: true
+            }
+          },
+          roomInvitations:{
+            include: {
+              user: true
             }
           },
           users: true,
           contest: {
             include: {
+              contestInfo: true,
               room: true,
               ideas: {
+                // y esto tmb
                 include: {
                   idea: {
                     include: {
+                      ideaInfo: true,
                       createdBy: true,
                       category: true,
                       status: true,
@@ -54,6 +64,7 @@ export const roomRouter = createTRPCRouter({
         id: input.id
       },
       include: {
+        roomInfo: true,
         ideas: {
           include: {
             authors: true,
@@ -62,13 +73,19 @@ export const roomRouter = createTRPCRouter({
             category: true,
             status: true,
             tags: true,
-            userInteractions: true
+            userInteractions: true,
+            ideaInfo: true
           }
         },
         users: true,
         contest: {
           include: {
-            room: true,
+            contestInfo: true,
+            room: {
+              include: {
+                roomInfo: true
+              }
+            },
             ideas: {
               include: {
                 idea: {
@@ -79,7 +96,8 @@ export const roomRouter = createTRPCRouter({
                     comments: true,
                     userInteractions: true,
                     authors: true,
-                    tags: true
+                    tags: true,
+                    ideaInfo: true
                   }
                 }
               }
@@ -93,9 +111,16 @@ export const roomRouter = createTRPCRouter({
   create: protectedProcedure
     .input(
       z.object({
-        name: z.string(),
-        description: z.string(),
-        publicDescription: z.string(),
+        languagesInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              name: z.string().optional(),
+              description: z.string().optional(),
+              publicDescription: z.string().optional()
+            })
+          })
+        ),
         image: z.string().optional(),
         secret: z.boolean(),
         contestId: z.string().optional(),
@@ -104,12 +129,24 @@ export const roomRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const { categories, ...data } = input;
+      const { categories, languagesInfo, ...data } = input;
 
       const room = {
         ...data,
         categories: {
           connect: categories.map((c) => ({ id: c }))
+        },
+        roomInfo: {
+          createMany: {
+            data: languagesInfo.map((lang) => {
+              return { 
+                  languageId: lang.languageId, 
+                  name: lang.info.name || '', 
+                  description: lang.info.description || '',
+                  publicDescription: lang.info.publicDescription || '' 
+                };
+            })
+          }
         }
       };
       return ctx.prisma.room.create({ data: room });
@@ -142,6 +179,27 @@ export const roomRouter = createTRPCRouter({
         data: {
           users: {
             disconnect: { id: user}
+          }
+        },
+        where: {
+          id: input.id
+        }
+      })
+    }),
+    addUserToRoom: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        user: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { user } = input;
+
+      return ctx.prisma.room.update({
+        data: {
+          users: {
+            connect: { id: user}
           }
         },
         where: {

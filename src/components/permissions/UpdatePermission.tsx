@@ -92,7 +92,7 @@ const UpdatePermission = ({ id, toggleToast, checkPermission }: { id: string } &
 
   const permissionUsers = useMemo(() => {
     return (
-      usersData?.map((option) => {
+      usersData?.[0].map((option) => {
         return { id: option.id, label: option.email ?? '' };
       }) ?? []
     );
