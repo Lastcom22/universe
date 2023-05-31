@@ -42,7 +42,7 @@ const ViewLinkItem = ({ repositoryItem }: { repositoryItem: FullRepositoryItem }
         <BreadcrumbsIdea />
       </div>
 
-      <div className="max-h-3/4 h-screen w-full bg-white p-10 shadow-md">
+      <div className="w-full bg-white p-10 shadow-md">
         <div className="flex w-full justify-end">
           <Link href={localized.url ?? '#'} target={'_blank'}>
             <div className="inline-block rounded bg-primary p-2 text-white hover:bg-primaryDark active:bg-primaryDarker">

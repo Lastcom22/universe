@@ -25,6 +25,7 @@ import Link from 'next/link';
 import React, { useState, type ReactElement } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLink } from '@fortawesome/free-solid-svg-icons';
+import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 
 type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -39,47 +40,54 @@ type FullPage = Page & {
   categories: PageCategory[];
 };
 
-const RepositoryItemView = ({ slug, item, categories }: { slug:string,item: RepositoryItemFull; categories: PageCategory[] }) => {
+const RepositoryItemView = ({ slug, item, categories }: { slug: string; item: RepositoryItemFull; categories: PageCategory[] }) => {
   const getLocalized = useLocalizeOrDefault();
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' });
   const translation = getLocalized<PageItemToTranslation & { lang: Language }>(item);
-  
+
   return (
     <Link href={`/${slug}/${item.id}`}>
-      <div className="h-72 rounded bg-white hover:shadow-lg relative">
-        {item.image && 
-          <Image width={270} height={0} src={item.image} alt={translation.title} className="object-contain" />}
-        <div className='z-2 absolute w-7 h-7 rounded-full bg-white py-1 px-1.5 top-2 left-2'>
+      <div className="relative h-72 rounded bg-white hover:shadow-lg">
+        {item.image && <Image width={270} height={0} src={item.image} alt={translation.title} className="object-contain" />}
+        <div className="z-2 absolute top-2 left-2 h-7 w-7 rounded-full bg-white py-1 px-1.5">
           {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
           {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
         </div>
-        <div className='p-3 h-28'>
+        <div className="p-3">
           <h3>{'title'}</h3>
-          <p>{'body'}</p>
-          <p>{formatter.format(item.createdAt)}</p>
+          <p className="h-10">{'body'}</p>
+          <p className="text-right text-xs">{formatter.format(item.createdAt)}</p>
         </div>
-      <div>
-        {item.categories.map((ct) => (
-          <Chip
-            key={ct.categoryId}
-            label={
-              getLocalized<RepositoryCategoryToTranslation & { lang: Language }>(categories.find((c) => c.id === ct.categoryId)!).title
-            }
-          />
-        ))}
+        <div>
+          {item.categories.map((ct) => (
+            <Chip
+              key={ct.categoryId}
+              label={
+                getLocalized<RepositoryCategoryToTranslation & { lang: Language }>(categories.find((c) => c.id === ct.categoryId)!).title
+              }
+            />
+          ))}
+        </div>
       </div>
-    </div>
     </Link>
   );
 };
 
-const RepositoryView = ({ slug, repositoryItems, categories }: { slug:string, repositoryItems: RepositoryItemFull[]; categories: PageCategory[] }) => {
+const RepositoryView = ({
+  slug,
+  repositoryItems,
+  categories
+}: {
+  slug: string;
+  repositoryItems: RepositoryItemFull[];
+  categories: PageCategory[];
+}) => {
   return (
     <div className="flex gap-5">
       {repositoryItems.map((item) => (
         <RepositoryItemView item={item} slug={slug} key={item.id} categories={categories} />
       ))}
-      </div>
+    </div>
   );
 };
 
@@ -107,28 +115,34 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
   };
 
   return (
-    <>
-    <div>
-      <h2 className='mb-10'>{t("categories")}</h2>
-      <ul className="flex gap-10">
-        {page.categories.map((cat) => {
-          const filtered = filters.includes(cat.id);
-          return (
-            <li key={cat.id} onClick={() => filterByCategory(cat.id, filtered ? 'DEL' : 'ADD')}>
-              <Chip
-                clickable
-                label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
-                color={filtered ? 'primary' : 'default'}
-              />
-            </li>
-          );
-        })}
-      </ul>
+    <div className="w-full">
+      <div className="w-full">
+        <BreadcrumbsIdea />
+      </div>
+      <div>
+        <h1 className="mb-10">{page.title}</h1>
+        <h2 className="mb-10">{t('categories')}</h2>
+        <ul className="flex gap-10">
+          {page.categories.map((cat) => {
+            const filtered = filters.includes(cat.id);
+            return (
+              <li key={cat.id} onClick={() => filterByCategory(cat.id, filtered ? 'DEL' : 'ADD')}>
+                <Chip
+                  clickable
+                  label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
+                  color={filtered ? 'primary' : 'default'}
+                />
+              </li>
+            );
+          })}
+        </ul>
       </div>
       <Widgets slug={slug} />
-      {page.type === 'REPOSITORY' && <RepositoryView slug={slug} repositoryItems={items} categories={page.categories} />}
-      {page.type === 'PAGE' && <Widgets slug={slug} />}
-    </>
+      <div className="">
+        {page.type === 'REPOSITORY' && <RepositoryView slug={slug} repositoryItems={items} categories={page.categories} />}
+        {page.type === 'PAGE' && <Widgets slug={slug} />}
+      </div>
+    </div>
   );
 };
 
