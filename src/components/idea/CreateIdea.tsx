@@ -25,13 +25,7 @@ import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import withNotificationAndLanguage, { type WithNotificationAndLanguageProps } from '@/hof/withNotificationAndLanguage';
 
-const CreateIdea = ({
-  toggleToast,
-  uploadFn,
-  checkPermission,
-  setNotificationCode,
-  sendNotification
-}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationAndLanguageProps) => {
+const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
 
@@ -56,8 +50,6 @@ const CreateIdea = ({
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>([]);
-
-  setNotificationCode(NotificationCode.AcceptedContributionOnIdea);
 
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
@@ -145,8 +137,6 @@ const CreateIdea = ({
           ...extraParams
         })
         .then((idea) => {
-          const ideaInfo = languageInputs.find((lang) => lang.languageId === language) ?? languageInputs[0];
-          sendNotification({ objectId: idea.id, objectName: ideaInfo?.info.title } );
           router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err));
         })
         .catch((err) => console.log(err))
@@ -205,7 +195,7 @@ const CreateIdea = ({
               onChange={onImageUpload}
               inputProps={{ multiple: false, accept: ['image/*'] }}
             />
-            
+
             <SelectWithTitle
               title={t('category.title')}
               label={t('category.description')}
@@ -299,4 +289,4 @@ const CreateIdea = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withNotificationAndLanguage(CreateIdea))));
+export default withSnackbar(withUploadFile(withPermission(CreateIdea)));
