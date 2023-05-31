@@ -22,11 +22,12 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         .input(
             z.object({
                 title: z.string(),
+                options: z.string().optional(),
                 description: z.string(),
                 placeholder: z.string(),
                 identification: z.string(),
                 required: z.boolean(),
-                type: z.enum([ExtraFieldType.AUTOCOMPLETE, ExtraFieldType.BOOLEAN, ExtraFieldType.DATE, ExtraFieldType.NUMBER, ExtraFieldType.NUMBER, ExtraFieldType.STRING])
+                type: z.enum([ExtraFieldType.AUTOCOMPLETE, ExtraFieldType.BOOLEAN, ExtraFieldType.LONGTEXT, ExtraFieldType.DATE, ExtraFieldType.NUMBER, ExtraFieldType.NUMBER, ExtraFieldType.STRING])
             })
         )
         .mutation(({ ctx, input }) => {
@@ -36,11 +37,12 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         .input(
             z.object({
                 title: z.string(),
+                options: z.string().optional(),
                 description: z.string(),
                 placeholder: z.string(),
                 identification: z.string(),
                 required: z.boolean(),
-                type: z.enum([ExtraFieldType.AUTOCOMPLETE, ExtraFieldType.BOOLEAN, ExtraFieldType.DATE, ExtraFieldType.NUMBER, ExtraFieldType.NUMBER, ExtraFieldType.STRING]),
+                type: z.enum([ExtraFieldType.AUTOCOMPLETE, ExtraFieldType.BOOLEAN, ExtraFieldType.LONGTEXT, ExtraFieldType.DATE, ExtraFieldType.NUMBER, ExtraFieldType.NUMBER, ExtraFieldType.STRING]),
                 id: z.string()
             })
         )

@@ -5,7 +5,7 @@ import { api } from '@/utils/api';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { TextField } from '@mui/material';
+import { Checkbox, FormControlLabel, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import { faFileLines } from '@fortawesome/free-solid-svg-icons';
@@ -19,11 +19,18 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { IdeaState } from '@prisma/client';
+import { ExtraFieldType, Idea, IdeaExtraField, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
+import InputText from '../ui-component/InputText';
 
+
+interface extraFields {
+  ideaExtraFieldId: string,
+  value: string,
+  type: ExtraFieldType
+}
 
 const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
   const t = useTranslations('CreateIdea');
@@ -35,8 +42,10 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tag.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
+  const { data: ideaExtraFelds } = api.ideaExtraField.getAll.useQuery();
 
   const createIdeaMutation = api.ideas.create.useMutation();
+  const createFieldMutation = api.valueExtraField.createForIdea.useMutation();
 
   const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([])
 
@@ -44,7 +53,9 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
   const [category, setCategory] = useState<string>('');
   const [language, setLanguage] = useState<string>('');
-  
+
+  const [extraField, setExtraField] = useState<extraFields[]>([]);
+
   const [image, setImage] = useState<File[]>([]);
   const [attachment, setAttachment] = useState<File[]>([]);
 
@@ -81,14 +92,14 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     );
   }, [usersData]);
 
-  function manageLanguageInputs({langId, title, description}: {langId: string, title?: string, description?: string}){
+  function manageLanguageInputs({ langId, title, description }: { langId: string, title?: string, description?: string }) {
     const langInput = languageInputs.find(lang => lang.languageId === langId)
 
-    if(!langInput){
-      const input = [...languageInputs, {languageId: langId, info: {title: title, description: description}}]
+    if (!langInput) {
+      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }]
       setLanguageInputs(input)
     } else {
-      const newLangInput = {languageId: langInput.languageId, info: {title: title || langInput.info.title, description: description || langInput.info.description}}
+      const newLangInput = { languageId: langInput.languageId, info: { title: title || langInput.info.title, description: description || langInput.info.description } }
       const inputClean = languageInputs.filter(lang => lang.languageId !== langId)
       const input = [...inputClean, newLangInput]
       setLanguageInputs(input)
@@ -133,10 +144,26 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           attachments: attachmentUrls,
           ...extraParams
         })
+        .then((idea) => {
+          createFields(idea.id)
+          return idea
+        })
         .then((idea) => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     }
+  };
+
+  const createFields = async (ideaId: string) => {
+    await createFieldMutation.mutateAsync({
+      lista: extraField.map((field) => {
+        return {
+          ideaExtraFieldId: field.ideaExtraFieldId,
+          ideaId: ideaId,
+          value: field.type === ExtraFieldType.NUMBER ? field.value.toString() ?? '' : field.value ?? ''
+        }
+      })
+    })
   };
 
   const advice = (
@@ -167,7 +194,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   };
 
   const isAllowed = checkPermission('create_idea');
-  
+
   return (
     <>
       {!isAllowed && <NotAuthorized />}
@@ -175,9 +202,9 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
         <>
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             {languageData?.map(lang => {
-              return <div key={`${lang.id}`}><CreateIdeaInfo language={lang} manageValues={manageLanguageInputs}/></div>
+              return <div key={`${lang.id}`}><CreateIdeaInfo language={lang} manageValues={manageLanguageInputs} /></div>
             })}
-              
+
             <TextFieldWithTitle
               title={t('addImage.title')}
               required={false}
@@ -197,7 +224,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
               id="Category-select"
               options={categories}
               subtitle={t('category.subtitle')}
-              />
+            />
             <SelectWithTitle
               title={t('language.title')}
               label={t('language.description')}
@@ -235,6 +262,16 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                 accept: FILETYPES_DOC
               }}
             />
+            <div className="mb-2 border-b">
+              {ideaExtraFelds?.map((extra) => {
+                if (extra.type === ExtraFieldType.STRING || extra.type === ExtraFieldType.NUMBER) {
+                  return <InputText type={extra.type === ExtraFieldType.STRING ? "search" : "number"} title={extra.title} required={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: val, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }])} id={`extra-field-${extra.id}`} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
+                }
+                if (extra.type === ExtraFieldType.BOOLEAN) {
+                  return <FormControlLabel control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
+                }
+              })}
+            </div>
 
             <div className="mb-2 border-b">
               <AutocompleteWithTitle
@@ -268,7 +305,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                   disabled={loading}
                   label={t('send_idea')}
                   onClick={() => {
-                    createIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err));
+                    createIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err))
                   }}
                 />
               </div>

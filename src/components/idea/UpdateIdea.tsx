@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
+import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
-import { TextField } from '@mui/material';
+import { Checkbox, FormControlLabel, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
@@ -21,11 +21,21 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import { IdeaState } from '@prisma/client';
+import { ExtraFieldType, Idea, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
+import InputText from '../ui-component/InputText';
+import { string } from 'zod';
+
+interface extraFields {
+  ideaExtraFieldId: string,
+  value: string,
+  type: ExtraFieldType,
+  ideaId: string,
+  id: string
+}
 
 const UpdateIdea = ({
   idea,
@@ -42,6 +52,10 @@ const UpdateIdea = ({
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tag.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
+  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id })
+  const { data: ideaExtraFelds } = api.ideaExtraField.getAll.useQuery();
+
+  const [extraField, setExtraField] = useState<extraFields[]>([]);
 
   const dialogRef = useRef();
   const [open, setOpen] = React.useState(false);
@@ -56,6 +70,14 @@ const UpdateIdea = ({
   const [deletedAuthors, setDeletedAuthors] = useState<AutocompleteInput[]>([]);
 
   const updateIdeaMutation = api.ideas.updateWithContribution.useMutation();
+  const editFieldMutation = api.valueExtraField.editForIdea.useMutation();
+
+
+  useEffect(() => {
+    if (valuesExtraFromIdeas) {
+      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId , value: val.value, type: ideaExtraFelds?.find((item) => item.id === val.ideaExtraFieldId)?.type } as extraFields }))
+    }
+  }, [valuesExtraFromIdeas])
 
   const categories: SelectInput[] =
     categoryData?.reduce((acc, item) => {
@@ -78,8 +100,8 @@ const UpdateIdea = ({
   const arrayTags = idea.tags.map((item) => {
     return item.name;
   });
-  
-  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(idea.ideaInfo.map(info => {return {languageId: info.languageId, info: {title: info.title, description: info.description}}}));
+
+  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(idea.ideaInfo.map(info => { return { languageId: info.languageId, info: { title: info.title, description: info.description } } }));
 
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
@@ -162,11 +184,27 @@ const UpdateIdea = ({
           listToAddAuthors: operationsAuthors.toAdd.map((author) => author.id),
           ...extraParams
         })
+        .then(() => editField())
         .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     }
   };
+
+  const editField = async () => {
+    await editFieldMutation.mutateAsync(
+      extraField.map((extra) => {
+        return {
+          id: extra.id,
+          ideaExtraFieldId: extra.ideaExtraFieldId,
+          ideaId: extra.ideaId,
+          value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
+        }
+      })
+    )
+      
+  };
+
   const advice = (
     <p>
       {t('advice.paraph_1')}
@@ -232,6 +270,7 @@ const UpdateIdea = ({
       .catch((err) => console.log(err));
   };
 
+
   const removeImgCallback = (imagePath: string) => {
     setOpen(true);
     setImagePath(imagePath);
@@ -258,7 +297,7 @@ const UpdateIdea = ({
   };
 
   const isAllowed = checkPermission('update_idea');
- 
+
   return (
     <>
       {!isAllowed && <NotAuthorized />}
@@ -279,7 +318,7 @@ const UpdateIdea = ({
                   <UpdateIdeaInfo
                     language={lang}
                     manageValues={manageLanguageInputs}
-                    languageInfo={languageInputs.find(x=>x.languageId === lang.id)}
+                    languageInfo={languageInputs.find(x => x.languageId === lang.id)}
                   />
                 </div>
               );
@@ -344,6 +383,24 @@ const UpdateIdea = ({
               defaultValue=""
               inputProps={{ multiple: true, accept: FILETYPES_DOC }}
             />
+
+            <div className="mb-2 border-b">
+              {ideaExtraFelds?.map((extra) => {
+                if (extra.type === ExtraFieldType.STRING || extra.type === ExtraFieldType.NUMBER) {
+                  return <InputText 
+                  type={extra.type === ExtraFieldType.STRING ? "search" : "number"} 
+                  title={extra.title} 
+                  required={extra.required} 
+                  onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as extraFields[])} 
+                  id={`extra-field-${extra.id}`} 
+                  placeholder={extra.placeholder ?? ''} 
+                  value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
+                }
+                if (extra.type === ExtraFieldType.BOOLEAN) {
+                  return <FormControlLabel control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }] as extraFields[])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
+                }
+              })}
+            </div>
 
             <div className="mb-2 border-b">
               <AutocompleteWithTitle

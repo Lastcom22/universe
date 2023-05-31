@@ -67,7 +67,7 @@ model User {
   categories         Category[]
   languages          Language[]
   roomInvitation     RoomInvitation[]
-  extraFields        ValueExtraField[]
+  valueExtraFields   ValueExtraField[]
 }
 
 model UserDetails {
@@ -147,6 +147,7 @@ model Idea {
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
+  valueExtraField   ValueExtraField[]
 }
 
 model IdeaToLanguage {
@@ -205,7 +206,7 @@ model Comment {
 model Language {
   id           String              @id @default(cuid())
   name         String
-  abbreviation String @unique
+  abbreviation String              @unique
   ideas        Idea[]
   ideasInfo    IdeaToLanguage[]
   contestsInfo ContestToLanguage[]
@@ -346,6 +347,7 @@ model UserExtraField {
   identification String
   description    String
   required       Boolean
+  options        String?
 }
 
 model IdeaExtraField {
@@ -353,21 +355,24 @@ model IdeaExtraField {
   title          String
   value          ValueExtraField[]
   type           ExtraFieldType
-  placeholder    String
+  placeholder    String?
   identification String
   description    String
+  options        String?
   required       Boolean
 }
 
 model ValueExtraField {
-  id               String         @id @default(cuid())
+  id               String          @id @default(cuid())
   value            String
-  userExtraField   UserExtraField @relation(fields: [userExtraFieldId], references: [id])
-  userExtraFieldId String
-  ideaExtraField   IdeaExtraField @relation(fields: [ideaExtraFieldId], references: [id])
-  ideaExtraFieldId String
-  user             User           @relation(fields: [userId], references: [id])
-  userId           String
+  userExtraField   UserExtraField? @relation(fields: [userExtraFieldId], references: [id])
+  userExtraFieldId String?
+  ideaExtraField   IdeaExtraField? @relation(fields: [ideaExtraFieldId], references: [id])
+  ideaExtraFieldId String?
+  user             User?           @relation(fields: [userId], references: [id])
+  userId           String?
+  idea             Idea?           @relation(fields: [ideaId], references: [id])
+  ideaId           String?
 }
 
 enum ContestVisibility {

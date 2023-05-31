@@ -15,6 +15,7 @@ import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
 import { userDetailsRouter } from "./routers/userDetails";
 import { ideaExtraFieldRouter } from "./routers/ideaExtraFields";
+import { valueExtraFieldRouter } from "./routers/valueExtraField";
 /**
  * This is the primary router for your server.
  *
@@ -37,7 +38,8 @@ export const appRouter = createTRPCRouter({
   role: roleRouter,
   permission: permissionRouter,
   userDetails: userDetailsRouter,
-  ideaExtraField: ideaExtraFieldRouter
+  ideaExtraField: ideaExtraFieldRouter,
+  valueExtraField: valueExtraFieldRouter
 });
 
 // export type definition of API

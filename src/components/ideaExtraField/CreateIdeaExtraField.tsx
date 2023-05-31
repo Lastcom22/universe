@@ -28,6 +28,7 @@ const CreateIdeaExtraField = () => {
     const [identificationIdeaExtraField, setIdentificationIdeaExtraField] = useState<string>();
     const [placeholderIdeaExtraField, setPlaceholderIdeaExtraField] = useState<string>();
     const [descriptionIdeaExtraField, setDescriptionIdeaExtraField] = useState<string>();
+    const [optionsValue, setOptionsValue] = useState<string>();
     const [requireIdeaExtraField, setRequireIdeaExtraField] = useState<boolean>();
     const [typeIdeaExtraField, setTypeIdeaExtraField] = useState<ExtraFieldType>();
 
@@ -40,7 +41,8 @@ const CreateIdeaExtraField = () => {
             placeholder: placeholderIdeaExtraField ?? '',
             title: titleIdeaExtraField ?? '',
             required: requireIdeaExtraField ?? false,
-            type: "STRING"
+            options: optionsValue,
+            type: typeIdeaExtraField ?? 'STRING'
         })
         .then((val) => router.push(`/ideaExtraFields/${val.id}/view`))
         .catch((err) => console.log(err))
@@ -51,6 +53,7 @@ const CreateIdeaExtraField = () => {
             <InputText type="search" title="Title" required onChange={(val) => setTitleIdeaExtraField(val)} id='ideaExtraFeld-title' placeholder="text-title" value={titleIdeaExtraField} />
             <InputText type="search" title="Identtificattion" required onChange={(val) => setIdentificationIdeaExtraField(val)} id='ideaExtraFeld-identification' placeholder="text-identification" value={identificationIdeaExtraField} />
             <InputText type="search" title="Placeholder" onChange={(val) => setPlaceholderIdeaExtraField(val)} id='ideaExtraFeld-placeholder' placeholder="text-placeholder" value={placeholderIdeaExtraField} />
+            <InputText type="search" title="Options" onChange={(val) => setOptionsValue(val)} id='ideaExtraFeld-options' placeholder="text-opttons" value={optionsValue} />
             <SimpleTextInput title="Description" changeText={(val) => setDescriptionIdeaExtraField(val)} id="ideaExtraField-description" placeholder="Description" textValue={descriptionIdeaExtraField} />
             <SelectWithTitle options={typeOptions} id="ideasExtraField-type" label="Type" required onChange={(val) => setTypeIdeaExtraField(val as ExtraFieldType)} value={typeIdeaExtraField}/>
             <FormControlLabel control={<Checkbox onChange={() => setRequireIdeaExtraField((prev) => !prev)} value={requireIdeaExtraField} />} label="Required" />

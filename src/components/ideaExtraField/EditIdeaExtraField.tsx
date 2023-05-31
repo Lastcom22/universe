@@ -45,7 +45,7 @@ const EditIdeaExtraField = () => {
             placeholder: placeholderIdeaExtraField ?? '',
             title: titleIdeaExtraField ?? '',
             required: requireIdeaExtraField ?? false,
-            type: "STRING"
+            type: typeIdeaExtraField ?? "STRING"
         })
         .then((val) => router.push(`/ideaExtraFields/${val.id}/view`))
         .catch((err) => console.log(err))
