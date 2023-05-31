@@ -1,30 +1,39 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Button from '@/components/ui-component/Button';
 import 'react-quill/dist/quill.snow.css';
 import { Tab, Tabs, TextareaAutosize, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import type { Language } from '@prisma/client';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import CodeIcon from '@mui/icons-material/Code';
 import parse from 'html-react-parser';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 
-const HTMLWidget = ({ content, langs, updateFn }: { content: any; langs: Language[]; updateFn: (content: any) => void }) => {
+export type HTMLContent = {
+  [key: string]: string
+}
+
+const HTMLWidget = ({ content, langs, updateFn }: { content: HTMLContent; langs: Language[]; updateFn: (content: HTMLContent) => void }) => {  
   const t = useTranslations('AdminCms');
   const [value, setValue] = useState(0);
   const [viewing, setViewing] = useState<string | null>('code');
-  const [data, setData] = useState<any>(content);
+  const [data, setData] = useState<HTMLContent>(content);
 
-  const getDataForLan = (d: any, lan: Language) => {
-    return d.hasOwnProperty(lan.abbreviation) ? d[lan.abbreviation] : '';
+  const getDataForLan = (d: HTMLContent, lan: Language) => {
+    return d.hasOwnProperty(lan.abbreviation) ? d[lan.abbreviation]! : '';
   };
 
   const handleViewing = (event: React.MouseEvent<HTMLElement>, newViewing: string | null) => {
     setViewing(newViewing);
   };
 
+  useEffect(() => {
+    updateFn(data)
+  }, [data])
+
   return (
     <>
-      <Tabs value={value} onChange={(e, newVal) => setValue(newVal)}>
+      <Tabs value={value} onChange={(e, newVal: number) => setValue(newVal)}>
         {langs.map((lan, i) => {
           return <Tab label={lan.name} key={`${lan.abbreviation}-tab`} {...a11yProps(i)} />;
         })}
@@ -52,13 +61,6 @@ const HTMLWidget = ({ content, langs, updateFn }: { content: any; langs: Languag
           </TabPanel>
         );
       })}
-      <Button
-        primary
-        label={t('update_btn')}
-        onClick={() => {
-          updateFn(data);
-        }}
-      />
     </>
   );
 };

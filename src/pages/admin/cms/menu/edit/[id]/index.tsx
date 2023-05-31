@@ -1,13 +1,12 @@
 import Button from '@/components/ui-component/Button';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { Dialog, DialogActions, DialogContent, DialogTitle, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
-import { DataGridPremium, GridActionsCellItem, type GridColDef } from '@mui/x-data-grid-premium';
-import { CmsMenuItem, CmsMenuItemTranslations, CmsMenuItemType, Language } from '@prisma/client';
+import { FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
+import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/client';
+import { CmsMenuItemType } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -35,9 +34,9 @@ const EditMenuItem = ({
   const update = api.cmsMenuItem.update.useMutation();
 
   const [title, setTitle] = useState(menuItem.title);
-  const [url, setUrl] = useState<string | undefined>(menuItem.url);
+  const [url, setUrl] = useState<string | undefined>(menuItem.url ?? undefined);
   const [position, setPosition] = useState(menuItem.position);
-  const [type, setType] = useState<string | undefined>(menuItem.type === CmsMenuItemType.MENU_ITEM ? 0 : 1);
+  const [type, setType] = useState<string | undefined>(menuItem.type === CmsMenuItemType.MENU_ITEM ? "0" : "1");
   const [parent, setParent] = useState<string | undefined>(menuItem.parentId ?? undefined);
   const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
 
@@ -60,8 +59,8 @@ const EditMenuItem = ({
   };
 
   return (
-    <div className="flex h-full flex-col justify-start gap-6">
-      <div className="flex gap-2 bg-white">
+    <div className="flex h-full flex-col justify-start gap-6  bg-white p-10 rounded">
+      <div className="flex gap-2">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
         <TextField
@@ -124,7 +123,7 @@ const EditMenuItem = ({
           );
         })}
       </div>
-      <Button label="Update" primary onClick={handleClick} />
+      <Button label="Update" classButton='text-white' onClick={handleClick} />
     </div>
   );
 };

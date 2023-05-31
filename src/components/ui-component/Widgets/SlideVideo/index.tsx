@@ -1,20 +1,20 @@
 import Video from '@/components/ui-component/Video';
-import Button from '@/components/ui-component/Button';
 import { useLocale, useTranslations } from 'next-intl';
 import { type GetStaticPropsContext } from 'next';
 import { getLocaleMessages } from '@/utils/messages';
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import parse from 'html-react-parser';
 
 import './SlideVideo.module.css';
+import { Prisma } from '@prisma/client';
 
 const videoUrl = '/assets/videos/video-slide.mp4';
 
-const SlideVideo = ({ widget }: { widget: { type: string; content: any } }) => {
+const SlideVideo = ({ widget }: { widget: { type: string; content: Prisma.JsonValue } }) => {
   const t = useTranslations('Home');
 
   const locale = useLocale().toUpperCase();
-  const content = widget.content.hasOwnProperty(locale) ? widget.content[locale] : { title: '', desc: '' };
+  const widgetContent = widget.content as { [key: string]: { title: string; desc: string } };
+  const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : { title: '', desc: '' };
 
   return (
     <div className="mt-20 overflow-hidden rounded-none bg-cover bg-no-repeat">

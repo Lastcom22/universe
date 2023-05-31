@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useMemo, useState } from 'react';
 
-type WidgetType = PageToWidget & { widget: Widget };
+export type WidgetType = PageToWidget & { widget: Widget };
 type PageType = Page & { widgets: WidgetType[] };
 
 const SimplePageEdit = ({ id, page, widgets }: { id: string; page: PageType; widgets: Widget[] }) => {

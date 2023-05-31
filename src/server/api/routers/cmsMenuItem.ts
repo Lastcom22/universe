@@ -11,7 +11,7 @@ export const cmsMenuItemRouter = createTRPCRouter({
     return ctx.prisma.cmsMenuItem.findMany();
   }),
   getAllMenuItems: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.cmsMenuItem.findMany({ where: { type: CmsMenuItemType.MENU_ITEM } });
+    return ctx.prisma.cmsMenuItem.findMany({ where: { type: CmsMenuItemType.MENU_ITEM }, orderBy: {position: "asc"} });
   }),
   getAllIdeation: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.cmsMenuItem.findMany({ where: { type: CmsMenuItemType.IDEATION_ITEM } });

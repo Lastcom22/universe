@@ -5,7 +5,7 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { Chip } from '@mui/material';
-import type {
+import {
   Language,
   Page,
   PageItemToTranslation,
@@ -13,6 +13,7 @@ import type {
   PageRepositoryItem,
   PageRepositoryItemAttachment,
   PageRepositoryItemCategory,
+  PageRepositoryItemType,
   PageToWidget,
   RepositoryCategoryToTranslation,
   Widget
@@ -22,6 +23,8 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState, type ReactElement } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLink } from '@fortawesome/free-solid-svg-icons';
 
 type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -38,12 +41,23 @@ type FullPage = Page & {
 
 const RepositoryItemView = ({ slug, item, categories }: { slug:string,item: RepositoryItemFull; categories: PageCategory[] }) => {
   const getLocalized = useLocalizeOrDefault();
-
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' });
   const translation = getLocalized<PageItemToTranslation & { lang: Language }>(item);
+  
   return (
-    <div className="">
-      <Link href={`/${slug}/${item.id}`}>{item.image && <Image width={600} height={0} src={item.image} alt={translation.title} />}</Link>
-      <div>{item.type}</div>
+    <Link href={`/${slug}/${item.id}`}>
+      <div className="h-72 rounded bg-white hover:shadow-lg relative">
+        {item.image && 
+          <Image width={270} height={0} src={item.image} alt={translation.title} className="object-contain" />}
+        <div className='z-2 absolute w-7 h-7 rounded-full bg-white py-1 px-1.5 top-2 left-2'>
+          {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
+          {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
+        </div>
+        <div className='p-3 h-28'>
+          <h3>{'title'}</h3>
+          <p>{'body'}</p>
+          <p>{formatter.format(item.createdAt)}</p>
+        </div>
       <div>
         {item.categories.map((ct) => (
           <Chip
@@ -55,6 +69,7 @@ const RepositoryItemView = ({ slug, item, categories }: { slug:string,item: Repo
         ))}
       </div>
     </div>
+    </Link>
   );
 };
 
@@ -64,7 +79,7 @@ const RepositoryView = ({ slug, repositoryItems, categories }: { slug:string, re
       {repositoryItems.map((item) => (
         <RepositoryItemView item={item} slug={slug} key={item.id} categories={categories} />
       ))}
-    </div>
+      </div>
   );
 };
 

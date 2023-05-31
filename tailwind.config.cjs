@@ -7,8 +7,14 @@ const config = {
   theme: {
     extend: {
       colors: {
+        primaryLight: '#1ed1d8',
         primary: '#1CAFB5',
+        primaryDark: '#14777b',
+        primaryDarker: '#0f585b',
+        secondaryLight: '#ff4c17',
         secondary: '#ce3e13',
+        secondaryDark: '#aa3411',
+        secondaryDarker: '#76250d',
         background: '#f5f5f5'
       },
       fontFamily: {

@@ -91,16 +91,17 @@ export const pageRouter = createTRPCRouter({
         title: z.string().optional(),
         path: z.string().optional(),
         type: z.enum(['PAGE', 'REPOSITORY']).optional(),
-        widgets: z.optional(
-          z.object({
-            id: z.string()
+        widgets: z
+          .object({
+            id: z.string(),
+            content: z.any().optional()
           })
-        ),
-        action: z.enum(['ADD', 'DEL']).optional()
+          .optional(),
+        action: z.enum(['ADD', 'UPD', 'DEL']).optional()
       })
     )
     .mutation(({ ctx, input }) => {
-      const widgetUpdate = input.widgets
+      const widgetAddDel = input.widgets
         ? input.action === 'ADD'
           ? {
               widgets: {
@@ -118,7 +119,8 @@ export const pageRouter = createTRPCRouter({
                 }
               }
             }
-          : {
+          : input.action === 'DEL'
+          ? {
               widgets: {
                 disconnect: {
                   pageId_widgetId: {
@@ -128,19 +130,36 @@ export const pageRouter = createTRPCRouter({
                 }
               }
             }
+          : {}
         : {};
 
-      return ctx.prisma.page.update({
-        where: {
-          id: input.id
-        },
-        data: {
-          ...widgetUpdate,
-          title: input.title,
-          path: input.path,
-          type: input.type === 'PAGE' ? PageTypes.PAGE : PageTypes.REPOSITORY
-        }
-      });
+      const widgetUpdate = input.widgets ? [
+        ctx.prisma.pageToWidget.update({
+          where: {
+            pageId_widgetId: {
+              pageId: input.id,
+              widgetId: input.widgets.id
+            }
+          },
+          data: {
+            content: input.widgets.content
+          }
+        })
+      ] : [];
+      return ctx.prisma.$transaction([
+        ctx.prisma.page.update({
+          where: {
+            id: input.id
+          },
+          data: {
+            ...widgetAddDel,
+            title: input.title,
+            path: input.path,
+            type: input.type === 'PAGE' ? PageTypes.PAGE : PageTypes.REPOSITORY
+          }
+        }),
+        ...widgetUpdate
+      ]);
     }),
   addRepositoryItem: protectedProcedure
     .input(

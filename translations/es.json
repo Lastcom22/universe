@@ -695,6 +695,12 @@
     }
   },
   "Cms": {
-    "open_link": "Abrir enlace"
+    "open_link": "Abrir enlace",
+    "download": "Descargar",
+    "published_at": "Fecha de publicación",
+    "page": "Pagina",
+    "of": "de",
+    "previous": "Anterior",
+    "next": "Siguiente"
   }
 }

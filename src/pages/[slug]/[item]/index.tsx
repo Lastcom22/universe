@@ -1,7 +1,9 @@
+import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
+import { CircularProgress } from '@mui/material';
 import type {
   Language,
   PageItemToTranslation,
@@ -14,7 +16,11 @@ import type {
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
+import { Document, Outline, Page, pdfjs } from 'react-pdf';
+import { env } from '@/env.mjs';
+import 'react-pdf/dist/esm/Page/TextLayer.css';
+import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
 
 type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -24,36 +30,164 @@ type FullRepositoryItem = PageRepositoryItem & {
   };
 };
 
-const ViewLinkItem = ({ repositoryItem }: {repositoryItem: FullRepositoryItem}) => {
-	const t = useTranslations('Cms')
-	const localize = useLocalizeOrDefault()
-	const localized = localize<PageItemToTranslation & { lang: Language }>(repositoryItem)
-	
-	return <>
-	<Link href={localized.url ?? "#"}>{t("open_link")}</Link>
-	<div>
-		<div>{localized.title}</div>
-		<div>{localized.body}</div>
-	</div>
-	</>
-}
+const ViewLinkItem = ({ repositoryItem }: { repositoryItem: FullRepositoryItem }) => {
+  const t = useTranslations('Cms');
+  const localize = useLocalizeOrDefault();
+  const localized = localize<PageItemToTranslation & { lang: Language }>(repositoryItem);
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
-const ViewFileItem = ({ repositoryItem }: {repositoryItem: FullRepositoryItem}) => {
-	return <></>
-}
-
-const CmsViewItem = ({ repositoryItem, slug, item }: { repositoryItem: FullRepositoryItem; slug: string; item: string }) => {
-  
-	return ( 
+  return (
     <>
-      {repositoryItem.type === "LINK" && <ViewLinkItem repositoryItem={repositoryItem} />}
-      {repositoryItem.type === "ATTACHMENT" && <ViewFileItem repositoryItem={repositoryItem} />}
+      <div className="flex w-full">
+        <BreadcrumbsIdea />
+      </div>
+
+      <div className="max-h-3/4 h-screen w-full bg-white p-10 shadow-md">
+        <div className="flex w-full justify-end">
+          <Link href={localized.url ?? '#'} target={'_blank'}>
+            <div className="inline-block rounded bg-primary p-2 text-white hover:bg-primaryDark active:bg-primaryDarker">
+              {t('open_link')}
+            </div>
+          </Link>
+        </div>
+        <h1>{localized.title}</h1>
+        <div className="px-10 py-10">
+          <div>{localized.body}</div>
+          <span>
+            {t('published_at')}: {formatter.format(new Date(repositoryItem.createdAt))}
+          </span>
+        </div>
+      </div>
     </>
   );
 };
+
+const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepositoryItem; bucketName: string }) => {
+  const t = useTranslations('Cms');
+  const localize = useLocalizeOrDefault();
+  const localized = localize<PageItemToTranslation & { lang: Language }>(repositoryItem);
+
+  const [pdf, setPdf] = useState<string | null>(null);
+  const [numPages, setNumPages] = useState<number | null>(null);
+  const [pageNumber, setPageNumber] = useState(1);
+
+  const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
+    setNumPages(numPages);
+    setPageNumber(1);
+  };
+
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  useEffect(() => {
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
+  }, []);
+
+  useEffect(() => {
+    repositoryItem.attachments.map((att) => {
+      const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/${bucketName}/`, '')}`;
+      return fetch(path, {})
+        .then((val) => val.arrayBuffer())
+        .then((val) => {
+          const blob = new Blob([val], { type: 'application/pdf' });
+          setPdf(URL.createObjectURL(blob));
+        });
+    });
+  }, [repositoryItem]);
+
+  function changePage(offset: number) {
+    setPageNumber((prevPageNumber) => prevPageNumber + offset);
+  }
+
+  function previousPage() {
+    changePage(-1);
+  }
+
+  function nextPage() {
+    changePage(1);
+  }
+
+  function onItemClick({ pageNumber: itemPageNumber }: { pageNumber: number }) {
+    setPageNumber(itemPageNumber);
+  }
+
+  return (
+    <>
+      <div className="flex w-full">
+        <BreadcrumbsIdea />
+      </div>
+
+      <div className="max-h-3/4 h-screen w-full bg-white p-10 shadow-md">
+        <div className="flex w-full justify-end">
+          {repositoryItem.attachments.map((att) => {
+            if (att.type === 'application/pdf') {
+              return (
+                <Link key={att.id} href={att.path} target={'_blank'}>
+                  <div className="inline-block rounded bg-primary p-2 text-white hover:bg-primaryDark active:bg-primaryDarker">
+                    {t('download')}
+                  </div>
+                </Link>
+              );
+            }
+            return null;
+          })}
+        </div>
+        <h1>{localized.title}</h1>
+        <div className="px-10 py-10">
+          <div>{localized.body}</div>
+          <span>
+            {t('published_at')}: {formatter.format(new Date(repositoryItem.createdAt))}
+          </span>
+        </div>
+        {pdf &&
+          repositoryItem.attachments.map((att) => {
+            if (att.type === 'application/pdf') {
+              return (
+                <div key={`pdf-${att.id}`} className={'overflow-hidden'}>
+                  <Document key={att.id} file={pdf} onLoadSuccess={onDocumentLoadSuccess} loading={<CircularProgress />}>
+                    <Outline onItemClick={onItemClick} />
+                    <Page pageNumber={pageNumber} loading={<CircularProgress />} />
+                  </Document>
+                  <div>
+                    <p>
+                      {t('page')} {pageNumber || (numPages ? 1 : '--')} {t('of')} {numPages || '--'}
+                    </p>
+                    <button type="button" disabled={pageNumber <= 1} onClick={previousPage}>
+                      {t('previous')}
+                    </button>
+                    <button type="button" disabled={pageNumber >= numPages!} onClick={nextPage}>
+                      {t('next')}
+                    </button>
+                  </div>
+                </div>
+              );
+            }
+            return null;
+          })}
+      </div>
+    </>
+  );
+};
+
+const CmsViewItem = ({
+  repositoryItem,
+  bucketName
+}: {
+  repositoryItem: FullRepositoryItem;
+  slug: string;
+  item: string;
+  bucketName: string;
+}) => {
+  return (
+    <>
+      {repositoryItem.type === 'LINK' && <ViewLinkItem repositoryItem={repositoryItem} />}
+      {repositoryItem.type === 'ATTACHMENT' && <ViewFileItem bucketName={bucketName} repositoryItem={repositoryItem} />}
+    </>
+  );
+};
+
 export default CmsViewItem;
 
-CmsViewItem.messages = ["Cms", ...Layout.messages];
+CmsViewItem.messages = ['Cms', ...Layout.messages];
 CmsViewItem.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
@@ -94,9 +228,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       slug,
       item,
+      bucketName: env.GCS_BUCKET_NAME,
       repositoryItem: {
         ...repositoryItem,
-
         createdAt: repositoryItem.createdAt.getTime(),
         updatedAt: repositoryItem.updatedAt.getTime(),
         attachments: repositoryItem.attachments.map((at) => {

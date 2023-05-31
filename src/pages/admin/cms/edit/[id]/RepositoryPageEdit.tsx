@@ -6,12 +6,23 @@ import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
 import { Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Tab, Tabs, TextField } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid-premium';
-import { Page, PageRepositoryItem, PageRepositoryItemAttachment, PageItemToTranslation, PageTypes } from '@prisma/client';
+import type {
+  Page,
+  PageRepositoryItem,
+  PageRepositoryItemAttachment,
+  PageItemToTranslation,
+  Language,
+  PageToWidget,
+  Widget,
+  Prisma
+} from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import EditIcon from '@mui/icons-material/Edit';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import HTMLWidget, { HTMLContent } from './[widgetId]/HTMLWidget';
+import { WidgetType } from './SimplePageEdit';
 
 export type Repository = { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
 
@@ -187,17 +198,24 @@ const RepositoryCategories = ({
 const RepositoryDetails = ({
   id,
   page,
+  languages,
   setLoading
 }: {
   id: string;
-  page: Page & Repository & { categories: FullRepositoryCategory[] };
+  page: Page & Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] };
+  languages: Language[];
   setLoading: (it: boolean) => void;
 }) => {
+  const bodyWidget = page.widgets.find((w) => w.widget.name === 'HTML');
   const t = useTranslations('AdminCms');
   const [title, setTitle] = useState(page.title);
   const update = api.pages.update.useMutation();
   const [type, setType] = useState(page.type);
   const [path, setPath] = useState(page.path);
+  const [widget, setWidget] = useState<{ widgetId: string; content: Prisma.JsonValue }>({
+    widgetId: bodyWidget?.widgetId ?? '',
+    content: bodyWidget?.content ?? {}
+  });
 
   const [updating, setUpdating] = useState(false);
 
@@ -217,7 +235,9 @@ const RepositoryDetails = ({
                 id,
                 title,
                 path: path ?? undefined,
-                type: type
+                type: type,
+                widgets: { id: widget.widgetId, content: widget?.content },
+                action: 'UPD'
               })
               .catch((err) => {
                 console.error(err);
@@ -226,35 +246,55 @@ const RepositoryDetails = ({
           }}
         />
       )}
-      <div className='flex flex-col gap-5'>
-        {!updating && <div className='flex align-middle gap-5'>
+      <div className="flex flex-col gap-5">
+        {!updating && (
+          <div className="flex gap-5 align-middle">
             <h3>{t('page.title')}</h3>
             <p>{page.title}</p>
-          </div>}
+          </div>
+        )}
         {updating && <TextField value={title} onChange={(ev) => setTitle(ev.target.value)} />}
 
         {!updating && (
-          <div className='flex align-middle gap-5'>
+          <div className="flex gap-5 align-middle">
             <h3>{t('page.path')}</h3>
-            <p>{page.path}</p>
+            <p>{page.path ?? ''}</p>
           </div>
         )}
         {updating && <TextField value={path} onChange={(ev) => setPath(ev.target.value)} />}
-
         {!updating && (
-          <div className='flex align-middle gap-5'>
+          <div className="flex gap-5 align-middle">
+            <h3>{t('content')}</h3>
+            <p>-</p>
+          </div>
+        )}
+        {updating && (
+          <HTMLWidget
+            langs={languages}
+            updateFn={(content) => {
+              setWidget({ widgetId: widget.widgetId, content: content });
+            }}
+            content={widget?.content as unknown as HTMLContent}
+          />
+        )}
+        {!updating && (
+          <div className="flex gap-5 align-middle">
             <h3>{t('page.type')}</h3>
             <p>{type === 'PAGE' ? 'Page' : 'Repository'}</p>
           </div>
         )}
-        {<div className='flex align-middle gap-5'>
-          <h3>{t('page.createdAt')}</h3>
-          <p>{page.createdAt as unknown as string}</p>
-        </div>}
-        {<div className='flex align-middle gap-5'>
-          <h3>{t('page.updatedAt')}</h3>
-          <p>{page.updatedAt as unknown as string}</p>
-        </div>}
+        {
+          <div className="flex gap-5 align-middle">
+            <h3>{t('page.createdAt')}</h3>
+            <p>{page.createdAt as unknown as string}</p>
+          </div>
+        }
+        {
+          <div className="flex gap-5 align-middle">
+            <h3>{t('page.updatedAt')}</h3>
+            <p>{page.updatedAt as unknown as string}</p>
+          </div>
+        }
       </div>
       {updating && (
         <SelectWithTitle
@@ -273,7 +313,15 @@ const RepositoryDetails = ({
   );
 };
 
-const RepositoryPageEdit = ({ id, page }: { id: string; page: Page & Repository & { categories: FullRepositoryCategory[] } }) => {
+const RepositoryPageEdit = ({
+  id,
+  page,
+  languages
+}: {
+  id: string;
+  languages: Language[];
+  page: Page & Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] };
+}) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
 
@@ -284,7 +332,7 @@ const RepositoryPageEdit = ({ id, page }: { id: string; page: Page & Repository 
     <>
       <Button
         primary
-        classButton='mb-10'
+        classButton="mb-10"
         label={t('add_repository_item_btn')}
         onClick={() => {
           router.push(`${id}/repository`).catch((err) => {
@@ -304,7 +352,7 @@ const RepositoryPageEdit = ({ id, page }: { id: string; page: Page & Repository 
         <RepositoryCategories page={page} setLoading={setLoading} id={id} />
       </TabPanel>
       <TabPanel value={tab} index={2}>
-        <RepositoryDetails page={page} setLoading={setLoading} id={id} />
+        <RepositoryDetails page={page} setLoading={setLoading} id={id} languages={languages} />
       </TabPanel>
       {loading && <LoadingCircle />}
     </>

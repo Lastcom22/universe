@@ -1,15 +1,23 @@
 import { type Language } from '@prisma/client';
+import { useSession } from 'next-auth/react';
 import { useLocale } from 'next-intl';
+import { useCallback } from 'react';
+import useUserLanguage from './useUserLanguage';
 
 interface WithTranslations { translations: { lang: Language }[] }
 interface WithIdeaInfo { ideaInfo: {language: Language}[]}
 
 const useLocalizeOrDefault = () => {
-  const locale = useLocale();
+  const [lan, abbreviation] = useUserLanguage()
+  const getLanguage = useCallback(() => {
+    return abbreviation ?? "ES";
+  }, [abbreviation]);
 
   return <T extends {lang?: Language, language?: Language}>(data: WithTranslations | WithIdeaInfo) => {
     let translation = null
     
+    const locale = getLanguage()
+
     if (data.hasOwnProperty("translations")) {
       const castedData = data as WithTranslations
       translation = castedData.translations.find((tr) => tr.lang.abbreviation === locale.toUpperCase());

@@ -1,20 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import Button from '@/components/ui-component/Button';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
-import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { IconButton, TextField } from '@mui/material';
-import type { Page, PageToWidget, Widget } from '@prisma/client';
-import { PageTypes } from '@prisma/client';
-import EditIcon from '@mui/icons-material/Edit';
+import type { Language, Page, PageToWidget, Widget } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
-import React, { useState, type ReactElement } from 'react';
+import React, { type ReactElement } from 'react';
 import Admin from '../../';
-import SimplePageEdit from './SimplePageEdit';
+import SimplePageEdit, { type WidgetType } from './SimplePageEdit';
 import RepositoryPageEdit, { type Repository } from './RepositoryPageEdit';
 import { useRouter } from 'next/router';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
@@ -22,19 +17,17 @@ import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategorie
 const EditPage = ({
   id,
   page,
+  languages,
   widgets
 }: {
   id: string;
-  page: Page & { widgets: (PageToWidget & { widget: Widget })[] } & Repository & {categories:FullRepositoryCategory[]};
+  page: Page & { widgets: WidgetType[] } & Repository & {categories:FullRepositoryCategory[]};
+  languages: Language[];
   widgets: Widget[];
 }) => {
   const t = useTranslations('AdminCms');
  
   const router = useRouter();
-
-
-  const [type, setType] = useState<string>(page.type === PageTypes.PAGE ? 'PAGE' : 'REPOSITORY');
-  const [updating, setUpdating] = useState(false);
 
   return (
     <>
@@ -44,12 +37,11 @@ const EditPage = ({
           label={t('category.create_category')}
           onClick={() => void router.push(`${id}/categories/create`)}
         />
-        
       </div>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <h1 className='mb-10'>{page.title}</h1>
-        {type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} />}
-        {type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} />}
+        {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} />}
+        {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
       </div>
     </>
   );
@@ -97,6 +89,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const widgets = await prisma.widget.findMany();
 
+  const languages = await prisma.language.findMany()
+
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const formattedPage = {
     ...page,
@@ -119,7 +113,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       id,
       page: formattedPage,
-      widgets
+      widgets,
+      languages
     }
   };
 }

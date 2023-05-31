@@ -42,8 +42,8 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
 	}
 
   return (
-    <div className="flex h-full flex-col justify-start gap-6">
-      <div className="flex gap-2 bg-white">
+    <div className="flex h-full flex-col justify-start gap-6 bg-white p-10 rounded">
+      <div className="flex gap-2">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
         <TextField
@@ -106,7 +106,7 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
           );
         })}
       </div>
-      <Button label="Add" primary onClick={handleClick}/>
+      <Button label="Add" classButton='text-white' onClick={handleClick}/>
     </div>
   );
 };

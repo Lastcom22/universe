@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
@@ -135,41 +136,43 @@ const AttachmentItem = ({
 
   return (
     <>
-      <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
+      <div className='bg-white w-full p-8'>
+        <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
+          {languages.map((lan, i) => {
+            return <Tab label={lan.name} key={`${lan.abbreviation}-tab`} {...a11yProps(i)} />;
+          })}
+        </Tabs>
         {languages.map((lan, i) => {
-          return <Tab label={lan.name} key={`${lan.abbreviation}-tab`} {...a11yProps(i)} />;
+          return (
+            <TabPanel value={tab} index={i} key={lan.abbreviation}>
+              <TextField
+                value={title[lan.abbreviation]}
+                onChange={(ev) => setTitle((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
+                label={t('title')}
+              />
+              <TextField
+                value={body[lan.abbreviation]}
+                helperText={t('max_100_chars')}
+                onChange={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
+                label={t('body')}
+              />
+            </TabPanel>
+          );
         })}
-      </Tabs>
-      {languages.map((lan, i) => {
-        return (
-          <TabPanel value={tab} index={i} key={lan.abbreviation}>
-            <TextField
-              value={title[lan.abbreviation]}
-              onChange={(ev) => setTitle((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
-              label={t('title')}
-            />
-            <TextField
-              value={body[lan.abbreviation]}
-              helperText={t('max_100_chars')}
-              onChange={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
-              label={t('body')}
-            />
-          </TabPanel>
-        );
-      })}
 
-      <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
-      <TextFieldWithTitle
-        type="file"
-        id="input-file-attachments"
-        inputProps={{ multiple: false, accept: FILETYPES_DOC }}
-        required
-        onChange={onfileUpload}
-      />
-      <TagCategories categories={categories} t={t} selectedCategories={selectedCategories} updateCategories={updateCategories} />
-      {loading && <LoadingCircle />}
-      {item && <Button primary disabled={loading} onClick={() => void createFile('UPD')} label={t('update_file_btn')} />}
-      {!item && <Button primary disabled={loading} onClick={() => void createFile()} label={t('add_file_btn')} />}
+        <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
+        <TextFieldWithTitle
+          type="file"
+          id="input-file-attachments"
+          inputProps={{ multiple: false, accept: FILETYPES_DOC }}
+          required
+          onChange={onfileUpload}
+        />
+        <TagCategories categories={categories} t={t} selectedCategories={selectedCategories} updateCategories={updateCategories} />
+        {loading && <LoadingCircle />}
+        {item && <Button  classButton='text-white'  disabled={loading} onClick={() => void createFile('UPD')} label={t('update_file_btn')} />}
+        {!item && <Button  classButton='text-white' disabled={loading} onClick={() => void createFile()} label={t('add_file_btn')} />}
+      </div>
     </>
   );
 };

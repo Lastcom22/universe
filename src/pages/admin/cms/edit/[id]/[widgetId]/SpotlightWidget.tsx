@@ -5,13 +5,13 @@ import Loader from '@/components/ui-component/Loader';
 import { api } from '@/utils/api';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle/index';
 import IdeaComponent from '@/components/ui-component/Idea';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { Language, IdeaToLanguage } from '@prisma/client';
 
-const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInput[]}; updateFn: (content: any) => void }) => {
+const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInput[]}; updateFn: (content: {ids: AutocompleteInput[]}) => void }) => {
   const { data, isLoading } = api.ideas.getAll.useQuery();
   const translate = useLocalizeOrDefault();
 
@@ -20,11 +20,15 @@ const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInp
   const [selected, setSelected] = useState<AutocompleteInput[]>(content?.ids ?? []);
   const t = useTranslations('AdminCms');
 
+  useEffect(() => {
+    if (selected.length) updateFn({ ids: selected });
+  }, [])
+
   if (isLoading) {
     return <Loader />;
   }
   if (!data || !lifeCycleGroupData) {
-    return;
+    return null;
   }
   const [ideas, _] = data;
 
@@ -57,14 +61,6 @@ const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInp
           })}
         </div>
       </>
-
-      <Button
-        primary
-        label={t('update_btn')}
-        onClick={() => {
-          if (selected.length) updateFn({ ids: selected });
-        }}
-      />
     </>
   );
 };

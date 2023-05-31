@@ -1,18 +1,22 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import 'react-quill/dist/quill.snow.css';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Language, PageToWidget, Widget } from '@prisma/client';
+import type { Language, PageToWidget, Prisma, Widget } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React, { type ReactElement } from 'react';
+import React, { type ReactNode, type ReactElement, useState } from 'react';
 
 import Admin from '../../../';
 import dynamic from 'next/dynamic';
-import type { ContestContent } from '@/components/ui-component/Widgets/Contests';
+import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
+import type { HTMLContent } from './HTMLWidget';
+import type { SlideVideoContent } from './SlideVideoWidget';
+import Button from '@/components/ui-component/Button';
+import { useTranslations } from 'next-intl';
 
 const SlideVideoWidget = dynamic(() => import('./SlideVideoWidget'));
 const HTMLWidget = dynamic(() => import('./HTMLWidget'), { ssr: false });
@@ -32,95 +36,51 @@ const EditPage = ({
 }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
+  const [data, setData] = useState(widget.content);
   const update = api.pages.updateWidget.useMutation();
 
-  const getWidgetEditor = (widget: PageToWidget & { widget: Widget }) => {
-    const options = {
-      slideVideo: (
-        <SlideVideoWidget
-          content={widget.content}
-          langs={langs}
-          updateFn={(content) => {
-            update
-              .mutateAsync({
-                id: id,
-                widgetId: widgetId,
-                content
-              })
-              .then(() => {
-                router.back();
-              })
-              .catch((err) => {
-                console.error(err);
-              });
-          }}
-        />
-      ),
-      spotlight: (
-        <SpotlightWidget
-          content={widget.content}
-          updateFn={(content) => {
-            update
-              .mutateAsync({
-                id: id,
-                widgetId: widgetId,
-                content
-              })
-              .then(() => {
-                router.back();
-              })
-              .catch((err) => {
-                console.error(err);
-              });
-          }}
-        />
-      ),
-      contests: (
-        <ContestsWidget
-          content={widget.content as ContestContent}
-          updateFn={(content) => {
-            update
-              .mutateAsync({
-                id: id,
-                widgetId: widgetId,
-                content
-              })
-              .then(() => {
-                router.back();
-              })
-              .catch((err) => {
-                console.error(err);
-              });
-          }}
-        />
-      ),
-      HTML: (
-        <HTMLWidget
-          content={widget.content}
-          langs={langs}
-          updateFn={(content) => {
-            update
-              .mutateAsync({
-                id: id,
-                widgetId: widgetId,
-                content
-              })
-              .then(() => {
-                router.back();
-              })
-              .catch((err) => {
-                console.error(err);
-              });
-          }}
-        />
-      )
+  const getWidgetEditor = (
+    widget: PageToWidget & { widget: Widget },
+    { updateFn }: { updateFn: (content: Prisma.JsonValue) => void }
+  ): ReactNode => {
+    const options: { [key: string]: ReactNode } = {
+      slideVideo: <SlideVideoWidget content={widget.content as SlideVideoContent} langs={langs} updateFn={updateFn} />,
+      spotlight: <SpotlightWidget content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
+      contests: <ContestsWidget content={widget.content} updateFn={updateFn} />,
+      HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />
     };
-    return options.hasOwnProperty(widget.widget.label) ? options[widget.widget.label] : null;
+    return options.hasOwnProperty(widget.widget.label ?? '') ? (options[widget.widget.label ?? '']! as ReactNode) : null;
+  };
+
+  const updateFn = (content: Prisma.JsonValue) => {
+    setData(content);
+  };
+  const doUpdate = () => {
+    update
+      .mutateAsync({
+        id: id,
+        widgetId: widgetId,
+        content: data
+      })
+      .then(() => {
+        router.back();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
   };
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
-        {getWidgetEditor(widget)}
+        {getWidgetEditor(widget, { updateFn })}
+
+        <Button
+          primary
+          label={t('update_btn')}
+          onClick={() => {
+            doUpdate();
+          }}
+        />
       </div>
     </>
   );
@@ -138,7 +98,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const page = await prisma.page.findUniqueOrThrow({
     where: {
-      id: id
+      id: id as string
     },
     include: {
       widgets: {
@@ -151,7 +111,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const langs = await prisma.language.findMany();
 
-  console.log(page);
   return {
     props: {
       messages,

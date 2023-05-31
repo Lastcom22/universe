@@ -124,48 +124,50 @@ const LinkItem = ({ t, pageId, categories, languages, item, toggleToast, uploadF
 
   return (
     <>
-      <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
+      <div className='bg-white w-full p-8'>
+        <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
+          {languages.map((lan, i) => {
+            return <Tab label={lan.name} key={`${lan.abbreviation}-tab`} {...a11yProps(i)} />;
+          })}
+        </Tabs>
         {languages.map((lan, i) => {
-          return <Tab label={lan.name} key={`${lan.abbreviation}-tab`} {...a11yProps(i)} />;
+          return (
+            <TabPanel value={tab} index={i} key={lan.abbreviation}>
+              <TextField
+                value={title[lan.abbreviation]}
+                onChange={(ev) => setTitle((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
+                label={t('title')}
+              />
+              <TextField
+                value={body[lan.abbreviation]}
+                helperText={t('max_100_chars')}
+                onChange={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
+                label={t('body')}
+              />
+              <TextField
+                value={url[lan.abbreviation]}
+                helperText={t('link.url_helper')}
+                onChange={(ev) => setUrl((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
+                label={t('url')}
+              />
+            </TabPanel>
+          );
         })}
-      </Tabs>
-      {languages.map((lan, i) => {
-        return (
-          <TabPanel value={tab} index={i} key={lan.abbreviation}>
-            <TextField
-              value={title[lan.abbreviation]}
-              onChange={(ev) => setTitle((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
-              label={t('title')}
-            />
-            <TextField
-              value={body[lan.abbreviation]}
-              helperText={t('max_100_chars')}
-              onChange={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
-              label={t('body')}
-            />
-            <TextField
-              value={url[lan.abbreviation]}
-              helperText={t('link.url_helper')}
-              onChange={(ev) => setUrl((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
-              label={t('url')}
-            />
-          </TabPanel>
-        );
-      })}
 
-      <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
-      <TagCategories categories={categories} selectedCategories={selectedCategories} t={t} updateCategories={updateCategories} />
-      <TextFieldWithTitle
-        type="file"
-        id="input-file-link-image"
-        inputProps={{ multiple: false, accept: ['image'] }}
-        required
-        onChange={onImageUpload}
-      />
-      {item && item.image && <img src={item.image} />}
-      {loading && <LoadingCircle />}
-      {item && <Button primary disabled={loading} onClick={() => void createLink('UPD')} label={t('update_link_btn')} />}
-      {!item && <Button primary disabled={loading} onClick={() => void createLink()} label={t('add_link_btn')} />}
+        <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
+        <TagCategories categories={categories} selectedCategories={selectedCategories} t={t} updateCategories={updateCategories} />
+        <TextFieldWithTitle
+          type="file"
+          id="input-file-link-image"
+          inputProps={{ multiple: false, accept: ['image'] }}
+          required
+          onChange={onImageUpload}
+        />
+        {item && item.image && <img src={item.image} />}
+        {loading && <LoadingCircle />}
+        {item && <Button  classButton='text-white mt-3' disabled={loading} onClick={() => void createLink('UPD')} label={t('update_link_btn')} />}
+        {!item && <Button classButton='text-white mt-3' disabled={loading} onClick={() => void createLink()} label={t('add_link_btn')} />}
+      </div>
     </>
   );
 };
