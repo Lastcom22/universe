@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { IdeaState } from '@prisma/client';
+import createIdeaLog from '@/hooks/createIdeaLog';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -186,9 +187,13 @@ export const ideasRouter = createTRPCRouter({
           }
         : idea;
 
-      return ctx.prisma.idea.create({
+      const ideaCreated = await ctx.prisma.idea.create({
         data: { ...ideaWithRoom }
       });
+
+      createIdeaLog({oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id})
+
+      return ideaCreated
     }),
   updateWithContribution: protectedProcedure
     .input(
@@ -218,87 +223,88 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
-
-      const idea = {
-        ...data,
-        createdBy: {
-          connect: {
-            id: ctx.session.user.id
-          }
-        },
-        updatedBy: {
-          connect: {
-            id: ctx.session.user.id
-          }
-        },
-        category: {
-          connect: {
-            id: categoryId
-          }
-        },
-        language: {
-          connect: {
-            id: languageId
-          }
-        },
-        tags: {
-          connectOrCreate: data.listToAddTags.map((t) => {
-            return {
-              where: { name: t },
-              create: { name: t }
-            };
-          }),
-          disconnect: data.listToDeleteTags?.map((t) => {
-            return { name: t };
-          })
-        },
-        authors: {
-          connectOrCreate: data.listToAddAuthors.map((a) => {
-            return {
-              where: { id: a },
-              create: { id: a }
-            };
-          }),
-          disconnect: data.listToDeleteAuthors?.map((a) => {
-            return { id: a };
-          })
-        }
-      };
-
-      //There is no upsertMany so we have to delete all of them and createMany
-      await ctx.prisma.ideaToLanguage.deleteMany({ where: { ideaId: id } });
-
-      await ctx.prisma.idea.update({
-        data: {
-          categoryId: categoryId,
-          languageId: languageId,
-          state: data.state,
-          image: data.image,
-          attachments: data.attachments,
-          tags: idea.tags,
-          authors: idea.authors,
-          ideaInfo: {
-            createMany: {
-              data: languagesInfo.map((lang) => {
-                return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
-              })
+      return ctx.prisma.$transaction(async (tx) => {
+        const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
+        const idea = {
+          ...data,
+          createdBy: {
+            connect: {
+              id: ctx.session.user.id
             }
+          },
+          updatedBy: {
+            connect: {
+              id: ctx.session.user.id
+            }
+          },
+          category: {
+            connect: {
+              id: categoryId
+            }
+          },
+          language: {
+            connect: {
+              id: languageId
+            }
+          },
+          tags: {
+            connectOrCreate: data.listToAddTags.map((t) => {
+              return {
+                where: { name: t },
+                create: { name: t }
+              };
+            }),
+            disconnect: data.listToDeleteTags?.map((t) => {
+              return { name: t };
+            })
+          },
+          authors: {
+            connectOrCreate: data.listToAddAuthors.map((a) => {
+              return {
+                where: { id: a },
+                create: { id: a }
+              };
+            }),
+            disconnect: data.listToDeleteAuthors?.map((a) => {
+              return { id: a };
+            })
           }
-        },
-        where: {
-          id: id
-        }
-      });
+        };
+        //There is no upsertMany so we have to delete all of them and createMany
+        await ctx.prisma.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+  
+        const oldIdea = await tx.idea.get({id: id})
+        const ideaUpdated = await tx.idea.update({
+          data: {
+            categoryId: categoryId,
+            languageId: languageId,
+            state: data.state,
+            image: data.image,
+            attachments: data.attachments,
+            tags: idea.tags,
+            authors: idea.authors,
+            ideaInfo: {
+              createMany: {
+                data: languagesInfo.map((lang) => {
+                  return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
+                })
+              }
+            }
+          },
+          where: {
+            id: id
+          }
+        });
 
-      return ctx.prisma.comment.update({
-        data: {
-          accepted: true
-        },
-        where: {
-          id: contributionId
-        }
-      });
+        return tx.comment.update({
+          data: {
+            accepted: true
+          },
+          where: {
+            id: contributionId
+          }
+        });
+      })
     }),
   increaseViews: protectedProcedure
     .input(

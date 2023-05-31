@@ -17,12 +17,13 @@ import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
+import { ideaLogRouter } from "./routers/ideaLog";
+
 /**
  * This is the primary router for your server.
  *
  * All routers added in /api/routers should be manually added here.
  */
-
 export const appRouter = createTRPCRouter({
   example: exampleRouter,
   users: usersRouter,
@@ -41,7 +42,8 @@ export const appRouter = createTRPCRouter({
   role: roleRouter,
   permission: permissionRouter,
   invitationRooms: inivitationRoomRouter,
-  userDetails: userDetailsRouter
+  userDetails: userDetailsRouter,
+  ideaLog: ideaLogRouter
 });
 
 // export type definition of API
