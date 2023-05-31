@@ -28,6 +28,7 @@ const ListNotification = ({ checkPermission }: WithPermissionProps) => {
             <h1 className="mt-7 w-2/3">{t('notifications')}</h1>
           </div>
           <div className="flex w-4/6 flex-row bg-white px-5 pb-10 shadow shadow-gray-400">
+
             <List className="w-full">
               {notifications?.map((not) => {
                 return (

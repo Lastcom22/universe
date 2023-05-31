@@ -98,7 +98,7 @@ const createNotification = () => {
         languagesInfo: languageInputs
     })
     .then((not) => {
-        router.push(`/notification/${not.id}/view`).catch((err) => console.log(err));
+        router.push(`/notifications/${not.id}/view`).catch((err) => console.log(err));
     })
     .catch((err) => {toggleToast(t('create_notification_error'));console.log(err)})
     .finally(() => setLoading(false));

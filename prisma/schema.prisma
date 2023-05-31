@@ -409,11 +409,18 @@ model NotificationUser {
 
   seen   Boolean   @default(false)
   seenAt DateTime?
+  
+  sent   Boolean   @default(false)
+  sentAt DateTime?
+  sendingDate DateTime?
+
   text   String
   link   String
+  emailSubject   String
+  emailText   String
 
   notificationId String
-  notificacion   Notification @relation(fields: [notificationId], references: [id])
+  notification   Notification @relation(fields: [notificationId], references: [id])
 
   userId String
   user   User   @relation(fields: [userId], references: [id])

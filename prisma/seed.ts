@@ -6,6 +6,18 @@ async function main() {
   
   const adminPermissions = [
     {
+      identifier: 'view_notification',
+      name: 'View notification'
+    },
+    {
+      identifier: 'create_notification',
+      name: 'Create notification'
+    },
+    {
+      identifier: 'update_notification',
+      name: 'Update notification'
+    },
+    {
       identifier: 'view_contest',
       name: 'View contest'
     },

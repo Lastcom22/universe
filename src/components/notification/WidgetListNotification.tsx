@@ -2,6 +2,7 @@ import { api } from '@/utils/api';
 import { Divider } from '@mui/material';
 import { type NotificationUser } from '@prisma/client';
 import { useRouter } from 'next/router';
+import parse from 'html-react-parser';
 
 const WidgetNotificationList = ({ notifications, callback }: { notifications: NotificationUser[]; callback: () => void }) => {
   const router = useRouter();
@@ -23,7 +24,7 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
         return (
           <>
             <div key={not.id} onClick={() => goToNotificationObject({ id: not.id, link: not.link })}>
-              <p className="py-2 text-xs">{not.text}</p>
+              <p className="py-2 text-xs">{parse(not.text)}</p>
             </div>
             {index !== notifications.length - 1 && <Divider />}
           </>

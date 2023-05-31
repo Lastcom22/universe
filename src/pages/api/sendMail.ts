@@ -3,13 +3,8 @@ import nodemailer from 'nodemailer';
 
 type Body = { users: string[]; text: string; subject: string };
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method !== 'POST') {
-    res.status(400).send(`Invalid method: ${req.method ?? ''}`);
-    return;
-  }
-
-  const body: Body = req.body as Body;
+export const doSendEmail = async ({users, subject, text}: {users: string[], subject: string, text: string}) => {
+  
 
   const transporter: nodemailer.Transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
@@ -24,11 +19,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   await transporter
     .sendMail({
       from: process.env.EMAIL_FROM,
-      bcc: body.users,
-      subject: 'a',
-      text: body.text
+      bcc: users,
+      subject: subject,
+      html: text
     })
     .catch((err) => console.log(err));
+}
+export default function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method !== 'POST') {
+    res.status(400).send(`Invalid method: ${req.method ?? ''}`);
+    return;
+  }
+  const body: Body = req.body as Body;
+
+  doSendEmail({users: body.users, subject: body.subject, text: body.text}).catch((err)=>console.log(err))
 
   res.status(200).send('');
 }
