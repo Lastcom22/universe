@@ -25,6 +25,14 @@
       "cms": "Cms",
       "config": "Configuración",
       "home": "Home"
+    },
+    "ProfileSection": {
+      "admin-area": "Área de administración",
+      "expert-area": "Tu área de experto",
+      "profile": "Tu perfil",
+      "settings": "Ajustes",
+      "help": "Ayuda",
+      "exit": "Salir"
     }
   },
   "Ideation": {
@@ -569,6 +577,8 @@
     "users": "Usuarios",
     "ideas": "Ideas",
     "filterOfPolicyAccess": "Access Policy",
+    "requestAccess": "Solicitar acceso",
+    "requestAlready": "Ya has solicitado acceso",
     "optonsRoomAccess": {
       "direct": "Direct Access",
       "invitation": "By invitation",
@@ -579,6 +589,21 @@
       "invitation": "Solamente se puede participar en esta sala vía invitación",
       "petition": "Puedes participar en esta sala vía invitación o pidiendo acceso"
     }
+  },
+  "ExpertArea": {
+    "title": "Área de Experto",
+    "tag-advance": "Etiquetar y avanzar de estado",
+    "test": "Evaluar",
+    "review": "Revisar",
+    "ideas": "ideas",
+    "ideas-in-status": "ideas en estado ",
+    "untested-ideas": "ideas sin evaluar",
+    "idea-suggestions": "sugerencias de ideas similares",
+    "new-ideas": "Ideas nuevas",
+    "of-total-ideas-received": "del total de ideas recibidas",
+    "new-comments-on": "Comentarios nuevos en",
+    "new-votes-in": "Votos nuevos en",
+    "changed-state": "han cambiado de estado"
   },
   "ViewUser": {
     "points": "Tus puntos",
@@ -603,5 +628,13 @@
   "ListUser": {
     "ideas": "Ideas publicadas: ",
     "users": "Usuarios"
+  },
+  "ListRoomInvitation": {
+    "approve": "Aceptar",
+    "reject": "Rechazar",
+    "publishedIdeas": "Ideas publicadas: ",
+    "roomRequests": "Solicitudes pendientes",
+    "sinceInvitation": "Hace ",
+    "timeInvitation": " días"
   }
 }
