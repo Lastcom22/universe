@@ -1,0 +1,56 @@
+import { z } from "zod";
+import { createTRPCRouter, protectedProcedure } from "../trpc";
+import { ExtraFieldType } from "@prisma/client";
+
+export const userExtraFieldRouter = createTRPCRouter({
+    getAll: protectedProcedure
+        .query(({ ctx }) => {
+            return ctx.prisma.userExtraField.findMany();
+        }),
+    get: protectedProcedure
+        .input(
+            z.object({
+                id: z.string()
+            })
+        )
+        .query(({ ctx, input }) => {
+            return ctx.prisma.userExtraField.findUniqueOrThrow({
+                where: { id: input.id }
+            })
+        }),
+    create: protectedProcedure
+        .input(
+            z.object({
+                title: z.string(),
+                options: z.string().optional(),
+                description: z.string(),
+                placeholder: z.string(),
+                identification: z.string(),
+                required: z.boolean(),
+                type: z.enum([ExtraFieldType.AUTOCOMPLETE, ExtraFieldType.BOOLEAN, ExtraFieldType.LONGTEXT, ExtraFieldType.DATE, ExtraFieldType.NUMBER, ExtraFieldType.NUMBER, ExtraFieldType.STRING])
+            })
+        )
+        .mutation(({ ctx, input }) => {
+            return ctx.prisma.userExtraField.create({ data: input })
+        }),
+    edit: protectedProcedure
+        .input(
+            z.object({
+                title: z.string(),
+                options: z.string().optional(),
+                description: z.string(),
+                placeholder: z.string(),
+                identification: z.string(),
+                required: z.boolean(),
+                type: z.enum([ExtraFieldType.AUTOCOMPLETE, ExtraFieldType.BOOLEAN, ExtraFieldType.LONGTEXT, ExtraFieldType.DATE, ExtraFieldType.NUMBER, ExtraFieldType.NUMBER, ExtraFieldType.STRING]),
+                id: z.string()
+            })
+        )
+        .mutation(({ ctx, input }) => {
+            const {id, ...data} = input
+            return ctx.prisma.userExtraField.update({
+                where: { id: id},
+                data:  data
+            })
+        })
+})
