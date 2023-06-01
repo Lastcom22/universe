@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 
 const RoomDetail = ({ room, getLanguageId }: { room: RoomProps } & WithLanguageProps) => {
   const language = getLanguageId();
-  const roomInfo = useMemo(() => room?.roomInfo.find((x) => x.languageId === language) || room?.roomInfo[0], [language, room]);
+  const roomInfo = useMemo(() => room?.roomInfo.find((x) => x.languageId === language) ?? room?.roomInfo[0], [language, room]);
 
   return (
     <>

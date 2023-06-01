@@ -14,26 +14,28 @@ export const ideasRouter = createTRPCRouter({
             .object({
               AND: z.array(
                 z.object({
-                  ideaInfo: z.object({
-                    some: z.object({
-                      OR: z
-                        .array(
-                          z.object({
-                            title: z
-                              .object({
-                                contains: z.string().optional()
-                              })
-                              .optional(),
-                            description: z
-                              .object({
-                                contains: z.string().optional()
-                              })
-                              .optional()
-                          })
-                        )
-                        .optional()
+                  ideaInfo: z
+                    .object({
+                      some: z.object({
+                        OR: z
+                          .array(
+                            z.object({
+                              title: z
+                                .object({
+                                  contains: z.string().optional()
+                                })
+                                .optional(),
+                              description: z
+                                .object({
+                                  contains: z.string().optional()
+                                })
+                                .optional()
+                            })
+                          )
+                          .optional()
+                      })
                     })
-                  }).optional(),
+                    .optional(),
                   statusId: z.string().optional()
                 })
               )
@@ -223,7 +225,6 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      return ctx.prisma.$transaction(async (tx) => {
         const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
         const idea = {
           ...data,
@@ -270,10 +271,13 @@ export const ideasRouter = createTRPCRouter({
             })
           }
         };
+
+      return ctx.prisma.$transaction(async (tx) => {
+        const oldIdea = await tx.idea.findUnique({where:{id: id}})
+
         //There is no upsertMany so we have to delete all of them and createMany
-        await ctx.prisma.ideaToLanguage.deleteMany({ where: { ideaId: id } });
-  
-        const oldIdea = await tx.idea.get({id: id})
+        await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+
         const ideaUpdated = await tx.idea.update({
           data: {
             categoryId: categoryId,
@@ -304,7 +308,7 @@ export const ideasRouter = createTRPCRouter({
             id: contributionId
           }
         });
-      })
+      });
     }),
   increaseViews: protectedProcedure
     .input(

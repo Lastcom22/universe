@@ -18,7 +18,8 @@ import { permissionRouter } from "./routers/permissions";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
 import { ideaLogRouter } from "./routers/ideaLog";
-
+import { notificationRouter } from "./routers/notification";
+import { notificationUserRouter } from "./routers/notificationUser";
 /**
  * This is the primary router for your server.
  *
@@ -41,8 +42,10 @@ export const appRouter = createTRPCRouter({
   room: roomRouter,
   role: roleRouter,
   permission: permissionRouter,
-  invitationRooms: inivitationRoomRouter,
   userDetails: userDetailsRouter,
+  notification: notificationRouter,
+  notificationUser: notificationUserRouter,
+  invitationRooms: inivitationRoomRouter,
   ideaLog: ideaLogRouter
 });
 

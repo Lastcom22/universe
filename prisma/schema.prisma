@@ -69,6 +69,7 @@ model User {
   roomInvitation     RoomInvitation[]
   extraFields        ValueExtraField[]
   ideaLogs           IdeaLog[]
+  notifications      NotificationUser[]
 }
 
 model UserDetails {
@@ -213,6 +214,7 @@ model Language {
   ideasInfo    IdeaToLanguage[]
   contestsInfo ContestToLanguage[]
   roomsInfo    RoomToLanguage[]
+  notificationsInfo NotificationToLanguage[]
   users        User[]
 }
 
@@ -389,6 +391,58 @@ model IdeaLog {
   date DateTime @default(now())
 }
 
+model Notification {
+  id String @id @default(cuid())
+
+  active Boolean
+
+  name      String
+  code      NotificationCode @unique
+  userQuery Json
+
+  info NotificationToLanguage[]
+  sent NotificationUser[]
+}
+
+model NotificationToLanguage {
+  id String @id @default(cuid())
+  
+  defaultText      String
+  defaultEmailText String
+  defaultSubject   String
+  defaultLink      String
+
+  notificationId String
+  notification   Notification   @relation(fields: [notificationId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
+}
+
+model NotificationUser {
+  id String @id @default(cuid())
+
+  createdAt DateTime @default(now())
+
+  seen   Boolean   @default(false)
+  seenAt DateTime?
+  
+  sent   Boolean   @default(false)
+  sentAt DateTime?
+  sendingDate DateTime?
+
+  text   String
+  link   String
+  emailSubject   String
+  emailText   String
+
+  notificationId String
+  notification   Notification @relation(fields: [notificationId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}
+
 enum ContestVisibility {
   PUBLIC
   PRIVATE
@@ -421,4 +475,26 @@ enum RoomAccess {
   DIRECT
   PETITION
   INVITATION
+}
+
+enum NotificationCode {
+  AcceptedContributionOnIdea
+  AddedAsAuthorOnIdea
+  CreateCommentOnIdeaForSubscriber
+  CreateFollower
+  CreateIdeaByFollowed
+  CreateIdeaInRoom
+  DeleteAbuseReportOnComment
+  DeleteAbuseReportOnIdea
+  DeleteAbuseReportOnUser
+  IAbandonedRoom
+  ReceiveCommentOnIdea
+  ReceiveContributionOnIdea
+  ReceiveVoteOnIdea
+  RoomAccessRequestAdded
+  RoomAccessRequestRejected
+  RoomMembershipForYouAdded
+  UpdateIdeaByFollowed
+  UpdateIdeaForSubscriber
+  UpdateIdeaForExperts
 }

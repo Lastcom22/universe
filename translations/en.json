@@ -628,6 +628,46 @@
     "ideas": "Published ideas: ",
     "users": "Users"
   },
+  "Notification": {
+    "active": "Active",
+    "save": "Save",
+    "edit": "Edit",
+    "create_notification_error": "There was an error creating the notification, please try again.",
+    "subject":{
+      "title": "Subject",
+      "description": "Write email subject"
+    },
+    "link":{
+      "title": "Link",
+      "description": "Write link without host"
+    },
+    "text":{
+      "title": "Text",
+      "description": "Write text of the notification"
+    },
+    "email":{
+      "title": "Email",
+      "description": "Write email of the notification"
+    },
+    "name":{
+      "title": "Name",
+      "description": "Write name of the notification"
+    },
+    "code":{
+      "title": "Code",
+      "description": "Select notification type"
+    },
+    "query":{
+      "title": "User query",
+      "description": "Write user query",
+      "subtitle": "This query will be used to get the users to be notificated"
+    }
+  },
+  "Notifications":{
+    "notifications": "Notifications",
+    "notification-delete-message": "Are you sure you want to delete the notification?",
+    "notification-delete-button": "Delete"
+  },
   "ListRoomInvitation": {
     "approve": "Accept",
     "reject": "Reject",
