@@ -5,7 +5,7 @@ import Button from '@/components/ui-component/Button';
 import { api } from '@/utils/api';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-
+import NameWithInitial from '../NameWithInitial';
 interface Props {
   comment: CommentIdeaView
 }
@@ -25,7 +25,7 @@ const ContributionView = ({comment}: Props) => {
   return (
     <div className="mt-10">
       <div className="flex flex-row">
-        <div className="m-1 h-20 w-20 rounded-full bg-teal-600 py-5 text-center text-2xl text-white">A</div>
+        <NameWithInitial onlyInitial={true} name={'Toy tukukuku'} className='p-12'/>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
           <div className="mb-5 flex flex-row">
             <div className="items-start text-secondary flex-1">{comment?.user.name}</div>

@@ -19,7 +19,7 @@ const IdeaEvaluations = ({}: {idea: IdeaView}) => {
                     </AccordionSummary>
                     <AccordionDetails>
                         <div className='flex justify-end'>
-                            <Button primary label={t("button-average-score")}/>
+                            <Button classButton='text-white max-sm:my-5' primary label={t("button-average-score")}/>
                         </div>
                         
                         <Typography>
@@ -37,8 +37,8 @@ const IdeaEvaluations = ({}: {idea: IdeaView}) => {
                         <Typography className='font-semibold'>{t("title-evaluation-technical")}</Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <div className='flex justify-end'>
-                            <Button classButton='text-white' primary label={t("button-average-score")}/>
+                        <div className='flex justify-end '>
+                            <Button classButton='text-white max-sm:my-5' primary label={t("button-average-score")}/>
                         </div>
                         <Typography>
                         {t("no-evaluations")}

@@ -264,7 +264,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
               <div className="flex flex-1 flex-col items-end">
                 <Button
-                  classButton="w-56 text-white"
+                  classButton="w-56 text-white max-sm:w-24 ml-4"
                   disabled={loading}
                   label={t('send_idea')}
                   onClick={() => {

@@ -328,6 +328,7 @@
     }
   },
   "Contest": {
+    "buttonLink":"Create a contest",
     "ideaCounter": "Ideas",
     "finished": "Finished contest",
     "next-concurso-ideas": "Soon you will be able to post your ideas",

@@ -77,7 +77,7 @@ export const ContestLastestIdeas = ({
       <ArticleWithTitle title={t('lastest-ideas-title')} />
       {!contest.ideas.length && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 py-4' className='flex-1' advice={t('lastest-ideas')} />}
 
-      <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
+      <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-2">
         <IdeasList ideas={classifiedIdeas.losser} lifeCycleGroupData={lifeCycleGroupData} />
       </div>
     </>

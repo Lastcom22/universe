@@ -87,11 +87,11 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
               <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
             </div>
             <div className="flex flex-row justify-between	pr-8 pl-6 mt-3">
-              <div className="text-primary">
+              <div className="text-primary max-sm:pr-4 -ml-4">
                 <FontAwesomeIcon icon={faCalendar} size="xs" className="m-auto" />
-                <span className="text-xs"> {daysLeft} {t('days_to_share_ideas')}</span>
+                <span className="text-xs "> {daysLeft} {t('days_to_share_ideas')}</span>
               </div>
-              <div className="flex flex-wrap flex-row items-center">
+              <div className="flex flex-wrap flex-row items-center max-sm:flex-nowrap">
                 <span className={`m-1 h-2 w-2 text-xs mb-12`}>
                   {cicleInfo.label}
                 </span>

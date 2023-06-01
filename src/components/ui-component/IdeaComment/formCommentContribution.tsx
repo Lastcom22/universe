@@ -24,7 +24,7 @@ const FormCommentContribution = React.forwardRef(({isContribution, isPosting, ha
             <div className="flex flex-row">
                 <input type="hidden" name="isContribution" value={isContribution ? 1 : undefined} />
                 <TextareaAutosize disabled={isPosting} name="comment" className="w-3/4 text-xs resize-none h-1 min-h-fit border-2 p-2" minRows={10} placeholder={textPlaceholder} />
-                <div className="w-1/4 bg-cyan-50 text-sky-600 px-4 py-3 ml-3" role="alert">
+                <div className="w-1/4 bg-cyan-50 text-sky-600 px-4 py-3 ml-3 max-sm:w-2/4" role="alert">
                     <p className="text-xs border-b-2 border-sky-200 pb-2">{textInfo}</p>
                     <p className="text-xs pt-2">{textInfoAdditional}</p>
                 </div>

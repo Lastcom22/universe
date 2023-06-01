@@ -6,7 +6,7 @@ import Loader from '@/components/ui-component/Loader';
 
 const Widgets = lazy(() => import('@/components/widgets'));
 
-const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: boolean }) => {
+const MainLayout = ({ children, widgets, t }: { children: ReactNode; widgets?: boolean, t: (str:string)=>void }) => {
   return (
     <>
       <Head>
@@ -17,7 +17,7 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
       <div className="m-auto w-full">
         <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0} classes={{root: "z-40"}}>
           <Toolbar sx={{ p: '10px' }}>
-            <Header />
+            <Header t={t}/>
           </Toolbar>
         </AppBar>
         {widgets && (
@@ -25,8 +25,8 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
             <Widgets />
           </Suspense>
         )}
-        <main className="flex min-h-screen flex-col items-center bg-background">
-          <div className="container mt-20 flex flex-col items-center justify-center gap-12 px-4 py-16 max-w-6xl">{children}</div>
+        <main className="flex min-h-screen flex-col items-center bg-background ">
+          <div className="container mt-20 flex flex-col items-center justify-center gap-12 px-4 py-16 max-w-6xl ">{children}</div>
         </main>
       </div>
     </>

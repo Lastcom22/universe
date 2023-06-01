@@ -97,8 +97,10 @@ const AccountSettings = ({ user }: Props) => {
 
   return (
     <>
-      <InputText id={'user-username-inpt'} title="Nombre de usuario" type={'text'} required defaultValue={user?.name ?? ''} disabled />
+    
+      <InputText  id={'user-username-inpt'} title="Nombre de usuario" type={'text'} required defaultValue={user?.name ?? ''} disabled />
       <InputText
+      className='max-sm: justify-center'
         id={'user-email-inpt'}
         title="Correo electrónico"
         type={'email'}
@@ -107,6 +109,7 @@ const AccountSettings = ({ user }: Props) => {
         onChange={updateEmail}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-firstName-inpt'}
         title="Nombre"
         type={'text'}
@@ -114,6 +117,7 @@ const AccountSettings = ({ user }: Props) => {
         onChange={updateName}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-firstLastName-inpt'}
         title="Primer Apellido"
         type={'text'}
@@ -121,15 +125,18 @@ const AccountSettings = ({ user }: Props) => {
         onChange={updateFirstLastName}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-secondLastName-inpt'}
         title="Segundo Apellido"
         type={'text'}
         defaultValue={state?.details?.secondLastName ?? ''}
         onChange={updateSecondLastName}
       />
-      <div className="flex w-full justify-end">
+      
+      <div className="flex w-full justify-end max-sm:justify-center">
         <Button classButton='text-white' label="Guardar cambios" onClick={doSave} />
       </div>
+      
     </>
   );
 };

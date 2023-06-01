@@ -62,8 +62,8 @@ const Edit = () => {
 
   return (
     <>
-      <div className="w-1/2 rounded shadow-md bg-white border p-5">
-        <ul className="mb-5 flex list-none">
+      <div className="w-1/2">
+        <ul className="mb-5 flex list-none max-sm:justify-center">
           <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
           <Tab label="Perfil" onClick={setSection} section={section} sectionTarget={'profile'} />
           <Tab label="Idioma" onClick={setSection} section={section} sectionTarget={'language'} />

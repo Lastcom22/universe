@@ -65,7 +65,7 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ide
 	const isAllowedToUpdate = checkPermission('update_idea')
 	return (
 	<>
-		<div className='flex flex-row mb-2 justify-end'>
+		<div className='flex flex-row mb-2 justify-end max-sm:gap-3 '>
 			<Tooltip title="Gestionar">
 				<Link href={'#'}>
 					<ButtonCircle onlyOnceClick={false} icon={faCertificate} active={true} /> 
@@ -77,6 +77,7 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ide
 				</Link>
 			</Tooltip>}
 			<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+
 			<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true} onClick={handleClickPopover}/> 
 			<Tooltip title="Votar idea">
 					<ButtonCircle onlyOnceClick={true} icon={faThumbsUp} active={!!ideaToUser?.hasVoted} onClick={doVote}/> 

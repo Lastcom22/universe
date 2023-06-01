@@ -40,6 +40,7 @@ const DetailContest = ({ getLanguageId }: WithLanguageProps) => {
       <BreadcrumbsIdea />
       <div className="mb-5 flex flex-row">
         <ContestDetail contest={contestData} getLanguageId={getLanguageId} />
+        
         <SidebarContestDetail contest={contestData} getLanguageId={getLanguageId}/>
       </div>
       {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} lifeCycleGroupData={lifeCycleGroupData} />}

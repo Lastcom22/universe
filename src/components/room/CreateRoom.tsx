@@ -203,7 +203,7 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                     </div>
                     <div className="flex flex-1 flex-row items-end">
                         <Button
-                            classButton="w-56 text-white"
+                            classButton="w-56 text-white max-sm:w-24 ml-4"
                             label={t('save')}
                             onClick={() => {
                                 createRoom().catch((err) => console.log(err));

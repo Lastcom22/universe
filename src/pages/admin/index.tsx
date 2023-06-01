@@ -26,7 +26,7 @@ interface DashboardItemProps {
 const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   return (
     <>
-      <div className="flex flex-1 flex-col justify-start border  bg-white p-3 text-blue-700 shadow">
+      <div className="flex flex-1 flex-col justify-start border  bg-white p-3 text-blue-700 shadow my-2">
         <div className="group mb-5">
           <Link href={link} className="text-sm font-semibold uppercase group-hover:text-orange-400">
             <span className="mr-2 rounded bg-blue-700 px-2 py-1 text-white group-hover:bg-orange-400 group-hover:text-white">{icon}</span>
@@ -118,7 +118,8 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
     }
   ];
   return (
-    <div className="flex gap-3">
+    
+    <div className="flex gap-3 max-sm:block ">
       {items.map((item) => {
         return <DashboardItem title={item.title} info={item.info} icon={item.icon} link={item.link} key={item.title} />;
       })}

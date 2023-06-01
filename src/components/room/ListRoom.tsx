@@ -55,7 +55,7 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
                 required={false}
                 options={filterOptions}
             />
-            <div className="grid gap-x-4 gap-y-12 grid-cols-2">
+            <div className="grid gap-x-4 gap-y-12 grid-cols-2 max-sm:grid-cols-1">
                 {rooms.map((room) => {
                     return <RoomCard key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />
                 })}

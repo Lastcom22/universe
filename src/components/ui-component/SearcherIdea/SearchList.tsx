@@ -9,7 +9,7 @@ lifeCycleGroupData: (LifeCycleGroup & {
   lifeCycle: LifeCycle[];
 })[] | undefined}) {
   return (
-    <div className="w-full grid grid-cols-4 gap-x-4 gap-y-12">
+    <div className="w-full grid grid-cols-4 gap-x-4 gap-y-12 lg max-sm:grid-cols-2">
       {filteredIdeas?.map(idea => 
         <IdeaComponent key={`idea-${idea.id}`} idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />
       )}
