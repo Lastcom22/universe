@@ -1,19 +1,30 @@
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden } from '@mui/x-data-grid-premium';
+import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
+import { prisma } from '@/server/db';
+import type { Idea, IdeaToLanguage, Language } from '@prisma/client';
+import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 
-const AdminExpertArea = () => {
+type FullIdea = Idea & {
+  ideaInfo: (IdeaToLanguage & {
+    language: Language
+  })[]
+}
+
+const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const evaluations = {
-	data: [],
-	isLoading: false
-  }
+    data: [],
+    isLoading: false
+  };
   const apiRef = useGridApiRef();
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -26,21 +37,64 @@ const AdminExpertArea = () => {
     }
   });
 
-  const columns: GridColDef[] = [
+  const localize = useLocalizeOrDefault();
+
+  const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
-    { field: 'title', headerName: 'Titulo', width: 200, filterable: false, pinnable: true },
-    { field: 'category', headerName: 'Categoría', filterable: false, pinnable: true },
-    { field: 'status', headerName: 'Estado', filterable: false, pinnable: true },
-    
+    {
+      field: 'title',
+      headerName: 'Titulo',
+      width: 200,
+      filterable: false,
+      pinnable: true,
+      renderCell(params) {
+        return localize<IdeaToLanguage & {language: Language}>(params.row).title;
+      }
+    },
+    {
+      field: 'category',
+      headerName: 'Categoría',
+      filterable: false,
+      pinnable: true,
+      renderCell(params) {
+        return params.value.name;
+      }
+    },
+    {
+      field: 'status',
+      headerName: 'Estado',
+      filterable: false,
+      pinnable: true,
+      renderCell(params) {
+        return params.value.name;
+      }
+    },
+    {
+      field: 'createdAt',
+      headerName: "Created at",
+      filterable: true,
+      renderCell(params) {
+          return formatter.format(params.value)
+      },
+    },
+    {
+      field: 'actions',
+      headerName: "Actions",
+      type: "actions",
+      getActions(params) {
+          return [
+            <GridActionsCellItem showInMenu key={"evaluate"} label="Evaluate" onClick={() => {}} />
+          ]
+      },
+    }
   ];
-  const rows = evaluations.data;
 
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
-          rows={rows ?? []}
+          rows={ideas ?? []}
           loading={evaluations.isLoading}
           columns={columns}
           initialState={initialState}
@@ -65,9 +119,24 @@ AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
 
+  const ideas = await prisma.idea.findMany({
+    include: {
+      ideaInfo: {
+        include: {
+          language: true
+        }
+      },
+      status: true,
+      category: true
+    }
+  });
+
   return {
     props: {
-      messages
+      messages,
+      ideas: ideas.map((idea) => {
+        return { ...idea, createdAt: idea.createdAt.getTime(), updatedAt: idea.updatedAt.getTime() };
+      })
     }
   };
 }

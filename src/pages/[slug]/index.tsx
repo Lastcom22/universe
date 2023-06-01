@@ -48,25 +48,17 @@ const RepositoryItemView = ({ slug, item, categories }: { slug: string; item: Re
   return (
     <Link href={`/${slug}/${item.id}`}>
       <div className="relative h-72 rounded bg-white hover:shadow-lg">
-        {item.image && <Image width={270} height={0} src={item.image} alt={translation.title} className="object-contain" />}
+        <div>
+          {item.image && <Image width={250} height={0} src={item.image} alt={translation.title} className="object-contain" />}
+        </div>
         <div className="z-2 absolute top-2 left-2 h-7 w-7 rounded-full bg-white py-1 px-1.5">
           {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
           {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
         </div>
         <div className="p-3">
-          <h3>{'title'}</h3>
-          <p className="h-10">{'body'}</p>
+          <h3>{translation.title}</h3>
+          <p className="h-10">{translation.body}</p>
           <p className="text-right text-xs">{formatter.format(item.createdAt)}</p>
-        </div>
-        <div>
-          {item.categories.map((ct) => (
-            <Chip
-              key={ct.categoryId}
-              label={
-                getLocalized<RepositoryCategoryToTranslation & { lang: Language }>(categories.find((c) => c.id === ct.categoryId)!).title
-              }
-            />
-          ))}
         </div>
       </div>
     </Link>
@@ -119,9 +111,9 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
       <div className="w-full">
         <BreadcrumbsIdea />
       </div>
-      <div>
+      <div className='w-1/3'>
         <h1 className="mb-10">{page.title}</h1>
-        <h2 className="mb-10">{t('categories')}</h2>
+        <h2 className="mb-6 pb-3 border-b-2">{t('categories')}</h2>
         <ul className="flex gap-10">
           {page.categories.map((cat) => {
             const filtered = filters.includes(cat.id);
