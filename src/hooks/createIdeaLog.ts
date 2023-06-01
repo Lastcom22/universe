@@ -1,9 +1,21 @@
-import { api } from '@/utils/api';
+import { prisma } from '@/server/db';
+import { Prisma } from '@prisma/client';
 
-const createIdeaMutation = api.ideaLog.create.useMutation();
-
-const createIdeaLog = async ({ oldFields, newFields, ideaId }: { oldFields: string; newFields: string; ideaId: string }) => {
-  createIdeaMutation.mutateAsync({ oldFields, newFields, ideaId });
+const createIdeaLog = async ({ oldFields, newFields, ideaId, userId }: { oldFields: Prisma.JsonValue; newFields: Prisma.JsonValue; ideaId: string, userId: string }) => {
+  console.log({data:{
+    newFields: newFields,
+    oldFields: oldFields,
+    ideaId: ideaId,
+    userId: userId
+  }})
+  const created = await prisma.ideaLog.create({data:{
+    newFields: newFields ?? {},
+    oldFields: oldFields ?? {},
+    ideaId: ideaId,
+    userId: userId
+  }})
+  console.log({created})
+  
 };
 
 export default createIdeaLog;

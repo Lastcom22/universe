@@ -192,8 +192,8 @@ export const ideasRouter = createTRPCRouter({
       const ideaCreated = await ctx.prisma.idea.create({
         data: { ...ideaWithRoom }
       });
-
-      createIdeaLog({oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id})
+      
+      createIdeaLog({oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id})
 
       return ideaCreated
     }),
@@ -300,7 +300,7 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        return tx.comment.update({
+        const returnValue = tx.comment.update({
           data: {
             accepted: true
           },
@@ -308,7 +308,11 @@ export const ideasRouter = createTRPCRouter({
             id: contributionId
           }
         });
-      });
+
+        createIdeaLog({oldFields: JSON.stringify(oldIdea), newFields: JSON.stringify(ideaUpdated), ideaId: id, userId: ctx.session.user.id})
+
+        return returnValue;
+      })
     }),
   increaseViews: protectedProcedure
     .input(
