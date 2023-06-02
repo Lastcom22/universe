@@ -5,7 +5,7 @@ import { api } from '@/utils/api';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { Checkbox, FormControlLabel, TextField } from '@mui/material';
+import { Autocomplete, Checkbox, FormControlLabel, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import { faFileLines } from '@fortawesome/free-solid-svg-icons';
@@ -26,7 +26,7 @@ import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import InputText from '../ui-component/InputText';
 
 
-interface extraFields {
+interface extraFieldsCreate {
   ideaExtraFieldId: string,
   value: string,
   type: ExtraFieldType
@@ -54,7 +54,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const [category, setCategory] = useState<string>('');
   const [language, setLanguage] = useState<string>('');
 
-  const [extraField, setExtraField] = useState<extraFields[]>([]);
+  const [extraField, setExtraField] = useState<extraFieldsCreate[]>([]);
 
   const [image, setImage] = useState<File[]>([]);
   const [attachment, setAttachment] = useState<File[]>([]);
@@ -269,6 +269,16 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                 }
                 if (extra.type === ExtraFieldType.BOOLEAN) {
                   return <FormControlLabel control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
+                }
+                if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
+                  return <Autocomplete
+                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />} 
+                  options={extra.options?.split(",").map((it) => it.trim()) ?? []} 
+                  title={extra.title} 
+                  onChange={(event: SyntheticEvent, value: string | null) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: value ?? '', type: ExtraFieldType.AUTOCOMPLETE }])} 
+                  id={`extra-field-${extra.id}`} 
+                  placeholder={extra.placeholder ?? ''} 
+                  value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
                 }
               })}
             </div>

@@ -10,12 +10,33 @@ const DetailUserExtraField = () => {
         router.push(`/userExtraFields/${id}/edit`)
     }
 
+    const goToListUserExtrafield = () => {
+        router.push(`/userExtraFields`)
+    }
+
     const { data: userExtraFieldData } = api.userExtraField.get.useQuery({id: userExtraFieldId})
+
+    const removeExtra = api.userExtraField.delete.useMutation()
+
+    const removeExtraField = async (id: string) => {
+        removeExtra.mutateAsync({
+            id: id
+        })
+        .then(() => goToListUserExtrafield())
+        .catch((err) => console.log(err))
+    }
 
     return(
         <>
             {userExtraFieldData?.title}
+            {userExtraFieldData?.description}
+            {userExtraFieldData?.options}
+            {userExtraFieldData?.identification}
+            {userExtraFieldData?.placeholder}
+            {userExtraFieldData?.type}
+            {userExtraFieldData?.required}
             <Button label="editar" onClick={() => editUserExtraField(userExtraFieldId)} />
+            <Button label="Borrar" onClick={() => removeExtraField(userExtraFieldId)} />
         </>
     )
 }

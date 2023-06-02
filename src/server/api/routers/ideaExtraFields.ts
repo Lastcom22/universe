@@ -52,5 +52,16 @@ export const ideaExtraFieldRouter = createTRPCRouter({
                 where: { id: id},
                 data:  data
             })
+        }),
+    delete: protectedProcedure
+        .input(
+            z.object({
+                id: z.string()
+            })
+        )
+        .mutation(({ ctx, input }) => {
+            return ctx.prisma.ideaExtraField.delete({
+                where: { id: input.id}
+            })
         })
 })

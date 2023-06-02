@@ -10,12 +10,23 @@ const DetailIdeaExtraField = () => {
         router.push(`/ideaExtraFields/${id}/edit`)
     }
 
-    const { data: IdeaExtraFieldData } = api.ideaExtraField.get.useQuery({id: ideaExtraFieldId})
+    const { data: IdeaExtraFieldData, refetch } = api.ideaExtraField.get.useQuery({id: ideaExtraFieldId})
+
+    const removeExtra = api.ideaExtraField.delete.useMutation()
+
+    const removeExtraField = async (id: string) => {
+        removeExtra.mutateAsync({
+            id: id
+        })
+        .then(() => refetch())
+        .catch((err) => console.log(err))
+    }
 
     return(
         <>
             {IdeaExtraFieldData?.title}
             <Button label="editar" onClick={() => editIdeaExtraField(ideaExtraFieldId)} />
+            <Button label="Borrar" onClick={() => removeExtraField(ideaExtraFieldId)} />
         </>
     )
 }

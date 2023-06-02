@@ -6,7 +6,7 @@ import SelectWithTitle, { type SelectInput } from '@/components/ui-component/Sel
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
-import { Checkbox, FormControlLabel, TextField } from '@mui/material';
+import { Autocomplete, Checkbox, FormControlLabel, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
@@ -398,6 +398,16 @@ const UpdateIdea = ({
                 }
                 if (extra.type === ExtraFieldType.BOOLEAN) {
                   return <FormControlLabel control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }] as extraFields[])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
+                }
+                if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
+                  return <Autocomplete
+                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />} 
+                  options={extra.options?.split(",").map((it) => it.trim()) ?? []} 
+                  title={extra.title} 
+                  onChange={(event: SyntheticEvent, value: string | null) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, ideaId: idea.id, id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: value ?? '', type: ExtraFieldType.AUTOCOMPLETE }])} 
+                  id={`extra-field-${extra.id}`} 
+                  placeholder={extra.placeholder ?? ''} 
+                  value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
                 }
               })}
             </div>

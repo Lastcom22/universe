@@ -30,6 +30,17 @@ export const valueExtraFieldRouter = createTRPCRouter({
                 where: { ideaId: input.ideaId }
             })
         }),
+    getFromUser: protectedProcedure
+        .input(
+            z.object({
+                userId: z.string()
+            })
+        )
+        .query(({ ctx, input }) => {
+            return ctx.prisma.valueExtraField.findMany({
+                where: { userId: input.userId }
+            })
+        }),
     createForIdea: protectedProcedure
         .input(
             z.object({
@@ -115,25 +126,40 @@ export const valueExtraFieldRouter = createTRPCRouter({
             })
         }),
     editForUser: protectedProcedure
-        .input(
+    .input(
+        z.array(
             z.object({
                 userId: z.string(),
                 userExtraFieldId: z.string(),
                 value: z.string(),
-                id: z.string(),
-            })
+                id: z.string().optional(),
+            }))
         )
         .mutation(({ ctx, input }) => {
-            return ctx.prisma.valueExtraField.update({
-                where: { id: input.id },
-                data: {
-                    userExtraField: {
-                        connect: { id: input.userExtraFieldId }
-                    },
-                    user: {
-                        connect: { id: input.userId }
-                    }
-                }
-            })
+            return ctx.prisma.$transaction(
+                input.map((data) => {
+                    return ctx.prisma.valueExtraField.upsert({
+                        where: (data.id ? { id: data.id } : { id: ''}),
+                        update: {
+                            userExtraField: {
+                                connect: { id: data.userExtraFieldId }
+                            },
+                            user: {
+                                connect: { id: data.userId }
+                            },
+                            value: data.value
+                        },
+                        create: {
+                            userExtraField: {
+                                connect: { id: data.userExtraFieldId }
+                            },
+                            user: {
+                                connect: { id: data.userId }
+                            },
+                            value: data.value
+                        }
+                    })
+                })
+            )
         })
 })

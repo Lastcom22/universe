@@ -1,10 +1,19 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import InputText from '@/components/ui-component/InputText';
 import { api } from '@/utils/api';
-import { type User, type UserDetails } from '@prisma/client';
-import { useEffect, useReducer } from 'react';
+import { ExtraFieldType, type User, type UserDetails } from '@prisma/client';
+import { SyntheticEvent, useEffect, useReducer, useState } from 'react';
 import Button from '@/components/ui-component/Button';
+import { Autocomplete, AutocompleteRenderInputParams, Checkbox, FormControlLabel, TextField } from '@mui/material';
+import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 
+interface extraFieldsCreate {
+  userExtraFieldId: string,
+  value: string,
+  type: ExtraFieldType,
+  userId: string,
+  id: string
+}
 interface UserState {
   email?: string;
   details?: Partial<UserDetails>;
@@ -60,8 +69,20 @@ const AccountSettings = ({ user }: Props) => {
 
   const updateUser = api.users.update.useMutation();
 
-  const doSave = () => {
-    updateUser.mutate({
+  const { data: userExtraFields } = api.userExtraField.getAll.useQuery();
+  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromUser.useQuery({ userId: user?.id ?? '' })
+  const createFieldMutation = api.valueExtraField.editForUser.useMutation();
+
+  const [ extraField ,setExtraField ] = useState<extraFieldsCreate[]>([]);
+
+  useEffect(() => {
+    if (valuesExtraFromIdeas) {
+      setExtraField(valuesExtraFromIdeas?.map((val) => { return { userExtraFieldId: val.userExtraFieldId, id: val.id, userId: val.userId , value: val.value, type: userExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type } as extraFieldsCreate }))
+    }
+  }, [valuesExtraFromIdeas])
+
+  const doSave = async () => {
+    await updateUser.mutateAsync({
       id: user!.id,
       email: state.email,
       details: {
@@ -69,7 +90,7 @@ const AccountSettings = ({ user }: Props) => {
         firstLastName: state.details?.firstLastName ?? '',
         secondLastName: state.details?.secondLastName ?? ''
       }
-    });
+    }).then(() => createFields())
   };
 
   useEffect(() => {
@@ -93,6 +114,19 @@ const AccountSettings = ({ user }: Props) => {
   };
   const updateEmail = (val: string) => {
     dispatch({ type: 'change_email', email: val });
+  };
+
+  const createFields = async () => {
+    await createFieldMutation.mutateAsync(
+      extraField.map((extra) => {
+        return {
+          id: extra.id,
+          userExtraFieldId: extra.userExtraFieldId,
+          userId: extra.userId,
+          value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
+        }
+      })
+    )
   };
 
   return (
@@ -127,6 +161,26 @@ const AccountSettings = ({ user }: Props) => {
         defaultValue={state?.details?.secondLastName ?? ''}
         onChange={updateSecondLastName}
       />
+      {user && <div className="mb-2 border-b">
+        {userExtraFields?.map((extra) => {
+          if (extra.type === ExtraFieldType.STRING || extra.type === ExtraFieldType.NUMBER) {
+            return <InputText type={extra.type === ExtraFieldType.STRING ? "search" : "number"} title={extra.title} required={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.userExtraFieldId !== extra.id), { userExtraFieldId: extra.id, userId: user.id, id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: val, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }])} id={`extra-field-${extra.id}`} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value} />
+          }
+          if (extra.type === ExtraFieldType.BOOLEAN) {
+            return <FormControlLabel control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.userExtraFieldId !== extra.id), { userExtraFieldId: extra.id, userId: user?.id ?? '', id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }])} value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
+          }
+          if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
+            return <Autocomplete 
+            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />} 
+            options={extra.options?.split(",").map((it) => it.trim()) ?? []} 
+            title={extra.title} 
+            onChange={(event: SyntheticEvent, value: string | null) => setExtraField((prev) => [...prev.filter(it => it.userExtraFieldId !== extra.id), { userExtraFieldId: extra.id, userId: user.id, id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: value ?? '', type: ExtraFieldType.AUTOCOMPLETE }])} 
+            id={`extra-field-${extra.id}`} 
+            placeholder={extra.placeholder ?? ''} 
+            value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value} />
+          }
+        })}
+      </div> }
       <div className="flex w-full justify-end">
         <Button classButton='text-white' label="Guardar cambios" onClick={doSave} />
       </div>
