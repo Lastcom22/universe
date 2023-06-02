@@ -16,13 +16,13 @@ const ListIdeaExtraField = () => {
     }
 
     const editIdeaExtraField = (id: string) => {
-        router.push(`/ideaExtraFields/${id}/edit`)
+        router.push(`/ideaExtraFields/${id}/edit`).catch((err) => console.log(err))
     }
 
     const removeExtra = api.ideaExtraField.delete.useMutation()
 
     const removeExtraField = async (id: string) => {
-        removeExtra.mutateAsync({
+        await removeExtra.mutateAsync({
             id: id
         })
         .then(() => refetch())
@@ -34,7 +34,7 @@ const ListIdeaExtraField = () => {
             <Button label="Crear" onClick={() => createIdeaExtraField()} />
             {ideasExtraFieldsData?.map((item) => {
                 return (
-                <div>
+                <div key={`ideaExraFields-${item.id}`}>
                     <Button label={item.title} onClick={() => goToIdeaExtraField(item.id)} />
                     <Button label="editar" onClick={() => editIdeaExtraField(item.id)} />
                     <Button label="Borrar" onClick={() => removeExtraField(item.id)} />

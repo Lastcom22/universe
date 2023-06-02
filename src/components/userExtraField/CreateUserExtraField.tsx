@@ -50,10 +50,10 @@ const CreateUserExtraField = () => {
 
     return(
         <>
-            <InputText type="search" title="Title" required onChange={(val) => setTitleUserExtraField(val)} id='ideaExtraFeld-title' placeholder="text-title" value={titleUserExtraField} />
-            <InputText type="search" title="Identtificattion" required onChange={(val) => setIdentificationUserExtraField(val)} id='ideaExtraFeld-identification' placeholder="text-identification" value={identificationUserExtraField} />
-            <InputText type="search" title="Placeholder" onChange={(val) => setPlaceholderUserExtraField(val)} id='ideaExtraFeld-placeholder' placeholder="text-placeholder" value={placeholderUserExtraField} />
-            <InputText type="search" title="Options" onChange={(val) => setOptionsValue(val)} id='ideaExtraFeld-options' placeholder="text-opttons" value={optionsValue} />
+            <InputText type="search" title="Title" required onChange={(val) => setTitleUserExtraField(val as string)} id='ideaExtraFeld-title' placeholder="text-title" value={titleUserExtraField} />
+            <InputText type="search" title="Identtificattion" required onChange={(val) => setIdentificationUserExtraField(val as string)} id='ideaExtraFeld-identification' placeholder="text-identification" value={identificationUserExtraField} />
+            <InputText type="search" title="Placeholder" onChange={(val) => setPlaceholderUserExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder="text-placeholder" value={placeholderUserExtraField} />
+            <InputText type="search" title="Options" onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder="text-opttons" value={optionsValue} />
             <SimpleTextInput title="Description" changeText={(val) => setDescriptionUserExtraField(val)} id="ideaExtraField-description" placeholder="Description" textValue={descriptionUserExtraField} />
             <SelectWithTitle options={typeOptions} id="ideasExtraField-type" label="Type" required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField}/>
             <FormControlLabel control={<Checkbox onChange={() => setRequireUserExtraField((prev) => !prev)} value={requireUserExtraField} />} label="Required" />

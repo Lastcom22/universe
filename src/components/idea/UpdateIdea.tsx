@@ -21,13 +21,12 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import { ExtraFieldType, Idea, IdeaState } from '@prisma/client';
+import { ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
 import InputText from '../ui-component/InputText';
-import { string } from 'zod';
 
 interface extraFields {
   ideaExtraFieldId: string,
@@ -77,7 +76,7 @@ const UpdateIdea = ({
     if (valuesExtraFromIdeas) {
       setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId , value: val.value, type: ideaExtraFelds?.find((item) => item.id === val.ideaExtraFieldId)?.type } as extraFields }))
     }
-  }, [valuesExtraFromIdeas])
+  }, [valuesExtraFromIdeas, ideaExtraFelds])
 
   const categories: SelectInput[] =
     categoryData?.reduce((acc, item) => {
@@ -388,19 +387,21 @@ const UpdateIdea = ({
               {ideaExtraFelds?.map((extra) => {
                 if (extra.type === ExtraFieldType.STRING || extra.type === ExtraFieldType.NUMBER) {
                   return <InputText 
+                  key={`extraField-${extra.id}`}
                   type={extra.type === ExtraFieldType.STRING ? "search" : "number"} 
                   title={extra.title} 
                   required={extra.required} 
-                  onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as extraFields[])} 
+                  onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as extraFields[])} 
                   id={`extra-field-${extra.id}`} 
                   placeholder={extra.placeholder ?? ''} 
                   value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
                 }
                 if (extra.type === ExtraFieldType.BOOLEAN) {
-                  return <FormControlLabel control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }] as extraFields[])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
+                  return <FormControlLabel key={`extraField-${extra.id}`} control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }] as extraFields[])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
                 }
                 if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
                   return <Autocomplete
+                  key={`extraField-${extra.id}`}
                   renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />} 
                   options={extra.options?.split(",").map((it) => it.trim()) ?? []} 
                   title={extra.title} 

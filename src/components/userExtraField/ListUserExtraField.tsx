@@ -12,17 +12,17 @@ const ListUserExtraField = () => {
     }
 
     const editUserExtraField = (id: string) => {
-        router.push(`/userExtraFields/${id}/edit`)
+        router.push(`/userExtraFields/${id}/edit`).catch((err) => console.log(err))
     }
 
     const createUserExtraField = () => {
-        router.push(`/userExtraFields/create`)
+        router.push(`/userExtraFields/create`).catch((err) => console.log(err))
     }
 
     const removeExtra = api.userExtraField.delete.useMutation()
 
     const removeExtraField = async (id: string) => {
-        removeExtra.mutateAsync({
+        await removeExtra.mutateAsync({
             id: id
         })
         .then(() => refetch())
@@ -34,7 +34,7 @@ const ListUserExtraField = () => {
             <Button label="Crear" onClick={() => createUserExtraField()} />
             {usersExtraFieldsData?.map((item) => {
                 return( 
-                    <div>
+                    <div key={`userExtraField-${item.id}`}>
                         <Button label={item.title} onClick={() => goToUserExtraField(item.id)} />
                         <Button label="editar" onClick={() => editUserExtraField(item.id)} />
                         <Button label="Borrar" onClick={() => removeExtraField(item.id)} />

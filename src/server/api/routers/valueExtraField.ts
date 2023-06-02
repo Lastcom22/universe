@@ -1,7 +1,5 @@
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
-import { ExtraFieldType } from "@prisma/client";
-import { connect } from "http2";
 
 export const valueExtraFieldRouter = createTRPCRouter({
     getAll: protectedProcedure

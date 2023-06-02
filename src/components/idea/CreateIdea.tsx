@@ -19,7 +19,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { ExtraFieldType, Idea, IdeaExtraField, IdeaState } from '@prisma/client';
+import { ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
@@ -145,7 +145,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           ...extraParams
         })
         .then((idea) => {
-          createFields(idea.id)
+          createFields(idea.id).catch((err) => console.log(err))
           return idea
         })
         .then((idea) => router.push(`/ideas/${idea.id}/view`))
@@ -265,13 +265,14 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             <div className="mb-2 border-b">
               {ideaExtraFelds?.map((extra) => {
                 if (extra.type === ExtraFieldType.STRING || extra.type === ExtraFieldType.NUMBER) {
-                  return <InputText type={extra.type === ExtraFieldType.STRING ? "search" : "number"} title={extra.title} required={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: val, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }])} id={`extra-field-${extra.id}`} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
+                  return <InputText key={`extraField-${extra.id}`} type={extra.type === ExtraFieldType.STRING ? "search" : "number"} title={extra.title} required={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }])} id={`extra-field-${extra.id}`} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
                 }
                 if (extra.type === ExtraFieldType.BOOLEAN) {
-                  return <FormControlLabel control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
+                  return <FormControlLabel key={`extraField-${extra.id}`} control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
                 }
                 if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
                   return <Autocomplete
+                  key={`extraField-${extra.id}`}
                   renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />} 
                   options={extra.options?.split(",").map((it) => it.trim()) ?? []} 
                   title={extra.title} 

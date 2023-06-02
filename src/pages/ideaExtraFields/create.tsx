@@ -1,12 +1,12 @@
 import CreateIdeaExtraField from "@/components/ideaExtraField/CreateIdeaExtraField";
 import Layout from "@/layout"
 import { getUserLocaleMessages } from "@/utils/messages";
-import { GetServerSidePropsContext } from "next";
-import { ReactElement } from "react"
+import type { GetServerSidePropsContext } from "next";
+import type { ReactElement } from "react"
 
 function Page() {
     return <CreateIdeaExtraField />
-};
+}
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return <Layout>{page}</Layout>;

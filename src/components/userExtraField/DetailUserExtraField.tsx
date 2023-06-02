@@ -7,11 +7,11 @@ const DetailUserExtraField = () => {
     const userExtraFieldId = router.query.id as string;
 
     const editUserExtraField = (id: string) => {
-        router.push(`/userExtraFields/${id}/edit`)
+        router.push(`/userExtraFields/${id}/edit`).catch((err) => console.log(err))
     }
 
     const goToListUserExtrafield = () => {
-        router.push(`/userExtraFields`)
+        router.push(`/userExtraFields`).catch((err) => console.log(err))
     }
 
     const { data: userExtraFieldData } = api.userExtraField.get.useQuery({id: userExtraFieldId})
@@ -19,7 +19,7 @@ const DetailUserExtraField = () => {
     const removeExtra = api.userExtraField.delete.useMutation()
 
     const removeExtraField = async (id: string) => {
-        removeExtra.mutateAsync({
+        await removeExtra.mutateAsync({
             id: id
         })
         .then(() => goToListUserExtrafield())

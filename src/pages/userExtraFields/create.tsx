@@ -1,12 +1,12 @@
 import CreateUserExtraField from "@/components/userExtraField/CreateUserExtraField";
 import Layout from "@/layout"
 import { getUserLocaleMessages } from "@/utils/messages";
-import { GetServerSidePropsContext } from "next";
-import { ReactElement } from "react"
+import type { GetServerSidePropsContext } from "next";
+import type { ReactElement } from "react"
 
 function Page() {
     return <CreateUserExtraField />
-};
+}
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return <Layout>{page}</Layout>;
