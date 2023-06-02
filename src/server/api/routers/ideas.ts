@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { IdeaState } from '@prisma/client';
-import createIdeaLog from '@/hooks/createIdeaLog';
+import createIdeaLog from '@/utils/logs/createIdeaLog';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure

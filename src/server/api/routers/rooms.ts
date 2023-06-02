@@ -1,6 +1,7 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 import { RoomAccess } from '@prisma/client';
+import createObjectLog from '@/utils/logs/createObjectLog';
 
 export const roomRouter = createTRPCRouter({
   getAll: protectedProcedure.input( z.object({ take: z.number().optional(), skip: z.number().optional(), filter: z.enum([RoomAccess.DIRECT, RoomAccess.INVITATION, RoomAccess.PETITION]).optional() })).query(({ ctx, input }) => {
@@ -128,7 +129,7 @@ export const roomRouter = createTRPCRouter({
         access: z.enum([RoomAccess.DIRECT, RoomAccess.PETITION, RoomAccess.INVITATION]),
       })
     )
-    .mutation(({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       const { categories, languagesInfo, ...data } = input;
 
       const room = {
@@ -149,20 +150,26 @@ export const roomRouter = createTRPCRouter({
           }
         }
       };
-      return ctx.prisma.room.create({ data: room });
+      const createdRoom = await ctx.prisma.room.create({ data: room });
+      createObjectLog({ oldFields: '', newFields: JSON.stringify(createdRoom), objectId: createdRoom.id, objectType: 'Room', userId: ctx.session.user.id})
+      return createdRoom
     }),
-  addParticipants: protectedProcedure.input(z.object({ id: z.string(), participants: z.array(z.string()) })).mutation(({ ctx, input }) => {
+  addParticipants: protectedProcedure.input(z.object({ id: z.string(), participants: z.array(z.string()) })).mutation(async ({ ctx, input }) => {
     const { participants } = input;
-
-    return ctx.prisma.room.update({
-      data: {
-        users: {
-          connect: participants.map((user) => { return { id: user } })
+    return ctx.prisma.$transaction(async (tx)=>{
+      const room = await ctx.prisma.room.findUnique({where: {id: input.id}})
+      const updatedRoom = await ctx.prisma.room.update({
+        data: {
+          users: {
+            connect: participants.map((user) => { return { id: user } })
+          }
+        },
+        where: {
+          id: input.id
         }
-      },
-      where: {
-        id: input.id
-      }
+      })
+      createObjectLog({ oldFields: JSON.stringify(room), newFields: JSON.stringify(updatedRoom), objectId: input.id, objectType: 'Room', userId: ctx.session.user.id})
+      return updatedRoom
     })
   }),
   leaveRoom: protectedProcedure

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import createObjectLog from '@/utils/logs/createObjectLog';
 
 export const usersRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -132,21 +133,25 @@ export const usersRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       const { id, details, ...data } = input;
-
-      return ctx.prisma.user.update({
-        data: {
-          ...data,
-          details: {
-            upsert: {
-              create: details,
-              update: details
+      return ctx.prisma.$transaction(async (tx) => {
+        const user = ctx.prisma.user.findUnique({where: {id:input.id}})
+        const userUpdated = ctx.prisma.user.update({
+          data: {
+            ...data,
+            details: {
+              upsert: {
+                create: details,
+                update: details
+              }
             }
+          },
+          where: {
+            id
           }
-        },
-        where: {
-          id
-        }
-      });
+        });
+        createObjectLog({ oldFields: JSON.stringify(user), newFields: JSON.stringify(userUpdated), objectId: input.id, objectType: 'User', userId: ctx.session.user.id})
+        return userUpdated
+      })
     }),
   isAuthorized: protectedProcedure
     .input(

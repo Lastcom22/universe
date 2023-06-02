@@ -69,6 +69,7 @@ model User {
   roomInvitation     RoomInvitation[]
   extraFields        ValueExtraField[]
   ideaLogs           IdeaLog[]
+  objectLogs         ObjectLog[]
   notifications      NotificationUser[]
 }
 
@@ -207,15 +208,15 @@ model Comment {
 }
 
 model Language {
-  id           String              @id @default(cuid())
-  name         String
-  abbreviation String              @unique
-  ideas        Idea[]
-  ideasInfo    IdeaToLanguage[]
-  contestsInfo ContestToLanguage[]
-  roomsInfo    RoomToLanguage[]
+  id                String                   @id @default(cuid())
+  name              String
+  abbreviation      String                   @unique
+  ideas             Idea[]
+  ideasInfo         IdeaToLanguage[]
+  contestsInfo      ContestToLanguage[]
+  roomsInfo         RoomToLanguage[]
   notificationsInfo NotificationToLanguage[]
-  users        User[]
+  users             User[]
 }
 
 model IdeaTag {
@@ -391,6 +392,21 @@ model IdeaLog {
   date DateTime @default(now())
 }
 
+model ObjectLog {
+  id String @id @default(cuid())
+
+  objectId   String
+  objectType String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  oldFields Json
+  newFields Json
+
+  date DateTime @default(now())
+}
+
 model Notification {
   id String @id @default(cuid())
 
@@ -406,14 +422,14 @@ model Notification {
 
 model NotificationToLanguage {
   id String @id @default(cuid())
-  
+
   defaultText      String
   defaultEmailText String
   defaultSubject   String
   defaultLink      String
 
   notificationId String
-  notification   Notification   @relation(fields: [notificationId], references: [id])
+  notification   Notification @relation(fields: [notificationId], references: [id])
 
   languageId String
   language   Language @relation(fields: [languageId], references: [id])
@@ -426,15 +442,15 @@ model NotificationUser {
 
   seen   Boolean   @default(false)
   seenAt DateTime?
-  
-  sent   Boolean   @default(false)
-  sentAt DateTime?
+
+  sent        Boolean   @default(false)
+  sentAt      DateTime?
   sendingDate DateTime?
 
-  text   String
-  link   String
-  emailSubject   String
-  emailText   String
+  text         String
+  link         String
+  emailSubject String
+  emailText    String
 
   notificationId String
   notification   Notification @relation(fields: [notificationId], references: [id])

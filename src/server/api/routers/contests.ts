@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { ContestVisibility } from '@prisma/client';
+import createObjectLog from '@/utils/logs/createObjectLog';
 
 const zDatesFilter = {
   startDate: z
@@ -126,7 +127,7 @@ export const contestRouter = createTRPCRouter({
         endDate: z.date()
       })
     )
-    .mutation(({ ctx, input }) => {
+    .mutation( async ({ ctx, input }) => {
       const { roomId, categories, languagesInfo, ...data } = input;
 
       const contest = {
@@ -160,7 +161,9 @@ export const contestRouter = createTRPCRouter({
             }
           : contest;
 
-      return ctx.prisma.contest.create({ data: contestWithRoom });
+      const contestCreated = await ctx.prisma.contest.create({ data: contestWithRoom });
+      createObjectLog({ oldFields: '', newFields: JSON.stringify(contestCreated), objectId: contestCreated.id, objectType: 'Contest', userId: ctx.session.user.id})
+      return contestCreated
     }),
   delete: protectedProcedure
     .input(
@@ -169,6 +172,8 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      return ctx.prisma.contest.delete({ where: { id: input.id } });
+      const deleted = ctx.prisma.contest.delete({ where: { id: input.id } });
+      createObjectLog({ oldFields: {id: input.id}, newFields: {id: 'deleted'}, objectId: input.id, objectType: 'Contest', userId: ctx.session.user.id})
+      return deleted
     })
 });

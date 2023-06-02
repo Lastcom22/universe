@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import createObjectLog from '@/utils/logs/createObjectLog';
 
 export const commentRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -72,7 +73,7 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
-        await tx.comment.create({
+        const comment = await tx.comment.create({
           data: {
             ...data,
             user: {
@@ -87,6 +88,8 @@ export const commentRouter = createTRPCRouter({
             }
           }
         });
+        createObjectLog({ oldFields: '', newFields: JSON.stringify(comment), objectId: comment.id, objectType: 'Comment', userId: ctx.session.user.id})
+
         return tx.idea.update({
           data: {
             totalComments: idea.totalComments + 1
@@ -119,6 +122,9 @@ export const commentRouter = createTRPCRouter({
             id: commentId
           }
         });
+
+        createObjectLog({ oldFields: {id: commentId}, newFields: {id: 'deleted'}, objectId: commentId, objectType: 'Comment', userId: ctx.session.user.id})
+
         return tx.idea.update({
           data: {
             totalComments: idea.totalComments - 1
