@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
@@ -134,8 +135,8 @@ export const usersRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       const { id, details, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
-        const user = ctx.prisma.user.findUnique({where: {id:input.id}})
-        const userUpdated = ctx.prisma.user.update({
+        const user = await tx.user.findUnique({where: {id:input.id}})
+        const userUpdated = await tx.user.update({
           data: {
             ...data,
             details: {

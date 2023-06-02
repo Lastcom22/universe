@@ -17,7 +17,6 @@ import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
-import { ideaLogRouter } from "./routers/ideaLog";
 import { notificationRouter } from "./routers/notification";
 import { notificationUserRouter } from "./routers/notificationUser";
 /**
@@ -45,8 +44,7 @@ export const appRouter = createTRPCRouter({
   userDetails: userDetailsRouter,
   notification: notificationRouter,
   notificationUser: notificationUserRouter,
-  invitationRooms: inivitationRoomRouter,
-  ideaLog: ideaLogRouter
+  invitationRooms: inivitationRoomRouter
 });
 
 // export type definition of API

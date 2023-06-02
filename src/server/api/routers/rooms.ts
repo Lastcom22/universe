@@ -157,8 +157,8 @@ export const roomRouter = createTRPCRouter({
   addParticipants: protectedProcedure.input(z.object({ id: z.string(), participants: z.array(z.string()) })).mutation(async ({ ctx, input }) => {
     const { participants } = input;
     return ctx.prisma.$transaction(async (tx)=>{
-      const room = await ctx.prisma.room.findUnique({where: {id: input.id}})
-      const updatedRoom = await ctx.prisma.room.update({
+      const room = await tx.room.findUnique({where: {id: input.id}})
+      const updatedRoom = await tx.room.update({
         data: {
           users: {
             connect: participants.map((user) => { return { id: user } })
