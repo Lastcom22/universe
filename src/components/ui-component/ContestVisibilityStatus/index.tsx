@@ -12,7 +12,7 @@ export const ContestVisibilityStatus = ({ contest, getLanguageId }: { contest: C
   const language = getLanguageId();
   
   const roomInfo = useMemo(() => {
-    return contest?.room?.roomInfo.find((x) => x.languageId === language) || contest?.room?.roomInfo[0];
+    return contest?.room?.roomInfo.find((x) => x.languageId === language) ?? contest?.room?.roomInfo[0];
   }, [language, contest]);
 
   return (

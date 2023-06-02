@@ -34,8 +34,7 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
   const petition = api.invitationRooms.create.useMutation();
 
   const language = getLanguageId();
-  
-  const roomInfo = useMemo(() => room?.roomInfo.find((x) => x.languageId === language) || room?.roomInfo[0], [language, room]);
+  const roomInfo = useMemo(() => room?.roomInfo.find((x) => x.languageId === language) ?? room?.roomInfo[0], [language, room]);
 
   const accessPetition = async (roomId: string, userId: string) => {
         await petition.mutateAsync({
