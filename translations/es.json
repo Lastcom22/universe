@@ -38,6 +38,13 @@
       "exit": "Salir"
     }
   },
+  "AdminConfig":{
+    "add_tag": "Añadir Etiqueta",
+    "save_tag": "Guardar",
+    "cancel_tag": "Cancelar",
+    "name_tag": "Nombre",
+    "color_tag": "Color (#45FF13)"
+  },
   "Ideation": {
     "most_recent": "Más recientes",
     "description": "",
