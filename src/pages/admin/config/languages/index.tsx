@@ -11,8 +11,11 @@ import { type Language } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { ClassRegistry } from 'superjson/dist/class-registry';
 import { Button } from '@mui/material';
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 const ConfigLanguages = () => {
+  const t = useTranslations('AdminConfig');
   const Language = api.language.getAll.useQuery();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
@@ -44,6 +47,11 @@ const ConfigLanguages = () => {
 
   return (
     <>
+    <div className="flex w-full justify-end">
+        <Link href={`./languages/create`}>
+          <Button className="border border-solid border-blue-500">{t('add_language')}</Button>
+        </Link>
+      </div>
       <div className="h-full min-h-fit w-full" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}

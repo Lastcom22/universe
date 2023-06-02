@@ -40,10 +40,13 @@
   },
   "AdminConfig":{
     "add_tag": "Add Tag",
+    "add_language": "Add Language",
     "save_tag": "Save",
     "cancel_tag": "Cancel",
     "name_tag": "Name",
-    "color_tag": "Color (#45FF13)"
+    "color_tag": "Color (#45FF13)",
+    "abbreviation_language": "Abbreviation",
+    "active": "Active"
   },
   "Ideation": {
     "most_recent": "Most recent",

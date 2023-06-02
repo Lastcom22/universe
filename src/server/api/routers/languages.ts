@@ -5,7 +5,18 @@ export const languageRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.language.findMany();
   }),
-  getId: protectedProcedure.input(z.object({ abbreviation: z.string() })).query(({ ctx, input }) => {
-    return ctx.prisma.language.findUniqueOrThrow({ where: { abbreviation: input.abbreviation } }).then((val) => val.id);
+  
+  create: protectedProcedure.input(z.object({
+    name: z.string(),
+    abbreviation: z.string(),
+    active: z.boolean()
+  })).mutation(({ctx, input}) => {
+    return ctx.prisma.language.create({
+      data: {
+        name: input.name,
+        abbreviation: input.abbreviation,
+        active: input.active
+      }
+    })
   })
 });
