@@ -13,26 +13,28 @@ export const ideasRouter = createTRPCRouter({
             .object({
               AND: z.array(
                 z.object({
-                  ideaInfo: z.object({
-                    some: z.object({
-                      OR: z
-                        .array(
-                          z.object({
-                            title: z
-                              .object({
-                                contains: z.string().optional()
-                              })
-                              .optional(),
-                            description: z
-                              .object({
-                                contains: z.string().optional()
-                              })
-                              .optional()
-                          })
-                        )
-                        .optional()
+                  ideaInfo: z
+                    .object({
+                      some: z.object({
+                        OR: z
+                          .array(
+                            z.object({
+                              title: z
+                                .object({
+                                  contains: z.string().optional()
+                                })
+                                .optional(),
+                              description: z
+                                .object({
+                                  contains: z.string().optional()
+                                })
+                                .optional()
+                            })
+                          )
+                          .optional()
+                      })
                     })
-                  }).optional(),
+                    .optional(),
                   statusId: z.string().optional()
                 })
               )
@@ -53,8 +55,8 @@ export const ideasRouter = createTRPCRouter({
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
-          where: input?.filters ?? undefined,
           orderBy: input?.sort ?? undefined,
+          where: input?.filters ?? undefined,
           include: {
             category: true,
             status: true,
@@ -265,39 +267,40 @@ export const ideasRouter = createTRPCRouter({
           })
         }
       };
+      return ctx.prisma.$transaction(async (tx) => {
+        //There is no upsertMany so we have to delete all of them and createMany
+        await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
 
-      //There is no upsertMany so we have to delete all of them and createMany
-      await ctx.prisma.ideaToLanguage.deleteMany({ where: { ideaId: id } });
-
-      await ctx.prisma.idea.update({
-        data: {
-          categoryId: categoryId,
-          languageId: languageId,
-          state: data.state,
-          image: data.image,
-          attachments: data.attachments,
-          tags: idea.tags,
-          authors: idea.authors,
-          ideaInfo: {
-            createMany: {
-              data: languagesInfo.map((lang) => {
-                return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
-              })
+        await tx.idea.update({
+          data: {
+            categoryId: categoryId,
+            languageId: languageId,
+            state: data.state,
+            image: data.image,
+            attachments: data.attachments,
+            tags: idea.tags,
+            authors: idea.authors,
+            ideaInfo: {
+              createMany: {
+                data: languagesInfo.map((lang) => {
+                  return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
+                })
+              }
             }
+          },
+          where: {
+            id: id
           }
-        },
-        where: {
-          id: id
-        }
-      });
+        });
 
-      return ctx.prisma.comment.update({
-        data: {
-          accepted: true
-        },
-        where: {
-          id: contributionId
-        }
+        return tx.comment.update({
+          data: {
+            accepted: true
+          },
+          where: {
+            id: contributionId
+          }
+        });
       });
     }),
   increaseViews: protectedProcedure

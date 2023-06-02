@@ -25,7 +25,6 @@ import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import InputText from '../ui-component/InputText';
 
-
 interface extraFieldsCreate {
   ideaExtraFieldId: string,
   value: string,
@@ -36,7 +35,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const t = useTranslations('CreateIdea');
   const router = useRouter();
 
-  const roomId = router.query.roomId as string
+  const roomId = router.query.roomId as string;
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
@@ -47,7 +46,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const createIdeaMutation = api.ideas.create.useMutation();
   const createFieldMutation = api.valueExtraField.createForIdea.useMutation();
 
-  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([])
+  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([]);
 
   const [loading, setLoading] = useState(false);
 
@@ -91,18 +90,21 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
       }) ?? []
     );
   }, [usersData]);
-
-  function manageLanguageInputs({ langId, title, description }: { langId: string, title?: string, description?: string }) {
-    const langInput = languageInputs.find(lang => lang.languageId === langId)
+  
+  function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
+    const langInput = languageInputs.find((lang) => lang.languageId === langId);
 
     if (!langInput) {
-      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }]
-      setLanguageInputs(input)
+      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }];
+      setLanguageInputs(input);
     } else {
-      const newLangInput = { languageId: langInput.languageId, info: { title: title || langInput.info.title, description: description || langInput.info.description } }
-      const inputClean = languageInputs.filter(lang => lang.languageId !== langId)
-      const input = [...inputClean, newLangInput]
-      setLanguageInputs(input)
+      const newLangInput = {
+        languageId: langInput.languageId,
+        info: { title: title || langInput.info.title, description: description || langInput.info.description }
+      };
+      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
+      const input = [...inputClean, newLangInput];
+      setLanguageInputs(input);
     }
   }
 
@@ -148,7 +150,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           createFields(idea.id).catch((err) => console.log(err))
           return idea
         })
-        .then((idea) => router.push(`/ideas/${idea.id}/view`))
+        .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     }
@@ -201,10 +203,13 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
       {isAllowed && (
         <>
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            {languageData?.map(lang => {
-              return <div key={`${lang.id}`}><CreateIdeaInfo language={lang} manageValues={manageLanguageInputs} /></div>
+            {languageData?.map((lang) => {
+              return (
+                <div key={`${lang.id}`}>
+                  <CreateIdeaInfo language={lang} manageValues={manageLanguageInputs} />
+                </div>
+              );
             })}
-
             <TextFieldWithTitle
               title={t('addImage.title')}
               required={false}
