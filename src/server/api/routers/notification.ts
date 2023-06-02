@@ -37,7 +37,7 @@ export const notificationRouter = createTRPCRouter({
     )
     .query(({ ctx, input }) => {
       if (!input.code) return;
-      return ctx.prisma.notification.findFirst({ where: { code: input.code, active: input.active }, include: { info: true } });
+      return ctx.prisma.notification.findFirst({ where: { code: input.code, active: input.active }, include: { info: true, users: true } });
     }),
   getById: protectedProcedure
     .input(
@@ -59,7 +59,7 @@ export const notificationRouter = createTRPCRouter({
               defaultText: z.string().optional(),
               defaultEmailText: z.string().optional(),
               defaultSubject: z.string().optional(),
-              defaultLink: z.string().optional()
+              defaultLink: z.string().optional(),
             })
           })
         ),
@@ -85,32 +85,48 @@ export const notificationRouter = createTRPCRouter({
           'UpdateIdeaForSubscriber',
           'UpdateIdeaForExperts'
         ]),
-        userQuery: z.string()
+        userQuery: z.string(),
+        users: z.array(z.string()).optional()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { userQuery, languagesInfo, ...data } = input;
+      const { userQuery, languagesInfo, users, ...data } = input;
+
+      const notification = {
+        info: {
+          createMany: {
+            data: languagesInfo.map((lang) => {
+              return {
+                languageId: lang.languageId,
+                defaultText: lang.info.defaultText ?? '',
+                defaultEmailText: lang.info.defaultEmailText ?? '',
+                defaultSubject: lang.info.defaultSubject ?? '',
+                defaultLink: lang.info.defaultLink ?? ''
+              };
+            })
+          }
+        },
+        userQuery: JSON.parse(userQuery),
+        active: true,
+        ...data
+      }
+
+      const notificationUsers = (users && users?.length > 0) ?
+        {
+          users: {
+            connect: [
+              ...users?.map((a) => {
+                return { id: a };
+              }) ?? [],
+            ]
+          },
+          ...notification
+        } : notification
 
       return ctx.prisma.notification.create({
-        data: {
-          info: {
-            createMany: {
-              data: languagesInfo.map((lang) => {
-                return {
-                  languageId: lang.languageId,
-                  defaultText: lang.info.defaultText ?? '',
-                  defaultEmailText: lang.info.defaultEmailText ?? '',
-                  defaultSubject: lang.info.defaultSubject ?? '',
-                  defaultLink: lang.info.defaultLink ?? ''
-                };
-              })
-            }
-          },
-          userQuery: JSON.parse(userQuery),
-          active: true,
-          ...data
-        }
+        data: notificationUsers
       });
+      
     }),
   update: protectedProcedure
     .input(
