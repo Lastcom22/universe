@@ -696,7 +696,8 @@
   },
   "AdminConfig": {
     "add_new_question": "Add new question",
-    "weight": "Weight"
+    "weight": "Weight",
+    "name": "Name"
   },
   "Cms": {
     "open_link": "Open Link",
