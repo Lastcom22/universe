@@ -40,25 +40,25 @@ type FullPage = Page & {
   categories: PageCategory[];
 };
 
-const RepositoryItemView = ({ slug, item, categories }: { slug: string; item: RepositoryItemFull; categories: PageCategory[] }) => {
+const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItemFull }) => {
   const getLocalized = useLocalizeOrDefault();
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' });
   const translation = getLocalized<PageItemToTranslation & { lang: Language }>(item);
 
   return (
     <Link href={`/${slug}/${item.id}`}>
-      <div className="relative h-72 rounded bg-white hover:shadow-lg">
+      <div className="relative basis-1/4 h-80 rounded bg-white hover:shadow-lg">
         <div>
-          {item.image && <Image width={250} height={0} src={item.image} alt={translation.title} className="object-contain" />}
+          {item.image && <Image width={270} height={200} src={item.image} alt={translation.title} className="object-cover rounded-t max-h-screen	h-36" />}
         </div>
         <div className="z-2 absolute top-2 left-2 h-7 w-7 rounded-full bg-white py-1 px-1.5">
           {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
           {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
         </div>
-        <div className="p-3">
-          <h3>{translation.title}</h3>
-          <p className="h-10">{translation.body}</p>
-          <p className="text-right text-xs">{formatter.format(item.createdAt)}</p>
+        <div className="py-4 px-2 relative">
+          <h3 className='h-12'>{translation.title}</h3>
+          <p className="h-12 mt-6">{translation.body}</p>
+          <p className="text-right text-xs absolute right-2 bottom-0">{formatter.format(item.createdAt)}</p>
         </div>
       </div>
     </Link>
@@ -67,17 +67,16 @@ const RepositoryItemView = ({ slug, item, categories }: { slug: string; item: Re
 
 const RepositoryView = ({
   slug,
-  repositoryItems,
-  categories
+  repositoryItems
 }: {
   slug: string;
   repositoryItems: RepositoryItemFull[];
   categories: PageCategory[];
 }) => {
   return (
-    <div className="flex gap-5">
+    <div className="flex flex-row justify-content gap-5 w-full">
       {repositoryItems.map((item) => (
-        <RepositoryItemView item={item} slug={slug} key={item.id} categories={categories} />
+        <RepositoryItemView item={item} slug={slug} key={item.id} />
       ))}
     </div>
   );

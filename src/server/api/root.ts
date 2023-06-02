@@ -19,6 +19,7 @@ import { pageRouter } from "./routers/pages";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
 import { cmsMenuItemRouter } from "./routers/cmsMenuItem";
+import { revisionRouter } from "./routers/revisions";
 /**
  * This is the primary router for your server.
  *
@@ -45,7 +46,8 @@ export const appRouter = createTRPCRouter({
   pages: pageRouter,
   userDetails: userDetailsRouter,
   cmsMenuItem:cmsMenuItemRouter,
-  invitationRooms: inivitationRoomRouter
+  invitationRooms: inivitationRoomRouter,
+  revision: revisionRouter
 });
 
 // export type definition of API

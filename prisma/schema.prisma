@@ -59,15 +59,14 @@ model User {
   subscriptions      IdeaSubscription[]
   IdeaToUser         IdeaToUser[]
   sessions           Session[]
-  technicalRevisions TechnicalRevision[]
   details            UserDetails?
-  viabilityRevisions ViabilityRevision[]
   ideas              Idea[]              @relation("ideaAuthors")
   rooms              Room[]
   categories         Category[]
   languages          Language[]
   roomInvitation     RoomInvitation[]
   extraFields        ValueExtraField[]
+  revisions          ExpertAnswer[]
 }
 
 model UserDetails {
@@ -147,6 +146,7 @@ model Idea {
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
+  revisions         ExpertAnswer[]
 }
 
 model IdeaToLanguage {
@@ -159,18 +159,6 @@ model IdeaToLanguage {
 
   languageId String
   language   Language @relation(fields: [languageId], references: [id])
-}
-
-model ViabilityRevision {
-  id        String @id @default(cuid())
-  revisorId String
-  revisor   User   @relation(fields: [revisorId], references: [id])
-}
-
-model TechnicalRevision {
-  id        String @id @default(cuid())
-  revisorId String
-  revisor   User   @relation(fields: [revisorId], references: [id])
 }
 
 model IdeaToUser {
@@ -559,3 +547,61 @@ model CmsMenuItemTranslations {
 
 
 // Expert forms
+enum ExpertFormType {
+  VIABILITY
+  TECH
+}
+
+// this model won't have a create, due to the form only being created in the seed
+// a form cannot be created nor deleted. Its fields can be created and deleted but not updated
+model ExpertForm {
+  id String @id @default(cuid())
+
+  name String
+  active Boolean @default(false)
+  
+  type ExpertFormType @unique
+  questions ExpertFormQuestion[]
+}
+
+model ExpertFormQuestion {
+  id String @id @default(cuid())
+
+  name String
+  fields ExpertFormField[]
+  formId String
+  form ExpertForm @relation(fields: [formId], references: [id])
+
+  weight Int @default(0)
+}
+
+model ExpertFormField {
+  id String @id @default(cuid())
+
+  questionId String
+  questions ExpertFormQuestion @relation(fields: [questionId], references: [id])
+
+  name String
+  weight Int @default(0)
+
+  ansers ExpertAnswer[]
+}
+
+model ExpertAnswer {
+  ideaId String
+  idea Idea @relation(fields: [ideaId], references: [id])
+
+  expertFieldId String
+  expertField ExpertFormField @relation(fields: [expertFieldId], references: [id])
+
+  userId String
+  user User @relation(fields: [userId], references: [id])
+
+  // these are helpers to speed up filtering
+  type ExpertFormType 
+  formId String
+
+  createdAt DateTime @default(now())
+
+  @@id([expertFieldId, userId])
+}

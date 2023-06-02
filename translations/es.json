@@ -694,6 +694,10 @@
       "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
     }
   },
+  "AdminConfig": {
+    "add_new_question": "Añadir nueva pregunta",
+    "weight": "Peso"
+  },
   "Cms": {
     "open_link": "Abrir enlace",
     "download": "Descargar",
