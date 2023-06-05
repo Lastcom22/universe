@@ -5,6 +5,7 @@ import { ExtraFieldType, type User, type UserDetails } from '@prisma/client';
 import { type SyntheticEvent, useEffect, useReducer, useState } from 'react';
 import Button from '@/components/ui-component/Button';
 import { Autocomplete, type AutocompleteRenderInputParams, Checkbox, FormControlLabel, TextField } from '@mui/material';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 interface extraFieldsCreate {
   userExtraFieldId: string,
@@ -60,7 +61,7 @@ interface Props {
   user?: User & { details: UserDetails | null };
 }
 
-const AccountSettings = ({ user }: Props) => {
+const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   const [state, dispatch] = useReducer(reducer, {
     email: '',
     details: {}
@@ -89,7 +90,7 @@ const AccountSettings = ({ user }: Props) => {
         firstLastName: state.details?.firstLastName ?? '',
         secondLastName: state.details?.secondLastName ?? ''
       }
-    }).then(() => createFields()).catch(err=>console.log(err))
+    }).then(() => createFields()).catch((err )=> toggleToast(err))
   };
 
   useEffect(() => {
@@ -125,7 +126,7 @@ const AccountSettings = ({ user }: Props) => {
           value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
         }
       })
-    ).catch(err=>console.log(err))
+    ).catch((err) => toggleToast(err))
   };
 
   return (
@@ -188,4 +189,4 @@ const AccountSettings = ({ user }: Props) => {
   );
 };
 
-export default AccountSettings;
+export default withSnackbar(AccountSettings);

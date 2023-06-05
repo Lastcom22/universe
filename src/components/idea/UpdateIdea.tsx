@@ -201,7 +201,6 @@ const UpdateIdea = ({
         }
       })
     )
-      
   };
 
   const advice = (

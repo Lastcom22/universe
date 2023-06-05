@@ -1,6 +1,6 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import InputText from '../ui-component/InputText';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { Checkbox, FormControlLabel } from "@mui/material";
@@ -10,6 +10,7 @@ import { ExtraFieldType } from "@prisma/client";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import { useTranslations } from "next-intl";
+import { typeOptions } from "./CreateIdeaExtraField";
 
 const EditIdeaExtraField = ({ checkPermission }: WithPermissionProps) => {
     const router = useRouter();
@@ -18,19 +19,6 @@ const EditIdeaExtraField = ({ checkPermission }: WithPermissionProps) => {
     const ideaExtraFieldId = router.query.id as string
 
     const {data: ideaExtraFieldData} = api.ideaExtraField.get.useQuery({ id: ideaExtraFieldId})
-
-    const typeOptions = useMemo(() => {
-        return [
-            {text: ExtraFieldType.STRING,
-            value: ExtraFieldType.STRING},
-            {text: ExtraFieldType.AUTOCOMPLETE,
-            value: ExtraFieldType.AUTOCOMPLETE},
-            {text: ExtraFieldType.BOOLEAN,
-            value: ExtraFieldType.BOOLEAN},
-            {text: ExtraFieldType.NUMBER,
-            value: ExtraFieldType.NUMBER},
-        ]
-    }, [])
 
     const [titleIdeaExtraField, setTitleIdeaExtraField] = useState<string>(ideaExtraFieldData?.title ?? '');
     const [identificationIdeaExtraField, setIdentificationIdeaExtraField] = useState<string>(ideaExtraFieldData?.identification ?? '');
@@ -68,7 +56,7 @@ const EditIdeaExtraField = ({ checkPermission }: WithPermissionProps) => {
                     <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholderIdeaExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholderIdeaExtraField} />
                     <InputText type="search" title={t("options")} onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder={t("options")} value={optionsValue} />
                     <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionIdeaExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionIdeaExtraField} />
-                    <SelectWithTitle options={typeOptions} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeIdeaExtraField(val as ExtraFieldType)} value={typeIdeaExtraField}/>
+                    <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeIdeaExtraField(val as ExtraFieldType)} value={typeIdeaExtraField}/>
                     <FormControlLabel control={<Checkbox onChange={() => setRequireIdeaExtraField((prev) => !prev)} value={requireIdeaExtraField} />} label={t("required")} />
                     <Button label={t("send")} onClick={() => editIdeaExtrEdit()} />
                 </div>

@@ -147,10 +147,9 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           ...extraParams
         })
         .then((idea) => {
-          createFields(idea.id)
-          return idea
+          return createFields(idea.id)
         })
-        .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err)))
+        .then((idea) => router.push(`/ideas/${idea}/view`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false))
     }
@@ -165,7 +164,8 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           value: field.type === ExtraFieldType.NUMBER ? field.value.toString() ?? '' : field.value ?? ''
         }
       })
-    }).catch(err=>console.log(err))
+    }).catch((err) => console.log(err))
+    return ideaId
   };
 
   const advice = (

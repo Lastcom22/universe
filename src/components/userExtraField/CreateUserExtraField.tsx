@@ -1,32 +1,21 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import InputText from '../ui-component/InputText';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { Checkbox, FormControlLabel } from "@mui/material";
 import Button from '@/components/ui-component/Button';
 import SelectWithTitle from "../ui-component/SelectWithTitle";
-import { ExtraFieldType } from "@prisma/client";
+import type { ExtraFieldType } from "@prisma/client";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import { useTranslations } from "next-intl";
+import { typeOptions } from "../ideaExtraField/CreateIdeaExtraField";
+import withSnackbar, { type WithSnackbarProps } from "@/hoc/withSnackbar";
 
-const CreateUserExtraField = ({ checkPermission } : WithPermissionProps) => {
+const CreateUserExtraField = ({ checkPermission, toggleToast } : WithPermissionProps & WithSnackbarProps) => {
     const router = useRouter();
     const t = useTranslations("CreateEditUserExtraFields")
-
-    const typeOptions = useMemo(() => {
-        return [
-            {text: ExtraFieldType.STRING,
-            value: ExtraFieldType.STRING},
-            {text: ExtraFieldType.AUTOCOMPLETE,
-            value: ExtraFieldType.AUTOCOMPLETE},
-            {text: ExtraFieldType.BOOLEAN,
-            value: ExtraFieldType.BOOLEAN},
-            {text: ExtraFieldType.NUMBER,
-            value: ExtraFieldType.NUMBER},
-        ]
-    }, [])
 
     const [titleUserExtraField, setTitleUserExtraField] = useState<string>();
     const [identificationUserExtraField, setIdentificationUserExtraField] = useState<string>();
@@ -49,7 +38,7 @@ const CreateUserExtraField = ({ checkPermission } : WithPermissionProps) => {
             type: typeUserExtraField ?? 'STRING'
         })
         .then((val) => router.push(`/userExtraFields/${val.id}/view`))
-        .catch((err) => console.log(err))
+        .catch((err) => toggleToast(err))
     }
 
     const isAllowed = checkPermission('create_update_user_extra_field');
@@ -64,7 +53,7 @@ const CreateUserExtraField = ({ checkPermission } : WithPermissionProps) => {
                     <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholderUserExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholderUserExtraField} />
                     <InputText type="search" title="Options" onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder="text-opttons" value={optionsValue} />
                     <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionUserExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionUserExtraField} />
-                    <SelectWithTitle options={typeOptions} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField}/>
+                    <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField}/>
                     <FormControlLabel control={<Checkbox onChange={() => setRequireUserExtraField((prev) => !prev)} value={requireUserExtraField} />} label={t("required")} />
                     <Button label={t("send")} onClick={() => createUserExtraField()} />
                 </div>
@@ -73,4 +62,4 @@ const CreateUserExtraField = ({ checkPermission } : WithPermissionProps) => {
     )
 }
 
-export default withPermission(CreateUserExtraField);
+export default withSnackbar(withPermission(CreateUserExtraField));
