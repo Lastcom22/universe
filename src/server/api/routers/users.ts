@@ -59,11 +59,6 @@ export const usersRouter = createTRPCRouter({
         .optional()
     )
     .query(({ ctx, input }) => {
-      console.log('////////////////////////////////////////////////');
-      console.log(input?.where);
-      input?.where?.OR?.map((x) => console.log(x));
-      console.log(input?.where);
-      console.log('////////////////////////////////////////////////');
       return ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
