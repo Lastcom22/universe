@@ -694,10 +694,22 @@
       "url_helper": "The URL can be an absolute address (https://example.com/to/path) or relative (/to/path)"
     } 
   },
+  "AdminExpertArea": {
+    "category": "Category",
+    "general": "General",
+    "viability_revision": "Viability Rev.",
+    "tech_revision": "Tech Rev.",
+    "comment_historic": "Commentary Historic",
+    "historic": "Historic",
+    "modify": "Modify",
+    "save": "Revise",
+    "revision_added": "Revision added"
+  },
   "AdminConfig": {
     "add_new_question": "Add new question",
     "weight": "Weight",
-    "name": "Name"
+    "name": "Name",
+    "create_new_field": "Create new field"
   },
   "Cms": {
     "open_link": "Open Link",

@@ -3,21 +3,30 @@ import Layout from '@/layout';
 import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { type ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { prisma } from '@/server/db';
-import type { Idea, IdeaToLanguage, Language } from '@prisma/client';
+import type { Category, Idea, IdeaToLanguage, Language, LifeCycle } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+
+import { useTranslations } from 'next-intl';
+import RevisionModal from './RevisionModal';
 
 type FullIdea = Idea & {
   ideaInfo: (IdeaToLanguage & {
     language: Language
-  })[]
+  })[],
+  status: LifeCycle
+  category: Category
 }
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
+  const [open, setOpen] = useState(false)
+  const t = useTranslations('AdminExpertArea')
+  const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null)
+
   const evaluations = {
     data: [],
     isLoading: false
@@ -39,6 +48,11 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 
   const localize = useLocalizeOrDefault();
 
+  const evaluateIdea = (id: string) => {
+    setEvaluatingIdea(id)
+    setOpen(true)
+  }
+
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     {
@@ -57,7 +71,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        return params.value.name;
+        return params.row.category.name;
       }
     },
     {
@@ -66,7 +80,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        return params.value.name;
+        return params.row.status.name;
       }
     },
     {
@@ -74,7 +88,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerName: "Created at",
       filterable: true,
       renderCell(params) {
-          return formatter.format(params.value)
+          return formatter.format(params.row.createdAt)
       },
     },
     {
@@ -83,7 +97,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       type: "actions",
       getActions(params) {
           return [
-            <GridActionsCellItem showInMenu key={"evaluate"} label="Evaluate" onClick={() => {}} />
+            <GridActionsCellItem showInMenu key={"evaluate"} label="Evaluate" onClick={() => {evaluateIdea(params.row.id)}} />
           ]
       },
     }
@@ -106,6 +120,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
           components={{ Toolbar: Toolbar }}
         />
       </div>
+      <RevisionModal open={open} evaluateIdea={evaluateIdea} evaluatingIdea={evaluatingIdea} setOpen={setOpen}/>
     </>
   );
 };

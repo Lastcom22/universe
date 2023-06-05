@@ -697,7 +697,19 @@
   "AdminConfig": {
     "add_new_question": "Añadir nueva pregunta",
     "weight": "Peso",
-    "name": "Nombre"
+    "name": "Nombre",
+    "create_new_field": "Crear nueva opción"
+  },
+  "AdminExpertArea": {
+    "category": "Categoría",
+    "general": "General",
+    "viability_revision": "Eval. Viabilidad",
+    "tech_revision": "Eval. Técnica",
+    "comment_historic": "Histórico Comentarios",
+    "historic": "Histórico",
+    "modify": "Modificar",
+    "save": "Evaluar",
+    "revision_added": "Evaluación añadida"
   },
   "Cms": {
     "open_link": "Abrir enlace",

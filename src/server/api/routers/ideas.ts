@@ -76,7 +76,8 @@ export const ideasRouter = createTRPCRouter({
         })
       ]);
     }),
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+  get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+    if (!input.id) return null
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
@@ -89,7 +90,13 @@ export const ideasRouter = createTRPCRouter({
         createdBy: true,
         authors: true,
         tags: true,
-        ideaInfo: true
+        ideaInfo: true,
+        revisions: {
+          include: {
+            expertField: true,
+            user: true
+          }
+        }
       }
     });
   }),

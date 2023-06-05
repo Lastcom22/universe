@@ -64,7 +64,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      id
+      id: id as string
     }
   };
 }

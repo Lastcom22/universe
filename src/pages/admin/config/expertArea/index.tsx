@@ -3,7 +3,13 @@ import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { DataGridPremium, type GridColDef, useGridApiRef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useGridApiRef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem
+} from '@mui/x-data-grid-premium';
 import type { ExpertForm } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
@@ -12,12 +18,12 @@ import Admin from '..';
 
 const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
   const apiRef = useGridApiRef();
-	const router = useRouter()
-	const initialState = useKeepGroupedColumnsHidden({
+  const router = useRouter();
+  const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
       columns: {
-        orderedFields: ['__check__', 'id',]
+        orderedFields: ['__check__', 'id']
       },
       pinnedColumns: {
         left: ['__check__', 'id']
@@ -25,30 +31,30 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
     }
   });
 
-	const redirect = (url: string) => () => {
+  const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
-      console.error(err)
-    })
-  }
+      console.error(err);
+    });
+  };
 
-	const columns: GridColDef[] = [
+  const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
-    { field: 'name', headerName: 'Name', width: 200, pinnable: true },    
-    { field: 'type', headerName: 'Type', width: 200, pinnable: true },    
-    { field: 'active', headerName: 'Active', width: 200, type: 'boolean'},    		
+    { field: 'name', headerName: 'Name', width: 200, pinnable: true },
+    { field: 'type', headerName: 'Type', width: 200, pinnable: true },
+    { field: 'active', headerName: 'Active', width: 200, type: 'boolean' },
     {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={"edit"} label="Edit" onClick={redirect(`/admin/config/expertArea/${params.id}/edit`)} />
+        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/config/expertArea/${params.id}/edit`)} />
       ]
     }
   ];
 
-	return (
+  return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
-				<DataGridPremium
+        <DataGridPremium
           apiRef={apiRef}
           rows={forms ?? []}
           columns={columns}

@@ -584,7 +584,7 @@ model ExpertFormField {
   name String
   weight Int @default(0)
 
-  ansers ExpertAnswer[]
+  answers ExpertAnswer[]
 }
 
 model ExpertAnswer {
