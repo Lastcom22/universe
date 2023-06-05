@@ -10,8 +10,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     include: { user: true }
   });
 
-  const ids = notifications.map((x) => x.id);
-
   notifications.map((not) => {
     doSendEmail({ subject: not.emailSubject, text: not.emailText, users: [not.user.email ?? ''] }).catch((err)=>console.log(err));
   });
