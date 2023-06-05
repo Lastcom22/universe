@@ -26,7 +26,6 @@ export const languageRouter = createTRPCRouter({
       });
     }),
 
-  // activate: protectedProcedure.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.language.delete({where: {id: input}})})
   activate: protectedProcedure
     .input(
       z.object({

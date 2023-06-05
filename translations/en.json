@@ -56,7 +56,10 @@
     "latitude": "Latitude",
     "longitude": "Longitude",
     "add_city": "Add City",
-    "country": "Country"
+    "country": "Country",
+    "create_city_error": "There was an error creating the city, please try again.",
+    "create_language_error": "There was an error creating the language, please try again.",
+    "create_tag_error": "There was an error creating the tag, please try again."
   },
   "Ideation": {
     "most_recent": "Most recent",
