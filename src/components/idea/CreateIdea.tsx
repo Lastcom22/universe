@@ -25,7 +25,7 @@ import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import InputText from '../ui-component/InputText';
 
-interface extraFieldsCreate {
+interface ExtraFieldsCreate {
   ideaExtraFieldId: string,
   value: string,
   type: ExtraFieldType
@@ -53,7 +53,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const [category, setCategory] = useState<string>('');
   const [language, setLanguage] = useState<string>('');
 
-  const [extraField, setExtraField] = useState<extraFieldsCreate[]>([]);
+  const [extraField, setExtraField] = useState<ExtraFieldsCreate[]>([]);
 
   const [image, setImage] = useState<File[]>([]);
   const [attachment, setAttachment] = useState<File[]>([]);
