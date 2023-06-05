@@ -7,50 +7,81 @@ import createObjectLog from '@/utils/logs/createObjectLog';
 export const usersRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(
-      z.object({
-        take: z.number().optional(),
-        skip: z.number().optional(),
-        where: z.object({
-          email: z.object({contains: z.string()}).optional(),
+      z
+        .object({
+          take: z.number().optional(),
+          skip: z.number().optional(),
+          where: z
+            .object({
+              email: z.object({ contains: z.string() }).optional(),
 
-          // Begin filter by experts
-          categories: z.object({
-            some: z.object({
-              id: z.object({
-                in: z.array(z.string()).optional()
-              }).optional()
-            }).optional()
-          }).optional(),
-          // End filter by experts
+              // Begin filter by experts
+              categories: z
+                .object({
+                  some: z
+                    .object({
+                      id: z
+                        .object({
+                          in: z.array(z.string()).optional()
+                        })
+                        .optional()
+                    })
+                    .optional()
+                })
+                .optional(),
+              // End filter by experts
 
-          // Begin filter by being part of the object
-          OR: z.array(z.object({
-            rooms: z.object({
-              some: z.object({
-                id: z.object({
-                  in: z.array(z.string()).optional()
-                }).optional()
-              }).optional()
-            }).optional(),
-            contests: z.object({
-              some: z.object({
-                id: z.object({
-                  in: z.array(z.string()).optional()
-                }).optional()
-              }).optional()
-            }).optional(),
-            ideas: z.object({
-              some: z.object({
-                id: z.object({
-                  in: z.array(z.string()).optional()
-                }).optional()
-              }).optional()
-            }).optional()
-          })).optional()
-          // End filter by being part of the object
-
-        }).optional()
-      }).optional()
+              // Begin filter by being part of the object
+              OR: z
+                .array(
+                  z.object({
+                    rooms: z
+                      .object({
+                        some: z
+                          .object({
+                            id: z
+                              .object({
+                                in: z.array(z.string()).optional()
+                              })
+                              .optional()
+                          })
+                          .optional()
+                      })
+                      .optional(),
+                    contests: z
+                      .object({
+                        some: z
+                          .object({
+                            id: z
+                              .object({
+                                in: z.array(z.string()).optional()
+                              })
+                              .optional()
+                          })
+                          .optional()
+                      })
+                      .optional(),
+                    ideas: z
+                      .object({
+                        some: z
+                          .object({
+                            id: z
+                              .object({
+                                in: z.array(z.string()).optional()
+                              })
+                              .optional()
+                          })
+                          .optional()
+                      })
+                      .optional()
+                  })
+                )
+                .optional()
+              // End filter by being part of the object
+            })
+            .optional()
+        })
+        .optional()
     )
     .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([
@@ -63,7 +94,7 @@ export const usersRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.user.count()
-      ])
+      ]);
     }),
   me: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.user.findUniqueOrThrow({
@@ -73,7 +104,7 @@ export const usersRouter = createTRPCRouter({
       include: {
         details: true,
         ideas: true,
-        categories: true,
+        categories: true
       }
     });
   }),
@@ -135,7 +166,7 @@ export const usersRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       const { id, details, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
-        const user = await tx.user.findUnique({where: {id:input.id}})
+        const user = await tx.user.findUnique({ where: { id: input.id } });
         const userUpdated = await tx.user.update({
           data: {
             ...data,
@@ -150,9 +181,16 @@ export const usersRouter = createTRPCRouter({
             id
           }
         });
-        createObjectLog({ oldFields: JSON.stringify(user), newFields: JSON.stringify(userUpdated), objectId: input.id, objectType: 'User', userId: ctx.session.user.id})
-        return userUpdated
-      })
+        createObjectLog({
+          tx: tx,
+          oldFields: JSON.stringify(user),
+          newFields: JSON.stringify(userUpdated),
+          objectId: input.id,
+          objectType: 'User',
+          userId: ctx.session.user.id
+        });
+        return userUpdated;
+      });
     }),
   isAuthorized: protectedProcedure
     .input(

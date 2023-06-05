@@ -35,7 +35,7 @@ export const commentRouter = createTRPCRouter({
             ideaId: input.ideaId
           }
         })
-      ])
+      ]);
     }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.comment.findUniqueOrThrow({
@@ -49,7 +49,7 @@ export const commentRouter = createTRPCRouter({
             authors: true,
             tags: true,
             ideaInfo: true
-          },
+          }
         },
         user: true
       }
@@ -88,7 +88,14 @@ export const commentRouter = createTRPCRouter({
             }
           }
         });
-        createObjectLog({ oldFields: '', newFields: JSON.stringify(comment), objectId: comment.id, objectType: 'Comment', userId: ctx.session.user.id})
+        createObjectLog({
+          tx: tx,
+          oldFields: '',
+          newFields: JSON.stringify(comment),
+          objectId: comment.id,
+          objectType: 'Comment',
+          userId: ctx.session.user.id
+        }).catch((err)=>console.log(err));
 
         return tx.idea.update({
           data: {
@@ -123,7 +130,14 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
-        createObjectLog({ oldFields: {id: commentId}, newFields: {id: 'deleted'}, objectId: commentId, objectType: 'Comment', userId: ctx.session.user.id})
+        createObjectLog({
+          tx: tx,
+          oldFields: { id: commentId },
+          newFields: { id: 'deleted' },
+          objectId: commentId,
+          objectType: 'Comment',
+          userId: ctx.session.user.id
+        }).catch((err)=>console.log(err));
 
         return tx.idea.update({
           data: {
@@ -138,21 +152,20 @@ export const commentRouter = createTRPCRouter({
   ignoreContribution: protectedProcedure
     .input(
       z.object({
-        commentId: z.string(),
+        commentId: z.string()
       })
     )
     .mutation(({ ctx, input }) => {
       const { commentId } = input;
 
-        return ctx.prisma.comment.update({
-          data: {
-            isContribution: false
-          },
-          where: {
-            id: commentId
-          }
-        });
-        
+      return ctx.prisma.comment.update({
+        data: {
+          isContribution: false
+        },
+        where: {
+          id: commentId
+        }
+      });
     }),
   getCommentsUser: protectedProcedure
     .input(
@@ -160,7 +173,7 @@ export const commentRouter = createTRPCRouter({
         userId: z.string()
       })
     )
-    .query(({ctx, input}) => {
+    .query(({ ctx, input }) => {
       return ctx.prisma.comment.findMany({
         where: {
           userId: input.userId
@@ -168,6 +181,6 @@ export const commentRouter = createTRPCRouter({
         include: {
           user: true
         }
-      })
+      });
     })
 });

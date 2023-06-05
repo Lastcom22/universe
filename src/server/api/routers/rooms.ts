@@ -4,61 +4,69 @@ import { RoomAccess } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 
 export const roomRouter = createTRPCRouter({
-  getAll: protectedProcedure.input( z.object({ take: z.number().optional(), skip: z.number().optional(), filter: z.enum([RoomAccess.DIRECT, RoomAccess.INVITATION, RoomAccess.PETITION]).optional() })).query(({ ctx, input }) => {
-    return ctx.prisma.$transaction([
-      ctx.prisma.room.findMany({
-        where: {access: input.filter},
-        take: input.take ?? 100,
-        skip: input.skip ?? 0,
-        include: {
-          roomInfo:true,
-          ideas: {
-            include: {
-              authors: true,
-              createdBy: true,
-              comments: true,
-              category: true,
-              status: true,
-              tags: true,
-              userInteractions: true,
-              ideaInfo: true
-            }
-          },
-          roomInvitations:{
-            include: {
-              user: true
-            }
-          },
-          users: true,
-          contest: {
-            include: {
-              contestInfo: true,
-              room: true,
-              ideas: {
-                // y esto tmb
-                include: {
-                  idea: {
-                    include: {
-                      ideaInfo: true,
-                      createdBy: true,
-                      category: true,
-                      status: true,
-                      comments: true,
-                      userInteractions: true,
-                      authors: true,
-                      tags: true
+  getAll: protectedProcedure
+    .input(
+      z.object({
+        take: z.number().optional(),
+        skip: z.number().optional(),
+        filter: z.enum([RoomAccess.DIRECT, RoomAccess.INVITATION, RoomAccess.PETITION]).optional()
+      })
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.$transaction([
+        ctx.prisma.room.findMany({
+          where: { access: input.filter },
+          take: input.take ?? 100,
+          skip: input.skip ?? 0,
+          include: {
+            roomInfo: true,
+            ideas: {
+              include: {
+                authors: true,
+                createdBy: true,
+                comments: true,
+                category: true,
+                status: true,
+                tags: true,
+                userInteractions: true,
+                ideaInfo: true
+              }
+            },
+            roomInvitations: {
+              include: {
+                user: true
+              }
+            },
+            users: true,
+            contest: {
+              include: {
+                contestInfo: true,
+                room: true,
+                ideas: {
+                  // y esto tmb
+                  include: {
+                    idea: {
+                      include: {
+                        ideaInfo: true,
+                        createdBy: true,
+                        category: true,
+                        status: true,
+                        comments: true,
+                        userInteractions: true,
+                        authors: true,
+                        tags: true
+                      }
                     }
                   }
-                }
-              },
-              categories: true
+                },
+                categories: true
+              }
             }
           }
-        }
-      }),
-      ctx.prisma.room.count()
-    ])
-  }),
+        }),
+        ctx.prisma.room.count()
+      ]);
+    }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.room.findUniqueOrThrow({
       where: {
@@ -107,7 +115,7 @@ export const roomRouter = createTRPCRouter({
           }
         }
       }
-    })
+    });
   }),
   create: protectedProcedure
     .input(
@@ -126,7 +134,7 @@ export const roomRouter = createTRPCRouter({
         secret: z.boolean(),
         contestId: z.string().optional(),
         categories: z.array(z.string()),
-        access: z.enum([RoomAccess.DIRECT, RoomAccess.PETITION, RoomAccess.INVITATION]),
+        access: z.enum([RoomAccess.DIRECT, RoomAccess.PETITION, RoomAccess.INVITATION])
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -140,38 +148,58 @@ export const roomRouter = createTRPCRouter({
         roomInfo: {
           createMany: {
             data: languagesInfo.map((lang) => {
-              return { 
-                  languageId: lang.languageId, 
-                  name: lang.info.name || '', 
-                  description: lang.info.description || '',
-                  publicDescription: lang.info.publicDescription || '' 
-                };
+              return {
+                languageId: lang.languageId,
+                name: lang.info.name || '',
+                description: lang.info.description || '',
+                publicDescription: lang.info.publicDescription || ''
+              };
             })
           }
         }
       };
-      const createdRoom = await ctx.prisma.room.create({ data: room });
-      createObjectLog({ oldFields: '', newFields: JSON.stringify(createdRoom), objectId: createdRoom.id, objectType: 'Room', userId: ctx.session.user.id})
-      return createdRoom
+      return ctx.prisma.$transaction(async (tx) => {
+        const createdRoom = await tx.room.create({ data: room });
+        createObjectLog({
+          tx: tx,
+          oldFields: '',
+          newFields: JSON.stringify(createdRoom),
+          objectId: createdRoom.id,
+          objectType: 'Room',
+          userId: ctx.session.user.id
+        }).catch((err)=>console.log(err));
+        return createdRoom;
+      });
     }),
-  addParticipants: protectedProcedure.input(z.object({ id: z.string(), participants: z.array(z.string()) })).mutation(async ({ ctx, input }) => {
-    const { participants } = input;
-    return ctx.prisma.$transaction(async (tx)=>{
-      const room = await tx.room.findUnique({where: {id: input.id}})
-      const updatedRoom = await tx.room.update({
-        data: {
-          users: {
-            connect: participants.map((user) => { return { id: user } })
+  addParticipants: protectedProcedure
+    .input(z.object({ id: z.string(), participants: z.array(z.string()) }))
+    .mutation(async ({ ctx, input }) => {
+      const { participants } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        const room = await tx.room.findUnique({ where: { id: input.id } });
+        const updatedRoom = await tx.room.update({
+          data: {
+            users: {
+              connect: participants.map((user) => {
+                return { id: user };
+              })
+            }
+          },
+          where: {
+            id: input.id
           }
-        },
-        where: {
-          id: input.id
-        }
-      })
-      createObjectLog({ oldFields: JSON.stringify(room), newFields: JSON.stringify(updatedRoom), objectId: input.id, objectType: 'Room', userId: ctx.session.user.id})
-      return updatedRoom
-    })
-  }),
+        });
+        createObjectLog({
+          tx: tx,
+          oldFields: JSON.stringify(room),
+          newFields: JSON.stringify(updatedRoom),
+          objectId: input.id,
+          objectType: 'Room',
+          userId: ctx.session.user.id
+        }).catch((err)=>console.log(err));
+        return updatedRoom;
+      });
+    }),
   leaveRoom: protectedProcedure
     .input(
       z.object({
@@ -185,15 +213,15 @@ export const roomRouter = createTRPCRouter({
       return ctx.prisma.room.update({
         data: {
           users: {
-            disconnect: { id: user}
+            disconnect: { id: user }
           }
         },
         where: {
           id: input.id
         }
-      })
+      });
     }),
-    addUserToRoom: protectedProcedure
+  addUserToRoom: protectedProcedure
     .input(
       z.object({
         id: z.string(),
@@ -206,12 +234,12 @@ export const roomRouter = createTRPCRouter({
       return ctx.prisma.room.update({
         data: {
           users: {
-            connect: { id: user}
+            connect: { id: user }
           }
         },
         where: {
           id: input.id
         }
-      })
+      });
     })
 });

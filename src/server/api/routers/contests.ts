@@ -127,7 +127,7 @@ export const contestRouter = createTRPCRouter({
         endDate: z.date()
       })
     )
-    .mutation( async ({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       const { roomId, categories, languagesInfo, ...data } = input;
 
       const contest = {
@@ -138,12 +138,12 @@ export const contestRouter = createTRPCRouter({
         contestInfo: {
           createMany: {
             data: languagesInfo.map((lang) => {
-              return { 
-                  languageId: lang.languageId, 
-                  title: lang.info.title || '', 
-                  description: lang.info.description || '',
-                  additionalInformation: lang.info.additionalInformation || '' 
-                };
+              return {
+                languageId: lang.languageId,
+                title: lang.info.title || '',
+                description: lang.info.description || '',
+                additionalInformation: lang.info.additionalInformation || ''
+              };
             })
           }
         }
@@ -160,10 +160,18 @@ export const contestRouter = createTRPCRouter({
               }
             }
           : contest;
-
-      const contestCreated = await ctx.prisma.contest.create({ data: contestWithRoom });
-      createObjectLog({ oldFields: '', newFields: JSON.stringify(contestCreated), objectId: contestCreated.id, objectType: 'Contest', userId: ctx.session.user.id})
-      return contestCreated
+      return ctx.prisma.$transaction(async (tx) => {
+        const contestCreated = await tx.contest.create({ data: contestWithRoom });
+        createObjectLog({
+          tx: tx,
+          oldFields: '',
+          newFields: JSON.stringify(contestCreated),
+          objectId: contestCreated.id,
+          objectType: 'Contest',
+          userId: ctx.session.user.id
+        }).catch((err)=>console.log(err));
+        return contestCreated;
+      });
     }),
   delete: protectedProcedure
     .input(
@@ -172,8 +180,17 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const deleted = ctx.prisma.contest.delete({ where: { id: input.id } });
-      createObjectLog({ oldFields: {id: input.id}, newFields: {id: 'deleted'}, objectId: input.id, objectType: 'Contest', userId: ctx.session.user.id})
-      return deleted
+      return ctx.prisma.$transaction(async (tx) => {
+        const deleted = tx.contest.delete({ where: { id: input.id } });
+        createObjectLog({
+          tx: tx,
+          oldFields: { id: input.id },
+          newFields: { id: 'deleted' },
+          objectId: input.id,
+          objectType: 'Contest',
+          userId: ctx.session.user.id
+        }).catch((err)=>console.log(err));
+        return deleted;
+      });
     })
 });

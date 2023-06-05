@@ -189,14 +189,13 @@ export const ideasRouter = createTRPCRouter({
             }
           }
         : idea;
-
-      const ideaCreated = await ctx.prisma.idea.create({
-        data: { ...ideaWithRoom }
+      return ctx.prisma.$transaction(async (tx) => {
+        const ideaCreated = await tx.idea.create({
+          data: { ...ideaWithRoom }
+        });
+        createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
+        return ideaCreated;
       });
-      
-      createIdeaLog({oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id})
-
-      return ideaCreated
     }),
   updateWithContribution: protectedProcedure
     .input(
@@ -226,55 +225,55 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-        const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
-        const idea = {
-          ...data,
-          createdBy: {
-            connect: {
-              id: ctx.session.user.id
-            }
-          },
-          updatedBy: {
-            connect: {
-              id: ctx.session.user.id
-            }
-          },
-          category: {
-            connect: {
-              id: categoryId
-            }
-          },
-          language: {
-            connect: {
-              id: languageId
-            }
-          },
-          tags: {
-            connectOrCreate: data.listToAddTags.map((t) => {
-              return {
-                where: { name: t },
-                create: { name: t }
-              };
-            }),
-            disconnect: data.listToDeleteTags?.map((t) => {
-              return { name: t };
-            })
-          },
-          authors: {
-            connectOrCreate: data.listToAddAuthors.map((a) => {
-              return {
-                where: { id: a },
-                create: { id: a }
-              };
-            }),
-            disconnect: data.listToDeleteAuthors?.map((a) => {
-              return { id: a };
-            })
+      const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
+      const idea = {
+        ...data,
+        createdBy: {
+          connect: {
+            id: ctx.session.user.id
           }
-        };
+        },
+        updatedBy: {
+          connect: {
+            id: ctx.session.user.id
+          }
+        },
+        category: {
+          connect: {
+            id: categoryId
+          }
+        },
+        language: {
+          connect: {
+            id: languageId
+          }
+        },
+        tags: {
+          connectOrCreate: data.listToAddTags.map((t) => {
+            return {
+              where: { name: t },
+              create: { name: t }
+            };
+          }),
+          disconnect: data.listToDeleteTags?.map((t) => {
+            return { name: t };
+          })
+        },
+        authors: {
+          connectOrCreate: data.listToAddAuthors.map((a) => {
+            return {
+              where: { id: a },
+              create: { id: a }
+            };
+          }),
+          disconnect: data.listToDeleteAuthors?.map((a) => {
+            return { id: a };
+          })
+        }
+      };
 
       return ctx.prisma.$transaction(async (tx) => {
-        const oldIdea = await tx.idea.findUnique({where:{id: id}})
+        const oldIdea = await tx.idea.findUnique({ where: { id: id } });
 
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
@@ -310,10 +309,15 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        createIdeaLog({oldFields: JSON.stringify(oldIdea), newFields: JSON.stringify(ideaUpdated), ideaId: id, userId: ctx.session.user.id})
+        createIdeaLog({tx: tx,
+          oldFields: JSON.stringify(oldIdea),
+          newFields: JSON.stringify(ideaUpdated),
+          ideaId: id,
+          userId: ctx.session.user.id
+        });
 
         return returnValue;
-      })
+      });
     }),
   increaseViews: protectedProcedure
     .input(

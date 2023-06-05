@@ -1,9 +1,8 @@
-import { prisma } from '@/server/db';
 import { type Prisma } from '@prisma/client';
 import { getLogger } from '../logging/logUtils';
 
-const createIdeaLog = ({ oldFields, newFields, ideaId, userId }: { oldFields: Prisma.JsonValue; newFields: Prisma.JsonValue; ideaId: string, userId: string }) => {
-  return prisma.ideaLog.create({data:{
+const createIdeaLog = ({tx, oldFields, newFields, ideaId, userId }: {tx: Prisma.TransactionClient, oldFields: Prisma.JsonValue; newFields: Prisma.JsonValue; ideaId: string, userId: string }) => {
+  return tx.ideaLog.create({data:{
     newFields: newFields ?? {},
     oldFields: oldFields ?? {},
     ideaId: ideaId,
