@@ -68,7 +68,6 @@ model User {
   languages          Language[]
   roomInvitation     RoomInvitation[]
   valueExtraFields   ValueExtraField[]
-  extraFields        ValueExtraField[]
   notifications      NotificationUser[]
 }
 
