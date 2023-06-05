@@ -1,17 +1,16 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Video from '@/components/ui-component/Video';
-import { useLocale, useTranslations } from 'next-intl';
+import { useLocale } from 'next-intl';
 import { type GetStaticPropsContext } from 'next';
 import { getLocaleMessages } from '@/utils/messages';
 import parse from 'html-react-parser';
 
 import './SlideVideo.module.css';
-import { Prisma } from '@prisma/client';
+import { type Prisma } from '@prisma/client';
 
 const videoUrl = '/assets/videos/video-slide.mp4';
 
 const SlideVideo = ({ widget }: { widget: { type: string; content: Prisma.JsonValue } }) => {
-  const t = useTranslations('Home');
-
   const locale = useLocale().toUpperCase();
   const widgetContent = widget.content as { [key: string]: { title: string; desc: string } };
   const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : { title: '', desc: '' };

@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { lazy, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { getLogger } from '@/utils/logging/logUtils';
+import { lazy, useEffect, useState, type ReactElement } from 'react';
 import { api } from '@/utils/api';
 import Loader from '../ui-component/Loader';
 import withLanguage from '@/hof/withLanguage';
@@ -38,7 +37,6 @@ const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => st
 };
 
 function Widgets({ getLanguageId, slug }: { getLanguageId: () => string; slug?: string }) {
-  const logger = useMemo(() => getLogger('widgets'), []);
   const [widgetEntries, setWidgetEntries] = useState<WidgetType[]>([]);
 
   const { data, isLoading } = api.pages.getByPath.useQuery({

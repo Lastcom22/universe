@@ -1,9 +1,8 @@
-import { useLocale, useTranslations } from "next-intl";
-import parse, { domToReact, Element } from 'html-react-parser';
+import { useTranslations } from "next-intl";
 import IdeaComponent from '@/components/ui-component/Idea';
 import { api } from "@/utils/api";
 
-const LastIdeas = ({widget}: {widget: {type: string, content: any}}) => {
+const LastIdeas = ({}: {widget: {type: string, content: unknown}}) => {
 	const t = useTranslations('Home')
 	const {data} = api.ideas.getAll.useQuery({
 		take: 4,
@@ -11,7 +10,7 @@ const LastIdeas = ({widget}: {widget: {type: string, content: any}}) => {
 			createdAt: "desc"
 		}
 	})
-	const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
+	const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
 	
 	if (!data) {
 		return <></>

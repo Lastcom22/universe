@@ -1,9 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import Button from '@/components/ui-component/Button';
 import 'react-quill/dist/quill.snow.css';
 import { Tab, Tabs, TextareaAutosize, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import type { Language } from '@prisma/client';
-import { useTranslations } from 'next-intl';
 import React, { useEffect, useState } from 'react';
 import CodeIcon from '@mui/icons-material/Code';
 import parse from 'html-react-parser';
@@ -14,7 +12,6 @@ export type HTMLContent = {
 }
 
 const HTMLWidget = ({ content, langs, updateFn }: { content: HTMLContent; langs: Language[]; updateFn: (content: HTMLContent) => void }) => {  
-  const t = useTranslations('AdminCms');
   const [value, setValue] = useState(0);
   const [viewing, setViewing] = useState<string | null>('code');
   const [data, setData] = useState<HTMLContent>(content);
@@ -29,7 +26,7 @@ const HTMLWidget = ({ content, langs, updateFn }: { content: HTMLContent; langs:
 
   useEffect(() => {
     updateFn(data)
-  }, [data])
+  }, [updateFn,data])
 
   return (
     <>

@@ -1,6 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { type Language } from '@prisma/client';
-import { useSession } from 'next-auth/react';
-import { useLocale } from 'next-intl';
 import { useCallback } from 'react';
 import useUserLanguage from './useUserLanguage';
 
@@ -8,7 +7,7 @@ interface WithTranslations { translations: { lang: Language }[] }
 interface WithIdeaInfo { ideaInfo: {language: Language}[]}
 
 const useLocalizeOrDefault = () => {
-  const [lan, abbreviation] = useUserLanguage()
+  const [_, abbreviation] = useUserLanguage()
   const getLanguage = useCallback(() => {
     return abbreviation ?? "ES";
   }, [abbreviation]);

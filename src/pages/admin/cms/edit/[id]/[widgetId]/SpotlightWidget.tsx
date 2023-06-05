@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
-import Button from '@/components/ui-component/Button';
 import Loader from '@/components/ui-component/Loader';
 import { api } from '@/utils/api';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
@@ -22,7 +21,7 @@ const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInp
 
   useEffect(() => {
     if (selected.length) updateFn({ ids: selected });
-  }, [])
+  }, [updateFn, selected])
 
   if (isLoading) {
     return <Loader />;

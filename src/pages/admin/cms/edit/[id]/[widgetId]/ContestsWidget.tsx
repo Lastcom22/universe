@@ -1,4 +1,4 @@
-import Button from '@/components/ui-component/Button';
+
 import Loader from '@/components/ui-component/Loader';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import { type ContestContent } from '@/components/ui-component/Widgets/Contests';
@@ -14,7 +14,7 @@ const ContestsWidget = ({ content, updateFn }: { content: Prisma.JsonValue; upda
 
   useEffect(() => {
     if (selected.length) updateFn({ contestId: selected });
-  }, [])
+  }, [updateFn, selected])
 
   if (isLoading) {
     return <Loader />;

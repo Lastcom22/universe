@@ -1,5 +1,5 @@
 import { TextField } from '@mui/material';
-import { ChangeEvent, type BaseSyntheticEvent } from 'react';
+import { type ChangeEvent } from 'react';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 
 interface TextFieldWithTitleProps {

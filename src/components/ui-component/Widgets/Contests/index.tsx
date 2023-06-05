@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import PresentContestComponent from "../../Contest/PresentContestComponent";
 import { api } from "@/utils/api";
 import Loader from "../../Loader";

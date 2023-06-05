@@ -5,7 +5,7 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { Chip } from '@mui/material';
-import {
+import type {
   Language,
   Page,
   PageItemToTranslation,
@@ -13,11 +13,11 @@ import {
   PageRepositoryItem,
   PageRepositoryItemAttachment,
   PageRepositoryItemCategory,
-  PageRepositoryItemType,
   PageToWidget,
   RepositoryCategoryToTranslation,
   Widget
 } from '@prisma/client';
+import {PageRepositoryItemType} from '@prisma/client'
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';

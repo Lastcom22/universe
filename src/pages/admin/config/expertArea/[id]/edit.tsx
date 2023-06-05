@@ -32,6 +32,16 @@ const Question = ({ question, total, elems, id }: { question: FullQuestion; tota
   const deleteQuestion = api.revision.deleteQuestion.useMutation();
   const router = useRouter();
 
+  const doDeleteQuestion = (id: string) => {
+    deleteQuestion
+      .mutateAsync(id)
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
   const doDeleteField = (id: string) => {
     deleteField
       .mutateAsync(id)
@@ -47,6 +57,11 @@ const Question = ({ question, total, elems, id }: { question: FullQuestion; tota
     <div className="h-fit bg-white p-8 shadow-lg">
       <h2 className="text-lg font-semibold">
         {question.name} | {t('weight')}: {question.weight} ({getPercentage(question.weight, total, elems)})
+        <div>
+          <IconButton onClick={() => doDeleteQuestion(question.id)}>
+            <DeleteIcon />
+          </IconButton>
+        </div>
       </h2>
       <div className="mt-8">
         {question.fields.sort((a, b) => b.weight - a.weight).map((field) => {

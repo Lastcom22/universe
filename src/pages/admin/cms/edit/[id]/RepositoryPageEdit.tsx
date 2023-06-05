@@ -4,7 +4,7 @@ import Button from '@/components/ui-component/Button';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
-import { Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Tab, Tabs, TextField } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogTitle, Tab, Tabs } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid-premium';
 import type {
   Page,
@@ -16,11 +16,8 @@ import type {
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
-import EditIcon from '@mui/icons-material/Edit';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
-import HTMLWidget, { HTMLContent } from './[widgetId]/HTMLWidget';
-import { WidgetType } from './SimplePageEdit';
 import PageDetails from './PageDetails';
+import type { WidgetType } from './SimplePageEdit';
 
 export type Repository = { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
 
@@ -116,7 +113,6 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
 };
 
 const RepositoryCategories = ({
-  id,
   page,
   setLoading
 }: {

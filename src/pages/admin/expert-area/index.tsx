@@ -8,9 +8,21 @@ import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { prisma } from '@/server/db';
-import type { Category, ExpertAnswer, ExpertFormField, ExpertFormQuestion, Idea, IdeaToLanguage, Language, LifeCycle } from '@prisma/client';
+import type {
+  Category,
+  ExpertAnswer,
+  ExpertFormField,
+  ExpertFormQuestion,
+  Idea,
+  IdeaToLanguage,
+  Language,
+  LifeCycle
+} from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal from './RevisionModal';
+import StarHalfIcon from '@mui/icons-material/StarHalf';
+import ShieldIcon from '@mui/icons-material/Shield';
+import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 
 type FullIdea = Idea & {
   ideaInfo: (IdeaToLanguage & {
@@ -18,12 +30,13 @@ type FullIdea = Idea & {
   })[];
   status: LifeCycle;
   category: Category;
-  revisions: ({expertField: ExpertFormField & {question: ExpertFormQuestion}} & ExpertAnswer)[]
+  revisions: ({ expertField: ExpertFormField & { question: ExpertFormQuestion } } & ExpertAnswer)[];
 };
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const [open, setOpen] = useState(false);
   const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
+  const calcAverage = useAverageIdeaRevisions();
 
   const evaluations = {
     data: [],
@@ -52,11 +65,11 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   };
 
   const columns: GridColDef<FullIdea>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 100, filterable: false, pinnable: true },
     {
       field: 'title',
       headerName: 'Titulo',
-      width: 200,
+      width: 300,
       filterable: false,
       pinnable: true,
       renderCell(params) {
@@ -90,7 +103,28 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       }
     },
     {
-      field: 'hasE'
+      field: 'updatedAt',
+      headerName: 'Updated at',
+      filterable: true,
+      renderCell(params) {
+        return formatter.format(params.row.updatedAt);
+      }
+    },
+    {
+      field: 'averageViability',
+      headerName: <StarHalfIcon />,
+      renderCell(params) {
+        const {viabilityAverage} = calcAverage(params.row)
+        return !isNaN(viabilityAverage) ? viabilityAverage : 0;
+      }
+    },
+    {
+      field: 'averageTech',
+      headerName: <ShieldIcon />,
+      renderCell(params) {
+        const {techAverage} = calcAverage(params.row)
+        return !isNaN(techAverage) ? techAverage : 0;
+      }
     },
     {
       field: 'actions',
@@ -151,7 +185,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       status: true,
       category: true,
-      
+      revisions: {
+        include: {
+          expertField: {
+            include: {
+              questions: {
+                include: {
+                  form: true
+                }
+              }
+            }
+          }
+        }
+      }
     }
   });
 
@@ -159,10 +205,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       ideas: ideas.map((idea) => {
-        return { 
-          ...idea, 
-          createdAt: idea.createdAt.getTime(), 
-          updatedAt: idea.updatedAt.getTime()
+        return {
+          ...idea,
+          createdAt: idea.createdAt.getTime(),
+          updatedAt: idea.updatedAt.getTime(),
+          revisions: idea.revisions.map((r) => ({ ...r, createdAt: r.createdAt.getTime() }))
         };
       })
     }

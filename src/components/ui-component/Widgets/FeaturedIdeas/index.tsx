@@ -18,7 +18,7 @@ const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedCon
       id: { in: widget.content.ids.map((idea) => idea.id) }
     }
   });
-  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
+  const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
 
   if (!data) {
     return <></>;

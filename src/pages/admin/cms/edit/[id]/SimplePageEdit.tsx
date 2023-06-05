@@ -1,5 +1,6 @@
-import { FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
+import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import Button from '@/components/ui-component/Button';
+import Loader from '@/components/ui-component/Loader';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
@@ -113,7 +114,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   return (
     <>
       <Button
-        classButton='text-white mb-5'
+        classButton="text-white mb-5"
         label={t('add_widget_btn')}
         onClick={() => {
           setOpen(true);
@@ -153,7 +154,8 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
         </div>
       </TabPanel>
       <TabPanel value={tab} index={1}>
-        <PageDetails page={page} setLoading={setLoading} id={id} languages={languages} />
+        {loading && <Loader />}
+        {!loading && <PageDetails page={page} setLoading={setLoading} id={id} languages={languages} />}
       </TabPanel>
 
       <Dialog open={open} onClose={handleClose}>
@@ -167,8 +169,8 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
           />
         </DialogContent>
         <DialogActions>
-          <Button classButton='text-white' onClick={handleClose} label={t('add_widget_cancel')} />
-          <Button classButton='text-white' onClick={addWidget} label={t('add_widget_btn')} />
+          <Button classButton="text-white" onClick={handleClose} label={t('add_widget_cancel')} />
+          <Button classButton="text-white" onClick={addWidget} label={t('add_widget_btn')} />
         </DialogActions>
       </Dialog>
     </>

@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable react-hooks/exhaustive-deps */
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import Layout from '@/layout';
@@ -22,7 +24,7 @@ import { env } from '@/env.mjs';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLink, faFilePdf } from '@fortawesome/free-solid-svg-icons';
+import { faFilePdf, faLink } from '@fortawesome/free-solid-svg-icons';
 
 type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -118,7 +120,7 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
         <BreadcrumbsIdea />
       </div>
 
-      <div className="max-h-3/4 h-screen w-full bg-white p-10 shadow-md">
+      <div className="w-full bg-white p-10 shadow-md">
         <div className="flex w-full justify-end">
           {repositoryItem.attachments.map((att) => {
             if (att.type === 'application/pdf') {
@@ -133,30 +135,31 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
             return null;
           })}
         </div>
-        <div className="flex">
+        <div className= 'flex justify-start w-36'>
           <FontAwesomeIcon icon={faFilePdf} size="lg" className="m-auto" />
           <h1>{localized.title}</h1>
         </div>
+        <hr className='ml-10 mt-10 w-fyll' />
         <div className="px-10 py-10">
           <div>{localized.body}</div>
-          <span>
+          <div className='text-xs mt-5'>
             {t('published_at')}: {formatter.format(new Date(repositoryItem.createdAt))}
-          </span>
+          </div>
         </div>
         {pdf &&
           repositoryItem.attachments.map((att) => {
             if (att.type === 'application/pdf') {
               return (
                 <div key={`pdf-${att.id}`} className={'overflow-hidden'}>
-                  <Document key={att.id} file={pdf} onLoadSuccess={onDocumentLoadSuccess} loading={<CircularProgress />}>
+                  <Document key={att.id} file={pdf} className='flex justify-center' onLoadSuccess={onDocumentLoadSuccess} loading={<CircularProgress />}>
                     <Outline onItemClick={onItemClick} />
                     <Page pageNumber={pageNumber} loading={<CircularProgress />} />
                   </Document>
-                  <div>
-                    <p>
+                  <div className='text-right'>
+                    <p className='mb-2'>
                       {t('page')} {pageNumber || (numPages ? 1 : '--')} {t('of')} {numPages || '--'}
                     </p>
-                    <button type="button" disabled={pageNumber <= 1} onClick={previousPage}>
+                    <button className="mr-5" type="button" disabled={pageNumber <= 1} onClick={previousPage}>
                       {t('previous')}
                     </button>
                     <button type="button" disabled={pageNumber >= numPages!} onClick={nextPage}>

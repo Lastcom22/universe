@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import Button from '@/components/ui-component/Button';
 import InputText from '@/components/ui-component/InputText';
 import 'react-quill/dist/quill.snow.css';
 import { InputLabel, Tab, Tabs } from '@mui/material';
 import type { Language } from '@prisma/client';
-import { useTranslations } from 'next-intl';
 import React, { useEffect, useState } from 'react';
 
 import dynamic from 'next/dynamic';
@@ -28,7 +26,6 @@ const SlideVideoWidget = ({
   langs: Language[];
   updateFn: (content: SlideVideoContent) => void;
 }) => {
-  const t = useTranslations('AdminCms');
   const [value, setValue] = useState(0);
   const [data, setData] = useState<SlideVideoContent>(content);
 
@@ -43,7 +40,7 @@ const SlideVideoWidget = ({
 
   useEffect(() => {
     updateFn(data);
-  }, [])
+  }, [updateFn, data])
 
   return (
     <>

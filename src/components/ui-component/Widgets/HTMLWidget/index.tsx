@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useLocale } from 'next-intl';
 import parse from 'html-react-parser';
 import type { Prisma } from '@prisma/client';

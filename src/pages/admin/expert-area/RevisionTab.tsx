@@ -6,6 +6,7 @@ import type { ExpertAnswer, ExpertFormField, User } from '@prisma/client';
 import { type FormQuestion, type FullField, type FullIdea } from './RevisionModal';
 import SchoolIcon from '@mui/icons-material/School';
 import Link from 'next/link';
+import useAverageIdeaRevisions, { calculateAverage } from '@/hooks/useAverageIdeaRevisions';
 
 const EvaluationEntry = ({
   user,
@@ -23,7 +24,9 @@ const EvaluationEntry = ({
   }, [form]);
   return (
     <div className="my-5">
-      <Link className='text-blue-500 align-bottom leading-8' href={`/users/${user.id}/view`}><SchoolIcon/> <span className='leading-10 align-middle ml-2'>{user.name}</span></Link>
+      <Link className="align-bottom leading-8 text-blue-500" href={`/users/${user.id}/view`}>
+        <SchoolIcon /> <span className="ml-2 align-middle leading-10">{user.name}</span>
+      </Link>
       <p>
         {t('total_score')}: {calculateAverage(1, form)} / {getMaxValueOfForm(form)}
       </p>
@@ -57,69 +60,11 @@ const getMaxValueOfForm = (
   }, 0);
 };
 
-const calculateAverage = (
-  totalUsers: number,
-  formAnswers: (ExpertAnswer & {
-    expertField: ExpertFormField & {
-      questions: FormQuestion;
-    };
-  })[]
-) => {
-  return (
-    formAnswers.reduce((acc, item) => {
-      const swv = item.expertField.weight * item.expertField.questions.weight;
-      return acc + swv;
-    }, 0) / totalUsers
-  );
-};
-
 const RevisionTab = ({ idea }: { idea: FullIdea }) => {
   const t = useTranslations('AdminExpertArea');
+  const calcAverage = useAverageIdeaRevisions();
 
-  const revisions = useMemo(
-    () =>
-      idea.revisions.reduce(
-        (acc, item) => ({ ...acc, [item.userId]: [...(acc.hasOwnProperty(item.userId) ? acc[item.userId]! : []), item] }),
-        {} as {
-          [key: string]: (ExpertAnswer & {
-            expertField: ExpertFormField & {
-              questions: FormQuestion;
-            };
-            user: User;
-          })[];
-        }
-      ),
-    [idea]
-  );
-  const viabilityRevisions = useMemo(() => {
-    return idea.revisions.reduce((acc, item) => {
-      if (item.type !== 'VIABILITY') return acc;
-      return [...acc, item];
-    }, [] as (ExpertAnswer & { expertField: ExpertFormField & { questions: FormQuestion } })[]);
-  }, [revisions]);
-
-  const viabilityAverage = useMemo(() => {
-    const totalViabilityRevisions = Object.keys(
-      viabilityRevisions.reduce((acc, item) => ({ ...acc, [item.userId]: item.userId }), {} as { [key: string]: string })
-    ).length;
-
-    return calculateAverage(totalViabilityRevisions, viabilityRevisions);
-  }, [viabilityRevisions]);
-
-  const techRevisions = useMemo(() => {
-    return idea.revisions.reduce((acc, item) => {
-      if (item.type !== 'TECH') return acc;
-      return [...acc, item];
-    }, [] as (ExpertAnswer & { expertField: ExpertFormField & { questions: FormQuestion } })[]);
-  }, [revisions]);
-
-  const techAverage = useMemo(() => {
-    const totalViabilityRevisions = Object.keys(
-      techRevisions.reduce((acc, item) => ({ ...acc, [item.userId]: item.userId }), {} as { [key: string]: string })
-    ).length;
-
-    return calculateAverage(totalViabilityRevisions, techRevisions);
-  }, [techRevisions]);
+  const { techAverage, viabilityAverage, revisions } = useMemo(() => calcAverage(idea), [idea])
 
   const revisionsByUserAndForm = useMemo(() => {
     return Object.keys(revisions).reduce(
