@@ -2,19 +2,19 @@
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { api } from '@/utils/api';
-import { SyntheticEvent, useMemo, useRef, useState } from 'react';
+import { type SyntheticEvent, useMemo, useRef, useState } from 'react';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import InputText from '../ui-component/InputText';
 import { NotificationCode } from '@prisma/client';
-import SelectWithTitle, { SelectInput } from '../ui-component/SelectWithTitle';
+import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
 import CreateNotificationInfo from './CreateNotificationInfo';
 import Button from '@/components/ui-component/Button';
 import { type NotificationLanguageInputInfo } from './NotificationUtils';
 import LoadingCircle from '../ui-component/LoadingCircle';
-import AutocompleteWithTitle, { AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
-import { AutocompleteRenderInputParams, TextField } from '@mui/material';
+import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 
 const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('Notification');
@@ -49,7 +49,7 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
       { text: t('all_users'), value: 'all_users' },
       { text: t('is_expert'), value: 'is_expert' }
     ];
-  }, []);
+  }, [t]);
 
   const notificationCodeOptions = useMemo(() => {
     return [

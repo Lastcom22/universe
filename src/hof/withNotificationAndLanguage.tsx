@@ -27,7 +27,7 @@ export interface WithNotificationAndLanguageProps extends WithLanguageProps {
 
 export type FilterUsers = {
   email?: { in: string[] };
-  categories?: { none: {} };
+  categories?: { none: Record<string, never> };
   OR?: [
     {ideas?: {some?: {id?: string, ideaToContest?: {some?: {contestId?: string}}}, roomId?: string}},
     {createdByIdea?: {some?: {id?: string, ideaToContest?: {some?: {contestId?: string}}}, roomId?: string}}
@@ -99,7 +99,7 @@ const withNotificationAndLanguage = <P extends WithNotificationAndLanguageProps 
     const creationMutation = api.notificationUser.createMany.useMutation();
     const userQuery = replace(JSON.stringify(notification?.userQuery), [
       { initial: '%id', final: basicNotificationInfo?.objectId },
-      { initial: '"%emails"', final: notification?.users.map((u) => {return `"${u.email}"`}).join(",")}
+      { initial: '"%emails"', final: notification?.users.map((u) => {return `"${u.email ?? ''}"`}).join(",")}
     ]);
 
     const { data: userData, isLoading } = api.users.getAll.useQuery({ where: JSON.parse(userQuery.length > 0 ? userQuery : "{}") as unknown as FilterUsers });

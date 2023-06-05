@@ -31,7 +31,15 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
         {!isAllowed && <NotAuthorized />}
         {isAllowed && (
           <>
-            <h1>{notification?.name}       <FontAwesomeIcon title={t('active')} icon={notification?.active ? faCheckSquare : faTimesRectangle} size="xs" className="mb-1 pl-10" /></h1>
+            <h1>
+              {notification?.name}{' '}
+              <FontAwesomeIcon
+                title={t('active')}
+                icon={notification?.active ? faCheckSquare : faTimesRectangle}
+                size="xs"
+                className="mb-1 pl-10"
+              />
+            </h1>
             <p>
               <b>{t('code.title')}</b>: {notification?.code}
             </p>
@@ -39,7 +47,14 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
               <b>{t('query.title')}</b>: {JSON.stringify(notification?.userQuery)}
             </p>
             <p>
-              {notification?.users?.map((u, index)=>{return <div key={u.id}>{u.email}{index < notification?.users.length -1 ? ', ':''}</div> })}
+              {notification?.users?.map((u, index) => {
+                return (
+                  <div key={u.id}>
+                    {u.email}
+                    {index < notification?.users.length - 1 ? ', ' : ''}
+                  </div>
+                );
+              })}
             </p>
             {notification?.info.map((x) => {
               return (
@@ -52,12 +67,8 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
                   <p>
                     <b>{t('link.title')}</b>: {x.defaultLink}
                   </p>
-                  <p>
-                    <b>{t('text.title')}</b>: {parse(x.defaultText)}
-                  </p>
-                  <p>
-                    <b>{t('email.title')}</b>: {parse(x.defaultEmailText)}
-                  </p>
+                  <b>{t('text.title')}</b>: {parse(x.defaultText)}
+                  <b>{t('email.title')}</b>: {parse(x.defaultEmailText)}
                 </div>
               );
             })}

@@ -10,8 +10,6 @@ import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 import { useSession } from 'next-auth/react';
 import useOnMountEffect from '@/hooks/useOnMountEffect';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { NotificationCode } from '@prisma/client';
-import { useEffect } from 'react';
 
 const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
   const router = useRouter();
