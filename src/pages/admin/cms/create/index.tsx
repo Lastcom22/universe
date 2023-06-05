@@ -34,10 +34,10 @@ const CreatePage = () => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full flex gap-4 bg-white">
+      <div className="h-full min-h-fit w-full flex gap-4 bg-white py-12 px-5">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={slug} variant="standard" label={t('menu-item-slug')} onChange={(ev) => setSlug(ev.target.value)} />
-        <Button label="Add" primary onClick={handleClick} />
+        <Button label="Add" classButton='text-white' onClick={handleClick} />
       </div>
     </>
   );

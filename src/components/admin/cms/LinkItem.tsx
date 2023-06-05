@@ -15,6 +15,8 @@ import type { Language, PageItemToTranslation, PageRepositoryItem, PageRepositor
 import { useRouter } from 'next/router';
 import { useState, type ChangeEvent } from 'react';
 import TagCategories, { type FullRepositoryCategory } from './TagCategories';
+import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
+import React from 'react';
 
 interface Props extends WithSnackbarProps, WithUploadFileProps {
   pageId: string;
@@ -78,34 +80,34 @@ const LinkItem = ({ t, pageId, categories, languages, item, toggleToast, uploadF
 
       await (action === 'ADD'
         ? create.mutateAsync({
-            pageId,
-            image: imageUrl,
-            position,
-            selectedCategories,
-            translations: languages.map((lang) => {
-              return {
-                body: body[lang.abbreviation] ?? '',
-                lang: lang.id,
-                title: title[lang.abbreviation] ?? '',
-                url: url[lang.abbreviation] ?? ''
-              };
-            })
+          pageId,
+          image: imageUrl,
+          position,
+          selectedCategories,
+          translations: languages.map((lang) => {
+            return {
+              body: body[lang.abbreviation] ?? '',
+              lang: lang.id,
+              title: title[lang.abbreviation] ?? '',
+              url: url[lang.abbreviation] ?? ''
+            };
           })
+        })
         : update.mutateAsync({
-            pageId,
-            linkId: item!.id,
-            image: imageUrl,
-            position,
-            selectedCategories: getUpdatedCategories(selectedCategories, item?.categories ?? []) as { id: string; action: 'ADD' | 'DEL' }[],
-            translations: languages.map((lang) => {
-              return {
-                body: body[lang.abbreviation] ?? '',
-                lang: lang.id,
-                title: title[lang.abbreviation] ?? '',
-                url: url[lang.abbreviation] ?? ''
-              };
-            })
+          pageId,
+          linkId: item!.id,
+          image: imageUrl,
+          position,
+          selectedCategories: getUpdatedCategories(selectedCategories, item?.categories ?? []) as { id: string; action: 'ADD' | 'DEL' }[],
+          translations: languages.map((lang) => {
+            return {
+              body: body[lang.abbreviation] ?? '',
+              lang: lang.id,
+              title: title[lang.abbreviation] ?? '',
+              url: url[lang.abbreviation] ?? ''
+            };
           })
+        })
       )
         .then(() => router.back())
         .catch((err) => console.log(err))
@@ -124,7 +126,7 @@ const LinkItem = ({ t, pageId, categories, languages, item, toggleToast, uploadF
 
   return (
     <>
-      <div className='bg-white w-full p-8'>
+      <div className='bg-white w-full p-7'>
         <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
           {languages.map((lan, i) => {
             return <Tab label={lan.name} key={`${lan.abbreviation}-tab`} {...a11yProps(i)} />;
@@ -132,17 +134,18 @@ const LinkItem = ({ t, pageId, categories, languages, item, toggleToast, uploadF
         </Tabs>
         {languages.map((lan, i) => {
           return (
-            <TabPanel value={tab} index={i} key={lan.abbreviation}>
+            <TabPanel value={tab} index={i} key={lan.abbreviation} >
               <TextField
                 value={title[lan.abbreviation]}
                 onChange={(ev) => setTitle((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
                 label={t('title')}
               />
-              <TextField
-                value={body[lan.abbreviation]}
-                helperText={t('max_100_chars')}
-                onChange={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
-                label={t('body')}
+              <SimpleTextInput
+                title={t('link_body')}
+                id={lan?.id}
+                changeText={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
+                placeholder={t('link_body_description')}
+                subtitle={t('max_100_chars')}
               />
               <TextField
                 value={url[lan.abbreviation]}
@@ -154,19 +157,21 @@ const LinkItem = ({ t, pageId, categories, languages, item, toggleToast, uploadF
           );
         })}
 
-        <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
-        <TagCategories categories={categories} selectedCategories={selectedCategories} t={t} updateCategories={updateCategories} />
-        <TextFieldWithTitle
-          type="file"
-          id="input-file-link-image"
-          inputProps={{ multiple: false, accept: ['image'] }}
-          required
-          onChange={onImageUpload}
-        />
-        {item && item.image && <img src={item.image} />}
-        {loading && <LoadingCircle />}
-        {item && <Button  classButton='text-white mt-3' disabled={loading} onClick={() => void createLink('UPD')} label={t('update_link_btn')} />}
-        {!item && <Button classButton='text-white mt-3' disabled={loading} onClick={() => void createLink()} label={t('add_link_btn')} />}
+        <div className='px-6'>
+          <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
+          <TagCategories categories={categories} selectedCategories={selectedCategories} t={t} updateCategories={updateCategories} />
+          <TextFieldWithTitle
+            type="file"
+            id="input-file-link-image"
+            inputProps={{ multiple: false, accept: ['image'] }}
+            required
+            onChange={onImageUpload}
+          />
+          {item && item.image && <img src={item.image} />}
+          {loading && <LoadingCircle />}
+          {item && <Button classButton='text-white mt-3' disabled={loading} onClick={() => void createLink('UPD')} label={t('update_link_btn')} />}
+          {!item && <Button classButton='text-white mt-3' disabled={loading} onClick={() => void createLink()} label={t('add_link_btn')} />}
+        </div>
       </div>
     </>
   );

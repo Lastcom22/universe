@@ -4,13 +4,14 @@ import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
 import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
+import React from 'react';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
 type FilterType = {
   AND: {
-    ideaInfo:{
+    ideaInfo: {
       some: {
         OR?: {
           title?: { contains?: string };
@@ -98,7 +99,7 @@ const ListIdeas = () => {
           }}
         />
       </div>
-      
+
     </>
   );
 };

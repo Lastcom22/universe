@@ -7,13 +7,14 @@ import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
+import React from 'react';
 
 const CreateIdeaInfo = ({
   language,
   manageValues
 }: {
   language: Language;
-  manageValues: ({langId, title, description}: {langId: string, title?: string, description?: string}) => void;
+  manageValues: ({ langId, title, description }: { langId: string, title?: string, description?: string }) => void;
 }) => {
   const t = useTranslations('CreateIdea');
   const [open, setOpen] = useState(false);
@@ -37,7 +38,7 @@ const CreateIdeaInfo = ({
           required={true}
           id={`create-idea-title-${language.id}`}
           onChange={(val: string) => {
-            manageValues({langId: language.id, title:val});
+            manageValues({ langId: language.id, title: val });
           }}
           className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
           type="search"
@@ -49,7 +50,7 @@ const CreateIdeaInfo = ({
           required={true}
           theme="snow"
           changeText={(val: string) => {
-            manageValues({langId: language.id, description: val});
+            manageValues({ langId: language.id, description: val });
           }}
           id={`create-idea-description-${language.id}`}
           placeholder={t('body.description')}

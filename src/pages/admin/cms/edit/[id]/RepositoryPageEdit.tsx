@@ -108,8 +108,8 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
           <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
           <DialogActions>
-            <Button onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
-            <Button primary onClick={doRemove} label={t('remove_repository_item_remove')} />
+            <Button classButton='text-white' onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
+            <Button classButton='text-white' onClick={doRemove} label={t('remove_repository_item_remove')} />
           </DialogActions>
         </Dialog>
       )}
@@ -187,7 +187,7 @@ const RepositoryCategories = ({
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
           <DialogActions>
             <Button onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
-            <Button primary onClick={doRemove} label={t('remove_repository_item_remove')} />
+            <Button classButton='text-white' onClick={doRemove} label={t('remove_repository_item_remove')} />
           </DialogActions>
         </Dialog>
       )}
@@ -221,12 +221,14 @@ const RepositoryDetails = ({
 
   return (
     <>
-      <IconButton color={updating ? 'secondary' : 'primary'} aria-label="delete" size="small" onClick={() => setUpdating(!updating)}>
-        <EditIcon fontSize="inherit" />
-      </IconButton>
+      <div className="flex justify-end w-full mb-3">
+        <IconButton className="shadow-md w-7 h-7 rounded-full" color={updating ? 'secondary' : 'primary'} aria-label="delete" size="small" onClick={() => setUpdating(!updating)}>
+          <EditIcon fontSize="inherit" />
+        </IconButton>
+      </div>
       {updating && (
         <Button
-          primary
+          classButton='text-white'
           label={t('update_btn')}
           onClick={() => {
             setLoading(true);
@@ -246,26 +248,26 @@ const RepositoryDetails = ({
           }}
         />
       )}
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4 border-2 p-3">
         {!updating && (
-          <div className="flex gap-5 align-middle">
-            <h3>{t('page.title')}</h3>
-            <p>{page.title}</p>
+          <div className="flex gap-4 align-middle">
+            <h4>{t('page.title')}</h4>
+            <p className='text-lg text-slate-600'>{page.title}</p>
           </div>
         )}
         {updating && <TextField value={title} onChange={(ev) => setTitle(ev.target.value)} />}
 
         {!updating && (
-          <div className="flex gap-5 align-middle">
-            <h3>{t('page.path')}</h3>
-            <p>{page.path ?? ''}</p>
+          <div className="flex gap-4 align-middle">
+            <h4>{t('page.path')}</h4>
+            <p className='text-lg text-slate-600'>{page.path ?? ''}</p>
           </div>
         )}
         {updating && <TextField value={path} onChange={(ev) => setPath(ev.target.value)} />}
         {!updating && (
-          <div className="flex gap-5 align-middle">
-            <h3>{t('content')}</h3>
-            <p>-</p>
+          <div className="flex gap-4 align-middle">
+            <h4>{t('content')}</h4>
+            <p className='text-lg text-slate-600'>-</p>
           </div>
         )}
         {updating && (
@@ -278,21 +280,21 @@ const RepositoryDetails = ({
           />
         )}
         {!updating && (
-          <div className="flex gap-5 align-middle">
-            <h3>{t('page.type')}</h3>
-            <p>{type === 'PAGE' ? 'Page' : 'Repository'}</p>
+          <div className="flex gap-4 align-middle">
+            <h4>{t('page.type')}</h4>
+            <p className='text-lg text-slate-600'>{type === 'PAGE' ? 'Page' : 'Repository'}</p>
           </div>
         )}
         {
-          <div className="flex gap-5 align-middle">
-            <h3>{t('page.createdAt')}</h3>
-            <p>{page.createdAt as unknown as string}</p>
+          <div className="flex gap-4 align-middle">
+            <h4>{t('page.createdAt')}</h4>
+            <p className='text-lg text-slate-600'>{page.createdAt as unknown as string}</p>
           </div>
         }
         {
-          <div className="flex gap-5 align-middle">
-            <h3>{t('page.updatedAt')}</h3>
-            <p>{page.updatedAt as unknown as string}</p>
+          <div className="flex gap-4 align-middle">
+            <h4>{t('page.updatedAt')}</h4>
+            <p className='text-lg text-slate-600'>{page.updatedAt as unknown as string}</p>
           </div>
         }
       </div>
@@ -331,8 +333,7 @@ const RepositoryPageEdit = ({
   return (
     <>
       <Button
-        primary
-        classButton="mb-10"
+        classButton="mb-10 text-white"
         label={t('add_repository_item_btn')}
         onClick={() => {
           router.push(`${id}/repository`).catch((err) => {

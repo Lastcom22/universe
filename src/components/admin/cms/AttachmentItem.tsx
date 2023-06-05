@@ -15,6 +15,8 @@ import type { Language, PageItemToTranslation, PageRepositoryItem, PageRepositor
 import { useRouter } from 'next/router';
 import { useState, type ChangeEvent } from 'react';
 import TagCategories, { type FullRepositoryCategory } from './TagCategories';
+import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
+import React from 'react';
 
 const AttachmentItem = ({
   t,
@@ -88,32 +90,32 @@ const AttachmentItem = ({
       create.reset();
       await (action === 'ADD'
         ? create.mutateAsync({
-            pageId,
-            attachment: processedFile,
-            position,
-            selectedCategories,
-            translations: languages.map((lang) => {
-              return {
-                body: body[lang.abbreviation] ?? '',
-                lang: lang.id,
-                title: title[lang.abbreviation] ?? ''
-              };
-            })
+          pageId,
+          attachment: processedFile,
+          position,
+          selectedCategories,
+          translations: languages.map((lang) => {
+            return {
+              body: body[lang.abbreviation] ?? '',
+              lang: lang.id,
+              title: title[lang.abbreviation] ?? ''
+            };
           })
+        })
         : update.mutateAsync({
-            attachmentId: item!.id,
-            pageId,
-            attachment: processedFile,
-            position,
-            selectedCategories: getUpdatedCategories(selectedCategories, item?.categories ?? []) as { id: string; action: 'ADD' | 'DEL' }[],
-            translations: languages.map((lang) => {
-              return {
-                body: body[lang.abbreviation] ?? '',
-                lang: lang.id,
-                title: title[lang.abbreviation] ?? ''
-              };
-            })
+          attachmentId: item!.id,
+          pageId,
+          attachment: processedFile,
+          position,
+          selectedCategories: getUpdatedCategories(selectedCategories, item?.categories ?? []) as { id: string; action: 'ADD' | 'DEL' }[],
+          translations: languages.map((lang) => {
+            return {
+              body: body[lang.abbreviation] ?? '',
+              lang: lang.id,
+              title: title[lang.abbreviation] ?? ''
+            };
           })
+        })
       )
         .then(() => router.back())
         .catch((err) => console.log(err))
@@ -150,28 +152,31 @@ const AttachmentItem = ({
                 onChange={(ev) => setTitle((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
                 label={t('title')}
               />
-              <TextField
-                value={body[lan.abbreviation]}
-                helperText={t('max_100_chars')}
-                onChange={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
-                label={t('body')}
+              <SimpleTextInput
+                title={t('attachment_body')}
+                id={lan?.id}
+                changeText={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
+                placeholder={t('attachment_body_description')}
+                subtitle={t('max_100_chars')}
               />
             </TabPanel>
           );
         })}
 
-        <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
-        <TextFieldWithTitle
-          type="file"
-          id="input-file-attachments"
-          inputProps={{ multiple: false, accept: FILETYPES_DOC }}
-          required
-          onChange={onfileUpload}
-        />
-        <TagCategories categories={categories} t={t} selectedCategories={selectedCategories} updateCategories={updateCategories} />
-        {loading && <LoadingCircle />}
-        {item && <Button  classButton='text-white'  disabled={loading} onClick={() => void createFile('UPD')} label={t('update_file_btn')} />}
-        {!item && <Button  classButton='text-white' disabled={loading} onClick={() => void createFile()} label={t('add_file_btn')} />}
+        <div className='px-6'>
+          <TextField value={position} type={'number'} onChange={(ev) => setPosition(parseInt(ev.target.value))} label={t('position')} />
+          <TextFieldWithTitle
+            type="file"
+            id="input-file-attachments"
+            inputProps={{ multiple: false, accept: FILETYPES_DOC }}
+            required
+            onChange={onfileUpload}
+          />
+          <TagCategories categories={categories} t={t} selectedCategories={selectedCategories} updateCategories={updateCategories} />
+          {loading && <LoadingCircle />}
+          {item && <Button classButton='text-white' disabled={loading} onClick={() => void createFile('UPD')} label={t('update_file_btn')} />}
+          {!item && <Button classButton='text-white' disabled={loading} onClick={() => void createFile()} label={t('add_file_btn')} />}
+        </div>
       </div>
     </>
   );

@@ -71,11 +71,11 @@ const EditPage = ({
   };
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white  p-6" style={{ height: 800 }}>
         {getWidgetEditor(widget, { updateFn })}
 
         <Button
-          primary
+          classButton='text-white'
           label={t('update_btn')}
           onClick={() => {
             doUpdate();

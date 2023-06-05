@@ -21,24 +21,24 @@ const EditPage = ({
   widgets
 }: {
   id: string;
-  page: Page & { widgets: WidgetType[] } & Repository & {categories:FullRepositoryCategory[]};
+  page: Page & { widgets: WidgetType[] } & Repository & { categories: FullRepositoryCategory[] };
   languages: Language[];
   widgets: Widget[];
 }) => {
   const t = useTranslations('AdminCms');
- 
+
   const router = useRouter();
 
   return (
     <>
-      <div>        
+      <div>
         <Button
-          primary
+          classButton='text-white'
           label={t('category.create_category')}
           onClick={() => void router.push(`${id}/categories/create`)}
         />
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white p-5" style={{ height: 800 }}>
         <h1 className='mb-10'>{page.title}</h1>
         {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} />}
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
