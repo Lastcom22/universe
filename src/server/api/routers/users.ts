@@ -2,6 +2,23 @@ import { z } from 'zod';
 
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
+const zRelatedFilter = {
+  some: z
+    .object({
+      id: z.string().optional(), //idea
+      ideaToContest: z
+        .object({
+          some: z
+            .object({
+              contestId: z.string().optional()
+            })
+            .optional()
+        })
+        .optional()
+    })
+    .optional()
+};
+
 export const usersRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(
@@ -14,53 +31,27 @@ export const usersRouter = createTRPCRouter({
               email: z.object({ in: z.array(z.string()) }).optional(),
 
               // Begin filter by experts
-              categories: z
+              NOT: z
                 .object({
-                  none: z.object({})
+                  categories: z
+                    .object({
+                      none: z.object({})
+                    })
+                    .optional()
                 })
                 .optional(),
               // End filter by experts
 
               // Begin filter by being part of the object
-              rooms: z
-                .object({
-                  some: z
-                    .object({
-                      id: z
-                        .object({
-                          in: z.array(z.string()).optional()
-                        })
-                        .optional()
-                    })
-                    .optional()
-                })
+              OR: z
+                .array(
+                  z.object({
+                    ideas: z.object(zRelatedFilter).optional(),
+                    createdByIdea: z.object(zRelatedFilter).optional()
+                  })
+                )
                 .optional(),
-              contests: z
-                .object({
-                  some: z
-                    .object({
-                      id: z
-                        .object({
-                          in: z.array(z.string()).optional()
-                        })
-                        .optional()
-                    })
-                    .optional()
-                })
-                .optional(),
-              ideas: z
-                .object({
-                  some: z
-                    .object({
-                      id: z
-                        .object({
-                          in: z.array(z.string()).optional()
-                        })
-                        .optional()
-                    })
-                    .optional()
-                })
-                .optional()
+              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
               // End filter by being part of the object
             })
             .optional()
@@ -68,6 +59,11 @@ export const usersRouter = createTRPCRouter({
         .optional()
     )
     .query(({ ctx, input }) => {
+      console.log('////////////////////////////////////////////////');
+      console.log(input?.where);
+      input?.where?.OR?.map((x) => console.log(x));
+      console.log(input?.where);
+      console.log('////////////////////////////////////////////////');
       return ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
@@ -77,7 +73,7 @@ export const usersRouter = createTRPCRouter({
             ideas: true
           }
         }),
-        ctx.prisma.user.count()
+        ctx.prisma.user.count({ where: input?.where })
       ]);
     }),
   me: protectedProcedure.query(({ ctx }) => {

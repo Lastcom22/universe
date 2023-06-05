@@ -40,14 +40,14 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
     );
   }, [usersData]);
 
-  const queryOptions: SelectInput[] = useMemo(() => {
+   const queryOptions: SelectInput[] = useMemo(() => {
     return [
-      { text: t('related_with_idea'), value: '{ideas: {some: {id: {in: %ids}}}}' },
-      { text: t('related_with_contest'), value: '{contests: {some: {id: {in: %ids}}}}' },
-      { text: t('related_with_room'), value: '{rooms: {some: {id: {in: %ids}}}}' },
-      { text: t('select_users'), value: '{email: {in: %emails}}' },
-      { text: t('all_users'), value: '{}' },
-      { text: t('is_expert'), value: '{categories: {none: {}}}' }
+      { text: t('related_with_idea'), value: 'related_with_idea' },
+      { text: t('related_with_contest'), value: 'related_with_contest' },
+      { text: t('related_with_room'), value: 'related_with_room' },
+      { text: t('select_users'), value: 'select_users' },
+      { text: t('all_users'), value: 'all_users' },
+      { text: t('is_expert'), value: 'is_expert' }
     ];
   }, []);
 
@@ -121,7 +121,7 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
         name: nameRef.current?.value ?? '',
         userQuery: userQuery ?? '',
         languagesInfo: languageInputs,
-        users: autoCompleteUserValue.map((x)=>x.id)
+        users: autoCompleteUserValue.map((x) => x.id)
       })
       .then((not) => {
         router.push(`/notifications/${not.id}/view`).catch((err) => console.log(err));
@@ -177,7 +177,8 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
               options={queryOptions}
               containerClassName="border-b"
             />
-            {userQuery === '{email: {in: %emails}}' && <AutocompleteWithTitle
+            {userQuery === '{"email": {"in": "%emails"}}' && (
+              <AutocompleteWithTitle
                 title={t('users.title')}
                 id="users-of-notifications"
                 value={autoCompleteUserValue}
@@ -189,7 +190,8 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
                 renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
                 containerClassName=""
                 subtitle={t('users.subtitle')}
-              />}
+              />
+            )}
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
                 classButton="w-56 text-white"

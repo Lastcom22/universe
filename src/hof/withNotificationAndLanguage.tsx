@@ -10,7 +10,10 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
  * - sendNotification
  * from the type WithNotificationAndLanguageProps
  * At some point of the component notifications write:
- *   setBasicNotificationInfo({objectId: idea.id, code: NotificationCode.AcceptedContributionOnIdea});
+ *   useEffect(
+ *   () => setBasicNotificationInfo({ code: NotificationCode.DeleteAbuseReportOnUser, objectId: 'clibrsn04002w1mj05c2yz1i6' }),
+ *   [idIdea]
+ * );
  * ObjectId is not required, it depends on the query type
  * When the notification has to be send use:
  * sendNotification({ objectId: idea.id, objectName: ideaInfo?.info.title } );
@@ -25,15 +28,16 @@ export interface WithNotificationAndLanguageProps extends WithLanguageProps {
 export type FilterUsers = {
   email?: { in: string[] };
   categories?: { none: {} };
-  rooms?: { some?: { id?: { in?: string[] } } };
-  ideas?: { some?: { id?: { in?: string[] } } };
-  contests?: { some?: { id?: { in?: string[] } } };
+  OR?: [
+    {ideas?: {some?: {id?: string, ideaToContest?: {some?: {contestId?: string}}}, roomId?: string}},
+    {createdByIdea?: {some?: {id?: string, ideaToContest?: {some?: {contestId?: string}}}, roomId?: string}}
+  ]
 };
 
 type BasicNotificationInfo = { objectId?: string; code: NotificationCode };
 
 const replace = (text: string, changes: { initial?: string; final?: string }[]) => {
-  return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), text);
+  return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), (text ?? ''));
 };
 
 const replaceNotificationInfo = ({
@@ -95,12 +99,12 @@ const withNotificationAndLanguage = <P extends WithNotificationAndLanguageProps 
     const creationMutation = api.notificationUser.createMany.useMutation();
     const userQuery = replace(JSON.stringify(notification?.userQuery), [
       { initial: '%id', final: basicNotificationInfo?.objectId },
-      { initial: '%users', final: notification?.users.map((x)=> x.email).toString() }
+      { initial: '"%emails"', final: notification?.users.map((u) => {return `"${u.email}"`}).join(",")}
     ]);
 
-    const { data: userData, isLoading } = api.users.getAll.useQuery({ where: userQuery as unknown as FilterUsers });
+    const { data: userData, isLoading } = api.users.getAll.useQuery({ where: JSON.parse(userQuery.length > 0 ? userQuery : "{}") as unknown as FilterUsers });
     const [users, totalUsers] = isLoading ? [[], 0] : userData ?? [[], 0];
-
+    console.log({users})
     const language = getLanguageId();
 
     const info = useMemo(() => {

@@ -2,6 +2,16 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
+const queryOptions = 
+   [
+    {key: "related_with_idea", value: `{"OR":[{"ideas": {"some": {"id": "%id"}}}, {"createdByIdea": {"some": {"id": "%id"}}}]}`},
+    {key: "related_with_contest", value: `{"OR":[{"ideas": {"some": {"ideaToContest": {"some": {"contestId": "%id"}}}}}, {"createdByIdea": {"some": {"ideaToContest": {"some": {"contestId": "%id"}}}}}]}`},
+    {key: "related_with_room", value: `{"rooms": {"some": {"id": "%id"}}}`},
+    {key: "select_users", value: `{"email": {"in": ["%emails"]}}`},
+    {key: "all_users", value: `{}`},
+    {key: "is_expert", value: `{"NOT": {"categories": {"none": {}}}}`},
+]
+
 export const notificationRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.notification.findMany();
@@ -47,7 +57,7 @@ export const notificationRouter = createTRPCRouter({
     )
     .query(({ ctx, input }) => {
       if (!input.id) return;
-      return ctx.prisma.notification.findUniqueOrThrow({ where: { id: input.id }, include: { info: true } });
+      return ctx.prisma.notification.findUniqueOrThrow({ where: { id: input.id }, include: { info: true, users: true } });
     }),
   create: protectedProcedure
     .input(
@@ -106,7 +116,7 @@ export const notificationRouter = createTRPCRouter({
             })
           }
         },
-        userQuery: JSON.parse(userQuery),
+        userQuery: JSON.parse(queryOptions.find(x=>x.key===userQuery)?.value ?? "{}"),
         active: true,
         ...data
       }
