@@ -14,8 +14,8 @@ const DetailIdeaExtraField = () => {
 
     const removeExtra = api.ideaExtraField.delete.useMutation()
 
-    const removeExtraField = async (id: string) => {
-        await removeExtra.mutateAsync({
+    const removeExtraField = (id: string) => {
+        removeExtra.mutateAsync({
             id: id
         })
         .then(() => refetch())
@@ -26,7 +26,7 @@ const DetailIdeaExtraField = () => {
         <>
             {IdeaExtraFieldData?.title}
             <Button label="editar" onClick={() => editIdeaExtraField(ideaExtraFieldId)} />
-            <Button label="Borrar" onClick={() => removeExtraField(ideaExtraFieldId).catch((err) => console.log(err))} />
+            <Button label="Borrar" onClick={() => removeExtraField(ideaExtraFieldId)} />
         </>
     )
 }

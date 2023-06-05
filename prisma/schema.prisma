@@ -151,11 +151,8 @@ model Idea {
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
-  <<<<<<< HEAD
   valueExtraField   ValueExtraField[]
-  =======
   ideaLogs          IdeaLog[]
-  >>>>>>> origin/dev
 }
 
 model IdeaToLanguage {

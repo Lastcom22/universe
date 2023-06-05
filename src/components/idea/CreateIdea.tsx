@@ -147,17 +147,17 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           ...extraParams
         })
         .then((idea) => {
-          createFields(idea.id).catch((err) => console.log(err))
+          createFields(idea.id)
           return idea
         })
-        .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err))
+        .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
-        .finally(() => setLoading(false));
+        .finally(() => setLoading(false))
     }
   };
 
-  const createFields = async (ideaId: string) => {
-    await createFieldMutation.mutateAsync({
+  const createFields = (ideaId: string) => {
+    createFieldMutation.mutateAsync({
       lista: extraField.map((field) => {
         return {
           ideaExtraFieldId: field.ideaExtraFieldId,
@@ -165,7 +165,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           value: field.type === ExtraFieldType.NUMBER ? field.value.toString() ?? '' : field.value ?? ''
         }
       })
-    })
+    }).catch(err=>console.log(err))
   };
 
   const advice = (

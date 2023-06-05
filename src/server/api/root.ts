@@ -47,7 +47,7 @@ export const appRouter = createTRPCRouter({
   userDetails: userDetailsRouter,
   ideaExtraField: ideaExtraFieldRouter,
   valueExtraField: valueExtraFieldRouter,
-  userExtraField: userExtraFieldRouter
+  userExtraField: userExtraFieldRouter,
   notification: notificationRouter,
   notificationUser: notificationUserRouter,
   invitationRooms: inivitationRoomRouter

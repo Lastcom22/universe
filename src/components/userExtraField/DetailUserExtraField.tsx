@@ -18,8 +18,8 @@ const DetailUserExtraField = () => {
 
     const removeExtra = api.userExtraField.delete.useMutation()
 
-    const removeExtraField = async (id: string) => {
-        await removeExtra.mutateAsync({
+    const removeExtraField = (id: string) => {
+        removeExtra.mutateAsync({
             id: id
         })
         .then(() => goToListUserExtrafield())

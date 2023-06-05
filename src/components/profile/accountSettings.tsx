@@ -80,8 +80,8 @@ const AccountSettings = ({ user }: Props) => {
     }
   }, [valuesExtraFromIdeas, userExtraFields])
 
-  const doSave = async () => {
-    await updateUser.mutateAsync({
+  const doSave = () => {
+    updateUser.mutateAsync({
       id: user!.id,
       email: state.email,
       details: {
@@ -89,7 +89,7 @@ const AccountSettings = ({ user }: Props) => {
         firstLastName: state.details?.firstLastName ?? '',
         secondLastName: state.details?.secondLastName ?? ''
       }
-    }).then(() => createFields())
+    }).then(() => createFields()).catch(err=>console.log(err))
   };
 
   useEffect(() => {
@@ -115,8 +115,8 @@ const AccountSettings = ({ user }: Props) => {
     dispatch({ type: 'change_email', email: val });
   };
 
-  const createFields = async () => {
-    await createFieldMutation.mutateAsync(
+  const createFields = () => {
+    createFieldMutation.mutateAsync(
       extraField.map((extra) => {
         return {
           id: extra.id,
@@ -125,7 +125,7 @@ const AccountSettings = ({ user }: Props) => {
           value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
         }
       })
-    )
+    ).catch(err=>console.log(err))
   };
 
   return (

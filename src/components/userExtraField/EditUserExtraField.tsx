@@ -7,7 +7,7 @@ import { Checkbox, FormControlLabel } from "@mui/material";
 import Button from '@/components/ui-component/Button';
 import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { ExtraFieldType } from "@prisma/client";
-import withPermission, { WithPermissionProps } from "@/hof/withPermission";
+import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import { useTranslations } from "next-intl";
 
@@ -42,8 +42,8 @@ const EditUserExtraField = ({ checkPermission } : WithPermissionProps) => {
 
     const userExtraFieldMutation = api.userExtraField.edit.useMutation();
 
-    const editUserExtrEdit = async () => {
-        await userExtraFieldMutation.mutateAsync({
+    const editUserExtraEdit = () => {
+        userExtraFieldMutation.mutateAsync({
             id: userExtraFieldId,
             description: descriptionUserExtraField ?? '',
             identification: identificationUserExtraField ?? '',
@@ -70,7 +70,7 @@ const EditUserExtraField = ({ checkPermission } : WithPermissionProps) => {
                     <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionUserExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionUserExtraField} />
                     <SelectWithTitle options={typeOptions} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField}/>
                     <FormControlLabel control={<Checkbox onChange={() => setRequireUserExtraField((prev) => !prev)} value={requireUserExtraField} />} label={t("required")} />
-                    <Button label={t("send")} onClick={() => editUserExtrEdit().catch((err) => console.log(err))} />
+                    <Button label={t("send")} onClick={() => editUserExtraEdit()} />
                 </div>
             )}
         </>

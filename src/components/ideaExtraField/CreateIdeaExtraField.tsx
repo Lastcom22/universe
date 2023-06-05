@@ -7,9 +7,10 @@ import { Checkbox, FormControlLabel } from "@mui/material";
 import Button from '@/components/ui-component/Button';
 import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { ExtraFieldType } from "@prisma/client";
-import withPermission, { WithPermissionProps } from "@/hof/withPermission";
+import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import { useTranslations } from "next-intl";
+import { getLogger } from "@/utils/logging/logUtils";
 
 const CreateIdeaExtraField = ({ checkPermission }: WithPermissionProps) => {
     const router = useRouter();
@@ -38,8 +39,8 @@ const CreateIdeaExtraField = ({ checkPermission }: WithPermissionProps) => {
 
     const ideaExtraFieldMutation = api.ideaExtraField.create.useMutation();
 
-    const createIdeaExtraField = async () => {
-        await ideaExtraFieldMutation.mutateAsync({
+    const createIdeaExtraField = () => {
+        ideaExtraFieldMutation.mutateAsync({
             description: descriptionIdeaExtraField ?? '',
             identification: identificationIdeaExtraField ?? '',
             placeholder: placeholderIdeaExtraField ?? '',
@@ -49,7 +50,7 @@ const CreateIdeaExtraField = ({ checkPermission }: WithPermissionProps) => {
             type: typeIdeaExtraField ?? 'STRING'
         })
         .then((val) => router.push(`/ideaExtraFields/${val.id}/view`))
-        .catch((err) => console.log(err))
+        .catch((err) => getLogger('IdeaExtraField').error(err))
     }
 
     const isAllowed = checkPermission("create_update_idea_extra_fields");
@@ -66,7 +67,7 @@ const CreateIdeaExtraField = ({ checkPermission }: WithPermissionProps) => {
                     <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionIdeaExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionIdeaExtraField} />
                     <SelectWithTitle options={typeOptions} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeIdeaExtraField(val as ExtraFieldType)} value={typeIdeaExtraField}/>
                     <FormControlLabel control={<Checkbox onChange={() => setRequireIdeaExtraField((prev) => !prev)} value={requireIdeaExtraField} />} label={t("required")} />
-                    <Button label={t("send")} onClick={() => createIdeaExtraField().catch((err) => console.log(err))} />
+                    <Button label={t("send")} onClick={() => createIdeaExtraField()} />
                 </div>
             )}
         </>

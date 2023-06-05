@@ -1,7 +1,7 @@
 import { api } from "@/utils/api";
 import Button from "../ui-component/Button";
 import { useRouter } from "next/router";
-import withPermission, { WithPermissionProps } from "@/hof/withPermission";
+import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 
 const ListUserExtraField = ({ checkPermission }: WithPermissionProps) => {
@@ -23,8 +23,8 @@ const ListUserExtraField = ({ checkPermission }: WithPermissionProps) => {
 
     const removeExtra = api.userExtraField.delete.useMutation()
 
-    const removeExtraField = async (id: string) => {
-        await removeExtra.mutateAsync({
+    const removeExtraField = (id: string) => {
+        removeExtra.mutateAsync({
             id: id
         })
         .then(() => refetch())
