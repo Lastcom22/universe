@@ -68,6 +68,8 @@ model User {
   languages                 Language[]
   roomInvitation            RoomInvitation[]
   extraFields               ValueExtraField[]
+  ideaLogs                  IdeaLog[]
+  objectLogs                ObjectLog[]
   notifications             NotificationUser[]
   notificationsToBeNotified Notification[]
 }
@@ -149,6 +151,7 @@ model Idea {
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
+  ideaLogs          IdeaLog[]
 }
 
 model IdeaToLanguage {
@@ -373,6 +376,36 @@ model ValueExtraField {
   ideaExtraFieldId String
   user             User           @relation(fields: [userId], references: [id])
   userId           String
+}
+
+model IdeaLog {
+  id String @id @default(cuid())
+
+  ideaId String
+  idea   Idea   @relation(fields: [ideaId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  oldFields Json
+  newFields Json
+
+  date DateTime @default(now())
+}
+
+model ObjectLog {
+  id String @id @default(cuid())
+
+  objectId   String
+  objectType String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  oldFields Json
+  newFields Json
+
+  date DateTime @default(now())
 }
 
 model Notification {

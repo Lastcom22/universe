@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import createObjectLog from '@/utils/logs/createObjectLog';
 
 const zRelatedFilter = {
   some: z
@@ -140,20 +142,31 @@ export const usersRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       const { id, details, ...data } = input;
-
-      return ctx.prisma.user.update({
-        data: {
-          ...data,
-          details: {
-            upsert: {
-              create: details,
-              update: details
+      return ctx.prisma.$transaction(async (tx) => {
+        const user = await tx.user.findUnique({ where: { id: input.id } });
+        const userUpdated = await tx.user.update({
+          data: {
+            ...data,
+            details: {
+              upsert: {
+                create: details,
+                update: details
+              }
             }
+          },
+          where: {
+            id
           }
-        },
-        where: {
-          id
-        }
+        });
+        createObjectLog({
+          tx: tx,
+          oldFields: JSON.stringify(user),
+          newFields: JSON.stringify(userUpdated),
+          objectId: input.id,
+          objectType: 'User',
+          userId: ctx.session.user.id
+        });
+        return userUpdated;
       });
     }),
   isAuthorized: protectedProcedure
