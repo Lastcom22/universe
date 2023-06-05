@@ -4,6 +4,23 @@ import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 
+const zRelatedFilter = {
+  some: z
+    .object({
+      id: z.string().optional(), //idea
+      ideaToContest: z
+        .object({
+          some: z
+            .object({
+              contestId: z.string().optional()
+            })
+            .optional()
+        })
+        .optional()
+    })
+    .optional()
+};
+
 export const usersRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(
@@ -13,18 +30,14 @@ export const usersRouter = createTRPCRouter({
           skip: z.number().optional(),
           where: z
             .object({
-              email: z.object({ contains: z.string() }).optional(),
+              email: z.object({ in: z.array(z.string()) }).optional(),
 
               // Begin filter by experts
-              categories: z
+              NOT: z
                 .object({
-                  some: z
+                  categories: z
                     .object({
-                      id: z
-                        .object({
-                          in: z.array(z.string()).optional()
-                        })
-                        .optional()
+                      none: z.object({})
                     })
                     .optional()
                 })
@@ -35,48 +48,12 @@ export const usersRouter = createTRPCRouter({
               OR: z
                 .array(
                   z.object({
-                    rooms: z
-                      .object({
-                        some: z
-                          .object({
-                            id: z
-                              .object({
-                                in: z.array(z.string()).optional()
-                              })
-                              .optional()
-                          })
-                          .optional()
-                      })
-                      .optional(),
-                    contests: z
-                      .object({
-                        some: z
-                          .object({
-                            id: z
-                              .object({
-                                in: z.array(z.string()).optional()
-                              })
-                              .optional()
-                          })
-                          .optional()
-                      })
-                      .optional(),
-                    ideas: z
-                      .object({
-                        some: z
-                          .object({
-                            id: z
-                              .object({
-                                in: z.array(z.string()).optional()
-                              })
-                              .optional()
-                          })
-                          .optional()
-                      })
-                      .optional()
+                    ideas: z.object(zRelatedFilter).optional(),
+                    createdByIdea: z.object(zRelatedFilter).optional()
                   })
                 )
-                .optional()
+                .optional(),
+              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
               // End filter by being part of the object
             })
             .optional()
@@ -93,7 +70,7 @@ export const usersRouter = createTRPCRouter({
             ideas: true
           }
         }),
-        ctx.prisma.user.count()
+        ctx.prisma.user.count({ where: input?.where })
       ]);
     }),
   me: protectedProcedure.query(({ ctx }) => {

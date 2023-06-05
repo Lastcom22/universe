@@ -41,36 +41,37 @@ model Session {
 }
 
 model User {
-  id                 String              @id @default(cuid())
-  name               String?
-  email              String?             @unique
-  emailVerified      DateTime?
-  image              String?
-  roleId             String?
-  role               Role?               @relation(fields: [roleId], references: [id])
-  permissions        Permission[]
-  anonymous          Boolean             @default(false)
-  confirmed          Boolean             @default(false)
-  isBlocked          Boolean             @default(false)
-  accounts           Account[]
-  Comment            Comment[]
-  createdByIdea      Idea[]              @relation("createdByIdea")
-  updatedByIdea      Idea[]              @relation("updatedByIdea")
-  subscriptions      IdeaSubscription[]
-  IdeaToUser         IdeaToUser[]
-  sessions           Session[]
-  technicalRevisions TechnicalRevision[]
-  details            UserDetails?
-  viabilityRevisions ViabilityRevision[]
-  ideas              Idea[]              @relation("ideaAuthors")
-  rooms              Room[]
-  categories         Category[]
-  languages          Language[]
-  roomInvitation     RoomInvitation[]
-  extraFields        ValueExtraField[]
-  ideaLogs           IdeaLog[]
-  objectLogs         ObjectLog[]
-  notifications      NotificationUser[]
+  id                        String              @id @default(cuid())
+  name                      String?
+  email                     String?             @unique
+  emailVerified             DateTime?
+  image                     String?
+  roleId                    String?
+  role                      Role?               @relation(fields: [roleId], references: [id])
+  permissions               Permission[]
+  anonymous                 Boolean             @default(false)
+  confirmed                 Boolean             @default(false)
+  isBlocked                 Boolean             @default(false)
+  accounts                  Account[]
+  Comment                   Comment[]
+  createdByIdea             Idea[]              @relation("createdByIdea")
+  updatedByIdea             Idea[]              @relation("updatedByIdea")
+  subscriptions             IdeaSubscription[]
+  IdeaToUser                IdeaToUser[]
+  sessions                  Session[]
+  technicalRevisions        TechnicalRevision[]
+  details                   UserDetails?
+  viabilityRevisions        ViabilityRevision[]
+  ideas                     Idea[]              @relation("ideaAuthors")
+  rooms                     Room[]
+  categories                Category[]
+  languages                 Language[]
+  roomInvitation            RoomInvitation[]
+  extraFields               ValueExtraField[]
+  ideaLogs                  IdeaLog[]
+  objectLogs                ObjectLog[]
+  notifications             NotificationUser[]
+  notificationsToBeNotified Notification[]
 }
 
 model UserDetails {
@@ -415,6 +416,8 @@ model Notification {
   name      String
   code      NotificationCode @unique
   userQuery Json
+
+  users User[]
 
   info NotificationToLanguage[]
   sent NotificationUser[]

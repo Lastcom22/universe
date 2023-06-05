@@ -659,9 +659,19 @@
     },
     "query":{
       "title": "User query",
-      "description": "Write user query",
-      "subtitle": "This query will be used to get the users to be notificated"
-    }
+      "description": "Select user query type"
+    },
+    "users": {
+      "title": "Users to be notificated",
+      "description": "Add users",
+      "subtitle": "These will only be taken into account if the query is 'select users'"
+    },
+    "related_with_idea": "Related with the idea",
+    "related_with_contest": "Related with the contest",
+    "related_with_room": "Related with the room",
+    "select_users": "Select users",
+    "all_users": "All users",
+    "is_expert": "Experts"
   },
   "Notifications":{
     "notifications": "Notifications",
