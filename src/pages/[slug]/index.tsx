@@ -24,7 +24,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState, type ReactElement } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLink } from '@fortawesome/free-solid-svg-icons';
+import { faLink, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 
@@ -53,9 +53,9 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
           <div>
             {item.image && <Image width={270} height={200} src={item.image} alt={''} className="object-cover rounded-t max-h-screen	h-36" />}
           </div>
-          <div className="z-2 absolute top-2 left-2 h-7 w-7 rounded-full bg-white py-1 px-1.5">
-            {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
-            {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faLink} size="xs" className="m-auto" />}
+          <div className="z-2 absolute top-2 left-2 h-7 w-7 rounded-full bg-white py-1 px-1">
+            {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="sm" className="m-auto" />}
+            {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faFilePdf} size="sm" className="m-auto" />}
           </div>
           <div className="py-4 px-3 relative">
             <h3 className='h-10'>{translation.title}</h3>

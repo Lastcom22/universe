@@ -21,6 +21,8 @@ import { Document, Outline, Page, pdfjs } from 'react-pdf';
 import { env } from '@/env.mjs';
 import 'react-pdf/dist/esm/Page/TextLayer.css';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLink, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 
 type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -131,7 +133,10 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
             return null;
           })}
         </div>
-        <h1>{localized.title}</h1>
+        <div className="flex">
+          <FontAwesomeIcon icon={faFilePdf} size="lg" className="m-auto" />
+          <h1>{localized.title}</h1>
+        </div>
         <div className="px-10 py-10">
           <div>{localized.body}</div>
           <span>

@@ -99,7 +99,11 @@ export const ideasRouter = createTRPCRouter({
                   include: {
                     form: {
                       include: {
-                        questions: true
+                        questions: {
+                          include: {
+                            fields: true
+                          }
+                        }
                       }
                     }
                   }

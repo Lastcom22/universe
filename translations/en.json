@@ -684,11 +684,11 @@
       "description":"Category"
     },
     "page": {
-      "path": "Path",
-      "title": "Title",
-      "type": "Type",
-      "createdAt": "Created At",
-      "updatedAt": "Updated At"
+      "path": "Path: ",
+      "title": "Title: ",
+      "type": "Type: ",
+      "createdAt": "Created At: ",
+      "updatedAt": "Updated At: "
     },
     "link": {
       "url_helper": "The URL can be an absolute address (https://example.com/to/path) or relative (/to/path)"
@@ -707,7 +707,15 @@
     "revision_added": "Revision added",
     "no_active_form": "No active forms",
     "experts_have_review": "experts have revised this idea",
-    "expert_has_review": "expert has revised this idea"
+    "experts_have_review_invalid": "experts have marked this idea as invalid",
+    "expert_has_review": "expert has revised this idea",
+    "expert_has_review_invalid": "expert has marked this idea as invalid",
+    "average_viability_revision": "Average viability score",
+    "average_tech_revision": "Average tech score",
+    "all_revisions": "All Revisions",
+    "invalid_idea": "Invalid idea",
+    "total_score": "Total Score",
+    "answers": "Answers"
   },
   "AdminConfig": {
     "add_new_question": "Add new question",

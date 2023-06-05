@@ -35,7 +35,8 @@ const SlideVideoWidget = ({
   const modules: Record<string, string[][]> = {
     toolbar: [
       ['bold', 'italic', 'underline', 'strike'],
-      ['link', 'clean']
+      ['link', 'clean'],
+      ['code-block']
     ]
   };
 

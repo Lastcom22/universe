@@ -684,11 +684,11 @@
     "categories": "Categorias",
     "details": "Detalles",
     "page": {
-      "path": "Ruta",
-      "title": "Titulo",
-      "type": "Tipo",
-      "createdAt": "Created At",
-      "updatedAt": "Updated At"
+      "path": "Ruta: ",
+      "title": "Titulo: ",
+      "type": "Tipo: ",
+      "createdAt": "Created At: ",
+      "updatedAt": "Updated At: "
     },
     "link": {
       "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
@@ -714,8 +714,16 @@
     "save": "Evaluar",
     "revision_added": "Evaluación añadida",
     "no_active_form": "No hay formularios activos",
+    "experts_have_review_invalid": "expertos han descalificado esta idea",
     "experts_have_review": "expertos han evaluado esta idea",
-    "expert_has_review": "experto ha evaluado esta idea"
+    "expert_has_review_invalid": "experto ha descalificado esta idea",
+    "expert_has_review": "experto ha evaluado esta idea",
+    "average_viability_revision": "Puntuación de viabilidad media",
+    "average_tech_revision": "Puntuación técnica media",
+    "all_revisions": "Todas las evaluaciones",
+    "total_score": "Puntuación Total",
+    "invalid_idea": "Idea Invalida",
+    "answers": "Respuestas"
   },
   "Cms": {
     "open_link": "Abrir enlace",
