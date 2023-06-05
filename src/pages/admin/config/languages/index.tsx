@@ -5,7 +5,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { useGridApiRef } from '@mui/x-data-grid-premium';
+import { GridActionsCellItem, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
 import { type Language } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
@@ -13,8 +13,11 @@ import { ClassRegistry } from 'superjson/dist/class-registry';
 import { Button } from '@mui/material';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
 
 const ConfigLanguages = () => {
+  const router = useRouter();
+  const deleteFn = api.language.delete.useMutation();
   const t = useTranslations('AdminConfig');
   const Language = api.language.getAll.useQuery();
   const apiRef = useGridApiRef();
@@ -28,9 +31,7 @@ const ConfigLanguages = () => {
     {
       field: 'active',
       headerName: 'Active',
-      renderCell(params) {
-        return <>{params.value === true ? 'YES' : 'NO'}</>;
-      }
+      type: 'boolean'
     },
     {
       field: 'name',
@@ -40,7 +41,12 @@ const ConfigLanguages = () => {
         return <div className={`p-2`}>{params.value ?? ''}</div>;
       }
     },
-    { field: 'abbreviation', headerName: 'Abbreviation' }
+    { field: 'abbreviation', headerName: 'Abbreviation' },
+    { field: 'actions', headerName: 'Actions', type: 'actions',getActions(params) {
+      return [
+      <GridActionsCellItem showInMenu key={"delete"} label="Delete" onClick={() => {deleteFn.mutateAsync(params.row.id).then(()=> router.reload()).catch(err => console.log(err)) } } />
+      ]
+      },}
     
   ];
   const rows = Language.data;

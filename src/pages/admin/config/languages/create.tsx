@@ -55,9 +55,9 @@ function Page() {
           label={t('abbreviation_language')}
           variant="outlined"
           className="my-4 w-full"
-          onChange={(ev) => setName(ev.target.value)}
+          onChange={(ev) => setAbbreviation(ev.target.value)}
         />
-        <FormControlLabel control={<Switch defaultChecked size='small'/>} label={t('active')} />
+        <FormControlLabel control={<Switch value={active} onChange={(ev, val) => setActive(val) }/>} label={t('active')} />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button disabled={!name || !abbreviation} onClick={doSave} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500">
             {t('save_tag')}
