@@ -1,13 +1,12 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { type AlertColor, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
-import { ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import Button from '@/components/ui-component/Button';
 import { useSession } from 'next-auth/react';
-import ViabilityTab from './ViabilityTab';
 import { type FullIdea } from './RevisionModal';
 
 const TechTab = ({

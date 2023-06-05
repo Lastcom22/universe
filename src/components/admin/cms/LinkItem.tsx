@@ -143,7 +143,7 @@ const LinkItem = ({ t, pageId, categories, languages, item, toggleToast, uploadF
               <SimpleTextInput
                 title={t('link_body')}
                 id={lan?.id}
-                changeText={(ev) => setBody((prev) => ({ ...prev, [lan.abbreviation]: ev.target.value }))}
+                changeText={(val) => setBody((prev) => ({ ...prev, [lan.abbreviation]: val }))}
                 placeholder={t('link_body_description')}
                 subtitle={t('max_100_chars')}
               />

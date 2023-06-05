@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type ReactNode, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ExpertAnswer, ExpertFormField, User } from '@prisma/client';

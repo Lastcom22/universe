@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';

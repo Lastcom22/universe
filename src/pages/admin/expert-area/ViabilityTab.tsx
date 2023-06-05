@@ -8,8 +8,7 @@ import {
   Radio,
   RadioGroup,
 } from '@mui/material';
-import TabPanel from '@/components/ui-component/TabPanel';
-import { ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';

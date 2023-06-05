@@ -4,7 +4,7 @@ import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Language, Page, PageToWidget, Widget } from '@prisma/client';
+import type { Language, Page, Widget } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import React, { type ReactElement } from 'react';
