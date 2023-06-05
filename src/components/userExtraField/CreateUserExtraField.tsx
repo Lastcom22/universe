@@ -7,9 +7,13 @@ import { Checkbox, FormControlLabel } from "@mui/material";
 import Button from '@/components/ui-component/Button';
 import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { ExtraFieldType } from "@prisma/client";
+import withPermission, { WithPermissionProps } from "@/hof/withPermission";
+import NotAuthorized from "../ui-component/NotAuthorized";
+import { useTranslations } from "next-intl";
 
-const CreateUserExtraField = () => {
+const CreateUserExtraField = ({ checkPermission } : WithPermissionProps) => {
     const router = useRouter();
+    const t = useTranslations("CreateEditUserExtraFields")
 
     const typeOptions = useMemo(() => {
         return [
@@ -48,18 +52,25 @@ const CreateUserExtraField = () => {
         .catch((err) => console.log(err))
     }
 
+    const isAllowed = checkPermission('create_update_user_extra_field');
+
     return(
         <>
-            <InputText type="search" title="Title" required onChange={(val) => setTitleUserExtraField(val as string)} id='ideaExtraFeld-title' placeholder="text-title" value={titleUserExtraField} />
-            <InputText type="search" title="Identtificattion" required onChange={(val) => setIdentificationUserExtraField(val as string)} id='ideaExtraFeld-identification' placeholder="text-identification" value={identificationUserExtraField} />
-            <InputText type="search" title="Placeholder" onChange={(val) => setPlaceholderUserExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder="text-placeholder" value={placeholderUserExtraField} />
-            <InputText type="search" title="Options" onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder="text-opttons" value={optionsValue} />
-            <SimpleTextInput title="Description" changeText={(val) => setDescriptionUserExtraField(val)} id="ideaExtraField-description" placeholder="Description" textValue={descriptionUserExtraField} />
-            <SelectWithTitle options={typeOptions} id="ideasExtraField-type" label="Type" required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField}/>
-            <FormControlLabel control={<Checkbox onChange={() => setRequireUserExtraField((prev) => !prev)} value={requireUserExtraField} />} label="Required" />
-            <Button label="Send" onClick={() => createUserExtraField().catch((err) => console.log(err))} />
+            {!isAllowed && <NotAuthorized/>}
+            {isAllowed && (
+                <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
+                    <InputText type="search" title={t("title")} required onChange={(val) => setTitleUserExtraField(val as string)} id='ideaExtraFeld-title' placeholder={t("title")} value={titleUserExtraField} />
+                    <InputText type="search" title={t("identification")} required onChange={(val) => setIdentificationUserExtraField(val as string)} id='ideaExtraFeld-identification' placeholder={t("identification")} value={identificationUserExtraField} />
+                    <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholderUserExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholderUserExtraField} />
+                    <InputText type="search" title="Options" onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder="text-opttons" value={optionsValue} />
+                    <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionUserExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionUserExtraField} />
+                    <SelectWithTitle options={typeOptions} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField}/>
+                    <FormControlLabel control={<Checkbox onChange={() => setRequireUserExtraField((prev) => !prev)} value={requireUserExtraField} />} label={t("required")} />
+                    <Button label={t("send")} onClick={() => createUserExtraField().catch((err) => console.log(err))} />
+                </div>
+            )}
         </>
     )
 }
 
-export default CreateUserExtraField;
+export default withPermission(CreateUserExtraField);

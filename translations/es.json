@@ -675,5 +675,25 @@
     "roomRequests": "Solicitudes pendientes",
     "sinceInvitation": "Hace ",
     "timeInvitation": " días"
+  },
+  "CreateEditIdeaExtraFields" : {
+    "title" : "Titulo",
+    "placeholder" : "Placeholder",
+    "description" : "Descripción",
+    "type": "Tipo",
+    "options": "Opciones",
+    "identification": "Identificación",
+    "required": "Requerido",
+    "send": "Enviar"
+  },
+  "CreateEditUserExtraFields" : {
+    "title" : "Title",
+    "placeholder" : "Placeholder",
+    "description" : "Description",
+    "type": "Type",
+    "options": "Options",
+    "identification": "Identification",
+    "required": "Required",
+    "send": "Send"
   }
 }
