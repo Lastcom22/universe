@@ -106,8 +106,8 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
           <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
           <DialogActions>
-            <Button onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
-            <Button primary onClick={doRemove} label={t('remove_repository_item_remove')} />
+            <Button classButton='text-white' onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
+            <Button classButton='text-white' onClick={doRemove} label={t('remove_repository_item_remove')} />
           </DialogActions>
         </Dialog>
       )}
@@ -185,13 +185,14 @@ const RepositoryCategories = ({
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
           <DialogActions>
             <Button onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
-            <Button primary onClick={doRemove} label={t('remove_repository_item_remove')} />
+            <Button classButton='text-white' onClick={doRemove} label={t('remove_repository_item_remove')} />
           </DialogActions>
         </Dialog>
       )}
     </>
   );
 };
+
 
 
 const RepositoryPageEdit = ({
@@ -212,8 +213,7 @@ const RepositoryPageEdit = ({
   return (
     <>
       <Button
-        primary
-        classButton="mb-10"
+        classButton="mb-10 text-white"
         label={t('add_repository_item_btn')}
         onClick={() => {
           router.push(`${id}/repository`).catch((err) => {

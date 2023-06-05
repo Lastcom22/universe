@@ -113,7 +113,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   return (
     <>
       <Button
-        primary
+        classButton='text-white mb-5'
         label={t('add_widget_btn')}
         onClick={() => {
           setOpen(true);
@@ -167,8 +167,8 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose} label={t('add_widget_cancel')} />
-          <Button primary onClick={addWidget} label={t('add_widget_btn')} />
+          <Button classButton='text-white' onClick={handleClose} label={t('add_widget_cancel')} />
+          <Button classButton='text-white' onClick={addWidget} label={t('add_widget_btn')} />
         </DialogActions>
       </Dialog>
     </>

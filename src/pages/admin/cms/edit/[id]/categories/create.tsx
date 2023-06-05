@@ -14,6 +14,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useState, type ReactElement } from 'react';
 import CreateRepositoryItem from '../repository/[item]';
+import React from 'react';
 
 const CreateCategory = ({ languages, pageId }: { languages: Language[], pageId: string }) => {
   const t = useTranslations('AdminCms');
@@ -24,14 +25,14 @@ const CreateCategory = ({ languages, pageId }: { languages: Language[], pageId: 
   const createFn = api.pages.createCategory.useMutation();
 
   const doCreate = () => {
-	createFn.mutateAsync({
-		pageId,
-		translations: Object.keys(name).map((lan) => ({lang: languages.find((l) => l.abbreviation === lan)!.id, title: name[lan]!})),		
-	}).then(() => {
-		router.back()
-	}).catch((err) => {
-		console.error(err)
-	})
+    createFn.mutateAsync({
+      pageId,
+      translations: Object.keys(name).map((lan) => ({ lang: languages.find((l) => l.abbreviation === lan)!.id, title: name[lan]! })),
+    }).then(() => {
+      router.back()
+    }).catch((err) => {
+      console.error(err)
+    })
   }
 
   return (
@@ -52,7 +53,7 @@ const CreateCategory = ({ languages, pageId }: { languages: Language[], pageId: 
           </TabPanel>
         );
       })}
-	  <Button primary label={t('category.create_category')} onClick={() => doCreate()} />
+      <Button classButton='text-white' label={t('category.create_category')} onClick={() => doCreate()} />
     </>
   );
 };
