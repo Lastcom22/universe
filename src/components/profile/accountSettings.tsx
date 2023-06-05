@@ -90,7 +90,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         firstLastName: state.details?.firstLastName ?? '',
         secondLastName: state.details?.secondLastName ?? ''
       }
-    }).then(() => createFields()).catch((err )=> toggleToast(err))
+    }).then(() => createFields()).catch((err )=> toggleToast(err as string))
   };
 
   useEffect(() => {
@@ -126,7 +126,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
           value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
         }
       })
-    ).catch((err) => toggleToast(err))
+    ).catch((err) => toggleToast(err as string))
   };
 
   return (

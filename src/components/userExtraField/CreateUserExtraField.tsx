@@ -38,7 +38,7 @@ const CreateUserExtraField = ({ checkPermission, toggleToast } : WithPermissionP
             type: typeUserExtraField ?? 'STRING'
         })
         .then((val) => router.push(`/userExtraFields/${val.id}/view`))
-        .catch((err) => toggleToast(err))
+        .catch((err) => toggleToast(err as string))
     }
 
     const isAllowed = checkPermission('create_update_user_extra_field');

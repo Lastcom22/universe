@@ -50,7 +50,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
             type: typeIdeaExtraField ?? 'STRING'
         })
         .then((val) => router.push(`/ideaExtraFields/${val.id}/view`))
-        .catch((err) => toggleToast(err))
+        .catch((err) => toggleToast(err as string))
     }
 
     const isAllowed = checkPermission("create_update_idea_extra_fields");
