@@ -1,0 +1,98 @@
+import { LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { api } from '@/utils/api';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import Admin from '..';
+import { useGridApiRef } from '@mui/x-data-grid-premium';
+import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@mui/x-data-grid-premium';
+import { type Karma } from '@prisma/client';
+import Toolbar from '@/components/ui-component/Table/Toolbar';
+import { useRouter } from 'next/router';
+
+const ConfigKarma = () => {
+  const router = useRouter();
+  const Karma = api.karma.getAll.useQuery();
+  const UpdateKarma = api.karma.update.useMutation();
+  const apiRef = useGridApiRef();
+  const initialState = useKeepGroupedColumnsHidden({
+    apiRef,
+    initialState: {}
+  });
+
+  const columns: GridColDef[] = [
+    { field: 'id', headerName: 'ID', width: 240 },
+    {
+      field: 'code',
+      headerName: 'Code',
+      renderCell(params) {
+        return <>{params.value ?? ''}</>;
+      }
+    },
+    {
+      field: 'name',
+      headerName: 'Name',
+      width: 300,
+      editable: true,
+      renderCell(params) {
+        return <div className={`p-2`}>{params.value ?? ''}</div>;
+      }
+    },
+    {
+      field: 'value',
+      headerName: 'Value',
+      width: 300,
+      editable: true,
+      renderCell(params) {
+        return <div className={`p-2`}>{params.value ?? ''}</div>;
+      }
+    },
+
+  ];
+  const rows = Karma.data;
+
+  return (
+    <>
+      <div className="h-full min-h-fit w-full" style={{ height: 800 }}>
+        <DataGridPremium
+          apiRef={apiRef}
+          rows={rows ?? []}
+          loading={Karma.isLoading}
+          columns={columns}
+          processRowUpdate={(newRow) => {
+            const nRow = newRow as Karma
+            console.log(nRow)
+            UpdateKarma.mutateAsync({
+              id: nRow.id,
+              name: nRow.name, 
+              value: Number(nRow.value),
+            })
+            .then(() => router.reload())
+            .catch((err) => console.log(err))
+          }}
+          initialState={initialState}
+          pagination
+          checkboxSelection
+          components={{ Toolbar: Toolbar }}
+        />
+      </div>
+    </>
+  );
+};
+
+export default ConfigKarma;
+ConfigKarma.messages = ['ConfigKarma', ...Admin.messages, ...Layout.messages];
+ConfigKarma.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, ConfigKarma.messages);
+
+  return {
+    props: {
+      messages
+    }
+  };
+}

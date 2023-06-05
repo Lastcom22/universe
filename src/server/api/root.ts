@@ -18,6 +18,8 @@ import { permissionRouter } from "./routers/permissions";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
 import { citiesRouter } from "./routers/cities";
+import { karmaRouter } from "./routers/karma";
+import { userToKarmaRouter } from "./routers/userToKarma";
 /**
  * This is the primary router for your server.
  *
@@ -44,6 +46,8 @@ export const appRouter = createTRPCRouter({
   invitationRooms: inivitationRoomRouter,
   userDetails: userDetailsRouter,
   cities: citiesRouter,
+  karma: karmaRouter,
+  userToKarma: userToKarmaRouter,
 });
 
 // export type definition of API

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
-import { IdeaState } from '@prisma/client';
+import addKarmaPoints from '@/utils/karma/karma-points';
+import { IdeaState, PrismaClient } from '@prisma/client';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -112,7 +113,6 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { categoryId, roomId, languageId, tags, authors, languagesInfo, ...data } = input;
-
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -186,9 +186,13 @@ export const ideasRouter = createTRPCRouter({
           }
         : idea;
 
+      void addKarmaPoints(ctx as unknown as PrismaClient, ctx.session.user.id, 'k-create-idea')
+      
       return ctx.prisma.idea.create({
         data: { ...ideaWithRoom }
       });
+
+      
     }),
   updateWithContribution: protectedProcedure
     .input(

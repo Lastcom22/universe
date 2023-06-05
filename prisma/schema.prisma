@@ -68,6 +68,8 @@ model User {
   languages          Language[]
   roomInvitation     RoomInvitation[]
   extraFields        ValueExtraField[]
+  totalKarma         Int?
+  karmaHistoric      UserToKarma[]
 }
 
 model UserDetails {
@@ -386,6 +388,24 @@ model Tags {
   id        String @id @default(cuid())
   name      String
   color     String
+}
+
+model Karma {
+  id         String @id @default(cuid())
+  name       String
+  value      Int
+  code       String
+  userKarmas UserToKarma[]
+}
+
+model UserToKarma {
+  id         String @id @default(cuid())
+  userId     String
+  user       User @relation(fields: [userId], references: [id])
+  karmaId    String
+  karma      Karma @relation(fields: [karmaId], references: [id])
+
+  createdAt  DateTime @default(now())
 }
 
 enum ContestVisibility {

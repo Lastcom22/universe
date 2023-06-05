@@ -27,7 +27,8 @@
       "home": "Home",
       "cities": "Cities",
       "tags": "Tags",
-      "language": "Languages"
+      "language": "Languages",
+      "karma": "Karma"
     },
     "ProfileSection": {
       "admin-area": "Admin Area",
