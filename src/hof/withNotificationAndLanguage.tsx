@@ -104,7 +104,6 @@ const withNotificationAndLanguage = <P extends WithNotificationAndLanguageProps 
 
     const { data: userData, isLoading } = api.users.getAll.useQuery({ where: JSON.parse(userQuery.length > 0 ? userQuery : "{}") as unknown as FilterUsers });
     const [users, totalUsers] = isLoading ? [[], 0] : userData ?? [[], 0];
-    console.log({users})
     const language = getLanguageId();
 
     const info = useMemo(() => {
