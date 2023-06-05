@@ -15,7 +15,6 @@ const CreateTag = ({toggleToast}: WithSnackbarProps) => {
   const saveFn = api.tag.create.useMutation();
 
   const doSave = () => {
-    console.log({ name, color });
     
     saveFn
       .mutateAsync({
