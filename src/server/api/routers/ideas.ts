@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { IdeaState } from '@prisma/client';
+import createIdeaLog from '@/utils/logs/createIdeaLog';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -13,26 +15,28 @@ export const ideasRouter = createTRPCRouter({
             .object({
               AND: z.array(
                 z.object({
-                  ideaInfo: z.object({
-                    some: z.object({
-                      OR: z
-                        .array(
-                          z.object({
-                            title: z
-                              .object({
-                                contains: z.string().optional()
-                              })
-                              .optional(),
-                            description: z
-                              .object({
-                                contains: z.string().optional()
-                              })
-                              .optional()
-                          })
-                        )
-                        .optional()
+                  ideaInfo: z
+                    .object({
+                      some: z.object({
+                        OR: z
+                          .array(
+                            z.object({
+                              title: z
+                                .object({
+                                  contains: z.string().optional()
+                                })
+                                .optional(),
+                              description: z
+                                .object({
+                                  contains: z.string().optional()
+                                })
+                                .optional()
+                            })
+                          )
+                          .optional()
+                      })
                     })
-                  }).optional(),
+                    .optional(),
                   statusId: z.string().optional()
                 })
               )
@@ -185,9 +189,12 @@ export const ideasRouter = createTRPCRouter({
             }
           }
         : idea;
-
-      return ctx.prisma.idea.create({
-        data: { ...ideaWithRoom }
+      return ctx.prisma.$transaction(async (tx) => {
+        const ideaCreated = await tx.idea.create({
+          data: { ...ideaWithRoom }
+        });
+        createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
+        return ideaCreated;
       });
     }),
   updateWithContribution: protectedProcedure
@@ -219,7 +226,6 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
-
       const idea = {
         ...data,
         createdBy: {
@@ -266,38 +272,51 @@ export const ideasRouter = createTRPCRouter({
         }
       };
 
-      //There is no upsertMany so we have to delete all of them and createMany
-      await ctx.prisma.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+      return ctx.prisma.$transaction(async (tx) => {
+        const oldIdea = await tx.idea.findUnique({ where: { id: id } });
 
-      await ctx.prisma.idea.update({
-        data: {
-          categoryId: categoryId,
-          languageId: languageId,
-          state: data.state,
-          image: data.image,
-          attachments: data.attachments,
-          tags: idea.tags,
-          authors: idea.authors,
-          ideaInfo: {
-            createMany: {
-              data: languagesInfo.map((lang) => {
-                return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
-              })
+        //There is no upsertMany so we have to delete all of them and createMany
+        await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+
+        const ideaUpdated = await tx.idea.update({
+          data: {
+            categoryId: categoryId,
+            languageId: languageId,
+            state: data.state,
+            image: data.image,
+            attachments: data.attachments,
+            tags: idea.tags,
+            authors: idea.authors,
+            ideaInfo: {
+              createMany: {
+                data: languagesInfo.map((lang) => {
+                  return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
+                })
+              }
             }
+          },
+          where: {
+            id: id
           }
-        },
-        where: {
-          id: id
-        }
-      });
+        });
 
-      return ctx.prisma.comment.update({
-        data: {
-          accepted: true
-        },
-        where: {
-          id: contributionId
-        }
+        const returnValue = tx.comment.update({
+          data: {
+            accepted: true
+          },
+          where: {
+            id: contributionId
+          }
+        });
+
+        createIdeaLog({tx: tx,
+          oldFields: JSON.stringify(oldIdea),
+          newFields: JSON.stringify(ideaUpdated),
+          ideaId: id,
+          userId: ctx.session.user.id
+        });
+
+        return returnValue;
       });
     }),
   increaseViews: protectedProcedure
