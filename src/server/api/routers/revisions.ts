@@ -4,9 +4,10 @@ import { ExpertFormType } from '@prisma/client';
 
 export const revisionRouter = createTRPCRouter({
   getViabilityForm: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.expertForm.findUniqueOrThrow({
+    return ctx.prisma.expertForm.findFirst({
       where: {
-        type: ExpertFormType.VIABILITY
+        type: ExpertFormType.VIABILITY,
+        active: true
       },
       include: {
         questions: {
@@ -18,9 +19,10 @@ export const revisionRouter = createTRPCRouter({
     });
   }),
   getTechForm: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.expertForm.findUniqueOrThrow({
+    return ctx.prisma.expertForm.findFirst({      
       where: {
-        type: ExpertFormType.TECH
+        type: ExpertFormType.TECH,
+        active: true
       },
       include: {
         questions: {
@@ -64,6 +66,18 @@ export const revisionRouter = createTRPCRouter({
           questionId: input.questionId
         }
       });
+    }),
+  activateForm: protectedProcedure
+    .input(z.object({id:z.string(), active: z.boolean().optional()}))
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.expertForm.update({
+        data: {
+          active: input.active ?? true
+        },
+        where: {
+          id: input.id
+        }
+      })
     }),
   submitReview: protectedProcedure
     .input(z.array(z.object({

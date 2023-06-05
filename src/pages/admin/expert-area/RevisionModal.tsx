@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable react-hooks/exhaustive-deps */
 import {
   type AlertColor,
   Dialog,
@@ -11,7 +13,7 @@ import {
   Tabs
 } from '@mui/material';
 import TabPanel from '@/components/ui-component/TabPanel';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
@@ -19,7 +21,9 @@ import type {
   Category,
   Comment,
   ExpertAnswer,
+  ExpertForm,
   ExpertFormField,
+  ExpertFormQuestion,
   Idea,
   IdeaTag,
   IdeaToLanguage,
@@ -32,7 +36,7 @@ import Button from '@/components/ui-component/Button';
 import withSnackbar from '@/hoc/withSnackbar';
 import { useSession } from 'next-auth/react';
 
-const GeneralTab = ({ idea }: { idea: FullIdea; }) => {
+const GeneralTab = ({ idea }: { idea: FullIdea }) => {
   const t = useTranslations('AdminExpertArea');
   const { data: categories, isLoading: isLoadingCategories } = api.category.getAll.useQuery();
   const [category, setCategory] = useState(idea?.categoryId ?? '');
@@ -58,14 +62,8 @@ const GeneralTab = ({ idea }: { idea: FullIdea; }) => {
   );
 };
 
-const TechTab = ({
-  idea,
-  toggleToast
-}: {
-  idea: FullIdea;
-  toggleToast: (msg: string, sev?: AlertColor) => void;
-}) => {
-  const { data: form, refetch } = api.revision.getTechForm.useQuery();
+const TechTab = ({ idea, toggleToast }: { idea: FullIdea; toggleToast: (msg: string, sev?: AlertColor) => void }) => {
+  const { data: form, isLoading, refetch } = api.revision.getTechForm.useQuery();
   const t = useTranslations('AdminExpertArea');
   const [techOptions, setTechOptions] = useState<{ [key: string]: string | null }>({});
   const addRevision = api.revision.submitReview.useMutation();
@@ -101,7 +99,7 @@ const TechTab = ({
       )
       .then(() => {
         toggleToast(t('revision_added'), 'success');
-        return refetch()
+        return refetch();
       })
       .catch((err) => {
         console.error(err);
@@ -109,15 +107,18 @@ const TechTab = ({
       });
   };
 
-  if (!form) {
+  if (!form && isLoading) {
     return <Loader />;
+  }
+  if (!isLoading && !form) {
+    return <>{t('no_active_form')}</>;
   }
 
   return (
     <div>
-      <h2>{form.name}</h2>
+      <h2>{form!.name}</h2>
       <div className="my-5 flex w-full justify-center gap-10">
-        {form.questions.map((q) => {
+        {form!.questions.map((q) => {
           return (
             <div key={q.id} className={'flex-1'}>
               <FormControl>
@@ -128,7 +129,7 @@ const TechTab = ({
                     setTechOptions((prev) => ({ ...prev, [q.id]: val }));
                   }}
                 >
-                  {q.fields.map((f) => {
+                  {q.fields.sort((a, b) => b.weight - a.weight).map((f) => {
                     return <FormControlLabel key={f.id} control={<Radio />} label={f.name} value={f.id} />;
                   })}
                 </RadioGroup>
@@ -142,14 +143,8 @@ const TechTab = ({
   );
 };
 
-const ViabilityTab = ({
-  idea,
-  toggleToast
-}: {
-  idea: FullIdea;
-  toggleToast: (msg: string, sev?: AlertColor) => void;
-}) => {
-  const { data: form, refetch } = api.revision.getViabilityForm.useQuery();
+const ViabilityTab = ({ idea, toggleToast }: { idea: FullIdea; toggleToast: (msg: string, sev?: AlertColor) => void }) => {
+  const { data: form, isLoading, refetch } = api.revision.getViabilityForm.useQuery();
   const t = useTranslations('AdminExpertArea');
   const [viabilityOptions, setViabilityOptions] = useState<{ [key: string]: string | null }>({});
   const addRevision = api.revision.submitReview.useMutation();
@@ -185,7 +180,7 @@ const ViabilityTab = ({
       )
       .then(() => {
         toggleToast(t('revision_added'), 'success');
-        return refetch()
+        return refetch();
       })
       .catch((err) => {
         console.error(err);
@@ -193,15 +188,18 @@ const ViabilityTab = ({
       });
   };
 
-  if (!form) {
+  if (!form && isLoading) {
     return <Loader />;
+  }
+  if (!isLoading && !form) {
+    return <>{t('no_active_form')}</>;
   }
 
   return (
     <div>
-      <h2>{form.name}</h2>
+      <h2>{form!.name}</h2>
       <div className="my-5 flex w-full justify-center gap-10">
-        {form.questions.map((q) => {
+        {form!.questions.map((q) => {
           return (
             <div key={q.id} className={'flex-1'}>
               <FormControl>
@@ -212,7 +210,7 @@ const ViabilityTab = ({
                     setViabilityOptions((prev) => ({ ...prev, [q.id]: val }));
                   }}
                 >
-                  {q.fields.map((f) => {
+                  {q.fields.sort((a, b) => b.weight - a.weight).map((f) => {
                     return <FormControlLabel key={f.id} control={<Radio />} label={f.name} value={f.id} />;
                   })}
                 </RadioGroup>
@@ -235,26 +233,99 @@ type FullIdea = Idea & {
   userInteractions: IdeaToUser[];
   tags: IdeaTag[];
   authors: User[];
-  revisions: (ExpertAnswer & { expertField: ExpertFormField })[];
+  revisions: (ExpertAnswer & {
+    expertField: ExpertFormField & { questions: ExpertFormQuestion & { form: ExpertForm & { questions: ExpertFormQuestion[] } } };
+  })[];
+};
+
+const calculateAverage = (
+  totalUsers: number,
+  formAnswers: (ExpertAnswer & {
+    expertField: ExpertFormField & { questions: ExpertFormQuestion & { form: ExpertForm & { questions: ExpertFormQuestion[] } } };
+  })[]
+) => {
+
+  return (
+    (formAnswers.reduce((acc, item) => {
+      const sw = item.expertField.questions.form.questions.reduce((total, w) => total + w.weight,0)
+      const swv = item.expertField.weight * item.expertField.questions.weight
+      const weightOfQ = item.expertField.questions.weight * 100 / sw
+      console.log({sw, swv, weightOfQ, qw: item.expertField.weight});
+      return acc + (swv* weightOfQ);
+    }, 0) *
+    totalUsers
+    )
+  );
+};
+
+const Revisions = ({ idea }: { idea: FullIdea }) => {
+  const t = useTranslations('AdminExpertArea');
+
+  const revisions = useMemo(
+    () =>
+      idea.revisions.reduce(
+        (acc, item) => ({ ...acc, [item.userId]: [...(acc.hasOwnProperty(item.userId) ? acc[item.userId]! : []), item] }),
+        {} as {
+          [key: string]: (ExpertAnswer & {
+            expertField: ExpertFormField & { questions: ExpertFormQuestion & { form: ExpertForm & { questions: ExpertFormQuestion[] } } };
+          })[];
+        }
+      ),
+    [idea]
+  );
+
+  const totalRevisions = useMemo(() => Object.keys(revisions).length, [revisions]);
+  const viabilityAverage = useMemo(() => {
+    const viabilityRevisions = idea.revisions.reduce((acc, item) => {
+      if (item.type !== 'VIABILITY') return acc;
+      return [...acc, item];
+    }, [] as (ExpertAnswer & { expertField: ExpertFormField & { questions: ExpertFormQuestion & { form: ExpertForm & { questions: ExpertFormQuestion[] } } } })[]);
+
+    const totalViabilityRevisions = Object.keys(
+      viabilityRevisions.reduce((acc, item) => ({ ...acc, [item.userId]: item.userId }), {} as { [key: string]: string })
+    ).length;
+
+    return calculateAverage(totalViabilityRevisions, viabilityRevisions);
+  }, [revisions]);
+  
+  const techAverage = useMemo(() => {
+    const techRevisions = idea.revisions.reduce((acc, item) => {
+      if (item.type !== 'TECH') return acc;
+      return [...acc, item];
+    }, [] as (ExpertAnswer & { expertField: ExpertFormField & { questions: ExpertFormQuestion & { form: ExpertForm & { questions: ExpertFormQuestion[] } } } })[]);
+
+    const totalViabilityRevisions = Object.keys(
+      techRevisions.reduce((acc, item) => ({ ...acc, [item.userId]: item.userId }), {} as { [key: string]: string })
+    ).length;
+
+    return calculateAverage(totalViabilityRevisions, techRevisions);
+  }, [revisions]);
+
+  console.log({techAverage,viabilityAverage});
+  return (
+    <>
+      <p>
+        {totalRevisions} {totalRevisions > 1 ? t('experts_have_review') : t('expert_has_review')}
+      </p>
+    </>
+  );
 };
 
 const RevisionModal = ({
   open,
   evaluatingIdea,
-  evaluateIdea,
   setOpen,
   toggleToast
 }: {
   open: boolean;
   evaluatingIdea: string | null;
-  evaluateIdea: (id: string) => void;
   setOpen: (opn: boolean) => void;
   toggleToast: (msg: string, sev?: AlertColor) => void;
 }) => {
   const [evaluationTab, setEvalutaionTab] = useState(0);
   const t = useTranslations('AdminExpertArea');
 
-  const { data, isLoading } = api.ideas.get.useQuery({ id: evaluatingIdea ?? '' });
+  const { data, isLoading } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
 
   return (
     <Dialog
@@ -271,6 +342,7 @@ const RevisionModal = ({
           <Tab label={t('general')} />
           <Tab label={t('viability_revision')} />
           <Tab label={t('tech_revision')} />
+          <Tab label={t('revisions')} />
           <Tab label={t('comment_historic')} />
           <Tab label={t('historic')} />
         </Tabs>
@@ -287,9 +359,13 @@ const RevisionModal = ({
           {data && <TechTab idea={data} toggleToast={toggleToast} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={3}>
-          comment
+          {isLoading && <Loader />}
+          {data && <Revisions idea={data} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={4}>
+          comment
+        </TabPanel>
+        <TabPanel value={evaluationTab} index={5}>
           historic
         </TabPanel>
       </DialogContent>

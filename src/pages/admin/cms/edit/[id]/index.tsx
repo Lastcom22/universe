@@ -40,7 +40,7 @@ const EditPage = ({
       </div>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <h1 className='mb-10'>{page.title}</h1>
-        {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} />}
+        {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
       </div>
     </>

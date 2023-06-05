@@ -698,7 +698,9 @@
     "add_new_question": "Añadir nueva pregunta",
     "weight": "Peso",
     "name": "Nombre",
-    "create_new_field": "Crear nueva opción"
+    "create_new_field": "Crear nueva opción",
+    "activate": "Activar",
+    "deactivate": "Desactivar"
   },
   "AdminExpertArea": {
     "category": "Categoría",
@@ -706,10 +708,14 @@
     "viability_revision": "Eval. Viabilidad",
     "tech_revision": "Eval. Técnica",
     "comment_historic": "Histórico Comentarios",
+    "revisions": "Evaluaciones",
     "historic": "Histórico",
     "modify": "Modificar",
     "save": "Evaluar",
-    "revision_added": "Evaluación añadida"
+    "revision_added": "Evaluación añadida",
+    "no_active_form": "No hay formularios activos",
+    "experts_have_review": "expertos han evaluado esta idea",
+    "expert_has_review": "experto ha evaluado esta idea"
   },
   "Cms": {
     "open_link": "Abrir enlace",

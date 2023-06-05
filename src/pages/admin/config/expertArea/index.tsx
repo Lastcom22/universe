@@ -2,6 +2,7 @@ import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
+import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
 import {
   DataGridPremium,
@@ -12,13 +13,17 @@ import {
 } from '@mui/x-data-grid-premium';
 import type { ExpertForm } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { type ReactElement } from 'react';
 import Admin from '..';
 
 const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
   const apiRef = useGridApiRef();
+  const t = useTranslations('AdminConfig');
   const router = useRouter();
+  const activate = api.revision.activateForm.useMutation();
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -37,7 +42,21 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
     });
   };
 
-  const columns: GridColDef[] = [
+  const doActivate = (id: string) => {
+    activate
+      .mutateAsync({
+        id,
+        active: !forms.find((f) => f.id === id)!.active
+      })
+      .then(() => {
+        return router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  const columns: GridColDef<ExpertForm>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     { field: 'name', headerName: 'Name', width: 200, pinnable: true },
     { field: 'type', headerName: 'Type', width: 200, pinnable: true },
@@ -46,6 +65,14 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
+        <GridActionsCellItem
+          showInMenu
+          key={'activate'}
+          label={params.row.active ? t('deactivate') : t('activate')}
+          onClick={() => {
+            doActivate(params.id as string);
+          }}
+        />,
         <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/config/expertArea/${params.id}/edit`)} />
       ]
     }

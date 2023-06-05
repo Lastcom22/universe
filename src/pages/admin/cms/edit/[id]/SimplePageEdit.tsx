@@ -1,22 +1,28 @@
+import { FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import Button from '@/components/ui-component/Button';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
-import { Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogTitle, Tab, Tabs } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef } from '@mui/x-data-grid-premium';
-import type { Page, PageToWidget, Widget } from '@prisma/client';
+import type { Language, Page, PageToWidget, Widget } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useMemo, useState } from 'react';
+import PageDetails from './PageDetails';
+import { type Repository } from './RepositoryPageEdit';
 
 export type WidgetType = PageToWidget & { widget: Widget };
-type PageType = Page & { widgets: WidgetType[] };
+type PageType = Page & Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] };
 
-const SimplePageEdit = ({ id, page, widgets }: { id: string; page: PageType; widgets: Widget[] }) => {
+const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: PageType; widgets: Widget[]; languages: Language[] }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const update = api.pages.update.useMutation();
   const updateWidget = api.pages.updateWidget.useMutation();
 
+  const [tab, setTab] = useState(0);
+  const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [widgetId, setWidgetId] = useState<string>('-1');
 
@@ -113,31 +119,43 @@ const SimplePageEdit = ({ id, page, widgets }: { id: string; page: PageType; wid
           setOpen(true);
         }}
       />
-      <DataGridPremium
-        columns={columns}
-        rows={formattedRows}
-        processRowUpdate={(newRow) => {
-          const castedRow = newRow as WidgetType & { id: string };
-          if (isNaN(castedRow.position)) {
-            return;
-          }
-          updateWidget
-            .mutateAsync({
-              id: castedRow.pageId,
-              widgetId: castedRow.widgetId,
-              position: castedRow.position
-            })
-            .then(() => {
-              router.reload();
-            })
-            .catch((err) => {
-              console.error(err);
-            });
-        }}
-        onProcessRowUpdateError={(err) => {
-          console.log(err);
-        }}
-      />
+      <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
+        <Tab label={t('content')} />
+        <Tab label={t('details')} />
+      </Tabs>
+      <TabPanel value={tab} index={0} className="h-full">
+        <div className="" style={{ height: 800 }}>
+          <DataGridPremium
+            columns={columns}
+            rows={formattedRows}
+            processRowUpdate={(newRow) => {
+              const castedRow = newRow as WidgetType & { id: string };
+              if (isNaN(castedRow.position)) {
+                return;
+              }
+              updateWidget
+                .mutateAsync({
+                  id: castedRow.pageId,
+                  widgetId: castedRow.widgetId,
+                  position: castedRow.position
+                })
+                .then(() => {
+                  router.reload();
+                })
+                .catch((err) => {
+                  console.error(err);
+                });
+            }}
+            onProcessRowUpdateError={(err) => {
+              console.log(err);
+            }}
+          />
+        </div>
+      </TabPanel>
+      <TabPanel value={tab} index={1}>
+        <PageDetails page={page} setLoading={setLoading} id={id} languages={languages} />
+      </TabPanel>
+
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle>{t('add_widget_title')}</DialogTitle>
         <DialogContent>

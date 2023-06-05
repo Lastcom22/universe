@@ -8,24 +8,22 @@ import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { prisma } from '@/server/db';
-import type { Category, Idea, IdeaToLanguage, Language, LifeCycle } from '@prisma/client';
+import type { Category, ExpertAnswer, ExpertFormField, ExpertFormQuestion, Idea, IdeaToLanguage, Language, LifeCycle } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-
-import { useTranslations } from 'next-intl';
 import RevisionModal from './RevisionModal';
 
 type FullIdea = Idea & {
   ideaInfo: (IdeaToLanguage & {
-    language: Language
-  })[],
-  status: LifeCycle
-  category: Category
-}
+    language: Language;
+  })[];
+  status: LifeCycle;
+  category: Category;
+  revisions: ({expertField: ExpertFormField & {question: ExpertFormQuestion}} & ExpertAnswer)[]
+};
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
-  const [open, setOpen] = useState(false)
-  const t = useTranslations('AdminExpertArea')
-  const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null)
+  const [open, setOpen] = useState(false);
+  const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
 
   const evaluations = {
     data: [],
@@ -49,9 +47,9 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const localize = useLocalizeOrDefault();
 
   const evaluateIdea = (id: string) => {
-    setEvaluatingIdea(id)
-    setOpen(true)
-  }
+    setEvaluatingIdea(id);
+    setOpen(true);
+  };
 
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
@@ -62,7 +60,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        return localize<IdeaToLanguage & {language: Language}>(params.row).title;
+        return localize<IdeaToLanguage & { language: Language }>(params.row).title;
       }
     },
     {
@@ -85,21 +83,31 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     },
     {
       field: 'createdAt',
-      headerName: "Created at",
+      headerName: 'Created at',
       filterable: true,
       renderCell(params) {
-          return formatter.format(params.row.createdAt)
-      },
+        return formatter.format(params.row.createdAt);
+      }
+    },
+    {
+      field: 'hasE'
     },
     {
       field: 'actions',
-      headerName: "Actions",
-      type: "actions",
+      headerName: 'Actions',
+      type: 'actions',
       getActions(params) {
-          return [
-            <GridActionsCellItem showInMenu key={"evaluate"} label="Evaluate" onClick={() => {evaluateIdea(params.row.id)}} />
-          ]
-      },
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={'evaluate'}
+            label="Evaluate"
+            onClick={() => {
+              evaluateIdea(params.row.id);
+            }}
+          />
+        ];
+      }
     }
   ];
 
@@ -120,7 +128,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
           components={{ Toolbar: Toolbar }}
         />
       </div>
-      <RevisionModal open={open} evaluateIdea={evaluateIdea} evaluatingIdea={evaluatingIdea} setOpen={setOpen}/>
+      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} />
     </>
   );
 };
@@ -142,7 +150,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       status: true,
-      category: true
+      category: true,
+      
     }
   });
 
@@ -150,7 +159,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       ideas: ideas.map((idea) => {
-        return { ...idea, createdAt: idea.createdAt.getTime(), updatedAt: idea.updatedAt.getTime() };
+        return { 
+          ...idea, 
+          createdAt: idea.createdAt.getTime(), 
+          updatedAt: idea.updatedAt.getTime()
+        };
       })
     }
   };

@@ -76,7 +76,7 @@ export const ideasRouter = createTRPCRouter({
         })
       ]);
     }),
-  get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+  getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {
@@ -93,10 +93,40 @@ export const ideasRouter = createTRPCRouter({
         ideaInfo: true,
         revisions: {
           include: {
-            expertField: true,
+            expertField: {
+              include: {
+                questions: {
+                  include: {
+                    form: {
+                      include: {
+                        questions: true
+                      }
+                    }
+                  }
+                }
+              },
+            },
             user: true
           }
         }
+      }
+    });
+  }),
+  get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+    if (!input.id) return null
+    return ctx.prisma.idea.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        category: true,
+        status: true,
+        comments: true,
+        userInteractions: true,
+        createdBy: true,
+        authors: true,
+        tags: true,
+        ideaInfo: true,
       }
     });
   }),

@@ -701,15 +701,21 @@
     "tech_revision": "Tech Rev.",
     "comment_historic": "Commentary Historic",
     "historic": "Historic",
+    "revisions": "Revisions",
     "modify": "Modify",
     "save": "Revise",
-    "revision_added": "Revision added"
+    "revision_added": "Revision added",
+    "no_active_form": "No active forms",
+    "experts_have_review": "experts have revised this idea",
+    "expert_has_review": "expert has revised this idea"
   },
   "AdminConfig": {
     "add_new_question": "Add new question",
     "weight": "Weight",
     "name": "Name",
-    "create_new_field": "Create new field"
+    "create_new_field": "Create new field",
+    "activate": "Activate",
+    "deactivate": "Deactivate"
   },
   "Cms": {
     "open_link": "Open Link",
