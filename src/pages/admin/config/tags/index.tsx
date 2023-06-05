@@ -5,12 +5,13 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { GridActionsCellItem, useGridApiRef } from '@mui/x-data-grid-premium';
+import { GridActionsCellItem, type GridRenderCellParams, type GridRowParams, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { Button, Chip, Link } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import { type Tags } from '@prisma/client';
 
 
 const ConfigTags = () => {
@@ -33,13 +34,15 @@ const ConfigTags = () => {
       field: 'name',
       headerName: tname,
       width: 300,
-      renderCell(params) {
+      renderCell(params: GridRenderCellParams<Tags>) {
         return (
-          <Chip label={params.value} style={{ backgroundColor: params.row.color }} />
+          <Chip 
+          label={params.value as string} 
+          style={{ backgroundColor: params.row.color }} />
         );
       }
     },
-    { field: 'actions', headerName: tactions, type: 'actions',getActions(params) {
+    { field: 'actions', headerName: tactions, type: 'actions',getActions(params: GridRowParams<Tags>) {
       return [
       <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => {deleteFn.mutateAsync(params.row.id).then(()=> router.reload()).catch(err => console.log(err)) } } />
       ]

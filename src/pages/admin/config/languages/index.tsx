@@ -5,13 +5,14 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { GridActionsCellItem, useGridApiRef } from '@mui/x-data-grid-premium';
+import { GridActionsCellItem, type GridRowParams, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { Button } from '@mui/material';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import { type Language } from '@prisma/client';
 
 const ConfigLanguages = () => {
   const router = useRouter();
@@ -44,7 +45,7 @@ const ConfigLanguages = () => {
       }
     },
     { field: 'abbreviation', headerName: tabbreviation },
-    { field: 'actions', headerName: tactions, type: 'actions',getActions(params) {
+    { field: 'actions', headerName: tactions, type: 'actions',getActions(params: GridRowParams<Language>) {
       return [
       <GridActionsCellItem showInMenu key={"activate"} label={t('activate')} onClick={() => {activateFn.mutateAsync({active:!params.row.active, id:params.row.id }).then(()=> router.reload()).catch(err => console.log(err)) } } />
       ]

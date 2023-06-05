@@ -5,7 +5,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { GridActionsCellItem, useGridApiRef } from '@mui/x-data-grid-premium';
+import { GridActionsCellItem, type GridRowParams, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
 import { type Cities } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
@@ -45,7 +45,15 @@ const ConfigCities = () => {
     { field: 'longitude', headerName: tlongitude },
     { field: 'actions', headerName: tactions, type: 'actions',getActions(params) {
       return [
-      <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => {deleteFn.mutateAsync(params.row.id).then(()=> router.reload()).catch(err => console.log(err)) } } />
+      <GridActionsCellItem 
+          showInMenu 
+          key={"delete"} 
+          label={t('delete')} 
+          onClick={() => {
+              const row = params.row as GridRowParams<Cities>
+              deleteFn.mutateAsync((row.id as string))
+              .then(()=> router.reload()).catch(err => console.log(err)) 
+            }} />
       ]
       },}
   ];
