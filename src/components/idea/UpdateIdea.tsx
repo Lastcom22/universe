@@ -28,7 +28,7 @@ import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
 import InputText from '../ui-component/InputText';
 
-interface extraFields {
+interface ExtraFields {
   ideaExtraFieldId: string,
   value: string,
   type: ExtraFieldType,
@@ -54,7 +54,7 @@ const UpdateIdea = ({
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id })
   const { data: ideaExtraFelds } = api.ideaExtraField.getAll.useQuery();
 
-  const [extraField, setExtraField] = useState<extraFields[]>([]);
+  const [extraField, setExtraField] = useState<ExtraFields[]>([]);
 
   const dialogRef = useRef();
   const [open, setOpen] = React.useState(false);
@@ -74,7 +74,7 @@ const UpdateIdea = ({
 
   useEffect(() => {
     if (valuesExtraFromIdeas) {
-      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId , value: val.value, type: ideaExtraFelds?.find((item) => item.id === val.ideaExtraFieldId)?.type } as extraFields }))
+      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId , value: val.value, type: ideaExtraFelds?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFields }))
     }
   }, [valuesExtraFromIdeas, ideaExtraFelds])
 
@@ -391,13 +391,13 @@ const UpdateIdea = ({
                   type={extra.type === ExtraFieldType.STRING ? "search" : "number"} 
                   title={extra.title} 
                   required={extra.required} 
-                  onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as extraFields[])} 
+                  onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as ExtraFields[])} 
                   id={`extra-field-${extra.id}`} 
                   placeholder={extra.placeholder ?? ''} 
                   value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
                 }
                 if (extra.type === ExtraFieldType.BOOLEAN) {
-                  return <FormControlLabel key={`extraField-${extra.id}`} control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }] as extraFields[])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
+                  return <FormControlLabel key={`extraField-${extra.id}`} control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }] as ExtraFields[])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
                 }
                 if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
                   return <Autocomplete
