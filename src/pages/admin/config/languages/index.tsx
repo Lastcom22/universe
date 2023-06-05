@@ -17,7 +17,7 @@ import { useRouter } from 'next/router';
 
 const ConfigLanguages = () => {
   const router = useRouter();
-  const deleteFn = api.language.delete.useMutation();
+  const activateFn = api.language.activate.useMutation();
   const t = useTranslations('AdminConfig');
   const Language = api.language.getAll.useQuery();
   const apiRef = useGridApiRef();
@@ -25,26 +25,30 @@ const ConfigLanguages = () => {
     apiRef,
     initialState: {}
   });
+  const tname = t('name')
+  const tactions = t('actions')
+  const tactive = t('active')
+  const tabbreviation = t('abbreviation')
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 240 },
     {
       field: 'active',
-      headerName: 'Active',
+      headerName: tactive,
       type: 'boolean'
     },
     {
       field: 'name',
-      headerName: 'Name',
+      headerName: tname,
       width: 300,
       renderCell(params) {
         return <div className={`p-2`}>{params.value ?? ''}</div>;
       }
     },
-    { field: 'abbreviation', headerName: 'Abbreviation' },
-    { field: 'actions', headerName: 'Actions', type: 'actions',getActions(params) {
+    { field: 'abbreviation', headerName: tabbreviation },
+    { field: 'actions', headerName: tactions, type: 'actions',getActions(params) {
       return [
-      <GridActionsCellItem showInMenu key={"delete"} label="Delete" onClick={() => {deleteFn.mutateAsync(params.row.id).then(()=> router.reload()).catch(err => console.log(err)) } } />
+      <GridActionsCellItem showInMenu key={"activate"} label={t('activate')} onClick={() => {activateFn.mutateAsync({active:!params.row.active, id:params.row.id }).then(()=> router.reload()).catch(err => console.log(err)) } } />
       ]
       },}
     

@@ -5,33 +5,46 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { useGridApiRef } from '@mui/x-data-grid-premium';
+import { GridActionsCellItem, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
 import { type Tags } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { ClassRegistry } from 'superjson/dist/class-registry';
 import { Button, Chip, Link } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+
 
 const ConfigTags = () => {
+  const router = useRouter();
   const t = useTranslations('AdminConfig');
+  const deleteFn = api.tag.delete.useMutation();
   const tags = api.tag.getAll.useQuery();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {}
   });
+  const tname = t('name')
+  const tactions = t('actions')
+
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 240 },
     {
       field: 'name',
-      headerName: 'Name',
+      headerName: tname,
       width: 300,
       renderCell(params) {
         return (
           <Chip label={params.value} style={{ backgroundColor: params.row.color }} />
         );
+      }
+    },
+    { field: 'actions', headerName: tactions, type: 'actions',getActions(params) {
+      return [
+      <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => {deleteFn.mutateAsync(params.row.id).then(()=> router.reload()).catch(err => console.log(err)) } } />
+      ]
       }
     }
   ];

@@ -5,20 +5,43 @@ export const languageRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.language.findMany();
   }),
-  
-  create: protectedProcedure.input(z.object({
-    name: z.string(),
-    abbreviation: z.string(),
-    active: z.boolean()
-  })).mutation(({ctx, input}) => {
-    return ctx.prisma.language.create({
-      data: {
-        name: input.name,
-        abbreviation: input.abbreviation,
-        active: input.active
-      }
-    })
-  }),
 
-  delete: protectedProcedure.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.language.delete({where: {id: input}})})
+  create: protectedProcedure
+    .input(
+      z.object({
+        name: z.string(),
+        abbreviation: z.string(),
+        active: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.language.create({
+        data: {
+          name: input.name,
+          abbreviation: input.abbreviation,
+          active: input.active
+        }
+      });
+    }),
+
+  // activate: protectedProcedure.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.language.delete({where: {id: input}})})
+  activate: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        active: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { active } = input;
+
+      return ctx.prisma.language.update({
+        data: {
+          active: active
+        },
+        where: {
+          id: input.id
+        }
+      });
+    })
 });

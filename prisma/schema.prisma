@@ -378,8 +378,8 @@ model Cities {
   id        String @id @default(cuid())
   name      String
   country   String
-  latitude  Float
-  longitude Float
+  latitude  String
+  longitude String
 }
 
 model Tags {

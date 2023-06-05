@@ -46,7 +46,17 @@
     "name_tag": "Nombre",
     "color_tag": "Color (#45FF13)",
     "abbreviation_language": "Abreviatura",
-    "active": "Activo"
+    "active": "Activo",
+    "name": "Nombre",
+    "actions": "Acciones",
+    "delete": "Eliminar",
+    "activate": "Activar",
+    "abbreviation": "Abreviatura",
+    "city": "Ciudad",
+    "latitude": "Latitud",
+    "longitude": "Longitud",
+    "add_city": "Añadir Ciudad",
+    "country": "País"
   },
   "Ideation": {
     "most_recent": "Más recientes",
