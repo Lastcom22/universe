@@ -2,118 +2,145 @@
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { api } from '@/utils/api';
-import { useMemo, useRef, useState } from 'react';
+import { type SyntheticEvent, useMemo, useRef, useState } from 'react';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import InputText from '../ui-component/InputText';
 import { NotificationCode } from '@prisma/client';
-import SelectWithTitle from '../ui-component/SelectWithTitle';
+import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
 import CreateNotificationInfo from './CreateNotificationInfo';
 import Button from '@/components/ui-component/Button';
 import { type NotificationLanguageInputInfo } from './NotificationUtils';
 import LoadingCircle from '../ui-component/LoadingCircle';
+import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 
 const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
-const t = useTranslations('Notification');
-const router = useRouter();
+  const t = useTranslations('Notification');
+  const router = useRouter();
 
-const [loading, setLoading] = useState(false);
-const [notificationCode, setNotificationCode] = useState<NotificationCode>();
-const { data: languageData } = api.language.getAll.useQuery();
-const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>([]);
-const createNotificationMutation = api.notification.create.useMutation();
+  const [loading, setLoading] = useState(false);
+  const [notificationCode, setNotificationCode] = useState<NotificationCode>();
+  const [userQuery, setUserQuery] = useState<string>();
+  const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>([]);
+  const [autoCompleteUserValue, setAutoCompleteUserValue] = useState<AutocompleteInput[]>([]);
 
-const nameRef = useRef<HTMLInputElement>(null)
-const queryRef = useRef<HTMLInputElement>(null)
+  const { data: languageData } = api.language.getAll.useQuery();
+  const { data: usersData } = api.users.getAll.useQuery();
+  const createNotificationMutation = api.notification.create.useMutation();
 
-const notificationCodeOptions = useMemo(()=>{
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  const optionsUsers = useMemo(() => {
+    return (
+      usersData?.[0].map((option) => {
+        return { id: option.id, label: option.email ?? '' };
+      }) ?? []
+    );
+  }, [usersData]);
+
+   const queryOptions: SelectInput[] = useMemo(() => {
     return [
-        {value: NotificationCode.AcceptedContributionOnIdea, text: NotificationCode.AcceptedContributionOnIdea},
-        {value: NotificationCode.AddedAsAuthorOnIdea, text: NotificationCode.AddedAsAuthorOnIdea},
-        {value: NotificationCode.CreateCommentOnIdeaForSubscriber, text: NotificationCode.CreateCommentOnIdeaForSubscriber},
-        {value: NotificationCode.CreateFollower, text: NotificationCode.CreateFollower},
-        {value: NotificationCode.CreateIdeaByFollowed, text: NotificationCode.CreateIdeaByFollowed},
-        {value: NotificationCode.CreateIdeaInRoom, text: NotificationCode.CreateIdeaInRoom},
-        {value: NotificationCode.DeleteAbuseReportOnComment, text: NotificationCode.DeleteAbuseReportOnComment},
-        {value: NotificationCode.DeleteAbuseReportOnIdea, text: NotificationCode.DeleteAbuseReportOnIdea},
-        {value: NotificationCode.DeleteAbuseReportOnUser, text: NotificationCode.DeleteAbuseReportOnUser},
-        {value: NotificationCode.IAbandonedRoom, text: NotificationCode.IAbandonedRoom},
-        {value: NotificationCode.ReceiveCommentOnIdea, text: NotificationCode.ReceiveCommentOnIdea},
-        {value: NotificationCode.ReceiveContributionOnIdea, text: NotificationCode.ReceiveContributionOnIdea},
-        {value: NotificationCode.ReceiveVoteOnIdea, text: NotificationCode.ReceiveVoteOnIdea},
-        {value: NotificationCode.RoomAccessRequestAdded, text: NotificationCode.RoomAccessRequestAdded},
-        {value: NotificationCode.RoomAccessRequestRejected, text: NotificationCode.RoomAccessRequestRejected},
-        {value: NotificationCode.RoomMembershipForYouAdded, text: NotificationCode.RoomMembershipForYouAdded},
-        {value: NotificationCode.UpdateIdeaByFollowed, text: NotificationCode.UpdateIdeaByFollowed},
-        {value: NotificationCode.UpdateIdeaForSubscriber, text: NotificationCode.UpdateIdeaForSubscriber},
-        {value: NotificationCode.UpdateIdeaForExperts, text: NotificationCode.UpdateIdeaForExperts}
-    ]
-}, [])
-
-function manageLanguageInputs({
-  langId,
-  text,
-  email,
-  subject,
-  link
-}: {
-  langId: string;
-  text?: string;
-  email?: string;
-  subject?: string;
-  link?: string;
-}) {
-  const langInput = languageInputs.find((lang) => lang.languageId === langId);
-
-  if (!langInput) {
-    const input = [
-      ...languageInputs,
-      { languageId: langId, info: { defaultText: text, defaultEmailText: email, defaultSubject: subject, defaultLink: link } }
+      { text: t('related_with_idea'), value: 'related_with_idea' },
+      { text: t('related_with_contest'), value: 'related_with_contest' },
+      { text: t('related_with_room'), value: 'related_with_room' },
+      { text: t('select_users'), value: 'select_users' },
+      { text: t('all_users'), value: 'all_users' },
+      { text: t('is_expert'), value: 'is_expert' }
     ];
-    setLanguageInputs(input);
-  } else {
-    const newLangInput = {
-      languageId: langInput.languageId,
-      info: {
-        defaultText: text || langInput.info.defaultText,
-        defaultEmailText: email || langInput.info.defaultEmailText,
-        defaultSubject: subject || langInput.info.defaultSubject,
-        defaultLink: link || langInput.info.defaultLink
-      }
-    };
-    const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-    const input = [...inputClean, newLangInput];
-    setLanguageInputs(input);
-  }
-}
+  }, [t]);
 
-const createNotification = () => {
-    createNotificationMutation.reset()
+  const notificationCodeOptions = useMemo(() => {
+    return [
+      { value: NotificationCode.AcceptedContributionOnIdea, text: NotificationCode.AcceptedContributionOnIdea },
+      { value: NotificationCode.AddedAsAuthorOnIdea, text: NotificationCode.AddedAsAuthorOnIdea },
+      { value: NotificationCode.CreateCommentOnIdeaForSubscriber, text: NotificationCode.CreateCommentOnIdeaForSubscriber },
+      { value: NotificationCode.CreateFollower, text: NotificationCode.CreateFollower },
+      { value: NotificationCode.CreateIdeaByFollowed, text: NotificationCode.CreateIdeaByFollowed },
+      { value: NotificationCode.CreateIdeaInRoom, text: NotificationCode.CreateIdeaInRoom },
+      { value: NotificationCode.DeleteAbuseReportOnComment, text: NotificationCode.DeleteAbuseReportOnComment },
+      { value: NotificationCode.DeleteAbuseReportOnIdea, text: NotificationCode.DeleteAbuseReportOnIdea },
+      { value: NotificationCode.DeleteAbuseReportOnUser, text: NotificationCode.DeleteAbuseReportOnUser },
+      { value: NotificationCode.IAbandonedRoom, text: NotificationCode.IAbandonedRoom },
+      { value: NotificationCode.ReceiveCommentOnIdea, text: NotificationCode.ReceiveCommentOnIdea },
+      { value: NotificationCode.ReceiveContributionOnIdea, text: NotificationCode.ReceiveContributionOnIdea },
+      { value: NotificationCode.ReceiveVoteOnIdea, text: NotificationCode.ReceiveVoteOnIdea },
+      { value: NotificationCode.RoomAccessRequestAdded, text: NotificationCode.RoomAccessRequestAdded },
+      { value: NotificationCode.RoomAccessRequestRejected, text: NotificationCode.RoomAccessRequestRejected },
+      { value: NotificationCode.RoomMembershipForYouAdded, text: NotificationCode.RoomMembershipForYouAdded },
+      { value: NotificationCode.UpdateIdeaByFollowed, text: NotificationCode.UpdateIdeaByFollowed },
+      { value: NotificationCode.UpdateIdeaForSubscriber, text: NotificationCode.UpdateIdeaForSubscriber },
+      { value: NotificationCode.UpdateIdeaForExperts, text: NotificationCode.UpdateIdeaForExperts }
+    ];
+  }, []);
+
+  function manageLanguageInputs({
+    langId,
+    text,
+    email,
+    subject,
+    link
+  }: {
+    langId: string;
+    text?: string;
+    email?: string;
+    subject?: string;
+    link?: string;
+  }) {
+    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+
+    if (!langInput) {
+      const input = [
+        ...languageInputs,
+        { languageId: langId, info: { defaultText: text, defaultEmailText: email, defaultSubject: subject, defaultLink: link } }
+      ];
+      setLanguageInputs(input);
+    } else {
+      const newLangInput = {
+        languageId: langInput.languageId,
+        info: {
+          defaultText: text || langInput.info.defaultText,
+          defaultEmailText: email || langInput.info.defaultEmailText,
+          defaultSubject: subject || langInput.info.defaultSubject,
+          defaultLink: link || langInput.info.defaultLink
+        }
+      };
+      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
+      const input = [...inputClean, newLangInput];
+      setLanguageInputs(input);
+    }
+  }
+
+  const createNotification = () => {
+    createNotificationMutation.reset();
     setLoading(true);
-    createNotificationMutation.mutateAsync({
+    createNotificationMutation
+      .mutateAsync({
         code: notificationCode!,
         name: nameRef.current?.value ?? '',
-        userQuery: queryRef.current?.value ?? '',
-        languagesInfo: languageInputs
-    })
-    .then((not) => {
+        userQuery: userQuery ?? '',
+        languagesInfo: languageInputs,
+        users: autoCompleteUserValue.map((x) => x.id)
+      })
+      .then((not) => {
         router.push(`/notifications/${not.id}/view`).catch((err) => console.log(err));
-    })
-    .catch((err) => {toggleToast(t('create_notification_error'));console.log(err)})
-    .finally(() => setLoading(false));
-}
-
-
+      })
+      .catch((err) => {
+        toggleToast(t('create_notification_error'));
+        console.log(err);
+      })
+      .finally(() => setLoading(false));
+  };
 
   const isAllowed = checkPermission('create_notification');
 
   return (
     <>
       {!isAllowed && <NotAuthorized />}
-      {isAllowed && 
-      <>
-        <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {isAllowed && (
+        <>
+          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             {languageData?.map((lang) => {
               return (
                 <div key={`${lang.id}`}>
@@ -122,34 +149,49 @@ const createNotification = () => {
               );
             })}
             <InputText
-                title={t('name.title')}
-                required={true}
-                id="create-notification-name"
-                ref={nameRef}
-                className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-                type="search"
-                placeholder={t('name.description')}
-                />
+              title={t('name.title')}
+              required={true}
+              id="create-notification-name"
+              ref={nameRef}
+              className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+              type="search"
+              placeholder={t('name.description')}
+            />
             <SelectWithTitle
-                title={t('code.title')}
-                label={t('code.description')}
-                required={true}
-                onChange={(val) => setNotificationCode(val as NotificationCode)}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="language-select"
-                options={notificationCodeOptions}
-                containerClassName="border-b"
+              title={t('code.title')}
+              label={t('code.description')}
+              required={true}
+              onChange={(val) => setNotificationCode(val as NotificationCode)}
+              className="rounded-md border-2 px-4 focus:outline-none "
+              id="language-select"
+              options={notificationCodeOptions}
+              containerClassName="border-b"
             />
-            <InputText
-                title={t('query.title')}
-                required={true}
-                id="create-notification-query"
-                ref={queryRef}
-                className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-                type="search"
-                placeholder={t('query.description')}
-                subtitle={t('query.subtitle')}
+            <SelectWithTitle
+              title={t('query.title')}
+              label={t('query.description')}
+              required={true}
+              onChange={(val: string) => setUserQuery(val)}
+              className="rounded-md border-2 px-4 focus:outline-none "
+              id="create-notification-query"
+              options={queryOptions}
+              containerClassName="border-b"
             />
+            {userQuery === '{"email": {"in": "%emails"}}' && (
+              <AutocompleteWithTitle
+                title={t('users.title')}
+                id="users-of-notifications"
+                value={autoCompleteUserValue}
+                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                  setAutoCompleteUserValue(value as AutocompleteInput[]);
+                }}
+                multiple={true}
+                options={optionsUsers}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                containerClassName=""
+                subtitle={t('users.subtitle')}
+              />
+            )}
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
                 classButton="w-56 text-white"
@@ -159,8 +201,9 @@ const createNotification = () => {
                 }}
               />
             </div>
-        </div>
-      </>}
+          </div>
+        </>
+      )}
       {loading && <LoadingCircle />}
     </>
   );

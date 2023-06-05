@@ -6,33 +6,38 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 /**
  * Usage:
  * Add these methods to the component declaration:
- * - setNotificationCode
+ * - setBasicNotificationInfo
  * - sendNotification
  * from the type WithNotificationAndLanguageProps
  * At some point of the component notifications write:
- *   setNotificationCode(NotificationCode.AcceptedContributionOnIdea);
+ *   useEffect(
+ *   () => setBasicNotificationInfo({ code: NotificationCode.DeleteAbuseReportOnUser, objectId: 'clibrsn04002w1mj05c2yz1i6' }),
+ *   [idIdea]
+ * );
+ * ObjectId is not required, it depends on the query type
  * When the notification has to be send use:
  * sendNotification({ objectId: idea.id, objectName: ideaInfo?.info.title } );
  * If you want to send it at some point in the future, add sendingDate with the desired date to sendNotification params
  * Enjoy
  */
 export interface WithNotificationAndLanguageProps extends WithLanguageProps {
-  sendNotification: ({ objectId, objectName, sendingDate }: { objectId?: string; objectName?: string, sendingDate?: Date }) => void;
-  setNotificationCode: (code: string) => void;
+  sendNotification: ({ objectId, objectName, sendingDate }: { objectId?: string; objectName?: string; sendingDate?: Date }) => void;
+  setBasicNotificationInfo: (info: BasicNotificationInfo) => void;
 }
 
 export type FilterUsers = {
-  email?: { contains: string };
-  categories?: { some?: { id?: { in?: string[] } } };
-  OR?: {
-    rooms?: { some?: { id?: { in?: string[] } } };
-    ideas?: { some?: { id?: { in?: string[] } } };
-    contests?: { some?: { id?: { in?: string[] } } };
-  }[];
+  email?: { in: string[] };
+  categories?: { none: Record<string, never> };
+  OR?: [
+    {ideas?: {some?: {id?: string, ideaToContest?: {some?: {contestId?: string}}}, roomId?: string}},
+    {createdByIdea?: {some?: {id?: string, ideaToContest?: {some?: {contestId?: string}}}, roomId?: string}}
+  ]
 };
 
+type BasicNotificationInfo = { objectId?: string; code: NotificationCode };
+
 const replace = (text: string, changes: { initial?: string; final?: string }[]) => {
-  return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), text);
+  return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), (text ?? ''));
 };
 
 const replaceNotificationInfo = ({
@@ -88,14 +93,17 @@ const withNotificationAndLanguage = <P extends WithNotificationAndLanguageProps 
   WrappedComponent: React.ComponentType<P>
 ): React.FC<Omit<Omit<Omit<P, 'setNotificationCode'>, 'sendNotification'>, 'getLanguageId'>> => {
   const Component = ({ getLanguageId, ...props }: Omit<Omit<P, 'setNotificationCode'>, 'sendNotification'>) => {
-    const [notificationCode, setNotificationCode] = useState<NotificationCode>();
-
-    const { data: notification } = api.notification.get.useQuery({ code: notificationCode, active: true });
+    const [basicNotificationInfo, setBasicNotificationInfo] = useState<BasicNotificationInfo>();
+    const { data: notification } = api.notification.get.useQuery({ code: basicNotificationInfo?.code, active: true });
 
     const creationMutation = api.notificationUser.createMany.useMutation();
-    const { data: userData, isLoading } = api.users.getAll.useQuery({ where: notification?.userQuery as unknown as FilterUsers });
-    const [users, totalUsers] = isLoading ? [[], 0] : userData ?? [[], 0];
+    const userQuery = replace(JSON.stringify(notification?.userQuery), [
+      { initial: '%id', final: basicNotificationInfo?.objectId },
+      { initial: '"%emails"', final: notification?.users.map((u) => {return `"${u.email ?? ''}"`}).join(",")}
+    ]);
 
+    const { data: userData, isLoading } = api.users.getAll.useQuery({ where: JSON.parse(userQuery.length > 0 ? userQuery : "{}") as unknown as FilterUsers });
+    const [users, totalUsers] = isLoading ? [[], 0] : userData ?? [[], 0];
     const language = getLanguageId();
 
     const info = useMemo(() => {
@@ -139,14 +147,7 @@ const withNotificationAndLanguage = <P extends WithNotificationAndLanguageProps 
         .catch((err) => console.log(err));
     };
 
-    return (
-      <WrappedComponent
-        {...(props as P)}
-        sendNotification={sendNotification}
-        setNotificationCode={setNotificationCode}
-        getLanguageId={getLanguageId}
-      />
-    );
+    return <WrappedComponent {...(props as P)} sendNotification={sendNotification} setBasicNotificationInfo={setBasicNotificationInfo} getLanguageId={getLanguageId} />;
   };
   Component.displayName = 'withNotificationAndLanguage';
   return withLanguage(Component);

@@ -27,7 +27,6 @@ import { notificationUserRouter } from "./routers/notificationUser";
  *
  * All routers added in /api/routers should be manually added here.
  */
-
 export const appRouter = createTRPCRouter({
   example: exampleRouter,
   users: usersRouter,
@@ -51,7 +50,7 @@ export const appRouter = createTRPCRouter({
   userExtraField: userExtraFieldRouter
   notification: notificationRouter,
   notificationUser: notificationUserRouter,
-  invitationRooms: inivitationRoomRouter,
+  invitationRooms: inivitationRoomRouter
 });
 
 // export type definition of API
