@@ -7,7 +7,7 @@ import Button from '@/components/ui-component/Button';
 import { Autocomplete, type AutocompleteRenderInputParams, Checkbox, FormControlLabel, TextField } from '@mui/material';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
-interface extraFieldsCreate {
+interface ExtraFieldsCreate {
   userExtraFieldId: string,
   value: string,
   type: ExtraFieldType,
@@ -73,11 +73,11 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromUser.useQuery({ userId: user?.id ?? '' })
   const createFieldMutation = api.valueExtraField.editForUser.useMutation();
 
-  const [ extraField ,setExtraField ] = useState<extraFieldsCreate[]>([]);
+  const [ extraField ,setExtraField ] = useState<ExtraFieldsCreate[]>([]);
 
   useEffect(() => {
     if (valuesExtraFromIdeas) {
-      setExtraField(valuesExtraFromIdeas?.map((val) => { return { userExtraFieldId: val.userExtraFieldId, id: val.id, userId: val.userId , value: val.value, type: userExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type } as extraFieldsCreate }))
+      setExtraField(valuesExtraFromIdeas?.map((val) => { return { userExtraFieldId: val.userExtraFieldId, id: val.id, userId: val.userId , value: val.value, type: userExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFieldsCreate }))
     }
   }, [valuesExtraFromIdeas, userExtraFields])
 
