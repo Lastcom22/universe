@@ -13,7 +13,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col">
-        {/* <h2 className="mb-5 w-1/4 text-xl">{idea.title}</h2>
+        <h2 className="mb-5 w-1/4 text-xl">{ideaInfo?.title}</h2>
         <div className="bg-white shadow-md">
           {idea.image ? (
             <Image alt={ideaInfo?.title ?? ''} src={idea.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
@@ -63,7 +63,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
             <FontAwesomeIcon icon={faFile} className='pr-2'/>
             {t('attachments')}
           </div>
-        </div> */}
+        </div>
       </div>
     </>
   );

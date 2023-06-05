@@ -1,4 +1,3 @@
-import CreateIdea from '@/components/idea/CreateIdea';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';

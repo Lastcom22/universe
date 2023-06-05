@@ -1,4 +1,3 @@
-import CreateIdea from '@/components/idea/CreateIdea';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
@@ -7,7 +6,7 @@ import { LAYOUT } from '@/constants';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import { useTranslations } from 'next-intl';
 import Admin from '..';
-import { Button, FormControlLabel, InputAdornment, Link, Switch, TextField } from '@mui/material';
+import { Button, FormControlLabel, Switch, TextField } from '@mui/material';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 
