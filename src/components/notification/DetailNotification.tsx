@@ -5,6 +5,8 @@ import { useRouter } from 'next/router';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import parse from 'html-react-parser';
 import Button from '@/components/ui-component/Button';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCheckSquare, faTimesRectangle } from '@fortawesome/free-regular-svg-icons';
 
 const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
   const t = useTranslations('Notification');
@@ -29,19 +31,34 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
         {!isAllowed && <NotAuthorized />}
         {isAllowed && (
           <>
-            <h1>{notification?.name}</h1>
+            <h1>
+              {notification?.name}{' '}
+              <FontAwesomeIcon
+                title={t('active')}
+                icon={notification?.active ? faCheckSquare : faTimesRectangle}
+                size="xs"
+                className="mb-1 pl-10"
+              />
+            </h1>
             <p>
               <b>{t('code.title')}</b>: {notification?.code}
             </p>
             <p>
-              <b>{t('active.title')}</b>: {notification?.active}
+              <b>{t('query.title')}</b>: {JSON.stringify(notification?.userQuery)}
             </p>
             <p>
-              <b>{t('query.title')}</b>: {JSON.stringify(notification?.userQuery)}
+              {notification?.users?.map((u, index) => {
+                return (
+                  <div key={u.id}>
+                    {u.email}
+                    {index < notification?.users.length - 1 ? ', ' : ''}
+                  </div>
+                );
+              })}
             </p>
             {notification?.info.map((x) => {
               return (
-                <>
+                <div key={x.id}>
                   <br></br>
                   <h4>{languageData?.find((l) => l.id === x.languageId)?.name ?? ''}</h4>
                   <p>
@@ -50,13 +67,9 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
                   <p>
                     <b>{t('link.title')}</b>: {x.defaultLink}
                   </p>
-                  <p>
-                    <b>{t('text.title')}</b>: {parse(x.defaultText)}
-                  </p>
-                  <p>
-                    <b>{t('email.title')}</b>: {parse(x.defaultEmailText)}
-                  </p>
-                </>
+                  <b>{t('text.title')}</b>: {parse(x.defaultText)}
+                  <b>{t('email.title')}</b>: {parse(x.defaultEmailText)}
+                </div>
               );
             })}
             <div className="flex w-full flex-1 flex-row justify-end">

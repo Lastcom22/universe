@@ -659,9 +659,19 @@
     },
     "query":{
       "title": "Query de usuario",
-      "description": "Escribe la query de usuarios",
-      "subtitle": "Esta query se usará para obtener los usuarios para ser notificados"
-    }
+      "description": "Seleccionar el tipo de query"
+    },
+    "users": {
+      "title": "Usuarios para ser notificados",
+      "description": "Añade usuarios",
+      "subtitle": "Estos usuarios sólo se tendrán en cuenta si la query es 'seleccionar usuarios'"
+    },
+    "related_with_idea": "Relacionados con la idea",
+    "related_with_contest": "Relacionados con el concurso",
+    "related_with_room": "Relacionados con la sala",
+    "select_users": "Seleccionar usuarios",
+    "all_users": "Todos los usuarios",
+    "is_expert": "Expertos"
   },
   "Notifications":{
     "notifications": "Notificaciones",

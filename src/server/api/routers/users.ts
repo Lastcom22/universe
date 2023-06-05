@@ -2,53 +2,61 @@ import { z } from 'zod';
 
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
+const zRelatedFilter = {
+  some: z
+    .object({
+      id: z.string().optional(), //idea
+      ideaToContest: z
+        .object({
+          some: z
+            .object({
+              contestId: z.string().optional()
+            })
+            .optional()
+        })
+        .optional()
+    })
+    .optional()
+};
+
 export const usersRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(
-      z.object({
-        take: z.number().optional(),
-        skip: z.number().optional(),
-        where: z.object({
-          email: z.object({contains: z.string()}).optional(),
+      z
+        .object({
+          take: z.number().optional(),
+          skip: z.number().optional(),
+          where: z
+            .object({
+              email: z.object({ in: z.array(z.string()) }).optional(),
 
-          // Begin filter by experts
-          categories: z.object({
-            some: z.object({
-              id: z.object({
-                in: z.array(z.string()).optional()
-              }).optional()
-            }).optional()
-          }).optional(),
-          // End filter by experts
+              // Begin filter by experts
+              NOT: z
+                .object({
+                  categories: z
+                    .object({
+                      none: z.object({})
+                    })
+                    .optional()
+                })
+                .optional(),
+              // End filter by experts
 
-          // Begin filter by being part of the object
-          OR: z.array(z.object({
-            rooms: z.object({
-              some: z.object({
-                id: z.object({
-                  in: z.array(z.string()).optional()
-                }).optional()
-              }).optional()
-            }).optional(),
-            contests: z.object({
-              some: z.object({
-                id: z.object({
-                  in: z.array(z.string()).optional()
-                }).optional()
-              }).optional()
-            }).optional(),
-            ideas: z.object({
-              some: z.object({
-                id: z.object({
-                  in: z.array(z.string()).optional()
-                }).optional()
-              }).optional()
-            }).optional()
-          })).optional()
-          // End filter by being part of the object
-
-        }).optional()
-      }).optional()
+              // Begin filter by being part of the object
+              OR: z
+                .array(
+                  z.object({
+                    ideas: z.object(zRelatedFilter).optional(),
+                    createdByIdea: z.object(zRelatedFilter).optional()
+                  })
+                )
+                .optional(),
+              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
+              // End filter by being part of the object
+            })
+            .optional()
+        })
+        .optional()
     )
     .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([
@@ -60,8 +68,8 @@ export const usersRouter = createTRPCRouter({
             ideas: true
           }
         }),
-        ctx.prisma.user.count()
-      ])
+        ctx.prisma.user.count({ where: input?.where })
+      ]);
     }),
   me: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.user.findUniqueOrThrow({
@@ -71,7 +79,7 @@ export const usersRouter = createTRPCRouter({
       include: {
         details: true,
         ideas: true,
-        categories: true,
+        categories: true
       }
     });
   }),
