@@ -41,32 +41,36 @@ model Session {
 }
 
 model User {
-  id                 String              @id @default(cuid())
-  name               String?
-  email              String?             @unique
-  emailVerified      DateTime?
-  image              String?
-  roleId             String?
-  role               Role?               @relation(fields: [roleId], references: [id])
-  permissions        Permission[]
-  anonymous          Boolean             @default(false)
-  confirmed          Boolean             @default(false)
-  isBlocked          Boolean             @default(false)
-  accounts           Account[]
-  Comment            Comment[]
-  createdByIdea      Idea[]              @relation("createdByIdea")
-  updatedByIdea      Idea[]              @relation("updatedByIdea")
-  subscriptions      IdeaSubscription[]
-  IdeaToUser         IdeaToUser[]
-  sessions           Session[]
-  details            UserDetails?
-  ideas              Idea[]              @relation("ideaAuthors")
-  rooms              Room[]
-  categories         Category[]
-  languages          Language[]
-  roomInvitation     RoomInvitation[]
-  extraFields        ValueExtraField[]
-  revisions          ExpertAnswer[]
+  id                        String             @id @default(cuid())
+  name                      String?
+  email                     String?            @unique
+  emailVerified             DateTime?
+  image                     String?
+  roleId                    String?
+  role                      Role?              @relation(fields: [roleId], references: [id])
+  permissions               Permission[]
+  anonymous                 Boolean            @default(false)
+  confirmed                 Boolean            @default(false)
+  isBlocked                 Boolean            @default(false)
+  accounts                  Account[]
+  Comment                   Comment[]
+  createdByIdea             Idea[]             @relation("createdByIdea")
+  updatedByIdea             Idea[]             @relation("updatedByIdea")
+  subscriptions             IdeaSubscription[]
+  IdeaToUser                IdeaToUser[]
+  sessions                  Session[]
+  details                   UserDetails?
+  ideas                     Idea[]             @relation("ideaAuthors")
+  rooms                     Room[]
+  categories                Category[]
+  languages                 Language[]
+  roomInvitation            RoomInvitation[]
+  extraFields               ValueExtraField[]
+  revisions                 ExpertAnswer[]
+  ideaLogs                  IdeaLog[]
+  objectLogs                ObjectLog[]
+  notifications             NotificationUser[]
+  notificationsToBeNotified Notification[]
 }
 
 model UserDetails {
@@ -147,6 +151,7 @@ model Idea {
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
   revisions         ExpertAnswer[]
+  ideaLogs          IdeaLog[]
 }
 
 model IdeaToLanguage {
@@ -199,6 +204,7 @@ model Language {
   ideasInfo            IdeaToLanguage[]
   contestsInfo         ContestToLanguage[]
   roomsInfo            RoomToLanguage[]
+  notificationsInfo    NotificationToLanguage[]
   users                User[]
   menuItems            CmsMenuItemTranslations[]
   pageItems            PageItemToTranslation[]
@@ -363,6 +369,90 @@ model ValueExtraField {
   userId           String
 }
 
+model IdeaLog {
+  id String @id @default(cuid())
+
+  ideaId String
+  idea   Idea   @relation(fields: [ideaId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  oldFields Json
+  newFields Json
+
+  date DateTime @default(now())
+}
+
+model ObjectLog {
+  id String @id @default(cuid())
+
+  objectId   String
+  objectType String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  oldFields Json
+  newFields Json
+
+  date DateTime @default(now())
+}
+
+model Notification {
+  id String @id @default(cuid())
+
+  active Boolean
+
+  name      String
+  code      NotificationCode @unique
+  userQuery Json
+
+  users User[]
+
+  info NotificationToLanguage[]
+  sent NotificationUser[]
+}
+
+model NotificationToLanguage {
+  id String @id @default(cuid())
+
+  defaultText      String
+  defaultEmailText String
+  defaultSubject   String
+  defaultLink      String
+
+  notificationId String
+  notification   Notification @relation(fields: [notificationId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
+}
+
+model NotificationUser {
+  id String @id @default(cuid())
+
+  createdAt DateTime @default(now())
+
+  seen   Boolean   @default(false)
+  seenAt DateTime?
+
+  sent        Boolean   @default(false)
+  sentAt      DateTime?
+  sendingDate DateTime?
+
+  text         String
+  link         String
+  emailSubject String
+  emailText    String
+
+  notificationId String
+  notification   Notification @relation(fields: [notificationId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}
+
 enum ContestVisibility {
   PUBLIC
   PRIVATE
@@ -395,6 +485,27 @@ enum RoomAccess {
   DIRECT
   PETITION
   INVITATION
+}
+enum NotificationCode {
+  AcceptedContributionOnIdea
+  AddedAsAuthorOnIdea
+  CreateCommentOnIdeaForSubscriber
+  CreateFollower
+  CreateIdeaByFollowed
+  CreateIdeaInRoom
+  DeleteAbuseReportOnComment
+  DeleteAbuseReportOnIdea
+  DeleteAbuseReportOnUser
+  IAbandonedRoom
+  ReceiveCommentOnIdea
+  ReceiveContributionOnIdea
+  ReceiveVoteOnIdea
+  RoomAccessRequestAdded
+  RoomAccessRequestRejected
+  RoomMembershipForYouAdded
+  UpdateIdeaByFollowed
+  UpdateIdeaForSubscriber
+  UpdateIdeaForExperts
 }
 
 // ADMIN CMS
@@ -491,7 +602,7 @@ model PageItemToTranslation {
 
 model PageRepositoryItemAttachment {
   id String @id @default(cuid())
-  
+
   name String
   size String
   type String
@@ -545,7 +656,6 @@ model CmsMenuItemTranslations {
   @@id([itemId, langId])
 }
 
-
 // Expert forms
 enum ExpertFormType {
   VIABILITY
@@ -557,20 +667,20 @@ enum ExpertFormType {
 model ExpertForm {
   id String @id @default(cuid())
 
-  name String
+  name   String
   active Boolean @default(false)
-  
-  type ExpertFormType @unique
+
+  type      ExpertFormType       @unique
   questions ExpertFormQuestion[]
 }
 
 model ExpertFormQuestion {
   id String @id @default(cuid())
 
-  name String
+  name   String
   fields ExpertFormField[]
   formId String
-  form ExpertForm @relation(fields: [formId], references: [id])
+  form   ExpertForm        @relation(fields: [formId], references: [id])
 
   weight Int @default(0)
 }
@@ -579,26 +689,26 @@ model ExpertFormField {
   id String @id @default(cuid())
 
   questionId String
-  questions ExpertFormQuestion @relation(fields: [questionId], references: [id])
+  questions  ExpertFormQuestion @relation(fields: [questionId], references: [id])
 
-  name String
-  weight Int @default(0)
+  name   String
+  weight Int    @default(0)
 
   answers ExpertAnswer[]
 }
 
 model ExpertAnswer {
   ideaId String
-  idea Idea @relation(fields: [ideaId], references: [id])
+  idea   Idea   @relation(fields: [ideaId], references: [id])
 
   expertFieldId String
-  expertField ExpertFormField @relation(fields: [expertFieldId], references: [id])
+  expertField   ExpertFormField @relation(fields: [expertFieldId], references: [id])
 
   userId String
-  user User @relation(fields: [userId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
 
   // these are helpers to speed up filtering
-  type ExpertFormType 
+  type   ExpertFormType
   formId String
 
   createdAt DateTime @default(now())

@@ -5,6 +5,18 @@ const prisma = new PrismaClient();
 async function main() {
   const adminPermissions = [
     {
+      identifier: 'view_notification',
+      name: 'View notification'
+    },
+    {
+      identifier: 'create_notification',
+      name: 'Create notification'
+    },
+    {
+      identifier: 'update_notification',
+      name: 'Update notification'
+    },
+    {
       identifier: 'view_contest',
       name: 'View contest'
     },
@@ -174,7 +186,13 @@ async function main() {
   const languageTest = await prisma.language.create({
     data: {
       name: 'Español',
-      abbreviation: 'ES'
+      abbreviation: 'es'
+    }
+  });
+  const language = await prisma.language.create({
+    data: {
+      name: 'English',
+      abbreviation: 'en'
     }
   });
 
