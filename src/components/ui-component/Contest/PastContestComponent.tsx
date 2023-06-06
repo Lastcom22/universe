@@ -29,7 +29,7 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
               <FontAwesomeIcon icon={faTrophy} size="xs" className="ml-4 bg-white p-2 text-slate-500 max-sm:ml-1 -mt-3" />
             </div>
             {contest.visibility === ContestVisibility.PRIVATE && (
-              <div className="absolute top-5 right-4 max-sm: flex flex-col ml-6 mt-6">
+              <div className="absolute top-5 right-4 max-sm: flex flex-col mt-1">
                 <span className="rounded bg-primary p-1 text-xs text-white">
                   <FontAwesomeIcon icon={faLock} /> {t('private')}
                 </span>

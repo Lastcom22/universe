@@ -56,11 +56,11 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner}: IdeaProps) => {
 
         <div className="flex flex-row rounded-b bg-background h-18 rounderd-b border-t">
             
-			<div className="flex flex-row items-center text-center basis-1/2">
+			<div className="flex flex-row items-center text-center basis-2/3 mx-4 max-sm:basis-1/3">
 				
 				<NameWithInitial name={idea.createdBy?.name || ''} />
             </div>
-			<div className='flex flex-col border-l'>
+			<div className='flex flex-col border-l mx-3 max-sm:mx-12'>
 				{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} groupCycles={lifeCycleGroup} size='xs'/> }
 			</div>
         </div>

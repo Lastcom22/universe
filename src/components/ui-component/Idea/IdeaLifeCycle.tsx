@@ -12,11 +12,11 @@ interface Props {
 
 const IdeaLifeCycle = ({currentCycle, groupCycles, detailView, size} : Props ) => {
 	return (
-		<div className="flex flex-wrap flex-row items-center text-center basis-1/2 p-2 ">
-			<div className="w-1/4 max-sm:mr-1">
+		<div className="flex flex-wrap flex-row items-center text-center basis-1/2 p-2 max-sm:ml-3 ">
+			<div className="w-1/4 max-sm:mr-1 w-full">
 				<div className={`${detailView ? 'h-10 w-10 py-2':'h-6 w-6'} rounded-full text-white bg-teal-600 m-1 text-center`}>A</div>
 			</div>
-			<div className="flex flex-col w-3/4">
+			<div className="flex flex-col w-3/4 max-sm:w-full">
 				<p className="text-xs m-1 text-left">{currentCycle}</p>
 				<div className="flex flex-wrap flex-row items-center ">
 					{groupCycles.map((group, index) => {

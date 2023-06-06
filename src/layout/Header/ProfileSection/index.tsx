@@ -52,7 +52,7 @@ const ProfileSection = () => {
   const [notifications, notificationsCount] = isLoading ? [[], 0] : notificationsData ?? [[], 0];
   return (
     <>
-        <div className="relative w-max">    
+        <div className="relative w-max ml-5 mb-5">    
           <div className="absolute right-0 pt-4 pr-2">
             <FontAwesomeIcon
               icon={faBell}

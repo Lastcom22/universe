@@ -207,7 +207,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   return (
     <>
       <div>
-        <div className="mb-8 grid grid-cols-3">
+        <div className="mb-8 grid grid-cols-3 max-sm:grid-cols-1">
           <SelectWithTitle
             onChange={onFilterChange('statusId')}
             containerClassName="my-0 flex-1"
@@ -217,7 +217,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             label={t('filter_status')}
           />
         </div>
-        <div className="mb-8 grid grid-cols-3">
+        <div className="mb-8 grid grid-cols-3 max-sm:grid-cols-1">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
 
           <div className="flex gap-0">

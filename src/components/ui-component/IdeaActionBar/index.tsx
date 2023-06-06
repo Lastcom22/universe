@@ -65,7 +65,7 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ide
 	const isAllowedToUpdate = checkPermission('update_idea')
 	return (
 	<>
-		<div className='flex flex-row mb-2 justify-end max-sm:gap-3 '>
+		<div className='flex flex-row mb-2 justify-end max-sm:gap-3 my-2'>
 			<Tooltip title="Gestionar">
 				<Link href={'#'}>
 					<ButtonCircle onlyOnceClick={false} icon={faCertificate} active={true} /> 

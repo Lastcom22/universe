@@ -7,7 +7,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars } from '@fortawesome/free-solid-svg-icons';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import { useState } from 'react';
 import ProfileSection from '@/layout/Header/ProfileSection';
@@ -17,7 +16,7 @@ import Link from 'next/link';
 
 
 interface Props {
-  list: { title: string, link: string, fields: string,linkFields:string }[]
+  list: { title: string, link: string, fields?: string,linkFields?:string }[]
   
 }
 
@@ -42,12 +41,12 @@ export default function ButtonAppBar({ list }: Props) {
 
       {/* lista oculta en pricipio */}
       {open && (
-        <Box className={'h-screen w-full bg-white fixed top-16 left-0'} >
+        <Box className={'h-screen w-full bg-white fixed top-18 left-0'} >
           <List>
             {list.map(listItem => {
               return (
                 
-                  <Link href={listItem.link}>
+                  <Link key={'href'} href={listItem.link}>
                     <ListItem key={listItem.title}>
                       <ListItemText primary={t(listItem.title)} />
                     </ListItem>
@@ -58,11 +57,11 @@ export default function ButtonAppBar({ list }: Props) {
             {list.map(listFields =>{
               return(
                 <>
-                <Link href={listFields.linkFields}>
+                {listFields.linkFields && <Link href={listFields.linkFields ?? ''}>
                     <ListItem>
                       <ListItemText primary={listFields.fields} />
                     </ListItem>
-                  </Link>
+                  </Link>}
                 </>
               )
             })}

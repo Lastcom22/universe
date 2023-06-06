@@ -15,7 +15,7 @@ const ContestDetail = ({ contest, getLanguageId }: { contest: ContestProps } & W
 
   return (
     <>
-      <div className="mr-5 flex w-3/4 flex-col">
+      <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
         <h2 className=" w-full pt-5 pb-8 text-xl">{contestInfo?.title}</h2>
         <div className='bg-white shadow-md'>
           {contest.image && <Image alt={contestInfo?.title ?? ''} src={contest.image} width={1980} height={1980} className="rounded-t border w-full max-h-96"/>}

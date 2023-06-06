@@ -45,7 +45,7 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps ) => {
   return (
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea />
-        <div className="mb-5 flex flex-row">
+        <div className="mb-5 flex flex-row max-sm:flex-col ">
           <IdeaDetail idea={ideaData} />
           <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData ?? []} ideaToUser={ideaToUserData ?? undefined} checkPermission={checkPermission} />
         </div>

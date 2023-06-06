@@ -7,7 +7,7 @@ import { type WithPermissionProps } from '@/hof/withPermission';
 
 const SidebarIdeaDetail = ({idea, lifeCycleGroup, ideaToUser, checkPermission}: IdeaProps & WithPermissionProps) => {
 
-	return <div className="w-1/4 rounded flex flex-col">
+	return <div className="w-1/4 rounded flex flex-col max-sm:w-full">
 		<IdeaActionBar idea={idea} ideaToUser={ideaToUser} checkPermission={checkPermission}/>
 		<IdeaStatisticsPanel idea={idea} />
 		<IdeaInfoCreatedPanel idea={idea}/>

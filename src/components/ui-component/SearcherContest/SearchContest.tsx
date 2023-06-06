@@ -97,7 +97,7 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
             {separatedContests?.next && separatedContests?.next.length > 0 && (
               <div>
                 <h1 className="my-4">{t('planned-contest')}</h1>
-                <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12">
+                <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
                   {separatedContests?.next.map((contest) => {
                     return <NextContestComponent key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId}/>;
                   })}
@@ -107,7 +107,7 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
             {separatedContests?.past && separatedContests?.past.length > 0 && (
               <div>
                 <h1 className="my-4">{t('finished-contest')}</h1>
-                <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-2">
+                <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
                   {separatedContests?.past.map((contest) => {
                     return <PastContestComponent key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId}/>;
                   })}

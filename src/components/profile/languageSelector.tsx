@@ -58,7 +58,7 @@ const LanguageSelector = ({ user }: Props) => {
         })}
       </TextField>
       <div className="flex w-full justify-end max-sm:justify-center">
-        {<Button label="Guardar cambios" onClick={doSave} disabled={updateUser.isLoading || !canSave} />}
+        {<Button classButton='text-white' label="Guardar cambios" onClick={doSave} disabled={updateUser.isLoading || !canSave} />}
       </div>
     </>
   );

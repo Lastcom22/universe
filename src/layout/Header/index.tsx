@@ -4,15 +4,14 @@ import { lazy } from 'react';
 import Logo from '@/components/ui-component/Logo';
 import ProfileSection from '@/layout/Header/ProfileSection';
 import MobileNavBar from '@/components/ui-component/MobileNavBar';
-import { useTranslations } from 'next-intl';
 
 const MenuList = lazy(() => import('./MenuList'));
 
-const Header = ({ empty, unauthorized, t}: { empty?: boolean, unauthorized?:boolean, t: (str:string)=>void }) => {
+const Header = ({ empty, unauthorized }: { empty?: boolean, unauthorized?:boolean}) => {
 
   return (
-    <div className="flex w-full justify-items-center">
-      <div className="flex flex-row  lg:m-auto lg:flex-row lg:flex lg:w-full lg:max-w-6xl">
+    <div className="flex w-full justify-items-center ">
+      <div className="flex flex-row  m-auto flex-row flex w-full max-w-6xl max-sm:hidden">
         {/* logo */}
         <Box
           sx={{
@@ -31,13 +30,13 @@ const Header = ({ empty, unauthorized, t}: { empty?: boolean, unauthorized?:bool
         {!empty && <MenuList/>}
         
         
-        <Box sx={{display:{lg:'flex',xs:'none'}}}>
+        <Box sx={{display:{lg:'flex',xs:'none'},marginLeft:{lg:19,xs:0}}}>
         {!unauthorized && <ProfileSection />}
         </Box>
         </Box>
       </div>
       <Box sx={{display:{xs:'flex',lg:'none'} ,width:'100%'}}>
-            <MobileNavBar  list={[{title:"withCms.program", link: "/", fields: "",linkFields:'/field1'}, {title: 'withCms.intra', link: "/otro", fields: "", linkFields:'/field2'}, {title: 'withCms.projects', link: "/otro", fields: "", linkFields:'/field2'},{title: 'withCms.reports', link: "/otro", fields: "", linkFields:'/field2'},{title: 'withCms.hub', link: "/otro", fields: "", linkFields:'/field2'}]} />
+            <MobileNavBar  list={[{title:"withCms.program", link: "/", }, {title: 'withCms.intra', link: "/otro", }, {title: 'withCms.projects', link: "/otro", },{title: 'withCms.reports', link: "/otro", },{title: 'withCms.hub', link: "/otro", }]} />
           </Box>
     </div>
   );
