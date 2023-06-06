@@ -22,9 +22,7 @@ export const karmaRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       const { id, name, value } = input;
-      return ctx.prisma.$transaction(async (tx) => {
-
-        await tx.karma.update({
+      return ctx.prisma.karma.update({
           data: {
             name: name,
             value: value,
@@ -33,6 +31,6 @@ export const karmaRouter = createTRPCRouter({
             id: id
           }
         });
-      });
     })
 });
+

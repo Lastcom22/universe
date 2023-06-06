@@ -13,7 +13,7 @@ import { useRouter } from 'next/router';
 
 const ConfigKarma = () => {
   const router = useRouter();
-  const Karma = api.karma.getAll.useQuery();
+  const karma = api.karma.getAll.useQuery();
   const UpdateKarma = api.karma.update.useMutation();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
@@ -45,12 +45,12 @@ const ConfigKarma = () => {
       width: 300,
       editable: true,
       renderCell(params) {
-        return <div className={`p-2`}>{params.value ?? ''}</div>;
+        return <div className={`p-2`}>{params.value ?? 0}</div>;
       }
     },
 
   ];
-  const rows = Karma.data;
+  const rows = karma.data;
 
   return (
     <>
@@ -58,7 +58,7 @@ const ConfigKarma = () => {
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}
-          loading={Karma.isLoading}
+          loading={karma.isLoading}
           columns={columns}
           processRowUpdate={(newRow) => {
             const nRow = newRow as Karma
