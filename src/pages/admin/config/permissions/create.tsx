@@ -1,18 +1,19 @@
+import CreatePermission from "@/components/permissions/CreatePermission";
 import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
-import DetailRole from "@/components/role/DetailRole";
+import { LAYOUT } from "@/constants";
 
 function Page() {
-  return <DetailRole/>
+  return <CreatePermission/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
 };
 
-Page.messages = ['ViewRole', 'Unauthorized', ...Layout.messages];
+Page.messages = ['CreatePermission', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 

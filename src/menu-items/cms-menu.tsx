@@ -68,6 +68,30 @@ const pages: NavItemType = {
 					title: 'Languages',
 					type: 'item',
 					url: '/admin/config/languages'
+				},
+				{
+					id: 'notifications',
+					title: 'Notifications',
+					type: 'item',
+					url: '/admin/config/notifications'
+				},
+				{
+					id: 'roles',
+					title: 'Roles',
+					type: 'item',
+					url: '/admin/config/roles'
+				},
+				{
+					id: 'permissions',
+					title: 'Permissions',
+					type: 'item',
+					url: '/admin/config/permissions'
+				},
+				{
+					id: 'expert-area-forms',
+					title: 'Expert Area Forms',
+					type: 'item',
+					url: '/admin/config/expertArea'
 				}
 			]
 		}

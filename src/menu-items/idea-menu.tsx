@@ -8,31 +8,31 @@ const pages: NavItemType = {
 			id: 'explore',
 			title: 'Explorar Ideas',
 			type: 'item',
-			url: '/'
+			url: '/ideas'
 		},
 		{
-			id: 'councursos',
+			id: 'concursos',
 			title: 'Concursos',
 			type: 'item',
-			url: '/'
+			url: '/contests'
 		},
 		{
 			id: 'room',
 			title: 'Salas',
 			type: 'item',
-			url: '/'
+			url: '/rooms'
 		},
 		{
 			id: 'users',
 			title: 'Usuarios',
 			type: 'item',
-			url: '/'
+			url: '/users'
 		},
 		{
 			id: 'how-it-works',
 			title: '¿Cómo Funciona?',
 			type: 'item',
-			url: '/ideation'
+			url: '/faq'
 		}
 	]
 }

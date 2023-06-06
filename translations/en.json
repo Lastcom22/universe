@@ -21,6 +21,14 @@
     "profile_image": "Profile image"
   },
   "Header": {
+    "menu": {
+      "explore": "Explore Ideas",
+      "concursos": "Contests",
+      "room": "Rooms",
+      "users": "Users",
+      "how-it-works": "How it works?",
+      "share_idea": "Share Idea"
+    },
     "withCms": {
       "program": "The Program",
       "intra": "Intrapreneurship",
@@ -680,7 +688,11 @@
     "active": "Active",
     "save": "Save",
     "edit": "Edit",
+    "create_notification": "Create Notification",
     "create_notification_error": "There was an error creating the notification, please try again.",
+    "notifications": "Notifications",
+    "notification-delete-message": "Are you sure you want to delete the notification?",
+    "notification-delete-button": "Delete",
     "subject":{
       "title": "Subject",
       "description": "Write email subject"
@@ -720,11 +732,6 @@
     "select_users": "Select users",
     "all_users": "All users",
     "is_expert": "Experts"
-  },
-  "Notifications":{
-    "notifications": "Notifications",
-    "notification-delete-message": "Are you sure you want to delete the notification?",
-    "notification-delete-button": "Delete"
   },
   "ListRoomInvitation": {
     "approve": "Accept",

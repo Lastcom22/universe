@@ -45,7 +45,7 @@ const CreateQuestionField = ({ id }: { id: string }) => {
       <div className="w-full bg-white" style={{ height: 800 }}>
         <TextField required label={t('name')} value={name} onChange={(ev) => setName(ev.target.value)} />
         <TextField label={t('weight')} type={'number'} value={weight} onChange={(ev) => setWeight(parseInt(ev.target.value))} />
-        <Button label={t('add_new_question')} onClick={doCreate} disabled={!name} />
+        <Button classButton="text-white" label={t('add_new_question')} onClick={doCreate} disabled={!name} />
         {loading && <Loader />}
       </div>
     </>

@@ -1,18 +1,19 @@
-import ListNotification from "@/components/notification/ListNotification";
 import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
+import DetailRole from "@/components/role/DetailRole";
+import { LAYOUT } from "@/constants";
 
 function Page() {
-  return <ListNotification/>
+  return <DetailRole/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
 };
 
-Page.messages = ['Notifications', ...Layout.messages];
+Page.messages = ['ViewRole', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 

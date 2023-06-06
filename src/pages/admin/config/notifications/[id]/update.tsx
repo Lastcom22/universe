@@ -2,14 +2,15 @@ import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
-import DetailNotification from "@/components/notification/DetailNotification";
+import UpdateNotification from "@/components/notification/UpdateNotification";
+import { LAYOUT } from "@/constants";
 
 function Page() {
-  return <DetailNotification/>
+  return <UpdateNotification/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
 };
 
 Page.messages = ['Notification', 'Unauthorized', ...Layout.messages];

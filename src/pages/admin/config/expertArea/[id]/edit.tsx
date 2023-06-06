@@ -98,13 +98,13 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
       <BreadcrumbsIdea />
       <h1>{form.name}</h1>
       <Button
-        primary
+        classButton="text-white"
         label={t('add_new_question')}
         onClick={() => {
           router.push(`/admin/config/expertArea/${id}/create`).catch((err) => console.error(err));
         }}
       />
-      <div className="flex w-full justify-center gap-10" style={{ height: 800 }}>
+      <div className="grid grid-cols-3 gap-4 w-full" style={{ height: 800 }}>
         {form.questions.map((question) => (
           <Question key={question.id} question={question} total={total} elems={form.questions.length} id={id} />
         ))}

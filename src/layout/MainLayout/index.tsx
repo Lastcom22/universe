@@ -3,10 +3,36 @@ import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
 import { lazy, Suspense, type ReactNode } from 'react';
 import Loader from '@/components/ui-component/Loader';
-
+import pageMenu from '@/menu-items/idea-menu';
+import { useTranslations } from 'next-intl';
+import Button from '@/components/ui-component/Button';
+import Link from 'next/link';
 const Widgets = lazy(() => import('@/components/widgets'));
 
-const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: boolean }) => {
+const MenuPage = ({ withCmsMenu }: { withCmsMenu?: boolean }) => {
+  const t = useTranslations("Header.menu");
+
+  return (
+    <div className="flex gap-4 text-sm">
+      {pageMenu.children?.map((item) => {
+        return <Link href={item.url} key={item.id}>{t(item.id)}</Link>;
+      })}
+      <Button label={t("share_idea")} onClick={() => {}}/>
+    </div>
+  );
+};
+
+const MainLayout = ({
+  children,
+  widgets,
+  withMenu,
+  withCmsMenu
+}: {
+  children: ReactNode;
+  widgets?: boolean;
+  withMenu?: boolean;
+  withCmsMenu?: boolean;
+}) => {
   return (
     <>
       <Head>
@@ -15,7 +41,7 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
         <link rel="icon" href="/favicon.png" />
       </Head>
       <div className="m-auto w-full">
-        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0} classes={{root: "z-40"}}>
+        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0} classes={{ root: 'z-40' }}>
           <Toolbar sx={{ p: '10px' }}>
             <Header />
           </Toolbar>
@@ -26,7 +52,10 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
           </Suspense>
         )}
         <main className="flex min-h-screen flex-col items-center bg-background">
-          <div className="container mt-20 flex flex-col items-center justify-center gap-12 px-4 py-16 max-w-6xl">{children}</div>
+          <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 px-4 py-16">
+            {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
+            <div>{children}</div>
+          </div>
         </main>
       </div>
     </>

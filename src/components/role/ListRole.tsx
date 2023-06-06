@@ -11,7 +11,7 @@ const ListRole = ({ checkPermission }: WithPermissionProps) => {
   const router = useRouter();
 
   const goToView = (id: string) => {
-    void router.push(`role/${id ?? ''}/view`);
+    void router.push(`/admin/config/roles/${id ?? ''}/view`);
   };
 
   const isAllowed = checkPermission('view_role');

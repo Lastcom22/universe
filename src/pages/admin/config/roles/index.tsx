@@ -1,19 +1,19 @@
-import DetailPermission from "@/components/permissions/DetailPermission";
 import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
+import ListRole from "@/components/role/ListRole";
+import { LAYOUT } from "@/constants";
 
 function Page() {
-
-  return <DetailPermission/>
+  return <ListRole/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
 };
 
-Page.messages = ['ViewPermission', 'Unauthorized', ...Layout.messages];
+Page.messages = ['IndexRole', 'Pagination', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 
@@ -26,4 +26,3 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   };
 }
-

@@ -19,7 +19,7 @@ const IdeaEvaluations = ({ }: { idea: IdeaView }) => {
                     </AccordionSummary>
                     <AccordionDetails>
                         <div className='flex justify-end'>
-                            <Button primary label={t("button-average-score")} />
+                            <Button classButton="text-white" label={t("button-average-score")} />
                         </div>
 
                         <Typography>

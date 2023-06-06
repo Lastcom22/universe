@@ -21,6 +21,14 @@
     "profile_image": "Imagen de perfil"
   },
   "Header": {
+    "menu": {
+      "explore": "Explorar Ideas",
+      "concursos": "Concursos",
+      "room": "Salas",
+      "users": "Usuarios",
+      "how-it-works": "¿Cómo funciona?",
+      "share_idea": "Compartir una idea"
+    },
     "withCms": {
       "program": "El Programa",
       "intra": "Intraemprendimiento",
@@ -100,7 +108,8 @@
       "last": "Última"
     },
     "show": "Mostrando",
-    "ideas_of": "de"
+    "ideas_of": "de",
+    "of": "de"
   },
   "CreateIdea": {
     "select_category": "Selecciona una categoria",
@@ -673,7 +682,11 @@
     "active": "Activa",
     "save": "Guardar",
     "edit": "Editar",
+    "create_notification": "Create Notification",
     "create_notification_error": "Ocurrió un error creando la notificación, por favor pruebe otra vez.",
+    "notifications": "Notificaciones",
+    "permission-delete-button": "Borrar",
+    "permission-delete-message": "¿Estás seguro que quieres eliminar la notificación?",
     "subject":{
       "title": "Asunto",
       "description": "Escribe el asunto del email"
@@ -713,11 +726,6 @@
     "select_users": "Seleccionar usuarios",
     "all_users": "Todos los usuarios",
     "is_expert": "Expertos"
-  },
-  "Notifications":{
-    "notifications": "Notificaciones",
-    "permission-delete-button": "Borrar",
-    "permission-delete-message": "¿Estás seguro que quieres eliminar la notificación?"
   },
   "ListRoomInvitation": {
     "approve": "Aceptar",

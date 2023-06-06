@@ -41,15 +41,20 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           status: true,
           comments: true,
           tags: true,
-          userInteractions: true
+          userInteractions: true          
+        }
+      },
+      details: true,
+      rooms: {
+        include: {
+          roomInfo: true
         }
       },
       subscriptions: {
         include: {
           idea: true
         }
-      },
-      rooms: true
+      }
     }
   });
 
@@ -74,12 +79,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...idea,
           authors: idea.authors.map((a) => ({
             ...a,
+            emailVerified: a.emailVerified?.getTime() ?? null,
             createdAt: a.createdAt.getTime(),
             updatedAt: a.updatedAt.getTime()
           })),
           createdAt: idea.createdAt.getTime(),
           createdBy: { 
             ...idea.createdBy, 
+            emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
             createdAt: idea.createdBy.createdAt.getTime(),
             updatedAt: idea.createdBy.updatedAt.getTime(),
           },

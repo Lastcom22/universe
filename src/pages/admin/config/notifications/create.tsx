@@ -1,23 +1,19 @@
-import UpdatePermission from "@/components/permissions/UpdatePermission";
+import CreateNotification from "@/components/notification/CreateNotification";
 import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
-import { useRouter } from "next/router";
+import { LAYOUT } from "@/constants";
 
 function Page() {
-
-  const router = useRouter();
-  const idPermission = router.query.id as string;
-
-  return <UpdatePermission id={idPermission}/>
+  return <CreateNotification/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
 };
 
-Page.messages = ['UpdatePermission', 'Unauthorized', ...Layout.messages];
+Page.messages = ['Notification', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 

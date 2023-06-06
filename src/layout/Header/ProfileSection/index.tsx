@@ -50,7 +50,7 @@ const ProfileSection = () => {
 
   const { data: notificationsData, isLoading } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
   const defaultNotificationList = [] as NotificationUser[]
-  const [notifications, notificationsCount] = (isLoading ? [defaultNotificationList, 0] : notificationsData!.length ? notificationsData! : [defaultNotificationList, 0]);
+  const [notifications, notificationsCount] = (isLoading ? [defaultNotificationList, 0] : notificationsData?.length ? notificationsData! : [defaultNotificationList, 0]);
   
   return (
     <>
