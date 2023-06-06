@@ -204,7 +204,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CmsViewItem.messages);
   const { slug, item } = context.query;
 
-  const repositoryItem = await prisma.pageRepositoryItem.findUniqueOrThrow({
+  const repositoryItem = await prisma.pageRepositoryItem.findUnique({
     where: {
       id: item as string
     },
@@ -230,6 +230,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
+
+  if (!repositoryItem) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    }
+  }
 
   return {
     props: {
