@@ -162,7 +162,7 @@ export const contestRouter = createTRPCRouter({
           : contest;
       return ctx.prisma.$transaction(async (tx) => {
         const contestCreated = await tx.contest.create({ data: contestWithRoom });
-        createObjectLog({
+        await createObjectLog({
           tx: tx,
           oldFields: '',
           newFields: JSON.stringify(contestCreated),
@@ -182,7 +182,7 @@ export const contestRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
         const deleted = tx.contest.delete({ where: { id: input.id } });
-        createObjectLog({
+        await createObjectLog({
           tx: tx,
           oldFields: { id: input.id },
           newFields: { id: 'deleted' },

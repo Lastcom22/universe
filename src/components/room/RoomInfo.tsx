@@ -8,17 +8,19 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Collapse } from '@mui/material';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { type Language } from '@prisma/client';
+import { type RoomLanguageInputInfo } from './CreateRoom';
 
-
-const CreateRoomInfo = ({
+const RoomInfo = ({
   language,
+  info,
   manageValues
 }: {
   language: Language;
+  info?: RoomLanguageInputInfo;
   manageValues: ({langId, name, description, publicDescription}: {langId: string, name?: string, description?: string, publicDescription?: string}) => void;
 }) => {
 
-  const t = useTranslations('CreateRoom');
+  const t = useTranslations('Room');
   const [open, setOpen] = useState(false);
 
   return (
@@ -35,7 +37,6 @@ const CreateRoomInfo = ({
     </div>
 
     <Collapse in={open} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4">
-      
         <InputText
           title={t('title.title')}
           required={true}
@@ -43,6 +44,7 @@ const CreateRoomInfo = ({
           className="rounded-md border-2 px-4 py-2 bg-inherit focus:outline-none"
           onChange={(val: string) => manageValues({langId: language.id, name: val})}
           type="search"
+          value={info?.info.name}
         />
         <SimpleTextInput
           title={t('description.title')}
@@ -52,6 +54,7 @@ const CreateRoomInfo = ({
           id={`create-contest-description-${language.id}`}
           placeholder={t('description.description')}
           selectorContainer={t('description.description')}
+          textValue={info?.info.description}
         />
         <SimpleTextInput
             title={t('publicDescription.title')}
@@ -61,6 +64,7 @@ const CreateRoomInfo = ({
             id={`create-room-additional-info-${language.id}`}
             placeholder={t('publicDescription.description')}
             selectorContainer={t('publicDescription.description')}
+            textValue={info?.info.publicDescription ?? ''}
         />
 
     </Collapse>
@@ -68,4 +72,4 @@ const CreateRoomInfo = ({
   );
 };
 
-export default CreateRoomInfo;
+export default RoomInfo;
