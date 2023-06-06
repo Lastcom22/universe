@@ -71,7 +71,6 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   const { data: userExtraFields } = api.userExtraField.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromUser.useQuery({ userId: user?.id ?? '' })
-  const createFieldMutation = api.valueExtraField.editForUser.useMutation();
 
   const [ extraField ,setExtraField ] = useState<ExtraFieldsCreate[]>([]);
 
@@ -89,8 +88,16 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         firstName: state.details?.firstName ?? '',
         firstLastName: state.details?.firstLastName ?? '',
         secondLastName: state.details?.secondLastName ?? ''
-      }
-    }).then(() => createFields()).catch((err )=> toggleToast(err as string))
+      },
+      extraFields: extraField.map((extra) => {
+        return {
+          id: extra.id,
+          userExtraFieldId: extra.userExtraFieldId,
+          userId: extra.userId,
+          value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
+        }
+      })
+    }).catch((err) => toggleToast(err as string))
   };
 
   useEffect(() => {
@@ -114,19 +121,6 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   };
   const updateEmail = (val: string) => {
     dispatch({ type: 'change_email', email: val });
-  };
-
-  const createFields = () => {
-    createFieldMutation.mutateAsync(
-      extraField.map((extra) => {
-        return {
-          id: extra.id,
-          userExtraFieldId: extra.userExtraFieldId,
-          userId: extra.userId,
-          value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
-        }
-      })
-    ).catch((err) => toggleToast(err as string))
   };
 
   return (
