@@ -21,6 +21,8 @@ import { userDetailsRouter } from "./routers/userDetails";
 import { cmsMenuItemRouter } from "./routers/cmsMenuItem";
 import { revisionRouter } from "./routers/revisions";
 import { citiesRouter } from "./routers/cities";
+import { karmaRouter } from "./routers/karma";
+import { userToKarmaRouter } from "./routers/userToKarma";
 import { notificationRouter } from "./routers/notification";
 import { notificationUserRouter } from "./routers/notificationUser";
 /**
@@ -51,6 +53,8 @@ export const appRouter = createTRPCRouter({
   revision: revisionRouter,
   invitationRooms: inivitationRoomRouter,
   cities: citiesRouter,
+  karma: karmaRouter,
+  userToKarma: userToKarmaRouter,
   notification: notificationRouter,
   notificationUser: notificationUserRouter
 });

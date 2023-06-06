@@ -92,6 +92,12 @@ const pages: NavItemType = {
 					title: 'Expert Area Forms',
 					type: 'item',
 					url: '/admin/config/expertArea'
+				},
+				{
+					id: 'karma',
+					title: 'Karma',
+					type: 'item',
+					url: '/admin/config/karma'
 				}
 			]
 		}

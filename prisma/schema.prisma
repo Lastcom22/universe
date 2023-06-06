@@ -69,6 +69,8 @@ model User {
   roomInvitation            RoomInvitation[]
   extraFields               ValueExtraField[]
   revisions                 ExpertAnswer[]
+  totalKarma                Int @default(0)
+  karmaHistoric             UserToKarma[]
   ideaLogs                  IdeaLog[]
   objectLogs                ObjectLog[]
   notifications             NotificationUser[]
@@ -390,6 +392,24 @@ model Tags {
   color String
 }
 
+model Karma {
+  id         String @id @default(cuid())
+  name       String
+  value      Int
+  code       String
+  userKarmas UserToKarma[]
+}
+
+model UserToKarma {
+  id         String @id @default(cuid())
+  userId     String
+  user       User @relation(fields: [userId], references: [id])
+  karmaId    String
+  karma      Karma @relation(fields: [karmaId], references: [id])
+
+  createdAt  DateTime @default(now())
+
+}
 model IdeaLog {
   id String @id @default(cuid())
 

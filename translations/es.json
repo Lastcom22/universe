@@ -49,7 +49,8 @@
       "home": "Home",
       "cities": "Ciudades",
       "tags": "Etiquetas",
-      "language": "Idiomas"
+      "language": "Idiomas",
+      "karma": "Karma"
     },
     "ProfileSection": {
       "admin-area": "Área de administración",
