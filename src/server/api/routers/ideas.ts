@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import addKarmaPoints from '@/utils/karma/karma-points';
 import { IdeaState } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 
@@ -116,7 +117,6 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { categoryId, roomId, languageId, tags, authors, languagesInfo, ...data } = input;
-
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -193,6 +193,7 @@ export const ideasRouter = createTRPCRouter({
         const ideaCreated = await tx.idea.create({
           data: { ...ideaWithRoom }
         });
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-create-idea')
         createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
         return ideaCreated;
       });

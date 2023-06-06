@@ -69,6 +69,12 @@ const pages: NavItemType = {
 					title: 'Languages',
 					type: 'item',
 					url: '/admin/config/languages'
+				},
+				{
+					id: 'karma',
+					title: 'Karma',
+					type: 'item',
+					url: '/admin/config/karma'
 				}
 			]
 		}
