@@ -1,5 +1,4 @@
-import { NotificationCode, Prisma } from '@prisma/client';
-import { getLogger } from '../logging/logUtils';
+import { type NotificationCode, type Prisma } from '@prisma/client';
 
 const replace = (text: string, changes: { initial?: string; final?: string }[]) => {
     return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), (text ?? ''));

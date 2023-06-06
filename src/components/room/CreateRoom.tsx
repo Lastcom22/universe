@@ -16,7 +16,7 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateRoomInfo from './CreateRoomInfo';
-import withNotification, { WithNotification } from '@/hof/withNotification';
+import withNotification, { type WithNotification } from '@/hof/withNotification';
 
 type RoomLanguageInputInfo = {
     languageId: string;
@@ -94,7 +94,7 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
                 })
                 .then((room) => {
                     sendNotifications()    
-                    router.push(`/rooms/${room.id}/view`)
+                    router.push(`/rooms/${room.id}/view`).catch((err)=> console.log(err))
                 })
                 .catch((err) => {
                     toggleToast(t('create_room_error'));
