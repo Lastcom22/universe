@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { IdeaState } from '@prisma/client';
+import createIdeaLog from '@/utils/logs/createIdeaLog';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -187,9 +189,12 @@ export const ideasRouter = createTRPCRouter({
             }
           }
         : idea;
-
-      return ctx.prisma.idea.create({
-        data: { ...ideaWithRoom }
+      return ctx.prisma.$transaction(async (tx) => {
+        const ideaCreated = await tx.idea.create({
+          data: { ...ideaWithRoom }
+        });
+        createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
+        return ideaCreated;
       });
     }),
   updateWithContribution: protectedProcedure
@@ -221,7 +226,6 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
-
       const idea = {
         ...data,
         createdBy: {
@@ -267,11 +271,14 @@ export const ideasRouter = createTRPCRouter({
           })
         }
       };
+
       return ctx.prisma.$transaction(async (tx) => {
+        const oldIdea = await tx.idea.findUnique({ where: { id: id } });
+
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
 
-        await tx.idea.update({
+        const ideaUpdated = await tx.idea.update({
           data: {
             categoryId: categoryId,
             languageId: languageId,
@@ -293,7 +300,7 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        return tx.comment.update({
+        const returnValue = tx.comment.update({
           data: {
             accepted: true
           },
@@ -301,6 +308,15 @@ export const ideasRouter = createTRPCRouter({
             id: contributionId
           }
         });
+
+        createIdeaLog({tx: tx,
+          oldFields: JSON.stringify(oldIdea),
+          newFields: JSON.stringify(ideaUpdated),
+          ideaId: id,
+          userId: ctx.session.user.id
+        });
+
+        return returnValue;
       });
     }),
   increaseViews: protectedProcedure

@@ -22,12 +22,12 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
     <>
       {notifications.map((not, index) => {
         return (
-          <>
+          <div key={not.id}>
             <div key={not.id} onClick={() => goToNotificationObject({ id: not.id, link: not.link })}>
-              <p className="py-2 text-xs">{parse(not.text)}</p>
+              <div className="py-2 text-xs">{parse(not.text)}</div>
             </div>
             {index !== notifications.length - 1 && <Divider />}
-          </>
+          </div>
         );
       })}
     </>

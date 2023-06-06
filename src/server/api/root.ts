@@ -17,6 +17,7 @@ import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
+import { citiesRouter } from "./routers/cities";
 import { notificationRouter } from "./routers/notification";
 import { notificationUserRouter } from "./routers/notificationUser";
 /**
@@ -24,7 +25,6 @@ import { notificationUserRouter } from "./routers/notificationUser";
  *
  * All routers added in /api/routers should be manually added here.
  */
-
 export const appRouter = createTRPCRouter({
   example: exampleRouter,
   users: usersRouter,
@@ -42,10 +42,11 @@ export const appRouter = createTRPCRouter({
   room: roomRouter,
   role: roleRouter,
   permission: permissionRouter,
-  userDetails: userDetailsRouter,
-  notification: notificationRouter,
-  notificationUser: notificationUserRouter,
   invitationRooms: inivitationRoomRouter,
+  userDetails: userDetailsRouter,
+  cities: citiesRouter,
+  notification: notificationRouter,
+  notificationUser: notificationUserRouter
 });
 
 // export type definition of API

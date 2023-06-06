@@ -10,7 +10,7 @@ const SidebarIdeaDetail = ({idea, lifeCycleGroup, ideaToUser, checkPermission}: 
 	return <div className="w-1/4 rounded flex flex-col max-sm:w-full">
 		<IdeaActionBar idea={idea} ideaToUser={ideaToUser} checkPermission={checkPermission}/>
 		<IdeaStatisticsPanel idea={idea} />
-		<IdeaInfoCreatedPanel idea={idea}/>
+		<IdeaInfoCreatedPanel  idea={idea}/>
 		<IdeaLifeCyclePanel idea={idea} groupCycles={lifeCycleGroup}/>
 	</div>
 	
