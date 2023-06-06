@@ -200,6 +200,7 @@ model Language {
   id                   String                            @id @default(cuid())
   name                 String
   abbreviation         String                            @unique
+  active            Boolean
   ideas                Idea[]
   ideasInfo            IdeaToLanguage[]
   contestsInfo         ContestToLanguage[]
@@ -367,6 +368,21 @@ model ValueExtraField {
   ideaExtraFieldId String
   user             User           @relation(fields: [userId], references: [id])
   userId           String
+
+}
+
+model Cities {
+  id        String @id @default(cuid())
+  name      String
+  country   String
+  latitude  String
+  longitude String
+}
+
+model Tags {
+  id        String @id @default(cuid())
+  name      String
+  color     String
 }
 
 model IdeaLog {

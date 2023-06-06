@@ -25,7 +25,10 @@
       "cms": "Cms",
       "cms-menu": "Cms Menu",
       "config": "Config",
-      "home": "Home"
+      "home": "Home",
+      "cities": "Cities",
+      "tags": "Tags",
+      "language": "Languages"
     },
     "ProfileSection": {
       "admin-area": "Admin Area",
@@ -35,6 +38,29 @@
       "help": "Help",
       "exit": "Exit"
   }
+  },
+  "AdminConfig":{
+    "add_tag": "Add Tag",
+    "add_language": "Add Language",
+    "save_tag": "Save",
+    "cancel_tag": "Cancel",
+    "name_tag": "Name",
+    "color_tag": "Color (#45FF13)",
+    "abbreviation_language": "Abbreviation",
+    "active": "Active",
+    "name": "Name",
+    "actions": "Actions",
+    "delete": "Delete",
+    "activate": "Activate",
+    "abbreviation": "Abbreviation",
+    "city": "City",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "add_city": "Add City",
+    "country": "Country",
+    "create_city_error": "There was an error creating the city, please try again.",
+    "create_language_error": "There was an error creating the language, please try again.",
+    "create_tag_error": "There was an error creating the tag, please try again."
   },
   "Ideation": {
     "most_recent": "Most recent",

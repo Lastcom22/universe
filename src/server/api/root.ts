@@ -20,6 +20,7 @@ import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
 import { cmsMenuItemRouter } from "./routers/cmsMenuItem";
 import { revisionRouter } from "./routers/revisions";
+import { citiesRouter } from "./routers/cities";
 import { notificationRouter } from "./routers/notification";
 import { notificationUserRouter } from "./routers/notificationUser";
 /**
@@ -48,9 +49,10 @@ export const appRouter = createTRPCRouter({
   userDetails: userDetailsRouter,
   cmsMenuItem:cmsMenuItemRouter,
   revision: revisionRouter,
+  invitationRooms: inivitationRoomRouter,
+  cities: citiesRouter,
   notification: notificationRouter,
-  notificationUser: notificationUserRouter,
-  invitationRooms: inivitationRoomRouter
+  notificationUser: notificationUserRouter
 });
 
 // export type definition of API

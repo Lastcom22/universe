@@ -2,6 +2,7 @@ import type { NavItemType } from '@/types';
 import { Collapse, List, ListItemButton, ListItemText, Typography } from '@mui/material';
 import { useState } from 'react';
 import NavItem from '@/layout/Header/MenuList/NavItem';
+import { useTranslations } from 'next-intl';
 
 interface NavCollapseProps {
   menu: NavItemType;
@@ -9,6 +10,7 @@ interface NavCollapseProps {
   parentId: string;
 }
 const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
+  const t = useTranslations(`Header.${parentId}`);
   const [open, setOpen] = useState(false);
 
   const menus = menu.children?.map((item) => {
@@ -29,7 +31,9 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
     <>
       <ListItemButton onClick={() => setOpen((prev) => !prev)}>
         <ListItemText
-          primary={<Typography>{menu.title}</Typography>}
+          primary={<Typography sx={{
+            textTransform: 'uppercase'
+          }}>{t(menu.id)}</Typography>}
           secondary={
             menu.caption && (
               <Typography variant="caption" display={'block'} gutterBottom>
@@ -38,9 +42,9 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
             )
           }
         />
-      </ListItemButton>
+
       <Collapse in={open} timeout="auto" unmountOnExit>
-        <List
+        <List className='absolute bg-white text-black top-[125%] left-0 shadow-md border-2'
           component="div"
           sx={{
             position: 'relative',
@@ -57,6 +61,8 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
           {menus}
         </List>
       </Collapse>
+      </ListItemButton>
+      
     </>
   );
 };
