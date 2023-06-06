@@ -24,7 +24,10 @@
       "expert-area": "Área de Expertos",
       "cms": "Cms",
       "config": "Configuración",
-      "home": "Home"
+      "home": "Home",
+      "cities": "Ciudades",
+      "tags": "Etiquetas",
+      "language": "Idiomas"
     },
     "ProfileSection": {
       "admin-area": "Área de administración",
@@ -34,6 +37,26 @@
       "help": "Ayuda",
       "exit": "Salir"
     }
+  },
+  "AdminConfig":{
+    "add_tag": "Añadir Etiqueta",
+    "add_language": "Añadir Idioma",
+    "save_tag": "Guardar",
+    "cancel_tag": "Cancelar",
+    "name_tag": "Nombre",
+    "color_tag": "Color (#45FF13)",
+    "abbreviation_language": "Abreviatura",
+    "active": "Activo",
+    "name": "Nombre",
+    "actions": "Acciones",
+    "delete": "Eliminar",
+    "activate": "Activar",
+    "abbreviation": "Abreviatura",
+    "city": "Ciudad",
+    "latitude": "Latitud",
+    "longitude": "Longitud",
+    "add_city": "Añadir Ciudad",
+    "country": "País"
   },
   "Ideation": {
     "most_recent": "Más recientes",

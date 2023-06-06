@@ -20,6 +20,7 @@ import { userDetailsRouter } from "./routers/userDetails";
 import { ideaExtraFieldRouter } from "./routers/ideaExtraFields";
 import { valueExtraFieldRouter } from "./routers/valueExtraField";
 import { userExtraFieldRouter } from "./routers/userExtraFields";
+import { citiesRouter } from "./routers/cities";
 import { notificationRouter } from "./routers/notification";
 import { notificationUserRouter } from "./routers/notificationUser";
 /**
@@ -44,13 +45,14 @@ export const appRouter = createTRPCRouter({
   room: roomRouter,
   role: roleRouter,
   permission: permissionRouter,
+  invitationRooms: inivitationRoomRouter,
   userDetails: userDetailsRouter,
   ideaExtraField: ideaExtraFieldRouter,
   valueExtraField: valueExtraFieldRouter,
   userExtraField: userExtraFieldRouter,
+  cities: citiesRouter,
   notification: notificationRouter,
-  notificationUser: notificationUserRouter,
-  invitationRooms: inivitationRoomRouter
+  notificationUser: notificationUserRouter
 });
 
 // export type definition of API
