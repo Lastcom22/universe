@@ -16,6 +16,7 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateRoomInfo from './CreateRoomInfo';
+import withNotification, { WithNotification } from '@/hof/withNotification';
 
 type RoomLanguageInputInfo = {
     languageId: string;
@@ -26,7 +27,7 @@ type RoomLanguageInputInfo = {
     };
   };
 
-const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
+const CreateRoom = ({ toggleToast, uploadFn, checkPermission, sendNotifications }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotification) => {
     const t = useTranslations('CreateRoom');
     const router = useRouter();
 
@@ -91,7 +92,10 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                     secret: secretRoom === "true",
                     categories: autoCompleteValueCategory.map((cat) => cat.id)
                 })
-                .then((room) => router.push(`/rooms/${room.id}/view`))
+                .then((room) => {
+                    sendNotifications()    
+                    router.push(`/rooms/${room.id}/view`)
+                })
                 .catch((err) => {
                     toggleToast(t('create_room_error'));
                     console.log(err);
@@ -217,4 +221,4 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     )
 };
 
-export default withSnackbar(withUploadFile(withPermission(CreateRoom)))
+export default withSnackbar(withUploadFile(withPermission(withNotification(CreateRoom))))

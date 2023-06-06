@@ -1,7 +1,8 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
-import { RoomAccess } from '@prisma/client';
+import { NotificationCode, RoomAccess } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
+import createNotification from '@/utils/notifications/createNotifications';
 
 export const roomRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -159,8 +160,10 @@ export const roomRouter = createTRPCRouter({
         }
       };
       return ctx.prisma.$transaction(async (tx) => {
-        const createdRoom = await tx.room.create({ data: room });
-        createObjectLog({
+        const createdRoom = await tx.room.create({ data: room, include:{roomInfo:true} });
+        const sendDateDefault = new Date()
+        sendDateDefault.setMinutes(sendDateDefault.getMinutes()+10);
+        await createObjectLog({
           tx: tx,
           oldFields: '',
           newFields: JSON.stringify(createdRoom),
@@ -168,6 +171,14 @@ export const roomRouter = createTRPCRouter({
           objectType: 'Room',
           userId: ctx.session.user.id
         }).catch((err)=>console.log(err));
+        await createNotification({
+            tx: tx, 
+            notificationCodes: [NotificationCode.AcceptedContributionOnIdea, NotificationCode.AddedAsAuthorOnIdea],
+            languageId: 'clijywfl9002s1mau3dsnrddc',
+            objectId: createdRoom.id,
+            objectName: createdRoom.roomInfo.find(x=>x.languageId==='clijywfl9002s1mau3dsnrddc')?.name ?? 'patata',
+            sendingDate: sendDateDefault
+          })
         return createdRoom;
       });
     }),
