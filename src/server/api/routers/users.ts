@@ -151,7 +151,7 @@ export const usersRouter = createTRPCRouter({
       const { id, details, extraFields, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
-        extraFields?.forEach(async (data) => {
+        extraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
               where: (data.id ? { id: data.id } : { id: ''}),
               update: {
