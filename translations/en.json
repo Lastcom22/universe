@@ -411,9 +411,7 @@
       "button": "Private",
       "title": "Privacity",
       "rooms": "Explore rooms"
-    }
-  },
-  "CreateContest": {
+    },
     "title": {
       "title": "Title"
     },

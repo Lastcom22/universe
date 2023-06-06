@@ -408,9 +408,7 @@
     "view_contest": "Ver concurso",
     "private": "Privado",
     "vote": "Votación",
-    "deliberating": "Deliberación"
-  },
-  "CreateContest": {
+    "deliberating": "Deliberación",
     "title": {
       "title": "Título"
     },

@@ -24,24 +24,17 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
-import CreateContestInfo from './CreateContestInfo';
-
-type ContestLanguageInputInfo = {
-  languageId: string;
-  info: {
-    title: string | undefined;
-    description: string | undefined;
-    additionalInformation: string | undefined;
-  };
-};
+import ContestInfo from './ContestInfo';
+import { type ContestLanguageInputInfo } from './ContestInfo';
 
 const CreateContest = ({
   toggleToast,
   uploadFn,
   checkPermission,
-  getLanguageId
+  getLanguageId,
+  contest
 }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
-  const t = useTranslations('CreateContest');
+  const t = useTranslations('Contest');
 
   const router = useRouter();
   const language = getLanguageId();
@@ -229,7 +222,7 @@ const CreateContest = ({
             {languageData?.map((lang) => {
               return (
                 <div key={`${lang.id}`}>
-                  <CreateContestInfo language={lang} manageValues={manageLanguageInputs} />
+                  <ContestInfo language={lang} manageValues={manageLanguageInputs} />
                 </div>
               );
             })}
