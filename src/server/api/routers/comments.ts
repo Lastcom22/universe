@@ -88,7 +88,7 @@ export const commentRouter = createTRPCRouter({
             }
           }
         });
-        createObjectLog({
+        await createObjectLog({
           tx: tx,
           oldFields: '',
           newFields: JSON.stringify(comment),
@@ -130,7 +130,7 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
-        createObjectLog({
+        await createObjectLog({
           tx: tx,
           oldFields: { id: commentId },
           newFields: { id: 'deleted' },
