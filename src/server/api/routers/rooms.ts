@@ -1,8 +1,7 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
-import { NotificationCode, RoomAccess } from '@prisma/client';
+import { RoomAccess } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
-import createNotification from '@/utils/notifications/createNotifications';
 
 export const roomRouter = createTRPCRouter({
   getAll: protectedProcedure
