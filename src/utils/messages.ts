@@ -29,6 +29,6 @@ export const getUserLocaleMessages = async (context: GetServerSidePropsContext, 
 };
 
 export const getLocaleMessages = async (locale?: string, messageList?: string[]) => {
-  const messages = await import(`../../translations/${locale ?? 'en'}.json`);
+  const messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? 'en'}.json`);
   return pick(messages, messageList ?? []);
 };

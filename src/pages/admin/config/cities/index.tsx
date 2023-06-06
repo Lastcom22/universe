@@ -66,7 +66,7 @@ const ConfigCities = () => {
           <Button className="border border-solid border-blue-500">{t('add_city')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

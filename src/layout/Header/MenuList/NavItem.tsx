@@ -37,7 +37,7 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
             <Typography variant={isSelected ? 'h5' : 'body1'} color="inherit" sx={{
 				textTransform: 'uppercase'
 			}}>
-              {t(item.id)}
+             {item.title}
             </Typography>
           }
           secondary={

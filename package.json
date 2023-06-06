@@ -11,6 +11,7 @@
     "start": "next start"
   },
   "prisma": {
+
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
@@ -41,12 +42,14 @@
     "next-intl": "^2.11.0",
     "nodemailer": "^6.9.3",
     "pino": "^8.11.0",
+    "quill-html-edit-button": "^2.2.12",
     "quill-mention": "^3.1.0",
     "react": "18.2.0",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "18.2.0",
     "react-intersection-observer": "^9.4.3",
     "react-lines-ellipsis": "^0.15.3",
+    "react-pdf": "^7.0.1",
     "react-quill": "^2.0.0",
     "react-share": "^4.4.1",
     "superjson": "1.9.1",

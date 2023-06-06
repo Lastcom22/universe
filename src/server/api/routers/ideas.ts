@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import addKarmaPoints from '@/utils/karma/karma-points';
 import { IdeaState } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 
@@ -13,6 +14,7 @@ export const ideasRouter = createTRPCRouter({
           skip: z.number().optional(),
           filters: z
             .object({
+              id: z.union([z.string(), z.object({in: z.array(z.string())})]).optional(),
               AND: z.array(
                 z.object({
                   ideaInfo: z
@@ -39,7 +41,7 @@ export const ideasRouter = createTRPCRouter({
                     .optional(),
                   statusId: z.string().optional()
                 })
-              )
+              ).optional()
             })
             .optional(),
           sort: z
@@ -67,7 +69,11 @@ export const ideasRouter = createTRPCRouter({
             createdBy: true,
             authors: true,
             tags: true,
-            ideaInfo: true
+            ideaInfo: {
+              include: {
+                language: true
+              }
+            }
           }
         }),
         ctx.prisma.idea.count({
@@ -75,7 +81,8 @@ export const ideasRouter = createTRPCRouter({
         })
       ]);
     }),
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+  getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+    if (!input.id) return null
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
@@ -88,7 +95,51 @@ export const ideasRouter = createTRPCRouter({
         createdBy: true,
         authors: true,
         tags: true,
-        ideaInfo: true
+        ideaInfo: {
+          include: {
+            language: true
+          }
+        },
+        revisions: {
+          include: {
+            expertField: {
+              include: {
+                questions: {
+                  include: {
+                    form: {
+                      include: {
+                        questions: {
+                          include: {
+                            fields: true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+            },
+            user: true
+          }
+        }
+      }
+    });
+  }),
+  get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+    if (!input.id) return null
+    return ctx.prisma.idea.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        category: true,
+        status: true,
+        comments: true,
+        userInteractions: true,
+        createdBy: true,
+        authors: true,
+        tags: true,
+        ideaInfo: true,
       }
     });
   }),
@@ -116,7 +167,6 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { categoryId, roomId, languageId, tags, authors, languagesInfo, ...data } = input;
-
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -193,6 +243,7 @@ export const ideasRouter = createTRPCRouter({
         const ideaCreated = await tx.idea.create({
           data: { ...ideaWithRoom }
         });
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-create-idea')
         createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
         return ideaCreated;
       });

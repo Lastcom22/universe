@@ -1,10 +1,8 @@
 import { Box } from '@mui/material';
 import Link from 'next/link';
-import { lazy } from 'react';
 import Logo from '@/components/ui-component/Logo';
 import ProfileSection from '@/layout/Header/ProfileSection';
-
-const MenuList = lazy(() => import('./MenuList'));
+import MenuList from './MenuList';
 
 const Header = ({ empty, unauthorized}: { empty?: boolean, unauthorized?:boolean }) => {
 
