@@ -1,0 +1,147 @@
+import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
+import Button from '@/components/ui-component/Button';
+import { LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { prisma } from '@/server/db';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { IconButton } from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import type { ExpertForm, ExpertFormField, ExpertFormQuestion } from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { type ReactElement } from 'react';
+import Admin from '..';
+import { api } from '@/utils/api';
+
+type FullQuestion = ExpertFormQuestion & { fields: ExpertFormField[] };
+
+const getPercentage = (weight: number, total: number, totalElems: number) => {
+  if (total === totalElems) {
+    return `${weight}/${total}`;
+  }
+
+  return `${(weight / total) * 100}%`;
+};
+
+const Question = ({ question, total, elems, id }: { question: FullQuestion; total: number; elems: number; id: string }) => {
+  const t = useTranslations('AdminConfig');
+
+  const deleteField = api.revision.deleteField.useMutation();
+  const deleteQuestion = api.revision.deleteQuestion.useMutation();
+  const router = useRouter();
+
+  const doDeleteQuestion = (id: string) => {
+    deleteQuestion
+      .mutateAsync(id)
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+  const doDeleteField = (id: string) => {
+    deleteField
+      .mutateAsync(id)
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  return (
+    <div className="h-fit bg-white p-8 shadow-lg">
+      <h2 className="text-lg font-semibold">
+        {question.name} | {t('weight')}: {question.weight} ({getPercentage(question.weight, total, elems)})
+        <div>
+          <IconButton onClick={() => doDeleteQuestion(question.id)}>
+            <DeleteIcon />
+          </IconButton>
+        </div>
+      </h2>
+      <div className="mt-8">
+        {question.fields.sort((a, b) => b.weight - a.weight).map((field) => {
+          return (
+            <div key={field.id} className="flex">
+              <div className="flex-1">{field.name}</div>
+              <div>{field.weight}</div>
+              <div>
+                <IconButton onClick={() => doDeleteField(field.id)}>
+                  <DeleteIcon />
+                </IconButton>
+              </div>
+            </div>
+          );
+        })}
+        <div>
+          <Link href={`/admin/config/expertArea/${id}/${question.id}/create`} className={'font-semibold text-blue-500'}>
+            {t('create_new_field')}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQuestion[] }; id: string }) => {
+  const t = useTranslations('AdminConfig');
+  const router = useRouter();
+
+  const total = form.questions.reduce((acc, item) => acc + item.weight, 0);
+
+  return (
+    <>
+      <BreadcrumbsIdea />
+      <h1>{form.name}</h1>
+      <Button
+        classButton="text-white"
+        label={t('add_new_question')}
+        onClick={() => {
+          router.push(`/admin/config/expertArea/${id}/create`).catch((err) => console.error(err));
+        }}
+      />
+      <div className="grid grid-cols-3 gap-4 w-full" style={{ height: 800 }}>
+        {form.questions.map((question) => (
+          <Question key={question.id} question={question} total={total} elems={form.questions.length} id={id} />
+        ))}
+      </div>
+    </>
+  );
+};
+
+export default EditExpertForm;
+EditExpertForm.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
+EditExpertForm.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, EditExpertForm.messages);
+
+  const { id } = context.query;
+
+  const form = await prisma.expertForm.findUniqueOrThrow({
+    where: {
+      id: id as string
+    },
+    include: {
+      questions: {
+        include: {
+          fields: true
+        }
+      }
+    }
+  });
+
+  return {
+    props: {
+      messages,
+      form,
+      id: id as string
+    }
+  };
+}

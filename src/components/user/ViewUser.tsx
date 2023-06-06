@@ -1,38 +1,30 @@
-import { useSession } from 'next-auth/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
-import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 import UserInfo from '@/components/ui-component/UserInfo';
 import UserStats from '../ui-component/UserStats';
 import UserTabs from '@/components/ui-component/UserTabs';
+import type { Idea, IdeaSubscription, Room, User } from '@prisma/client';
+import { type IdeaView } from '../ui-component/Idea';
+
+export type FullUser = User & {
+    subscriptions: IdeaSubscription,
+    ideas: IdeaView[]
+    rooms: Room[]
+}
 
 
-const ViewUser = () => {
+const ViewUser = ({user, isLoading}: {user: FullUser, isLoading?: boolean}) => {
     const t = useTranslations('ViewUser');
-    const router = useRouter();
-    const { data: session } = useSession();
-
-    if(!session) {
-        return null;
-    }
     
-    const { data: userData, isLoading, error } = api.users.get.useQuery({ id: session?.user.id });
-    
-    const subscriptionIdeas = userData?.subscriptions.map((sub) => sub.idea)
-    
-    const draftIdeas = userData?.ideas.filter((idea) => idea.state === "DRAFT")
-    
-    if (error) {
-        router.push('/notFound').catch((err) => console.error(err));
-    }
+    const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea)    
+    const draftIdeas = user.ideas.filter((idea) => idea.state === "DRAFT")
     
     if (isLoading) {
         return <Loader />;
     }
-    if (!userData) {
+    if (!user) {
         return null;
     }
     
@@ -40,18 +32,18 @@ const ViewUser = () => {
     return (
         <>
             <div className="w-full">
-                <div>
-                    {userData && <UserInfo user={userData} />}
+                <div className="w-full">
+                    {user && <UserInfo user={user} />}
                 </div>
                 <div className="mt-5">
-                    {userData && <UserStats user={userData} />}
+                    {user && <UserStats user={user} />}
                 </div>
                 <div className='mt-2 flex justify-end hover:text-secondary text-xs'>
                         {t('report')}
                     <FontAwesomeIcon icon={faTriangleExclamation} size="sm" className='ml-1 pt-1' />
                 </div>
                 <div className="mt-20 rounded-t">
-                {userData && <UserTabs user={userData} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
+                {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
                 </div>
             </div>
         </>

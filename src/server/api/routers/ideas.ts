@@ -14,6 +14,7 @@ export const ideasRouter = createTRPCRouter({
           skip: z.number().optional(),
           filters: z
             .object({
+              id: z.union([z.string(), z.object({in: z.array(z.string())})]).optional(),
               AND: z.array(
                 z.object({
                   ideaInfo: z
@@ -40,7 +41,7 @@ export const ideasRouter = createTRPCRouter({
                     .optional(),
                   statusId: z.string().optional()
                 })
-              )
+              ).optional()
             })
             .optional(),
           sort: z
@@ -68,7 +69,11 @@ export const ideasRouter = createTRPCRouter({
             createdBy: true,
             authors: true,
             tags: true,
-            ideaInfo: true
+            ideaInfo: {
+              include: {
+                language: true
+              }
+            }
           }
         }),
         ctx.prisma.idea.count({
@@ -76,7 +81,8 @@ export const ideasRouter = createTRPCRouter({
         })
       ]);
     }),
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+  getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+    if (!input.id) return null
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
@@ -89,7 +95,51 @@ export const ideasRouter = createTRPCRouter({
         createdBy: true,
         authors: true,
         tags: true,
-        ideaInfo: true
+        ideaInfo: {
+          include: {
+            language: true
+          }
+        },
+        revisions: {
+          include: {
+            expertField: {
+              include: {
+                questions: {
+                  include: {
+                    form: {
+                      include: {
+                        questions: {
+                          include: {
+                            fields: true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+            },
+            user: true
+          }
+        }
+      }
+    });
+  }),
+  get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+    if (!input.id) return null
+    return ctx.prisma.idea.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        category: true,
+        status: true,
+        comments: true,
+        userInteractions: true,
+        createdBy: true,
+        authors: true,
+        tags: true,
+        ideaInfo: true,
       }
     });
   }),

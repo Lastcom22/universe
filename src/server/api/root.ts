@@ -15,8 +15,11 @@ import { contestRouter } from "./routers/contests"
 import { roomRouter } from "./routers/rooms"
 import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
+import { pageRouter } from "./routers/pages";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
+import { cmsMenuItemRouter } from "./routers/cmsMenuItem";
+import { revisionRouter } from "./routers/revisions";
 import { citiesRouter } from "./routers/cities";
 import { karmaRouter } from "./routers/karma";
 import { userToKarmaRouter } from "./routers/userToKarma";
@@ -44,8 +47,11 @@ export const appRouter = createTRPCRouter({
   room: roomRouter,
   role: roleRouter,
   permission: permissionRouter,
-  invitationRooms: inivitationRoomRouter,
+  pages: pageRouter,
   userDetails: userDetailsRouter,
+  cmsMenuItem:cmsMenuItemRouter,
+  revision: revisionRouter,
+  invitationRooms: inivitationRoomRouter,
   cities: citiesRouter,
   karma: karmaRouter,
   userToKarma: userToKarmaRouter,

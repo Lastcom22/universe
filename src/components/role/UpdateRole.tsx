@@ -102,7 +102,7 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
   };
 
   const goToView = (id: string) => {
-    void router.push(`/role/${id}/view`);
+    void router.push(`/admin/config/roles/${id}/view`);
   };
 
   const updateRole = async () => {
@@ -116,7 +116,7 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
         listToAddUsers: operationsUsers.toAdd.map((user) => user.id),
         id: roleId
       })
-      .then((dataRole) => router.push(`/role/${dataRole.id}/view`))
+      .then((dataRole) => router.push(`/admin/config/roles/${dataRole.id}/view`))
       .catch((err) => {
         toggleToast(t('error_updating_role'));
         console.log(err);

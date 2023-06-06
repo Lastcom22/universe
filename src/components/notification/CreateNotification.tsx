@@ -124,7 +124,7 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
         users: autoCompleteUserValue.map((x) => x.id)
       })
       .then((not) => {
-        router.push(`/notifications/${not.id}/view`).catch((err) => console.log(err));
+        router.push(`/admin/config/notifications/${not.id}/view`).catch((err) => console.log(err));
       })
       .catch((err) => {
         toggleToast(t('create_notification_error'));
