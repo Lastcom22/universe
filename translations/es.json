@@ -561,7 +561,7 @@
   "IndexRole": {
     "title": "Roles"
   },
-  "CreateRoom": {
+  "Room": {
     "title": {
       "title": "Título"
     },
@@ -591,7 +591,9 @@
       "true": "Sí",
       "false": "No"
     },
-    "save": "Guardar"
+    "save": "Guardar",
+    "create_room_error": "Ocurrió un error creando la sala, por favor pruebe otra vez.",
+    "update_room_error": "Ocurrió un error actualizando la sala, por favor pruebe otra vez."
   },
   "ViewRoom": {
     "sidebar": {
