@@ -1,8 +1,10 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
 import Button from "../ui-component/Button";
+import { useTranslations } from "next-intl";
 
 const DetailIdeaExtraField = () => {
+    const t = useTranslations("CreateEditIdeaExtraFields");
     const router = useRouter();
     const ideaExtraFieldId = router.query.id as string;
 
@@ -25,8 +27,8 @@ const DetailIdeaExtraField = () => {
     return(
         <>
             {IdeaExtraFieldData?.title}
-            <Button label="editar" onClick={() => editIdeaExtraField(ideaExtraFieldId)} />
-            <Button label="Borrar" onClick={() => removeExtraField(ideaExtraFieldId)} />
+            <Button label={t("edit")} onClick={() => editIdeaExtraField(ideaExtraFieldId)} />
+            <Button label={t("delete")} onClick={() => removeExtraField(ideaExtraFieldId)} />
         </>
     )
 }

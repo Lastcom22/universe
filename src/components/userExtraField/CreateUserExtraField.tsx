@@ -13,7 +13,7 @@ import { useTranslations } from "next-intl";
 import { typeOptions } from "../ideaExtraField/CreateIdeaExtraField";
 import withSnackbar, { type WithSnackbarProps } from "@/hoc/withSnackbar";
 
-const CreateUserExtraField = ({ checkPermission, toggleToast } : WithPermissionProps & WithSnackbarProps) => {
+const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionProps & WithSnackbarProps) => {
     const router = useRouter();
     const t = useTranslations("CreateEditUserExtraFields")
 
@@ -37,28 +37,25 @@ const CreateUserExtraField = ({ checkPermission, toggleToast } : WithPermissionP
             options: optionsValue,
             type: typeUserExtraField ?? 'STRING'
         })
-        .then((val) => router.push(`/userExtraFields/${val.id}/view`))
-        .catch((err) => toggleToast(err as string))
+            .then((val) => router.push(`/userExtraFields/${val.id}/view`))
+            .catch((err) => toggleToast(err as string))
     }
 
     const isAllowed = checkPermission('create_update_user_extra_field');
 
-    return(
-        <>
-            {!isAllowed && <NotAuthorized/>}
-            {isAllowed && (
-                <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-                    <InputText type="search" title={t("title")} required onChange={(val) => setTitleUserExtraField(val as string)} id='ideaExtraFeld-title' placeholder={t("title")} value={titleUserExtraField} />
-                    <InputText type="search" title={t("identification")} required onChange={(val) => setIdentificationUserExtraField(val as string)} id='ideaExtraFeld-identification' placeholder={t("identification")} value={identificationUserExtraField} />
-                    <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholderUserExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholderUserExtraField} />
-                    <InputText type="search" title="Options" onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder="text-opttons" value={optionsValue} />
-                    <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionUserExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionUserExtraField} />
-                    <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField}/>
-                    <FormControlLabel control={<Checkbox onChange={() => setRequireUserExtraField((prev) => !prev)} value={requireUserExtraField} />} label={t("required")} />
-                    <Button label={t("send")} onClick={() => createUserExtraField()} />
-                </div>
-            )}
-        </>
+    if (!isAllowed) return <NotAuthorized />
+
+    return (
+        <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
+            <InputText type="search" title={t("title")} required onChange={(val) => setTitleUserExtraField(val as string)} id='ideaExtraFeld-title' placeholder={t("title")} value={titleUserExtraField} />
+            <InputText type="search" title={t("identification")} required onChange={(val) => setIdentificationUserExtraField(val as string)} id='ideaExtraFeld-identification' placeholder={t("identification")} value={identificationUserExtraField} />
+            <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholderUserExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholderUserExtraField} />
+            <InputText type="search" title="Options" onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder="text-opttons" value={optionsValue} />
+            <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionUserExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionUserExtraField} />
+            <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField} />
+            <FormControlLabel control={<Checkbox onChange={() => setRequireUserExtraField((prev) => !prev)} value={requireUserExtraField} />} label={t("required")} />
+            <Button label={t("send")} onClick={() => createUserExtraField()} />
+        </div>
     )
 }
 

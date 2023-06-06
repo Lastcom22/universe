@@ -720,7 +720,10 @@
     "options": "Options",
     "identification": "Identification",
     "required": "Required",
-    "send": "Send"
+    "send": "Send",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create"
   },
   "CreateEditUserExtraFields" : {
     "title" : "Title",
@@ -730,7 +733,10 @@
     "options": "Options",
     "identification": "Identification",
     "required": "Required",
-    "send": "Send"
+    "send": "Send",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create"
   }
 
 }

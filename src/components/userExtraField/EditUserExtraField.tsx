@@ -38,7 +38,7 @@ const EditUserExtraField = ({ checkPermission } : WithPermissionProps) => {
             placeholder: placeholderUserExtraField ?? '',
             title: titleUserExtraField ?? '',
             required: requireUserExtraField ?? false,
-            type: typeUserExtraField ?? "STRING"
+            type: typeUserExtraField ?? ExtraFieldType.STRING
         })
         .then((val) => router.push(`/userExtraFields/${val.id}/view`))
         .catch((err) => console.log(err))

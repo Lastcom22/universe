@@ -1,8 +1,10 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
 import Button from "../ui-component/Button";
+import { useTranslations } from "next-intl";
 
 const DetailUserExtraField = () => {
+    const t = useTranslations("CreateEditUserExtraFields");
     const router = useRouter();
     const userExtraFieldId = router.query.id as string;
 
@@ -35,8 +37,8 @@ const DetailUserExtraField = () => {
             {userExtraFieldData?.placeholder}
             {userExtraFieldData?.type}
             {userExtraFieldData?.required}
-            <Button label="editar" onClick={() => editUserExtraField(userExtraFieldId)} />
-            <Button label="Borrar" onClick={() => removeExtraField(userExtraFieldId)} />
+            <Button label={t("edit")} onClick={() => editUserExtraField(userExtraFieldId)} />
+            <Button label={t("delete")} onClick={() => removeExtraField(userExtraFieldId)} />
         </>
     )
 }

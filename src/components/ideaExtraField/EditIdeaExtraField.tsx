@@ -38,7 +38,7 @@ const EditIdeaExtraField = ({ checkPermission }: WithPermissionProps) => {
             placeholder: placeholderIdeaExtraField ?? '',
             title: titleIdeaExtraField ?? '',
             required: requireIdeaExtraField ?? false,
-            type: typeIdeaExtraField ?? "STRING"
+            type: typeIdeaExtraField ?? ExtraFieldType.STRING
         })
         .then((val) => router.push(`/ideaExtraFields/${val.id}/view`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
