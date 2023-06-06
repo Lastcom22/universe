@@ -171,14 +171,6 @@ export const roomRouter = createTRPCRouter({
           objectType: 'Room',
           userId: ctx.session.user.id
         }).catch((err)=>console.log(err));
-        await createNotification({
-            tx: tx, 
-            notificationCodes: [NotificationCode.AcceptedContributionOnIdea, NotificationCode.AddedAsAuthorOnIdea],
-            languageId: 'clijywfl9002s1mau3dsnrddc',
-            objectId: createdRoom.id,
-            objectName: createdRoom.roomInfo.find(x=>x.languageId==='clijywfl9002s1mau3dsnrddc')?.name ?? 'patata',
-            sendingDate: sendDateDefault
-          })
         return createdRoom;
       });
     }),
