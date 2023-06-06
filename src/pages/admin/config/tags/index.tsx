@@ -5,40 +5,64 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { useGridApiRef } from '@mui/x-data-grid-premium';
+import { GridActionsCellItem, type GridRenderCellParams, type GridRowParams, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import { Button } from '@mui/material';
+import { Button, Chip, Link } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+import { type Tags } from '@prisma/client';
+
 
 const ConfigTags = () => {
-  const Tags = api.tag.getAll.useQuery();
+  const router = useRouter();
+  const t = useTranslations('AdminConfig');
+  const deleteFn = api.tag.delete.useMutation();
+  const tags = api.tag.getAll.useQuery();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {}
   });
+  const tname = t('name')
+  const tactions = t('actions')
+
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 240 },
     {
       field: 'name',
-      headerName: 'Name',
+      headerName: tname,
       width: 300,
-      renderCell(params) {
-        return <div style={{backgroundColor: params.row.color}} className={`p-2`}>{params.value ?? ''}</div>;
+      renderCell(params: GridRenderCellParams<Tags>) {
+        return (
+          <Chip 
+          label={params.value as string} 
+          style={{ backgroundColor: params.row.color }} />
+        );
+      }
+    },
+    { field: 'actions', headerName: tactions, type: 'actions',getActions(params: GridRowParams<Tags>) {
+      return [
+      <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => {deleteFn.mutateAsync(params.row.id).then(()=> router.reload()).catch(err => console.log(err)) } } />
+      ]
       }
     }
   ];
-  const rows = Tags.data;
+  const rows = tags.data;
 
   return (
     <>
-      <div className='w-full flex justify-end'><Button>Add</Button></div>
+      <div className="flex w-full justify-end">
+        <Link href={`./tags/create`}>
+          <Button className="border border-solid border-blue-500">{t('add_tag')}</Button>
+        </Link>
+      </div>
       <div className="h-full min-h-fit w-full" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}
-          loading={Tags.isLoading}
+          loading={tags.isLoading}
           columns={columns}
           initialState={initialState}
           pagination
@@ -51,7 +75,7 @@ const ConfigTags = () => {
 };
 
 export default ConfigTags;
-ConfigTags.messages = ['ConfigTags', ...Admin.messages, ...Layout.messages];
+ConfigTags.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigTags.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.cms}>{page}</Layout>;
 };

@@ -39,6 +39,29 @@
       "exit": "Exit"
   }
   },
+  "AdminConfig":{
+    "add_tag": "Add Tag",
+    "add_language": "Add Language",
+    "save_tag": "Save",
+    "cancel_tag": "Cancel",
+    "name_tag": "Name",
+    "color_tag": "Color (#45FF13)",
+    "abbreviation_language": "Abbreviation",
+    "active": "Active",
+    "name": "Name",
+    "actions": "Actions",
+    "delete": "Delete",
+    "activate": "Activate",
+    "abbreviation": "Abbreviation",
+    "city": "City",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "add_city": "Add City",
+    "country": "Country",
+    "create_city_error": "There was an error creating the city, please try again.",
+    "create_language_error": "There was an error creating the language, please try again.",
+    "create_tag_error": "There was an error creating the tag, please try again."
+  },
   "Ideation": {
     "most_recent": "Most recent",
     "description": "",
@@ -631,6 +654,56 @@
   "ListUser": {
     "ideas": "Published ideas: ",
     "users": "Users"
+  },
+  "Notification": {
+    "active": "Active",
+    "save": "Save",
+    "edit": "Edit",
+    "create_notification_error": "There was an error creating the notification, please try again.",
+    "subject":{
+      "title": "Subject",
+      "description": "Write email subject"
+    },
+    "link":{
+      "title": "Link",
+      "description": "Write link without host"
+    },
+    "text":{
+      "title": "Text",
+      "description": "Write text of the notification"
+    },
+    "email":{
+      "title": "Email",
+      "description": "Write email of the notification"
+    },
+    "name":{
+      "title": "Name",
+      "description": "Write name of the notification"
+    },
+    "code":{
+      "title": "Code",
+      "description": "Select notification type"
+    },
+    "query":{
+      "title": "User query",
+      "description": "Select user query type"
+    },
+    "users": {
+      "title": "Users to be notificated",
+      "description": "Add users",
+      "subtitle": "These will only be taken into account if the query is 'select users'"
+    },
+    "related_with_idea": "Related with the idea",
+    "related_with_contest": "Related with the contest",
+    "related_with_room": "Related with the room",
+    "select_users": "Select users",
+    "all_users": "All users",
+    "is_expert": "Experts"
+  },
+  "Notifications":{
+    "notifications": "Notifications",
+    "notification-delete-message": "Are you sure you want to delete the notification?",
+    "notification-delete-button": "Delete"
   },
   "ListRoomInvitation": {
     "approve": "Accept",

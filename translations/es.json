@@ -39,6 +39,26 @@
       "exit": "Salir"
     }
   },
+  "AdminConfig":{
+    "add_tag": "Añadir Etiqueta",
+    "add_language": "Añadir Idioma",
+    "save_tag": "Guardar",
+    "cancel_tag": "Cancelar",
+    "name_tag": "Nombre",
+    "color_tag": "Color (#45FF13)",
+    "abbreviation_language": "Abreviatura",
+    "active": "Activo",
+    "name": "Nombre",
+    "actions": "Acciones",
+    "delete": "Eliminar",
+    "activate": "Activar",
+    "abbreviation": "Abreviatura",
+    "city": "Ciudad",
+    "latitude": "Latitud",
+    "longitude": "Longitud",
+    "add_city": "Añadir Ciudad",
+    "country": "País"
+  },
   "Ideation": {
     "most_recent": "Más recientes",
     "description": "",
@@ -631,6 +651,56 @@
   "ListUser": {
     "ideas": "Ideas publicadas: ",
     "users": "Usuarios"
+  },
+  "Notification": {
+    "active": "Activa",
+    "save": "Guardar",
+    "edit": "Editar",
+    "create_notification_error": "Ocurrió un error creando la notificación, por favor pruebe otra vez.",
+    "subject":{
+      "title": "Asunto",
+      "description": "Escribe el asunto del email"
+    },
+    "link":{
+      "title": "Link",
+      "description": "Escribe link sin el host"
+    },
+    "text":{
+      "title": "Texto",
+      "description": "Escribe el texto de la notificación"
+    },
+    "email":{
+      "title": "Email",
+      "description": "Escribe el email de la notificación"
+    },
+    "name":{
+      "title": "Nombre",
+      "description": "Escribe el nombre de la notificación"
+    },
+    "code":{
+      "title": "Código",
+      "description": "Selecciona el tipo de notificación"
+    },
+    "query":{
+      "title": "Query de usuario",
+      "description": "Seleccionar el tipo de query"
+    },
+    "users": {
+      "title": "Usuarios para ser notificados",
+      "description": "Añade usuarios",
+      "subtitle": "Estos usuarios sólo se tendrán en cuenta si la query es 'seleccionar usuarios'"
+    },
+    "related_with_idea": "Relacionados con la idea",
+    "related_with_contest": "Relacionados con el concurso",
+    "related_with_room": "Relacionados con la sala",
+    "select_users": "Seleccionar usuarios",
+    "all_users": "Todos los usuarios",
+    "is_expert": "Expertos"
+  },
+  "Notifications":{
+    "notifications": "Notificaciones",
+    "permission-delete-button": "Borrar",
+    "permission-delete-message": "¿Estás seguro que quieres eliminar la notificación?"
   },
   "ListRoomInvitation": {
     "approve": "Aceptar",
