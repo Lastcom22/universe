@@ -6,10 +6,8 @@ import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
-import { type Tags } from '@prisma/client';
+import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import { ClassRegistry } from 'superjson/dist/class-registry';
 import { Button } from '@mui/material';
 
 const ConfigTags = () => {

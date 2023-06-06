@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { IdeaState, PrismaClient } from '@prisma/client';
+import { IdeaState } from '@prisma/client';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -186,12 +186,13 @@ export const ideasRouter = createTRPCRouter({
           }
         : idea;
 
-      void addKarmaPoints(ctx as unknown as PrismaClient, ctx.session.user.id, 'k-create-idea')
-      
-      return ctx.prisma.idea.create({
-        data: { ...ideaWithRoom }
-      });
-
+        return ctx.prisma.$transaction(async (tx) => {
+          const ideaCreated = await tx.idea.create({
+            data: { ...ideaWithRoom }
+          });
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-create-idea')
+          return ideaCreated;
+        });
       
     }),
   updateWithContribution: protectedProcedure
