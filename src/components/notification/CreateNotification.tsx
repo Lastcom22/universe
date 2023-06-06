@@ -177,7 +177,7 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
               options={queryOptions}
               containerClassName="border-b"
             />
-            {userQuery === '{"email": {"in": "%emails"}}' && (
+            {userQuery === 'select_users' && (
               <AutocompleteWithTitle
                 title={t('users.title')}
                 id="users-of-notifications"
