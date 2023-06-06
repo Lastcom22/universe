@@ -8,30 +8,12 @@ import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { prisma } from '@/server/db';
-import type {
-  Category,
-  ExpertAnswer,
-  ExpertFormField,
-  ExpertFormQuestion,
-  Idea,
-  IdeaToLanguage,
-  Language,
-  LifeCycle
-} from '@prisma/client';
+import type { IdeaToLanguage, Language } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import RevisionModal from './RevisionModal';
+import RevisionModal, { type FullIdea } from './RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import ShieldIcon from '@mui/icons-material/Shield';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
-
-type FullIdea = Idea & {
-  ideaInfo: (IdeaToLanguage & {
-    language: Language;
-  })[];
-  status: LifeCycle;
-  category: Category;
-  revisions: ({ expertField: ExpertFormField & { question: ExpertFormQuestion } } & ExpertAnswer)[];
-};
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const [open, setOpen] = useState(false);
@@ -112,17 +94,21 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     },
     {
       field: 'averageViability',
-      headerName: <StarHalfIcon />,
+      renderHeader() {
+        return <StarHalfIcon />;
+      },
       renderCell(params) {
-        const {viabilityAverage} = calcAverage(params.row)
+        const { viabilityAverage } = calcAverage(params.row);
         return !isNaN(viabilityAverage) ? viabilityAverage : 0;
       }
     },
     {
       field: 'averageTech',
-      headerName: <ShieldIcon />,
+      renderHeader() {
+        return <ShieldIcon />;
+      },
       renderCell(params) {
-        const {techAverage} = calcAverage(params.row)
+        const { techAverage } = calcAverage(params.row);
         return !isNaN(techAverage) ? techAverage : 0;
       }
     },

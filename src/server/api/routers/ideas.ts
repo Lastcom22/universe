@@ -94,7 +94,11 @@ export const ideasRouter = createTRPCRouter({
         createdBy: true,
         authors: true,
         tags: true,
-        ideaInfo: true,
+        ideaInfo: {
+          include: {
+            language: true
+          }
+        },
         revisions: {
           include: {
             expertField: {

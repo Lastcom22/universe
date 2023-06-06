@@ -17,6 +17,7 @@ import type {
   IdeaTag,
   IdeaToLanguage,
   IdeaToUser,
+  Language,
   LifeCycle,
   User
 } from '@prisma/client';
@@ -25,6 +26,30 @@ import withSnackbar from '@/hoc/withSnackbar';
 import ViabilityTab from './ViabilityTab';
 import TechTab from './TechTab';
 import RevisionTab from './RevisionTab';
+
+export type FormQuestion = ExpertFormQuestion & {
+  form: ExpertForm & { questions: (ExpertFormQuestion & { fields: ExpertFormField[] })[] };
+};
+export type FullField = ExpertFormField & {
+  questions: FormQuestion;
+};
+export type FullIdea = Idea & {
+  category: Category;
+  comments: Comment[];
+  ideaInfo: (IdeaToLanguage & {
+    language: Language;
+  })[];
+  createdBy: User;
+  status: LifeCycle;
+  userInteractions: IdeaToUser[];
+  tags: IdeaTag[];
+  authors: User[];
+  revisions: (ExpertAnswer & {
+    expertField: FullField;
+    user: User;
+  })[];
+};
+
 
 const GeneralTab = ({ idea }: { idea: FullIdea }) => {
   const t = useTranslations('AdminExpertArea');
@@ -52,26 +77,7 @@ const GeneralTab = ({ idea }: { idea: FullIdea }) => {
   );
 };
 
-export type FormQuestion = ExpertFormQuestion & {
-  form: ExpertForm & { questions: (ExpertFormQuestion & { fields: ExpertFormField[] })[] };
-};
-export type FullField = ExpertFormField & {
-  questions: FormQuestion;
-};
-export type FullIdea = Idea & {
-  category: Category;
-  ideaInfo: IdeaToLanguage[];
-  comments: Comment[];
-  createdBy: User;
-  status: LifeCycle;
-  userInteractions: IdeaToUser[];
-  tags: IdeaTag[];
-  authors: User[];
-  revisions: (ExpertAnswer & {
-    expertField: FullField;
-    user: User;
-  })[];
-};
+
 
 const RevisionModal = ({
   open,
