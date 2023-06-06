@@ -4,7 +4,7 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import { useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent } from 'react';
+import { useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent, useCallback } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
@@ -15,9 +15,9 @@ import RadioButtons, { type RadioButtonInput } from '@/components/ui-component/R
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
-import CreateRoomInfo from './CreateRoomInfo';
+import RoomInfo from './RoomInfo';
 
-type RoomLanguageInputInfo = {
+export type RoomLanguageInputInfo = {
     languageId: string;
     info: {
       name: string | undefined;
@@ -27,7 +27,7 @@ type RoomLanguageInputInfo = {
   };
 
 const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
-    const t = useTranslations('CreateRoom');
+    const t = useTranslations('Room');
     const router = useRouter();
 
     const [accessType, setAccessType] = useState<RoomAccess>(RoomAccess.DIRECT)
@@ -41,6 +41,11 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     const { data: languageData } = api.language.getAll.useQuery();
 
     const [languageInputs, setLanguageInputs] = useState<RoomLanguageInputInfo[]>([]);
+
+    const onDeleteCategory = useCallback((val: AutocompleteInput) => {
+        setAutoCompleteValueCategory((autoCompleteValue) => autoCompleteValue.filter((cat) => val.id !== cat.id))
+    }, [])
+
     const categoryOptions: AutocompleteInput[] = useMemo(() => {
         return (
             categoryData?.map((category) => {
@@ -156,7 +161,7 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                         {languageData?.map((lang) => {
                             return (
                                 <div key={`${lang.id}`}>
-                                <CreateRoomInfo language={lang} manageValues={manageLanguageInputs} />
+                                <RoomInfo language={lang} manageValues={manageLanguageInputs} />
                                 </div>
                             );
                         })}
@@ -167,6 +172,7 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                             onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
                                 setAutoCompleteValueCategory(value as AutocompleteInput[]);
                             }}
+                            onDelete={onDeleteCategory}
                             isOptionEqualToValue={(props, value) => value.id === props.id}
                             multiple={true}
                             options={categoryOptions}
@@ -184,7 +190,7 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                         <RadioButtons
                             containerClassName='mb-3 border-b'
                             options={roomAccessTypes}
-                            title={'access.title'}
+                            title={t('access.title')}
                             required={true}
                             defaultValue={'false'}
                             row

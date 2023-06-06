@@ -158,7 +158,7 @@ export const usersRouter = createTRPCRouter({
             id
           }
         });
-        createObjectLog({
+        await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(user),
           newFields: JSON.stringify(userUpdated),

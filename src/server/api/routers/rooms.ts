@@ -74,6 +74,7 @@ export const roomRouter = createTRPCRouter({
         id: input.id
       },
       include: {
+        categories: true,
         roomInfo: true,
         ideas: {
           include: {
@@ -174,6 +175,66 @@ export const roomRouter = createTRPCRouter({
         return createdRoom;
       });
     }),
+    update: protectedProcedure
+    .input(
+      z.object({
+        languagesInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              name: z.string().optional(),
+              description: z.string().optional(),
+              publicDescription: z.string().optional()
+            })
+          })
+        ),
+        image: z.string().optional(),
+        secret: z.boolean(),
+        contestId: z.string().optional(),
+        listToDeleteCategories: z.array(z.string()),
+        listToAddCategories: z.array(z.string()),
+        access: z.enum([RoomAccess.DIRECT, RoomAccess.PETITION, RoomAccess.INVITATION]),
+        id: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { listToDeleteCategories, listToAddCategories, languagesInfo, id, ...data } = input;
+
+      const room = {
+        ...data,
+        categories: {
+          connect: listToAddCategories.map((c) => ({ id: c })),
+          disconnect: listToDeleteCategories.map((c) => ({ id: c }))
+        },
+        roomInfo: {
+          createMany: {
+            data: languagesInfo.map((lang) => {
+              return {
+                languageId: lang.languageId,
+                name: lang.info.name || '',
+                description: lang.info.description || '',
+                publicDescription: lang.info.publicDescription || ''
+              };
+            })
+          }
+        }
+      };
+      
+      return ctx.prisma.$transaction(async (tx) => {
+        const oldRoom = await tx.room.findUnique({where: {id: id}})
+        await tx.roomToLanguage.deleteMany({where: {roomId: id}})
+        const updatedRoom = await tx.room.update({ data: room, where: {id: id}});
+        await createObjectLog({
+          tx: tx,
+          oldFields: JSON.stringify(oldRoom),
+          newFields: JSON.stringify(updatedRoom),
+          objectId: id,
+          objectType: 'Room',
+          userId: ctx.session.user.id
+        }).catch((err)=>console.log(err));
+        return updatedRoom;
+      });
+    }),
   addParticipants: protectedProcedure
     .input(z.object({ id: z.string(), participants: z.array(z.string()) }))
     .mutation(async ({ ctx, input }) => {
@@ -192,7 +253,7 @@ export const roomRouter = createTRPCRouter({
             id: input.id
           }
         });
-        createObjectLog({
+        await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(room),
           newFields: JSON.stringify(updatedRoom),
