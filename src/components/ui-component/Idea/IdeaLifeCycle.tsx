@@ -1,4 +1,5 @@
 import { type LifeCycleGroupView } from "."
+import React from 'react'
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { type SizeProp } from "@fortawesome/fontawesome-svg-core"
@@ -33,10 +34,10 @@ const IdeaLifeCycle = ({currentCycle, groupCycles, detailView, size, avatarSize,
 								{group.lifeCycle.filter(life => life.name === currentCycle).length > 0 
 								&& group.lifeCycle.map(life => {
 									return (
-										<>
+										<React.Fragment key={life.id}>
 											<div className={`rounded-full m-1 ${life.name === currentCycle ? "bg-primary" : "bg-gray-500"} ${detailView ? `${statusSize ?? "h-4 w-4 "}` :'h-2 w-2'}`} title={`${life.name}`}></div>
 											<div className="self-center text-xs text-slate-400 m-1">{index !== groupCycles.length - 1 ? <FontAwesomeIcon icon={faChevronRight} size={size} /> : ''}</div>
-										</>
+										</React.Fragment>
 									)
 								})}
 							</div>

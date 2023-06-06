@@ -5,7 +5,20 @@
     "azure": "Sign in with Azure"
   },
   "Edit": {
-    "account": "Account"
+    "account": "Account",
+    "profile": "Profile",
+    "language": "Language",
+    "ui-language": "Interface language",
+    "helper-language": "Select the language in which you want to see Innovation Community. It will only change the interface",
+    "save": "Save",
+    "username": "Username",
+    "email": "Email",
+    "name": "Name",
+    "lastname": "Lastname",
+    "second-lastname": "Second lastname",
+    "bio": "Bio",
+    "web": "Web",
+    "profile_image": "Profile image"
   },
   "Header": {
     "withCms": {
@@ -40,6 +53,12 @@
   }
   },
   "AdminConfig":{
+    "add_new_question": "Add new question",
+    "weight": "Weight",
+    "name": "Name",
+    "create_new_field": "Create new field",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
     "add_tag": "Add Tag",
     "add_language": "Add Language",
     "save_tag": "Save",
@@ -48,10 +67,8 @@
     "color_tag": "Color (#45FF13)",
     "abbreviation_language": "Abbreviation",
     "active": "Active",
-    "name": "Name",
     "actions": "Actions",
     "delete": "Delete",
-    "activate": "Activate",
     "abbreviation": "Abbreviation",
     "city": "City",
     "latitude": "Latitude",
@@ -542,7 +559,7 @@
       "subtitle": "Add the permissions which you want the users to have",
       "description": "List of permissions"
     },
-    "save": "Guardar"
+    "save": "Save"
   },
   "ViewRole": {
     "permission": "Permissions",
@@ -793,14 +810,6 @@
     "total_score": "Total Score",
     "answers": "Answers"
   },
-  "AdminConfig": {
-    "add_new_question": "Add new question",
-    "weight": "Weight",
-    "name": "Name",
-    "create_new_field": "Create new field",
-    "activate": "Activate",
-    "deactivate": "Deactivate"
-  },
   "Cms": {
     "open_link": "Open Link",
     "download": "Download",
@@ -809,5 +818,70 @@
     "of": "of",
     "previous": "Previous",
     "next": "Next"
+  },
+  "Admin": {
+    "ideas": {
+      "ideas": "Ideas",
+      "published": "Published",
+      "draft": "Draft Ideas",
+      "deleted": "Deleted Ideas",
+      "promising": "Promising Ideas"
+    },
+    "users": {
+      "users": "Users",
+      "total": "Total users",
+      "confirmed": "Confirmed users",
+      "no_confirmed": "Unconfirmed users",
+      "anonymous": "Anonimized users",
+      "blocked": "Blocked users",
+      "special": "Users with special roles"
+    },
+    "comments": {
+      "comments": "Comments",
+      "total": "Total comments",
+      "in_users": "Comments published in user profiles",
+      "in_ideas": "Comments published in ideas"
+    },
+    "reported": {
+      "reported": "Reported content",
+      "pending": "Reported content pending review",
+      "reviewed": "Reported content reviewed",
+      "duplicated": "Reported ideas as duplicated"
+    },
+    "cms": {
+      "cms": "Content Management System (CMS)",
+      "pages": "Pages",
+      "menu_item": "Menu items",
+      "footer_item": "Footer items"
+    }
+  },
+  "AdminUsers": {
+    "updatedAt": "Last modification",
+    "createdAt": "Created date",
+    "edit": "Edit",
+    "save": "Save changes",
+    "block": "Block",
+    "unblock": "Unblock",
+    "anonymize": "Anonymize",
+    "unanonymize": "Remove anonymization",
+    "reward": "Reward",
+    "penalize": "Penalize",
+    "id": "Id",
+    "avatar": "Profile image",
+    "email": "Email",
+    "name": "Name",
+    "firstLastName": "First lastname",
+    "secondLastName": "Second lastname",
+    "ideas": "Ideas",
+    "comments": "Comments",
+    "details": "Details",
+    "activation_link": "Activation link",
+    "verified": "Email already verified",
+    "view": "View",
+    "role": "Role"
+  },
+  "ActivateUser": {
+    "successfully_activated": "Email address verified",
+    "error_activating": "Something has happened while verifying your email address"
   }
 }

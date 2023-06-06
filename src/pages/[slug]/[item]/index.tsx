@@ -49,17 +49,21 @@ const ViewLinkItem = ({ repositoryItem }: { repositoryItem: FullRepositoryItem }
       <div className="w-full bg-white p-10 shadow-md">
         <div className="flex w-full justify-end">
           <Link href={localized.url ?? '#'} target={'_blank'}>
-            <div className="inline-block rounded bg-primary p-2 text-white hover:bg-primaryDark active:bg-primaryDarker">
+            <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
               {t('open_link')}
             </div>
           </Link>
         </div>
-        <h1>{localized.title}</h1>
+        <div className= 'flex justify-start w-36'>
+          <FontAwesomeIcon icon={faLink} size="lg" className="m-auto" />
+          <h1>{localized.title}</h1>
+          </div>
+          <hr className='ml-10 mt-10 ' />
         <div className="px-10 py-10">
           <div>{localized.body}</div>
-          <span>
+          <div className='text-xs mt-5'>
             {t('published_at')}: {formatter.format(new Date(repositoryItem.createdAt))}
-          </span>
+          </div>
         </div>
       </div>
     </>
@@ -126,7 +130,7 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
             if (att.type === 'application/pdf') {
               return (
                 <Link key={att.id} href={att.path} target={'_blank'}>
-                  <div className="inline-block rounded bg-primary p-2 text-white hover:bg-primaryDark active:bg-primaryDarker">
+                  <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
                     {t('download')}
                   </div>
                 </Link>
@@ -139,7 +143,7 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
           <FontAwesomeIcon icon={faFilePdf} size="lg" className="m-auto" />
           <h1>{localized.title}</h1>
         </div>
-        <hr className='ml-10 mt-10 w-fyll' />
+        <hr className='ml-10 mt-10' />
         <div className="px-10 py-10">
           <div>{localized.body}</div>
           <div className='text-xs mt-5'>

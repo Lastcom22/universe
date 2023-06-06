@@ -132,12 +132,17 @@ export const usersRouter = createTRPCRouter({
         id: z.string(),
         name: z.string().optional(),
         email: z.string().optional(),
-        details: z.object({
-          firstName: z.string().optional(),
-          firstLastName: z.string().optional(),
-          secondLastName: z.string().optional(),
-          language: z.string().optional()
-        })
+        isBlocked: z.boolean().optional(),
+        anonymous: z.boolean().optional(),
+        roleId: z.string().optional(),
+        details: z
+          .object({
+            firstName: z.string().optional(),
+            firstLastName: z.string().optional(),
+            secondLastName: z.string().optional(),
+            language: z.string().optional()
+          })
+          .optional()
       })
     )
     .mutation(({ ctx, input }) => {
@@ -147,12 +152,16 @@ export const usersRouter = createTRPCRouter({
         const userUpdated = await tx.user.update({
           data: {
             ...data,
-            details: {
-              upsert: {
-                create: details,
-                update: details
-              }
-            }
+            ...(details
+              ? {
+                  details: {
+                    upsert: {
+                      create: details,
+                      update: details
+                    }
+                  }
+                }
+              : {})
           },
           where: {
             id

@@ -5,7 +5,20 @@
     "azure": "Iniciar sesión con Azure"
   },
   "Edit": {
-    "account": "Cuenta"
+    "account": "Cuenta",
+    "profile": "Perfil",
+    "language": "Idiomas",
+    "ui-language":"Idioma de la interfaz",
+    "helper-language": "Selecciona el idioma en el que quieras ver Comunidad de Innovación. Solo cambiará la interfaz",
+    "save": "Guardar cambios",
+    "username": "Nombre de usuario",
+    "email": "Correo electrónico",
+    "name": "Nombre",
+    "lastname": "Apellido",
+    "second-lastname": "Segundo Apellido",
+    "bio": "Bio",
+    "web": "Web",
+    "profile_image": "Imagen de perfil"
   },
   "Header": {
     "withCms": {
@@ -806,5 +819,70 @@
     "of": "de",
     "previous": "Anterior",
     "next": "Siguiente"
+  },
+  "Admin": {
+    "ideas": {
+      "ideas": "ideas",
+      "published": "Publicadas",
+      "draft": "Ideas en borrador",
+      "deleted": "Borradas",
+      "promising": "Ideas prometedoras"
+    },
+    "users": {
+      "users": "Usuarios",
+      "total": "Usuarios totales",
+      "confirmed": "Usuarios confirmados",
+      "no_confirmed": "Usuarios no confirmados",
+      "anonymous": "Usuarios anonimizados",
+      "blocked": "Usuarios bloqueados",
+      "special": "Usuarios con roles especiales"
+    },
+    "comments": {
+      "comments": "Comentarios",
+      "total": "Comentarios totales",
+      "in_users": "Comentarios publicados en perfiles de usuarios",
+      "in_ideas": "Comentarios publicados en ideas"
+    },
+    "reported": {
+      "reported": "Contenido denunciado",
+      "pending": "Contenido denunciado pendiente de revisión",
+      "reviewed": "Contenido denunciado revisado",
+      "duplicated": "Ideas reportadas como duplicadas"
+    },
+    "cms": {
+      "cms": "Gestor de contenidos (CMS)",
+      "pages": "Páginas",
+      "menu_item": "Elementos del menú",
+      "footer_item": "Elementos del pie de página"
+    }
+  },
+  "AdminUsers": {
+    "updatedAt": "Última modificación",
+    "createdAt": "Fecha de creación",
+    "edit": "Editar",
+    "save": "Guardar cambios",
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "anonymize": "Anonimizar",
+    "unanonymize": "Eliminar anonimización",
+    "reward": "Recompensar",
+    "penalize": "Penalizar",
+    "id": "Id",
+    "avatar": "Imágen de perfil",
+    "email": "Email",
+    "name": "Nombre",
+    "firstLastName": "Primer apellido",
+    "secondLastName": "Segundo apellido",
+    "ideas": "Ideas",
+    "comments": "Comentarios",
+    "details": "Detalles",
+    "activation_link": "Enlace de activación",
+    "verified": "Cuenta verificada",
+    "view": "Ver",
+    "role": "Rol"
+  },
+  "ActivateUser": {
+    "successfully_activated": "Dirección de correo verificada",
+    "error_activating": "Ha ocurrido un error verificando la dirección de correo"
   }
 }

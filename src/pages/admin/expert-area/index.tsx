@@ -14,9 +14,13 @@ import RevisionModal, { type FullIdea } from './RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import ShieldIcon from '@mui/icons-material/Shield';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
+import { api } from '@/utils/api';
+import { Chip } from '@mui/material';
+import { pickColorBasedOnBackground } from '@/utils/color';
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const [open, setOpen] = useState(false);
+  const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
   const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
   const calcAverage = useAverageIdeaRevisions();
 
@@ -64,7 +68,12 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        return params.row.category.name;
+        return (
+          <Chip
+            label={params.row.category.name}
+            style={{ backgroundColor: params.row.category.color, color: pickColorBasedOnBackground(params.row.category.color) }}
+          />
+        );
       }
     },
     {
@@ -94,6 +103,8 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     },
     {
       field: 'averageViability',
+      align: 'center',
+      headerAlign: 'center',
       renderHeader() {
         return <StarHalfIcon />;
       },
@@ -104,6 +115,8 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     },
     {
       field: 'averageTech',
+      align: 'center',
+      headerAlign: 'center',
       renderHeader() {
         return <ShieldIcon />;
       },
@@ -117,6 +130,9 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerName: 'Actions',
       type: 'actions',
       getActions(params) {
+        if (!user?.categories.find((c) => c.id === params.row.categoryId)) {
+          return [];
+        }
         return [
           <GridActionsCellItem
             showInMenu
@@ -137,7 +153,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
         <DataGridPremium
           apiRef={apiRef}
           rows={ideas ?? []}
-          loading={evaluations.isLoading}
+          loading={evaluations.isLoading || isLoadingUser}
           columns={columns}
           initialState={initialState}
           pagination

@@ -10,16 +10,17 @@ import { faBell } from '@fortawesome/free-regular-svg-icons';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
+import type { NotificationUser } from '@prisma/client';
 
 const ProfileSection = () => {
   const t = useTranslations(`Header.ProfileSection`);
   const [open, setOpen] = useState(false);
   const [openNotifications, setOpenNotifications] = useState(false);
-  const { data } = useSession();
+  const { data: session } = useSession();
 
-  const user = data?.user;
+  const user = session?.user;
 
-  const { data: userData } = api.users.get.useQuery({ id: data?.user.id! });
+  const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
 
   /**
    * anchorRef is used on different components and specifying one type leads to other components throwing an error
@@ -47,62 +48,62 @@ const ProfileSection = () => {
     prevOpen.current = open;
   }, [open]);
 
-  const { data: session } = useSession();
   const { data: notificationsData, isLoading } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
-  const [notifications, notificationsCount] = isLoading ? [[], 0] : notificationsData ?? [[], 0];
+  const defaultNotificationList = [] as NotificationUser[]
+  const [notifications, notificationsCount] = (isLoading ? [defaultNotificationList, 0] : notificationsData!.length ? notificationsData! : [defaultNotificationList, 0]);
+  
   return (
     <>
-        <div className="relative w-max">    
-          <div className="absolute right-0 pt-4 pr-2">
-            <FontAwesomeIcon
-              icon={faBell}
-              className="flex cursor-pointer self-center w-5 h-5 rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
-              onClick={() => setOpenNotifications((prev) => !prev)}
-              size='lg'
-            />
-            <div className="absolute top-10 left-6 text-xs bg-secondary pl-1 w-4 h-4 rounded-lg text-white">{notificationsCount}</div>
-              {notificationsCount > 0 && (
-                <Collapse
-                  orientation="vertical"
-                  in={openNotifications}
-                  timeout="auto"
-                  className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
-                >
-                  <WidgetNotificationList notifications={notifications} callback={() => setOpenNotifications(false)} />
-                </Collapse>
-              )}
-          </div>
+      <div className="relative w-max">
+        <div className="absolute right-0 pt-4 pr-2">
+          <FontAwesomeIcon
+            icon={faBell}
+            className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
+            onClick={() => setOpenNotifications((prev) => !prev)}
+            size="lg"
+          />
+          <div className="absolute top-10 left-6 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>
+          {notificationsCount > 0 && (
+            <Collapse
+              orientation="vertical"
+              in={openNotifications}
+              timeout="auto"
+              className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
+            >
+              <WidgetNotificationList notifications={notifications} callback={() => setOpenNotifications(false)} />
+            </Collapse>
+          )}
         </div>
-        <Avatar
-          src={user?.image ?? ''}
-          sx={{
-            margin: '8px 0 8px 8px !important',
-            cursor: 'pointer',
-            borderRadius: '27px',
-            transition: 'all .2s ease-in-out'
-          }}
-          ref={anchorRef}
-          aria-controls={open ? 'menu-list-grow' : undefined}
-          aria-haspopup="true"
-          color="inherit"
-          onClick={handleToggle}
-          className="self-center"
-        />
-        <Popper
-          placement="bottom-end"
-          open={open}
-          anchorEl={anchorRef.current}
-          role={undefined}
-          transition
-          disablePortal
-          modifiers={[
-            {
-              name: 'offset',
-              options: {
-                offset: [0, 14]
-              }
+      </div>
+      <Avatar
+        src={userData?.details?.image ?? user?.image ?? ''}
+        sx={{
+          margin: '8px 0 8px 8px !important',
+          cursor: 'pointer',
+          borderRadius: '27px',
+          transition: 'all .2s ease-in-out'
+        }}
+        ref={anchorRef}
+        aria-controls={open ? 'menu-list-grow' : undefined}
+        aria-haspopup="true"
+        color="inherit"
+        onClick={handleToggle}
+        className="self-center"
+      />
+      <Popper
+        placement="bottom-end"
+        open={open}
+        anchorEl={anchorRef.current}
+        role={undefined}
+        transition
+        disablePortal
+        modifiers={[
+          {
+            name: 'offset',
+            options: {
+              offset: [0, 14]
             }
-          
+          }
         ]}
       >
         {({ TransitionProps }) => (
@@ -121,15 +122,21 @@ const ProfileSection = () => {
                           }
                         />
                       </ListItemButton>
-                      { (userData?.categories.length ?? 0) > 0 &&
+                      {(userData?.categories.length ?? 0) > 0 && (
+                        <ListItemButton>
+                          <Link href={`/expert-area`}>
+                            <ListItemText primary={<Typography variant="body2">{t('expert-area')}</Typography>} />
+                          </Link>
+                        </ListItemButton>
+                      )}
                       <ListItemButton>
-                        <Link href={`/expert-area`}>
-                          <ListItemText primary={<Typography variant="body2">{t('expert-area')}</Typography>} />
-                        </Link>
-                      </ListItemButton>
-                      }
-                      <ListItemButton>
-                        <ListItemText primary={<Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}><Typography variant="body2">{t('profile')}</Typography></Link>} />
+                        <ListItemText
+                          primary={
+                            <Link href={session?.user ? `/users/${session?.user.id}/view` : '#'}>
+                              <Typography variant="body2">{t('profile')}</Typography>
+                            </Link>
+                          }
+                        />
                       </ListItemButton>
                       <ListItemButton>
                         <ListItemText

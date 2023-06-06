@@ -37,6 +37,10 @@ export interface IdeaProps {
 
 const IdeaComponent = ({idea, lifeCycleGroup, winner, fullWidth}: IdeaProps) => {
 
+	if (!idea || !idea.ideaInfo) {
+		return null
+	}
+
 	const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
 
 	return (

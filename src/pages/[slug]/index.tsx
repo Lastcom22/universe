@@ -51,16 +51,16 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
       <div className='flex'>
         <div className="relative h-96 rounded bg-white hover:shadow-lg">
           <div>
-            {item.image && <Image width={270} height={200} src={item.image} alt={''} className="object-cover rounded-t max-h-screen	h-36" />}
+            {item.image && <Image width={270} height={250} src={item.image} alt={''} className="object-cover rounded-t max-h-screen	h-40" />}
           </div>
-          <div className="z-2 absolute top-2 left-2 h-7 w-7 rounded-full bg-white py-1 px-1">
-            {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="sm" className="m-auto" />}
-            {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faFilePdf} size="sm" className="m-auto" />}
+          <div className="z-2 absolute top-36 right-0 rounded-tl-md 10 h-9 w-7 bg-white py-0 px-2">
+            {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="xs" className="" />}
+            {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faFilePdf} size="xs" className="" />}
           </div>
           <div className="py-4 px-3 relative">
-            <h3 className='h-10'>{translation.title}</h3>
+            <h3 className='h-8'>{translation.title}</h3>
             <HTMLEllipsis unsafeHTML={translation.body} maxLine={2} ellipsis='...' basedOn='letters' className='mt-6 text-sm pt-10' />
-            <p className="text-right text-xs absolute right-2 top-52">{formatter.format(item.createdAt)}</p>
+            <p className="text-right text-xs absolute right-2 top-48">{formatter.format(item.createdAt)}</p>
           </div>
         </div>
       </div>

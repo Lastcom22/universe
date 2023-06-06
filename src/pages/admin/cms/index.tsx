@@ -49,6 +49,7 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
     {
       field: 'actions',
       type: 'actions',
+      headerName: 'Action',
       getActions: (params) => [
         <GridActionsCellItem showInMenu key={"edit"} label="Edit" onClick={redirect(`/admin/cms/edit/${params.id}`)} />
       ]
@@ -59,8 +60,8 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
   }
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
-        <div className='text-right mb-3'>
+      <div className="h-full min-h-fit w-full bg-white rounded p-3" style={{ height: 600 }}>
+        <div className='text-right mb-3 p-2'>
           <Button onClick={createPage} label={t("add_page_btn")} classButton="w-36 text-white" />
         </div>
           <DataGridPremium
