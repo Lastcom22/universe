@@ -16,7 +16,6 @@ const CreateLanguage = ({toggleToast}: WithSnackbarProps) => {
   const saveFn = api.language.create.useMutation();
 
   const doSave = () => {
-    console.log({ name, abbreviation, active });
     
     saveFn
       .mutateAsync({
