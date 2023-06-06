@@ -96,7 +96,9 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                     secret: secretRoom === "true",
                     categories: autoCompleteValueCategory.map((cat) => cat.id)
                 })
-                .then((room) => router.push(`/rooms/${room.id}/view`))
+                .then((room) => {
+                    router.push(`/rooms/${room.id}/view`).catch((err)=> console.log(err))
+                })
                 .catch((err) => {
                     toggleToast(t('create_room_error'));
                     console.log(err);

@@ -160,7 +160,9 @@ export const roomRouter = createTRPCRouter({
         }
       };
       return ctx.prisma.$transaction(async (tx) => {
-        const createdRoom = await tx.room.create({ data: room });
+        const createdRoom = await tx.room.create({ data: room, include:{roomInfo:true} });
+        const sendDateDefault = new Date()
+        sendDateDefault.setMinutes(sendDateDefault.getMinutes()+10);
         await createObjectLog({
           tx: tx,
           oldFields: '',
