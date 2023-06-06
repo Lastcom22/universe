@@ -68,7 +68,7 @@ model User {
   languages                 Language[]
   roomInvitation            RoomInvitation[]
   extraFields               ValueExtraField[]
-  totalKarma                Int?
+  totalKarma                Int @default(0)
   karmaHistoric             UserToKarma[]
   ideaLogs                  IdeaLog[]
   objectLogs                ObjectLog[]
