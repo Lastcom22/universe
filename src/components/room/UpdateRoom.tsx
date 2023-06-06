@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent, useCallback, useEffect } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
-import { type AutocompleteRenderInputParams, TextField, Icon, IconButton } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField, IconButton } from '@mui/material';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
 import { RoomAccess } from '@prisma/client';
@@ -16,7 +16,7 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import RoomInfo from './RoomInfo';
-import { RoomLanguageInputInfo } from './CreateRoom';
+import { type RoomLanguageInputInfo } from './CreateRoom';
 import Image from 'next/image';
 import DeleteIcon from '@mui/icons-material/Delete';
 

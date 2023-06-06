@@ -8,7 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Collapse } from '@mui/material';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { type Language } from '@prisma/client';
-import { RoomLanguageInputInfo } from './CreateRoom';
+import { type RoomLanguageInputInfo } from './CreateRoom';
 
 const RoomInfo = ({
   language,
