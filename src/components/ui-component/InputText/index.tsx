@@ -18,6 +18,7 @@ interface InputTextProps {
   onChange?: (value: any) => void;
 }
 const InputText = React.forwardRef(({ id, title, type, required, disabled, defaultValue, onChange, className,containerClassName, placeholder,subtitle, value }: InputTextProps, ref: React.ForwardedRef<HTMLInputElement>) => {
+  
   return (
     <div className={`my-5 w-full ${containerClassName ?? ''}`}>
       <TitleRequired id={id} title={title} required={required} />

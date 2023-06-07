@@ -1,6 +1,5 @@
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { api } from '@/utils/api';
 import {
   DataGridPremium,
   GridActionsCellItem,
@@ -67,7 +66,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
       headerAlign: 'center',
       align: 'center',
       valueGetter(params) {
-        return params.value ?? false;
+        return params.value as boolean ?? false;
       }
     },
     { field: 'email', headerName: 'Email', width: 250 },

@@ -272,11 +272,12 @@ export const ideasRouter = createTRPCRouter({
               description: z.string().optional()
             })
           })
-        )
+        ),
+        fromContribution: z.boolean()
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
+      const { id, categoryId, languageId, contributionId, languagesInfo, fromContribution, ...data } = input;
       const idea = {
         ...data,
         createdBy: {
@@ -351,16 +352,18 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        const returnValue = tx.comment.update({
-          data: {
-            accepted: true
-          },
-          where: {
-            id: contributionId
-          }
-        });
+        let returnValue
+        if(fromContribution){
+          returnValue = tx.comment.update({
+            data: {
+              accepted: true
+            },
+            where: {
+              id: contributionId
+            }
+        });}
 
-        createIdeaLog({tx: tx,
+        returnValue = createIdeaLog({tx: tx,
           oldFields: JSON.stringify(oldIdea),
           newFields: JSON.stringify(ideaUpdated),
           ideaId: id,
