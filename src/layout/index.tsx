@@ -6,10 +6,8 @@ import GuestGuard from '@/utils/route-guard/GuestGuard';
 import CmsLayout from '@/layout/CmsLayout';
 import MainLayout from '@/layout/MainLayout';
 import MinimalLayout from '@/layout/MinimalLayout';
-import { useTranslations } from 'next-intl';
 
 export default function Layout({ variant = LAYOUT.main, children }: Props) {
-  const t = useTranslations()
   const layouts = {
     [LAYOUT.minimal]: <MinimalLayout>{children}</MinimalLayout>,
     [LAYOUT.noauth]: (
@@ -24,7 +22,7 @@ export default function Layout({ variant = LAYOUT.main, children }: Props) {
     ),
     [LAYOUT.widgets]: (
       <AuthGuard>
-        <MainLayout t={t} widgets>{children}</MainLayout>
+        <MainLayout widgets>{children}</MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.cms]: (

@@ -62,6 +62,10 @@
     }
   },
   "AdminConfig":{
+    "add_new_question": "Añadir nueva pregunta",
+    "weight": "Peso",
+    "create_new_field": "Crear nueva opción",
+    "deactivate": "Desactivar",
     "add_tag": "Añadir Etiqueta",
     "add_language": "Añadir Idioma",
     "save_tag": "Guardar",
@@ -799,14 +803,6 @@
     "link": {
       "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
     }
-  },
-  "AdminConfig": {
-    "add_new_question": "Añadir nueva pregunta",
-    "weight": "Peso",
-    "name": "Nombre",
-    "create_new_field": "Crear nueva opción",
-    "activate": "Activar",
-    "deactivate": "Desactivar"
   },
   "AdminExpertArea": {
     "category": "Categoría",

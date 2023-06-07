@@ -13,10 +13,9 @@ interface Props {
   iconLeft?: IconProp;
   iconRight?: IconProp;
   type?: 'submit' | 'reset' | 'button' | undefined;
-  whiteBtn?: boolean;
 }
 
-const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classButton, classSize, type, whiteBtn }: Props) => {
+const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classButton, classSize, type }: Props) => {
   return (
     <button
       className={`
