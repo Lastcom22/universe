@@ -20,9 +20,7 @@ interface Props {
   
 }
 
-
-
-export default function ButtonAppBar({ list }: Props) {
+export default function MobileNavBar({ list }: Props) {
   const [open, setOpen] = useState(false);
   const t = useTranslations("Header")
   return (
@@ -38,10 +36,8 @@ export default function ButtonAppBar({ list }: Props) {
           </Box>
         </Toolbar>
       </AppBar>
-
-      {/* lista oculta en pricipio */}
       {open && (
-        <Box className={'h-screen w-full bg-white fixed top-18 left-0'} >
+        <Box className={'h-screen w-full bg-white fixed top-18 left-0 z-50'} >
           <List>
             {list.map(listItem => {
               return (

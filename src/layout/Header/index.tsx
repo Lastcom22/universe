@@ -4,6 +4,7 @@ import Logo from '@/components/ui-component/Logo';
 import ProfileSection from '@/layout/Header/ProfileSection';
 import MenuList from './MenuList';
 
+import MobileNavBar from '@/components/ui-component/MobileNavBar';
 const Header = ({ empty, unauthorized }: { empty?: boolean, unauthorized?:boolean}) => {
 
   return (

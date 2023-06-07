@@ -7,18 +7,27 @@ import pageMenu from '@/menu-items/idea-menu';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
+import SubMenuMobile from '@/components/ui-component/SubMenuMobile';
 const Widgets = lazy(() => import('@/components/widgets'));
 
 const MenuPage = ({ withCmsMenu }: { withCmsMenu?: boolean }) => {
   const t = useTranslations("Header.menu");
+  const list = [{title:"cms.users", link: "/"},{title:"cms.ideas", link: "/"},{title:"cms.categories", link: "/"},{title:"cms.comments", link: "/"},{title:"cms.expert-area", link: "/"},{title:"cms.cms", link: "/"},{title:"cms.config", link: "/"}]
 
   return (
-    <div className="flex gap-4 text-sm">
+    <>
+    <div className="flex gap-4 text-sm w-full justify-center">
       {pageMenu.children?.map((item) => {
-        return <Link href={item.url} key={item.id}>{t(item.id)}</Link>;
+        return <Link className='max-sm:hidden' href={item.url || ''} key={item.id}>{t(item.id)}</Link>;
       })}
-      <Button label={t("share_idea")} onClick={() => {}}/>
+      <Button classButton='max-sm:hidden' label={t("share_idea")} onClick={() => {}}/>
+    
+    
+    <div className='w-full flex justify-center lg:hidden '>
+      <SubMenuMobile list={list}/>
     </div>
+    </div>
+    </>
   );
 };
 
@@ -43,7 +52,7 @@ const MainLayout = ({
       <div className="m-auto w-full">
         <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0} classes={{ root: 'z-40' }}>
           <Toolbar sx={{ p: '10px' }}>
-            <Header t={t}/>
+            <Header/>
           </Toolbar>
         </AppBar>
         {widgets && (

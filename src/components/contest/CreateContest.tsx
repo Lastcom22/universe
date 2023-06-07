@@ -352,7 +352,7 @@ const CreateContest = ({
             </div>
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
-                classButton="w-56 text-white max-sm:w-24 ml-4"
+                classButton="w-56 mt-5 text-white max-sm:w-full "
                 label={t('save')}
                 onClick={() => {
                   createContest().catch((err) => console.log(err));

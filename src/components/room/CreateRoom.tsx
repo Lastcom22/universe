@@ -157,7 +157,7 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             {!isAllowed && <NotAuthorized />}
             {isAllowed && (
                 <>
-                    <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+                    <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
                         {languageData?.map((lang) => {
                             return (
                                 <div key={`${lang.id}`}>
@@ -209,9 +209,9 @@ const CreateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                             onChange={(ev, val) => setSecretRoom(val)}
                         />
                     </div>
-                    <div className="flex flex-1 flex-row items-end">
+                    <div className="flex flex-1 flex-row justify-end">
                         <Button
-                            classButton="w-56 text-white max-sm:w-24 ml-4"
+                            classButton="w-56 mt-5 text-white max-sm:w-full "
                             label={t('save')}
                             onClick={() => {
                                 createRoom().catch((err) => console.log(err));

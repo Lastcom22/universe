@@ -47,7 +47,7 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     const viewing = elementsPerPage * (currentPage + 1);
 
     return (
-        <div className="w-full max-w-6xl">
+        <div className="w-full max-w-6xl max-sm:max-w-none max-sm:w-80">
             <SelectWithTitle
                 title={t("filterOfPolicyAccess")}
                 label={t("filterOfPolicyAccess")}
