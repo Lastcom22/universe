@@ -38,7 +38,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
         orderedFields: ['createdAt']
       },
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });

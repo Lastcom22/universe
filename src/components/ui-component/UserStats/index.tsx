@@ -13,8 +13,8 @@ const UserStats = ({user} : UserStatsProps) => {
     const t = useTranslations('ViewUser');
 
     return (
-        <div className="rounded shadow-md bg-white border p-5 flex">
-            <div className="flex flex-col basis-1/3 border-r-2 border-slate-200 mr-6">
+        <div className="rounded shadow-md bg-white border p-5 flex max-sm:flex-col gap 12">
+            <div className="flex flex-col basis-1/3 border-r-2 border-slate-200 mr-6 max-sm:border-0">
                 <div>
                     <FontAwesomeIcon icon={faThermometer} size="xs" className='mr-1 text-primary' />
                     <span>{t('points')}</span>
@@ -32,7 +32,7 @@ const UserStats = ({user} : UserStatsProps) => {
                     <span>{t('contributions')}</span>
                 </div>
             </div>
-            <div className="flex flex-col basis-1/3 border-r-2 border-slate-200 mr-6">
+            <div className="flex flex-col basis-1/3 border-r-2 border-slate-200 mr-6 max-sm:border-0">
                 <div>
                     <FontAwesomeIcon icon={faLightbulb} size="xs" className='mr-1 text-primary' />
                     <span>{`${t('ideas')}: ${user.ideas.length}`}</span>

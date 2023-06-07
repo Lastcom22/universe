@@ -19,7 +19,7 @@ const AdminCategories = () => {
         orderedFields: ['createdAt']
       },
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });

@@ -62,14 +62,14 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
   return (
     <div className="rounded border hover:shadow-md">
       <Link href={`/contests/${contest?.id ?? ''}/view`}>
-        <div className={oneColumn ? "grid grid-cols-2 gap-4" : "grid grid-cols-1 mb-10"}>
+        <div className={oneColumn ? "grid grid-cols-2 gap-4 max-sm:grid-cols-1" : "grid grid-cols-1 mb-10"}>
           <div className="h-auto max-h-52 overflow-hidden relative">
             <div className="absolute top-5 rounded">
                 <FontAwesomeIcon icon={faTrophy} size="sm" className="bg-primary text-white p-3 ml-4" />
             </div>
             { contest.visibility === ContestVisibility.PRIVATE && 
               <div className="absolute top-5 right-4">
-                  <span className="text-xs bg-primary text-white p-1 rounded">
+                  <span className="text-xs bg-primary text-white p-1 rounded z-10">
                     <FontAwesomeIcon icon={faLock} /> {t('private')}
                   </span> 
               </div>
@@ -79,19 +79,19 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
                 <FontAwesomeIcon icon={faComment} size="sm" className="bg-primary text-white p-2 ml-4" title={roomInfo?.name} />
              </div>
             }
-            <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="object-contain" />
+            {contest.image && <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="object-contain" />}
           </div>
           <div>
-            <h2 className={oneColumn ? "mt-2 h-16 text-xl" : "mt-2 ml-5 text-xl"}>{contestInfo?.title}</h2>
+            <h2 className={oneColumn ? "mt-2 h-16 text-xl " : "mt-2 ml-5 text-xl"}>{contestInfo?.title}</h2>
             <div className={oneColumn ? "mr-5 text-primary" : "mt-8 mx-auto text-primary w-11/12"}>
               <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
             </div>
             <div className="flex flex-row justify-between	pr-8 pl-6 mt-3">
-              <div className="text-primary">
+              <div className="text-primary max-sm:pr-4 -ml-4">
                 <FontAwesomeIcon icon={faCalendar} size="xs" className="m-auto" />
-                <span className="text-xs"> {daysLeft} {t('days_to_share_ideas')}</span>
+                <span className="text-xs "> {daysLeft} {t('days_to_share_ideas')}</span>
               </div>
-              <div className="flex flex-wrap flex-row items-center">
+              <div className="flex flex-wrap flex-row items-center max-sm:flex-nowrap">
                 <span className={`m-1 h-2 w-2 text-xs mb-12`}>
                   {cicleInfo.label}
                 </span>

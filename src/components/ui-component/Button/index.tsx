@@ -13,9 +13,10 @@ interface Props {
   iconLeft?: IconProp;
   iconRight?: IconProp;
   type?: 'submit' | 'reset' | 'button' | undefined;
+  whiteBtn?: boolean;
 }
 
-const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classButton, classSize, type }: Props) => {
+const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classButton, classSize, type, whiteBtn }: Props) => {
   return (
     <button
       className={`
@@ -25,7 +26,7 @@ const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classB
 	${classSize ?? 'px-3 py-2'}
   rounded text-xs font-normal shadow-md shadow-slate-600
 	`}
-      style={{color: pickColorBasedOnBackground(primary ? '#00AFB5' : '#CE3E13')}}
+      style={{color: pickColorBasedOnBackground(primary ? '#00AFB5'  : '#CE3E13' )}}
       type={type}
       onClick={onClick}
       disabled={disabled}

@@ -177,7 +177,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+          <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             {languageData?.map((lang) => {
               return (
                 <div key={`${lang.id}`}>
@@ -261,7 +261,8 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             </div>
             <div className="flex flex-1 flex-row items-end">
               <Button
-                classButton="bg-white text-stone-950"
+              
+                classButton="bg-white !text-black"
                 iconLeft={faFileLines}
                 label={t('save_draft')}
                 onClick={() => {
@@ -271,7 +272,8 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
               <div className="flex flex-1 flex-col items-end">
                 <Button
-                  classButton="w-56 text-white"
+                
+                  classButton="w-56  max-sm:w-24 ml-4"
                   disabled={loading}
                   label={t('send_idea')}
                   onClick={() => {

@@ -364,7 +364,7 @@ const UpdateIdea = ({
                 advice={advice}
               />
             </div>
-            <div className="flex flex-1 flex-row items-end">
+            <div className="flex flex-1 flex-row items-end max-sm:gap-3">
               <Button
                 classButton="bg-white text-stone-950"
                 iconLeft={faFileLines}
@@ -376,7 +376,7 @@ const UpdateIdea = ({
 
               <div className="flex flex-1 flex-col items-end">
                 <Button
-                  classButton="w-56 text-white"
+                  classButton="w-56 text-white max-sm:w-32"
                   disabled={loading}
                   label={t('send_idea')}
                   onClick={() => {

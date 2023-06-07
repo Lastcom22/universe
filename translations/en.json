@@ -391,6 +391,7 @@
     }
   },
   "Contest": {
+    "buttonLink":"Create a contest",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
       "textButton": "Confirm"

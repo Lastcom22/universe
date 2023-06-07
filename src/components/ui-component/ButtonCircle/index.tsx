@@ -11,7 +11,7 @@ interface PropsButtonCircle {
 
 const ButtonCircle = ({icon, active, onClick, onlyOnceClick}: PropsButtonCircle) => {
 	return (
-		<button className={`${active ? "bg-primary text-white" : "bg-white text-secondary"} h-8 w-8 rounded-full m-1  hover:bg-secondary hover:text-white  shadow-md `} 
+		<button className={`${active ? "bg-primary text-white" : "bg-white text-secondary"} h-8 w-8 rounded-full m-1  hover:bg-secondary hover:text-white  shadow-md max-sm:px-4 flex items-center justify-center`} 
 		onClick={onlyOnceClick && active ? ()=> false : onClick }>
 			<FontAwesomeIcon icon={icon} size="sm" />
 		</button>

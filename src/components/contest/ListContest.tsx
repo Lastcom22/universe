@@ -3,7 +3,7 @@ import { api } from '@/utils/api';
 import SearchContest from '@/components/ui-component/SearcherContest/SearchContest';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
-const ListContests = ({getLanguageId}: WithLanguageProps) => {
+const ListContest = ({getLanguageId}: WithLanguageProps) => {
   const [status, setStatus] = useState<string[]>([]);
 
   type DateFilter = { gte?: Date; lte?: Date };
@@ -49,4 +49,4 @@ const ListContests = ({getLanguageId}: WithLanguageProps) => {
   );
 };
 
-export default withLanguage(ListContests);
+export default withLanguage(ListContest);

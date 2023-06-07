@@ -26,10 +26,10 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
         <Link href={`/contests/${contest?.id ?? ''}/view`}>
           <div className="relative h-24 overflow-hidden">
             <div className="absolute top-5 bottom-5 rounded">
-              <FontAwesomeIcon icon={faTrophy} size="xs" className="ml-4 bg-white p-2 text-slate-500" />
+              <FontAwesomeIcon icon={faTrophy} size="xs" className="ml-4 bg-white p-2 text-slate-500 max-sm:ml-1 -mt-3" />
             </div>
             {contest.visibility === ContestVisibility.PRIVATE && (
-              <div className="absolute top-5 right-4">
+              <div className="absolute top-5 right-4 max-sm: flex flex-col mt-1">
                 <span className="rounded bg-primary p-1 text-xs text-white">
                   <FontAwesomeIcon icon={faLock} /> {t('private')}
                 </span>
@@ -40,7 +40,7 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
                 <FontAwesomeIcon icon={faComment} size="sm" className="ml-4 bg-primary p-2 text-white" title={roomInfo?.name} />
               </div>
             )}
-            <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />
+            {contest.image && <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />}
           </div>
           <h3 className="h-12 px-3 text-secondary">{contestInfo?.title}</h3>
         </Link>

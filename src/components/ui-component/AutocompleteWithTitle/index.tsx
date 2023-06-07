@@ -43,7 +43,7 @@ const AutocompleteWithTitle = React.forwardRef(
     isOptionEqualToValue
   }: AutocompleteWithTitleProps) => {
     return (
-      <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+      <div className={`my-5 w-full break-words ${containerClassName ?? ''}`}>
         <TitleRequired id={id} title={title} required={required} />
 
         <Autocomplete
@@ -55,7 +55,6 @@ const AutocompleteWithTitle = React.forwardRef(
           options={options}
           renderInput={renderInput}
           aria-required={required}
-
           renderTags={(values) =>
             values.map((value) => {
               return <Chip
