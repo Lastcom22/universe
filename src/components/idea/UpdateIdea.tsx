@@ -70,7 +70,6 @@ const UpdateIdea = ({
   const [deletedAuthors, setDeletedAuthors] = useState<AutocompleteInput[]>([]);
 
   const updateIdeaMutation = api.ideas.updateWithContribution.useMutation();
-  const editFieldMutation = api.valueExtraField.editForIdea.useMutation();
 
 
   useEffect(() => {

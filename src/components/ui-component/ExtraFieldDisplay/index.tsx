@@ -25,7 +25,7 @@ const ExtraFieldDisplay = ({
     options
 }: Props) => {
     if (type === ExtraFieldType.STRING || type === ExtraFieldType.NUMBER) {
-        return <InputText type={type === ExtraFieldType.STRING ? "search" : "number"} title={title} required={require} onChange={(val) => onChange(val)} id={`extra-field-${id}`} placeholder={placeholder ?? ''} value={value} />
+        return <InputText type={type === ExtraFieldType.STRING ? "search" : "number"} title={title} required={require} onChange={(val) => onChange(val as string | boolean | null)} id={`extra-field-${id}`} placeholder={placeholder ?? ''} value={value} />
     }
     if (type === ExtraFieldType.BOOLEAN) {
         return <FormControlLabel control={<Checkbox onChange={(_, checked) => onChange(checked)} value={value} />} label={title} />

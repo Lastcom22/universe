@@ -44,7 +44,6 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const { data: ideaExtraFelds } = api.ideaExtraField.getAll.useQuery();
 
   const createIdeaMutation = api.ideas.create.useMutation();
-  const createFieldMutation = api.valueExtraField.createForIdea.useMutation();
 
   const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([]);
 
@@ -259,7 +258,16 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             />
             <div className="mb-2 border-b">
               {ideaExtraFelds?.map((extra) => {
-                return <ExtraFieldDisplay options={extra.options ?? ''} id={extra.id} key={`extraField-${extra.id}`} type={extra.type} title={extra.title} require={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: val as string, type: extra.type }])} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''} />
+                return <ExtraFieldDisplay
+                options={extra.options ?? ''}
+                id={extra.id}
+                key={`extraField-${extra.id}`}
+                type={extra.type}
+                title={extra.title}
+                require={extra.required}
+                onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: val as string, type: extra.type }])}
+                placeholder={extra.placeholder ?? ''}
+                value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''} />
               })}
             </div>
 
