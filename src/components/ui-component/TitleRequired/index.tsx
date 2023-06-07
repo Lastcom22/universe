@@ -2,7 +2,7 @@
 import React from 'react';
 
 interface TitleRequiredProps {
-  id: string;
+  id?: string;
   title?: string;
   required?: boolean;
 }

@@ -18,7 +18,7 @@ function DetailPermission({ checkPermission }: WithPermissionProps) {
   const { data: permission, isLoading } = api.permission.get.useQuery({ id: idPermission });
 
   const changeView = (id: string) => {
-    void router.push(`/permissions/${id}/update`);
+    void router.push(`/admin/config/permissions/${id}/update`);
   };
 
   const [open, setOpen] = useState(false);

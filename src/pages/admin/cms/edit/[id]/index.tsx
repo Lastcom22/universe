@@ -1,0 +1,120 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+import Button from '@/components/ui-component/Button';
+import { LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { prisma } from '@/server/db';
+import { getUserLocaleMessages } from '@/utils/messages';
+import type { Language, Page, Widget } from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
+import { useTranslations } from 'next-intl';
+import React, { type ReactElement } from 'react';
+import Admin from '../../';
+import SimplePageEdit, { type WidgetType } from './SimplePageEdit';
+import RepositoryPageEdit, { type Repository } from './RepositoryPageEdit';
+import { useRouter } from 'next/router';
+import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
+
+const EditPage = ({
+  id,
+  page,
+  languages,
+  widgets
+}: {
+  id: string;
+  page: Page & { widgets: WidgetType[] } & Repository & { categories: FullRepositoryCategory[] };
+  languages: Language[];
+  widgets: Widget[];
+}) => {
+  const t = useTranslations('AdminCms');
+
+  const router = useRouter();
+
+  return (
+    <>
+      <div>
+        <Button
+          classButton='text-white'
+          label={t('category.create_category')}
+          onClick={() => void router.push(`${id}/categories/create`)}
+        />
+      </div>
+      <div className="h-full min-h-fit w-full rounded bg-white p-5">
+        <h1 className='mb-10'>{page.title}</h1>
+        {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
+        {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
+      </div>
+    </>
+  );
+};
+
+export default EditPage;
+
+EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+EditPage.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, EditPage.messages);
+  const { id } = context.query;
+
+  const page = await prisma.page.findUniqueOrThrow({
+    where: {
+      id: id as string
+    },
+    include: {
+      widgets: {
+        include: {
+          widget: true
+        }
+      },
+      repositoryItems: {
+        include: {
+          attachments: true,
+          translations: true
+        }
+      },
+      categories: {
+        include: {
+          translations: {
+            include: {
+              lang: true
+            }
+          }
+        }
+      }
+    }
+  });
+
+
+  const widgets = await prisma.widget.findMany();
+
+  const languages = await prisma.language.findMany()
+
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const formattedPage = {
+    ...page,
+    createdAt: formatter.format(page.createdAt),
+    updatedAt: formatter.format(page.updatedAt),
+    repositoryItems: page.repositoryItems.map((item) => ({
+      ...item,
+      createdAt: formatter.format(item.createdAt),
+      updatedAt: formatter.format(item.updatedAt),
+      attachments: item.attachments.map((at) => ({
+        ...at,
+        createdAt: formatter.format(at.createdAt),
+        updatedAt: formatter.format(at.updatedAt)
+      }))
+    }))
+  };
+
+  return {
+    props: {
+      messages,
+      id,
+      page: formattedPage,
+      widgets,
+      languages
+    }
+  };
+}

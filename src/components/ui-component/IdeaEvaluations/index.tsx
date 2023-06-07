@@ -5,10 +5,10 @@ import { useTranslations } from 'next-intl';
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
 import Button from '@/components/ui-component/Button';
 
-const IdeaEvaluations = ({}: {idea: IdeaView}) => {
-	const t = useTranslations('IdeaEvaluations');
-	return (
-		<>
+const IdeaEvaluations = ({ }: { idea: IdeaView }) => {
+    const t = useTranslations('IdeaEvaluations');
+    return (
+        <>
             <div className='mb-5'>
                 <Accordion>
                     <AccordionSummary expandIcon={<FontAwesomeIcon icon={faChevronDown} />}
@@ -19,11 +19,11 @@ const IdeaEvaluations = ({}: {idea: IdeaView}) => {
                     </AccordionSummary>
                     <AccordionDetails>
                         <div className='flex justify-end'>
-                            <Button classButton='text-white max-sm:my-5' primary label={t("button-average-score")}/>
+                            <Button classButton="text-white" label={t("button-average-score")} />
                         </div>
-                        
+
                         <Typography>
-                        {t("no-evaluations")}
+                            {t("no-evaluations")}
                         </Typography>
                     </AccordionDetails>
                 </Accordion>
@@ -37,17 +37,17 @@ const IdeaEvaluations = ({}: {idea: IdeaView}) => {
                         <Typography className='font-semibold'>{t("title-evaluation-technical")}</Typography>
                     </AccordionSummary>
                     <AccordionDetails>
-                        <div className='flex justify-end '>
-                            <Button classButton='text-white max-sm:my-5' primary label={t("button-average-score")}/>
+                        <div className='flex justify-end'>
+                            <Button classButton='text-white' primary label={t("button-average-score")} />
                         </div>
                         <Typography>
-                        {t("no-evaluations")}
+                            {t("no-evaluations")}
                         </Typography>
                     </AccordionDetails>
                 </Accordion>
             </div>
-		</>
-	);
+        </>
+    );
 };
 
 export default IdeaEvaluations;

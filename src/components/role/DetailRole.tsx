@@ -17,7 +17,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
   const { data: roleData, isLoading } = api.role.get.useQuery({ id: idRole });
 
   const goToUpdate = (id: string) => {
-    void router.push(`/role/${id}/update`);
+    void router.push(`/admin/config/roles/${id}/update`);
   };
 
   const isAllowed = checkPermission('view_role');

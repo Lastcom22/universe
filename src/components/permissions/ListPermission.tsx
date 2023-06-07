@@ -19,7 +19,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
   const [filterName, setFilterName] = useState<string>();
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
-  const elementsPerPage = 8;
+  const elementsPerPage = 20;
   const { data, isLoading, refetch } = api.permission.getAll.useQuery({
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
@@ -39,7 +39,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
   const deletePermissionMutate = api.permission.delete.useMutation();
 
   const changeView = (id: string, view: string) => {
-    void router.push(`/permissions/${id}/${view}`);
+    void router.push(`/admin/config/permissions/${id}/${view}`);
   };
 
   const handleClose = () => {

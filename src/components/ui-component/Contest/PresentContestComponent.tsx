@@ -63,7 +63,7 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
     <div className="rounded border hover:shadow-md">
       <Link href={`/contests/${contest?.id ?? ''}/view`}>
         <div className={oneColumn ? "grid grid-cols-2 gap-4" : "grid grid-cols-1 mb-10"}>
-          <div className="h-48 overflow-hidden relative">
+          <div className="h-auto max-h-52 overflow-hidden relative">
             <div className="absolute top-5 rounded">
                 <FontAwesomeIcon icon={faTrophy} size="sm" className="bg-primary text-white p-3 ml-4" />
             </div>
@@ -79,7 +79,7 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
                 <FontAwesomeIcon icon={faComment} size="sm" className="bg-primary text-white p-2 ml-4" title={roomInfo?.name} />
              </div>
             }
-            <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />
+            <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="object-contain" />
           </div>
           <div>
             <h2 className={oneColumn ? "mt-2 h-16 text-xl" : "mt-2 ml-5 text-xl"}>{contestInfo?.title}</h2>

@@ -16,7 +16,8 @@ const RoomDetail = ({ room, getLanguageId }: { room: RoomProps } & WithLanguageP
           {room?.image && (
             <Image alt={roomInfo?.name ?? ''} src={room?.image} width={100} height={100} className="max-h-80 w-full rounded-t border" />
           )}
-          <div className="mb-5 py-4 px-4 max-sm:w-full">{parse(roomInfo?.description ?? '')}</div>
+          <div className="mb-5 py-4 px-4">{parse(roomInfo?.description ?? '')}</div>
+          <div className="mb-5 py-4 px-4">{parse(roomInfo?.publicDescription ?? '')}</div>
         </div>
       </div>
     </>

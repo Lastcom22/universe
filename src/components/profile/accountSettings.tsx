@@ -4,6 +4,7 @@ import { api } from '@/utils/api';
 import { type User, type UserDetails } from '@prisma/client';
 import { useEffect, useReducer } from 'react';
 import Button from '@/components/ui-component/Button';
+import { useTranslations } from 'next-intl';
 
 interface UserState {
   email?: string;
@@ -53,6 +54,7 @@ interface Props {
 }
 
 const AccountSettings = ({ user }: Props) => {
+  const t = useTranslations('Edit');
   const [state, dispatch] = useReducer(reducer, {
     email: '',
     details: {}
@@ -97,12 +99,11 @@ const AccountSettings = ({ user }: Props) => {
 
   return (
     <>
-    
-      <InputText  id={'user-username-inpt'} title="Nombre de usuario" type={'text'} required defaultValue={user?.name ?? ''} disabled />
+      <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={user?.name ?? ''} disabled />
       <InputText
       className='max-sm: justify-center'
         id={'user-email-inpt'}
-        title="Correo electrónico"
+        title={t('email')}
         type={'email'}
         required
         defaultValue={state?.email ?? ''}
@@ -111,7 +112,7 @@ const AccountSettings = ({ user }: Props) => {
       <InputText
       className='max-sm: justify-center'
         id={'user-firstName-inpt'}
-        title="Nombre"
+        title={t('name')}
         type={'text'}
         defaultValue={state?.details?.firstName ?? ''}
         onChange={updateName}
@@ -119,7 +120,7 @@ const AccountSettings = ({ user }: Props) => {
       <InputText
       className='max-sm: justify-center'
         id={'user-firstLastName-inpt'}
-        title="Primer Apellido"
+        title={t('lastname')}
         type={'text'}
         defaultValue={state?.details?.firstLastName ?? ''}
         onChange={updateFirstLastName}
@@ -127,14 +128,13 @@ const AccountSettings = ({ user }: Props) => {
       <InputText
       className='max-sm: justify-center'
         id={'user-secondLastName-inpt'}
-        title="Segundo Apellido"
+        title={t('second-lastname')}
         type={'text'}
         defaultValue={state?.details?.secondLastName ?? ''}
         onChange={updateSecondLastName}
       />
-      
-      <div className="flex w-full justify-end max-sm:justify-center">
-        <Button classButton='text-white' label="Guardar cambios" onClick={doSave} />
+      <div className="flex w-full justify-end">
+        <Button classButton='text-white' label={t('save')} onClick={doSave} />
       </div>
       
     </>

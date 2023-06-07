@@ -11,6 +11,7 @@ import { faLightbulb, faUser, faComment, faExclamationTriangle } from '@fortawes
 import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { IdeaState } from '@prisma/client';
+import { useTranslations } from 'next-intl';
 
 interface DashboardItemInfo {
   label: string;
@@ -26,7 +27,7 @@ interface DashboardItemProps {
 const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   return (
     <>
-      <div className="flex flex-1 flex-col justify-start border  bg-white p-3 text-blue-700 shadow my-2">
+      <div className="border  bg-white p-5 text-blue-700 shadow">
         <div className="group mb-5">
           <Link href={link} className="text-sm font-semibold uppercase group-hover:text-orange-400">
             <span className="mr-2 rounded bg-blue-700 px-2 py-1 text-white group-hover:bg-orange-400 group-hover:text-white">{icon}</span>
@@ -58,68 +59,67 @@ const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   );
 };
 
-const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo, commentInfo: CommentInfo }) => {
+const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo }) => {
+  const t = useTranslations("Admin")
   const items = [
     {
-      title: 'ideas',
+      title: t('ideas.ideas'),
       link: '/admin/ideas',
       icon: <FontAwesomeIcon icon={faLightbulb} />,
       info: [
-        { label: 'Publicadas', value: ideasInfo.published, link: '/admin/ideas?published=true' },
-        { label: 'Ideas en borrador', value: ideasInfo.draft, link: '/admin/ideas?draft=true' },
-        { label: 'Borradas', value: ideasInfo.deleted, link: '/admin/ideas?deleted=true' },
-        { label: 'Ideas prometedoras', value: ideasInfo.promising, link: '/admin/ideas?promising=true' }
+        { label: t('ideas.published'), value: ideasInfo.published, link: '/admin/ideas?published=true' },
+        { label: t('ideas.draft'), value: ideasInfo.draft, link: '/admin/ideas?draft=true' },
+        { label: t('ideas.deleted'), value: ideasInfo.deleted, link: '/admin/ideas?deleted=true' },
+        { label: t('ideas.promising'), value: ideasInfo.promising, link: '/admin/ideas?promising=true' }
       ]
     },
     {
-      title: 'Usuarios',
+      title: t('users.users'),
       link: '/admin/users',
       icon: <FontAwesomeIcon icon={faUser} />,
       info: [
-        { label: 'Usuarios totales', value: userInfo?.total ?? 0 },
-        { label: 'Usuarios confirmados', value: userInfo?.confirmed ?? 0 },
-        { label: 'Usuarios no confirmados', value: userInfo?.noConfirmed ?? 0 },
-        { label: 'Usuarios anonimizados', value: userInfo?.anonymous ?? 0 },
-        { label: 'Usuarios bloqueados', value: userInfo?.blocked ?? 0 },
-        { label: 'Usuarios con roles especiales', value: userInfo?.withSpecialRoles ?? 0 }
+        { label: t('users.total'), value: userInfo?.total ?? 0 },
+        { label: t('users.confirmed'), value: userInfo?.confirmed ?? 0 },
+        { label: t('users.no_confirmed'), value: userInfo?.noConfirmed ?? 0 },
+        { label: t('users.anonymous'), value: userInfo?.anonymous ?? 0 },
+        { label: t('users.blocked'), value: userInfo?.blocked ?? 0 },
+        { label: t('users.special'), value: userInfo?.withSpecialRoles ?? 0 }
       ]
     },
     {
-      title: 'Comentarios',
+      title: t('comments.comments'),
       link: '/admin/comments',
       icon: <FontAwesomeIcon icon={faComment} />,
       info: [
-        { label: 'Comentarios totales', value: commentInfo?.total ?? 0 },
-        { label: 'Comentarios publicados en perfiles de usuarios', value: commentInfo?.inUser ?? 0 },
-        { label: 'Comentarios publicados en ideas', value: commentInfo?.inIdeas ?? 0 }
+        { label: t('comments.total'), value: commentInfo?.total ?? 0 },
+        { label: t('comments.in_users'), value: commentInfo?.inUser ?? 0 },
+        { label: t('comments.in_ideas'), value: commentInfo?.inIdeas ?? 0 }
       ]
     },
     {
-      title: 'Contenido denunciado',
+      title: t('reported.reported'),
       link: '/admin/reported',
       icon: <FontAwesomeIcon icon={faExclamationTriangle} />,
       info: [
-        { label: 'Contenido denunciado pendiente de revisión', value: 24 },
-        { label: 'Contenido denunciado revisado', value: 22 },
-        { label: 'Ideas reportadas como duplicadas', value: 2 }
+        { label: t('reported.pending'), value: 24 },
+        { label: t('reported.reviewed'), value: 22 },
+        { label: t('reported.reviewed'), value: 2 },
+        { label: t('reported.duplicated'), value: 2 }
       ]
     },
     {
-      title: 'Gestor de contenidos (CMS)',
+      title: t('cms.cms'),
       link: '/admin/cms',
       icon: <FontAwesomeIcon icon={faExclamationTriangle} />,
       info: [
-        { label: 'Home' },
-        { label: 'Páginas' },
-        { label: 'Repositorios' },
-        { label: 'Elementos del menú' },
-        { label: 'Elementos del pie de página' }
+        { label: t('cms.pages'), link:"/admin/cms" },
+        { label: t('cms.menu_item'), link: "/admin/cms/menu" },
+        { label: t('cms.footer_item') }
       ]
     }
   ];
   return (
-    
-    <div className="flex gap-3 max-sm:block ">
+    <div className="grid grid-cols-4 gap-2">
       {items.map((item) => {
         return <DashboardItem title={item.title} info={item.info} icon={item.icon} link={item.link} key={item.title} />;
       })}
@@ -147,7 +147,8 @@ interface CommentInfo {
   inIdeas: number;
 }
 
-const Admin = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo, commentInfo: CommentInfo }) => {
+const Admin = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo }) => {
+  
   return (
     <>
       <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} />
@@ -184,7 +185,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const usersInfo: UserInfo = users.reduce(
+  const userInfo: UserInfo = users.reduce(
     (acc, user) => {
       return {
         confirmed: user.confirmed ? acc.confirmed + 1 : acc.confirmed,
@@ -209,7 +210,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       ideasInfo,
-      usersInfo
+      userInfo
     }
   };
 }

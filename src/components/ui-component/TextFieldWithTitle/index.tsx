@@ -1,5 +1,5 @@
 import { TextField } from '@mui/material';
-import { type BaseSyntheticEvent } from 'react';
+import { type ChangeEvent } from 'react';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 
 interface TextFieldWithTitleProps {
@@ -10,7 +10,7 @@ interface TextFieldWithTitleProps {
   subtitle?: string;
   containerClassName?: string;
   type: string;
-  onChange: (e: BaseSyntheticEvent) => void;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   defaultValue?: string;
   inputProps: { accept?: string[]; multiple: boolean;};
 }

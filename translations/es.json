@@ -5,9 +5,30 @@
     "azure": "Iniciar sesión con Azure"
   },
   "Edit": {
-    "account": "Cuenta"
+    "account": "Cuenta",
+    "profile": "Perfil",
+    "language": "Idiomas",
+    "ui-language":"Idioma de la interfaz",
+    "helper-language": "Selecciona el idioma en el que quieras ver Comunidad de Innovación. Solo cambiará la interfaz",
+    "save": "Guardar cambios",
+    "username": "Nombre de usuario",
+    "email": "Correo electrónico",
+    "name": "Nombre",
+    "lastname": "Apellido",
+    "second-lastname": "Segundo Apellido",
+    "bio": "Bio",
+    "web": "Web",
+    "profile_image": "Imagen de perfil"
   },
   "Header": {
+    "menu": {
+      "explore": "Explorar Ideas",
+      "concursos": "Concursos",
+      "room": "Salas",
+      "users": "Usuarios",
+      "how-it-works": "¿Cómo funciona?",
+      "share_idea": "Compartir una idea"
+    },
     "withCms": {
       "program": "El Programa",
       "intra": "Intraemprendimiento",
@@ -23,11 +44,13 @@
       "comments": "Comentarios",
       "expert-area": "Área de Expertos",
       "cms": "Cms",
+      "cms-menu": "Cms Menu",
       "config": "Configuración",
       "home": "Home",
       "cities": "Ciudades",
       "tags": "Etiquetas",
-      "language": "Idiomas"
+      "language": "Idiomas",
+      "karma": "Karma"
     },
     "ProfileSection": {
       "admin-area": "Área de administración",
@@ -86,7 +109,8 @@
       "last": "Última"
     },
     "show": "Mostrando",
-    "ideas_of": "de"
+    "ideas_of": "de",
+    "of": "de"
   },
   "CreateIdea": {
     "select_category": "Selecciona una categoria",
@@ -247,6 +271,8 @@
     "reject_contribution": "Ignorar contribución"
   },
   "Home": {
+    "last_ideas_header": "Última Ideas",
+    "featured_ideas_header": "Ideas Destacadas",
     "title": "Universe",
     "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
     "secondary": "Ver todos los informes",
@@ -546,7 +572,7 @@
   "IndexRole": {
     "title": "Roles"
   },
-  "CreateRoom": {
+  "Room": {
     "title": {
       "title": "Título"
     },
@@ -576,7 +602,9 @@
       "true": "Sí",
       "false": "No"
     },
-    "save": "Guardar"
+    "save": "Guardar",
+    "create_room_error": "Ocurrió un error creando la sala, por favor pruebe otra vez.",
+    "update_room_error": "Ocurrió un error actualizando la sala, por favor pruebe otra vez."
   },
   "ViewRoom": {
     "sidebar": {
@@ -656,7 +684,11 @@
     "active": "Activa",
     "save": "Guardar",
     "edit": "Editar",
+    "create_notification": "Create Notification",
     "create_notification_error": "Ocurrió un error creando la notificación, por favor pruebe otra vez.",
+    "notifications": "Notificaciones",
+    "permission-delete-button": "Borrar",
+    "permission-delete-message": "¿Estás seguro que quieres eliminar la notificación?",
     "subject":{
       "title": "Asunto",
       "description": "Escribe el asunto del email"
@@ -697,11 +729,6 @@
     "all_users": "Todos los usuarios",
     "is_expert": "Expertos"
   },
-  "Notifications":{
-    "notifications": "Notificaciones",
-    "permission-delete-button": "Borrar",
-    "permission-delete-message": "¿Estás seguro que quieres eliminar la notificación?"
-  },
   "ListRoomInvitation": {
     "approve": "Aceptar",
     "reject": "Rechazar",
@@ -709,5 +736,165 @@
     "roomRequests": "Solicitudes pendientes",
     "sinceInvitation": "Hace ",
     "timeInvitation": " días"
+  },
+  "AdminCms": {
+    "update_btn": "Actualizar",
+    "add_page_btn": "Añadir Pagina",
+    "add_repository_item_btn": "Añadir elemento de repositorio",
+    "select_repository_item_type": "Selecciona el tipo de elemento",
+    "add_widget_title": "Widgets",
+    "add_menu_item_btn": "Añadir elemento de menu",
+    "add_file_btn": "Añadir archivo a repositorio",
+    "add_link_btn": "Añadir enlace a repositorio",
+    "update_link_btn": "Actualizar enlace",
+    "update_file_btn": "Actualizar archivo",
+    "add_widget_cancel": "Cancel",
+    "tag-categories-select":"Selecciona Categoría",
+    "select_widget": "Selecciona Widget",
+    "add_widget_btn": "Añadir Widget",
+    "select_contest_label": "Selecciona Concurso",
+    "select_spotlight_label": "Selecciona ideas destacadas",
+    "select_spotlight_max_label": "Selecciona ideas destacadas, máximo 4",
+    "menu-item-title": "Titulo",
+    "menu-item-url": "Url",
+    "menu-item-position": "Posición",
+    "menu-item-parent-select": "Selecciona el elemento de menu padre",
+    "menu-item-type-select": "Selecciona el tipo de elemento de menu",
+    "menu-item-type-menu-item": "Elemento de menu",
+    "menu-item-type-ideation": "Ideación",
+    "menu-item-slug": "Ruta",
+    "title": "Titulo",
+    "body": "Cuerpo",
+    "name": "Nombre",
+    "url": "Url",
+    "position": "Posición",
+    "max_100_chars": "Maximo 100 caracteres",
+    "remove_repository_item_title": "Borrando elemento de repositorio",
+    "remove_repository_item": "¿Seguro que quieres borrar '{name}'?",
+    "remove_repository_item_cancel": "Cancelar",
+    "remove_repository_item_remove": "Borrar",
+    "category": {
+      "create_category": "Creat Categoría",
+      "description":"Categoria"
+    },
+    "featuredIdea": "Idea Destacada",
+    "content": "Contenido",
+    "categories": "Categorias",
+    "details": "Detalles",
+    "page": {
+      "path": "Ruta: ",
+      "title": "Titulo: ",
+      "type": "Tipo: ",
+      "createdAt": "Created At: ",
+      "updatedAt": "Updated At: "
+    },
+    "link": {
+      "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
+    }
+  },
+  "AdminConfig": {
+    "add_new_question": "Añadir nueva pregunta",
+    "weight": "Peso",
+    "name": "Nombre",
+    "create_new_field": "Crear nueva opción",
+    "activate": "Activar",
+    "deactivate": "Desactivar"
+  },
+  "AdminExpertArea": {
+    "category": "Categoría",
+    "general": "General",
+    "viability_revision": "Eval. Viabilidad",
+    "tech_revision": "Eval. Técnica",
+    "comment_historic": "Histórico Comentarios",
+    "revisions": "Evaluaciones",
+    "historic": "Histórico",
+    "modify": "Modificar",
+    "save": "Evaluar",
+    "revision_added": "Evaluación añadida",
+    "no_active_form": "No hay formularios activos",
+    "experts_have_review_invalid": "expertos han descalificado esta idea",
+    "experts_have_review": "expertos han evaluado esta idea",
+    "expert_has_review_invalid": "experto ha descalificado esta idea",
+    "expert_has_review": "experto ha evaluado esta idea",
+    "average_viability_revision": "Puntuación de viabilidad media",
+    "average_tech_revision": "Puntuación técnica media",
+    "all_revisions": "Todas las evaluaciones",
+    "total_score": "Puntuación Total",
+    "invalid_idea": "Idea Invalida",
+    "answers": "Respuestas"
+  },
+  "Cms": {
+    "open_link": "Abrir enlace",
+    "download": "Descargar",
+    "published_at": "Fecha de publicación",
+    "page": "Pagina",
+    "of": "de",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "Admin": {
+    "ideas": {
+      "ideas": "ideas",
+      "published": "Publicadas",
+      "draft": "Ideas en borrador",
+      "deleted": "Borradas",
+      "promising": "Ideas prometedoras"
+    },
+    "users": {
+      "users": "Usuarios",
+      "total": "Usuarios totales",
+      "confirmed": "Usuarios confirmados",
+      "no_confirmed": "Usuarios no confirmados",
+      "anonymous": "Usuarios anonimizados",
+      "blocked": "Usuarios bloqueados",
+      "special": "Usuarios con roles especiales"
+    },
+    "comments": {
+      "comments": "Comentarios",
+      "total": "Comentarios totales",
+      "in_users": "Comentarios publicados en perfiles de usuarios",
+      "in_ideas": "Comentarios publicados en ideas"
+    },
+    "reported": {
+      "reported": "Contenido denunciado",
+      "pending": "Contenido denunciado pendiente de revisión",
+      "reviewed": "Contenido denunciado revisado",
+      "duplicated": "Ideas reportadas como duplicadas"
+    },
+    "cms": {
+      "cms": "Gestor de contenidos (CMS)",
+      "pages": "Páginas",
+      "menu_item": "Elementos del menú",
+      "footer_item": "Elementos del pie de página"
+    }
+  },
+  "AdminUsers": {
+    "updatedAt": "Última modificación",
+    "createdAt": "Fecha de creación",
+    "edit": "Editar",
+    "save": "Guardar cambios",
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "anonymize": "Anonimizar",
+    "unanonymize": "Eliminar anonimización",
+    "reward": "Recompensar",
+    "penalize": "Penalizar",
+    "id": "Id",
+    "avatar": "Imágen de perfil",
+    "email": "Email",
+    "name": "Nombre",
+    "firstLastName": "Primer apellido",
+    "secondLastName": "Segundo apellido",
+    "ideas": "Ideas",
+    "comments": "Comentarios",
+    "details": "Detalles",
+    "activation_link": "Enlace de activación",
+    "verified": "Cuenta verificada",
+    "view": "Ver",
+    "role": "Rol"
+  },
+  "ActivateUser": {
+    "successfully_activated": "Dirección de correo verificada",
+    "error_activating": "Ha ocurrido un error verificando la dirección de correo"
   }
 }

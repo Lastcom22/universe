@@ -16,10 +16,10 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
   const { data: notification, isLoading } = api.notification.getById.useQuery({ id: id });
   const { data: languageData } = api.language.getAll.useQuery();
 
-  const isAllowed = checkPermission('view_permission');
+  const isAllowed = checkPermission('view_notification');
 
   const goToUpdate = () => {
-    router.push(`/notifications/${id}/update`).catch((err) => console.log(err));
+    router.push(`/admin/config/notifications/${id}/update`).catch((err) => console.log(err));
   };
 
   if (isLoading) {

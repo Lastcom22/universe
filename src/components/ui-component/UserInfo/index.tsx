@@ -14,12 +14,13 @@ const UserInfo = ({user} : {user: User}) => {
 
     return (
         <div className="rounded shadow-md bg-white border p-5 flex flex-row">
-            <div className="flex flex-col basis-1/2">
-                <div className="">
-                    <NameWithInitial classSize= "w-20 h-20 py-5 px-8 text-3xl" classNameForName="text-2xl pt-8 p-2" name={user.name ?? ' '} onlyInitial={true} key={`user-${user.id}`} />
+            <div className="flex flex-row w-1/2">
+                <div className="flex w-full">
+                    <NameWithInitial withNameSize="w-auto" classSize= "w-20 h-20 py-5 px-8 text-3xl" classNameForName="text-2xl p-2 pt-5" name={user.name ?? ' '} onlyInitial={false} key={`user-${user.id}`} />
                 </div>
             </div>
-            <div className="flex justify-end basis-1/2">
+            {/* --- MOAR INFO --- */}
+            <div className="flex justify-end w-1/2">
                 <ButtonCircle onlyOnceClick={false} icon={faGear} onClick={() => editUserUrl(user.id)} active={false} />
             </div>
         </div>

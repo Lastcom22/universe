@@ -14,7 +14,6 @@ import Button from '@/components/ui-component/Button';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { useSession } from 'next-auth/react';
-//import { useSession } from 'next-auth/react';
 
 const ExpertArea = ({checkPermission}: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
