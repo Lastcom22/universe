@@ -58,10 +58,10 @@ const ExtraFieldsInput = ({
 
     return(
         <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-                    <InputText type="search" title={t("title")} required onChange={(val) => setTitle(val)} id='ideaExtraFeld-title' placeholder={t("title")} value={title} />
-                    <InputText type="search" title={t("identification")} required onChange={(val) => setIdentification(val)} id='ideaExtraFeld-identification' placeholder={t("identification")} value={identification} />
-                    <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholder(val)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholder} />
-                    <InputText type="search" title={t("options")} onChange={(val) => setOptions(val)} id='ideaExtraFeld-options' placeholder={t("options")} value={options} />
+                    <InputText type="search" title={t("title")} required onChange={(val) => setTitle(val as string)} id='ideaExtraFeld-title' placeholder={t("title")} value={title} />
+                    <InputText type="search" title={t("identification")} required onChange={(val) => setIdentification(val as string)} id='ideaExtraFeld-identification' placeholder={t("identification")} value={identification} />
+                    <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholder(val as string)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholder} />
+                    <InputText type="search" title={t("options")} onChange={(val) => setOptions(val as string)} id='ideaExtraFeld-options' placeholder={t("options")} value={options} />
                     <SimpleTextInput title={t("description")} changeText={(val) => setDescription(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={description} />
                     <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setType(val)} value={type}/>
                     <FormControlLabel control={<Checkbox onChange={setRequire} value={require} />} label={t("required")} />

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ExtraFieldType, type UserExtraField } from "@prisma/client";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
-import ExtraFieldsInput from "../ui-component/ExtrraFieldsInputs";
+import ExtraFieldsInput from "../ui-component/ExtraFieldsInputs";
 
 const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraField: UserExtraField} & WithPermissionProps) => {
     const router = useRouter();

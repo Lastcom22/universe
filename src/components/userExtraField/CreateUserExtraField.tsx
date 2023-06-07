@@ -5,7 +5,7 @@ import type { ExtraFieldType } from "@prisma/client";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import withSnackbar, { type WithSnackbarProps } from "@/hoc/withSnackbar";
-import ExtraFieldsInput from "../ui-component/ExtrraFieldsInputs";
+import ExtraFieldsInput from "../ui-component/ExtraFieldsInputs";
 
 const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionProps & WithSnackbarProps) => {
     const router = useRouter();
