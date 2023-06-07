@@ -61,7 +61,7 @@ const AcceptContribution = ({}) => {
             {
               commentData.idea &&
               <div className='w-3/5'>
-                <UpdateIdea idea={commentData.idea as IdeaView} />
+                <UpdateIdea idea={commentData.idea as IdeaView} fromContribution={true} />
               </div>
             }
           </div>

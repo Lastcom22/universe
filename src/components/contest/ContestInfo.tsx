@@ -9,16 +9,26 @@ import { Collapse } from '@mui/material';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { type Language } from '@prisma/client';
 
+export type ContestLanguageInputInfo = {
+  languageId: string;
+  info: {
+    title: string | undefined;
+    description: string | undefined;
+    additionalInformation: string | undefined;
+  };
+};
 
-const CreateContestInfo = ({
+const ContestInfo = ({
   language,
+  info,
   manageValues
 }: {
   language: Language;
+  info?: ContestLanguageInputInfo;
   manageValues: ({langId, title, description, additionalInformation}: {langId: string, title?: string, description?: string, additionalInformation?: string}) => void;
 }) => {
 
-  const t = useTranslations('CreateContest');
+  const t = useTranslations('Contest');
   const [open, setOpen] = useState(false);
 
   return (
@@ -43,6 +53,7 @@ const CreateContestInfo = ({
           className="rounded-md border-2 px-4 py-2 bg-inherit focus:outline-none"
           onChange={(val: string) => manageValues({langId: language.id, title: val})}
           type="search"
+          value={info?.info.title}
         />
         <SimpleTextInput
           title={t('description.title')}
@@ -52,6 +63,7 @@ const CreateContestInfo = ({
           id={`create-contest-description-${language.id}`}
           placeholder={t('description.description')}
           selectorContainer={t('description.description')}
+          textValue={info?.info.description}
         />
         <SimpleTextInput
           title={t('additionalInformation.title')}
@@ -61,6 +73,7 @@ const CreateContestInfo = ({
           id={`create-contest-additional-info-${language.id}`}
           placeholder={t('additionalInformation.description')}
           selectorContainer={t('additionalInformation.description')}
+          textValue={info?.info.additionalInformation}
         />
 
     </Collapse>
@@ -68,4 +81,4 @@ const CreateContestInfo = ({
   );
 };
 
-export default CreateContestInfo;
+export default ContestInfo;

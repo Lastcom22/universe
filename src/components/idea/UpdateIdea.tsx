@@ -29,10 +29,11 @@ import UpdateIdeaInfo from './UpdateIdeaInfo';
 
 const UpdateIdea = ({
   idea,
+  fromContribution,
   toggleToast,
   uploadFn,
   checkPermission
-}: { idea: IdeaView } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
+}: { idea: IdeaView, fromContribution: boolean } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
   const t = useTranslations('UpdateIdea');
   const router = useRouter();
 
@@ -144,7 +145,7 @@ const UpdateIdea = ({
         toDelete: deletedAuthors,
         toAdd: toAddAuthors.filter((author) => !deletedAuthors.includes(author))
       };
-
+      
       await updateIdeaMutation
         .mutateAsync({
           id: idea.id,
@@ -160,7 +161,8 @@ const UpdateIdea = ({
           listToAddTags: operationsTags.toAdd,
           listToDeleteAuthors: operationsAuthors.toDelete.map((author) => author.id),
           listToAddAuthors: operationsAuthors.toAdd.map((author) => author.id),
-          ...extraParams
+          fromContribution: fromContribution,
+          ...extraParams,
         })
         .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
