@@ -69,7 +69,7 @@ const SelectEntry = ({
               value={value}
               label={t(label)}
               onChange={(ev) => {
-                setData?.(ev.target.value);
+                setData?.(ev.target.value ?? '');
               }}
             >
               {options.map((item) => {
@@ -150,7 +150,8 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
     update
       .mutateAsync({
         id: user.id,
-        ...data
+        ...data,
+        roleId: data.roleId ?? ''
       })
       .catch((err) => {
         console.error(err);
@@ -158,7 +159,7 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
     setIsUpdating(false);
   };
 
-  const basePath = useMemo(() => window.location.href.replace(pathname, ''), []);
+  const basePath = useMemo(() => window.location.href.replace(pathname, ''), [pathname]);
 
   const activationLink = `${basePath}/activate/${user.id}`;
 

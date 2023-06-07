@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
@@ -10,7 +11,7 @@ import 'react-quill/dist/quill.snow.css';
 import { useRouter } from 'next/router';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import { Contest, ContestVisibility } from '@prisma/client';
+import { ContestVisibility } from '@prisma/client';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import RadioButtons from '@/components/ui-component/RadioButtons';
@@ -23,9 +24,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import ContestInfo from './ContestInfo';
 import { type ContestLanguageInputInfo } from './ContestInfo';
-import { ContestProps } from './DetailContest';
-import { ContestUpdateType } from '@/pages/contests/[id]/update';
-import { update } from 'lodash';
+import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 
 const UpdateContest = ({
   contest,
@@ -33,7 +32,7 @@ const UpdateContest = ({
   uploadFn,
   checkPermission,
   getLanguageId
-}: ContestUpdateType & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+}: {contest: ContestUpdateType} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Contest');
 
   const router = useRouter();
@@ -88,7 +87,7 @@ const UpdateContest = ({
       }
     ];
   }, [t]);
-  //TODO CARLOS LAS FECHAS KE
+
   const startDate = useRef<HTMLInputElement>(null);
   const voteDate = useRef<HTMLInputElement>(null);
   const deliberationDate = useRef<HTMLInputElement>(null);
@@ -98,12 +97,12 @@ const UpdateContest = ({
   const [privateIdeation, setPrivateIdeation] = useState<string>(contest.privateIdeation.toString());
 
   const [loading, setLoading] = useState(false);
-  const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>([]);
+  const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>(contest.categories.map(x=>{return {id: x.id, label: x.name}}));
 
   const [image, setImage] = useState<File[]>([]);
   const [legalBases, setLegalBases] = useState<File[]>([]);
 
-  const createContest = async () => {
+  const updateContest = async () => {
     let imageUrl = '';
     let legalBaseUrl = '';
     let withImageSuccess = true;
@@ -148,13 +147,14 @@ const UpdateContest = ({
           voteDate: voteDate.current?.value ? new Date(voteDate.current?.value) : undefined,
           deliberationDate: deliberationDate.current?.value ? new Date(deliberationDate.current?.value) : undefined,
           visibility: visibility === 'PUBLIC' ? ContestVisibility.PUBLIC : ContestVisibility.PRIVATE,
-          privateIdeation: privateIdeation === 'true'
+          privateIdeation: privateIdeation === 'true',
+          id: contest.id
         })
         .then((contest) => router.push(`/contests/${contest.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
-      toggleToast(t()) //TODO TRADUCCIONES
+      toggleToast(t('update_contest_error'))
       console.log({ withImageSuccess, withLegalBasesSuccess });
     }
   };
@@ -211,8 +211,7 @@ const UpdateContest = ({
     }
   }
 
-  const isAllowed = checkPermission('create_contest');
-
+  const isAllowed = checkPermission('update_contest');
   return (
     <>
       {!isAllowed && <NotAuthorized />}
@@ -222,7 +221,7 @@ const UpdateContest = ({
             {languageData?.map((lang) => {
               return (
                 <div key={`${lang.id}`}>
-                  <ContestInfo language={lang} manageValues={manageLanguageInputs} />
+                  <ContestInfo language={lang} manageValues={manageLanguageInputs} info={languageInputs.find(x=>x.languageId === lang.id)}/>
                 </div>
               );
             })}
@@ -250,6 +249,7 @@ const UpdateContest = ({
               options={rooms}
               containerClassName="border-b"
               subtitle={t('room.subtitle')}
+              value={room}
               onChange={(val) => {
                 setRoom(val);
               }}
@@ -306,6 +306,7 @@ const UpdateContest = ({
                   ref={startDate}
                   className="rounded-md border-2 px-4 py-2 focus:outline-none"
                   type="datetime-local"
+                  defaultValue={new Date(contest.startDate).toISOString().substring(0, 16)}
                 />
               </div>
               <div className="ml-2 w-2/4">
@@ -316,6 +317,7 @@ const UpdateContest = ({
                   ref={endDate}
                   className="rounded-md border-2 px-4 py-2 focus:outline-none"
                   type="datetime-local"
+                  defaultValue={new Date(contest.endDate).toISOString().substring(0, 16)}
                 />
               </div>
             </div>
@@ -329,6 +331,7 @@ const UpdateContest = ({
                   className="rounded-md border-2 px-4 py-2 focus:outline-none"
                   type="datetime-local"
                   subtitle={t('voteDate.subtitle')}
+                  defaultValue={contest.voteDate ? new Date(contest.voteDate).toISOString().substring(0, 16) : undefined}
                 />
               </div>
               <div className="ml-2 w-2/4">
@@ -340,6 +343,7 @@ const UpdateContest = ({
                   className="rounded-md border-2 px-4 py-2 focus:outline-none"
                   type="datetime-local"
                   subtitle={t('deliberationDate.subtitle')}
+                  defaultValue={contest.deliberationDate ? new Date(contest.deliberationDate).toISOString().substring(0, 16) : undefined}
                 />
               </div>
             </div>
@@ -348,7 +352,7 @@ const UpdateContest = ({
                 classButton="w-56 text-white"
                 label={t('save')}
                 onClick={() => {
-                  createContest().catch((err) => console.log(err));
+                  updateContest().catch((err) => console.log(err));
                 }}
               />
             </div>

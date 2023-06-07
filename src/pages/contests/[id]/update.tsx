@@ -1,14 +1,12 @@
-import CreateContest from "@/components/contest/CreateContest";
 import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
-import { useRouter } from "next/router";
 import { prisma } from "@/server/db";
-import { Category, Contest, ContestToLanguage, Room, RoomToLanguage } from "@prisma/client";
+import type { Category, Contest, ContestToLanguage, Room, RoomToLanguage } from "@prisma/client";
 import UpdateContest from "@/components/contest/UpdateContest";
 
-export type ContestUpdateType = {contest: Contest & {contestInfo: ContestToLanguage[], room: Room & {roomInfo: RoomToLanguage[]}, categories: Category[]}}
+export type ContestUpdateType = Contest & {contestInfo: ContestToLanguage[], room: Room & {roomInfo: RoomToLanguage[]}, categories: Category[]}
 
 function Page({contest}: {contest: ContestUpdateType}) {
   return <UpdateContest contest={contest}/>

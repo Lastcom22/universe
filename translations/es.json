@@ -490,7 +490,9 @@
     },
     "save": "Guardar",
     "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
-    "upload_legal_bases_error": "Ocurrió un error subiendo las bases legales, por favor pruebe otra vez."
+    "upload_legal_bases_error": "Ocurrió un error subiendo las bases legales, por favor pruebe otra vez.",
+    "create_contest_error": "Ocurrió un error creando el concurso, por favor pruebe otra vez.",
+    "update_contest_error": "Ocurrió un error actualizando el concurso, por favor pruebe otra vez."
   },
   "CreatePermission": {
     "title": {

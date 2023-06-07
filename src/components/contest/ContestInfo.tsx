@@ -53,6 +53,7 @@ const ContestInfo = ({
           className="rounded-md border-2 px-4 py-2 bg-inherit focus:outline-none"
           onChange={(val: string) => manageValues({langId: language.id, title: val})}
           type="search"
+          value={info?.info.title}
         />
         <SimpleTextInput
           title={t('description.title')}
@@ -62,6 +63,7 @@ const ContestInfo = ({
           id={`create-contest-description-${language.id}`}
           placeholder={t('description.description')}
           selectorContainer={t('description.description')}
+          textValue={info?.info.description}
         />
         <SimpleTextInput
           title={t('additionalInformation.title')}
@@ -71,6 +73,7 @@ const ContestInfo = ({
           id={`create-contest-additional-info-${language.id}`}
           placeholder={t('additionalInformation.description')}
           selectorContainer={t('additionalInformation.description')}
+          textValue={info?.info.additionalInformation}
         />
 
     </Collapse>

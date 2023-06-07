@@ -10,7 +10,6 @@ import { faBell } from '@fortawesome/free-regular-svg-icons';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import type { NotificationUser } from '@prisma/client';
 
 const ProfileSection = () => {
   const t = useTranslations(`Header.ProfileSection`);
@@ -49,8 +48,7 @@ const ProfileSection = () => {
   }, [open]);
 
   const { data: notificationsData, isLoading } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
-  const defaultNotificationList = [] as NotificationUser[]
-  const [notifications, notificationsCount] = (isLoading ? [defaultNotificationList, 0] : notificationsData?.length ? notificationsData! : [defaultNotificationList, 0]);
+  const [notifications, notificationsCount] = (isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0]);
   
   return (
     <>

@@ -9,45 +9,39 @@ import type { Idea, IdeaSubscription, Room, User } from '@prisma/client';
 import { type IdeaView } from '../ui-component/Idea';
 
 export type FullUser = User & {
-    subscriptions: IdeaSubscription,
-    ideas: IdeaView[]
-    rooms: Room[]
-}
+  subscriptions: (IdeaSubscription & {idea: Idea})[];
+  ideas: IdeaView[];
+  rooms: Room[];
+};
 
+const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) => {
+  const t = useTranslations('ViewUser');
 
-const ViewUser = ({user, isLoading}: {user: FullUser, isLoading?: boolean}) => {
-    const t = useTranslations('ViewUser');
-    
-    const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea)    
-    const draftIdeas = user.ideas.filter((idea) => idea.state === "DRAFT")
-    
-    if (isLoading) {
-        return <Loader />;
-    }
-    if (!user) {
-        return null;
-    }
-    
+  const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea);
+  const draftIdeas = user.ideas.filter((idea) => idea.state === 'DRAFT');
 
-    return (
-        <>
-            <div className="w-full">
-                <div className="w-full">
-                    {user && <UserInfo user={user} />}
-                </div>
-                <div className="mt-5">
-                    {user && <UserStats user={user} />}
-                </div>
-                <div className='mt-2 flex justify-end hover:text-secondary text-xs'>
-                        {t('report')}
-                    <FontAwesomeIcon icon={faTriangleExclamation} size="sm" className='ml-1 pt-1' />
-                </div>
-                <div className="mt-20 rounded-t">
-                {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
-                </div>
-            </div>
-        </>
-    );
+  if (isLoading) {
+    return <Loader />;
+  }
+  if (!user) {
+    return null;
+  }
+
+  return (
+    <>
+      <div className="w-full">
+        <div className="w-full">{user && <UserInfo user={user} />}</div>
+        <div className="mt-5">{user && <UserStats user={user} />}</div>
+        <div className="mt-2 flex justify-end text-xs hover:text-secondary">
+          {t('report')}
+          <FontAwesomeIcon icon={faTriangleExclamation} size="sm" className="ml-1 pt-1" />
+        </div>
+        <div className="mt-20 rounded-t">
+          {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
+        </div>
+      </div>
+    </>
+  );
 };
 
 export default ViewUser;

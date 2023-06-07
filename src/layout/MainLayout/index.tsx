@@ -7,17 +7,18 @@ import pageMenu from '@/menu-items/idea-menu';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 const Widgets = lazy(() => import('@/components/widgets'));
 
-const MenuPage = ({ withCmsMenu }: { withCmsMenu?: boolean }) => {
+const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
   const t = useTranslations("Header.menu");
-
+  const router = useRouter();
   return (
     <div className="flex gap-4 text-sm">
       {pageMenu.children?.map((item) => {
-        return <Link href={item.url} key={item.id}>{t(item.id)}</Link>;
+        return <Link href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
       })}
-      <Button label={t("share_idea")} onClick={() => {}}/>
+      <Button label={t("share_idea")} onClick={() => {router.push('/ideas/create').catch((err)=> console.log(err))}}/>
     </div>
   );
 };

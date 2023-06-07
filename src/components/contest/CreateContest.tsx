@@ -31,8 +31,7 @@ const CreateContest = ({
   toggleToast,
   uploadFn,
   checkPermission,
-  getLanguageId,
-  contest
+  getLanguageId
 }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Contest');
 
@@ -154,7 +153,7 @@ const CreateContest = ({
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
-      // TOAST ERROR
+      toggleToast(t('create_contest_error'))
       console.log({ withImageSuccess, withLegalBasesSuccess });
     }
   };
