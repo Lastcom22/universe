@@ -6,7 +6,7 @@ import { type SyntheticEvent, useEffect, useReducer, useState } from 'react';
 import Button from '@/components/ui-component/Button';
 import { Autocomplete, type AutocompleteRenderInputParams, Checkbox, FormControlLabel, TextField } from '@mui/material';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
-
+import { useTranslations } from 'next-intl';
 interface ExtraFieldsCreate {
   userExtraFieldId: string,
   value: string,
@@ -62,6 +62,7 @@ interface Props {
 }
 
 const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
+  const t = useTranslations('Edit');
   const [state, dispatch] = useReducer(reducer, {
     email: '',
     details: {}
@@ -125,10 +126,10 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   return (
     <>
-      <InputText id={'user-username-inpt'} title="Nombre de usuario" type={'text'} required defaultValue={user?.name ?? ''} disabled />
+      <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={user?.name ?? ''} disabled />
       <InputText
         id={'user-email-inpt'}
-        title="Correo electrónico"
+        title={t('email')}
         type={'email'}
         required
         defaultValue={state?.email ?? ''}
@@ -136,21 +137,21 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
       />
       <InputText
         id={'user-firstName-inpt'}
-        title="Nombre"
+        title={t('name')}
         type={'text'}
         defaultValue={state?.details?.firstName ?? ''}
         onChange={updateName}
       />
       <InputText
         id={'user-firstLastName-inpt'}
-        title="Primer Apellido"
+        title={t('lastname')}
         type={'text'}
         defaultValue={state?.details?.firstLastName ?? ''}
         onChange={updateFirstLastName}
       />
       <InputText
         id={'user-secondLastName-inpt'}
-        title="Segundo Apellido"
+        title={t('second-lastname')}
         type={'text'}
         defaultValue={state?.details?.secondLastName ?? ''}
         onChange={updateSecondLastName}
@@ -177,7 +178,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         })}
       </div> }
       <div className="flex w-full justify-end">
-        <Button classButton='text-white' label="Guardar cambios" onClick={() => doSave()} />
+        <Button classButton='text-white' label={t('save')} onClick={doSave} />
       </div>
     </>
   );

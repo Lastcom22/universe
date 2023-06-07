@@ -17,7 +17,7 @@ export default function Layout({ variant = LAYOUT.main, children }: Props) {
     ),
     [LAYOUT.main]: (
       <AuthGuard>
-        <MainLayout>{children}</MainLayout>
+        <MainLayout withMenu withCmsMenu>{children}</MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.widgets]: (

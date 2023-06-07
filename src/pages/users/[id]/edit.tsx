@@ -13,8 +13,9 @@ import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getUserLocaleMessages } from '@/utils/messages';
 
-const LanguageSelector = lazy(() => import('@/components/profile/languageSelector'));
-const AccountSettings = lazy(() => import('@/components/profile/accountSettings'));
+const LanguageSelector = lazy(() => import('@/components/profile/LanguageSelector'));
+const ProfileConfig = lazy(() => import('@/components/profile/ProfileConfig'));
+const AccountSettings = lazy(() => import('@/components/profile/AccountSettings'));
 
 type sections = 'account' | 'profile' | 'language';
 
@@ -65,12 +66,13 @@ const Edit = () => {
       <div className="w-1/2 rounded shadow-md bg-white border p-5">
         <ul className="mb-5 flex list-none">
           <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
-          <Tab label="Perfil" onClick={setSection} section={section} sectionTarget={'profile'} />
-          <Tab label="Idioma" onClick={setSection} section={section} sectionTarget={'language'} />
+          <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
+          <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
         </ul>
         <div className="w-full">
           <Suspense>
             {section === 'account' && <AccountSettings user={userData} />}
+            {section === 'profile' && <ProfileConfig user={userData} />}
             {section === 'language' && <LanguageSelector user={userData} />}
           </Suspense>
         </div>

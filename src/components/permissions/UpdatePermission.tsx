@@ -74,7 +74,7 @@ const UpdatePermission = ({ id, toggleToast, checkPermission }: { id: string } &
           return [...acc, ...(!deletedUsers.includes(user) ? [user.id] : [])];
         }, [] as string[])
       })
-      .then((permission) => router.push(`/permissions/${permission.id}/view`))
+      .then((permission) => router.push(`/admin/config/permissions/${permission.id}/view`))
       .catch((err) => {
         toggleToast(t('update_permission_error'));
         console.log(err);

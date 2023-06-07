@@ -1,13 +1,34 @@
-{
+{  
   "Login": {
     "title": "Sign in",
     "google": "Sign in with Google",
     "azure": "Sign in with Azure"
   },
   "Edit": {
-    "account": "Account"
+    "account": "Account",
+    "profile": "Profile",
+    "language": "Language",
+    "ui-language": "Interface language",
+    "helper-language": "Select the language in which you want to see Innovation Community. It will only change the interface",
+    "save": "Save",
+    "username": "Username",
+    "email": "Email",
+    "name": "Name",
+    "lastname": "Lastname",
+    "second-lastname": "Second lastname",
+    "bio": "Bio",
+    "web": "Web",
+    "profile_image": "Profile image"
   },
   "Header": {
+    "menu": {
+      "explore": "Explore Ideas",
+      "concursos": "Contests",
+      "room": "Rooms",
+      "users": "Users",
+      "how-it-works": "How it works?",
+      "share_idea": "Share Idea"
+    },
     "withCms": {
       "program": "The Program",
       "intra": "Intrapreneurship",
@@ -23,11 +44,13 @@
       "comments": "Comments",
       "expert-area": "Expert Area",
       "cms": "Cms",
+      "cms-menu": "Cms Menu",
       "config": "Config",
       "home": "Home",
       "cities": "Cities",
       "tags": "Tags",
-      "language": "Languages"
+      "language": "Languages",
+      "karma": "Karma"
     },
     "ProfileSection": {
       "admin-area": "Admin Area",
@@ -39,6 +62,12 @@
   }
   },
   "AdminConfig":{
+    "add_new_question": "Add new question",
+    "weight": "Weight",
+    "name": "Name",
+    "create_new_field": "Create new field",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
     "add_tag": "Add Tag",
     "add_language": "Add Language",
     "save_tag": "Save",
@@ -47,10 +76,8 @@
     "color_tag": "Color (#45FF13)",
     "abbreviation_language": "Abbreviation",
     "active": "Active",
-    "name": "Name",
     "actions": "Actions",
     "delete": "Delete",
-    "activate": "Activate",
     "abbreviation": "Abbreviation",
     "city": "City",
     "latitude": "Latitude",
@@ -250,6 +277,8 @@
     "reject_contribution": "Ignore conttribution"
   },
   "Home": {
+    "last_ideas_header": "Last Ideas",
+    "featured_ideas_header": "Featured Ideas",
     "title": "Universe",
     "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
     "secondary": "See all reports",
@@ -539,7 +568,7 @@
       "subtitle": "Add the permissions which you want the users to have",
       "description": "List of permissions"
     },
-    "save": "Guardar"
+    "save": "Save"
   },
   "ViewRole": {
     "permission": "Permissions",
@@ -548,7 +577,7 @@
   "IndexRole": {
     "title": "Roles"
   },
-  "CreateRoom": {
+  "Room": {
     "title": {
       "title": "Title"
     },
@@ -578,7 +607,9 @@
       "true": "Yes",
       "false": "No"
     },
-    "save": "Save"
+    "save": "Save",
+    "create_room_error": "There was an error creating the room, please try again.",
+    "update_room_error": "There was an error update the room, please try again."
   },
   "ViewRoom": {
     "sidebar": {
@@ -658,7 +689,11 @@
     "active": "Active",
     "save": "Save",
     "edit": "Edit",
+    "create_notification": "Create Notification",
     "create_notification_error": "There was an error creating the notification, please try again.",
+    "notifications": "Notifications",
+    "notification-delete-message": "Are you sure you want to delete the notification?",
+    "notification-delete-button": "Delete",
     "subject":{
       "title": "Subject",
       "description": "Write email subject"
@@ -699,11 +734,6 @@
     "all_users": "All users",
     "is_expert": "Experts"
   },
-  "Notifications":{
-    "notifications": "Notifications",
-    "notification-delete-message": "Are you sure you want to delete the notification?",
-    "notification-delete-button": "Delete"
-  },
   "ListRoomInvitation": {
     "approve": "Accept",
     "reject": "Reject",
@@ -724,5 +754,157 @@
     "edit": "Edit",
     "delete": "Delete",
     "create": "Create"
+  },
+  "AdminCms": {
+    "update_btn": "Update",
+    "add_page_btn": "Add Page",
+    "add_repository_item_btn": "Add repository item",
+    "select_repository_item_type": "Select Repository Item Type",
+    "add_menu_item_btn": "Add menu item",
+    "add_file_btn": "Add file to repository",
+    "update_link_btn": "Update link to repository",
+    "update_file_btn": "Update file to repository",
+    "tag-categories-select":"Select Category",
+    "add_link_btn": "Add link to repository",
+    "add_widget_title": "Widgets",
+    "add_widget_cancel": "Cancel",
+    "select_widget": "Select Widget",
+    "add_widget_btn": "Add Widget",
+    "select_contest_label": "Select Contest",
+    "select_spotlight_label": "Select Featured Ideas",
+    "select_spotlight_max_label": "Select Featured Ideas, max 4",
+    "menu-item-title": "Title",
+    "menu-item-url": "Url",
+    "menu-item-position": "Position",
+    "menu-item-type-select": "Select Menu Item Type",
+    "menu-item-parent-select": "Select Menu Item Parent",
+    "menu-item-type-menu-item": "Menu Item",
+    "menu-item-type-ideation": "Ideation",
+    "menu-item-slug": "Slug",
+    "title": "Title",
+    "body": "Body",
+    "name": "Name",
+    "url": "Url",
+    "position": "position",
+    "max_100_chars": "Max 100 characters",
+    "remove_repository_item_title": "Deleting Repository Item",
+    "remove_repository_item": "Are you sure you want to remove {name}?",
+    "remove_repository_item_cancel": "Cancel",
+    "remove_repository_item_remove": "Remove",
+    "content": "Content",
+    "categories": "Categories",
+    "details": "Details",
+    "featuredIdea": "Featured Idea",
+    "category": {
+      "create_category": "Create Category",
+      "description":"Category"
+    },
+    "page": {
+      "path": "Path: ",
+      "title": "Title: ",
+      "type": "Type: ",
+      "createdAt": "Created At: ",
+      "updatedAt": "Updated At: "
+    },
+    "link": {
+      "url_helper": "The URL can be an absolute address (https://example.com/to/path) or relative (/to/path)"
+    } 
+  },
+  "AdminExpertArea": {
+    "category": "Category",
+    "general": "General",
+    "viability_revision": "Viability Rev.",
+    "tech_revision": "Tech Rev.",
+    "comment_historic": "Commentary Historic",
+    "historic": "Historic",
+    "revisions": "Revisions",
+    "modify": "Modify",
+    "save": "Revise",
+    "revision_added": "Revision added",
+    "no_active_form": "No active forms",
+    "experts_have_review": "experts have revised this idea",
+    "experts_have_review_invalid": "experts have marked this idea as invalid",
+    "expert_has_review": "expert has revised this idea",
+    "expert_has_review_invalid": "expert has marked this idea as invalid",
+    "average_viability_revision": "Average viability score",
+    "average_tech_revision": "Average tech score",
+    "all_revisions": "All Revisions",
+    "invalid_idea": "Invalid idea",
+    "total_score": "Total Score",
+    "answers": "Answers"
+  },
+  "Cms": {
+    "open_link": "Open Link",
+    "download": "Download",
+    "published_at": "Published at",
+    "page": "Page",
+    "of": "of",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "Admin": {
+    "ideas": {
+      "ideas": "Ideas",
+      "published": "Published",
+      "draft": "Draft Ideas",
+      "deleted": "Deleted Ideas",
+      "promising": "Promising Ideas"
+    },
+    "users": {
+      "users": "Users",
+      "total": "Total users",
+      "confirmed": "Confirmed users",
+      "no_confirmed": "Unconfirmed users",
+      "anonymous": "Anonimized users",
+      "blocked": "Blocked users",
+      "special": "Users with special roles"
+    },
+    "comments": {
+      "comments": "Comments",
+      "total": "Total comments",
+      "in_users": "Comments published in user profiles",
+      "in_ideas": "Comments published in ideas"
+    },
+    "reported": {
+      "reported": "Reported content",
+      "pending": "Reported content pending review",
+      "reviewed": "Reported content reviewed",
+      "duplicated": "Reported ideas as duplicated"
+    },
+    "cms": {
+      "cms": "Content Management System (CMS)",
+      "pages": "Pages",
+      "menu_item": "Menu items",
+      "footer_item": "Footer items"
+    }
+  },
+  "AdminUsers": {
+    "updatedAt": "Last modification",
+    "createdAt": "Created date",
+    "edit": "Edit",
+    "save": "Save changes",
+    "block": "Block",
+    "unblock": "Unblock",
+    "anonymize": "Anonymize",
+    "unanonymize": "Remove anonymization",
+    "reward": "Reward",
+    "penalize": "Penalize",
+    "id": "Id",
+    "avatar": "Profile image",
+    "email": "Email",
+    "name": "Name",
+    "firstLastName": "First lastname",
+    "secondLastName": "Second lastname",
+    "ideas": "Ideas",
+    "comments": "Comments",
+    "details": "Details",
+    "activation_link": "Activation link",
+    "verified": "Email already verified",
+    "view": "View",
+    "role": "Role"
+  },
+  "ActivateUser": {
+    "successfully_activated": "Email address verified",
+    "error_activating": "Something has happened while verifying your email address"
   }
 }

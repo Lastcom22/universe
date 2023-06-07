@@ -110,7 +110,7 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
         id: id
       })
       .then(() => {
-        router.push(`/notifications/${id}/view`).catch((err) => console.log(err));
+        router.push(`/admin/config/notifications/${id}/view`).catch((err) => console.log(err));
       })
       .catch((err) => {
         toggleToast(t('create_notification_error'));

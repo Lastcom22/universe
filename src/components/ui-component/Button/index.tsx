@@ -1,6 +1,7 @@
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type MouseEventHandler } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { pickColorBasedOnBackground } from '@/utils/color';
 
 interface Props {
   label: string;
@@ -11,7 +12,7 @@ interface Props {
   classSize?: string;
   iconLeft?: IconProp;
   iconRight?: IconProp;
-  type?: 'submit' | 'reset' | 'button' | undefined
+  type?: 'submit' | 'reset' | 'button' | undefined;
 }
 
 const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classButton, classSize, type }: Props) => {
@@ -24,7 +25,8 @@ const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classB
 	${classSize ?? 'px-3 py-2'}
   rounded text-xs font-normal shadow-md shadow-slate-600
 	`}
-	type={type}
+      style={{color: pickColorBasedOnBackground(primary ? '#00AFB5' : '#CE3E13')}}
+      type={type}
       onClick={onClick}
       disabled={disabled}
     >

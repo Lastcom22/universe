@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 import { api } from '@/utils/api';
 import { TextField, MenuItem } from '@mui/material';
-
+import { useTranslations } from 'next-intl';
 import { type User, type UserDetails } from '@prisma/client';
 import { useRouter } from 'next/router';
 import { lazy, useEffect, useState } from 'react';
@@ -15,11 +15,19 @@ interface Props {
 }
 
 const LanguageSelector = ({ user }: Props) => {
-  const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? 'en');
+  const t = useTranslations('Edit');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? '');
   const router = useRouter();
-  const languages = ['en', 'es'];
+  const {data:languages} = api.language.getAll.useQuery();
   const updateUser = api.users.update.useMutation();
 
+  useEffect(() => {
+    if (selectedLanguage === "" && languages) {
+      setSelectedLanguage(languages[0]!.abbreviation)
+    }
+  }, [languages])
+
+  console.log(user);
   const canSave = selectedLanguage !== user?.details?.language;
 
   const doSave = () => {
@@ -45,20 +53,20 @@ const LanguageSelector = ({ user }: Props) => {
         select
         value={selectedLanguage}
         required
-        label={'Idioma de la interfaz'}
+        label={t('ui-language')}
         onChange={(ev) => setSelectedLanguage(ev.target.value)}
-        helperText="Selecciona el idioma en el que quieras ver Comunidad de Innovación. Solo cambiará la interfaz"
+        helperText={t('helper-language')}
       >
-        {languages.map((option) => {
+        {languages && languages.map((option) => {
           return (
-            <MenuItem key={option} value={option}>
-              {option}
+            <MenuItem key={option.id} value={option.abbreviation}>
+              {option.abbreviation}
             </MenuItem>
           );
         })}
       </TextField>
       <div className="flex w-full justify-end">
-        {<Button label="Guardar cambios" onClick={doSave} disabled={updateUser.isLoading || !canSave} />}
+        {<Button label={t('save')} onClick={doSave} disabled={updateUser.isLoading || !canSave} />}
       </div>
     </>
   );

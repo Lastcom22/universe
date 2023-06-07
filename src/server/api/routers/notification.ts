@@ -2,15 +2,17 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
-const queryOptions = 
-   [
-    {key: "related_with_idea", value: `{"OR":[{"ideas": {"some": {"id": "%id"}}}, {"createdByIdea": {"some": {"id": "%id"}}}]}`},
-    {key: "related_with_contest", value: `{"OR":[{"ideas": {"some": {"ideaToContest": {"some": {"contestId": "%id"}}}}}, {"createdByIdea": {"some": {"ideaToContest": {"some": {"contestId": "%id"}}}}}]}`},
-    {key: "related_with_room", value: `{"rooms": {"some": {"id": "%id"}}}`},
-    {key: "select_users", value: `{"email": {"in": ["%emails"]}}`},
-    {key: "all_users", value: `{}`},
-    {key: "is_expert", value: `{"NOT": {"categories": {"none": {}}}}`},
-]
+const queryOptions = [
+  { key: 'related_with_idea', value: `{"OR":[{"ideas": {"some": {"id": "%id"}}}, {"createdByIdea": {"some": {"id": "%id"}}}]}` },
+  {
+    key: 'related_with_contest',
+    value: `{"OR":[{"ideas": {"some": {"ideaToContest": {"some": {"contestId": "%id"}}}}}, {"createdByIdea": {"some": {"ideaToContest": {"some": {"contestId": "%id"}}}}}]}`
+  },
+  { key: 'related_with_room', value: `{"rooms": {"some": {"id": "%id"}}}` },
+  { key: 'select_users', value: `{"email": {"in": ["%emails"]}}` },
+  { key: 'all_users', value: `{}` },
+  { key: 'is_expert', value: `{"NOT": {"categories": {"none": {}}}}` }
+];
 
 export const notificationRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -20,39 +22,44 @@ export const notificationRouter = createTRPCRouter({
     .input(
       z.object({
         code: z
-          .enum([
-            'AcceptedContributionOnIdea',
-            'AddedAsAuthorOnIdea',
-            'CreateCommentOnIdeaForSubscriber',
-            'CreateFollower',
-            'CreateIdeaByFollowed',
-            'CreateIdeaInRoom',
-            'DeleteAbuseReportOnComment',
-            'DeleteAbuseReportOnIdea',
-            'DeleteAbuseReportOnUser',
-            'IAbandonedRoom',
-            'ReceiveCommentOnIdea',
-            'ReceiveContributionOnIdea',
-            'ReceiveVoteOnIdea',
-            'RoomAccessRequestAdded',
-            'RoomAccessRequestRejected',
-            'RoomMembershipForYouAdded',
-            'UpdateIdeaByFollowed',
-            'UpdateIdeaForSubscriber',
-            'UpdateIdeaForExperts'
-          ])
+          .array(
+            z.enum([
+              'AcceptedContributionOnIdea',
+              'AddedAsAuthorOnIdea',
+              'CreateCommentOnIdeaForSubscriber',
+              'CreateFollower',
+              'CreateIdeaByFollowed',
+              'CreateIdeaInRoom',
+              'DeleteAbuseReportOnComment',
+              'DeleteAbuseReportOnIdea',
+              'DeleteAbuseReportOnUser',
+              'IAbandonedRoom',
+              'ReceiveCommentOnIdea',
+              'ReceiveContributionOnIdea',
+              'ReceiveVoteOnIdea',
+              'RoomAccessRequestAdded',
+              'RoomAccessRequestRejected',
+              'RoomMembershipForYouAdded',
+              'UpdateIdeaByFollowed',
+              'UpdateIdeaForSubscriber',
+              'UpdateIdeaForExperts'
+            ])
+          )
           .optional(),
-        active: z.boolean().optional(),
+        active: z.boolean().optional()
       })
     )
     .query(({ ctx, input }) => {
       if (!input.code) return;
-      return ctx.prisma.notification.findFirst({ where: { code: input.code, active: input.active }, include: { info: true, users: true } });
+      return ctx.prisma.notification.findMany({
+        where: { code: { in: input.code }, active: input.active },
+        include: { info: true, users: true }
+      });
     }),
   getById: protectedProcedure
     .input(
       z.object({
-        id: z.string(),
+        id: z.string()
       })
     )
     .query(({ ctx, input }) => {
@@ -69,7 +76,7 @@ export const notificationRouter = createTRPCRouter({
               defaultText: z.string().optional(),
               defaultEmailText: z.string().optional(),
               defaultSubject: z.string().optional(),
-              defaultLink: z.string().optional(),
+              defaultLink: z.string().optional()
             })
           })
         ),
@@ -116,27 +123,28 @@ export const notificationRouter = createTRPCRouter({
             })
           }
         },
-        userQuery: JSON.parse(queryOptions.find(x=>x.key===userQuery)?.value ?? "{}"),
+        userQuery: JSON.parse(queryOptions.find((x) => x.key === userQuery)?.value ?? '{}'),
         active: true,
         ...data
-      }
+      };
 
-      const notificationUsers = (users && users?.length > 0) ?
-        {
-          users: {
-            connect: [
-              ...users?.map((a) => {
-                return { id: a };
-              }) ?? [],
-            ]
-          },
-          ...notification
-        } : notification
+      const notificationUsers =
+        users && users?.length > 0
+          ? {
+              users: {
+                connect: [
+                  ...(users?.map((a) => {
+                    return { id: a };
+                  }) ?? [])
+                ]
+              },
+              ...notification
+            }
+          : notification;
 
       return ctx.prisma.notification.create({
         data: notificationUsers
       });
-      
     }),
   update: protectedProcedure
     .input(
