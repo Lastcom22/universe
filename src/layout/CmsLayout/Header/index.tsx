@@ -18,7 +18,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
       <div className="m-auto flex w-full">
 
       <Box sx={{display:{xs:'flex',lg:'none'} ,width:'10000vw',padding:0}}>
-            <MobileNavBar list={[{title:"cms.users", link: "/", fields: "",linkFields:'http://localhost:3000/admin'},{title:"cms.ideas", link: "/", fields: "",linkFields:'http://localhost:3000/admin'},{title:"cms.categories", link: "/", fields: "",linkFields:'http://localhost:3000/admin'},{title:"cms.comments", link: "/", fields: "",linkFields:'http://localhost:3000/admin'},{title:"cms.expert-area", link: "/", fields: "",linkFields:'http://localhost:3000/admin'},{title:"cms.cms", link: "/", fields: "",linkFields:'http://localhost:3000/admin'},{title:"cms.config", link: "/", fields: "",linkFields:'http://localhost:3000/admin'}]}/>
+            <MobileNavBar list={[{title:"cms.users", link: "/", fields: "",linkFields:'/admin'},{title:"cms.ideas", link: "/", fields: "",linkFields:'/admin'},{title:"cms.categories", link: "/", fields: "",linkFields:'/admin'},{title:"cms.comments", link: "/", fields: "",linkFields:'/admin'},{title:"cms.expert-area", link: "/", fields: "",linkFields:'/admin'},{title:"cms.cms", link: "/", fields: "",linkFields:'/admin'},{title:"cms.config", link: "/", fields: "",linkFields:'/admin'}]}/>
           </Box>
         {/* logo */}
         <Box

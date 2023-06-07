@@ -29,7 +29,7 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
             <Button classButton="text-white" label={t('create_idea')} />
           </Link>
         </div>}
-        <h1 className=''>{t('most_recent')}</h1>
+        <h1>{t('most_recent')}</h1>
         <div className="mt-8 flex w-full gap-5 ">
           <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
         </div>
