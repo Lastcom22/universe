@@ -1,18 +1,25 @@
 import EditIdeaExtraField from "@/components/ideaExtraField/EditIdeaExtraField";
 import Layout from "@/layout"
+import { api } from "@/utils/api";
 import { getUserLocaleMessages } from "@/utils/messages";
+import { IdeaExtraField } from "@prisma/client";
 import type { GetServerSidePropsContext } from "next";
+import { useRouter } from "next/router";
 import type { ReactElement } from "react"
 
 function Page() {
-    return <EditIdeaExtraField />
+    const router = useRouter();
+    const ideaExtraFieldId = router.query.id as string
+    const { data: ideaExtrraField } = api.ideaExtraField.get.useQuery({ id: ideaExtraFieldId })
+
+    return <EditIdeaExtraField ideaExtraField={ideaExtrraField as IdeaExtraField} />
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
     return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['CreateEditIdeaExtraFields', ...Layout.messages];
+Page.messages = ['CreateEditExtraFields', ...Layout.messages];
 
 export default Page;
 

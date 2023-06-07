@@ -6,7 +6,7 @@ import NotAuthorized from "../ui-component/NotAuthorized";
 import { useTranslations } from "next-intl";
 
 const ListIdeaExtraField = ({ checkPermission } : WithPermissionProps) => {
-    const t = useTranslations("CreateEditIdeaExtraFields");
+    const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
 
     const { data: ideasExtraFieldsData, refetch } = api.ideaExtraField.getAll.useQuery()

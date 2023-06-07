@@ -12,7 +12,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
     return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['CreateEditIdeaExtraFields', ...Layout.messages];
+Page.messages = ['CreateEditExtraFields', ...Layout.messages];
 
 export default Page;
 

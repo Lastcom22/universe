@@ -12,7 +12,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['Permissions', 'CreateEditIdeaExtraFields', 'Pagination', 'Unauthorized', ...Layout.messages];
+Page.messages = ['Permissions', 'CreateEditExtraFields', 'Pagination', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 

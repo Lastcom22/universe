@@ -1,16 +1,11 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
 import { useState } from "react";
-import InputText from '../ui-component/InputText';
-import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
-import { Checkbox, FormControlLabel } from "@mui/material";
-import Button from '@/components/ui-component/Button';
-import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { ExtraFieldType } from "@prisma/client";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
-import { useTranslations } from "next-intl";
 import withSnackbar, { type WithSnackbarProps } from "@/hoc/withSnackbar";
+import ExtraFieldsInput from "../ui-component/ExtrraFieldsInputs";
 
 export const typeOptions = () => {
         return [
@@ -27,7 +22,6 @@ export const typeOptions = () => {
 
 const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionProps & WithSnackbarProps) => {
     const router = useRouter();
-    const t = useTranslations("CreateEditIdeaExtraFields")
 
     const [titleIdeaExtraField, setTitleIdeaExtraField] = useState<string>();
     const [identificationIdeaExtraField, setIdentificationIdeaExtraField] = useState<string>();
@@ -55,21 +49,18 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
 
     const isAllowed = checkPermission("create_update_idea_extra_fields");
 
+    if(!isAllowed) return <NotAuthorized />
+
     return(
         <>
-            {!isAllowed && <NotAuthorized />}
-            {isAllowed && (
-                <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-                    <InputText type="search" title={t("title")} required onChange={(val) => setTitleIdeaExtraField(val as string)} id='ideaExtraFeld-title' placeholder={t("title")} value={titleIdeaExtraField} />
-                    <InputText type="search" title={t("identification")} required onChange={(val) => setIdentificationIdeaExtraField(val as string)} id='ideaExtraFeld-identification' placeholder={t("identification")} value={identificationIdeaExtraField} />
-                    <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholderIdeaExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholderIdeaExtraField} />
-                    <InputText type="search" title={t("options")} onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder={t("options")} value={optionsValue} />
-                    <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionIdeaExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionIdeaExtraField} />
-                    <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeIdeaExtraField(val as ExtraFieldType)} value={typeIdeaExtraField}/>
-                    <FormControlLabel control={<Checkbox onChange={() => setRequireIdeaExtraField((prev) => !prev)} value={requireIdeaExtraField} />} label={t("required")} />
-                    <Button label={t("send")} onClick={() => createIdeaExtraField()} />
-                </div>
-            )}
+            {isAllowed && <ExtraFieldsInput title={titleIdeaExtraField as string} setTitle={(val) => setTitleIdeaExtraField(val as string)}
+            identification={identificationIdeaExtraField as string} setIdentification={(val) => setIdentificationIdeaExtraField(val as string)} 
+            placeholder={placeholderIdeaExtraField as string} setPlaceholder={(val) => setPlaceholderIdeaExtraField(val as string)}
+            options={optionsValue as string} setOptions={(val) => setOptionsValue(val as string)}
+            description={descriptionIdeaExtraField as string} setDescription={(val) => setDescriptionIdeaExtraField(val)}
+            type={typeIdeaExtraField as ExtraFieldType} setType={(val) => setTypeIdeaExtraField(val as ExtraFieldType)}
+            require={requireIdeaExtraField as boolean} setRequire={() => setRequireIdeaExtraField((prev) => !prev)}
+            mutation={() => createIdeaExtraField()} />}
         </>
     )
 }

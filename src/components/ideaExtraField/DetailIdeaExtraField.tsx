@@ -4,7 +4,7 @@ import Button from "../ui-component/Button";
 import { useTranslations } from "next-intl";
 
 const DetailIdeaExtraField = () => {
-    const t = useTranslations("CreateEditIdeaExtraFields");
+    const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
     const ideaExtraFieldId = router.query.id as string;
 

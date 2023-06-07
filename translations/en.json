@@ -712,20 +712,7 @@
     "sinceInvitation": " ",
     "timeInvitation": " days ago"
   },
-  "CreateEditIdeaExtraFields" : {
-    "title" : "Title",
-    "placeholder" : "Placeholder",
-    "description" : "Description",
-    "type": "Type",
-    "options": "Options",
-    "identification": "Identification",
-    "required": "Required",
-    "send": "Send",
-    "edit": "Edit",
-    "delete": "Delete",
-    "create": "Create"
-  },
-  "CreateEditUserExtraFields" : {
+  "CreateEditExtraFields" : {
     "title" : "Title",
     "placeholder" : "Placeholder",
     "description" : "Description",
@@ -738,5 +725,4 @@
     "delete": "Delete",
     "create": "Create"
   }
-
 }

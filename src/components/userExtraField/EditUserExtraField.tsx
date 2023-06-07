@@ -1,38 +1,39 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
-import { useState } from "react";
-import InputText from '../ui-component/InputText';
-import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
-import { Checkbox, FormControlLabel } from "@mui/material";
-import Button from '@/components/ui-component/Button';
-import SelectWithTitle from "../ui-component/SelectWithTitle";
-import { ExtraFieldType } from "@prisma/client";
+import { useEffect, useState } from "react";
+import { ExtraFieldType, UserExtraField } from "@prisma/client";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
-import { useTranslations } from "next-intl";
-import { typeOptions } from "../ideaExtraField/CreateIdeaExtraField";
+import ExtraFieldsInput from "../ui-component/ExtrraFieldsInputs";
 
-const EditUserExtraField = ({ checkPermission } : WithPermissionProps) => {
+const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraField: UserExtraField} & WithPermissionProps) => {
     const router = useRouter();
-    const t = useTranslations("CreateEditUserExtraFields")
 
-    const userExtraFieldId = router.query.id as string
+    const [titleUserExtraField, setTitleUserExtraField] = useState<string>(userExtraField?.title ?? '');
+    const [identificationUserExtraField, setIdentificationUserExtraField] = useState<string>(userExtraField?.identification ?? '');
+    const [placeholderUserExtraField, setPlaceholderUserExtraField] = useState<string>(userExtraField?.placeholder ?? '');
+    const [descriptionUserExtraField, setDescriptionUserExtraField] = useState<string>(userExtraField?.description ?? '');
+    const [optionsValue, setOptionsValue] = useState<string>(userExtraField?.options ?? '');
+    const [requireUserExtraField, setRequireUserExtraField] = useState<boolean>(userExtraField?.required ?? false);
+    const [typeUserExtraField, setTypeUserExtraField] = useState<ExtraFieldType>(userExtraField?.type ?? ExtraFieldType.STRING);
 
-    const {data: userExtraFieldData} = api.userExtraField.get.useQuery({ id: userExtraFieldId})
-
-    const [titleUserExtraField, setTitleUserExtraField] = useState<string>(userExtraFieldData?.title ?? '');
-    const [identificationUserExtraField, setIdentificationUserExtraField] = useState<string>(userExtraFieldData?.identification ?? '');
-    const [placeholderUserExtraField, setPlaceholderUserExtraField] = useState<string>(userExtraFieldData?.placeholder ?? '');
-    const [descriptionUserExtraField, setDescriptionUserExtraField] = useState<string>(userExtraFieldData?.description ?? '');
-    const [optionsValue, setOptionsValue] = useState<string>(userExtraFieldData?.options ?? '');
-    const [requireUserExtraField, setRequireUserExtraField] = useState<boolean>(userExtraFieldData?.required ?? false);
-    const [typeUserExtraField, setTypeUserExtraField] = useState<ExtraFieldType>(userExtraFieldData?.type ?? ExtraFieldType.STRING);
+    useEffect(() => {
+        if(userExtraField) {
+            setTitleUserExtraField(userExtraField?.title)
+            setIdentificationUserExtraField(userExtraField?.identification)
+            setPlaceholderUserExtraField(userExtraField?.placeholder ?? '')
+            setDescriptionUserExtraField(userExtraField?.description)
+            setRequireUserExtraField(userExtraField?.required)
+            setOptionsValue(userExtraField?.options ?? '')
+            setTypeUserExtraField(userExtraField?.type)
+        }
+    }, [userExtraField])
 
     const userExtraFieldMutation = api.userExtraField.edit.useMutation();
 
     const editUserExtraEdit = () => {
         userExtraFieldMutation.mutateAsync({
-            id: userExtraFieldId,
+            id: userExtraField.id,
             description: descriptionUserExtraField ?? '',
             identification: identificationUserExtraField ?? '',
             placeholder: placeholderUserExtraField ?? '',
@@ -49,18 +50,14 @@ const EditUserExtraField = ({ checkPermission } : WithPermissionProps) => {
     return(
         <>
             {!isAllowed && <NotAuthorized/>}
-            {isAllowed  && (
-                <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-                    <InputText type="search" title={t("title")} required onChange={(val) => setTitleUserExtraField(val as string)} id='ideaExtraFeld-title' placeholder={t("title")} value={titleUserExtraField} />
-                    <InputText type="search" title={t("identification")} required onChange={(val) => setIdentificationUserExtraField(val as string)} id='ideaExtraFeld-identification' placeholder={t("identification")} value={identificationUserExtraField} />
-                    <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholderUserExtraField(val as string)} id='ideaExtraFeld-placeholder' placeholder={t("placeholder")} value={placeholderUserExtraField} />
-                    <InputText type="search" title={t("options")} onChange={(val) => setOptionsValue(val as string)} id='ideaExtraFeld-options' placeholder={t("options")} value={optionsValue} />
-                    <SimpleTextInput title={t("description")} changeText={(val) => setDescriptionUserExtraField(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={descriptionUserExtraField} />
-                    <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setTypeUserExtraField(val as ExtraFieldType)} value={typeUserExtraField}/>
-                    <FormControlLabel control={<Checkbox onChange={() => setRequireUserExtraField((prev) => !prev)} value={requireUserExtraField} />} label={t("required")} />
-                    <Button label={t("send")} onClick={() => editUserExtraEdit()} />
-                </div>
-            )}
+            {isAllowed  && <ExtraFieldsInput title={titleUserExtraField as string} setTitle={(val) => setTitleUserExtraField(val as string)}
+            identification={identificationUserExtraField as string} setIdentification={(val) => setIdentificationUserExtraField(val as string)} 
+            placeholder={placeholderUserExtraField as string} setPlaceholder={(val) => setPlaceholderUserExtraField(val as string)}
+            options={optionsValue as string} setOptions={(val) => setOptionsValue(val as string)}
+            description={descriptionUserExtraField as string} setDescription={(val) => setDescriptionUserExtraField(val)}
+            type={typeUserExtraField as ExtraFieldType} setType={(val) => setTypeUserExtraField(val as ExtraFieldType)}
+            require={requireUserExtraField as boolean} setRequire={() => setRequireUserExtraField((prev) => !prev)}
+            mutation={() => editUserExtraEdit()} />}
         </>
     )
 }
