@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
+import addKarmaPoints from '@/utils/karma/karma-points';
 
 export const commentRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -88,6 +89,10 @@ export const commentRouter = createTRPCRouter({
             }
           }
         });
+
+        if (idea.createdById !== ctx.session.user.id) {
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile')
+        }
         await createObjectLog({
           tx: tx,
           oldFields: '',
@@ -152,19 +157,31 @@ export const commentRouter = createTRPCRouter({
   ignoreContribution: protectedProcedure
     .input(
       z.object({
-        commentId: z.string()
+        commentId: z.string(),
+        commentUserId: z.string(),
+        ideaUserId: z.string()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { commentId } = input;
+      const { commentId, commentUserId, ideaUserId } = input;
 
-      return ctx.prisma.comment.update({
-        data: {
-          isContribution: false
-        },
-        where: {
-          id: commentId
+      return ctx.prisma.$transaction(async (tx) => {
+
+      
+        console.log("ENTROOOOOOOOOOOOOOOO IGNORAR")
+        // if the contribution is written by s/else and is my idea
+        if (commentUserId !== ideaUserId && ideaUserId === ctx.session.user.id) {
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-ignore-other-contribution')
         }
+
+        return ctx.prisma.comment.update({
+          data: {
+            isContribution: false
+          },
+          where: {
+            id: commentId
+          }
+        });
       });
     }),
   getCommentsUser: protectedProcedure

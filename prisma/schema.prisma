@@ -53,7 +53,7 @@ model User {
   confirmed                 Boolean            @default(false)
   isBlocked                 Boolean            @default(false)
   createdAt                 DateTime           @default(now())
-  updatedAt                 DateTime           @updatedAt @default(now())
+  updatedAt                 DateTime           @default(now()) @updatedAt
   accounts                  Account[]
   Comment                   Comment[]
   createdByIdea             Idea[]             @relation("createdByIdea")
@@ -69,9 +69,10 @@ model User {
   roomInvitation            RoomInvitation[]
   extraFields               ValueExtraField[]
   revisions                 ExpertAnswer[]
-  totalKarma                Int @default(0)
+  totalKarma                Int                @default(0)
   karmaHistoric             UserToKarma[]
   ideaLogs                  IdeaLog[]
+
   objectLogs                ObjectLog[]
   notifications             NotificationUser[]
   notificationsToBeNotified Notification[]
@@ -160,6 +161,7 @@ model Idea {
   roomId            String?
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
+  featured          Boolean     @default(false)
 }
 
 model IdeaToLanguage {
@@ -218,6 +220,7 @@ model Language {
   menuItems            CmsMenuItemTranslations[]
   pageItems            PageItemToTranslation[]
   repositoryCategories RepositoryCategoryToTranslation[]
+  footerItems          CmsFooterMenuItemTranslations[]
 }
 
 model IdeaTag {
@@ -393,7 +396,7 @@ model Tags {
 }
 
 model Karma {
-  id         String @id @default(cuid())
+  id         String        @id @default(cuid())
   name       String
   value      Int
   code       String
@@ -401,15 +404,15 @@ model Karma {
 }
 
 model UserToKarma {
-  id         String @id @default(cuid())
-  userId     String
-  user       User @relation(fields: [userId], references: [id])
-  karmaId    String
-  karma      Karma @relation(fields: [karmaId], references: [id])
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation(fields: [userId], references: [id])
+  karmaId String
+  karma   Karma  @relation(fields: [karmaId], references: [id])
 
-  createdAt  DateTime @default(now())
-
+  createdAt DateTime @default(now())
 }
+
 model IdeaLog {
   id String @id @default(cuid())
 
@@ -686,6 +689,23 @@ model CmsMenuItem {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
+}
+
+model CmsFooterMenuItem {
+  id           String                          @id @default(cuid())
+  position     Int                             @default(0)
+  translations CmsFooterMenuItemTranslations[]
+}
+
+model CmsFooterMenuItemTranslations {
+  itemId   String
+  menuItem CmsFooterMenuItem @relation(fields: [itemId], references: [id])
+  langId   String
+  lang     Language          @relation(fields: [langId], references: [id])
+  name     String
+  url      String
+
+  @@id([itemId, langId])
 }
 
 model CmsMenuItemTranslations {

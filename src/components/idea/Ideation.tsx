@@ -10,6 +10,7 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
   const t = useTranslations('Ideation');
 
   const { data, isLoading } = api.ideas.getAll.useQuery({ take: 4 });
+  const { data: featuredData, isLoading: featuredIsLoading } = api.ideas.getAll.useQuery();
 
   const [ideas] = isLoading ? [[], 0] : data ?? [[], 0];
 
@@ -29,6 +30,10 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
             <Button classButton="text-white" label={t('create_idea')} />
           </Link>
         </div>}
+        <h1>{t('featured_idea')}</h1>
+        <div className="mt-8 flex w-full gap-5">
+          <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
+        </div>
         <h1>{t('most_recent')}</h1>
         <div className="mt-8 flex w-full gap-5">
           <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />

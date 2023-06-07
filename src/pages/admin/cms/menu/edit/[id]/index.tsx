@@ -1,5 +1,5 @@
 import Button from '@/components/ui-component/Button';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
@@ -132,7 +132,7 @@ export default EditMenuItem;
 
 EditMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

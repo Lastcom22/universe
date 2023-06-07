@@ -1,4 +1,4 @@
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
 import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden } from '@mui/x-data-grid-premium';
@@ -67,7 +67,7 @@ const AdminCategories = () => {
 export default AdminCategories;
 AdminCategories.messages = ['AdminCategories', ...Admin.messages, ...Layout.messages];
 AdminCategories.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

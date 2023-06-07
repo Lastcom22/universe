@@ -125,6 +125,24 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
+  getFeaturedIdea: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+    if (!input.id) return null
+    return ctx.prisma.idea.findUniqueOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        category: true,
+        status: true,
+        comments: true,
+        userInteractions: true,
+        createdBy: true,
+        authors: true,
+        tags: true,
+        ideaInfo: true,
+      }
+    });
+  }),
   get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null
     return ctx.prisma.idea.findUniqueOrThrow({
@@ -243,8 +261,7 @@ export const ideasRouter = createTRPCRouter({
         const ideaCreated = await tx.idea.create({
           data: { ...ideaWithRoom }
         });
-        await addKarmaPoints(tx, ctx.session.user.id, 'k-create-idea')
-        createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
+        await createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
         return ideaCreated;
       });
     }),
@@ -277,6 +294,7 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
+
       const idea = {
         ...data,
         createdBy: {
@@ -326,6 +344,12 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({ where: { id: id } });
 
+        const contribution = await tx.comment.findUniqueOrThrow({
+          where: {
+            id: contributionId
+          }
+        });
+
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
 
@@ -351,7 +375,7 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        const returnValue = tx.comment.update({
+        const returnValue = await tx.comment.update({
           data: {
             accepted: true
           },
@@ -360,7 +384,12 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        createIdeaLog({tx: tx,
+        // if the contribution is written by s/else and is my idea
+        if (contribution.userId !== oldIdea?.createdById && oldIdea?.createdById === ctx.session.user.id) {
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-accept-other-contribution')
+        }
+
+        await createIdeaLog({tx: tx,
           oldFields: JSON.stringify(oldIdea),
           newFields: JSON.stringify(ideaUpdated),
           ideaId: id,
@@ -410,5 +439,20 @@ export const ideasRouter = createTRPCRouter({
           }
         });
       });
+    }),
+    update: protectedProcedure.input(z.object({
+      id: z.string(),
+      statusId: z.string().optional(),
+      categoryId: z.string().optional(),
+    })).mutation(({ctx, input}) => {
+      return ctx.prisma.idea.update({
+        data: {
+          ...(input.statusId ? {statusId: input.statusId} : {}),
+          ...(input.categoryId ? {categoryId: input.categoryId} : {})
+        },
+        where: {
+          id: input.id
+        }
+      })
     })
 });

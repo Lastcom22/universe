@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Button from '@/components/ui-component/Button';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import Admin from '@/pages/admin';
 import { prisma } from '@/server/db';
@@ -62,7 +62,7 @@ export default CreateCategory;
 
 CreateCategory.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreateCategory.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import {  z } from 'zod';
+import addKarmaPoints from '@/utils/karma/karma-points';
 
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 
@@ -72,15 +73,20 @@ export const ideaToUserRouter = createTRPCRouter({
             userId_ideaId: {userId, ideaId: id}
           }
         })
+
+        await addKarmaPoints(tx, idea.createdById, 'k-receive-upvote')
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-vote-idea')
+
         return tx.idea.update({
-          data: {
-            // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
+          data: {            
             totalVotes: idea.totalVotes + 1
           },
           where: {
             id
           }
         });
+
+        
 
       });
     }),

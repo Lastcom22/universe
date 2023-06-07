@@ -56,7 +56,7 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
                     </div>
                 </Link>
             </div>
-            <div className="bg-primary label-text absolute text-white top-60 p-1 rounded right-1">
+            <div className="bg-primary label-text-xs absolute text-white top-60 p-1 rounded right-1">
                 {t(roomAccessTypeText[room.access])}
             </div>
             <div className="py-8 pl-3 mb-8">

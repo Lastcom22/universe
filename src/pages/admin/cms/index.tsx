@@ -1,13 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import Button from '@/components/ui-component/Button';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { DataGridPremium, type GridColDef, useGridApiRef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import type { Page } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
+import { getSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { type ReactElement } from 'react';
@@ -85,7 +86,7 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
 export default AdminCms;
 AdminCms.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCms.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -100,7 +101,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     createdAt: formatter.format(page.createdAt),
     updatedAt: formatter.format(page.updatedAt)
   }));
-  
+
   return {
     props: {
       messages,

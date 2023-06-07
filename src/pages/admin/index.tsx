@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import React from 'react';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
@@ -159,7 +159,7 @@ const Admin = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; use
 export default Admin;
 
 Admin.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 Admin.messages = ['Admin', ...Layout.messages];

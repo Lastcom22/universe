@@ -17,8 +17,14 @@ const ContributionView = ({comment}: Props) => {
   const ignoreContribution = api.comment.ignoreContribution.useMutation();
 
   const doIgnoreContribution = () => {
+      console.log(comment.id)
+      console.log(comment.userId)
+      console.log(comment.idea.createdById)
+      
 			ignoreContribution.mutate({
 				commentId: comment.id,
+        commentUserId: comment.userId,
+        ideaUserId: comment.idea.createdById
 			});
 	};
 

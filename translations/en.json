@@ -4,6 +4,10 @@
     "google": "Sign in with Google",
     "azure": "Sign in with Azure"
   },
+  "Footer": {
+    "copyright": "Copyright © 2023. All Rights Reserved.",
+    "rate_our_software": "Rate our software at"
+  },
   "Edit": {
     "account": "Account",
     "profile": "Profile",
@@ -89,6 +93,7 @@
     "create_tag_error": "There was an error creating the tag, please try again."
   },
   "Ideation": {
+    "featured_idea": "Featured idea",
     "most_recent": "Most recent",
     "description": "",
     "view_more_ideas": "View more ideas",
@@ -893,5 +898,8 @@
   "ActivateUser": {
     "successfully_activated": "Email address verified",
     "error_activating": "Something has happened while verifying your email address"
+  },
+  "UserInfo": {
+    "member-date": "Member since"
   }
 }

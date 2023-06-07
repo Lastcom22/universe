@@ -1,6 +1,6 @@
 import Button from '@/components/ui-component/Button';
 import Loader from '@/components/ui-component/Loader';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
@@ -55,7 +55,7 @@ const CreateQuestion = ({ id }: { id: string }) => {
 export default CreateQuestion;
 CreateQuestion.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 CreateQuestion.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

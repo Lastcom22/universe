@@ -4,6 +4,10 @@
     "google": "Iniciar sesión con Google",
     "azure": "Iniciar sesión con Azure"
   },
+  "Footer": {
+    "copyright": "Copyright © 2023. All Rights Reserved.",
+    "rate_our_software": "Evalúa nuestro software en"
+  },
   "Edit": {
     "account": "Cuenta",
     "profile": "Perfil",
@@ -82,6 +86,7 @@
     "country": "País"
   },
   "Ideation": {
+    "featured_idea": "Idea destacada",
     "most_recent": "Más recientes",
     "description": "",
     "view_more_ideas": "Ver más ideas",
@@ -895,5 +900,8 @@
   "ActivateUser": {
     "successfully_activated": "Dirección de correo verificada",
     "error_activating": "Ha ocurrido un error verificando la dirección de correo"
+  },
+  "UserInfo": {
+    "member-date": "Miembro desde"
   }
 }

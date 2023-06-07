@@ -5,8 +5,8 @@ import { useSession } from 'next-auth/react';
 import { type ReactElement } from 'react';
 
 export type GuardProps = {
-	children: ReactElement | null;
-  };
+  children: ReactElement | null;
+};
 
 // ==============================|| AUTH GUARD ||============================== //
 
@@ -23,11 +23,12 @@ const AuthGuard = ({ children }: GuardProps) => {
   }
   if (status === 'unauthenticated') {
     router.push('/login').catch((err) => {
-		console.error(err)
-	});
+      console.error(err);
+    });
+    return null
   }
 
-  return children
+  return children;
 };
 
 export default AuthGuard;

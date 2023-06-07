@@ -1,5 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
 import Button from '@/components/ui-component/Button';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
@@ -69,7 +72,7 @@ const SelectEntry = ({
               value={value}
               label={t(label)}
               onChange={(ev) => {
-                setData?.(ev.target.value);
+                setData?.(ev.target.value as string);
               }}
             >
               {options.map((item) => {
@@ -83,7 +86,7 @@ const SelectEntry = ({
           </FormControl>
         </>
       ) : (
-        <span>{options.find(opt => opt.id === value)?.label ?? ""}</span>
+        <span>{options.find((opt) => opt.id === value)?.label ?? ''}</span>
       )}
     </div>
   );
@@ -99,14 +102,14 @@ const AvatarEntry = ({ label, value }: { label: string; value: string | null }) 
   );
 };
 
-const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] }, roles: Role[] }) => {
+const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] }; roles: Role[] }) => {
   const t = useTranslations('AdminUsers');
   const [isUpdating, setIsUpdating] = useState(false);
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const [data, setData] = useState({
     name: user.name ?? '',
-		roleId: user.roleId,
+    roleId: user.roleId ?? undefined,
     details: {
       firstLastName: user.details?.firstLastName ?? '',
       secondLastName: user.details?.secondLastName ?? ''
@@ -117,7 +120,7 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
   const pathname = usePathname();
   const update = api.users.update.useMutation();
 
-	const roleOptions = useMemo(() => roles.map(role => ({id: role.id, label: role.name})),[roles])
+  const roleOptions = useMemo(() => roles.map((role) => ({ id: role.id, label: role.name })), [roles]);
 
   const doBlock = (block = true) => {
     update
@@ -154,8 +157,10 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
       })
       .catch((err) => {
         console.error(err);
+      })
+      .finally(() => {
+        setIsUpdating(false);
       });
-    setIsUpdating(false);
   };
 
   const basePath = useMemo(() => window.location.href.replace(pathname, ''), []);
@@ -164,7 +169,7 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
 
   return (
     <>
-      <div className="flex gap-2">
+      <div className="flex w-full justify-end gap-2">
         {!isUpdating ? (
           <Button
             label={t('edit')}
@@ -198,42 +203,53 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
           }}
         />
       </div>
-      <div>
-        <h2>{t('details')}</h2>
+      <div className="w-full rounded bg-white p-5">
+        <h2 className="mb-5">{t('details')}</h2>
         <div className="flex flex-col gap-2">
           <TextEntry label={'id'} value={user.id} />
+          <hr />
           <AvatarEntry label={'avatar'} value={user.details?.image ?? user.image} />
+          <hr />
           <SelectEntry
             label="role"
             options={roleOptions}
-            value={data.roleId}
+            value={data.roleId ?? null}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, roleId: val }))}
           />
+          <hr className=" " />
           <TextEntry
             label={'name'}
             value={data.name}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, name: val }))}
           />
+          <hr className=" " />
           <TextEntry
             label={'firstLastName'}
             value={data.details?.firstLastName}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, details: { ...prev.details, firstLastName: val } }))}
           />
+          <hr className=" " />
           <TextEntry
             label={'secondLastName'}
             value={data.details?.secondLastName}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, details: { ...prev.details, secondLastName: val } }))}
           />
+          <hr className=" " />
           <TextEntry label={'activation_link'} value={!user.emailVerified ? activationLink : t('verified')} />
+          <hr className=" " />
           <TextEntry label={'email'} value={user.email} />
+          <hr className=" " />
           <TextEntry label={'ideas'} value={user.ideas.length} />
+          <hr className=" " />
           <TextEntry label={'comments'} value={user.Comment.length} />
-          <TextEntry label={'createdAt'} value={formatter.format(new Date(user.createdAt))} />
-          <TextEntry label={'updatedAt'} value={formatter.format(new Date(user.updatedAt))} />
+          <hr className=" " />
+          <TextEntry label={'createdAt'} value={formatter.format(new Date(user.createdAt as unknown as number))} />
+          <hr className=" " />
+          <TextEntry label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
         </div>
       </div>
     </>
@@ -243,7 +259,11 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
 export default AdminViewUser;
 
 AdminViewUser.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 AdminViewUser.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
@@ -273,12 +293,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
-	const roles = await prisma.role.findMany()
+  const roles = await prisma.role.findMany();
 
   return {
     props: {
       messages,
-			roles,
+      roles,
       user: {
         ...user,
         emailVerified: user.emailVerified?.getTime() ?? null,
