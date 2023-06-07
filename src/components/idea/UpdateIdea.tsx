@@ -6,7 +6,7 @@ import SelectWithTitle, { type SelectInput } from '@/components/ui-component/Sel
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
-import { Autocomplete, Checkbox, FormControlLabel, TextField } from '@mui/material';
+import { TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
@@ -26,7 +26,7 @@ import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
-import InputText from '../ui-component/InputText';
+import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 
 interface ExtraFields {
   ideaExtraFieldId: string,
@@ -75,7 +75,7 @@ const UpdateIdea = ({
 
   useEffect(() => {
     if (valuesExtraFromIdeas) {
-      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId , value: val.value, type: ideaExtraFelds?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFields }))
+      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId, value: val.value, type: ideaExtraFelds?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFields }))
     }
   }, [valuesExtraFromIdeas, ideaExtraFelds])
 
@@ -166,7 +166,7 @@ const UpdateIdea = ({
         toDelete: deletedAuthors,
         toAdd: toAddAuthors.filter((author) => !deletedAuthors.includes(author))
       };
-      
+
       await updateIdeaMutation
         .mutateAsync({
           id: idea.id,
@@ -183,26 +183,19 @@ const UpdateIdea = ({
           listToDeleteAuthors: operationsAuthors.toDelete.map((author) => author.id),
           listToAddAuthors: operationsAuthors.toAdd.map((author) => author.id),
           fromContribution: fromContribution,
+          listExtraFields: extraField.map((extra) => {
+            return {
+              id: extra.id,
+              ideaExtraFieldId: extra.ideaExtraFieldId,
+              ideaId: extra.ideaId,
+              value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
+            }}),
           ...extraParams,
         })
-        .then(() => editField())
         .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     }
-  };
-
-  const editField = async () => {
-    await editFieldMutation.mutateAsync(
-      extraField.map((extra) => {
-        return {
-          id: extra.id,
-          ideaExtraFieldId: extra.ideaExtraFieldId,
-          ideaId: extra.ideaId,
-          value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
-        }
-      })
-    )
   };
 
   const advice = (
@@ -386,31 +379,7 @@ const UpdateIdea = ({
 
             <div className="mb-2 border-b">
               {ideaExtraFelds?.map((extra) => {
-                if (extra.type === ExtraFieldType.STRING || extra.type === ExtraFieldType.NUMBER) {
-                  return <InputText 
-                  key={`extraField-${extra.id}`}
-                  type={extra.type === ExtraFieldType.STRING ? "search" : "number"} 
-                  title={extra.title} 
-                  required={extra.required} 
-                  onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as ExtraFields[])} 
-                  id={`extra-field-${extra.id}`} 
-                  placeholder={extra.placeholder ?? ''} 
-                  value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
-                }
-                if (extra.type === ExtraFieldType.BOOLEAN) {
-                  return <FormControlLabel key={`extraField-${extra.id}`} control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }] as ExtraFields[])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
-                }
-                if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
-                  return <Autocomplete
-                  key={`extraField-${extra.id}`}
-                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />} 
-                  options={extra.options?.split(",").map((it) => it.trim()) ?? []} 
-                  title={extra.title} 
-                  onChange={(event: SyntheticEvent, value: string | null) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, ideaId: idea.id, id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: value ?? '', type: ExtraFieldType.AUTOCOMPLETE }])} 
-                  id={`extra-field-${extra.id}`} 
-                  placeholder={extra.placeholder ?? ''} 
-                  value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
-                }
+                return <ExtraFieldDisplay options={extra.options ?? ''} id={extra.id} key={`extraField-${extra.id}`} type={extra.type} title={extra.title} require={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as ExtraFields[])} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''} />
               })}
             </div>
 

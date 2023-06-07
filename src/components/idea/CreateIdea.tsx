@@ -5,7 +5,7 @@ import { api } from '@/utils/api';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { Autocomplete, Checkbox, FormControlLabel, TextField } from '@mui/material';
+import { TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import { faFileLines } from '@fortawesome/free-solid-svg-icons';
@@ -23,7 +23,7 @@ import { ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
-import InputText from '../ui-component/InputText';
+import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 
 interface ExtraFieldsCreate {
   ideaExtraFieldId: string,
@@ -144,28 +144,18 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           image: imageUrl,
           roomId: roomId,
           attachments: attachmentUrls,
+          listExtraFields: extraField.map((field) => {
+            return {
+              ideaExtraFieldId: field.ideaExtraFieldId,
+              value: field.type === ExtraFieldType.NUMBER ? field.value.toString() ?? '' : field.value ?? ''
+            }
+          }),
           ...extraParams
         })
-        .then((idea) => {
-          return createFields(idea.id)
-        })
-        .then((idea) => router.push(`/ideas/${idea}/view`).catch((err) => console.log(err)))
+        .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false))
     }
-  };
-
-  const createFields = (ideaId: string) => {
-    createFieldMutation.mutateAsync({
-      lista: extraField.map((field) => {
-        return {
-          ideaExtraFieldId: field.ideaExtraFieldId,
-          ideaId: ideaId,
-          value: field.type === ExtraFieldType.NUMBER ? field.value.toString() ?? '' : field.value ?? ''
-        }
-      })
-    }).catch((err) => console.log(err))
-    return ideaId
   };
 
   const advice = (
@@ -269,23 +259,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             />
             <div className="mb-2 border-b">
               {ideaExtraFelds?.map((extra) => {
-                if (extra.type === ExtraFieldType.STRING || extra.type === ExtraFieldType.NUMBER) {
-                  return <InputText key={`extraField-${extra.id}`} type={extra.type === ExtraFieldType.STRING ? "search" : "number"} title={extra.title} required={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }])} id={`extra-field-${extra.id}`} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
-                }
-                if (extra.type === ExtraFieldType.BOOLEAN) {
-                  return <FormControlLabel key={`extraField-${extra.id}`} control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }])} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
-                }
-                if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
-                  return <Autocomplete
-                  key={`extraField-${extra.id}`}
-                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />} 
-                  options={extra.options?.split(",").map((it) => it.trim()) ?? []} 
-                  title={extra.title} 
-                  onChange={(event: SyntheticEvent, value: string | null) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: value ?? '', type: ExtraFieldType.AUTOCOMPLETE }])} 
-                  id={`extra-field-${extra.id}`} 
-                  placeholder={extra.placeholder ?? ''} 
-                  value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value} />
-                }
+                return <ExtraFieldDisplay options={extra.options ?? ''} id={extra.id} key={`extraField-${extra.id}`} type={extra.type} title={extra.title} require={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: val as string, type: extra.type }])} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''} />
               })}
             </div>
 

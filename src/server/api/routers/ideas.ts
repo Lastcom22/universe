@@ -14,7 +14,7 @@ export const ideasRouter = createTRPCRouter({
           skip: z.number().optional(),
           filters: z
             .object({
-              id: z.union([z.string(), z.object({in: z.array(z.string())})]).optional(),
+              id: z.union([z.string(), z.object({ in: z.array(z.string()) })]).optional(),
               AND: z.array(
                 z.object({
                   ideaInfo: z
@@ -154,6 +154,12 @@ export const ideasRouter = createTRPCRouter({
         image: z.string().optional(),
         roomId: z.string().optional(),
         attachments: z.array(z.string()).optional(),
+        listExtraFields: z.array(
+          z.object({
+            ideaExtraFieldId: z.string(),
+            value: z.string(),
+          })
+        ),
         languagesInfo: z.array(
           z.object({
             languageId: z.string(),
@@ -166,7 +172,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, roomId, languageId, tags, authors, languagesInfo, ...data } = input;
+      const { categoryId, roomId, listExtraFields, languageId, tags, authors, languagesInfo, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -231,20 +237,28 @@ export const ideasRouter = createTRPCRouter({
 
       const ideaWithRoom = roomId
         ? {
-            ...idea,
-            Room: {
-              connect: {
-                id: roomId
-              }
+          ...idea,
+          Room: {
+            connect: {
+              id: roomId
             }
           }
+        }
         : idea;
       return ctx.prisma.$transaction(async (tx) => {
         const ideaCreated = await tx.idea.create({
           data: { ...ideaWithRoom }
         });
         await addKarmaPoints(tx, ctx.session.user.id, 'k-create-idea')
-        createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
+        await createIdeaLog({ tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
+        await tx.valueExtraField.createMany({
+          data: listExtraFields.map((data) => {
+            return {
+              ideaExtraFieldId: data.ideaExtraFieldId,
+              ideaId: ideaCreated.id,
+              value: data.value
+            } 
+          })})
         return ideaCreated;
       });
     }),
@@ -264,6 +278,14 @@ export const ideasRouter = createTRPCRouter({
         listToAddTags: z.array(z.string()),
         listToDeleteAuthors: z.array(z.string()),
         listToAddAuthors: z.array(z.string()),
+        listExtraFields: z.array(
+          z.object({
+            ideaId: z.string(),
+            ideaExtraFieldId: z.string(),
+            value: z.string(),
+            id: z.string().optional(),
+          })
+        ).optional(),
         languagesInfo: z.array(
           z.object({
             languageId: z.string(),
@@ -277,7 +299,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, contributionId, languagesInfo, fromContribution, ...data } = input;
+      const { id, categoryId, languageId, listExtraFields, contributionId, languagesInfo, fromContribution, ...data } = input;
       const idea = {
         ...data,
         createdBy: {
@@ -329,6 +351,29 @@ export const ideasRouter = createTRPCRouter({
 
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+        listExtraFields?.map(async (data) => {
+          await tx.valueExtraField.upsert({
+              where: (data.id ? { id: data.id } : { id: ''}),
+              update: {
+                  ideaExtraField: {
+                      connect: { id: data.ideaExtraFieldId }
+                  },
+                  idea: {
+                      connect: { id: data.ideaId }
+                  },
+                  value: data.value
+              },
+              create: {
+                  ideaExtraField: {
+                      connect: { id: data.ideaExtraFieldId }
+                  },
+                  idea: {
+                      connect: { id: data.ideaId }
+                  },
+                  value: data.value
+              }
+          })
+      })
 
         const ideaUpdated = await tx.idea.update({
           data: {
@@ -353,7 +398,7 @@ export const ideasRouter = createTRPCRouter({
         });
 
         let returnValue
-        if(fromContribution){
+        if (fromContribution) {
           returnValue = tx.comment.update({
             data: {
               accepted: true
@@ -361,9 +406,11 @@ export const ideasRouter = createTRPCRouter({
             where: {
               id: contributionId
             }
-        });}
+          });
+        }
 
-        returnValue = createIdeaLog({tx: tx,
+        returnValue = createIdeaLog({
+          tx: tx,
           oldFields: JSON.stringify(oldIdea),
           newFields: JSON.stringify(ideaUpdated),
           ideaId: id,

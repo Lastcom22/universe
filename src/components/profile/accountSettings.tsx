@@ -2,11 +2,11 @@
 import InputText from '@/components/ui-component/InputText';
 import { api } from '@/utils/api';
 import { ExtraFieldType, type User, type UserDetails } from '@prisma/client';
-import { type SyntheticEvent, useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 import Button from '@/components/ui-component/Button';
-import { Autocomplete, type AutocompleteRenderInputParams, Checkbox, FormControlLabel, TextField } from '@mui/material';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { useTranslations } from 'next-intl';
+import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 interface ExtraFieldsCreate {
   userExtraFieldId: string,
   value: string,
@@ -156,27 +156,18 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         defaultValue={state?.details?.secondLastName ?? ''}
         onChange={updateSecondLastName}
       />
-      {user && <div className="mb-2 border-b">
-        {userExtraFields?.map((extra) => {
-          if (extra.type === ExtraFieldType.STRING || extra.type === ExtraFieldType.NUMBER) {
-            return <InputText key={`extraField-${extra.id}`} type={extra.type === ExtraFieldType.STRING ? "search" : "number"} title={extra.title} required={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.userExtraFieldId !== extra.id), { userExtraFieldId: extra.id, userId: user.id, id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }])} id={`extra-field-${extra.id}`} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value} />
-          }
-          if (extra.type === ExtraFieldType.BOOLEAN) {
-            return <FormControlLabel key={`extraField-${extra.id}`} control={<Checkbox onChange={(_, checked) => setExtraField((prev) => [...prev.filter((it) => it.userExtraFieldId !== extra.id), { userExtraFieldId: extra.id, userId: user?.id ?? '', id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: checked ? "true" : "false", type: ExtraFieldType.BOOLEAN }])} value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value === "true"} />} label={extra.title} />
-          }
-          if (extra.type === ExtraFieldType.AUTOCOMPLETE) {
-            return <Autocomplete
+      {user && userExtraFields?.map((extra) => {
+            <ExtraFieldDisplay
+            options={extra.options ?? ''}
+            id={extra.id}
             key={`extraField-${extra.id}`}
-            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />} 
-            options={extra.options?.split(",").map((it) => it.trim()) ?? []} 
-            title={extra.title} 
-            onChange={(event: SyntheticEvent, value: string | null) => setExtraField((prev) => [...prev.filter(it => it.userExtraFieldId !== extra.id), { userExtraFieldId: extra.id, userId: user.id, id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: value ?? '', type: ExtraFieldType.AUTOCOMPLETE }])} 
-            id={`extra-field-${extra.id}`} 
-            placeholder={extra.placeholder ?? ''} 
-            value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value} />
-          }
-        })}
-      </div> }
+            type={extra.type}
+            title={extra.title}
+            require={extra.required}
+            onChange={(value) => setExtraField((prev) => [...prev.filter(it => it.userExtraFieldId !== extra.id), { userExtraFieldId: extra.id, userId: user.id, id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: value as string, type: extra.type }])}
+            placeholder={extra.placeholder ?? ''}
+            value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value ?? ''} />
+          })}
       <div className="flex w-full justify-end">
         <Button classButton='text-white' label={t('save')} onClick={doSave} />
       </div>

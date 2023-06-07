@@ -1,7 +1,7 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
 import { useState } from "react";
-import type { ExtraFieldType } from "@prisma/client";
+import { ExtraFieldType } from "@prisma/client";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import withSnackbar, { type WithSnackbarProps } from "@/hoc/withSnackbar";
@@ -28,7 +28,7 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
             title: titleUserExtraField ?? '',
             required: requireUserExtraField ?? false,
             options: optionsValue,
-            type: typeUserExtraField ?? 'STRING'
+            type: typeUserExtraField ?? ExtraFieldType.STRING
         })
             .then((val) => router.push(`/userExtraFields/${val.id}/view`))
             .catch((err) => toggleToast(err as string))
