@@ -2,14 +2,15 @@ import { Tooltip } from "@mui/material";
 import Link from "next/link";
 import ButtonCircle from "@/components/ui-component/ButtonCircle";
 import { faPencil } from '@fortawesome/free-solid-svg-icons';
+import { type ContestProps } from "@/components/contest/DetailContest";
 
 
-const ContestActionBar = () => {
+const ContestActionBar = ({contest}: { contest: ContestProps } ) => {
   return (
     <div className="flex w-full flex-col rounded">
       <div className="pt-5 flex flex-row justify-end">
         <Tooltip title="Editar">
-          <Link href={'/admin'}>
+          <Link href={`/contests/${contest.id}/update`}>
             <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false} />
           </Link>
         </Tooltip>

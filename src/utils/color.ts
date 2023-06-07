@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 export const pickColorBasedOnBackground = (bgColor: string, darkColor = '#000000', lightColor = '#FFFFFF') => {
   // based on W3C Recomendations (WCAG 2.0): https://www.w3.org/TR/WCAG20/#relativeluminancedef
   let safeBgColor = bgColor // #000 -> #000000

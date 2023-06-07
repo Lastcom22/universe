@@ -441,9 +441,7 @@
       "button": "Private",
       "title": "Privacity",
       "rooms": "Explore rooms"
-    }
-  },
-  "CreateContest": {
+    },
     "title": {
       "title": "Title"
     },
@@ -499,7 +497,9 @@
     },
     "save": "Save",
     "upload_image_error": "There was an error uploading the image, please try again.",
-    "upload_legal_bases_error": "There was an error uploading the legal bases, please try again."
+    "upload_legal_bases_error": "There was an error uploading the legal bases, please try again.",
+    "create_contest_error": "There was an error creating the contest, please try again.",
+    "update_contest_error": "There was an error updating the contest, please try again."
   },
   "CreatePermission": {
     "title": {

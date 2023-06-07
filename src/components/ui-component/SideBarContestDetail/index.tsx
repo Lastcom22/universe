@@ -16,7 +16,7 @@ const SidebarContestDetail = ({ contest, getLanguageId}: { contest: ContestProps
   return (
     <>
       <div className="flex w-1/4 flex-col gap-5 rounded max-sm:w-full">
-        <ContestActionBar />
+        <ContestActionBar contest={contest} />
 
         {contest.startDate <= now && endDate >= now && <Button classButton="w-full text-white" label={t('button')} />}
         <div className="rounded border bg-white py-5 shadow-md">

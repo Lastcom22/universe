@@ -25,7 +25,7 @@ const LanguageSelector = ({ user }: Props) => {
     if (selectedLanguage === "" && languages) {
       setSelectedLanguage(languages[0]!.abbreviation)
     }
-  }, [languages])
+  }, [languages, selectedLanguage])
 
   console.log(user);
   const canSave = selectedLanguage !== user?.details?.language;

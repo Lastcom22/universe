@@ -72,7 +72,7 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ide
 				</Link>
 			</Tooltip>
 			{isAllowedToUpdate && <Tooltip title="Editar">
-				<Link href={'/admin'}>
+				<Link href={`/ideas/${idea.id}/update`}>
 					<ButtonCircle onlyOnceClick={false} icon={faPencil} active={false}/> 
 				</Link>
 			</Tooltip>}

@@ -1,0 +1,67 @@
+import { getUserLocaleMessages } from "@/utils/messages";
+import { type GetServerSidePropsContext } from "next";
+import { type ReactElement } from "react";
+import Layout from "@/layout";
+import { prisma } from "@/server/db";
+import UpdateIdea from "@/components/idea/UpdateIdea";
+import { type IdeaView } from "@/components/ui-component/Idea";
+
+function Page({idea}: {idea: IdeaView}) {
+  return <UpdateIdea idea={idea} fromContribution={false}/>
+}
+
+Page.getLayout = function getLayout(page: ReactElement) {
+  return <Layout>{page}</Layout>;
+};
+
+Page.messages = ['UpdateIdea', 'Unauthorized', ...Layout.messages];
+
+export default Page;
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, Page.messages);
+  
+  const { id } = context.query;
+  
+  const ideaDb = await prisma.idea.findUnique({
+    where: {id: id as string},
+    include: {
+      ideaInfo: true,
+      authors: true,
+      createdBy: true,
+      category: true, 
+      status: true, 
+      comments: true,
+      tags: true,
+      userInteractions: true,
+    }
+  
+  })
+
+  if (!ideaDb) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
+
+  return {
+    props: {
+      messages,
+      idea: {
+        ...ideaDb,
+        createdAt: ideaDb.createdAt.getTime(),
+        updatedAt: ideaDb.createdAt.getTime(),
+        createdBy: {...ideaDb.createdBy, createdAt: ideaDb.createdBy.createdAt.getTime(), updatedAt: ideaDb.createdBy.updatedAt.getTime()},
+        authors: ideaDb.authors.map((x) => {
+          return { ...x, createdAt: x.createdAt.getTime(), updatedAt: x.updatedAt.getTime() };
+        }),
+        userInteractions: ideaDb.userInteractions.map((x)=> {
+          return {...x, createdAt: x.createdAt.getTime()};
+        })
+      }
+    }
+  };
+}

@@ -173,6 +173,80 @@ export const contestRouter = createTRPCRouter({
         return contestCreated;
       });
     }),
+    update: protectedProcedure
+    .input(
+      z.object({
+        languagesInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              title: z.string().optional(),
+              description: z.string().optional(),
+              additionalInformation: z.string().optional()
+            })
+          })
+        ),
+        privateIdeation: z.boolean(),
+        image: z.string().optional(),
+        legalBases: z.string().optional(),
+        roomId: z.string().optional(),
+        categories: z.array(z.string()),
+        visibility: z.enum([ContestVisibility.PUBLIC, ContestVisibility.PRIVATE]).optional(),
+        startDate: z.date(),
+        voteDate: z.date().optional(),
+        deliberationDate: z.date().optional(),
+        endDate: z.date(),
+        id: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { roomId, categories, languagesInfo, id, ...data } = input;
+
+      const contest = {
+        ...data,
+        categories: {
+          connect: categories.map((c) => ({ id: c }))
+        },
+        contestInfo: {
+          createMany: {
+            data: languagesInfo.map((lang) => {
+              return {
+                languageId: lang.languageId,
+                title: lang.info.title || '',
+                description: lang.info.description || '',
+                additionalInformation: lang.info.additionalInformation || ''
+              };
+            })
+          }
+        }
+      };
+
+      const contestWithRoom =
+        roomId !== undefined && roomId !== ''
+          ? {
+              ...contest,
+              room: {
+                connect: {
+                  id: roomId
+                }
+              }
+            }
+          : contest;
+      return ctx.prisma.$transaction(async (tx) => {
+        const contestDb = await tx.contest.findUnique({where: {id: id}})
+        await tx.contestToLanguage.deleteMany({where: {contestId: id}})
+        const contestUpdated = await tx.contest.update({ data: contestWithRoom, where: {id: id} });
+        await createObjectLog({
+          tx: tx,
+          oldFields: JSON.stringify(contestDb),
+          newFields: JSON.stringify(contestUpdated),
+          objectId: contestUpdated.id,
+          objectType: 'Contest',
+          userId: ctx.session.user.id
+        }).catch((err)=>console.log(err));
+        return contestUpdated;
+      });
+    }),
   delete: protectedProcedure
     .input(
       z.object({
