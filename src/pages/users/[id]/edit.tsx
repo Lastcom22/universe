@@ -64,7 +64,7 @@ const Edit = () => {
 
   return (
     <>
-      <div className="w-full">
+      <div className="w-full ">
         <ul className="mb-5 flex list-none max-sm:justify-center">
           <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
           <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />

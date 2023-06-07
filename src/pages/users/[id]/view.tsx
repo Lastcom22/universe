@@ -66,7 +66,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
-
+  console.log(("////////////"))
+  console.log(user.createdAt)
   return {
     props: {
       messages,

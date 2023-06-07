@@ -40,7 +40,7 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
                 <FontAwesomeIcon icon={faComment} size="sm" className="ml-4 bg-primary p-2 text-white" title={roomInfo?.name} />
               </div>
             )}
-            <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />
+            {contest.image && <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />}
           </div>
           <h3 className="h-12 px-3 text-secondary">{contestInfo?.title}</h3>
         </Link>
