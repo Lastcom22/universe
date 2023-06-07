@@ -31,8 +31,8 @@ const ViewUser = ({user, isLoading}: {user: FullUser, isLoading?: boolean}) => {
 
     return (
         <>
-            <div className="w-full">
-                <div className="w-full">
+            <div>
+                <div>
                     {user && <UserInfo user={user} />}
                 </div>
                 <div className="mt-5">

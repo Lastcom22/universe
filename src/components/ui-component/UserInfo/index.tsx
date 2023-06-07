@@ -16,7 +16,7 @@ const UserInfo = ({user} : {user: User}) => {
         <div className="rounded shadow-md bg-white border p-5 flex flex-row">
             <div className="flex flex-row w-1/2">
                 <div className="flex w-full">
-                    <NameWithInitial withNameSize="w-auto" classSize= "w-20 h-20 py-5 px-8 text-3xl" classNameForName="text-2xl p-2 pt-5" name={user.name ?? ' '} onlyInitial={false} key={`user-${user.id}`} />
+                    <NameWithInitial withInitialSize="w-auto" classSize= "w-20 h-20 py-5 px-8 text-3xl" classNameForName="text-2xl p-2 pt-5" name={user.name ?? ' '} onlyInitial={false} key={`user-${user.id}`} />
                 </div>
             </div>
             {/* --- MOAR INFO --- */}
