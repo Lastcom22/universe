@@ -1,7 +1,7 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { ExtraFieldType, IdeaExtraField } from "@prisma/client";
+import { ExtraFieldType, type IdeaExtraField } from "@prisma/client";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import ExtraFieldsInput from "../ui-component/ExtrraFieldsInputs";
@@ -50,13 +50,13 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
     return(
         <>
             {!isAllowed && <NotAuthorized/>}
-            {isAllowed && <ExtraFieldsInput title={titleIdeaExtraField as string} setTitle={(val) => setTitleIdeaExtraField(val as string)}
-            identification={identificationIdeaExtraField as string} setIdentification={(val) => setIdentificationIdeaExtraField(val as string)} 
-            placeholder={placeholderIdeaExtraField as string} setPlaceholder={(val) => setPlaceholderIdeaExtraField(val as string)}
-            options={optionsValue as string} setOptions={(val) => setOptionsValue(val as string)}
-            description={descriptionIdeaExtraField as string} setDescription={(val) => setDescriptionIdeaExtraField(val)}
-            type={typeIdeaExtraField as ExtraFieldType} setType={(val) => setTypeIdeaExtraField(val as ExtraFieldType)}
-            require={requireIdeaExtraField as boolean} setRequire={() => setRequireIdeaExtraField((prev) => !prev)}
+            {isAllowed && <ExtraFieldsInput title={titleIdeaExtraField} setTitle={(val) => setTitleIdeaExtraField(val)}
+            identification={identificationIdeaExtraField} setIdentification={(val) => setIdentificationIdeaExtraField(val)} 
+            placeholder={placeholderIdeaExtraField} setPlaceholder={(val) => setPlaceholderIdeaExtraField(val)}
+            options={optionsValue} setOptions={(val) => setOptionsValue(val)}
+            description={descriptionIdeaExtraField} setDescription={(val) => setDescriptionIdeaExtraField(val)}
+            type={typeIdeaExtraField} setType={(val) => setTypeIdeaExtraField(val as ExtraFieldType)}
+            require={requireIdeaExtraField} setRequire={() => setRequireIdeaExtraField((prev) => !prev)}
             mutation={() => editIdeaExtrEdit()} />}
         </>
     )

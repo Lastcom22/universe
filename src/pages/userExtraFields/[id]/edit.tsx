@@ -2,7 +2,7 @@ import EditUserExtraField from "@/components/userExtraField/EditUserExtraField";
 import Layout from "@/layout"
 import { api } from "@/utils/api";
 import { getUserLocaleMessages } from "@/utils/messages";
-import { UserExtraField } from "@prisma/client";
+import type { UserExtraField } from "@prisma/client";
 import type { GetServerSidePropsContext } from "next";
 import { useRouter } from "next/router";
 import type { ReactElement } from "react"
