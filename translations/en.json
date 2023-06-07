@@ -392,6 +392,10 @@
   },
   "Contest": {
     "buttonLink":"Create a contest",
+    "modalDelete": {
+      "messageDialog": "Are you sure to delete the image?",
+      "textButton": "Confirm"
+    },
     "ideaCounter": "Ideas",
     "finished": "Finished contest",
     "next-concurso-ideas": "Soon you will be able to post your ideas",
@@ -579,6 +583,10 @@
     "title": "Roles"
   },
   "Room": {
+    "modalDelete": {
+      "messageDialog": "Are you sure to delete the image?",
+      "textButton": "Confirm"
+    },
     "title": {
       "title": "Title"
     },

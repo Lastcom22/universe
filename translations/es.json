@@ -386,6 +386,10 @@
   },
   "Contest": {
     "buttonLink":"Crea un concurso",
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    },
     "ideaCounter": "Ideas ",
     "finished": "Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
@@ -573,6 +577,10 @@
     "title": "Roles"
   },
   "Room": {
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    },
     "title": {
       "title": "Título"
     },

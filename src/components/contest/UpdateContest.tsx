@@ -25,6 +25,8 @@ import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import ContestInfo from './ContestInfo';
 import { type ContestLanguageInputInfo } from './ContestInfo';
 import { type ContestUpdateType } from '@/pages/contests/[id]/update';
+import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
+import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 
 const UpdateContest = ({
   contest,
@@ -32,7 +34,7 @@ const UpdateContest = ({
   uploadFn,
   checkPermission,
   getLanguageId
-}: {contest: ContestUpdateType} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+}: { contest: ContestUpdateType } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Contest');
 
   const router = useRouter();
@@ -44,7 +46,14 @@ const UpdateContest = ({
   const { data: languageData } = api.language.getAll.useQuery();
 
   const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
-  const [languageInputs, setLanguageInputs] = useState<ContestLanguageInputInfo[]>(contest.contestInfo.map(x=>{return {languageId: x.languageId, info: {title: x.title ?? '', description: x.description ?? '', additionalInformation: x.additionalInformation ?? ''}}}));
+  const [languageInputs, setLanguageInputs] = useState<ContestLanguageInputInfo[]>(
+    contest.contestInfo.map((x) => {
+      return {
+        languageId: x.languageId,
+        info: { title: x.title ?? '', description: x.description ?? '', additionalInformation: x.additionalInformation ?? '' }
+      };
+    })
+  );
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
@@ -53,7 +62,7 @@ const UpdateContest = ({
       }) ?? []
     );
   }, [categoryData]);
-  
+
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
@@ -97,9 +106,18 @@ const UpdateContest = ({
   const [privateIdeation, setPrivateIdeation] = useState<string>(contest.privateIdeation.toString());
 
   const [loading, setLoading] = useState(false);
-  const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>(contest.categories.map(x=>{return {id: x.id, label: x.name}}));
+  const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>(
+    contest.categories.map((x) => {
+      return { id: x.id, label: x.name };
+    })
+  );
 
+  const dialogRef = useRef();
+  const [open, setOpen] = useState(false);
+  const [imagePath, setImagePath] = useState<string>('');
   const [image, setImage] = useState<File[]>([]);
+  const [uploadedImages, setUploadedImages] = useState<string[]>([...(contest?.image ? [contest.image] : [])]);
+
   const [legalBases, setLegalBases] = useState<File[]>([]);
 
   const updateContest = async () => {
@@ -154,7 +172,7 @@ const UpdateContest = ({
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
-      toggleToast(t('update_contest_error'))
+      toggleToast(t('update_contest_error'));
       console.log({ withImageSuccess, withLegalBasesSuccess });
     }
   };
@@ -166,6 +184,39 @@ const UpdateContest = ({
 
     const fileList = Array.from(value);
     setImage(fileList);
+    // Display the new and old images
+    const urlPromises = fileList.map((file) => {
+      return new Promise((res) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => {
+          res(reader?.result);
+        };
+      });
+    });
+    Promise.all(urlPromises)
+      .then((value) => {
+        setUploadedImages((prev) => {
+          return [...prev, ...(value as string[])];
+        });
+      })
+      .catch((err) => console.log(err));
+  };
+
+  const removeImgCallback = (imagePath: string) => {
+    setOpen(true);
+    setImagePath(imagePath);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const deleteImage = () => {
+    setUploadedImages((prev) => {
+      return prev.filter((it) => it !== imagePath);
+    });
+    setOpen(false);
   };
 
   const onLegalBasesUpload = (e: BaseSyntheticEvent) => {
@@ -217,11 +268,23 @@ const UpdateContest = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
+          <ModalConfirmationDelete
+            ref={dialogRef}
+            open={open}
+            closeModal={handleClose}
+            onConfirm={deleteImage}
+            messageDialog={t('modalDelete.messageDialog')}
+            textButton={t('modalDelete.textButton')}
+          />
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             {languageData?.map((lang) => {
               return (
                 <div key={`${lang.id}`}>
-                  <ContestInfo language={lang} manageValues={manageLanguageInputs} info={languageInputs.find(x=>x.languageId === lang.id)}/>
+                  <ContestInfo
+                    language={lang}
+                    manageValues={manageLanguageInputs}
+                    info={languageInputs.find((x) => x.languageId === lang.id)}
+                  />
                 </div>
               );
             })}
@@ -277,15 +340,17 @@ const UpdateContest = ({
               onChange={(ev, val) => setPrivateIdeation(val)}
               subtitle={t('privateIdeation.subtitle')}
             />
-            <TextFieldWithTitle
+            <InputFieldWithTitle
               title={t('addImage.title')}
               required={false}
               id="input-file-image-contest"
-              subtitle={t('addImage.subtitle')}
               type={'file'}
               onChange={onImageUpload}
               inputProps={{ multiple: false, accept: ['image/*'] }}
+              images={uploadedImages}
+              removeImgCallback={removeImgCallback}
             />
+
             <TextFieldWithTitle
               title={t('addLegalBases.title')}
               required={false}
