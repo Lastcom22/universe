@@ -53,7 +53,7 @@ const UpdateIdea = ({
   const { data: tagData } = api.tag.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id })
-  const { data: ideaExtraFelds } = api.ideaExtraField.getAll.useQuery();
+  const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
   const [extraField, setExtraField] = useState<ExtraFields[]>([]);
 
@@ -74,9 +74,9 @@ const UpdateIdea = ({
 
   useEffect(() => {
     if (valuesExtraFromIdeas) {
-      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId, value: val.value, type: ideaExtraFelds?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFields }))
+      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId, value: val.value, type: ideaExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFields }))
     }
-  }, [valuesExtraFromIdeas, ideaExtraFelds])
+  }, [valuesExtraFromIdeas, ideaExtraFields])
 
   const categories: SelectInput[] =
     categoryData?.reduce((acc, item) => {
@@ -377,7 +377,7 @@ const UpdateIdea = ({
             />
 
             <div className="mb-2 border-b">
-              {ideaExtraFelds?.map((extra) => {
+              {ideaExtraFields?.map((extra) => {
                 return <ExtraFieldDisplay options={extra.options ?? ''} id={extra.id} key={`extraField-${extra.id}`} type={extra.type} title={extra.title} require={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as ExtraFields[])} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''} />
               })}
             </div>

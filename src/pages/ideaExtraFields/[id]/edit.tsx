@@ -10,9 +10,9 @@ import type { ReactElement } from "react"
 function Page() {
     const router = useRouter();
     const ideaExtraFieldId = router.query.id as string
-    const { data: ideaExtrraField } = api.ideaExtraField.get.useQuery({ id: ideaExtraFieldId })
+    const { data: ideaExtraField } = api.ideaExtraField.get.useQuery({ id: ideaExtraFieldId })
 
-    return <EditIdeaExtraField ideaExtraField={ideaExtrraField as IdeaExtraField} />
+    return <EditIdeaExtraField ideaExtraField={ideaExtraField as IdeaExtraField} />
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

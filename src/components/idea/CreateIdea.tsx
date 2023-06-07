@@ -41,7 +41,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tag.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
-  const { data: ideaExtraFelds } = api.ideaExtraField.getAll.useQuery();
+  const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
@@ -257,7 +257,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
               }}
             />
             <div className="mb-2 border-b">
-              {ideaExtraFelds?.map((extra) => {
+              {ideaExtraFields?.map((extra) => {
                 return <ExtraFieldDisplay
                 options={extra.options ?? ''}
                 id={extra.id}
