@@ -62,6 +62,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           <div className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
             <FontAwesomeIcon icon={faFile} className='pr-2'/>
             {t('attachments')}
+            
           </div>
         </div>
       </div>
