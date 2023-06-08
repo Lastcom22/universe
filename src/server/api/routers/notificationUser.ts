@@ -28,7 +28,7 @@ export const notificationUserRouter = createTRPCRouter({
         emailText: z.string()
       })
     )
-    .mutation(async ({ ctx, input }) => {
+    .mutation(({ ctx, input }) => {
       const { users, ...data } = input;
       if (!users || users.length === 0) return;
 
@@ -47,7 +47,7 @@ export const notificationUserRouter = createTRPCRouter({
         id: z.string()
       })
     )
-    .mutation(async ({ ctx, input }) => {
+    .mutation(({ ctx, input }) => {
       const date = new Date();
       return ctx.prisma.notificationUser.update({
         data: {

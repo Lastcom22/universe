@@ -79,6 +79,22 @@ async function main() {
     {
       identifier: 'view_expert_area',
       name: 'View expert area'
+    },
+    {
+      identifier: 'create_update_idea_extra_fields',
+      name: 'Create & update idea extra fields'
+    },
+    {
+      identifier: 'view_user_extra_fields',
+      name: 'View user extra fields'
+    },
+    {
+      identifier: 'create_update_user_extra_field',
+      name: 'Create & update user extra fields'
+    },
+    {
+      identifier: 'view_idea_extra_field',
+      name: 'View idea extra field'
     }
   ];
 

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
+import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
@@ -21,11 +21,20 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import { IdeaState } from '@prisma/client';
+import { ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
+import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
+
+interface ExtraFields {
+  ideaExtraFieldId: string,
+  value: string,
+  type: ExtraFieldType,
+  ideaId: string,
+  id: string
+}
 
 const UpdateIdea = ({
   idea,
@@ -43,6 +52,10 @@ const UpdateIdea = ({
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tag.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
+  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id })
+  const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
+
+  const [extraField, setExtraField] = useState<ExtraFields[]>([]);
 
   const dialogRef = useRef();
   const [open, setOpen] = React.useState(false);
@@ -57,6 +70,13 @@ const UpdateIdea = ({
   const [deletedAuthors, setDeletedAuthors] = useState<AutocompleteInput[]>([]);
 
   const updateIdeaMutation = api.ideas.updateWithContribution.useMutation();
+
+
+  useEffect(() => {
+    if (valuesExtraFromIdeas) {
+      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId, value: val.value, type: ideaExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFields }))
+    }
+  }, [valuesExtraFromIdeas, ideaExtraFields])
 
   const categories: SelectInput[] =
     categoryData?.reduce((acc, item) => {
@@ -79,8 +99,8 @@ const UpdateIdea = ({
   const arrayTags = idea.tags.map((item) => {
     return item.name;
   });
-  
-  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(idea.ideaInfo.map(info => {return {languageId: info.languageId, info: {title: info.title, description: info.description}}}));
+
+  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(idea.ideaInfo.map(info => { return { languageId: info.languageId, info: { title: info.title, description: info.description } } }));
 
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
@@ -145,7 +165,7 @@ const UpdateIdea = ({
         toDelete: deletedAuthors,
         toAdd: toAddAuthors.filter((author) => !deletedAuthors.includes(author))
       };
-      
+
       await updateIdeaMutation
         .mutateAsync({
           id: idea.id,
@@ -162,6 +182,13 @@ const UpdateIdea = ({
           listToDeleteAuthors: operationsAuthors.toDelete.map((author) => author.id),
           listToAddAuthors: operationsAuthors.toAdd.map((author) => author.id),
           fromContribution: fromContribution,
+          listExtraFields: extraField.map((extra) => {
+            return {
+              id: extra.id,
+              ideaExtraFieldId: extra.ideaExtraFieldId,
+              ideaId: extra.ideaId,
+              value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
+            }}),
           ...extraParams,
         })
         .then(() => router.push(`/ideas/${idea.id}/view`))
@@ -169,6 +196,7 @@ const UpdateIdea = ({
         .finally(() => setLoading(false));
     }
   };
+
   const advice = (
     <p>
       {t('advice.paraph_1')}
@@ -234,6 +262,7 @@ const UpdateIdea = ({
       .catch((err) => console.log(err));
   };
 
+
   const removeImgCallback = (imagePath: string) => {
     setOpen(true);
     setImagePath(imagePath);
@@ -260,7 +289,7 @@ const UpdateIdea = ({
   };
 
   const isAllowed = checkPermission('update_idea');
- 
+
   return (
     <>
       {!isAllowed && <NotAuthorized />}
@@ -281,7 +310,7 @@ const UpdateIdea = ({
                   <UpdateIdeaInfo
                     language={lang}
                     manageValues={manageLanguageInputs}
-                    languageInfo={languageInputs.find(x=>x.languageId === lang.id)}
+                    languageInfo={languageInputs.find(x => x.languageId === lang.id)}
                   />
                 </div>
               );
@@ -346,6 +375,12 @@ const UpdateIdea = ({
               defaultValue=""
               inputProps={{ multiple: true, accept: FILETYPES_DOC }}
             />
+
+            <div className="mb-2 border-b">
+              {ideaExtraFields?.map((extra) => {
+                return <ExtraFieldDisplay options={extra.options ?? ''} id={extra.id} key={`extraField-${extra.id}`} type={extra.type} title={extra.title} require={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as ExtraFields[])} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''} />
+              })}
+            </div>
 
             <div className="mb-2 border-b">
               <AutocompleteWithTitle

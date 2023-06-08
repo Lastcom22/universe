@@ -132,6 +132,13 @@ export const usersRouter = createTRPCRouter({
         id: z.string(),
         name: z.string().optional(),
         email: z.string().optional(),
+        extraFields: z.array(
+          z.object({
+            userId: z.string(),
+            userExtraFieldId: z.string(),
+            value: z.string(),
+            id: z.string().optional(),
+        })).optional(),
         isBlocked: z.boolean().optional(),
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
@@ -146,9 +153,32 @@ export const usersRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, details, ...data } = input;
+      const { id, details, extraFields, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
+        extraFields?.map(async (data) => {
+          await tx.valueExtraField.upsert({
+              where: (data.id ? { id: data.id } : { id: ''}),
+              update: {
+                  userExtraField: {
+                      connect: { id: data.userExtraFieldId }
+                  },
+                  user: {
+                      connect: { id: data.userId }
+                  },
+                  value: data.value
+              },
+              create: {
+                  userExtraField: {
+                      connect: { id: data.userExtraFieldId }
+                  },
+                  user: {
+                      connect: { id: data.userId }
+                  },
+                  value: data.value
+              }
+          })
+        })
         const userUpdated = await tx.user.update({
           data: {
             ...data,

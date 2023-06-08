@@ -53,7 +53,7 @@ model User {
   confirmed                 Boolean            @default(false)
   isBlocked                 Boolean            @default(false)
   createdAt                 DateTime           @default(now())
-  updatedAt                 DateTime           @updatedAt @default(now())
+  updatedAt                 DateTime           @default(now()) @updatedAt
   accounts                  Account[]
   Comment                   Comment[]
   createdByIdea             Idea[]             @relation("createdByIdea")
@@ -67,13 +67,13 @@ model User {
   categories                Category[]
   languages                 Language[]
   roomInvitation            RoomInvitation[]
-  extraFields               ValueExtraField[]
+  valueExtraFields          ValueExtraField[]
+  notifications             NotificationUser[]
   revisions                 ExpertAnswer[]
-  totalKarma                Int @default(0)
+  totalKarma                Int                @default(0)
   karmaHistoric             UserToKarma[]
   ideaLogs                  IdeaLog[]
   objectLogs                ObjectLog[]
-  notifications             NotificationUser[]
   notificationsToBeNotified Notification[]
 }
 
@@ -158,6 +158,7 @@ model Idea {
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
+  valueExtraField   ValueExtraField[]
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
 }
@@ -354,6 +355,9 @@ model UserExtraField {
   identification String
   description    String
   required       Boolean
+  options        String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now()) @updatedAt
 }
 
 model IdeaExtraField {
@@ -361,21 +365,28 @@ model IdeaExtraField {
   title          String
   value          ValueExtraField[]
   type           ExtraFieldType
-  placeholder    String
+  placeholder    String?
   identification String
   description    String
+  options        String?
   required       Boolean
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now()) @updatedAt
 }
 
 model ValueExtraField {
-  id               String         @id @default(cuid())
+  id               String          @id @default(cuid())
   value            String
-  userExtraField   UserExtraField @relation(fields: [userExtraFieldId], references: [id])
-  userExtraFieldId String
-  ideaExtraField   IdeaExtraField @relation(fields: [ideaExtraFieldId], references: [id])
-  ideaExtraFieldId String
-  user             User           @relation(fields: [userId], references: [id])
-  userId           String
+  userExtraField   UserExtraField? @relation(fields: [userExtraFieldId], references: [id])
+  userExtraFieldId String?
+  ideaExtraField   IdeaExtraField? @relation(fields: [ideaExtraFieldId], references: [id])
+  ideaExtraFieldId String?
+  user             User?           @relation(fields: [userId], references: [id])
+  userId           String?
+  idea             Idea?           @relation(fields: [ideaId], references: [id])
+  ideaId           String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @default(now()) @updatedAt
 }
 
 model Cities {
@@ -393,7 +404,7 @@ model Tags {
 }
 
 model Karma {
-  id         String @id @default(cuid())
+  id         String        @id @default(cuid())
   name       String
   value      Int
   code       String
@@ -401,15 +412,15 @@ model Karma {
 }
 
 model UserToKarma {
-  id         String @id @default(cuid())
-  userId     String
-  user       User @relation(fields: [userId], references: [id])
-  karmaId    String
-  karma      Karma @relation(fields: [karmaId], references: [id])
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation(fields: [userId], references: [id])
+  karmaId String
+  karma   Karma  @relation(fields: [karmaId], references: [id])
 
-  createdAt  DateTime @default(now())
-
+  createdAt DateTime @default(now())
 }
+
 model IdeaLog {
   id String @id @default(cuid())
 

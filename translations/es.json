@@ -749,6 +749,25 @@
     "sinceInvitation": "Hace ",
     "timeInvitation": " días"
   },
+  "CreateEditExtraFields" : {
+    "title" : "Titulo",
+    "placeholder" : "Placeholder",
+    "description" : "Descripción",
+    "type": "Tipo",
+    "options": "Opciones",
+    "identification": "Identificación",
+    "required": "Requerido",
+    "send": "Enviar",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Añadir extra field",
+    "view": "Ver",
+    "details": "Detalles de extra field",
+    "id": "id",
+    "createdAt": "Creado ",
+    "updatedAt": "Última modificación",
+    "default": "Opciones"
+  },
   "AdminCms": {
     "update_btn": "Actualizar",
     "add_page_btn": "Añadir Pagina",
