@@ -196,7 +196,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
           <GridActionsCellItem
             showInMenu
             key={'evaluate'}
-            label="Evaluate"
+            label={t('grid.evaluate')}
             onClick={() => {
               evaluateIdea(params.row.id);
             }}

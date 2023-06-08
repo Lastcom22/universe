@@ -96,9 +96,6 @@ const UpdateIdea = ({
     );
   }, [usersData]);
 
-  const arrayTags = idea.tags.map((item) => {
-    return item.name;
-  });
 
   const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(idea.ideaInfo.map(info => { return { languageId: info.languageId, info: { title: info.title, description: info.description } } }));
 

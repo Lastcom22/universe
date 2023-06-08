@@ -98,7 +98,10 @@ const AdminViewIdea = ({
             <TextEntry namespace={'AdminIdeas'} label={'id'} value={idea.id} />
             <hr className=" " />
             {Object.keys(data).map((lang) => {
-              const item = data[lang]!;
+              if(!data[lang]){
+                return
+              }
+              const item = data[lang];
               return (
                 <div key={lang}>
                   <h3>{lang}</h3>
@@ -106,7 +109,7 @@ const AdminViewIdea = ({
                     label={'title'}
                     value={item.title}
                     editing={isUpdating}
-                    setData={(val) => setData((prev) => ({ ...prev, [lang]: { ...prev[lang]!, title: val } }))}
+                    setData={(val) => setData((prev) => ({ ...prev, [lang]: { ...prev[lang], title: val } }))}
                   />
                   <hr className=" " />
                 </div>

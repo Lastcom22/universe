@@ -5,31 +5,31 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
-import type { CmsFooterMenuItem, CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/client';
-import { CmsMenuItemType } from '@prisma/client';
+import { type MenuItem, TextField } from '@mui/material';
+import type { CmsFooterMenuItem, CmsFooterMenuItemTranslations, Language } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '../../..';
 
-type MenuItem = CmsFooterMenuItem & { translations: CmsMenuItemTranslations & { lang: Language } };
-const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuItem[]; languages: Language[] }) => {
+type MenuItem = CmsFooterMenuItem & { translations: (CmsFooterMenuItemTranslations & { lang: Language })[] };
+
+const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuItem; languages: Language[] }) => {
   const t = useTranslations('AdminCms');
 
   const translate = useLocalizeOrDefault();
   const router = useRouter();
   const update = api.cmsMenuItem.updateFooter.useMutation();
 
-  const translation = translate<MenuItem>(menuItem);
+  const translation = translate<CmsFooterMenuItemTranslations & { lang: Language }>(menuItem);
 
   const defaultTranslations = languages.reduce((acc, lan) => {
     return { ...acc, [lan.id]: menuItem.translations.find((l) => l.langId === lan.id)?.name ?? '' };
-  }, {});
+  }, {} as {[key: string]: string});
 
-  const [url, setUrl] = useState<string | undefined>(translation.url ?? undefined);
-  const [position, setPosition] = useState(menuItem.position);
+  const [url, setUrl] = useState<string | undefined>(translation?.url ?? undefined);
+  const [position, setPosition] = useState<number>(menuItem.position);
   const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
 
   const handleClick = () => {

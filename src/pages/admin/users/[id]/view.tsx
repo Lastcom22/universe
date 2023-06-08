@@ -18,7 +18,6 @@ import Admin from '../..';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
 import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
 import AvatarEntry from '@/components/ui-component/Admin/AvatarEntry';
-import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 
@@ -92,7 +91,7 @@ const AdminViewUser = ({
       });
   };
 
-  const basePath = useMemo(() => window.location.href.replace(pathname, ''), []);
+  const basePath = useMemo(() => window.location.href.replace(pathname, ''), [pathname]);
 
   const activationLink = `${basePath}/activate/${user.id}`;
 
@@ -192,8 +191,10 @@ const AdminViewUser = ({
             id=""
             disabled={!isUpdating}
             multiple
-            onChange={(_, val) => {              
-              setData((prev) => ({ ...prev, categories: val }));
+            onChange={(_, val) => {            
+              if (val && Array.isArray(val)) {
+                setData((prev) => ({ ...prev, categories: val }));
+              }  
             }}
             options={filteredCategories.map((c) => {
               return { id: c.id, label: c.label };

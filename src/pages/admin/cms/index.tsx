@@ -8,7 +8,6 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { DataGridPremium, type GridColDef, useGridApiRef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import type { Page } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
-import { getSession } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { type ReactElement } from 'react';

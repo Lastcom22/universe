@@ -633,11 +633,40 @@ export const ideasRouter = createTRPCRouter({
                   }
                 })
               )
-            : [new Promise((res, rej) => res(null))]
+            : [new Promise((res) => res(null))]
         );
       });
     }),
+    delete: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        
+        const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
+        if (!oldIdea) return
 
+        await tx.idea.update({
+          data: {
+            active: false
+          },
+          where: {
+            id: input.id
+          }
+        });
+
+        await createIdeaLog({
+          tx: tx,
+          oldFields: JSON.stringify(oldIdea),
+          newFields: JSON.stringify("{deleted: true}"),
+          ideaId: oldIdea.id,
+          userId: ctx.session.user.id
+        });
+      });
+    }),
   markAsDuplicate: protectedProcedure
     .input(
       z.object({

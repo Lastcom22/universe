@@ -16,10 +16,6 @@ import Image from 'next/image';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 
-const trace = (text: string) => (a: unknown) => {
-    console.log(text, a);
-    return a
-}
 
 const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { room: RoomProps, refetchDataRoom: () => Promise<void> } & WithSnackbarProps & WithLanguageProps) => {
     const t = useTranslations('ViewRoom');

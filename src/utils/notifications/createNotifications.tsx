@@ -1,4 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type NotificationCode, type Prisma } from '@prisma/client';
+
 const replace = (text: string, changes: { initial?: string; final?: string }[]) => {
   return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), text ?? '');
 };
@@ -35,16 +39,11 @@ export type FilterUsers = {
   ];
 };
 
-const objectTypeMap = {
+const objectTypeMap: { [key: string]: { fieldId: string; entity: string; field: string } } = {
   idea: { fieldId: 'ideaId', entity: 'ideaToLanguage', field: 'title' },
   room: { fieldId: 'roomId', entity: 'roomToLanguage', field: 'name' },
   contest: { fieldId: 'contestId', entity: 'contestToLanguage', field: 'title' }
 };
-
-type ObjectTypeDelegate =
-  | Prisma.IdeaToLanguageDelegate<Prisma.RejectOnNotFound | Prisma.RejectPerOperation | undefined>
-  | Prisma.RoomToLanguageDelegate<Prisma.RejectOnNotFound | Prisma.RejectPerOperation | undefined>
-  | Prisma.ContestToLanguageDelegate<Prisma.RejectOnNotFound | Prisma.RejectPerOperation | undefined>;
 
 const createNotification = ({
   tx,
@@ -87,40 +86,44 @@ const createNotification = ({
       return;
     }
 
-    const data = await Promise.all(users.map(async (us) => {
-      const languageAbbr = us.details?.language.toUpperCase() ?? 'EN';
+    const data = await Promise.all(
+      users.map(async (us) => {
+        const languageAbbr = us.details?.language.toUpperCase() ?? 'EN';
 
-      const languageId = (await tx.language.findUnique({ where: {abbreviation: languageAbbr} }))?.id;
-      const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
-      
-      const object = await (tx as unknown as { [key: string]: ObjectTypeDelegate })[objectTypeToLanguage.entity]!.findFirst({
-        where: {
-          [objectTypeToLanguage.fieldId]: objectId,
-          languageId: languageId
-        }
-      });
+        const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
+        const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
 
-      const [text, textEmail, subject, link] = replaceNotificationInfo({
-        objectId,
-        objectName: object[objectTypeToLanguage.field],
-        defaultText: notInfo?.defaultText ?? '',
-        defaultEmailText: notInfo?.defaultEmailText ?? '',
-        defaultSubject: notInfo?.defaultSubject ?? '',
-        defaultLink: notInfo?.defaultLink ?? ''
-      });
-      return {
-        emailSubject: subject ?? '',
-        link: link ?? '',
-        emailText: textEmail ?? '',
-        text: text ?? '',
-        notificationId: notification.id,
-        userId: us.id,
-        seen: false,
-        sent: false,
-        sendingDate: sendingDate ?? sendDateDefault
-      };
-    }));
-    
+        const object = await (
+          tx as unknown as { [key: string]: { findFirst: ({ where }: { where: unknown }) => Promise<{ [key: string]: unknown }> } }
+        )[objectTypeToLanguage.entity]!.findFirst({
+          where: {
+            [objectTypeToLanguage.fieldId]: objectId,
+            languageId: languageId
+          }
+        });
+
+        const [text, textEmail, subject, link] = replaceNotificationInfo({
+          objectId,
+          objectName: object[objectTypeToLanguage.field]! as string,
+          defaultText: notInfo?.defaultText ?? '',
+          defaultEmailText: notInfo?.defaultEmailText ?? '',
+          defaultSubject: notInfo?.defaultSubject ?? '',
+          defaultLink: notInfo?.defaultLink ?? ''
+        });
+        return {
+          emailSubject: subject ?? '',
+          link: link ?? '',
+          emailText: textEmail ?? '',
+          text: text ?? '',
+          notificationId: notification.id,
+          userId: us.id,
+          seen: false,
+          sent: false,
+          sendingDate: sendingDate ?? sendDateDefault
+        };
+      })
+    );
+
     return tx.notificationUser.createMany({
       data: data
     });

@@ -1,6 +1,5 @@
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { api } from '@/utils/api';
 import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';

@@ -8,7 +8,7 @@ import MainLayout from '@/layout/MainLayout';
 import MinimalLayout from '@/layout/MinimalLayout';
 import BackofficeGuard from '@/utils/route-guard/BackofficeGuard';
 import CmsGuard from '@/utils/route-guard/CmsGuard';
-import { ReactElement } from 'react';
+import { type ReactElement } from 'react';
 
 const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
   return <>{children}</>

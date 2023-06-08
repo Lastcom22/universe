@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { api } from '@/utils/api';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import LoadingCircle from '@/components/ui-component/LoadingCircle';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
@@ -101,6 +102,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           </div>
         </div>
       </div>
+      {loading && <LoadingCircle />}
     </>
   );
 };

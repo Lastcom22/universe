@@ -15,7 +15,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 
-const ExpertArea = ({ checkPermission }: WithPermissionProps) => {
+const ExpertArea = ({ }: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
 
   const router = useRouter()

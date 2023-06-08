@@ -26,8 +26,7 @@ const PopoverSocialMedia = ({idea, anchorEl, open, closePopover}: PopoverSocialM
 
     function sharedIdea() {
         console.log('compartidoooo')
-    };
-
+    }
     
 	return (
             <Popover

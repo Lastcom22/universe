@@ -18,9 +18,12 @@ import Toolbar from '@/components/ui-component/Table/Toolbar';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
+import { api } from '@/utils/api';
 
 export type FullIdea = Idea & { ideaInfo: (IdeaToLanguage & { language: Language })[] };
+
 const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: number }) => {
+  const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
   const translate = useLocalizeOrDefault();
   const router = useRouter();
@@ -34,7 +37,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
   });
 
   const doDelete = (id: string) => {
-
+    deleteMutation.mutateAsync({ id: id }).catch((err) => console.log(err));
   };
 
   const redirect = (url: string) => () => {
@@ -49,7 +52,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       field: 'title',
       headerName: 'Title',
       renderCell(params) {
-        const translated = translate(params.row);
+        const translated = translate<IdeaToLanguage & {language: Language;}>(params.row);
         return translated.title;
       }
     },
@@ -165,7 +168,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const totalIdeas = await prisma.idea.count({where: {active: true}});
+  const totalIdeas = await prisma.idea.count({ where: { active: true } });
 
   return {
     props: {

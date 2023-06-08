@@ -113,4 +113,4 @@ const IdeaHorizontalComponent = ({idea, lifeCycleGroup, winner, fullWidth}: Idea
 	)
 };
 
-export default IdeaComponent;
+export default IdeaHorizontalComponent;
