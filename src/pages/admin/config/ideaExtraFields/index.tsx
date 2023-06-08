@@ -28,7 +28,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      ideasExtraFields
+      ideasExtraFields: ideasExtraFields.map((i) => ({
+        ...i,
+        createdAt: i.createdAt.getTime(),
+        updatedAt: i.updatedAt.getTime()
+      }))
     }
   };
 }

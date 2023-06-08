@@ -762,8 +762,13 @@
     "send": "Send",
     "edit": "Edit",
     "delete": "Delete",
-    "create": "Create idea extra field",
-    "view": "View"
+    "create": "Create extra field",
+    "view": "View",
+    "details": "Extra field details",
+    "id": "id",
+    "createdAt": "Created At ",
+    "updatedAt": "Updated At ",
+    "default": "Options"
   },
   "AdminCms": {
     "update_btn": "Update",

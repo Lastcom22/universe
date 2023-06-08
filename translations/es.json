@@ -760,8 +760,13 @@
     "send": "Enviar",
     "edit": "Edit",
     "delete": "Delete",
-    "create": "Añadir idea extra field",
-    "view": "Ver"
+    "create": "Añadir extra field",
+    "view": "Ver",
+    "details": "Detalles de extra field",
+    "id": "id",
+    "createdAt": "Creado ",
+    "updatedAt": "Última modificación",
+    "default": "Opciones"
   },
   "AdminCms": {
     "update_btn": "Actualizar",

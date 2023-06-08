@@ -40,7 +40,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
         props: {
             messages,
-            userExtraField
+            userExtraField: {
+                ...userExtraField,
+                createdAt: userExtraField.createdAt.getTime(),
+                updatedAt: userExtraField.updatedAt.getTime()
+            }
         }
     };
 }

@@ -19,6 +19,8 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFiel
 
     const removeExtra = api.userExtraField.delete.useMutation()
 
+    const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
     const removeExtraField = (id: string) => {
         removeExtra.mutateAsync({
             id: id
@@ -46,14 +48,14 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFiel
             field: 'createdAt',
             headerName: 'Created At',
             valueGetter(params: GridValueGetterParams<UserExtraField>) {
-                return `${params.row.createdAt.getTime() ?? ''}`;
+                return `${formatter.format(new Date(params.row.createdAt)) ?? ''}`;
             }
         },
         {
             field: 'updatedAt',
             headerName: 'Updated At',
             valueGetter(params: GridValueGetterParams<UserExtraField>) {
-                return `${params.row.updatedAt.getTime() ?? ''}`;
+                return `${formatter.format(new Date(params.row.updatedAt)) ?? ''}`;
             }
         },
         {
@@ -76,9 +78,11 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFiel
         <>
             {!isAllowed && <NotAuthorized/>}
             {isAllowed && (
-                <div className="flex h-full w-4/6 max-w-6xl flex-col gap-6 rounded-xl bg-white p-10 pt-10 drop-shadow-lg">
-                    <h1 className="mb-10 text-center text-6xl text-teal-600">Users extra fields</h1>
-                    <Button classButton="text-white" label={t("create")} onClick={() => createUserExtraField()} />
+                <div className="flex h-full w-full flex-col gap-6 drop-shadow-lg">
+                    <div className="flex justify-between">
+                        <h1 className=" text-3xl">Users extra fields</h1>
+                        <Button classButton="text-white" label={t("create")} onClick={() => createUserExtraField()} />
+                    </div>
                     <div className="rounded bg-white p-5" style={{height: 800}}>
                         <DataGridPremium
                             apiRef={apiRef}

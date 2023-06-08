@@ -40,7 +40,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
         props: {
             messages,
-            ideaExtraFieldDb
+            ideaExtraFieldDb: {
+                ...ideaExtraFieldDb,
+                createdAt: ideaExtraFieldDb.createdAt.getTime(),
+                updatedAt: ideaExtraFieldDb.updatedAt.getTime()
+            }
         }
     };
 }

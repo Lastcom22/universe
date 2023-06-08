@@ -20,6 +20,8 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
 
     const removeExtra = api.ideaExtraField.delete.useMutation()
 
+    const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
     const removeExtraField = (id: string) => {
         removeExtra.mutateAsync({
             id: id
@@ -47,14 +49,14 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
             field: 'createdAt',
             headerName: 'Created At',
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
-                return `${params.row.createdAt.getTime() ?? ''}`;
+                return `${formatter.format(new Date(params.row.createdAt)) ?? ''}`;
             }
         },
         {
             field: 'updatedAt',
             headerName: 'Updated At',
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
-                return `${params.row.updatedAt.getTime() ?? ''}`;
+                return `${formatter.format(new Date(params.row.updatedAt)) ?? ''}`;
             }
         },
         {
