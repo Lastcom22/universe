@@ -349,7 +349,7 @@ export const ideasRouter = createTRPCRouter({
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
         attachments: z.array(z.string()).optional(),
-        contributionId: z.string(),
+        contributionId: z.string().optional(),
         listToDeleteTags: z.array(z.string()),
         listToAddTags: z.array(z.string()),
         listToDeleteAuthors: z.array(z.string()),

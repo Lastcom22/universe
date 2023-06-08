@@ -1,7 +1,7 @@
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { api } from '@/utils/api';
 import { FormControl, MenuItem, Select } from '@mui/material';
-import type { CmsFooterMenuItemTranslations } from '@prisma/client';
+import type { CmsFooterMenuItemTranslations, Language } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -20,9 +20,9 @@ const Footer = () => {
       <div className="h-36 bg-primaryDark pt-5">
         <div className="mx-auto flex w-3/5">
           <div className="mx-auto mt-10 flex w-4/5 gap-4 border-t border-t-white pt-2 pl-2 text-xs font-thin text-white">
-            {!loadingFooter &&
+            {!loadingFooter && footer &&
               footer.map((menu) => {
-                const localizedItem = localize<CmsFooterMenuItemTranslations>(menu);
+                const localizedItem = localize<CmsFooterMenuItemTranslations & {lang: Language}>(menu);
                 if (!localizedItem || !localizedItem.url) return null;
                 return (
                   <Link

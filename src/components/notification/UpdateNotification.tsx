@@ -1,7 +1,7 @@
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { api } from '@/utils/api';
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, type SyntheticEvent } from 'react';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';

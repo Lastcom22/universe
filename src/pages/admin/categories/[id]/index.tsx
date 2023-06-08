@@ -73,21 +73,21 @@ const AdminViewCategory = ({ category }: { category: Category }) => {
           namespace={'AdminCategories'}
           label="contest_exclusive"
           value={contestExclusive}
-          setData={(val) => setContestExclusive(val)}
+          setData={(val: boolean) => setContestExclusive(val)}
         />
         <CheckboxEntry
           editing={isUpdating}
           namespace={'AdminCategories'}
           label="room_exclusive"
           value={roomExclusive}
-          setData={(val) => setRoomExclusive(val)}
+          setData={(val: boolean) => setRoomExclusive(val)}
         />
         <CheckboxEntry
           editing={isUpdating}
           namespace={'AdminCategories'}
           label="selectable"
           value={selectable}
-          setData={(val) => setSelectable(val)}
+          setData={(val: boolean) => setSelectable(val)}
         />
       </div>
     </>

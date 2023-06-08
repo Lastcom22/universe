@@ -297,6 +297,12 @@ async function main() {
       ideaId: ideaConcurso.id,
       contestId: contest.id
     }
+  })
+
+
+  await createKarma()
+  
+  const widgets = await prisma.widget.createMany({
     data: [
       {
         name: 'HTML',
@@ -331,14 +337,8 @@ async function main() {
         label: 'approvedIdeas'
       }
     ]
-  });
+  }) 
 
-
-  await createKarma()
-  
-  const homePageCMS = await prisma.page.create({
-    data: {
-      title: 'Home',
   const homePageCMS = await prisma.page.create({
     data: {
       title: 'Home',

@@ -107,10 +107,11 @@ const AdminViewIdea = ({
                   <h3>{lang}</h3>
                   <TextEntry namespace={'AdminIdeas'}
                     label={'title'}
-                    value={item.title}
+                    value={item?.title ?? ''}
                     editing={isUpdating}
-                    setData={(val) => setData((prev) => ({ ...prev, [lang]: { ...prev[lang], title: val } }))}
+                    setData={(val) => setData((prev) => ({ ...prev, [lang]: { ...(prev[lang] ?? {langId: ''}), title: val ?? '' } }))}
                   />
+
                   <hr className=" " />
                 </div>
               );

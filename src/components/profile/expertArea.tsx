@@ -15,10 +15,10 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 
-const ExpertArea = ({ }: WithPermissionProps) => {
+const ExpertArea = ({}: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
 
-  const router = useRouter()
+  const router = useRouter();
 
   const { data: session } = useSession();
   const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
@@ -138,7 +138,11 @@ const ExpertArea = ({ }: WithPermissionProps) => {
                 })}
               </div>
               <div className="mt-4 flex w-full justify-end p-3">
-                <Button label={t('tag-advance')} onClick={() => void router.push('/admin/expert-area')} classButton="rounded bg-secondary text-white text-xs" />
+                <Button
+                  label={t('tag-advance')}
+                  onClick={() => void router.push('/admin/expert-area')}
+                  classButton="rounded bg-secondary text-white text-xs"
+                />
               </div>
             </div>
           </div>

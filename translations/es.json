@@ -864,7 +864,8 @@
       "status": "Estado",
       "createdAt": "Fecha de creación",
       "updatedAt": "Última modificación",
-      "actions": "Acciones"
+      "actions": "Acciones",
+      "evaluate": "Evaluar"
     }
   },
   "Cms": {

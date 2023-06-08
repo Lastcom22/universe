@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import {
@@ -50,7 +53,11 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     {
       field: 'title',
-      headerName: 'Title',
+      headerName: ttitle,
+      headerClassName: 'text-blue-500',
+      width: 300,
+      filterable: false,
+      pinnable: true,
       renderCell(params) {
         const translated = translate<IdeaToLanguage & {language: Language;}>(params.row);
         return translated.title;
@@ -58,7 +65,10 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     },
     {
       field: 'state',
-      headerName: 'Estatus',
+      headerClassName: 'text-blue-500',
+      headerName: tstatus,
+      filterable: false,
+      pinnable: true,
       type: 'singleSelect',
       valueOptions() {
         return [

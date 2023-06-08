@@ -15,7 +15,7 @@ const CheckboxEntry = ({
 	value: boolean | null;
 	namespace?: string;
 	editing?: boolean;
-	setData?: (val: string) => void;
+	setData?: (val: boolean) => void;
 	className?: string;
   }) => {
 	const t = useTranslations(namespace);

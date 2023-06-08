@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
@@ -14,7 +16,10 @@ import { type IdeaView } from '@/components/ui-component/Idea';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 
-type FullComment = Comment & { user: User & { details: UserDetails }; idea: Idea & { ideaInfo: IdeaToLanguage[] } };
+type FullComment = Comment & {
+  user: User & { details: UserDetails; createdAt: number; updatedAt: number };
+  idea: Idea & { ideaInfo: IdeaToLanguage[], createdAt: number, updatedAt: number };
+};
 
 const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   const apiRef = useGridApiRef();
