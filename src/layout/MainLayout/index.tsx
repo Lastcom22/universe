@@ -7,6 +7,7 @@ import pageMenu from '@/menu-items/idea-menu';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
+import Footer from '@/components/ui-component/Footer';
 const Widgets = lazy(() => import('@/components/widgets'));
 
 const MenuPage = ({ withCmsMenu }: { withCmsMenu?: boolean }) => {
@@ -51,16 +52,17 @@ const MainLayout = ({
             <Widgets />
           </Suspense>
         )}
-        <main className="flex min-h-screen flex-col items-center bg-background">
+        {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
           <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 px-4 py-16">
             {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
-            <div>{children}</div>
+            <div className='w-full'>{children}</div>
           </div>
-        </main>
+        </main>)}
       </div>
+      <Footer />
     </>
   );
 };
 
 export default MainLayout;
-MainLayout.messages = ['MainLayout', 'Header'];
+MainLayout.messages = ['MainLayout', 'Header', 'Footer'];

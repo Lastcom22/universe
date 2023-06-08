@@ -16,7 +16,12 @@ import Image from 'next/image';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 
-const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { room: RoomProps, refetchDataRoom: () => void } & WithSnackbarProps & WithLanguageProps) => {
+const trace = (text: string) => (a: unknown) => {
+    console.log(text, a);
+    return a
+}
+
+const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { room: RoomProps, refetchDataRoom: () => Promise<void> } & WithSnackbarProps & WithLanguageProps) => {
     const t = useTranslations('ViewRoom');
     const router = useRouter()
     const { data: dataUser } = useSession();
@@ -27,6 +32,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
 
     const [autoCompleteValueParticipants, setAutoCompleteValueParticipants] = useState<AutocompleteInput[]>([])
     const [loading, setLoading] = useState(false);
+    const [seeAllMembers, setSeeAllMembers] = useState(false);
 
     const language = getLanguageId();
 
@@ -49,6 +55,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
         );
     }, [usersData]);
 
+
     const updateRoom = () => {
         addParticipantsToRoom.reset();
         setLoading(true);
@@ -57,10 +64,14 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
             id: room.id,
             participants: autoCompleteValueParticipants.map((user) => user.id)
         })
-            .then(() => refetchDataRoom())
-            .catch((err) => console.log(err))
-            .finally(() => setLoading(false))
+        .then((val)=>{toggleToast(t('room_member_added'), 'success'); return val})
+        .then((val) => {refetchDataRoom().catch(err=>console.log(err)); return val})
+        .catch((err) => console.log(err))
+        .finally(() => setLoading(false))
     }
+    
+    console.log({toggleToast})
+    
 
     const updateLeaveRoom = () => {
         setLoading(true);
@@ -69,8 +80,8 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
             id: room.id,
             user: dataUser?.user.id ?? ''
         })
-
-        .then(() => router.push('/'))
+        .then((val)=> {toggleToast(t('room_left'), 'success'); return val; })
+        .then((val) => { refetchDataRoom().catch(err=>console.log(err)); return val; })
         .catch((err) => {console.log(err); toggleToast(t("error_update_room"))})
         .finally(() => setLoading(false))
     }
@@ -101,13 +112,16 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                             {t('sidebar.users')} {room.users.length}
                         </h4>
                         <div className='flex flex-col gap-2 pt-3'>
-                            {room.users.slice(0, 3).map((user) => {
+                            {!seeAllMembers && room.users.slice(0, 3).map((user) => {
+                                return <NameWithInitial name={user.name ?? ''} key={`user-${user.id}`}/>
+                            })}
+                            {seeAllMembers && room.users.map((user) => {
                                 return <NameWithInitial name={user.name ?? ''} key={`user-${user.id}`}/>
                             })}
                         </div>
                     </div>
                     <div className="bg-gray-200 text-[14px] flex justify-end px-3 py-3">
-                        <Link href={'#'} className='text-secondary'>{t('sidebar.see-all')}</Link>
+                        <Button onClick={()=>setSeeAllMembers(prev=>!prev)} classButton='text-secondary' label={seeAllMembers?t('sidebar.see-less'):t('sidebar.see-all')}/>
                     </div>
                 </div>
                 <div className='rounded shadow-md bg-white mt-3'>

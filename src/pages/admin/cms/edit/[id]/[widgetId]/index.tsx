@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import 'react-quill/dist/quill.snow.css';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
@@ -89,7 +89,7 @@ const EditPage = ({
 export default EditPage;
 EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

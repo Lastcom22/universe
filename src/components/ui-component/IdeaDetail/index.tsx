@@ -4,16 +4,38 @@ import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-s
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { api } from '@/utils/api';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
 
   const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
 
+  const [loading, setLoading] = useState(false);
+
+  const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
+
+  const setDuplicate = () => {
+    setLoading(true);
+    markAsDuplicate.mutateAsync({
+        id: idea.id,
+        duplicate: true,
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col">
-        <h2 className="mb-5 w-1/4 text-xl">{ideaInfo?.title}</h2>
+        <h2 className="mb-5 w-full text-xl">{ideaInfo?.title}</h2>
         <div className="bg-white shadow-md">
           {idea.image ? (
             <Image alt={ideaInfo?.title ?? ''} src={idea.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
@@ -27,7 +49,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           </div>
         </div>
 
-        <div className="rounded border bg-white p-10 shadow-md">
+        <div className="rounded border bg-white p-10 shadow-md mt-5">
           <div className="mb-5">
             <p>{t('title')} </p>
             <p>{ideaInfo?.title}</p>
@@ -43,7 +65,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         </div>
 
         <div className="mt-5 flex flex-row">
-          <div className="w-1/2 text-xs hover:cursor-pointer">
+          <div className="w-1/2 text-xs hover:cursor-pointer" onClick={setDuplicate}>
             {t('duplicated')}
             <span className="px-2">
               <FontAwesomeIcon icon={faCopy} />

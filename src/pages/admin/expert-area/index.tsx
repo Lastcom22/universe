@@ -1,4 +1,4 @@
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
@@ -23,9 +23,15 @@ import { pickColorBasedOnBackground } from '@/utils/color';
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const [open, setOpen] = useState(false);
+  const [stateIdeas, setStateIdeas] = useState(ideas)
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
   const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
   const calcAverage = useAverageIdeaRevisions();
+
+  const updateIdea = (idea: FullIdea) => {
+    console.log(idea, stateIdeas);
+    setStateIdeas((prev) => prev.map((id) => id.id === idea.id ? idea : id))
+  }
 
   const evaluations = {
     data: [],
@@ -211,7 +217,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
-          rows={ideas ?? []}
+          rows={stateIdeas ?? []}
           loading={evaluations.isLoading || isLoadingUser}
           columns={columns}
           initialState={initialState}
@@ -223,7 +229,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
           components={{ Toolbar: Toolbar }}
         />
       </div>
-      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} />
+      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea}/>
     </>
   );
 };
@@ -231,7 +237,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 export default AdminExpertArea;
 AdminExpertArea.messages = ['AdminExpertArea', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

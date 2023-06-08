@@ -19,6 +19,7 @@ const GuestGuard = ({children}: GuardProps) => {
 		router.push("/").catch((err) => {
 			console.error(err)
 		});
+		return null;
 	}
 
 	if (status === 'loading') return <Loader/>

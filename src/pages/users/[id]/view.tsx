@@ -14,7 +14,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['ViewUser', ...Layout.messages];
+Page.messages = ['ViewUser', 'UserInfo', ...Layout.messages];
 
 export default Page;
 
@@ -28,6 +28,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
+      categories: true,
       ideas: {
         include: {
           ideaInfo: {

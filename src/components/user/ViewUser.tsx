@@ -3,15 +3,18 @@ import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import Loader from '@/components/ui-component/Loader';
 import { useTranslations } from 'next-intl';
 import UserInfo from '@/components/ui-component/UserInfo';
+import UserExpertInfo from '../ui-component/UserExpertInfo';
 import UserStats from '../ui-component/UserStats';
 import UserTabs from '@/components/ui-component/UserTabs';
-import type { Idea, IdeaSubscription, Room, User } from '@prisma/client';
+import type { Idea, IdeaSubscription, Room, User, Category, UserDetails } from '@prisma/client';
 import { type IdeaView } from '../ui-component/Idea';
 
 export type FullUser = User & {
     subscriptions: IdeaSubscription,
     ideas: IdeaView[]
     rooms: Room[]
+    categories: Category[]
+    details: UserDetails
 }
 
 
@@ -31,9 +34,12 @@ const ViewUser = ({user, isLoading}: {user: FullUser, isLoading?: boolean}) => {
 
     return (
         <>
-            <div className="w-full">
-                <div className="w-full">
+            <div>
+                <div>
                     {user && <UserInfo user={user} />}
+                </div>
+                <div className="mt-5">
+                    {user && <UserExpertInfo user={user} />}
                 </div>
                 <div className="mt-5">
                     {user && <UserStats user={user} />}

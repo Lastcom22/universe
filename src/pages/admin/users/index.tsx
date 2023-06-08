@@ -1,4 +1,4 @@
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
 import {
@@ -67,7 +67,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
       headerAlign: 'center',
       align: 'center',
       valueGetter(params) {
-        return params.value ?? false;
+        return params.row.emailVerified ? true : false;
       }
     },
     { field: 'email', headerName: 'Email', width: 250 },
@@ -75,7 +75,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
       field: 'role',
       headerName: 'Rol',
       renderCell(params) {
-        return params.row.role.name;
+        return params.row.role?.name;
       }
     },
     {
@@ -108,7 +108,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
 export default AdminUsers;
 
 AdminUsers.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 AdminUsers.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];

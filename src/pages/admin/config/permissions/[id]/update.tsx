@@ -4,7 +4,7 @@ import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
 import { useRouter } from "next/router";
-import { LAYOUT } from "@/constants";
+import { GUARDS, LAYOUT } from "@/constants";
 
 function Page() {
 
@@ -15,7 +15,7 @@ function Page() {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 Page.messages = ['UpdatePermission', 'Unauthorized', ...Layout.messages];

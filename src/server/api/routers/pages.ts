@@ -155,7 +155,7 @@ export const pageRouter = createTRPCRouter({
             ...widgetAddDel,
             title: input.title,
             path: input.path,
-            type: input.type === 'PAGE' ? PageTypes.PAGE : PageTypes.REPOSITORY
+            type: input.type === 'REPOSITORY' ? PageTypes.REPOSITORY : PageTypes.PAGE
           }
         }),
         ...widgetUpdate

@@ -64,8 +64,8 @@ const RevisionTab = ({ idea }: { idea: FullIdea }) => {
   const t = useTranslations('AdminExpertArea');
   const calcAverage = useAverageIdeaRevisions();
 
-  const { techAverage, viabilityAverage, revisions } = useMemo(() => calcAverage(idea), [idea])
 
+  const { techAverage, viabilityAverage, revisions } = useMemo(() => calcAverage(idea), [idea])
   const revisionsByUserAndForm = useMemo(() => {
     return Object.keys(revisions).reduce(
       (acc, user) => {
@@ -126,10 +126,10 @@ const RevisionTab = ({ idea }: { idea: FullIdea }) => {
         {totalInvalid} {totalInvalid > 1 ? t('experts_have_review_invalid') : t('expert_has_review_invalid')}
       </p>
       <p>
-        {t('average_viability_revision')}: {viabilityAverage}
+        {t('average_viability_revision')}: {!isNaN(viabilityAverage) ? viabilityAverage : 0}
       </p>
       <p>
-        {t('average_tech_revision')}: {techAverage}
+        {t('average_tech_revision')}: {!isNaN(techAverage) ? techAverage : 0}
       </p>
       <div>
         {Object.keys(revisionsByUserAndForm).reduce((acc, user) => {

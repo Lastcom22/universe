@@ -14,34 +14,36 @@ export const ideasRouter = createTRPCRouter({
           skip: z.number().optional(),
           filters: z
             .object({
-              id: z.union([z.string(), z.object({in: z.array(z.string())})]).optional(),
-              AND: z.array(
-                z.object({
-                  ideaInfo: z
-                    .object({
-                      some: z.object({
-                        OR: z
-                          .array(
-                            z.object({
-                              title: z
-                                .object({
-                                  contains: z.string().optional()
-                                })
-                                .optional(),
-                              description: z
-                                .object({
-                                  contains: z.string().optional()
-                                })
-                                .optional()
-                            })
-                          )
-                          .optional()
+              id: z.union([z.string(), z.object({ in: z.array(z.string()) })]).optional(),
+              AND: z
+                .array(
+                  z.object({
+                    ideaInfo: z
+                      .object({
+                        some: z.object({
+                          OR: z
+                            .array(
+                              z.object({
+                                title: z
+                                  .object({
+                                    contains: z.string().optional()
+                                  })
+                                  .optional(),
+                                description: z
+                                  .object({
+                                    contains: z.string().optional()
+                                  })
+                                  .optional()
+                              })
+                            )
+                            .optional()
+                        })
                       })
-                    })
-                    .optional(),
-                  statusId: z.string().optional()
-                })
-              ).optional()
+                      .optional(),
+                    statusId: z.string().optional()
+                  })
+                )
+                .optional()
             })
             .optional(),
           sort: z
@@ -82,7 +84,7 @@ export const ideasRouter = createTRPCRouter({
       ]);
     }),
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
-    if (!input.id) return null
+    if (!input.id) return null;
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
@@ -117,7 +119,7 @@ export const ideasRouter = createTRPCRouter({
                     }
                   }
                 }
-              },
+              }
             },
             user: true
           }
@@ -125,8 +127,44 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
+  getFeaturedIdea: protectedProcedure
+    .input(
+      z
+        .object({
+          filters: z
+            .object({
+              featured: z.boolean()
+            })
+            .optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.$transaction([
+        ctx.prisma.idea.findMany({
+          where: input?.filters ?? undefined,
+          include: {
+            category: true,
+            status: true,
+            comments: true,
+            userInteractions: true,
+            createdBy: true,
+            authors: true,
+            tags: true,
+            ideaInfo: {
+              include: {
+                language: true
+              }
+            }
+          }
+        }),
+        ctx.prisma.idea.count({
+          where: input?.filters ?? undefined
+        })
+      ]);
+    }),
   get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
-    if (!input.id) return null
+    if (!input.id) return null;
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
@@ -139,7 +177,7 @@ export const ideasRouter = createTRPCRouter({
         createdBy: true,
         authors: true,
         tags: true,
-        ideaInfo: true,
+        ideaInfo: true
       }
     });
   }),
@@ -243,8 +281,13 @@ export const ideasRouter = createTRPCRouter({
         const ideaCreated = await tx.idea.create({
           data: { ...ideaWithRoom }
         });
-        await addKarmaPoints(tx, ctx.session.user.id, 'k-create-idea')
-        createIdeaLog({tx: tx, oldFields: '', newFields: JSON.stringify(ideaCreated), ideaId: ideaCreated.id, userId: ctx.session.user.id });
+        await createIdeaLog({
+          tx: tx,
+          oldFields: '',
+          newFields: JSON.stringify(ideaCreated),
+          ideaId: ideaCreated.id,
+          userId: ctx.session.user.id
+        });
         return ideaCreated;
       });
     }),
@@ -277,6 +320,7 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
+
       const idea = {
         ...data,
         createdBy: {
@@ -326,6 +370,12 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({ where: { id: id } });
 
+        const contribution = await tx.comment.findUniqueOrThrow({
+          where: {
+            id: contributionId
+          }
+        });
+
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
 
@@ -351,7 +401,7 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        const returnValue = tx.comment.update({
+        const returnValue = await tx.comment.update({
           data: {
             accepted: true
           },
@@ -360,7 +410,16 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        createIdeaLog({tx: tx,
+        // if the contribution is written by s/else and is my idea
+        if (contribution.userId !== oldIdea?.createdById && oldIdea?.createdById === ctx.session.user.id) {
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-accept-other-contribution');
+        }
+
+        // add points to contribution creator when it is accepted
+        await addKarmaPoints(tx, contribution.userId, 'k-idea-accept-contribution');
+
+        await createIdeaLog({
+          tx: tx,
           oldFields: JSON.stringify(oldIdea),
           newFields: JSON.stringify(ideaUpdated),
           ideaId: id,
@@ -410,5 +469,87 @@ export const ideasRouter = createTRPCRouter({
           }
         });
       });
-    })
-});
+    }),
+  update: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        statusId: z.string().optional(),
+        categoryId: z.string().optional(),
+        featured: z.boolean().optional(),
+        info: z.array(z.object({ langId: z.string(), title: z.string(), infoId: z.string().optional() })).optional(),
+        createdById: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        if (input.hasOwnProperty("featured")) {
+          await tx.idea.updateMany({
+            data: {
+              featured: false
+            },
+            where: {
+              featured: true
+            }
+          });
+
+          await addKarmaPoints(tx, input.createdById, 'k-featured-idea');
+        }
+        await tx.idea.update({
+          data: {
+            ...(input.statusId ? { statusId: input.statusId } : {}),
+            ...(input.featured ? { featured: input.featured } : {}),
+            ...(input.categoryId ? { categoryId: input.categoryId } : {})
+          },
+          where: {
+            id: input.id
+          }
+        });
+
+        await Promise.all(
+          input.info
+            ? input.info.map((info) =>
+                tx.ideaToLanguage.upsert({
+                  create: {
+                    ideaId: input.id,
+                    languageId: info.langId,
+                    title: info.title,
+                    description: ''
+                  },
+                  update: {
+                    title: info.title
+                  },
+                  where: {
+                    id: info.infoId
+                  }
+                })
+              )
+            : [new Promise((res, rej) => res(null))]
+        );
+      });
+    }),
+
+    markAsDuplicate: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        duplicate: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { id, duplicate } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        
+        await tx.idea.update({
+          
+          data: {
+            duplicate: duplicate
+          },
+          where: {
+            id: id
+          }
+        });
+      });
+    }),
+  
+  });

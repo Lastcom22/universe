@@ -1,4 +1,5 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { z } from 'zod';
 
 export const categoryRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -9,5 +10,33 @@ export const categoryRouter = createTRPCRouter({
           contests: true,          
       }});
   }),
-  
+  create: protectedProcedure.input(z.object({
+    title: z.string(),
+    color: z.string(),
+    contestExclusive: z.boolean(),
+    roomExclusive: z.boolean(),
+    selectable: z.boolean(),
+  })).mutation(({ ctx, input }) => {
+    return ctx.prisma.category.create({
+      data: {
+        color: input.color,
+        name: input.title,
+        contestExclusive: input.contestExclusive,
+        roomExclusive: input.roomExclusive,
+        selectable: input.selectable
+      }
+    })
+  }),
+  update: protectedProcedure.input(z.object({
+    id: z.string(),
+  })).mutation(({ctx, input}) => {
+    return ctx.prisma.category.update({
+      data: {
+
+      },
+      where: {
+        id: input.id
+      }
+    })
+  })
 });

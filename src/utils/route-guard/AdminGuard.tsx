@@ -9,8 +9,8 @@ import { RoleName } from '@prisma/client';
 import { api } from '@/utils/api';
 
 export type GuardProps = {
-	children: ReactElement | null;
-  };
+  children: ReactElement | null;
+};
 
 // ==============================|| AUTH GUARD ||============================== //
 
@@ -21,24 +21,25 @@ export type GuardProps = {
 const AdminGuard = ({ children }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
-  const { data: roleDataAdmin } = api.role.get.useQuery({ name: RoleName.ADMIN })
+  const { data: roleDataAdmin } = api.role.get.useQuery({ name: RoleName.ADMIN });
 
-  
   if (status === 'loading' || typeof roleDataAdmin === 'undefined') {
     return <Loader />;
   }
   if (status === 'unauthenticated') {
     router.push('/login').catch((err) => {
-		console.error(err)
-	});
+      console.error(err);
+    });
+    return null;
   }
   if (data?.user.role?.id !== roleDataAdmin?.id) {
     router.push('/402').catch((err) => {
-      console.error(err)
-    })
+      console.error(err);
+    });
+    return null
   }
 
-  return children
+  return children;
 };
 
 export default AdminGuard;

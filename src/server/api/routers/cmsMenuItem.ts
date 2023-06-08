@@ -104,5 +104,85 @@ export const cmsMenuItemRouter = createTRPCRouter({
             : [])
       
     ]);
+    }),
+    createFooter: protectedProcedure
+    .input(
+      z.object({
+        url: z.string().optional(),
+        position: z.number().optional(),
+        translations: z.any(),
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.cmsFooterMenuItem.create({
+        data: {         
+          ...(input.hasOwnProperty('position') ? { position: input.position } : {}),
+          ...(input.hasOwnProperty('translations') && input.translations
+            ? {
+                translations: {
+                  createMany: {
+                    data: input.translations.map((tr: { name: string; langId: string }) => ({
+                      name: tr.name,
+                      url: input.url,
+                      langId: tr.langId
+                    }))
+                  }
+                }
+              }
+            : {})
+        }
+      });
+    }),
+    updateFooter: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        url: z.string().optional(),
+        position: z.number().optional(),
+        translations: z.any(),
+      })
+    )
+    .mutation(({ ctx, input }) => {      
+      return ctx.prisma.$transaction([
+        ctx.prisma.cmsFooterMenuItem.update({
+        where: { id: input.id },
+        data: {
+          ...(input.hasOwnProperty('position') ? { position: input.position } : {}),      
+        }
+      }),
+      ...(input.hasOwnProperty('translations') && input.translations
+            ? input.translations.map((tr: {name: string, langId: string, url: string}) =>
+              ctx.prisma.cmsFooterMenuItemTranslations.update({
+                data: {
+                  name: tr.name,
+                  url: tr.url,
+                  langId: tr.langId
+                },
+                where: {
+                  itemId_langId: {
+                    itemId:input.id,
+                    langId:tr.langId
+                  }
+                }
+              })
+            )
+            : [])
+      
+    ]);
+    }),
+    delete: protectedProcedure.input(z.string()).mutation(({ctx, input}) => {
+      return ctx.prisma.cmsMenuItem.delete({where: {id: input}})
+    }),
+    deleteFooter: protectedProcedure.input(z.string()).mutation(({ctx, input}) => {
+      return ctx.prisma.cmsFooterMenuItem.delete({where: {id: input}})
+    }),
+    getFooter: protectedProcedure.query(({ctx}) => {
+      return ctx.prisma.cmsFooterMenuItem.findMany({ include: {
+        translations: {
+          include: {
+            lang: true
+          }
+        }
+      }})
     })
 });

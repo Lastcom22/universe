@@ -1,4 +1,4 @@
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
@@ -85,7 +85,7 @@ const ConfigCities = () => {
 export default ConfigCities;
 ConfigCities.messages = ['ConfigCities', ...Admin.messages, ...Layout.messages];
 ConfigCities.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

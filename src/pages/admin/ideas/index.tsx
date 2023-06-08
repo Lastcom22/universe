@@ -1,44 +1,58 @@
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { api } from '@/utils/api';
 import {
   DataGridPremium,
   type GridColDef,
   useKeepGroupedColumnsHidden,
   type GridValueFormatterParams,
+  GridActionsCellItem
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Category, LifeCycle, User } from '@prisma/client';
+import type { Category, Idea, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
+import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+import { prisma } from '@/server/db';
+import { useRouter } from 'next/router';
 
-
-const AdminIdeas = () => {
-  const ideas = api.ideas.getAll.useQuery();
+export type FullIdea = Idea & { ideaInfo: (IdeaToLanguage & { language: Language })[] };
+const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: number }) => {
   const apiRef = useGridApiRef();
+  const translate = useLocalizeOrDefault();
+  const router = useRouter();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
-      columns: {
-        orderedFields: ['createdAt']
-      },
       pinnedColumns: {
         left: ['__check__', 'id']
       }
     }
   });
 
-  const columns: GridColDef[] = [
+  const doDelete = (id: string) => {
+
+  };
+
+  const redirect = (url: string) => () => {
+    router.push(url).catch((err) => {
+      console.error(err);
+    });
+  };
+
+  const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     {
       field: 'title',
-      headerName: 'Title'
+      headerName: 'Title',
+      renderCell(params) {
+        const translated = translate(params.row);
+        return translated.title;
+      }
     },
-    { field: 'description', headerName: 'Descripción', filterable: false },
     {
       field: 'state',
       headerName: 'Estatus',
@@ -72,25 +86,46 @@ const AdminIdeas = () => {
         return params.value.name;
       }
     },
-    { field: 'createdAt', headerName: 'Fecha de creación', type: 'Date' }
+    {
+      field: 'createdAt',
+      headerName: 'Fecha de creación',
+      type: 'Date',
+      valueGetter(params) {
+        return new Date(params.value as unknown as number);
+      }
+    },
+    {
+      field: 'actions',
+      type: 'actions',
+      headerName: 'Actions',
+      getActions: (params) => {
+        return [
+          <GridActionsCellItem showInMenu key={'view'} label="View" onClick={redirect(`/admin/ideas/${params.id}`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/ideas/${params.id}?edit`)} />,
+          <GridActionsCellItem
+            showInMenu
+            key={'delete'}
+            label="Delete"
+            onClick={() => {
+              doDelete(params.id as string);
+            }}
+          />
+        ];
+      }
+    }
   ];
-  let rows, total
-  if (ideas.data) {
-    [rows, total] = ideas.data;
-  }
 
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
-          rows={rows ?? []}
-          loading={ideas.isLoading}
+          rows={ideas}
           columns={columns}
           initialState={initialState}
           pagination
           checkboxSelection
-          rowCount={total}
+          rowCount={totalIdeas}
           columnVisibilityModel={{
             state: false
           }}
@@ -104,15 +139,46 @@ const AdminIdeas = () => {
 export default AdminIdeas;
 AdminIdeas.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminIdeas.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminIdeas.messages);
 
+  const ideas = await prisma.idea.findMany({
+    include: {
+      ideaInfo: {
+        include: {
+          language: true
+        }
+      },
+      createdBy: true,
+      category: true,
+      status: true
+    }
+  });
+
+  const totalIdeas = await prisma.idea.count();
+
   return {
     props: {
-      messages
+      messages,
+      ideas: ideas.map((i) => ({
+        ...i,
+        createdAt: i.createdAt.getTime(),
+        updatedAt: i.updatedAt.getTime(),
+        createdBy: {
+          ...i.createdBy,
+          createdAt: i.createdAt.getTime(),
+          updatedAt: i.updatedAt.getTime(),
+          emailVerified: i.createdBy.emailVerified?.getTime() ?? null
+        }
+      })),
+      totalIdeas
     }
   };
 }

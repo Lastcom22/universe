@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import Button from '@/components/ui-component/Button';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
+import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
 import {
   DataGridPremium,
@@ -17,7 +18,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import React, { type ReactElement } from 'react';
+import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
 
 const AdminCmsMenu = ({
@@ -28,6 +29,10 @@ const AdminCmsMenu = ({
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const apiRef = useGridApiRef();
+
+  const [loading, setLoading] = useState(false)
+
+  const deleteFn = api.cmsMenuItem.deleteFooter.useMutation()
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -43,6 +48,17 @@ const AdminCmsMenu = ({
       console.error(err);
     });
   };
+
+  const doDelete = (id: string) => {
+    setLoading(true)
+    deleteFn.mutateAsync(id).then(() => {
+      router.reload()
+    }).catch((err) => {
+      console.log(err)
+    }).finally(() => {
+      setLoading(false)
+    })
+    } 
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
@@ -78,7 +94,8 @@ const AdminCmsMenu = ({
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />
+        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => {doDelete(params.id as string)}} />
       ]
     }
   ];
@@ -101,6 +118,7 @@ const AdminCmsMenu = ({
             columns={columns}
             initialState={initialState}
             pagination
+            loading={loading}
             checkboxSelection
             rowCount={cmsMenuItems.length}
             columnVisibilityModel={{
@@ -116,7 +134,7 @@ const AdminCmsMenu = ({
 export default AdminCmsMenu;
 AdminCmsMenu.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCmsMenu.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

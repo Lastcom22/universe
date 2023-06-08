@@ -1,0 +1,114 @@
+import Button from '@/components/ui-component/Button';
+import { GUARDS, LAYOUT } from '@/constants';
+import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+import Layout from '@/layout';
+import { prisma } from '@/server/db';
+import { api } from '@/utils/api';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
+import type { CmsFooterMenuItem, CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/client';
+import { CmsMenuItemType } from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+import React, { useState, type ReactElement } from 'react';
+import Admin from '../../..';
+
+type MenuItem = CmsFooterMenuItem & { translations: CmsMenuItemTranslations & { lang: Language } };
+const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuItem[]; languages: Language[] }) => {
+  const t = useTranslations('AdminCms');
+
+  const translate = useLocalizeOrDefault();
+  const router = useRouter();
+  const update = api.cmsMenuItem.updateFooter.useMutation();
+
+  const translation = translate<MenuItem>(menuItem);
+
+  const defaultTranslations = languages.reduce((acc, lan) => {
+    return { ...acc, [lan.id]: menuItem.translations.find((l) => l.langId === lan.id)?.name ?? '' };
+  }, {});
+
+  const [url, setUrl] = useState<string | undefined>(translation.url ?? undefined);
+  const [position, setPosition] = useState(menuItem.position);
+  const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
+
+  const handleClick = () => {
+    update
+      .mutateAsync({
+        id,
+        position,
+        translations: Object.keys(translations).map((tr) => ({ langId: tr, name: translations[tr], url, itemId: id }))
+      })
+      .then(() => {
+        router.back();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  return (
+    <div className="flex h-full flex-col justify-start gap-6  rounded bg-white p-10">
+      <div className="flex gap-2">
+        <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
+        <TextField
+          value={position}
+          variant="standard"
+          type={'number'}
+          label={t('menu-item-position')}
+          onChange={(ev) => setPosition(parseInt(ev.target.value))}
+        />
+      </div>
+      <div className="my-2 flex flex-col gap-4">
+        {languages.map((lan) => {
+          return (
+            <TextField
+              key={lan.abbreviation}
+              value={translations[lan.id]}
+              variant="standard"
+              label={lan.name}
+              onChange={(ev) => setTranslations((prev) => ({ ...prev, [lan.id]: ev.target.value }))}
+            />
+          );
+        })}
+      </div>
+      <Button label="Update" classButton="text-white" onClick={handleClick} />
+    </div>
+  );
+};
+
+export default EditMenuItem;
+
+EditMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+EditMenuItem.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, EditMenuItem.messages);
+  const { id } = context.query;
+
+  const menuItem = await prisma.cmsFooterMenuItem.findUniqueOrThrow({
+    where: {
+      id: id as string
+    },
+    include: {
+      translations: {
+        include: {
+          lang: true
+        }
+      }
+    }
+  });
+
+  const languages = await prisma.language.findMany();
+
+  return {
+    props: {
+      messages,
+      id,
+      menuItem,
+      languages
+    }
+  };
+}
