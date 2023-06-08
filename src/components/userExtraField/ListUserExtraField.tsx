@@ -4,19 +4,14 @@ import { useRouter } from "next/router";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import { useTranslations } from "next-intl";
-import { UserExtraField } from "@prisma/client";
+import type { UserExtraField } from "@prisma/client";
+import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridValueGetterParams, useGridApiRef } from "@mui/x-data-grid-premium";
+import Toolbar from "../ui-component/Table/Toolbar";
 
 const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFields: UserExtraField[]} & WithPermissionProps) => {
     const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
-
-    const goToUserExtraField = (id: string) => {
-        router.push(`/admin/config/userExtraFields/${id}/view`).catch((err) => console.log(err))
-    }
-
-    const editUserExtraField = (id: string) => {
-        router.push(`/admin/config/userExtraFields/${id}/edit`).catch((err) => console.log(err))
-    }
+    const apiRef = useGridApiRef();
 
     const createUserExtraField = () => {
         router.push(`/admin/config/userExtraFields/create`).catch((err) => console.log(err))
@@ -32,6 +27,49 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFiel
         .catch((err) => console.log(err))
     }
 
+    const redirect = (url: string) => () => {
+        router.push(url).catch((err) => {
+            console.error(err);
+        });
+    };
+
+    const columns: GridColDef<UserExtraField>[] = [
+        { field: 'id', headerName: 'ID', width: 240 },
+        {
+            field: 'title',
+            headerName: 'Title',
+            valueGetter(params: GridValueGetterParams<UserExtraField>) {
+                return `${params.row.title ?? ''}`;
+            }
+        },
+        {
+            field: 'createdAt',
+            headerName: 'Created At',
+            valueGetter(params: GridValueGetterParams<UserExtraField>) {
+                return `${params.row.createdAt.getTime() ?? ''}`;
+            }
+        },
+        {
+            field: 'updatedAt',
+            headerName: 'Updated At',
+            valueGetter(params: GridValueGetterParams<UserExtraField>) {
+                return `${params.row.updatedAt.getTime() ?? ''}`;
+            }
+        },
+        {
+            field: 'actions',
+            type: 'actions',
+            headerName: 'Actions',
+            getActions(params) {
+                return [
+                    <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/config/userExtraFields/${params.id}/view`)} />,
+                    <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/config/userExtraFields/${params.id}/edit`)} />,
+                    <GridActionsCellItem showInMenu key={'delete'} label={t('delete')} onClick={() => removeExtraField(params.row.id)} />,
+                ];
+            }
+        },
+    ]
+
     const isAllowed = checkPermission('view_user_extra_fields');
 
     return(
@@ -41,15 +79,16 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFiel
                 <div className="flex h-full w-4/6 max-w-6xl flex-col gap-6 rounded-xl bg-white p-10 pt-10 drop-shadow-lg">
                     <h1 className="mb-10 text-center text-6xl text-teal-600">Users extra fields</h1>
                     <Button classButton="text-white" label={t("create")} onClick={() => createUserExtraField()} />
-                    {userExtraFields?.map((item) => {
-                        return( 
-                            <div className="flex justify-center gap-4" key={`userExtraField-${item.id}`}>
-                                <Button classButton="text-white" label={item.title} onClick={() => goToUserExtraField(item.id)} />
-                                <Button classButton="text-white" label={t("edit")} onClick={() => editUserExtraField(item.id)} />
-                                <Button classButton="text-white" label={t("delete")} onClick={() => removeExtraField(item.id)} />
-                            </div>
-                        )
-                    })}
+                    <div className="rounded bg-white p-5" style={{height: 800}}>
+                        <DataGridPremium
+                            apiRef={apiRef}
+                            rows={userExtraFields ?? []}
+                            columns={columns}
+                            pagination
+                            checkboxSelection
+                            components={{ Toolbar: Toolbar }}
+                        />
+                    </div>
                 </div>
             )}
         </>

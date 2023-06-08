@@ -3,7 +3,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import ListUserExtraField from '@/components/userExtraField/ListUserExtraField';
-import { UserExtraField } from '@prisma/client';
+import type { UserExtraField } from '@prisma/client';
 import { prisma } from '@/server/db';
 import { LAYOUT } from '@/constants';
 

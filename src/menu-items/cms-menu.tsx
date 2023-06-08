@@ -98,6 +98,18 @@ const pages: NavItemType = {
 					title: 'Karma',
 					type: 'item',
 					url: '/admin/config/karma'
+				},
+				{
+					id: 'ideaExtraField',
+					title: 'IdeaExtraField',
+					type: 'item',
+					url: '/admin/config/ideaExtraFields'
+				},
+				{
+					id: 'userExtraField',
+					title: 'UserExtraField',
+					type: 'item',
+					url: '/admin/config/userExtraFields'
 				}
 			]
 		}

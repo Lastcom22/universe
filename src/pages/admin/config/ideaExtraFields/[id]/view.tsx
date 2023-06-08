@@ -4,7 +4,7 @@ import { type ReactElement } from "react";
 import Layout from "@/layout";
 import DetailIdeaExtraField from "@/components/ideaExtraField/DetailIdeaExtraField";
 import { prisma } from "@/server/db";
-import { IdeaExtraField } from "@prisma/client";
+import type { IdeaExtraField } from "@prisma/client";
 import { LAYOUT } from "@/constants";
 
 function Page({ideaExtraField}: {ideaExtraField: IdeaExtraField}) {

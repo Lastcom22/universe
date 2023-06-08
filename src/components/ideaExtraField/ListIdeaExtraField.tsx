@@ -4,7 +4,7 @@ import { useRouter } from "next/router";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import { useTranslations } from "next-intl";
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridValueGetterParams, GridActionsCellItem, } from '@mui/x-data-grid-premium';
+import { DataGridPremium, type GridColDef, type GridValueGetterParams, GridActionsCellItem, } from '@mui/x-data-grid-premium';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import type { IdeaExtraField } from "@prisma/client";
 import Toolbar from '@/components/ui-component/Table/Toolbar';
@@ -34,7 +34,7 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
         });
     };
 
-    const columns: GridColDef[] = [
+    const columns: GridColDef<IdeaExtraField>[] = [
         { field: 'id', headerName: 'ID', width: 240 },
         {
             field: 'title',
@@ -47,14 +47,14 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
             field: 'createdAt',
             headerName: 'Created At',
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
-                return `${params.row.createdAt ?? ''}`;
+                return `${params.row.createdAt.getTime() ?? ''}`;
             }
         },
         {
             field: 'updatedAt',
             headerName: 'Updated At',
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
-                return `${params.row.updatedAt ?? ''}`;
+                return `${params.row.updatedAt.getTime() ?? ''}`;
             }
         },
         {
@@ -65,7 +65,7 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
                 return [
                     <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/config/ideaExtraFields/${params.id}/view`)} />,
                     <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/config/ideaExtraFields/${params.id}/edit`)} />,
-                    <GridActionsCellItem showInMenu key={'delete'} label={t('delete')} onClick={() => removeExtraField(params.row.id as string)} />,
+                    <GridActionsCellItem showInMenu key={'delete'} label={t('delete')} onClick={() => removeExtraField(params.row.id)} />,
                 ];
             }
         },

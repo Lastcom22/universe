@@ -2,7 +2,7 @@ import { api } from "@/utils/api";
 import { useRouter } from "next/router";
 import Button from "../ui-component/Button";
 import { useTranslations } from "next-intl";
-import { UserExtraField } from "@prisma/client";
+import type  { UserExtraField } from "@prisma/client";
 
 const DetailUserExtraField = ({userExtraField}: {userExtraField: UserExtraField}) => {
     const t = useTranslations("CreateEditExtraFields");
