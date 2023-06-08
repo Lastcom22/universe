@@ -1,23 +1,16 @@
-import EditUserExtraField from "@/components/userExtraField/EditUserExtraField";
+import CreateUserExtraField from "@/components/userExtraField/CreateUserExtraField";
+import { LAYOUT } from "@/constants";
 import Layout from "@/layout"
-import { api } from "@/utils/api";
 import { getUserLocaleMessages } from "@/utils/messages";
-import type { UserExtraField } from "@prisma/client";
 import type { GetServerSidePropsContext } from "next";
-import { useRouter } from "next/router";
 import type { ReactElement } from "react"
 
 function Page() {
-    const router = useRouter();
-    const userExtraFieldId = router.query.id as string
-
-    const {data: userExtraFieldData} = api.userExtraField.get.useQuery({ id: userExtraFieldId})
-
-    return <EditUserExtraField userExtraField={userExtraFieldData as UserExtraField} />
+    return <CreateUserExtraField />
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-    return <Layout>{page}</Layout>;
+    return <Layout variant={LAYOUT.cms}>{page}</Layout>;
 };
 
 Page.messages = ['CreateEditExtraFields', ...Layout.messages];

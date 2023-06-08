@@ -356,6 +356,8 @@ model UserExtraField {
   description    String
   required       Boolean
   options        String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now()) @updatedAt
 }
 
 model IdeaExtraField {
@@ -368,6 +370,8 @@ model IdeaExtraField {
   description    String
   options        String?
   required       Boolean
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now()) @updatedAt
 }
 
 model ValueExtraField {
@@ -381,6 +385,8 @@ model ValueExtraField {
   userId           String?
   idea             Idea?           @relation(fields: [ideaId], references: [id])
   ideaId           String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @default(now()) @updatedAt
 }
 
 model Cities {

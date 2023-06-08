@@ -2,21 +2,19 @@ import { api } from "@/utils/api";
 import { useRouter } from "next/router";
 import Button from "../ui-component/Button";
 import { useTranslations } from "next-intl";
+import { UserExtraField } from "@prisma/client";
 
-const DetailUserExtraField = () => {
+const DetailUserExtraField = ({userExtraField}: {userExtraField: UserExtraField}) => {
     const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
-    const userExtraFieldId = router.query.id as string;
 
     const editUserExtraField = (id: string) => {
-        router.push(`/userExtraFields/${id}/edit`).catch((err) => console.log(err))
+        router.push(`/admin/config/userExtraFields/${id}/edit`).catch((err) => console.log(err))
     }
 
     const goToListUserExtrafield = () => {
-        router.push(`/userExtraFields`).catch((err) => console.log(err))
+        router.push(`/admin/config/userExtraFields`).catch((err) => console.log(err))
     }
-
-    const { data: userExtraFieldData } = api.userExtraField.get.useQuery({id: userExtraFieldId})
 
     const removeExtra = api.userExtraField.delete.useMutation()
 
@@ -30,15 +28,15 @@ const DetailUserExtraField = () => {
 
     return(
         <>
-            {userExtraFieldData?.title}
-            {userExtraFieldData?.description}
-            {userExtraFieldData?.options}
-            {userExtraFieldData?.identification}
-            {userExtraFieldData?.placeholder}
-            {userExtraFieldData?.type}
-            {userExtraFieldData?.required}
-            <Button label={t("edit")} onClick={() => editUserExtraField(userExtraFieldId)} />
-            <Button label={t("delete")} onClick={() => removeExtraField(userExtraFieldId)} />
+            {userExtraField.title}
+            {userExtraField.description}
+            {userExtraField.options}
+            {userExtraField.identification}
+            {userExtraField.placeholder}
+            {userExtraField.type}
+            {userExtraField.required}
+            <Button label={t("edit")} onClick={() => editUserExtraField(userExtraField.id)} />
+            <Button label={t("delete")} onClick={() => removeExtraField(userExtraField.id)} />
         </>
     )
 }

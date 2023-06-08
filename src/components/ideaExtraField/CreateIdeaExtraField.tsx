@@ -43,7 +43,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
             options: optionsValue,
             type: typeIdeaExtraField ?? ExtraFieldType.STRING
         })
-        .then((val) => router.push(`/ideaExtraFields/${val.id}/view`))
+        .then((val) => router.push(`/admin/config/ideaExtraFields/${val.id}/view`))
         .catch((err) => toggleToast(err as string))
     }
 

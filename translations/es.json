@@ -747,7 +747,8 @@
     "send": "Enviar",
     "edit": "Edit",
     "delete": "Delete",
-    "create": "Create"
+    "create": "Añadir idea extra field",
+    "view": "Ver"
   },
   "AdminCms": {
     "update_btn": "Actualizar",

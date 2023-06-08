@@ -30,7 +30,7 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
             options: optionsValue,
             type: typeUserExtraField ?? ExtraFieldType.STRING
         })
-            .then((val) => router.push(`/userExtraFields/${val.id}/view`))
+            .then((val) => router.push(`/admin/config/userExtraFields/${val.id}/view`))
             .catch((err) => toggleToast(err as string))
     }
 

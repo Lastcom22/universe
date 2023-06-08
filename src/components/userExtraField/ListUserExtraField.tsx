@@ -4,23 +4,22 @@ import { useRouter } from "next/router";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import { useTranslations } from "next-intl";
+import { UserExtraField } from "@prisma/client";
 
-const ListUserExtraField = ({ checkPermission }: WithPermissionProps) => {
+const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFields: UserExtraField[]} & WithPermissionProps) => {
     const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
 
-    const { data: usersExtraFieldsData, refetch } = api.userExtraField.getAll.useQuery()
-
     const goToUserExtraField = (id: string) => {
-        router.push(`/userExtraFields/${id}/view`).catch((err) => console.log(err))
+        router.push(`/admin/config/userExtraFields/${id}/view`).catch((err) => console.log(err))
     }
 
     const editUserExtraField = (id: string) => {
-        router.push(`/userExtraFields/${id}/edit`).catch((err) => console.log(err))
+        router.push(`/admin/config/userExtraFields/${id}/edit`).catch((err) => console.log(err))
     }
 
     const createUserExtraField = () => {
-        router.push(`/userExtraFields/create`).catch((err) => console.log(err))
+        router.push(`/admin/config/userExtraFields/create`).catch((err) => console.log(err))
     }
 
     const removeExtra = api.userExtraField.delete.useMutation()
@@ -29,7 +28,7 @@ const ListUserExtraField = ({ checkPermission }: WithPermissionProps) => {
         removeExtra.mutateAsync({
             id: id
         })
-        .then(() => refetch())
+        .then(() => router.reload())
         .catch((err) => console.log(err))
     }
 
@@ -42,7 +41,7 @@ const ListUserExtraField = ({ checkPermission }: WithPermissionProps) => {
                 <div className="flex h-full w-4/6 max-w-6xl flex-col gap-6 rounded-xl bg-white p-10 pt-10 drop-shadow-lg">
                     <h1 className="mb-10 text-center text-6xl text-teal-600">Users extra fields</h1>
                     <Button classButton="text-white" label={t("create")} onClick={() => createUserExtraField()} />
-                    {usersExtraFieldsData?.map((item) => {
+                    {userExtraFields?.map((item) => {
                         return( 
                             <div className="flex justify-center gap-4" key={`userExtraField-${item.id}`}>
                                 <Button classButton="text-white" label={item.title} onClick={() => goToUserExtraField(item.id)} />

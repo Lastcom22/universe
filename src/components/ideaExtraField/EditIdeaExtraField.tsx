@@ -1,6 +1,6 @@
 import { api } from "@/utils/api";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ExtraFieldType, type IdeaExtraField } from "@prisma/client";
 import NotAuthorized from "../ui-component/NotAuthorized";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
@@ -17,18 +17,6 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
     const [optionsValue, setOptionsValue] = useState<string>(ideaExtraField?.options ?? '');
     const [typeIdeaExtraField, setTypeIdeaExtraField] = useState<ExtraFieldType>(ideaExtraField?.type ?? ExtraFieldType.STRING);
 
-    useEffect(() => {
-        if(ideaExtraField) {
-            setTitleIdeaExtraField(ideaExtraField?.title)
-            setIdentificationIdeaExtraField(ideaExtraField?.identification)
-            setPlaceholderIdeaExtraField(ideaExtraField?.placeholder ?? '')
-            setDescriptionIdeaExtraField(ideaExtraField?.description)
-            setRequireIdeaExtraField(ideaExtraField?.required)
-            setOptionsValue(ideaExtraField?.options ?? '')
-            setTypeIdeaExtraField(ideaExtraField?.type)
-        }
-    }, [ideaExtraField])
-
     const ideaExtraFieldMutation = api.ideaExtraField.edit.useMutation();
 
     const editIdeaExtrEdit = () => {
@@ -41,7 +29,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
             required: requireIdeaExtraField ?? false,
             type: typeIdeaExtraField ?? ExtraFieldType.STRING
         })
-        .then((val) => router.push(`/ideaExtraFields/${val.id}/view`).catch((err) => console.log(err)))
+        .then((val) => router.push(`/admin/config/ideaExtraFields/${val.id}/view`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
     }
 

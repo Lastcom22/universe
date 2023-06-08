@@ -2,17 +2,15 @@ import { api } from "@/utils/api";
 import { useRouter } from "next/router";
 import Button from "../ui-component/Button";
 import { useTranslations } from "next-intl";
+import { IdeaExtraField } from "@prisma/client";
 
-const DetailIdeaExtraField = () => {
+const DetailIdeaExtraField = ({ideaExtrafield}: {ideaExtrafield: IdeaExtraField}) => {
     const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
-    const ideaExtraFieldId = router.query.id as string;
 
     const editIdeaExtraField = (id: string) => {
-        router.push(`/ideaExtraFields/${id}/edit`).catch((err) => console.log(err))
+        router.push(`/admin/config/ideaExtraFields/${id}/edit`).catch((err) => console.log(err))
     }
-
-    const { data: IdeaExtraFieldData, refetch } = api.ideaExtraField.get.useQuery({id: ideaExtraFieldId})
 
     const removeExtra = api.ideaExtraField.delete.useMutation()
 
@@ -20,15 +18,15 @@ const DetailIdeaExtraField = () => {
         removeExtra.mutateAsync({
             id: id
         })
-        .then(() => refetch())
+        .then(() => router.reload())
         .catch((err) => console.log(err))
     }
 
     return(
         <>
-            {IdeaExtraFieldData?.title}
-            <Button label={t("edit")} onClick={() => editIdeaExtraField(ideaExtraFieldId)} />
-            <Button label={t("delete")} onClick={() => removeExtraField(ideaExtraFieldId)} />
+            {ideaExtrafield.title}
+            <Button label={t("edit")} onClick={() => editIdeaExtraField(ideaExtrafield.id)} />
+            <Button label={t("delete")} onClick={() => removeExtraField(ideaExtrafield.id)} />
         </>
     )
 }
