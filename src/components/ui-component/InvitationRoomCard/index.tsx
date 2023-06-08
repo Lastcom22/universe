@@ -12,9 +12,10 @@ import Button from "../Button";
 
 interface InvitationProps {
     invitation: RoomInvitation & { room: Room, user: User & { ideas: Idea[]} },
+    refetch: () => void
 } 
 
-const InvitationRoomCard = ({invitation}: InvitationProps) => {
+const InvitationRoomCard = ({invitation, refetch}: InvitationProps) => {
     const t = useTranslations('ListRoomInvitation')
 
     const updateRoom = api.room.addUserToRoom.useMutation();
@@ -24,6 +25,7 @@ const InvitationRoomCard = ({invitation}: InvitationProps) => {
         manageInvitation.mutateAsync({
             invitationId: invitation
         })
+        .then(()=> refetch())
         .catch((err) => console.log(err))
     }
 

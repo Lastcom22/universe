@@ -16,7 +16,7 @@ const InvitationRoomList = () => {
 
     const elementsPerPage = 8;
 
-    const { data: invitationsRoomsData, isLoading } = api.invitationRooms.getALL.useQuery({
+    const { data: invitationsRoomsData, isLoading, refetch } = api.invitationRooms.getALL.useQuery({
         take: elementsPerPage,
         skip: currentPage * elementsPerPage
     });
@@ -39,7 +39,7 @@ const InvitationRoomList = () => {
             <h2 className="mb-5">{t('roomRequests')}</h2>
             <div className="grid gap-4 grid-cols-4">
                 {invitationsRooms.map((invitation) => {
-                    return <InvitationRoomCard key={`invitation-${invitation.id}`} invitation={invitation}/>
+                    return <InvitationRoomCard key={`invitation-${invitation.id}`} invitation={invitation} refetch={()=>refetch()}/>
                 })}
             </div>
             <div className="flex justify-end mt-5">
