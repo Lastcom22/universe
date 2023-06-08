@@ -13,6 +13,9 @@ import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from './RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import ShieldIcon from '@mui/icons-material/Shield';
+import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
+import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import { api } from '@/utils/api';
 import { Chip } from '@mui/material';
@@ -57,10 +60,11 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   };
 
   const columns: GridColDef<FullIdea>[] = [
-    { field: 'id', headerName: 'ID', width: 100, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
     {
       field: 'title',
       headerName: 'Titulo',
+      headerClassName: 'text-blue-500',
       width: 300,
       filterable: false,
       pinnable: true,
@@ -71,7 +75,9 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     {
       field: 'category',
       headerName: 'Categoría',
+      headerClassName: 'text-blue-500',
       filterable: false,
+      width: 120,
       pinnable: true,
       renderCell(params) {
         return (
@@ -83,36 +89,13 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       }
     },
     {
-      field: 'status',
-      headerName: 'Estado',
-      filterable: false,
-      pinnable: true,
-      renderCell(params) {
-        return params.row.status.name;
-      }
-    },
-    {
-      field: 'createdAt',
-      headerName: 'Created at',
-      filterable: true,
-      renderCell(params) {
-        return formatter.format(params.row.createdAt);
-      }
-    },
-    {
-      field: 'updatedAt',
-      headerName: 'Updated at',
-      filterable: true,
-      renderCell(params) {
-        return formatter.format(params.row.updatedAt);
-      }
-    },
-    {
       field: 'averageViability',
       align: 'center',
+      headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      width: 20,
       renderHeader() {
-        return <StarHalfIcon />;
+        return <StarHalfIcon fontSize="small" />;
       },
       renderCell(params) {
         const { viabilityAverage } = calcAverage(params.row);
@@ -122,9 +105,11 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     {
       field: 'averageTech',
       align: 'center',
+      headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      width: 20,
       renderHeader() {
-        return <ShieldIcon />;
+        return <ShieldIcon fontSize="small" />;
       },
       renderCell(params) {
         const { techAverage } = calcAverage(params.row);
@@ -132,8 +117,82 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       }
     },
     {
+      field: 'votes',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <ThumbUpOffAltIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        const { techAverage } = calcAverage(params.row);
+        return !isNaN(techAverage) ? techAverage : 0;
+      }
+    },
+    {
+      field: 'comments',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <ChatBubbleOutlineIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        const { techAverage } = calcAverage(params.row);
+        return !isNaN(techAverage) ? techAverage : 0;
+      }
+    },
+    {
+      field: 'quality',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <RocketLaunchIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        const { techAverage } = calcAverage(params.row);
+        return !isNaN(techAverage) ? techAverage : 0;
+      }
+    },
+    {
+      field: 'status',
+      headerClassName: 'text-blue-500',
+      headerName: 'Estado',
+      filterable: false,
+      pinnable: true,
+      renderCell(params) {
+        return params.row.status.name;
+      }
+    },
+    {
+      field: 'createdAt',
+      headerClassName: 'text-blue-500',
+      headerName: 'Created at',
+      filterable: true,
+      width: 200,
+      renderCell(params) {
+        return formatter.format(params.row.createdAt);
+      }
+    },
+    {
+      field: 'updatedAt',
+      headerClassName: 'text-blue-500',
+      headerName: 'Updated at',
+      filterable: true,
+      width: 200,
+      renderCell(params) {
+        return formatter.format(params.row.updatedAt);
+      }
+    },
+    {
       field: 'actions',
+      headerClassName: 'text-blue-500',
       headerName: 'Actions',
+      headerAlign:'center' ,
       type: 'actions',
       getActions(params) {
         if (!user?.categories.find((c) => c.id === params.row.categoryId)) {
