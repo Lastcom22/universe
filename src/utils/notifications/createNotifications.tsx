@@ -1,5 +1,4 @@
-import { type NotificationCode, Prisma } from '@prisma/client';
-
+import { type NotificationCode, type Prisma } from '@prisma/client';
 const replace = (text: string, changes: { initial?: string; final?: string }[]) => {
   return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), text ?? '');
 };
@@ -37,9 +36,9 @@ export type FilterUsers = {
 };
 
 const objectTypeMap = {
-  idea: { fieldId: 'ideaId', entity: 'ideaToLanguage', field: "title"},
-  room: { fieldId: 'roomId', entity: 'roomToLanguage', field: "name" },
-  contest: { fieldId: 'contestId', entity: 'contestToLanguage', field: "title" }
+  idea: { fieldId: 'ideaId', entity: 'ideaToLanguage', field: 'title' },
+  room: { fieldId: 'roomId', entity: 'roomToLanguage', field: 'name' },
+  contest: { fieldId: 'contestId', entity: 'contestToLanguage', field: 'title' }
 };
 
 type ObjectTypeDelegate =
@@ -84,23 +83,21 @@ const createNotification = ({
     const objectTypeToLanguage = objectTypeMap[objectType] ?? null;
     if (!objectTypeToLanguage) return;
 
-    
-
     if (!notification || users.length === 0) {
       return;
     }
 
-    const data = users.map(async (us) => {
-      const languageAbbr = us.details.language;
-      const languageId = await tx.language.getId.useQuery({ abbreviation: languageAbbr });
-      const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
+    const data = await Promise.all(users.map(async (us) => {
+      const languageAbbr = us.details?.language.toUpperCase() ?? 'EN';
 
-      const object = await (tx as unknown as { [key: string]: ObjectTypeDelegate })[objectTypeToLanguage.entity]!.findUnique({
+      const languageId = (await tx.language.findUnique({ where: {abbreviation: languageAbbr} }))?.id;
+      const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
+      
+      const object = await (tx as unknown as { [key: string]: ObjectTypeDelegate })[objectTypeToLanguage.entity]!.findFirst({
         where: {
           [objectTypeToLanguage.fieldId]: objectId,
           languageId: languageId
         }
-        
       });
 
       const [text, textEmail, subject, link] = replaceNotificationInfo({
@@ -122,9 +119,8 @@ const createNotification = ({
         sent: false,
         sendingDate: sendingDate ?? sendDateDefault
       };
-    });
-
-
+    }));
+    
     return tx.notificationUser.createMany({
       data: data
     });

@@ -32,7 +32,7 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
         orderedFields: ['createdAt']
       },
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });

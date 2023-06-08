@@ -28,7 +28,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     apiRef,
     initialState: {
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });
@@ -117,7 +117,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white " style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={ideas}

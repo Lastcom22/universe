@@ -45,7 +45,7 @@ const AutocompleteWithTitle = React.forwardRef(
     disabled
   }: AutocompleteWithTitleProps) => {
     return (
-      <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+      <div className={`my-5 w-full break-words ${containerClassName ?? ''}`}>
         <TitleRequired id={id} title={title} required={required} />
 
         <Autocomplete

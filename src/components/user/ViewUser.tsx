@@ -10,11 +10,11 @@ import type { Idea, IdeaSubscription, Room, User, Category, UserDetails } from '
 import { type IdeaView } from '../ui-component/Idea';
 
 export type FullUser = User & {
-    subscriptions: IdeaSubscription,
+  subscriptions: (IdeaSubscription & {idea: Idea})[];
     ideas: IdeaView[]
     rooms: Room[]
     categories: Category[]
-    details: UserDetails
+    details: UserDetails,
 }
 
 

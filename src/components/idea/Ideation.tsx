@@ -20,7 +20,6 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
 
   const isAllowedToCreate = checkPermission('create_idea');
 
-  console.log('destacadaaaa', featuredIdea[0]);
   // const idFeaturedIdea = featuredData[0]
 
   if (isLoading || lifeCycleGroupIsLoading || featuredIsLoading) {
@@ -29,24 +28,22 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
 
   return (
     <>
-      <div className="w-full max-w-6xl">
-        {isAllowedToCreate && (
-          <div className="mt-4 flex w-full justify-end gap-5">
-            <Link href={`/ideas/create`}>
-              <Button classButton="text-white" label={t('create_idea')} />
-            </Link>
-          </div>
-        )}
+      <div className="w-full max-w-6xl lg:text-black">
+        {isAllowedToCreate && <div className="mt-4 flex w-full justify-end gap-5">
+          <Link href={`/ideas/create`}>
+            <Button classButton="text-white" label={t('create_idea')} />
+          </Link>
+        </div>}
         <h1>{t('featured_idea')}</h1>
         <div className="mt-8 mb-8 flex w-full gap-5">
           <IdeaComponent key={`featured-idea`} idea={featuredIdea[0]} lifeCycleGroup={lifeCycleGroupData ?? []} fullWidth={true} />
         </div>
         <h1>{t('most_recent')}</h1>
-        <div className="mt-8 flex w-full gap-5">
+        <div className="mt-8 flex w-full gap-5 ">
           <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
         </div>
-        <div className="mt-4 flex w-full justify-end gap-5">
-          <Link href={`/ideas`}>
+        <div className="mt-4 flex w-full justify-end gap-5 ">
+          <Link className='max-sm:my-2' href={`/ideas`}>
             <Button classButton="text-white" label={t('view_more_ideas')} />
           </Link>
         </div>

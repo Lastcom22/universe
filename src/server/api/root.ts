@@ -18,6 +18,9 @@ import { permissionRouter } from "./routers/permissions";
 import { pageRouter } from "./routers/pages";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
+import { ideaExtraFieldRouter } from "./routers/ideaExtraFields";
+import { valueExtraFieldRouter } from "./routers/valueExtraField";
+import { userExtraFieldRouter } from "./routers/userExtraFields";
 import { cmsMenuItemRouter } from "./routers/cmsMenuItem";
 import { revisionRouter } from "./routers/revisions";
 import { citiesRouter } from "./routers/cities";
@@ -49,6 +52,9 @@ export const appRouter = createTRPCRouter({
   permission: permissionRouter,
   pages: pageRouter,
   userDetails: userDetailsRouter,
+  ideaExtraField: ideaExtraFieldRouter,
+  valueExtraField: valueExtraFieldRouter,
+  userExtraField: userExtraFieldRouter,
   cmsMenuItem:cmsMenuItemRouter,
   revision: revisionRouter,
   invitationRooms: inivitationRoomRouter,

@@ -24,16 +24,8 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
-import CreateContestInfo from './CreateContestInfo';
-
-type ContestLanguageInputInfo = {
-  languageId: string;
-  info: {
-    title: string | undefined;
-    description: string | undefined;
-    additionalInformation: string | undefined;
-  };
-};
+import ContestInfo from './ContestInfo';
+import { type ContestLanguageInputInfo } from './ContestInfo';
 
 const CreateContest = ({
   toggleToast,
@@ -41,7 +33,7 @@ const CreateContest = ({
   checkPermission,
   getLanguageId
 }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
-  const t = useTranslations('CreateContest');
+  const t = useTranslations('Contest');
 
   const router = useRouter();
   const language = getLanguageId();
@@ -161,7 +153,7 @@ const CreateContest = ({
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
-      // TOAST ERROR
+      toggleToast(t('create_contest_error'))
       console.log({ withImageSuccess, withLegalBasesSuccess });
     }
   };
@@ -229,7 +221,7 @@ const CreateContest = ({
             {languageData?.map((lang) => {
               return (
                 <div key={`${lang.id}`}>
-                  <CreateContestInfo language={lang} manageValues={manageLanguageInputs} />
+                  <ContestInfo language={lang} manageValues={manageLanguageInputs} />
                 </div>
               );
             })}
@@ -352,7 +344,7 @@ const CreateContest = ({
             </div>
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
-                classButton="w-56 text-white"
+                classButton="w-56 mt-5 text-white max-sm:w-full "
                 label={t('save')}
                 onClick={() => {
                   createContest().catch((err) => console.log(err));

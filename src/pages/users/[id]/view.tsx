@@ -42,7 +42,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           status: true,
           comments: true,
           tags: true,
-          userInteractions: true          
+          userInteractions: true
         }
       },
       details: true,
@@ -76,6 +76,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
+        subscriptions: user.subscriptions.map((s) => 
+          ({ ...s, idea: { ...s.idea, createdAt: s.idea.createdAt.getTime(), updatedAt: s.idea.updatedAt.getTime() } })
+        ),
         ideas: user.ideas.map((idea) => ({
           ...idea,
           authors: idea.authors.map((a) => ({
@@ -85,11 +88,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             updatedAt: a.updatedAt.getTime()
           })),
           createdAt: idea.createdAt.getTime(),
-          createdBy: { 
-            ...idea.createdBy, 
+          createdBy: {
+            ...idea.createdBy,
             emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
             createdAt: idea.createdBy.createdAt.getTime(),
-            updatedAt: idea.createdBy.updatedAt.getTime(),
+            updatedAt: idea.createdBy.updatedAt.getTime()
           },
           updatedAt: idea.updatedAt.getTime(),
 

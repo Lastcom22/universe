@@ -396,6 +396,11 @@
     }
   },
   "Contest": {
+    "buttonLink":"Create a contest",
+    "modalDelete": {
+      "messageDialog": "Are you sure to delete the image?",
+      "textButton": "Confirm"
+    },
     "ideaCounter": "Ideas",
     "finished": "Finished contest",
     "next-concurso-ideas": "Soon you will be able to post your ideas",
@@ -445,9 +450,7 @@
       "button": "Private",
       "title": "Privacity",
       "rooms": "Explore rooms"
-    }
-  },
-  "CreateContest": {
+    },
     "title": {
       "title": "Title"
     },
@@ -503,7 +506,9 @@
     },
     "save": "Save",
     "upload_image_error": "There was an error uploading the image, please try again.",
-    "upload_legal_bases_error": "There was an error uploading the legal bases, please try again."
+    "upload_legal_bases_error": "There was an error uploading the legal bases, please try again.",
+    "create_contest_error": "There was an error creating the contest, please try again.",
+    "update_contest_error": "There was an error updating the contest, please try again."
   },
   "CreatePermission": {
     "title": {
@@ -583,6 +588,10 @@
     "title": "Roles"
   },
   "Room": {
+    "modalDelete": {
+      "messageDialog": "Are you sure to delete the image?",
+      "textButton": "Confirm"
+    },
     "title": {
       "title": "Title"
     },
@@ -750,6 +759,25 @@
     "sinceInvitation": " ",
     "timeInvitation": " days ago"
   },
+  "CreateEditExtraFields" : {
+    "title" : "Title",
+    "placeholder" : "Placeholder",
+    "description" : "Description",
+    "type": "Type",
+    "options": "Options",
+    "identification": "Identification",
+    "required": "Required",
+    "send": "Send",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Create extra field",
+    "view": "View",
+    "details": "Extra field details",
+    "id": "id",
+    "createdAt": "Created At ",
+    "updatedAt": "Updated At ",
+    "default": "Options"
+  },
   "AdminCms": {
     "update_btn": "Update",
     "add_page_btn": "Add Page",
@@ -848,6 +876,7 @@
   },
   "Admin": {
     "role": "Rol",
+    "category": "Category",
     "ideas": {
       "ideas": "Ideas",
       "published": "Published",
@@ -939,6 +968,7 @@
     "contest_exclusive": "Contest exclusive",
     "room_exclusive": "Room exclusive",
     "selectable": "Selectable",
-    "ideas": "Ideas"
+    "ideas": "Ideas",
+    "view": "View"
   }
 }

@@ -24,7 +24,7 @@ const PopoverSocialMedia = ({idea, anchorEl, open, closePopover}: PopoverSocialM
 
     const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
 
-    const sharedIdea = () => {
+    function sharedIdea() {
         console.log('compartidoooo')
     };
 

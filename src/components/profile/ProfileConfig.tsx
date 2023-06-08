@@ -42,9 +42,11 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
         )[0] ?? '';
     }
 
+    if(!user?.id) return
+
     update
       .mutateAsync({
-        id: user!.id,
+        id: user.id,
         bio,
         web,
         image: withImage ? processedFile.path : undefined

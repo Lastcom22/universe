@@ -67,14 +67,14 @@ model User {
   categories                Category[]
   languages                 Language[]
   roomInvitation            RoomInvitation[]
-  extraFields               ValueExtraField[]
+  valueExtraFields          ValueExtraField[]
+  notifications             NotificationUser[]
   revisions                 ExpertAnswer[]
   totalKarma                Int                @default(0)
   karmaHistoric             UserToKarma[]
   ideaLogs                  IdeaLog[]
 
   objectLogs                ObjectLog[]
-  notifications             NotificationUser[]
   notificationsToBeNotified Notification[]
 }
 
@@ -159,6 +159,7 @@ model Idea {
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
+  valueExtraField   ValueExtraField[]
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
   featured          Boolean     @default(false)
@@ -358,6 +359,9 @@ model UserExtraField {
   identification String
   description    String
   required       Boolean
+  options        String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now()) @updatedAt
 }
 
 model IdeaExtraField {
@@ -365,21 +369,28 @@ model IdeaExtraField {
   title          String
   value          ValueExtraField[]
   type           ExtraFieldType
-  placeholder    String
+  placeholder    String?
   identification String
   description    String
+  options        String?
   required       Boolean
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now()) @updatedAt
 }
 
 model ValueExtraField {
-  id               String         @id @default(cuid())
+  id               String          @id @default(cuid())
   value            String
-  userExtraField   UserExtraField @relation(fields: [userExtraFieldId], references: [id])
-  userExtraFieldId String
-  ideaExtraField   IdeaExtraField @relation(fields: [ideaExtraFieldId], references: [id])
-  ideaExtraFieldId String
-  user             User           @relation(fields: [userId], references: [id])
-  userId           String
+  userExtraField   UserExtraField? @relation(fields: [userExtraFieldId], references: [id])
+  userExtraFieldId String?
+  ideaExtraField   IdeaExtraField? @relation(fields: [ideaExtraFieldId], references: [id])
+  ideaExtraFieldId String?
+  user             User?           @relation(fields: [userId], references: [id])
+  userId           String?
+  idea             Idea?           @relation(fields: [ideaId], references: [id])
+  ideaId           String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @default(now()) @updatedAt
 }
 
 model Cities {

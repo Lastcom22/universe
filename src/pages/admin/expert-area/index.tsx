@@ -49,7 +49,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
         orderedFields: ['createdAt']
       },
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });
@@ -85,7 +85,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     },
     {
       field: 'category',
-      headerName: 'Categoría',
+      headerName: tcategory,
       headerClassName: 'text-blue-500',
       filterable: false,
       width: 120,
@@ -137,8 +137,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
         return <ThumbUpOffAltIcon fontSize="small" />;
       },
       renderCell(params) {
-        const { techAverage } = calcAverage(params.row);
-        return !isNaN(techAverage) ? techAverage : 0;
+        return params.row.totalVotes;
       }
     },
     {
@@ -151,28 +150,13 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
         return <ChatBubbleOutlineIcon fontSize="small" />;
       },
       renderCell(params) {
-        const { techAverage } = calcAverage(params.row);
-        return !isNaN(techAverage) ? techAverage : 0;
-      }
-    },
-    {
-      field: 'quality',
-      align: 'center',
-      headerClassName: 'text-blue-500',
-      headerAlign: 'center',
-      width: 20,
-      renderHeader() {
-        return <RocketLaunchIcon fontSize="small" />;
-      },
-      renderCell(params) {
-        const { techAverage } = calcAverage(params.row);
-        return !isNaN(techAverage) ? techAverage : 0;
+        return params.row.totalComments;
       }
     },
     {
       field: 'status',
       headerClassName: 'text-blue-500',
-      headerName: 'Estado',
+      headerName: tstatus,
       filterable: false,
       pinnable: true,
       renderCell(params) {
@@ -182,7 +166,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     {
       field: 'createdAt',
       headerClassName: 'text-blue-500',
-      headerName: 'Created at',
+      headerName: tcreatedAt,
       filterable: true,
       width: 200,
       renderCell(params) {
@@ -192,7 +176,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     {
       field: 'updatedAt',
       headerClassName: 'text-blue-500',
-      headerName: 'Updated at',
+      headerName: tupdatedAt,
       filterable: true,
       width: 200,
       renderCell(params) {
@@ -202,7 +186,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     {
       field: 'actions',
       headerClassName: 'text-blue-500',
-      headerName: 'Actions',
+      headerName: tactions,
       headerAlign:'center' ,
       type: 'actions',
       getActions(params) {

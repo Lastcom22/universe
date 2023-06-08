@@ -66,6 +66,10 @@
     }
   },
   "AdminConfig":{
+    "add_new_question": "Añadir nueva pregunta",
+    "weight": "Peso",
+    "create_new_field": "Crear nueva opción",
+    "deactivate": "Desactivar",
     "add_tag": "Añadir Etiqueta",
     "add_language": "Añadir Idioma",
     "save_tag": "Guardar",
@@ -394,6 +398,11 @@
     }
   },
   "Contest": {
+    "buttonLink":"Crea un concurso",
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    },
     "ideaCounter": "Ideas ",
     "finished": "Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
@@ -443,9 +452,7 @@
     "view_contest": "Ver concurso",
     "private": "Privado",
     "vote": "Votación",
-    "deliberating": "Deliberación"
-  },
-  "CreateContest": {
+    "deliberating": "Deliberación",
     "title": {
       "title": "Título"
     },
@@ -501,7 +508,9 @@
     },
     "save": "Guardar",
     "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
-    "upload_legal_bases_error": "Ocurrió un error subiendo las bases legales, por favor pruebe otra vez."
+    "upload_legal_bases_error": "Ocurrió un error subiendo las bases legales, por favor pruebe otra vez.",
+    "create_contest_error": "Ocurrió un error creando el concurso, por favor pruebe otra vez.",
+    "update_contest_error": "Ocurrió un error actualizando el concurso, por favor pruebe otra vez."
   },
   "CreatePermission": {
     "title": {
@@ -581,6 +590,10 @@
     "title": "Roles"
   },
   "Room": {
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    },
     "title": {
       "title": "Título"
     },
@@ -748,6 +761,25 @@
     "sinceInvitation": "Hace ",
     "timeInvitation": " días"
   },
+  "CreateEditExtraFields" : {
+    "title" : "Titulo",
+    "placeholder" : "Placeholder",
+    "description" : "Descripción",
+    "type": "Tipo",
+    "options": "Opciones",
+    "identification": "Identificación",
+    "required": "Requerido",
+    "send": "Enviar",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Añadir extra field",
+    "view": "Ver",
+    "details": "Detalles de extra field",
+    "id": "id",
+    "createdAt": "Creado ",
+    "updatedAt": "Última modificación",
+    "default": "Opciones"
+  },
   "AdminCms": {
     "update_btn": "Actualizar",
     "add_page_btn": "Añadir Pagina",
@@ -846,6 +878,7 @@
   },
   "Admin": {
     "role": "Rol",
+    "category": "Category",
     "ideas": {
       "ideas": "ideas",
       "published": "Publicadas",
@@ -937,6 +970,7 @@
     "contest_exclusive": "Exclusiva para concursos",
     "room_exclusive": "Exclusiva para salas",
     "selectable": "Seleccionable",
-    "ideas": "Ideas"
+    "ideas": "Ideas",
+    "view": "Ver"
   }
 }

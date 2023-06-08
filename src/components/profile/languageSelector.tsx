@@ -25,7 +25,7 @@ const LanguageSelector = ({ user }: Props) => {
     if (selectedLanguage === "" && languages) {
       setSelectedLanguage(languages[0]!.abbreviation)
     }
-  }, [languages])
+  }, [languages, selectedLanguage])
 
   console.log(user);
   const canSave = selectedLanguage !== user?.details?.language;
@@ -65,7 +65,7 @@ const LanguageSelector = ({ user }: Props) => {
           );
         })}
       </TextField>
-      <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end max-sm:justify-center">
         {<Button label={t('save')} onClick={doSave} disabled={updateUser.isLoading || !canSave} />}
       </div>
     </>

@@ -5,7 +5,7 @@ import Button from '@/components/ui-component/Button';
 import { api } from '@/utils/api';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-
+import NameWithInitial from '../NameWithInitial';
 interface Props {
   comment: CommentIdeaView
 }
@@ -30,8 +30,10 @@ const ContributionView = ({comment}: Props) => {
 
   return (
     <div className="mt-10">
+      
+      
       <div className="flex flex-row">
-        <div className="m-1 h-20 w-20 rounded-full bg-teal-600 py-5 text-center text-2xl text-white">A</div>
+        <div><NameWithInitial onlyInitial={true} name={comment?.user.name ?? ''} className='flex justify-center p-1 place-self-center'/></div>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
           <div className="mb-5 flex flex-row">
             <div className="items-start text-secondary flex-1">{comment?.user.name}</div>
@@ -48,7 +50,7 @@ const ContributionView = ({comment}: Props) => {
             <p>{comment?.body}</p>
             {!comment?.accepted &&
               <div className="mt-2 flex flex-row ml-auto">
-                <Button label={t('reject_contribution')} classButton="ml-auto bg-white mx-2" disabled onClick={doIgnoreContribution} />
+                <Button label={t('reject_contribution')} classButton="ml-auto bg-white mx-2 text-black" disabled onClick={doIgnoreContribution} />
                 <Link href={`/comments/${comment?.id}/acceptContribution`}>
                   <Button label={t("accept_contributtion")} classButton="ml-auto rounded bg-secondary text-white p-1 text-xs text-black mx-2" />
                 </Link>

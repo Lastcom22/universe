@@ -9,7 +9,7 @@ const IdeaLifeCyclePanel = ({idea, groupCycles}: {idea: IdeaView, groupCycles:Li
 	const t = useTranslations('IdeaLifeCycle');
 	const monthsDiff = getMonthsDiff(idea.createdAt)
 
-	return <div className="rounded border shadow-md bg-white">
+	return <div className="rounded border shadow-md bg-white max-sm:flex flex-wrap ">
 		<p className='p-2'>{t("created-at-title")}</p>
 		<IdeaLifeCycle currentCycle={idea.status?.name ?? ''} groupCycles={groupCycles} detailView size='lg'/>
 		<div className="text-xs bg-gray-100 p-4 text-primary">

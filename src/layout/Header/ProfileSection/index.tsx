@@ -10,7 +10,6 @@ import { faBell } from '@fortawesome/free-regular-svg-icons';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import type { NotificationUser } from '@prisma/client';
 
 const ProfileSection = () => {
   const t = useTranslations(`Header.ProfileSection`);
@@ -48,9 +47,8 @@ const ProfileSection = () => {
     prevOpen.current = open;
   }, [open]);
 
-  const { data: notificationsData, isLoading } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
-  const defaultNotificationList = [] as NotificationUser[]
-  const [notifications, notificationsCount] = (isLoading ? [defaultNotificationList, 0] : notificationsData?.length ? notificationsData! : [defaultNotificationList, 0]);
+  const { data: notificationsData, isLoading, refetch } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
+  const [notifications, notificationsCount] = (isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0]);
   
   return (
     <>
@@ -70,7 +68,12 @@ const ProfileSection = () => {
               timeout="auto"
               className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
             >
-              <WidgetNotificationList notifications={notifications} callback={() => setOpenNotifications(false)} />
+              <WidgetNotificationList notifications={notifications} callback={() => {
+                refetch().catch((err) => {
+                  console.error(err)
+                })
+                setOpenNotifications(false)
+              }} />
             </Collapse>
           )}
         </div>

@@ -28,12 +28,12 @@ const AdminViewIdea = ({
   languages: Language[];
   categories: Category[];
 }) => {
+  const router = useRouter();
   const t = useTranslations('AdminIdeas');
-  const [isUpdating, setIsUpdating] = useState(false);
+  const [isUpdating, setIsUpdating] = useState( router.query.hasOwnProperty('edit'));
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const translate = useLocalizeOrDefault();
   const [tab, setTab] = useState(0);
-  const router = useRouter();
 
   const [loading, setLoading] = useState(false);
 
@@ -54,7 +54,7 @@ const AdminViewIdea = ({
       .mutateAsync({
         id: idea.id,
         categoryId: category,
-        featured: featured,
+        featured,
         info: Object.values(data),
         createdById: idea.createdById
       })

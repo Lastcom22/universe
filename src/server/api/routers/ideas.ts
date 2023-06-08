@@ -40,6 +40,7 @@ export const ideasRouter = createTRPCRouter({
                             )
                             .optional()
                         })
+
                       })
                       .optional(),
                     statusId: z.string().optional()
@@ -194,6 +195,12 @@ export const ideasRouter = createTRPCRouter({
         image: z.string().optional(),
         roomId: z.string().optional(),
         attachments: z.array(z.string()).optional(),
+        listExtraFields: z.array(
+          z.object({
+            ideaExtraFieldId: z.string(),
+            value: z.string(),
+          })
+        ),
         languagesInfo: z.array(
           z.object({
             languageId: z.string(),
@@ -206,7 +213,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, roomId, languageId, tags, authors, languagesInfo, ...data } = input;
+      const { categoryId, roomId, listExtraFields, languageId, tags, authors, languagesInfo, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -271,13 +278,13 @@ export const ideasRouter = createTRPCRouter({
 
       const ideaWithRoom = roomId
         ? {
-            ...idea,
-            Room: {
-              connect: {
-                id: roomId
-              }
+          ...idea,
+          Room: {
+            connect: {
+              id: roomId
             }
           }
+        }
         : idea;
       return ctx.prisma.$transaction(async (tx) => {
         const ideaCreated = await tx.idea.create({
@@ -303,6 +310,14 @@ export const ideasRouter = createTRPCRouter({
             objectType: "room"
           })
         }
+        await tx.valueExtraField.createMany({
+          data: listExtraFields.map((data) => {
+            return {
+              ideaExtraFieldId: data.ideaExtraFieldId,
+              ideaId: ideaCreated.id,
+              value: data.value
+            } 
+          })})
 
         return ideaCreated;
       });
@@ -323,6 +338,14 @@ export const ideasRouter = createTRPCRouter({
         listToAddTags: z.array(z.string()),
         listToDeleteAuthors: z.array(z.string()),
         listToAddAuthors: z.array(z.string()),
+        listExtraFields: z.array(
+          z.object({
+            ideaId: z.string(),
+            ideaExtraFieldId: z.string(),
+            value: z.string(),
+            id: z.string().optional(),
+          })
+        ).optional(),
         languagesInfo: z.array(
           z.object({
             languageId: z.string(),
@@ -335,7 +358,8 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, contributionId, languagesInfo, ...data } = input;
+
+      const { id, categoryId, languageId, listExtraFields, contributionId, languagesInfo, ...data } = input;
 
       const idea = {
         ...data,
@@ -386,14 +410,31 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({ where: { id: id } });
 
-        const contribution = await tx.comment.findUniqueOrThrow({
-          where: {
-            id: contributionId
-          }
-        });
-
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+        listExtraFields?.map(async (data) => {
+          await tx.valueExtraField.upsert({
+              where: (data.id ? { id: data.id } : { id: ''}),
+              update: {
+                  ideaExtraField: {
+                      connect: { id: data.ideaExtraFieldId }
+                  },
+                  idea: {
+                      connect: { id: data.ideaId }
+                  },
+                  value: data.value
+              },
+              create: {
+                  ideaExtraField: {
+                      connect: { id: data.ideaExtraFieldId }
+                  },
+                  idea: {
+                      connect: { id: data.ideaId }
+                  },
+                  value: data.value
+              }
+          })
+      })
 
         const ideaUpdated = await tx.idea.update({
           data: {
@@ -419,25 +460,32 @@ export const ideasRouter = createTRPCRouter({
             ideaInfo: true
           }
         });
+        
+        if (contributionId) {
+          const contribution = await tx.comment.findUniqueOrThrow({
+            where: {
+              id: contributionId
+            }})
 
-        const returnValue = await tx.comment.update({
-          data: {
-            accepted: true
-          },
-          where: {
-            id: contributionId
+          await tx.comment.update({
+            data: {
+              accepted: true
+            },
+            where: {
+              id: contributionId
+            }
+          });
+
+          // if the contribution is written by s/else and is my idea
+          if (contribution.userId !== oldIdea?.createdById && oldIdea?.createdById === ctx.session.user.id) {
+            await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-accept-other-contribution');
           }
-        });
 
-        // if the contribution is written by s/else and is my idea
-        if (contribution.userId !== oldIdea?.createdById && oldIdea?.createdById === ctx.session.user.id) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-accept-other-contribution');
-        }
+          // add points to contribution creator when it is accepted
+          await addKarmaPoints(tx, contribution.userId, 'k-idea-accept-contribution');
+          }
 
-        // add points to contribution creator when it is accepted
-        await addKarmaPoints(tx, contribution.userId, 'k-idea-accept-contribution');
-
-        await createIdeaLog({
+        const returnValue = createIdeaLog({
           tx: tx,
           oldFields: JSON.stringify(oldIdea),
           newFields: JSON.stringify(ideaUpdated),

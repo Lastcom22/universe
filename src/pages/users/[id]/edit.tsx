@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 import { type ReactElement, lazy, useState, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
 
@@ -63,8 +64,8 @@ const Edit = () => {
 
   return (
     <>
-      <div className="w-1/2 rounded shadow-md bg-white border p-5">
-        <ul className="mb-5 flex list-none">
+      <div className="w-full ">
+        <ul className="mb-5 flex list-none max-sm:justify-center">
           <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
           <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
           <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />

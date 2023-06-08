@@ -13,8 +13,13 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { type WithPermissionProps } from '@/hof/withPermission';
+import { useRouter } from 'next/router';
 
 const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ideaToUser?: IdeaToUserView} & WithPermissionProps) => {
+
+	// TODO: HACER ESTO BIEN
+	const router = useRouter()
+	//
 
 	const t = useTranslations("IdeaDetail");
 	const { data } = useSession();
@@ -38,45 +43,58 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ide
 
 	const doVote = () => {
 		if (user) {
-			voteIdea.mutate({
+			voteIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id,
+			}).then(() => {
+				router.reload()
+			}).catch((err) => {
+				console.log(err)
 			});
 		}
 		
 	};
 	const doLike = () => {
 		if (user) {
-			likeIdea.mutate({
+			likeIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id,
 				likeActivated: ideaToUser?.hasLiked as boolean
+			}).then(() => {
+				router.reload()
+			}).catch((err) => {
+				console.log(err)
 			});
 		}
 	};
 	const doSilence = () => {
 		if (user) {
-			silenceIdea.mutate({
+			silenceIdea.mutateAsync({
 				ideaId: idea.id,
 				userId: user.id,
+			}).then(() => {
+				router.reload()
+			}).catch((err) => {
+				console.log(err)
 			});
 		}
 	};
 	const isAllowedToUpdate = checkPermission('update_idea')
 	return (
 	<>
-		<div className='flex flex-row mb-2 justify-end'>
+		<div className='flex flex-row mb-2 justify-end max-sm:gap-3 my-2'>
 			<Tooltip title="Gestionar">
 				<Link href={'#'}>
 					<ButtonCircle onlyOnceClick={false} icon={faCertificate} active={true} /> 
 				</Link>
 			</Tooltip>
 			{isAllowedToUpdate && <Tooltip title="Editar">
-				<Link href={'/admin'}>
+				<Link href={`/ideas/${idea.id}/update`}>
 					<ButtonCircle onlyOnceClick={false} icon={faPencil} active={false}/> 
 				</Link>
 			</Tooltip>}
 			<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+
 			<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true} onClick={handleClickPopover}/> 
 			<Tooltip title="Votar idea">
 					<ButtonCircle onlyOnceClick={true} icon={faThumbsUp} active={!!ideaToUser?.hasVoted} onClick={doVote}/> 

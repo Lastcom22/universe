@@ -1,6 +1,5 @@
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { api } from '@/utils/api';
 import {
   DataGridPremium,
   GridActionsCellItem,

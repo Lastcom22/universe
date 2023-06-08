@@ -93,9 +93,6 @@ export const ideaToUserRouter = createTRPCRouter({
             id
           }
         });
-
-        
-
       });
     }),
   addLike: protectedProcedure

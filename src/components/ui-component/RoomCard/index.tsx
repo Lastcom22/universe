@@ -49,7 +49,7 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
     return (
         <div className="rounded shadow-md bg-white border relative">
             <div className="relative h-64 overflow-hidden bg-cover bg-center">
-                <Link href={`/rooms/${room.id ?? ''}/view`}>
+                <Link href={room.access === RoomAccess.DIRECT ? `/rooms/${room.id ?? ''}/view` : '/rooms'}>
                     <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/pollo-lolo.jpg'} width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
                         <FontAwesomeIcon icon={faComment} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />
@@ -75,7 +75,10 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
                     </span>
                 </div>
                 {userSession && <div className="text-right">
-                    {room.access === RoomAccess.DIRECT ? <Button classButton="text-white" onClick={() => goToRoom(room.id)} label={t("view_room")} /> : <Button classButton="text-white" disabled={petitionButtton} onClick={() => void accessPetition(room.id, userSession?.user.id)} label={petitionButtton ? t('requestAlready') : t('requestAccess')} />}
+                    {room.access === RoomAccess.DIRECT || room.users.map((u) => u.id).includes(userSession.user.id) ? 
+                    <Button classButton="text-white" onClick={() => goToRoom(room.id)} label={t("view_room")} /> 
+                    :
+                    <Button classButton="text-white" disabled={petitionButtton} onClick={() => void accessPetition(room.id, userSession?.user.id)} label={petitionButtton ? t('requestAlready') : t('requestAccess')} />}
                 </div>}
             </div>
         </div>
