@@ -837,6 +837,7 @@
     "next": "Siguiente"
   },
   "Admin": {
+    "role": "Rol",
     "ideas": {
       "ideas": "ideas",
       "published": "Publicadas",
@@ -895,7 +896,9 @@
     "activation_link": "Enlace de activación",
     "verified": "Cuenta verificada",
     "view": "Ver",
-    "role": "Rol"
+    "role": "Rol",
+    "category": "Category",
+    "expert_of": "Expert of"
   },
   "ActivateUser": {
     "successfully_activated": "Dirección de correo verificada",

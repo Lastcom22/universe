@@ -839,6 +839,7 @@
     "next": "Next"
   },
   "Admin": {
+    "role": "Rol",
     "ideas": {
       "ideas": "Ideas",
       "published": "Published",
@@ -897,7 +898,9 @@
     "activation_link": "Activation link",
     "verified": "Email already verified",
     "view": "View",
-    "role": "Role"
+    "role": "Role",
+    "category": "Category",
+    "expert_of": "Expert of"
   },
   "ActivateUser": {
     "successfully_activated": "Email address verified",

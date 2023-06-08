@@ -7,7 +7,7 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Comment, Role } from '@prisma/client';
+import type { Category, Comment, Role } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -18,8 +18,19 @@ import Admin from '../..';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
 import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
 import AvatarEntry from '@/components/ui-component/Admin/AvatarEntry';
+import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
+import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 
-const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] }; roles: Role[] }) => {
+const AdminViewUser = ({
+  user,
+  roles,
+  categories
+}: {
+  user: FullUser & { Comment: Comment[]; categories: Category[] };
+  roles: Role[];
+  categories: Category[];
+}) => {
   const t = useTranslations('AdminUsers');
   const [isUpdating, setIsUpdating] = useState(false);
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
@@ -27,6 +38,7 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
   const [data, setData] = useState({
     name: user.name ?? '',
     roleId: user.roleId ?? undefined,
+    categories: user.categories.map((c) => ({ id: c.id, label: c.name })),
     details: {
       firstLastName: user.details?.firstLastName ?? '',
       secondLastName: user.details?.secondLastName ?? ''
@@ -84,6 +96,12 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
 
   const activationLink = `${basePath}/activate/${user.id}`;
 
+  const selectedCategoriesIds = useMemo(() => data.categories.map((c) => c.id), [data.categories]);
+  const filteredCategories = useMemo(
+    () => categories.filter((c) => !selectedCategoriesIds.includes(c.id)),
+    [selectedCategoriesIds, categories]
+  );
+
   return (
     <>
       <div className="flex w-full justify-end gap-2">
@@ -120,7 +138,7 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
           }}
         />
       </div>
-      <div className="w-full rounded bg-white p-5">
+      <div className="w-full rounded bg-white p-5 shadow-md">
         <h2 className="mb-6">{t('details')}</h2>
         <div className="flex flex-col gap-2">
           <TextEntry namespace={'AdminUsers'} label={'id'} value={user.id} />
@@ -135,21 +153,24 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
             setData={(val: string) => setData((prev) => ({ ...prev, roleId: val }))}
           />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'}
+          <TextEntry
+            namespace={'AdminUsers'}
             label={'name'}
             value={data.name}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, name: val }))}
           />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'}
+          <TextEntry
+            namespace={'AdminUsers'}
             label={'firstLastName'}
             value={data.details?.firstLastName}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, details: { ...prev.details, firstLastName: val } }))}
           />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'}
+          <TextEntry
+            namespace={'AdminUsers'}
             label={'secondLastName'}
             value={data.details?.secondLastName}
             editing={isUpdating}
@@ -167,6 +188,22 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
           <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={formatter.format(new Date(user.createdAt as unknown as number))} />
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
+          <AutocompleteWithTitle
+            id=""
+            multiple
+            onChange={(_, val) => {
+              setData((prev) => ({ ...prev, categories: [...prev.categories, val] }));
+            }}
+            options={filteredCategories.map((c) => {
+              return { id: c.id, label: c.name };
+            })}
+            title={t('expert_of')}
+            onDelete={(val) => {
+              setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
+            }}
+            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category')} />}
+            value={data.categories}
+          />
         </div>
       </div>
     </>
@@ -198,7 +235,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       role: true,
       ideas: true,
       details: true,
-      Comment: true
+      Comment: true,
+      categories: true
     }
   });
 
@@ -211,11 +249,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
   const roles = await prisma.role.findMany();
+  const categories = await prisma.category.findMany();
 
   return {
     props: {
       messages,
       roles,
+      categories,
       user: {
         ...user,
         emailVerified: user.emailVerified?.getTime() ?? null,

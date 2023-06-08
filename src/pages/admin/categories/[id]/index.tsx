@@ -67,6 +67,7 @@ const AdminViewCategory = ({ category }: { category: Category }) => {
       </div>
       <div className="w-full rounded">
         <TextEntry label="title" value={name} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setName(val)} />
+        <TextEntry label="color" value={color} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setColor(val)} />
         <CheckboxEntry
           editing={isUpdating}
           namespace={'AdminCategories'}

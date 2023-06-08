@@ -135,6 +135,7 @@ export const usersRouter = createTRPCRouter({
         isBlocked: z.boolean().optional(),
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
+        categories: z.array(z.object({id: z.string(), label: z.string()})).optional(),
         details: z
           .object({
             firstName: z.string().optional(),
@@ -146,7 +147,7 @@ export const usersRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, details, ...data } = input;
+      const { id, details, categories, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
         const userUpdated = await tx.user.update({

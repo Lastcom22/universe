@@ -533,11 +533,12 @@ export const ideasRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        duplicate: z.boolean()
+        duplicate: z.boolean(),
+        createById: z.string()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, duplicate } = input;
+      const { id, duplicate, createById } = input;
       return ctx.prisma.$transaction(async (tx) => {
         
         await tx.idea.update({
@@ -549,6 +550,10 @@ export const ideasRouter = createTRPCRouter({
             id: id
           }
         });
+        // add points to the person who marks the duplicate idea
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-mark-duplicate');
+        // add points (negative points) to the person who posted the duplicate idea
+        await addKarmaPoints(tx, createById, 'k-idea-duplicate');
       });
     }),
   

@@ -5,10 +5,12 @@ import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { api } from '@/utils/api';
+import { useState } from 'react';
+import { useRouter } from 'next/router';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
-
+  const router = useRouter();
   const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
 
   const [loading, setLoading] = useState(false);
@@ -20,6 +22,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
     markAsDuplicate.mutateAsync({
         id: idea.id,
         duplicate: true,
+        createById: idea.createdById
       })
       .then(() => {
         router.reload();
@@ -65,11 +68,16 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         </div>
 
         <div className="mt-5 flex flex-row">
-          <div className="w-1/2 text-xs hover:cursor-pointer" onClick={setDuplicate}>
-            {t('duplicated')}
-            <span className="px-2">
-              <FontAwesomeIcon icon={faCopy} />
-            </span>
+          
+          <div className="w-1/2 text-xs hover:cursor-pointer">
+            {!idea.duplicate &&
+              <div  onClick={setDuplicate}>
+                {t('duplicated')}
+                <span className="px-2">
+                  <FontAwesomeIcon icon={faCopy} />
+                </span>
+              </div>
+            }
           </div>
           <div className="w-1/2 text-end text-xs hover:cursor-pointer">
             {t('inappropriate')}

@@ -29,10 +29,19 @@ export const categoryRouter = createTRPCRouter({
   }),
   update: protectedProcedure.input(z.object({
     id: z.string(),
+    name: z.string(),
+    color: z.string(),
+    contestExclusive: z.boolean(),
+    roomExclusive: z.boolean(),
+    selectable: z.boolean(),
   })).mutation(({ctx, input}) => {
     return ctx.prisma.category.update({
       data: {
-
+        name: input.name,
+        color: input.color,
+        contestExclusive: input.contestExclusive,
+        roomExclusive: input.roomExclusive,
+        selectable: input.selectable,
       },
       where: {
         id: input.id
