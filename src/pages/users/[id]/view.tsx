@@ -28,8 +28,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
-      categories: true,
+      categories: {
+        where: {
+          active: true
+        },
+      },
       ideas: {
+        where: {
+          active: true
+        },
         include: {
           ideaInfo: {
             include: {
@@ -47,6 +54,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       details: true,
       rooms: {
+        where: {
+          active: true
+        },
         include: {
           roomInfo: true
         }

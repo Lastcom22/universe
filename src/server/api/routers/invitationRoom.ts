@@ -51,5 +51,17 @@ export const inivitationRoomRouter = createTRPCRouter({
                     createdAt: new Date()
                 }
             })
-        })
+        }),
+    manage: protectedProcedure
+        .input(
+            z.object({
+                invitationId: z.string()
+            })
+        )
+        .mutation(({ ctx, input }) => {
+            return ctx.prisma.roomInvitation.update({
+                data: {managed: true},
+                where: { id: input.invitationId }
+            })
+        }),
 });

@@ -9,6 +9,9 @@ import { NotificationCode } from '@prisma/client';
 export const commentRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.comment.findMany({
+      where: {
+        active: true
+      },
       include: {
         idea: true,
         user: true
@@ -21,7 +24,8 @@ export const commentRouter = createTRPCRouter({
       return ctx.prisma.$transaction([
         ctx.prisma.comment.findMany({
           where: {
-            ideaId: input.ideaId
+            ideaId: input.ideaId,
+            active: true
           },
           orderBy: {
             createdAt: 'desc'
@@ -138,7 +142,10 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
-        await tx.comment.delete({
+        await tx.comment.update({
+          data: {
+            active: true
+          },
           where: {
             id: commentId
           }
@@ -176,8 +183,6 @@ export const commentRouter = createTRPCRouter({
 
       return ctx.prisma.$transaction(async (tx) => {
 
-      
-        console.log("ENTROOOOOOOOOOOOOOOO IGNORAR")
         // if the contribution is written by s/else and is my idea
         if (commentUserId !== ideaUserId && ideaUserId === ctx.session.user.id) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-ignore-other-contribution')
@@ -202,7 +207,8 @@ export const commentRouter = createTRPCRouter({
     .query(({ ctx, input }) => {
       return ctx.prisma.comment.findMany({
         where: {
-          userId: input.userId
+          userId: input.userId,
+          active: true
         },
         include: {
           user: true

@@ -173,6 +173,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     by: ['state'],
     _count: {
       state: true
+    },
+    where: {
+      active: true
     }
   });
 

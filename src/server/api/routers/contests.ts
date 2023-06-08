@@ -42,7 +42,7 @@ export const contestRouter = createTRPCRouter({
     )
     .query(({ ctx, input }) => {
       return ctx.prisma.contest.findMany({
-        where: input?.filters,
+        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
         include: {
           contestInfo: true,
           ideas: {
@@ -169,11 +169,11 @@ export const contestRouter = createTRPCRouter({
           objectId: contestCreated.id,
           objectType: 'Contest',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
         return contestCreated;
       });
     }),
-    update: protectedProcedure
+  update: protectedProcedure
     .input(
       z.object({
         languagesInfo: z.array(
@@ -233,9 +233,9 @@ export const contestRouter = createTRPCRouter({
             }
           : contest;
       return ctx.prisma.$transaction(async (tx) => {
-        const contestDb = await tx.contest.findUnique({where: {id: id}})
-        await tx.contestToLanguage.deleteMany({where: {contestId: id}})
-        const contestUpdated = await tx.contest.update({ data: contestWithRoom, where: {id: id} });
+        const contestDb = await tx.contest.findUnique({ where: { id: id } });
+        await tx.contestToLanguage.deleteMany({ where: { contestId: id } });
+        const contestUpdated = await tx.contest.update({ data: contestWithRoom, where: { id: id } });
         await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(contestDb),
@@ -243,7 +243,7 @@ export const contestRouter = createTRPCRouter({
           objectId: contestUpdated.id,
           objectType: 'Contest',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
         return contestUpdated;
       });
     }),
@@ -255,7 +255,7 @@ export const contestRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
-        const deleted = tx.contest.delete({ where: { id: input.id } });
+        const deleted = tx.contest.update({ data: { active: false }, where: { id: input.id } });
         await createObjectLog({
           tx: tx,
           oldFields: { id: input.id },
@@ -263,7 +263,7 @@ export const contestRouter = createTRPCRouter({
           objectId: input.id,
           objectType: 'Contest',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
         return deleted;
       });
     })

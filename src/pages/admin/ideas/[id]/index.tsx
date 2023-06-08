@@ -186,8 +186,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
-  const languages = await prisma.language.findMany();
-  const categories = await prisma.category.findMany();
+  const languages = await prisma.language.findMany({where: {active: true}});
+  const categories = await prisma.category.findMany({where: {active: true}});
 
   return {
     props: {

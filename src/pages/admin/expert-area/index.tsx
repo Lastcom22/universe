@@ -14,7 +14,6 @@ import RevisionModal, { type FullIdea } from './RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import ShieldIcon from '@mui/icons-material/Shield';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
-import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import { api } from '@/utils/api';
@@ -239,6 +238,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
 
   const ideas = await prisma.idea.findMany({
+    where: {
+      active: true
+    },
     include: {
       ideaInfo: {
         include: {

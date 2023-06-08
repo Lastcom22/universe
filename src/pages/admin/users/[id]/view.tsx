@@ -252,7 +252,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
   const roles = await prisma.role.findMany();
-  const categories = await prisma.category.findMany();
+  const categories = await prisma.category.findMany({where: {active: true}});
 
   return {
     props: {

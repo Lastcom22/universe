@@ -41,38 +41,38 @@ model Session {
 }
 
 model User {
-  id                        String             @id @default(cuid())
-  name                      String?
-  email                     String?            @unique
-  emailVerified             DateTime?
-  image                     String?
-  roleId                    String?
-  role                      Role?              @relation(fields: [roleId], references: [id])
-  permissions               Permission[]
-  anonymous                 Boolean            @default(false)
-  confirmed                 Boolean            @default(false)
-  isBlocked                 Boolean            @default(false)
-  createdAt                 DateTime           @default(now())
-  updatedAt                 DateTime           @default(now()) @updatedAt
-  accounts                  Account[]
-  Comment                   Comment[]
-  createdByIdea             Idea[]             @relation("createdByIdea")
-  updatedByIdea             Idea[]             @relation("updatedByIdea")
-  subscriptions             IdeaSubscription[]
-  IdeaToUser                IdeaToUser[]
-  sessions                  Session[]
-  details                   UserDetails?
-  ideas                     Idea[]             @relation("ideaAuthors")
-  rooms                     Room[]
-  categories                Category[]
-  languages                 Language[]
-  roomInvitation            RoomInvitation[]
-  valueExtraFields          ValueExtraField[]
-  notifications             NotificationUser[]
-  revisions                 ExpertAnswer[]
-  totalKarma                Int                @default(0)
-  karmaHistoric             UserToKarma[]
-  ideaLogs                  IdeaLog[]
+  id               String             @id @default(cuid())
+  name             String?
+  email            String?            @unique
+  emailVerified    DateTime?
+  image            String?
+  roleId           String?
+  role             Role?              @relation(fields: [roleId], references: [id])
+  permissions      Permission[]
+  anonymous        Boolean            @default(false)
+  confirmed        Boolean            @default(false)
+  isBlocked        Boolean            @default(false)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @default(now()) @updatedAt
+  accounts         Account[]
+  Comment          Comment[]
+  createdByIdea    Idea[]             @relation("createdByIdea")
+  updatedByIdea    Idea[]             @relation("updatedByIdea")
+  subscriptions    IdeaSubscription[]
+  IdeaToUser       IdeaToUser[]
+  sessions         Session[]
+  details          UserDetails?
+  ideas            Idea[]             @relation("ideaAuthors")
+  rooms            Room[]
+  categories       Category[]
+  languages        Language[]
+  roomInvitation   RoomInvitation[]
+  valueExtraFields ValueExtraField[]
+  notifications    NotificationUser[]
+  revisions        ExpertAnswer[]
+  totalKarma       Int                @default(0)
+  karmaHistoric    UserToKarma[]
+  ideaLogs         IdeaLog[]
 
   objectLogs                ObjectLog[]
   notificationsToBeNotified Notification[]
@@ -162,8 +162,9 @@ model Idea {
   valueExtraField   ValueExtraField[]
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
-  featured          Boolean     @default(false)
-  duplicate         Boolean     @default(false)
+  featured          Boolean             @default(false)
+  duplicate         Boolean             @default(false)
+  active            Boolean             @default(true)
 }
 
 model IdeaToLanguage {
@@ -206,6 +207,7 @@ model Comment {
   idea   Idea   @relation(fields: [ideaId], references: [id])
 
   createdAt DateTime @default(now())
+  active            Boolean             @default(true)
 }
 
 model Language {
@@ -258,6 +260,7 @@ model Contest {
   room             Room?               @relation(fields: [roomId], references: [id])
   ideas            IdeaToContest[]
   categories       Category[]
+  active            Boolean             @default(true)
 }
 
 model ContestToLanguage {
@@ -295,6 +298,7 @@ model Category {
   contests         Contest[]
   rooms            Room[]
   users            User[]
+  active            Boolean             @default(true)
 }
 
 model Room {
@@ -308,6 +312,7 @@ model Room {
   ideas           Idea[]
   users           User[]
   roomInvitations RoomInvitation[]
+  active            Boolean             @default(true)
 }
 
 model RoomInvitation {
@@ -320,6 +325,8 @@ model RoomInvitation {
 
   room   Room   @relation(fields: [roomId], references: [id])
   roomId String
+
+  managed Boolean @default(false)
 }
 
 model RoomToLanguage {
@@ -458,7 +465,7 @@ model ObjectLog {
 model Notification {
   id String @id @default(cuid())
 
-  active Boolean
+  active            Boolean             @default(true)
 
   name      String
   code      NotificationCode @unique
@@ -468,6 +475,7 @@ model Notification {
 
   info NotificationToLanguage[]
   sent NotificationUser[]
+  
 }
 
 model NotificationToLanguage {
@@ -592,6 +600,7 @@ model Page {
   widgets         PageToWidget[]
   repositoryItems PageRepositoryItem[]
   categories      PageRepositoryCategory[]
+  active            Boolean             @default(true)
 }
 
 enum PageRepositoryItemType {
@@ -616,6 +625,7 @@ model PageRepositoryItem {
   attachments  PageRepositoryItemAttachment[]
   translations PageItemToTranslation[]
   categories   PageRepositoryItemCategory[]
+  active            Boolean             @default(true)
 }
 
 model PageRepositoryItemCategory {
@@ -633,6 +643,7 @@ model PageRepositoryCategory {
   pageId          String
   page            Page                              @relation(fields: [pageId], references: [id])
   repositoryItems PageRepositoryItemCategory[]
+  active            Boolean             @default(true)
 }
 
 model RepositoryCategoryToTranslation {
@@ -698,6 +709,7 @@ model CmsMenuItem {
   parent       CmsMenuItem?              @relation("parent", fields: [parentId], references: [id])
   children     CmsMenuItem[]             @relation("parent")
   translations CmsMenuItemTranslations[]
+  active            Boolean             @default(true)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
@@ -742,7 +754,7 @@ model ExpertForm {
   id String @id @default(cuid())
 
   name   String
-  active Boolean @default(false)
+  active Boolean @default(true)
 
   type      ExpertFormType       @unique
   questions ExpertFormQuestion[]

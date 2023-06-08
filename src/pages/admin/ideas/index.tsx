@@ -150,6 +150,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminIdeas.messages);
 
   const ideas = await prisma.idea.findMany({
+    where: {
+      active: true
+    },
     include: {
       ideaInfo: {
         include: {
@@ -162,7 +165,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const totalIdeas = await prisma.idea.count();
+  const totalIdeas = await prisma.idea.count({where: {active: true}});
 
   return {
     props: {

@@ -69,7 +69,8 @@ const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea, updateIdea: (idea: F
     update.mutateAsync({
       id: idea.id,
       statusId: lifeCycle,
-      categoryId: category
+      categoryId: category,
+      createdById: idea.createdById
     })
     .then(() => {
       updateIdea({

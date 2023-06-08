@@ -122,6 +122,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCategories.messages);
 
   const categories = await prisma.category.findMany({
+    where: {
+      active: true,
+    },
     include: {
       _count: {
         select: {

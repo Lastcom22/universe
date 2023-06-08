@@ -5,7 +5,7 @@ import addKarmaPoints from '@/utils/karma/karma-points';
 import { IdeaState } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import { NotificationCode } from '@prisma/client';
-import createNotification from '@/utils/notifications/createNotifications'
+import createNotification from '@/utils/notifications/createNotifications';
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -40,7 +40,6 @@ export const ideasRouter = createTRPCRouter({
                             )
                             .optional()
                         })
-
                       })
                       .optional(),
                     statusId: z.string().optional()
@@ -65,11 +64,15 @@ export const ideasRouter = createTRPCRouter({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
           orderBy: input?.sort ?? undefined,
-          where: input?.filters ?? undefined,
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
           include: {
             category: true,
             status: true,
-            comments: true,
+            comments: {
+              where: {
+                active: true
+              }
+            },
             userInteractions: true,
             createdBy: true,
             authors: true,
@@ -95,7 +98,11 @@ export const ideasRouter = createTRPCRouter({
       include: {
         category: true,
         status: true,
-        comments: true,
+        comments: {
+          where: {
+            active: true
+          }
+        },
         userInteractions: true,
         createdBy: true,
         authors: true,
@@ -145,11 +152,15 @@ export const ideasRouter = createTRPCRouter({
     .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([
         ctx.prisma.idea.findMany({
-          where: input?.filters ?? undefined,
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
           include: {
             category: true,
             status: true,
-            comments: true,
+            comments: {
+              where: {
+                active: true
+              }
+            },
             userInteractions: true,
             createdBy: true,
             authors: true,
@@ -175,7 +186,11 @@ export const ideasRouter = createTRPCRouter({
       include: {
         category: true,
         status: true,
-        comments: true,
+        comments: {
+          where: {
+            active: true
+          }
+        },
         userInteractions: true,
         createdBy: true,
         authors: true,
@@ -198,7 +213,7 @@ export const ideasRouter = createTRPCRouter({
         listExtraFields: z.array(
           z.object({
             ideaExtraFieldId: z.string(),
-            value: z.string(),
+            value: z.string()
           })
         ),
         languagesInfo: z.array(
@@ -278,13 +293,13 @@ export const ideasRouter = createTRPCRouter({
 
       const ideaWithRoom = roomId
         ? {
-          ...idea,
-          Room: {
-            connect: {
-              id: roomId
+            ...idea,
+            Room: {
+              connect: {
+                id: roomId
+              }
             }
           }
-        }
         : idea;
       return ctx.prisma.$transaction(async (tx) => {
         const ideaCreated = await tx.idea.create({
@@ -302,13 +317,13 @@ export const ideasRouter = createTRPCRouter({
           userId: ctx.session.user.id
         });
 
-        if(roomId){
+        if (roomId) {
           await createNotification({
             tx: tx,
             notificationCodes: [NotificationCode.CreateIdeaInRoom],
             objectId: roomId,
-            objectType: "room"
-          })
+            objectType: 'room'
+          });
         }
         await tx.valueExtraField.createMany({
           data: listExtraFields.map((data) => {
@@ -316,8 +331,9 @@ export const ideasRouter = createTRPCRouter({
               ideaExtraFieldId: data.ideaExtraFieldId,
               ideaId: ideaCreated.id,
               value: data.value
-            } 
-          })})
+            };
+          })
+        });
 
         return ideaCreated;
       });
@@ -338,14 +354,16 @@ export const ideasRouter = createTRPCRouter({
         listToAddTags: z.array(z.string()),
         listToDeleteAuthors: z.array(z.string()),
         listToAddAuthors: z.array(z.string()),
-        listExtraFields: z.array(
-          z.object({
-            ideaId: z.string(),
-            ideaExtraFieldId: z.string(),
-            value: z.string(),
-            id: z.string().optional(),
-          })
-        ).optional(),
+        listExtraFields: z
+          .array(
+            z.object({
+              ideaId: z.string(),
+              ideaExtraFieldId: z.string(),
+              value: z.string(),
+              id: z.string().optional()
+            })
+          )
+          .optional(),
         languagesInfo: z.array(
           z.object({
             languageId: z.string(),
@@ -358,7 +376,6 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-
       const { id, categoryId, languageId, listExtraFields, contributionId, languagesInfo, ...data } = input;
 
       const idea = {
@@ -414,27 +431,27 @@ export const ideasRouter = createTRPCRouter({
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
         listExtraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
-              where: (data.id ? { id: data.id } : { id: ''}),
-              update: {
-                  ideaExtraField: {
-                      connect: { id: data.ideaExtraFieldId }
-                  },
-                  idea: {
-                      connect: { id: data.ideaId }
-                  },
-                  value: data.value
+            where: data.id ? { id: data.id } : { id: '' },
+            update: {
+              ideaExtraField: {
+                connect: { id: data.ideaExtraFieldId }
               },
-              create: {
-                  ideaExtraField: {
-                      connect: { id: data.ideaExtraFieldId }
-                  },
-                  idea: {
-                      connect: { id: data.ideaId }
-                  },
-                  value: data.value
-              }
-          })
-      })
+              idea: {
+                connect: { id: data.ideaId }
+              },
+              value: data.value
+            },
+            create: {
+              ideaExtraField: {
+                connect: { id: data.ideaExtraFieldId }
+              },
+              idea: {
+                connect: { id: data.ideaId }
+              },
+              value: data.value
+            }
+          });
+        });
 
         const ideaUpdated = await tx.idea.update({
           data: {
@@ -460,12 +477,13 @@ export const ideasRouter = createTRPCRouter({
             ideaInfo: true
           }
         });
-        
+
         if (contributionId) {
           const contribution = await tx.comment.findUniqueOrThrow({
             where: {
               id: contributionId
-            }})
+            }
+          });
 
           await tx.comment.update({
             data: {
@@ -483,7 +501,7 @@ export const ideasRouter = createTRPCRouter({
 
           // add points to contribution creator when it is accepted
           await addKarmaPoints(tx, contribution.userId, 'k-idea-accept-contribution');
-          }
+        }
 
         const returnValue = createIdeaLog({
           tx: tx,
@@ -497,9 +515,8 @@ export const ideasRouter = createTRPCRouter({
           tx: tx,
           notificationCodes: [NotificationCode.AcceptedContributionOnIdea],
           objectId: id,
-          objectType: "idea"
-        }
-        )
+          objectType: 'idea'
+        });
 
         return returnValue;
       });
@@ -558,7 +575,7 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
-        if (input.hasOwnProperty("featured")) {
+        if (input.hasOwnProperty('featured')) {
           await tx.idea.updateMany({
             data: {
               featured: false
@@ -595,8 +612,8 @@ export const ideasRouter = createTRPCRouter({
           tx: tx,
           notificationCodes: [NotificationCode.UpdateIdeaForExperts],
           objectId: input.id,
-          objectType: "idea"
-        })
+          objectType: 'idea'
+        });
 
         await Promise.all(
           input.info
@@ -621,7 +638,7 @@ export const ideasRouter = createTRPCRouter({
       });
     }),
 
-    markAsDuplicate: protectedProcedure
+  markAsDuplicate: protectedProcedure
     .input(
       z.object({
         id: z.string(),
@@ -632,9 +649,7 @@ export const ideasRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       const { id, duplicate, createById } = input;
       return ctx.prisma.$transaction(async (tx) => {
-        
         await tx.idea.update({
-          
           data: {
             duplicate: duplicate
           },
@@ -647,6 +662,5 @@ export const ideasRouter = createTRPCRouter({
         // add points (negative points) to the person who posted the duplicate idea
         await addKarmaPoints(tx, createById, 'k-idea-duplicate');
       });
-    }),
-  
-  });
+    })
+});

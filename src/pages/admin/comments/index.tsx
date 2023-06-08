@@ -136,6 +136,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminComments.messages);
 
   const comments = await prisma.comment.findMany({
+    where: {
+      active: true
+    },
     include: {
       idea: {
         include: {

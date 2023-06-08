@@ -9,7 +9,7 @@ const Header = ({ empty, unauthorized }: { empty?: boolean, unauthorized?:boolea
 
   return (
     <div className="flex w-full justify-items-center ">
-      <div className="flex flex-row  m-auto flex-row flex w-full max-w-6xl max-sm:hidden">
+      <div className="flex flex-row m-auto w-full max-w-6xl max-sm:hidden">
         {/* logo */}
         <Box
           sx={{
@@ -24,7 +24,7 @@ const Header = ({ empty, unauthorized }: { empty?: boolean, unauthorized?:boolea
           </Box>
         </Box>
 
-        <Box sx={{ flexGrow: 1 ,display:{xs:'none',lg:'flex'} ,justifyContent:"center"}} >
+        <Box sx={{ flexGrow: 1 ,display:{xs:'none',lg:'flex'} ,justifyContent:"space-around"}} >
         {!empty && <MenuList/>}
         
         

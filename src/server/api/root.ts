@@ -1,5 +1,4 @@
 import { createTRPCRouter } from "@/server/api/trpc";
-import { exampleRouter } from "@/server/api/routers/example";
 import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
 import { lifeCycleRouter } from "./routers/lifeCycle";
@@ -34,7 +33,6 @@ import { notificationUserRouter } from "./routers/notificationUser";
  * All routers added in /api/routers should be manually added here.
  */
 export const appRouter = createTRPCRouter({
-  example: exampleRouter,
   users: usersRouter,
   ideas: ideasRouter,
   lifeCycle: lifeCycleRouter,

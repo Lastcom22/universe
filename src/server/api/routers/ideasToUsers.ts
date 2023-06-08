@@ -10,8 +10,7 @@ export const ideaToUserRouter = createTRPCRouter({
     return ctx.prisma.ideaToUser.findMany({
       include: {
         idea: true,
-        user: true,
-        
+        user: true,        
       }
     });
   }),
