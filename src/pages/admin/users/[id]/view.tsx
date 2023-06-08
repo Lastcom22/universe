@@ -7,7 +7,6 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { Avatar, FormControl, InputLabel, MenuItem, Select, TextField } from '@mui/material';
 import type { Comment, Role } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
@@ -16,91 +15,9 @@ import { usePathname } from 'next/navigation';
 import { useMemo, useState, type ReactElement } from 'react';
 import { type FullUser } from '..';
 import Admin from '../..';
-import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-
-const TextEntry = ({
-  label,
-  value,
-  editing,
-  setData
-}: {
-  label: string;
-  value: number | string | null;
-  editing?: boolean;
-  setData?: (val: string) => void;
-}) => {
-  const t = useTranslations('AdminUsers');
-
-  return (
-    <div className="flex w-full">
-      <span className="mr-2 font-bold">{t(label)}:</span>
-      {editing ? (
-        <>
-          <TextField value={value} onChange={(ev) => setData?.(ev.target.value)} label={t(label)} />
-        </>
-      ) : (
-        <span>{value}</span>
-      )}
-    </div>
-  );
-};
-const SelectEntry = ({
-  label,
-  value,
-  options,
-  editing,
-  setData
-}: {
-  label: string;
-  value: string | null;
-  options: AutocompleteInput[];
-  editing?: boolean;
-  setData?: (val: string) => void;
-}) => {
-  const t = useTranslations('AdminUsers');
-
-  return (
-    <div className="flex w-full">
-      <span className="mr-2 font-bold">{t(label)}:</span>
-      {editing ? (
-        <>
-          <FormControl fullWidth>
-            <InputLabel id={`${label}-label`}>{t(label)}</InputLabel>
-            <Select
-              labelId={`${label}-label`}
-              id={`${label}`}
-              value={value}
-              label={t(label)}
-              onChange={(ev) => {
-                setData?.(ev.target.value as string);
-              }}
-            >
-              {options.map((item) => {
-                return (
-                  <MenuItem key={item.id} value={item.id}>
-                    {item.label}
-                  </MenuItem>
-                );
-              })}
-            </Select>
-          </FormControl>
-        </>
-      ) : (
-        <span>{options.find((opt) => opt.id === value)?.label ?? ''}</span>
-      )}
-    </div>
-  );
-};
-const AvatarEntry = ({ label, value }: { label: string; value: string | null }) => {
-  const t = useTranslations('AdminUsers');
-
-  return (
-    <div className="flex w-full">
-      <span className="mr-2 align-middle font-bold">{t(label)}:</span>
-      <Avatar src={value ?? ''} />
-    </div>
-  );
-};
+import TextEntry from '@/components/ui-component/Admin/TextEntry';
+import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
+import AvatarEntry from '@/components/ui-component/Admin/AvatarEntry';
 
 const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] }; roles: Role[] }) => {
   const t = useTranslations('AdminUsers');
@@ -204,9 +121,9 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
         />
       </div>
       <div className="w-full rounded bg-white p-5">
-        <h2 className="mb-5">{t('details')}</h2>
+        <h2 className="mb-6">{t('details')}</h2>
         <div className="flex flex-col gap-2">
-          <TextEntry label={'id'} value={user.id} />
+          <TextEntry namespace={'AdminUsers'} label={'id'} value={user.id} />
           <hr />
           <AvatarEntry label={'avatar'} value={user.details?.image ?? user.image} />
           <hr />
@@ -218,38 +135,38 @@ const AdminViewUser = ({ user, roles }: { user: FullUser & { Comment: Comment[] 
             setData={(val: string) => setData((prev) => ({ ...prev, roleId: val }))}
           />
           <hr className=" " />
-          <TextEntry
+          <TextEntry namespace={'AdminUsers'}
             label={'name'}
             value={data.name}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, name: val }))}
           />
           <hr className=" " />
-          <TextEntry
+          <TextEntry namespace={'AdminUsers'}
             label={'firstLastName'}
             value={data.details?.firstLastName}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, details: { ...prev.details, firstLastName: val } }))}
           />
           <hr className=" " />
-          <TextEntry
+          <TextEntry namespace={'AdminUsers'}
             label={'secondLastName'}
             value={data.details?.secondLastName}
             editing={isUpdating}
             setData={(val: string) => setData((prev) => ({ ...prev, details: { ...prev.details, secondLastName: val } }))}
           />
           <hr className=" " />
-          <TextEntry label={'activation_link'} value={!user.emailVerified ? activationLink : t('verified')} />
+          <TextEntry namespace={'AdminUsers'} label={'activation_link'} value={!user.emailVerified ? activationLink : t('verified')} />
           <hr className=" " />
-          <TextEntry label={'email'} value={user.email} />
+          <TextEntry namespace={'AdminUsers'} label={'email'} value={user.email} />
           <hr className=" " />
-          <TextEntry label={'ideas'} value={user.ideas.length} />
+          <TextEntry namespace={'AdminUsers'} label={'ideas'} value={user.ideas.length} />
           <hr className=" " />
-          <TextEntry label={'comments'} value={user.Comment.length} />
+          <TextEntry namespace={'AdminUsers'} label={'comments'} value={user.Comment.length} />
           <hr className=" " />
-          <TextEntry label={'createdAt'} value={formatter.format(new Date(user.createdAt as unknown as number))} />
+          <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={formatter.format(new Date(user.createdAt as unknown as number))} />
           <hr className=" " />
-          <TextEntry label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
+          <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
         </div>
       </div>
     </>

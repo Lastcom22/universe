@@ -1,7 +1,7 @@
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { api } from '@/utils/api';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -12,6 +12,9 @@ import { type NotificationLanguageInputInfo } from './NotificationUtils';
 import { Checkbox } from '@mui/material';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import { type NotificationCode } from '@prisma/client';
+import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
 
 const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('Notification');
@@ -22,7 +25,11 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
 
   const { data: notification, isLoading } = api.notification.getById.useQuery({ id: id });
   const { data: languageData } = api.language.getAll.useQuery();
+  const { data: usersData } = api.users.getAll.useQuery();
   const updateNotificationMutation = api.notification.update.useMutation();
+
+  const [userQuery, setUserQuery] = useState<string>();
+  const [autoCompleteUserValue, setAutoCompleteUserValue] = useState<AutocompleteInput[]>([]);
 
   const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>(
     notification?.info.map((info) => {
@@ -119,6 +126,25 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
       .finally(() => setLoading(false));
   };
 
+  const queryOptions: SelectInput[] = useMemo(() => {
+    return [
+      { text: t('related_with_idea'), value: 'related_with_idea' },
+      { text: t('related_with_contest'), value: 'related_with_contest' },
+      { text: t('related_with_room'), value: 'related_with_room' },
+      { text: t('select_users'), value: 'select_users' },
+      { text: t('all_users'), value: 'all_users' },
+      { text: t('is_expert'), value: 'is_expert' }
+    ];
+  }, [t]);
+
+  const optionsUsers = useMemo(() => {
+    return (
+      usersData?.[0].map((option) => {
+        return { id: option.id, label: option.email ?? '' };
+      }) ?? []
+    );
+  }, [usersData]);
+
   const isAllowed = checkPermission('update_notification');
   if (isLoading) {
     return <></>;
@@ -159,17 +185,31 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
             type="search"
             placeholder={t('name.description')}
           />
-          <InputText
-            title={t('query.title')}
-            required={true}
-            id="create-notification-query"
-            className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-            type="search"
-            value={query}
-            onChange={(val: string) => setQuery(val)}
-            placeholder={t('query.description')}
-            subtitle={t('query.subtitle')}
-          />
+          <SelectWithTitle
+              title={t('query.title')}
+              label={t('query.description')}
+              required={true}
+              onChange={(val: string) => setUserQuery(val)}
+              className="rounded-md border-2 px-4 focus:outline-none "
+              id="create-notification-query"
+              options={queryOptions}
+              containerClassName="border-b"
+            />
+          {userQuery === 'select_users' && (
+            <AutocompleteWithTitle
+              title={t('users.title')}
+              id="users-of-notifications"
+              value={autoCompleteUserValue}
+              onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                setAutoCompleteUserValue(value as AutocompleteInput[]);
+              }}
+              multiple={true}
+              options={optionsUsers}
+              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+              containerClassName=""
+              subtitle={t('users.subtitle')}
+            />
+          )}
           <div className="flex w-full flex-1 flex-row justify-end">
             <Button
               classButton="w-56 text-white"

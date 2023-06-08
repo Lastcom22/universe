@@ -162,6 +162,7 @@ model Idea {
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
   featured          Boolean     @default(false)
+  duplicate         Boolean     @default(false)
 }
 
 model IdeaToLanguage {

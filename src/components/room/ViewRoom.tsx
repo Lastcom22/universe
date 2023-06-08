@@ -39,7 +39,7 @@ const ViewRoom = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLangua
             <div className="flex w-full max-w-6xl flex-col">
                 <div className="mb-5 flex flex-row">
                     <RoomDetail room={roomData} getLanguageId={getLanguageId} />
-                    <RoomSideBar room={roomData} refetchDataRoom={() => {refetch}} getLanguageId={getLanguageId} />
+                    <RoomSideBar room={roomData} refetchDataRoom={refetch} getLanguageId={getLanguageId} />
                 </div>
                 <div className='mt-14'>
                     <div className='my-6'>

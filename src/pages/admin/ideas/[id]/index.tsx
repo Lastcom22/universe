@@ -4,7 +4,7 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { Tab, Tabs, TextField } from '@mui/material';
+import { Tab, Tabs } from '@mui/material';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactElement } from 'react';
@@ -14,45 +14,60 @@ import TabPanel from '@/components/ui-component/TabPanel';
 import type { FullIdea } from '..';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import parse from 'html-react-parser';
+import { useRouter } from 'next/router';
+import TextEntry from '@/components/ui-component/Admin/TextEntry';
+import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
+import CheckboxEntry from '@/components/ui-component/Admin/CheckboxEntry';
 
-const TextEntry = ({
-  label,
-  value,
-  editing,
-  setData
+const AdminViewIdea = ({
+  idea,
+  languages,
+  categories
 }: {
-  label: string;
-  value: number | string | null;
-  editing?: boolean;
-  setData?: (val: string) => void;
+  idea: FullIdea & { category: Category; createdBy: User };
+  languages: Language[];
+  categories: Category[];
 }) => {
-  const t = useTranslations('AdminUsers');
-
-  return (
-    <div className="flex w-full">
-      <span className="mr-2 font-bold">{t(label)}:</span>
-      {editing ? (
-        <>
-          <TextField value={value} onChange={(ev) => setData?.(ev.target.value)} label={t(label)} />
-        </>
-      ) : (
-        <span>{value}</span>
-      )}
-    </div>
-  );
-};
-
-const AdminViewUser = ({ idea }: { idea: FullIdea & { category: Category; createdBy: User } }) => {
-  const t = useTranslations('AdminUsers');
+  const t = useTranslations('AdminIdeas');
   const [isUpdating, setIsUpdating] = useState(false);
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const translate = useLocalizeOrDefault();
   const [tab, setTab] = useState(0);
-  
+  const router = useRouter();
+
+  const [loading, setLoading] = useState(false);
+
+  const [data, setData] = useState(
+    languages.reduce((acc, lang) => {
+      const ideaInfo = idea.ideaInfo.find((info) => info.languageId === lang.id) ?? { title: '', id: '' };
+      return { ...acc, [lang.abbreviation]: { ...ideaInfo, langId: lang.id, infoId: ideaInfo.id } };
+    }, {} as { [key: string]: { title: string; infoId?: string; langId: string } })
+  );
+  const [category, setCategory] = useState(idea.categoryId);
+  const [featured, setFeatured] = useState(idea.featured);
+
   const update = api.ideas.update.useMutation();
 
   const save = () => {
-    setIsUpdating(false);
+    setLoading(true);
+    update
+      .mutateAsync({
+        id: idea.id,
+        categoryId: category,
+        featured: featured,
+        info: Object.values(data),
+        createdById: idea.createdById
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+      .finally(() => {
+        setIsUpdating(false);
+        setLoading(false);
+      });
   };
 
   const translated = translate<IdeaToLanguage & { language: Language }>(idea);
@@ -63,6 +78,7 @@ const AdminViewUser = ({ idea }: { idea: FullIdea & { category: Category; create
         {!isUpdating ? (
           <Button
             label={t('edit')}
+            disabled={loading}
             onClick={() => {
               setIsUpdating(true);
             }}
@@ -79,19 +95,40 @@ const AdminViewUser = ({ idea }: { idea: FullIdea & { category: Category; create
         </Tabs>
         <TabPanel value={tab} index={0}>
           <div className="flex flex-col gap-2">
-            <TextEntry label={'id'} value={idea.id} />
+            <TextEntry namespace={'AdminIdeas'} label={'id'} value={idea.id} />
             <hr className=" " />
-            <TextEntry label={'title'} value={translated.title} editing={isUpdating} />
+            {Object.keys(data).map((lang) => {
+              const item = data[lang]!;
+              return (
+                <div key={lang}>
+                  <h3>{lang}</h3>
+                  <TextEntry namespace={'AdminIdeas'}
+                    label={'title'}
+                    value={item.title}
+                    editing={isUpdating}
+                    setData={(val) => setData((prev) => ({ ...prev, [lang]: { ...prev[lang]!, title: val } }))}
+                  />
+                  <hr className=" " />
+                </div>
+              );
+            })}
+            <TextEntry namespace={'AdminIdeas'} label={'createdBy'} value={idea.createdBy.name} className={'mt-2'} />
             <hr className=" " />
-            <TextEntry label={'createdBy'} value={idea.createdBy.name} editing={isUpdating} />
+            <TextEntry namespace={'AdminIdeas'} label={'state'} value={idea.state} />
             <hr className=" " />
-            <TextEntry label={'state'} value={idea.state} />
+            <CheckboxEntry namespace={'AdminIdeas'} label={'feature'} value={featured} editing={isUpdating} setData={(val) => setFeatured(val)} />
             <hr className=" " />
-            <TextEntry label={'category'} value={idea.category.name} editing={isUpdating} />
+            <SelectEntry
+              label={'category'}
+              options={categories.map((c) => ({ label: c.name, id: c.id }))}
+              value={category}
+              setData={(val) => setCategory(val)}
+              editing={isUpdating}
+            />
             <hr className=" " />
-            <TextEntry label={'createdAt'} value={formatter.format(new Date(idea.createdAt as unknown as number))} />
+            <TextEntry namespace={'AdminIdeas'} label={'createdAt'} value={formatter.format(new Date(idea.createdAt as unknown as number))} />
             <hr className=" " />
-            <TextEntry label={'updatedAt'} value={formatter.format(new Date(idea.updatedAt as unknown as number))} />
+            <TextEntry namespace={'AdminIdeas'} label={'updatedAt'} value={formatter.format(new Date(idea.updatedAt as unknown as number))} />
           </div>
         </TabPanel>
         <TabPanel value={tab} index={1}>
@@ -107,9 +144,9 @@ const AdminViewUser = ({ idea }: { idea: FullIdea & { category: Category; create
   );
 };
 
-export default AdminViewUser;
+export default AdminViewIdea;
 
-AdminViewUser.getLayout = function getLayout(page: ReactElement) {
+AdminViewIdea.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
@@ -117,10 +154,10 @@ AdminViewUser.getLayout = function getLayout(page: ReactElement) {
   );
 };
 
-AdminViewUser.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
+AdminViewIdea.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, AdminViewUser.messages);
+  const messages = await getUserLocaleMessages(context, AdminViewIdea.messages);
 
   const { id } = context.query;
 
@@ -149,9 +186,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+  const languages = await prisma.language.findMany();
+  const categories = await prisma.category.findMany();
+
   return {
     props: {
       messages,
+      languages,
+      categories,
       idea: {
         ...idea,
         createdAt: idea.createdAt.getTime(),

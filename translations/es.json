@@ -83,7 +83,11 @@
     "latitude": "Latitud",
     "longitude": "Longitud",
     "add_city": "Añadir Ciudad",
-    "country": "País"
+    "country": "País",
+    "add_new_question": "Añadir nueva pregunta",
+    "weight": "Peso",
+    "create_new_field": "Crear nueva opción",
+    "deactivate": "Desactivar"
   },
   "Ideation": {
     "featured_idea": "Idea destacada",
@@ -611,10 +615,13 @@
     "update_room_error": "Ocurrió un error actualizando la sala, por favor pruebe otra vez."
   },
   "ViewRoom": {
+    "room_member_added": "Se ha añadido un miembro",
+    "room_left": "Has abandonado la sala",
     "sidebar": {
       "ideas": "Ideas:",
       "users": "Usuarios",
       "see-all": "Ver todos",
+      "see-less": "Ver menos",
       "contest": "Concurso",
       "addParticipant": "Añadir",
       "addPartitcipantsTitle": "Añadir participantes",
@@ -796,14 +803,6 @@
       "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
     }
   },
-  "AdminConfig": {
-    "add_new_question": "Añadir nueva pregunta",
-    "weight": "Peso",
-    "name": "Nombre",
-    "create_new_field": "Crear nueva opción",
-    "activate": "Activar",
-    "deactivate": "Desactivar"
-  },
   "AdminExpertArea": {
     "category": "Categoría",
     "general": "General",
@@ -825,7 +824,8 @@
     "all_revisions": "Todas las evaluaciones",
     "total_score": "Puntuación Total",
     "invalid_idea": "Idea Invalida",
-    "answers": "Respuestas"
+    "answers": "Respuestas",
+    "status": "Estado"
   },
   "Cms": {
     "open_link": "Abrir enlace",
@@ -903,5 +903,29 @@
   },
   "UserInfo": {
     "member-date": "Miembro desde"
+  },
+  "AdminIdeas": {
+    "id": "Id",
+    "title": "Titulo",
+    "createdBy": "Creado por",
+    "state": "Estado del ciclo de vida",
+    "category": "Categoria",
+    "createdAt": "Fecha de creación",
+    "updatedAt": "Última modificación",
+    "details": "Detalles",
+    "content": "Contenido",
+    "attachment": "Adjuntos",
+    "edit": "Editar",
+    "save":"Guardar cambios",
+    "feature": "Destacar"
+  },
+  "AdminCategories": {
+    "add": "Añadir",
+    "title": "Categoria",
+    "color": "Color",
+    "contest_exclusive": "Exclusiva para concursos",
+    "room_exclusive": "Exclusiva para salas",
+    "selectable": "Seleccionable",
+    "ideas": "Ideas"
   }
 }
