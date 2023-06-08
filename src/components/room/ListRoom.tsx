@@ -47,7 +47,7 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     const viewing = elementsPerPage * (currentPage + 1);
 
     return (
-        <div className="w-full max-w-6xl">
+        <div className="w-full max-w-6xl max-sm:max-w-none max-sm:w-80">
             <SelectWithTitle
                 title={t("filterOfPolicyAccess")}
                 label={t("filterOfPolicyAccess")}
@@ -58,7 +58,7 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
                 required={false}
                 options={filterOptions}
             />
-            <div className="grid gap-x-4 gap-y-12 grid-cols-2">
+            <div className="grid gap-x-4 gap-y-12 grid-cols-2 max-sm:grid-cols-1">
                 {rooms.map((room) => {
                     const invitationsOfRoom = invitationList?.filter((invitation) => invitation.roomId === room.id)
                     return <RoomCard key={`room-${room.id}`} room={room as RoomProps} invitations={invitationsOfRoom} getLanguageId={getLanguageId} />

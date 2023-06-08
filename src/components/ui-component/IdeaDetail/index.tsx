@@ -12,9 +12,9 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
 
   return (
     <>
-      <div className="mr-5 flex w-3/4 flex-col">
-        <h2 className="mb-5 w-1/4 text-xl">{ideaInfo?.title}</h2>
-        <div className="bg-white shadow-md">
+      <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
+        <h2 className="mb-5 w-1/4 text-xl ">{ideaInfo?.title}</h2>
+        <div className="bg-white shadow-md max-sm:mt-7">
           {idea.image ? (
             <Image alt={ideaInfo?.title ?? ''} src={idea.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
           ) : idea.category.image ? (
@@ -62,6 +62,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           <div className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
             <FontAwesomeIcon icon={faFile} className='pr-2'/>
             {t('attachments')}
+            
           </div>
         </div>
       </div>

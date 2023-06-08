@@ -60,7 +60,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
 
     return (
         <>
-            <ul className="mb-10 border-t-2 border-l-2 flex list-none">
+            <ul className="mb-10 border-t-2 border-l-2 flex list-none max-sm:flex-wrap gap-y-2 w-full">
                 <StyledBadge className="basis-1/5 border-r-2" badgeContent={user.ideas.length}>
                     <Tab label={t('tab.ideas')} onClick={setSection} section={section} sectionTarget={Sections.ideas} />
                 </StyledBadge>

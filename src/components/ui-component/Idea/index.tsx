@@ -48,7 +48,7 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner, fullWidth}: IdeaProps) => 
 			{fullWidth && (
 				<div className="shadow-md rounded-lg border hover:shadow-lg">
 					<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
-						<div className='grid grid-cols-2 gap-4'>
+						<div className='grid grid-cols-2 gap-4 '>
 							<div className='h-60 overflow-hidden relative'>
 								<div>
 									<div className='bg-red-700 justify-items-end text-white py-2 px-2' >
@@ -98,7 +98,7 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner, fullWidth}: IdeaProps) => 
 					</div>
 
 					<div className="flex flex-row rounded-b bg-background h-18 border-t">
-						<div className="flex flex-row items-center text-center basis-1/2">
+						<div className="flex flex-row items-center text-center basis-1/2 max-sm:basis-1/3">
 							
 							<NameWithInitial name={idea.createdBy?.name || ''} onlyInitial />
 						</div>

@@ -128,6 +128,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
     <>
       <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={user?.name ?? ''} disabled />
       <InputText
+      className='max-sm: justify-center'
         id={'user-email-inpt'}
         title={t('email')}
         type={'email'}
@@ -136,6 +137,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         onChange={updateEmail}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-firstName-inpt'}
         title={t('name')}
         type={'text'}
@@ -143,6 +145,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         onChange={updateName}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-firstLastName-inpt'}
         title={t('lastname')}
         type={'text'}
@@ -150,6 +153,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         onChange={updateFirstLastName}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-secondLastName-inpt'}
         title={t('second-lastname')}
         type={'text'}
@@ -171,6 +175,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
       <div className="flex w-full justify-end">
         <Button classButton='text-white' label={t('save')} onClick={doSave} />
       </div>
+      
     </>
   );
 };

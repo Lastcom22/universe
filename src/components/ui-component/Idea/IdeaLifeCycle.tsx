@@ -16,13 +16,13 @@ interface Props {
 
 const IdeaLifeCycle = ({currentCycle, groupCycles, detailView, size, avatarSize, statusSize, width} : Props ) => {
 	return (
-		<div className="flex flex-wrap flex-row items-center text-center basis-1/2 p-2">
+		<div className="flex flex-wrap flex-row items-center text-center basis-1/2 p-2 max-sm:ml-3">
 			<div className={`${width ? 'w-1/4' : 'w-2/4'}`}>
 				<div className={`${detailView ? `${avatarSize ?? "h-10 w-10 py-2 "}`:'h-6 w-6'} rounded-full text-white bg-teal-600 m-1 text-center`}>A</div>
 			</div>
 			<div className={`${width ? 'w-3/4' : 'w-2/4'} flex flex-col`}>
 				<p className="text-xs m-1 text-left">{currentCycle}</p>
-				<div className="flex flex-wrap flex-row items-center">
+				<div className="flex flex-wrap flex-row items-center ">
 					{groupCycles.map((group, index) => {
 						return (
 							<div key={group?.id} className="flex flex-row align-center items-center">

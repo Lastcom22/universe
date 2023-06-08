@@ -62,6 +62,10 @@
     }
   },
   "AdminConfig":{
+    "add_new_question": "Añadir nueva pregunta",
+    "weight": "Peso",
+    "create_new_field": "Crear nueva opción",
+    "deactivate": "Desactivar",
     "add_tag": "Añadir Etiqueta",
     "add_language": "Añadir Idioma",
     "save_tag": "Guardar",
@@ -385,6 +389,11 @@
     }
   },
   "Contest": {
+    "buttonLink":"Crea un concurso",
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    },
     "ideaCounter": "Ideas ",
     "finished": "Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
@@ -572,6 +581,10 @@
     "title": "Roles"
   },
   "Room": {
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    },
     "title": {
       "title": "Título"
     },
@@ -804,14 +817,6 @@
     "link": {
       "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
     }
-  },
-  "AdminConfig": {
-    "add_new_question": "Añadir nueva pregunta",
-    "weight": "Peso",
-    "name": "Nombre",
-    "create_new_field": "Crear nueva opción",
-    "activate": "Activar",
-    "deactivate": "Desactivar"
   },
   "AdminExpertArea": {
     "category": "Categoría",

@@ -77,7 +77,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
 
     return (
         <>
-            <div className="flex w-1/4 rounded flex-col pt-5 pb-8">
+            <div className="flex w-1/4 rounded flex-col pt-5 pb-8 max-sm:w-full flex-row">
                 <div className='flex justify-end mb-7'>
                     <Tooltip title="edit room">
                         <Link href={`/rooms/${room.id}/update`}>
@@ -112,6 +112,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                 </div>
                 <div className='rounded shadow-md bg-white mt-3'>
                     <div className="px-3 ">
+                        <div className='w-full'>
                         <AutocompleteWithTitle
                             title={t('sidebar.addPartitcipantsTitle')}
                             id="room-members"
@@ -126,9 +127,10 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                             containerClassName=""
                             subtitle={t('sidebar.addPartitcipantsDescription')}
                         />
+                        </div>
                         <div className='flex justify-end'>
                             <Button
-                                classButton="w-32 text-white"
+                                classButton="w-32 text-white max-sm:flex justify-center items-center w-full"
                                 label={t("sidebar.addParticipant")}
                                 disabled={loading}
                                 onClick={() => {

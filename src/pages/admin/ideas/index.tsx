@@ -27,13 +27,13 @@ const AdminIdeas = () => {
         orderedFields: ['createdAt']
       },
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });
 
   const columns: GridColDef[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID',  filterable: false, pinnable: true },
     {
       field: 'title',
       headerName: 'Title'
@@ -81,7 +81,7 @@ const AdminIdeas = () => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white " style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}
