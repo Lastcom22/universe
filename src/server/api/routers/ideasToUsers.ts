@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import {  z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
-
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import createNotification from '@/utils/notifications/createNotifications'
+import { NotificationCode } from '@prisma/client';
 
 export const ideaToUserRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -76,6 +77,13 @@ export const ideaToUserRouter = createTRPCRouter({
 
         await addKarmaPoints(tx, idea.createdById, 'k-receive-upvote')
         await addKarmaPoints(tx, ctx.session.user.id, 'k-vote-idea')
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.UpdateIdeaForExperts],
+          objectId: input.id,
+          objectType: "idea"
+        })
 
         return tx.idea.update({
           data: {            

@@ -4,6 +4,8 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { IdeaState } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
+import { NotificationCode } from '@prisma/client';
+import createNotification from '@/utils/notifications/createNotifications'
 
 export const ideasRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -281,6 +283,10 @@ export const ideasRouter = createTRPCRouter({
         const ideaCreated = await tx.idea.create({
           data: { ...ideaWithRoom }
         });
+
+        if (authors.length == 1) {
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
+        }
         await createIdeaLog({
           tx: tx,
           oldFields: '',
@@ -288,6 +294,16 @@ export const ideasRouter = createTRPCRouter({
           ideaId: ideaCreated.id,
           userId: ctx.session.user.id
         });
+
+        if(roomId){
+          await createNotification({
+            tx: tx,
+            notificationCodes: [NotificationCode.CreateIdeaInRoom],
+            objectId: roomId,
+            objectType: "room"
+          })
+        }
+
         return ideaCreated;
       });
     }),
@@ -398,6 +414,9 @@ export const ideasRouter = createTRPCRouter({
           },
           where: {
             id: id
+          },
+          include: {
+            ideaInfo: true
           }
         });
 
@@ -425,6 +444,14 @@ export const ideasRouter = createTRPCRouter({
           ideaId: id,
           userId: ctx.session.user.id
         });
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.AcceptedContributionOnIdea],
+          objectId: id,
+          objectType: "idea"
+        }
+        )
 
         return returnValue;
       });
@@ -495,7 +522,9 @@ export const ideasRouter = createTRPCRouter({
 
           await addKarmaPoints(tx, input.createdById, 'k-featured-idea');
         }
-        await tx.idea.update({
+        const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
+
+        const ideaUpdated = await tx.idea.update({
           data: {
             ...(input.statusId ? { statusId: input.statusId } : {}),
             ...(input.featured ? { featured: input.featured } : {}),
@@ -505,6 +534,21 @@ export const ideasRouter = createTRPCRouter({
             id: input.id
           }
         });
+
+        await createIdeaLog({
+          tx: tx,
+          oldFields: JSON.stringify(oldIdea),
+          newFields: JSON.stringify(ideaUpdated),
+          ideaId: ideaUpdated.id,
+          userId: ctx.session.user.id
+        });
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.UpdateIdeaForExperts],
+          objectId: input.id,
+          objectType: "idea"
+        })
 
         await Promise.all(
           input.info

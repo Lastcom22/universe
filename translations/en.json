@@ -827,7 +827,15 @@
     "invalid_idea": "Invalid idea",
     "total_score": "Total Score",
     "answers": "Answers",
-    "status": "Status"
+    "status": "Status",
+    "grid" : {
+      "title": "Title",
+      "category": "Category",
+      "status": "Status",
+      "createdAt": "Created date",
+      "updatedAt": "Last modification",
+      "actions": "Actions"
+    }
   },
   "Cms": {
     "open_link": "Open Link",

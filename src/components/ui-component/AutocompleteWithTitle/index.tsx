@@ -23,7 +23,8 @@ interface AutocompleteWithTitleProps {
   required?: boolean;
   advice?: JSX.Element;
   onDelete?: (value: AutocompleteInput) => void;
-  isOptionEqualToValue?: (props: AutocompleteInput, value: AutocompleteInput) => boolean
+  isOptionEqualToValue?: (props: AutocompleteInput, value: AutocompleteInput) => boolean;
+  disabled?: boolean
 }
 
 const AutocompleteWithTitle = React.forwardRef(
@@ -40,7 +41,8 @@ const AutocompleteWithTitle = React.forwardRef(
     required,
     advice,
     onDelete,
-    isOptionEqualToValue
+    isOptionEqualToValue,
+    disabled
   }: AutocompleteWithTitleProps) => {
     return (
       <div className={`my-5 w-full ${containerClassName ?? ''}`}>
@@ -55,7 +57,7 @@ const AutocompleteWithTitle = React.forwardRef(
           options={options}
           renderInput={renderInput}
           aria-required={required}
-
+          disabled={disabled}
           renderTags={(values) =>
             values.map((value) => {
               return <Chip

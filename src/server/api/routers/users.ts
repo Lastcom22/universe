@@ -135,7 +135,7 @@ export const usersRouter = createTRPCRouter({
         isBlocked: z.boolean().optional(),
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
-        categories: z.array(z.object({id: z.string(), label: z.string()})).optional(),
+        categories: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
         details: z
           .object({
             firstName: z.string().optional(),
@@ -162,12 +162,20 @@ export const usersRouter = createTRPCRouter({
                     }
                   }
                 }
+              : {}),
+            ...(categories
+              ? {
+                  categories: {
+                    connect: categories.map((c) => ({ id: c.id }))
+                  }
+                }
               : {})
           },
           where: {
             id
           }
         });
+
         await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(user),

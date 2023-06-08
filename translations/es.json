@@ -825,7 +825,15 @@
     "total_score": "Puntuación Total",
     "invalid_idea": "Idea Invalida",
     "answers": "Respuestas",
-    "status": "Estado"
+    "status": "Estado",
+    "grid" : {
+      "title": "Título",
+      "category": "Categoría",
+      "status": "Estado",
+      "createdAt": "Fecha de creación",
+      "updatedAt": "Última modificación",
+      "actions": "Acciones"
+    }
   },
   "Cms": {
     "open_link": "Abrir enlace",

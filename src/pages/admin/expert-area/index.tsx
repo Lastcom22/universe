@@ -20,8 +20,10 @@ import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import { api } from '@/utils/api';
 import { Chip } from '@mui/material';
 import { pickColorBasedOnBackground } from '@/utils/color';
+import { useTranslations } from 'next-intl';
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
+
   const [open, setOpen] = useState(false);
   const [stateIdeas, setStateIdeas] = useState(ideas)
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
@@ -59,11 +61,20 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     setOpen(true);
   };
 
+  const t = useTranslations('AdminExpertArea');
+  const ttitle = t('grid.title');
+  const tcategory = t('grid.category');
+  const tstatus = t('grid.status');
+  const tcreatedAt = t('grid.createdAt');
+  const tupdatedAt = t('grid.updatedAt');
+  const tactions = t('grid.actions');
+
+
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
     {
       field: 'title',
-      headerName: 'Titulo',
+      headerName: ttitle,
       headerClassName: 'text-blue-500',
       width: 300,
       filterable: false,

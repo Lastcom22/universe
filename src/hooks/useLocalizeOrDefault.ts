@@ -3,8 +3,8 @@ import { type Language } from '@prisma/client';
 import { useCallback } from 'react';
 import useUserLanguage from './useUserLanguage';
 
-interface WithTranslations { translations: { lang: Language }[] }
-interface WithIdeaInfo { ideaInfo: {language: Language}[]}
+export interface WithTranslations { translations: { lang: Language }[] }
+export interface WithIdeaInfo { ideaInfo: {language: Language}[]}
 
 const useLocalizeOrDefault = () => {
   const [_, abbreviation] = useUserLanguage()

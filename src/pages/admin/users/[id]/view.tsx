@@ -98,7 +98,7 @@ const AdminViewUser = ({
 
   const selectedCategoriesIds = useMemo(() => data.categories.map((c) => c.id), [data.categories]);
   const filteredCategories = useMemo(
-    () => categories.filter((c) => !selectedCategoriesIds.includes(c.id)),
+    () => categories.filter((c) => !selectedCategoriesIds.includes(c.id)).map((c) => ({id: c.id, label: c.name})),
     [selectedCategoriesIds, categories]
   );
 
@@ -190,16 +190,19 @@ const AdminViewUser = ({
           <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
           <AutocompleteWithTitle
             id=""
+            disabled={!isUpdating}
             multiple
-            onChange={(_, val) => {
-              setData((prev) => ({ ...prev, categories: [...prev.categories, val] }));
+            onChange={(_, val) => {              
+              setData((prev) => ({ ...prev, categories: val }));
             }}
             options={filteredCategories.map((c) => {
-              return { id: c.id, label: c.name };
+              return { id: c.id, label: c.label };
             })}
             title={t('expert_of')}
             onDelete={(val) => {
-              setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
+              if (isUpdating){
+                setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
+              }
             }}
             renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category')} />}
             value={data.categories}
