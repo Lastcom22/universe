@@ -84,4 +84,4 @@ const MainLayout = ({
 };
 
 export default MainLayout;
-MainLayout.messages = ['MainLayout', 'Header', 'Footer'];
+MainLayout.messages = ['MainLayout', 'Footer', ...Header.messages];

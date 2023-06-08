@@ -53,10 +53,12 @@ const InvitationRoomCard = ({invitation}: InvitationProps) => {
                         <p className="absolute left-20 top-16 text-xs ">{`${t('publishedIdeas')} ${invitation.user.ideas?.length ?? '0'}`}</p>
                     </div>
                 </Link>
-                <div className="flex justify-between px-2 pt-3 border-t-2 mt-6">
-                    <Button  label={t('reject')} classButton="text-white p-1 w-20" classSize="p-1" onClick={() => deleteInvitation(invitation.id)} /> 
-                    <Button label={t('approve')} classButton="text-white w-20" classSize="p-1" onClick={() => acceptInvitation()} />
-                </div>
+                {!invitation.managed && 
+                    <div className="flex justify-between px-2 pt-3 border-t-2 mt-6">
+                        <Button  label={t('reject')} classButton="text-white p-1 w-20" classSize="p-1" onClick={() => deleteInvitation(invitation.id)} /> 
+                        <Button label={t('approve')} classButton="text-white w-20" classSize="p-1" onClick={() => acceptInvitation()} />
+                    </div>
+                }
             </div>
         </>
     )

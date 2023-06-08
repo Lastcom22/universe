@@ -11,7 +11,13 @@ export const cmsMenuItemRouter = createTRPCRouter({
     return ctx.prisma.cmsMenuItem.findMany({ where: { active: true } });
   }),
   getAllMenuItems: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.cmsMenuItem.findMany({ where: { type: CmsMenuItemType.MENU_ITEM, active: true }, orderBy: { position: 'asc' } });
+    return ctx.prisma.cmsMenuItem.findMany({ where: { type: CmsMenuItemType.MENU_ITEM, active: true }, orderBy: { position: 'asc' }, include: {
+      translations: {
+        include: {
+          lang: true
+        }
+      }
+    } });
   }),
   getAllIdeation: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.cmsMenuItem.findMany({ where: { type: CmsMenuItemType.IDEATION_ITEM, active: true } });

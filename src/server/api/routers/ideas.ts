@@ -513,7 +513,7 @@ export const ideasRouter = createTRPCRouter({
 
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.AcceptedContributionOnIdea],
+          notificationCodes: [NotificationCode.UpdateIdeaForExperts, ...(contributionId ? [NotificationCode.AcceptedContributionOnIdea] : [])],
           objectId: id,
           objectType: 'idea'
         });

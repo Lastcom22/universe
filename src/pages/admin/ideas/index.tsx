@@ -22,6 +22,7 @@ import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
+import { useTranslations } from 'next-intl';
 
 export type FullIdea = Idea & { ideaInfo: (IdeaToLanguage & { language: Language })[] };
 
@@ -48,6 +49,14 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       console.error(err);
     });
   };
+
+  const t = useTranslations('AdminExpertArea');
+  const ttitle = t('grid.title');
+  const tcategory = t('grid.category');
+  const tstatus = t('grid.status');
+  const tcreatedAt = t('grid.createdAt');
+  const tupdatedAt = t('grid.updatedAt');
+  const tactions = t('grid.actions');
 
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
@@ -150,7 +159,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
 };
 
 export default AdminIdeas;
-AdminIdeas.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
+AdminIdeas.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminIdeas.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>

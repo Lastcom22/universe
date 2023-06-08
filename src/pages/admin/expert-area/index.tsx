@@ -10,7 +10,7 @@ import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { prisma } from '@/server/db';
 import type { IdeaToLanguage, Language } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import RevisionModal, { type FullIdea } from './RevisionModal';
+import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import ShieldIcon from '@mui/icons-material/Shield';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';

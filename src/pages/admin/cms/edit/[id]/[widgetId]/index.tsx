@@ -11,17 +11,15 @@ import { useRouter } from 'next/router';
 import React, { type ReactNode, type ReactElement, useState } from 'react';
 
 import Admin from '../../../';
-import dynamic from 'next/dynamic';
 import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import type { HTMLContent } from './HTMLWidget';
-import type { SlideVideoContent } from './SlideVideoWidget';
+import type { HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
+import type { SlideVideoContent } from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
 import Button from '@/components/ui-component/Button';
 import { useTranslations } from 'next-intl';
-
-const SlideVideoWidget = dynamic(() => import('./SlideVideoWidget'));
-const HTMLWidget = dynamic(() => import('./HTMLWidget'), { ssr: false });
-const ContestsWidget = dynamic(() => import('./ContestsWidget'), { ssr: false });
-const SpotlightWidget = dynamic(() => import('./SpotlightWidget'), { ssr: false });
+import HTMLWidget from '@/components/ui-component/Admin/Widgets/HTMLWidget';
+import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
+import ContestsWidget from '@/components/ui-component/Admin/Widgets/ContestsWidget';
+import SpotlightWidget from '@/components/ui-component/Admin/Widgets/SpotlightWidget';
 
 const EditPage = ({
   id,

@@ -9,8 +9,8 @@ import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import React, { type ReactElement } from 'react';
 import Admin from '../../';
-import SimplePageEdit, { type WidgetType } from './SimplePageEdit';
-import RepositoryPageEdit, { type Repository } from './RepositoryPageEdit';
+import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
+import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
 import { useRouter } from 'next/router';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 

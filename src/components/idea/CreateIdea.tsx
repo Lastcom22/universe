@@ -24,6 +24,7 @@ import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import CreateIdeaInfo from './CreateIdeaInfo';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
+import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
 
 interface ExtraFieldsCreate {
   ideaExtraFieldId: string,
@@ -31,7 +32,7 @@ interface ExtraFieldsCreate {
   type: ExtraFieldType
 }
 
-const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
+const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
 
@@ -151,6 +152,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
           }),
           ...extraParams
         })
+        .then((val)=> {sendNotifications(); return val;})
         .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false))
@@ -318,4 +320,4 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(CreateIdea)));
+export default withSnackbar(withUploadFile(withPermission(withNotification(CreateIdea))));

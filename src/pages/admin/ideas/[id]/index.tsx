@@ -18,16 +18,18 @@ import { useRouter } from 'next/router';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
 import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
 import CheckboxEntry from '@/components/ui-component/Admin/CheckboxEntry';
+import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
 
 const AdminViewIdea = ({
   idea,
   languages,
-  categories
+  categories,
+  sendNotifications
 }: {
   idea: FullIdea & { category: Category; createdBy: User };
   languages: Language[];
   categories: Category[];
-}) => {
+} & WithNotificationProps) => {
   const router = useRouter();
   const t = useTranslations('AdminIdeas');
   const [isUpdating, setIsUpdating] = useState( router.query.hasOwnProperty('edit'));
@@ -57,6 +59,10 @@ const AdminViewIdea = ({
         featured,
         info: Object.values(data),
         createdById: idea.createdById
+      })
+      .then((val)=> {
+        sendNotifications();
+        return val;
       })
       .then(() => {
         router.reload();
@@ -148,7 +154,7 @@ const AdminViewIdea = ({
   );
 };
 
-export default AdminViewIdea;
+export default withNotification(AdminViewIdea);
 
 AdminViewIdea.getLayout = function getLayout(page: ReactElement) {
   return (

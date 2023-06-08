@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
-import { type GetStaticPropsContext } from 'next';
+import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
-import { getLocaleMessages } from '@/utils/messages';
+import { getUserLocaleMessages } from '@/utils/messages';
 import Link from 'next/link';
 import Layout from '@/layout';
 
@@ -28,13 +28,14 @@ Unauthorized.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={'minimal'}>{page}</Layout>;
 };
 
-Unauthorized.messages = ['Unauthorized'];
+Unauthorized.messages = ['Unauthorized', ...Layout.messages];
 
-export async function getStaticProps({ locale }: GetStaticPropsContext) {
-  const messages = await getLocaleMessages(locale, Unauthorized.messages);
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, Unauthorized.messages);
+
   return {
     props: {
       messages
     }
-  };
+  }
 }

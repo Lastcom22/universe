@@ -15,9 +15,14 @@ export const inivitationRoomRouter = createTRPCRouter({
                             ideas: true
                         }
                     }
+                },
+                where: {
+                    managed: false
                 }
             }),
-            ctx.prisma.roomInvitation.count()
+            ctx.prisma.roomInvitation.count({where: {
+                managed: false
+            }})
         ])
     }),
     delete: protectedProcedure

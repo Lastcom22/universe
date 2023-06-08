@@ -56,4 +56,4 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
   return layouts[variant]!;
 }
 
-Layout.messages = ['Layout', ...MainLayout.messages];
+Layout.messages = ['Header', 'Layout', ...MainLayout.messages];

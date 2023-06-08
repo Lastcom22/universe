@@ -11,14 +11,14 @@ import MobileNavBar from '@/components/ui-component/MobileNavBar';
 const MenuList = lazy(() => import('@/layout/Header/MenuList'));
 
 const Header = ({ empty }: { empty?: boolean }) => {
-  const t = useTranslations(`Header.cms`);
+  const t = useTranslations(`Header`);
 
   return (
     <div className="w-full justify-items-center max-sm:text-black">
       <div className="m-auto flex w-full">
 
       <Box sx={{display:{xs:'flex',lg:'none'} ,width:'10000vw',padding:0}}>
-            <MobileNavBar list={[{title:"cms.users", link: "/", fields: "",linkFields:'/admin'},{title:"cms.ideas", link: "/", fields: "",linkFields:'/admin'},{title:"cms.categories", link: "/", fields: "",linkFields:'/admin'},{title:"cms.comments", link: "/", fields: "",linkFields:'/admin'},{title:"cms.expert-area", link: "/", fields: "",linkFields:'/admin'},{title:"cms.cms", link: "/", fields: "",linkFields:'/admin'},{title:"cms.config", link: "/", fields: "",linkFields:'/admin'}]}/>
+            <MobileNavBar />
           </Box>
         {/* logo */}
         <Box
@@ -29,7 +29,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
         >
           <Box component={'span'} alignItems={'center'} justifyContent={'center'} sx={{ display: { xs: 'none', md: 'flex' }, flexGrow: 1 }}>
             <Link href={'/admin'}>
-              <Typography variant='h1' className='text-lg'>{t("logo")}</Typography>
+              <Typography variant='h1' className='text-lg'>{t("cms.logo")}</Typography>
             </Link>
           </Box>
         </Box>

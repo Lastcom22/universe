@@ -12,7 +12,7 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 
 const ProfileSection = () => {
-  const t = useTranslations(`Header.ProfileSection`);
+  const t = useTranslations('Header');
   const [open, setOpen] = useState(false);
   const [openNotifications, setOpenNotifications] = useState(false);
   const { data: session } = useSession();
@@ -120,7 +120,7 @@ const ProfileSection = () => {
                         <ListItemText
                           primary={
                             <Link href={`/admin`}>
-                              <Typography variant="body2">{t('admin-area')}</Typography>
+                              <Typography variant="body2">{t('ProfileSection.admin-area')}</Typography>
                             </Link>
                           }
                         />
@@ -128,7 +128,7 @@ const ProfileSection = () => {
                       {(userData?.categories.length ?? 0) > 0 && (
                         <ListItemButton>
                           <Link href={`/expert-area`}>
-                            <ListItemText primary={<Typography variant="body2">{t('expert-area')}</Typography>} />
+                            <ListItemText primary={<Typography variant="body2">{t('ProfileSection.expert-area')}</Typography>} />
                           </Link>
                         </ListItemButton>
                       )}
@@ -136,7 +136,7 @@ const ProfileSection = () => {
                         <ListItemText
                           primary={
                             <Link href={session?.user ? `/users/${session?.user.id}/view` : '#'}>
-                              <Typography variant="body2">{t('profile')}</Typography>
+                              <Typography variant="body2">{t('ProfileSection.profile')}</Typography>
                             </Link>
                           }
                         />
@@ -145,16 +145,16 @@ const ProfileSection = () => {
                         <ListItemText
                           primary={
                             <Link href={`/users/${user?.id ?? ''}/edit`}>
-                              <Typography variant="body2">{t('settings')}</Typography>
+                              <Typography variant="body2">{t('ProfileSection.settings')}</Typography>
                             </Link>
                           }
                         />
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">{t('help')}</Typography>} />
+                        <ListItemText primary={<Typography variant="body2">{t('ProfileSection.help')}</Typography>} />
                       </ListItemButton>
                       <ListItemButton onClick={handleLogout}>
-                        <ListItemText primary={<Typography variant="body2">{t('exit')}</Typography>} />
+                        <ListItemText primary={<Typography variant="body2">{t('ProfileSection.exit')}</Typography>} />
                       </ListItemButton>
                     </List>
                   </>
@@ -169,3 +169,4 @@ const ProfileSection = () => {
 };
 
 export default ProfileSection;
+ProfileSection.messages = ['Header'];

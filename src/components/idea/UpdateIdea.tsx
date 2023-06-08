@@ -27,7 +27,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
-
+import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
 interface ExtraFields {
   ideaExtraFieldId: string;
   value: string;
@@ -41,8 +41,9 @@ const UpdateIdea = ({
   fromContribution,
   toggleToast,
   uploadFn,
-  checkPermission
-}: { idea: IdeaView; fromContribution: boolean } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
+  checkPermission,
+  sendNotifications
+}: { idea: IdeaView; fromContribution: boolean } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('UpdateIdea');
   const router = useRouter();
 
@@ -202,6 +203,7 @@ const UpdateIdea = ({
           }),
           ...extraParams
         })
+        .then((val) => {sendNotifications(); return val;})
         .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
@@ -464,4 +466,4 @@ const UpdateIdea = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(UpdateIdea)));
+export default withSnackbar(withUploadFile(withPermission(withNotification(UpdateIdea))));

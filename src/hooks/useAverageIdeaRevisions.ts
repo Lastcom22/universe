@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import type { FormQuestion, FullIdea } from '@/pages/admin/expert-area/RevisionModal';
+import type { FormQuestion, FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import type { ExpertAnswer, ExpertFormField, User } from '@prisma/client';
 
 export const calculateAverage = (

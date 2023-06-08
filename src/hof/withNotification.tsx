@@ -1,4 +1,4 @@
-export interface WithNotification {
+export interface WithNotificationProps {
   sendNotifications: () => void
 }
 
@@ -6,7 +6,6 @@ export interface WithNotification {
  * Usage:
  * When the action is finished call sendNotifications method
  * In the mutation that is to be notificated, call util function createNotification 
- * (you will need to pass the languageId to the mutation/query), example:
  * 
  * await createNotification({
           tx: tx, 
