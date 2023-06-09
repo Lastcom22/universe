@@ -12,7 +12,7 @@ import Button from "../Button";
 
 interface InvitationProps {
     invitation: RoomInvitation & { room: Room, user: User & { ideas: Idea[]} },
-    refetch: () => void
+    refetch: () => Promise<void>
 } 
 
 const InvitationRoomCard = ({invitation, refetch}: InvitationProps) => {

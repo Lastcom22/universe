@@ -52,11 +52,8 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
 
   const t = useTranslations('AdminExpertArea');
   const ttitle = t('grid.title');
-  const tcategory = t('grid.category');
   const tstatus = t('grid.status');
-  const tcreatedAt = t('grid.createdAt');
-  const tupdatedAt = t('grid.updatedAt');
-  const tactions = t('grid.actions');
+  
 
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
