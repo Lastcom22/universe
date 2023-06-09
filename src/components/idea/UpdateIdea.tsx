@@ -206,10 +206,7 @@ const UpdateIdea = ({
           }),
           ...extraParams
         })
-        .then((val) => {
-          sendNotifications();
-          return val;
-        })
+        .then((val) => {sendNotifications(); return val;})
         .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
