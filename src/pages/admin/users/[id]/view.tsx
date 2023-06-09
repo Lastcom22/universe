@@ -263,14 +263,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       categories,
       user: {
         ...user,
+        comments: user.Comment.map((c) => ({
+          createdAt: c.createdAt.getTime()
+        })),
         emailVerified: user.emailVerified?.getTime() ?? null,
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         ideas: user.ideas.map((i) => ({
           ...i,
           createdAt: i.createdAt.getTime(),
-          updatedAt: i.updatedAt.getTime()
-        }))
+          updatedAt: i.updatedAt.getTime()   
+        })),
       }
     }
   };

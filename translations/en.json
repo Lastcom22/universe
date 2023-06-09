@@ -443,7 +443,8 @@
         "planned": "Planned",
         "active": "Start Phase",
         "vote": "Voting",
-        "deliberating": "Deliberation"
+        "deliberating": "Deliberation",
+        "finished": "Finished"
       }
     },
     "visibilityStatus": {
