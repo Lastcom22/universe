@@ -23,6 +23,11 @@ import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
+import StarHalfIcon from '@mui/icons-material/StarHalf';
+import ShieldIcon from '@mui/icons-material/Shield';
+import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 
 export type FullIdea = Idea & { ideaInfo: (IdeaToLanguage & { language: Language })[] };
 
@@ -50,13 +55,15 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     });
   };
 
+  const calcAverage = useAverageIdeaRevisions();
+
   const t = useTranslations('AdminExpertArea');
   const ttitle = t('grid.title');
   const tstatus = t('grid.status');
   
 
   const columns: GridColDef<FullIdea>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
     {
       field: 'title',
       headerName: ttitle,
@@ -96,6 +103,60 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       headerName: 'Categoría',
       valueFormatter(params: GridValueFormatterParams<Category>) {
         return params.value.name;
+      }
+    },
+    {
+      field: 'averageViability',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <StarHalfIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        const { viabilityAverage } = calcAverage(params.row);
+        return !isNaN(viabilityAverage) ? viabilityAverage : 0;
+      }
+    },
+    {
+      field: 'averageTech',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <ShieldIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        const { techAverage } = calcAverage(params.row);
+        return !isNaN(techAverage) ? techAverage : 0;
+      }
+    },
+    {
+      field: 'votes',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <ThumbUpOffAltIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        return params.row.totalVotes;
+      }
+    },
+    {
+      field: 'comments',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <ChatBubbleOutlineIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        return params.row.totalComments;
       }
     },
     {
