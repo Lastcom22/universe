@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Video from '@/components/ui-component/Video';
-import { useLocale } from 'next-intl';
-import { type GetStaticPropsContext } from 'next';
-import { getLocaleMessages } from '@/utils/messages';
+import { useLocale } from 'next-intl'
 import parse from 'html-react-parser';
 
 import './SlideVideo.module.css';
@@ -29,14 +27,3 @@ const SlideVideo = ({ widget }: { widget: { type: string; content: Prisma.JsonVa
 };
 
 export default SlideVideo;
-
-SlideVideo.messages = ['Home'];
-
-export async function getStaticProps({ locale }: GetStaticPropsContext) {
-  const messages = await getLocaleMessages(locale, SlideVideo.messages);
-  return {
-    props: {
-      messages
-    }
-  };
-}

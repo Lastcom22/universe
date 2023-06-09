@@ -33,7 +33,7 @@ const NextContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
             </div>
             {contest.visibility === ContestVisibility.PRIVATE && (
               <div className="absolute top-5 bottom-5 right-4">
-                <span className="label-text rounded bg-primary p-2 text-white">
+                <span className="label-text-xs rounded bg-primary p-2 text-white">
                   <FontAwesomeIcon icon={faLock} /> {t('private')}
                 </span>
               </div>

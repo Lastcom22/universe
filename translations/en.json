@@ -4,6 +4,10 @@
     "google": "Sign in with Google",
     "azure": "Sign in with Azure"
   },
+  "Footer": {
+    "copyright": "Copyright © 2023. All Rights Reserved.",
+    "rate_our_software": "Rate our software at"
+  },
   "Edit": {
     "account": "Account",
     "profile": "Profile",
@@ -89,6 +93,7 @@
     "create_tag_error": "There was an error creating the tag, please try again."
   },
   "Ideation": {
+    "featured_idea": "Featured idea",
     "most_recent": "Most recent",
     "description": "",
     "view_more_ideas": "View more ideas",
@@ -621,10 +626,13 @@
     "update_room_error": "There was an error update the room, please try again."
   },
   "ViewRoom": {
+    "room_member_added": "Member has been added",
+    "room_left": "You have left the room",
     "sidebar": {
       "ideas": "Ideas: ",
       "users": "Users",
       "see-all": "See all",
+      "see-less": "See less",
       "contest": "Contest",
       "addParticipant": "Add",
       "addPartitcipantsTitle": "Add participants",
@@ -846,7 +854,17 @@
     "all_revisions": "All Revisions",
     "invalid_idea": "Invalid idea",
     "total_score": "Total Score",
-    "answers": "Answers"
+    "answers": "Answers",
+    "status": "Status",
+    "grid" : {
+      "title": "Title",
+      "category": "Category",
+      "status": "Status",
+      "createdAt": "Created date",
+      "updatedAt": "Last modification",
+      "actions": "Actions",
+      "evaluate": "Evaluate"
+    }
   },
   "Cms": {
     "open_link": "Open Link",
@@ -858,6 +876,8 @@
     "next": "Next"
   },
   "Admin": {
+    "role": "Rol",
+    "category": "Category",
     "ideas": {
       "ideas": "Ideas",
       "published": "Published",
@@ -916,10 +936,40 @@
     "activation_link": "Activation link",
     "verified": "Email already verified",
     "view": "View",
-    "role": "Role"
+    "role": "Role",
+    "category": "Category",
+    "expert_of": "Expert of"
   },
   "ActivateUser": {
     "successfully_activated": "Email address verified",
     "error_activating": "Something has happened while verifying your email address"
+  },
+  "UserInfo": {
+    "member-date": "Member since"
+  },
+  "AdminIdeas": {
+    "id": "Id",
+    "title": "Title",
+    "createdBy": "Created By",
+    "state": "Life cycle state",
+    "category": "Category",
+    "createdAt": "Created At",
+    "updatedAt": "Updated At",
+    "details": "Details",
+    "content": "Content",
+    "attachment": "Attachments",
+    "edit": "Edit",
+    "save":"Save changes",
+    "feature": "Featured"
+  },
+  "AdminCategories": {
+    "add": "Add",
+    "title": "CAtegory",
+    "color": "Color",
+    "contest_exclusive": "Contest exclusive",
+    "room_exclusive": "Room exclusive",
+    "selectable": "Selectable",
+    "ideas": "Ideas",
+    "view": "View"
   }
 }

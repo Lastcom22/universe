@@ -28,7 +28,7 @@ NotFoundPage.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={'minimal'}>{page}</Layout>;
 };
 
-NotFoundPage.messages = ['NotFoundPage'];
+NotFoundPage.messages = ['NotFoundPage', 'Header', ...Layout.messages];
 
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
   const messages = await getLocaleMessages(locale, NotFoundPage.messages);
@@ -38,3 +38,5 @@ export async function getStaticProps({ locale }: GetStaticPropsContext) {
     }
   };
 }
+
+

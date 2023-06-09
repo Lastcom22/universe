@@ -21,6 +21,9 @@ export const roomRouter = createTRPCRouter({
           include: {
             roomInfo: true,
             ideas: {
+              where: {
+                active: true
+              },
               include: {
                 authors: true,
                 createdBy: true,
@@ -39,6 +42,9 @@ export const roomRouter = createTRPCRouter({
             },
             users: true,
             contest: {
+              where: {
+                active: true
+              },
               include: {
                 contestInfo: true,
                 room: true,
@@ -59,7 +65,11 @@ export const roomRouter = createTRPCRouter({
                     }
                   }
                 },
-                categories: true
+                categories: {
+                  where: {
+                    active: true
+                  }
+                }
               }
             }
           }
@@ -76,6 +86,9 @@ export const roomRouter = createTRPCRouter({
         categories: true,
         roomInfo: true,
         ideas: {
+          where: {
+            active: true
+          },
           include: {
             authors: true,
             createdBy: true,
@@ -89,6 +102,9 @@ export const roomRouter = createTRPCRouter({
         },
         users: true,
         contest: {
+          where: {
+            active: true
+          },
           include: {
             contestInfo: true,
             room: {
@@ -112,7 +128,11 @@ export const roomRouter = createTRPCRouter({
                 }
               }
             },
-            categories: true
+            categories: {
+              where: {
+                active: true
+              }
+            }
           }
         }
       }

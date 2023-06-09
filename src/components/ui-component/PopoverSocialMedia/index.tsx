@@ -24,6 +24,10 @@ const PopoverSocialMedia = ({idea, anchorEl, open, closePopover}: PopoverSocialM
 
     const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
 
+    function sharedIdea() {
+        console.log('compartidoooo')
+    }
+
 	return (
             <Popover
                 open={open}
@@ -39,7 +43,9 @@ const PopoverSocialMedia = ({idea, anchorEl, open, closePopover}: PopoverSocialM
                         <EmailShareButton
                             url={window.location.href}
                             subject={ideaInfo?.title}
-                            body={ideaInfo?.description}>
+                            body={ideaInfo?.description}
+                            onShareWindowClose={sharedIdea}
+                            >
                             <EmailIcon size={24} round />
                         </EmailShareButton>
                     </div>

@@ -7,8 +7,10 @@ import pageMenu from '@/menu-items/idea-menu';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
+import Footer from '@/components/ui-component/Footer';
 import { useRouter } from 'next/router';
 import SubMenuMobile from '@/components/ui-component/SubMenuMobile';
+
 const Widgets = lazy(() => import('@/components/widgets'));
 
 const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
@@ -18,12 +20,15 @@ const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
   const router = useRouter();
   return (
     <>
-    <div className="flex gap-4 text-sm w-full justify-center">
-      {pageMenu.children?.map((item) => {
-        return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
-      })}
-      <Button classButton='max-sm:hidden' label={t("share_idea")} onClick={() => {router.push('/ideas/create').catch((err)=> console.log(err))}}/>
-
+    <div className='flex gap-4 text-sm w-full justify-center'>
+      <div className="flex gap-4 text-sm w-2/3 justify-center">
+        {pageMenu.children?.map((item) => {
+          return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
+        })}
+        </div>
+        <div>
+        <Button classButton='max-sm:hidden' label={t("share_idea")} onClick={() => {router.push('/ideas/create').catch((err)=> console.log(err))}}/>
+        </div>
       
     
     
@@ -59,21 +64,24 @@ const MainLayout = ({
             <Header/>
           </Toolbar>
         </AppBar>
+        <div className='fixed top-24 bg-slate-200 w-full p-4'>
+          {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
+        </div>
         {widgets && (
           <Suspense fallback={<Loader />}>
             <Widgets />
           </Suspense>
         )}
-        <main className="flex min-h-screen flex-col items-center bg-background">
-          <div className="container mt-20 max-w-6xl items-center justify-center gap-12 px-4 py-20">
-            {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
-            <div>{children}</div>
+        {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
+        <div className="container mt-20 max-w-6xl items-center justify-center gap-12 px-4 py-20">
+            <div className='w-full'>{children}</div>
           </div>
-        </main>
+        </main>)}
       </div>
+      <Footer />
     </>
   );
 };
 
 export default MainLayout;
-MainLayout.messages = ['MainLayout', 'Header'];
+MainLayout.messages = ['MainLayout', 'Footer', ...Header.messages];

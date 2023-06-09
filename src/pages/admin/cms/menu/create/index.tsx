@@ -1,5 +1,5 @@
 import Button from '@/components/ui-component/Button';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
@@ -114,7 +114,7 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
 export default CreateMenuItem;
 CreateMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

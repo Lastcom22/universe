@@ -37,7 +37,7 @@ const config = {
         '.btn': {
           fontWeight: '600'
         },
-        '.label-text': {
+        '.label-text-xs': {
           fontSize: '10px'
         },
         'h1': {

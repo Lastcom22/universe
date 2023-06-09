@@ -1,17 +1,29 @@
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { api } from '@/utils/api';
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden } from '@mui/x-data-grid-premium';
+import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
+import { pickColorBasedOnBackground } from '@/utils/color';
+import { prisma } from '@/server/db';
+import type { Category } from '@prisma/client';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+import Button from '@/components/ui-component/Button';
 
-const AdminCategories = () => {
-  const categories = api.category.getAll.useQuery();
+type CategoryWithCount = Category & {
+  _count: {
+    ideas: number;
+  };
+};
+
+const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) => {
   const apiRef = useGridApiRef();
+  const t = useTranslations('AdminCategories');
+  const router = useRouter();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -24,9 +36,18 @@ const AdminCategories = () => {
     }
   });
 
-  const columns: GridColDef[] = [
+  const redirect = (url: string) => () => {
+    router.push(url).catch((err) => {
+      console.error(err);
+    });
+  };
+
+  const columns: GridColDef<CategoryWithCount>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     { field: 'name', headerName: 'Name', width: 200, pinnable: true },
+    { field: 'selectable', headerName: t('selectable'), type: 'boolean' },
+    { field: 'contestExclusive', headerName: t('contest_exclusive'), type: 'boolean' },
+    { field: 'roomExclusive', headerName: t('room_exclusive'), type: 'boolean' },
     {
       field: 'color',
       headerName: 'Color',
@@ -34,22 +55,44 @@ const AdminCategories = () => {
       pinnable: true,
       renderCell: (params) => {
         return (
-          <div style={{ backgroundColor: params.formattedValue as string }} className={`p-2 font-bold`}>
+          <div
+            style={{
+              backgroundColor: params.formattedValue as string,
+              color: pickColorBasedOnBackground(params.formattedValue as string, '#000', '#fff')
+            }}
+            className={`p-2 font-bold`}
+          >
             {params.formattedValue}
           </div>
         );
       }
+    },
+    {
+      field: 'ideas',
+      headerName: t('ideas'),
+      renderCell(params) {
+        return params.row._count.ideas;
+      }
+    },
+    {
+      field: 'actions',
+      type: 'actions',
+      headerName: 'Actions',
+      getActions(params) {
+        return [
+          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/categories/${params.id}`)} />
+        ];
+      }
     }
   ];
-  const rows = categories.data;
 
   return (
-    <>
+    <div className="w-full">
+      <Button label={t('add')} onClick={redirect('/admin/categories/create')} />
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
-          rows={rows ?? []}
-          loading={categories.isLoading}
+          rows={categories}
           columns={columns}
           initialState={initialState}
           pagination
@@ -60,22 +103,39 @@ const AdminCategories = () => {
           components={{ Toolbar: Toolbar }}
         />
       </div>
-    </>
+    </div>
   );
 };
 
 export default AdminCategories;
 AdminCategories.messages = ['AdminCategories', ...Admin.messages, ...Layout.messages];
 AdminCategories.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCategories.messages);
 
+  const categories = await prisma.category.findMany({
+    where: {
+      active: true,
+    },
+    include: {
+      _count: {
+        select: {
+          ideas: true
+        }
+      }
+    }
+  });
   return {
     props: {
-      messages
+      messages,
+      categories
     }
   };
 }

@@ -4,11 +4,38 @@ import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-s
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { api } from '@/utils/api';
+import { useState } from 'react';
+import { useRouter } from 'next/router';
+import LoadingCircle from '@/components/ui-component/LoadingCircle';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
+  const router = useRouter();
+  const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
 
-  const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
+  const [loading, setLoading] = useState(false);
+
+  const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
+
+  const setDuplicate = () => {
+    setLoading(true);
+    markAsDuplicate
+      .mutateAsync({
+        id: idea.id,
+        duplicate: true,
+        createById: idea.createdById
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
 
   return (
     <>
@@ -18,7 +45,13 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           {idea.image ? (
             <Image alt={ideaInfo?.title ?? ''} src={idea.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
           ) : idea.category.image ? (
-            <Image alt={ideaInfo?.title ?? ''} src={idea.category.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
+            <Image
+              alt={ideaInfo?.title ?? ''}
+              src={idea.category.image}
+              className="max-h-96 w-full rounded-t border"
+              width={1980}
+              height={1980}
+            />
           ) : (
             ''
           )}
@@ -27,7 +60,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           </div>
         </div>
 
-        <div className="rounded border bg-white p-10 shadow-md">
+        <div className="mt-5 rounded border bg-white p-10 shadow-md">
           <div className="mb-5">
             <p>{t('title')} </p>
             <p>{ideaInfo?.title}</p>
@@ -44,10 +77,14 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
 
         <div className="mt-5 flex flex-row">
           <div className="w-1/2 text-xs hover:cursor-pointer">
-            {t('duplicated')}
-            <span className="px-2">
-              <FontAwesomeIcon icon={faCopy} />
-            </span>
+            {!idea.duplicate && (
+              <div onClick={setDuplicate}>
+                {t('duplicated')}
+                <span className="px-2">
+                  <FontAwesomeIcon icon={faCopy} />
+                </span>
+              </div>
+            )}
           </div>
           <div className="w-1/2 text-end text-xs hover:cursor-pointer">
             {t('inappropriate')}
@@ -60,12 +97,13 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         <div className="mt-7 w-1/3">
           <h2 className="mb-2">{t('attachments')} </h2>
           <div className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
-            <FontAwesomeIcon icon={faFile} className='pr-2'/>
+            <FontAwesomeIcon icon={faFile} className="pr-2" />
             {t('attachments')}
             
           </div>
         </div>
       </div>
+      {loading && <LoadingCircle />}
     </>
   );
 };

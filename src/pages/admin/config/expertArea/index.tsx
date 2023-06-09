@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
@@ -102,7 +102,7 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
 export default ExpertAreaConfig;
 ExpertAreaConfig.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ExpertAreaConfig.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

@@ -1,6 +1,6 @@
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import Button from '@/components/ui-component/Button';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
@@ -116,7 +116,7 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
 export default EditExpertForm;
 EditExpertForm.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 EditExpertForm.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

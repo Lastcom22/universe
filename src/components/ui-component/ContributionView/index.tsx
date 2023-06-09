@@ -17,8 +17,14 @@ const ContributionView = ({comment}: Props) => {
   const ignoreContribution = api.comment.ignoreContribution.useMutation();
 
   const doIgnoreContribution = () => {
+      console.log(comment.id)
+      console.log(comment.userId)
+      console.log(comment.idea.createdById)
+      
 			ignoreContribution.mutate({
 				commentId: comment.id,
+        commentUserId: comment.userId,
+        ideaUserId: comment.idea.createdById
 			});
 	};
 
@@ -44,7 +50,7 @@ const ContributionView = ({comment}: Props) => {
             <p>{comment?.body}</p>
             {!comment?.accepted &&
               <div className="mt-2 flex flex-row ml-auto">
-                <Button label={t('reject_contribution')} classButton="ml-auto bg-white mx-2" disabled onClick={doIgnoreContribution} />
+                <Button label={t('reject_contribution')} classButton="ml-auto mx-2 text-primary" disabled onClick={doIgnoreContribution} />
                 <Link href={`/comments/${comment?.id}/acceptContribution`}>
                   <Button label={t("accept_contributtion")} classButton="ml-auto rounded bg-secondary text-white p-1 text-xs text-black mx-2" />
                 </Link>

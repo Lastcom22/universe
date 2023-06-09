@@ -13,10 +13,11 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 import * as React from 'react';
 import FormCommentContribution from '@/components/ui-component/IdeaComment/formCommentContribution';
+import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
 
 const TAKE = 3;
 
-const IdeaComment = ({ idea }: { idea: IdeaView }) => {
+const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
   const [value, setValue] = useState('1');
   const [isPosting, setIsPosting] = useState(false);
@@ -69,8 +70,7 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
   };
 
   const postComment = async ({ comment, isContribution }: { comment: string; isContribution: boolean }) => {
-    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id });
-    await refetch();
+    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id }).then((val)=>{sendNotifications(); return val}).then(()=>refetch())
   };
 
   const handleSubmit = (e: React.SyntheticEvent) => {
@@ -153,4 +153,4 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
   );
 };
 
-export default IdeaComment;
+export default withNotification(IdeaComment);

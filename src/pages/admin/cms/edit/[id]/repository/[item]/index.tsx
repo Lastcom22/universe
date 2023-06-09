@@ -3,7 +3,7 @@ import AttachmentItem from '@/components/admin/cms/AttachmentItem';
 import LinkItem from '@/components/admin/cms/LinkItem';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
@@ -57,7 +57,7 @@ export default CreateRepositoryItem;
 
 CreateRepositoryItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreateRepositoryItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

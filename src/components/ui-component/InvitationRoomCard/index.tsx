@@ -10,20 +10,23 @@ import NameWithInitial from "../NameWithInitial";
 import { api } from "@/utils/api";
 import Button from "../Button";
 
-interface invitationProps {
+interface InvitationProps {
     invitation: RoomInvitation & { room: Room, user: User & { ideas: Idea[]} },
+    refetch: () => Promise<void>
 } 
 
-const InvitationRoomCard = ({invitation}: invitationProps) => {
+const InvitationRoomCard = ({invitation, refetch}: InvitationProps) => {
     const t = useTranslations('ListRoomInvitation')
 
-    const UpdateRoom = api.room.addUserToRoom.useMutation();
-    const RemoveInvitantion = api.invitationRooms.delete.useMutation();
+    const updateRoom = api.room.addUserToRoom.useMutation();
+    const manageInvitation = api.invitationRooms.manage.useMutation();
 
-    const deleteInvitation = async (invitation: string) => {
-        await RemoveInvitantion.mutateAsync({
+    const deleteInvitation = (invitation: string) => {
+        manageInvitation.mutateAsync({
             invitationId: invitation
-        }).then(() => true).catch(() => false)
+        })
+        .then(()=> refetch())
+        .catch((err) => console.log(err))
     }
 
     const now: number = Date.now();
@@ -31,9 +34,9 @@ const InvitationRoomCard = ({invitation}: invitationProps) => {
 
     const invitationDaysAgo = (now - timeAgo) /1000 /60 /60 /24
 
-    const acceptInvitation = async () => {
+    const acceptInvitation = () => {
 
-        await UpdateRoom.mutateAsync({
+        updateRoom.mutateAsync({
             id: invitation.roomId,
             user: invitation.userId
         })
@@ -52,10 +55,12 @@ const InvitationRoomCard = ({invitation}: invitationProps) => {
                         <p className="absolute left-20 top-16 text-xs ">{`${t('publishedIdeas')} ${invitation.user.ideas?.length ?? '0'}`}</p>
                     </div>
                 </Link>
-                <div className="flex justify-between px-2 pt-3 border-t-2 mt-6">
-                    <Button  label={t('reject')} classButton="text-white p-1 w-20" classSize="p-1" onClick={() => void deleteInvitation(invitation.id)} /> 
-                    <Button label={t('approve')} classButton="text-white w-20" classSize="p-1" onClick={() => void acceptInvitation()} />
-                </div>
+                {!invitation.managed && 
+                    <div className="flex justify-between px-2 pt-3 border-t-2 mt-6">
+                        <Button  label={t('reject')} classButton="text-white p-1 w-20" classSize="p-1" onClick={() => deleteInvitation(invitation.id)} /> 
+                        <Button label={t('approve')} classButton="text-white w-20" classSize="p-1" onClick={() => acceptInvitation()} />
+                    </div>
+                }
             </div>
         </>
     )

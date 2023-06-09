@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import 'react-quill/dist/quill.snow.css';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
@@ -11,17 +11,15 @@ import { useRouter } from 'next/router';
 import React, { type ReactNode, type ReactElement, useState } from 'react';
 
 import Admin from '../../../';
-import dynamic from 'next/dynamic';
 import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import type { HTMLContent } from './HTMLWidget';
-import type { SlideVideoContent } from './SlideVideoWidget';
+import type { HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
+import type { SlideVideoContent } from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
 import Button from '@/components/ui-component/Button';
 import { useTranslations } from 'next-intl';
-
-const SlideVideoWidget = dynamic(() => import('./SlideVideoWidget'));
-const HTMLWidget = dynamic(() => import('./HTMLWidget'), { ssr: false });
-const ContestsWidget = dynamic(() => import('./ContestsWidget'), { ssr: false });
-const SpotlightWidget = dynamic(() => import('./SpotlightWidget'), { ssr: false });
+import HTMLWidget from '@/components/ui-component/Admin/Widgets/HTMLWidget';
+import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
+import ContestsWidget from '@/components/ui-component/Admin/Widgets/ContestsWidget';
+import SpotlightWidget from '@/components/ui-component/Admin/Widgets/SpotlightWidget';
 
 const EditPage = ({
   id,
@@ -89,7 +87,7 @@ const EditPage = ({
 export default EditPage;
 EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -109,7 +107,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const langs = await prisma.language.findMany();
+  const langs = await prisma.language.findMany({
+    where: {
+      active: true
+    }
+  });
 
   return {
     props: {

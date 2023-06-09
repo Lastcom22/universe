@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import Button from '@/components/ui-component/Button';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
@@ -9,8 +9,8 @@ import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import React, { type ReactElement } from 'react';
 import Admin from '../../';
-import SimplePageEdit, { type WidgetType } from './SimplePageEdit';
-import RepositoryPageEdit, { type Repository } from './RepositoryPageEdit';
+import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
+import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
 import { useRouter } from 'next/router';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 
@@ -51,7 +51,7 @@ export default EditPage;
 
 EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

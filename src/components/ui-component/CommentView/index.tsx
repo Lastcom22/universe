@@ -18,7 +18,7 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const t = useTranslations('IdeaComment');
 
   const [open, setOpen] = React.useState(false);
-  const [isDeleting, setIsDeleting] = React.useState(false)
+  const [isDeleting, setIsDeleting] = React.useState(false);
 
   const { data } = useSession();
   const user = data?.user;
@@ -34,20 +34,19 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const doDelete = () => {
     handleClose();
     const commentId = comment.id;
-    const ideaId = comment.ideaId
+    const ideaId = comment.ideaId;
 
-    setIsDeleting(true)
-    deleteComment({commentId, ideaId})
-        .catch(() => console.error("refetch error"))
-        .finally(() => {
-          setIsDeleting(false)
-        })
-    
+    setIsDeleting(true);
+    deleteComment({ commentId, ideaId })
+      .catch(() => console.error('refetch error'))
+      .finally(() => {
+        setIsDeleting(false);
+      });
   };
 
-  const deleteComment = async ({commentId, ideaId}: { commentId: string, ideaId: string}) => {
-    await deleteCommentMutate.mutateAsync({commentId: commentId, ideaId: ideaId })
-  }
+  const deleteComment = async ({ commentId, ideaId }: { commentId: string; ideaId: string }) => {
+    await deleteCommentMutate.mutateAsync({ commentId: commentId, ideaId: ideaId });
+  };
 
   return (
     <>
@@ -56,13 +55,13 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
         open={open}
         closeModal={handleClose}
         onConfirm={doDelete}
-        messageDialog={t("comment-delete-message")}
-        textButton={t("comment-delete-button")}
+        messageDialog={t('comment-delete-message')}
+        textButton={t('comment-delete-button')}
       />
       <div className="mt-10">
         <div className="flex flex-row">
-          <div className="m-1 rounded-full  text-center text-2xl text-white max-sm:py-4 text-xl">
-            <NameWithInitial onlyInitial name={user?.name ?? ''}/>
+          <div className="m-1 rounded-full  text-center text-xl text-white max-sm:py-4">
+            <NameWithInitial onlyInitial name={user?.name ?? ''} />
           </div>
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
             <div className="mb-2 flex flex-row">
@@ -72,23 +71,21 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
             <hr />
             <div className="mt-2">
               <p>{comment?.body}</p>
-              </div>
-              <div className='flex flex-row justify-end'>
-                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
-                  {isDeleting &&
-                    <span className="m-1 justify-end">
-                      <CircularProgress size={15} />
-                    </span>
-                  }
-                  {comment.userId == user?.id && 
-                    <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />
-                  }
-                </p>
-                <p className="hover:cursor-pointer">
-                  {comment.userId !== user?.id && 
-                      <FontAwesomeIcon icon={faTriangleExclamation} size="xs" className="ml-auto mt-2 text-secondary" />
-                  }
-                  </p>
+            </div>
+            <div className="flex flex-row justify-end">
+              <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                {isDeleting && (
+                  <span className="m-1 justify-end">
+                    <CircularProgress size={15} />
+                  </span>
+                )}
+                {comment.userId == user?.id && <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />}
+              </p>
+              <p className="hover:cursor-pointer">
+                {comment.userId !== user?.id && (
+                  <FontAwesomeIcon icon={faTriangleExclamation} size="xs" className="ml-auto mt-2 text-secondary" />
+                )}
+              </p>
             </div>
           </div>
         </div>

@@ -1,15 +1,16 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import {  z } from 'zod';
-
+import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import createNotification from '@/utils/notifications/createNotifications'
+import { NotificationCode } from '@prisma/client';
 
 export const ideaToUserRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.ideaToUser.findMany({
       include: {
         idea: true,
-        user: true,
-        
+        user: true,        
       }
     });
   }),
@@ -72,16 +73,25 @@ export const ideaToUserRouter = createTRPCRouter({
             userId_ideaId: {userId, ideaId: id}
           }
         })
+
+        await addKarmaPoints(tx, idea.createdById, 'k-receive-upvote')
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-vote-idea')
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.ReceiveVoteOnIdea],
+          objectId: input.id,
+          objectType: "idea"
+        })
+
         return tx.idea.update({
-          data: {
-            // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
+          data: {            
             totalVotes: idea.totalVotes + 1
           },
           where: {
             id
           }
         });
-
       });
     }),
   addLike: protectedProcedure

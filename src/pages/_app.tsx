@@ -38,7 +38,7 @@ export function reportWebVitals(metric: NextWebVitalsMetric) {
 
 function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } }: NewAppProps) {
   const getLayout = Component.getLayout ?? ((page: ReactElement) => page);
-
+  
   return (
     <NextIntlProvider messages={messages} now={new Date(now)}>
       <MuiLicense>

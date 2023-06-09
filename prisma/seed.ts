@@ -1,8 +1,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { ExpertFormType, PrismaClient } from '@prisma/client';
-
+import karmaPoints from './data/karmaPoints.json'
 const prisma = new PrismaClient();
+
+const createKarma = async () => {
+  const formattedKarma = karmaPoints.map(({id, ...k}) => k)
+  await prisma.karma.createMany({
+    data: formattedKarma,
+    skipDuplicates: true
+  })
+}
+
 async function main() {
+
+
   const adminPermissions = [
     {
       identifier: 'view_notification',
@@ -202,7 +213,7 @@ async function main() {
   const languageTest = await prisma.language.create({
     data: {
       name: 'English',
-      abbreviation: 'en',
+      abbreviation: 'EN',
       active: true
     }
   });
@@ -286,8 +297,11 @@ async function main() {
       ideaId: ideaConcurso.id,
       contestId: contest.id
     }
-  });
+  })
 
+
+  await createKarma()
+  
   const widgets = await prisma.widget.createMany({
     data: [
       {
@@ -323,7 +337,8 @@ async function main() {
         label: 'approvedIdeas'
       }
     ]
-  });
+  }) 
+
   const homePageCMS = await prisma.page.create({
     data: {
       title: 'Home',

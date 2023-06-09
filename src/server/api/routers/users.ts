@@ -67,7 +67,11 @@ export const usersRouter = createTRPCRouter({
           skip: input?.skip ?? 0,
           where: input?.where,
           include: {
-            ideas: true
+            ideas: {
+              where: {
+                active: true
+              }
+            }
           }
         }),
         ctx.prisma.user.count({ where: input?.where })
@@ -80,8 +84,16 @@ export const usersRouter = createTRPCRouter({
       },
       include: {
         details: true,
-        ideas: true,
-        categories: true
+        ideas: {
+          where: {
+            active: true
+          }
+        },
+        categories: {
+          where: {
+            active: true
+          }
+        }
       }
     });
   }),
@@ -92,8 +104,16 @@ export const usersRouter = createTRPCRouter({
       },
       include: {
         details: true,
-        categories: true,
-        rooms: true,
+        categories: {
+          where: {
+            active: true
+          }
+        },
+        rooms: {
+          where: {
+            active: true
+          }
+        },
         subscriptions: {
           include: {
             idea: {
@@ -114,6 +134,9 @@ export const usersRouter = createTRPCRouter({
           }
         },
         ideas: {
+          where: {
+            active: true
+          },
           include: {
             authors: true,
             createdBy: true,
@@ -142,6 +165,7 @@ export const usersRouter = createTRPCRouter({
         isBlocked: z.boolean().optional(),
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
+        categories: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
         details: z
           .object({
             firstName: z.string().optional(),
@@ -153,7 +177,7 @@ export const usersRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, details, extraFields, ...data } = input;
+      const { id, details, categories, extraFields, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
         extraFields?.map(async (data) => {
@@ -191,12 +215,20 @@ export const usersRouter = createTRPCRouter({
                     }
                   }
                 }
+              : {}),
+            ...(categories
+              ? {
+                  categories: {
+                    connect: categories.map((c) => ({ id: c.id }))
+                  }
+                }
               : {})
           },
           where: {
             id
           }
         });
+
         await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(user),

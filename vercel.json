@@ -1,6 +1,6 @@
 {
     "crons": [{
         "path": "/api/notificationCron",
-        "schedule": "* * * * * "
+        "schedule": "* * * * *"
     }]
 }

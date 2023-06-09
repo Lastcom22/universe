@@ -14,7 +14,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['ViewUser', ...Layout.messages];
+Page.messages = ['ViewUser', 'UserInfo', ...Layout.messages];
 
 export default Page;
 
@@ -28,7 +28,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
+      categories: {
+        where: {
+          active: true
+        },
+      },
       ideas: {
+        where: {
+          active: true
+        },
         include: {
           ideaInfo: {
             include: {
@@ -41,11 +49,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           status: true,
           comments: true,
           tags: true,
-          userInteractions: true          
+          userInteractions: true
         }
       },
       details: true,
       rooms: {
+        where: {
+          active: true
+        },
         include: {
           roomInfo: true
         }
@@ -75,6 +86,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
+        subscriptions: user.subscriptions.map((s) => 
+          ({ ...s, idea: { ...s.idea, createdAt: s.idea.createdAt.getTime(), updatedAt: s.idea.updatedAt.getTime() } })
+        ),
         ideas: user.ideas.map((idea) => ({
           ...idea,
           authors: idea.authors.map((a) => ({
@@ -84,11 +98,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             updatedAt: a.updatedAt.getTime()
           })),
           createdAt: idea.createdAt.getTime(),
-          createdBy: { 
-            ...idea.createdBy, 
+          createdBy: {
+            ...idea.createdBy,
             emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
             createdAt: idea.createdBy.createdAt.getTime(),
-            updatedAt: idea.createdBy.updatedAt.getTime(),
+            updatedAt: idea.createdBy.updatedAt.getTime()
           },
           updatedAt: idea.updatedAt.getTime(),
 

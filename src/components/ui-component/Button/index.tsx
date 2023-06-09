@@ -25,7 +25,7 @@ const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classB
 	${classSize ?? 'px-3 py-2'}
   rounded text-xs font-normal shadow-md shadow-slate-600
 	`}
-      style={{color: pickColorBasedOnBackground(primary ? '#00AFB5'  : '#CE3E13' )}}
+      style={{color: pickColorBasedOnBackground(disabled ? "#CBD5E1" : primary ? '#00AFB5'  : '#CE3E13' )}}
       type={type}
       onClick={onClick}
       disabled={disabled}

@@ -3,14 +3,14 @@ import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
 import UpdateRole from "@/components/role/UpdateRole";
-import { LAYOUT } from "@/constants";
+import { GUARDS, LAYOUT } from "@/constants";
 
 function Page() {
   return <UpdateRole/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 Page.messages = ['UpdateRole', 'Unauthorized', ...Layout.messages];

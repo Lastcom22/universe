@@ -17,7 +17,7 @@ import type {
   RepositoryCategoryToTranslation,
   Widget
 } from '@prisma/client';
-import {PageRepositoryItemType} from '@prisma/client'
+import { PageRepositoryItemType } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
@@ -25,8 +25,7 @@ import Link from 'next/link';
 import React, { useState, type ReactElement } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLink, faFilePdf } from '@fortawesome/free-solid-svg-icons';
-import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
-import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 
 type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -48,19 +47,19 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
 
   return (
     <Link href={`/${slug}/${item.id}`}>
-      <div className='flex'>
+      <div className="flex">
         <div className="relative h-96 rounded bg-white hover:shadow-lg">
           <div>
-            {item.image && <Image width={270} height={250} src={item.image} alt={''} className="object-cover rounded-t max-h-screen	h-40" />}
+            {item.image && <Image width={270} height={250} src={item.image} alt={''} className="h-40 max-h-screen rounded-t	object-cover" />}
           </div>
-          <div className="z-2 absolute top-36 right-0 rounded-tl-md 10 h-9 w-7 bg-white py-0 px-2">
+          <div className="z-2 10 absolute top-36 right-0 h-9 w-7 rounded-tl-md bg-white py-0 px-2">
             {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink} size="xs" className="" />}
             {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faFilePdf} size="xs" className="" />}
           </div>
-          <div className="py-4 px-3 relative">
-            <h3 className='h-8'>{translation.title}</h3>
-            <HTMLEllipsis unsafeHTML={translation.body} maxLine={2} ellipsis='...' basedOn='letters' className='mt-6 text-sm pt-10' />
-            <p className="text-right text-xs absolute right-2 top-48">{formatter.format(item.createdAt)}</p>
+          <div className="relative py-4 px-3">
+            <h3 className="h-8">{translation.title}</h3>
+            <HTMLEllipsis unsafeHTML={translation.body} maxLine={2} ellipsis="..." basedOn="letters" className="mt-6 pt-10 text-sm" />
+            <p className="absolute right-2 top-48 text-right text-xs">{formatter.format(item.createdAt)}</p>
           </div>
         </div>
       </div>
@@ -68,16 +67,9 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
   );
 };
 
-const RepositoryView = ({
-  slug,
-  repositoryItems
-}: {
-  slug: string;
-  repositoryItems: RepositoryItemFull[];
-  categories: PageCategory[];
-}) => {
+const RepositoryView = ({ slug, repositoryItems }: { slug: string; repositoryItems: RepositoryItemFull[]; categories: PageCategory[] }) => {
   return (
-    <div className="grid grid-cols-4 gap-4 w-full">
+    <div className="grid w-full grid-cols-4 gap-4">
       {repositoryItems.map((item) => (
         <RepositoryItemView item={item} slug={slug} key={item.id} />
       ))}
@@ -110,29 +102,28 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
 
   return (
     <div className="w-full">
-      <div className="w-full">
-        <BreadcrumbsIdea />
+      <div className="w-1/3">
+        {page.categories.length > 0 && (
+          <>
+            <h2 className="mb-6 border-b-2 pb-3">{t('categories')}</h2>
+            <ul className="mb-10 flex gap-10">
+              {page.categories.map((cat) => {
+                const filtered = filters.includes(cat.id);
+                return (
+                  <li key={cat.id} onClick={() => filterByCategory(cat.id, filtered ? 'DEL' : 'ADD')}>
+                    <Chip
+                      clickable
+                      label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
+                      color={filtered ? 'primary' : 'default'}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
       </div>
-      <div className='w-1/3'>
-        <h1 className="mb-10">{page.title}</h1>
-        <h2 className="mb-6 pb-3 border-b-2">{t('categories')}</h2>
-        <ul className="flex gap-10">
-          {page.categories.map((cat) => {
-            const filtered = filters.includes(cat.id);
-            return (
-              <li key={cat.id} onClick={() => filterByCategory(cat.id, filtered ? 'DEL' : 'ADD')}>
-                <Chip
-                  clickable
-                  label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
-                  color={filtered ? 'primary' : 'default'}
-                />
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-      <Widgets slug={slug} />
-      <div className="">
+      <div className="bg-white shadow-md">
         {page.type === 'REPOSITORY' && <RepositoryView slug={slug} repositoryItems={items} categories={page.categories} />}
         {page.type === 'PAGE' && <Widgets slug={slug} />}
       </div>

@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import EditIcon from '@mui/icons-material/Edit';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
-import HTMLWidget, { type HTMLContent } from './[widgetId]/HTMLWidget';
+import HTMLWidget, { type HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import { type WidgetType } from './SimplePageEdit';
 
 type Repository = { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };

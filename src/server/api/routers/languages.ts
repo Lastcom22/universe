@@ -3,7 +3,11 @@ import { z } from 'zod';
 
 export const languageRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.language.findMany();
+    return ctx.prisma.language.findMany({
+      where: {
+        active: true
+      }
+    });
   }),
   getId: protectedProcedure.input(z.object({ abbreviation: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.language.findUniqueOrThrow({ where: { abbreviation: input.abbreviation } }).then((val) => val.id);

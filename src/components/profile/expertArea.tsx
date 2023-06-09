@@ -12,11 +12,13 @@ import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
 import CardSummaryIdeas from '@/components/ui-component/CardSummaryIdeas';
 import Button from '@/components/ui-component/Button';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import NotAuthorized from '../ui-component/NotAuthorized';
 import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/router';
 
-const ExpertArea = ({checkPermission}: WithPermissionProps) => {
+const ExpertArea = ({}: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
+
+  const router = useRouter();
 
   const { data: session } = useSession();
   const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
@@ -43,7 +45,7 @@ const ExpertArea = ({checkPermission}: WithPermissionProps) => {
     (acc, idea: IdeaView) => {
       return {
         // get lifecycles ideas
-        lifecycles: [...acc.lifecycles, idea.status?.name ?? ""],
+        lifecycles: [...acc.lifecycles, idea.status?.name ?? ''],
         //get ideas last week
         lastIdeas: [...acc.lastIdeas, ...(idea.createdAt > pastDate ? [idea] : [])]
       };
@@ -60,7 +62,6 @@ const ExpertArea = ({checkPermission}: WithPermissionProps) => {
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call
   //const ideasUserCategory = ideasData?.[0].filter((idea: IdeaView) => userData?.categories?.find((category) => category.id === idea.categoryId));
-
 
   const labels = Array.from(new Set(lifecycles));
 
@@ -118,78 +119,112 @@ const ExpertArea = ({checkPermission}: WithPermissionProps) => {
     ]
   };
 
-  const isAllowed = checkPermission('view_expert_area');
-
   if (ideasIsLoading || lifeCycleIsLoading || lifeCycleHistoricIsLoading || commentsIsLoading || interactionsIsLoading) {
     return <Loader />;
   }
   return (
     <>
-    {!isAllowed && <NotAuthorized />}
-    {isAllowed && (userData?.categories.length ?? 0) > 0 &&  (
-      <>
-      <div className="mr-5 flex w-full max-w-6xl flex-col p-2">
-        <h1 className="mb-5 w-1/4 text-xl">{t('title')}</h1>
-        <div className="bg-white p-3 shadow-md">
-          <div>
-            <Bar options={options} data={data} />
-          </div>
-          <div className="mt-5 flex">
-            {lifeCycleData?.map((lifecycle) => {
-              return (
-                <CardCountIdeaStatus key={lifecycle.id} numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />
-              );
-            })}
-          </div>
-          <div className="mt-4 flex w-full justify-end p-3">
-            <Button label={t('tag-advance')} classButton="rounded bg-secondary text-white text-xs" />
-          </div>
-        </div>
-      </div>
-
-      <div className="flex w-full max-w-6xl flex-row">
-        <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
-          <div className="flex h-[80%] flex-row">
-            <div className="m-2 w-1/3">
-              <Doughnut options={optionsCircle} data={dataCircle} />
-            </div>
-            <div className="m-2 w-2/3">
-                <p className='text-xl'><b>0</b></p>
-                <p className='text-xl text-secondary'>{t('untested-ideas')}</p>
+      {(userData?.categories.length ?? 0) > 0 && (
+        <>
+          <div className="mr-5 flex w-full max-w-6xl flex-col p-2">
+            <h1 className="mb-5 w-1/4 text-xl">{t('title')}</h1>
+            <div className="bg-white p-3 shadow-md">
+              <div>
+                <Bar options={options} data={data} />
+              </div>
+              <div className="mt-5 flex">
+                {lifeCycleData?.map((lifecycle) => {
+                  return <CardCountIdeaStatus key={lifecycle.id} numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />;
+                })}
+              </div>
+              <div className="mt-4 flex w-full justify-end p-3">
+                <Button
+                  label={t('tag-advance')}
+                  onClick={() => void router.push('/admin/expert-area')}
+                  classButton="rounded bg-secondary text-white text-xs"
+                />
+              </div>
             </div>
           </div>
-          <div className="mt-4 flex w-full flex-row justify-end p-3">
-            <Button label={t('test')} classButton="rounded bg-secondary text-white text-xs" />
-          </div>
-        </div>
 
-        <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
-          <div className="flex h-[80%] flex-row">
-            <div className="m-2">
-              <FontAwesomeIcon icon={faMagnifyingGlass} size="xl" className="ml-auto" />
+          <div className="flex w-full max-w-6xl flex-row">
+            <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
+              <div className="flex h-[80%] flex-row">
+                <div className="m-2 w-1/3">
+                  <Doughnut options={optionsCircle} data={dataCircle} />
+                </div>
+                <div className="m-2 w-2/3">
+                  <p className="text-xl">
+                    <b>0</b>
+                  </p>
+                  <p className="text-xl text-secondary">{t('untested-ideas')}</p>
+                </div>
+              </div>
+              <div className="mt-4 flex w-full flex-row justify-end p-3">
+                <Button label={t('test')} classButton="rounded bg-secondary text-white text-xs" />
+              </div>
             </div>
-            <div className="m-2">
-                <p className='text-xl'><b>0</b></p>
-                <p className='text-xl text-secondary'>{t('idea-suggestions')}</p>
+
+            <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
+              <div className="flex h-[80%] flex-row">
+                <div className="m-2">
+                  <FontAwesomeIcon icon={faMagnifyingGlass} size="xl" className="ml-auto" />
+                </div>
+                <div className="m-2">
+                  <p className="text-xl">
+                    <b>0</b>
+                  </p>
+                  <p className="text-xl text-secondary">{t('idea-suggestions')}</p>
+                </div>
+              </div>
+              <div className="mt-4 flex w-full flex-row items-end justify-end p-3">
+                <Button label={t('review')} classButton="rounded bg-secondary text-white text-xs" />
+              </div>
             </div>
           </div>
-          <div className="mt-4 flex w-full flex-row items-end justify-end p-3">
-            <Button label={t('review')} classButton="rounded bg-secondary text-white text-xs" />
+
+          <div className="flex w-full max-w-6xl flex-row">
+            <CardSummaryIdeas
+              icon={faCertificate}
+              numElements={lastIdeas?.length}
+              textSecondary={t('new-ideas')}
+              textSecondaryLeft={false}
+              hasInfoPercent={true}
+              numPercent={0}
+              textPercent={t('of-total-ideas-received')}
+            />
+
+            <CardSummaryIdeas
+              icon={faComment}
+              numElements={lastComments?.length}
+              numIdeas={ideasWithComments.length}
+              text={t('new-comments-on')}
+              textSecondary={t('ideas')}
+              textSecondaryLeft={false}
+              hasInfoPercent={false}
+            />
+
+            <CardSummaryIdeas
+              icon={faThumbsUp}
+              numElements={lastIdeaToUser?.length}
+              numIdeas={ideasWithIteractions.length}
+              text={t('new-votes-in')}
+              textSecondary={t('ideas')}
+              textSecondaryLeft={false}
+              hasInfoPercent={false}
+            />
+
+            <CardSummaryIdeas
+              icon={faRightLeft}
+              numElements={ideaslfhistoric.length}
+              text={t('changed-state')}
+              textSecondary={t('ideas')}
+              textSecondaryLeft={true}
+              hasInfoPercent={false}
+            />
           </div>
-        </div>
-      </div>
-
-      <div className="flex w-full max-w-6xl flex-row">
-       
-        <CardSummaryIdeas icon={faCertificate} numElements={lastIdeas?.length} textSecondary={t('new-ideas')} textSecondaryLeft={false} hasInfoPercent={true} numPercent={0} textPercent={t('of-total-ideas-received')} />
-
-        <CardSummaryIdeas icon={faComment} numElements={lastComments?.length} numIdeas={ideasWithComments.length} text={t('new-comments-on')} textSecondary={t('ideas')} textSecondaryLeft={false} hasInfoPercent={false} />
-
-        <CardSummaryIdeas icon={faThumbsUp} numElements={lastIdeaToUser?.length} numIdeas={ideasWithIteractions.length} text={t('new-votes-in')} textSecondary={t('ideas')} textSecondaryLeft={false} hasInfoPercent={false} />
-
-        <CardSummaryIdeas icon={faRightLeft} numElements={ideaslfhistoric.length} text={t('changed-state')} textSecondary={t('ideas')} textSecondaryLeft={true} hasInfoPercent={false} />
-      </div>
-      </>)}
+        </>
+      )}
     </>
   );
 };

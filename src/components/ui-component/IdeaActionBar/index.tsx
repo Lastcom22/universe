@@ -13,8 +13,14 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { type WithPermissionProps } from '@/hof/withPermission';
+import { useRouter } from 'next/router';
+import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
 
-const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ideaToUser?: IdeaToUserView} & WithPermissionProps) => {
+const IdeaActionBar = ({idea, ideaToUser, checkPermission, sendNotifications}: {idea: IdeaView, ideaToUser?: IdeaToUserView} & WithPermissionProps & WithNotificationProps) => {
+
+	// TODO: HACER ESTO BIEN
+	const router = useRouter()
+	//
 
 	const t = useTranslations("IdeaDetail");
 	const { data } = useSession();
@@ -38,27 +44,43 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ide
 
 	const doVote = () => {
 		if (user) {
-			voteIdea.mutate({
+			voteIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id,
+			}).then((val)=> {
+				sendNotifications();
+				return val;
+			})
+			.then(() => {
+				router.reload()
+			}).catch((err) => {
+				console.log(err)
 			});
 		}
 		
 	};
 	const doLike = () => {
 		if (user) {
-			likeIdea.mutate({
+			likeIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id,
 				likeActivated: ideaToUser?.hasLiked as boolean
+			}).then(() => {
+				router.reload()
+			}).catch((err) => {
+				console.log(err)
 			});
 		}
 	};
 	const doSilence = () => {
 		if (user) {
-			silenceIdea.mutate({
+			silenceIdea.mutateAsync({
 				ideaId: idea.id,
 				userId: user.id,
+			}).then(() => {
+				router.reload()
+			}).catch((err) => {
+				console.log(err)
 			});
 		}
 	};
@@ -97,4 +119,4 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission}: {idea: IdeaView, ide
 	
 };
 
-export default IdeaActionBar;
+export default withNotification(IdeaActionBar);

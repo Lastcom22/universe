@@ -10,63 +10,55 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import { useState } from 'react';
 import ProfileSection from '@/layout/Header/ProfileSection';
-import { Divider } from '@mui/material';
-import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { api } from '@/utils/api';
+import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+import type { CmsMenuItemTranslations, Language } from '@prisma/client';
 
-
-interface Props {
-  list: { title: string, link: string, fields?: string,linkFields?:string }[]
-  
-}
-
-export default function MobileNavBar({ list }: Props) {
+function MobileNavBar() {
   const [open, setOpen] = useState(false);
-  const t = useTranslations("Header")
-  return (
+  const translate = useLocalizeOrDefault();
+  const { data: menuList, isLoading } = api.cmsMenuItem.getAllMenuItems.useQuery();
 
-    <Box className={"w-full flex-1 p-l-0"}>
+  if (isLoading) {
+    return null;
+  }
+  return (
+    <Box className={'p-l-0 w-full flex-1'}>
       <AppBar position="static" color="transparent" elevation={0}>
-        <Toolbar className='flex justify-between'>
-          <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ mr: 2 }} onClick={() => setOpen(!open)} >
+        <Toolbar className="flex justify-between">
+          <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ mr: 2 }} onClick={() => setOpen(!open)}>
             <FontAwesomeIcon icon={faBars} />
           </IconButton>
-          <Box className={"flex drop-shadow-none"}>
+          <Box className={'flex drop-shadow-none'}>
             <ProfileSection />
           </Box>
         </Toolbar>
       </AppBar>
       {open && (
-        <Box className={'h-screen w-full bg-white fixed top-18 left-0 z-50'} >
+        <Box className={'top-18 fixed left-0 z-50 h-screen w-full bg-white'}>
           <List>
-            {list.map(listItem => {
+            {menuList && menuList.map((listItem) => {
               return (
-                
-                  <Link key={'href'} href={listItem.link}>
-                    <ListItem key={listItem.title}>
-                      <ListItemText primary={t(listItem.title)} />
-                    </ListItem>
-                  </Link>
-              )
-            })}
-            <Divider/>
-            {list.map(listFields =>{
-              return(
-                <>
-                {listFields.linkFields && <Link href={listFields.linkFields ?? ''}>
-                    <ListItem>
-                      <ListItemText primary={listFields.fields} />
-                    </ListItem>
-                  </Link>}
-                </>
-              )
+                <Link key={'href'} href={listItem.url ?? ""}>
+                  <ListItem key={listItem.id}>
+                    <ListItemText
+                      primary={translate<
+                        CmsMenuItemTranslations & {
+                          lang: Language;
+                        }
+                      >(listItem).text}
+                    />
+                  </ListItem>
+                </Link>
+              );
             })}
           </List>
-
-
-
         </Box>
       )}
     </Box>
   );
 }
+
+export default MobileNavBar;
+MobileNavBar.messages = ['Header'];

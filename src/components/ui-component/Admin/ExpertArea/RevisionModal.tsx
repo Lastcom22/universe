@@ -26,6 +26,7 @@ import withSnackbar from '@/hoc/withSnackbar';
 import ViabilityTab from './ViabilityTab';
 import TechTab from './TechTab';
 import RevisionTab from './RevisionTab';
+import Button from '@/components/ui-component/Button';
 
 export type FormQuestion = ExpertFormQuestion & {
   form: ExpertForm & { questions: (ExpertFormQuestion & { fields: ExpertFormField[] })[] };
@@ -50,15 +51,42 @@ export type FullIdea = Idea & {
   })[];
 };
 
-
-const GeneralTab = ({ idea }: { idea: FullIdea }) => {
+const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea, updateIdea: (idea: FullIdea) => void}) => {
   const t = useTranslations('AdminExpertArea');
   const { data: categories, isLoading: isLoadingCategories } = api.category.getAll.useQuery();
+  const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
+  const update = api.ideas.update.useMutation();
   const [category, setCategory] = useState(idea?.categoryId ?? '');
+  const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     setCategory(idea?.categoryId ?? '');
   }, [idea]);
+
+  const doSave = () => {
+    setLoading(true)
+    update.mutateAsync({
+      id: idea.id,
+      statusId: lifeCycle,
+      categoryId: category,
+      createdById: idea.createdById
+    })
+    .then(() => {
+      updateIdea({
+        ...idea, 
+        statusId: lifeCycle, 
+        status: lifeCycleData!.find((lcd) => lcd.id === lifeCycle)!,
+        categoryId: category,
+        category: categories!.find((ct) => ct.id === category)!
+      })
+    })
+    .catch((err) => {
+      console.log(err)
+    }).finally(() => {
+      setLoading(false)
+    })
+  }
 
   return (
     <>
@@ -70,25 +98,38 @@ const GeneralTab = ({ idea }: { idea: FullIdea }) => {
             value={category}
             options={categories?.map((c) => ({ text: c.name, value: c.id })) ?? []}
             label={t('category')}
+            onChange={(val) => setCategory(val)}
           />
         )}
       </div>
+      <div>
+        {!isLoadingLifeCycle && (
+          <SelectWithTitle
+            id="select-status"
+            value={lifeCycle}
+            onChange={(val) => setLifeCycle(val)}
+            options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
+            label={t('status')}
+          />
+        )}
+      </div>
+      <Button disabled={loading} label={t('save')} onClick={doSave} />
     </>
   );
 };
-
-
 
 const RevisionModal = ({
   open,
   evaluatingIdea,
   setOpen,
-  toggleToast
+  toggleToast,
+  updateIdea
 }: {
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   toggleToast: (msg: string, sev?: AlertColor) => void;
+  updateIdea: (idea: FullIdea) => void
 }) => {
   const [evaluationTab, setEvalutaionTab] = useState(0);
   const t = useTranslations('AdminExpertArea');
@@ -116,7 +157,7 @@ const RevisionModal = ({
         </Tabs>
         <TabPanel value={evaluationTab} index={0}>
           {isLoading && <Loader />}
-          {data && <GeneralTab idea={data} />}
+          {data && <GeneralTab idea={data} updateIdea={updateIdea} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={1}>
           {isLoading && <Loader />}

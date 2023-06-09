@@ -27,13 +27,13 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { type IdeaLanguageInputInfo } from './IdeaUtils';
 import UpdateIdeaInfo from './UpdateIdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
-
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 interface ExtraFields {
-  ideaExtraFieldId: string,
-  value: string,
-  type: ExtraFieldType,
-  ideaId: string,
-  id: string
+  ideaExtraFieldId: string;
+  value: string;
+  type: ExtraFieldType;
+  ideaId: string;
+  id: string;
 }
 
 const UpdateIdea = ({
@@ -41,18 +41,22 @@ const UpdateIdea = ({
   fromContribution,
   toggleToast,
   uploadFn,
-  checkPermission
-}: { idea: IdeaView, fromContribution: boolean } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
+  checkPermission,
+  sendNotifications
+}: { idea: IdeaView; fromContribution: boolean } & WithSnackbarProps &
+  WithUploadFileProps &
+  WithPermissionProps &
+  WithNotificationProps) => {
   const t = useTranslations('UpdateIdea');
   const router = useRouter();
 
-  const contributionId = router.query.id as string;
+  const contributionId = fromContribution ? (router.query.id as string) : undefined;
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tag.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
-  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id })
+  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
   const [extraField, setExtraField] = useState<ExtraFields[]>([]);
@@ -71,12 +75,21 @@ const UpdateIdea = ({
 
   const updateIdeaMutation = api.ideas.updateWithContribution.useMutation();
 
-
   useEffect(() => {
     if (valuesExtraFromIdeas) {
-      setExtraField(valuesExtraFromIdeas?.map((val) => { return { ideaExtraFieldId: val.ideaExtraFieldId, id: val.id, ideaId: val.ideaId, value: val.value, type: ideaExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFields }))
+      setExtraField(
+        valuesExtraFromIdeas?.map((val) => {
+          return {
+            ideaExtraFieldId: val.ideaExtraFieldId,
+            id: val.id,
+            ideaId: val.ideaId,
+            value: val.value,
+            type: ideaExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type
+          } as ExtraFields;
+        })
+      );
     }
-  }, [valuesExtraFromIdeas, ideaExtraFields])
+  }, [valuesExtraFromIdeas, ideaExtraFields]);
 
   const categories: SelectInput[] =
     categoryData?.reduce((acc, item) => {
@@ -96,11 +109,11 @@ const UpdateIdea = ({
     );
   }, [usersData]);
 
-  const arrayTags = idea.tags.map((item) => {
-    return item.name;
-  });
-
-  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(idea.ideaInfo.map(info => { return { languageId: info.languageId, info: { title: info.title, description: info.description } } }));
+  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(
+    idea.ideaInfo.map((info) => {
+      return { languageId: info.languageId, info: { title: info.title, description: info.description } };
+    })
+  );
 
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
@@ -110,8 +123,10 @@ const UpdateIdea = ({
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(idea.image ? [idea.image] : [])]);
   const [attachment, setAttachment] = useState<File[]>([]);
 
-  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(arrayTags ?? []);
-  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>(arrayAuthors ?? ([] as AutocompleteInput[]));
+  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(idea.tags.map((x) => x.name) ?? []);
+  const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>(
+    idea.authors.map((x) => ({ id: x.id, label: x.email ?? '' })) ?? ([] as AutocompleteInput[])
+  );
 
   function manageLanguageInputs(langId: string, title?: string, description?: string) {
     const langInput = languageInputs.find((lang) => lang.languageId === langId);
@@ -176,21 +191,22 @@ const UpdateIdea = ({
           authors: autoCompleteValueAuthor.map((author) => author.id),
           image: imageUrl,
           attachments: attachmentUrls,
-          contributionId: contributionId,
+          contributionId: contributionId ?? undefined,
           listToDeleteTags: operationsTags.toDelete,
           listToAddTags: operationsTags.toAdd,
           listToDeleteAuthors: operationsAuthors.toDelete.map((author) => author.id),
           listToAddAuthors: operationsAuthors.toAdd.map((author) => author.id),
-          fromContribution: fromContribution,
           listExtraFields: extraField.map((extra) => {
             return {
               id: extra.id,
               ideaExtraFieldId: extra.ideaExtraFieldId,
               ideaId: extra.ideaId,
               value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
-            }}),
-          ...extraParams,
+            };
+          }),
+          ...extraParams
         })
+        .then((val) => {sendNotifications(); return val;})
         .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
@@ -262,7 +278,6 @@ const UpdateIdea = ({
       .catch((err) => console.log(err));
   };
 
-
   const removeImgCallback = (imagePath: string) => {
     setOpen(true);
     setImagePath(imagePath);
@@ -310,7 +325,7 @@ const UpdateIdea = ({
                   <UpdateIdeaInfo
                     language={lang}
                     manageValues={manageLanguageInputs}
-                    languageInfo={languageInputs.find(x => x.languageId === lang.id)}
+                    languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
                   />
                 </div>
               );
@@ -378,7 +393,33 @@ const UpdateIdea = ({
 
             <div className="mb-2 border-b">
               {ideaExtraFields?.map((extra) => {
-                return <ExtraFieldDisplay options={extra.options ?? ''} id={extra.id} key={`extraField-${extra.id}`} type={extra.type} title={extra.title} require={extra.required} onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id, ideaId: idea.id, value: val as string, type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER }] as ExtraFields[])} placeholder={extra.placeholder ?? ''} value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''} />
+                return (
+                  <ExtraFieldDisplay
+                    options={extra.options ?? ''}
+                    id={extra.id}
+                    key={`extraField-${extra.id}`}
+                    type={extra.type}
+                    title={extra.title}
+                    require={extra.required}
+                    onChange={(val) =>
+                      setExtraField(
+                        (prev) =>
+                          [
+                            ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
+                            {
+                              ideaExtraFieldId: extra.id,
+                              id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
+                              ideaId: idea.id,
+                              value: val as string,
+                              type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
+                            }
+                          ] as ExtraFields[]
+                      )
+                    }
+                    placeholder={extra.placeholder ?? ''}
+                    value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+                  />
+                );
               })}
             </div>
 
@@ -401,7 +442,7 @@ const UpdateIdea = ({
             </div>
             <div className="flex flex-1 flex-row items-end max-sm:gap-3">
               <Button
-                classButton="bg-white text-stone-950"
+                classButton="bg-white !text-black"
                 iconLeft={faFileLines}
                 label={t('save_draft')}
                 onClick={() => {
@@ -428,4 +469,4 @@ const UpdateIdea = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(UpdateIdea)));
+export default withSnackbar(withUploadFile(withPermission(withNotification(UpdateIdea))));

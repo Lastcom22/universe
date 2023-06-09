@@ -6,13 +6,7 @@ import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
 import { Dialog, DialogActions, DialogContent, DialogTitle, Tab, Tabs } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid-premium';
-import type {
-  Page,
-  PageRepositoryItem,
-  PageRepositoryItemAttachment,
-  PageItemToTranslation,
-  Language
-} from '@prisma/client';
+import type { Page, PageRepositoryItem, PageRepositoryItemAttachment, PageItemToTranslation, Language } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
@@ -103,8 +97,8 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
           <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
           <DialogActions>
-            <Button classButton='text-white' onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
-            <Button classButton='text-white' onClick={doRemove} label={t('remove_repository_item_remove')} />
+            <Button classButton="text-white" onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
+            <Button classButton="text-white" onClick={doRemove} label={t('remove_repository_item_remove')} />
           </DialogActions>
         </Dialog>
       )}
@@ -181,15 +175,13 @@ const RepositoryCategories = ({
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
           <DialogActions>
             <Button onClick={() => setOpen(false)} label={t('remove_repository_item_cancel')} />
-            <Button classButton='text-white' onClick={doRemove} label={t('remove_repository_item_remove')} />
+            <Button classButton="text-white" onClick={doRemove} label={t('remove_repository_item_remove')} />
           </DialogActions>
         </Dialog>
       )}
     </>
   );
 };
-
-
 
 const RepositoryPageEdit = ({
   id,
@@ -229,7 +221,7 @@ const RepositoryPageEdit = ({
         <RepositoryCategories page={page} setLoading={setLoading} id={id} />
       </TabPanel>
       <TabPanel value={tab} index={2}>
-        <PageDetails page={page} setLoading={setLoading} id={id} languages={languages} showContent/>
+        <PageDetails page={page} setLoading={setLoading} id={id} languages={languages} showContent />
       </TabPanel>
       {loading && <LoadingCircle />}
     </>
