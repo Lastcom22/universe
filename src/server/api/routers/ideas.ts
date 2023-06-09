@@ -229,6 +229,7 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { categoryId, roomId, listExtraFields, languageId, tags, authors, languagesInfo, ...data } = input;
+      const { categoryId, roomId, listExtraFields, languageId, tags, authors, languagesInfo, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -293,13 +294,13 @@ export const ideasRouter = createTRPCRouter({
 
       const ideaWithRoom = roomId
         ? {
-            ...idea,
-            Room: {
-              connect: {
-                id: roomId
-              }
+          ...idea,
+          Room: {
+            connect: {
+              id: roomId
             }
           }
+        }
         : idea;
       return ctx.prisma.$transaction(async (tx) => {
         const ideaCreated = await tx.idea.create({
@@ -372,7 +373,8 @@ export const ideasRouter = createTRPCRouter({
               description: z.string().optional()
             })
           })
-        )
+        ),
+        fromContribution: z.boolean()
       })
     )
     .mutation(async ({ ctx, input }) => {

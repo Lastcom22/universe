@@ -81,7 +81,8 @@ const AdminViewUser = ({
     update
       .mutateAsync({
         id: user.id,
-        ...data
+        ...data,
+        roleId: data.roleId ?? ''
       })
       .catch((err) => {
         console.error(err);
