@@ -468,9 +468,11 @@ model Notification {
   active            Boolean             @default(true)
 
   name      String
-  code      NotificationCode @unique
+  code      NotificationCode
   userQuery Json
 
+  oneTimeNotification Boolean
+  
   users User[]
 
   info NotificationToLanguage[]

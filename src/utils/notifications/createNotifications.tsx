@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { type NotificationCode, type Prisma } from '@prisma/client';
+import { type NotificationToLanguage, type NotificationCode, type Prisma, type User, type Notification } from '@prisma/client';
 
 const replace = (text: string, changes: { initial?: string; final?: string }[]) => {
   return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), text ?? '');
@@ -45,87 +45,154 @@ const objectTypeMap: { [key: string]: { fieldId: string; entity: string; field: 
   contest: { fieldId: 'contestId', entity: 'contestToLanguage', field: 'title' }
 };
 
-const createNotification = ({
+const createNotificationSending = async ({
   tx,
-  notificationCodes,
+  notification,
   objectId,
   objectType,
-  sendingDate
+  sendDate
 }: {
   tx: Prisma.TransactionClient;
-  notificationCodes: NotificationCode[];
-  objectId: string;
-  objectType: string;
-  sendingDate?: Date;
+  notification: Notification & {
+    info: NotificationToLanguage[];
+    users: User[];
+  };
+  objectId?: string;
+  objectType?: string;
+  sendDate: Date;
 }) => {
-  const returnValue = notificationCodes.map(async (code) => {
-    const sendDateDefault = new Date();
-    sendDateDefault.setMinutes(sendDateDefault.getMinutes() - 10);
-
-    const notification = await tx.notification.findUnique({ where: { code: code }, include: { users: true, info: true } });
-    const userQuery = replace(JSON.stringify(notification?.userQuery), [
-      { initial: '%id', final: objectId },
-      {
-        initial: '"%emails"',
-        final: notification?.users
-          .map((u) => {
-            return `"${u.email ?? ''}"`;
-          })
-          .join(',')
-      }
-    ]);
-    const users = await tx.user.findMany({
-      where: JSON.parse(userQuery.length > 0 ? userQuery : '{}') as unknown as FilterUsers,
-      include: { details: true }
-    });
-
-    const objectTypeToLanguage = objectTypeMap[objectType] ?? null;
-    if (!objectTypeToLanguage) return;
-
-    if (!notification || users.length === 0) {
-      return;
+  const userQuery = replace(JSON.stringify(notification?.userQuery), [
+    { initial: '%id', final: objectId },
+    {
+      initial: '"%emails"',
+      final: notification?.users
+        .map((u) => {
+          return `"${u.email ?? ''}"`;
+        })
+        .join(',')
     }
+  ]);
+  const users = await tx.user.findMany({
+    where: JSON.parse(userQuery.length > 0 ? userQuery : '{}') as unknown as FilterUsers,
+    include: { details: true }
+  });
 
-    const data = await Promise.all(
-      users.map(async (us) => {
-        const languageAbbr = us.details?.language.toUpperCase() ?? 'EN';
+  const objectTypeToLanguage = objectType ? objectTypeMap[objectType] : null;
 
-        const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
-        const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
+  if (!notification || users.length === 0) {
+    return;
+  }
 
-        const object = await (
-          tx as unknown as { [key: string]: { findFirst: ({ where }: { where: unknown }) => Promise<{ [key: string]: unknown }> } }
-        )[objectTypeToLanguage.entity]!.findFirst({
-          where: {
-            [objectTypeToLanguage.fieldId]: objectId,
-            languageId: languageId
-          }
-        });
+  const data = await Promise.all(
+    users.map(async (us) => {
+      const languageAbbr = us.details?.language.toUpperCase() ?? 'EN';
 
-        const [text, textEmail, subject, link] = replaceNotificationInfo({
-          objectId,
-          objectName: object[objectTypeToLanguage.field]! as string,
-          defaultText: notInfo?.defaultText ?? '',
-          defaultEmailText: notInfo?.defaultEmailText ?? '',
-          defaultSubject: notInfo?.defaultSubject ?? '',
-          defaultLink: notInfo?.defaultLink ?? ''
-        });
+      const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
+      const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
+      if (!objectTypeToLanguage) {
         return {
-          emailSubject: subject ?? '',
-          link: link ?? '',
-          emailText: textEmail ?? '',
-          text: text ?? '',
+          emailSubject: notInfo?.defaultText ?? '',
+          link: notInfo?.defaultLink ?? '',
+          emailText: notInfo?.defaultEmailText ?? '',
+          text: notInfo?.defaultText ?? '',
           notificationId: notification.id,
           userId: us.id,
           seen: false,
           sent: false,
-          sendingDate: sendingDate ?? sendDateDefault
+          sendingDate: sendDate
         };
-      })
-    );
+      }
 
-    return tx.notificationUser.createMany({
-      data: data
+      const object = await (
+        tx as unknown as { [key: string]: { findFirst: ({ where }: { where: unknown }) => Promise<{ [key: string]: unknown }> } }
+      )[objectTypeToLanguage.entity]!.findFirst({
+        where: {
+          [objectTypeToLanguage.fieldId]: objectId,
+          languageId: languageId
+        }
+      });
+
+      const [text, textEmail, subject, link] = replaceNotificationInfo({
+        objectId,
+        objectName: object[objectTypeToLanguage.field]! as string,
+        defaultText: notInfo?.defaultText ?? '',
+        defaultEmailText: notInfo?.defaultEmailText ?? '',
+        defaultSubject: notInfo?.defaultSubject ?? '',
+        defaultLink: notInfo?.defaultLink ?? ''
+      });
+
+      return {
+        emailSubject: subject ?? '',
+        link: link ?? '',
+        emailText: textEmail ?? '',
+        text: text ?? '',
+        notificationId: notification.id,
+        userId: us.id,
+        seen: false,
+        sent: false,
+        sendingDate: sendDate
+      };
+    })
+  );
+
+  return tx.notificationUser.createMany({
+    data: data
+  });
+};
+
+const createNotification = async ({
+  tx,
+  notificationCodes,
+  objectId,
+  objectType,
+  sendingDate,
+  idNotification
+}: {
+  tx: Prisma.TransactionClient;
+  notificationCodes?: NotificationCode[];
+  objectId?: string;
+  objectType?: string;
+  sendingDate?: Date;
+  idNotification?: string;
+}) => {
+  const sendDateDefault = new Date();
+  sendDateDefault.setMinutes(sendDateDefault.getMinutes() - 10);
+
+  if (idNotification) {
+    const notification = await tx.notification.findFirst({
+      where: { id: idNotification },
+      include: { users: true, info: true }
+    });
+
+    
+    if (!notification) {
+      return;
+    }
+    return await createNotificationSending({
+      tx: tx,
+      notification: notification,
+      objectId: objectId,
+      objectType: objectType,
+      sendDate: sendingDate ?? sendDateDefault
+    });
+  }
+  if (!notificationCodes || notificationCodes.length === 0) {
+    return;
+  }
+  const returnValue = notificationCodes.map(async (code) => {
+    const notification = await tx.notification.findFirst({
+      where: { code: code, oneTimeNotification: false },
+      include: { users: true, info: true }
+    });
+    if (!notification) {
+      return;
+    }
+    await createNotificationSending({
+      tx: tx,
+      notification: notification,
+      objectId: objectId,
+      objectType: objectType,
+      sendDate: sendingDate ?? sendDateDefault
     });
   });
   return Promise.all(returnValue);

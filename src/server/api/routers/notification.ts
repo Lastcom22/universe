@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { prisma } from '@/server/db';
+import createNotification from '@/utils/notifications/createNotifications';
 import { z } from 'zod';
 
 const queryOptions = [
@@ -80,6 +82,8 @@ export const notificationRouter = createTRPCRouter({
             })
           })
         ),
+        oneTimeNotification: z.boolean(),
+        sendDate: z.date().optional(),
         name: z.string(),
         code: z.enum([
           'AcceptedContributionOnIdea',
@@ -106,8 +110,15 @@ export const notificationRouter = createTRPCRouter({
         users: z.array(z.string()).optional()
       })
     )
-    .mutation(({ ctx, input }) => {
-      const { userQuery, languagesInfo, users, ...data } = input;
+    .mutation(async ({ ctx, input }) => {
+      const { userQuery, languagesInfo, users, oneTimeNotification, sendDate, ...data } = input;
+
+      const notificationDb = await prisma.notification.findFirst({ where: { code: data.code, oneTimeNotification: false } });
+
+      if (!oneTimeNotification && notificationDb) {
+        // `Non single use notification code ${data.code} already exists`
+        return;
+      }
 
       const notification = {
         info: {
@@ -125,10 +136,11 @@ export const notificationRouter = createTRPCRouter({
         },
         userQuery: JSON.parse(queryOptions.find((x) => x.key === userQuery)?.value ?? '{}'),
         active: true,
+        oneTimeNotification: oneTimeNotification,
         ...data
       };
 
-      const notificationUsers =
+      const notificationWithUsers =
         users && users?.length > 0
           ? {
               users: {
@@ -142,9 +154,17 @@ export const notificationRouter = createTRPCRouter({
             }
           : notification;
 
-      return ctx.prisma.notification.create({
-        data: notificationUsers
+      return ctx.prisma.$transaction(async (tx) => {
+        const createdNotification = await ctx.prisma.notification.create({
+          data: notificationWithUsers
+        });
+        console.log({oneTimeNotification})
+        if (oneTimeNotification) {
+          await createNotification({ tx: tx, idNotification: createdNotification.id, sendingDate: sendDate });
+        }
+        return createdNotification;
       });
+
     }),
   update: protectedProcedure
     .input(
