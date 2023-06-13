@@ -2,7 +2,27 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type NotificationToLanguage, type NotificationCode, type Prisma, type User, type Notification } from '@prisma/client';
-import { replace } from '@/utils/replace'
+import { replace } from '@/utils/replace';
+
+export type FilterUsers = {
+  email?: { in: string[] };
+  categories?: { none: Record<string, never> };
+  OR?: [
+    { ideas?: { some?: { id?: string; ideaToContest?: { some?: { contestId?: string } } }; roomId?: string } },
+    { createdByIdea?: { some?: { id?: string; ideaToContest?: { some?: { contestId?: string } } }; roomId?: string } }
+  ];
+};
+
+const objectTypeMap: { [key: string]: { fieldId: string; entity: string; field: string } } = {
+  idea: { fieldId: 'ideaId', entity: 'ideaToLanguage', field: 'title' },
+  room: { fieldId: 'roomId', entity: 'roomToLanguage', field: 'name' },
+  contest: { fieldId: 'contestId', entity: 'contestToLanguage', field: 'title' }
+};
+
+type NotificationWithUserAndInfo = Notification & {
+  info: NotificationToLanguage[];
+  users: User[];
+};
 
 const replaceNotificationInfo = ({
   objectId,
@@ -27,38 +47,8 @@ const replaceNotificationInfo = ({
   );
 };
 
-export type FilterUsers = {
-  email?: { in: string[] };
-  categories?: { none: Record<string, never> };
-  OR?: [
-    { ideas?: { some?: { id?: string; ideaToContest?: { some?: { contestId?: string } } }; roomId?: string } },
-    { createdByIdea?: { some?: { id?: string; ideaToContest?: { some?: { contestId?: string } } }; roomId?: string } }
-  ];
-};
-
-const objectTypeMap: { [key: string]: { fieldId: string; entity: string; field: string } } = {
-  idea: { fieldId: 'ideaId', entity: 'ideaToLanguage', field: 'title' },
-  room: { fieldId: 'roomId', entity: 'roomToLanguage', field: 'name' },
-  contest: { fieldId: 'contestId', entity: 'contestToLanguage', field: 'title' }
-};
-
-const createNotificationSending = async ({
-  tx,
-  notification,
-  objectId,
-  objectType,
-  sendDate
-}: {
-  tx: Prisma.TransactionClient;
-  notification: Notification & {
-    info: NotificationToLanguage[];
-    users: User[];
-  };
-  objectId?: string;
-  objectType?: string;
-  sendDate: Date;
-}) => {
-  const userQuery = replace(JSON.stringify(notification?.userQuery), [
+export const getUserQuery = ({ notification, objectId }: { notification: NotificationWithUserAndInfo; objectId?: string }) => {
+  return replace(JSON.stringify(notification?.userQuery), [
     { initial: '%id', final: objectId },
     {
       initial: '"%emails"',
@@ -69,6 +59,23 @@ const createNotificationSending = async ({
         .join(',')
     }
   ]);
+};
+
+const createNotificationSending = async ({
+  tx,
+  notification,
+  objectId,
+  objectType,
+  sendDate
+}: {
+  tx: Prisma.TransactionClient;
+  notification: NotificationWithUserAndInfo;
+  objectId?: string;
+  objectType?: string;
+  sendDate: Date;
+}) => {
+  const userQuery = getUserQuery({ notification, objectId });
+
   const users = await tx.user.findMany({
     where: JSON.parse(userQuery.length > 0 ? userQuery : '{}') as unknown as FilterUsers,
     include: { details: true }
@@ -161,7 +168,6 @@ const createNotification = async ({
       include: { users: true, info: true }
     });
 
-    
     if (!notification) {
       return;
     }
