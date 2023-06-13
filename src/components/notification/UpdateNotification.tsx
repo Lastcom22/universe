@@ -15,13 +15,16 @@ import { type NotificationCode } from '@prisma/client';
 import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 
-const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
+const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Notification');
   const router = useRouter();
   const id = router.query.id as string;
 
-  const [loading, setLoading] = useState(false);
+  const languageId = getLanguageId();
 
   const { data: notification, isLoading } = api.notification.getById.useQuery({ id: id });
   const { data: languageData } = api.language.getAll.useQuery();
@@ -44,10 +47,19 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
       };
     }) ?? []
   );
+
+  const [loading, setLoading] = useState(false);
+  const [languageIds, setLanguageIds] = useState<string[]>(languageData?.map(x=>x.id) ?? [])
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false)
+
   const [active, setActive] = useState<boolean>(notification?.active ?? false);
   const [name, setName] = useState<string>(notification?.name ?? '');
   const [query, setQuery] = useState<string>(JSON.stringify(notification?.userQuery));
 
+  useEffect(() => {
+    setLanguageIds([...languageIds, ...(notification?.info?.map(x=>x.languageId) ?? [])]);
+  }, [notification]);
+  
   useEffect(() => {
     setLanguageInputs(
       notification?.info.map((info) => {
@@ -104,6 +116,14 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
     }
   }
 
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
+
   const updateNotification = () => {
     updateNotificationMutation.reset();
     setLoading(true);
@@ -145,10 +165,16 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
     );
   }, [usersData]);
 
+  const removeLanguage = (id: string) => {
+    setLanguageIds(prev => prev.filter(x=> x!==id))
+  }
+
   const isAllowed = checkPermission('update_notification');
+
   if (isLoading) {
     return <></>;
   }
+
   return (
     <>
       {!isAllowed && <NotAuthorized />}
@@ -164,17 +190,41 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
             </h2>
             
           </div>
-          {languageData?.map((lang) => {
+          <div className='w-full flex pb-10'>
+            <button onClick={() => setSelectNewLanguage((prev) => !prev)} className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary transition-colors duration-150 hover:bg-orange-600 text-white">
+              <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" onClick={() => setSelectNewLanguage((prev) => !prev)} />
+            </button>
+          </div>
+
+          {languageData?.filter(x=>languageIds.includes(x.id)).map((lang) => {
             return (
               <div key={`${lang.id}`}>
                 <UpdateNotificationInfo
                   language={lang}
                   manageValues={manageLanguageInputs}
+                  removeLanguage={removeLanguage}
                   languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
                 />
               </div>
             );
           })}
+            
+            
+            {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
+              />
+            )}
           <InputText
             title={t('name.title')}
             required={true}
@@ -227,4 +277,4 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
   );
 };
 
-export default withSnackbar(withPermission(UpdateNotification));
+export default withSnackbar(withPermission(withLanguage(UpdateNotification)));

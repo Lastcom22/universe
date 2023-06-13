@@ -66,10 +66,6 @@
     }
   },
   "AdminConfig":{
-    "add_new_question": "Añadir nueva pregunta",
-    "weight": "Peso",
-    "create_new_field": "Crear nueva opción",
-    "deactivate": "Desactivar",
     "add_tag": "Añadir Etiqueta",
     "add_language": "Añadir Idioma",
     "save_tag": "Guardar",
@@ -740,6 +736,10 @@
     "query":{
       "title": "Query de usuario",
       "description": "Seleccionar el tipo de query"
+    },
+    "newLanguage": {
+      "title": "Selecciona el idioma a añadir",
+      "description": "El idioma seleccionado será añadido a la notificación"
     },
     "users": {
       "title": "Usuarios para ser notificados",

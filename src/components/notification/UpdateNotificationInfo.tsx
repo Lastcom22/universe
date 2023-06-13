@@ -2,7 +2,7 @@ import { Collapse } from '@mui/material';
 import { useState } from 'react';
 import TitleRequired from '../ui-component/TitleRequired';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faMinus } from '@fortawesome/free-solid-svg-icons';
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
@@ -12,11 +12,13 @@ import { type NotificationLanguageInputInfo } from './NotificationUtils';
 const CreateNotificationInfo = ({
   language,
   manageValues,
-  languageInfo
+  languageInfo,
+  removeLanguage
 }: {
   language: Language;
   manageValues: ({ langId, text, email, subject, link }: { langId: string; text?: string; email?: string; subject?: string; link?: string; }) => void;
-  languageInfo: NotificationLanguageInputInfo | undefined
+  languageInfo: NotificationLanguageInputInfo | undefined;
+  removeLanguage: (id: string) => void
 }) => {
   const t = useTranslations('Notification');
   const [open, setOpen] = useState(false);
@@ -31,7 +33,7 @@ const CreateNotificationInfo = ({
       >
         <TitleRequired id={`language-${language.id}`} title={language.name} required={false} />
 
-        <FontAwesomeIcon icon={open ? faMinus : faPlus} size="xs" className="mb-1 pl-10" />
+        <FontAwesomeIcon icon={faTrash} size="xs" className="mb-1 pl-10" onClick={() => removeLanguage(language.id)}/>
       </div>
 
       <Collapse in={open} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4">

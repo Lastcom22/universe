@@ -739,6 +739,10 @@
       "title": "User query",
       "description": "Select user query type"
     },
+    "newLanguage": {
+      "title": "Select language to be added",
+      "description": "Selected language will be added to the notification"
+    },
     "users": {
       "title": "Users to be notificated",
       "description": "Add users",
