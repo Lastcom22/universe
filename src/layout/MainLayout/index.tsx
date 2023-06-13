@@ -64,7 +64,7 @@ const MainLayout = ({
             <Header/>
           </Toolbar>
         </AppBar>
-        <div className='fixed top-20 w-full z-10'>
+        <div className='fixed ideation-top w-full z-10 mb-10'>
           {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
         </div>
         {widgets && (
@@ -74,7 +74,9 @@ const MainLayout = ({
         )}
         {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
         <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 px-4 py-16">
-            <div className='w-full'>{children}</div>
+            <div className='w-full'>
+              <div className="mt-16">{children}</div>
+              </div>
           </div>
         </main>)}
       </div>

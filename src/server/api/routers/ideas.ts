@@ -327,7 +327,7 @@ export const ideasRouter = createTRPCRouter({
           })
           
         }
-        authors.map(async (author) => {
+        authors.map(async () => {
          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-contest-contestant');    
         }) 
         await createIdeaLog({
