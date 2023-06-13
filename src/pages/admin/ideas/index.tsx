@@ -55,8 +55,6 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     });
   };
 
-  const calcAverage = useAverageIdeaRevisions();
-
   const t = useTranslations('AdminExpertArea');
   const ttitle = t('grid.title');
   const tstatus = t('grid.status');
@@ -94,6 +92,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     {
       field: 'createdBy',
       headerName: 'Creada por',
+      headerClassName: 'text-blue-500',
       valueFormatter(params: GridValueFormatterParams<User>) {
         return params.value.name;
       }
@@ -101,6 +100,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     {
       field: 'category',
       headerName: 'Categoría',
+      headerClassName: 'text-blue-500',
       valueFormatter(params: GridValueFormatterParams<Category>) {
         return params.value.name;
       }
@@ -113,10 +113,6 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       width: 20,
       renderHeader() {
         return <StarHalfIcon fontSize="small" />;
-      },
-      renderCell(params) {
-        const { viabilityAverage } = calcAverage(params.row);
-        return !isNaN(viabilityAverage) ? viabilityAverage : 0;
       }
     },
     {
@@ -127,10 +123,6 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       width: 20,
       renderHeader() {
         return <ShieldIcon fontSize="small" />;
-      },
-      renderCell(params) {
-        const { techAverage } = calcAverage(params.row);
-        return !isNaN(techAverage) ? techAverage : 0;
       }
     },
     {
@@ -162,13 +154,16 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     {
       field: 'status',
       headerName: 'Estado',
+      headerClassName: 'text-blue-500',
       valueFormatter(params: GridValueFormatterParams<LifeCycle>) {
         return params.value.name;
       }
     },
     {
       field: 'createdAt',
+      width: 250,
       headerName: 'Fecha de creación',
+      headerClassName: 'text-blue-500',
       type: 'Date',
       valueGetter(params) {
         return new Date(params.value as unknown as number);
@@ -177,6 +172,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     {
       field: 'actions',
       type: 'actions',
+      headerClassName: 'text-blue-500',
       headerName: 'Actions',
       getActions: (params) => {
         return [
