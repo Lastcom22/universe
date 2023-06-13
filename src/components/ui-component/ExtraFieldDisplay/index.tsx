@@ -32,7 +32,7 @@ const ExtraFieldDisplay = ({
     }
     if (type === ExtraFieldType.AUTOCOMPLETE) {
         return <Autocomplete
-            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label="options" />}
+            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={title} />}
             options={options?.split(",").map((it) => it.trim()) ?? []}
             title={title}
             onChange={(event: SyntheticEvent, value: string | null) => onChange(value)}

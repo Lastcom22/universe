@@ -76,7 +76,6 @@ const AdminViewUser = ({
         console.error(err);
       });
   };
-
   const save = () => {
     update
       .mutateAsync({
@@ -263,7 +262,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       categories,
       user: {
         ...user,
-        comments: user.Comment.map((c) => ({
+        Comment: user.Comment.map((c) => ({
           createdAt: c.createdAt.getTime()
         })),
         emailVerified: user.emailVerified?.getTime() ?? null,
