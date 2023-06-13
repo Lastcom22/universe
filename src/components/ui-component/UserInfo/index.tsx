@@ -25,14 +25,14 @@ const UserInfo = ({user} : UserInfoProps ) => {
         <div className="rounded shadow-md bg-white border p-5 flex flex-row">
             <div className="grid grid-cols-2 w-full">
                 <div className="flex">
-                    <NameWithInitial withInitialSize="w-auto" classSize= "w-20 h-20 py-5 px-8 text-3xl" classNameForName="text-2xl p-2 pt-5" name={user.name ?? ' '} onlyInitial={false} key={`user-${user.id}`} />
+                    <NameWithInitial withInitialSize="w-auto" classSize= "w-20 h-20 py-5 px-8 text-3xl" classNameForName="text-2xl px-4 py-2" name={user.name ?? ' '} onlyInitial={false} key={`user-${user.id}`} />
                 </div>
                 <div className="flex justify-end">
                     <ButtonCircle onlyOnceClick={false} icon={faGear} onClick={() => editUserUrl(user.id)} active={false} />
                 </div>
                 <div className="flex relative pb-3">
-                    <p className="absolute bottom-6 left-24 text-primary">{`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}</p>
-                    <p className="absolute bottom-0 left-24">{user.details.country}</p>
+                    <p className="absolute bottom-7 left-24 text-primary label-text-xs">{`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}</p>
+                    <p className="absolute bottom-2 left-24 label-text-xs">{user.details.country}</p>
                 </div>
             </div>
         </div>

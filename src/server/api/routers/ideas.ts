@@ -204,6 +204,7 @@ export const ideasRouter = createTRPCRouter({
       z.object({
         categoryId: z.string(),
         languageId: z.string(),
+        contestId: z.string().optional(),
         tags: z.array(z.string()),
         authors: z.array(z.string()),
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
@@ -228,7 +229,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, roomId, listExtraFields, languageId, tags, authors, languagesInfo, ...data } = input;
+      const { categoryId, contestId, roomId, listExtraFields, languageId, tags, authors, languagesInfo, ...data } = input;
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -309,6 +310,26 @@ export const ideasRouter = createTRPCRouter({
         if (authors.length == 1) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
         }
+        if (contestId) {
+          await tx.ideaToContest.create({
+            data: {
+              idea: {
+                connect: {
+                  id: ideaCreated.id
+                }
+              },
+              contest: {
+                connect: {
+                  id: contestId
+                }
+              }
+            }
+          })
+          
+        }
+        authors.map(async (author) => {
+         await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-contest-contestant');    
+        }) 
         await createIdeaLog({
           tx: tx,
           oldFields: '',

@@ -700,7 +700,8 @@
       "rooms": "Salas",
       "favorites": "Favoritos",
       "draft": "Borradores",
-      "comments": "Comentarios"
+      "comments": "Comentarios",
+      "tags": "Tags de las ideas"
     }
   },
   "ListUser": {

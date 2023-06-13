@@ -696,7 +696,8 @@
       "rooms": "Rooms",
       "favorites": "Favorites",
       "draft": "Drafts",
-      "comments": "Comments"
+      "comments": "Comments",
+      "tags": "Idea tags"
     }
   },
   "ListUser": {
