@@ -64,7 +64,7 @@ const MainLayout = ({
             <Header/>
           </Toolbar>
         </AppBar>
-        <div className='fixed top-[4 px] w-full z-10'>
+        <div className='fixed top-20 w-full z-10'>
           {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
         </div>
         {widgets && (
