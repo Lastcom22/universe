@@ -1,0 +1,30 @@
+[
+  {
+    "itemId": "cli8o9oez0001sxudz6ss4exx",
+    "langId": "cli1j352z0000sxb4zg72y6ec",
+    "title": "test link",
+    "body": "Another one with body",
+    "url": "https://intranet.mineryreport.com/"
+  },
+  {
+    "itemId": "cli8tl0j20009sxwe8ip0ud9n",
+    "langId": "cli1bht8v002csxjboy51xudr",
+    "title": "prueba",
+    "body": "This one not empty",
+    "url": null
+  },
+  {
+    "itemId": "clicwneg90002sxefyvyt1w56",
+    "langId": "cli1bht8v002csxjboy51xudr",
+    "title": "test link",
+    "body": "With body",
+    "url": "https://intranet.mineryreport.com/"
+  },
+  {
+    "itemId": "clicwi0ou0000sxeftt1itese",
+    "langId": "cli1j352z0000sxb4zg72y6ec",
+    "title": "More test links and a large title",
+    "body": "",
+    "url": null
+  }
+]

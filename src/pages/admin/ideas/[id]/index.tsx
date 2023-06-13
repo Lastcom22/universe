@@ -24,7 +24,7 @@ const AdminViewIdea = ({
   idea,
   languages,
   categories,
-  sendNotifications
+ //sendNotifications
 }: {
   idea: FullIdea & { category: Category; createdBy: User };
   languages: Language[];
@@ -61,7 +61,7 @@ const AdminViewIdea = ({
         createdById: idea.createdById
       })
       .then((val)=> {
-        sendNotifications();
+        //sendNotifications();
         return val;
       })
       .then(() => {
@@ -154,7 +154,7 @@ const AdminViewIdea = ({
   );
 };
 
-export default withNotification(AdminViewIdea);
+export default AdminViewIdea;
 
 AdminViewIdea.getLayout = function getLayout(page: ReactElement) {
   return (

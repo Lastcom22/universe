@@ -431,7 +431,10 @@
       "barTitle": {
         "ended": "Final",
         "planned": "Planificado",
-        "active": "Inicio"
+        "active": "Inicio",
+        "vote": "Votación",
+        "deliberating": "Deliberación",
+        "finished": "Finalizado"
       }
     },
     "visibilityStatus": {
