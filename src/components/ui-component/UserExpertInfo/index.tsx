@@ -1,7 +1,6 @@
 import type { User, Category } from "@prisma/client";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGraduationCap } from '@fortawesome/free-solid-svg-icons';
-import { useTranslations } from 'next-intl';
 
 interface UserExpertProps {
     user: User & { 
@@ -10,8 +9,6 @@ interface UserExpertProps {
 }
 
 const UserExpertInfo = ({user}: UserExpertProps) => {
-    const t = useTranslations('UserInfo');
-
     return (
         <>
             <div className="rounded shadow-md bg-white border p-5">

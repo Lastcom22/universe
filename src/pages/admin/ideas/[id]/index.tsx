@@ -18,7 +18,7 @@ import { useRouter } from 'next/router';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
 import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
 import CheckboxEntry from '@/components/ui-component/Admin/CheckboxEntry';
-import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
+import { type WithNotificationProps} from '@/hof/withNotification';
 
 const AdminViewIdea = ({
   idea,
