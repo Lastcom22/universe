@@ -109,10 +109,10 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
-        <div className="mb-3 text-right">
+        <div className="w-full text-right p-2">
           <Button onClick={createPage} label={t('add_menu_item_btn')} classButton="w-36 text-white" />
         </div>
+        <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={cmsMenuItems ?? []}
