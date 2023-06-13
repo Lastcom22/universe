@@ -741,6 +741,10 @@
       "title": "User query",
       "description": "Select user query type"
     },
+    "sendDate":{
+      "title": "Send date",
+      "description": "Sending date for one time notifications"
+    },
     "users": {
       "title": "Users to be notificated",
       "description": "Add users",
@@ -751,7 +755,8 @@
     "related_with_room": "Related with the room",
     "select_users": "Select users",
     "all_users": "All users",
-    "is_expert": "Experts"
+    "is_expert": "Experts",
+    "use_only_once": "Use automatically"
   },
   "ListRoomInvitation": {
     "approve": "Accept",

@@ -14,7 +14,7 @@ import Button from '@/components/ui-component/Button';
 import { type NotificationLanguageInputInfo } from './NotificationUtils';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
-import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField, Checkbox, FormControlLabel } from '@mui/material';
 
 const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('Notification');
@@ -25,12 +25,15 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
   const [userQuery, setUserQuery] = useState<string>();
   const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>([]);
   const [autoCompleteUserValue, setAutoCompleteUserValue] = useState<AutocompleteInput[]>([]);
+  const [oneTimeNotification, setOneTimeNotification] = useState<boolean>(false);
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const sendDate = useRef<HTMLInputElement>(null);
 
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const createNotificationMutation = api.notification.create.useMutation();
 
-  const nameRef = useRef<HTMLInputElement>(null);
 
   const optionsUsers = useMemo(() => {
     return (
@@ -121,10 +124,12 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
         name: nameRef.current?.value ?? '',
         userQuery: userQuery ?? '',
         languagesInfo: languageInputs,
-        users: autoCompleteUserValue.map((x) => x.id)
+        users: autoCompleteUserValue.map((x) => x.id),
+        oneTimeNotification: oneTimeNotification,
+        sendDate: sendDate.current?.value ? new Date(sendDate.current?.value) : undefined
       })
       .then((not) => {
-        router.push(`/admin/config/notifications/${not.id}/view`).catch((err) => console.log(err));
+        router.push(`/admin/config/notifications/${not?.id ?? ''}/view`).catch((err) => console.log(err));
       })
       .catch((err) => {
         toggleToast(t('create_notification_error'));
@@ -192,6 +197,24 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
                 subtitle={t('users.subtitle')}
               />
             )}
+            <FormControlLabel control={
+              <Checkbox
+                checked={oneTimeNotification}
+                onClick={()=>setOneTimeNotification((prev) => !prev)}
+                title={t('use_only_once')}
+              />} 
+            label={t('use_only_once')} />
+
+            {oneTimeNotification && <InputText
+              title={t('sendDate.title')}
+              required={false}
+              id="create-notification-sendDate"
+              ref={sendDate}
+              className="rounded-md border-2 px-4 py-2 focus:outline-none"
+              type="datetime-local"
+              subtitle={t('sendDate.subtitle')}
+              />
+              }
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
                 classButton="w-56 text-white"

@@ -745,6 +745,10 @@
       "title": "Query de usuario",
       "description": "Seleccionar el tipo de query"
     },
+    "sendDate":{
+      "title": "Fecha de envío",
+      "description": "Fecha de envío para notificaciones de un sólo uso"
+    },
     "users": {
       "title": "Usuarios para ser notificados",
       "description": "Añade usuarios",
@@ -755,7 +759,8 @@
     "related_with_room": "Relacionados con la sala",
     "select_users": "Seleccionar usuarios",
     "all_users": "Todos los usuarios",
-    "is_expert": "Expertos"
+    "is_expert": "Expertos",
+    "use_only_once": "Utilizar automaticamente"
   },
   "ListRoomInvitation": {
     "approve": "Aceptar",

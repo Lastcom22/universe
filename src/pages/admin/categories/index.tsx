@@ -105,6 +105,7 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
               components={{ Toolbar: Toolbar }}
             />
         </div>
+
     </>
   );
 };
