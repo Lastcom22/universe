@@ -25,7 +25,7 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
   const [userQuery, setUserQuery] = useState<string>();
   const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>([]);
   const [autoCompleteUserValue, setAutoCompleteUserValue] = useState<AutocompleteInput[]>([]);
-  const [oneTimeNotification, setOneTimeNotification] = useState<boolean>();
+  const [oneTimeNotification, setOneTimeNotification] = useState<boolean>(false);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const sendDate = useRef<HTMLInputElement>(null);
@@ -125,7 +125,7 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
         userQuery: userQuery ?? '',
         languagesInfo: languageInputs,
         users: autoCompleteUserValue.map((x) => x.id),
-        oneTimeNotification: oneTimeNotification ?? false,
+        oneTimeNotification: oneTimeNotification,
         sendDate: sendDate.current?.value ? new Date(sendDate.current?.value) : undefined
       })
       .then((not) => {

@@ -2,10 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type NotificationToLanguage, type NotificationCode, type Prisma, type User, type Notification } from '@prisma/client';
-
-const replace = (text: string, changes: { initial?: string; final?: string }[]) => {
-  return changes.reduce((acc, elem) => acc.replaceAll(elem.initial ?? '', elem.final ?? ''), text ?? '');
-};
+import { replace } from '@/utils/replace'
 
 const replaceNotificationInfo = ({
   objectId,

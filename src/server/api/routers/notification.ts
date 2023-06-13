@@ -158,7 +158,7 @@ export const notificationRouter = createTRPCRouter({
         const createdNotification = await ctx.prisma.notification.create({
           data: notificationWithUsers
         });
-        console.log({oneTimeNotification})
+
         if (oneTimeNotification) {
           await createNotification({ tx: tx, idNotification: createdNotification.id, sendingDate: sendDate });
         }
