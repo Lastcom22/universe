@@ -5,7 +5,6 @@ import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { CircularProgress } from '@mui/material';
 import type {
   Language,
   PageItemToTranslation,
@@ -19,12 +18,13 @@ import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useEffect, useState, type ReactElement } from 'react';
-import { Document, Outline, Page, pdfjs } from 'react-pdf';
 import { env } from '@/env.mjs';
-import 'react-pdf/dist/esm/Page/TextLayer.css';
-import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
+import { pdfjs } from 'react-pdf';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFilePdf, faLink } from '@fortawesome/free-solid-svg-icons';
+import dynamic from 'next/dynamic';
+
+const PdfViewer = dynamic(() => import('../../../components/ui-component/PdfViewer'));
 
 type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -54,14 +54,14 @@ const ViewLinkItem = ({ repositoryItem }: { repositoryItem: FullRepositoryItem }
             </div>
           </Link>
         </div>
-        <div className= 'flex justify-start w-36'>
+        <div className="flex w-36 justify-start">
           <FontAwesomeIcon icon={faLink} size="lg" className="m-auto" />
           <h1>{localized.title}</h1>
-          </div>
-          <hr className='ml-10 mt-10 ' />
+        </div>
+        <hr className="ml-10 mt-10 " />
         <div className="px-10 py-10">
           <div>{localized.body}</div>
-          <div className='text-xs mt-5'>
+          <div className="mt-5 text-xs">
             {t('published_at')}: {formatter.format(new Date(repositoryItem.createdAt))}
           </div>
         </div>
@@ -76,13 +76,6 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
   const localized = localize<PageItemToTranslation & { lang: Language }>(repositoryItem);
 
   const [pdf, setPdf] = useState<string | null>(null);
-  const [numPages, setNumPages] = useState<number | null>(null);
-  const [pageNumber, setPageNumber] = useState(1);
-
-  const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
-    setNumPages(numPages);
-    setPageNumber(1);
-  };
 
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
@@ -102,22 +95,6 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
         });
     });
   }, [repositoryItem]);
-
-  function changePage(offset: number) {
-    setPageNumber((prevPageNumber) => prevPageNumber + offset);
-  }
-
-  function previousPage() {
-    changePage(-1);
-  }
-
-  function nextPage() {
-    changePage(1);
-  }
-
-  function onItemClick({ pageNumber: itemPageNumber }: { pageNumber: number }) {
-    setPageNumber(itemPageNumber);
-  }
 
   return (
     <>
@@ -140,39 +117,21 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
             return null;
           })}
         </div>
-        <div className= 'flex justify-start w-36'>
+        <div className="flex w-36 justify-start">
           <FontAwesomeIcon icon={faFilePdf} size="lg" className="m-auto" />
           <h1>{localized.title}</h1>
         </div>
-        <hr className='ml-10 mt-10' />
+        <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">
           <div>{localized.body}</div>
-          <div className='text-xs mt-5'>
+          <div className="mt-5 text-xs">
             {t('published_at')}: {formatter.format(new Date(repositoryItem.createdAt))}
           </div>
         </div>
         {pdf &&
           repositoryItem.attachments.map((att) => {
             if (att.type === 'application/pdf') {
-              return (
-                <div key={`pdf-${att.id}`} className={'overflow-hidden'}>
-                  <Document key={att.id} file={pdf} className='flex justify-center' onLoadSuccess={onDocumentLoadSuccess} loading={<CircularProgress />}>
-                    <Outline onItemClick={onItemClick} />
-                    <Page pageNumber={pageNumber} loading={<CircularProgress />} />
-                  </Document>
-                  <div className='text-right'>
-                    <p className='mb-2'>
-                      {t('page')} {pageNumber || (numPages ? 1 : '--')} {t('of')} {numPages || '--'}
-                    </p>
-                    <button className="mr-5" type="button" disabled={pageNumber <= 1} onClick={previousPage}>
-                      {t('previous')}
-                    </button>
-                    <button type="button" disabled={pageNumber >= numPages!} onClick={nextPage}>
-                      {t('next')}
-                    </button>
-                  </div>
-                </div>
-              );
+              return <PdfViewer pdf={pdf} key={att.id} />;
             }
             return null;
           })}
@@ -242,7 +201,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         permanent: false,
         destination: '/404'
       }
-    }
+    };
   }
 
   return {

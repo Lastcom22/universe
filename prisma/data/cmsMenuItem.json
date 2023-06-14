@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cli37iuqc0002sx9eq8zxhgu6",
+    "type": "MENU_ITEM",
+    "title": "Ideas Hub",
+    "url": "/ideation",
+    "position": 10,
+    "parentId": null,
+    "active": true,
+    "createdAt": "2023-05-26T09:09:00.436Z",
+    "updatedAt": "2023-05-26T09:09:00.436Z"
+  },
+  {
+    "id": "cli467mza0004sx7qcrk4ng25",
+    "type": "MENU_ITEM",
+    "title": "Proyectos",
+    "url": "/proyectos",
+    "position": 1,
+    "parentId": null,
+    "active": true,
+    "createdAt": "2023-05-26T09:09:00.436Z",
+    "updatedAt": "2023-05-30T15:20:45.633Z"
+  },
+  {
+    "id": "cli37gcsi0000sx9e3fm23azo",
+    "type": "MENU_ITEM",
+    "title": "El programa",
+    "url": "/",
+    "position": 0,
+    "parentId": null,
+    "active": true,
+    "createdAt": "2023-05-26T09:09:00.436Z",
+    "updatedAt": "2023-05-30T15:21:10.471Z"
+  }
+]

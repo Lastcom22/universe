@@ -448,7 +448,8 @@
         "planned": "Planned",
         "active": "Start Phase",
         "vote": "Voting",
-        "deliberating": "Deliberation"
+        "deliberating": "Deliberation",
+        "finished": "Finished"
       }
     },
     "visibilityStatus": {
@@ -704,7 +705,8 @@
       "rooms": "Rooms",
       "favorites": "Favorites",
       "draft": "Drafts",
-      "comments": "Comments"
+      "comments": "Comments",
+      "tags": "Idea tags"
     }
   },
   "ListUser": {

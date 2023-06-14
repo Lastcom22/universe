@@ -4,24 +4,25 @@ import { faGraduationCap } from '@fortawesome/free-solid-svg-icons';
 
 interface UserExpertProps {
     user: User & { 
-        categories: Category[] 
+        categories: Category[]
     }
 }
 
 const UserExpertInfo = ({user}: UserExpertProps) => {
     return (
         <>
-        {(user?.categories.length ?? 0) > 0 && (
-            <div className="rounded shadow-md bg-white border p-5 flex flex-row">
-                <div className="flex flex-row w-full">
-                    <div>
-                    {user.categories.map((c) => 
-                    <span className="border border-slate-500 rounded p-1 label-text-xs text-gray-800 mr-2" key={c.id}>
-                        <FontAwesomeIcon icon={faGraduationCap} className='mr-1 pt-1' />{c.name}</span>)}
+            <div className="rounded shadow-md bg-white border p-5">
+                {user.categories && (
+                    <div className="flex flex-row w-full">
+                        <div>
+                            {user.categories.map((c) => 
+                            <span className="border border-slate-500 rounded p-1 label-text-xs text-gray-800 mr-2" key={c.id}>
+                                <FontAwesomeIcon icon={faGraduationCap} className='mr-1 pt-1' />{c.name}</span>)}
+                        </div>
                     </div>
-                </div>
+                    )}
             </div>
-        )}
+
         </>
     );
 };

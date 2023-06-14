@@ -97,6 +97,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             createdAt: a.createdAt.getTime(),
             updatedAt: a.updatedAt.getTime()
           })),
+          comments: idea.comments.map((c) => ({
+            createdAt: c.createdAt.getTime()
+          })),
           createdAt: idea.createdAt.getTime(),
           createdBy: {
             ...idea.createdBy,

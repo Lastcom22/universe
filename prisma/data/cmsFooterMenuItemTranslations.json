@@ -1,0 +1,29 @@
+[
+  { "itemId": "clileeo9i0000sxu5k3j9lmw5", "langId": "cli1bht8v002csxjboy51xudr", "name": "Nosotros", "url": "/us" },
+  { "itemId": "clileeo9i0000sxu5k3j9lmw5", "langId": "cli1j352z0000sxb4zg72y6ec", "name": "Us", "url": "/us" },
+  { "itemId": "clilekrh30002sxu57ukanf1j", "langId": "cli1bht8v002csxjboy51xudr", "name": "Ayuda", "url": "/help" },
+  { "itemId": "clilekrh30002sxu57ukanf1j", "langId": "cli1j352z0000sxb4zg72y6ec", "name": "Help", "url": "/help" },
+  {
+    "itemId": "clilem3lm0004sxu561f4130t",
+    "langId": "cli1bht8v002csxjboy51xudr",
+    "name": "Términos y condiciones",
+    "url": "/terms-and-conditions"
+  },
+  {
+    "itemId": "clilem3lm0004sxu561f4130t",
+    "langId": "cli1j352z0000sxb4zg72y6ec",
+    "name": "Terms and conditions",
+    "url": "/terms-and-conditions"
+  },
+  {
+    "itemId": "clilemn020006sxu5s8w034kk",
+    "langId": "cli1bht8v002csxjboy51xudr",
+    "name": "Política de privacidad",
+    "url": "/privacy-policy"
+  },
+  { "itemId": "clilemn020006sxu5s8w034kk", "langId": "cli1j352z0000sxb4zg72y6ec", "name": "Privacy policy", "url": "/privacy-policy" },
+  { "itemId": "clilen3bb0008sxu56e1v98g0", "langId": "cli1bht8v002csxjboy51xudr", "name": "Política de Cookies", "url": "/cookies-policy" },
+  { "itemId": "clilen3bb0008sxu56e1v98g0", "langId": "cli1j352z0000sxb4zg72y6ec", "name": "Cookies Policy", "url": "/cookies-policy" },
+  { "itemId": "clilenbq2000asxu56lwvjnjr", "langId": "cli1bht8v002csxjboy51xudr", "name": "Contacto", "url": "/contact" },
+  { "itemId": "clilenbq2000asxu56lwvjnjr", "langId": "cli1j352z0000sxb4zg72y6ec", "name": "Contact", "url": "/contact" }
+]

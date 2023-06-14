@@ -18,13 +18,12 @@ import { useRouter } from 'next/router';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
 import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
 import CheckboxEntry from '@/components/ui-component/Admin/CheckboxEntry';
-import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
+import { type WithNotificationProps} from '@/hof/withNotification';
 
 const AdminViewIdea = ({
   idea,
   languages,
   categories,
-  sendNotifications
 }: {
   idea: FullIdea & { category: Category; createdBy: User };
   languages: Language[];
@@ -61,7 +60,7 @@ const AdminViewIdea = ({
         createdById: idea.createdById
       })
       .then((val)=> {
-        sendNotifications();
+        //sendNotifications();
         return val;
       })
       .then(() => {
@@ -154,7 +153,7 @@ const AdminViewIdea = ({
   );
 };
 
-export default withNotification(AdminViewIdea);
+export default AdminViewIdea;
 
 AdminViewIdea.getLayout = function getLayout(page: ReactElement) {
   return (

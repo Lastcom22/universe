@@ -20,7 +20,7 @@ const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
   const router = useRouter();
   return (
     <>
-    <div className='flex gap-4 text-sm w-full justify-center'>
+    <div className='flex gap-4 text-sm w-full justify-center bg-slate-200 p-4'>
       <div className="flex gap-4 text-sm w-2/3 justify-center">
         {pageMenu.children?.map((item) => {
           return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
@@ -64,7 +64,7 @@ const MainLayout = ({
             <Header/>
           </Toolbar>
         </AppBar>
-        <div className='fixed top-24 bg-slate-200 w-full p-4'>
+        <div className='fixed ideation-top w-full z-10 mb-10'>
           {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
         </div>
         {widgets && (
@@ -74,7 +74,11 @@ const MainLayout = ({
         )}
         {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
         <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 px-4 py-16">
-            <div className='w-full'>{children}</div>
+
+            <div className='w-full'>
+              <div className="mt-16">{children}</div>
+              </div>
+
           </div>
         </main>)}
       </div>

@@ -160,6 +160,7 @@ const CreateIdea = ({
       await createIdeaMutation
         .mutateAsync({
           categoryId: category,
+          contestId: contestId,
           languagesInfo: languageInputs,
           languageId: language,
           tags: autoCompleteValueTag,

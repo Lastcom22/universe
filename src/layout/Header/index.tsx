@@ -25,9 +25,9 @@ const Header = ({ empty, unauthorized }: { empty?: boolean; unauthorized?: boole
 
         <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' }, justifyContent: 'space-around' }}>
           {!empty && <MenuList />}
+          </Box>
 
           <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection />}</Box>
-        </Box>
       </div>
       <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '100%' }}>
         <MobileNavBar />

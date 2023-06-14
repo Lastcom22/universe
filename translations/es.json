@@ -439,7 +439,10 @@
       "barTitle": {
         "ended": "Final",
         "planned": "Planificado",
-        "active": "Inicio"
+        "active": "Inicio",
+        "vote": "Votación",
+        "deliberating": "Deliberación",
+        "finished": "Finalizado"
       }
     },
     "visibilityStatus": {
@@ -709,7 +712,8 @@
       "rooms": "Salas",
       "favorites": "Favoritos",
       "draft": "Borradores",
-      "comments": "Comentarios"
+      "comments": "Comentarios",
+      "tags": "Tags de las ideas"
     }
   },
   "ListUser": {
