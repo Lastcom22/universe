@@ -60,10 +60,10 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
   }
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white rounded p-3" style={{ height: 600 }}>
-        <div className='text-right mb-3 p-2'>
+        <div className='w-full text-right p-2'>
           <Button onClick={createPage} label={t("add_page_btn")} classButton="w-36 text-white" />
         </div>
+        <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
           <DataGridPremium
             apiRef={apiRef}
             rows={pages ?? []}

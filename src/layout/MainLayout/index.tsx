@@ -73,7 +73,7 @@ const MainLayout = ({
           </Suspense>
         )}
         {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
-        <div className="container mt-20 max-w-6xl items-center justify-center gap-12 px-4 py-20">
+        <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 px-4 py-16">
             <div className='w-full'>{children}</div>
           </div>
         </main>)}
