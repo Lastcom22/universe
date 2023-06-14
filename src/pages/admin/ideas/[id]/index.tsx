@@ -24,7 +24,6 @@ const AdminViewIdea = ({
   idea,
   languages,
   categories,
- //sendNotifications
 }: {
   idea: FullIdea & { category: Category; createdBy: User };
   languages: Language[];
