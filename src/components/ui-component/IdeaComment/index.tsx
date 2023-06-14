@@ -45,7 +45,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
     setCount(count)
     
     const newParsed = comments.reduce(
-      (acc, comment) => {
+      (acc, comment: CommentIdeaView) => {
         return {
           comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])],
           contributions: [...acc.contributions, ...(comment.isContribution ? [comment] : [])]
@@ -94,7 +94,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
   return (
     <>
       {parsedComments?.contributions?.map((contribution, i) => {
-        return <ContributionView key={i} comment={contribution} />;
+        return <ContributionView key={`contribution-${i}`} comment={contribution} />;
       })}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
@@ -142,7 +142,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
       </div>
       <div>
         {parsedComments?.comments?.map((comment, i) => {
-          return <CommentView key={i} comment={comment} />;
+          return <CommentView key={`comment-${i}`} comment={comment} />;
         })}
         <div className='flex justify-center mb-7 mt-7'>
             {isLoading && <CircularProgress size={20} />}

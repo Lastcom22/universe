@@ -133,7 +133,7 @@ export const pageRouter = createTRPCRouter({
           : {}
         : {};
 
-      const widgetUpdate = input.widgets ? [
+      const widgetUpdate = input.widgets && input.widgets.id ? [
         ctx.prisma.pageToWidget.update({
           where: {
             pageId_widgetId: {

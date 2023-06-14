@@ -32,7 +32,7 @@ interface ExtraFieldsCreate {
   type: ExtraFieldType
 }
 
-const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps) => {
+const CreateIdea = ({ contestId, toggleToast, uploadFn, checkPermission, sendNotifications }: {contestId?: string} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
 
@@ -137,6 +137,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
       await createIdeaMutation
         .mutateAsync({
           categoryId: category,
+          contestId: contestId,
           languagesInfo: languageInputs,
           languageId: language,
           tags: autoCompleteValueTag,

@@ -55,7 +55,10 @@ const config = {
         },
         'h5': {
           fontSize: '0.87rem',
-        }
+        },
+        '.ideation-top': {
+          top: '93px',
+        },
       });
     })
   ]

@@ -20,7 +20,7 @@ const addKarmaPoints = async (tx: Prisma.TransactionClient, userId: string, code
     }
   });
 
-  await tx.user.update({
+  return await tx.user.update({
     data: {
       totalKarma: user.totalKarma + karma.value
     },
@@ -28,6 +28,7 @@ const addKarmaPoints = async (tx: Prisma.TransactionClient, userId: string, code
       id: userId
     }
   });
+
 
 };
 

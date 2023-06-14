@@ -115,13 +115,13 @@ const pages: NavItemType = {
         },
 				{
 					id: 'ideaExtraField',
-					title: 'IdeaExtraField',
+					title: 'Idea Extra Field',
 					type: 'item',
 					url: '/admin/config/ideaExtraFields'
 				},
 				{
 					id: 'userExtraField',
-					title: 'UserExtraField',
+					title: 'User Extra Field',
 					type: 'item',
 					url: '/admin/config/userExtraFields'
 				}

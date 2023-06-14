@@ -119,7 +119,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id,
       widgetId,
       langs,
-      widget: page.widgets.find((w) => w.widgetId === widgetId)
+      widget: page.widgets.find((w) => w.widgetId === widgetId) ?? {content: ''}
     }
   };
 }

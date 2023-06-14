@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cli1duqzl0000sx5kj8lpwtaj",
+    "title": "Home",
+    "path": "/",
+    "createdAt": "2023-05-26T09:09:00.449Z",
+    "updatedAt": "2023-05-26T09:09:00.449Z",
+    "type": "PAGE",
+    "active": true
+  },
+  {
+    "id": "cli4637ao0002sx7qh3u4ebwg",
+    "title": "Proyectos",
+    "path": "proyectos",
+    "createdAt": "2023-05-26T09:09:00.449Z",
+    "updatedAt": "2023-05-31T13:37:43.245Z",
+    "type": "REPOSITORY",
+    "active": true
+  },
+  {
+    "id": "clilqrqid000tsxwsqai06xga",
+    "title": "Nosotros",
+    "path": "us",
+    "createdAt": "2023-06-07T13:24:41.844Z",
+    "updatedAt": "2023-06-07T13:25:16.856Z",
+    "type": "PAGE",
+    "active": true
+  },
+  {
+    "id": "clilqxh2k000vsxwsp52s4l6l",
+    "title": "Terms",
+    "path": "terms-and-conditions",
+    "createdAt": "2023-06-07T13:29:09.548Z",
+    "updatedAt": "2023-06-07T13:29:57.511Z",
+    "type": "PAGE",
+    "active": true
+  },
+  {
+    "id": "clilr0kvu000xsxwsa55fg2nh",
+    "title": "Help",
+    "path": "help",
+    "createdAt": "2023-06-07T13:31:34.459Z",
+    "updatedAt": "2023-06-07T13:31:40.385Z",
+    "type": "PAGE",
+    "active": true
+  },
+  {
+    "id": "clilr214t000zsxwsuo5l55zo",
+    "title": "Privacy",
+    "path": "privacy-policy",
+    "createdAt": "2023-06-07T13:32:42.173Z",
+    "updatedAt": "2023-06-07T13:32:52.065Z",
+    "type": "PAGE",
+    "active": true
+  },
+  {
+    "id": "clilr354z0011sxwsf0jf0bos",
+    "title": "cookies",
+    "path": "cookies-policy",
+    "createdAt": "2023-06-07T13:33:34.019Z",
+    "updatedAt": "2023-06-07T13:33:40.523Z",
+    "type": "PAGE",
+    "active": true
+  },
+  {
+    "id": "clilr3vsr0013sxws4bo52ndn",
+    "title": "contact",
+    "path": "contact",
+    "createdAt": "2023-06-07T13:34:08.571Z",
+    "updatedAt": "2023-06-07T13:34:16.813Z",
+    "type": "PAGE",
+    "active": true
+  }
+]

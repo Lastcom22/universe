@@ -88,23 +88,24 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
 
   return (
     <>
-    <div className="w-full text-right p-2">
-        <Button label={t('add')} onClick={redirect('/admin/categories/create')} classButton="w-36 text-white"/>
-      </div>
-        <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
-        <DataGridPremium
-          apiRef={apiRef}
-          rows={categories}
-          columns={columns}
-          initialState={initialState}
-          pagination
-          checkboxSelection
-          columnVisibilityModel={{
-            state: false
-          }}
-          components={{ Toolbar: Toolbar }}
-        />
-      </div>
+      <div className="w-full text-right p-2">
+          <Button label={t('add')} onClick={redirect('/admin/categories/create')} classButton="w-36 text-white"/>
+        </div>
+          <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
+            <DataGridPremium
+              apiRef={apiRef}
+              rows={categories}
+              columns={columns}
+              initialState={initialState}
+              pagination
+              checkboxSelection
+              columnVisibilityModel={{
+                state: false
+              }}
+              components={{ Toolbar: Toolbar }}
+            />
+        </div>
+
     </>
   );
 };
