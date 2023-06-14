@@ -33,13 +33,7 @@ interface ExtraFieldsCreate {
   type: ExtraFieldType;
 }
 
-const CreateIdea = ({
-  toggleToast,
-  uploadFn,
-  checkPermission,
-  sendNotifications,
-  getLanguageId
-}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
+const CreateIdea = ({ contestId, toggleToast, uploadFn, checkPermission, sendNotifications, getLanguageId}: {contestId?: string} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
   const languageId = getLanguageId();
