@@ -1,4 +1,8 @@
-{
+{ 
+  "Cookie":{
+    "buttonAccept": "Aceptar",
+    "cookieText": "Este sitio web utiliza cookies para mejorar la experiencia del usuario."
+  },
   "Login": {
     "title": "Iniciar sesion",
     "google": "Iniciar sesión con Google",

@@ -1,4 +1,8 @@
 {  
+  "Cookie":{
+    "buttonAccept": "Accept",
+    "cookieText": "This website uses cookies to enhance the user experience."
+  },
   "Login": {
     "title": "Sign in",
     "google": "Sign in with Google",

@@ -8,21 +8,20 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { LAYOUT } from '@/constants';
 
 const Home = () => {
-  return (
-    <>
-      
-    </>
-  );
+  return <></>;
 };
 
 Home.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.widgets}>{page}</Layout>;
+  return (
+    <>
+      <Layout variant={LAYOUT.widgets}>{page}</Layout>
+    </>
+  );
 };
 
 Home.messages = ['Home', 'Contest', ...Layout.messages];
 
 export default Home;
-
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Home.messages);
@@ -31,5 +30,5 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages
     }
-  }
+  };
 }
