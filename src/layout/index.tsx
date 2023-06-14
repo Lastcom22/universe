@@ -9,6 +9,7 @@ import MinimalLayout from '@/layout/MinimalLayout';
 import BackofficeGuard from '@/utils/route-guard/BackofficeGuard';
 import CmsGuard from '@/utils/route-guard/CmsGuard';
 import { type ReactElement } from 'react';
+import CookieConsentComponent from '@/components/ui-component/CookieConsentComponent';
 
 const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
   return <>{children}</>
@@ -33,22 +34,22 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
     [LAYOUT.minimal]: <MinimalLayout>{children}</MinimalLayout>,
     [LAYOUT.noauth]: (
       <GuestGuard>
-        <MinimalLayout unauthorized>{children}</MinimalLayout>
+        <MinimalLayout unauthorized>{children}<CookieConsentComponent/></MinimalLayout>
       </GuestGuard>
     ),
     [LAYOUT.main]: (
       <AuthGuard>
-        <MainLayout withMenu withCmsMenu>{children}</MainLayout>
+        <MainLayout withMenu withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.widgets]: (
       <AuthGuard>
-        <MainLayout widgets>{children}</MainLayout>
+        <MainLayout widgets>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.cms]: (
       <GuardComponent>
-        <CmsLayout>{children}</CmsLayout>
+        <CmsLayout>{children}<CookieConsentComponent/></CmsLayout>
       </GuardComponent>
     )
   };
@@ -56,4 +57,4 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
   return layouts[variant]!;
 }
 
-Layout.messages = ['Header', 'Layout', ...MainLayout.messages];
+Layout.messages = ['Header', 'Layout', 'Cookie', ...MainLayout.messages];
