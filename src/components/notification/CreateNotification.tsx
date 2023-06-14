@@ -39,7 +39,7 @@ const CreateNotification = ({
 
   useEffect(() => {
     setLanguageIds([...languageIds, languageId]);
-  }, [languageId]);
+  }, [languageId, languageIds]);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const sendDate = useRef<HTMLInputElement>(null);

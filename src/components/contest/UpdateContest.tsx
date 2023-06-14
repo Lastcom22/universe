@@ -127,7 +127,7 @@ const UpdateContest = ({
 
   useEffect(() => {
     setLanguageIds([...languageIds, ...(contest?.contestInfo?.map((x) => x.languageId) ?? [])]);
-  }, [contest]);
+  }, [contest, languageIds]);
 
   const languageOptions = useMemo(() => {
     return (

@@ -19,7 +19,7 @@ import RoomInfo from './RoomInfo';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
-import SelectWithTitle, { SelectInput } from '../ui-component/SelectWithTitle';
+import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
 
 export type RoomLanguageInputInfo = {
   languageId: string;
@@ -58,7 +58,7 @@ const CreateRoom = ({
 
   useEffect(() => {
     setLanguageIds([...languageIds, languageId]);
-  }, [languageId]);
+  }, [languageId, languageIds]);
 
   const languageOptions = useMemo(() => {
     return (

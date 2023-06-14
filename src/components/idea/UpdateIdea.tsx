@@ -16,7 +16,7 @@ import React from 'react';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import { faFileLines, faMinus, faPlug, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { faFileLines, faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
@@ -134,7 +134,7 @@ const UpdateIdea = ({
 
   useEffect(() => {
     setLanguageIds([...languageIds, ...(idea?.ideaInfo?.map((x) => x.languageId) ?? [])]);
-  }, [idea]);
+  }, [idea, languageIds]);
 
   const languageOptions = useMemo(() => {
     return (

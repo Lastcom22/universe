@@ -109,7 +109,7 @@ const CreateContest = ({
 
   useEffect(() => {
     setLanguageIds([...languageIds, languageId]);
-  }, [languageId]);
+  }, [languageId, languageIds]);
 
   const languageOptions = useMemo(() => {
     return (

@@ -57,10 +57,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...ideaDb.createdBy,
           createdAt: ideaDb.createdBy.createdAt.getTime(),
           updatedAt: ideaDb.createdBy.updatedAt.getTime(),
-          emailVerified: ideaDb.createdBy.emailVerified?.getTime()
+          emailVerified: ideaDb.createdBy.emailVerified?.getTime() ?? null
         },
         authors: ideaDb.authors.map((x) => {
-          return { ...x, createdAt: x.createdAt.getTime(), updatedAt: x.updatedAt.getTime(), emailVerified: x.emailVerified?.getTime() };
+          return { ...x, createdAt: x.createdAt.getTime(), updatedAt: x.updatedAt.getTime(), emailVerified: x.emailVerified?.getTime() ?? null };
         }),
         userInteractions: ideaDb.userInteractions.map((x) => {
           return { ...x, createdAt: x.createdAt.getTime() };

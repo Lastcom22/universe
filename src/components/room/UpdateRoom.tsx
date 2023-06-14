@@ -20,7 +20,7 @@ import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
-import SelectWithTitle, { SelectInput } from '../ui-component/SelectWithTitle';
+import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
 
 const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
   const t = useTranslations('Room');
@@ -64,7 +64,7 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
   useEffect(() => {
     setLanguageIds([...languageIds, ...(room?.roomInfo?.map((x) => x.languageId) ?? [])]);
-  }, [room]);
+  }, [room, languageIds]);
 
   const languageOptions = useMemo(() => {
     return (

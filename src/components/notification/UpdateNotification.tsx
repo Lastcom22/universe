@@ -14,7 +14,6 @@ import { type NotificationCode } from '@prisma/client';
 import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
-import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 
@@ -55,7 +54,7 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
 
   useEffect(() => {
     setLanguageIds([...languageIds, ...(notification?.info?.map((x) => x.languageId) ?? [])]);
-  }, [notification]);
+  }, [notification, languageIds]);
 
   useEffect(() => {
     setLanguageInputs(
