@@ -53,8 +53,8 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
   const [query, setQuery] = useState<string>(JSON.stringify(notification?.userQuery));
 
   useEffect(() => {
-    setLanguageIds([...languageIds, ...(notification?.info?.map((x) => x.languageId) ?? [])]);
-  }, [notification, languageIds]);
+    setLanguageIds((prev) => [...prev, ...(notification?.info?.map((x) => x.languageId) ?? [])]);
+  }, [notification]);
 
   useEffect(() => {
     setLanguageInputs(
@@ -175,99 +175,101 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-          <div className="pb-10">
-            <h2>
-              {notification?.code}
-              <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={t('active')} />
-            </h2>
-          </div>
-          <div className="flex w-full pb-10">
-            <button
-              onClick={() => setSelectNewLanguage((prev) => !prev)}
-              className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
-            >
-              <FontAwesomeIcon
-                icon={selectNewLanguage ? faMinus : faPlus}
-                size="xs"
+        <div className="flex justify-center">
+          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            <div className="pb-10">
+              <h2>
+                {notification?.code}
+                <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={t('active')} />
+              </h2>
+            </div>
+            <div className="flex w-full pb-10">
+              <button
                 onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon
+                  icon={selectNewLanguage ? faMinus : faPlus}
+                  size="xs"
+                  onClick={() => setSelectNewLanguage((prev) => !prev)}
+                />
+              </button>
+            </div>
+
+            {languageData
+              ?.filter((x) => languageIds.includes(x.id))
+              .map((lang) => {
+                return (
+                  <div key={`${lang.id}`}>
+                    <NotificationInfo
+                      language={lang}
+                      manageValues={manageLanguageInputs}
+                      removeLanguage={removeLanguage}
+                      info={languageInputs.find((x) => x.languageId === lang.id)}
+                    />
+                  </div>
+                );
+              })}
+
+            {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
               />
-            </button>
-          </div>
-
-          {languageData
-            ?.filter((x) => languageIds.includes(x.id))
-            .map((lang) => {
-              return (
-                <div key={`${lang.id}`}>
-                  <NotificationInfo
-                    language={lang}
-                    manageValues={manageLanguageInputs}
-                    removeLanguage={removeLanguage}
-                    info={languageInputs.find((x) => x.languageId === lang.id)}
-                  />
-                </div>
-              );
-            })}
-
-          {selectNewLanguage && (
+            )}
+            <InputText
+              title={t('name.title')}
+              required={true}
+              id="create-notification-name"
+              value={name}
+              onChange={(val: string) => setName(val)}
+              className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+              type="search"
+              placeholder={t('name.description')}
+            />
             <SelectWithTitle
-              title={t('newLanguage.title')}
-              label={t('newLanguage.description')}
-              required={false}
-              onChange={(val) => {
-                setLanguageIds((prev) => [...prev, val]);
-                setSelectNewLanguage(false);
-              }}
+              title={t('query.title')}
+              label={t('query.description')}
+              required={true}
+              onChange={(val: string) => setUserQuery(val)}
               className="rounded-md border-2 px-4 focus:outline-none "
-              id="language-select"
-              options={languageOptions}
+              id="create-notification-query"
+              options={queryOptions}
               containerClassName="border-b"
             />
-          )}
-          <InputText
-            title={t('name.title')}
-            required={true}
-            id="create-notification-name"
-            value={name}
-            onChange={(val: string) => setName(val)}
-            className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-            type="search"
-            placeholder={t('name.description')}
-          />
-          <SelectWithTitle
-            title={t('query.title')}
-            label={t('query.description')}
-            required={true}
-            onChange={(val: string) => setUserQuery(val)}
-            className="rounded-md border-2 px-4 focus:outline-none "
-            id="create-notification-query"
-            options={queryOptions}
-            containerClassName="border-b"
-          />
-          {userQuery === 'select_users' && (
-            <AutocompleteWithTitle
-              title={t('users.title')}
-              id="users-of-notifications"
-              value={autoCompleteUserValue}
-              onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                setAutoCompleteUserValue(value as AutocompleteInput[]);
-              }}
-              multiple={true}
-              options={optionsUsers}
-              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-              containerClassName=""
-              subtitle={t('users.subtitle')}
-            />
-          )}
-          <div className="flex w-full flex-1 flex-row justify-end">
-            <Button
-              classButton="w-56 text-white"
-              label={t('save')}
-              onClick={() => {
-                updateNotification();
-              }}
-            />
+            {userQuery === 'select_users' && (
+              <AutocompleteWithTitle
+                title={t('users.title')}
+                id="users-of-notifications"
+                value={autoCompleteUserValue}
+                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                  setAutoCompleteUserValue(value as AutocompleteInput[]);
+                }}
+                multiple={true}
+                options={optionsUsers}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                containerClassName=""
+                subtitle={t('users.subtitle')}
+              />
+            )}
+            <div className="flex w-full flex-1 flex-row justify-end">
+              <Button
+                classButton="w-56 text-white"
+                label={t('save')}
+                onClick={() => {
+                  updateNotification();
+                }}
+              />
+            </div>
           </div>
         </div>
       )}

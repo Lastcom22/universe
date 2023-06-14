@@ -756,7 +756,7 @@
     },
     "sendDate":{
       "title": "Send date",
-      "description": "Sending date for one time notifications"
+      "subtitle": "Sending date for one time notifications"
     },
     "users": {
       "title": "Users to be notificated",

@@ -63,8 +63,8 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
   useEffect(() => {
-    setLanguageIds([...languageIds, ...(room?.roomInfo?.map((x) => x.languageId) ?? [])]);
-  }, [room, languageIds]);
+    setLanguageIds((prev) => [...prev, ...(room?.roomInfo?.map((x) => x.languageId) ?? [])]);
+  }, [room]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -102,7 +102,6 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     setToAddCategories(newCategory);
     setAutoCompleteValueCategory(newCategory);
   }, []);
-
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
@@ -262,97 +261,98 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             messageDialog={t('modalDelete.messageDialog')}
             textButton={t('modalDelete.textButton')}
           />
-          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            <div className="flex w-full pb-10">
-              <button
-                onClick={() => setSelectNewLanguage((prev) => !prev)}
-                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
-              >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
-              </button>
-            </div>
-            {languageData
-              ?.filter((x) => languageIds.includes(x.id))
-              .map((lang) => {
-                return (
-                  <div key={`${lang.id}`}>
-                    <RoomInfo
-                      language={lang}
-                      info={languageInputs.find((x) => x.languageId === lang.id)}
-                      manageValues={manageLanguageInputs}
-                      removeLanguage={removeLanguage}
-                    />
-                  </div>
-                );
-              })}
+          <div className="flex justify-center">
+            <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+              <div className="flex w-full pb-10">
+                <button
+                  onClick={() => setSelectNewLanguage((prev) => !prev)}
+                  className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+                >
+                  <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+                </button>
+              </div>
+              {languageData
+                ?.filter((x) => languageIds.includes(x.id))
+                .map((lang) => {
+                  return (
+                    <div key={`${lang.id}`}>
+                      <RoomInfo
+                        language={lang}
+                        info={languageInputs.find((x) => x.languageId === lang.id)}
+                        manageValues={manageLanguageInputs}
+                        removeLanguage={removeLanguage}
+                      />
+                    </div>
+                  );
+                })}
               {selectNewLanguage && (
-              <SelectWithTitle
-                title={t('newLanguage.title')}
-                label={t('newLanguage.description')}
-                required={false}
-                onChange={(val) => {
-                  setLanguageIds((prev) => [...prev, val]);
-                  setSelectNewLanguage(false);
+                <SelectWithTitle
+                  title={t('newLanguage.title')}
+                  label={t('newLanguage.description')}
+                  required={false}
+                  onChange={(val) => {
+                    setLanguageIds((prev) => [...prev, val]);
+                    setSelectNewLanguage(false);
+                  }}
+                  className="rounded-md border-2 px-4 focus:outline-none "
+                  id="language-select"
+                  options={languageOptions}
+                  containerClassName="border-b"
+                />
+              )}
+              <AutocompleteWithTitle
+                title={t('category.title')}
+                id="category-of-room"
+                value={autoCompleteValueCategory}
+                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                  addCategory(value as AutocompleteInput[]);
                 }}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="language-select"
-                options={languageOptions}
-                containerClassName="border-b"
+                onDelete={deleteCategory}
+                isOptionEqualToValue={(props, value) => value.id === props.id}
+                multiple={true}
+                options={categoryOptions}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                containerClassName=""
               />
-            )}
-            <AutocompleteWithTitle
-              title={t('category.title')}
-              id="category-of-room"
-              value={autoCompleteValueCategory}
-              onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                addCategory(value as AutocompleteInput[]);
-              }}
-              onDelete={deleteCategory}
-              isOptionEqualToValue={(props, value) => value.id === props.id}
-              multiple={true}
-              options={categoryOptions}
-              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
-              containerClassName=""
-            />
-
-            <InputFieldWithTitle
-              title={t('image.title')}
-              required={false}
-              id="input-file-image-room"
-              type={'file'}
-              onChange={onImageUpload}
-              inputProps={{ multiple: false, accept: ['image/*'] }}
-              images={uploadedImages}
-              removeImgCallback={removeImgCallback}
-            />
-            <RadioButtons
-              containerClassName="mb-3 border-b"
-              options={roomAccessTypes}
-              title={t('access.title')}
-              required={true}
-              row
-              id={'title-secret-room'}
-              value={accessType}
-              onChange={(ev, val) => setAccessType(val as RoomAccess)}
-            />
-            <RadioButtons
-              options={secretRoomSelect}
-              title={t('secret.title')}
-              required={true}
-              row
-              id={'title-secret-room'}
-              value={secretRoom}
-              onChange={(ev, val) => setSecretRoom(val)}
-            />
-          </div>
-          <div className="flex flex-1 flex-row items-end">
-            <Button
-              classButton="w-56 text-white"
-              label={t('save')}
-              onClick={() => {
-                updateRoom().catch((err) => console.log(err));
-              }}
-            />
+              <InputFieldWithTitle
+                title={t('image.title')}
+                required={false}
+                id="input-file-image-room"
+                type={'file'}
+                onChange={onImageUpload}
+                inputProps={{ multiple: false, accept: ['image/*'] }}
+                images={uploadedImages}
+                removeImgCallback={removeImgCallback}
+              />
+              <RadioButtons
+                containerClassName="mb-3 border-b"
+                options={roomAccessTypes}
+                title={t('access.title')}
+                required={true}
+                row
+                id={'title-secret-room'}
+                value={accessType}
+                onChange={(ev, val) => setAccessType(val as RoomAccess)}
+              />
+              <RadioButtons
+                options={secretRoomSelect}
+                title={t('secret.title')}
+                required={true}
+                row
+                id={'title-secret-room'}
+                value={secretRoom}
+                onChange={(ev, val) => setSecretRoom(val)}
+              />
+              <div className="flex justify-end">
+                <Button
+                  classButton="w-56 text-white"
+                  label={t('save')}
+                  onClick={() => {
+                    updateRoom().catch((err) => console.log(err));
+                  }}
+                />
+              </div>
+            </div>
           </div>
           {loading && <LoadingCircle />}
         </>

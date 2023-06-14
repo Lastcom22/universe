@@ -38,8 +38,8 @@ const CreateNotification = ({
   const [oneTimeNotification, setOneTimeNotification] = useState<boolean>(false);
 
   useEffect(() => {
-    setLanguageIds([...languageIds, languageId]);
-  }, [languageId, languageIds]);
+    setLanguageIds((prev) => [...prev, languageId]);
+  }, [languageId]);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const sendDate = useRef<HTMLInputElement>(null);

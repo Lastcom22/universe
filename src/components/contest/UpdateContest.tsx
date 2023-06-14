@@ -126,8 +126,8 @@ const UpdateContest = ({
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
   useEffect(() => {
-    setLanguageIds([...languageIds, ...(contest?.contestInfo?.map((x) => x.languageId) ?? [])]);
-  }, [contest, languageIds]);
+    setLanguageIds((prev) => [...prev, ...(contest?.contestInfo?.map((x) => x.languageId) ?? [])]);
+  }, [contest]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -136,7 +136,7 @@ const UpdateContest = ({
       }, [] as SelectInput[]) ?? []
     );
   }, [languageData, languageIds]);
-  
+
   const updateContest = async () => {
     let imageUrl = '';
     let legalBaseUrl = '';
@@ -298,176 +298,178 @@ const UpdateContest = ({
             messageDialog={t('modalDelete.messageDialog')}
             textButton={t('modalDelete.textButton')}
           />
-          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            <div className="flex w-full pb-10">
-              <button
-                onClick={() => setSelectNewLanguage((prev) => !prev)}
-                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
-              >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
-              </button>
-            </div>
-            {languageData
-              ?.filter((x) => languageIds.includes(x.id))
-              .map((lang) => {
-                return (
-                  <div key={`${lang.id}`}>
-                    <ContestInfo
-                      language={lang}
-                      info={languageInputs.find((x) => x.languageId === lang.id)}
-                      manageValues={manageLanguageInputs}
-                      removeLanguage={removeLanguage}
-                    />
-                  </div>
-                );
-              })}
+          <div className="flex justify-center">
+            <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+              <div className="flex w-full pb-10">
+                <button
+                  onClick={() => setSelectNewLanguage((prev) => !prev)}
+                  className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+                >
+                  <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+                </button>
+              </div>
+              {languageData
+                ?.filter((x) => languageIds.includes(x.id))
+                .map((lang) => {
+                  return (
+                    <div key={`${lang.id}`}>
+                      <ContestInfo
+                        language={lang}
+                        info={languageInputs.find((x) => x.languageId === lang.id)}
+                        manageValues={manageLanguageInputs}
+                        removeLanguage={removeLanguage}
+                      />
+                    </div>
+                  );
+                })}
               {selectNewLanguage && (
+                <SelectWithTitle
+                  title={t('newLanguage.title')}
+                  label={t('newLanguage.description')}
+                  required={false}
+                  onChange={(val) => {
+                    setLanguageIds((prev) => [...prev, val]);
+                    setSelectNewLanguage(false);
+                  }}
+                  className="rounded-md border-2 px-4 focus:outline-none "
+                  id="language-select"
+                  options={languageOptions}
+                  containerClassName="border-b"
+                />
+              )}
+              <div className="mb-2 border-b">
+                <AutocompleteWithTitle
+                  title={t('category.title')}
+                  id="category-of-contest"
+                  value={autoCompleteValueCategory}
+                  onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                    setAutoCompleteValueCategory(value as AutocompleteInput[]);
+                  }}
+                  isOptionEqualToValue={(props, value) => value.id === props.id}
+                  multiple={true}
+                  options={categoryOptions}
+                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                  containerClassName=""
+                />
+              </div>
               <SelectWithTitle
-                title={t('newLanguage.title')}
-                label={t('newLanguage.description')}
+                title={t('room.title')}
+                label={t('room.description')}
                 required={false}
-                onChange={(val) => {
-                  setLanguageIds((prev) => [...prev, val]);
-                  setSelectNewLanguage(false);
-                }}
                 className="rounded-md border-2 px-4 focus:outline-none "
-                id="language-select"
-                options={languageOptions}
+                id="room-select"
+                options={rooms}
                 containerClassName="border-b"
-              />
-            )}
-            <div className="mb-2 border-b">
-              <AutocompleteWithTitle
-                title={t('category.title')}
-                id="category-of-contest"
-                value={autoCompleteValueCategory}
-                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                  setAutoCompleteValueCategory(value as AutocompleteInput[]);
+                subtitle={t('room.subtitle')}
+                value={room}
+                onChange={(val) => {
+                  setRoom(val);
                 }}
-                isOptionEqualToValue={(props, value) => value.id === props.id}
-                multiple={true}
-                options={categoryOptions}
-                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
-                containerClassName=""
               />
-            </div>
-            <SelectWithTitle
-              title={t('room.title')}
-              label={t('room.description')}
-              required={false}
-              className="rounded-md border-2 px-4 focus:outline-none "
-              id="room-select"
-              options={rooms}
-              containerClassName="border-b"
-              subtitle={t('room.subtitle')}
-              value={room}
-              onChange={(val) => {
-                setRoom(val);
-              }}
-            />
-            <RadioButtons
-              options={visibilities}
-              title={t('visibility.title')}
-              required={true}
-              id={'title-visibilities-id'}
-              defaultValue={ContestVisibility.PRIVATE}
-              row
-              value={visibility}
-              onChange={(ev, val) => setVisibility(val)}
-              subtitle={t('visibility.subtitle')}
-            />
-            <RadioButtons
-              containerClassName="mt-5"
-              options={privateIdeationSelect}
-              title={t('privateIdeation.title')}
-              required={true}
-              id={'title-privateIdeation-id'}
-              defaultValue={'true'}
-              row
-              value={privateIdeation}
-              onChange={(ev, val) => setPrivateIdeation(val)}
-              subtitle={t('privateIdeation.subtitle')}
-            />
-            <InputFieldWithTitle
-              title={t('addImage.title')}
-              required={false}
-              id="input-file-image-contest"
-              type={'file'}
-              onChange={onImageUpload}
-              inputProps={{ multiple: false, accept: ['image/*'] }}
-              images={uploadedImages}
-              removeImgCallback={removeImgCallback}
-            />
+              <RadioButtons
+                options={visibilities}
+                title={t('visibility.title')}
+                required={true}
+                id={'title-visibilities-id'}
+                defaultValue={ContestVisibility.PRIVATE}
+                row
+                value={visibility}
+                onChange={(ev, val) => setVisibility(val)}
+                subtitle={t('visibility.subtitle')}
+              />
+              <RadioButtons
+                containerClassName="mt-5"
+                options={privateIdeationSelect}
+                title={t('privateIdeation.title')}
+                required={true}
+                id={'title-privateIdeation-id'}
+                defaultValue={'true'}
+                row
+                value={privateIdeation}
+                onChange={(ev, val) => setPrivateIdeation(val)}
+                subtitle={t('privateIdeation.subtitle')}
+              />
+              <InputFieldWithTitle
+                title={t('addImage.title')}
+                required={false}
+                id="input-file-image-contest"
+                type={'file'}
+                onChange={onImageUpload}
+                inputProps={{ multiple: false, accept: ['image/*'] }}
+                images={uploadedImages}
+                removeImgCallback={removeImgCallback}
+              />
 
-            <TextFieldWithTitle
-              title={t('addLegalBases.title')}
-              required={false}
-              id="input-file-legalBases-contest"
-              type={'file'}
-              onChange={onLegalBasesUpload}
-              inputProps={{
-                multiple: false,
-                accept: FILETYPES_DOC
-              }}
-            />
-            <div className="flex">
-              <div className="mr-2 w-2/4">
-                <InputText
-                  title={t('startDate.title')}
-                  required={true}
-                  id="create-contest-startDate"
-                  ref={startDate}
-                  className="rounded-md border-2 px-4 py-2 focus:outline-none"
-                  type="datetime-local"
-                  defaultValue={new Date(contest.startDate).toISOString().substring(0, 16)}
-                />
-              </div>
-              <div className="ml-2 w-2/4">
-                <InputText
-                  title={t('endDate.title')}
-                  required={true}
-                  id="create-contest-endDate"
-                  ref={endDate}
-                  className="rounded-md border-2 px-4 py-2 focus:outline-none"
-                  type="datetime-local"
-                  defaultValue={new Date(contest.endDate).toISOString().substring(0, 16)}
-                />
-              </div>
-            </div>
-            <div className="flex">
-              <div className="mr-2 w-2/4">
-                <InputText
-                  title={t('voteDate.title')}
-                  required={false}
-                  id="create-contest-voteDate"
-                  ref={voteDate}
-                  className="rounded-md border-2 px-4 py-2 focus:outline-none"
-                  type="datetime-local"
-                  subtitle={t('voteDate.subtitle')}
-                  defaultValue={contest.voteDate ? new Date(contest.voteDate).toISOString().substring(0, 16) : undefined}
-                />
-              </div>
-              <div className="ml-2 w-2/4">
-                <InputText
-                  title={t('deliberationDate.title')}
-                  required={false}
-                  id="create-contest-deliberationDate"
-                  ref={deliberationDate}
-                  className="rounded-md border-2 px-4 py-2 focus:outline-none"
-                  type="datetime-local"
-                  subtitle={t('deliberationDate.subtitle')}
-                  defaultValue={contest.deliberationDate ? new Date(contest.deliberationDate).toISOString().substring(0, 16) : undefined}
-                />
-              </div>
-            </div>
-            <div className="flex w-full flex-1 flex-row justify-end">
-              <Button
-                classButton="w-56 text-white"
-                label={t('save')}
-                onClick={() => {
-                  updateContest().catch((err) => console.log(err));
+              <TextFieldWithTitle
+                title={t('addLegalBases.title')}
+                required={false}
+                id="input-file-legalBases-contest"
+                type={'file'}
+                onChange={onLegalBasesUpload}
+                inputProps={{
+                  multiple: false,
+                  accept: FILETYPES_DOC
                 }}
               />
+              <div className="flex">
+                <div className="mr-2 w-2/4">
+                  <InputText
+                    title={t('startDate.title')}
+                    required={true}
+                    id="create-contest-startDate"
+                    ref={startDate}
+                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                    type="datetime-local"
+                    defaultValue={new Date(contest.startDate).toISOString().substring(0, 16)}
+                  />
+                </div>
+                <div className="ml-2 w-2/4">
+                  <InputText
+                    title={t('endDate.title')}
+                    required={true}
+                    id="create-contest-endDate"
+                    ref={endDate}
+                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                    type="datetime-local"
+                    defaultValue={new Date(contest.endDate).toISOString().substring(0, 16)}
+                  />
+                </div>
+              </div>
+              <div className="flex">
+                <div className="mr-2 w-2/4">
+                  <InputText
+                    title={t('voteDate.title')}
+                    required={false}
+                    id="create-contest-voteDate"
+                    ref={voteDate}
+                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                    type="datetime-local"
+                    subtitle={t('voteDate.subtitle')}
+                    defaultValue={contest.voteDate ? new Date(contest.voteDate).toISOString().substring(0, 16) : undefined}
+                  />
+                </div>
+                <div className="ml-2 w-2/4">
+                  <InputText
+                    title={t('deliberationDate.title')}
+                    required={false}
+                    id="create-contest-deliberationDate"
+                    ref={deliberationDate}
+                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                    type="datetime-local"
+                    subtitle={t('deliberationDate.subtitle')}
+                    defaultValue={contest.deliberationDate ? new Date(contest.deliberationDate).toISOString().substring(0, 16) : undefined}
+                  />
+                </div>
+              </div>
+              <div className="flex w-full flex-1 flex-row justify-end">
+                <Button
+                  classButton="w-56 text-white"
+                  label={t('save')}
+                  onClick={() => {
+                    updateContest().catch((err) => console.log(err));
+                  }}
+                />
+              </div>
             </div>
           </div>
           {loading && <LoadingCircle />}

@@ -133,8 +133,8 @@ const UpdateIdea = ({
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
   useEffect(() => {
-    setLanguageIds([...languageIds, ...(idea?.ideaInfo?.map((x) => x.languageId) ?? [])]);
-  }, [idea, languageIds]);
+    setLanguageIds((prev) => [...prev, ...(idea?.ideaInfo?.map((x) => x.languageId) ?? [])]);
+  }, [idea]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -364,7 +364,7 @@ const UpdateIdea = ({
                   </div>
                 );
               })}
-              {selectNewLanguage && (
+            {selectNewLanguage && (
               <SelectWithTitle
                 title={t('newLanguage.title')}
                 label={t('newLanguage.description')}

@@ -57,8 +57,8 @@ const CreateRoom = ({
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
   useEffect(() => {
-    setLanguageIds([...languageIds, languageId]);
-  }, [languageId, languageIds]);
+    setLanguageIds((prev) => [...prev, languageId]);
+  }, [languageId]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -208,7 +208,7 @@ const CreateRoom = ({
                   </div>
                 );
               })}
-              {selectNewLanguage && (
+            {selectNewLanguage && (
               <SelectWithTitle
                 title={t('newLanguage.title')}
                 label={t('newLanguage.description')}

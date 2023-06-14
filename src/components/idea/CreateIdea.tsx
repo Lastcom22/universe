@@ -33,7 +33,14 @@ interface ExtraFieldsCreate {
   type: ExtraFieldType;
 }
 
-const CreateIdea = ({ contestId, toggleToast, uploadFn, checkPermission, sendNotifications, getLanguageId}: {contestId?: string} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
+const CreateIdea = ({
+  contestId,
+  toggleToast,
+  uploadFn,
+  checkPermission,
+  sendNotifications,
+  getLanguageId
+}: { contestId?: string } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
   const languageId = getLanguageId();
@@ -67,8 +74,8 @@ const CreateIdea = ({ contestId, toggleToast, uploadFn, checkPermission, sendNot
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
   useEffect(() => {
-    setLanguageIds([...languageIds, languageId]);
-  }, [languageId, languageIds]);
+    setLanguageIds((prev) => [...prev, languageId]);
+  }, [languageId]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -77,7 +84,7 @@ const CreateIdea = ({ contestId, toggleToast, uploadFn, checkPermission, sendNot
       }, [] as SelectInput[]) ?? []
     );
   }, [languageData, languageIds]);
-  
+
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
     return (
@@ -236,7 +243,7 @@ const CreateIdea = ({ contestId, toggleToast, uploadFn, checkPermission, sendNot
                   </div>
                 );
               })}
-              {selectNewLanguage && (
+            {selectNewLanguage && (
               <SelectWithTitle
                 title={t('newLanguage.title')}
                 label={t('newLanguage.description')}

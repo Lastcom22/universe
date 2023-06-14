@@ -108,8 +108,8 @@ const CreateContest = ({
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
   useEffect(() => {
-    setLanguageIds([...languageIds, languageId]);
-  }, [languageId, languageIds]);
+    setLanguageIds((prev) => [...prev, languageId]);
+  }, [languageId]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -237,7 +237,7 @@ const CreateContest = ({
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <>
+        <div className="flex justify-center">
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             <div className="flex w-full pb-10">
               <button
@@ -399,7 +399,7 @@ const CreateContest = ({
             </div>
           </div>
           {loading && <LoadingCircle />}
-        </>
+        </div>
       )}
     </>
   );
