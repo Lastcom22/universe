@@ -18,6 +18,9 @@ import RoomInfo from './RoomInfo';
 import { type RoomLanguageInputInfo } from './CreateRoom';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+import SelectWithTitle, { SelectInput } from '../ui-component/SelectWithTitle';
 
 const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps) => {
   const t = useTranslations('Room');
@@ -25,6 +28,9 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
 
   const id = router.query.id as string;
   const { data: room } = api.room.get.useQuery({ id: id });
+  const updateRoomMutation = api.room.update.useMutation();
+  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: languageData } = api.language.getAll.useQuery();
 
   const [accessType, setAccessType] = useState<RoomAccess>(room?.access ?? RoomAccess.DIRECT);
   const [loading, setLoading] = useState(false);
@@ -35,6 +41,9 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
   const [imagePath, setImagePath] = useState<string>('');
   const [image, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(room?.image ? [room.image] : [])]);
+
+  const [toAddCategories, setToAddCategories] = useState<AutocompleteInput[]>([]);
+  const [deletedCategories, setDeletedCategories] = useState<AutocompleteInput[]>([]);
 
   const [languageInputs, setLanguageInputs] = useState<RoomLanguageInputInfo[]>(
     room?.roomInfo.map((info) => {
@@ -50,8 +59,20 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     }) ?? ([] as AutocompleteInput[])
   );
 
-  const [toAddCategories, setToAddCategories] = useState<AutocompleteInput[]>([]);
-  const [deletedCategories, setDeletedCategories] = useState<AutocompleteInput[]>([]);
+  const [languageIds, setLanguageIds] = useState<string[]>(room?.roomInfo?.map((x) => x.languageId) ?? []);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  useEffect(() => {
+    setLanguageIds([...languageIds, ...(room?.roomInfo?.map((x) => x.languageId) ?? [])]);
+  }, [room]);
+
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
 
   useEffect(() => {
     setLanguageInputs(
@@ -82,9 +103,6 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     setAutoCompleteValueCategory(newCategory);
   }, []);
 
-  const updateRoomMutation = api.room.update.useMutation();
-  const { data: categoryData } = api.category.getAll.useQuery();
-  const { data: languageData } = api.language.getAll.useQuery();
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
@@ -224,6 +242,11 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
     });
     setOpen(false);
   };
+
+  const removeLanguage = (id: string) => {
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
+
   const isAllowed = checkPermission('update_room');
 
   return (
@@ -240,17 +263,43 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
             textButton={t('modalDelete.textButton')}
           />
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            {languageData?.map((lang) => {
-              return (
-                <div key={`${lang.id}`}>
-                  <RoomInfo
-                    language={lang}
-                    manageValues={manageLanguageInputs}
-                    info={languageInputs.find((x) => x.languageId === lang.id)}
-                  />
-                </div>
-              );
-            })}
+            <div className="flex w-full pb-10">
+              <button
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+              </button>
+            </div>
+            {languageData
+              ?.filter((x) => languageIds.includes(x.id))
+              .map((lang) => {
+                return (
+                  <div key={`${lang.id}`}>
+                    <RoomInfo
+                      language={lang}
+                      info={languageInputs.find((x) => x.languageId === lang.id)}
+                      manageValues={manageLanguageInputs}
+                      removeLanguage={removeLanguage}
+                    />
+                  </div>
+                );
+              })}
+              {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
+              />
+            )}
             <AutocompleteWithTitle
               title={t('category.title')}
               id="category-of-room"

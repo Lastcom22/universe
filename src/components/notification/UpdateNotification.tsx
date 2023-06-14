@@ -6,9 +6,8 @@ import NotAuthorized from '../ui-component/NotAuthorized';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import InputText from '../ui-component/InputText';
-import UpdateNotificationInfo from './UpdateNotificationInfo';
+import NotificationInfo, { type NotificationLanguageInputInfo } from './NotificationInfo';
 import Button from '@/components/ui-component/Button';
-import { type NotificationLanguageInputInfo } from './NotificationUtils';
 import { Checkbox } from '@mui/material';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import { type NotificationCode } from '@prisma/client';
@@ -19,12 +18,10 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 
-const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
+const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('Notification');
   const router = useRouter();
   const id = router.query.id as string;
-
-  const languageId = getLanguageId();
 
   const { data: notification, isLoading } = api.notification.getById.useQuery({ id: id });
   const { data: languageData } = api.language.getAll.useQuery();
@@ -49,17 +46,17 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
   );
 
   const [loading, setLoading] = useState(false);
-  const [languageIds, setLanguageIds] = useState<string[]>(languageData?.map(x=>x.id) ?? [])
-  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false)
+  const [languageIds, setLanguageIds] = useState<string[]>(notification?.info?.map((x) => x.languageId) ?? []);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
   const [active, setActive] = useState<boolean>(notification?.active ?? false);
   const [name, setName] = useState<string>(notification?.name ?? '');
   const [query, setQuery] = useState<string>(JSON.stringify(notification?.userQuery));
 
   useEffect(() => {
-    setLanguageIds([...languageIds, ...(notification?.info?.map(x=>x.languageId) ?? [])]);
+    setLanguageIds([...languageIds, ...(notification?.info?.map((x) => x.languageId) ?? [])]);
   }, [notification]);
-  
+
   useEffect(() => {
     setLanguageInputs(
       notification?.info.map((info) => {
@@ -76,7 +73,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
     );
     setName(notification?.name ?? '');
     setQuery(JSON.stringify(notification?.userQuery));
-    setActive(notification?.active ?? false)
+    setActive(notification?.active ?? false);
   }, [notification]);
 
   function manageLanguageInputs({
@@ -129,7 +126,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
     setLoading(true);
     updateNotificationMutation
       .mutateAsync({
-        code: (notification?.code ?? '' as NotificationCode),
+        code: notification?.code ?? ('' as NotificationCode),
         name: name,
         userQuery: query,
         languagesInfo: languageInputs,
@@ -166,8 +163,8 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
   }, [usersData]);
 
   const removeLanguage = (id: string) => {
-    setLanguageIds(prev => prev.filter(x=> x!==id))
-  }
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
 
   const isAllowed = checkPermission('update_notification');
 
@@ -180,51 +177,55 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-          <div className='pb-10'>
-            <h2>{notification?.code}
-            <Checkbox
-              checked={active}
-              onClick={()=>setActive((prev) => !prev)}
-              title={t('active')}
-            />
+          <div className="pb-10">
+            <h2>
+              {notification?.code}
+              <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={t('active')} />
             </h2>
-            
           </div>
-          <div className='w-full flex pb-10'>
-            <button onClick={() => setSelectNewLanguage((prev) => !prev)} className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary transition-colors duration-150 hover:bg-orange-600 text-white">
-              <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" onClick={() => setSelectNewLanguage((prev) => !prev)} />
+          <div className="flex w-full pb-10">
+            <button
+              onClick={() => setSelectNewLanguage((prev) => !prev)}
+              className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+            >
+              <FontAwesomeIcon
+                icon={selectNewLanguage ? faMinus : faPlus}
+                size="xs"
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+              />
             </button>
           </div>
 
-          {languageData?.filter(x=>languageIds.includes(x.id)).map((lang) => {
-            return (
-              <div key={`${lang.id}`}>
-                <UpdateNotificationInfo
-                  language={lang}
-                  manageValues={manageLanguageInputs}
-                  removeLanguage={removeLanguage}
-                  languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
-                />
-              </div>
-            );
-          })}
-            
-            
-            {selectNewLanguage && (
-              <SelectWithTitle
-                title={t('newLanguage.title')}
-                label={t('newLanguage.description')}
-                required={false}
-                onChange={(val) => {
-                  setLanguageIds((prev) => [...prev, val]);
-                  setSelectNewLanguage(false);
-                }}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="language-select"
-                options={languageOptions}
-                containerClassName="border-b"
-              />
-            )}
+          {languageData
+            ?.filter((x) => languageIds.includes(x.id))
+            .map((lang) => {
+              return (
+                <div key={`${lang.id}`}>
+                  <NotificationInfo
+                    language={lang}
+                    manageValues={manageLanguageInputs}
+                    removeLanguage={removeLanguage}
+                    info={languageInputs.find((x) => x.languageId === lang.id)}
+                  />
+                </div>
+              );
+            })}
+
+          {selectNewLanguage && (
+            <SelectWithTitle
+              title={t('newLanguage.title')}
+              label={t('newLanguage.description')}
+              required={false}
+              onChange={(val) => {
+                setLanguageIds((prev) => [...prev, val]);
+                setSelectNewLanguage(false);
+              }}
+              className="rounded-md border-2 px-4 focus:outline-none "
+              id="language-select"
+              options={languageOptions}
+              containerClassName="border-b"
+            />
+          )}
           <InputText
             title={t('name.title')}
             required={true}
@@ -236,15 +237,15 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
             placeholder={t('name.description')}
           />
           <SelectWithTitle
-              title={t('query.title')}
-              label={t('query.description')}
-              required={true}
-              onChange={(val: string) => setUserQuery(val)}
-              className="rounded-md border-2 px-4 focus:outline-none "
-              id="create-notification-query"
-              options={queryOptions}
-              containerClassName="border-b"
-            />
+            title={t('query.title')}
+            label={t('query.description')}
+            required={true}
+            onChange={(val: string) => setUserQuery(val)}
+            className="rounded-md border-2 px-4 focus:outline-none "
+            id="create-notification-query"
+            options={queryOptions}
+            containerClassName="border-b"
+          />
           {userQuery === 'select_users' && (
             <AutocompleteWithTitle
               title={t('users.title')}
@@ -272,9 +273,8 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
         </div>
       )}
       {loading && <LoadingCircle />}
-
     </>
   );
 };
 
-export default withSnackbar(withPermission(withLanguage(UpdateNotification)));
+export default withSnackbar(withPermission(UpdateNotification));

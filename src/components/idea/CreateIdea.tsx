@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
+import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
@@ -8,7 +8,7 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
-import { faFileLines } from '@fortawesome/free-solid-svg-icons';
+import { faFileLines, faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import { useRouter } from 'next/router';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
@@ -21,20 +21,28 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
-import CreateIdeaInfo from './CreateIdeaInfo';
-import { type IdeaLanguageInputInfo } from './IdeaUtils';
+import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
-import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 interface ExtraFieldsCreate {
-  ideaExtraFieldId: string,
-  value: string,
-  type: ExtraFieldType
+  ideaExtraFieldId: string;
+  value: string;
+  type: ExtraFieldType;
 }
 
-const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps) => {
+const CreateIdea = ({
+  toggleToast,
+  uploadFn,
+  checkPermission,
+  sendNotifications,
+  getLanguageId
+}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
+  const languageId = getLanguageId();
 
   const roomId = router.query.roomId as string;
 
@@ -61,6 +69,21 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>([]);
 
+  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  useEffect(() => {
+    setLanguageIds([...languageIds, languageId]);
+  }, [languageId]);
+
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
+  
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
     return (
@@ -90,7 +113,7 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
       }) ?? []
     );
   }, [usersData]);
-  
+
   function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
     const langInput = languageInputs.find((lang) => lang.languageId === langId);
 
@@ -148,14 +171,17 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
             return {
               ideaExtraFieldId: field.ideaExtraFieldId,
               value: field.type === ExtraFieldType.NUMBER ? field.value.toString() ?? '' : field.value ?? ''
-            }
+            };
           }),
           ...extraParams
         })
-        .then((val)=> {sendNotifications(); return val;})
+        .then((val) => {
+          sendNotifications();
+          return val;
+        })
         .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
-        .finally(() => setLoading(false))
+        .finally(() => setLoading(false));
     }
   };
 
@@ -186,6 +212,10 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
     setAttachment(fileList);
   };
 
+  const removeLanguage = (id: string) => {
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
+
   const isAllowed = checkPermission('create_idea');
 
   return (
@@ -194,13 +224,38 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
       {isAllowed && (
         <>
           <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            {languageData?.map((lang) => {
-              return (
-                <div key={`${lang.id}`}>
-                  <CreateIdeaInfo language={lang} manageValues={manageLanguageInputs} />
-                </div>
-              );
-            })}
+            <div className="flex w-full pb-10">
+              <button
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+              </button>
+            </div>
+            {languageData
+              ?.filter((x) => languageIds.includes(x.id))
+              .map((lang) => {
+                return (
+                  <div key={`${lang.id}`}>
+                    <IdeaInfo language={lang} manageValues={manageLanguageInputs} removeLanguage={removeLanguage} />
+                  </div>
+                );
+              })}
+              {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
+              />
+            )}
             <TextFieldWithTitle
               title={t('addImage.title')}
               required={false}
@@ -260,16 +315,24 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
             />
             <div className="mb-2 border-b">
               {ideaExtraFields?.map((extra) => {
-                return <ExtraFieldDisplay
-                options={extra.options ?? ''}
-                id={extra.id}
-                key={`extraField-${extra.id}`}
-                type={extra.type}
-                title={extra.title}
-                require={extra.required}
-                onChange={(val) => setExtraField((prev) => [...prev.filter(it => it.ideaExtraFieldId !== extra.id), { ideaExtraFieldId: extra.id, value: val as string, type: extra.type }])}
-                placeholder={extra.placeholder ?? ''}
-                value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''} />
+                return (
+                  <ExtraFieldDisplay
+                    options={extra.options ?? ''}
+                    id={extra.id}
+                    key={`extraField-${extra.id}`}
+                    type={extra.type}
+                    title={extra.title}
+                    require={extra.required}
+                    onChange={(val) =>
+                      setExtraField((prev) => [
+                        ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
+                        { ideaExtraFieldId: extra.id, value: val as string, type: extra.type }
+                      ])
+                    }
+                    placeholder={extra.placeholder ?? ''}
+                    value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+                  />
+                );
               })}
             </div>
 
@@ -291,7 +354,6 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
             </div>
             <div className="flex flex-1 flex-row items-end">
               <Button
-              
                 classButton="bg-white !text-black"
                 iconLeft={faFileLines}
                 label={t('save_draft')}
@@ -302,12 +364,11 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
 
               <div className="flex flex-1 flex-col items-end">
                 <Button
-                
                   classButton="w-56  max-sm:w-24 ml-4"
                   disabled={loading}
                   label={t('send_idea')}
                   onClick={() => {
-                    createIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err))
+                    createIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err));
                   }}
                 />
               </div>
@@ -320,4 +381,4 @@ const CreateIdea = ({ toggleToast, uploadFn, checkPermission, sendNotifications 
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withNotification(CreateIdea))));
+export default withSnackbar(withUploadFile(withPermission(withNotification(withLanguage(CreateIdea)))));

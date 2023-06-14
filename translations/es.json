@@ -122,6 +122,10 @@
     "of": "de"
   },
   "CreateIdea": {
+    "newLanguage": {
+      "title": "Selecciona el idioma a añadir",
+      "description": "El idioma seleccionado será añadido a la idea"
+    },
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
     "save_draft": "Guardar borrador",
@@ -173,6 +177,10 @@
     "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez."
   },
   "UpdateIdea": {
+    "newLanguage": {
+      "title": "Selecciona el idioma a añadir",
+      "description": "El idioma seleccionado será añadido a la idea"
+    },
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
     "save_draft": "Guardar borrador",
@@ -394,6 +402,10 @@
     }
   },
   "Contest": {
+    "newLanguage": {
+      "title": "Selecciona el idioma a añadir",
+      "description": "El idioma seleccionado será añadido al concurso"
+    },
     "buttonLink":"Crea un concurso",
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
@@ -586,6 +598,10 @@
     "title": "Roles"
   },
   "Room": {
+    "newLanguage": {
+      "title": "Selecciona el idioma a añadir",
+      "description": "El idioma seleccionado será añadido a la sala"
+    },
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
       "textButton": "Confirmar"

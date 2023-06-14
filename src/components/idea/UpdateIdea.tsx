@@ -16,7 +16,7 @@ import React from 'react';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import { faFileLines } from '@fortawesome/free-solid-svg-icons';
+import { faFileLines, faMinus, faPlug, faPlus } from '@fortawesome/free-solid-svg-icons';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
@@ -24,10 +24,11 @@ import { FILETYPES_DOC } from '@/utils/config';
 import { ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { type IdeaLanguageInputInfo } from './IdeaUtils';
-import UpdateIdeaInfo from './UpdateIdeaInfo';
+import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
 interface ExtraFields {
   ideaExtraFieldId: string;
   value: string;
@@ -62,10 +63,10 @@ const UpdateIdea = ({
   const [extraField, setExtraField] = useState<ExtraFields[]>([]);
 
   const dialogRef = useRef();
-  const [open, setOpen] = React.useState(false);
-  const [imagePath, setImagePath] = React.useState<string>('');
-  const [categoryId, setCategoryId] = React.useState<string>(idea.category.id);
-  const [languageId, setLanguageId] = React.useState<string>(idea.languageId);
+  const [open, setOpen] = useState(false);
+  const [imagePath, setImagePath] = useState<string>('');
+  const [categoryId, setCategoryId] = useState<string>(idea.category.id);
+  const [languageId, setLanguageId] = useState<string>(idea.languageId);
 
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
@@ -128,7 +129,22 @@ const UpdateIdea = ({
     idea.authors.map((x) => ({ id: x.id, label: x.email ?? '' })) ?? ([] as AutocompleteInput[])
   );
 
-  function manageLanguageInputs(langId: string, title?: string, description?: string) {
+  const [languageIds, setLanguageIds] = useState<string[]>(idea?.ideaInfo?.map((x) => x.languageId) ?? []);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  useEffect(() => {
+    setLanguageIds([...languageIds, ...(idea?.ideaInfo?.map((x) => x.languageId) ?? [])]);
+  }, [idea]);
+
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
+
+  function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
     const langInput = languageInputs.find((lang) => lang.languageId === langId);
 
     if (!langInput) {
@@ -206,7 +222,10 @@ const UpdateIdea = ({
           }),
           ...extraParams
         })
-        .then((val) => {sendNotifications(); return val;})
+        .then((val) => {
+          sendNotifications();
+          return val;
+        })
         .then(() => router.push(`/ideas/${idea.id}/view`))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
@@ -303,6 +322,10 @@ const UpdateIdea = ({
     setOpen(false);
   };
 
+  const removeLanguage = (id: string) => {
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
+
   const isAllowed = checkPermission('update_idea');
 
   return (
@@ -319,17 +342,43 @@ const UpdateIdea = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className=" mt-5 bg-white px-5 py-2 pb-10 shadow shadow-gray-400">
-            {languageData?.map((lang) => {
-              return (
-                <div key={`${lang.id}`}>
-                  <UpdateIdeaInfo
-                    language={lang}
-                    manageValues={manageLanguageInputs}
-                    languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
-                  />
-                </div>
-              );
-            })}
+            <div className="flex w-full pb-10">
+              <button
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+              </button>
+            </div>
+            {languageData
+              ?.filter((x) => languageIds.includes(x.id))
+              .map((lang) => {
+                return (
+                  <div key={`${lang.id}`}>
+                    <IdeaInfo
+                      language={lang}
+                      languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
+                      manageValues={manageLanguageInputs}
+                      removeLanguage={removeLanguage}
+                    />
+                  </div>
+                );
+              })}
+              {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
+              />
+            )}
             <InputFieldWithTitle
               title={t('addImage.title')}
               required={false}

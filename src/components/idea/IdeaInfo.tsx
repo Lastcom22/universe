@@ -8,34 +8,31 @@ import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
 
-const CreateNotificationInfo = ({
+export type IdeaLanguageInputInfo = {
+  languageId: string;
+  info: {
+    title: string | undefined;
+    description: string | undefined;
+  };
+};
+
+const IdeaInfo = ({
   language,
+  languageInfo,
   manageValues,
   removeLanguage
 }: {
   language: Language;
-  manageValues: ({
-    langId,
-    text,
-    email,
-    subject,
-    link
-  }: {
-    langId: string;
-    text?: string;
-    email?: string;
-    subject?: string;
-    link?: string;
-  }) => void;
+  languageInfo?: IdeaLanguageInputInfo;
+  manageValues: ({ langId, title, description }: { langId: string; title?: string; description?: string }) => void;
   removeLanguage: (id: string) => void;
 }) => {
-  const t = useTranslations('Notification');
+  const t = useTranslations('IdeaInfo');
   const [open, setOpen] = useState(false);
-
   return (
     <>
       <div
-        className="flex-2 flex cursor-pointer items-center justify-between"
+        className="flex-2 mr-4 flex cursor-pointer items-center justify-between"
         onClick={() => {
           setOpen(!open);
         }}
@@ -51,52 +48,34 @@ const CreateNotificationInfo = ({
 
       <Collapse in={open} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4">
         <InputText
-          title={t('subject.title')}
+          title={t('title.title')}
           required={true}
-          id={`create-notification-subject-${language.id}`}
+          id={`create-idea-title-${language.id}`}
           onChange={(val: string) => {
-            manageValues({ langId: language.id, subject: val });
+            manageValues({ langId: language.id, title: val });
           }}
+          value={languageInfo?.info.title}
           className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
           type="search"
-          placeholder={t('subject.description')}
-        />
-        <InputText
-          title={t('link.title')}
-          required={true}
-          id={`create-notification-link-${language.id}`}
-          onChange={(val: string) => {
-            manageValues({ langId: language.id, link: val });
-          }}
-          className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-          type="search"
-          placeholder={t('link.description')}
+          placeholder={t('title.description')}
+          subtitle={t('title.subtitle')}
         />
         <SimpleTextInput
-          title={t('text.title')}
+          title={t('body.title')}
           required={true}
           theme="snow"
+          textValue={languageInfo?.info.description}
           changeText={(val: string) => {
-            manageValues({ langId: language.id, text: val });
+            manageValues({ langId: language.id, description: val });
           }}
-          id={`create-notification-text-${language.id}`}
-          placeholder={t('text.description')}
-          selectorContainer={t('text.description')}
-        />
-        <SimpleTextInput
-          title={t('email.title')}
-          required={true}
-          theme="snow"
-          changeText={(val: string) => {
-            manageValues({ langId: language.id, email: val });
-          }}
-          id={`create-notification-email-${language.id}`}
-          placeholder={t('email.description')}
-          selectorContainer={t('email.description')}
+          id={`create-idea-description-${language.id}`}
+          placeholder={t('body.description')}
+          selectorContainer={t('body.description')}
+          subtitle={t('body.subtitle')}
         />
       </Collapse>
     </>
   );
 };
 
-export default CreateNotificationInfo;
+export default IdeaInfo;

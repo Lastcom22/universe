@@ -9,12 +9,10 @@ import { useRouter } from 'next/router';
 import InputText from '../ui-component/InputText';
 import { NotificationCode } from '@prisma/client';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
-import CreateNotificationInfo from './CreateNotificationInfo';
+import NotificationInfo, { type NotificationLanguageInputInfo } from './NotificationInfo';
 import Button from '@/components/ui-component/Button';
-import { type NotificationLanguageInputInfo } from './NotificationUtils';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
-import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
@@ -42,7 +40,6 @@ const CreateNotification = ({
   useEffect(() => {
     setLanguageIds([...languageIds, languageId]);
   }, [languageId]);
-  
 
   const nameRef = useRef<HTMLInputElement>(null);
   const sendDate = useRef<HTMLInputElement>(null);
@@ -51,7 +48,6 @@ const CreateNotification = ({
   const { data: usersData } = api.users.getAll.useQuery();
 
   const createNotificationMutation = api.notification.create.useMutation();
-
 
   const optionsUsers = useMemo(() => {
     return (
@@ -176,20 +172,20 @@ const CreateNotification = ({
       {isAllowed && (
         <>
           <div className="w-4/6 bg-white px-5 py-10 shadow shadow-gray-400">
-            <div className='w-full flex pb-10'>
-            <button
-              onClick={() => setSelectNewLanguage((prev) => !prev)}
-              className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
-            >
-              <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
-            </button>
+            <div className="flex w-full pb-10">
+              <button
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+              </button>
             </div>
             {languageData
               ?.filter((x) => languageIds.includes(x.id))
               .map((lang) => {
                 return (
                   <div key={`${lang.id}`}>
-                    <CreateNotificationInfo language={lang} manageValues={manageLanguageInputs} removeLanguage={removeLanguage} />
+                    <NotificationInfo language={lang} manageValues={manageLanguageInputs} removeLanguage={removeLanguage} />
                   </div>
                 );
               })}
@@ -253,24 +249,28 @@ const CreateNotification = ({
                 subtitle={t('users.subtitle')}
               />
             )}
-            <FormControlLabel control={
-              <Checkbox
-                checked={oneTimeNotification}
-                onClick={()=>setOneTimeNotification((prev) => !prev)}
-                title={t('use_only_once')}
-              />} 
-            label={t('use_only_once')} />
-
-            {oneTimeNotification && <InputText
-              title={t('sendDate.title')}
-              required={false}
-              id="create-notification-sendDate"
-              ref={sendDate}
-              className="rounded-md border-2 px-4 py-2 focus:outline-none"
-              type="datetime-local"
-              subtitle={t('sendDate.subtitle')}
-              />
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={oneTimeNotification}
+                  onClick={() => setOneTimeNotification((prev) => !prev)}
+                  title={t('use_only_once')}
+                />
               }
+              label={t('use_only_once')}
+            />
+
+            {oneTimeNotification && (
+              <InputText
+                title={t('sendDate.title')}
+                required={false}
+                id="create-notification-sendDate"
+                ref={sendDate}
+                className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                type="datetime-local"
+                subtitle={t('sendDate.subtitle')}
+              />
+            )}
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
                 classButton="w-56 text-white"

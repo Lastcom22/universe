@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
+import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
@@ -27,6 +27,8 @@ import { type ContestLanguageInputInfo } from './ContestInfo';
 import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 
 const UpdateContest = ({
   contest,
@@ -120,6 +122,21 @@ const UpdateContest = ({
 
   const [legalBases, setLegalBases] = useState<File[]>([]);
 
+  const [languageIds, setLanguageIds] = useState<string[]>(contest?.contestInfo?.map((x) => x.languageId) ?? []);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  useEffect(() => {
+    setLanguageIds([...languageIds, ...(contest?.contestInfo?.map((x) => x.languageId) ?? [])]);
+  }, [contest]);
+
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
+  
   const updateContest = async () => {
     let imageUrl = '';
     let legalBaseUrl = '';
@@ -262,7 +279,12 @@ const UpdateContest = ({
     }
   }
 
+  const removeLanguage = (id: string) => {
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
+
   const isAllowed = checkPermission('update_contest');
+
   return (
     <>
       {!isAllowed && <NotAuthorized />}
@@ -277,17 +299,43 @@ const UpdateContest = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            {languageData?.map((lang) => {
-              return (
-                <div key={`${lang.id}`}>
-                  <ContestInfo
-                    language={lang}
-                    manageValues={manageLanguageInputs}
-                    info={languageInputs.find((x) => x.languageId === lang.id)}
-                  />
-                </div>
-              );
-            })}
+            <div className="flex w-full pb-10">
+              <button
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+              </button>
+            </div>
+            {languageData
+              ?.filter((x) => languageIds.includes(x.id))
+              .map((lang) => {
+                return (
+                  <div key={`${lang.id}`}>
+                    <ContestInfo
+                      language={lang}
+                      info={languageInputs.find((x) => x.languageId === lang.id)}
+                      manageValues={manageLanguageInputs}
+                      removeLanguage={removeLanguage}
+                    />
+                  </div>
+                );
+              })}
+              {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
+              />
+            )}
             <div className="mb-2 border-b">
               <AutocompleteWithTitle
                 title={t('category.title')}
