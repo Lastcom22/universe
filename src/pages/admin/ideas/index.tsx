@@ -15,7 +15,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Category, Idea, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
+import type { Category, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -23,8 +23,12 @@ import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
-
-export type FullIdea = Idea & { ideaInfo: (IdeaToLanguage & { language: Language })[] };
+import StarHalfIcon from '@mui/icons-material/StarHalf';
+import ShieldIcon from '@mui/icons-material/Shield';
+import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
+import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 
 const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: number }) => {
   const deleteMutation = api.ideas.delete.useMutation();
@@ -54,9 +58,10 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
   const ttitle = t('grid.title');
   const tstatus = t('grid.status');
   
+  const calcAverage = useAverageIdeaRevisions();
 
   const columns: GridColDef<FullIdea>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
     {
       field: 'title',
       headerName: ttitle,
@@ -87,6 +92,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     {
       field: 'createdBy',
       headerName: 'Creada por',
+      headerClassName: 'text-blue-500',
       valueFormatter(params: GridValueFormatterParams<User>) {
         return params.value.name;
       }
@@ -94,20 +100,78 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     {
       field: 'category',
       headerName: 'Categoría',
+      headerClassName: 'text-blue-500',
       valueFormatter(params: GridValueFormatterParams<Category>) {
         return params.value.name;
       }
     },
     {
+      field: 'averageViability',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <StarHalfIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        const { viabilityAverage } = calcAverage(params.row);
+        return !isNaN(viabilityAverage) ? viabilityAverage : 0;
+      }
+    },
+    {
+      field: 'averageTech',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <ShieldIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        const { techAverage } = calcAverage(params.row);
+        return !isNaN(techAverage) ? techAverage : 0;
+      }
+    },
+    {
+      field: 'votes',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <ThumbUpOffAltIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        return params.row.totalVotes;
+      }
+    },
+    {
+      field: 'comments',
+      align: 'center',
+      headerClassName: 'text-blue-500',
+      headerAlign: 'center',
+      width: 20,
+      renderHeader() {
+        return <ChatBubbleOutlineIcon fontSize="small" />;
+      },
+      renderCell(params) {
+        return params.row.totalComments;
+      }
+    },
+    {
       field: 'status',
       headerName: 'Estado',
+      headerClassName: 'text-blue-500',
       valueFormatter(params: GridValueFormatterParams<LifeCycle>) {
         return params.value.name;
       }
     },
     {
       field: 'createdAt',
+      width: 250,
       headerName: 'Fecha de creación',
+      headerClassName: 'text-blue-500',
       type: 'Date',
       valueGetter(params) {
         return new Date(params.value as unknown as number);
@@ -116,6 +180,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     {
       field: 'actions',
       type: 'actions',
+      headerClassName: 'text-blue-500',
       headerName: 'Actions',
       getActions: (params) => {
         return [
@@ -180,7 +245,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       createdBy: true,
       category: true,
-      status: true
+      status: true,
+      revisions: true
     }
   });
 

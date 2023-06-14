@@ -11,7 +11,7 @@ import { useState, type ReactElement } from 'react';
 import Admin from '../..';
 import type { Category, IdeaToLanguage, Language, User } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
-import type { FullIdea } from '..';
+import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import parse from 'html-react-parser';
 import { useRouter } from 'next/router';
