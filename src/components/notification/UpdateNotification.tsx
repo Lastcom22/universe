@@ -6,22 +6,21 @@ import NotAuthorized from '../ui-component/NotAuthorized';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import InputText from '../ui-component/InputText';
-import UpdateNotificationInfo from './UpdateNotificationInfo';
+import NotificationInfo, { type NotificationLanguageInputInfo } from './NotificationInfo';
 import Button from '@/components/ui-component/Button';
-import { type NotificationLanguageInputInfo } from './NotificationUtils';
 import { Checkbox } from '@mui/material';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import { type NotificationCode } from '@prisma/client';
 import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 
 const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('Notification');
   const router = useRouter();
   const id = router.query.id as string;
-
-  const [loading, setLoading] = useState(false);
 
   const { data: notification, isLoading } = api.notification.getById.useQuery({ id: id });
   const { data: languageData } = api.language.getAll.useQuery();
@@ -44,9 +43,18 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
       };
     }) ?? []
   );
+
+  const [loading, setLoading] = useState(false);
+  const [languageIds, setLanguageIds] = useState<string[]>(notification?.info?.map((x) => x.languageId) ?? []);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
   const [active, setActive] = useState<boolean>(notification?.active ?? false);
   const [name, setName] = useState<string>(notification?.name ?? '');
   const [query, setQuery] = useState<string>(JSON.stringify(notification?.userQuery));
+
+  useEffect(() => {
+    setLanguageIds((prev) => [...prev, ...(notification?.info?.map((x) => x.languageId) ?? [])]);
+  }, [notification]);
 
   useEffect(() => {
     setLanguageInputs(
@@ -64,7 +72,7 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
     );
     setName(notification?.name ?? '');
     setQuery(JSON.stringify(notification?.userQuery));
-    setActive(notification?.active ?? false)
+    setActive(notification?.active ?? false);
   }, [notification]);
 
   function manageLanguageInputs({
@@ -104,12 +112,20 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
     }
   }
 
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
+
   const updateNotification = () => {
     updateNotificationMutation.reset();
     setLoading(true);
     updateNotificationMutation
       .mutateAsync({
-        code: (notification?.code ?? '' as NotificationCode),
+        code: notification?.code ?? ('' as NotificationCode),
         name: name,
         userQuery: query,
         languagesInfo: languageInputs,
@@ -145,47 +161,82 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
     );
   }, [usersData]);
 
+  const removeLanguage = (id: string) => {
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
+
   const isAllowed = checkPermission('update_notification');
+
   if (isLoading) {
     return <></>;
   }
+
   return (
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-          <div className='pb-10'>
-            <h2>{notification?.code}
-            <Checkbox
-              checked={active}
-              onClick={()=>setActive((prev) => !prev)}
-              title={t('active')}
-            />
-            </h2>
-            
-          </div>
-          {languageData?.map((lang) => {
-            return (
-              <div key={`${lang.id}`}>
-                <UpdateNotificationInfo
-                  language={lang}
-                  manageValues={manageLanguageInputs}
-                  languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
+        <div className="flex justify-center">
+          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            <div className="pb-10">
+              <h2>
+                {notification?.code}
+                <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={t('active')} />
+              </h2>
+            </div>
+            <div className="flex w-full pb-10">
+              <button
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon
+                  icon={selectNewLanguage ? faMinus : faPlus}
+                  size="xs"
+                  onClick={() => setSelectNewLanguage((prev) => !prev)}
                 />
-              </div>
-            );
-          })}
-          <InputText
-            title={t('name.title')}
-            required={true}
-            id="create-notification-name"
-            value={name}
-            onChange={(val: string) => setName(val)}
-            className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-            type="search"
-            placeholder={t('name.description')}
-          />
-          <SelectWithTitle
+              </button>
+            </div>
+
+            {languageData
+              ?.filter((x) => languageIds.includes(x.id))
+              .map((lang) => {
+                return (
+                  <div key={`${lang.id}`}>
+                    <NotificationInfo
+                      language={lang}
+                      manageValues={manageLanguageInputs}
+                      removeLanguage={removeLanguage}
+                      info={languageInputs.find((x) => x.languageId === lang.id)}
+                    />
+                  </div>
+                );
+              })}
+
+            {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
+              />
+            )}
+            <InputText
+              title={t('name.title')}
+              required={true}
+              id="create-notification-name"
+              value={name}
+              onChange={(val: string) => setName(val)}
+              className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+              type="search"
+              placeholder={t('name.description')}
+            />
+            <SelectWithTitle
               title={t('query.title')}
               label={t('query.description')}
               required={true}
@@ -195,34 +246,34 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
               options={queryOptions}
               containerClassName="border-b"
             />
-          {userQuery === 'select_users' && (
-            <AutocompleteWithTitle
-              title={t('users.title')}
-              id="users-of-notifications"
-              value={autoCompleteUserValue}
-              onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                setAutoCompleteUserValue(value as AutocompleteInput[]);
-              }}
-              multiple={true}
-              options={optionsUsers}
-              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-              containerClassName=""
-              subtitle={t('users.subtitle')}
-            />
-          )}
-          <div className="flex w-full flex-1 flex-row justify-end">
-            <Button
-              classButton="w-56 text-white"
-              label={t('save')}
-              onClick={() => {
-                updateNotification();
-              }}
-            />
+            {userQuery === 'select_users' && (
+              <AutocompleteWithTitle
+                title={t('users.title')}
+                id="users-of-notifications"
+                value={autoCompleteUserValue}
+                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                  setAutoCompleteUserValue(value as AutocompleteInput[]);
+                }}
+                multiple={true}
+                options={optionsUsers}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                containerClassName=""
+                subtitle={t('users.subtitle')}
+              />
+            )}
+            <div className="flex w-full flex-1 flex-row justify-end">
+              <Button
+                classButton="w-56 text-white"
+                label={t('save')}
+                onClick={() => {
+                  updateNotification();
+                }}
+              />
+            </div>
           </div>
         </div>
       )}
       {loading && <LoadingCircle />}
-
     </>
   );
 };

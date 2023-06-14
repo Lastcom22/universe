@@ -2,38 +2,52 @@
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { api } from '@/utils/api';
-import { type SyntheticEvent, useMemo, useRef, useState } from 'react';
+import { type SyntheticEvent, useMemo, useRef, useState, useEffect } from 'react';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import InputText from '../ui-component/InputText';
 import { NotificationCode } from '@prisma/client';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
-import CreateNotificationInfo from './CreateNotificationInfo';
+import NotificationInfo, { type NotificationLanguageInputInfo } from './NotificationInfo';
 import Button from '@/components/ui-component/Button';
-import { type NotificationLanguageInputInfo } from './NotificationUtils';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import AutocompleteWithTitle, { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { type AutocompleteRenderInputParams, TextField, Checkbox, FormControlLabel } from '@mui/material';
 
-const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
+const CreateNotification = ({
+  toggleToast,
+  checkPermission,
+  getLanguageId
+}: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Notification');
   const router = useRouter();
+
+  const languageId = getLanguageId();
 
   const [loading, setLoading] = useState(false);
   const [notificationCode, setNotificationCode] = useState<NotificationCode>();
   const [userQuery, setUserQuery] = useState<string>();
   const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>([]);
   const [autoCompleteUserValue, setAutoCompleteUserValue] = useState<AutocompleteInput[]>([]);
+  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
   const [oneTimeNotification, setOneTimeNotification] = useState<boolean>(false);
+
+  useEffect(() => {
+    setLanguageIds((prev) => [...prev, languageId]);
+  }, [languageId]);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const sendDate = useRef<HTMLInputElement>(null);
 
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
-  const createNotificationMutation = api.notification.create.useMutation();
 
+  const createNotificationMutation = api.notification.create.useMutation();
 
   const optionsUsers = useMemo(() => {
     return (
@@ -43,7 +57,7 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
     );
   }, [usersData]);
 
-   const queryOptions: SelectInput[] = useMemo(() => {
+  const queryOptions: SelectInput[] = useMemo(() => {
     return [
       { text: t('related_with_idea'), value: 'related_with_idea' },
       { text: t('related_with_contest'), value: 'related_with_contest' },
@@ -53,6 +67,14 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
       { text: t('is_expert'), value: 'is_expert' }
     ];
   }, [t]);
+
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
 
   const notificationCodeOptions = useMemo(() => {
     return [
@@ -138,6 +160,10 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
       .finally(() => setLoading(false));
   };
 
+  const removeLanguage = (id: string) => {
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
+
   const isAllowed = checkPermission('create_notification');
 
   return (
@@ -145,14 +171,40 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            {languageData?.map((lang) => {
-              return (
-                <div key={`${lang.id}`}>
-                  <CreateNotificationInfo language={lang} manageValues={manageLanguageInputs} />
-                </div>
-              );
-            })}
+          <div className="w-4/6 bg-white px-5 py-10 shadow shadow-gray-400">
+            <div className="flex w-full pb-10">
+              <button
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+              </button>
+            </div>
+            {languageData
+              ?.filter((x) => languageIds.includes(x.id))
+              .map((lang) => {
+                return (
+                  <div key={`${lang.id}`}>
+                    <NotificationInfo language={lang} manageValues={manageLanguageInputs} removeLanguage={removeLanguage} />
+                  </div>
+                );
+              })}
+
+            {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
+              />
+            )}
             <InputText
               title={t('name.title')}
               required={true}
@@ -197,24 +249,28 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
                 subtitle={t('users.subtitle')}
               />
             )}
-            <FormControlLabel control={
-              <Checkbox
-                checked={oneTimeNotification}
-                onClick={()=>setOneTimeNotification((prev) => !prev)}
-                title={t('use_only_once')}
-              />} 
-            label={t('use_only_once')} />
-
-            {oneTimeNotification && <InputText
-              title={t('sendDate.title')}
-              required={false}
-              id="create-notification-sendDate"
-              ref={sendDate}
-              className="rounded-md border-2 px-4 py-2 focus:outline-none"
-              type="datetime-local"
-              subtitle={t('sendDate.subtitle')}
-              />
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={oneTimeNotification}
+                  onClick={() => setOneTimeNotification((prev) => !prev)}
+                  title={t('use_only_once')}
+                />
               }
+              label={t('use_only_once')}
+            />
+
+            {oneTimeNotification && (
+              <InputText
+                title={t('sendDate.title')}
+                required={false}
+                id="create-notification-sendDate"
+                ref={sendDate}
+                className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                type="datetime-local"
+                subtitle={t('sendDate.subtitle')}
+              />
+            )}
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
                 classButton="w-56 text-white"
@@ -232,4 +288,4 @@ const CreateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
   );
 };
 
-export default withSnackbar(withPermission(CreateNotification));
+export default withSnackbar(withPermission(withLanguage(CreateNotification)));

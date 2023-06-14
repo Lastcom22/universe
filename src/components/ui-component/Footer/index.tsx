@@ -20,9 +20,10 @@ const Footer = () => {
       <div className="h-36 bg-primaryDark pt-5">
         <div className="mx-auto flex w-3/5">
           <div className="mx-auto mt-10 flex w-4/5 gap-4 border-t border-t-white pt-2 pl-2 text-xs font-thin text-white">
-            {!loadingFooter && footer &&
+            {!loadingFooter &&
+              footer &&
               footer.map((menu) => {
-                const localizedItem = localize<CmsFooterMenuItemTranslations & {lang: Language}>(menu);
+                const localizedItem = localize<CmsFooterMenuItemTranslations & { lang: Language }>(menu);
                 if (!localizedItem || !localizedItem.url) return null;
                 return (
                   <Link
@@ -56,7 +57,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="mx-auto flex w-3/5 py-6">
+      <div className="mx-auto flex w-4/5 py-6">
         <div className="flex w-full justify-center text-xs">
           <div className="flex-1">{t('copyright')}</div>
           <div className="flex flex-1 flex-col items-center gap-4">

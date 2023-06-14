@@ -1,6 +1,9 @@
 import { type NextApiRequest, type NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
 import { env } from '@/env.mjs';
+
+import { decodeHTMLEntities } from '@/utils/escapeHtmlEntities';
+
 type Body = { users: string[]; text: string; subject: string };
 
 export const doSendEmail = async ({ users, subject, text }: { users: string[]; subject: string; text: string }) => {
@@ -14,12 +17,14 @@ export const doSendEmail = async ({ users, subject, text }: { users: string[]; s
     }
   });
 
+  const htmlBody = `<!DOCTYPE html><html><head></head><body><div>${decodeHTMLEntities(text)}</div></body></html>`
+
   await transporter
     .sendMail({
       from: env.EMAIL_FROM,
       bcc: users,
-      subject: subject,
-      html: text
+      subject: decodeHTMLEntities(subject),
+      html: htmlBody
     })
     .catch((err) => console.log(err));
 };

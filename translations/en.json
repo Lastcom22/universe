@@ -127,10 +127,7 @@
     "show": "Showing",
     "of": "of"
   },
-  "CreateIdea": {
-    "select_category": "Select category",
-    "send_idea": "Create an idea",
-    "save_draft": "Save Draft",
+  "IdeaInfo": {
     "title": {
       "title": "Title",
       "description": "Write the content of the Title",
@@ -140,7 +137,17 @@
       "title": "Body",
       "description": "Write the body content",
       "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
+    }
+  },
+  "CreateIdea": {
+    "newLanguage": {
+      "title": "Select language to be added",
+      "description": "Selected language will be added to the idea"
     },
+    "select_category": "Select category",
+    "send_idea": "Create an idea",
+    "save_draft": "Save Draft",
+    
     "addImage": {
       "title": "Add main image",
       "description": "Write the body content",
@@ -179,19 +186,13 @@
     "upload_attachments_error": "There was an error uploading the attachments, please try again."
   },
   "UpdateIdea": {
+    "newLanguage": {
+      "title": "Select language to be added",
+      "description": "Selected language will be added to the idea"
+    },
     "select_category": "Select category",
     "send_idea": "Update an idea",
     "save_draft": "Save Draft",
-    "title": {
-      "title": "Title",
-      "description": "Write the content of the Title",
-      "subtitle": "We recommend you write a descriptive title and not too long."
-    },
-    "body": {
-      "title": "Body",
-      "description": "Write the body content",
-      "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
-    },
     "addImage": {
       "title": "Add main image",
       "description": "Write the body content",
@@ -400,6 +401,10 @@
     }
   },
   "Contest": {
+    "newLanguage": {
+      "title": "Select language to be added",
+      "description": "Selected language will be added to the contest"
+    },
     "buttonLink":"Create a contest",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
@@ -593,6 +598,10 @@
     "title": "Roles"
   },
   "Room": {
+    "newLanguage": {
+      "title": "Select language to be added",
+      "description": "Selected language will be added to the room"
+    },
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
       "textButton": "Confirm"
@@ -745,9 +754,13 @@
       "title": "User query",
       "description": "Select user query type"
     },
+    "newLanguage": {
+      "title": "Select language to be added",
+      "description": "Selected language will be added to the notification"
+    },
     "sendDate":{
       "title": "Send date",
-      "description": "Sending date for one time notifications"
+      "subtitle": "Sending date for one time notifications"
     },
     "users": {
       "title": "Users to be notificated",

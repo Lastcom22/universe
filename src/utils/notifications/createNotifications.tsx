@@ -95,7 +95,7 @@ const createNotificationSending = async ({
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
       if (!objectTypeToLanguage) {
         return {
-          emailSubject: notInfo?.defaultText ?? '',
+          emailSubject: notInfo?.defaultSubject ?? '',
           link: notInfo?.defaultLink ?? '',
           emailText: notInfo?.defaultEmailText ?? '',
           text: notInfo?.defaultText ?? '',
