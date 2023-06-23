@@ -1,5 +1,5 @@
-{ 
-  "Cookie":{
+{
+  "Cookie": {
     "buttonAccept": "Aceptar",
     "cookieText": "Este sitio web utiliza cookies para mejorar la experiencia del usuario."
   },
@@ -16,7 +16,7 @@
     "account": "Cuenta",
     "profile": "Perfil",
     "language": "Idiomas",
-    "ui-language":"Idioma de la interfaz",
+    "ui-language": "Idioma de la interfaz",
     "helper-language": "Selecciona el idioma en el que quieras ver Comunidad de Innovación. Solo cambiará la interfaz",
     "save": "Guardar cambios",
     "username": "Nombre de usuario",
@@ -69,7 +69,7 @@
       "exit": "Salir"
     }
   },
-  "AdminConfig":{
+  "AdminConfig": {
     "add_tag": "Añadir Etiqueta",
     "add_language": "Añadir Idioma",
     "save_tag": "Guardar",
@@ -410,7 +410,7 @@
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido al concurso"
     },
-    "buttonLink":"Crea un concurso",
+    "buttonLink": "Crea un concurso",
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
       "textButton": "Confirmar"
@@ -722,7 +722,8 @@
   },
   "ListUser": {
     "ideas": "Ideas publicadas: ",
-    "users": "Usuarios"
+    "users": "Usuarios",
+    "member-date": "Miembro desde"
   },
   "Notification": {
     "active": "Activa",
@@ -733,31 +734,31 @@
     "notifications": "Notificaciones",
     "permission-delete-button": "Borrar",
     "permission-delete-message": "¿Estás seguro que quieres eliminar la notificación?",
-    "subject":{
+    "subject": {
       "title": "Asunto",
       "description": "Escribe el asunto del email"
     },
-    "link":{
+    "link": {
       "title": "Link",
       "description": "Escribe link sin el host"
     },
-    "text":{
+    "text": {
       "title": "Texto",
       "description": "Escribe el texto de la notificación"
     },
-    "email":{
+    "email": {
       "title": "Email",
       "description": "Escribe el email de la notificación"
     },
-    "name":{
+    "name": {
       "title": "Nombre",
       "description": "Escribe el nombre de la notificación"
     },
-    "code":{
+    "code": {
       "title": "Código",
       "description": "Selecciona el tipo de notificación"
     },
-    "query":{
+    "query": {
       "title": "Query de usuario",
       "description": "Seleccionar el tipo de query"
     },
@@ -765,7 +766,7 @@
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido a la notificación"
     },
-    "sendDate":{
+    "sendDate": {
       "title": "Fecha de envío",
       "description": "Fecha de envío para notificaciones de un sólo uso"
     },
@@ -790,10 +791,10 @@
     "sinceInvitation": "Hace ",
     "timeInvitation": " días"
   },
-  "CreateEditExtraFields" : {
-    "title" : "Titulo",
-    "placeholder" : "Placeholder",
-    "description" : "Descripción",
+  "CreateEditExtraFields": {
+    "title": "Titulo",
+    "placeholder": "Placeholder",
+    "description": "Descripción",
     "type": "Tipo",
     "options": "Opciones",
     "identification": "Identificación",
@@ -821,7 +822,7 @@
     "update_link_btn": "Actualizar enlace",
     "update_file_btn": "Actualizar archivo",
     "add_widget_cancel": "Cancel",
-    "tag-categories-select":"Selecciona Categoría",
+    "tag-categories-select": "Selecciona Categoría",
     "select_widget": "Selecciona Widget",
     "add_widget_btn": "Añadir Widget",
     "select_contest_label": "Selecciona Concurso",
@@ -847,7 +848,7 @@
     "remove_repository_item_remove": "Borrar",
     "category": {
       "create_category": "Creat Categoría",
-      "description":"Categoria"
+      "description": "Categoria"
     },
     "featuredIdea": "Idea Destacada",
     "content": "Contenido",
@@ -887,7 +888,7 @@
     "invalid_idea": "Idea Invalida",
     "answers": "Respuestas",
     "status": "Estado",
-    "grid" : {
+    "grid": {
       "title": "Título",
       "category": "Categoría",
       "status": "Estado",
@@ -990,7 +991,7 @@
     "content": "Contenido",
     "attachment": "Adjuntos",
     "edit": "Editar",
-    "save":"Guardar cambios",
+    "save": "Guardar cambios",
     "feature": "Destacar"
   },
   "AdminCategories": {
