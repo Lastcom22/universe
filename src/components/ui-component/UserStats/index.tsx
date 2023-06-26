@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faThumbsUp, faComment, faHeart, faCodeFork, faEye, faLightbulb, faStar, faTrophy, faThermometer, faComments } from "@fortawesome/free-solid-svg-icons";
 import type { Idea, User, IdeaTag } from "@prisma/client";
+import React from "react";
 
 interface UserStatsProps {
     user: User & {
@@ -9,7 +10,7 @@ interface UserStatsProps {
     }
 }
 
-const UserStats = ({user} : UserStatsProps) => {
+const UserStats = ({ user }: UserStatsProps) => {
     const t = useTranslations('ViewUser');
 
     const listTags = user.ideas.reduce((acc, elem) => {
@@ -66,13 +67,13 @@ const UserStats = ({user} : UserStatsProps) => {
                     </div>
                 </div>
             </div>
-            {listTags && (
+            {listTags.length > 0 && (
                 <div className="flex flex-row w-full">
                     <div className="mt-5">
                         <p>{t('tags')}</p>
-                        { listTags.map((tag) =>
+                        {listTags.map((tag) =>
                             <span className="border border-slate-500 rounded p-1 label-text-xs text-gray-800 mr-2" key={tag.id}>{tag.name}</span>
-                    )}
+                        )}
                     </div>
                 </div>
             )}

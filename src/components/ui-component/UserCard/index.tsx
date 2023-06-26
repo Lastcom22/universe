@@ -18,20 +18,20 @@ const UserCard = ({ user }: UserCardProps) => {
     return (
         <>
             <Link href={`users/${user.id}/view`}>
-                <div className="rounded bg-white border-2 hover:shadow-md relative">
-                    <div className="p-3 py-2">
-                        <NameWithInitial classSize="w-16 h-16 py-4 px-6 text-2xl mt-5" classNameForName=" text-base absolute top-3 left-24 w-40 truncate ..." name={user.name ?? ' '} key={`user-${user.id}`} />
-                        <div className="text-xs text-primary absolute top-12 left-24">
+                <div className="rounded bg-white border-2 hover:shadow-md relative py-8 px-3">
+                    <div>
+                        <NameWithInitial classSize="w-16 h-16 py-3 px-5 text-2xl text-3xl" classNameForName=" text-base absolute top-3 left-24 w-40 pt-1 truncate ..." name={user.name ?? ' '} key={`user-${user.id}`} />
+                        <div className="label-text-xs text-primary absolute top-12 left-24">
                             {`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}
                         </div>
                     </div>
                     <hr className="w-1/2 absolute left-24 top-16 mt-2" />
-                    <div className="pl-24">
-                        <p className="absolute bottom-12 left-24 label-text-xs">{user.details?.country}</p>
-                        <p className="pb-5">{t("ideas")}{user.ideas?.length ?? '0'}</p>
+                    <div className="">
+                        <p className="absolute bottom-8 left-24 label-text-xs">{user.details?.country}</p>
+                        <p className="absolute left-24 bottom-3">{t("ideas")}{user.ideas?.length ?? '0'}</p>
                     </div>
                 </div>
-            </Link>
+            </Link >
         </>
     );
 };

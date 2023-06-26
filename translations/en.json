@@ -708,9 +708,9 @@
       "rooms": "Rooms",
       "favorites": "Favorites",
       "draft": "Drafts",
-      "comments": "Comments",
-      "tags": "Idea tags"
-    }
+      "comments": "Comments"
+    },
+    "tags": "Idea tags"
   },
   "ListUser": {
     "ideas": "Published ideas: ",
