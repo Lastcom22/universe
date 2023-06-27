@@ -28,6 +28,7 @@ import ContestInfo from './ContestInfo';
 import { type ContestLanguageInputInfo } from './ContestInfo';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 const CreateContest = ({
   toggleToast,
@@ -244,7 +245,7 @@ const CreateContest = ({
                 onClick={() => setSelectNewLanguage((prev) => !prev)}
                 className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
               >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
               </button>
             </div>
             {languageData

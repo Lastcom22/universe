@@ -5,6 +5,7 @@ import 'react-quill/dist/quill.snow.css';
 import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import TitleRequired from '../ui-component/TitleRequired';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { Collapse } from '@mui/material';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { type Language } from '@prisma/client';
@@ -48,7 +49,7 @@ const RoomInfo = ({
           onClick={() => removeLanguage(language.id)}
           className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-secondary bg-white transition-colors duration-150"
         >
-          <FontAwesomeIcon icon={faTrash} size="xs" />
+          <FontAwesomeIcon icon={faTrash as IconProp} size="xs" />
         </button>
       </div>
 

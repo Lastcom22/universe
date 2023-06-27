@@ -7,6 +7,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faLightbulb, faUser, faComment, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 import { prisma } from '@/server/db';
@@ -65,7 +66,7 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
     {
       title: t('ideas.ideas'),
       link: '/admin/ideas',
-      icon: <FontAwesomeIcon icon={faLightbulb} />,
+      icon: <FontAwesomeIcon icon={faLightbulb as IconProp} />,
       info: [
         { label: t('ideas.published'), value: ideasInfo.published, link: '/admin/ideas?published=true' },
         { label: t('ideas.draft'), value: ideasInfo.draft, link: '/admin/ideas?draft=true' },
@@ -76,7 +77,7 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
     {
       title: t('users.users'),
       link: '/admin/users',
-      icon: <FontAwesomeIcon icon={faUser} />,
+      icon: <FontAwesomeIcon icon={faUser as IconProp} />,
       info: [
         { label: t('users.total'), value: userInfo?.total ?? 0 },
         { label: t('users.confirmed'), value: userInfo?.confirmed ?? 0 },
@@ -89,7 +90,7 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
     {
       title: t('comments.comments'),
       link: '/admin/comments',
-      icon: <FontAwesomeIcon icon={faComment} />,
+      icon: <FontAwesomeIcon icon={faComment as IconProp} />,
       info: [
         { label: t('comments.total'), value: commentInfo?.total ?? 0 },
         { label: t('comments.in_users'), value: commentInfo?.inUser ?? 0 },
@@ -99,7 +100,7 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
     {
       title: t('reported.reported'),
       link: '/admin/reported',
-      icon: <FontAwesomeIcon icon={faExclamationTriangle} />,
+      icon: <FontAwesomeIcon icon={faExclamationTriangle as IconProp} />,
       info: [
         { label: t('reported.pending'), value: 24 },
         { label: t('reported.reviewed'), value: 22 },
@@ -110,9 +111,9 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
     {
       title: t('cms.cms'),
       link: '/admin/cms',
-      icon: <FontAwesomeIcon icon={faExclamationTriangle} />,
+      icon: <FontAwesomeIcon icon={faExclamationTriangle as IconProp} />,
       info: [
-        { label: t('cms.pages'), link:"/admin/cms" },
+        { label: t('cms.pages'), link: "/admin/cms" },
         { label: t('cms.menu_item'), link: "/admin/cms/menu" },
         { label: t('cms.footer_item') }
       ]
@@ -148,7 +149,7 @@ interface CommentInfo {
 }
 
 const Admin = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo }) => {
-  
+
   return (
     <>
       <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} />

@@ -10,32 +10,33 @@ import Link from 'next/link';
 import Footer from '@/components/ui-component/Footer';
 import { useRouter } from 'next/router';
 import SubMenuMobile from '@/components/ui-component/SubMenuMobile';
+import React from 'react';
 
 const Widgets = lazy(() => import('@/components/widgets'));
 
 const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
   const t = useTranslations("Header.menu");
-  const list = [{title:"cms.users", link: "/"},{title:"cms.ideas", link: "/"},{title:"cms.categories", link: "/"},{title:"cms.comments", link: "/"},{title:"cms.expert-area", link: "/"},{title:"cms.cms", link: "/"},{title:"cms.config", link: "/"}]
+  const list = [{ title: "cms.users", link: "/" }, { title: "cms.ideas", link: "/" }, { title: "cms.categories", link: "/" }, { title: "cms.comments", link: "/" }, { title: "cms.expert-area", link: "/" }, { title: "cms.cms", link: "/" }, { title: "cms.config", link: "/" }]
 
   const router = useRouter();
   return (
     <>
-    <div className='flex gap-4 text-sm w-full justify-center bg-slate-200 p-4'>
-      <div className="flex gap-4 text-sm w-2/3 justify-center">
-        {pageMenu.children?.map((item) => {
-          return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
-        })}
+      <div className='flex gap-4 text-sm w-full justify-center bg-slate-200 p-4'>
+        <div className="flex gap-4 text-sm w-2/3 justify-center">
+          {pageMenu.children?.map((item) => {
+            return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
+          })}
         </div>
-        <div>
-        <Button classButton='max-sm:hidden' label={t("share_idea")} onClick={() => {router.push('/ideas/create').catch((err)=> console.log(err))}}/>
+        <div className='flex justify-end'>
+          <Button classButton='max-sm:hidden' label={t("share_idea")} onClick={() => { router.push('/ideas/create').catch((err) => console.log(err)) }} />
         </div>
-      
-    
-    
-    <div className='w-full flex justify-center lg:hidden '>
-      <SubMenuMobile list={list}/>
-    </div>
-    </div>
+
+
+
+        <div className='w-full flex justify-center lg:hidden '>
+          <SubMenuMobile list={list} />
+        </div>
+      </div>
     </>
   );
 };
@@ -61,7 +62,7 @@ const MainLayout = ({
       <div className="m-auto w-full">
         <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0} classes={{ root: 'z-40' }}>
           <Toolbar sx={{ p: '10px' }}>
-            <Header/>
+            <Header />
           </Toolbar>
         </AppBar>
         <div className='fixed ideation-top w-full z-10 mb-10'>
@@ -73,11 +74,11 @@ const MainLayout = ({
           </Suspense>
         )}
         {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
-        <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 px-4 py-16">
+          <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 py-16">
 
             <div className='w-full'>
               <div className="mt-16">{children}</div>
-              </div>
+            </div>
 
           </div>
         </main>)}

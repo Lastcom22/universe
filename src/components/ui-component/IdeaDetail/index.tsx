@@ -8,6 +8,7 @@ import { api } from '@/utils/api';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
@@ -81,7 +82,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
               <div onClick={setDuplicate}>
                 {t('duplicated')}
                 <span className="px-2">
-                  <FontAwesomeIcon icon={faCopy} />
+                  <FontAwesomeIcon icon={faCopy as IconProp} />
                 </span>
               </div>
             )}
@@ -89,7 +90,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           <div className="w-1/2 text-end text-xs hover:cursor-pointer">
             {t('inappropriate')}
             <span className="px-2">
-              <FontAwesomeIcon icon={faTriangleExclamation} />
+              <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
             </span>
           </div>
         </div>
@@ -97,9 +98,9 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         <div className="mt-7 w-1/3">
           <h2 className="mb-2">{t('attachments')} </h2>
           <div className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
-            <FontAwesomeIcon icon={faFile} className="pr-2" />
+            <FontAwesomeIcon icon={faFile as IconProp} className="pr-2" />
             {t('attachments')}
-            
+
           </div>
         </div>
       </div>

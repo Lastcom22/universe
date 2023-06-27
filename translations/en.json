@@ -1,5 +1,5 @@
-{  
-  "Cookie":{
+{
+  "Cookie": {
     "buttonAccept": "Accept",
     "cookieText": "This website uses cookies to enhance the user experience."
   },
@@ -67,9 +67,9 @@
       "settings": "Settings",
       "help": "Help",
       "exit": "Exit"
-  }
+    }
   },
-  "AdminConfig":{
+  "AdminConfig": {
     "add_new_question": "Add new question",
     "weight": "Weight",
     "name": "Name",
@@ -147,7 +147,6 @@
     "select_category": "Select category",
     "send_idea": "Create an idea",
     "save_draft": "Save Draft",
-    
     "addImage": {
       "title": "Add main image",
       "description": "Write the body content",
@@ -405,7 +404,7 @@
       "title": "Select language to be added",
       "description": "Selected language will be added to the contest"
     },
-    "buttonLink":"Create a contest",
+    "buttonLink": "Create a contest",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
       "textButton": "Confirm"
@@ -709,13 +708,14 @@
       "rooms": "Rooms",
       "favorites": "Favorites",
       "draft": "Drafts",
-      "comments": "Comments",
-      "tags": "Idea tags"
-    }
+      "comments": "Comments"
+    },
+    "tags": "Idea tags"
   },
   "ListUser": {
     "ideas": "Published ideas: ",
-    "users": "Users"
+    "users": "Users",
+    "member-date": "Member since"
   },
   "Notification": {
     "active": "Active",
@@ -726,31 +726,31 @@
     "notifications": "Notifications",
     "notification-delete-message": "Are you sure you want to delete the notification?",
     "notification-delete-button": "Delete",
-    "subject":{
+    "subject": {
       "title": "Subject",
       "description": "Write email subject"
     },
-    "link":{
+    "link": {
       "title": "Link",
       "description": "Write link without host"
     },
-    "text":{
+    "text": {
       "title": "Text",
       "description": "Write text of the notification"
     },
-    "email":{
+    "email": {
       "title": "Email",
       "description": "Write email of the notification"
     },
-    "name":{
+    "name": {
       "title": "Name",
       "description": "Write name of the notification"
     },
-    "code":{
+    "code": {
       "title": "Code",
       "description": "Select notification type"
     },
-    "query":{
+    "query": {
       "title": "User query",
       "description": "Select user query type"
     },
@@ -758,7 +758,7 @@
       "title": "Select language to be added",
       "description": "Selected language will be added to the notification"
     },
-    "sendDate":{
+    "sendDate": {
       "title": "Send date",
       "subtitle": "Sending date for one time notifications"
     },
@@ -783,10 +783,10 @@
     "sinceInvitation": " ",
     "timeInvitation": " days ago"
   },
-  "CreateEditExtraFields" : {
-    "title" : "Title",
-    "placeholder" : "Placeholder",
-    "description" : "Description",
+  "CreateEditExtraFields": {
+    "title": "Title",
+    "placeholder": "Placeholder",
+    "description": "Description",
     "type": "Type",
     "options": "Options",
     "identification": "Identification",
@@ -811,7 +811,7 @@
     "add_file_btn": "Add file to repository",
     "update_link_btn": "Update link to repository",
     "update_file_btn": "Update file to repository",
-    "tag-categories-select":"Select Category",
+    "tag-categories-select": "Select Category",
     "add_link_btn": "Add link to repository",
     "add_widget_title": "Widgets",
     "add_widget_cancel": "Cancel",
@@ -844,7 +844,7 @@
     "featuredIdea": "Featured Idea",
     "category": {
       "create_category": "Create Category",
-      "description":"Category"
+      "description": "Category"
     },
     "page": {
       "path": "Path: ",
@@ -855,7 +855,7 @@
     },
     "link": {
       "url_helper": "The URL can be an absolute address (https://example.com/to/path) or relative (/to/path)"
-    } 
+    }
   },
   "AdminExpertArea": {
     "category": "Category",
@@ -880,7 +880,7 @@
     "total_score": "Total Score",
     "answers": "Answers",
     "status": "Status",
-    "grid" : {
+    "grid": {
       "title": "Title",
       "category": "Category",
       "status": "Status",
@@ -983,7 +983,7 @@
     "content": "Content",
     "attachment": "Attachments",
     "edit": "Edit",
-    "save":"Save changes",
+    "save": "Save changes",
     "feature": "Featured"
   },
   "AdminCategories": {

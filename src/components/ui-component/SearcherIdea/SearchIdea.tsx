@@ -17,6 +17,7 @@ import type {
 } from '@prisma/client';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -60,7 +61,7 @@ function ideaContainsText(text: string) {
   const lowerText = text.toLowerCase();
 
   return (idea: IdeaProps) => {
-    const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]!
+    const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]!
     return ideaInfo.title.toLowerCase().includes(lowerText) || ideaInfo.description.toLowerCase().includes(lowerText);
   };
 }
@@ -130,7 +131,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     const newFilteringFields = Object.keys(filteringFields).reduce((acc, f) => {
       return { ...acc, [f]: f === field ? filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f] };
     }, {});
-  
+
     setFilteringFields(newFilteringFields);
 
     setFilters((old) => {
@@ -166,7 +167,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           return [...acc, filter];
 
         }, [] as IdeaWhereInput[]);
-        return [...newFilters, {ideaInfo: {some: { OR: [{ title: { contains: value } }, { description: { contains: value } }] }}}];
+        return [...newFilters, { ideaInfo: { some: { OR: [{ title: { contains: value } }, { description: { contains: value } }] } } }];
       });
     } else {
       const { query } = router;
@@ -233,7 +234,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             />
             <IconButton className="mr-8" onClick={handleSearch}>
               {' '}
-              <FontAwesomeIcon icon={faMagnifyingGlass} size="xs" />{' '}
+              <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />{' '}
             </IconButton>
           </div>
           <div className="flex gap-0">

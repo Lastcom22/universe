@@ -7,6 +7,7 @@ import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 export type NotificationLanguageInputInfo = {
   languageId: string;
@@ -57,7 +58,7 @@ const NotificationInfo = ({
           onClick={() => removeLanguage(language.id)}
           className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-secondary bg-white transition-colors duration-150"
         >
-          <FontAwesomeIcon icon={faTrash} size="xs" />
+          <FontAwesomeIcon icon={faTrash as IconProp} size="xs" />
         </button>
       </div>
 

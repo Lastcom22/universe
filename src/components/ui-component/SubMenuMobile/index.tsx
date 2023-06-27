@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faBars } from '@fortawesome/free-solid-svg-icons';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -15,8 +16,8 @@ import Link from 'next/link';
 
 
 interface Props {
-  list: { title: string, link: string, fields?: string,linkFields?:string }[]
-  
+  list: { title: string, link: string, fields?: string, linkFields?: string }[]
+
 }
 
 export default function SubMenuMobile({ list }: Props) {
@@ -28,7 +29,7 @@ export default function SubMenuMobile({ list }: Props) {
       <AppBar position="static" color="transparent" elevation={3}>
         <Toolbar className='justify-center'>
           <IconButton size="large" edge="start" color="default" aria-label="menu" onClick={() => setOpen(!open)} >
-            <FontAwesomeIcon icon={faBars} />
+            <FontAwesomeIcon icon={faBars as IconProp} />
           </IconButton>
         </Toolbar>
       </AppBar>
@@ -37,16 +38,16 @@ export default function SubMenuMobile({ list }: Props) {
           <List className='w-full'>
             {list.map(listItem => {
               return (
-                
-                  <Link key={'href'} href={listItem.link}>
-                    <ListItem key={listItem.title}>
-                      <ListItemText className='text-center' primary={t(listItem.title)} />
-                    </ListItem>
-                  </Link>
+
+                <Link key={'href'} href={listItem.link}>
+                  <ListItem key={listItem.title}>
+                    <ListItemText className='text-center' primary={t(listItem.title)} />
+                  </ListItem>
+                </Link>
               )
             })}
-            <Divider/>
-            
+            <Divider />
+
           </List>
         </Box>
       )}

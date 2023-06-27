@@ -1,6 +1,7 @@
 import type { User, Idea, Comment } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
@@ -79,11 +80,11 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
                     <CircularProgress size={15} />
                   </span>
                 )}
-                {comment.userId == user?.id && <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />}
+                {comment.userId == user?.id && <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />}
               </p>
               <p className="hover:cursor-pointer">
                 {comment.userId !== user?.id && (
-                  <FontAwesomeIcon icon={faTriangleExclamation} size="xs" className="ml-auto mt-2 text-secondary" />
+                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
                 )}
               </p>
             </div>

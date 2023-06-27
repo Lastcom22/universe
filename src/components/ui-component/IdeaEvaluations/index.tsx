@@ -4,6 +4,7 @@ import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
 import { Accordion, AccordionSummary, AccordionDetails, Typography } from '@mui/material';
 import Button from '@/components/ui-component/Button';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 const IdeaEvaluations = ({ }: { idea: IdeaView }) => {
     const t = useTranslations('IdeaEvaluations');
@@ -11,7 +12,7 @@ const IdeaEvaluations = ({ }: { idea: IdeaView }) => {
         <>
             <div className='mb-5'>
                 <Accordion>
-                    <AccordionSummary expandIcon={<FontAwesomeIcon icon={faChevronDown} />}
+                    <AccordionSummary expandIcon={<FontAwesomeIcon icon={faChevronDown as IconProp} />}
                         aria-controls="panel1a-content"
                         id="panel1a-header"
                     >
@@ -30,7 +31,7 @@ const IdeaEvaluations = ({ }: { idea: IdeaView }) => {
             </div>
             <div>
                 <Accordion>
-                    <AccordionSummary expandIcon={<FontAwesomeIcon icon={faChevronDown} />}
+                    <AccordionSummary expandIcon={<FontAwesomeIcon icon={faChevronDown as IconProp} />}
                         aria-controls="panel1a-content"
                         id="panel1a-header"
                     >

@@ -7,19 +7,20 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import UpdateIdea from "@/components/idea/UpdateIdea";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { type IdeaView } from '@/components/ui-component/Idea';
 
-const AcceptContribution = ({}) => {
+const AcceptContribution = ({ }) => {
   const router = useRouter();
   const t = useTranslations("AcceptContribution");
   const [showAlert, setShowAlert] = useState(true);
-  
+
   const contributionId = router.query.id as string;
   const { data: commentData } = api.comment.get.useQuery({ id: contributionId });
-  
+
   const hideAlert = () => {
     setShowAlert(false)
   }
@@ -31,13 +32,13 @@ const AcceptContribution = ({}) => {
           <div className="mb-5 flex flex-row">
             <div className="flex-1 items-start text-cyan-700">
               <h1>{t("title_alert")}</h1>
-              <br/>
+              <br />
               <p>{t("paragraph_1_alert")}</p>
-              <br/>
+              <br />
               <p>{t("paragraph_2_alert")}</p>
             </div>
             <div>
-              <FontAwesomeIcon onClick={hideAlert} icon={faXmark} className='text-cyan-700 hover:cursor-pointer' />
+              <FontAwesomeIcon onClick={hideAlert} icon={faXmark as IconProp} className='text-cyan-700 hover:cursor-pointer' />
             </div>
           </div>
         </div>
