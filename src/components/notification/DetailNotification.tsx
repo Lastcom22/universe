@@ -7,6 +7,7 @@ import parse from 'html-react-parser';
 import Button from '@/components/ui-component/Button';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheckSquare, faTimesRectangle } from '@fortawesome/free-regular-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
   const t = useTranslations('Notification');
@@ -35,7 +36,7 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
               {notification?.name}{' '}
               <FontAwesomeIcon
                 title={t('active')}
-                icon={notification?.active ? faCheckSquare : faTimesRectangle}
+                icon={notification?.active ? faCheckSquare as IconProp : faTimesRectangle as IconProp}
                 size="xs"
                 className="mb-1 pl-10"
               />

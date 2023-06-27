@@ -6,8 +6,9 @@ import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import TitleRequired from '../ui-component/TitleRequired';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Collapse } from '@mui/material';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faTrash } from '@fortawesome/free-solid-svg-icons/faTrash';
 import { type Language } from '@prisma/client';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 export type ContestLanguageInputInfo = {
   languageId: string;
@@ -56,7 +57,7 @@ const ContestInfo = ({
           onClick={() => removeLanguage(language.id)}
           className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-secondary bg-white transition-colors duration-150"
         >
-          <FontAwesomeIcon icon={faTrash} size="xs" />
+          <FontAwesomeIcon icon={faTrash as IconProp} size="xs" />
         </button>
       </div>
 

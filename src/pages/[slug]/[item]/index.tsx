@@ -21,6 +21,7 @@ import { useEffect, useState, type ReactElement } from 'react';
 import { env } from '@/env.mjs';
 import { pdfjs } from 'react-pdf';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faFilePdf, faLink } from '@fortawesome/free-solid-svg-icons';
 import dynamic from 'next/dynamic';
 
@@ -55,7 +56,7 @@ const ViewLinkItem = ({ repositoryItem }: { repositoryItem: FullRepositoryItem }
           </Link>
         </div>
         <div className="flex w-36 justify-start">
-          <FontAwesomeIcon icon={faLink} size="lg" className="m-auto" />
+          <FontAwesomeIcon icon={faLink as IconProp} size="lg" className="m-auto" />
           <h1>{localized.title}</h1>
         </div>
         <hr className="ml-10 mt-10 " />
@@ -118,7 +119,7 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
           })}
         </div>
         <div className="flex w-36 justify-start">
-          <FontAwesomeIcon icon={faFilePdf} size="lg" className="m-auto" />
+          <FontAwesomeIcon icon={faFilePdf as IconProp} size="lg" className="m-auto" />
           <h1>{localized.title}</h1>
         </div>
         <hr className="ml-10 mt-10" />

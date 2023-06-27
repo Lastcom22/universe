@@ -1,6 +1,7 @@
 import { type ContestProps } from '@/components/contest/DetailContest';
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { faCalendarDays, faCalendarXmark, faCalendarPlus } from '@fortawesome/free-regular-svg-icons';
 import { useMemo } from 'react';
@@ -68,7 +69,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
   const dateFutureContest = (
     <>
       <div>
-        <FontAwesomeIcon icon={faCalendarPlus} className="pr-2" size="lg"></FontAwesomeIcon>
+        <FontAwesomeIcon icon={faCalendarPlus as IconProp} className="pr-2" size="lg"></FontAwesomeIcon>
         {contest.startDate.toLocaleDateString('es-ES')}
       </div>
       <div className="justify-end py-2 text-xs text-primary">
@@ -81,7 +82,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
   const dateActiveContest = (
     <>
       <div>
-        <FontAwesomeIcon icon={faCalendarDays} className="pr-2" size="lg"></FontAwesomeIcon>
+        <FontAwesomeIcon icon={faCalendarDays as IconProp} className="pr-2" size="lg"></FontAwesomeIcon>
         {datesInfo.days.toString() + 'd : ' + datesInfo.hours.toString() + 'h : ' + datesInfo.minutes.toString() + 'm'}
       </div>
       <div className="justify-end py-2 text-xs text-primary">
@@ -94,7 +95,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
   const datePastContest = (
     <>
       <div>
-        <FontAwesomeIcon icon={faCalendarXmark} className="pr-2" size="lg"></FontAwesomeIcon>
+        <FontAwesomeIcon icon={faCalendarXmark as IconProp} className="pr-2" size="lg"></FontAwesomeIcon>
         {contest.endDate.toLocaleDateString('es-ES')}
       </div>
       <div className="justify-end py-2 text-xs text-primary">{t('contestStage.subtitleFinished')}</div>
@@ -113,12 +114,12 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
                 : contest.voteDate &&
                   contest.voteDate < now &&
                   ((contest.deliberationDate && contest.deliberationDate > now) || contest.endDate > now)
-                ? t('contestStage.barTitle.vote')
-                : contest.deliberationDate && contest.deliberationDate < now && contest.endDate > now
-                ? t('contestStage.barTitle.deliberating')
-                : contest.endDate < now
-                ? t('contestStage.barTitle.finished')
-                : t('contestStage.barTitle.active')}
+                  ? t('contestStage.barTitle.vote')
+                  : contest.deliberationDate && contest.deliberationDate < now && contest.endDate > now
+                    ? t('contestStage.barTitle.deliberating')
+                    : contest.endDate < now
+                      ? t('contestStage.barTitle.finished')
+                      : t('contestStage.barTitle.active')}
             </h2>
             <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
           </div>
@@ -126,8 +127,8 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
             {contest.startDate > now
               ? dateFutureContest
               : contest.startDate <= now && contest.endDate >= now
-              ? dateActiveContest
-              : datePastContest}
+                ? dateActiveContest
+                : datePastContest}
           </div>
         </div>
         <div className="flex w-full flex-col gap-2 border bg-gray-200 px-4 py-2">
@@ -138,14 +139,14 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
           <div className="align-center flex flex-row items-center">
             <div className={`m-1 rounded-full ${now >= contest.startDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
             <div className={`self-center text-xs ${now >= contest.startDate ? 'text-primary' : 'text-gray-500'} m-1`}>
-              <FontAwesomeIcon icon={faChevronRight} size="xs" />
+              <FontAwesomeIcon icon={faChevronRight as IconProp} size="xs" />
             </div>
             {contest.voteDate && (
               <div className={`m-1 rounded-full ${now >= contest.voteDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
             )}
             {contest.voteDate && (
               <div className={`self-center text-xs  ${now >= contest.voteDate ? 'text-primary' : 'text-gray-500'} m-1`}>
-                <FontAwesomeIcon icon={faChevronRight} size="xs" />
+                <FontAwesomeIcon icon={faChevronRight as IconProp} size="xs" />
               </div>
             )}
             {contest.deliberationDate && (
@@ -153,7 +154,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
             )}
             {contest.deliberationDate && (
               <div className={`self-center text-xs  ${now >= contest.deliberationDate ? 'text-primary' : 'text-gray-500'} m-1`}>
-                <FontAwesomeIcon icon={faChevronRight} size="xs" />
+                <FontAwesomeIcon icon={faChevronRight as IconProp} size="xs" />
               </div>
             )}
             <div className={`m-1 rounded-full ${now >= contest.endDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>

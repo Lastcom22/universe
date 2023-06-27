@@ -19,6 +19,7 @@ import RoomInfo from './RoomInfo';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
 
 export type RoomLanguageInputInfo = {
@@ -196,7 +197,7 @@ const CreateRoom = ({
                 onClick={() => setSelectNewLanguage((prev) => !prev)}
                 className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
               >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
               </button>
             </div>
             {languageData

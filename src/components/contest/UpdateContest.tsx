@@ -28,6 +28,7 @@ import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 
 const UpdateContest = ({
@@ -305,7 +306,7 @@ const UpdateContest = ({
                   onClick={() => setSelectNewLanguage((prev) => !prev)}
                   className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
                 >
-                  <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+                  <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
                 </button>
               </div>
               {languageData

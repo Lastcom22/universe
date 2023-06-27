@@ -19,6 +19,7 @@ import { type RoomLanguageInputInfo } from './CreateRoom';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
 
@@ -268,7 +269,7 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission }: WithSnackbarProp
                   onClick={() => setSelectNewLanguage((prev) => !prev)}
                   className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
                 >
-                  <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+                  <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
                 </button>
               </div>
               {languageData

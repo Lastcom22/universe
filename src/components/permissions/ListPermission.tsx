@@ -5,6 +5,7 @@ import { faPencil, faEye, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
 import { List, ListItem, ListItemText } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Pagination from '@/components/ui-component/Pagination';
 import InputText from '@/components/ui-component/InputText';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
@@ -101,13 +102,13 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                       secondaryAction={
                         <>
                           {isAllowedToUpdate && <FontAwesomeIcon
-                            icon={faPencil}
+                            icon={faPencil as IconProp}
                             size="xs"
                             className="px-2 hover:cursor-pointer"
                             onClick={() => changeView(p.id, 'update')}
                           />}
                           <FontAwesomeIcon
-                            icon={faEye}
+                            icon={faEye as IconProp}
                             size="xs"
                             className="px-2 hover:cursor-pointer"
                             onClick={() => changeView(p.id, 'view')}
@@ -118,7 +119,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                             </span>
                           )}
                           {isAllowedToUpdate && <FontAwesomeIcon
-                            icon={faTrash}
+                            icon={faTrash as IconProp}
                             size="xs"
                             className="px-2 hover:cursor-pointer"
                             onClick={() => {

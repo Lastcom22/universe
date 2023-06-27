@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Loader from '@/components/ui-component/Loader';
 import { useTranslations } from 'next-intl';
 import UserInfo from '@/components/ui-component/UserInfo';
@@ -49,7 +50,7 @@ const ViewUser = ({ user, isLoading }: { user: FullUser, isLoading?: boolean }) 
                 </div>
                 <div className='mt-2 flex justify-end hover:text-secondary text-xs'>
                     {t('report')}
-                    <FontAwesomeIcon icon={faTriangleExclamation} size="sm" className='ml-1 pt-1' />
+                    <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className='ml-1 pt-1' />
                 </div>
                 <div className="mt-20 rounded-t">
                     {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}

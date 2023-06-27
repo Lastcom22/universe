@@ -7,7 +7,7 @@ import React from "react";
 export interface UserCardProps {
     user: User & {
         ideas: Idea[];
-        details: UserDetails;
+        details: UserDetails | null;
     }
 }
 

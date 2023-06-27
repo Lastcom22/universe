@@ -7,6 +7,7 @@ import IdeaStatisticsBar from '@/components/ui-component/IdeaStatisticsBar';
 import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStar, faTrophy } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 
 export type IdeaView = (Idea & {
@@ -21,7 +22,7 @@ export type IdeaView = (Idea & {
 })
 
 export type LifeCycleGroupView = (LifeCycleGroup & {
-    lifeCycle: LifeCycle[];
+	lifeCycle: LifeCycle[];
 })
 
 export type IdeaToUserView = (IdeaToUser)
@@ -35,30 +36,30 @@ export interface IdeaProps {
 	fullWidth?: boolean
 }
 
-const IdeaComponent = ({idea, lifeCycleGroup, winner, fullWidth}: IdeaProps) => {
+const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth }: IdeaProps) => {
 
 	if (!idea || !idea.ideaInfo) {
 		return null
 	}
 
-	const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
+	const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]
 
 	return (
 		<>
 			{fullWidth && (
 				<div className="shadow-md rounded-lg border hover:shadow-lg">
-					<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
+					<Link href={`/ideas/${idea?.id ?? ''}/view`}>
 						<div className='grid grid-cols-2 gap-4 '>
 							<div className='h-60 overflow-hidden relative'>
 								<div>
 									<div className='bg-red-700 justify-items-end text-white py-2 px-2' >
 										<div className='flex justify-between'>
-											<FontAwesomeIcon icon={faStar} className='pl-2' size='lg' />
-											<IdeaStatisticsBar idea={idea} size="xs"/>
+											<FontAwesomeIcon icon={faStar as IconProp} className='pl-2' size='lg' />
+											<IdeaStatisticsBar idea={idea} size="xs" />
 										</div>
 									</div>
 								</div>
-									<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={600} height={0} className= 'object-contain' />
+								<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={600} height={0} className='object-contain' />
 							</div>
 							<div className="pr-3">
 								<p className='text-xs pt-3'>{idea.category.name}</p>
@@ -72,7 +73,7 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner, fullWidth}: IdeaProps) => 
 									<NameWithInitial name={idea.createdBy?.name || ''} onlyInitial={true} className='text-lg py-0.5 px-2.5' classSize='w-8 h-8' classNameForName='text-xs pt-4' />
 								</div>
 								<div className='w-1/2 border-l-2 pr-5'>
-									{idea.status && <IdeaLifeCycle currentCycle={idea.status.name}  width detailView avatarSize='h-8 w-8 py-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='sm' /> }
+									{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} width detailView avatarSize='h-8 w-8 py-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='sm' />}
 								</div>
 							</div>
 						</div>
@@ -81,31 +82,31 @@ const IdeaComponent = ({idea, lifeCycleGroup, winner, fullWidth}: IdeaProps) => 
 			)}
 			{!fullWidth && (
 				<div className="rounded-lg border hover:shadow-md">
-					<Link href={`/ideas/${idea?.id ?? ''}/view`}> 
-					<div className={`${winner ? 'bg-violet-900 justify-between flex flex-row py-1 px-1':'bg-red-700 justify-items-end py-1 px-1'} text-white  rounded-t`} >
-						{winner && <div className='flex text-yellow-400 items-center'>
-							<FontAwesomeIcon icon={faTrophy} className='pl-2'/></div>}
-						<IdeaStatisticsBar idea={idea} size="xs"/> 
-					</div>
-					
-					<div>
-						<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={310} height={300} className= 'h-56 object-cover'/>
-					</div>
-					<div className="pt-3 h-72 bg-white px-4">
-						<p className="text-xs h-7">{idea.category.name}</p>
-						<h3 className="text-xl h-28 max-h-28">{ideaInfo?.title}</h3>
-						<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters' className='text-sm'/>
-					</div>
+					<Link href={`/ideas/${idea?.id ?? ''}/view`}>
+						<div className={`${winner ? 'bg-violet-900 justify-between flex flex-row py-1 px-1' : 'bg-red-700 justify-items-end py-1 px-1'} text-white  rounded-t`} >
+							{winner && <div className='flex text-yellow-400 items-center'>
+								<FontAwesomeIcon icon={faTrophy as IconProp} className='pl-2' /></div>}
+							<IdeaStatisticsBar idea={idea} size="xs" />
+						</div>
 
-					<div className="flex flex-row rounded-b bg-background h-18 border-t">
-						<div className="flex flex-row items-center text-center basis-1/2 max-sm:basis-1/3">
-							
-							<NameWithInitial name={idea.createdBy?.name || ''} onlyInitial />
+						<div>
+							<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={310} height={300} className='h-56 object-cover' />
 						</div>
-						<div className='flex flex-col border-l'>
-							{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='h-6 w-6 mr-3' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs'/> }
+						<div className="pt-3 h-72 bg-white px-4">
+							<p className="text-xs h-7">{idea.category.name}</p>
+							<h3 className="text-xl h-28 max-h-28">{ideaInfo?.title}</h3>
+							<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters' className='text-sm' />
 						</div>
-					</div>
+
+						<div className="flex flex-row rounded-b bg-background h-18 border-t">
+							<div className="flex flex-row items-center text-center basis-1/2 max-sm:basis-1/3">
+
+								<NameWithInitial name={idea.createdBy?.name || ''} onlyInitial />
+							</div>
+							<div className='flex flex-col border-l'>
+								{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='h-6 w-6 mr-3' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
+							</div>
+						</div>
 					</Link>
 				</div>
 			)}

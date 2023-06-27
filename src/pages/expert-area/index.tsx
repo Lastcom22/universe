@@ -5,7 +5,7 @@ import Layout from "@/layout";
 import ExpertArea from "@/components/profile/ExpertArea";
 
 function Page() {
-  return <ExpertArea/>
+  return <ExpertArea />
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

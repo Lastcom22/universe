@@ -7,6 +7,7 @@ import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, ArcElement, T
 import { Bar, Doughnut } from 'react-chartjs-2';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faMagnifyingGlass, faCertificate, faComment, faThumbsUp, faRightLeft } from '@fortawesome/free-solid-svg-icons';
 import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
 import CardSummaryIdeas from '@/components/ui-component/CardSummaryIdeas';
@@ -15,7 +16,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 
-const ExpertArea = ({}: WithPermissionProps) => {
+const ExpertArea = ({ }: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
 
   const router = useRouter();
@@ -168,7 +169,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
             <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
               <div className="flex h-[80%] flex-row">
                 <div className="m-2">
-                  <FontAwesomeIcon icon={faMagnifyingGlass} size="xl" className="ml-auto" />
+                  <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xl" className="ml-auto" />
                 </div>
                 <div className="m-2">
                   <p className="text-xl">
@@ -185,7 +186,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
 
           <div className="flex w-full max-w-6xl flex-row">
             <CardSummaryIdeas
-              icon={faCertificate}
+              icon={faCertificate as IconProp}
               numElements={lastIdeas?.length}
               textSecondary={t('new-ideas')}
               textSecondaryLeft={false}
@@ -195,7 +196,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
             />
 
             <CardSummaryIdeas
-              icon={faComment}
+              icon={faComment as IconProp}
               numElements={lastComments?.length}
               numIdeas={ideasWithComments.length}
               text={t('new-comments-on')}
@@ -205,7 +206,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
             />
 
             <CardSummaryIdeas
-              icon={faThumbsUp}
+              icon={faThumbsUp as IconProp}
               numElements={lastIdeaToUser?.length}
               numIdeas={ideasWithIteractions.length}
               text={t('new-votes-in')}
@@ -215,7 +216,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
             />
 
             <CardSummaryIdeas
-              icon={faRightLeft}
+              icon={faRightLeft as IconProp}
               numElements={ideaslfhistoric.length}
               text={t('changed-state')}
               textSecondary={t('ideas')}

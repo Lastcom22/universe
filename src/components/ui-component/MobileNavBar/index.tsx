@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { api } from '@/utils/api';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { CmsMenuItemTranslations, Language } from '@prisma/client';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 function MobileNavBar() {
   const [open, setOpen] = useState(false);
@@ -28,7 +29,7 @@ function MobileNavBar() {
       <AppBar position="static" color="transparent" elevation={0}>
         <Toolbar className="flex justify-between">
           <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ mr: 2 }} onClick={() => setOpen(!open)}>
-            <FontAwesomeIcon icon={faBars} />
+            <FontAwesomeIcon icon={faBars as IconProp} />
           </IconButton>
           <Box className={'flex drop-shadow-none'}>
             <ProfileSection />
