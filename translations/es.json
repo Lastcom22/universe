@@ -29,8 +29,16 @@
     "profile_image": "Imagen de perfil"
   },
   "Header": {
-    "read_all": "Marcar todas como leídas",
-    "see_all": "Ver todas las notificaciones",
+    "WidgetListNotification":{
+      "read_all": "Marcar todas como leídas",
+      "see_all": "Ver todas las notificaciones",
+      "TooltipRead":"Marcar como leído",
+      "TooltipUnRead":"Marcar como no leído"
+    },
+    "allNotifications":{
+      "no_notifications":"No Hay Notificaciones Para Mostrar",
+      "notifications_title":"Tus notificaciones"
+    },
     "menu": {
       "explore": "Explorar Ideas",
       "concursos": "Concursos",

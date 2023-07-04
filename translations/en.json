@@ -29,8 +29,16 @@
     "profile_image": "Profile image"
   },
   "Header": {
-    "read_all": "Mark all as read",
-    "see_all": "See all notifications",
+    "WidgetListNotification": {
+      "read_all": "Mark all as read",
+      "see_all": "See all notifications",
+      "TooltipRead": "Mark as read",
+      "TooltipUnRead": "Mark as unread"
+    },
+    "allNotifications": {
+      "no_notifications": "No Notifications to show",
+      "notifications_title": "Your Notifications"
+    },
     "menu": {
       "explore": "Explore Ideas",
       "concursos": "Contests",
