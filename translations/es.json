@@ -29,6 +29,8 @@
     "profile_image": "Imagen de perfil"
   },
   "Header": {
+    "read_all": "Marcar todas como leídas",
+    "see_all": "Ver todas las notificaciones",
     "menu": {
       "explore": "Explorar Ideas",
       "concursos": "Concursos",

@@ -29,6 +29,8 @@
     "profile_image": "Profile image"
   },
   "Header": {
+    "read_all": "Mark all as read",
+    "see_all": "See all notifications",
     "menu": {
       "explore": "Explore Ideas",
       "concursos": "Contests",
@@ -717,6 +719,12 @@
     "ideas": "Published ideas: ",
     "users": "Users"
   },
+  
+  "WidgetNotificationList": {
+    "read_all": "Mark all as read",
+    "see_all": "See all notifications"
+  },
+  
   "Notification": {
     "active": "Active",
     "save": "Save",
