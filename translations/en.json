@@ -36,8 +36,8 @@
       "TooltipUnRead": "Mark as unread"
     },
     "allNotifications": {
-      "no_notifications": "No Notifications to show",
-      "notifications_title": "Your Notifications"
+      "no-notifications": "No Notifications to show",
+      "notifications-title": "Your Notifications"
     },
     "menu": {
       "explore": "Explore Ideas",

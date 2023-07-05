@@ -2,7 +2,7 @@ import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
-import ExpertArea from "@/components/profile/ExpertArea";
+import ExpertArea from "@/components/profile/expertArea";
 
 function Page() {
   return <ExpertArea/>
