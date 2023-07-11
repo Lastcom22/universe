@@ -29,6 +29,7 @@ import { type ContestLanguageInputInfo } from './ContestInfo';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const CreateContest = ({
   toggleToast,
@@ -108,9 +109,17 @@ const CreateContest = ({
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
+  const [openFlash, setOpenFlash] = useState(false);
+
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -125,6 +134,11 @@ const CreateContest = ({
     let legalBaseUrl = '';
     let withImageSuccess = true;
     let withLegalBasesSuccess = true;
+
+    if (visibility === '') {
+      setOpenFlash(true)
+      return;
+    }
 
     if (image && image.length > 0) {
       imageUrl =
@@ -238,6 +252,8 @@ const CreateContest = ({
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
+        <>
+         {openFlash && <FlashMessage open={true} severity='error' title={t("flashMessage.title")}/>}
         <div className="flex justify-center">
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             <div className="flex w-full pb-10">
@@ -401,6 +417,7 @@ const CreateContest = ({
           </div>
           {loading && <LoadingCircle />}
         </div>
+        </>
       )}
     </>
   );

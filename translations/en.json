@@ -139,7 +139,14 @@
       "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
     }
   },
+  "DetailIdea": {
+    "duplicate": "This idea has been marked as duplicate content. Our editors will review your content to see if it really is duplicated.",
+    "createSuccess":"Your idea has been successfully created."
+  },
   "CreateIdea": {
+    "flashMessage": {
+      "title": "Your idea cannot be published. Please check all required fields!"
+    },
     "newLanguage": {
       "title": "Select language to be added",
       "description": "Selected language will be added to the idea"
@@ -404,6 +411,9 @@
       "title": "Select language to be added",
       "description": "Selected language will be added to the contest"
     },
+    "flashMessage": {
+      "title": "Your idea cannot be published. Please check all required fields!"
+    },
     "buttonLink": "Create a contest",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
@@ -474,7 +484,10 @@
     "room": {
       "title": "Room",
       "description": "Choose a room",
-      "subtitle": "Select a room to restrict the contest to users in that room"
+      "subtitle": "Select a room to restrict the contest to users in that room",
+      "flashMessage": {
+        "title": "Your idea cannot be published. Please check all required fields!"
+      }
     },
     "addImage": {
       "title": "Contest image",

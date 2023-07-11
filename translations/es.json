@@ -126,6 +126,13 @@
     "of": "de"
   },
   "CreateIdea": {
+    "flashMessage": {
+      "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
+    },
+    "DetailIdea": {
+      "duplicate": "Esta idea ha sido marcada como contenido duplicado. Nuestros editores revisarán su contenido para ver si realmente está duplicado.",
+      "createSuccess":"Tu idea se ha creado correctamente."
+    },
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido a la idea"
@@ -410,6 +417,9 @@
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido al concurso"
     },
+    "flashMessage": {
+      "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
+    },
     "buttonLink": "Crea un concurso",
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
@@ -482,7 +492,10 @@
     "room": {
       "title": "Sala",
       "description": "Seleccionar sala",
-      "subtitle": "Seleccione una sala para restringir el concurso a los usuarios de esa sala"
+      "subtitle": "Seleccione una sala para restringir el concurso a los usuarios de esa sala",
+      "flashMessage": {
+        "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
+      }
     },
     "addImage": {
       "title": "Imagen del concurso",
