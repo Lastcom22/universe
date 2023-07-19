@@ -14,9 +14,9 @@ import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getUserLocaleMessages } from '@/utils/messages';
 
-const LanguageSelector = lazy(() => import('@/components/profile/LanguageSelector'));
+const LanguageSelector = lazy(() => import('@/components/profile/languageSelector'));
 const ProfileConfig = lazy(() => import('@/components/profile/ProfileConfig'));
-const AccountSettings = lazy(() => import('@/components/profile/AccountSettings'));
+const AccountSettings = lazy(() => import('@/components/profile/accountSettings'));
 
 type sections = 'account' | 'profile' | 'language';
 
