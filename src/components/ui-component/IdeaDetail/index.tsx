@@ -100,13 +100,11 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           <div className="mt-7 w-1/3">
             <h2 className="mb-2">{t('attachments')}</h2>
             {idea.attachments.map((attachment: string, index: number) => {
-              const { title, url } = JSON.parse(attachment) as { title: string; url: string };
-              console.log(title, url);
               return (
                 <div key={index} className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
                   <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
-                  <Link href={`https://${url}`} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
-                    {title}
+                  <Link href={attachment} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
+                    {t("name-attachments")} {index + 1}
                   </Link>
                 </div>
               );
