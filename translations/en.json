@@ -678,6 +678,12 @@
     "filterOfPolicyAccess": "Por politica de acceso",
     "requestAccess": "Request Access",
     "requestAlready": "You have already requested access",
+    "room": "Rooms",
+    "contest": "Contest",
+    "choose": "Where do you want to share your idea?",
+    "CardRoomChoose": {
+      "CreateIdea": "Participate"
+    },
     "optonsRoomAccess": {
       "direct": "Acceso directo",
       "invitation": "Por invitación",

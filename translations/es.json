@@ -686,6 +686,12 @@
     "filterOfPolicyAccess": "Access Policy",
     "requestAccess": "Solicitar acceso",
     "requestAlready": "Ya has solicitado acceso",
+    "room": "Salas",
+    "contest": "Concurso",
+    "choose": "Dónde quieres compartir tu idea?",
+    "CardRoomChoose": {
+      "CreateIdea": "Participar"
+    },
     "optonsRoomAccess": {
       "direct": "Direct Access",
       "invitation": "By invitation",
