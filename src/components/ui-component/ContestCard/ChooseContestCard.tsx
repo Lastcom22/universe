@@ -5,7 +5,6 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type ContestProps } from '@/components/contest/DetailContest';
 import Image from 'next/image';
 import Link from 'next/link';
-import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Button from '../Button';
 import { useRouter } from 'next/router';
 import { type WithLanguageProps } from '@/hof/withLanguage';
@@ -13,13 +12,10 @@ import { useMemo } from 'react';
 
 const ContestCardChoose = ({ contest, getLanguageId }: { contest: ContestProps;} & WithLanguageProps) => {
     const router = useRouter();
-    const t = useTranslations('RoomList');
+    const t = useTranslations('ChooseActivity');
 
     const goToCreateIdea = (id: string) => {
-        void router.push({
-            pathname: '/ideas/create',
-            query: { roomId: id }
-        })
+        router.push(`/ideas/create?contestId=${id}`).catch((err) => console.log(err))
     }
 
     const language = getLanguageId();
@@ -35,14 +31,13 @@ const ContestCardChoose = ({ contest, getLanguageId }: { contest: ContestProps;}
                     </div>
                 </Link>
             </div>
-            <div className="py-8 pl-3 mb-8">
-                <h3 className="text-secondary mb-5">{contestInfo?.title}</h3>
-                <HTMLEllipsis unsafeHTML={contestInfo?.description ?? ''} maxLine={2} ellipsis='...' basedOn='letters' className="mb-10" />
+            <div className="py-8 pl-3 mb-14">
+                <h3 className="mb-5">{contestInfo?.title}</h3>
             </div>
             <div className="text-sm grid border-t-slate-400 items-center bg-slate-100 py-4 px-4 absolute w-full bottom-0">
                
                     <div className="flex justify-center">
-                        <Button classButton="text-white w-60" onClick={() => goToCreateIdea(contest.id)} label={t("CardRoomChoose.CreateIdea")} />
+                        <Button classButton="text-white w-60" onClick={() => goToCreateIdea(contest.id)} label={t("CardChoose.CreateIdea")} />
                     </div>
         
             </div>

@@ -678,12 +678,6 @@
     "filterOfPolicyAccess": "Por politica de acceso",
     "requestAccess": "Request Access",
     "requestAlready": "You have already requested access",
-    "room": "Rooms",
-    "contest": "Contest",
-    "choose": "Where do you want to share your idea?",
-    "CardRoomChoose": {
-      "CreateIdea": "Participate"
-    },
     "optonsRoomAccess": {
       "direct": "Acceso directo",
       "invitation": "Por invitación",
@@ -693,6 +687,16 @@
       "direct": "If you feel like it you can participate without any wait",
       "invitation": "You can only participate in this room via invitation",
       "petition": "You can participate in this room via invitation or requesting access"
+    }
+  },
+  "ChooseActivity": {
+    "room": "Rooms",
+    "choose": "Where do you want to share your idea?",
+    "contest": "Contest",
+    "freeIdeation": "Free ideation",
+    "titleFreeIdeation":"Share your ideas in one of the community categories.",
+    "CardChoose": {
+      "CreateIdea": "Participate"
     }
   },
   "ExpertArea": {

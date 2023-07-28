@@ -2,13 +2,14 @@ import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import type { RoomProps } from '../room/ViewRoom';
 import { useSession } from 'next-auth/react';
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useRouter } from 'next/router';
 import { RoomAccess } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import RoomCardChoose from '../ui-component/RoomCard/ChooseRoomCard';
 import ContestCardChoose from '../ui-component/ContestCard/ChooseContestCard';
+import FreeIdeationCardChoose from '../ui-component/CardFreeIdeation/chooseFreeIdeation';
 
 type DateFilter = { gte?: Date; lte?: Date };
 type StatusFilterType = {
@@ -22,12 +23,12 @@ type StatusFilterType = {
 
 const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
   const router = useRouter();
-  const t = useTranslations('RoomList');
+  const t = useTranslations('ChooseActivity');
 
-  const [currentPage] = useState(parseInt((router.query.page as string) ?? 0));
-  const [filter] = useState<RoomAccess>();
-
-  const [status, setStatus] = useState<string[]>(['active']);
+  const currentPage = parseInt((router.query.page as string) ?? 0);
+  const filter: RoomAccess | undefined = undefined;
+  
+  const status = ['active'];
 
   const elementsPerPage = 8;
 
@@ -44,7 +45,7 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
   });
 
   const { data: contestData, isLoading: isLoadingContest } = api.contest.getAll.useQuery({ filters: queryFilter });
- 
+
   const filteredContestData = contestData?.filter((contest) => contest.visibility === 'PUBLIC');
 
   const { data: roomsData, isLoading } = api.room.getAll.useQuery({
@@ -55,6 +56,10 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
   const { data: userSession } = useSession();
   const [rooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
 
+  const newDataRooms = rooms.filter(
+    (room) => room.access === RoomAccess.DIRECT || (room.users && room.users.some((u) => u.id === (userSession?.user.id ?? '')))
+  );
+
   if (isLoading || isLoadingContest) {
     return <Loader />;
   }
@@ -64,28 +69,34 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
 
   return (
     <div className="w-full max-w-6xl max-sm:w-80 max-sm:max-w-none">
-      <h2 className="mb-6 text-2xl">{t('choose')}</h2>
-      <div className="flex flex-col gap-y-8">
-        {filteredContestData && filteredContestData.length > 0 && (
-            <>
-        <h2 className="text-xl">{t('contest')}</h2>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
-            {filteredContestData.map((contest) => <ContestCardChoose key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />)}
+      <h2 className="mb-8 text-xl">{t('choose')}</h2>
+
+      {filteredContestData && filteredContestData.length > 0 && (
+        <div className="mb-10">
+          <h2 className="mb-3 text-xl">{t('contest')}</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
+            {filteredContestData.map((contest) => (
+              <ContestCardChoose key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />
+            ))}
+          </div>
         </div>
-        </>
-)}
-        <h2 className="text-xl">{t('room')}</h2>
+      )}
+
+      {newDataRooms && newDataRooms.length > 0 && (
+        <div className="mb-10">
+          <h2 className="mb-3 text-xl">{t('room')}</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
+            {newDataRooms.map((room) => (
+              <RoomCardChoose key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="">
+        <h2 className="mb-3 text-xl">{t('freeIdeation')}</h2>
         <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
-          {rooms.map((room) => {
-            const isDirectAccess = room.access === RoomAccess.DIRECT;
-            const isUserInRoom = room.users && room.users.some((u) => u.id === (userSession?.user.id ?? ''));
-
-            if (isDirectAccess || isUserInRoom) {
-              return <RoomCardChoose key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />;
-            }
-
-            return null;
-          })}
+          <FreeIdeationCardChoose />
         </div>
       </div>
     </div>

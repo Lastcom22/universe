@@ -5,7 +5,6 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import type { RoomProps } from '@/components/room/ViewRoom';
 import Image from 'next/image';
 import Link from 'next/link';
-import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Button from '../Button';
 import { useRouter } from 'next/router';
 import { type WithLanguageProps } from '@/hof/withLanguage';
@@ -16,7 +15,7 @@ import { RoomAccess, type RoomInvitation } from "@prisma/client";
 
 const RoomCardChoose = ({ room, getLanguageId }: { room: RoomProps, invitations?: RoomInvitation[] } & WithLanguageProps) => {
     const router = useRouter();
-    const t = useTranslations('RoomList');
+    const t = useTranslations('ChooseActivity');
     const { data: userSession } = useSession();
 
     const goToCreateIdea = (id: string) => {
@@ -39,14 +38,13 @@ const RoomCardChoose = ({ room, getLanguageId }: { room: RoomProps, invitations?
                     </div>
                 </Link>
             </div>
-            <div className="py-8 pl-3 mb-8">
+            <div className="py-8 pl-3 mb-14">
                 <h3 className="text-secondary mb-5">{roomInfo?.name}</h3>
-                <HTMLEllipsis unsafeHTML={roomInfo?.description ?? ''} maxLine={2} ellipsis='...' basedOn='letters' className="mb-10" />
             </div>
             <div className="text-sm grid border-t-slate-400 items-center bg-slate-100 py-4 px-4 absolute w-full bottom-0">
                 {userSession && (
                     <div className="flex justify-center">
-                        <Button classButton="text-white w-60" onClick={() => goToCreateIdea(room.id)} label={t("CardRoomChoose.CreateIdea")} />
+                        <Button classButton="text-white w-60" onClick={() => goToCreateIdea(room.id)} label={t("CardChoose.CreateIdea")} />
                     </div>
                 )}
             </div>
