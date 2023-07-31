@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faComment } from '@fortawesome/free-solid-svg-icons';
+import { faLightbulb } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -21,7 +21,7 @@ const FreeIdeationCardChoose = () => {
                 <Link href="/ideas/create">
                     <Image alt="FreeIdeation" src='/assets/images/pollo-lolo.jpg' width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
-                        <FontAwesomeIcon icon={faComment as IconProp} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />
+                        <FontAwesomeIcon icon={faLightbulb as IconProp} size="lg" className="ml-4 bg-primary border border-white p-2 text-white" />
                     </div>
                 </Link>
             </div>
@@ -29,11 +29,9 @@ const FreeIdeationCardChoose = () => {
                 <h3 className="mb-5">{t("titleFreeIdeation")}</h3>
             </div>
             <div className="text-sm grid border-t-slate-400 items-center bg-slate-100 py-4 px-4 absolute w-full bottom-0">
-               
                     <div className="flex justify-center">
                         <Button classButton="text-white w-60" onClick={() => goToCreateIdea()} label={t("CardChoose.CreateIdea")} />
                     </div>
-        
             </div>
         </div>
     )

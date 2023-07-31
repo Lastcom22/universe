@@ -59,11 +59,17 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
   const newDataRooms = rooms.filter(
     (room) => room.access === RoomAccess.DIRECT || (room.users && room.users.some((u) => u.id === (userSession?.user.id ?? '')))
   );
+  const nullData = filteredContestData?.length === 0 && newDataRooms.length === 0;
 
   if (isLoading || isLoadingContest) {
     return <Loader />;
   }
   if (!roomsData || !contestData) {
+    return null;
+  }
+
+  if (nullData) {
+    router.push("/ideas/create").catch((err) => console.log(err))
     return null;
   }
 
@@ -85,7 +91,7 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
       {newDataRooms && newDataRooms.length > 0 && (
         <div className="mb-10">
           <h2 className="mb-3 text-xl">{t('room')}</h2>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
+          <div className="grid grid-cols-2 flex-wrap gap-x-4 gap-y-12 max-sm:grid-cols-1">
             {newDataRooms.map((room) => (
               <RoomCardChoose key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />
             ))}
