@@ -265,7 +265,8 @@
     "type": "Tipo",
     "description": "Descripción",
     "attachments": "Adjuntos",
-    "mute-notifications": "Silenciar notificaciones"
+    "mute-notifications": "Silenciar notificaciones",
+    "participate-label": "Participante"
   },
   "IdeaInfoAuthor": {
     "created-by": "Creado por"
@@ -280,6 +281,9 @@
     "title-evaluation-viability": "Evaluación de viabilidad",
     "title-evaluation-technical": "Evaluación técnica",
     "no-evaluations": "Aún no hay evaluaciones"
+  },
+  "IdeaTags": {
+    "tags": "Tags"
   },
   "IdeaComment": {
     "comment-delete-button": "Borrar",
