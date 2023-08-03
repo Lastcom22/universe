@@ -56,7 +56,17 @@ export const contestRouter = createTRPCRouter({
                   category: true,
                   status: true,
                   tags: true,
-                  userInteractions: true
+                  userInteractions: true,
+                  valueExtraField: {
+                    include: {
+                      ideaExtraField: true
+                    }
+                  },
+                  ideaToContest: {
+                    include: {
+                      contest: true
+                    }
+                  },
                 }
               }
             }
@@ -88,7 +98,17 @@ export const contestRouter = createTRPCRouter({
                 category: true,
                 status: true,
                 tags: true,
-                userInteractions: true
+                userInteractions: true,
+                valueExtraField: {
+                  include: {
+                    ideaExtraField: true
+                  }
+                },
+                ideaToContest: {
+                  include: {
+                    contest: true
+                  }
+                },
               }
             }
           }

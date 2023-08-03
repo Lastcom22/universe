@@ -33,7 +33,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       status: true,
       comments: true,
       tags: true,
-      userInteractions: true
+      userInteractions: true,
+      valueExtraField: {
+        include: {
+          ideaExtraField: true
+        }
+      },
+      ideaToContest: {
+        include: {
+          contest: true
+        }
+      }
     }
   });
 
