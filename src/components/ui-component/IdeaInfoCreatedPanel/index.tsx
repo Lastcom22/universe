@@ -10,14 +10,15 @@ const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
 
   return (
     <div className="mb-5 rounded border bg-white shadow-md">
-      <p className="p-2">{t('created-by')}</p>
+      <p className="p-2 text-base">{t('created-by')}</p>
       <div className="flex flex-col p-2">
         {idea.authors.map((user) => {
           return (
             <>
               <div className="flex flex-row max-sm:flex-wrap">
-                <div className="m-1 h-10 w-10 rounded-full bg-teal-600 py-2 text-center text-white ">
-                  <NameWithInitial onlyInitial={true} name={user.name || ''} />
+                <div className="m-1
+                rounded-full bg-teal-600 text-center text-white ">
+                  <NameWithInitial onlyInitial={true} name={user.name || ''} classSize='px-3 py-2 h-10 w-10 ' />
                 </div>
                 <div className="ml-2 flex items-center text-sm">{user.name}</div>
               </div>
@@ -26,7 +27,7 @@ const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
         })}
       </div>
 
-      <div className="bg-gray-100 p-4 text-xs text-primary">
+      <div className="bg-gray-100 p-4 label-text-xs text-primaryDark">
         <FontAwesomeIcon icon={faCalendar as IconProp} size="sm" /> {idea.createdAt.toLocaleDateString('es-ES')}
       </div>
     </div>

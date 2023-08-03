@@ -1,4 +1,4 @@
-import type { IdeaToLanguage, Idea, User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag } from '@prisma/client';
+import type { IdeaToLanguage, Idea, User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag, IdeaToContest, ValueExtraField } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,6 +19,8 @@ export type IdeaView = (Idea & {
 	comments: Comment[];
 	tags: IdeaTag[];
 	userInteractions: IdeaToUser[];
+	ideaToContest: IdeaToContest[];
+	valueExtraField: ValueExtraField[];
 })
 
 export type LifeCycleGroupView = (LifeCycleGroup & {
@@ -70,7 +72,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth }: IdeaProps) =
 						<div className="grid grid-cols-2 border-t-2 bg-slate-50">
 							<div className="flex">
 								<div className='w-1/2 p-2'>
-									<NameWithInitial name={idea.createdBy?.name || ''} onlyInitial={true} className='text-lg py-0.5 px-2.5' classSize='w-8 h-8' classNameForName='text-xs pt-4' />
+									<NameWithInitial name={idea.createdBy.id} className='text-lg py-0.5 px-2.5' classSize='w-8 h-8' classNameForName='text-xs pt-4' />
 								</div>
 								<div className='w-1/2 border-l-2 pr-5'>
 									{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} width detailView avatarSize='h-8 w-8 py-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='sm' />}
@@ -99,12 +101,11 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth }: IdeaProps) =
 						</div>
 
 						<div className="flex flex-row rounded-b bg-background h-18 border-t">
-							<div className="flex flex-row items-center text-center basis-1/2 max-sm:basis-1/3">
-
-								<NameWithInitial name={idea.createdBy?.name || ''} onlyInitial />
+							<div className="flex flex-row items-center  p-2 basis-1/2 max-sm:basis-1/3">
+								<NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' />
 							</div>
 							<div className='flex flex-col border-l'>
-								{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='h-6 w-6 mr-3' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
+								{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
 							</div>
 						</div>
 					</Link>

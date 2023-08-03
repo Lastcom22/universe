@@ -13,7 +13,9 @@ import type {
   Comment as prismaComment,
   LifeCycleGroup,
   Prisma,
-  IdeaToLanguage
+  IdeaToLanguage,
+  IdeaToContest,
+  ValueExtraField
 } from '@prisma/client';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -34,6 +36,8 @@ type IdeaProps = {
   status: LifeCycle;
   comments: prismaComment[];
   userInteractions: IdeaToUser[];
+  ideaToContest: IdeaToContest[];
+	valueExtraField: ValueExtraField[];
   authors: User[];
   tags: IdeaTag[];
   ideaInfo: IdeaToLanguage[];
