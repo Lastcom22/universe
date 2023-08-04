@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 import { type ReactElement, lazy, useState, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
 
@@ -14,6 +15,7 @@ import { useTranslations } from 'next-intl';
 import { getUserLocaleMessages } from '@/utils/messages';
 
 const LanguageSelector = lazy(() => import('@/components/profile/languageSelector'));
+const ProfileConfig = lazy(() => import('@/components/profile/ProfileConfig'));
 const AccountSettings = lazy(() => import('@/components/profile/accountSettings'));
 
 type sections = 'account' | 'profile' | 'language';
@@ -62,19 +64,22 @@ const Edit = () => {
 
   return (
     <>
-      <div className="w-1/2 rounded shadow-md bg-white border p-5">
-        <ul className="mb-5 flex list-none">
-          <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
-          <Tab label="Perfil" onClick={setSection} section={section} sectionTarget={'profile'} />
-          <Tab label="Idioma" onClick={setSection} section={section} sectionTarget={'language'} />
-        </ul>
-        <div className="w-full">
-          <Suspense>
-            {section === 'account' && <AccountSettings user={userData} />}
-            {section === 'language' && <LanguageSelector user={userData} />}
-          </Suspense>
+      <div className="flex justify-center">
+          <div className="w-1/2 rounded shadow-md bg-white border p-5">
+            <ul className="mb-5 flex list-none">
+              <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
+              <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
+              <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
+            </ul>
+            <div className="w-full">
+              <Suspense>
+                {section === 'account' && <AccountSettings user={userData} />}
+                {section === 'profile' && <ProfileConfig user={userData} />}
+                {section === 'language' && <LanguageSelector user={userData} />}
+              </Suspense>
+            </div>
+          </div>
         </div>
-      </div>
     </>
   );
 };

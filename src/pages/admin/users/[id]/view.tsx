@@ -1,0 +1,279 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+
+import Button from '@/components/ui-component/Button';
+import { GUARDS, LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { prisma } from '@/server/db';
+import { api } from '@/utils/api';
+import { getUserLocaleMessages } from '@/utils/messages';
+import type { Category, Comment, Role } from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+import { usePathname } from 'next/navigation';
+import { useMemo, useState, type ReactElement } from 'react';
+import { type FullUser } from '..';
+import Admin from '../..';
+import TextEntry from '@/components/ui-component/Admin/TextEntry';
+import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
+import AvatarEntry from '@/components/ui-component/Admin/AvatarEntry';
+import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+
+const AdminViewUser = ({
+  user,
+  roles,
+  categories
+}: {
+  user: FullUser & { Comment: Comment[]; categories: Category[] };
+  roles: Role[];
+  categories: Category[];
+}) => {
+  const t = useTranslations('AdminUsers');
+  const [isUpdating, setIsUpdating] = useState(false);
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  const [data, setData] = useState({
+    name: user.name ?? '',
+    roleId: user.roleId ?? undefined,
+    categories: user.categories.map((c) => ({ id: c.id, label: c.name })),
+    details: {
+      firstLastName: user.details?.firstLastName ?? '',
+      secondLastName: user.details?.secondLastName ?? ''
+    }
+  });
+
+  const router = useRouter();
+  const pathname = usePathname();
+  const update = api.users.update.useMutation();
+
+  const roleOptions = useMemo(() => roles.map((role) => ({ id: role.id, label: role.name })), [roles]);
+
+  const doBlock = (block = true) => {
+    update
+      .mutateAsync({
+        id: user.id,
+        isBlocked: block
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+  const doAnonymize = (anonymous = true) => {
+    update
+      .mutateAsync({
+        id: user.id,
+        anonymous
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+  const save = () => {
+    update
+      .mutateAsync({
+        id: user.id,
+        ...data,
+        roleId: data.roleId ?? ''
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {
+        setIsUpdating(false);
+      });
+  };
+
+  const basePath = useMemo(() => window.location.href.replace(pathname, ''), [pathname]);
+
+  const activationLink = `${basePath}/activate/${user.id}`;
+
+  const selectedCategoriesIds = useMemo(() => data.categories.map((c) => c.id), [data.categories]);
+  const filteredCategories = useMemo(
+    () => categories.filter((c) => !selectedCategoriesIds.includes(c.id)).map((c) => ({id: c.id, label: c.name})),
+    [selectedCategoriesIds, categories]
+  );
+
+  return (
+    <>
+      <div className="flex w-full justify-end gap-2">
+        {!isUpdating ? (
+          <Button
+            label={t('edit')}
+            onClick={() => {
+              setIsUpdating(true);
+            }}
+          />
+        ) : (
+          <Button label={t('save')} onClick={save} />
+        )}
+        {!user.isBlocked ? (
+          <Button label={t('block')} onClick={() => doBlock()} />
+        ) : (
+          <Button label={t('unblock')} onClick={() => doBlock(false)} />
+        )}
+        {!user.anonymous ? (
+          <Button label={t('anonymize')} onClick={() => doAnonymize()} />
+        ) : (
+          <Button label={t('unanonymize')} onClick={() => doAnonymize(false)} />
+        )}
+        <Button
+          label={t('reward')}
+          onClick={() => {
+            console.log('reward');
+          }}
+        />
+        <Button
+          label={t('penalize')}
+          onClick={() => {
+            console.log('penalize');
+          }}
+        />
+      </div>
+      <div className="w-full rounded bg-white p-5 shadow-md">
+        <h2 className="mb-6">{t('details')}</h2>
+        <div className="flex flex-col gap-2">
+          <TextEntry namespace={'AdminUsers'} label={'id'} value={user.id} />
+          <hr />
+          <AvatarEntry label={'avatar'} value={user.details?.image ?? user.image} />
+          <hr />
+          <SelectEntry
+            label="role"
+            options={roleOptions}
+            value={data.roleId ?? null}
+            editing={isUpdating}
+            setData={(val: string) => setData((prev) => ({ ...prev, roleId: val }))}
+          />
+          <hr className=" " />
+          <TextEntry
+            namespace={'AdminUsers'}
+            label={'name'}
+            value={data.name}
+            editing={isUpdating}
+            setData={(val: string) => setData((prev) => ({ ...prev, name: val }))}
+          />
+          <hr className=" " />
+          <TextEntry
+            namespace={'AdminUsers'}
+            label={'firstLastName'}
+            value={data.details?.firstLastName}
+            editing={isUpdating}
+            setData={(val: string) => setData((prev) => ({ ...prev, details: { ...prev.details, firstLastName: val } }))}
+          />
+          <hr className=" " />
+          <TextEntry
+            namespace={'AdminUsers'}
+            label={'secondLastName'}
+            value={data.details?.secondLastName}
+            editing={isUpdating}
+            setData={(val: string) => setData((prev) => ({ ...prev, details: { ...prev.details, secondLastName: val } }))}
+          />
+          <hr className=" " />
+          <TextEntry namespace={'AdminUsers'} label={'activation_link'} value={!user.emailVerified ? activationLink : t('verified')} />
+          <hr className=" " />
+          <TextEntry namespace={'AdminUsers'} label={'email'} value={user.email} />
+          <hr className=" " />
+          <TextEntry namespace={'AdminUsers'} label={'ideas'} value={user.ideas.length} />
+          <hr className=" " />
+          <TextEntry namespace={'AdminUsers'} label={'comments'} value={user.Comment.length} />
+          <hr className=" " />
+          <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={formatter.format(new Date(user.createdAt as unknown as number))} />
+          <hr className=" " />
+          <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
+          <AutocompleteWithTitle
+            id=""
+            disabled={!isUpdating}
+            multiple
+            onChange={(_, val) => {            
+              if (val && Array.isArray(val)) {
+                setData((prev) => ({ ...prev, categories: val }));
+              }  
+            }}
+            options={filteredCategories.map((c) => {
+              return { id: c.id, label: c.label };
+            })}
+            title={t('expert_of')}
+            onDelete={(val) => {
+              if (isUpdating){
+                setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
+              }
+            }}
+            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category')} />}
+            value={data.categories}
+          />
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default AdminViewUser;
+
+AdminViewUser.getLayout = function getLayout(page: ReactElement) {
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
+};
+
+AdminViewUser.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, AdminViewUser.messages);
+
+  const { id } = context.query;
+
+  const user = await prisma.user.findUnique({
+    where: {
+      id: id as string
+    },
+    include: {
+      role: true,
+      ideas: true,
+      details: true,
+      Comment: true,
+      categories: true
+    }
+  });
+
+  if (!user) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
+  const roles = await prisma.role.findMany();
+  const categories = await prisma.category.findMany({where: {active: true}});
+
+  return {
+    props: {
+      messages,
+      roles,
+      categories,
+      user: {
+        ...user,
+        Comment: user.Comment.map((c) => ({
+          createdAt: c.createdAt.getTime()
+        })),
+        emailVerified: user.emailVerified?.getTime() ?? null,
+        createdAt: user.createdAt.getTime(),
+        updatedAt: user.updatedAt.getTime(),
+        ideas: user.ideas.map((i) => ({
+          ...i,
+          createdAt: i.createdAt.getTime(),
+          updatedAt: i.updatedAt.getTime()   
+        })),
+      }
+    }
+  };
+}

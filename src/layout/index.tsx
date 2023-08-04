@@ -1,38 +1,60 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { LAYOUT, type Props } from '@/constants';
+import { GUARDS, LAYOUT, type Props } from '@/constants';
 import AdminGuard from '@/utils/route-guard/AdminGuard';
 import AuthGuard from '@/utils/route-guard/AuthGuard';
 import GuestGuard from '@/utils/route-guard/GuestGuard';
 import CmsLayout from '@/layout/CmsLayout';
 import MainLayout from '@/layout/MainLayout';
 import MinimalLayout from '@/layout/MinimalLayout';
+import BackofficeGuard from '@/utils/route-guard/BackofficeGuard';
+import CmsGuard from '@/utils/route-guard/CmsGuard';
+import { type ReactElement } from 'react';
+import CookieConsentComponent from '@/components/ui-component/CookieConsentComponent';
 
-export default function Layout({ variant = LAYOUT.main, children }: Props) {
+const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
+  return <>{children}</>
+}
+
+const getGuard = (guard: string) => {
+  const guardComponents = {
+    [GUARDS.AUTH]: AuthGuard,
+    [GUARDS.ADMIN]: AdminGuard,
+    [GUARDS.BACKOFFICE]: BackofficeGuard,
+    [GUARDS.CMS]: CmsGuard,
+  }
+
+  return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard
+}
+
+export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS.AUTH }: Props) {
+
+  const GuardComponent = getGuard(guard)
+
   const layouts = {
     [LAYOUT.minimal]: <MinimalLayout>{children}</MinimalLayout>,
     [LAYOUT.noauth]: (
       <GuestGuard>
-        <MinimalLayout unauthorized>{children}</MinimalLayout>
+        <MinimalLayout unauthorized>{children}<CookieConsentComponent/></MinimalLayout>
       </GuestGuard>
     ),
     [LAYOUT.main]: (
       <AuthGuard>
-        <MainLayout>{children}</MainLayout>
+        <MainLayout withMenu withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.widgets]: (
       <AuthGuard>
-        <MainLayout widgets>{children}</MainLayout>
+        <MainLayout widgets>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.cms]: (
-      <AdminGuard>
-        <CmsLayout>{children}</CmsLayout>
-      </AdminGuard>
+      <GuardComponent>
+        <CmsLayout>{children}<CookieConsentComponent/></CmsLayout>
+      </GuardComponent>
     )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;
   return layouts[variant]!;
 }
 
-Layout.messages = ['Layout', ...MainLayout.messages];
+Layout.messages = ['Header', 'Layout', 'Cookie', ...MainLayout.messages];

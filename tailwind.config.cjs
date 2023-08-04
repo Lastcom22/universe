@@ -7,14 +7,20 @@ const config = {
   theme: {
     extend: {
       colors: {
+        primaryLight: '#1ed1d8',
         primary: '#1CAFB5',
+        primaryDark: '#14777b',
+        primaryDarker: '#0f585b',
+        secondaryLight: '#ff4c17',
         secondary: '#ce3e13',
+        secondaryDark: '#aa3411',
+        secondaryDarker: '#76250d',
         background: '#f5f5f5'
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']
       }
-      
+
     }
   },
   plugins: [
@@ -25,13 +31,13 @@ const config = {
       addBase({
         h1: { fontSize: theme('fontSize.xl') },
         h3: { fontSize: theme('fontSize.lg') },
-        p: { fontSize: theme('fontSize.sm')}
+        p: { fontSize: theme('fontSize.sm') }
       });
       addComponents({
         '.btn': {
           fontWeight: '600'
         },
-        '.label-text': {
+        '.label-text-xs': {
           fontSize: '10px'
         },
         'h1': {
@@ -49,7 +55,10 @@ const config = {
         },
         'h5': {
           fontSize: '0.87rem',
-        }
+        },
+        '.ideation-top': {
+          top: '76px',
+        },
       });
     })
   ]

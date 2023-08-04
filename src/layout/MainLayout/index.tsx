@@ -3,10 +3,55 @@ import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
 import { lazy, Suspense, type ReactNode } from 'react';
 import Loader from '@/components/ui-component/Loader';
+import pageMenu from '@/menu-items/idea-menu';
+import { useTranslations } from 'next-intl';
+import Button from '@/components/ui-component/Button';
+import Link from 'next/link';
+import Footer from '@/components/ui-component/Footer';
+import { useRouter } from 'next/router';
+import SubMenuMobile from '@/components/ui-component/SubMenuMobile';
+import React from 'react';
 
 const Widgets = lazy(() => import('@/components/widgets'));
 
-const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: boolean }) => {
+const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
+  const t = useTranslations("Header.menu");
+  const list = [{ title: "cms.users", link: "/" }, { title: "cms.ideas", link: "/" }, { title: "cms.categories", link: "/" }, { title: "cms.comments", link: "/" }, { title: "cms.expert-area", link: "/" }, { title: "cms.cms", link: "/" }, { title: "cms.config", link: "/" }]
+
+  const router = useRouter();
+  return (
+    <>
+      <div className='flex gap-4 text-sm w-full justify-center bg-slate-200 p-4'>
+        <div className="flex gap-4 text-sm w-2/3 justify-center">
+          {pageMenu.children?.map((item) => {
+            return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
+          })}
+        </div>
+        <div className='flex justify-end'>
+          <Button classButton='max-sm:hidden' label={t("share_idea")} onClick={() => { router.push('/ideas/create').catch((err) => console.log(err)) }} />
+        </div>
+
+
+
+        <div className='w-full flex justify-center lg:hidden '>
+          <SubMenuMobile list={list} />
+        </div>
+      </div>
+    </>
+  );
+};
+
+const MainLayout = ({
+  children,
+  widgets,
+  withMenu,
+  withCmsMenu
+}: {
+  children: ReactNode;
+  widgets?: boolean;
+  withMenu?: boolean;
+  withCmsMenu?: boolean;
+}) => {
   return (
     <>
       <Head>
@@ -15,23 +60,33 @@ const MainLayout = ({ children, widgets }: { children: ReactNode; widgets?: bool
         <link rel="icon" href="/favicon.png" />
       </Head>
       <div className="m-auto w-full">
-        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0} classes={{root: "z-40"}}>
+        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-white" elevation={0} classes={{ root: 'z-40' }}>
           <Toolbar sx={{ p: '10px' }}>
             <Header />
           </Toolbar>
         </AppBar>
+        <div className='fixed ideation-top w-full z-10 mb-10'>
+          {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
+        </div>
         {widgets && (
           <Suspense fallback={<Loader />}>
             <Widgets />
           </Suspense>
         )}
-        <main className="flex min-h-screen flex-col items-center bg-background">
-          <div className="container mt-20 flex flex-col items-center justify-center gap-12 px-4 py-16 max-w-6xl">{children}</div>
-        </main>
+        {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
+          <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 py-16">
+
+            <div className='w-full'>
+              <div className="mt-16">{children}</div>
+            </div>
+
+          </div>
+        </main>)}
       </div>
+      <Footer />
     </>
   );
 };
 
 export default MainLayout;
-MainLayout.messages = ['MainLayout', 'Header'];
+MainLayout.messages = ['MainLayout', 'Footer', ...Header.messages];

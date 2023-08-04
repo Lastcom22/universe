@@ -51,7 +51,7 @@ const CreatePermission = ({ toggleToast, checkPermission }: WithSnackbarProps & 
         rolesId: selectedRoles,
         usersId: autoCompleteUser.map((x) => x.id)
       })
-      .then((permission) => router.push(`/permissions/${permission.id}/view`))
+      .then((permission) => router.push(`/admin/config/permissions/${permission.id}/view`))
       .catch((err) => {
         toggleToast(t('create_permission_error'));
         console.log(err);

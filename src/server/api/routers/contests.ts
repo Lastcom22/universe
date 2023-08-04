@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { ContestVisibility } from '@prisma/client';
+import createObjectLog from '@/utils/logs/createObjectLog';
 
 const zDatesFilter = {
   startDate: z
@@ -41,7 +42,7 @@ export const contestRouter = createTRPCRouter({
     )
     .query(({ ctx, input }) => {
       return ctx.prisma.contest.findMany({
-        where: input?.filters,
+        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
         include: {
           contestInfo: true,
           ideas: {
@@ -126,7 +127,7 @@ export const contestRouter = createTRPCRouter({
         endDate: z.date()
       })
     )
-    .mutation(({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       const { roomId, categories, languagesInfo, ...data } = input;
 
       const contest = {
@@ -137,12 +138,12 @@ export const contestRouter = createTRPCRouter({
         contestInfo: {
           createMany: {
             data: languagesInfo.map((lang) => {
-              return { 
-                  languageId: lang.languageId, 
-                  title: lang.info.title || '', 
-                  description: lang.info.description || '',
-                  additionalInformation: lang.info.additionalInformation || '' 
-                };
+              return {
+                languageId: lang.languageId,
+                title: lang.info.title || '',
+                description: lang.info.description || '',
+                additionalInformation: lang.info.additionalInformation || ''
+              };
             })
           }
         }
@@ -159,8 +160,92 @@ export const contestRouter = createTRPCRouter({
               }
             }
           : contest;
+      return ctx.prisma.$transaction(async (tx) => {
+        const contestCreated = await tx.contest.create({ data: contestWithRoom });
+        await createObjectLog({
+          tx: tx,
+          oldFields: '',
+          newFields: JSON.stringify(contestCreated),
+          objectId: contestCreated.id,
+          objectType: 'Contest',
+          userId: ctx.session.user.id
+        }).catch((err) => console.log(err));
+        return contestCreated;
+      });
+    }),
+  update: protectedProcedure
+    .input(
+      z.object({
+        languagesInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              title: z.string().optional(),
+              description: z.string().optional(),
+              additionalInformation: z.string().optional()
+            })
+          })
+        ),
+        privateIdeation: z.boolean(),
+        image: z.string().optional(),
+        legalBases: z.string().optional(),
+        roomId: z.string().optional(),
+        categories: z.array(z.string()),
+        visibility: z.enum([ContestVisibility.PUBLIC, ContestVisibility.PRIVATE]).optional(),
+        startDate: z.date(),
+        voteDate: z.date().optional(),
+        deliberationDate: z.date().optional(),
+        endDate: z.date(),
+        id: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { roomId, categories, languagesInfo, id, ...data } = input;
 
-      return ctx.prisma.contest.create({ data: contestWithRoom });
+      const contest = {
+        ...data,
+        categories: {
+          connect: categories.map((c) => ({ id: c }))
+        },
+        contestInfo: {
+          createMany: {
+            data: languagesInfo.map((lang) => {
+              return {
+                languageId: lang.languageId,
+                title: lang.info.title || '',
+                description: lang.info.description || '',
+                additionalInformation: lang.info.additionalInformation || ''
+              };
+            })
+          }
+        }
+      };
+
+      const contestWithRoom =
+        roomId !== undefined && roomId !== ''
+          ? {
+              ...contest,
+              room: {
+                connect: {
+                  id: roomId
+                }
+              }
+            }
+          : contest;
+      return ctx.prisma.$transaction(async (tx) => {
+        const contestDb = await tx.contest.findUnique({ where: { id: id } });
+        await tx.contestToLanguage.deleteMany({ where: { contestId: id } });
+        const contestUpdated = await tx.contest.update({ data: contestWithRoom, where: { id: id } });
+        await createObjectLog({
+          tx: tx,
+          oldFields: JSON.stringify(contestDb),
+          newFields: JSON.stringify(contestUpdated),
+          objectId: contestUpdated.id,
+          objectType: 'Contest',
+          userId: ctx.session.user.id
+        }).catch((err) => console.log(err));
+        return contestUpdated;
+      });
     }),
   delete: protectedProcedure
     .input(
@@ -169,6 +254,17 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      return ctx.prisma.contest.delete({ where: { id: input.id } });
+      return ctx.prisma.$transaction(async (tx) => {
+        const deleted = tx.contest.update({ data: { active: false }, where: { id: input.id } });
+        await createObjectLog({
+          tx: tx,
+          oldFields: { id: input.id },
+          newFields: { id: 'deleted' },
+          objectId: input.id,
+          objectType: 'Contest',
+          userId: ctx.session.user.id
+        }).catch((err) => console.log(err));
+        return deleted;
+      });
     })
 });

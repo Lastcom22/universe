@@ -1,6 +1,7 @@
 import type { User, Idea, Comment } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
@@ -8,7 +9,7 @@ import { useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import { CircularProgress } from '@mui/material';
 import * as React from 'react';
-
+import NameWithInitial from '../NameWithInitial';
 export type CommentIdeaView = Comment & {
   user: User;
   idea: Idea;
@@ -18,7 +19,7 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const t = useTranslations('IdeaComment');
 
   const [open, setOpen] = React.useState(false);
-  const [isDeleting, setIsDeleting] = React.useState(false)
+  const [isDeleting, setIsDeleting] = React.useState(false);
 
   const { data } = useSession();
   const user = data?.user;
@@ -34,20 +35,19 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const doDelete = () => {
     handleClose();
     const commentId = comment.id;
-    const ideaId = comment.ideaId
+    const ideaId = comment.ideaId;
 
-    setIsDeleting(true)
-    deleteComment({commentId, ideaId})
-        .catch(() => console.error("refetch error"))
-        .finally(() => {
-          setIsDeleting(false)
-        })
-    
+    setIsDeleting(true);
+    deleteComment({ commentId, ideaId })
+      .catch(() => console.error('refetch error'))
+      .finally(() => {
+        setIsDeleting(false);
+      });
   };
 
-  const deleteComment = async ({commentId, ideaId}: { commentId: string, ideaId: string}) => {
-    await deleteCommentMutate.mutateAsync({commentId: commentId, ideaId: ideaId })
-  }
+  const deleteComment = async ({ commentId, ideaId }: { commentId: string; ideaId: string }) => {
+    await deleteCommentMutate.mutateAsync({ commentId: commentId, ideaId: ideaId });
+  };
 
   return (
     <>
@@ -56,12 +56,14 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
         open={open}
         closeModal={handleClose}
         onConfirm={doDelete}
-        messageDialog={t("comment-delete-message")}
-        textButton={t("comment-delete-button")}
+        messageDialog={t('comment-delete-message')}
+        textButton={t('comment-delete-button')}
       />
       <div className="mt-10">
         <div className="flex flex-row">
-          <div className="m-1 h-20 w-20 rounded-full bg-teal-600 py-5 text-center text-2xl text-white">A</div>
+          <div className="m-1 rounded-full  text-center text-xl text-white max-sm:py-4">
+            <NameWithInitial onlyInitial name={user?.name ?? ''} />
+          </div>
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
             <div className="mb-2 flex flex-row">
               <div className="items-start text-secondary">{comment?.user?.name}</div>
@@ -70,23 +72,21 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
             <hr />
             <div className="mt-2">
               <p>{comment?.body}</p>
-              </div>
-              <div className='flex flex-row justify-end'>
-                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
-                  {isDeleting &&
-                    <span className="m-1 justify-end">
-                      <CircularProgress size={15} />
-                    </span>
-                  }
-                  {comment.userId == user?.id && 
-                    <FontAwesomeIcon icon={faTrash} size="xs" className="ml-auto mt-2 text-secondary" />
-                  }
-                </p>
-                <p className="hover:cursor-pointer">
-                  {comment.userId !== user?.id && 
-                      <FontAwesomeIcon icon={faTriangleExclamation} size="xs" className="ml-auto mt-2 text-secondary" />
-                  }
-                  </p>
+            </div>
+            <div className="flex flex-row justify-end">
+              <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                {isDeleting && (
+                  <span className="m-1 justify-end">
+                    <CircularProgress size={15} />
+                  </span>
+                )}
+                {comment.userId == user?.id && <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />}
+              </p>
+              <p className="hover:cursor-pointer">
+                {comment.userId !== user?.id && (
+                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
+                )}
+              </p>
             </div>
           </div>
         </div>

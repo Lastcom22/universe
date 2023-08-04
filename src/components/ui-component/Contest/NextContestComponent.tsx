@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faCalendar, faLightbulb, faComment } from '@fortawesome/free-solid-svg-icons';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
 import { type ContestProps } from '@/components/contest/DetailContest';
@@ -29,18 +30,18 @@ const NextContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
         <Link href={`/contests/${contest?.id ?? ''}/view`}>
           <div className="relative h-48 overflow-hidden opacity-60">
             <div className="absolute top-5 rounded">
-              <FontAwesomeIcon icon={faTrophy} size="sm" className="ml-4 bg-slate-500 p-3 text-white" />
+              <FontAwesomeIcon icon={faTrophy as IconProp} size="sm" className="ml-4 bg-slate-500 p-3 text-white" />
             </div>
             {contest.visibility === ContestVisibility.PRIVATE && (
               <div className="absolute top-5 bottom-5 right-4">
-                <span className="label-text rounded bg-primary p-2 text-white">
-                  <FontAwesomeIcon icon={faLock} /> {t('private')}
+                <span className="label-text-xs rounded bg-primary p-2 text-white">
+                  <FontAwesomeIcon icon={faLock as IconProp} /> {t('private')}
                 </span>
               </div>
             )}
             {contest.room && (
               <div className="absolute top-5  right-20 rounded">
-                <FontAwesomeIcon icon={faComment} size="sm" className="ml-4 bg-primary p-2 text-white" title={roomInfo?.name} />
+                <FontAwesomeIcon icon={faComment as IconProp} size="sm" className="ml-4 bg-primary p-2 text-white" title={roomInfo?.name} />
               </div>
             )}
             <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />
@@ -48,13 +49,13 @@ const NextContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
           <h3 className="h-12 px-3 py-2 text-secondary">{contestInfo?.title}</h3>
         </Link>
         <div className="py-5 pl-3 text-xs text-primary">
-          <FontAwesomeIcon icon={faCalendar} size="xs" className="m-auto" />
+          <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto" />
           <span>
             {daysLeft} {t('contest-days-left')}
           </span>
         </div>
         <div className="border-t-2 border-t-sky-500 bg-slate-100 py-3 px-3 text-sm">
-          <FontAwesomeIcon icon={faLightbulb} size="xs" className="m-auto" />
+          <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" className="m-auto" />
           <span> {t('next-concurso-ideas')}</span>
         </div>
       </div>

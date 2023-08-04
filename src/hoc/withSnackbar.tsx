@@ -15,6 +15,7 @@ const withSnackbar = <P extends object>(WrappedComponent: React.ComponentType<P>
 
     const toggleToast = useCallback(
       () => (msg: string, sev?: AlertColor) => {
+        console.log("seteando state")
         setState({ open: true, message: msg, severity: sev ?? 'error' });
       },
       []
@@ -22,7 +23,6 @@ const withSnackbar = <P extends object>(WrappedComponent: React.ComponentType<P>
 
     return (
       <>
-        <WrappedComponent {...(props as P)} toggleToast={toggleToast} />
         <Snackbar
           open={state.open}
           autoHideDuration={6000}
@@ -33,6 +33,7 @@ const withSnackbar = <P extends object>(WrappedComponent: React.ComponentType<P>
             {state.message}
           </Alert>
         </Snackbar>
+        <WrappedComponent {...(props as P)} toggleToast={toggleToast} />
       </>
     );
   };

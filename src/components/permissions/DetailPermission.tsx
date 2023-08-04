@@ -9,6 +9,7 @@ import { CircularProgress } from '@mui/material';
 import { useState } from 'react';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 function DetailPermission({ checkPermission }: WithPermissionProps) {
   const router = useRouter();
@@ -18,7 +19,7 @@ function DetailPermission({ checkPermission }: WithPermissionProps) {
   const { data: permission, isLoading } = api.permission.get.useQuery({ id: idPermission });
 
   const changeView = (id: string) => {
-    void router.push(`/permissions/${id}/update`);
+    void router.push(`/admin/config/permissions/${id}/update`);
   };
 
   const [open, setOpen] = useState(false);
@@ -93,7 +94,7 @@ function DetailPermission({ checkPermission }: WithPermissionProps) {
                 </div>
                 <div className="grow-0">
                   <FontAwesomeIcon
-                    icon={faPencil}
+                    icon={faPencil as IconProp}
                     size="xs"
                     className="p-2 text-secondary hover:shadow-lg"
                     onClick={() => changeView(permission?.id ?? '')}
@@ -106,7 +107,7 @@ function DetailPermission({ checkPermission }: WithPermissionProps) {
                         <CircularProgress size={15} />
                       </span>
                     )}
-                    <FontAwesomeIcon icon={faTrash} size="xs" className="p-2 text-secondary hover:shadow-lg" />
+                    <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="p-2 text-secondary hover:shadow-lg" />
                   </p>
                 </div>
               </div>

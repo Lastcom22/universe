@@ -13,10 +13,11 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 import * as React from 'react';
 import FormCommentContribution from '@/components/ui-component/IdeaComment/formCommentContribution';
+import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
 
 const TAKE = 3;
 
-const IdeaComment = ({ idea }: { idea: IdeaView }) => {
+const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
   const [value, setValue] = useState('1');
   const [isPosting, setIsPosting] = useState(false);
@@ -44,7 +45,7 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
     setCount(count)
     
     const newParsed = comments.reduce(
-      (acc, comment) => {
+      (acc, comment: CommentIdeaView) => {
         return {
           comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])],
           contributions: [...acc.contributions, ...(comment.isContribution ? [comment] : [])]
@@ -69,8 +70,7 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
   };
 
   const postComment = async ({ comment, isContribution }: { comment: string; isContribution: boolean }) => {
-    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id });
-    await refetch();
+    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id }).then((val)=>{sendNotifications(); return val}).then(()=>refetch())
   };
 
   const handleSubmit = (e: React.SyntheticEvent) => {
@@ -94,7 +94,7 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
   return (
     <>
       {parsedComments?.contributions?.map((contribution, i) => {
-        return <ContributionView key={i} comment={contribution} />;
+        return <ContributionView key={`contribution-${i}`} comment={contribution} />;
       })}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
@@ -142,7 +142,7 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
       </div>
       <div>
         {parsedComments?.comments?.map((comment, i) => {
-          return <CommentView key={i} comment={comment} />;
+          return <CommentView key={`comment-${i}`} comment={comment} />;
         })}
         <div className='flex justify-center mb-7 mt-7'>
             {isLoading && <CircularProgress size={20} />}
@@ -153,4 +153,4 @@ const IdeaComment = ({ idea }: { idea: IdeaView }) => {
   );
 };
 
-export default IdeaComment;
+export default withNotification(IdeaComment);

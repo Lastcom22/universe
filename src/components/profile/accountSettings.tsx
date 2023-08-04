@@ -1,10 +1,19 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import InputText from '@/components/ui-component/InputText';
 import { api } from '@/utils/api';
-import { type User, type UserDetails } from '@prisma/client';
-import { useEffect, useReducer } from 'react';
+import { ExtraFieldType, type User, type UserDetails } from '@prisma/client';
+import { useEffect, useReducer, useState } from 'react';
 import Button from '@/components/ui-component/Button';
-
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import { useTranslations } from 'next-intl';
+import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
+interface ExtraFieldsCreate {
+  userExtraFieldId: string,
+  value: string,
+  type: ExtraFieldType,
+  userId: string,
+  id: string
+}
 interface UserState {
   email?: string;
   details?: Partial<UserDetails>;
@@ -52,7 +61,8 @@ interface Props {
   user?: User & { details: UserDetails | null };
 }
 
-const AccountSettings = ({ user }: Props) => {
+const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
+  const t = useTranslations('Edit');
   const [state, dispatch] = useReducer(reducer, {
     email: '',
     details: {}
@@ -60,16 +70,35 @@ const AccountSettings = ({ user }: Props) => {
 
   const updateUser = api.users.update.useMutation();
 
+  const { data: userExtraFields } = api.userExtraField.getAll.useQuery();
+  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromUser.useQuery({ userId: user?.id ?? '' })
+
+  const [ extraField ,setExtraField ] = useState<ExtraFieldsCreate[]>([]);
+
+  useEffect(() => {
+    if (valuesExtraFromIdeas) {
+      setExtraField(valuesExtraFromIdeas?.map((val) => { return { userExtraFieldId: val.userExtraFieldId, id: val.id, userId: val.userId , value: val.value, type: userExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type } as ExtraFieldsCreate }))
+    }
+  }, [valuesExtraFromIdeas, userExtraFields])
+
   const doSave = () => {
-    updateUser.mutate({
+    updateUser.mutateAsync({
       id: user!.id,
       email: state.email,
       details: {
         firstName: state.details?.firstName ?? '',
         firstLastName: state.details?.firstLastName ?? '',
         secondLastName: state.details?.secondLastName ?? ''
-      }
-    });
+      },
+      extraFields: extraField.map((extra) => {
+        return {
+          id: extra.id,
+          userExtraFieldId: extra.userExtraFieldId,
+          userId: extra.userId,
+          value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
+        }
+      })
+    }).catch((err) => toggleToast(err as string))
   };
 
   useEffect(() => {
@@ -97,41 +126,58 @@ const AccountSettings = ({ user }: Props) => {
 
   return (
     <>
-      <InputText id={'user-username-inpt'} title="Nombre de usuario" type={'text'} required defaultValue={user?.name ?? ''} disabled />
+      <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={user?.name ?? ''} disabled />
       <InputText
+      className='max-sm: justify-center'
         id={'user-email-inpt'}
-        title="Correo electrónico"
+        title={t('email')}
         type={'email'}
         required
         defaultValue={state?.email ?? ''}
         onChange={updateEmail}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-firstName-inpt'}
-        title="Nombre"
+        title={t('name')}
         type={'text'}
         defaultValue={state?.details?.firstName ?? ''}
         onChange={updateName}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-firstLastName-inpt'}
-        title="Primer Apellido"
+        title={t('lastname')}
         type={'text'}
         defaultValue={state?.details?.firstLastName ?? ''}
         onChange={updateFirstLastName}
       />
       <InputText
+      className='max-sm: justify-center'
         id={'user-secondLastName-inpt'}
-        title="Segundo Apellido"
+        title={t('second-lastname')}
         type={'text'}
         defaultValue={state?.details?.secondLastName ?? ''}
         onChange={updateSecondLastName}
       />
+      {user && userExtraFields?.map((extra) => {
+            <ExtraFieldDisplay
+            options={extra.options ?? ''}
+            id={extra.id}
+            key={`extraField-${extra.id}`}
+            type={extra.type}
+            title={extra.title}
+            require={extra.required}
+            onChange={(value) => setExtraField((prev) => [...prev.filter(it => it.userExtraFieldId !== extra.id), { userExtraFieldId: extra.id, userId: user.id, id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '', value: value as string, type: extra.type }])}
+            placeholder={extra.placeholder ?? ''}
+            value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value ?? ''} />
+          })}
       <div className="flex w-full justify-end">
-        <Button classButton='text-white' label="Guardar cambios" onClick={doSave} />
+        <Button classButton='text-white' label={t('save')} onClick={doSave} />
       </div>
+      
     </>
   );
 };
 
-export default AccountSettings;
+export default withSnackbar(AccountSettings);

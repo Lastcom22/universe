@@ -9,7 +9,9 @@ import NextContestComponent from '@/components/ui-component/Contest/NextContestC
 import Button from '@/components/ui-component/Button';
 import { type ContestProps } from '@/components/contest/DetailContest';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type WithLanguageProps } from '@/hof/withLanguage';
+import Link from 'next/link';
 
 interface Props {
   loading: boolean;
@@ -35,7 +37,8 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
           };
         },
         { active: [] as ContestProps[], past: [] as ContestProps[], next: [] as ContestProps[] }
-      )},
+      )
+    },
     [details, status]
   );
 
@@ -52,20 +55,26 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
   return (
     <>
       <div>
+
         <div className="mb-8 grid grid-cols-3 gap-12">
           {filterStatus?.map((st) => {
             return (
               <Button
                 key={st.value}
                 label={st.text}
-                iconLeft={status.includes(st.value)? faTimes : undefined}
+                iconLeft={status.includes(st.value) ? faTimes as IconProp : undefined}
                 primary
-                classButton={`${status.includes(st.value) ? 'bg-primary text-white border-black' : 'bg-white text-black'}`} 
+                classButton={`${status.includes(st.value) ? 'bg-primary text-white border-black' : 'bg-white text-black'}`}
                 onClick={() => {
                   filterStatusChange(st.value);
-                }}/>
+                }} />
             );
           })}
+        </div>
+        <div className='w-full flex justify-end'>
+          <Link href={'/contests/create'}>
+            <Button label={t('buttonLink')} classButton='text-white my-4 ' />
+          </Link>
         </div>
         {loading && <>...</>}
         {!loading && (
@@ -73,7 +82,7 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
             {separatedContests?.active && separatedContests?.active.length > 0 && (
               <div>
                 <h1 className="mb-4">{t('active-contest')}</h1>
-                <div className={`grid w-full gap-x-4 gap-y-12 ${separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                <div className={`grid w-full gap-x-4 gap-y-12 max-sm:grid-cols-1 ${separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
                   {separatedContests?.active.map((contest) => {
                     return (
                       <PresentContestComponent
@@ -90,9 +99,9 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
             {separatedContests?.next && separatedContests?.next.length > 0 && (
               <div>
                 <h1 className="my-4">{t('planned-contest')}</h1>
-                <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12">
+                <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
                   {separatedContests?.next.map((contest) => {
-                    return <NextContestComponent key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId}/>;
+                    return <NextContestComponent key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />;
                   })}
                 </div>
               </div>
@@ -100,9 +109,9 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
             {separatedContests?.past && separatedContests?.past.length > 0 && (
               <div>
                 <h1 className="my-4">{t('finished-contest')}</h1>
-                <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
+                <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
                   {separatedContests?.past.map((contest) => {
-                    return <PastContestComponent key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId}/>;
+                    return <PastContestComponent key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />;
                   })}
                 </div>
               </div>

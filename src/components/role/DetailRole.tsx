@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import Loader from '@/components/ui-component/Loader';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import { faPencil } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
@@ -17,7 +18,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
   const { data: roleData, isLoading } = api.role.get.useQuery({ id: idRole });
 
   const goToUpdate = (id: string) => {
-    void router.push(`/role/${id}/update`);
+    void router.push(`/admin/config/roles/${id}/update`);
   };
 
   const isAllowed = checkPermission('view_role');
@@ -42,7 +43,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
           <div className="flex h-full w-4/6 max-w-6xl flex-col gap-2 rounded-xl bg-white p-10 drop-shadow-lg">
             <div className="flex justify-between">
               <h1 className="text-teal-600">{roleData.name}</h1>
-              {isAllowedToUpdate && <ButtonCircle onlyOnceClick={false} icon={faPencil} active={false} onClick={() => goToUpdate(roleData.id)} />}
+              {isAllowedToUpdate && <ButtonCircle onlyOnceClick={false} icon={faPencil as IconProp} active={false} onClick={() => goToUpdate(roleData.id)} />}
             </div>
             <div className="mb-6">
               <h2 className="text-orange-500">{t('permission')}</h2>

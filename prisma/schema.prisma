@@ -41,33 +41,41 @@ model Session {
 }
 
 model User {
-  id                 String              @id @default(cuid())
-  name               String?
-  email              String?             @unique
-  emailVerified      DateTime?
-  image              String?
-  roleId             String?
-  role               Role?               @relation(fields: [roleId], references: [id])
-  permissions        Permission[]
-  anonymous          Boolean             @default(false)
-  confirmed          Boolean             @default(false)
-  isBlocked          Boolean             @default(false)
-  accounts           Account[]
-  Comment            Comment[]
-  createdByIdea      Idea[]              @relation("createdByIdea")
-  updatedByIdea      Idea[]              @relation("updatedByIdea")
-  subscriptions      IdeaSubscription[]
-  IdeaToUser         IdeaToUser[]
-  sessions           Session[]
-  technicalRevisions TechnicalRevision[]
-  details            UserDetails?
-  viabilityRevisions ViabilityRevision[]
-  ideas              Idea[]              @relation("ideaAuthors")
-  rooms              Room[]
-  categories         Category[]
-  languages          Language[]
-  roomInvitation     RoomInvitation[]
-  extraFields        ValueExtraField[]
+  id               String             @id @default(cuid())
+  name             String?
+  email            String?            @unique
+  emailVerified    DateTime?
+  image            String?
+  roleId           String?
+  role             Role?              @relation(fields: [roleId], references: [id])
+  permissions      Permission[]
+  anonymous        Boolean            @default(false)
+  confirmed        Boolean            @default(false)
+  isBlocked        Boolean            @default(false)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @default(now()) @updatedAt
+  accounts         Account[]
+  Comment          Comment[]
+  createdByIdea    Idea[]             @relation("createdByIdea")
+  updatedByIdea    Idea[]             @relation("updatedByIdea")
+  subscriptions    IdeaSubscription[]
+  IdeaToUser       IdeaToUser[]
+  sessions         Session[]
+  details          UserDetails?
+  ideas            Idea[]             @relation("ideaAuthors")
+  rooms            Room[]
+  categories       Category[]
+  languages        Language[]
+  roomInvitation   RoomInvitation[]
+  valueExtraFields ValueExtraField[]
+  notifications    NotificationUser[]
+  revisions        ExpertAnswer[]
+  totalKarma       Int                @default(0)
+  karmaHistoric    UserToKarma[]
+  ideaLogs         IdeaLog[]
+
+  objectLogs                ObjectLog[]
+  notificationsToBeNotified Notification[]
 }
 
 model UserDetails {
@@ -78,6 +86,10 @@ model UserDetails {
   userId         String  @unique
   language       String  @default("en")
   user           User    @relation(fields: [userId], references: [id])
+  bio            String?
+  web            String?
+  image          String?
+  country        String?
 }
 
 model VerificationToken {
@@ -147,6 +159,12 @@ model Idea {
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
+  valueExtraField   ValueExtraField[]
+  revisions         ExpertAnswer[]
+  ideaLogs          IdeaLog[]
+  featured          Boolean             @default(false)
+  duplicate         Boolean             @default(false)
+  active            Boolean             @default(true)
 }
 
 model IdeaToLanguage {
@@ -161,27 +179,15 @@ model IdeaToLanguage {
   language   Language @relation(fields: [languageId], references: [id])
 }
 
-model ViabilityRevision {
-  id        String @id @default(cuid())
-  revisorId String
-  revisor   User   @relation(fields: [revisorId], references: [id])
-}
-
-model TechnicalRevision {
-  id        String @id @default(cuid())
-  revisorId String
-  revisor   User   @relation(fields: [revisorId], references: [id])
-}
-
 model IdeaToUser {
   userId    String
   ideaId    String
-  createdAt DateTime            @default(now())
+  createdAt DateTime @default(now())
   hasLiked  Boolean
   hasView   Boolean
-  hasVoted  Boolean @default(false)
-  idea      Idea    @relation(fields: [ideaId], references: [id])
-  user      User    @relation(fields: [userId], references: [id])
+  hasVoted  Boolean  @default(false)
+  idea      Idea     @relation(fields: [ideaId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 
   @@id([userId, ideaId])
 }
@@ -201,17 +207,24 @@ model Comment {
   idea   Idea   @relation(fields: [ideaId], references: [id])
 
   createdAt DateTime @default(now())
+  active            Boolean             @default(true)
 }
 
 model Language {
-  id           String              @id @default(cuid())
-  name         String
-  abbreviation String @unique
-  ideas        Idea[]
-  ideasInfo    IdeaToLanguage[]
-  contestsInfo ContestToLanguage[]
-  roomsInfo    RoomToLanguage[]
-  users        User[]
+  id                   String                            @id @default(cuid())
+  name                 String
+  abbreviation         String                            @unique
+  active               Boolean                           @default(true)
+  ideas                Idea[]
+  ideasInfo            IdeaToLanguage[]
+  contestsInfo         ContestToLanguage[]
+  roomsInfo            RoomToLanguage[]
+  notificationsInfo    NotificationToLanguage[]
+  users                User[]
+  menuItems            CmsMenuItemTranslations[]
+  pageItems            PageItemToTranslation[]
+  repositoryCategories RepositoryCategoryToTranslation[]
+  footerItems          CmsFooterMenuItemTranslations[]
 }
 
 model IdeaTag {
@@ -247,6 +260,7 @@ model Contest {
   room             Room?               @relation(fields: [roomId], references: [id])
   ideas            IdeaToContest[]
   categories       Category[]
+  active            Boolean             @default(true)
 }
 
 model ContestToLanguage {
@@ -284,19 +298,21 @@ model Category {
   contests         Contest[]
   rooms            Room[]
   users            User[]
+  active            Boolean             @default(true)
 }
 
 model Room {
-  id             String           @id @default(cuid())
-  roomInfo       RoomToLanguage[]
-  contest        Contest[]
-  categories     Category[]
-  image          String?
-  access         RoomAccess
-  secret         Boolean          @default(false)
-  ideas          Idea[]
-  users          User[]
+  id              String           @id @default(cuid())
+  roomInfo        RoomToLanguage[]
+  contest         Contest[]
+  categories      Category[]
+  image           String?
+  access          RoomAccess
+  secret          Boolean          @default(false)
+  ideas           Idea[]
+  users           User[]
   roomInvitations RoomInvitation[]
+  active            Boolean             @default(true)
 }
 
 model RoomInvitation {
@@ -309,6 +325,8 @@ model RoomInvitation {
 
   room   Room   @relation(fields: [roomId], references: [id])
   roomId String
+
+  managed Boolean @default(false)
 }
 
 model RoomToLanguage {
@@ -348,6 +366,9 @@ model UserExtraField {
   identification String
   description    String
   required       Boolean
+  options        String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now()) @updatedAt
 }
 
 model IdeaExtraField {
@@ -355,21 +376,147 @@ model IdeaExtraField {
   title          String
   value          ValueExtraField[]
   type           ExtraFieldType
-  placeholder    String
+  placeholder    String?
   identification String
   description    String
+  options        String?
   required       Boolean
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now()) @updatedAt
 }
 
 model ValueExtraField {
-  id               String         @id @default(cuid())
+  id               String          @id @default(cuid())
   value            String
-  userExtraField   UserExtraField @relation(fields: [userExtraFieldId], references: [id])
-  userExtraFieldId String
-  ideaExtraField   IdeaExtraField @relation(fields: [ideaExtraFieldId], references: [id])
-  ideaExtraFieldId String
-  user             User           @relation(fields: [userId], references: [id])
-  userId           String
+  userExtraField   UserExtraField? @relation(fields: [userExtraFieldId], references: [id])
+  userExtraFieldId String?
+  ideaExtraField   IdeaExtraField? @relation(fields: [ideaExtraFieldId], references: [id])
+  ideaExtraFieldId String?
+  user             User?           @relation(fields: [userId], references: [id])
+  userId           String?
+  idea             Idea?           @relation(fields: [ideaId], references: [id])
+  ideaId           String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @default(now()) @updatedAt
+}
+
+model Cities {
+  id        String @id @default(cuid())
+  name      String
+  country   String
+  latitude  String
+  longitude String
+}
+
+model Tags {
+  id    String @id @default(cuid())
+  name  String
+  color String
+}
+
+model Karma {
+  id         String        @id @default(cuid())
+  name       String
+  value      Int
+  code       String
+  userKarmas UserToKarma[]
+}
+
+model UserToKarma {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation(fields: [userId], references: [id])
+  karmaId String
+  karma   Karma  @relation(fields: [karmaId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model IdeaLog {
+  id String @id @default(cuid())
+
+  ideaId String
+  idea   Idea   @relation(fields: [ideaId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  oldFields Json
+  newFields Json
+
+  date DateTime @default(now())
+}
+
+model ObjectLog {
+  id String @id @default(cuid())
+
+  objectId   String
+  objectType String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  oldFields Json
+  newFields Json
+
+  date DateTime @default(now())
+}
+
+model Notification {
+  id String @id @default(cuid())
+
+  active            Boolean             @default(true)
+
+  name      String
+  code      NotificationCode
+  userQuery Json
+
+  oneTimeNotification Boolean
+  
+  users User[]
+
+  info NotificationToLanguage[]
+  sent NotificationUser[]
+  
+}
+
+model NotificationToLanguage {
+  id String @id @default(cuid())
+
+  defaultText      String
+  defaultEmailText String
+  defaultSubject   String
+  defaultLink      String
+
+  notificationId String
+  notification   Notification @relation(fields: [notificationId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
+}
+
+model NotificationUser {
+  id String @id @default(cuid())
+
+  createdAt DateTime @default(now())
+
+  seen   Boolean   @default(false)
+  seenAt DateTime?
+
+  sent        Boolean   @default(false)
+  sentAt      DateTime?
+  sendingDate DateTime?
+
+  text         String
+  link         String
+  emailSubject String
+  emailText    String
+
+  notificationId String
+  notification   Notification @relation(fields: [notificationId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
 }
 
 enum ContestVisibility {
@@ -404,4 +551,255 @@ enum RoomAccess {
   DIRECT
   PETITION
   INVITATION
+}
+
+enum NotificationCode {
+  AcceptedContributionOnIdea
+  AddedAsAuthorOnIdea
+  CreateCommentOnIdeaForSubscriber
+  CreateFollower
+  CreateIdeaByFollowed
+  CreateIdeaInRoom
+  DeleteAbuseReportOnComment
+  DeleteAbuseReportOnIdea
+  DeleteAbuseReportOnUser
+  IAbandonedRoom
+  ReceiveCommentOnIdea
+  ReceiveContributionOnIdea
+  ReceiveVoteOnIdea
+  RoomAccessRequestAdded
+  RoomAccessRequestRejected
+  RoomMembershipForYouAdded
+  UpdateIdeaByFollowed
+  UpdateIdeaForSubscriber
+  UpdateIdeaForExperts
+}
+
+// ADMIN CMS
+
+model Widget {
+  id    String         @id @default(cuid())
+  name  String
+  label String?
+  pages PageToWidget[]
+}
+
+enum PageTypes {
+  PAGE
+  REPOSITORY
+}
+
+model Page {
+  id    String  @id @default(cuid())
+  title String
+  path  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  type PageTypes @default(PAGE)
+
+  widgets         PageToWidget[]
+  repositoryItems PageRepositoryItem[]
+  categories      PageRepositoryCategory[]
+  active            Boolean             @default(true)
+}
+
+enum PageRepositoryItemType {
+  LINK
+  ATTACHMENT
+}
+
+model PageRepositoryItem {
+  id String @id @default(cuid())
+
+  image    String?
+  position Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  pageId String
+  page   Page   @relation(fields: [pageId], references: [id])
+
+  type PageRepositoryItemType @default(LINK)
+
+  attachments  PageRepositoryItemAttachment[]
+  translations PageItemToTranslation[]
+  categories   PageRepositoryItemCategory[]
+  active            Boolean             @default(true)
+}
+
+model PageRepositoryItemCategory {
+  itemId     String
+  item       PageRepositoryItem     @relation(fields: [itemId], references: [id])
+  categoryId String
+  category   PageRepositoryCategory @relation(fields: [categoryId], references: [id])
+
+  @@id([itemId, categoryId])
+}
+
+model PageRepositoryCategory {
+  id              String                            @id @default(cuid())
+  translations    RepositoryCategoryToTranslation[]
+  pageId          String
+  page            Page                              @relation(fields: [pageId], references: [id])
+  repositoryItems PageRepositoryItemCategory[]
+  active            Boolean             @default(true)
+}
+
+model RepositoryCategoryToTranslation {
+  categoryId String
+  category   PageRepositoryCategory @relation(fields: [categoryId], references: [id])
+  langId     String
+  lang       Language               @relation(fields: [langId], references: [id])
+  title      String
+
+  @@id([categoryId, langId])
+}
+
+model PageItemToTranslation {
+  itemId   String
+  pageItem PageRepositoryItem @relation(fields: [itemId], references: [id])
+  langId   String
+  lang     Language           @relation(fields: [langId], references: [id])
+  title    String
+  body     String
+  url      String?
+
+  @@id([itemId, langId])
+}
+
+model PageRepositoryItemAttachment {
+  id String @id @default(cuid())
+
+  name String
+  size String
+  type String
+  path String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  itemId String
+  item   PageRepositoryItem @relation(fields: [itemId], references: [id])
+}
+
+model PageToWidget {
+  pageId   String
+  page     Page   @relation(fields: [pageId], references: [id])
+  widgetId String
+  widget   Widget @relation(fields: [widgetId], references: [id])
+  content  Json
+  position Int    @default(0)
+
+  @@id([pageId, widgetId])
+}
+
+enum CmsMenuItemType {
+  MENU_ITEM
+  IDEATION_ITEM
+}
+
+model CmsMenuItem {
+  id           String                    @id @default(cuid())
+  type         CmsMenuItemType           @default(MENU_ITEM)
+  title        String
+  url          String?
+  position     Int                       @default(0)
+  parentId     String?
+  parent       CmsMenuItem?              @relation("parent", fields: [parentId], references: [id])
+  children     CmsMenuItem[]             @relation("parent")
+  translations CmsMenuItemTranslations[]
+  active            Boolean             @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model CmsFooterMenuItem {
+  id           String                          @id @default(cuid())
+  position     Int                             @default(0)
+  translations CmsFooterMenuItemTranslations[]
+}
+
+model CmsFooterMenuItemTranslations {
+  itemId   String
+  menuItem CmsFooterMenuItem @relation(fields: [itemId], references: [id])
+  langId   String
+  lang     Language          @relation(fields: [langId], references: [id])
+  name     String
+  url      String
+
+  @@id([itemId, langId])
+}
+
+model CmsMenuItemTranslations {
+  itemId   String
+  menuItem CmsMenuItem @relation(fields: [itemId], references: [id])
+  langId   String
+  lang     Language    @relation(fields: [langId], references: [id])
+  text     String
+
+  @@id([itemId, langId])
+}
+
+// Expert forms
+enum ExpertFormType {
+  VIABILITY
+  TECH
+}
+
+// this model won't have a create, due to the form only being created in the seed
+// a form cannot be created nor deleted. Its fields can be created and deleted but not updated
+model ExpertForm {
+  id String @id @default(cuid())
+
+  name   String
+  active Boolean @default(true)
+
+  type      ExpertFormType       @unique
+  questions ExpertFormQuestion[]
+}
+
+model ExpertFormQuestion {
+  id String @id @default(cuid())
+
+  name   String
+  fields ExpertFormField[]
+  formId String
+  form   ExpertForm        @relation(fields: [formId], references: [id])
+
+  weight Int @default(0)
+}
+
+model ExpertFormField {
+  id String @id @default(cuid())
+
+  questionId String
+  questions  ExpertFormQuestion @relation(fields: [questionId], references: [id])
+
+  name   String
+  weight Int    @default(0)
+
+  answers ExpertAnswer[]
+}
+
+model ExpertAnswer {
+  ideaId String
+  idea   Idea   @relation(fields: [ideaId], references: [id])
+
+  expertFieldId String
+  expertField   ExpertFormField @relation(fields: [expertFieldId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  // these are helpers to speed up filtering
+  type   ExpertFormType
+  formId String
+
+  createdAt DateTime @default(now())
+
+  @@id([expertFieldId, userId])
 }

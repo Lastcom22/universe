@@ -1,0 +1,483 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
+import { api } from '@/utils/api';
+import InputText from '@/components/ui-component/InputText';
+import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import Button from '@/components/ui-component/Button';
+import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
+import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import 'react-quill/dist/quill.snow.css';
+import { useRouter } from 'next/router';
+import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
+import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
+import { ContestVisibility } from '@prisma/client';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
+import RadioButtons from '@/components/ui-component/RadioButtons';
+import { FILETYPES_DOC } from '@/utils/config';
+import LoadingCircle from '@/components/ui-component/LoadingCircle';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
+import ContestInfo from './ContestInfo';
+import { type ContestLanguageInputInfo } from './ContestInfo';
+import { type ContestUpdateType } from '@/pages/contests/[id]/update';
+import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
+import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+
+const UpdateContest = ({
+  contest,
+  toggleToast,
+  uploadFn,
+  checkPermission,
+  getLanguageId
+}: { contest: ContestUpdateType } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+  const t = useTranslations('Contest');
+
+  const router = useRouter();
+  const language = getLanguageId();
+
+  const updateContestMutation = api.contest.update.useMutation();
+  const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
+  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: languageData } = api.language.getAll.useQuery();
+
+  const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
+  const [languageInputs, setLanguageInputs] = useState<ContestLanguageInputInfo[]>(
+    contest.contestInfo.map((x) => {
+      return {
+        languageId: x.languageId,
+        info: { title: x.title ?? '', description: x.description ?? '', additionalInformation: x.additionalInformation ?? '' }
+      };
+    })
+  );
+
+  const categoryOptions: AutocompleteInput[] = useMemo(() => {
+    return (
+      categoryData?.map((category) => {
+        return { id: category.id, label: category.name };
+      }) ?? []
+    );
+  }, [categoryData]);
+
+  const rooms: SelectInput[] = useMemo(() => {
+    return (
+      roomsList?.reduce((acc, item) => {
+        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? '' }];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [roomsList, language]);
+
+  const visibilities: RadioButtonInput[] = useMemo(() => {
+    return [
+      {
+        value: ContestVisibility.PRIVATE,
+        text: t('visibility.private')
+      },
+      {
+        value: ContestVisibility.PUBLIC,
+        text: t('visibility.public')
+      }
+    ];
+  }, [t]);
+
+  const privateIdeationSelect: RadioButtonInput[] = useMemo(() => {
+    return [
+      {
+        value: 'true',
+        text: t('privateIdeation.true')
+      },
+      {
+        value: 'false',
+        text: t('privateIdeation.false')
+      }
+    ];
+  }, [t]);
+
+  const startDate = useRef<HTMLInputElement>(null);
+  const voteDate = useRef<HTMLInputElement>(null);
+  const deliberationDate = useRef<HTMLInputElement>(null);
+  const endDate = useRef<HTMLInputElement>(null);
+  const [room, setRoom] = useState<string>(contest.roomId ?? '');
+  const [visibility, setVisibility] = useState<string>(contest.visibility);
+  const [privateIdeation, setPrivateIdeation] = useState<string>(contest.privateIdeation.toString());
+
+  const [loading, setLoading] = useState(false);
+  const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>(
+    contest.categories.map((x) => {
+      return { id: x.id, label: x.name };
+    })
+  );
+
+  const dialogRef = useRef();
+  const [open, setOpen] = useState(false);
+  const [imagePath, setImagePath] = useState<string>('');
+  const [image, setImage] = useState<File[]>([]);
+  const [uploadedImages, setUploadedImages] = useState<string[]>([...(contest?.image ? [contest.image] : [])]);
+
+  const [legalBases, setLegalBases] = useState<File[]>([]);
+
+  const [languageIds, setLanguageIds] = useState<string[]>(contest?.contestInfo?.map((x) => x.languageId) ?? []);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  useEffect(() => {
+    setLanguageIds((prev) => [...prev, ...(contest?.contestInfo?.map((x) => x.languageId) ?? [])]);
+  }, [contest]);
+
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
+
+  const updateContest = async () => {
+    let imageUrl = '';
+    let legalBaseUrl = '';
+    let withImageSuccess = true;
+    let withLegalBasesSuccess = true;
+
+    if (image && image.length > 0) {
+      imageUrl =
+        (
+          await uploadFn(image, () => {
+            withImageSuccess = false;
+            toggleToast(t('upload_image_error'));
+          })
+        )[0] ?? '';
+    }
+
+    if (legalBases && legalBases.length > 0) {
+      legalBaseUrl =
+        (
+          await uploadFn(legalBases, () => {
+            withLegalBasesSuccess = false;
+            toggleToast(t('upload_legal_bases_error'));
+          })
+        )[0] ?? '';
+    }
+
+    const now = new Date();
+    const week = new Date();
+    week.setDate(now.getDate() + 7);
+
+    if (withImageSuccess && withLegalBasesSuccess) {
+      updateContestMutation.reset();
+      setLoading(true);
+      await updateContestMutation
+        .mutateAsync({
+          languagesInfo: languageInputs,
+          image: imageUrl,
+          legalBases: legalBaseUrl,
+          roomId: room,
+          categories: autoCompleteValueCategory.map((cat) => cat.id),
+          startDate: startDate.current?.value ? new Date(startDate.current.value) : now,
+          endDate: endDate.current?.value ? new Date(endDate.current.value) : week,
+          voteDate: voteDate.current?.value ? new Date(voteDate.current?.value) : undefined,
+          deliberationDate: deliberationDate.current?.value ? new Date(deliberationDate.current?.value) : undefined,
+          visibility: visibility === 'PUBLIC' ? ContestVisibility.PUBLIC : ContestVisibility.PRIVATE,
+          privateIdeation: privateIdeation === 'true',
+          id: contest.id
+        })
+        .then((contest) => router.push(`/contests/${contest.id}/view`))
+        .catch((err) => console.log(err))
+        .finally(() => setLoading(false));
+    } else {
+      toggleToast(t('update_contest_error'));
+      console.log({ withImageSuccess, withLegalBasesSuccess });
+    }
+  };
+
+  const onImageUpload = (e: BaseSyntheticEvent) => {
+    const value = e.target.files as FileList;
+
+    if (!value) return;
+
+    const fileList = Array.from(value);
+    setImage(fileList);
+    // Display the new and old images
+    const urlPromises = fileList.map((file) => {
+      return new Promise((res) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => {
+          res(reader?.result);
+        };
+      });
+    });
+    Promise.all(urlPromises)
+      .then((value) => {
+        setUploadedImages((prev) => {
+          return [...prev, ...(value as string[])];
+        });
+      })
+      .catch((err) => console.log(err));
+  };
+
+  const removeImgCallback = (imagePath: string) => {
+    setOpen(true);
+    setImagePath(imagePath);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const deleteImage = () => {
+    setUploadedImages((prev) => {
+      return prev.filter((it) => it !== imagePath);
+    });
+    setOpen(false);
+  };
+
+  const onLegalBasesUpload = (e: BaseSyntheticEvent) => {
+    const value = e.target.files as FileList;
+
+    if (!value) return;
+
+    const fileList = Array.from(value);
+    setLegalBases(fileList);
+  };
+
+  function manageLanguageInputs({
+    langId,
+    title,
+    description,
+    additionalInformation
+  }: {
+    langId: string;
+    title?: string;
+    description?: string;
+    additionalInformation?: string;
+  }) {
+    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+
+    if (!langInput) {
+      const input = [
+        ...languageInputs,
+        { languageId: langId, info: { title: title, description: description, additionalInformation: additionalInformation } }
+      ];
+      setLanguageInputs(input);
+    } else {
+      const newLangInput = {
+        languageId: langInput.languageId,
+        info: {
+          title: title || langInput.info.title,
+          description: description || langInput.info.description,
+          additionalInformation: additionalInformation || langInput.info.additionalInformation
+        }
+      };
+      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
+      const input = [...inputClean, newLangInput];
+      setLanguageInputs(input);
+    }
+  }
+
+  const removeLanguage = (id: string) => {
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
+
+  const isAllowed = checkPermission('update_contest');
+
+  return (
+    <>
+      {!isAllowed && <NotAuthorized />}
+      {isAllowed && (
+        <>
+          <ModalConfirmationDelete
+            ref={dialogRef}
+            open={open}
+            closeModal={handleClose}
+            onConfirm={deleteImage}
+            messageDialog={t('modalDelete.messageDialog')}
+            textButton={t('modalDelete.textButton')}
+          />
+          <div className="flex justify-center">
+            <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+              <div className="flex w-full pb-10">
+                <button
+                  onClick={() => setSelectNewLanguage((prev) => !prev)}
+                  className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+                >
+                  <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
+                </button>
+              </div>
+              {languageData
+                ?.filter((x) => languageIds.includes(x.id))
+                .map((lang) => {
+                  return (
+                    <div key={`${lang.id}`}>
+                      <ContestInfo
+                        language={lang}
+                        info={languageInputs.find((x) => x.languageId === lang.id)}
+                        manageValues={manageLanguageInputs}
+                        removeLanguage={removeLanguage}
+                      />
+                    </div>
+                  );
+                })}
+              {selectNewLanguage && (
+                <SelectWithTitle
+                  title={t('newLanguage.title')}
+                  label={t('newLanguage.description')}
+                  required={false}
+                  onChange={(val) => {
+                    setLanguageIds((prev) => [...prev, val]);
+                    setSelectNewLanguage(false);
+                  }}
+                  className="rounded-md border-2 px-4 focus:outline-none "
+                  id="language-select"
+                  options={languageOptions}
+                  containerClassName="border-b"
+                />
+              )}
+              <div className="mb-2 border-b">
+                <AutocompleteWithTitle
+                  title={t('category.title')}
+                  id="category-of-contest"
+                  value={autoCompleteValueCategory}
+                  onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                    setAutoCompleteValueCategory(value as AutocompleteInput[]);
+                  }}
+                  isOptionEqualToValue={(props, value) => value.id === props.id}
+                  multiple={true}
+                  options={categoryOptions}
+                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                  containerClassName=""
+                />
+              </div>
+              <SelectWithTitle
+                title={t('room.title')}
+                label={t('room.description')}
+                required={false}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="room-select"
+                options={rooms}
+                containerClassName="border-b"
+                subtitle={t('room.subtitle')}
+                value={room}
+                onChange={(val) => {
+                  setRoom(val);
+                }}
+              />
+              <RadioButtons
+                options={visibilities}
+                title={t('visibility.title')}
+                required={true}
+                id={'title-visibilities-id'}
+                defaultValue={ContestVisibility.PRIVATE}
+                row
+                value={visibility}
+                onChange={(ev, val) => setVisibility(val)}
+                subtitle={t('visibility.subtitle')}
+              />
+              <RadioButtons
+                containerClassName="mt-5"
+                options={privateIdeationSelect}
+                title={t('privateIdeation.title')}
+                required={true}
+                id={'title-privateIdeation-id'}
+                defaultValue={'true'}
+                row
+                value={privateIdeation}
+                onChange={(ev, val) => setPrivateIdeation(val)}
+                subtitle={t('privateIdeation.subtitle')}
+              />
+              <InputFieldWithTitle
+                title={t('addImage.title')}
+                required={false}
+                id="input-file-image-contest"
+                type={'file'}
+                onChange={onImageUpload}
+                inputProps={{ multiple: false, accept: ['image/*'] }}
+                images={uploadedImages}
+                removeImgCallback={removeImgCallback}
+              />
+
+              <TextFieldWithTitle
+                title={t('addLegalBases.title')}
+                required={false}
+                id="input-file-legalBases-contest"
+                type={'file'}
+                onChange={onLegalBasesUpload}
+                inputProps={{
+                  multiple: false,
+                  accept: FILETYPES_DOC
+                }}
+              />
+              <div className="flex">
+                <div className="mr-2 w-2/4">
+                  <InputText
+                    title={t('startDate.title')}
+                    required={true}
+                    id="create-contest-startDate"
+                    ref={startDate}
+                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                    type="datetime-local"
+                    defaultValue={new Date(contest.startDate).toISOString().substring(0, 16)}
+                  />
+                </div>
+                <div className="ml-2 w-2/4">
+                  <InputText
+                    title={t('endDate.title')}
+                    required={true}
+                    id="create-contest-endDate"
+                    ref={endDate}
+                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                    type="datetime-local"
+                    defaultValue={new Date(contest.endDate).toISOString().substring(0, 16)}
+                  />
+                </div>
+              </div>
+              <div className="flex">
+                <div className="mr-2 w-2/4">
+                  <InputText
+                    title={t('voteDate.title')}
+                    required={false}
+                    id="create-contest-voteDate"
+                    ref={voteDate}
+                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                    type="datetime-local"
+                    subtitle={t('voteDate.subtitle')}
+                    defaultValue={contest.voteDate ? new Date(contest.voteDate).toISOString().substring(0, 16) : undefined}
+                  />
+                </div>
+                <div className="ml-2 w-2/4">
+                  <InputText
+                    title={t('deliberationDate.title')}
+                    required={false}
+                    id="create-contest-deliberationDate"
+                    ref={deliberationDate}
+                    className="rounded-md border-2 px-4 py-2 focus:outline-none"
+                    type="datetime-local"
+                    subtitle={t('deliberationDate.subtitle')}
+                    defaultValue={contest.deliberationDate ? new Date(contest.deliberationDate).toISOString().substring(0, 16) : undefined}
+                  />
+                </div>
+              </div>
+              <div className="flex w-full flex-1 flex-row justify-end">
+                <Button
+                  classButton="w-56 text-white"
+                  label={t('save')}
+                  onClick={() => {
+                    updateContest().catch((err) => console.log(err));
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+          {loading && <LoadingCircle />}
+        </>
+      )}
+    </>
+  );
+};
+
+export default withSnackbar(withUploadFile(withPermission(withLanguage(UpdateContest))));

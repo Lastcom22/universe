@@ -15,9 +15,14 @@ export const inivitationRoomRouter = createTRPCRouter({
                             ideas: true
                         }
                     }
+                },
+                where: {
+                    managed: false
                 }
             }),
-            ctx.prisma.roomInvitation.count()
+            ctx.prisma.roomInvitation.count({where: {
+                managed: false
+            }})
         ])
     }),
     delete: protectedProcedure
@@ -51,5 +56,17 @@ export const inivitationRoomRouter = createTRPCRouter({
                     createdAt: new Date()
                 }
             })
-        })
+        }),
+    manage: protectedProcedure
+        .input(
+            z.object({
+                invitationId: z.string()
+            })
+        )
+        .mutation(({ ctx, input }) => {
+            return ctx.prisma.roomInvitation.update({
+                data: {managed: true},
+                where: { id: input.invitationId }
+            })
+        }),
 });

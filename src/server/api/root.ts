@@ -1,5 +1,4 @@
 import { createTRPCRouter } from "@/server/api/trpc";
-import { exampleRouter } from "@/server/api/routers/example";
 import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
 import { lifeCycleRouter } from "./routers/lifeCycle";
@@ -15,16 +14,25 @@ import { contestRouter } from "./routers/contests"
 import { roomRouter } from "./routers/rooms"
 import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
+import { pageRouter } from "./routers/pages";
 import { inivitationRoomRouter } from "./routers/invitationRoom";
 import { userDetailsRouter } from "./routers/userDetails";
+import { ideaExtraFieldRouter } from "./routers/ideaExtraFields";
+import { valueExtraFieldRouter } from "./routers/valueExtraField";
+import { userExtraFieldRouter } from "./routers/userExtraFields";
+import { cmsMenuItemRouter } from "./routers/cmsMenuItem";
+import { revisionRouter } from "./routers/revisions";
+import { citiesRouter } from "./routers/cities";
+import { karmaRouter } from "./routers/karma";
+import { userToKarmaRouter } from "./routers/userToKarma";
+import { notificationRouter } from "./routers/notification";
+import { notificationUserRouter } from "./routers/notificationUser";
 /**
  * This is the primary router for your server.
  *
  * All routers added in /api/routers should be manually added here.
  */
-
 export const appRouter = createTRPCRouter({
-  example: exampleRouter,
   users: usersRouter,
   ideas: ideasRouter,
   lifeCycle: lifeCycleRouter,
@@ -40,8 +48,19 @@ export const appRouter = createTRPCRouter({
   room: roomRouter,
   role: roleRouter,
   permission: permissionRouter,
+  pages: pageRouter,
+  userDetails: userDetailsRouter,
+  ideaExtraField: ideaExtraFieldRouter,
+  valueExtraField: valueExtraFieldRouter,
+  userExtraField: userExtraFieldRouter,
+  cmsMenuItem:cmsMenuItemRouter,
+  revision: revisionRouter,
   invitationRooms: inivitationRoomRouter,
-  userDetails: userDetailsRouter
+  cities: citiesRouter,
+  karma: karmaRouter,
+  userToKarma: userToKarmaRouter,
+  notification: notificationRouter,
+  notificationUser: notificationUserRouter
 });
 
 // export type definition of API

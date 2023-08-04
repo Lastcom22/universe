@@ -10,6 +10,7 @@ import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
@@ -102,7 +103,7 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
   };
 
   const goToView = (id: string) => {
-    void router.push(`/role/${id}/view`);
+    void router.push(`/admin/config/roles/${id}/view`);
   };
 
   const updateRole = async () => {
@@ -116,7 +117,7 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
         listToAddUsers: operationsUsers.toAdd.map((user) => user.id),
         id: roleId
       })
-      .then((dataRole) => router.push(`/role/${dataRole.id}/view`))
+      .then((dataRole) => router.push(`/admin/config/roles/${dataRole.id}/view`))
       .catch((err) => {
         toggleToast(t('error_updating_role'));
         console.log(err);
@@ -132,7 +133,7 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-          {isAllowedToView && <ButtonCircle active={false} icon={faArrowLeft} onlyOnceClick={false} onClick={() => goToView(roleId)} />}
+          {isAllowedToView && <ButtonCircle active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToView(roleId)} />}
           <p className="mb-10 text-center text-4xl text-teal-600">{dataRole?.name}</p>
           <div className="mb-2 border-b">
             <AutocompleteWithTitle

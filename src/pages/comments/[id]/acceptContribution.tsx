@@ -7,19 +7,20 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { api } from '@/utils/api';
 import UpdateIdea from "@/components/idea/UpdateIdea";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { type IdeaView } from '@/components/ui-component/Idea';
 
-const AcceptContribution = ({}) => {
+const AcceptContribution = ({ }) => {
   const router = useRouter();
   const t = useTranslations("AcceptContribution");
   const [showAlert, setShowAlert] = useState(true);
-  
+
   const contributionId = router.query.id as string;
   const { data: commentData } = api.comment.get.useQuery({ id: contributionId });
-  
+
   const hideAlert = () => {
     setShowAlert(false)
   }
@@ -31,24 +32,24 @@ const AcceptContribution = ({}) => {
           <div className="mb-5 flex flex-row">
             <div className="flex-1 items-start text-cyan-700">
               <h1>{t("title_alert")}</h1>
-              <br/>
+              <br />
               <p>{t("paragraph_1_alert")}</p>
-              <br/>
+              <br />
               <p>{t("paragraph_2_alert")}</p>
             </div>
             <div>
-              <FontAwesomeIcon onClick={hideAlert} icon={faXmark} className='text-cyan-700 hover:cursor-pointer' />
+              <FontAwesomeIcon onClick={hideAlert} icon={faXmark as IconProp} className='text-cyan-700 hover:cursor-pointer' />
             </div>
           </div>
         </div>
         {commentData?.idea && (
-          <div className="row flex">
-            <div className="w-2/5 mr-2 mt-5 flex flex-row">
+          <div className="flex-row flex max-sm:flex-col">
+            <div className="w-2/5 mr-2 mt-5 flex flex-row max-sm:flex-col w-full">
               <div className="w-full rounded border border-l-4 border-y-0 border-r-0 border-primary bg-[#e8e8e8] p-8 text-sm shadow-md">
                 <h1 className='pb-2'>{t("sugested_contribution")}</h1>
                 <div className="mb-5 flex flex-row">
                   <div className="flex-1 items-start text-secondary">{commentData?.user.name}</div>
-                  <span className="ml-auto rounded bg-gray-100 p-1 text-xs text-black">
+                  <span className="ml-auto rounded bg-transparent p-1 text-xs text-black">
                     {commentData?.createdAt.toLocaleDateString('es-ES')}
                   </span>
                 </div>
@@ -60,8 +61,8 @@ const AcceptContribution = ({}) => {
             </div>
             {
               commentData.idea &&
-              <div className='w-3/5'>
-                <UpdateIdea idea={commentData.idea as IdeaView} />
+              <div className='w-3/5 max-sm:w-full'>
+                <UpdateIdea idea={commentData.idea as IdeaView} fromContribution={true} />
               </div>
             }
           </div>

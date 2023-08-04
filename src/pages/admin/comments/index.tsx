@@ -1,20 +1,31 @@
-import { LAYOUT } from '@/constants';
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden } from '@mui/x-data-grid-premium';
+import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { type ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
-import type { User } from '@prisma/client';
+import type { Idea, IdeaToLanguage, User, UserDetails } from '@prisma/client';
 import Link from 'next/link';
 import { type IdeaView } from '@/components/ui-component/Idea';
+import { prisma } from '@/server/db';
+import { useRouter } from 'next/router';
 
-const AdminComments = () => {
-  const comments = api.comment.getAll.useQuery();
+type FullComment = Comment & {
+  user: User & { details: UserDetails; createdAt: number; updatedAt: number };
+  idea: Idea & { ideaInfo: IdeaToLanguage[], createdAt: number, updatedAt: number };
+};
+
+const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   const apiRef = useGridApiRef();
+  const deleteFn = api.comment.delete.useMutation();
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -22,40 +33,89 @@ const AdminComments = () => {
         orderedFields: ['createdAt']
       },
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });
 
-  
-  const columns: GridColDef[] = [
+  const doDelete = (commentId: string, ideaId: string) => {
+    setLoading(true);
+    deleteFn
+      .mutateAsync({ commentId, ideaId })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
+
+  const columns: GridColDef<FullComment>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     { field: 'body', headerName: 'Comment', width: 200 },
-    { field: 'idea', headerName: 'Idea', width: 200, renderCell(params) {
-      const idea = (params.formattedValue as IdeaView)
-      const ideaInfo = idea.ideaInfo.find(x=>x.languageId===idea.languageId) || idea.ideaInfo[0]
-		return <Link href={`/ideas/${idea.id}/view`} className={'text-secondary'}>{ideaInfo?.title}</Link>
-	},},
-	{ field: 'user', headerName: 'Creador del comentario', width: 200, renderCell(params) {
-		const user = params.formattedValue as User
-		return <>{user.email}</>
-	}},
-	{ field: 'isContribution', headerName: 'Contribution', renderCell(params) {
-		return params.formattedValue ? "Si" : "No"
-	},}
+    {
+      field: 'idea',
+      headerName: 'Idea',
+      width: 200,
+      renderCell(params) {
+        const idea = params.formattedValue as IdeaView;
+        const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
+        return (
+          <Link href={`/ideas/${idea.id}/view`} className={'text-secondary'}>
+            {ideaInfo?.title}
+          </Link>
+        );
+      }
+    },
+    {
+      field: 'user',
+      headerName: 'Creador del comentario',
+      width: 200,
+      renderCell(params) {
+        const user = params.formattedValue as User;
+        return <>{user.email}</>;
+      }
+    },
+    {
+      field: 'isContribution',
+      headerName: 'Contribution',
+      type: 'boolean',
+      renderCell(params) {
+        return params.formattedValue ? 'Si' : 'No';
+      }
+    },
+    {
+      field: 'actions',
+      type: 'actions',
+      headerName: 'Actions',
+      getActions: (params) => {
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={'delete'}
+            label="Delete"
+            onClick={() => {
+              doDelete(params.id as string, params.row.idea.id);
+            }}
+          />
+        ];
+      }
+    }
   ];
-  const rows = comments.data;
 
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
-          rows={rows ?? []}
-          loading={comments.isLoading}
+          rows={comments}
           columns={columns}
           initialState={initialState}
           pagination
+          loading={loading}
           checkboxSelection
           columnVisibilityModel={{
             state: false
@@ -70,15 +130,51 @@ const AdminComments = () => {
 export default AdminComments;
 AdminComments.messages = ['AdminComments', ...Admin.messages, ...Layout.messages];
 AdminComments.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminComments.messages);
 
+  const comments = await prisma.comment.findMany({
+    where: {
+      active: true
+    },
+    include: {
+      idea: {
+        include: {
+          ideaInfo: true
+        }
+      },
+      user: {
+        include: {
+          details: true
+        }
+      }
+    }
+  });
+
   return {
     props: {
-      messages
+      messages,
+      comments: comments.map((c) => ({
+        ...c,
+        createdAt: c.createdAt.getTime(),
+        user: {
+          ...c.user,
+          createdAt: c.user.createdAt.getTime(),
+          updatedAt: c.user.updatedAt.getTime()
+        },
+        idea: {
+          ...c.idea,
+          createdAt: c.idea.createdAt.getTime(),
+          updatedAt: c.idea.updatedAt.getTime()
+        }
+      }))
     }
   };
 }

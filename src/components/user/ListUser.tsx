@@ -36,7 +36,7 @@ const ListUser = () => {
     <>
       <div className="w-full">
         <h3 className='mb-5'>{t('users')}</h3>
-        <div className='grid grid-cols-4 gap-x-4 gap-y-12'>
+        <div className='grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1'>
           {users?.map((user) => {
             return <UserCard key={`user-${user.id}`} user={user} />
           })}

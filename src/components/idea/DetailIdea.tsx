@@ -10,18 +10,19 @@ import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 import { useSession } from 'next-auth/react';
 import useOnMountEffect from '@/hooks/useOnMountEffect';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import FlashMessage from '@/utils/flash-messages/messages';
+import { useTranslations } from 'next-intl';
 
-const DetailIdea = ({ checkPermission }: WithPermissionProps ) => {
+const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
+  const t = useTranslations('DetailIdea');
   const router = useRouter();
   const { data } = useSession();
   const user = data?.user;
 
   const idIdea = router.query.id as string;
 
-  const { data: ideaData, isLoading, refetch } = api.ideas.get.useQuery({ id: idIdea });
-
+  const { data: ideaData, isLoading, refetch} = api.ideas.get.useQuery({ id: idIdea });
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
-
   const { data: ideaToUserData, isLoading: ideaToUserIsLoading } = api.ideaToUser.get.useQuery({ userId: user!.id, ideaId: idIdea });
 
   const increaseViews = api.ideas.increaseViews.useMutation();
@@ -33,7 +34,6 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps ) => {
     });
   }, []);
 
-  
   if (isLoading || lifeCycleGroupIsLoading || ideaToUserIsLoading) {
     return <Loader />;
   }
@@ -41,22 +41,30 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps ) => {
     return null;
   }
 
-
+  
   return (
-      <div className="flex w-full max-w-6xl flex-col">
-        <BreadcrumbsIdea />
-        <div className="mb-5 flex flex-row">
-          <IdeaDetail idea={ideaData} />
-          <SidebarIdeaDetail idea={ideaData} lifeCycleGroup={lifeCycleGroupData ?? []} ideaToUser={ideaToUserData ?? undefined} checkPermission={checkPermission} />
-        </div>
-        <div>
-          <IdeaEvaluations idea={ideaData} />
-        </div>
-        <div>
-          <IdeaComment idea={ideaData} />
-        </div>
+  <>
+  {ideaData.duplicate ?  <FlashMessage open={true} severity='warning' title={t("duplicate")}/> : ''}
+  {ideaData.totalViews === 1 ?  <FlashMessage open={true} severity='success' title={t("createSuccess")}/> : ''}  
+    <div className="flex w-full max-w-6xl flex-col">
+      <BreadcrumbsIdea />
+      <div className="mb-5 flex flex-row">
+        <IdeaDetail idea={ideaData} />
+        <SidebarIdeaDetail
+          idea={ideaData}
+          lifeCycleGroup={lifeCycleGroupData ?? []}
+          ideaToUser={ideaToUserData ?? undefined}
+          checkPermission={checkPermission}
+        />
       </div>
-      
+      <div>
+        <IdeaEvaluations idea={ideaData} />
+      </div>
+      <div>
+        <IdeaComment idea={ideaData} />
+      </div>
+    </div>
+    </>
   );
 };
 

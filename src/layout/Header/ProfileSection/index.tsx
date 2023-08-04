@@ -2,22 +2,25 @@
 /* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
-import { Avatar, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
+import { Avatar, ClickAwayListener, Collapse, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
+import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 
 const ProfileSection = () => {
-  const t = useTranslations(`Header.ProfileSection`);
+  const t = useTranslations('Header');
   const [open, setOpen] = useState(false);
-  const { data } = useSession();
+  const [openNotifications, setOpenNotifications] = useState(false);
+  const { data: session } = useSession();
 
-  const user = data?.user;
+  const user = session?.user;
 
-  const { data: userData } = api.users.get.useQuery({ id: data?.user.id! });
+  const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
 
   /**
    * anchorRef is used on different components and specifying one type leads to other components throwing an error
@@ -45,11 +48,39 @@ const ProfileSection = () => {
     prevOpen.current = open;
   }, [open]);
 
+  const { data: notificationsData, isLoading, refetch } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
+  const [notifications, notificationsCount] = (isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0]);
+
   return (
     <>
-    <FontAwesomeIcon icon={faBell} className='flex cursor-pointer self-center text-secondary bg-white shadow-lg shadow-black-400 rounded-full p-3 hover:bg-secondary hover:text-white duration-200'/>
+      <div className="relative w-max">
+        <div className="absolute right-0 pt-4 pr-2">
+          <FontAwesomeIcon
+            icon={faBell as IconProp}
+            className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
+            onClick={() => setOpenNotifications((prev) => !prev)}
+            size="lg"
+          />
+          <div className="absolute top-10 left-6 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>
+          {notificationsCount > 0 && (
+            <Collapse
+              orientation="vertical"
+              in={openNotifications}
+              timeout="auto"
+              className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
+            >
+              <WidgetNotificationList notifications={notifications} callback={() => {
+                refetch().catch((err) => {
+                  console.error(err)
+                })
+                setOpenNotifications(false)
+              }} />
+            </Collapse>
+          )}
+        </div>
+      </div>
       <Avatar
-        src={user?.image ?? ''}
+        src={userData?.details?.image ?? user?.image ?? ''}
         sx={{
           margin: '8px 0 8px 8px !important',
           cursor: 'pointer',
@@ -90,35 +121,41 @@ const ProfileSection = () => {
                         <ListItemText
                           primary={
                             <Link href={`/admin`}>
-                              <Typography variant="body2">{t('admin-area')}</Typography>
+                              <Typography variant="body2">{t('ProfileSection.admin-area')}</Typography>
                             </Link>
                           }
                         />
                       </ListItemButton>
-                      { (userData?.categories.length ?? 0) > 0 &&
+                      {(userData?.categories.length ?? 0) > 0 && (
+                        <ListItemButton>
+                          <Link href={`/expert-area`}>
+                            <ListItemText primary={<Typography variant="body2">{t('ProfileSection.expert-area')}</Typography>} />
+                          </Link>
+                        </ListItemButton>
+                      )}
                       <ListItemButton>
-                        <Link href={`/expert-area`}>
-                          <ListItemText primary={<Typography variant="body2">{t('expert-area')}</Typography>} />
-                        </Link>
-                      </ListItemButton>
-                      }
-                      <ListItemButton>
-                        <ListItemText primary={<Link href={data?.user ? `/users/${data?.user.id}/view` : '#'}><Typography variant="body2">{t('profile')}</Typography></Link>} />
+                        <ListItemText
+                          primary={
+                            <Link href={session?.user ? `/users/${session?.user.id}/view` : '#'}>
+                              <Typography variant="body2">{t('ProfileSection.profile')}</Typography>
+                            </Link>
+                          }
+                        />
                       </ListItemButton>
                       <ListItemButton>
                         <ListItemText
                           primary={
                             <Link href={`/users/${user?.id ?? ''}/edit`}>
-                              <Typography variant="body2">{t('settings')}</Typography>
+                              <Typography variant="body2">{t('ProfileSection.settings')}</Typography>
                             </Link>
                           }
                         />
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">{t('help')}</Typography>} />
+                        <ListItemText primary={<Typography variant="body2">{t('ProfileSection.help')}</Typography>} />
                       </ListItemButton>
                       <ListItemButton onClick={handleLogout}>
-                        <ListItemText primary={<Typography variant="body2">{t('exit')}</Typography>} />
+                        <ListItemText primary={<Typography variant="body2">{t('ProfileSection.exit')}</Typography>} />
                       </ListItemButton>
                     </List>
                   </>
@@ -133,3 +170,4 @@ const ProfileSection = () => {
 };
 
 export default ProfileSection;
+ProfileSection.messages = ['Header'];

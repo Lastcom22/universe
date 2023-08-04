@@ -1,59 +1,61 @@
-import { useSession } from 'next-auth/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { api } from '@/utils/api';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Loader from '@/components/ui-component/Loader';
-import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 import UserInfo from '@/components/ui-component/UserInfo';
+import UserExpertInfo from '../ui-component/UserExpertInfo';
 import UserStats from '../ui-component/UserStats';
 import UserTabs from '@/components/ui-component/UserTabs';
+import type { Idea, IdeaSubscription, Room, User, Category, UserDetails } from '@prisma/client';
+import { type IdeaView } from '../ui-component/Idea';
+import React from 'react';
+
+export type FullUser = User & {
+    subscriptions: (IdeaSubscription & { idea: Idea })[];
+    ideas: IdeaView[]
+    rooms: Room[]
+    categories: Category[]
+    details: UserDetails
+}
 
 
-const ViewUser = () => {
+const ViewUser = ({ user, isLoading }: { user: FullUser, isLoading?: boolean }) => {
     const t = useTranslations('ViewUser');
-    const router = useRouter();
-    const { data: session } = useSession();
 
-    if(!session) {
-        return null;
-    }
-    
-    const { data: userData, isLoading, error } = api.users.get.useQuery({ id: session?.user.id });
-    
-    const subscriptionIdeas = userData?.subscriptions.map((sub) => sub.idea)
-    
-    const draftIdeas = userData?.ideas.filter((idea) => idea.state === "DRAFT")
-    
-    if (error) {
-        router.push('/notFound').catch((err) => console.error(err));
-    }
-    
+    const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea)
+    const draftIdeas = user.ideas.filter((idea) => idea.state === "DRAFT")
+
     if (isLoading) {
         return <Loader />;
     }
-    if (!userData) {
+    if (!user) {
         return null;
     }
-    
+
 
     return (
         <>
-            <div className="w-full">
+            <div>
                 <div>
-                    {userData && <UserInfo user={userData} />}
+                    {user && <UserInfo user={user} />}
                 </div>
+                {user.categories.length > 0 && (
+                    < div className="mt-5">
+                        {user && <UserExpertInfo user={user} />}
+                    </div>
+                )}
                 <div className="mt-5">
-                    {userData && <UserStats user={userData} />}
+                    {user && <UserStats user={user} />}
                 </div>
                 <div className='mt-2 flex justify-end hover:text-secondary text-xs'>
-                        {t('report')}
-                    <FontAwesomeIcon icon={faTriangleExclamation} size="sm" className='ml-1 pt-1' />
+                    {t('report')}
+                    <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className='ml-1 pt-1' />
                 </div>
                 <div className="mt-20 rounded-t">
-                {userData && <UserTabs user={userData} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
+                    {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
                 </div>
-            </div>
+            </div >
         </>
     );
 };

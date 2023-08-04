@@ -12,5 +12,14 @@ export const LAYOUT = {
 
 export interface Props {
 	children: ReactElement;
-	variant?: string 
+	variant?: string,
+	guard?: string
 }
+
+export const GUARDS = {
+	CMS: "cms",
+	BACKOFFICE: "backoffice",
+	ADMIN: "admin",
+	AUTH: "auth"
+
+} 

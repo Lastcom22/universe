@@ -1,0 +1,167 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import Button from '@/components/ui-component/Button';
+import Toolbar from '@/components/ui-component/Table/Toolbar';
+import { GUARDS, LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { prisma } from '@/server/db';
+import { api } from '@/utils/api';
+import { getUserLocaleMessages } from '@/utils/messages';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useGridApiRef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem
+} from '@mui/x-data-grid-premium';
+import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import React, { useState, type ReactElement } from 'react';
+import Admin from '..';
+
+const AdminCmsMenu = ({
+  cmsMenuItems
+}: {
+  cmsMenuItems: (CmsMenuItem & { translations: CmsMenuItemTranslations & { lang: Language } })[];
+}) => {
+  const t = useTranslations('AdminCms');
+  const router = useRouter();
+  const apiRef = useGridApiRef();
+
+  const [loading, setLoading] = useState(false)
+
+  const deleteFn = api.cmsMenuItem.deleteFooter.useMutation()
+
+  const initialState = useKeepGroupedColumnsHidden({
+    apiRef,
+    initialState: {
+      pinnedColumns: {
+        left: ['__check__', 'id']
+      }
+    }
+  });
+
+  const redirect = (url: string) => () => {
+    router.push(url).catch((err) => {
+      console.error(err);
+    });
+  };
+
+  const doDelete = (id: string) => {
+    setLoading(true)
+    deleteFn.mutateAsync(id).then(() => {
+      router.reload()
+    }).catch((err) => {
+      console.log(err)
+    }).finally(() => {
+      setLoading(false)
+    })
+    } 
+
+  const columns: GridColDef[] = [
+    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    {
+      field: 'title',
+      headerName: 'Title'
+    },
+    {
+      field: 'type',
+      headerName: 'Type'
+    },
+    {
+      field: 'createdAt',
+      headerName: 'Created At'
+    },
+    {
+      field: 'url',
+      headerName: 'Url',
+      renderCell(params) {
+        return (
+          <Link className="text-blue-600" href={params.value}>
+            {params.value}
+          </Link>
+        );
+      }
+    },
+    {
+      field: 'position',
+      headerName: 'Position'
+    },
+
+    {
+      field: 'actions',
+      type: 'actions',
+      getActions: (params) => [
+        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => {doDelete(params.id as string)}} />
+      ]
+    }
+  ];
+
+  const createPage = () => {
+    router.push('/admin/cms/menu/create').catch((err) => {
+      console.error(err);
+    });
+  };
+
+  return (
+    <>
+      <div className='w-full text-right p-2'>
+          <Button  onClick={createPage} label={t('add_menu_item_btn')} classButton='w-36 text-white' />
+        </div>
+        <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
+          <DataGridPremium
+            apiRef={apiRef}
+            rows={cmsMenuItems ?? []}
+            columns={columns}
+            initialState={initialState}
+            pagination
+            loading={loading}
+            checkboxSelection
+            rowCount={cmsMenuItems.length}
+            columnVisibilityModel={{
+              state: false
+            }}
+            components={{ Toolbar: Toolbar }}
+          />
+      </div>
+    </>
+  );
+};
+
+export default AdminCmsMenu;
+AdminCmsMenu.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+AdminCmsMenu.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, AdminCmsMenu.messages);
+
+  const cmsMenuItems = await prisma.cmsMenuItem.findMany({
+    include: {
+      translations: {
+        include: {
+          lang: true
+        }
+      }
+    }
+  });
+
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  const formattedItems = cmsMenuItems.map((menu) => ({
+    ...menu,
+    createdAt: formatter.format(menu.createdAt),
+    updatedAt: formatter.format(menu.updatedAt)
+  }));
+
+  return {
+    props: {
+      messages,
+      cmsMenuItems: formattedItems
+    }
+  };
+}

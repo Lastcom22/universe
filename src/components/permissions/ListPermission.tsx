@@ -5,6 +5,7 @@ import { faPencil, faEye, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
 import { List, ListItem, ListItemText } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Pagination from '@/components/ui-component/Pagination';
 import InputText from '@/components/ui-component/InputText';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
@@ -19,7 +20,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
   const [filterName, setFilterName] = useState<string>();
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
-  const elementsPerPage = 8;
+  const elementsPerPage = 20;
   const { data, isLoading, refetch } = api.permission.getAll.useQuery({
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
@@ -39,7 +40,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
   const deletePermissionMutate = api.permission.delete.useMutation();
 
   const changeView = (id: string, view: string) => {
-    void router.push(`/permissions/${id}/${view}`);
+    void router.push(`/admin/config/permissions/${id}/${view}`);
   };
 
   const handleClose = () => {
@@ -101,13 +102,13 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                       secondaryAction={
                         <>
                           {isAllowedToUpdate && <FontAwesomeIcon
-                            icon={faPencil}
+                            icon={faPencil as IconProp}
                             size="xs"
                             className="px-2 hover:cursor-pointer"
                             onClick={() => changeView(p.id, 'update')}
                           />}
                           <FontAwesomeIcon
-                            icon={faEye}
+                            icon={faEye as IconProp}
                             size="xs"
                             className="px-2 hover:cursor-pointer"
                             onClick={() => changeView(p.id, 'view')}
@@ -118,7 +119,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                             </span>
                           )}
                           {isAllowedToUpdate && <FontAwesomeIcon
-                            icon={faTrash}
+                            icon={faTrash as IconProp}
                             size="xs"
                             className="px-2 hover:cursor-pointer"
                             onClick={() => {

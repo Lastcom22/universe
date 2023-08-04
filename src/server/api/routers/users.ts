@@ -1,26 +1,82 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import createObjectLog from '@/utils/logs/createObjectLog';
+
+const zRelatedFilter = {
+  some: z
+    .object({
+      id: z.string().optional(), //idea
+      ideaToContest: z
+        .object({
+          some: z
+            .object({
+              contestId: z.string().optional()
+            })
+            .optional()
+        })
+        .optional()
+    })
+    .optional()
+};
 
 export const usersRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(
-      z.object({
-        take: z.number().optional(),
-        skip: z.number().optional()
-      }).optional()
+      z
+        .object({
+          take: z.number().optional(),
+          skip: z.number().optional(),
+          where: z
+            .object({
+              email: z.object({ in: z.array(z.string()) }).optional(),
+
+              // Begin filter by experts
+              NOT: z
+                .object({
+                  categories: z
+                    .object({
+                      none: z.object({})
+                    })
+                    .optional()
+                })
+                .optional(),
+              // End filter by experts
+
+              // Begin filter by being part of the object
+              OR: z
+                .array(
+                  z.object({
+                    ideas: z.object(zRelatedFilter).optional(),
+                    createdByIdea: z.object(zRelatedFilter).optional()
+                  })
+                )
+                .optional(),
+              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
+              // End filter by being part of the object
+            })
+            .optional()
+        })
+        .optional()
     )
     .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
+          where: input?.where,
           include: {
-            ideas: true
+            details: true,
+            ideas: {
+              where: {
+                active: true
+              }
+            }
           }
         }),
-        ctx.prisma.user.count()
-      ])
+        ctx.prisma.user.count({ where: input?.where })
+      ]);
     }),
   me: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.user.findUniqueOrThrow({
@@ -29,8 +85,16 @@ export const usersRouter = createTRPCRouter({
       },
       include: {
         details: true,
-        ideas: true,
-        categories: true,
+        ideas: {
+          where: {
+            active: true
+          }
+        },
+        categories: {
+          where: {
+            active: true
+          }
+        }
       }
     });
   }),
@@ -41,8 +105,16 @@ export const usersRouter = createTRPCRouter({
       },
       include: {
         details: true,
-        categories: true,
-        rooms: true,
+        categories: {
+          where: {
+            active: true
+          }
+        },
+        rooms: {
+          where: {
+            active: true
+          }
+        },
         subscriptions: {
           include: {
             idea: {
@@ -63,6 +135,9 @@ export const usersRouter = createTRPCRouter({
           }
         },
         ideas: {
+          where: {
+            active: true
+          },
           include: {
             authors: true,
             createdBy: true,
@@ -81,30 +156,89 @@ export const usersRouter = createTRPCRouter({
         id: z.string(),
         name: z.string().optional(),
         email: z.string().optional(),
-        details: z.object({
-          firstName: z.string().optional(),
-          firstLastName: z.string().optional(),
-          secondLastName: z.string().optional(),
-          language: z.string().optional()
-        })
+        extraFields: z.array(
+          z.object({
+            userId: z.string(),
+            userExtraFieldId: z.string(),
+            value: z.string(),
+            id: z.string().optional(),
+          })).optional(),
+        isBlocked: z.boolean().optional(),
+        anonymous: z.boolean().optional(),
+        roleId: z.string().optional(),
+        categories: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
+        details: z
+          .object({
+            firstName: z.string().optional(),
+            firstLastName: z.string().optional(),
+            secondLastName: z.string().optional(),
+            language: z.string().optional()
+          })
+          .optional()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, details, ...data } = input;
-
-      return ctx.prisma.user.update({
-        data: {
-          ...data,
-          details: {
-            upsert: {
-              create: details,
-              update: details
+      const { id, details, categories, extraFields, ...data } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        const user = await tx.user.findUnique({ where: { id: input.id } });
+        extraFields?.map(async (data) => {
+          await tx.valueExtraField.upsert({
+            where: (data.id ? { id: data.id } : { id: '' }),
+            update: {
+              userExtraField: {
+                connect: { id: data.userExtraFieldId }
+              },
+              user: {
+                connect: { id: data.userId }
+              },
+              value: data.value
+            },
+            create: {
+              userExtraField: {
+                connect: { id: data.userExtraFieldId }
+              },
+              user: {
+                connect: { id: data.userId }
+              },
+              value: data.value
             }
+          })
+        })
+        const userUpdated = await tx.user.update({
+          data: {
+            ...data,
+            ...(details
+              ? {
+                details: {
+                  upsert: {
+                    create: details,
+                    update: details
+                  }
+                }
+              }
+              : {}),
+            ...(categories
+              ? {
+                categories: {
+                  connect: categories.map((c) => ({ id: c.id }))
+                }
+              }
+              : {})
+          },
+          where: {
+            id
           }
-        },
-        where: {
-          id
-        }
+        });
+
+        await createObjectLog({
+          tx: tx,
+          oldFields: JSON.stringify(user),
+          newFields: JSON.stringify(userUpdated),
+          objectId: input.id,
+          objectType: 'User',
+          userId: ctx.session.user.id
+        });
+        return userUpdated;
       });
     }),
   isAuthorized: protectedProcedure

@@ -1,0 +1,60 @@
+import Button from '@/components/ui-component/Button';
+import { GUARDS, LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { api } from '@/utils/api';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { TextField } from '@mui/material';
+import { type GetServerSidePropsContext } from 'next';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+import React, { useState, type ReactElement } from 'react';
+import Admin from '..';
+
+const CreatePage = () => {
+  const t = useTranslations('AdminCms');
+  const router = useRouter();
+  const [title, setTitle] = useState('');
+  const [slug, setSlug] = useState('');
+
+  const save = api.pages.create.useMutation();
+
+  const handleClick = () => {
+    save
+      .mutateAsync({
+        title,
+        path: slug
+      })
+      .then(() => {
+        router.back();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  return (
+    <>
+      <div className="h-full min-h-fit w-full flex gap-4 bg-white py-12 px-5">
+        <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
+        <TextField value={slug} variant="standard" label={t('menu-item-slug')} onChange={(ev) => setSlug(ev.target.value)} />
+        <Button label="Add" classButton='text-white' onClick={handleClick} />
+      </div>
+    </>
+  );
+};
+
+export default CreatePage;
+CreatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+CreatePage.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, CreatePage.messages);
+
+  return {
+    props: {
+      messages
+    }
+  };
+}

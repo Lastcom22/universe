@@ -1,18 +1,20 @@
 import CreateIdea from "@/components/idea/CreateIdea";
 import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
+import { useRouter } from "next/router";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
-
 function Page() {
-  return <CreateIdea/>
+  const router = useRouter();
+  const contestId = (router.query.contestId ?? "") as string
+  return <CreateIdea contestId={contestId.length ? contestId : undefined}/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['CreateIdea', 'Unauthorized', ...Layout.messages];
+Page.messages = ['CreateIdea', 'IdeaInfo', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 

@@ -34,7 +34,14 @@ const server = z.object({
   GS_CREDS_PRIVATE_KEY: z.string().optional(), 
   GS_CREDS_CLIENT_EMAIL: z.string().optional(), 
   GS_CREDS_CLIENT_ID: z.string().optional(), 
-  GS_CREDS_FROM_FILE: z.string()
+  GS_CREDS_FROM_FILE: z.string(),
+
+  SMTP_HOST: z.string(),
+  SMTP_PORT: z.string(),
+  SMTP_SECURE: z.string(),
+  SMTP_USER: z.string(),
+  SMTP_PASSWORD: z.string()
+
 });
 
 /**
@@ -73,7 +80,12 @@ const processEnv = {
   GS_CREDS_PRIVATE_KEY: process.env.GS_CREDS_PRIVATE_KEY,
   GS_CREDS_CLIENT_EMAIL: process.env.GS_CREDS_CLIENT_EMAIL,
   GS_CREDS_CLIENT_ID: process.env.GS_CREDS_CLIENT_ID,
-  GS_CREDS_FROM_FILE: process.env.GS_CREDS_FROM_FILE
+  GS_CREDS_FROM_FILE: process.env.GS_CREDS_FROM_FILE,
+  SMTP_HOST: process.env.SMTP_HOST,
+  SMTP_PORT: process.env.SMTP_PORT,
+  SMTP_SECURE: process.env.SMTP_SECURE,
+  SMTP_USER: process.env.SMTP_USER,
+  SMTP_PASSWORD: process.env.SMTP_PASSWORD,
   // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
 };
 

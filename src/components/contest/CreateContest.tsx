@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo } from 'react';
+import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
@@ -24,16 +24,12 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
-import CreateContestInfo from './CreateContestInfo';
-
-type ContestLanguageInputInfo = {
-  languageId: string;
-  info: {
-    title: string | undefined;
-    description: string | undefined;
-    additionalInformation: string | undefined;
-  };
-};
+import ContestInfo from './ContestInfo';
+import { type ContestLanguageInputInfo } from './ContestInfo';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const CreateContest = ({
   toggleToast,
@@ -41,10 +37,10 @@ const CreateContest = ({
   checkPermission,
   getLanguageId
 }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
-  const t = useTranslations('CreateContest');
+  const t = useTranslations('Contest');
 
   const router = useRouter();
-  const language = getLanguageId();
+  const languageId = getLanguageId();
 
   const createContestMutation = api.contest.create.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
@@ -61,14 +57,14 @@ const CreateContest = ({
       }) ?? []
     );
   }, [categoryData]);
-  
+
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
-        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? '' }];
+        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === languageId)?.name ?? '' }];
       }, [] as SelectInput[]) ?? []
     );
-  }, [roomsList, language]);
+  }, [roomsList, languageId]);
 
   const visibilities: RadioButtonInput[] = useMemo(() => {
     return [
@@ -110,11 +106,39 @@ const CreateContest = ({
   const [image, setImage] = useState<File[]>([]);
   const [legalBases, setLegalBases] = useState<File[]>([]);
 
+  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  const [openFlash, setOpenFlash] = useState(false);
+
+  useEffect(() => {
+    setLanguageIds((prev) => [...prev, languageId]);
+  }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
+
   const createContest = async () => {
     let imageUrl = '';
     let legalBaseUrl = '';
     let withImageSuccess = true;
     let withLegalBasesSuccess = true;
+
+    if (visibility === '') {
+      setOpenFlash(true)
+      return;
+    }
 
     if (image && image.length > 0) {
       imageUrl =
@@ -161,7 +185,7 @@ const CreateContest = ({
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
-      // TOAST ERROR
+      toggleToast(t('create_contest_error'));
       console.log({ withImageSuccess, withLegalBasesSuccess });
     }
   };
@@ -218,6 +242,10 @@ const CreateContest = ({
     }
   }
 
+  const removeLanguage = (id: string) => {
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  };
+
   const isAllowed = checkPermission('create_contest');
 
   return (
@@ -225,14 +253,41 @@ const CreateContest = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
+         {openFlash && <FlashMessage open={true} severity='error' title={t("flashMessage.title")}/>}
+        <div className="flex justify-center">
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            {languageData?.map((lang) => {
-              return (
-                <div key={`${lang.id}`}>
-                  <CreateContestInfo language={lang} manageValues={manageLanguageInputs} />
-                </div>
-              );
-            })}
+            <div className="flex w-full pb-10">
+              <button
+                onClick={() => setSelectNewLanguage((prev) => !prev)}
+                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              >
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
+              </button>
+            </div>
+            {languageData
+              ?.filter((x) => languageIds.includes(x.id))
+              .map((lang) => {
+                return (
+                  <div key={`${lang.id}`}>
+                    <ContestInfo language={lang} manageValues={manageLanguageInputs} removeLanguage={removeLanguage} />
+                  </div>
+                );
+              })}
+            {selectNewLanguage && (
+              <SelectWithTitle
+                title={t('newLanguage.title')}
+                label={t('newLanguage.description')}
+                required={false}
+                onChange={(val) => {
+                  setLanguageIds((prev) => [...prev, val]);
+                  setSelectNewLanguage(false);
+                }}
+                className="rounded-md border-2 px-4 focus:outline-none "
+                id="language-select"
+                options={languageOptions}
+                containerClassName="border-b"
+              />
+            )}
             <div className="mb-2 border-b">
               <AutocompleteWithTitle
                 title={t('category.title')}
@@ -352,7 +407,7 @@ const CreateContest = ({
             </div>
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
-                classButton="w-56 text-white"
+                classButton="w-56 mt-5 text-white max-sm:w-full "
                 label={t('save')}
                 onClick={() => {
                   createContest().catch((err) => console.log(err));
@@ -361,6 +416,7 @@ const CreateContest = ({
             </div>
           </div>
           {loading && <LoadingCircle />}
+        </div>
         </>
       )}
     </>
