@@ -690,6 +690,16 @@
       "petition": "You can participate in this room via invitation or requesting access"
     }
   },
+  "ChooseActivity": {
+    "room": "Rooms",
+    "choose": "Where do you want to share your idea?",
+    "contest": "Contest",
+    "freeIdeation": "Free ideation",
+    "titleFreeIdeation":"Share your ideas in one of the community categories.",
+    "CardChoose": {
+      "CreateIdea": "Participate"
+    }
+  },
   "ExpertArea": {
     "title": "Expert Area",
     "tag-advance": "Label and advance state",

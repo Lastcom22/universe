@@ -698,6 +698,16 @@
       "petition": "Puedes participar en esta sala vía invitación o pidiendo acceso"
     }
   },
+  "ChooseActivity": {
+    "room": "Salas",
+    "choose": "Dónde quieres compartir tu idea?",
+    "contest": "Concurso",
+    "FreeIdeation": "Ideacion Libre",
+    "titleFreeIdeation":"Comparta sus ideas en una de las categorías de la comunidad.",
+    "CardChoose": {
+      "CreateIdea": "Participar"
+    }
+  },
   "ExpertArea": {
     "title": "Área de Experto",
     "tag-advance": "Etiquetar y avanzar de estado",
