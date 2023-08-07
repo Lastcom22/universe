@@ -9,6 +9,7 @@ import type { IdeaView } from '@/components/ui-component/Idea';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
 import { useTranslations } from 'next-intl';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 
 export type RoomProps = Room & {
   ideas: IdeaView[];
@@ -36,6 +37,7 @@ const ViewRoom = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLangua
   return (
     <>
       <div className="flex w-full max-w-6xl flex-col">
+        <BreadcrumbsIdea />
         <div className="mb-5 flex flex-row max-sm:flex-col ">
           <RoomDetail room={roomData} getLanguageId={getLanguageId} />
           <RoomSideBar
