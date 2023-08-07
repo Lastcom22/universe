@@ -265,6 +265,7 @@
     "type": "Tipo",
     "description": "Descripción",
     "attachments": "Adjuntos",
+    "name-attachments": "Ver Adjunto",
     "mute-notifications": "Silenciar notificaciones"
   },
   "IdeaInfoAuthor": {

@@ -259,6 +259,7 @@
     "type": "Type",
     "description": "Description",
     "attachments": "Attachments",
+    "name-attachments": "See Attached",
     "mute-notifications": "Mute notifications"
   },
   "IdeaInfoAuthor": {
