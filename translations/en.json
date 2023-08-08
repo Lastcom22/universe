@@ -29,6 +29,16 @@
     "profile_image": "Profile image"
   },
   "Header": {
+    "WidgetListNotification": {
+      "read_all": "Mark all as read",
+      "see_all": "See all notifications",
+      "TooltipRead": "Mark as read",
+      "TooltipUnRead": "Mark as unread"
+    },
+    "allNotifications": {
+      "no-notifications": "No Notifications to show",
+      "notifications-title": "Your Notifications"
+    },
     "menu": {
       "explore": "Explore Ideas",
       "concursos": "Contests",
@@ -741,6 +751,12 @@
     "users": "Users",
     "member-date": "Member since"
   },
+  
+  "WidgetNotificationList": {
+    "read_all": "Mark all as read",
+    "see_all": "See all notifications"
+  },
+  
   "Notification": {
     "active": "Active",
     "save": "Save",
