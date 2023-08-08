@@ -67,6 +67,7 @@ export const usersRouter = createTRPCRouter({
           skip: input?.skip ?? 0,
           where: input?.where,
           include: {
+            details: true,
             ideas: {
               where: {
                 active: true
@@ -161,7 +162,7 @@ export const usersRouter = createTRPCRouter({
             userExtraFieldId: z.string(),
             value: z.string(),
             id: z.string().optional(),
-        })).optional(),
+          })).optional(),
         isBlocked: z.boolean().optional(),
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
@@ -182,25 +183,25 @@ export const usersRouter = createTRPCRouter({
         const user = await tx.user.findUnique({ where: { id: input.id } });
         extraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
-              where: (data.id ? { id: data.id } : { id: ''}),
-              update: {
-                  userExtraField: {
-                      connect: { id: data.userExtraFieldId }
-                  },
-                  user: {
-                      connect: { id: data.userId }
-                  },
-                  value: data.value
+            where: (data.id ? { id: data.id } : { id: '' }),
+            update: {
+              userExtraField: {
+                connect: { id: data.userExtraFieldId }
               },
-              create: {
-                  userExtraField: {
-                      connect: { id: data.userExtraFieldId }
-                  },
-                  user: {
-                      connect: { id: data.userId }
-                  },
-                  value: data.value
-              }
+              user: {
+                connect: { id: data.userId }
+              },
+              value: data.value
+            },
+            create: {
+              userExtraField: {
+                connect: { id: data.userExtraFieldId }
+              },
+              user: {
+                connect: { id: data.userId }
+              },
+              value: data.value
+            }
           })
         })
         const userUpdated = await tx.user.update({
@@ -208,20 +209,20 @@ export const usersRouter = createTRPCRouter({
             ...data,
             ...(details
               ? {
-                  details: {
-                    upsert: {
-                      create: details,
-                      update: details
-                    }
+                details: {
+                  upsert: {
+                    create: details,
+                    update: details
                   }
                 }
+              }
               : {}),
             ...(categories
               ? {
-                  categories: {
-                    connect: categories.map((c) => ({ id: c.id }))
-                  }
+                categories: {
+                  connect: categories.map((c) => ({ id: c.id }))
                 }
+              }
               : {})
           },
           where: {

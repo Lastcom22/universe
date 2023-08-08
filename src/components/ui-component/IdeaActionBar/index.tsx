@@ -10,13 +10,14 @@ import { useSession } from 'next-auth/react';
 import PopoverSocialMedia from '@/components/ui-component/PopoverSocialMedia';
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
-import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 
-const IdeaActionBar = ({idea, ideaToUser, checkPermission, sendNotifications}: {idea: IdeaView, ideaToUser?: IdeaToUserView} & WithPermissionProps & WithNotificationProps) => {
+const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }: { idea: IdeaView, ideaToUser?: IdeaToUserView } & WithPermissionProps & WithNotificationProps) => {
 
 	// TODO: HACER ESTO BIEN
 	const router = useRouter()
@@ -31,33 +32,33 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission, sendNotifications}: {
 
 	const [openPopover, setOpenPopover] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
-	
+
 	const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
 		setAnchorEl(e.currentTarget);
 		setOpenPopover(true);
-	  };
+	};
 
 	const handleClosePopover = () => {
 		setAnchorEl(null);
 		setOpenPopover(false);
-	  };
+	};
 
 	const doVote = () => {
 		if (user) {
 			voteIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id,
-			}).then((val)=> {
+			}).then((val) => {
 				sendNotifications();
 				return val;
 			})
-			.then(() => {
-				router.reload()
-			}).catch((err) => {
-				console.log(err)
-			});
+				.then(() => {
+					router.reload()
+				}).catch((err) => {
+					console.log(err)
+				});
 		}
-		
+
 	};
 	const doLike = () => {
 		if (user) {
@@ -86,37 +87,37 @@ const IdeaActionBar = ({idea, ideaToUser, checkPermission, sendNotifications}: {
 	};
 	const isAllowedToUpdate = checkPermission('update_idea')
 	return (
-	<>
-		<div className='flex flex-row mb-2 justify-end max-sm:gap-3 my-2'>
-			<Tooltip title="Gestionar">
-				<Link href={'#'}>
-					<ButtonCircle onlyOnceClick={false} icon={faCertificate} active={true} /> 
-				</Link>
-			</Tooltip>
-			{isAllowedToUpdate && <Tooltip title="Editar">
-				<Link href={`/ideas/${idea.id}/update`}>
-					<ButtonCircle onlyOnceClick={false} icon={faPencil} active={false}/> 
-				</Link>
-			</Tooltip>}
-			<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+		<>
+			<div className='flex flex-row mb-2 justify-end max-sm:gap-3 my-2'>
+				<Tooltip title="Gestionar">
+					<Link href={'#'}>
+						<ButtonCircle onlyOnceClick={false} icon={faCertificate as IconProp} active={true} />
+					</Link>
+				</Tooltip>
+				{isAllowedToUpdate && <Tooltip title="Editar">
+					<Link href={`/ideas/${idea.id}/update`}>
+						<ButtonCircle onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
+					</Link>
+				</Tooltip>}
+				<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
 
-			<ButtonCircle onlyOnceClick={false} icon={faShareAlt} active={true} onClick={handleClickPopover}/> 
-			<Tooltip title="Votar idea">
-					<ButtonCircle onlyOnceClick={true} icon={faThumbsUp} active={!!ideaToUser?.hasVoted} onClick={doVote}/> 
-			</Tooltip>
-			<Tooltip title="Marcar como favorita">
-					<ButtonCircle onlyOnceClick={false} icon={faHeart} active={!!ideaToUser?.hasLiked} onClick={doLike}/> 
-			</Tooltip>
-		</div>
-		{ ideaToUser?.hasVoted || ideaToUser?.hasLiked &&
-			<div className='flex flex-row mb-6 justify-end text-xs hover:cursor-pointer' onClick={doSilence}>
-				{t("mute-notifications")} 
-				<span className='px-2'><FontAwesomeIcon icon={faVolumeXmark} /></span>
+				<ButtonCircle onlyOnceClick={false} icon={faShareAlt as IconProp} active={true} onClick={handleClickPopover} />
+				<Tooltip title="Votar idea">
+					<ButtonCircle onlyOnceClick={true} icon={faThumbsUp as IconProp} active={!!ideaToUser?.hasVoted} onClick={doVote} />
+				</Tooltip>
+				<Tooltip title="Marcar como favorita">
+					<ButtonCircle onlyOnceClick={false} icon={faHeart as IconProp} active={!!ideaToUser?.hasLiked} onClick={doLike} />
+				</Tooltip>
 			</div>
-		}
-	</>
+			{ideaToUser?.hasVoted || ideaToUser?.hasLiked &&
+				<div className='flex flex-row mb-6 justify-end text-xs hover:cursor-pointer' onClick={doSilence}>
+					{t("mute-notifications")}
+					<span className='px-2'><FontAwesomeIcon icon={faVolumeXmark as IconProp} /></span>
+				</div>
+			}
+		</>
 	)
-	
+
 };
 
 export default withNotification(IdeaActionBar);

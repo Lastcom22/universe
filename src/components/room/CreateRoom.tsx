@@ -19,7 +19,9 @@ import RoomInfo from './RoomInfo';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 export type RoomLanguageInputInfo = {
   languageId: string;
@@ -55,6 +57,14 @@ const CreateRoom = ({
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  const [openFlash, setOpenFlash] = useState(false);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
@@ -104,6 +114,11 @@ const CreateRoom = ({
   const createRoom = async () => {
     let imageUrl = '';
     let withImageSuccess = true;
+
+    if(accessType === null || secretRoom === ''){
+      setOpenFlash(true)
+      return;
+    }
 
     if (image && image.length > 0) {
       imageUrl =
@@ -190,13 +205,14 @@ const CreateRoom = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
+        {openFlash && <FlashMessage open={true} severity='error' title={t("flashMessage.title")}/>}
           <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             <div className="flex w-full pb-10">
               <button
                 onClick={() => setSelectNewLanguage((prev) => !prev)}
                 className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
               >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
               </button>
             </div>
             {languageData

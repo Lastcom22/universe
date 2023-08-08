@@ -3,6 +3,7 @@ import Button from '@/components/ui-component/Button';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faClose } from '@fortawesome/free-solid-svg-icons';
 import React, { forwardRef } from 'react';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 export interface ModalConfirmationDeleteProps {
   messageDialog: string;
@@ -20,7 +21,7 @@ const ModalConfirmationDelete = forwardRef(
         <Dialog open={!!open} onClose={closeModal} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
           <DialogTitle>
             <div className="flex justify-end" onClick={() => closeModal()}>
-              <FontAwesomeIcon icon={faClose} size="xs" className="ml-auto mt-2 text-end text-slate-400 cursor-pointer hover:text-red-600" />
+              <FontAwesomeIcon icon={faClose as IconProp} size="xs" className="ml-auto mt-2 text-end text-slate-400 cursor-pointer hover:text-red-600" />
             </div>
           </DialogTitle>
           <DialogContent>

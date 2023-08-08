@@ -28,6 +28,7 @@ import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -347,7 +348,7 @@ const UpdateIdea = ({
                 onClick={() => setSelectNewLanguage((prev) => !prev)}
                 className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
               >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus : faPlus} size="xs" />
+                <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
               </button>
             </div>
             {languageData
@@ -492,7 +493,7 @@ const UpdateIdea = ({
             <div className="flex flex-1 flex-row items-end max-sm:gap-3">
               <Button
                 classButton="bg-white !text-black"
-                iconLeft={faFileLines}
+                iconLeft={faFileLines as IconProp}
                 label={t('save_draft')}
                 onClick={() => {
                   updateIdea({ state: IdeaState.DRAFT }).catch((err) => console.log(err));

@@ -40,7 +40,7 @@ export const ProgressBarCard = ({
           <div className="flex flex-1 flex-row border-b-2 border-solid border-primary">
             <div className="w-full">
               <div className="z-2 absolute m-3 border-[1px] border-solid border-white bg-primary p-3 text-white  ">
-                <FontAwesomeIcon icon={faTrophy} size="xl" />
+                <FontAwesomeIcon icon={faTrophy as IconProp} size="xl" />
               </div>
               {image && <Image src={image} alt="Content Image" width={560} height={219} className="rounded-tl-lg" />}
             </div>
@@ -50,20 +50,20 @@ export const ProgressBarCard = ({
               <div className="rounded-md bg-primary text-primary">a</div>
               <div className="mt-5 flex flex-row justify-between gap-2 px-4">
                 <div className="flex flex-row items-center gap-2 pb-5 text-primary">
-                  <FontAwesomeIcon icon={faCalendarDays} size="xs" />
+                  <FontAwesomeIcon icon={faCalendarDays as IconProp} size="xs" />
                   <p>Concurso Finalizado</p>
                 </div>
                 <div className="pr-20 text-primary">
                   <p>Inicio, Final</p>
                   <div className="flex flex-row gap-3">
                     <p>
-                      <FontAwesomeIcon icon={faCircle} />
+                      <FontAwesomeIcon icon={faCircle as IconProp} />
                     </p>
                     <p>
-                      <FontAwesomeIcon icon={faChevronRight} />
+                      <FontAwesomeIcon icon={faChevronRight as IconProp} />
                     </p>
                     <p>
-                      <FontAwesomeIcon icon={faCircle} />
+                      <FontAwesomeIcon icon={faCircle as IconProp} />
                     </p>
                   </div>
                 </div>
@@ -76,11 +76,11 @@ export const ProgressBarCard = ({
               <p className="mx-3">Ideas</p>
               {ideasNum}
               <div className="ml-4 flex items-center gap-2 border-l-[1px] border-solid border-black pl-4">
-                <FontAwesomeIcon icon={faEye} size="xs" />
+                <FontAwesomeIcon icon={faEye as IconProp} size="xs" />
                 {viewNum}
-                <FontAwesomeIcon icon={faComment} size="xs" />
+                <FontAwesomeIcon icon={faComment as IconProp} size="xs" />
                 {commentNumb}
-                <FontAwesomeIcon icon={faThumbsUp} size="xs" />
+                <FontAwesomeIcon icon={faThumbsUp as IconProp} size="xs" />
                 {likeNumb}
               </div>
             </div>

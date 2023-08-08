@@ -16,6 +16,7 @@ import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps) => {
   const t = useTranslations('Notification');
@@ -189,7 +190,7 @@ const UpdateNotification = ({ toggleToast, checkPermission }: WithSnackbarProps 
                 className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
               >
                 <FontAwesomeIcon
-                  icon={selectNewLanguage ? faMinus : faPlus}
+                  icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp}
                   size="xs"
                   onClick={() => setSelectNewLanguage((prev) => !prev)}
                 />

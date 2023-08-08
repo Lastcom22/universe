@@ -6,6 +6,7 @@ import { Avatar, ClickAwayListener, Collapse, List, ListItemButton, ListItemText
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
@@ -50,13 +51,13 @@ const ProfileSection = () => {
 
   const { data: notificationsData, isLoading, refetch } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
   const [notifications, notificationsCount] = (isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0]);
-  
+
   return (
     <>
       <div className="relative w-max">
         <div className="absolute right-0 pt-4 pr-2 -top-2">
           <FontAwesomeIcon
-            icon={faBell}
+            icon={faBell as IconProp}
             className="flex h-6 w-6 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
             onClick={() => setOpenNotifications((prev) => !prev)}
             size="lg"

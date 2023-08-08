@@ -20,7 +20,7 @@ const config = {
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']
       }
-      
+
     }
   },
   plugins: [
@@ -31,7 +31,7 @@ const config = {
       addBase({
         h1: { fontSize: theme('fontSize.xl') },
         h3: { fontSize: theme('fontSize.lg') },
-        p: { fontSize: theme('fontSize.sm')}
+        p: { fontSize: theme('fontSize.sm') }
       });
       addComponents({
         '.btn': {
@@ -57,7 +57,7 @@ const config = {
           fontSize: '0.87rem',
         },
         '.ideation-top': {
-          top: '93px',
+          top: '76px',
         },
       });
     })
