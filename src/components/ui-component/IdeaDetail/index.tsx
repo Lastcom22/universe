@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import parse from 'html-react-parser';
-import { faCopy, faTriangleExclamation, faFile } from '@fortawesome/free-solid-svg-icons';
+import { faCopy, faTriangleExclamation, faFile, faDownload } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
@@ -9,11 +9,13 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import Link from 'next/link';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
   const router = useRouter();
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
+  const [hovered, setHovered] = useState<number | null>(null);
 
   const [loading, setLoading] = useState(false);
 
@@ -94,15 +96,21 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
             </span>
           </div>
         </div>
-
-        <div className="mt-7 w-1/3">
-          <h2 className="mb-2">{t('attachments')} </h2>
-          <div className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
-            <FontAwesomeIcon icon={faFile as IconProp} className="pr-2" />
-            {t('attachments')}
-
+        {idea.attachments.length !== 0 && (
+          <div className="mt-7 w-1/3">
+            <h2 className="mb-2">{t('attachments')}</h2>
+            {idea.attachments.map((attachment: string, index: number) => {
+              return (
+                <div key={index} className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
+                  <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
+                  <Link href={attachment} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
+                    {t("name-attachments")} {index + 1}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
-        </div>
+        )}
       </div>
       {loading && <LoadingCircle />}
     </>
