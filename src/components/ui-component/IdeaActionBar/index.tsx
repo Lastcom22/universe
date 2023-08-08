@@ -115,6 +115,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 					<span className='px-2'><FontAwesomeIcon icon={faVolumeXmark as IconProp} /></span>
 				</div>
 
+
 			}
 		</>
 	)
