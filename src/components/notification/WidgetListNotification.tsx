@@ -9,7 +9,7 @@ import parse from 'html-react-parser';
 import { useTranslations } from 'next-intl';
 
 const WidgetNotificationList = ({ notifications, callback }: { notifications: NotificationUser[]; callback: () => void }) => {
-  const t = useTranslations('Header');
+  const t = useTranslations('WidgetNotificationList');
   const router = useRouter();
   const [readNotifications, setReadNotifications] = useState<string[]>([]);
   const [hoveredNotification, setHoveredNotification] = useState<string | null>(null);
@@ -68,7 +68,7 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
             >
               {hoveredNotification === not.id && (
                 <Tooltip
-                  title={isChecked ? t('WidgetListNotification.TooltipRead') : t('WidgetListNotification.TooltipUnRead')}
+                  title={isChecked ? t('TooltipRead') : t('TooltipUnRead')}
                   arrow
                   placement="left-start"
                 >
@@ -90,10 +90,10 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
       </div>
       <div className="mt-4 flex justify-between">
         <button onClick={() => viewAllNotifications()} className="cursor-pointer text-sm text-secondary">
-          {t('WidgetListNotification.see_all')}
+          {t('see_all')}
         </button>
         <button className="cursor-pointer text-sm text-secondary" onClick={markerAll}>
-          {t('WidgetListNotification.read_all')}
+          {t('read_all')}
         </button>
       </div>
     </div>
