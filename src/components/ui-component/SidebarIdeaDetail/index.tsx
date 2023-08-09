@@ -13,7 +13,7 @@ const SidebarIdeaDetail = ({ idea, lifeCycleGroup, ideaToUser, checkPermission }
 		<IdeaStatisticsPanel idea={idea} />
 		<IdeaInfoCreatedPanel idea={idea} />
 		<IdeaLifeCyclePanel idea={idea} groupCycles={lifeCycleGroup} />
-		{idea.tags.length > 0 &&
+		{idea.tags?.length > 0 &&
 			<div className='my-5'>
 				<IdeaTags idea={idea} />
 			</div>
