@@ -10,6 +10,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
+//import { type NotificationUser } from '@prisma/client';// delete
 import { api } from '@/utils/api';
 
 const ProfileSection = () => {
@@ -54,15 +55,16 @@ const ProfileSection = () => {
   return (
     <>
       <div className="relative w-max">
-        <div className="absolute right-0 pt-4 pr-2">
+        <div className="absolute right-0 pt-4 pr-2 -top-2">
           <FontAwesomeIcon
             icon={faBell as IconProp}
-            className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
+            className="flex h-6 w-6 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
             onClick={() => setOpenNotifications((prev) => !prev)}
             size="lg"
           />
-          <div className="absolute top-10 left-6 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>
           {notificationsCount > 0 && (
+            <>
+            <div className="absolute top-10 left-6 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>
             <Collapse
               orientation="vertical"
               in={openNotifications}
@@ -76,6 +78,7 @@ const ProfileSection = () => {
                 setOpenNotifications(false)
               }} />
             </Collapse>
+            </>
           )}
         </div>
       </div>
