@@ -29,6 +29,16 @@
     "profile_image": "Imagen de perfil"
   },
   "Header": {
+    "WidgetListNotification": {
+      "read_all": "Marcar todas como leídas",
+      "see_all": "Ver todas las notificaciones",
+      "TooltipRead":"Marcar como leído",
+      "TooltipUnRead":"Marcar como no leído"
+    },
+    "allNotifications": {
+      "no_notifications":"No Hay Notificaciones Para Mostrar",
+      "notifications_title":"Tus notificaciones"
+    },
     "menu": {
       "explore": "Explorar Ideas",
       "concursos": "Concursos",
@@ -267,6 +277,7 @@
     "attachments": "Adjuntos",
     "mute-notifications": "Silenciar notificaciones",
     "participate-label": "Participante"
+    "name-attachments": "Ver Adjunto",
   },
   "IdeaInfoAuthor": {
     "created-by": "Creado por"
@@ -699,6 +710,16 @@
       "direct": "Si te apetece puedes participar sin espera alguna",
       "invitation": "Solamente se puede participar en esta sala vía invitación",
       "petition": "Puedes participar en esta sala vía invitación o pidiendo acceso"
+    }
+  },
+  "ChooseActivity": {
+    "room": "Salas",
+    "choose": "Dónde quieres compartir tu idea?",
+    "contest": "Concurso",
+    "FreeIdeation": "Ideacion Libre",
+    "titleFreeIdeation":"Comparta sus ideas en una de las categorías de la comunidad.",
+    "CardChoose": {
+      "CreateIdea": "Participar"
     }
   },
   "ExpertArea": {
