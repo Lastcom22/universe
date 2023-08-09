@@ -4,16 +4,22 @@ import IdeaLifeCyclePanel from '@/components/ui-component/IdeaLifeCyclePanel';
 import type { IdeaProps } from '@/components/ui-component/Idea';
 import IdeaStatisticsPanel from '@/components/ui-component/IdeaStatisticsPanel';
 import { type WithPermissionProps } from '@/hof/withPermission';
+import IdeaTags from '../IdeaTags';
 
-const SidebarIdeaDetail = ({idea, lifeCycleGroup, ideaToUser, checkPermission}: IdeaProps & WithPermissionProps) => {
+const SidebarIdeaDetail = ({ idea, lifeCycleGroup, ideaToUser, checkPermission }: IdeaProps & WithPermissionProps) => {
 
 	return <div className="w-1/4 rounded flex flex-col max-sm:w-full">
-		<IdeaActionBar idea={idea} ideaToUser={ideaToUser} checkPermission={checkPermission}/>
+		<IdeaActionBar idea={idea} ideaToUser={ideaToUser} checkPermission={checkPermission} />
 		<IdeaStatisticsPanel idea={idea} />
-		<IdeaInfoCreatedPanel  idea={idea}/>
-		<IdeaLifeCyclePanel idea={idea} groupCycles={lifeCycleGroup}/>
+		<IdeaInfoCreatedPanel idea={idea} />
+		<IdeaLifeCyclePanel idea={idea} groupCycles={lifeCycleGroup} />
+		{idea.tags?.length > 0 &&
+			<div className='my-5'>
+				<IdeaTags idea={idea} />
+			</div>
+		}
 	</div>
-	
+
 };
 
 export default SidebarIdeaDetail;

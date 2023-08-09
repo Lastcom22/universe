@@ -74,6 +74,16 @@ export const ideasRouter = createTRPCRouter({
               }
             },
             userInteractions: true,
+            valueExtraField: {
+              include: {
+                ideaExtraField: true
+              }
+            },
+            ideaToContest: {
+              include: {
+                contest: true
+              }
+            },
             createdBy: true,
             authors: true,
             tags: true,
@@ -104,6 +114,16 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         userInteractions: true,
+        valueExtraField: {
+          include: {
+            ideaExtraField: true
+          }
+        },
+        ideaToContest: {
+          include: {
+            contest: true
+          }
+        },
         createdBy: true,
         authors: true,
         tags: true,
@@ -162,6 +182,16 @@ export const ideasRouter = createTRPCRouter({
               }
             },
             userInteractions: true,
+            valueExtraField: {
+              include: {
+                ideaExtraField: true
+              }
+            },
+            ideaToContest: {
+              include: {
+                contest: true
+              }
+            },
             createdBy: true,
             authors: true,
             tags: true,
@@ -192,6 +222,16 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         userInteractions: true,
+        valueExtraField: {
+          include: {
+            ideaExtraField: true
+          }
+        },
+        ideaToContest: {
+          include: {
+            contest: true
+          }
+        },
         createdBy: true,
         authors: true,
         tags: true,
@@ -328,14 +368,14 @@ export const ideasRouter = createTRPCRouter({
             }
           })
           if (authors.length > 0) {
-            
+
             await Promise.all(authors.map((author) => {
-             return addKarmaPoints(tx, author, 'k-idea-contest-contestant');    
+              return addKarmaPoints(tx, author, 'k-idea-contest-contestant');
             }))
           }
-          
+
         }
-       
+
         await createIdeaLog({
           tx: tx,
           oldFields: '',
@@ -645,26 +685,26 @@ export const ideasRouter = createTRPCRouter({
         await Promise.all(
           input.info
             ? input.info.map((info) =>
-                tx.ideaToLanguage.upsert({
-                  create: {
-                    ideaId: input.id,
-                    languageId: info.langId,
-                    title: info.title,
-                    description: ''
-                  },
-                  update: {
-                    title: info.title
-                  },
-                  where: {
-                    id: info.infoId
-                  }
-                })
-              )
+              tx.ideaToLanguage.upsert({
+                create: {
+                  ideaId: input.id,
+                  languageId: info.langId,
+                  title: info.title,
+                  description: ''
+                },
+                update: {
+                  title: info.title
+                },
+                where: {
+                  id: info.infoId
+                }
+              })
+            )
             : [new Promise((res) => res(null))]
         );
       });
     }),
-    delete: protectedProcedure
+  delete: protectedProcedure
     .input(
       z.object({
         id: z.string()
@@ -672,7 +712,7 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
-        
+
         const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
         if (!oldIdea) return
 

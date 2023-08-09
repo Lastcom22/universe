@@ -269,8 +269,9 @@
     "type": "Type",
     "description": "Description",
     "attachments": "Attachments",
-    "name-attachments": "See Attached",
-    "mute-notifications": "Mute notifications"
+    "mute-notifications": "Mute notifications",
+    "participate-label": "Participant",
+    "name-attachments": "See Attached"
   },
   "IdeaInfoAuthor": {
     "created-by": "Created by"
@@ -285,6 +286,9 @@
     "title-evaluation-viability": "Viability evaluation",
     "title-evaluation-technical": "Technical evaluation",
     "no-evaluations": "No evaluations yet"
+  },
+  "IdeaTags": {
+    "tags": "Tags"
   },
   "IdeaComment": {
     "comment-delete-button": "Delete",

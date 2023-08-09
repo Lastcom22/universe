@@ -32,6 +32,16 @@ export const roomRouter = createTRPCRouter({
                 status: true,
                 tags: true,
                 userInteractions: true,
+                valueExtraField: {
+                  include: {
+                    ideaExtraField: true
+                  }
+                },
+                ideaToContest: {
+                  include: {
+                    contest: true
+                  }
+                },
                 ideaInfo: true
               }
             },
@@ -59,6 +69,16 @@ export const roomRouter = createTRPCRouter({
                         status: true,
                         comments: true,
                         userInteractions: true,
+                        valueExtraField: {
+                          include: {
+                            ideaExtraField: true
+                          }
+                        },
+                        ideaToContest: {
+                          include: {
+                            contest: true
+                          }
+                        },
                         authors: true,
                         tags: true
                       }
@@ -97,6 +117,16 @@ export const roomRouter = createTRPCRouter({
             status: true,
             tags: true,
             userInteractions: true,
+            valueExtraField: {
+              include: {
+                ideaExtraField: true
+              }
+            },
+            ideaToContest: {
+              include: {
+                contest: true
+              }
+            },
             ideaInfo: true
           }
         },
@@ -121,6 +151,16 @@ export const roomRouter = createTRPCRouter({
                     status: true,
                     comments: true,
                     userInteractions: true,
+                    valueExtraField: {
+                      include: {
+                        ideaExtraField: true
+                      }
+                    },
+                    ideaToContest: {
+                      include: {
+                        contest: true
+                      }
+                    },
                     authors: true,
                     tags: true,
                     ideaInfo: true

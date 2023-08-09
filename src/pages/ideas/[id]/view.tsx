@@ -5,14 +5,14 @@ import { type ReactElement } from "react";
 import Layout from "@/layout";
 
 function Page() {
-  return <DetailIdea/>
+  return <DetailIdea />
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['Idea','DetailIdea','IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', 'IdeaComment', ...Layout.messages];
+Page.messages = ['Idea','DetailIdea','IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', 'IdeaTags', 'IdeaComment', ...Layout.messages];
 
 export default Page;
 
