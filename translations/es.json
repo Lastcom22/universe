@@ -276,8 +276,8 @@
     "description": "Descripción",
     "attachments": "Adjuntos",
     "mute-notifications": "Silenciar notificaciones",
-    "participate-label": "Participante"
-    "name-attachments": "Ver Adjunto",
+    "participate-label": "Participante",
+    "name-attachments": "Ver Adjunto"
   },
   "IdeaInfoAuthor": {
     "created-by": "Creado por"
