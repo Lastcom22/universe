@@ -817,7 +817,7 @@
     },
     "sendDate": {
       "title": "Fecha de envío",
-      "description": "Fecha de envío para notificaciones de un sólo uso"
+      "subtitle": "Fecha de envío para notificaciones de un sólo uso"
     },
     "users": {
       "title": "Usuarios para ser notificados",
