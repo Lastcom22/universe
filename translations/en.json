@@ -29,16 +29,6 @@
     "profile_image": "Profile image"
   },
   "Header": {
-    "WidgetListNotification": {
-      "read_all": "Mark all as read",
-      "see_all": "See all notifications",
-      "TooltipRead": "Mark as read",
-      "TooltipUnRead": "Mark as unread"
-    },
-    "allNotifications": {
-      "no-notifications": "No Notifications to show",
-      "notifications-title": "Your Notifications"
-    },
     "menu": {
       "explore": "Explore Ideas",
       "concursos": "Contests",
@@ -135,6 +125,7 @@
       "last": "Last"
     },
     "show": "Showing",
+    "ideas_of": "of",
     "of": "of"
   },
   "IdeaInfo": {
@@ -164,6 +155,16 @@
     "select_category": "Select category",
     "send_idea": "Create an idea",
     "save_draft": "Save Draft",
+    "title": {
+      "title": "Title",
+      "description": "Write the content of the Title",
+      "subtitle": "We recommend you write a descriptive title and not too long."
+    },
+    "body": {
+      "title": "Body",
+      "description": "Write the body content",
+      "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
+    },
     "addImage": {
       "title": "Add main image",
       "description": "Write the body content",
@@ -209,6 +210,16 @@
     "select_category": "Select category",
     "send_idea": "Update an idea",
     "save_draft": "Save Draft",
+    "title": {
+      "title": "Title",
+      "description": "Write the content of the Title",
+      "subtitle": "We recommend you write a descriptive title and not too long."
+    },
+    "body": {
+      "title": "Body",
+      "description": "Write the body content",
+      "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
+    },
     "addImage": {
       "title": "Add main image",
       "description": "Write the body content",
@@ -449,6 +460,7 @@
     "by-contest-type": "By contest type",
     "start": "Start",
     "vote": "Vote",
+    "deliberating": "Deliberating",
     "deliberation": "Deliberation",
     "end": "End",
     "days_to_share_ideas": "days to share ideas",
@@ -467,6 +479,7 @@
       "day": " day",
       "months": " months",
       "month": " month",
+      "lastest-ideas": "We are sorry, there are no results for your search.",
       "start": "Start, ",
       "voting": "Voting, ",
       "deliberation": "Deliberation, ",
@@ -755,12 +768,16 @@
     "users": "Users",
     "member-date": "Member since"
   },
-  
   "WidgetNotificationList": {
     "read_all": "Mark all as read",
-    "see_all": "See all notifications"
+    "see_all": "See all notifications",
+    "TooltipRead": "Mark as read",
+    "TooltipUnRead": "Mark as unread"
   },
-  
+  "AllNotifications": {
+    "no-notifications": "No Notifications to show",
+    "notifications-title": "Your Notifications"
+  },
   "Notification": {
     "active": "Active",
     "save": "Save",
