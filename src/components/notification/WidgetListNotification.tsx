@@ -101,3 +101,4 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
 };
 
 export default WidgetNotificationList;
+WidgetNotificationList.messages = ['WidgetNotificationList'];

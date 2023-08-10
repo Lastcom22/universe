@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import Link from 'next/link';
 import Logo from '@/components/ui-component/Logo';
-//import ProfileSection from '@/layout/Header/ProfileSection';
+import ProfileSection from '@/layout/Header/ProfileSection';
 import MobileNavBar from '@/components/ui-component/MobileNavBar';
 import MenuList from './MenuList';
 
@@ -27,7 +27,7 @@ const Header = ({ empty, unauthorized }: { empty?: boolean; unauthorized?: boole
           {!empty && <MenuList />}
           </Box>
 
-          <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized}{/** && <ProfileSection />*/}</Box>
+          <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection />}</Box>
       </div>
       <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '100%' }}>
         <MobileNavBar />

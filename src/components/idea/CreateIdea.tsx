@@ -165,7 +165,7 @@ const CreateIdea = ({
     }
 
     if (attachment && attachment.length > 0) {
-      attachmentUrls = await uploadFn(image, () => {
+      attachmentUrls = await uploadFn(attachment, () => {
         withAttachmentSuccess = false;
         toggleToast(t('upload_attachments_error'));
       });
