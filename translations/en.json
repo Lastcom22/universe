@@ -902,6 +902,13 @@
     }
   },
   "AdminExpertArea": {
+    "user":"Users",
+    "Votes": "Votes",
+    "Comments": "Comments",
+    "State": "Status",
+    "Authors": "Authors",
+    "Content": "Content",
+    "viewIdea": "See idea",
     "category": "Category",
     "general": "General",
     "viability_revision": "Viability Rev.",

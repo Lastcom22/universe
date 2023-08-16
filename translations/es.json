@@ -904,6 +904,13 @@
     }
   },
   "AdminExpertArea": {
+    "user":"Usuarios",
+    "Votes": "Votos",
+    "Comments": "Comentarios",
+    "State": "Estado",
+    "Authors": "Autores",
+    "Content": "Contenido",
+    "viewIdea": "Ver idea",
     "category": "Categoría",
     "general": "General",
     "viability_revision": "Eval. Viabilidad",
