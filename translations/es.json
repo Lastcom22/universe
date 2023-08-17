@@ -933,6 +933,17 @@
     "invalid_idea": "Idea Invalida",
     "answers": "Respuestas",
     "status": "Estado",
+    "general_module": {
+      "description-Categories": "Puedes cambiar la categoría de la idea",
+      "description-status": "Haz evolucionar la idea en su ciclo de vida",
+      "comment": "Añade un comentario",
+      "placeholderComment": "Escriba aqui su comentario...",
+      "descriptionComment": "Añade un comentario a tu evaluación de cambio de estado. Los comentarios en estado inicial de Recibida no se registrarán, es necesario evolucionar de estado la aportación para incluir un comentario.",
+      "tags": "Tags",
+      "descriptionTags": "Presione ENTER luego de añadir tags",
+      "subtitleTags": "Puedes añadir tags, separados por comas, que faciliten la búsqueda de la idea",
+      "extrafield": "Test idea extra field"
+      },
     "grid": {
       "title": "Título",
       "category": "Categoría",

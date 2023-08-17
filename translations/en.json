@@ -931,6 +931,17 @@
     "total_score": "Total Score",
     "answers": "Answers",
     "status": "Status",
+    "general_module": {
+    "description-Categories": "You can change the category of the idea",
+    "description-status": "Evolve the idea in its life cycle",
+    "comment": "Add a comment",
+    "placeholderComment": "Write your comment here...",
+    "descriptionComment": "Add a comment to your status change assessment. Comments in the initial status of Received will not be recorded, it is It is necessary to evolve the status of the contribution to include a comment.",
+    "tags": "Tags",
+    "descriptionTags": "Press enter after adding",
+    "subtitleTags": "Add keywords, separated by commas, to make it easier to find your idea.",
+    "extrafield": "Test idea extra field"
+    },
     "grid": {
       "title": "Title",
       "category": "Category",
