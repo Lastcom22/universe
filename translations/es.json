@@ -943,7 +943,34 @@
       "descriptionTags": "Presione ENTER luego de añadir tags",
       "subtitleTags": "Puedes añadir tags, separados por comas, que faciliten la búsqueda de la idea",
       "extrafield": "Test idea extra field"
-      },
+    },
+    "viabilityTab": {
+      "Comments": "Comentarios",
+      "placeholderComment": "Escriba aqui su comentario...",
+      "descriptionComment": "Añade tu comentario sobre la viabilidad de la idea. Sólo será visible por otros expertos"
+    },
+    "techTab": {
+      "Comments": "Comentarios",
+      "placeholderComment": "Escriba aqui su comentario...",
+      "descriptionComment": "Añade tu comentario sobre la viabilidad de la idea. Sólo será visible por otros expertos"
+    },
+    "commentHistoric": {
+      "commentsUser": "Comentarios de usuario",
+      "Comments": "Nuevo comentario",
+      "placeholderComment":"Escriba aqui su comentario...",
+      "descriptionComment": "Comentario visible por todos los usuarios que puedan ver la idea",
+      "save": "Neevo comentario"
+     },
+     "historicTab": {
+      "time1": "Hace 1 dia",
+      "time2": "dia",
+      "title": "Histórico de gestión de la idea",
+      "historicCategory": "Histórico categorías",
+      "descripciónCategory": "La idea fue creada por el autor dentro de la categoría",
+      "by": "por",
+      "titleStatus": "Histórico cambios de estado del ciclo de vida",
+      "descripciónStatus": "La idea fue marcada como"
+     },
     "grid": {
       "title": "Título",
       "category": "Categoría",

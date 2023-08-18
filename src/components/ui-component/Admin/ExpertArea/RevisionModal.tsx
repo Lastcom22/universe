@@ -28,6 +28,8 @@ import TechTab from './TechTab';
 import RevisionTab from './RevisionTab';
 import InfoIdea from './InfoIdeas';
 import GeneralTab from './GeneralTab';
+import CommentHistoric from './CommentsHistoric'
+import Historic from './Historic';
 
 export type FormQuestion = ExpertFormQuestion & {
   form: ExpertForm & { questions: (ExpertFormQuestion & { fields: ExpertFormField[] })[] };
@@ -37,7 +39,7 @@ export type FullField = ExpertFormField & {
 };
 export type FullIdea = Idea & {
   category: Category;
-  comments: Comment[];
+  comments: Array<Comment & { user: User }>;
   ideaInfo: (IdeaToLanguage & {
     language: Language;
   })[];
@@ -143,10 +145,12 @@ console.log(data)
           {data && <RevisionTab idea={data} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={4}>
-          comment
+         {isLoading && <Loader />}
+         {data && <CommentHistoric idea={data} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={5}>
-          historic
+         {isLoading && <Loader />}
+         {data &&   <Historic idea={data}/>}
         </TabPanel>
       </DialogContent>
     </Dialog>

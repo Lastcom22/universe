@@ -942,6 +942,33 @@
     "subtitleTags": "Add keywords, separated by commas, to make it easier to find your idea.",
     "extrafield": "Test idea extra field"
     },
+    "viabilityTab": {
+     "Comments": "Comments",
+     "placeholderComment":"Write your comment here...",
+     "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
+    },
+    "techTab": {
+      "Comments": "Comments",
+      "placeholderComment":"Write your comment here...",
+      "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
+     },
+     "commentHistoric": {
+      "commentsUser": "Comment the Users",
+      "Comments": "New comment",
+      "placeholderComment":"Write your comment here...",
+      "descriptionComment": "Comment visible by all users who can see the idea",
+      "save": "New comment"
+     },
+     "historicTab": {
+      "time1": "1 day ago",
+      "time2": "day ago",
+      "title": "History of idea management",
+      "historicCategory": "Historical categories",
+      "descripciónCategory": "The idea was created by the author within the category",
+      "by": "by",
+      "titleStatus": "Historical lifecycle state changes",
+      "descripciónStatus": "The idea was marked as"
+     },
     "grid": {
       "title": "Title",
       "category": "Category",
