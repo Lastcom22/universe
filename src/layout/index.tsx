@@ -31,7 +31,11 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
   const GuardComponent = getGuard(guard)
 
   const layouts = {
-    [LAYOUT.minimal]: <MinimalLayout>{children}</MinimalLayout>,
+    [LAYOUT.minimal]: (
+      <GuestGuard>
+        <MinimalLayout>{children}</MinimalLayout>
+      </GuestGuard>
+    ),
     [LAYOUT.noauth]: (
       <GuestGuard>
         <MinimalLayout unauthorized>{children}<CookieConsentComponent/></MinimalLayout>

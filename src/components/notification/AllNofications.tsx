@@ -9,7 +9,7 @@ const AllNotifications = () => {
   const { data: session } = useSession();
   const { data: notificationsData, isLoading } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
   const [notifications, notificationsCount] = isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0];
-  const t = useTranslations('Header');
+  const t = useTranslations('AllNotifications');
   const router = useRouter();
 
   const goToNotificationObject = ({ id, link }: { id: string; link: string }) => {
@@ -19,12 +19,12 @@ const AllNotifications = () => {
       })
       .catch((err) => console.log(err));
   };
-   const markAsSeen = api.notificationUser.markAsSeen.useMutation();
-   
+  const markAsSeen = api.notificationUser.markAsSeen.useMutation();
+
   return (
     <div className="flex justify-center">
       <div className="w-full max-w-3xl">
-        <h1 className="mb-4 text-2xl font-bold">{notificationsCount > 0 ? t('allNotifications.notifications-title') : ''}</h1>
+        <h1 className="mb-4 text-2xl font-bold">{notificationsCount > 0 ? t('notifications-title') : ''}</h1>
         {notificationsCount > 0 ? (
           <div className="space-y-4 rounded-md bg-white p-6 shadow-lg">
             {notifications.map((notification) => (
@@ -39,7 +39,7 @@ const AllNotifications = () => {
             ))}
           </div>
         ) : (
-          <p className="text-lg font-medium">{t('allNotifications.no-notifications')}</p>
+          <p className="text-lg font-medium">{t('no-notifications')}</p>
         )}
       </div>
     </div>

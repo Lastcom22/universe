@@ -173,4 +173,4 @@ const ProfileSection = () => {
 };
 
 export default ProfileSection;
-ProfileSection.messages = ['Header'];
+ProfileSection.messages = ['Header',...WidgetNotificationList.messages];

@@ -29,16 +29,6 @@
     "profile_image": "Imagen de perfil"
   },
   "Header": {
-    "WidgetListNotification": {
-      "read_all": "Marcar todas como leídas",
-      "see_all": "Ver todas las notificaciones",
-      "TooltipRead":"Marcar como leído",
-      "TooltipUnRead":"Marcar como no leído"
-    },
-    "allNotifications": {
-      "no_notifications":"No Hay Notificaciones Para Mostrar",
-      "notifications_title":"Tus notificaciones"
-    },
     "menu": {
       "explore": "Explorar Ideas",
       "concursos": "Concursos",
@@ -101,7 +91,10 @@
     "add_new_question": "Añadir nueva pregunta",
     "weight": "Peso",
     "create_new_field": "Crear nueva opción",
-    "deactivate": "Desactivar"
+    "deactivate": "Desactivar",
+    "create_city_error": "Hubo un error al crear la ciudad, inténtalo de nuevo.",
+    "create_language_error": "Hubo un error al crear el idioma, inténtalo de nuevo.",
+    "create_tag_error": "Hubo un error al crear la etiqueta, inténtalo de nuevo."
   },
   "Ideation": {
     "featured_idea": "Idea destacada",
@@ -135,13 +128,25 @@
     "ideas_of": "de",
     "of": "de"
   },
+  "IdeaInfo": {
+    "title": {
+      "title": "Título",
+      "description": "Escribe el contenido del título.",
+      "subtitle": "Te recomendamos escribir un título descriptivo y no demasiado extenso."
+    },
+    "body": {
+      "title": "Cuerpo",
+      "description": "Escribe el contenido del cuerpo",
+      "subtitle": "Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+    }
+  },
+  "DetailIdea": {
+    "duplicate": "Esta idea ha sido marcada como contenido duplicado. Nuestros editores revisarán su contenido para ver si realmente está duplicado.",
+    "createSuccess":"Tu idea se ha creado correctamente."
+  },
   "CreateIdea": {
     "flashMessage": {
       "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
-    },
-    "DetailIdea": {
-      "duplicate": "Esta idea ha sido marcada como contenido duplicado. Nuestros editores revisarán su contenido para ver si realmente está duplicado.",
-      "createSuccess":"Tu idea se ha creado correctamente."
     },
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
@@ -763,6 +768,16 @@
     "users": "Usuarios",
     "member-date": "Miembro desde"
   },
+  "WidgetNotificationList": {
+    "read_all": "Marcar como leído",
+    "see_all": "Ver todas las notificaciones",
+    "TooltipRead": "Mark as read",
+    "TooltipUnRead": "Mark as unread"
+  },
+  "AllNotifications": {
+    "no-notifications": "No Notifications to show",
+    "notifications-title": "Your Notifications"
+  },
   "Notification": {
     "active": "Activa",
     "save": "Guardar",
@@ -806,7 +821,7 @@
     },
     "sendDate": {
       "title": "Fecha de envío",
-      "description": "Fecha de envío para notificaciones de un sólo uso"
+      "subtitle": "Fecha de envío para notificaciones de un sólo uso"
     },
     "users": {
       "title": "Usuarios para ser notificados",
