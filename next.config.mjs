@@ -25,6 +25,10 @@ const config = {
       "storage.googleapis.com"
     ],
     minimumCacheTTL: 1500000
+  },
+   experimental: {
+      legacyBrowsers: false,
+      outputFileTracingExcludes: { '*': ['**canvas**'] }
   }
 };
 export default config;
