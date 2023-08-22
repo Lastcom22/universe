@@ -16,8 +16,9 @@ import { useTranslations } from 'next-intl';
 import { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import IdeaLikeButton from '../IdeaLikeButton';
 
-const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }: { idea: IdeaView, ideaToUser?: IdeaToUserView } & WithPermissionProps & WithNotificationProps) => {
+const IdeaActionBar = ({ idea, ideaToUser, checkPermission }: { idea: IdeaView, ideaToUser?: IdeaToUserView } & WithPermissionProps & WithNotificationProps) => {
 
 	// TODO: HACER ESTO BIEN
 	const router = useRouter()
@@ -26,7 +27,6 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 	const t = useTranslations("IdeaDetail");
 	const { data } = useSession();
 	const user = data?.user;
-	const voteIdea = api.ideaToUser.addVote.useMutation()
 	const likeIdea = api.ideaToUser.addLike.useMutation()
 	const silenceIdea = api.ideaSubscription.doSilence.useMutation();
 
@@ -43,23 +43,6 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 		setOpenPopover(false);
 	};
 
-	const doVote = () => {
-		if (user) {
-			voteIdea.mutateAsync({
-				id: idea.id,
-				userId: user.id,
-			}).then((val) => {
-				sendNotifications();
-				return val;
-			})
-				.then(() => {
-					router.reload()
-				}).catch((err) => {
-					console.log(err)
-				});
-		}
-
-	};
 	const doLike = () => {
 		if (user) {
 			likeIdea.mutateAsync({
@@ -73,6 +56,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 			});
 		}
 	};
+
 	const doSilence = () => {
 		if (user) {
 			silenceIdea.mutateAsync({
@@ -102,9 +86,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 				<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
 
 				<ButtonCircle onlyOnceClick={false} icon={faShareAlt as IconProp} active={true} onClick={handleClickPopover} />
-				<Tooltip title="Votar idea">
-					<ButtonCircle onlyOnceClick={true} icon={faThumbsUp as IconProp} active={!!ideaToUser?.hasVoted} onClick={doVote} />
-				</Tooltip>
+				<IdeaLikeButton idea={idea} />
 				<Tooltip title="Marcar como favorita">
 					<ButtonCircle onlyOnceClick={false} icon={faHeart as IconProp} active={!!ideaToUser?.hasLiked} onClick={doLike} />
 				</Tooltip>
@@ -114,7 +96,6 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 					{t("mute-notifications")}
 					<span className='px-2'><FontAwesomeIcon icon={faVolumeXmark as IconProp} /></span>
 				</div>
-
 
 			}
 		</>

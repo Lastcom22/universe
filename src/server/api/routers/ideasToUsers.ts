@@ -32,11 +32,13 @@ export const ideaToUserRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        userId: z.string()
+        userId: z.string(),
+        voteActivated: z.boolean()
+        
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, userId } = input;
+      const { id, userId, voteActivated } = input;
       
       return ctx.prisma.$transaction(async (tx) => {
         const idea = await tx.idea.findUniqueOrThrow({
@@ -53,7 +55,7 @@ export const ideaToUserRouter = createTRPCRouter({
             hasVoted: true,
           },
           update: {
-            hasVoted: true
+            hasVoted: !voteActivated
           },
           where: {
             userId_ideaId: {userId, ideaId: id}
@@ -67,7 +69,7 @@ export const ideaToUserRouter = createTRPCRouter({
             soft: true
           },
           update: {
-            soft: true
+            soft: !voteActivated
           },
           where: {
             userId_ideaId: {userId, ideaId: id}
@@ -86,7 +88,7 @@ export const ideaToUserRouter = createTRPCRouter({
 
         return tx.idea.update({
           data: {            
-            totalVotes: idea.totalVotes + 1
+            totalVotes: voteActivated ? idea.totalVotes - 1 : idea.totalVotes + 1
           },
           where: {
             id

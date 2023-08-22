@@ -22,7 +22,7 @@ const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
   return (
     <>
       <div className='flex gap-4 text-sm w-full justify-center bg-slate-200 p-4'>
-        <div className="flex gap-6 text-sm w-2/3 items-center">
+        <div className="flex gap-4 text-sm w-2/3 justify-center">
           {pageMenu.children?.map((item) => {
             return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
           })}
