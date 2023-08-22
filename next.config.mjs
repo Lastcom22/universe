@@ -28,7 +28,7 @@ const config = {
   },
   experimental: {
     legacyBrowsers: false,
-    outputFileTracingIgnores: ['**canvas**']
-  },
+    outputFileTracingExcludes: { '*': ['**canvas**'] }
+  }
 };
 export default config;
