@@ -29,6 +29,10 @@ const config = {
   experimental: {
     legacyBrowsers: false,
     outputFileTracingExcludes: { '*': ['**canvas**'] }
+  },
+  webpack: (config) => {
+    config.externals = [...config.externals, "canvas"]
+    return config
   }
 };
 export default config;
