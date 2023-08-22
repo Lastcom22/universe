@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFilePdf } from '@fortawesome/free-solid-svg-icons';
-import { pdfjs } from 'react-pdf';
 import Link from 'next/link';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import dynamic from 'next/dynamic';
@@ -12,17 +11,10 @@ import dynamic from 'next/dynamic';
 //import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { FullRepositoryItem } from '.';
 
-const PdfViewer = dynamic(() => import('../../../components/ui-component/PdfViewer'));
-
 const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepositoryItem; bucketName: string }) => {
     const [pdf, setPdf] = useState<string | null>(null);
   
    //const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
-  
-    useEffect(() => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-      pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
-    }, []);
   
     useEffect(() => {
       repositoryItem?.attachments.map((att) => {
@@ -71,7 +63,7 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
           {pdf &&
             repositoryItem?.attachments.map((att) => {
               if (att.type === 'application/pdf') {
-                return <PdfViewer pdf={pdf} key={att.id} />;
+                return '';
               }
               return null;
             })}
