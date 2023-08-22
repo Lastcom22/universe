@@ -58,26 +58,26 @@ const ProfileSection = () => {
         <div className="absolute right-0 pt-4 pr-2 -top-2">
           <FontAwesomeIcon
             icon={faBell as IconProp}
-            className="flex h-6 w-6 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
+            className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
             onClick={() => setOpenNotifications((prev) => !prev)}
             size="lg"
           />
           {notificationsCount > 0 && (
             <>
-            <div className="absolute top-10 left-6 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>
-            <Collapse
-              orientation="vertical"
-              in={openNotifications}
-              timeout="auto"
-              className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
-            >
-              <WidgetNotificationList notifications={notifications} callback={() => {
-                refetch().catch((err) => {
-                  console.error(err)
-                })
-                setOpenNotifications(false)
-              }} />
-            </Collapse>
+              <div className="absolute top-4 left-5 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>
+              <Collapse
+                orientation="vertical"
+                in={openNotifications}
+                timeout="auto"
+                className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
+              >
+                <WidgetNotificationList notifications={notifications} callback={() => {
+                  refetch().catch((err) => {
+                    console.error(err)
+                  })
+                  setOpenNotifications(false)
+                }} />
+              </Collapse>
             </>
           )}
         </div>
@@ -173,4 +173,4 @@ const ProfileSection = () => {
 };
 
 export default ProfileSection;
-ProfileSection.messages = ['Header',...WidgetNotificationList.messages];
+ProfileSection.messages = ['Header', ...WidgetNotificationList.messages];

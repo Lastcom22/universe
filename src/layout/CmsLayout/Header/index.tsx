@@ -14,12 +14,12 @@ const Header = ({ empty }: { empty?: boolean }) => {
   const t = useTranslations(`Header`);
 
   return (
-    <div className="w-full justify-items-center max-sm:text-black">
+    <div className="w-full max-sm:text-black">
       <div className="m-auto flex w-full">
 
-      <Box sx={{display:{xs:'flex',lg:'none'} ,width:'10000vw',padding:0}}>
-            <MobileNavBar />
-          </Box>
+        <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '10000vw', padding: 0 }}>
+          <MobileNavBar />
+        </Box>
         {/* logo */}
         <Box
           sx={{
@@ -33,16 +33,14 @@ const Header = ({ empty }: { empty?: boolean }) => {
             </Link>
           </Box>
         </Box>
-        
-        
 
-        <Box sx={{ flexGrow: 1,display:{xs:'none',lg:'flex'} }} />
-          <Box sx={{display:{lg:'flex',xs:'none'}}}>
-        {!empty && <MenuList variant={MENULIST.cms as MenuListVariant}/>}
+        <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' } }} />
+        <Box sx={{ flexBasis: '60%', display: { lg: 'flex', xs: 'none' } }}>
+          {!empty && <MenuList variant={MENULIST.cms as MenuListVariant} />}
         </Box>
 
-        <Box sx={{display:{lg:'flex',xs:'none'}, flexGrow: 1 }} >
-        <ProfileSection />
+        <Box sx={{ display: { lg: 'flex', xs: 'none' }, flexGrow: 1 }} >
+          <ProfileSection />
         </Box>
       </div>
     </div>
