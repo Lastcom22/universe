@@ -33,8 +33,6 @@ const CmsViewItem = ({
   item: string;
   bucketName: string;
 }) => {
-  console.log(repositoryItem);
-  console.log("jjj")
   return (
     <>
       {repositoryItem.type === 'LINK' && <ViewLinkItem repositoryItem={repositoryItem} />}
