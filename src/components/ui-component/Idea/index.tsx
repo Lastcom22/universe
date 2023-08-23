@@ -8,6 +8,7 @@ import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStar, faTrophy } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import NameWithInitialAuthors from '../ImageTextComp/AuthorsMax';
 
 
 export type IdeaView = (Idea & {
@@ -45,7 +46,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth }: IdeaProps) =
 	}
 
 	const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]
-
+   
 	return (
 		<>
 			{fullWidth && (
@@ -102,8 +103,10 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth }: IdeaProps) =
 
 						<div className="flex flex-row rounded-b bg-background h-18 border-t">
 							<div className="flex flex-row items-center  p-2 basis-1/2 max-sm:basis-1/3">
-								<NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' />
-							</div>
+							{idea.authors.length === 1 ? <NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' />:(
+                              <NameWithInitialAuthors authors={idea.authors}/>
+							)}
+								</div>
 							<div className='flex flex-col border-l'>
 								{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
 							</div>
