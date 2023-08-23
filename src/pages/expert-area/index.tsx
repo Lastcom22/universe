@@ -12,7 +12,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['ExpertArea', ...Layout.messages];
+Page.messages = ['ExpertArea','Ideas','Pagination', ...Layout.messages];
 
 export default Page;
 
