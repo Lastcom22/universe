@@ -6,70 +6,70 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import dynamic from 'next/dynamic';
+//import dynamic from 'next/dynamic';
 //import type { Language, PageItemToTranslation } from '@prisma/client';
 //import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { FullRepositoryItem } from '.';
 
 const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepositoryItem; bucketName: string }) => {
-    const [pdf, setPdf] = useState<string | null>(null);
-  
-   //const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
-  
-    useEffect(() => {
-      repositoryItem?.attachments.map((att) => {
-        const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/${bucketName}/`, '')}`;
-        return fetch(path, {})
-          .then((val) => val.arrayBuffer())
-          .then((val) => {
-            const blob = new Blob([val], { type: 'application/pdf' });
-            setPdf(URL.createObjectURL(blob));
-          });
-      });
-    }, [repositoryItem]);
-  
-    return (
-      <>
-        <div className="flex w-full">
-          <BreadcrumbsIdea />
-        </div>
-  
-        <div className="w-full bg-white p-10 shadow-md">
-          <div className="flex w-full justify-end">
-            {repositoryItem?.attachments.map((att) => {
-              if (att.type === 'application/pdf') {
-                return (
-                  <Link key={att.id} href={att.path} target={'_blank'}>
-                    <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
+  const [pdf, setPdf] = useState<string | null>(null);
+
+  //const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  useEffect(() => {
+    repositoryItem?.attachments.map((att) => {
+      const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/${bucketName}/`, '')}`;
+      return fetch(path, {})
+        .then((val) => val.arrayBuffer())
+        .then((val) => {
+          const blob = new Blob([val], { type: 'application/pdf' });
+          setPdf(URL.createObjectURL(blob));
+        });
+    });
+  }, [repositoryItem]);
+
+  return (
+    <>
+      <div className="flex w-full">
+        <BreadcrumbsIdea />
+      </div>
+
+      <div className="w-full bg-white p-10 shadow-md">
+        <div className="flex w-full justify-end">
+          {repositoryItem?.attachments.map((att) => {
+            if (att.type === 'application/pdf') {
+              return (
+                <Link key={att.id} href={att.path} target={'_blank'}>
+                  <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
                     descargar
-                    </div>
-                  </Link>
-                );
-              }
-              return null;
-            })}
-          </div>
-          <div className="flex w-36 justify-start">
-            <FontAwesomeIcon icon={faFilePdf as IconProp} size="lg" className="m-auto" />
-            <h1>Faltaaa...</h1>
-          </div>
-          <hr className="ml-10 mt-10" />
-          <div className="px-10 py-10">
-            <div>Faltaaa---</div>
-            <div className="mt-5 text-xs">
-            {repositoryItem?.id ?? ''}
-            </div>
-          </div>
-          {pdf &&
-            repositoryItem?.attachments.map((att) => {
-              if (att.type === 'application/pdf') {
-                return '';
-              }
-              return null;
-            })}
+                  </div>
+                </Link>
+              );
+            }
+            return null;
+          })}
         </div>
-      </>
-    );
+        <div className="flex w-36 justify-start">
+          <FontAwesomeIcon icon={faFilePdf as IconProp} size="lg" className="m-auto" />
+          <h1>Faltaaa...</h1>
+        </div>
+        <hr className="ml-10 mt-10" />
+        <div className="px-10 py-10">
+          <div>Faltaaa---</div>
+          <div className="mt-5 text-xs">
+            {repositoryItem?.id ?? ''}
+          </div>
+        </div>
+        {pdf &&
+          repositoryItem?.attachments.map((att) => {
+            if (att.type === 'application/pdf') {
+              return '';
+            }
+            return null;
+          })}
+      </div>
+    </>
+  );
 };
 
 export default ViewFileItem;
