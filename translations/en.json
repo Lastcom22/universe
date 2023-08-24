@@ -742,7 +742,8 @@
     "new-votes-in": "New votes in",
     "changed-state": "have changed state",
     "txtInfoIdea": "Activity of ideas in the last week",
-    "secctionIdea": "Dynamize your area"
+    "secctionIdea": "Dynamize your area",
+    "flashMessageExpert": "In this section you can see all the ideas belonging to your area of ​​expertise. It is displayed by creation date but you can use the sort options to filter them."
   },
   "ViewUser": {
     "points": "Your points",

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { api } from '@/utils/api';
 import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
 import { useRouter } from 'next/router';
@@ -22,7 +22,7 @@ type FilterType = {
     statusId?: string;
   }[];
 };
-const ListIdeas = () => {
+const ListIdeas = ( {expert }: {expert?: boolean} ) => {
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
@@ -35,10 +35,23 @@ const ListIdeas = () => {
     filters: filters as FilterType,
     sort
   });
+  const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
-  const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
-
+  const [ideas, setIdeas] = useState(!isLoading && data ? data[0] ?? [] : []);
+  const [totalIdeas, setTotalIdeas] = useState(!isLoading && data ? data[1] ?? 0 : 0);
+  
+  useEffect(() => {
+    if (expert) {
+      if (!isLoadingUser && user && data) {
+        const ideasFilter = data[0].filter((idea) => user.categories.some((categori) => categori.id === idea.category.id));
+        setIdeas(ideasFilter);
+        setTotalIdeas(ideasFilter.length);
+      }
+    } 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expert, data, isLoading]);
+  
   const viewing = elementsPerPage * (currentPage + 1);
 
   const handleSortChange = (newSort: IdeaOrderByWithRelationInput) => {

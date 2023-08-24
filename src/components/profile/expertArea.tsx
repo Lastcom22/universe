@@ -16,6 +16,7 @@ import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import { Typography } from '@mui/material';
 import ListIdeas from '../idea/ListIdeas';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const ExpertArea = ({ }: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
@@ -171,8 +172,9 @@ const ExpertArea = ({ }: WithPermissionProps) => {
           <div className="my-5 ml-2">
             <Typography variant='h6'>{t("secctionIdea")}</Typography>
           </div>
-          <div className='my-5'>
-            <ListIdeas />
+          <div className='my-6 border-solid rounded-lg p-4'>
+            <FlashMessage open={true} severity='info' title={t("flashMessageExpert")}/>
+            <ListIdeas expert={true}/>
           </div>
         </>
       )}
