@@ -42,6 +42,9 @@ export const ideaToUserRouter = createTRPCRouter({
         const idea = await tx.idea.findUniqueOrThrow({
           where: {
             id
+          },
+          include: {
+            authors: true
           }
         });
         await tx.ideaToUser.upsert({ 
@@ -74,7 +77,12 @@ export const ideaToUserRouter = createTRPCRouter({
           }
         })
 
-        await addKarmaPoints(tx, idea.createdById, 'k-receive-upvote')
+        const authorPromises = idea.authors.map((author) =>
+          addKarmaPoints(tx, author.id, 'k-receive-upvote')
+        );
+
+        await Promise.all(authorPromises);
+       
         await addKarmaPoints(tx, ctx.session.user.id, 'k-vote-idea')
 
         await createNotification({
