@@ -62,6 +62,24 @@ export const commentRouter = createTRPCRouter({
       }
     });
   }),
+
+  getCommentsByType: protectedProcedure.input(z.object({type: z.enum(['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION']) })).query(async ({ ctx, input }) => {
+    const { type } = input;
+
+    // Retrieve comments by type
+    const comments = await ctx.prisma.comment.findMany({
+      where: {
+        type: type
+      },
+      include: {
+        idea: true,
+        user: true
+      }
+    });
+
+    return comments;
+  }),
+
   create: protectedProcedure
     .input(
       z.object({
