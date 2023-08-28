@@ -68,11 +68,17 @@ export const commentRouter = createTRPCRouter({
         body: z.string(),
         isContribution: z.boolean(),
         userId: z.string(),
-        ideaId: z.string() // idea id
+        ideaId: z.string(),
+        type: z.enum(['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION'])
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { userId, ideaId, ...data } = input;
+      const { userId, ideaId, type, ...data } = input;
+
+      if (!['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION'].includes(type)) {
+        throw new Error('Invalid type value');
+      }
+
       return ctx.prisma.$transaction(async (tx) => {
         const idea = await tx.idea.findUniqueOrThrow({
           where: {
