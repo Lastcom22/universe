@@ -16,9 +16,8 @@ import { useTranslations } from 'next-intl';
 import { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
-import IdeaLikeButton from '../IdeaLikeButton';
 
-const IdeaActionBar = ({ idea, ideaToUser, checkPermission }: { idea: IdeaView, ideaToUser?: IdeaToUserView } & WithPermissionProps & WithNotificationProps) => {
+const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }: { idea: IdeaView, ideaToUser?: IdeaToUserView } & WithPermissionProps & WithNotificationProps) => {
 
 	// TODO: HACER ESTO BIEN
 	const router = useRouter()
@@ -27,6 +26,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission }: { idea: IdeaView, 
 	const t = useTranslations("IdeaDetail");
 	const { data } = useSession();
 	const user = data?.user;
+	const voteIdea = api.ideaToUser.addVote.useMutation();
 	const likeIdea = api.ideaToUser.addLike.useMutation()
 	const silenceIdea = api.ideaSubscription.doSilence.useMutation();
 
@@ -41,6 +41,24 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission }: { idea: IdeaView, 
 	const handleClosePopover = () => {
 		setAnchorEl(null);
 		setOpenPopover(false);
+	};
+
+	const doVote = () => {
+		if (user) {
+			voteIdea.mutateAsync({
+				id: idea.id,
+				userId: user.id,
+				voteActivated: ideaToUser?.hasVoted as boolean
+			}).then((val) => {
+				sendNotifications();
+				return val;
+			})
+				.then(() => {
+					router.reload()
+				}).catch((err) => {
+					console.log(err)
+				});
+		}
 	};
 
 	const doLike = () => {
@@ -75,20 +93,22 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission }: { idea: IdeaView, 
 			<div className='flex flex-row mb-2 justify-end max-sm:gap-3 my-2'>
 				<Tooltip title="Gestionar">
 					<Link href={'#'}>
-						<ButtonCircle onlyOnceClick={false} icon={faCertificate as IconProp} active={true} />
+						<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faCertificate as IconProp} active={true} />
 					</Link>
 				</Tooltip>
 				{isAllowedToUpdate && <Tooltip title="Editar">
 					<Link href={`/ideas/${idea.id}/update`}>
-						<ButtonCircle onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
+						<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
 					</Link>
 				</Tooltip>}
 				<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
 
-				<ButtonCircle onlyOnceClick={false} icon={faShareAlt as IconProp} active={true} onClick={handleClickPopover} />
-				<IdeaLikeButton idea={idea} />
+				<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faShareAlt as IconProp} active={true} onClick={handleClickPopover} />
+				<Tooltip title="Votar idea">
+					<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faThumbsUp as IconProp} active={!!ideaToUser?.hasVoted} onClick={doVote} />
+				</Tooltip>
 				<Tooltip title="Marcar como favorita">
-					<ButtonCircle onlyOnceClick={false} icon={faHeart as IconProp} active={!!ideaToUser?.hasLiked} onClick={doLike} />
+					<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faHeart as IconProp} active={!!ideaToUser?.hasLiked} onClick={doLike} />
 				</Tooltip>
 			</div>
 			{ideaToUser?.hasVoted || ideaToUser?.hasLiked &&

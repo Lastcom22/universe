@@ -6,10 +6,14 @@ import IdeaLifeCycle from '@/components/ui-component/Idea/IdeaLifeCycle';
 import IdeaStatisticsBar from '@/components/ui-component/IdeaStatisticsBar';
 import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faStar, faTrophy } from '@fortawesome/free-solid-svg-icons';
+import { faStar, faTrophy, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import IdeaLikeButton from '../IdeaLikeButton';
-
+import { Tooltip } from '@mui/material';
+import ButtonCircle from '../ButtonCircle';
+import { api } from '@/utils/api';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/router';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 
 export type IdeaView = (Idea & {
 	ideaInfo: IdeaToLanguage[];
@@ -39,11 +43,35 @@ export interface IdeaProps {
 	fullWidth?: boolean
 }
 
-const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth }: IdeaProps) => {
+const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, sendNotifications }: IdeaProps & WithNotificationProps) => {
+	const router = useRouter()
+
+	const { data } = useSession();
+	const user = data?.user;
+	const voteIdea = api.ideaToUser.addVote.useMutation();
 
 	if (!idea || !idea.ideaInfo) {
 		return null
 	}
+
+	const doVote = () => {
+		if (user) {
+			voteIdea.mutateAsync({
+				id: idea.id,
+				userId: user.id,
+				voteActivated: ideaToUser?.hasVoted as boolean
+			}).then((val) => {
+				sendNotifications();
+				return val;
+			})
+				.then(() => {
+					router.reload()
+				}).catch((err) => {
+					console.log(err)
+				});
+		}
+	};
+
 
 	const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]
 
@@ -100,23 +128,25 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth }: IdeaProps) =
 							<h3 className="text-xl h-28 max-h-28">{ideaInfo?.title}</h3>
 							<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters' className='text-sm' />
 						</div>
-
-						<div className="flex flex-row rounded-b bg-background h-18 border-t">
-							<div className="flex flex-row items-center  p-2 basis-1/3 max-sm:basis-1/3">
-								<NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-18 truncate ...' />
-							</div>
-							<div className='flex flex-col border-l'>
-								{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
-							</div>
-							<div className='flex align-middle border-l'>
-								<IdeaLikeButton idea={idea} />
-							</div>
-						</div>
 					</Link>
+
+					<div className="flex flex-row rounded-b bg-background h-18 border-t">
+						<div className="flex flex-none w-26 flex-row items-center p-2">
+							<NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-18 truncate ...' />
+						</div>
+						<div className='flex flex-1 flex-col border-l'>
+							{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
+						</div>
+						<div className='flex flex- none align-middle border-l items-center'>
+							<Tooltip title="Votar idea">
+								<ButtonCircle ideaCardClass="bg-transparent text-secondary" ideaViewClass={false} onlyOnceClick={false} icon={faThumbsUp as IconProp} active={!!ideaToUser?.hasVoted} onClick={doVote} />
+							</Tooltip>
+						</div>
+					</div>
 				</div>
 			)}
 		</>
 	)
 };
 
-export default IdeaComponent;
+export default withNotification(IdeaComponent);
