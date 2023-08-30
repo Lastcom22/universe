@@ -44,7 +44,7 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
         ))}
         <h1>{t('most_recent')}</h1>
         <div className="mt-8 flex w-full gap-5 ">
-          <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
+          <SearchList filteredIdeas={ideas} ideaToUser={ideaToUser} lifeCycleGroupData={lifeCycleGroupData} />
         </div>
         <div className="mt-4 flex w-full justify-end gap-5 ">
           <Link className="max-sm:my-2" href={`/ideas`}>

@@ -26,9 +26,9 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 	const t = useTranslations("IdeaDetail");
 	const { data } = useSession();
 	const user = data?.user;
-	const voteIdea = api.ideaToUser.addVote.useMutation();
+	const voteIdea = api.ideaToUser.addVote.useMutation()
 	const likeIdea = api.ideaToUser.addLike.useMutation()
-	const silenceIdea = api.ideaSubscription.doSilence.useMutation();
+	const silenceIdea = api.ideaSubscription.doSilence.useMutation()
 
 	const [openPopover, setOpenPopover] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
@@ -45,6 +45,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 
 	const doVote = () => {
 		if (user) {
+			console.log(ideaToUser?.hasVoted)
 			voteIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id,

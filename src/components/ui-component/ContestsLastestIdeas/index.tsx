@@ -4,7 +4,7 @@ import Layout from '@/layout';
 import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
-import type { LifeCycleGroup, LifeCycle } from '@prisma/client';
+import type { LifeCycleGroup, LifeCycle, IdeaToUser } from '@prisma/client';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { useMemo } from 'react';
 import type { IdeaView } from '@/components/ui-component/Idea';
@@ -13,22 +13,24 @@ import Advice from '@/components/ui-component/Advice';
 const IdeasList = ({
   ideas,
   isWinner,
-  lifeCycleGroupData
+  lifeCycleGroupData,
+  ideaToUser
 }: {
   ideas: IdeaView[];
   isWinner?: boolean;
+  ideaToUser?: IdeaToUser;
   lifeCycleGroupData:
-    | (LifeCycleGroup & {
-        lifeCycle: LifeCycle[];
-      })[]
-    | undefined;
+  | (LifeCycleGroup & {
+    lifeCycle: LifeCycle[];
+  })[]
+  | undefined;
 }) => {
   return (
     <>
       {ideas.map((idea) => {
         return (
           <>
-            <IdeaComponent key={`idea-${idea.id}`} winner={isWinner} idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />
+            <IdeaComponent key={`idea-${idea.id}`} ideaToUser={ideaToUser} winner={isWinner} idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />
           </>
         );
       })}
@@ -42,10 +44,10 @@ export const ContestLastestIdeas = ({
 }: {
   contest: ContestProps;
   lifeCycleGroupData:
-    | (LifeCycleGroup & {
-        lifeCycle: LifeCycle[];
-      })[]
-    | undefined;
+  | (LifeCycleGroup & {
+    lifeCycle: LifeCycle[];
+  })[]
+  | undefined;
 }) => {
   const t = useTranslations('Contest');
   const now = new Date();
