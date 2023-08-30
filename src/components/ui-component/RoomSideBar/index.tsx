@@ -90,7 +90,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                 <div className='flex justify-end mb-7'>
                     <Tooltip title="edit room">
                         <Link href={`/rooms/${room.id}/update`}>
-                            <ButtonCircle onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
+                            <ButtonCircle ideaCardClass="bg-white text-secondary" onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
                         </Link>
                     </Tooltip>
                 </div>

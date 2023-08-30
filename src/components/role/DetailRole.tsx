@@ -43,7 +43,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
           <div className="flex h-full w-4/6 max-w-6xl flex-col gap-2 rounded-xl bg-white p-10 drop-shadow-lg">
             <div className="flex justify-between">
               <h1 className="text-teal-600">{roleData.name}</h1>
-              {isAllowedToUpdate && <ButtonCircle onlyOnceClick={false} icon={faPencil as IconProp} active={false} onClick={() => goToUpdate(roleData.id)} />}
+              {isAllowedToUpdate && <ButtonCircle ideaCardClass="bg-white text-secondary" onlyOnceClick={false} icon={faPencil as IconProp} active={false} onClick={() => goToUpdate(roleData.id)} />}
             </div>
             <div className="mb-6">
               <h2 className="text-orange-500">{t('permission')}</h2>

@@ -8,7 +8,7 @@ interface PropsButtonCircle {
 	onClick?: MouseEventHandler<HTMLButtonElement>
 	onlyOnceClick: boolean
 	ideaViewClass?: boolean
-	ideaCardClass?: string
+	ideaCardClass: string
 }
 
 const ButtonCircle = ({ icon, active, onClick, onlyOnceClick, ideaViewClass, ideaCardClass }: PropsButtonCircle) => {
