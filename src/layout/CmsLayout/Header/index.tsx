@@ -17,9 +17,9 @@ const Header = ({ empty }: { empty?: boolean }) => {
     <div className="w-full justify-items-center max-sm:text-black">
       <div className="m-auto flex w-full">
 
-      <Box sx={{display:{xs:'flex',lg:'none'} ,width:'10000vw',padding:0}}>
-            <MobileNavBar />
-          </Box>
+        <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '10000vw', padding: 0 }}>
+          <MobileNavBar />
+        </Box>
         {/* logo */}
         <Box
           sx={{
@@ -33,16 +33,9 @@ const Header = ({ empty }: { empty?: boolean }) => {
             </Link>
           </Box>
         </Box>
-        
-        
 
-        <Box sx={{ flexGrow: 1,display:{xs:'none',lg:'flex'} }} />
-          <Box sx={{display:{lg:'flex',xs:'none'}}}>
-        {!empty && <MenuList variant={MENULIST.cms as MenuListVariant}/>}
-        </Box>
-
-        <Box sx={{display:{lg:'flex',xs:'none'}, flexGrow: 1 }} >
-        <ProfileSection />
+        <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: '30px', textTransform: 'capitalize' }}>
+          {!empty && <MenuList variant={MENULIST.cms as MenuListVariant} />}
         </Box>
       </div>
     </div>

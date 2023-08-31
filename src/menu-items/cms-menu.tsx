@@ -113,19 +113,25 @@ const pages: NavItemType = {
           type: 'item',
           url: '/admin/config/karma'
         },
-				{
-					id: 'ideaExtraField',
-					title: 'Idea Extra Field',
-					type: 'item',
-					url: '/admin/config/ideaExtraFields'
-				},
-				{
-					id: 'userExtraField',
-					title: 'User Extra Field',
-					type: 'item',
-					url: '/admin/config/userExtraFields'
-				}
+        {
+          id: 'ideaExtraField',
+          title: 'Idea Extra Field',
+          type: 'item',
+          url: '/admin/config/ideaExtraFields'
+        },
+        {
+          id: 'userExtraField',
+          title: 'User Extra Field',
+          type: 'item',
+          url: '/admin/config/userExtraFields'
+        }
       ]
+    },
+    {
+      id: 'portal',
+      title: 'portal',
+      type: 'item',
+      url: '/ideation'
     }
   ]
 };

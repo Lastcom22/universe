@@ -31,9 +31,6 @@ function MobileNavBar() {
           <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ mr: 2 }} onClick={() => setOpen(!open)}>
             <FontAwesomeIcon icon={faBars as IconProp} />
           </IconButton>
-          <Box className={'flex drop-shadow-none'}>
-            <ProfileSection />
-          </Box>
         </Toolbar>
       </AppBar>
       {open && (
