@@ -86,7 +86,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
 
     return (
         <>
-            <div className="flex w-1/4 rounded flex-col pt-5 pb-8 max-sm:w-full flex-row">
+            <div className="flex w-1/4 rounded flex-col pt-5 pb-8 max-sm:w-full">
                 <div className='flex justify-end mb-7'>
                     <Tooltip title="edit room">
                         <Link href={`/rooms/${room.id}/update`}>
@@ -118,7 +118,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                             })}
                         </div>
                     </div>
-                    <div className="bg-gray-200 text-[14px] flex justify-end px-3 py-3">
+                    <div className="bg-neutral-100 text-[14px] flex justify-end px-3 py-2">
                         <Button onClick={() => setSeeAllMembers(prev => !prev)} classButton='text-secondary' label={seeAllMembers ? t('sidebar.see-less') : t('sidebar.see-all')} />
                     </div>
                 </div>

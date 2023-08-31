@@ -23,7 +23,7 @@ const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classB
 	${disabled ? 'hover:bg-slate-300' : primary ? 'hover:bg-accent-primary' : 'bg-accent-secondary'}
 	${classButton ?? ''}
 	${classSize ?? 'px-3 py-2'}
-  rounded text-xs font-normal shadow-md shadow-slate-600
+  rounded text-xs font-normal shadow-md shadow-slate-400
 	`}
       style={{ color: pickColorBasedOnBackground(disabled ? "#CBD5E1" : primary ? '#00AFB5' : '#CE3E13') }}
       type={type}
