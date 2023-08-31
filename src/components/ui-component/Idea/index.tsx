@@ -49,6 +49,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 	const { data } = useSession();
 	const user = data?.user;
 	const voteIdea = api.ideaToUser.addVote.useMutation();
+	const ideaInteraction = idea.userInteractions.find((interaction) => interaction.userId === user?.id);
 
 	if (!idea || !idea.ideaInfo) {
 		return null
@@ -58,8 +59,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 		if (user) {
 			voteIdea.mutateAsync({
 				id: idea.id,
-				userId: user.id,
-				voteActivated: ideaToUser?.hasVoted as boolean
+				userId: user.id
 			}).then((val) => {
 				sendNotifications();
 				return val;
@@ -71,7 +71,6 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 				});
 		}
 	};
-
 
 	const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]
 
@@ -139,7 +138,11 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 						</div>
 						<div className='flex flex- none align-middle border-l items-center'>
 							<Tooltip title="Votar idea">
-								<ButtonCircle ideaCardClass="bg-transparent text-secondary" ideaViewClass={false} onlyOnceClick={false} icon={faThumbsUp as IconProp} active={!!ideaToUser?.hasVoted} onClick={doVote} />
+								<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+									ideaViewClass={false} onlyOnceClick={false}
+									icon={faThumbsUp as IconProp}
+									active={ideaInteraction?.hasVoted}
+									onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
 							</Tooltip>
 						</div>
 					</div>

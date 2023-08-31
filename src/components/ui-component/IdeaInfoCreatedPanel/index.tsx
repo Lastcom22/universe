@@ -15,7 +15,7 @@ const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
         {idea.authors.map((user) => {
           return (
             <>
-              <div className="flex flex-row max-sm:flex-wrap">
+              <div key={user.id} className="flex flex-row max-sm:flex-wrap">
                 <div className="m-1
                 rounded-full bg-teal-600 text-center text-white ">
                   <NameWithInitial onlyInitial={true} name={user.name || ''} classSize='px-3 py-2 h-10 w-10 ' />

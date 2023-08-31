@@ -45,11 +45,9 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 
 	const doVote = () => {
 		if (user) {
-			console.log(ideaToUser?.hasVoted)
 			voteIdea.mutateAsync({
 				id: idea.id,
-				userId: user.id,
-				voteActivated: ideaToUser?.hasVoted as boolean
+				userId: user.id
 			}).then((val) => {
 				sendNotifications();
 				return val;
@@ -106,7 +104,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 
 				<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faShareAlt as IconProp} active={true} onClick={handleClickPopover} />
 				<Tooltip title="Votar idea">
-					<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faThumbsUp as IconProp} active={!!ideaToUser?.hasVoted} onClick={doVote} />
+					<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faThumbsUp as IconProp} active={!!ideaToUser?.hasVoted} onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
 				</Tooltip>
 				<Tooltip title="Marcar como favorita">
 					<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faHeart as IconProp} active={!!ideaToUser?.hasLiked} onClick={doLike} />
