@@ -6,7 +6,7 @@ import IdeaLifeCycle from '@/components/ui-component/Idea/IdeaLifeCycle';
 import IdeaStatisticsBar from '@/components/ui-component/IdeaStatisticsBar';
 import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faStar, faTrophy, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
+import { faTrophy, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { Tooltip } from '@mui/material';
 import ButtonCircle from '../ButtonCircle';

@@ -2,7 +2,6 @@ import { useTranslations } from 'next-intl';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
 import { type WidgetType } from '@/components/widgets';
-import { IdeaToUserView } from '../../Idea/index';
 
 export interface FeaturedContent {
   ids: {
