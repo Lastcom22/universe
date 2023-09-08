@@ -10,6 +10,8 @@ import { faStar, faTrophy } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import NameWithInitialAuthors from '../ImageTextComp/AuthorsMax';
 
+
+
 export type IdeaView = (Idea & {
 	ideaInfo: IdeaToLanguage[];
 	authors: User[];
