@@ -148,18 +148,15 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 						<div className='flex flex-col border-l'>
 							{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
 						</div>
-					</div>
-					<div className='flex flex-1 flex-col border-l'>
-						{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
-					</div>
-					<div className='flex flex- none align-middle border-l items-center'>
-						<Tooltip title="Votar idea">
-							<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
-								ideaViewClass={false} onlyOnceClick={false}
-								icon={faThumbsUp as IconProp}
-								active={ideaInteraction?.hasVoted}
-								onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
-						</Tooltip>
+						<div className='flex flex- none align-middle border-l items-center'>
+							<Tooltip title="Votar idea">
+								<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+									ideaViewClass={false} onlyOnceClick={false}
+									icon={faThumbsUp as IconProp}
+									active={ideaInteraction?.hasVoted}
+									onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
+							</Tooltip>
+						</div>
 					</div>
 				</div>
 			)}
