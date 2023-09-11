@@ -144,23 +144,22 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 							{idea.authors.length === 1 ? <NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' /> : (
 								<NameWithInitialAuthors authors={idea.authors} />
 							)}
-							</div>
-							<div className='flex flex-col border-l'>
-								{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
-							</div>
 						</div>
-						<div className='flex flex-1 flex-col border-l'>
+						<div className='flex flex-col border-l'>
 							{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
 						</div>
-						<div className='flex flex- none align-middle border-l items-center'>
-							<Tooltip title="Votar idea">
-								<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
-									ideaViewClass={false} onlyOnceClick={false}
-									icon={faThumbsUp as IconProp}
-									active={ideaInteraction?.hasVoted}
-									onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
-							</Tooltip>
-						</div>
+					</div>
+					<div className='flex flex-1 flex-col border-l'>
+						{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
+					</div>
+					<div className='flex flex- none align-middle border-l items-center'>
+						<Tooltip title="Votar idea">
+							<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+								ideaViewClass={false} onlyOnceClick={false}
+								icon={faThumbsUp as IconProp}
+								active={ideaInteraction?.hasVoted}
+								onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
+						</Tooltip>
 					</div>
 				</div>
 			)}
