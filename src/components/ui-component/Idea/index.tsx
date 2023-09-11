@@ -6,7 +6,7 @@ import IdeaLifeCycle from '@/components/ui-component/Idea/IdeaLifeCycle';
 import IdeaStatisticsBar from '@/components/ui-component/IdeaStatisticsBar';
 import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrophy, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
+import { faStar, faTrophy, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { Tooltip } from '@mui/material';
 import ButtonCircle from '../ButtonCircle';
@@ -77,6 +77,49 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 
 	return (
 		<>
+			{fullWidth && (
+				<div className="shadow-md rounded-lg border hover:shadow-lg">
+					<Link href={`/ideas/${idea?.id ?? ''}/view`}>
+						<div className='grid grid-cols-2 gap-4 '>
+							<div className='h-60 overflow-hidden relative'>
+								<div>
+									<div className='bg-red-700 justify-items-end text-white py-2 px-2' >
+										<div className='flex justify-between'>
+											<FontAwesomeIcon icon={faStar as IconProp} className='pl-2' size='lg' />
+											<IdeaStatisticsBar idea={idea} size="xs" />
+										</div>
+									</div>
+								</div>
+								<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={600} height={0} className='object-contain' />
+							</div>
+							<div className="pr-3">
+								<p className='text-xs pt-3'>{idea.category.name}</p>
+								<h3 className='pt-4'>{ideaInfo?.title}</h3>
+								<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters' className='text-sm pt-10' />
+							</div>
+						</div>
+						<div className="grid grid-cols-3 border-t-2 bg-slate-50">
+							<div className='w-4/5 p-2'>
+								{idea.authors.length === 1 ? <NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' /> : (
+									<NameWithInitialAuthors authors={idea.authors} />
+								)}
+							</div>
+							<div className='w-4/5 border-l-2 pr-5'>
+								{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} width detailView avatarSize='h-8 w-8 py-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='sm' />}
+							</div>
+							<div className='flex flex- none align-middle border-l items-center'>
+								<Tooltip title="Votar idea">
+									<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+										ideaViewClass={false} onlyOnceClick={false}
+										icon={faThumbsUp as IconProp}
+										active={ideaInteraction?.hasVoted}
+										onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
+								</Tooltip>
+							</div>
+						</div>
+					</Link>
+				</div>
+			)}
 			{!fullWidth && (
 				<div className="rounded-lg border hover:shadow-md">
 					<Link href={`/ideas/${idea?.id ?? ''}/view`}>
@@ -95,27 +138,25 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 							<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters' className='text-sm' />
 						</div>
 					</Link>
+
 					<div className="flex flex-row rounded-b bg-background h-18 border-t">
-						<div className="flex flex-none w-26 flex-row items-center p-2">
+						<div className="flex flex-none w-2/5 flex-row items-center p-2">
 							{idea.authors.length === 1 ? <NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' /> : (
 								<NameWithInitialAuthors authors={idea.authors} />
 							)}
 						</div>
-						<div className='flex flex-col border-l'>
+						<div className='flex flex-1 flex-col border-l'>
 							{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
 						</div>
-					</div>
-					<div className='flex flex-1 flex-col border-l'>
-						{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
-					</div>
-					<div className='flex flex- none align-middle border-l items-center'>
-						<Tooltip title="Votar idea">
-							<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
-								ideaViewClass={false} onlyOnceClick={false}
-								icon={faThumbsUp as IconProp}
-								active={ideaInteraction?.hasVoted}
-								onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
-						</Tooltip>
+						<div className='flex flex- none align-middle border-l items-center'>
+							<Tooltip title="Votar idea">
+								<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+									ideaViewClass={false} onlyOnceClick={false}
+									icon={faThumbsUp as IconProp}
+									active={ideaInteraction?.hasVoted}
+									onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
+							</Tooltip>
+						</div>
 					</div>
 				</div>
 			)}
