@@ -13,7 +13,7 @@ interface NavItemProps {
 }
 const NavItem = ({ item, parentId }: NavItemProps) => {
   const t = useTranslations(`Header.${parentId}`);
-  
+
   const isSelected = false;
   let itemTarget: LinkTarget = '_self';
   if (item.target) {
@@ -32,12 +32,12 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
   return (
     <>
       <ListItemButton {...listItemProps} disabled={item.disabled}>
-        <ListItemText          
+        <ListItemText
           primary={
             <Typography variant={isSelected ? 'h5' : 'body1'} color="inherit" sx={{
-				textTransform: 'uppercase'
-			}}>
-             {item.title}
+              textTransform: 'capitalize'
+            }}>
+              {item.title}
             </Typography>
           }
           secondary={

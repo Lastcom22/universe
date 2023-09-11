@@ -9,7 +9,6 @@ import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import { useState } from 'react';
-import ProfileSection from '@/layout/Header/ProfileSection';
 import Link from 'next/link';
 import { api } from '@/utils/api';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -31,9 +30,6 @@ function MobileNavBar() {
           <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ mr: 2 }} onClick={() => setOpen(!open)}>
             <FontAwesomeIcon icon={faBars as IconProp} />
           </IconButton>
-          <Box className={'flex drop-shadow-none'}>
-            <ProfileSection />
-          </Box>
         </Toolbar>
       </AppBar>
       {open && (

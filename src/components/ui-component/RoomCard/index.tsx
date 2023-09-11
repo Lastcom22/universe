@@ -60,11 +60,11 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
             <div className="bg-primary label-text-xs absolute text-white top-60 p-1 rounded right-1">
                 {t(roomAccessTypeText[room.access])}
             </div>
-            <div className="py-8 pl-3 mb-8">
+            <div className="p-4 w-full">
                 <h3 className="text-secondary mb-5">{roomInfo?.name}</h3>
                 <HTMLEllipsis unsafeHTML={roomInfo?.description ?? ''} maxLine={2} ellipsis='...' basedOn='letters' className="mb-10" />
             </div>
-            <div className="text-sm grid border-t-slate-400 grid-cols-2 bg-slate-100 py-4 px-4 absolute w-full bottom-0">
+            <div className="text-sm grid border-t-black grid-cols-2 bg-neutral-100 py-4 px-3 w-full bottom-0">
                 <div className="pt-2">
                     <span className="mr-2">
                         <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" />

@@ -14,9 +14,8 @@ const RoomDetail = ({ room, getLanguageId }: { room: RoomProps } & WithLanguageP
         <h2 className="w-full pt-5 pb-8">{roomInfo?.name}</h2>
         <div className="rounded bg-white shadow-md max-sm:w-full">
           <Image alt={roomInfo?.name ?? ''} src={room?.image || '/assets/images/pollo-lolo.jpg'} width={1980} height={1980} className="max-h-96 w-full rounded-t border" />
-          <div className="mb-5 py-4 px-4">{parse(roomInfo?.description ?? '')}</div>
-          <div className="mb-5 py-4 px-4">{parse(roomInfo?.publicDescription ?? '')}</div>
         </div>
+        <div className="rounded bg-white shadow-md max-sm:w-full mb-5 py-9 px-6">{parse(roomInfo?.description ?? '')}</div>
       </div>
     </>
   );

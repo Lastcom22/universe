@@ -1,7 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import Link from 'next/link';
 import { lazy } from 'react';
-import ProfileSection from '@/layout/Header/ProfileSection';
 import { MENULIST } from '@/menu-items';
 import { type MenuListVariant } from '@/menu-items/index';
 import { useTranslations } from 'next-intl';
@@ -33,14 +32,9 @@ const Header = ({ empty }: { empty?: boolean }) => {
             </Link>
           </Box>
         </Box>
-
-        <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' } }} />
-        <Box sx={{ flexBasis: '60%', display: { lg: 'flex', xs: 'none' } }}>
+        
+        <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: '30px', textTransform: 'capitalize' }}>
           {!empty && <MenuList variant={MENULIST.cms as MenuListVariant} />}
-        </Box>
-
-        <Box sx={{ display: { lg: 'flex', xs: 'none' }, flexGrow: 1 }} >
-          <ProfileSection />
         </Box>
       </div>
     </div>

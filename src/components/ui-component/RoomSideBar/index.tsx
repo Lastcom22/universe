@@ -29,7 +29,6 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
 
     const [autoCompleteValueParticipants, setAutoCompleteValueParticipants] = useState<AutocompleteInput[]>([])
     const [loading, setLoading] = useState(false);
-    const [seeAllMembers, setSeeAllMembers] = useState(false);
 
     const language = getLanguageId();
 
@@ -86,7 +85,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
 
     return (
         <>
-            <div className="flex w-1/4 rounded flex-col pt-5 pb-8 max-sm:w-full flex-row">
+            <div className="flex w-1/4 rounded flex-col pt-5 pb-8 max-sm:w-full">
                 <div className='flex justify-end mb-7'>
                     <Tooltip title="edit room">
                         <Link href={`/rooms/${room.id}/update`}>
@@ -103,27 +102,29 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                         {t('sidebar.ideas')} <span className="text-primary"> {room.ideas.length} </span>
                     </h4>
                 </div>
-                <div className='rounded shadow-md bg-white mt-3'>
+                <div className='rounded shadow-md bg-white mt-5'>
                     <div className="px-3 py-3">
                         <h4>
                             <FontAwesomeIcon icon={faUsers as IconProp} size="xs" className='mr-1' />
                             {t('sidebar.users')} {room.users.length}
                         </h4>
                         <div className='flex flex-col gap-2 pt-3'>
-                            {!seeAllMembers && room.users.slice(0, 3).map((user) => {
+                            {room.users.slice(0, 3).map((user) => {
                                 return <NameWithInitial name={user.name ?? ''} key={`user-${user.id}`} />
                             })}
-                            {seeAllMembers && room.users.map((user) => {
+                            {room.users.map((user) => {
                                 return <NameWithInitial name={user.name ?? ''} key={`user-${user.id}`} />
                             })}
                         </div>
                     </div>
-                    <div className="bg-gray-200 text-[14px] flex justify-end px-3 py-3">
-                        <Button onClick={() => setSeeAllMembers(prev => !prev)} classButton='text-secondary' label={seeAllMembers ? t('sidebar.see-less') : t('sidebar.see-all')} />
+                    <div className="bg-neutral-100 text-sm border-t-2 border-t-slate-200 flex justify-end px-3 py-2">
+                        <Link className='text-secondary' href={'/rooms'}>
+                            <span>{t('sidebar.see-all')}</span>
+                        </Link>
                     </div>
                 </div>
-                <div className='rounded shadow-md bg-white mt-3'>
-                    <div className="px-3 ">
+                <div className='rounded shadow-md bg-white mt-5'>
+                    <div className="px-3 py-2">
                         <div className='w-full'>
                             <AutocompleteWithTitle
                                 title={t('sidebar.addPartitcipantsTitle')}
@@ -142,7 +143,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                         </div>
                         <div className='flex justify-end'>
                             <Button
-                                classButton="w-32 text-white max-sm:flex justify-center items-center w-full"
+                                classButton="w-24 max-sm:flex justify-center items-center"
                                 label={t("sidebar.addParticipant")}
                                 disabled={loading}
                                 onClick={() => {
@@ -152,7 +153,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                             />
                         </div>
                     </div>
-                    <div className="bg-gray-200 text-[14px] flex justify-end  mt-3 px-3 py-3">
+                    <div className="bg-neutral-100 text-white border-t-2 border-t-slate-200 text-sm flex justify-end  mt-3 px-2 py-2">
                         <Link href={'#'} className='text-secondary'>{t('sidebar.requests')}</Link>
                     </div>
                 </div>
@@ -173,7 +174,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                         })}
                     </div>
                 }
-                <div className='mt-2 flex justify-end'>
+                <div className='mt-5 flex justify-end'>
                     <Button label={t('sidebar.leaveRoom')} classButton='text-white' onClick={() => updateLeaveRoom()} />
                 </div>
             </div>
