@@ -144,6 +144,10 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 							{idea.authors.length === 1 ? <NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' /> : (
 								<NameWithInitialAuthors authors={idea.authors} />
 							)}
+							</div>
+							<div className='flex flex-col border-l'>
+								{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
+							</div>
 						</div>
 						<div className='flex flex-1 flex-col border-l'>
 							{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
