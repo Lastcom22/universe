@@ -13,7 +13,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
   const t = useTranslations(`Header`);
 
   return (
-    <div className="w-full justify-items-center max-sm:text-black">
+    <div className="w-full max-sm:text-black">
       <div className="m-auto flex w-full">
 
         <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '10000vw', padding: 0 }}>
@@ -32,7 +32,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
             </Link>
           </Box>
         </Box>
-
+        
         <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: '30px', textTransform: 'capitalize' }}>
           {!empty && <MenuList variant={MENULIST.cms as MenuListVariant} />}
         </Box>

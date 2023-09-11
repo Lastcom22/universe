@@ -32,7 +32,8 @@ export const ideaToUserRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        userId: z.string()
+        userId: z.string(),
+        
       })
     )
     .mutation(({ ctx, input }) => {

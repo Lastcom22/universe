@@ -18,10 +18,10 @@ const IdeasList = ({
   ideas: IdeaView[];
   isWinner?: boolean;
   lifeCycleGroupData:
-    | (LifeCycleGroup & {
-        lifeCycle: LifeCycle[];
-      })[]
-    | undefined;
+  | (LifeCycleGroup & {
+    lifeCycle: LifeCycle[];
+  })[]
+  | undefined;
 }) => {
   return (
     <>
@@ -42,10 +42,10 @@ export const ContestLastestIdeas = ({
 }: {
   contest: ContestProps;
   lifeCycleGroupData:
-    | (LifeCycleGroup & {
-        lifeCycle: LifeCycle[];
-      })[]
-    | undefined;
+  | (LifeCycleGroup & {
+    lifeCycle: LifeCycle[];
+  })[]
+  | undefined;
 }) => {
   const t = useTranslations('Contest');
   const now = new Date();

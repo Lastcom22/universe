@@ -50,16 +50,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           comments: true,
           tags: true,
           userInteractions: true,
-          valueExtraField: {
-            include: {
-              ideaExtraField: true
-            }
-          },
-          ideaToContest: {
-            include: {
-              contest: true
-            }
-          }
         }
       },
       details: true,
@@ -87,7 +77,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
-  
+
   return {
     props: {
       messages,
@@ -96,7 +86,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
-        subscriptions: user.subscriptions.map((s) => 
+        subscriptions: user.subscriptions.map((s) =>
           ({ ...s, idea: { ...s.idea, createdAt: s.idea.createdAt.getTime(), updatedAt: s.idea.updatedAt.getTime() } })
         ),
         ideas: user.ideas.map((idea) => ({

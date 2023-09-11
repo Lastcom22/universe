@@ -55,7 +55,7 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
 
   return (
     <div>
-      <div className="max-h-96 space-y-2 overflow-y-auto cursor-auto">
+      <div className="py-4 max-h-96 space-y-2 overflow-y-auto cursor-auto">
         {notifications.map((not) => {
           const isChecked = readNotifications.includes(not.id);
 
@@ -88,11 +88,11 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
           );
         })}
       </div>
-      <div className="mt-4 flex justify-between">
-        <button onClick={() => viewAllNotifications()} className="cursor-pointer text-sm text-secondary">
+      <div className="my-2 flex justify-between">
+        <button onClick={() => viewAllNotifications()} className="cursor-pointer text-xs text-secondary">
           {t('see_all')}
         </button>
-        <button className="cursor-pointer text-sm text-secondary" onClick={markerAll}>
+        <button className="cursor-pointer text-xs text-secondary" onClick={markerAll}>
           {t('read_all')}
         </button>
       </div>

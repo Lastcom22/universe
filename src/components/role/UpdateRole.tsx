@@ -133,7 +133,7 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-          {isAllowedToView && <ButtonCircle active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToView(roleId)} />}
+          {isAllowedToView && <ButtonCircle ideaCardClass="bg-white text-secondary" active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToView(roleId)} />}
           <p className="mb-10 text-center text-4xl text-teal-600">{dataRole?.name}</p>
           <div className="mb-2 border-b">
             <AutocompleteWithTitle
