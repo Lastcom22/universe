@@ -55,7 +55,7 @@ const ProfileSection = () => {
   return (
     <>
       <div className="relative w-max">
-        <div className="absolute right-0 pt-4 pr-2 -top-2">
+        <div className="absolute right-0 pt-4 pr-2 -top-0">
           <FontAwesomeIcon
             icon={faBell as IconProp}
             className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
