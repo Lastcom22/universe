@@ -762,8 +762,9 @@
       "rooms": "Rooms",
       "favorites": "Favorites",
       "draft": "Drafts",
-      "followers": "Follow",
+      "followers": "My followers",
       "following": "Following",
+      "follow": "Followers",
       "clearFollowing": "No Following to show",
       "clearFollowers": "No followers to show",
       "comments": "Comments"
@@ -1038,8 +1039,8 @@
   },
   "UserInfo": {
     "member-date": "Member since",
-    "tooltipAdd": "Add to my followers",
-    "tooltipDel": "Remove from my followers"
+    "tooltipAdd": "Follow",
+    "tooltipDel": "Stop following"
   },
   "AdminIdeas": {
     "id": "Id",

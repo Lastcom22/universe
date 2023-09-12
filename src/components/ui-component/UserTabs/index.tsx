@@ -81,11 +81,8 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
                 <StyledBadge className="basis-1/6" badgeContent={commentsOfUser?.length}>
                     <Tab label={t('tab.comments')} onClick={setSection} section={section} sectionTarget={Sections.comments} />
                 </StyledBadge>
-                <StyledBadge className="basis-1/7" badgeContent={following?.length}>
+                <StyledBadge className="basis-1/6" badgeContent={followers?.length}>
                     <Tab label={t('tab.followers')} onClick={setSection} section={section} sectionTarget={Sections.follow} />
-                </StyledBadge>
-                <StyledBadge className="basis-1/7" badgeContent={followers?.length}>
-                    <Tab label={t('tab.following')} onClick={setSection} section={section} sectionTarget={Sections.following} />
                 </StyledBadge>
             </ul>
             <div className="w-full">
@@ -96,23 +93,39 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
                     {section === Sections.draft && <SearchList filteredIdeas={draftIdeas as IdeaView[]} lifeCycleGroupData={lifeCycleGroupData} />}
                     {section === Sections.comments && commentsOfUser?.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />)}
                     {section === Sections.follow && (
-                        <div className="flex flex-wrap">
-                            {following?.map((follower) => (
-                                <div key={follower.id} className='w-1/4'>
-                                    <UserCard key={`user-${follower.id}`} user={follower} />
+                        <>
+                            <div>
+                                <StyledBadge badgeContent={followers?.length}>
+                                    <div style={{ display: 'flex', alignItems: 'center', padding: "2px", fontSize: '21px'}} className='mb-5'>
+                                      {t('tab.follow')}
+                                    </div>
+                                </StyledBadge>
+                                <div className="flex flex-wrap">
+                                    {followers?.map((follower) => (
+                                        <div key={follower.id} className='w-1/4'>
+                                            <UserCard key={`user-${follower.id}`} user={follower} />
+                                        </div>
+                                    ))}
                                 </div>
-                            ))}
-                        </div>
-                    )}
-                    {section === Sections.following && (
-                        <div className="flex flex-wrap">
-                            {followers?.map((follow) => (
-                                <div key={follow.id} className='w-1/4'>
-                                    <UserCard key={`user-${follow.id}`} user={follow} />
+                            </div>
+
+                            <div>
+                            <StyledBadge badgeContent={following?.length}>
+                                    <div style={{ display: 'flex', alignItems: 'center', padding: "2px", fontSize: '21px'}} className='mb-5'>
+                                      {t('tab.following')}
+                                    </div>
+                                </StyledBadge>
+                                <div className="flex flex-wrap">
+                                    {following?.map((follow) => (
+                                        <div key={follow.id} className='w-1/4'>
+                                            <UserCard key={`user-${follow.id}`} user={follow} />
+                                        </div>
+                                    ))}
                                 </div>
-                            ))}
-                        </div>
+                            </div>
+                        </>
                     )}
+
                 </Suspense>
             </div>
         </>

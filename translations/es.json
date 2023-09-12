@@ -762,8 +762,9 @@
       "rooms": "Salas",
       "favorites": "Favoritos",
       "draft": "Borradores",
-      "followers": "Seguidos",
-      "following": "Seguidores",
+      "followers": "Mis seguidores",
+      "following": "Siguiendo a",
+      "follow": "Seguidores",
       "clearFollowing": "No hay Seguidos para mostrar",
       "clearFollowers": "No hay seguidores para mostrar",
       "comments": "Comentarios"
@@ -1038,8 +1039,8 @@
   },
   "UserInfo": {
     "member-date": "Miembro desde",
-    "tooltipAdd": "Agregar a mis seguidores",
-    "tooltipDel": "Quitar de mis seguidores"
+    "tooltipAdd": "Seguir",
+    "tooltipDel": "Dejar de seguir"
   },
   "AdminIdeas": {
     "id": "Id",
