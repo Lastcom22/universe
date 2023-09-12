@@ -7,7 +7,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Loader from '../Loader';
 import FooterLogo from '../FooterLogo';
-import { Box } from '@mui/material';
 
 const Footer = () => {
   const t = useTranslations('Footer');
