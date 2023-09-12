@@ -762,6 +762,10 @@
       "rooms": "Salas",
       "favorites": "Favoritos",
       "draft": "Borradores",
+      "followers": "Seguidos",
+      "following": "Seguidores",
+      "clearFollowing": "No hay Seguidos para mostrar",
+      "clearFollowers": "No hay seguidores para mostrar",
       "comments": "Comentarios"
     },
     "tags": "Tags de las ideas"
@@ -1033,7 +1037,9 @@
     "error_activating": "Ha ocurrido un error verificando la dirección de correo"
   },
   "UserInfo": {
-    "member-date": "Miembro desde"
+    "member-date": "Miembro desde",
+    "tooltipAdd": "Agregar a mis seguidores",
+    "tooltipDel": "Quitar de mis seguidores"
   },
   "AdminIdeas": {
     "id": "Id",

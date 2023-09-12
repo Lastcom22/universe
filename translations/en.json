@@ -762,6 +762,10 @@
       "rooms": "Rooms",
       "favorites": "Favorites",
       "draft": "Drafts",
+      "followers": "Follow",
+      "following": "Following",
+      "clearFollowing": "No Following to show",
+      "clearFollowers": "No followers to show",
       "comments": "Comments"
     },
     "tags": "Idea tags"
@@ -1033,7 +1037,9 @@
     "error_activating": "Something has happened while verifying your email address"
   },
   "UserInfo": {
-    "member-date": "Member since"
+    "member-date": "Member since",
+    "tooltipAdd": "Add to my followers",
+    "tooltipDel": "Remove from my followers"
   },
   "AdminIdeas": {
     "id": "Id",
