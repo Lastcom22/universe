@@ -72,7 +72,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
         <FontAwesomeIcon icon={faCalendarPlus as IconProp} className="pr-2" size="lg"></FontAwesomeIcon>
         {contest.startDate.toLocaleDateString('es-ES')}
       </div>
-      <div className="justify-end py-2 text-xs text-primary">
+      <div className="justify-end py-2 label-text-xs text-primary">
         {GetStringDatesDifference(futureDatesInfo)}
         {t('contestStage.subtitleNext')}
       </div>
@@ -85,7 +85,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
         <FontAwesomeIcon icon={faCalendarDays as IconProp} className="pr-2" size="lg"></FontAwesomeIcon>
         {datesInfo.days.toString() + 'd : ' + datesInfo.hours.toString() + 'h : ' + datesInfo.minutes.toString() + 'm'}
       </div>
-      <div className="justify-end py-2 text-xs text-primary">
+      <div className="justify-end py-3 label-text-xs text-primary">
         {GetStringDatesDifference(datesInfo)}
         {t('contestStage.subtitleActive')}
       </div>
@@ -105,10 +105,10 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
   return (
     <>
       <div className="flex w-full flex-col rounded border bg-white shadow-md">
-        <h2 className="px-4 py-3">{t('contestStage.title')}</h2>
+        <h4 className="px-4 py-3">{t('contestStage.title')}</h4>
         <div className="flex flex-col gap-4">
           <div className="mx-4 text-primary">
-            <h2>
+            <p>
               {contest.startDate > now
                 ? t('contestStage.barTitle.planned')
                 : contest.voteDate &&
@@ -120,7 +120,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
                     : contest.endDate < now
                       ? t('contestStage.barTitle.finished')
                       : t('contestStage.barTitle.active')}
-            </h2>
+            </p>
             <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
           </div>
           <div className="mx-4 flex flex-col gap-2">
@@ -131,7 +131,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
                 : datePastContest}
           </div>
         </div>
-        <div className="flex w-full flex-col gap-2 border bg-gray-200 px-4 py-2">
+        <div className="flex w-full flex-col gap-2 border bg-neutral-100 px-4 py-2">
           <p className="text-xs text-primary">
             {t('contestStage.start')} {!!contest.voteDate ? `${t('contestStage.voting')}` : ''}{' '}
             {!!contest.deliberationDate ? `${t('contestStage.deliberation')}` : ''} {t('contestStage.end')}

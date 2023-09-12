@@ -46,7 +46,7 @@ const NextContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
             )}
             <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />
           </div>
-          <h3 className="h-12 px-3 py-2 text-secondary">{contestInfo?.title}</h3>
+          <h3 className="h-20 px-3 py-3 text-secondary">{contestInfo?.title}</h3>
         </Link>
         <div className="py-5 pl-3 text-xs text-primary">
           <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto" />
@@ -54,7 +54,7 @@ const NextContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
             {daysLeft} {t('contest-days-left')}
           </span>
         </div>
-        <div className="border-t-2 border-t-sky-500 bg-slate-100 py-3 px-3 text-sm">
+        <div className="border-t border-t-sky-500 bg-neutral-100 py-4 px-4 text-sm">
           <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" className="m-auto" />
           <span> {t('next-concurso-ideas')}</span>
         </div>
