@@ -110,15 +110,22 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                         </h4>
                         <div className='flex flex-col gap-2 pt-3'>
                             {room.users.slice(0, 3).map((user) => {
-                                return <NameWithInitial name={user.name ?? ''} key={`user-${user.id}`} />
-                            })}
-                            {room.users.map((user) => {
-                                return <NameWithInitial name={user.name ?? ''} key={`user-${user.id}`} />
+                                return (
+                                    <>
+                                      <div key={user.id} className="flex flex-row max-sm:flex-wrap">
+                                        <div className="m-1
+                                        rounded-full bg-teal-600 text-center text-white ">
+                                          <NameWithInitial onlyInitial={true} name={user.name || ''} classSize='px-3 py-2 h-10 w-10 ' />
+                                        </div>
+                                        <div className="ml-2 flex items-center text-sm">{user.name}</div>
+                                      </div>
+                                    </>
+                                  );
                             })}
                         </div>
                     </div>
                     <div className="bg-neutral-100 text-sm border-t-2 border-t-slate-200 flex justify-end px-3 py-2">
-                        <Link className='text-secondary' href={'/rooms'}>
+                        <Link className='text-secondary' href={`/rooms/${room.id}/listUsers`}>
                             <span>{t('sidebar.see-all')}</span>
                         </Link>
                     </div>

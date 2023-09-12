@@ -130,7 +130,16 @@ export const roomRouter = createTRPCRouter({
             ideaInfo: true
           }
         },
-        users: true,
+        users: {
+          include: {
+            ideas: {
+              where: {
+                active: true
+              }
+            },
+            details: true
+          }
+        },
         contest: {
           where: {
             active: true
