@@ -4,6 +4,7 @@ const plugin = require('tailwindcss/plugin');
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
+  important: "#__next",
   theme: {
     extend: {
       colors: {
