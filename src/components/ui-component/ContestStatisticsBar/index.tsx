@@ -11,7 +11,7 @@ interface Props {
   size: SizeProp | undefined;
 }
 
-const ContestStatisticsBar = ({ contest, textBlack, size }: Props) => {
+const ContestStatisticsBar = ({ contest, textBlack }: Props) => {
   const t = useTranslations('Contest');
 
   const totalInfo = contest.ideas?.reduce(
