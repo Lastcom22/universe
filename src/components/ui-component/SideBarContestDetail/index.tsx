@@ -9,7 +9,7 @@ import ContestStatisticsBar from '@/components/ui-component/ContestStatisticsBar
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import { useRouter } from 'next/router';
 
-const SidebarContestDetail = ({ contest, getLanguageId}: { contest: ContestProps } & WithLanguageProps) => {
+const SidebarContestDetail = ({ contest, getLanguageId }: { contest: ContestProps } & WithLanguageProps) => {
   const t = useTranslations('Contest');
   const router = useRouter();
   const now = new Date();
@@ -28,7 +28,7 @@ const SidebarContestDetail = ({ contest, getLanguageId}: { contest: ContestProps
           <ContestStatisticsBar contest={contest} size="lg" textBlack />
         </div>
         <ContestStage contest={contest} />
-        {(contest.visibility === ContestVisibility.PRIVATE || !!contest.roomId) && <ContestVisibilityStatus contest={contest} getLanguageId={getLanguageId}/>}
+        {(contest.visibility === ContestVisibility.PRIVATE || !!contest.roomId) && <ContestVisibilityStatus contest={contest} getLanguageId={getLanguageId} />}
       </div>
     </>
   );

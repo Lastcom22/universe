@@ -464,7 +464,7 @@
     "deliberation": "Deliberation",
     "end": "End",
     "days_to_share_ideas": "days to share ideas",
-    "ideas": "Ideas: ",
+    "ideas": "Ideas ",
     "view_contest": "View contest",
     "private": "Private",
     "contestStage": {
@@ -495,7 +495,7 @@
     },
     "visibilityStatus": {
       "button": "Private",
-      "title": "Privacity",
+      "title": "Privacy",
       "rooms": "Explore rooms"
     },
     "title": {
@@ -683,7 +683,7 @@
     "room_member_added": "Member has been added",
     "room_left": "You have left the room",
     "sidebar": {
-      "ideas": "Ideas: ",
+      "ideas": "Ideas ",
       "users": "Members",
       "see-all": "See all",
       "see-less": "See less",

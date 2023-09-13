@@ -11,7 +11,7 @@ interface Props {
   size: SizeProp | undefined;
 }
 
-const ContestStatisticsBar = ({ contest, textBlack, size }: Props) => {
+const ContestStatisticsBar = ({ contest, textBlack }: Props) => {
   const t = useTranslations('Contest');
 
   const totalInfo = contest.ideas?.reduce(
@@ -27,18 +27,18 @@ const ContestStatisticsBar = ({ contest, textBlack, size }: Props) => {
         className={`
 		${textBlack ? 'text-black' : 'text-white'}`}
       >
-        <div className="mx-4 border-b pb-3">
+        <div className="mx-4 border-b pb-4">
           <FontAwesomeIcon icon={faLightbulb as IconProp} size="xl" /> {t('ideaCounter')} {contest.ideas.length}
         </div>
-        <div className="flex flex-1 flex-row justify-around pt-3">
+        <div className="flex flex-1 flex-row justify-around pt-4">
           <div>
-            <FontAwesomeIcon icon={faEye as IconProp} size={size} /> {totalInfo.views}
+            <FontAwesomeIcon icon={faEye as IconProp} size="sm" /> {totalInfo.views}
           </div>
           <div>
-            <FontAwesomeIcon icon={faComment as IconProp} size={size} /> {totalInfo.comments}
+            <FontAwesomeIcon icon={faComment as IconProp} size="sm" /> {totalInfo.comments}
           </div>
           <div>
-            <FontAwesomeIcon icon={faThumbsUp as IconProp} size={size} /> {totalInfo.likes}
+            <FontAwesomeIcon icon={faThumbsUp as IconProp} size="sm" /> {totalInfo.likes}
           </div>
         </div>
       </div>

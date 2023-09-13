@@ -493,7 +493,7 @@
     "deliberation": "Deliberación",
     "end": "Final",
     "days_to_share_ideas": "días para compartir ideas",
-    "ideas": "Ideas: ",
+    "ideas": "Ideas ",
     "view_contest": "Ver concurso",
     "private": "Privado",
     "vote": "Votación",
@@ -683,7 +683,7 @@
     "room_member_added": "Se ha añadido un miembro",
     "room_left": "Has abandonado la sala",
     "sidebar": {
-      "ideas": "Ideas:",
+      "ideas": "Ideas",
       "users": "Miembros",
       "see-all": "Ver todos",
       "see-less": "Ver menos",
