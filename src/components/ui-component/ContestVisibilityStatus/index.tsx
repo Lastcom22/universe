@@ -21,10 +21,10 @@ export const ContestVisibilityStatus = ({ contest, getLanguageId }: { contest: C
       <div className="flex w-full flex-col rounded bg-white  shadow-md ">
         <div className="gap-3 py-4 ">
           <div className="mx-4 ">
-            <h2 className="pb-2">{t('visibilityStatus.title')}</h2>
+            <h4 className="pb-2">{t('visibilityStatus.title')}</h4>
             <div className="flex flex-col gap-2 max-sm:max-w-fit">
               {contest.visibility === ContestVisibility.PRIVATE && (
-                <div className="flex w-fit items-center justify-start gap-1 rounded bg-primary px-2 py-1 text-xs text-white max-sm:w-auto">
+                <div className="flex w-fit items-center justify-start gap-1 rounded bg-primary px-1 py-0.5  label-text-xs text-white max-sm:w-auto">
                   <FontAwesomeIcon icon={faLock as IconProp} size="xs" />
                   {t('visibilityStatus.button')}
                 </div>

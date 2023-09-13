@@ -131,18 +131,18 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
                 : datePastContest}
           </div>
         </div>
-        <div className="flex w-full flex-col gap-2 border bg-neutral-100 px-4 py-2">
+        <div className="flex w-full flex-col gap-2 border bg-neutral-100 px-4 py-3">
           <p className="text-xs text-primary">
             {t('contestStage.start')} {!!contest.voteDate ? `${t('contestStage.voting')}` : ''}{' '}
             {!!contest.deliberationDate ? `${t('contestStage.deliberation')}` : ''} {t('contestStage.end')}
           </p>
           <div className="align-center flex flex-row items-center">
-            <div className={`m-1 rounded-full ${now >= contest.startDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
+            <div className={`m-1 rounded-full ${now >= contest.startDate ? 'bg-primary' : 'bg-gray-500'} h-3 w-3`}></div>
             <div className={`self-center text-xs ${now >= contest.startDate ? 'text-primary' : 'text-gray-500'} m-1`}>
               <FontAwesomeIcon icon={faChevronRight as IconProp} size="xs" />
             </div>
             {contest.voteDate && (
-              <div className={`m-1 rounded-full ${now >= contest.voteDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
+              <div className={`m-1 rounded-full ${now >= contest.voteDate ? 'bg-primary' : 'bg-gray-500'} h-3 w-3`}></div>
             )}
             {contest.voteDate && (
               <div className={`self-center text-xs  ${now >= contest.voteDate ? 'text-primary' : 'text-gray-500'} m-1`}>
@@ -150,14 +150,14 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
               </div>
             )}
             {contest.deliberationDate && (
-              <div className={`m-1 rounded-full ${now >= contest.deliberationDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
+              <div className={`m-1 rounded-full ${now >= contest.deliberationDate ? 'bg-primary' : 'bg-gray-500'} h-3 w-3`}></div>
             )}
             {contest.deliberationDate && (
               <div className={`self-center text-xs  ${now >= contest.deliberationDate ? 'text-primary' : 'text-gray-500'} m-1`}>
                 <FontAwesomeIcon icon={faChevronRight as IconProp} size="xs" />
               </div>
             )}
-            <div className={`m-1 rounded-full ${now >= contest.endDate ? 'bg-primary' : 'bg-gray-500'} h-4 w-4`}></div>
+            <div className={`m-1 rounded-full ${now >= contest.endDate ? 'bg-primary' : 'bg-gray-500'} h-3 w-3`}></div>
           </div>
         </div>
       </div>

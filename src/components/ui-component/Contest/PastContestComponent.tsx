@@ -27,26 +27,26 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
         <Link href={`/contests/${contest?.id ?? ''}/view`}>
           <div className="relative h-24 overflow-hidden">
             <div className="absolute top-5 bottom-5 rounded">
-              <FontAwesomeIcon icon={faTrophy as IconProp} size="xs" className="ml-4 bg-white p-2 text-slate-500 max-sm:ml-1 -mt-3" />
+              <FontAwesomeIcon icon={faTrophy as IconProp} size="sm" className="ml-4 bg-white p-2 text-slate-500 max-sm:ml-1 -mt-3" />
             </div>
             {contest.visibility === ContestVisibility.PRIVATE && (
               <div className="absolute top-5 right-4 max-sm: flex flex-col mt-1">
-                <span className="rounded bg-primary p-1 text-xs text-white">
+                <span className="label-text-xs bg-primary text-white p-1 rounded-sm z-10">
                   <FontAwesomeIcon icon={faLock as IconProp} /> {t('private')}
                 </span>
               </div>
             )}
             {contest.room && (
               <div className="absolute top-5  right-20 rounded">
-                <FontAwesomeIcon icon={faComment as IconProp} size="sm" className="ml-4 bg-primary p-2 text-white" title={roomInfo?.name} />
+                <FontAwesomeIcon icon={faComment as IconProp} size="sm" className="ml-4 bg-primary p-3 text-white" title={roomInfo?.name} />
               </div>
             )}
             {contest.image && <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="w-full" />}
           </div>
-          <h3 className="h-20 px-3 py-3 text-secondary">{contestInfo?.title}</h3>
+          <h3 className="h-20 px-5 py-5 text-secondary">{contestInfo?.title}</h3>
         </Link>
-        <div className="pl-3 pb-3 text-xs text-primary">
-          <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto" />
+        <div className="pl-5 pb-5 text-xs text-primary">
+          <FontAwesomeIcon icon={faCalendar as IconProp} size="sm" className="m-auto" />
           <span> {t('finished')}</span>
         </div>
         <div className="border-t border-t-sky-500 bg-neutral-100 py-4 px-4 text-sm">
