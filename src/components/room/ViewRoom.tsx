@@ -37,7 +37,7 @@ const ViewRoom = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLangua
   return (
     <>
       <div className="flex w-full max-w-6xl flex-col">
-        <BreadcrumbsIdea />
+        <BreadcrumbsIdea id={roomId} name={roomData.roomInfo[0]?.name ?? 'none'} />
         <div className="mb-5 flex flex-row max-sm:flex-col ">
           <RoomDetail room={roomData} getLanguageId={getLanguageId} />
           <RoomSideBar
