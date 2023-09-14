@@ -4,6 +4,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type AutocompleteRenderInputParams, TextField, Tooltip } from "@mui/material";
 import { useTranslations } from 'next-intl';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -18,7 +19,7 @@ import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 
 
-const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { room: RoomProps, refetchDataRoom: () => Promise<void> } & WithSnackbarProps & WithLanguageProps) => {
+const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkPermission }: { room: RoomProps, refetchDataRoom: () => Promise<void> } & WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
     const t = useTranslations('ViewRoom');
     const router = useRouter()
     const { data: dataUser } = useSession();
@@ -31,6 +32,8 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
     const [loading, setLoading] = useState(false);
 
     const language = getLanguageId();
+
+    const isAllowed = checkPermission('create_room');
 
     const deleteParticipants = useCallback((val: AutocompleteInput) => {
         setAutoCompleteValueParticipants((autoCompleteValue) => autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id))
@@ -130,6 +133,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                         </Link>
                     </div>
                 </div>
+                {isAllowed && (
                 <div className='rounded shadow-md bg-white mt-5'>
                     <div className="px-3 py-2">
                         <div className='w-full'>
@@ -161,9 +165,10 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
                         </div>
                     </div>
                     <div className="bg-neutral-100 text-white border-t-2 border-t-slate-200 text-sm flex justify-end  mt-3 px-2 py-2">
-                        <Link href={'#'} className='text-secondary'>{t('sidebar.requests')}</Link>
+                        <Link href={`/rooms/${room.id}/awaitingRequests`} className='text-secondary'>{t('sidebar.requests')}</Link>
                     </div>
                 </div>
+                 )}
                 {room.contest?.length > 0 &&
                     <div className='rounded shadow-md bg-white mt-3 px-3 py-3'>
                         <div className='flex flex-row align-center'>
@@ -189,4 +194,4 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId }: { ro
     )
 };
 
-export default withSnackbar(RoomSideBar);
+export default withSnackbar(withPermission(RoomSideBar));

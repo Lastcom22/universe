@@ -6,18 +6,20 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import { useState, useEffect } from 'react';
 import CardUserRoom from '../ui-component/UserCard/CardUserRoom';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
 
-const ListUsers = ({ toggleToast }: WithSnackbarProps & WithLanguageProps) => {
+const ListUsers = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps & WithLanguageProps ) => {
   const router = useRouter();
 
   const roomId = router.query.id as string;
-  const { data: roomData, isLoading } = api.room.get.useQuery({ id: roomId });
+  const { data: roomData, isLoading, refetch } = api.room.get.useQuery({ id: roomId });
   const { data: meUser, isLoading: isLoadingUser } = api.users.me.useQuery();
 
   const [users, setUsers] = useState(roomData?.users);
 
-  
+  const isAllowed = checkPermission('deleteUser_room');
+
   useEffect(() => {
     if (!isLoading && roomData) {
       setUsers(roomData.users);
@@ -32,13 +34,25 @@ const ListUsers = ({ toggleToast }: WithSnackbarProps & WithLanguageProps) => {
     return null;
   }
 
+ 
+
   return (
     <>
       <div className="w-full">
         <BreadcrumbsIdea />
         <div className='grid grid-cols-4 gap-x-4 my-5 gap-y-12 max-sm:grid-cols-1'>
           {users?.map((user) => {
-            return <CardUserRoom key={`user-${user.id}`} user={user} isUserRoom={true} meUser={user.id === meUser?.id} idRoom={roomId}/>
+            return <CardUserRoom 
+            key={`user-${user.id}`} 
+            user={user} 
+            isUserRoom={true} 
+            meUser={user.id === meUser?.id} 
+            idRoom={roomId}
+            checkPermissionAd={isAllowed}
+             refetch={async () => {
+              await refetch();
+            }}
+             />
           })}
         </div>
       </div>
@@ -46,4 +60,4 @@ const ListUsers = ({ toggleToast }: WithSnackbarProps & WithLanguageProps) => {
   );
 };
 
-export default withSnackbar(withLanguage(ListUsers));
+export default withSnackbar(withPermission(withLanguage(ListUsers)));

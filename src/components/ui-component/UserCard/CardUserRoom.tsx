@@ -15,9 +15,11 @@ export interface UserCardProps {
   isUserRoom?: boolean;
   meUser?: boolean;
   idRoom?: string;
+  checkPermissionAd?: boolean;
+  refetch: () => Promise<void>
 }
 
-const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom }: UserCardProps) => {
+const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom, checkPermissionAd, refetch }: UserCardProps) => {
   const t = useTranslations('ListUser');
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
   const leaveRoom = api.room.leaveRoom.useMutation();
@@ -31,7 +33,7 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom }: User
           id: idRoom ?? '',
           user: user.id ?? ''
         })
-        .then(() => console.log('delete'))
+        .then(() => refetch())
         .catch((err) => {
           console.log(err);
         });
@@ -46,7 +48,7 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom }: User
             <NameWithInitial
               classSize="w-16 h-16 py-3 px-5 text-2xl text-3xl"
               classNameForName=" text-base absolute top-3 left-24 w-40 pt-1 truncate ..."
-              name={user.name ?? ' '}
+              name={user.name ?? ''}
               key={`user-${user.id}`}
             />
             <div className="label-text-xs absolute top-12 left-24 text-primary">
@@ -57,7 +59,7 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom }: User
         <hr className="absolute left-24 top-16 mt-2 w-1/2" />
         <div className="">
           <p className="label-text-xs absolute bottom-8 left-24">{user.details?.country}</p>
-          {isUserRoom ? (
+          {isUserRoom && checkPermissionAd ? (
             <>
               <Divider className="mt-2" />
               <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={updateLeaveRoom}>
@@ -65,10 +67,11 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom }: User
               </Button>
             </>
           ) : (
-            <p className="absolute left-24 bottom-3">
-              {t('ideas')}
-              {user.ideas?.length ?? '0'}
-            </p>
+            meUser && (
+              <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={updateLeaveRoom}>
+              {t('buttonMeUserRoom')}
+            </Button>
+            )
           )}
         </div>
       </div>
