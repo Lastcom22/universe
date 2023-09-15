@@ -1,15 +1,19 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import parse from 'html-react-parser';
 import { faCopy, faTriangleExclamation, faFile, faDownload, faUser } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '@/components/ui-component/Idea';
+import ModalComponent from '@/components/ui-component/ModalSimilarIdeas';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { api } from '@/utils/api';
+
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
+
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
@@ -23,11 +27,23 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const [hovered, setHovered] = useState<number | null>(null);
 
   const [loading, setLoading] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
+
+
 
   // if (!contestData) {
   //   return null;
   // }
 
+  const handleOpenModal = () => {
+    setOpenModal(true);
+  };
+  
+  // Cierra el modal
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
+  
   const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
 
   const setDuplicate = () => {
@@ -87,7 +103,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         <div className="mt-5 flex flex-row">
           <div className="w-1/2 text-xs hover:cursor-pointer">
             {!idea.duplicate && (
-              <div onClick={setDuplicate}>
+              <div onClick={handleOpenModal}>
                 {t('duplicated')}
                 <span className="px-2">
                   <FontAwesomeIcon icon={faCopy as IconProp} />
@@ -139,6 +155,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         )}
       </div>
       {loading && <LoadingCircle />}
+      <ModalComponent open={openModal} onClose={handleCloseModal} />
     </>
   );
 };

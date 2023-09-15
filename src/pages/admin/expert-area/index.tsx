@@ -200,6 +200,14 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
             onClick={() => {
               evaluateIdea(params.row.id);
             }}
+          />,
+          <GridActionsCellItem
+            showInMenu
+            key={'anotherAction'}
+            label={'Otra Opción'}
+            onClick={() => {
+              // Lógica para la otra opción
+            }}
           />
         ];
       }
