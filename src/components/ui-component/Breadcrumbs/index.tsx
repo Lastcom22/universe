@@ -4,23 +4,38 @@ import Typography from '@mui/material/Typography';
 import { useRouter } from 'next/router';
 import React from 'react';
 
-const BreadcrumbsIdea = () => {
+interface Props {
+    id?: string;
+    name?: string;
+}
+
+const BreadcrumbsIdea = ({id, name}: Props) => {
 
     const router = useRouter();
 
     function generateBreadcrumbs() {
         const asPathWithoutQuery = router.asPath.split("?")[0];
         
-        const asPathNestedRoutes = asPathWithoutQuery?.split("/").filter(v => v.length > 0)  ?? [];    
-        
-        const crumblist = asPathNestedRoutes?.map((subpath, idx) => {
-          const href = "/" + asPathNestedRoutes.slice(0, idx + 1).join("/");
-          const text = subpath;
-          return { href, text }; 
-        })
+        const asPathNestedRoutes = asPathWithoutQuery?.split("/").filter(v => v.length > 0)  ?? []; 
 
-        // Add first link "Home" 
-        return [{ href: "/", text: "Home" }, ...crumblist];
+        if (id && name){
+            const crumblist = asPathNestedRoutes?.map((subpath, idx) => {
+                const href = "/" + asPathNestedRoutes.slice(0, idx + 1).join("/");
+                const text = subpath === id ? name : subpath;
+                return { href, text }; 
+              })
+              // Add first link "Home" 
+              return [{ href: "/", text: "Home" }, ...crumblist];
+        }else {
+            const crumblist = asPathNestedRoutes?.map((subpath, idx) => {
+                const href = "/" + asPathNestedRoutes.slice(0, idx + 1).join("/");
+                const text = subpath;
+                return { href, text }; 
+              })
+              // Add first link "Home" 
+              return [{ href: "/", text: "Home" }, ...crumblist];
+        }
+        
       }
     
       // generate the breadcrumbs list

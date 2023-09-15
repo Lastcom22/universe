@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { api } from '@/utils/api';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
@@ -41,13 +42,12 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
     return null;
   }
 
-  
   return (
   <>
   {ideaData.duplicate ?  <FlashMessage open={true} severity='warning' title={t("duplicate")}/> : ''}
   {ideaData.totalViews === 1 ?  <FlashMessage open={true} severity='success' title={t("createSuccess")}/> : ''}  
     <div className="flex w-full max-w-6xl flex-col">
-      <BreadcrumbsIdea />
+      <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'}/>
       <div className="mb-24 flex flex-row">
         <IdeaDetail idea={ideaData} />
         <SidebarIdeaDetail

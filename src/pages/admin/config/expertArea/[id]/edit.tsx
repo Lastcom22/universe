@@ -95,7 +95,7 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
 
   return (
     <>
-      <BreadcrumbsIdea />
+      <BreadcrumbsIdea id={id} name={form.name ?? ''} />
       <h1>{form.name}</h1>
       <Button
         classButton="text-white"
