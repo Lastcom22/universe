@@ -84,6 +84,10 @@ async function main() {
       name: 'Create room'
     },
     {
+      identifier: 'deleteUser_room',
+      name: 'User room'
+    },
+    {
       identifier: 'update_room',
       name: 'Update room'
     },

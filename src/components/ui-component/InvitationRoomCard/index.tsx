@@ -43,11 +43,13 @@ const InvitationRoomCard = ({invitation, refetch}: InvitationProps) => {
         .then(() => deleteInvitation(invitation.id))
         .catch((err) => console.log(err))
     }
-
+    
+    console.log(invitation.user.name)
     return(
         <>
             <div className="rounded bg-white border-2 hover:shadow-md py-5 px-3">
                 <Link href={`users/${invitation.user.id}/view`}>
+                <p className="w-36 absolute border-slate-100 ml-8 flex justify-end items-end mx-auto">{invitation.user.name}</p>
                     <div className="relative">
                         <NameWithInitial classSize="w-16 h-16 py-4 px-6 text-2xl" classNameForName="text-sm pl-2" name={invitation.user.name ?? ''} onlyInitial={true} key={`user-${invitation.user.id}`} />
                         <p className="text-xs text-primary absolute left-20 bottom-6">{`${t('sinceInvitation')} ${Math.trunc(invitationDaysAgo)} ${t('timeInvitation')} `}</p>

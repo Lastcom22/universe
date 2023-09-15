@@ -4,6 +4,7 @@ import { faLightbulb, faUsers, faComment } from '@fortawesome/free-solid-svg-ico
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import type { RoomProps } from '@/components/room/ViewRoom';
 import Image from 'next/image';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import Link from 'next/link';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Button from '../Button';
@@ -14,8 +15,9 @@ import { useMemo, useState } from 'react';
 import { useSession } from "next-auth/react";
 import { RoomAccess, type RoomInvitation } from "@prisma/client";
 import { api } from "@/utils/api";
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
-const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invitations?: RoomInvitation[] } & WithLanguageProps) => {
+const RoomCard = ({ room, invitations, getLanguageId, checkPermission }: { room: RoomProps, invitations?: RoomInvitation[] } & WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
     const router = useRouter();
     const t = useTranslations('RoomList');
     const { data: userSession } = useSession();
@@ -31,6 +33,8 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
         INVITATION: 'roomAccess.invitation',
         PETITION: 'roomAccess.petition'
     };
+
+    const isAllowed = checkPermission('create_room');
 
     const petition = api.invitationRooms.create.useMutation();
 
@@ -76,7 +80,7 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
                     </span>
                 </div>
                 {userSession && <div className="text-right">
-                    {room.access === RoomAccess.DIRECT || room.users.map((u) => u.id).includes(userSession.user.id) ?
+                    {room.access === RoomAccess.DIRECT || isAllowed || room.users.map((u) => u.id).includes(userSession.user.id) ?
                         <Button classButton="text-white" onClick={() => goToRoom(room.id)} label={t("view_room")} />
                         :
                         <Button classButton="text-white" disabled={petitionButtton} onClick={() => void accessPetition(room.id, userSession?.user.id)} label={petitionButtton ? t('requestAlready') : t('requestAccess')} />}
@@ -86,4 +90,4 @@ const RoomCard = ({ room, invitations, getLanguageId }: { room: RoomProps, invit
     )
 };
 
-export default RoomCard;
+export default withSnackbar(withPermission(RoomCard));

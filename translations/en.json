@@ -769,6 +769,9 @@
   "ListUser": {
     "ideas": "Published ideas: ",
     "users": "Users",
+    "buttonDeleteRoom": "Expel from the room",
+    "buttonMeUserRoom": "Leave room",
+    "confirm": "You are about to remove a user from this room",
     "member-date": "Member since"
   },
   "WidgetNotificationList": {

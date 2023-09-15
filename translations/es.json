@@ -769,6 +769,9 @@
   "ListUser": {
     "ideas": "Ideas publicadas: ",
     "users": "Usuarios",
+    "buttonDeleteRoom": "Expulsar de la sala",
+    "buttonMeUserRoom": "Salir de la sala",
+    "confirm": "Estás a punto de sacar a un usuario de esta sala",
     "member-date": "Miembro desde"
   },
   "WidgetNotificationList": {

@@ -25,6 +25,29 @@ export const inivitationRoomRouter = createTRPCRouter({
             }})
         ])
     }),
+    getRoom: protectedProcedure.input(z.object({ take: z.number().optional(), skip: z.number().optional(), roomId: z.string().optional() })).query(({ ctx, input }) => {
+        return ctx.prisma.$transaction([
+            ctx.prisma.roomInvitation.findMany({
+                take: input.take ?? 100,
+                skip: input.skip ?? 0,
+                include: {
+                    room: true,
+                    user: {
+                        include: {
+                            ideas: true
+                        }
+                    }
+                },
+                where: {
+                    managed: false
+                }
+            }),
+            ctx.prisma.roomInvitation.count({where: {
+                managed: false,
+                roomId: input.roomId 
+            }})
+        ])
+    }),
     delete: protectedProcedure
         .input(
             z.object({
