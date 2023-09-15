@@ -20,13 +20,16 @@ import { api } from '@/utils/api';
 import { Chip } from '@mui/material';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import { useTranslations } from 'next-intl';
+import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSilimarIdea';
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 
   const [open, setOpen] = useState(false);
+  const [openManger, setOpenManager] = useState(false);
   const [stateIdeas, setStateIdeas] = useState(ideas)
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
   const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
+  const [managerIdea, setManagerIdea] = useState<string | null>(null);
   const calcAverage = useAverageIdeaRevisions();
 
   const updateIdea = (idea: FullIdea) => {
@@ -58,6 +61,11 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const evaluateIdea = (id: string) => {
     setEvaluatingIdea(id);
     setOpen(true);
+  };
+
+  const ManagerIdea = (id: string) => {
+    setManagerIdea(id);
+    setOpenManager(true);
   };
 
   const t = useTranslations('AdminExpertArea');
@@ -204,9 +212,9 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
           <GridActionsCellItem
             showInMenu
             key={'anotherAction'}
-            label={'Otra Opción'}
+            label={t('grid.ideasSimilares')}
             onClick={() => {
-              // Lógica para la otra opción
+              ManagerIdea(params.row.id);
             }}
           />
         ];
@@ -232,6 +240,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
         />
       </div>
       <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea}/>
+      <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea}/>
     </>
   );
 };

@@ -949,6 +949,7 @@
     "status": "Status",
     "grid": {
       "title": "Title",
+      "ideasSimilares": "Manage Similar Ideas",
       "category": "Category",
       "status": "Status",
       "createdAt": "Created date",
