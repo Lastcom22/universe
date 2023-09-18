@@ -59,16 +59,16 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
                 required={false}
                 options={filterOptions}
             />
+            <div className='w-full flex justify-end'>
+                <Link href={'/rooms/create'}>
+                    <Button label={t('buttonLink')} classButton='text-white my-4 ' />
+                </Link>
+            </div>
             <div className="grid gap-x-4 gap-y-12 grid-cols-2 max-sm:grid-cols-1">
                 {rooms.map((room) => {
                     const invitationsOfRoom = invitationList?.filter((invitation) => invitation.roomId === room.id)
                     return <RoomCard key={`room-${room.id}`} room={room as RoomProps} invitations={invitationsOfRoom} getLanguageId={getLanguageId} />
                 })}
-            </div>
-            <div className='w-full flex justify-end'>
-                <Link href={'/rooms/create'}>
-                    <Button label={t('buttonLink')} classButton='text-white my-4 ' />
-                </Link>
             </div>
             <div className="flex justify-end mt-5">
                 <Pagination
