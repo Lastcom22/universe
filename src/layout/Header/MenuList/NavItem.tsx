@@ -4,6 +4,7 @@ import type { LinkTarget, NavItemType } from '@/types';
 import { ListItemButton, ListItemText, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import LaunchIcon from '@mui/icons-material/Launch';
 import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
 
 interface NavItemProps {
@@ -38,6 +39,7 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
               textTransform: 'capitalize'
             }}>
               {item.title}
+              {item.title === 'portal' && (<LaunchIcon />)}
             </Typography>
           }
           secondary={
