@@ -70,6 +70,35 @@
     }
   },
   "AdminConfig": {
+    "ConfigAbuseReport": {
+      "fieldId": "Id",
+      "feildType": "Tipo",
+      "feildElement": "Elemento Reportado",
+      "feildStatus": "Estado",
+      "feildManaged": "Gestionada por",
+      "feildReason": "Motivo de eliminación",
+      "feildComplaints": "Denuncias",
+      "feildAction": "Acciones"
+    },
+    "AbuseReportTypes": {
+      "fieldId": "Id",
+      "feildTranslations": "Traducciones",
+      "feildTypeName": "Nombre de tipo",
+      "feildName": "Nombre",
+      "feildCreated": "Creada",
+      "feildLastmodification": "Fecha de ultima modificacion",
+      "feildAction": "Acciones",
+      "addReportType": "Añadir Abuse Report Type"
+      },
+      "Departments": {
+        "fieldId": "Id",
+        "feildTranslations": "Traducciones",
+        "feildName": "Nombre",
+        "feildCreated": "Creada",
+        "feildLastmodification": "Fecha de ultima modificacion",
+        "feildAction": "Acciones",
+        "addDepartament": "Añadir Departamento"
+        },
     "add_tag": "Añadir Etiqueta",
     "add_language": "Añadir Idioma",
     "save_tag": "Guardar",

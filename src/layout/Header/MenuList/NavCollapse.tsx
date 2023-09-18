@@ -55,7 +55,9 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
               top: 0,
               height: '100%',
               width: '1px',
-            }
+            },
+            maxHeight: '500px',
+            overflowY: 'auto', 
           }}
         >
           {menus}

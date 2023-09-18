@@ -72,6 +72,24 @@ const pages: NavItemType = {
           url: '/admin/config/cities'
         },
         {
+          id: 'report_type',
+          title: 'Abuse report type',
+          type: 'item',
+          url: '/admin/config/abuseReportType'
+        },
+        {
+          id: 'reportedContent',
+          title: 'Reported content',
+          type: 'item',
+          url: '/admin/config/reportedContent'
+        },
+        {
+          id: 'Departments',
+          title: 'Departments',
+          type: 'item',
+          url: '/admin/config/departments'
+        },
+        {
           id: 'tags',
           title: 'Tags',
           type: 'item',

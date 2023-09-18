@@ -70,6 +70,42 @@
     }
   },
   "AdminConfig": {
+    "ContentComplaints": {
+      "fieldId": "Id",
+      "feildType": "Type",
+      "feildElement": "Reported item",
+      "feildStatus": "Status",
+      "feildManaged": "Managed by",
+      "feildReason": "Reason for removal",
+      "feildComplaints": "Complaints",
+      "feildAction": "Actions"
+    },
+    "AbuseReportTypes": {
+    "fieldId": "Id",
+    "feildTranslations": "Translations",
+    "feildTypeName": "Type Name",
+    "feildName": "Name",
+    "feildCreated": "Created",
+    "feildLastmodification": "Last modification",
+    "feildAction": "Actions",
+    "addReportType": "Add Abuse Report Type",
+    "CreateReportType": {
+      "AddAbuseReportType": "Add Abuse Report Type",
+      "TypeName": "Type name",
+      "Name": "name",
+      "guard": "Save Abuse report type",
+      "Cancel": "Cancel"
+    }
+    },
+    "Departments": {
+      "fieldId": "Id",
+      "feildTranslations": "Translations",
+      "feildName": "Name",
+      "feildCreated": "Created",
+      "feildLastmodification": "Last modification",
+      "feildAction": "Actions",
+      "addDepartament": "Add Departments"
+      },
     "add_new_question": "Add new question",
     "weight": "Weight",
     "name": "Name",
