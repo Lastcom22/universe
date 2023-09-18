@@ -11,7 +11,8 @@ import SearchList from '../SearcherIdea/SearchList';
 import React from 'react';
 import UserCard from '../UserCard';
 
-enum Sections {'ideas', 'fav', 'rooms', 'comments', 'draft', 'follow', 'following'}
+
+enum Sections { 'ideas', 'fav', 'rooms', 'comments', 'draft', 'follow', 'following' }
 
 const Tab = ({
     label,
@@ -46,7 +47,7 @@ const StyledBadge = styled(Badge)<BadgeProps>(() => ({
 }));
 
 interface UserProps {
-    user: User & { ideas: Idea[], rooms: Room[], followers?: { follower: User & {ideas: Idea[], details: UserDetails | null;} }[],  following?: { following: User & {ideas: Idea[], details: UserDetails | null;} }[];},
+    user: User & { ideas: Idea[], rooms: Room[], followers?: { follower: User & { ideas: Idea[], details: UserDetails | null; } }[], following?: { following: User & { ideas: Idea[], details: UserDetails | null; } }[]; },
     subscriptionIdeas: Idea[] | undefined,
     draftIdeas: Idea[] | undefined
 }
@@ -96,8 +97,8 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
                         <>
                             <div>
                                 <StyledBadge badgeContent={followers?.length}>
-                                    <div style={{ display: 'flex', alignItems: 'center', padding: "2px", fontSize: '21px'}} className='mb-5'>
-                                      {t('tab.follow')}
+                                    <div style={{ display: 'flex', alignItems: 'center', padding: "2px", fontSize: '21px' }} className='mb-5'>
+                                        {t('tab.follow')}
                                     </div>
                                 </StyledBadge>
                                 <div className="flex flex-wrap">
@@ -110,9 +111,9 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
                             </div>
 
                             <div>
-                            <StyledBadge badgeContent={following?.length}>
-                                    <div style={{ display: 'flex', alignItems: 'center', padding: "2px", fontSize: '21px'}} className='mb-5'>
-                                      {t('tab.following')}
+                                <StyledBadge badgeContent={following?.length}>
+                                    <div style={{ display: 'flex', alignItems: 'center', padding: "2px", fontSize: '21px' }} className='mb-5'>
+                                        {t('tab.following')}
                                     </div>
                                 </StyledBadge>
                                 <div className="flex flex-wrap">
