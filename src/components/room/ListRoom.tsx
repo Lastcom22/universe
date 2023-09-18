@@ -9,9 +9,10 @@ import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { RoomAccess } from "@prisma/client";
 import { useTranslations } from "next-intl";
 import withLanguage, { type WithLanguageProps } from "@/hof/withLanguage";
+import Button from '@/components/ui-component/Button';
+import Link from "next/link";
 
-
-const ListRoom = ({getLanguageId}: WithLanguageProps) => {
+const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
     const router = useRouter();
     const t = useTranslations("RoomList");
 
@@ -19,7 +20,7 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     const [filter, setFilter] = useState<RoomAccess>()
 
     const { data: invitationsListData } = api.invitationRooms.getALL.useQuery({})
-    
+
     const filterOptions = [
         { value: RoomAccess.DIRECT, text: t("optonsRoomAccess.direct") },
         { value: RoomAccess.INVITATION, text: t("optonsRoomAccess.invitation") },
@@ -27,13 +28,13 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     ]
 
     const elementsPerPage = 8;
-    
+
     const { data: roomsData, isLoading } = api.room.getAll.useQuery({
         take: elementsPerPage,
         skip: currentPage * elementsPerPage,
         filter: filter
     });
-    
+
     const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
     const [invitationList] = isLoading ? [[], 0] : invitationsListData ?? [[], 0]
 
@@ -63,6 +64,11 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
                     const invitationsOfRoom = invitationList?.filter((invitation) => invitation.roomId === room.id)
                     return <RoomCard key={`room-${room.id}`} room={room as RoomProps} invitations={invitationsOfRoom} getLanguageId={getLanguageId} />
                 })}
+            </div>
+            <div className='w-full flex justify-end'>
+                <Link href={'/rooms/create'}>
+                    <Button label={t('buttonLink')} classButton='text-white my-4 ' />
+                </Link>
             </div>
             <div className="flex justify-end mt-5">
                 <Pagination
