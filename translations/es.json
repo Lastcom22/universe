@@ -440,7 +440,7 @@
     "flashMessage": {
       "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
     },
-    "buttonLink": "Crea un concurso",
+    "buttonLink": "Crear un concurso",
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
       "textButton": "Confirmar"
@@ -700,6 +700,7 @@
     "error_update_room": "The room cant be updated"
   },
   "RoomList": {
+    "buttonLink": "Crear una sala",
     "view_room": "Ir a sala",
     "users": "Usuarios",
     "ideas": "Ideas",
