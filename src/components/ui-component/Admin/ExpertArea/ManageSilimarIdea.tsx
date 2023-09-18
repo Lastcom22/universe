@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
 import {
@@ -7,10 +8,15 @@ import {
   DialogTitle,
   IconButton,
   Divider,
+  AccordionSummary,
+  AccordionDetails,
   Button,
+  Accordion,
   FormControlLabel,
   Radio,
-  Typography
+  Typography,
+  Box,
+  CircularProgress
 } from '@mui/material';
 import type { FullIdea } from './RevisionModal';
 import CloseIcon from '@mui/icons-material/Close';
@@ -24,6 +30,11 @@ import Link from 'next/link';
 import InputText from '../../InputText';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
+import type { Prisma } from '@prisma/client';
+import type { FilterType } from '@/components/idea/ListIdeas';
+import { useState } from 'react';
+
+type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 const ManageSimilarIdeasModal = ({
   open,
@@ -35,7 +46,38 @@ const ManageSimilarIdeasModal = ({
   setOpen: (opn: boolean) => void;
   updateIdea: (idea: FullIdea) => void;
 }) => {
+  const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
+
+  const [expanded, setExpanded] = useState<string | false>(false);
+
+  const { data: ideasData, isLoading: isLoadingIdeas } = api.ideas.getAll.useQuery({ filters: filters as FilterType });
+
   const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
+
+  const handelChangeFilter = (value: string) => {
+    const newFilters: FilterType = { AND: [] };
+
+    if (value.trim() !== '') {
+      const searchCondition = {
+        ideaInfo: {
+          some: {
+            OR: [{ title: { contains: value } }, { description: { contains: value } }]
+          }
+        }
+      };
+
+      newFilters.AND.push(searchCondition);
+    }
+
+    setFilters(newFilters);
+  };
+
+  const handleChangeAcord = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
+    setExpanded(isExpanded ? panel : false);
+  };
+
+  const [ideas, totalIdeas] = isLoadingIdeas ? [[], 0] : ideasData ?? [[], 0];
+
   return (
     <Dialog
       open={open}
@@ -88,6 +130,7 @@ const ManageSimilarIdeasModal = ({
                 type="search"
                 placeholder="Search Idea"
                 id="search-idea-input"
+                onChange={(value) => handelChangeFilter(value)}
               />
               <IconButton className="mr-8" onClick={() => console.log('lolo')}>
                 <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />{' '}
@@ -96,20 +139,49 @@ const ManageSimilarIdeasModal = ({
             <Divider />
             <div>
               <RadioGroup aria-label="ideas" name="ideas">
-                <FormControlLabel
-                  value="idea1"
-                  control={<Radio />}
-                  label={
-                    <Typography style={{ color: '#cc5734' }}>
-                      <a href="#">Idea 2</a>
-                      <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
-                    </Typography>
-                  }
-                />
+                {totalIdeas > 0 &&
+                  ideas.slice(0, 2).map((idea) => (
+                    <div key={idea.id}>
+                      <Accordion expanded={expanded === idea.id} onChange={handleChangeAcord(idea.id)}>
+                        <AccordionSummary aria-controls="panel1bh-content" id="panel1bh-header">
+                          <FormControlLabel
+                            value={idea.id}
+                            control={<Radio />}
+                            label={
+                              <Typography>
+                                {idea.ideaInfo[0]?.title ?? ''}
+                                <a href={`/ideas/${idea.id}/view`}>
+                                  {idea.ideaInfo[0]?.title ?? ''}
+                                  <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
+                                </a>
+                              </Typography>
+                            }
+                          />
+                          <div className="flex flex-grow items-center justify-end">
+                            <div>
+                              <Typography className="font-normal text-gray-600">{`Creada el ${new Date(
+                                idea.createdAt
+                              ).toLocaleDateString()}`}</Typography>
+                            </div>
+                          </div>
+                        </AccordionSummary>
+                        <AccordionDetails className="flex justify-end">
+                          <div className="flex space-x-4">
+                            <Button variant="contained" className="bg-yellow-500 text-white">
+                              {'Marcar Como relacionada'}
+                            </Button>
+                            <Button variant="contained" className="bg-red-500 text-white">
+                              {'Marcar como principal'}
+                            </Button>
+                          </div>
+                        </AccordionDetails>
+                      </Accordion>
+                    </div>
+                  ))}
               </RadioGroup>
             </div>
             <Divider />
-            <div className="rounded-lg bg-blue-100 p-4">
+            <div className="mt-4 rounded-lg bg-blue-100 p-4">
               <div className="mb-2 flex items-center">
                 <div className="mr-2">
                   <CloseIcon />
@@ -147,6 +219,12 @@ const ManageSimilarIdeasModal = ({
             </div>
           </div>
         </div>
+        {isLoading ||
+          (isLoadingIdeas && (
+            <Box sx={{ display: 'flex' }}>
+              <CircularProgress />
+            </Box>
+          ))}
       </DialogContent>
     </Dialog>
   );

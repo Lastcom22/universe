@@ -9,7 +9,7 @@ import React from 'react';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
-type FilterType = {
+export type FilterType = {
   AND: {
     ideaInfo: {
       some: {
