@@ -1,4 +1,6 @@
 import { type NavItemType } from '@/types';
+import LaunchIcon from '@mui/icons-material/Launch';
+
 
 const pages: NavItemType = {
   id: 'cms',
@@ -130,6 +132,8 @@ const pages: NavItemType = {
     {
       id: 'portal',
       title: 'portal',
+      icon: LaunchIcon,
+      target: true,
       type: 'item',
       url: '/ideation'
     }
