@@ -43,7 +43,7 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom, checkP
   return (
     <>
       <div className="relative rounded border-2 bg-white py-8 px-3 hover:shadow-md">
-        <Link href={`users/${user.id}/view`}>
+        <Link href={`../../users/${user.id}/view`}>
           <div>
             <NameWithInitial
               classSize="w-16 h-16 py-3 px-5 text-2xl text-3xl"

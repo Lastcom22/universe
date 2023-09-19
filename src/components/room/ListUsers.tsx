@@ -18,7 +18,7 @@ const ListUsers = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPer
 
   const [users, setUsers] = useState(roomData?.users);
 
-  const isAllowed = checkPermission('deleteUser_room');
+  const isAllowed = checkPermission('create_room');
 
   useEffect(() => {
     if (!isLoading && roomData) {
