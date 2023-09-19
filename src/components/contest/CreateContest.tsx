@@ -135,7 +135,7 @@ const CreateContest = ({
     let withImageSuccess = true;
     let withLegalBasesSuccess = true;
 
-    if (visibility === ''  || !startDate.current?.value || !endDate.current?.value) {
+    if (visibility === ''  || !startDate.current?.value || !endDate.current?.value || languageInputs[0]?.info.title === undefined) {
       setOpenFlash(true)
       return;
     }
