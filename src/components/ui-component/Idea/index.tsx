@@ -50,7 +50,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 	const { data } = useSession();
 	const user = data?.user;
 	const voteIdea = api.ideaToUser.addVote.useMutation();
-	const ideaInteraction = idea.userInteractions.find((interaction) => interaction.userId === user?.id);
+	const ideaInteraction = idea.userInteractions?.find((interaction) => interaction.userId === user?.id);
 
 	if (!idea || !idea.ideaInfo) {
 		return null

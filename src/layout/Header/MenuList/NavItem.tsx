@@ -4,7 +4,9 @@ import type { LinkTarget, NavItemType } from '@/types';
 import { ListItemButton, ListItemText, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import LaunchIcon from '@mui/icons-material/Launch';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faExternalLink } from '@fortawesome/free-solid-svg-icons';
 import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
 
 interface NavItemProps {
@@ -39,7 +41,7 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
               textTransform: 'capitalize'
             }}>
               {item.title}
-              {item.title === 'portal' && (<LaunchIcon />)}
+              {item.title === 'portal' && (<FontAwesomeIcon icon={faExternalLink as IconProp} size="xs" />)}
             </Typography>
           }
           secondary={
