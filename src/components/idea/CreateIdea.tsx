@@ -148,8 +148,8 @@ const CreateIdea = ({
     let attachmentUrls: string[] = [];
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
-
-    if (category === '' || language === '') {
+    console.log(languageInputs[0]?.info.title)
+    if (category === '' || language === '' || languageInputs[0]?.info.title === undefined) {
       setOpenFlash(true);
       return;
     }
