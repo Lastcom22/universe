@@ -180,7 +180,7 @@ async function main() {
       roomExclusive: false,
       selectable: true,
       color: '#000',
-      image: '/assets/images/pollo-lolo.jpg'
+      image: '/assets/images/goals.png'
     }
   });
 
