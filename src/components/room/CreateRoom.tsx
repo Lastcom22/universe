@@ -115,7 +115,7 @@ const CreateRoom = ({
     let imageUrl = '';
     let withImageSuccess = true;
 
-    if(accessType === null || secretRoom === ''){
+    if(accessType === null || secretRoom === '' || languageInputs[0]?.info.name === undefined){
       setOpenFlash(true)
       return;
     }

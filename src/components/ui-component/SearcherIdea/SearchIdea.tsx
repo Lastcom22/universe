@@ -66,7 +66,7 @@ function ideaContainsText(text: string) {
 
   return (idea: IdeaProps) => {
     const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]!
-    return ideaInfo.title.toLowerCase().includes(lowerText) || ideaInfo.description.toLowerCase().includes(lowerText);
+    return ideaInfo?.title?.toLowerCase().includes(lowerText) || ideaInfo?.description?.toLowerCase().includes(lowerText);
   };
 }
 

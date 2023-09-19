@@ -148,8 +148,7 @@ const CreateIdea = ({
     let attachmentUrls: string[] = [];
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
-
-    if (category === '' || language === '') {
+    if (category === '' || language === '' || languageInputs[0]?.info.title === undefined) {
       setOpenFlash(true);
       return;
     }
@@ -241,8 +240,8 @@ const CreateIdea = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-        {openFlash && <FlashMessage open={true} severity='error' title={t("flashMessage.title")}/>}
-          
+          {openFlash && <FlashMessage open={true} severity='error' title={t("flashMessage.title")} />}
+
           <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             <div className="flex w-full pb-10">
               <button
