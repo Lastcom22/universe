@@ -130,6 +130,7 @@ const pages: NavItemType = {
     {
       id: 'portal',
       title: 'portal',
+      target: true,
       type: 'item',
       url: '/ideation'
     }
