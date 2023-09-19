@@ -135,7 +135,7 @@ const CreateContest = ({
     let withImageSuccess = true;
     let withLegalBasesSuccess = true;
 
-    if (visibility === '') {
+    if (visibility === ''  || !startDate.current?.value || !endDate.current?.value || languageInputs[0]?.info.title === undefined) {
       setOpenFlash(true)
       return;
     }
@@ -253,7 +253,7 @@ const CreateContest = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-         {openFlash && <FlashMessage open={true} severity='error' title={t("flashMessage.title")}/>}
+         {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity='error' title={t("flashMessage.title")}/>}
         <div className="flex justify-center">
           <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             <div className="flex w-full pb-10">
