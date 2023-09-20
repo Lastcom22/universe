@@ -1062,10 +1062,12 @@
     "feature": "Featured"
   },
   "AdminCategories": {
+    "edit": "Edit",
     "add": "Add",
-    "title": "CAtegory",
+    "title": "Category",
     "color": "Color",
     "contest_exclusive": "Contest exclusive",
+    "image": "Image",
     "room_exclusive": "Room exclusive",
     "selectable": "Selectable",
     "ideas": "Ideas",

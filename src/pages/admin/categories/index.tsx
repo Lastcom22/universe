@@ -48,6 +48,7 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
     { field: 'selectable', headerName: t('selectable'), type: 'boolean' },
     { field: 'contestExclusive', headerName: t('contest_exclusive'), type: 'boolean' },
     { field: 'roomExclusive', headerName: t('room_exclusive'), type: 'boolean' },
+    { field: 'image', headerName: t('image'), type: 'string' },
     {
       field: 'color',
       headerName: 'Color',
@@ -89,22 +90,22 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
   return (
     <>
       <div className="w-full text-right p-2">
-          <Button label={t('add')} onClick={redirect('/admin/categories/create')} classButton="w-36 text-white"/>
-        </div>
-          <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
-            <DataGridPremium
-              apiRef={apiRef}
-              rows={categories}
-              columns={columns}
-              initialState={initialState}
-              pagination
-              checkboxSelection
-              columnVisibilityModel={{
-                state: false
-              }}
-              components={{ Toolbar: Toolbar }}
-            />
-        </div>
+        <Button label={t('add')} onClick={redirect('/admin/categories/create')} classButton="w-36 text-white" />
+      </div>
+      <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
+        <DataGridPremium
+          apiRef={apiRef}
+          rows={categories}
+          columns={columns}
+          initialState={initialState}
+          pagination
+          checkboxSelection
+          columnVisibilityModel={{
+            state: false
+          }}
+          components={{ Toolbar: Toolbar }}
+        />
+      </div>
 
     </>
   );

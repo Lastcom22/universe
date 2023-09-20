@@ -12,7 +12,7 @@ interface TextFieldWithTitleProps {
   type: string;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   defaultValue?: string;
-  inputProps: { accept?: string[]; multiple: boolean;};
+  inputProps: { accept?: string[]; multiple: boolean; };
 }
 
 export const TextFieldWithTitle = ({

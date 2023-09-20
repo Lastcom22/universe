@@ -12,8 +12,14 @@ import type { Category } from '@prisma/client';
 import { useRouter } from 'next/router';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
 import CheckboxEntry from '@/components/ui-component/Admin/CheckboxEntry';
+import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
+import type { BaseSyntheticEvent } from 'react';
+import { height } from '@fortawesome/free-solid-svg-icons/faTrash';
+import Widget from '@prisma/client';
 
-const AdminViewCategory = ({ category }: { category: Category }) => {
+const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Category } & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCategories');
   const [isUpdating, setIsUpdating] = useState(false);
   const router = useRouter();
@@ -24,30 +30,57 @@ const AdminViewCategory = ({ category }: { category: Category }) => {
   const [contestExclusive, setContestExclusive] = useState(category.contestExclusive);
   const [roomExclusive, setRoomExclusive] = useState(category.roomExclusive);
   const [selectable, setSelectable] = useState(category.selectable);
+  const [image, setImage] = useState<File[]>([]);
 
   const update = api.category.update.useMutation();
 
-  const save = () => {
+  const save = async () => {
     setLoading(true);
-    update
-      .mutateAsync({
-        id: category.id,
-        name,
-        color,
-        contestExclusive,
-        roomExclusive,
-        selectable
-      })
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.log(err);
-      })
-      .finally(() => {
-        setIsUpdating(false);
-        setLoading(false);
-      });
+    let imageUrl = '';
+    let withImageSuccess = true;
+
+    if (image && image.length > 0) {
+      imageUrl =
+        (
+          await uploadFn(image, () => {
+            withImageSuccess = false;
+            toggleToast(t('upload_image_error'));
+          })
+        )[0] ?? '';
+    }
+
+    if (withImageSuccess) {
+      update
+        .mutateAsync({
+          id: category.id,
+          name,
+          color,
+          contestExclusive,
+          roomExclusive,
+          selectable,
+          image: imageUrl
+        })
+        .then(() => {
+          router.back();
+        })
+        .catch((err) => {
+          console.error(err);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    } else {
+      setLoading(false);
+    }
+  };
+
+  const onImageUpload = (e: BaseSyntheticEvent) => {
+    const value = e.target.files as FileList;
+
+    if (!value) return;
+
+    const fileList = Array.from(value);
+    setImage(fileList);
   };
 
   return (
@@ -65,7 +98,7 @@ const AdminViewCategory = ({ category }: { category: Category }) => {
           <Button label={t('save')} onClick={save} />
         )}
       </div>
-      <div className="w-full rounded">
+      <div className=" rounded bg-white p-5 w-1/3">
         <TextEntry label="title" value={name} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setName(val)} />
         <TextEntry label="color" value={color} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setColor(val)} />
         <CheckboxEntry
@@ -89,12 +122,21 @@ const AdminViewCategory = ({ category }: { category: Category }) => {
           value={selectable}
           setData={(val: boolean) => setSelectable(val)}
         />
+        <div className=''>
+          <TextFieldWithTitle
+            title={t('image.title')}
+            required={false}
+            id="input-file-image-room"
+            type={'file'}
+            onChange={onImageUpload}
+            inputProps={{ multiple: false, accept: ['image/*'] }}
+          /></div>
       </div>
     </>
   );
 };
 
-export default AdminViewCategory;
+export default withSnackbar(withUploadFile(AdminViewCategory));
 
 AdminViewCategory.getLayout = function getLayout(page: ReactElement) {
   return (
