@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
@@ -9,6 +10,11 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
 import { useRouter } from 'next/router';
+import { IconButton, Menu, MenuItem } from '@mui/material';
+import ClearIcon from '@mui/icons-material/Clear';
+import AddIcon from '@mui/icons-material/Add';
+import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
+import { StyledTabs, StyledTab } from '../ui-component/tabs';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import { ContestVisibility } from '@prisma/client';
@@ -27,9 +33,6 @@ import { type ContestLanguageInputInfo } from './ContestInfo';
 import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
 
 const UpdateContest = ({
   contest,
@@ -124,7 +127,11 @@ const UpdateContest = ({
   const [legalBases, setLegalBases] = useState<File[]>([]);
 
   const [languageIds, setLanguageIds] = useState<string[]>(contest?.contestInfo?.map((x) => x.languageId) ?? []);
-  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  const [value, setValue] = useState(0);
+
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const openTab = Boolean(anchorEl);
 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, ...(contest?.contestInfo?.map((x) => x.languageId) ?? [])]);
@@ -257,31 +264,55 @@ const UpdateContest = ({
     description?: string;
     additionalInformation?: string;
   }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+    const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
-    if (!langInput) {
+    if (langInputIndex === -1) {
       const input = [
         ...languageInputs,
-        { languageId: langId, info: { title: title, description: description, additionalInformation: additionalInformation } }
+        {
+          languageId: langId,
+          info: {
+            title: title,
+            description: description,
+            additionalInformation: additionalInformation
+          }
+        }
       ];
       setLanguageInputs(input);
     } else {
       const newLangInput = {
-        languageId: langInput.languageId,
+        languageId: langId,
         info: {
-          title: title || langInput.info.title,
-          description: description || langInput.info.description,
-          additionalInformation: additionalInformation || langInput.info.additionalInformation
+          title: title !== undefined ? title : languageInputs[langInputIndex]?.info.title,
+          description: description !== undefined ? description : languageInputs[langInputIndex]?.info.description,
+          additionalInformation:
+            additionalInformation !== undefined ? additionalInformation : languageInputs[langInputIndex]?.info.additionalInformation
         }
       };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
+
+      const input = [...languageInputs];
+      input[langInputIndex] = newLangInput;
       setLanguageInputs(input);
     }
   }
 
+  const OnClickNewValue = (val: string) => {
+    setLanguageIds((prev) => [...prev, val]);
+    setAnchorEl(null);
+  };
+
+  const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleCloseMenu = () => {
+    setAnchorEl(null);
+  };
+  const ITEM_HEIGHT = 48;
+
   const removeLanguage = (id: string) => {
     setLanguageIds((prev) => prev.filter((x) => x !== id));
+    setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
 
   const isAllowed = checkPermission('update_contest');
@@ -301,43 +332,64 @@ const UpdateContest = ({
           />
           <div className="flex justify-center">
             <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-              <div className="flex w-full pb-10">
-                <button
-                  onClick={() => setSelectNewLanguage((prev) => !prev)}
-                  className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
+              <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
+                {languageData
+                  ?.filter((x) => languageIds.includes(x.id))
+                  .map((lang, i) => {
+                    return (
+                      <StyledTab
+                        label={
+                          <div>
+                            <span>{lang.name}</span>
+                            {lang.id !== language ? (
+                              <IconButton onClick={() => removeLanguage(lang.id)}>
+                                <ClearIcon sx={{ fontSize: 15 }} />
+                              </IconButton>
+                            ) : null}
+                          </div>
+                        }
+                        key={`${lang.abbreviation}-tab`}
+                        {...a11yProps(i)}
+                      />
+                    );
+                  })}
+                {languageOptions.length > 0 && (
+                  <IconButton onClick={handleClickMenu}>
+                    <AddIcon />
+                  </IconButton>
+                )}
+                <Menu
+                  anchorEl={anchorEl}
+                  open={openTab}
+                  onClose={handleCloseMenu}
+                  PaperProps={{
+                    style: {
+                      maxHeight: ITEM_HEIGHT * 4.5,
+                      width: '20ch'
+                    }
+                  }}
                 >
-                  <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
-                </button>
-              </div>
+                  {languageOptions.map((lang) => (
+                    <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
+                      {lang.text}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </StyledTabs>
               {languageData
                 ?.filter((x) => languageIds.includes(x.id))
-                .map((lang) => {
+                .map((lang, i) => {
                   return (
-                    <div key={`${lang.id}`}>
+                    <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <ContestInfo
                         language={lang}
-                        info={languageInputs.find((x) => x.languageId === lang.id)}
                         manageValues={manageLanguageInputs}
                         removeLanguage={removeLanguage}
+                        info={languageInputs.find((x) => x.languageId === lang.id)}
                       />
-                    </div>
+                    </TabPanel>
                   );
                 })}
-              {selectNewLanguage && (
-                <SelectWithTitle
-                  title={t('newLanguage.title')}
-                  label={t('newLanguage.description')}
-                  required={false}
-                  onChange={(val) => {
-                    setLanguageIds((prev) => [...prev, val]);
-                    setSelectNewLanguage(false);
-                  }}
-                  className="rounded-md border-2 px-4 focus:outline-none "
-                  id="language-select"
-                  options={languageOptions}
-                  containerClassName="border-b"
-                />
-              )}
               <div className="mb-2 border-b">
                 <AutocompleteWithTitle
                   title={t('category.title')}
