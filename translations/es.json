@@ -88,7 +88,16 @@
       "feildCreated": "Creada",
       "feildLastmodification": "Fecha de ultima modificacion",
       "feildAction": "Acciones",
-      "addReportType": "Añadir Abuse Report Type"
+      "addReportType": "Añadir Abuse Report Type",
+      "CreateReportType": {
+        "AddAbuseReportType": "Añadir Abuse Report Type",
+        "TypeName": "Tipo de Nombre",
+        "Name": "Nombre",
+        "guard": "Guardar Abuse Report Type",
+        "description": "Nombre del typo de Abuse Report Type",
+        "SubTitle": "Abuse Report Type",
+        "Cancel": "Cancelar"
+      }
       },
       "Departments": {
         "fieldId": "Id",

@@ -93,6 +93,8 @@
       "AddAbuseReportType": "Add Abuse Report Type",
       "TypeName": "Type name",
       "Name": "name",
+      "description": "Abuse report type name",
+      "SubTitle": "Abuse Report Type",
       "guard": "Save Abuse report type",
       "Cancel": "Cancel"
     }

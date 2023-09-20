@@ -20,11 +20,11 @@ const AbuseInfo = ({
   languageInfo?: IdeaLanguageInputInfo;
   manageValues: ({ langId, title, description }: { langId: string; title?: string; description?: string }) => void;
 }) => {
-  const t = useTranslations('IdeaInfo');
+  const t = useTranslations('AdminConfig.AbuseReportTypes.CreateReportType');
   return (
-    <>
+    <div className='cursor-pointer rounded-lg bg-gray-100 py-1 px-4'>
         <InputText
-          title={t('title.title')}
+          title={t('Name')}
           required={true}
           id={`create-idea-title-${language.id}`}
           onChange={(val: string) => {
@@ -33,10 +33,10 @@ const AbuseInfo = ({
           value={languageInfo?.info.title}
           className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
           type="search"
-          placeholder={t('title.description')}
-          subtitle={t('title.subtitle')}
+          placeholder={t('description')}
+          subtitle={t('SubTitle')}
         />
-    </>
+    </div>
   );
 };
 

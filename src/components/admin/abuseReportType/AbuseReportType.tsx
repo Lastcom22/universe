@@ -53,24 +53,29 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
   }, [languageData, languageIds]);
 
   function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+    const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
-    if (!langInput) {
+    if (langInputIndex === -1) {
       const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }];
       setLanguageInputs(input);
     } else {
       const newLangInput = {
-        languageId: langInput.languageId,
-        info: { title: title || langInput.info.title, description: description || langInput.info.description }
+        languageId: langId,
+        info: {
+          title: title !== undefined ? title : languageInputs[langInputIndex]?.info.title,
+          description: description !== undefined ? description : languageInputs[langInputIndex]?.info.description
+        }
       };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
+
+      const input = [...languageInputs];
+      input[langInputIndex] = newLangInput;
       setLanguageInputs(input);
     }
   }
 
   const removeLanguage = (id: string) => {
     setLanguageIds((prev) => prev.filter((x) => x !== id));
+    setLanguageInputs((prev)=> prev.filter((x)=> x.languageId !== id))
   };
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -134,9 +139,11 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
                 />
               );
             })}
+            {languageOptions.length > 0 && (
           <IconButton onClick={handleClick}>
             <AddIcon />
           </IconButton>
+          )}
           <Menu
             anchorEl={anchorEl}
             open={open}
@@ -161,7 +168,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
             return (
               <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                 <InputLabel>{lang.name}</InputLabel>
-                <AbuseInfo language={lang} manageValues={manageLanguageInputs}  />
+                <AbuseInfo language={lang} manageValues={manageLanguageInputs} languageInfo={languageInputs.find((x)=> x.languageId === lang.id)}  />
               </TabPanel>
             );
           })}
@@ -172,14 +179,6 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
           variant="outlined"
           className="my-4 w-full"
           onChange={(ev) => setName(ev.target.value)}
-        />
-        <TextField
-          id="outlined-basic"
-          value={country}
-          label={t('Name')}
-          variant="outlined"
-          className="my-4 w-full"
-          onChange={(ev) => setCountry(ev.target.value)}
         />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
