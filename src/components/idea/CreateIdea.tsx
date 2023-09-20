@@ -8,7 +8,7 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
-import { faFileLines, faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import 'react-quill/dist/quill.snow.css';
 import { useRouter } from 'next/router';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
@@ -25,7 +25,6 @@ import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import FlashMessage from '@/utils/flash-messages/messages';
 
@@ -64,7 +63,6 @@ const CreateIdea = ({
   const [openFlash, setOpenFlash] = useState(false);
 
   const [category, setCategory] = useState<string>('');
-  const [language, setLanguage] = useState<string>('');
 
   const [extraField, setExtraField] = useState<ExtraFieldsCreate[]>([]);
 
@@ -97,15 +95,6 @@ const CreateIdea = ({
       }, [] as SelectInput[]) ?? []
     );
   }, [categoryData]);
-
-  //Transform array of languages into an array of {value: string, text: string} since it is what select needs to work properly
-  const languages: SelectInput[] = useMemo(() => {
-    return (
-      languageData?.reduce((acc, item) => {
-        return [...acc, { value: item.id, text: item.name }];
-      }, [] as SelectInput[]) ?? []
-    );
-  }, [languageData]);
 
   const optionsTags = useMemo(() => {
     return tagData?.map((option) => option.name) ?? [];
@@ -148,7 +137,7 @@ const CreateIdea = ({
     let attachmentUrls: string[] = [];
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
-    if (category === '' || language === '' || languageInputs[0]?.info.title === undefined) {
+    if (category === '' || languageId === '' || languageInputs[0]?.info.title === undefined) {
       setOpenFlash(true);
       return;
     }
@@ -178,7 +167,7 @@ const CreateIdea = ({
           categoryId: category,
           contestId: contestId,
           languagesInfo: languageInputs,
-          languageId: language,
+          languageId: languageId,
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((x) => x.id),
           image: imageUrl,
@@ -243,14 +232,6 @@ const CreateIdea = ({
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity='error' title={t("flashMessage.title")} />}
 
           <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            <div className="flex w-full pb-10">
-              <button
-                onClick={() => setSelectNewLanguage((prev) => !prev)}
-                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
-              >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
-              </button>
-            </div>
             {languageData
               ?.filter((x) => languageIds.includes(x.id))
               .map((lang) => {
@@ -294,17 +275,6 @@ const CreateIdea = ({
               id="Category-select"
               options={categories}
               subtitle={t('category.subtitle')}
-            />
-            <SelectWithTitle
-              title={t('language.title')}
-              label={t('language.description')}
-              required={true}
-              onChange={(val) => setLanguage(val)}
-              className="rounded-md border-2 px-4 focus:outline-none "
-              id="language-select"
-              options={languages}
-              containerClassName="border-b"
-              subtitle={t('language.subtitle')}
             />
             <AutocompleteWithTitleFreesolo
               title={t('tags.title')}
