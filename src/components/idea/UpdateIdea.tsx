@@ -16,7 +16,7 @@ import React from 'react';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import { faFileLines, faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
@@ -27,7 +27,6 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 interface ExtraFields {
@@ -67,7 +66,6 @@ const UpdateIdea = ({
   const [open, setOpen] = useState(false);
   const [imagePath, setImagePath] = useState<string>('');
   const [categoryId, setCategoryId] = useState<string>(idea.category.id);
-  const [languageId, setLanguageId] = useState<string>(idea.languageId);
 
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
@@ -98,11 +96,6 @@ const UpdateIdea = ({
       return [...acc, { value: item.id, text: item.name }];
     }, [] as SelectInput[]) ?? [];
 
-  const languages: SelectInput[] =
-    languageData?.reduce((acc, item) => {
-      return [...acc, { value: item.id, text: item.name }];
-    }, [] as SelectInput[]) ?? [];
-
   const arrayAuthors = useMemo(() => {
     return (
       usersData?.[0].map((option) => {
@@ -119,8 +112,6 @@ const UpdateIdea = ({
 
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
-  const languageName = useRef<HTMLSelectElement>(null);
-
   const [image, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(idea.image ? [idea.image] : [])]);
   const [attachment, setAttachment] = useState<File[]>([]);
@@ -131,19 +122,10 @@ const UpdateIdea = ({
   );
 
   const [languageIds, setLanguageIds] = useState<string[]>(idea?.ideaInfo?.map((x) => x.languageId) ?? []);
-  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, ...(idea?.ideaInfo?.map((x) => x.languageId) ?? [])]);
   }, [idea]);
-
-  const languageOptions = useMemo(() => {
-    return (
-      languageData?.reduce((acc, elem) => {
-        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
-      }, [] as SelectInput[]) ?? []
-    );
-  }, [languageData, languageIds]);
 
   function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
     const langInput = languageInputs.find((lang) => lang.languageId === langId);
@@ -203,7 +185,7 @@ const UpdateIdea = ({
           id: idea.id,
           categoryId: categoryId ?? '',
           languagesInfo: languageInputs,
-          languageId: languageId ?? '',
+          languageId: idea.languageId ?? '',
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((author) => author.id),
           image: imageUrl,
@@ -246,9 +228,6 @@ const UpdateIdea = ({
     setCategoryId(val);
   };
 
-  const onChangeLanguage = (val: string) => {
-    setLanguageId(val);
-  };
 
   const deleteTag = useCallback((val: string) => {
     setDeletedTags((prev) => [...prev, val]);
@@ -343,14 +322,6 @@ const UpdateIdea = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className=" mt-5 bg-white px-5 py-2 pb-10 shadow shadow-gray-400">
-            <div className="flex w-full pb-10">
-              <button
-                onClick={() => setSelectNewLanguage((prev) => !prev)}
-                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
-              >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
-              </button>
-            </div>
             {languageData
               ?.filter((x) => languageIds.includes(x.id))
               .map((lang) => {
@@ -365,21 +336,6 @@ const UpdateIdea = ({
                   </div>
                 );
               })}
-            {selectNewLanguage && (
-              <SelectWithTitle
-                title={t('newLanguage.title')}
-                label={t('newLanguage.description')}
-                required={false}
-                onChange={(val) => {
-                  setLanguageIds((prev) => [...prev, val]);
-                  setSelectNewLanguage(false);
-                }}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="language-select"
-                options={languageOptions}
-                containerClassName="border-b"
-              />
-            )}
             <InputFieldWithTitle
               title={t('addImage.title')}
               required={false}
@@ -402,19 +358,6 @@ const UpdateIdea = ({
               onChange={onChangeCategory}
               subtitle={t('category.subtitle')}
               value={categoryId}
-            />
-            <SelectWithTitle
-              title={t('language.title')}
-              label={t('language.description')}
-              required={true}
-              ref={languageName}
-              className="rounded-md border-2 px-4 focus:outline-none "
-              id="Category-select"
-              options={languages}
-              onChange={onChangeLanguage}
-              containerClassName="border-b"
-              subtitle={t('language.subtitle')}
-              value={languageId}
             />
             <AutocompleteWithTitleFreesolo
               title={t('tags.title')}
