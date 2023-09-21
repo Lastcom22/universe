@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import Button from '@/components/ui-component/Button';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -95,7 +97,7 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
             }}
           />
         ) : (
-          <Button label={t('save')} onClick={save} />
+          <Button label={t('save')} onClick={()=> save().catch((err)=> console.log(err))} />
         )}
       </div>
       <div className=" rounded bg-white p-5 w-1/3">
