@@ -26,7 +26,7 @@ const ContestDetail = ({ contest, getLanguageId }: { contest: ContestProps } & W
         </div>
 
         <div className='my-5'>
-          {!!contestInfo?.additionalInformation && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 py-4' className='flex-1' advice={contestInfo.additionalInformation} />}
+          {!!contestInfo?.additionalInformation && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5' className='flex-1' advice={contestInfo.additionalInformation} />}
         </div>
       </div>
     </>

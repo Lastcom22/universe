@@ -29,13 +29,6 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
   return (
     <>
       <div className="w-full max-w-6xl lg:text-black">
-        {isAllowedToCreate && (
-          <div className="mt-4 flex w-full justify-end gap-5">
-            <Link href={`/ideas/activity-choose`}>
-              <Button classButton="text-white" label={t('create_idea')} />
-            </Link>
-          </div>
-        )}
         <h1>{t('featured_idea')}</h1>
         {featuredIdea.map((ft) => (
           <div className="mt-8 mb-8 flex w-full gap-5" key={ft.id}>
