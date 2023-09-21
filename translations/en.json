@@ -99,6 +99,41 @@
       "Cancel": "Cancel"
     }
     },
+    "Sacks": {
+      "fieldId": "Id",
+      "feildTranslations": "Translations",
+      "feildName": "Name",
+      "Visibility": "Visibility",
+      "Groupofsacks": "Group of Bag",
+      "Created": "Created",
+      "ideas": "Ideas",
+      "feildAction": "Actions",
+      "addSacks": "add Bag",
+      "createSacks": {
+        "newBag": "New Bag",
+        "name":"Name",
+        "placeholderName": "Enter a name for the new bag",
+        "description":"Extra param description",
+        "placeholderDesc": "Enter information for the new bag",
+        "Visibilidad": "Visibilidad",
+        "Transparent": "Transparent",
+        "visibleToUsers": "Is the bag visible for the users?",
+        "listOfExploration": "The ideas in this bag ¿Are they visible in the list of exploration?",
+        "advancedExploration": "The ideas in this bag ¿Are they visible in the list of advanced exploration?",
+        "Opaque": "Opaque",
+        "Invisible": "Invisible",
+        "Armored": "Armored",
+        "Permissions": "Permissions",
+        "BlockVotes": "Block votes",
+        "BlockComments": "Block comments",
+        "BlockEdition": "Block edition",
+        "HidePending": "Hide pending ideas to be evaluated in the expert area",
+        "HideIdeasInSimilar": "Hide ideas in similar searches",
+        "BagGroup": "Bag group",
+        "Delete": "Delete",
+        "Create": "Create Bag"
+      }
+    },
     "Departments": {
       "fieldId": "Id",
       "feildTranslations": "Translations",

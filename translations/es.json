@@ -99,6 +99,43 @@
         "Cancel": "Cancelar"
       }
       },
+      "Sacks": {
+        "fieldId": "ID",
+        "feildTranslations": "Traducciones",
+        "feildName": "Nombre",
+        "Visibility": "Visibilidad",
+        "Groupofsacks": "Grupo de sacos",
+        "Created": "Creado",
+        "ideas": "Ideas",
+        "feildAction": "Acciones",
+        "addSacks": "Añadir Sacos",
+        "createSacks": {
+          "newBag": "New Saco",
+          "name": "Nombre",
+          "placeholderName": "Escriba un nombre para el nuevo saco",
+          "description": "Descripción del parámetro adicional",
+          "placeholderDesc": "Escriba información para el nuevo saco",
+          "Visibilidad": "Visibilidad",
+          "Transparent": "Transparente",
+          "visibleToUsers": "¿El saco es visible para los usuarios?",
+          "listOfExploration": "¿Las ideas en este saco son visibles en la lista de exploración?",
+          "advancedExploration": "¿Las ideas en este saco son visibles en la lista de exploración avanzada?",
+          "Opaque": "Opaco",
+          "Invisible": "Invisible",
+          "Armored": "Blindados",
+          "Permissions": "Permisos",
+          "BlockVotes": "Bloquear votos",
+          "BlockComments": "Bloquear comentarios",
+          "BlockEdition": "Bloquear edición",
+          "HidePending": "Ocultar ideas pendientes por evaluar en el área de expertos",
+          "HideIdeasInSimilar": "Ocultar ideas en búsquedas similares",
+          "BagGroup": "Grupo de sacos",
+          "Delete": "Eliminar",
+          "Create": "Crear Saco"
+        }
+        
+      },
+      
       "Departments": {
         "fieldId": "Id",
         "feildTranslations": "Traducciones",
