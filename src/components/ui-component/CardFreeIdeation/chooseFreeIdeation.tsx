@@ -17,7 +17,7 @@ const FreeIdeationCardChoose = () => {
 
     return (
         <div className="rounded shadow-md bg-white border relative">
-            <div className="relative h-64 overflow-hidden bg-cover bg-center">
+            <div className="relative h-48 overflow-hidden bg-cover bg-center">
                 <Link href="/ideas/create">
                     <Image alt="FreeIdeation" src='/assets/images/contest.png' width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">

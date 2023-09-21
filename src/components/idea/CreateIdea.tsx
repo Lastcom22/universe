@@ -242,7 +242,7 @@ const CreateIdea = ({
         <>
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity='error' title={t("flashMessage.title")} />}
 
-          <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+          <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             <div className="flex w-full pb-10">
               <button
                 onClick={() => setSelectNewLanguage((prev) => !prev)}

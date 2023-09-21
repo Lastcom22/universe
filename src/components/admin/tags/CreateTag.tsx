@@ -6,7 +6,7 @@ import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
-const CreateTag = ({toggleToast}: WithSnackbarProps) => {
+const CreateTag = ({ toggleToast }: WithSnackbarProps) => {
   const router = useRouter();
   const t = useTranslations('AdminConfig');
   const [name, setName] = useState('');
@@ -15,7 +15,7 @@ const CreateTag = ({toggleToast}: WithSnackbarProps) => {
   const saveFn = api.tag.create.useMutation();
 
   const doSave = () => {
-    
+
     saveFn
       .mutateAsync({
         name,
@@ -32,7 +32,7 @@ const CreateTag = ({toggleToast}: WithSnackbarProps) => {
 
   return (
     <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('add_tag')} />
         <TextField
           id="outlined-basic"
@@ -48,13 +48,13 @@ const CreateTag = ({toggleToast}: WithSnackbarProps) => {
           label={t('color_tag')}
           variant="outlined"
           className="my-4 w-full"
-          onChange={(ev) => setColor(ev.target.value.replace("#",""))}
+          onChange={(ev) => setColor(ev.target.value.replace("#", ""))}
           InputProps={{
             startAdornment: <InputAdornment position='start'>#</InputAdornment>,
-            endAdornment: <InputAdornment position='end'><div className={`w-4 h-4 bg-[#${color}]`} style={{background: `#${color}`}}>&nbsp;</div></InputAdornment>
+            endAdornment: <InputAdornment position='end'><div className={`w-4 h-4 bg-[#${color}]`} style={{ background: `#${color}` }}>&nbsp;</div></InputAdornment>
           }}
         />
-       
+
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button disabled={!name || !color} onClick={doSave} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500">
             {t('save_tag')}
