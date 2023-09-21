@@ -72,7 +72,7 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
 
   return (
     <>
-      <div className="flex h-screen justify-center items-center w-full">
+      <div className="flex justify-center items-center w-full">
         <div className="flex h-full flex-col min-h-fit gap-4 bg-white py-12 px-5 w-1/3 justify-center">
           <TextField
             id="outlined-basic"
@@ -111,7 +111,7 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
           <FormControlLabel control={<Checkbox checked={contestExclusive} onChange={(_, checked) => setContestExclusive(checked)} />} label={t("contest_exclusive")} />
           <FormControlLabel control={<Checkbox checked={roomExclusive} onChange={(_, checked) => setRoomExclusive(checked)} />} label={t("room_exclusive")} />
           <FormControlLabel control={<Checkbox checked={selectable} onChange={(_, checked) => setSelectable(checked)} />} label={t("selectable")} />
-          <Button disabled={loading} label="Add" classButton="text-white" onClick={()=> {doSave().catch((err) => console.log(err))} }/>
+          <Button disabled={loading} label="Add" classButton="text-white" onClick={() => { doSave().catch((err) => console.log(err)) }} />
         </div>
       </div>
     </>
