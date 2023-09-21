@@ -40,9 +40,13 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
           <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
         </div>
         <div className="mt-4 flex w-full justify-end gap-5 ">
-          <Link className="max-sm:my-2" href={`/ideas`}>
-            <Button classButton="text-white" label={t('view_more_ideas')} />
-          </Link>
+          {isAllowedToCreate && (
+            <div className="mt-4 flex w-full justify-end gap-5">
+              <Link href={`/ideas/activity-choose`}>
+                <Button classButton="text-white" label={t('create_idea')} />
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </>
