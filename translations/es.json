@@ -519,7 +519,7 @@
     },
     "addImage": {
       "title": "Imagen del concurso",
-      "subtitle": "Tamaño recomendado 1280px x 450px "
+      "subtitle": "Tamaño recomendado 1280px x 450px"
     },
     "addLegalBases": {
       "title": "Bases legales"
@@ -662,7 +662,8 @@
       "description": "Selecciona una categoria"
     },
     "image": {
-      "title": "Imagen de la sala"
+      "title": "Imagen de la sala",
+      "subtitle": "Tamaño recomendado 1280px x 450px "
     },
     "access": {
       "title": "Política de acceso",

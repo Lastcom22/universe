@@ -662,7 +662,8 @@
       "description": "Select a category"
     },
     "image": {
-      "title": "Room image"
+      "title": "Room image",
+      "subtitle": "Recommended size 1280px x 450px"
     },
     "access": {
       "title": "Access policy",
