@@ -4,7 +4,6 @@ import { type ReactElement } from "react";
 import AllNotifications from "../../components/notification/AllNofications";
 import Layout from "@/layout";
 
-
 function Page() {
   return (
     <AllNotifications />
