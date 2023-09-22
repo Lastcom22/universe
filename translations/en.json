@@ -114,6 +114,14 @@
       "least_viewed": "Order by less viewed"
     }
   },
+  "AbuseReport": {
+    "title": "Report as Inappropriate",
+    "description": "Select the type of misuse you have detected and briefly explain why you think it is inappropriate.",
+    "type": "Type",
+    "descType": "Select a type",
+    "reason": "Reason",
+    "send": "Send Report"
+  },
   "Idea": {
     "title": "Idea"
   },
