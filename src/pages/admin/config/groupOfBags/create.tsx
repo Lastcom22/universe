@@ -5,10 +5,10 @@ import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
-import CreateSacks from '@/components/admin/sacks/CreateSacks';
+import CreateGroupBags from '@/components/admin/groupBags/CreateGroupBags';
 
 function Page() {
-  return <CreateSacks />;
+  return <CreateGroupBags />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

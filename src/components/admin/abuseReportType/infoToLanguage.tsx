@@ -7,7 +7,6 @@ export type IdeaLanguageInputInfo = {
   languageId: string;
   info: {
     title: string | undefined;
-    description: string | undefined;
   };
 };
 
@@ -18,7 +17,7 @@ const AbuseInfo = ({
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
-  manageValues: ({ langId, title, description }: { langId: string; title?: string; description?: string }) => void;
+  manageValues: ({ langId, title }: { langId: string; title?: string; }) => void;
 }) => {
   const t = useTranslations('AdminConfig.AbuseReportTypes.CreateReportType');
   return (

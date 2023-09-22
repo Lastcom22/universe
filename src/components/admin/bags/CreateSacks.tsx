@@ -48,13 +48,20 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
 
   const router = useRouter();
   const t = useTranslations('AdminConfig.Sacks.createSacks');
-  const [name, setName] = useState('');
-  const [country, setCountry] = useState('');
-  const [latitude, setLatitude] = useState('');
-  const [longitude, setLongitude] = useState('');
+  const [visibilidad, setVisibilidad] = useState('');
+  const [groupBags, setgroupBags] = useState('');
+
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+
+  const [permissions, setPermissions] = useState<Record<string, boolean>>({
+    'BlockVotes': false,
+    'BlockComments': false,
+    'BlockEdit': false,
+    'HideIdeasEarrings': false,
+    'HideIdeasInSearch': false
+  });
 
   const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([]);
 
@@ -110,42 +117,10 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
     setAnchorEl(null);
   };
 
-  console.log(languageInputs);
-
-  const saveFn = api.cities.create.useMutation();
-
-  const doSave = () => {
-    setLatitude('f');
-    setLongitude('i');
-    saveFn
-      .mutateAsync({
-        name,
-        country,
-        latitude,
-        longitude
-      })
-      .then(() => {
-        router.back();
-      })
-      .catch((err) => {
-        toggleToast(t('create_city_error'));
-        console.error(err);
-      });
-  };
-
-  const [checkboxes, setCheckboxes] = useState<Record<string, boolean>>({
-    'BlockVotes': false,
-    'BlockComments': false,
-    'BlockEdit': false,
-    'HideIdeasEarrings': false,
-    'HideIdeasInSearch': false
-  });
-
-  console.log(checkboxes)
 
   const handleCheckboxChange = (id: string, checked: boolean) => {
-    setCheckboxes({
-      ...checkboxes,
+    setPermissions({
+      ... permissions,
       [id]: checked
     });
   };
@@ -158,6 +133,7 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
     { id:'HideIdeasInSearch', label: t('HideIdeasInSimilar') }
   ];
 
+  console.log({visibilidad, groupBags, permissions, languageInputs})
   const ITEM_HEIGHT = 48;
   return (
     <>
@@ -228,12 +204,12 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
               <TableHead>
                 <TableRow>
                   <TableCell component="th" className="w-full" sx={{ width: '40px' }}></TableCell>
-                  <RadioGroup row onChange={(ev) => console.log(ev.target.defaultValue)}>
+                  <RadioGroup row onChange={(ev) => setVisibilidad(ev.target.defaultValue)}>
                     <TableCell align="right" className="flex justify-items-end">
-                      <FormControlLabel className="mx-9" value="male5" control={<Radio />} label={t('Armored')} />
-                      <FormControlLabel className="mx-9" value="male4" control={<Radio />} label={t('Invisible')} />
-                      <FormControlLabel className="mx-9" value="male" control={<Radio />} label={t('Opaque')} />
-                      <FormControlLabel className="mx-8" value="male3" control={<Radio />} label={t('Transparent')} />
+                      <FormControlLabel className="mx-9" value="Armored" control={<Radio />} label={t('Armored')} />
+                      <FormControlLabel className="mx-9" value="Invisible" control={<Radio />} label={t('Invisible')} />
+                      <FormControlLabel className="mx-9" value="Opaque" control={<Radio />} label={t('Opaque')} />
+                      <FormControlLabel className="mx-8" value="Transparent" control={<Radio />} label={t('Transparent')} />
                     </TableCell>
                   </RadioGroup>
                 </TableRow>
@@ -272,7 +248,7 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
                 key={checkbox.id}
                 control={
                   <Checkbox
-                    checked={checkboxes[checkbox.id]}
+                    checked={ permissions[checkbox.id]}
                     onChange={(e) => handleCheckboxChange(checkbox.id, e.target.checked)}
                     name={checkbox.id.toString()}
                   />
@@ -288,7 +264,7 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
             title={t('BagGroup')}
             required={false}
             onChange={(val) => {
-              console.log(val);
+              setgroupBags(val);
             }}
             className="rounded-md border-2 px-4 focus:outline-none "
             id="language-select"
@@ -299,9 +275,9 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
 
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!name || !country || !latitude || !longitude}
-            onClick={doSave}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500"
+            disabled={!languageInputs[0]?.info.title || !!languageInputs[0]?.info.description || !visibilidad}
+            onClick={()=> console.log('gg')}
+            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
             {t('Create')}
           </Button>

@@ -17,7 +17,6 @@ type LanguageInputInfo = {
   languageId: string;
   info: {
     title: string | undefined;
-    description: string | undefined;
   };
 };
 
@@ -28,10 +27,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
 
   const router = useRouter();
   const t = useTranslations('AdminConfig.AbuseReportTypes.CreateReportType');
-  const [name, setName] = useState('');
-  const [country, setCountry] = useState('');
-  const [latitude, setLatitude] = useState('');
-  const [longitude, setLongitude] = useState('');
+  const [typeName, setTypeName] = useState('');
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -52,18 +48,17 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
     );
   }, [languageData, languageIds]);
 
-  function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
+  function manageLanguageInputs({ langId, title }: { langId: string; title?: string; }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
     if (langInputIndex === -1) {
-      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }];
+      const input = [...languageInputs, { languageId: langId, info: { title: title } }];
       setLanguageInputs(input);
     } else {
       const newLangInput = {
         languageId: langId,
         info: {
-          title: title !== undefined ? title : languageInputs[langInputIndex]?.info.title,
-          description: description !== undefined ? description : languageInputs[langInputIndex]?.info.description
+          title: title !== undefined ? title : languageInputs[langInputIndex]?.info.title
         }
       };
 
@@ -90,28 +85,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
     setAnchorEl(null);
   };
 
-  console.log(languageInputs);
-
-  const saveFn = api.cities.create.useMutation();
-
-  const doSave = () => {
-    setLatitude('f');
-    setLongitude('i');
-    saveFn
-      .mutateAsync({
-        name,
-        country,
-        latitude,
-        longitude
-      })
-      .then(() => {
-        router.back();
-      })
-      .catch((err) => {
-        toggleToast(t('create_city_error'));
-        console.error(err);
-      });
-  };
+  console.log({languageInputs, typeName})
 
   const ITEM_HEIGHT = 48;
   return (
@@ -174,17 +148,17 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
           })}
         <TextField
           id="outlined-basic"
-          value={name}
+          value={typeName}
           label={t('TypeName')}
           variant="outlined"
           className="my-4 w-full"
-          onChange={(ev) => setName(ev.target.value)}
+          onChange={(ev) => setTypeName(ev.target.value)}
         />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!name || !country || !latitude || !longitude}
-            onClick={doSave}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500"
+            disabled={!typeName || !languageInputs[0]?.info.title }
+            onClick={()=> console.log('click')}
+            className="border-solid border-blue-400 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
             {t('guard')}
           </Button>

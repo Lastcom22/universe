@@ -134,6 +134,36 @@
         "Create": "Create Bag"
       }
     },
+    "groupOfBags": {
+      "fieldId": "ID",
+      "feildTranslations": "Translations",
+      "feildName": "Name",
+      "bags": "Bags",
+      "problems": "Available in Problems",
+      "contest": "Available in Contests",
+      "outOfContest": "Out of Contest",
+      "position": "Position",
+      "feildAction": "Actions",
+      "addGroupBags": "Add Bag Group",
+      "create": {
+        "newGroupBag": "Add Bag Group",
+        "name": "Name",
+        "placeholderName": "Enter a name for the bag group",
+        "disProblem": "Available in Problems",
+        "selectProblem": "Select a challenge",
+        "delete": "Delete",
+        "adProblem": "Add Challenge",
+        "availableOutOfContest": "Available out of contests",
+        "AvailableInContests": "Available in contests",
+        "addContest": "Add Contest",
+        "selectContest": "Select a contest",
+        "MinimumNumberOfSelections": "Minimum number of selections",
+        "MaximumNumberOfSelections": "Maximum number of selections",
+        "position": "Position",
+        "save": "Save Changes",
+        "cancel": "Cancel"
+      }
+    },    
     "Departments": {
       "fieldId": "Id",
       "feildTranslations": "Translations",
@@ -141,8 +171,24 @@
       "feildCreated": "Created",
       "feildLastmodification": "Last modification",
       "feildAction": "Actions",
-      "addDepartament": "Add Departments"
+      "addDepartament": "Add Departments",
+      "createDepartament": {
+        "name": "Name",
+        "country": "Country",
+        "newDepartament": "New Department",
+        "create": "Save Department",
+        "cancel": "Cancel"
+      }      
       },
+      "CreateQuestionnaire": {
+        "NewQuestionsComponent": "Add a new evaluation questionnaire",
+        "title": "Title",
+        "active": "Active",
+        "type": "Type",
+        "save": "Save Changes",
+        "cancel": "Cancel"
+      },
+    "AddQuestions": "Add evaluation questionnaire",
     "add_new_question": "Add new question",
     "weight": "Weight",
     "name": "Name",
@@ -158,6 +204,7 @@
     "abbreviation_language": "Abbreviation",
     "active": "Active",
     "actions": "Actions",
+    "addOptions": "Add Option for the Question",
     "delete": "Delete",
     "abbreviation": "Abbreviation",
     "city": "City",

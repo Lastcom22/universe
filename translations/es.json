@@ -133,9 +133,37 @@
           "Delete": "Eliminar",
           "Create": "Crear Saco"
         }
-        
       },
-      
+      "groupOfBags": {
+        "fieldId": "ID",
+        "feildTranslations": "Traducciones",
+        "feildName": "Nombre",
+        "bags": "Sacos",
+        "problems": "Disponible en los problemas",
+        "contest": "Disponible en los concursos",
+        "outOfContest": "fuera de concurso",
+        "position": "Posición", 
+        "feildAction": "Acciones",
+        "addGroupBags": "Añadir Grupo de Sacos",
+        "create": {
+          "newGroupBag": "Añadir Grupo de sacos",
+          "name":"Nombre",
+          "placeholderName":"Escriba un nombre para el grupo de saco",
+          "disProblem": "Disponible en los problemas",
+          "selectProblem": "Seleccione un reto",
+          "delete":"Eliminar",
+          "adProblem": "Añadir reto",
+          "availableOutOfContest": "Disponible fuera de los concursos",
+          "AvailableInContests": "Disponible en los concursos",
+          "addContest": "Añadir Concurso",
+          "selectContest": "Selecciona un concurso",
+          "MinimumNumberOfSelections": "Número mínimo de selecciones",
+          "MaximumNumberOfSelections": "Número máximo de selecciones",
+          "position":"Posición",
+          "save":"Guardar cambios",
+          "cancel":"Cancelar" 
+        }
+      },
       "Departments": {
         "fieldId": "Id",
         "feildTranslations": "Traducciones",
@@ -143,8 +171,24 @@
         "feildCreated": "Creada",
         "feildLastmodification": "Fecha de ultima modificacion",
         "feildAction": "Acciones",
-        "addDepartament": "Añadir Departamento"
-        },
+        "addDepartament": "Añadir Departamento",
+        "createDepartament": {
+          "name":"Nombre",
+          "country": "País",
+          "newDepartament": "Nuevo Departamento",
+          "create": "Guardar departamento",
+          "cancel": "Cancelar"
+        }
+      },
+    "CreateQuestionnaire": {
+      "NewQuestionsComponent": "Añadir un nuevo cuestionario de evaluaciones",
+      "title": "Title",
+      "active": "Activar",
+      "type":"Tipo",
+      "save":"Guardar cambios",
+      "cancel":"Cancelar"
+    },
+    "AddQuestions": "Añadir cuestionario de evaluaciones",
     "add_tag": "Añadir Etiqueta",
     "add_language": "Añadir Idioma",
     "save_tag": "Guardar",
@@ -164,6 +208,7 @@
     "add_city": "Añadir Ciudad",
     "country": "País",
     "add_new_question": "Añadir nueva pregunta",
+    "addOptions": "Añadir Opción para la pregunta",
     "weight": "Peso",
     "create_new_field": "Crear nueva opción",
     "deactivate": "Desactivar",

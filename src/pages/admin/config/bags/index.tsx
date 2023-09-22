@@ -68,7 +68,7 @@ const ConfigSacks = () => {
   return (
     <>
      <div className="flex w-full justify-end">
-        <Link href={`./sacks/create`}>
+        <Link href={`./bags/create`}>
           <Button className="border border-solid border-blue-500">{t('addSacks')}</Button>
         </Link>
       </div>
