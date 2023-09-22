@@ -17,9 +17,9 @@ const FreeIdeationCardChoose = () => {
 
     return (
         <div className="rounded shadow-md bg-white border relative">
-            <div className="relative h-64 overflow-hidden bg-cover bg-center">
+            <div className="relative h-48 overflow-hidden bg-cover bg-center">
                 <Link href="/ideas/create">
-                    <Image alt="FreeIdeation" src='/assets/images/goals.png' width={600} height={0} className="w-full" />
+                    <Image alt="FreeIdeation" src='/assets/images/new_idea_tematica_libre.png' width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
                         <FontAwesomeIcon icon={faLightbulb as IconProp} size="lg" className="ml-4 bg-primary border border-white p-2 text-white" />
                     </div>

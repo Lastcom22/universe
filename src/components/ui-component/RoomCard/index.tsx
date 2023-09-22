@@ -53,15 +53,15 @@ const RoomCard = ({ room, invitations, getLanguageId, checkPermission }: { room:
 
     return (
         <div className="rounded shadow-md bg-white border relative">
-            <div className="relative h-64 overflow-hidden bg-cover bg-center">
+            <div className="relative h-48 overflow-hidden bg-cover bg-center">
                 <Link href={room.access === RoomAccess.DIRECT ? `/rooms/${room.id ?? ''}/view` : '/rooms'}>
-                    <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/goals.png'} width={600} height={0} className="w-full" />
+                    <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/room.png'} width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
                         <FontAwesomeIcon icon={faComment as IconProp} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />
                     </div>
                 </Link>
             </div>
-            <div className="bg-primary label-text-xs absolute text-white top-60 p-1 rounded right-1">
+            <div className="bg-primary label-text-xs absolute text-white top-44 p-1 rounded right-1">
                 {t(roomAccessTypeText[room.access])}
             </div>
             <div className="p-4 w-full">

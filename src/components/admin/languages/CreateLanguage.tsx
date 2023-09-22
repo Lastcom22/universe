@@ -6,7 +6,7 @@ import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { api } from '@/utils/api';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 
-const CreateLanguage = ({toggleToast}: WithSnackbarProps) => {
+const CreateLanguage = ({ toggleToast }: WithSnackbarProps) => {
   const router = useRouter();
   const t = useTranslations('AdminConfig');
   const [name, setName] = useState('');
@@ -16,7 +16,7 @@ const CreateLanguage = ({toggleToast}: WithSnackbarProps) => {
   const saveFn = api.language.create.useMutation();
 
   const doSave = () => {
-    
+
     saveFn
       .mutateAsync({
         name,
@@ -34,7 +34,7 @@ const CreateLanguage = ({toggleToast}: WithSnackbarProps) => {
 
   return (
     <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('add_language')} />
         <TextField
           id="outlined-basic"
@@ -52,7 +52,7 @@ const CreateLanguage = ({toggleToast}: WithSnackbarProps) => {
           className="my-4 w-full"
           onChange={(ev) => setAbbreviation(ev.target.value)}
         />
-        <FormControlLabel control={<Switch value={active} onChange={(ev, val) => setActive(val) }/>} label={t('active')} />
+        <FormControlLabel control={<Switch value={active} onChange={(ev, val) => setActive(val)} />} label={t('active')} />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button disabled={!name || !abbreviation} onClick={doSave} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500">
             {t('save_tag')}

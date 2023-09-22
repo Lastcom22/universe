@@ -6,7 +6,7 @@ import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
-const CreateCity = ({toggleToast}: WithSnackbarProps) => {
+const CreateCity = ({ toggleToast }: WithSnackbarProps) => {
   const router = useRouter();
   const t = useTranslations('AdminConfig');
   const [name, setName] = useState('');
@@ -17,7 +17,7 @@ const CreateCity = ({toggleToast}: WithSnackbarProps) => {
   const saveFn = api.cities.create.useMutation();
 
   const doSave = () => {
-    
+
     saveFn
       .mutateAsync({
         name,
@@ -36,7 +36,7 @@ const CreateCity = ({toggleToast}: WithSnackbarProps) => {
 
   return (
     <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('add_city')} />
         <TextField
           id="outlined-basic"
@@ -69,7 +69,7 @@ const CreateCity = ({toggleToast}: WithSnackbarProps) => {
           variant="outlined"
           className="my-4 w-full"
           onChange={(ev) => setLongitude(ev.target.value)}
-        />        
+        />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button disabled={!name || !country || !latitude || !longitude} onClick={doSave} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500">
             {t('save_tag')}

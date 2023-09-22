@@ -230,8 +230,9 @@ const CreateIdea = ({
       {isAllowed && (
         <>
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity='error' title={t("flashMessage.title")} />}
-
-          <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+           
+          <div className="flex justify-center">
+            <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             {languageData
               ?.filter((x) => languageIds.includes(x.id))
               .map((lang) => {
@@ -242,124 +243,125 @@ const CreateIdea = ({
                 );
               })}
             {selectNewLanguage && (
-              <SelectWithTitle
-                title={t('newLanguage.title')}
-                label={t('newLanguage.description')}
-                required={false}
-                onChange={(val) => {
-                  setLanguageIds((prev) => [...prev, val]);
-                  setSelectNewLanguage(false);
-                }}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="language-select"
-                options={languageOptions}
-                containerClassName="border-b"
-              />
-            )}
-            <TextFieldWithTitle
-              title={t('addImage.title')}
-              required={false}
-              id="input-file-image-idea"
-              subtitle={t('addImage.subtitle')}
-              type={'file'}
-              onChange={onImageUpload}
-              inputProps={{ multiple: false, accept: ['image/*'] }}
-            />
-
-            <SelectWithTitle
-              title={t('category.title')}
-              label={t('category.description')}
-              required={true}
-              onChange={(val) => setCategory(val)}
-              className="rounded-md border-2 px-4 focus:outline-none"
-              id="Category-select"
-              options={categories}
-              subtitle={t('category.subtitle')}
-            />
-            <AutocompleteWithTitleFreesolo
-              title={t('tags.title')}
-              required={false}
-              id="tags-of-ideas"
-              value={autoCompleteValueTag}
-              onChange={(event: SyntheticEvent, value: string | string[] | null) => {
-                setAutoCompleteValueTag(value as string[]);
-              }}
-              multiple={true}
-              options={optionsTags}
-              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} title={t('tags.description')} />}
-              subtitle={t('tags.subtitle')}
-            />
-
-            <TextFieldWithTitle
-              title={t('addAttachment.title')}
-              required={false}
-              id="input-file-attachment-idea"
-              subtitle={t('addAttachment.subtitle')}
-              type={'file'}
-              onChange={onAttachmentUpload}
-              inputProps={{
-                multiple: true,
-                accept: FILETYPES_DOC
-              }}
-            />
-            <div className="mb-2 border-b">
-              {ideaExtraFields?.map((extra) => {
-                return (
-                  <ExtraFieldDisplay
-                    options={extra.options ?? ''}
-                    id={extra.id}
-                    key={`extraField-${extra.id}`}
-                    type={extra.type}
-                    title={extra.title}
-                    require={extra.required}
-                    onChange={(val) =>
-                      setExtraField((prev) => [
-                        ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
-                        { ideaExtraFieldId: extra.id, value: val as string, type: extra.type }
-                      ])
-                    }
-                    placeholder={extra.placeholder ?? ''}
-                    value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+                  <SelectWithTitle
+                    title={t('newLanguage.title')}
+                    label={t('newLanguage.description')}
+                    required={false}
+                    onChange={(val) => {
+                      setLanguageIds((prev) => [...prev, val]);
+                      setSelectNewLanguage(false);
+                    }}
+                    className="rounded-md border-2 px-4 focus:outline-none "
+                    id="language-select"
+                    options={languageOptions}
+                    containerClassName="border-b"
                   />
-                );
-              })}
-            </div>
+                )}
+                <TextFieldWithTitle
+                  title={t('addImage.title')}
+                  required={false}
+                  id="input-file-image-idea"
+                  subtitle={t('addImage.subtitle')}
+                  type={'file'}
+                  onChange={onImageUpload}
+                  inputProps={{ multiple: false, accept: ['image/*'] }}
+                />
 
-            <div className="mb-2 border-b">
-              <AutocompleteWithTitle
-                title={t('users.title')}
-                id="authors-of-ideas"
-                value={autoCompleteValueAuthor}
-                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                  setAutoCompleteValueAuthor(value as AutocompleteInput[]);
-                }}
-                multiple={true}
-                options={optionsAuthors}
-                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-                containerClassName=""
-                subtitle={t('users.subtitle')}
-                advice={advice}
-              />
-            </div>
-            <div className="flex flex-1 flex-row items-end">
-              <Button
-                classButton="bg-white !text-black"
-                iconLeft={faFileLines as IconProp}
-                label={t('save_draft')}
-                onClick={() => {
-                  createIdea({ state: IdeaState.DRAFT }).catch((err) => console.log(err));
-                }}
-              />
+                <SelectWithTitle
+                  title={t('category.title')}
+                  label={t('category.description')}
+                  required={true}
+                  onChange={(val) => setCategory(val)}
+                  className="rounded-md border-2 px-4 focus:outline-none"
+                  id="Category-select"
+                  options={categories}
+                  subtitle={t('category.subtitle')}
+                />
+                <AutocompleteWithTitleFreesolo
+                  title={t('tags.title')}
+                  required={false}
+                  id="tags-of-ideas"
+                  value={autoCompleteValueTag}
+                  onChange={(event: SyntheticEvent, value: string | string[] | null) => {
+                    setAutoCompleteValueTag(value as string[]);
+                  }}
+                  multiple={true}
+                  options={optionsTags}
+                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} title={t('tags.description')} />}
+                  subtitle={t('tags.subtitle')}
+                />
 
-              <div className="flex flex-1 flex-col items-end">
-                <Button
-                  classButton="w-56  max-sm:w-24 ml-4"
-                  disabled={loading}
-                  label={t('send_idea')}
-                  onClick={() => {
-                    createIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err));
+                <TextFieldWithTitle
+                  title={t('addAttachment.title')}
+                  required={false}
+                  id="input-file-attachment-idea"
+                  subtitle={t('addAttachment.subtitle')}
+                  type={'file'}
+                  onChange={onAttachmentUpload}
+                  inputProps={{
+                    multiple: true,
+                    accept: FILETYPES_DOC
                   }}
                 />
+                <div className="mb-2 border-b">
+                  {ideaExtraFields?.map((extra) => {
+                    return (
+                      <ExtraFieldDisplay
+                        options={extra.options ?? ''}
+                        id={extra.id}
+                        key={`extraField-${extra.id}`}
+                        type={extra.type}
+                        title={extra.title}
+                        require={extra.required}
+                        onChange={(val) =>
+                          setExtraField((prev) => [
+                            ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
+                            { ideaExtraFieldId: extra.id, value: val as string, type: extra.type }
+                          ])
+                        }
+                        placeholder={extra.placeholder ?? ''}
+                        value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+                      />
+                    );
+                  })}
+                </div>
+
+                <div className="mb-2 border-b">
+                  <AutocompleteWithTitle
+                    title={t('users.title')}
+                    id="authors-of-ideas"
+                    value={autoCompleteValueAuthor}
+                    onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                      setAutoCompleteValueAuthor(value as AutocompleteInput[]);
+                    }}
+                    multiple={true}
+                    options={optionsAuthors}
+                    renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                    containerClassName=""
+                    subtitle={t('users.subtitle')}
+                    advice={advice}
+                  />
+                </div>
+                <div className="flex flex-1 flex-row items-end">
+                  <Button
+                    classButton="bg-white !text-black"
+                    iconLeft={faFileLines as IconProp}
+                    label={t('save_draft')}
+                    onClick={() => {
+                      createIdea({ state: IdeaState.DRAFT }).catch((err) => console.log(err));
+                    }}
+                  />
+
+                <div className="flex flex-1 flex-col items-end">
+                  <Button
+                    classButton="w-56  max-sm:w-24 ml-4"
+                    disabled={loading}
+                    label={t('send_idea')}
+                    onClick={() => {
+                      createIdea({ state: IdeaState.PUBLISHED }).catch((err) => console.log(err));
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </div>
