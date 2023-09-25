@@ -134,6 +134,13 @@
           "Create": "Crear Saco"
         }
       },
+      "CSV": {
+        "name": "Nombre",
+        "description": "Descripción",
+        "NewMechanism": "¿Nuevo mecanismo?",
+        "feildAction": "Acciones",
+        "download": "Descargar"
+      },
       "groupOfBags": {
         "fieldId": "ID",
         "feildTranslations": "Traducciones",

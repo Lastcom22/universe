@@ -108,6 +108,12 @@ const pages: NavItemType = {
           url: '/admin/config/tags'
         },
         {
+          id: 'csv',
+          title: 'CSV Reports',
+          type: 'item',
+          url: '/admin/config/CSV_Reports'
+        },
+        {
           id: 'language',
           title: 'Languages',
           type: 'item',
