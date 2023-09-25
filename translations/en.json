@@ -63,6 +63,7 @@
     "ProfileSection": {
       "admin-area": "Admin Area",
       "expert-area": "Expert Area",
+      "analytics": "Analytics",
       "profile": "Your profile",
       "settings": "Settings",
       "help": "Help",
