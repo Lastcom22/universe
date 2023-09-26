@@ -134,6 +134,13 @@
         "Create": "Create Bag"
       }
     },
+    "CSV": {
+      "name": "Name",
+      "description": "Description",
+      "NewMechanism": "New Mechanism?",
+      "feildAction": "Actions",
+      "download": "Download"
+    },
     "groupOfBags": {
       "fieldId": "ID",
       "feildTranslations": "Translations",
