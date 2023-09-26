@@ -97,10 +97,10 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
             }}
           />
         ) : (
-          <Button label={t('save')} onClick={()=> save().catch((err)=> console.log(err))} />
+          <Button label={t('save')} onClick={() => save().catch((err) => console.log(err))} />
         )}
       </div>
-      <div className=" rounded bg-white p-5 w-1/3">
+      <div className="w-full rounded bg-white p-5 shadow-md">
         <TextEntry label="title" value={name} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setName(val)} />
         <TextEntry label="color" value={color} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setColor(val)} />
         <CheckboxEntry
@@ -126,7 +126,7 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
         />
         <div className=''>
           <TextFieldWithTitle
-            title={t('image.title')}
+            title={t('image')}
             required={false}
             id="input-file-image-room"
             type={'file'}
