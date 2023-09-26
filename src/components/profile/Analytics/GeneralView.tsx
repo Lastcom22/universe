@@ -8,20 +8,18 @@ import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 
-  
 const GeneralView = () => {
+  const { data: usersData, isLoading, error } = api.users.getAll.useQuery();
 
-    const { data: usersData, isLoading, error } = api.users.getAll.useQuery();
-
-    const [userss] = isLoading ? [[], 0] : usersData ?? [[], 0];
-    const router = useRouter();
-    if (error) {
-        router.push('/notFound').catch((err) => console.error(err));
-      }
+  const [userss] = isLoading ? [[], 0] : usersData ?? [[], 0];
+  const router = useRouter();
+  if (error) {
+    router.push('/notFound').catch((err) => console.error(err));
+  }
 
   const today = new Date();
   const lastMonth = new Date();
-  lastMonth.setMonth(lastMonth.getMonth() - 2);
+  lastMonth.setMonth(lastMonth.getMonth() - 1);
 
   const getDaysBetweenDates = (startDate: Date, endDate: Date) => {
     const days = [];
@@ -31,9 +29,9 @@ const GeneralView = () => {
     }
     return days;
   };
-  
+
   const lastMonthDays = getDaysBetweenDates(lastMonth, today);
-  
+
   const countUsersByDay = (users: User[], day: string) => {
     const dayStart = new Date(day);
     dayStart.setHours(0, 0, 0, 0);
@@ -49,17 +47,16 @@ const GeneralView = () => {
     const formattedDay = day.toISOString().split('T')[0];
     return countUsersByDay(userss, formattedDay || '');
   });
-  
-console.log(lastMonthDays)
+
   ChartJS.register(...registerables);
   const options = {
     responsive: true,
     scales: {
-        y: {
-          beginAtZero: true,
-          precision: 0, 
-        },
-      },
+      y: {
+        beginAtZero: true,
+        precision: 0
+      }
+    }
   };
   const data = {
     labels: lastMonthDays.map((day) => day.toLocaleDateString()),
@@ -74,7 +71,7 @@ console.log(lastMonthDays)
     ]
   };
 
-  const allZeroes = userDataByDay.every(value => value === 0);
+  const allZeroes = userDataByDay.every((value) => value === 0);
 
   return (
     <div>
@@ -85,14 +82,14 @@ console.log(lastMonthDays)
           link="contest"
           textLink="un nuevo concurso"
           info="Puedes motivar a los usuarios a participar publicando "
-          title="Ideas publicadas"
+          title="Ideas publicadas "
         />
         <CardGeneral
           counter={0}
           tooltip="Han tenido algún tipo de actividad en el perido seleccionado"
           icon={true}
           info="0% han compartido ideas "
-          title="Usuarios activos"
+          title="Usuarios activos "
         />
         <CardGeneral
           counter={0}
@@ -101,7 +98,7 @@ console.log(lastMonthDays)
           tooltip="En etapas del embudo de innovación que no sea la inicial"
           icon={true}
           info="Puedes revisar algunas "
-          title="Ideas evolucionadas"
+          title="Ideas evolucionadas "
         />
         <CardGeneral
           counter={0}
@@ -110,27 +107,44 @@ console.log(lastMonthDays)
           tooltip="Estas son las que están planificadas o implantadas"
           icon={true}
           info="Puedes revisar algunas "
-          title="Ideas en etapa final"
+          title="Ideas en etapa final "
         />
       </div>
       <Divider />
       <div className="my-16">
         <h4>Usuarios</h4>
         {allZeroes ? (
- <div className='w-full'>
- <Image
-   alt={'error'}
-   src='/assets/images/AnalyticsNone.png'
-   className="max-h-96 h-auto mt-5 w-full text-center align-center  border m-auto"
-   width={0}
-   height={0}
-   sizes="100vw"
- />
-</div>
-        ): (
-         <Line options={options} data={data} />
+          <div className="w-full">
+            <Image
+              alt={'error'}
+              src="/assets/images/AnalyticsNone.png"
+              className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+              width={0}
+              height={0}
+              sizes="100vw"
+            />
+          </div>
+        ) : (
+          <Line options={options} data={data} />
         )}
-        
+      </div>
+      <Divider />
+      <div className="my-16">
+        <h4>Ideas</h4>
+        {allZeroes ? (
+          <div className="w-full">
+            <Image
+              alt={'error'}
+              src="/assets/images/AnalyticsNone.png"
+              className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+              width={0}
+              height={0}
+              sizes="100vw"
+            />
+          </div>
+        ) : (
+          <Line options={options} data={data} />
+        )}
       </div>
     </div>
   );

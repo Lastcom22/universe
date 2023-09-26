@@ -8,6 +8,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import GeneralView from './GeneralView';
+import ParticipationAndTalent from './ParticipationAndTalent';
 
 
 const Analytics = ({}: WithPermissionProps) => {
@@ -58,7 +59,7 @@ const Analytics = ({}: WithPermissionProps) => {
           </TabList>
         </Box>
         <TabPanel value="1"><GeneralView /></TabPanel>
-        <TabPanel value="2">Item Two</TabPanel>
+        <TabPanel value="2"><ParticipationAndTalent /></TabPanel>
         <TabPanel value="3">Item Three</TabPanel>
         <TabPanel value="4">Item Three</TabPanel>
         <TabPanel value="5">Item Three</TabPanel>
