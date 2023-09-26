@@ -16,6 +16,7 @@ export const categoryRouter = createTRPCRouter({
     contestExclusive: z.boolean(),
     roomExclusive: z.boolean(),
     selectable: z.boolean(),
+    image: z.string().optional()
   })).mutation(({ ctx, input }) => {
     return ctx.prisma.category.create({
       data: {
@@ -23,7 +24,8 @@ export const categoryRouter = createTRPCRouter({
         name: input.title,
         contestExclusive: input.contestExclusive,
         roomExclusive: input.roomExclusive,
-        selectable: input.selectable
+        selectable: input.selectable,
+        image: input?.image
       }
     })
   }),
@@ -34,6 +36,7 @@ export const categoryRouter = createTRPCRouter({
     contestExclusive: z.boolean(),
     roomExclusive: z.boolean(),
     selectable: z.boolean(),
+    image: z.string().optional()
   })).mutation(({ctx, input}) => {
     return ctx.prisma.category.update({
       data: {
@@ -42,6 +45,7 @@ export const categoryRouter = createTRPCRouter({
         contestExclusive: input.contestExclusive,
         roomExclusive: input.roomExclusive,
         selectable: input.selectable,
+        image: input?.image
       },
       where: {
         id: input.id

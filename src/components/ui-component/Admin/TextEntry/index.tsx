@@ -20,7 +20,7 @@ const TextEntry = ({
 
   return (
     <div className={`flex w-full ${className ?? ''}`}>
-      <span className="mr-2 font-bold">{t(label)}:</span>
+      <span className="mr-2 ">{t(label)}:</span>
       {editing ? (
         <>
           <TextField value={value} onChange={(ev) => setData?.(ev.target.value)} label={t(label)} />

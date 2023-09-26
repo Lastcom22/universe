@@ -1063,10 +1063,12 @@
     "feature": "Destacar"
   },
   "AdminCategories": {
+    "edit": "Editar",
     "add": "Añadir",
     "title": "Categoria",
     "color": "Color",
     "contest_exclusive": "Exclusiva para concursos",
+    "image": "Imagen",
     "room_exclusive": "Exclusiva para salas",
     "selectable": "Seleccionable",
     "ideas": "Ideas",
