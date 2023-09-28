@@ -19,15 +19,15 @@ const TalentIndividual = () => {
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
-  const [anchorElKarma, setAnchorElKarma] = React.useState<null | HTMLElement>(null);
-  const openKarma = Boolean(anchorElKarma);
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const openKarma = Boolean(anchorEl);
 
-  const handleCloseKarma = () => {
-    setAnchorElKarma(null);
+  const handleClose = () => {
+    setAnchorEl(null);
   };
 
-  const handleClickIdeas = (event: React.MouseEvent<HTMLElement>, row: User) => {
-    setAnchorElKarma(event.currentTarget);
+  const handleClick = (event: React.MouseEvent<HTMLElement>, row: User) => {
+    setAnchorEl(event.currentTarget);
     setSelectedRow(row);
   };
 
@@ -61,13 +61,13 @@ const TalentIndividual = () => {
                     <TableCell align="right">{row.totalKarma}</TableCell>
                     <TableCell align="right">{row.details?.country ?? ''}</TableCell>
                     <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClickIdeas(event, row)}>
+                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
                         <MoreVertIcon />
                       </IconButton>
                     </TableCell>
                   </TableRow>
                 ))}
-                <Menu anchorEl={anchorElKarma} open={openKarma} onClose={handleCloseKarma}>
+                <Menu anchorEl={anchorEl} open={openKarma} onClose={handleClose}>
                   <MenuItem onClick={HandleClickA}>Agradecimento</MenuItem>
                 </Menu>
               </TableBody>
@@ -96,7 +96,7 @@ const TalentIndividual = () => {
                     <TableCell align="right">{row.ideas.length}</TableCell>
                     <TableCell align="right">{row.details?.country ?? ''}</TableCell>
                     <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClickIdeas(event, row)}>
+                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
                         <MoreVertIcon />
                       </IconButton>
                     </TableCell>
@@ -106,7 +106,6 @@ const TalentIndividual = () => {
             </Table>
           </TableContainer>
         </div>
-
         <div>
           <h4 className="mb-4">Más ideas evolucionadas</h4>
           <TableContainer component={Paper}>
@@ -127,7 +126,7 @@ const TalentIndividual = () => {
                     <TableCell align="right">{row.ideas.length}</TableCell>
                     <TableCell align="right">{row.details?.country ?? ''}</TableCell>
                     <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClickIdeas(event, row)}>
+                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
                         <MoreVertIcon />
                       </IconButton>
                     </TableCell>
