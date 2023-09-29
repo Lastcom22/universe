@@ -8,7 +8,18 @@ import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 
-const GeneralView = () => {
+type Props = {
+  dateStart: string ;
+  dateEnd: string;
+
+};
+
+interface GroupedComments {
+  [key: string]: User[];
+}
+
+
+const GeneralView = ({dateStart, dateEnd}: Props) => {
   const { data: usersData, isLoading, error } = api.users.getAll.useQuery();
 
   const [userss] = isLoading ? [[], 0] : usersData ?? [[], 0];
@@ -17,36 +28,105 @@ const GeneralView = () => {
     router.push('/notFound').catch((err) => console.error(err));
   }
 
-  const today = new Date();
-  const lastMonth = new Date();
-  lastMonth.setMonth(lastMonth.getMonth() - 1);
 
-  const getDaysBetweenDates = (startDate: Date, endDate: Date) => {
-    const days = [];
-    while (startDate <= endDate) {
-      days.push(new Date(startDate));
-      startDate.setDate(startDate.getDate() + 1);
+  const DateEnd = new Date(dateEnd);
+
+
+  const dateStartWithTime = `${dateStart}T00:00:00`;
+  const DateStart = new Date(dateStartWithTime);
+  const prueva = new Date(dateStart)
+
+
+
+  console.log(DateStart)
+  console.log(dateStart)
+
+  const timeDiff = DateEnd.getTime() - DateStart.getTime();
+
+  const pruere = prueva.getTime() -  DateStart.getTime();
+
+  console.log({timeDiff, pruere})
+
+  if (isLoading) {
+    return '.....';
+  }
+
+  let interval;
+  if (timeDiff < 33 * 24 * 60 * 60 * 1000) {
+    interval = 'day';
+  } else if (timeDiff < 365 * 24 * 60 * 60 * 1000) {
+    interval = 'week';
+  } else {
+    interval = 'month';
+  }
+
+  function groupCommentsByInterval(userss: User[], interval: string) {
+    const groupedComments: GroupedComments = {};
+
+    const startDate = new Date(DateStart); // Fecha de inicio
+    const endDate = new Date(DateEnd); // Fecha de fin
+    const currentDate = new Date(startDate);
+
+    let key: string | undefined; // Especificamos que key puede ser una cadena o undefined
+
+    // ...
+
+    while (currentDate <= endDate) {
+      if (interval === 'day') {
+        const isoString = currentDate.toISOString();
+        if (isoString) {
+          key = isoString.split('T')[0];
+        }
+      } else if (interval === 'week') {
+        const weekStart = new Date(currentDate);
+        weekStart.setDate(currentDate.getDate() - currentDate.getDay()); // Inicio de la semana
+        const isoString = weekStart.toISOString();
+        if (isoString) {
+          key = isoString.split('T')[0];
+        }
+      } else {
+        const isoString = currentDate.toISOString();
+        if (isoString) {
+          key = isoString.split('-').slice(0, 2).join('-');
+        }
+      }
+
+      if (key !== undefined) {
+        if (!groupedComments[key]) {
+          groupedComments[key] = [];
+        }
+      }
+
+      currentDate.setDate(currentDate.getDate() + 1); // Avanzar al siguiente día
     }
-    return days;
-  };
+    userss.forEach((user) => {
+      const create = new Date(user.createdAt);
 
-  const lastMonthDays = getDaysBetweenDates(lastMonth, today);
+      let key: string | undefined;
+      if (interval === 'day') {
+        key = create.toISOString().split('T')[0];
+      } else if (interval === 'week') {
+        const weekStart = new Date(create);
+        weekStart.setDate(create.getDate() - create.getDay());
+        key = weekStart.toISOString().split('T')[0];
+      } else {
+        key = create.toISOString().split('-').slice(0, 2).join('-');
+      }
 
-  const countUsersByDay = (users: User[], day: string) => {
-    const dayStart = new Date(day);
-    dayStart.setHours(0, 0, 0, 0);
-    const dayEnd = new Date(day);
-    dayEnd.setHours(23, 59, 59, 999);
-    return users.filter((user) => {
-      const userDate = new Date(user.createdAt);
-      return userDate >= dayStart && userDate <= dayEnd;
-    }).length;
-  };
+      if (key !== undefined) {
+        groupedComments[key]?.push(user);
+      }
+    });
 
-  const userDataByDay = lastMonthDays.map((day) => {
-    const formattedDay = day.toISOString().split('T')[0];
-    return countUsersByDay(userss, formattedDay || '');
-  });
+    return groupedComments;
+  }
+
+  const groupedComments = groupCommentsByInterval(userss, interval);
+
+  console.log(groupedComments);
+
+  const labels = Object.keys(groupedComments);
+  const dataValues = labels.map((label) => groupedComments[label]?.length || 0);
 
   ChartJS.register(...registerables);
   const options = {
@@ -59,11 +139,11 @@ const GeneralView = () => {
     }
   };
   const data = {
-    labels: lastMonthDays.map((day) => day.toLocaleDateString()),
+    labels: labels,
     datasets: [
       {
         label: 'Usuarios',
-        data: userDataByDay,
+        data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)'
@@ -71,7 +151,7 @@ const GeneralView = () => {
     ]
   };
 
-  const allZeroes = userDataByDay.every((value) => value === 0);
+  const allZeroes = dataValues.every((value) => value === 0);
 
   return (
     <div>

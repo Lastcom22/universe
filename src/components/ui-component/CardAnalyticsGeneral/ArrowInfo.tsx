@@ -22,9 +22,10 @@ const ArrowWithText: React.FC<ArrowWithTextProps> = ({
         flexDirection: 'column',
 
       };
-
-  const containerStyle = `flex items-center w-[120px] h-[50px] rounded-lg text-white relative`;
-
+      const rotationClass = "transform rotate-90 rotate-90";
+      const containerStyle = `flex items-center w-[120px] h-[50px] rounded-lg text-white relative ${
+        window.innerWidth < 640 ? rotationClass : ""
+      }`;
  
   return (
     <Tooltip title="Tiempo promedio en el que las ideas pasan a la siguiente etapa." placement="top-end" arrow>

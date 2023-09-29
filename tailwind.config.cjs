@@ -16,6 +16,7 @@ const config = {
         secondary: '#ce3e13',
         secondaryDark: '#aa3411',
         secondaryDarker: '#76250d',
+        HeaderAnalytica: '#252e3d',
         background: '#f5f5f5'
       },
       fontFamily: {

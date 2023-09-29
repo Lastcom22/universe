@@ -132,11 +132,11 @@ const Collaboration = () => {
         borderColor: 'rgba(75,192,192,1)'
       },
       {
-        label: "like", // El nombre de la nueva línea
-        data: [0], // Los valores de la nueva línea
-        fill: false, // Si quieres que el área bajo la línea se rellene o no
-        backgroundColor: "rgba(255, 99, 132, 0.2)", // El color del fondo de la línea
-        borderColor: "rgba(255, 99, 132, 1)" // El color del borde de la línea
+        label: "like", 
+        data: [0], 
+        fill: false, 
+        backgroundColor: "rgba(255, 99, 132, 0.2)",
+        borderColor: "rgba(255, 99, 132, 1)" 
       }
     ]
   };

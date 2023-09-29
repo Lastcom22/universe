@@ -260,6 +260,12 @@
       "textButton": "Confirmar"
     }
   },
+  "Analytics": {
+    "Header": {
+      "logo": "Comunidad de Innovación"
+    }
+    
+  },
   "AcceptContribution": {
     "title_alert": "Pasos para añadir una contribucion",
     "paragraph_1_alert": "Edita alguno los campos de tu idea, intentando añadir los contenidos sugeridos.",

@@ -18,34 +18,34 @@ const ParticipationAndTalent = () => {
     id: 'centerText',
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     beforeDraw: (chart: { width: any; height: any; ctx: any }) => {
-      let width = chart.width;
-      let height = chart.height;
-      let ctx = chart.ctx;
+      const width = chart.width;
+      const height = chart.height;
+      const ctx = chart.ctx;
       ctx.restore();
       // Definir el tamaño de la fuente para el texto grande
-      let fontSizeBig = (height / 120).toFixed(2);
+      const fontSizeBig = (height / 120).toFixed(2);
       ctx.font = fontSizeBig + 'em sans-serif';
       ctx.textBaseline = 'middle';
       // Definir el texto grande y su posición
-      let textBig = '75%'; // El texto que quieres mostrar
-      let textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
-      let textYBig = height / 2 - 20; // Restar un poco para dejar espacio al texto pequeño
+      const textBig = '75%'; // El texto que quieres mostrar
+      const textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
+      const textYBig = height / 2 - 20; // Restar un poco para dejar espacio al texto pequeño
       // Dibujar el texto grande
       ctx.fillText(textBig, textXBig, textYBig);
       // Definir el tamaño de la fuente para el texto pequeño
-      let fontSizeSmall = (height / 250).toFixed(2);
+      const fontSizeSmall = (height / 250).toFixed(2);
       ctx.font = fontSizeSmall + 'em sans-serif';
       // Definir el texto pequeño y su posición
-      let textSmall = '0/9'; // El texto que quieres mostrar
-      let textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
-      let textYSmall = height / 2 + 10; // Sumar un poco para dejar espacio al texto grande
+      const textSmall = '0/9'; // El texto que quieres mostrar
+      const textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
+      const textYSmall = height / 2 + 10; // Sumar un poco para dejar espacio al texto grande
       // Dibujar el texto pequeño
       ctx.fillText(textSmall, textXSmall, textYSmall);
       ctx.save();
     }
   };
   const optionDonnut = {
-    cutout: 120,
+    cutout: '92%',
     plugins: {
       legend: {
         display: false

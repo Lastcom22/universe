@@ -10,6 +10,7 @@ import BackofficeGuard from '@/utils/route-guard/BackofficeGuard';
 import CmsGuard from '@/utils/route-guard/CmsGuard';
 import { type ReactElement } from 'react';
 import CookieConsentComponent from '@/components/ui-component/CookieConsentComponent';
+import AnalyticsLayout from './AnalyticsLayout';
 
 const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
   return <>{children}</>
@@ -55,10 +56,15 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
       <GuardComponent>
         <CmsLayout>{children}<CookieConsentComponent/></CmsLayout>
       </GuardComponent>
+    ),
+    [LAYOUT.analytics]: (
+      <GuardComponent>
+        <AnalyticsLayout>{children}<CookieConsentComponent/></AnalyticsLayout>
+      </GuardComponent>
     )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;
   return layouts[variant]!;
 }
 
-Layout.messages = ['Header', 'Layout', 'Cookie', ...MainLayout.messages];
+Layout.messages = ['Header', 'Layout', 'Cookie','Analytics', ...MainLayout.messages];

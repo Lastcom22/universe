@@ -73,7 +73,7 @@ const ViewContest = () => {
   };
 
   const optionDonnut = {
-    cutout: 120,
+    cutout: '92%',
     plugins: {
       legend: {
         display: false
@@ -96,22 +96,22 @@ const ViewContest = () => {
     beforeDraw: (chart: { data: any; width: any; height: any; ctx: any }) => {
       const totalUser = chart.data.datasets[0].data[0] + chart.data.datasets[0].data[1];
       const percentage = (chart.data.datasets[0].data[0] / totalUser) * 100;
-      let width = chart.width;
-      let height = chart.height;
-      let ctx = chart.ctx;
+      const width = chart.width;
+      const height = chart.height;
+      const ctx = chart.ctx;
       ctx.restore();
-      let fontSizeBig = (height / 120).toFixed(2);
+      const fontSizeBig = (height / 120).toFixed(2);
       ctx.font = fontSizeBig + 'em sans-serif';
       ctx.textBaseline = 'middle';
-      let textBig = `${percentage}%`;
-      let textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
-      let textYBig = height / 2 - 20;
+      const textBig = `${percentage}%`;
+      const textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
+      const textYBig = height / 2 - 20;
       ctx.fillText(textBig, textXBig, textYBig);
-      let fontSizeSmall = (height / 250).toFixed(2);
+      const fontSizeSmall = (height / 250).toFixed(2);
       ctx.font = fontSizeSmall + 'em sans-serif';
-      let textSmall = `${chart.data.datasets[0].data[0]}/${totalUser}`;
-      let textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
-      let textYSmall = height / 2 + 10;
+      const textSmall = `${chart.data.datasets[0].data[0]}/${totalUser}`;
+      const textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
+      const textYSmall = height / 2 + 10;
       ctx.fillText(textSmall, textXSmall, textYSmall);
       ctx.save();
     }

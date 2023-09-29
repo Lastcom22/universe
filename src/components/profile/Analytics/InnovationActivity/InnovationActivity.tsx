@@ -3,11 +3,11 @@ import React, { useState } from 'react';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
-import ViewContest from './innovationIncubator/ViewContest';
-import ViewBags from './innovationIncubator/ViewBags';
-import ViewCategory from './innovationIncubator/ViewCategory';
-import ViewOthers from './innovationIncubator/ViewOther';
-import ViewRoom from './innovationIncubator/ViewRoom';
+import ViewContest from './ReportsInnovation/ViewContest';
+import ViewBags from './ReportsInnovation/ViewBags';
+import ViewCategory from './ReportsInnovation/ViewCategory';
+import ViewOthers from './ReportsInnovation/ViewOther';
+import ViewRoom from './ReportsInnovation/ViewRoom';
 import FlashMessage from '@/utils/flash-messages/messages';
 
 type Option = {
@@ -51,7 +51,7 @@ const ActivityInnovation = () => {
       getOptionLabel={(option) => option.label}
       sx={{ width: 300 }}
       onChange={handleAutocompleteChange}
-      renderInput={(params) => <TextField {...params} label="With categories" />}
+      renderInput={(params) => <TextField {...params} label="Ver reporte sobre una actividad de innovación" />}
     />
       </div>
      <div className="my-9">
