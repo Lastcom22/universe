@@ -1,6 +1,7 @@
 import React from 'react';
 import { Divider } from '@mui/material';
 import type { User } from '@prisma/client';
+import { useTranslations } from 'next-intl';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Line } from 'react-chartjs-2';
@@ -20,6 +21,8 @@ interface GroupedComments {
 
 
 const GeneralView = ({dateStart, dateEnd}: Props) => {
+  const t = useTranslations('Analytics.generalView');
+
   const { data: usersData, isLoading, error } = api.users.getAll.useQuery();
 
   const [userss] = isLoading ? [[], 0] : usersData ?? [[], 0];
@@ -142,7 +145,7 @@ const GeneralView = ({dateStart, dateEnd}: Props) => {
     labels: labels,
     datasets: [
       {
-        label: 'Usuarios',
+        label: t('user'),
         data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
@@ -159,40 +162,40 @@ const GeneralView = ({dateStart, dateEnd}: Props) => {
         <CardGeneral
           counter={0}
           icon={false}
-          link="contest"
-          textLink="un nuevo concurso"
-          info="Puedes motivar a los usuarios a participar publicando "
-          title="Ideas publicadas "
+          link={t('linkContest')}
+          textLink={t('newContest')}
+          info={t('infoIdea')}
+          title={t('PublishedIdeas')}
         />
         <CardGeneral
           counter={0}
-          tooltip="Han tenido algún tipo de actividad en el perido seleccionado"
+          tooltip={t('tooltipUser')}
           icon={true}
-          info="0% han compartido ideas "
-          title="Usuarios activos "
-        />
-        <CardGeneral
-          counter={0}
-          link="/"
-          textLink="ideas"
-          tooltip="En etapas del embudo de innovación que no sea la inicial"
-          icon={true}
-          info="Puedes revisar algunas "
-          title="Ideas evolucionadas "
+          info={t('infoUser')}
+          title={t('userActive')}
         />
         <CardGeneral
           counter={0}
           link="/"
-          textLink="ideas"
-          tooltip="Estas son las que están planificadas o implantadas"
+          textLink={t('Ideas')}
+          tooltip={t('tooltipIdea')}
           icon={true}
-          info="Puedes revisar algunas "
-          title="Ideas en etapa final "
+          info={t('infoIdeaEvo')}
+          title={t('titleIdeas')}
+        />
+        <CardGeneral
+          counter={0}
+          link="/"
+          textLink={t('textLink')}
+          tooltip={t('tooltip')}
+          icon={true}
+          info={t('infoIdeaEvo')}
+          title={t('title4')}
         />
       </div>
       <Divider />
       <div className="my-16">
-        <h4>Usuarios</h4>
+        <h4>{t('user')}</h4>
         {allZeroes ? (
           <div className="w-full">
             <Image
@@ -210,7 +213,7 @@ const GeneralView = ({dateStart, dateEnd}: Props) => {
       </div>
       <Divider />
       <div className="my-16">
-        <h4>Ideas</h4>
+        <h4>{t('Ideas')}</h4>
         {allZeroes ? (
           <div className="w-full">
             <Image

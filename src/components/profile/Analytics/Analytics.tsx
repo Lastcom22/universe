@@ -3,6 +3,7 @@ import Tab from '@mui/material/Tab';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
+import { useTranslations } from 'next-intl';
 import { useRef, useState, useEffect } from 'react';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import Chip from '@mui/material/Chip';
@@ -13,6 +14,8 @@ import FunnelInnovation from './FunnelInnovation/FunnelInnovation';
 import QualityOfIdeas from './qualityOfIdeas/ViewQualityOfIdeas';
 
 const Analytics = ({}: WithPermissionProps) => {
+  const t = useTranslations('Analytics');
+
   const [value, setValue] = useState('1');
   const [active, setActive] = useState<string | null>('day');
   const [startDateProps, setStartDateProps] = useState('');
@@ -87,9 +90,9 @@ const Analytics = ({}: WithPermissionProps) => {
       <div className="lg:flex lg:justify-between ml-16 justify-center space-y-2">
         <h3>Analytics</h3>
         <div className="lg:flex lg:flex-wrap lg:items-center lg:space-x-1 space-y-2 space-x-2">
-          <Chip label="30 dias" variant="outlined"  sx={{ backgroundColor: active === 'day' ? '#007bff' : '', color: active === 'day' ? 'white' : 'black' }} onClick={()=> handleSixMonthsClick(1, 'day')} className='mt-1'/>
-          <Chip label="6 meses" sx={{ backgroundColor: active === 'week' ? '#007bff' : '', color: active === 'week' ? 'white' : 'black'}} variant="outlined" onClick={()=> handleSixMonthsClick(6, 'week')} />
-          <Chip label="Todo el tiempo" sx={{ backgroundColor: active === 'all' ? '#007bff' : '', color: active === 'all' ? 'white' : 'black'}} variant="outlined"  onClick={() => handelAllTime('all')} />
+          <Chip label={t('day')} variant="outlined"  sx={{ backgroundColor: active === 'day' ? '#007bff' : '', color: active === 'day' ? 'white' : 'black' }} onClick={()=> handleSixMonthsClick(1, 'day')} className='mt-1'/>
+          <Chip label={t('month')} sx={{ backgroundColor: active === 'week' ? '#007bff' : '', color: active === 'week' ? 'white' : 'black'}} variant="outlined" onClick={()=> handleSixMonthsClick(6, 'week')} />
+          <Chip label={t('allTime')} sx={{ backgroundColor: active === 'all' ? '#007bff' : '', color: active === 'all' ? 'white' : 'black'}} variant="outlined"  onClick={() => handelAllTime('all')} />
           <input
             className="rounded-md border border-2 border-[#ccc] p-1 px-3 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]"
             required={true}
@@ -112,11 +115,11 @@ const Analytics = ({}: WithPermissionProps) => {
         <TabContext value={value} >
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <TabList onChange={handleChange} scrollButtons='auto' variant="scrollable" allowScrollButtonsMobile>
-              <Tab sx={{ px: 6 }} label="Vista General" value="1" />
-              <Tab label="Participacion y talento" value="2" />
-              <Tab sx={{ px: 5 }} label="Actividad de innovacion" value="3" />
-              <Tab label="Envudo de innovacion" value="4" />
-              <Tab label="Calidad de las ideas" value="5" />
+              <Tab sx={{ px: 6 }} label={t('viewGeneral')} value="1" />
+              <Tab label={t("ParticipationAndTalent")} value="2" />
+              <Tab sx={{ px: 5 }} label={t('ActividadInnovacion')} value="3" />
+              <Tab label={t("funnelInnovation")} value="4" />
+              <Tab label={t("QualityIdeas")} value="5" />
             </TabList>
           </Box>
           <TabPanel value="1">

@@ -9,6 +9,7 @@ import ViewCategory from './ReportsInnovation/ViewCategory';
 import ViewOthers from './ReportsInnovation/ViewOther';
 import ViewRoom from './ReportsInnovation/ViewRoom';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { useTranslations } from 'next-intl';
 
 type Option = {
   category: string;
@@ -17,6 +18,7 @@ type Option = {
 };
 
 const ActivityInnovation = () => {
+  const t = useTranslations('Analytics.InnovationActivity');
 
   const OptionsSelector: Option[] = [
     { category: 'room', label: 'Sala 1', year: 1994 },
@@ -37,11 +39,11 @@ const ActivityInnovation = () => {
   return (
     <div>
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <CardGeneral counter={5} icon={true} tooltip="En el periodo seleccionado" title="Concursos activos " />
-        <CardGeneral counter={5} icon={true} tooltip="En el periodo seleccionado" title="Salas activas " />
-        <CardGeneral counter={5} icon={true} tooltip="Con ideas en el periodo seleccionado" title="Categorías activas " />
-        <CardGeneral counter={5} icon={true} tooltip="Con ideas en el periodo seleccionado" title="Sacos activos " />
-        <CardGeneral counter={5} icon={true} tooltip="Creadas fuera de concursos y salas" title="Ideas fuera de actividades " />
+        <CardGeneral counter={5} icon={true} tooltip={t('tooltipCard1')} title={t('titleCard2')} />
+        <CardGeneral counter={5} icon={true} tooltip={t('tooltip2')} title="Salas activas " />
+        <CardGeneral counter={5} icon={true} tooltip={t('tooltip2')} title={t('titleCard3')} />
+        <CardGeneral counter={5} icon={true} tooltip={t('tooltip2')} title={t('titleCard4')} />
+        <CardGeneral counter={5} icon={true} tooltip={t('tooltip3')} title={t('titlesCard5')} />
       </div>
       <div className="flex justify-end my-6">
       <Autocomplete
@@ -51,11 +53,11 @@ const ActivityInnovation = () => {
       getOptionLabel={(option) => option.label}
       sx={{ width: 300 }}
       onChange={handleAutocompleteChange}
-      renderInput={(params) => <TextField {...params} label="Ver reporte sobre una actividad de innovación" />}
+      renderInput={(params) => <TextField {...params} label={t('autocompletlabel')} />}
     />
       </div>
      <div className="my-9">
-        {!selectedOption && <FlashMessage open={true} severity='info' title={'Por favor, selecciona una actividad de innovación'}/> }
+        {!selectedOption && <FlashMessage open={true} severity='info' title={t('flashMessage')}/> }
         {selectedOption && selectedOption.category === 'room' && <ViewRoom />}
         {selectedOption && selectedOption.category === 'Bags' && <ViewBags />}
         {selectedOption && selectedOption.category === 'contest' && <ViewContest />}

@@ -9,12 +9,15 @@ import { Chart as ChartJS, registerables } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import type { Comment } from '@prisma/client';
+import { useTranslations } from 'next-intl';
 
 interface GroupedComments {
   [key: string]: Comment[];
 }
 
 const Collaboration = () => {
+  const t = useTranslations('Analytics.ParticipationAndTalentConten');
+
   ChartJS.register(...registerables);
 
   const DateEnd = new Date();
@@ -143,19 +146,19 @@ const Collaboration = () => {
 
   return (
     <div className="my-9">
-      <h3>Colaboración</h3>
+      <h3>{t('titleCollaboration')}</h3>
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <CardGeneral counter={0} icon={true} tooltip="Ideas publicadas por un grupo de autores" title="Ideas grupales " />
-        <CardGeneral counter={0} icon={false} title="Comentarios " />
+        <CardGeneral counter={0} icon={true} tooltip={t('tooltipCard3')} title={t('titleCard3')} />
+        <CardGeneral counter={0} icon={false} title={t('titlecard4')} />
         <CardGeneral
           counter={0}
           icon={true}
-          info="de un total de 0"
-          tooltip="Solo las contribuciones aceptadas por un autor contra el total (aceptadas, rechazadas y pendientes)"
-          title="Contribuciones aceptadas "
+          info={t('infocard5')}
+          tooltip={t('tooltipCard5')}
+          title={t('titlecard5')}
         />
-        <CardGeneral counter={0} icon={false} title="Ideas con contribuciones " />
-        <CardGeneral counter={2} icon={false} title="Votos " />
+        <CardGeneral counter={0} icon={false} title={t('titleCard6')} />
+        <CardGeneral counter={2} icon={false} title={t('titleCard7')} />
       </div>
       <div className="mt-14">
         <Line options={options} data={data} />

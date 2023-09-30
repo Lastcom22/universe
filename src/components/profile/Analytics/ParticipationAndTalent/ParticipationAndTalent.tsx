@@ -10,8 +10,11 @@ import { PolarArea, Doughnut } from 'react-chartjs-2';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import TalentIndividual from './TalentIndividual';
 import Collaboration from './Collaboration';
+import { useTranslations } from 'next-intl';
 
 const ParticipationAndTalent = () => {
+  const t = useTranslations('Analytics.ParticipationAndTalentConten');
+
   ChartJS.register(...registerables);
 
   const centerTextPlugin = {
@@ -72,24 +75,24 @@ const ParticipationAndTalent = () => {
   };
 
   const data = {
-    labels: ['Capacidad Creativa', 'Pensamientos "out of the box"', 'Utilidad Potencial'],
+    labels: [ t('CreativeCapacity'), t('Thoughts'), t('PotentialUtility')],
     datasets: [
       {
-        label: 'Capacidad Creativa',
+        label: t('CreativeCapacity'),
         data: [5, 0, 0],
         fill: true,
         backgroundColor: ['rgb(228,166,166, 0.4)', 'rgb(182,209,171, 0.4)', 'rgb(162,185,231, 0.2)'],
         borderColor: 'rgb(228,166,166)'
       },
       {
-        label: 'Pensamientos "out of the box"',
+        label: t('Thoughts'),
         data: [0, 0, 0],
         fill: true,
         backgroundColor: 'rgb(182,209,171, 0.2)',
         borderColor: 'rgb(182,209,171)'
       },
       {
-        label: 'Utilidad Potencial',
+        label: t('PotentialUtility'),
         data: [0, 0, 5],
         fill: true,
         backgroundColor: 'rgb(162,185,231, 0.2)',
@@ -102,17 +105,17 @@ const ParticipationAndTalent = () => {
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
         <CardGeneral
           counter={0}
-          tooltip="Han tenido algún tipo de actividad en el perido seleccionado"
+          tooltip={t('tooltiCard1')}
           icon={true}
-          info="0% han compartido ideas "
-          title="Usuarios activos "
+          info={t('infoCard1')}
+          title={t('titleCard1')}
         />
         <CardGeneral
           counter={2}
-          info="Puedes motivar a los usuarios a participar publicando "
+          info={t('infoCard2')}
           link="/"
-          textLink="un nuevo concurso"
-          title="Total registros "
+          textLink={t('textCrad2')}
+          title={t('titleCard2')}
         />
       </div>
 
@@ -120,10 +123,10 @@ const ParticipationAndTalent = () => {
 
       <div className="my-9">
         <div className="flex items-center justify-between">
-          <h3>Talento de la comunidad</h3>
+          <h3>{t('CommunityTalent')}</h3>
           <div className="flex w-2/4 space-x-4">
             <SelectWithTitle
-              label={'Departamento'}
+              label={t('Departament')}
               required={false}
               onChange={(val) => console.log('Seleccionado:', val)}
               className="flex-grow rounded-md border-2 focus:outline-none"
@@ -131,7 +134,7 @@ const ParticipationAndTalent = () => {
               options={[]}
             />
             <SelectWithTitle
-              label={'Ciudad'}
+              label={t('city')}
               required={false}
               onChange={(val) => console.log('Seleccionado:', val)}
               className="flex-grow rounded-md border-2 focus:outline-none"
@@ -141,57 +144,54 @@ const ParticipationAndTalent = () => {
           </div>
         </div>
         <div>
-          <h5>Independiente al periodo temporal</h5>
+          <h5>{t('IndependentTimePeriod')}</h5>
           <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             <div className="h-[auto] w-full md:w-[400px] lg:w-[300px]">
               <PolarArea options={options} data={data} />
               <div className="text-center">
-                <h5 className="font-thin">Creatividad</h5>
+                <h5 className="font-thin">{t('Creativity')}</h5>
               </div>
               <div className="mt-3 border border-gray-300 p-2 text-xs">
-                Mejora el número de usuarios ideadores. También el de ideas ajustadas a las necesidades expuestas, para hallar más
-                implantables.
+               {t('textInfo')}
               </div>
             </div>
             <div className="h-[auto] w-full md:w-[400px] lg:w-[300px]">
               <PolarArea options={options} data={data} />
               <div className="text-center">
-                <h5 className="font-thin">Colaboración</h5>
+                <h5 className="font-thin">{t('Collaboration')}</h5>
               </div>
               <div className="mt-3 border border-gray-300 p-2 text-xs">
-                Grado de colaboración bajo. Promueve la interacción entre usuarios, incluida la más cualitativa, como contribuciones sobre
-                ideas o ideas grupales.
+                {t('textInfoColaboration')}
               </div>
             </div>
             <div className="h-[auto] w-full md:w-[400px] lg:w-[300px]">
               <PolarArea options={options} data={data} />
               <div className="text-center">
-                <h5 className="font-thin">Emprendimiento</h5>
+                <h5 className="font-thin">{t('Entrepreneurship')}</h5>
               </div>
               <div className="mt-3 border border-gray-300 p-2 text-xs">
-                El promedio de ideación se ajusta a las necesidades corporativas. Pero su potencial es bajo por la escasa participación y
-                trabajo colaborativo.
+                {t('textinfoEntrepre')}
               </div>
             </div>
           </div>
         </div>
       </div>
       <Divider />
-      <h3 className='mt-9'>Engagement index</h3>
+      <h3 className='mt-9'>{t('Engagement')}</h3>
       <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
         <div className="rounded-lg border border-gray-300 p-9">
           <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
-          <h4 className='text-gray-500 my-3 text-center'>Usuarios sólo lectores</h4>
+          <h4 className='text-gray-500 my-3 text-center'>{t('UserEngagement')}</h4>
         </div>
 
         <div className="rounded-lg border border-gray-300 p-9">
           <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
-          <h4 className='text-gray-500 my-3 text-center'>Con sólo votos y/o comentarios</h4>
+          <h4 className='text-gray-500 my-3 text-center'>{t('donnut2')}</h4>
         </div>
 
         <div className="rounded-lg border border-gray-300 p-9">
           <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
-          <h4 className='text-gray-500 my-3 text-center'>Con ideas</h4>
+          <h4 className='text-gray-500 my-3 text-center'>{t('donnut3')}</h4>
         </div>
       </div>
       <Divider />

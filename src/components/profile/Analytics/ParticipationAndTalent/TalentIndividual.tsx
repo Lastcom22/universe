@@ -11,8 +11,11 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import Paper from '@mui/material/Paper';
 import { api } from '@/utils/api';
 import type { User } from '@prisma/client';
+import { useTranslations } from 'next-intl';
 
 const TalentIndividual = () => {
+  const t = useTranslations('Analytics.ParticipationAndTalentConten');
+
   const { data: usersData, isLoading } = api.users.getAll.useQuery();
 
   const [users] = isLoading ? [[], 0] : usersData ?? [[], 0];
@@ -37,18 +40,18 @@ const TalentIndividual = () => {
 
   return (
     <div>
-      <h3 className="mb-12">Talento individual</h3>
+      <h3 className="mb-12">{t('IndividualTalent')}</h3>
 
       <div className="my-3 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <div>
-          <h4 className="mb-4">Usuarios más participativos</h4>
+          <h4 className="mb-4">{t('MoreParticipatoryUsers')}</h4>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 230 }} aria-label="simple table">
               <TableHead>
                 <TableRow>
-                  <TableCell>Usuario</TableCell>
-                  <TableCell>Puntos</TableCell>
-                  <TableCell>Origen</TableCell>
+                  <TableCell>{t('tabUser')}</TableCell>
+                  <TableCell>{t('tabKarma')}</TableCell>
+                  <TableCell>{t('tabCity')}</TableCell>
                   <TableCell></TableCell>
                 </TableRow>
               </TableHead>
@@ -68,7 +71,7 @@ const TalentIndividual = () => {
                   </TableRow>
                 ))}
                 <Menu anchorEl={anchorEl} open={openKarma} onClose={handleClose}>
-                  <MenuItem onClick={HandleClickA}>Agradecimento</MenuItem>
+                  <MenuItem onClick={HandleClickA}>{t('Thank')}</MenuItem>
                 </Menu>
               </TableBody>
             </Table>
@@ -76,14 +79,14 @@ const TalentIndividual = () => {
         </div>
 
         <div>
-          <h4 className="mb-4">Usuarios con más ideas</h4>
+          <h4 className="mb-4">{t('UserIdea')}</h4>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 250 }} aria-label="simple table">
               <TableHead>
                 <TableRow>
-                  <TableCell>Usuario</TableCell>
-                  <TableCell align="right">Idea</TableCell>
-                  <TableCell align="right">Origen</TableCell>
+                  <TableCell>{t('tabUser')}</TableCell>
+                  <TableCell>{t('tadIdea')}</TableCell>
+                  <TableCell>{t('tabCity')}</TableCell>
                   <TableCell align="right"></TableCell>
                 </TableRow>
               </TableHead>
@@ -107,14 +110,14 @@ const TalentIndividual = () => {
           </TableContainer>
         </div>
         <div>
-          <h4 className="mb-4">Más ideas evolucionadas</h4>
+          <h4 className="mb-4">{t('ideasEvolutions')}</h4>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 250 }} aria-label="simple table">
               <TableHead>
                 <TableRow>
-                  <TableCell>Usuario</TableCell>
-                  <TableCell align="right">Idea</TableCell>
-                  <TableCell align="right">Origen</TableCell>
+                  <TableCell>{t('tabUser')}</TableCell>
+                  <TableCell>{t('tadIdea')}</TableCell>
+                  <TableCell>{t('tabCity')}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>

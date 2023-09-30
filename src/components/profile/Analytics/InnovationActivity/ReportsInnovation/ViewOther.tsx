@@ -23,8 +23,11 @@ import { api } from '@/utils/api';
 import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
+import { useTranslations } from 'next-intl';
 
 const ViewOthers = () => {
+  const t = useTranslations('Analytics.InnovationActivity');
+
   const { data: usersData, isLoading } = api.users.getAll.useQuery();
 
   const [users] = isLoading ? [[], 0] : usersData ?? [[], 0];
@@ -73,7 +76,7 @@ const ViewOthers = () => {
 
   return ( 
     <div>
-      <div className="bg-primaryDark p-4 text-white">
+      <div className="bg-HeaderAnalytica p-4 text-white">
         <h3>
           Test Sala Demos *name*
           <Chip label="Sala" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
@@ -83,28 +86,28 @@ const ViewOthers = () => {
       <div className="border border-black p-4">
         
         <div className="my-16">
-          <h4>Ideas fuera de otras actividades</h4>
+          <h4>{t('ideasOut')}</h4>
           <Line options={options} data={data} />
         </div>
 
 
         <div className="my-16">
-          <h4 className="mb-4">Usuarios más participativos</h4>
+          <h4 className="mb-4">{t('usersRoom')}</h4>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 250 }} aria-label="simple table">
               <TableHead>
                 <TableRow>
-                  <TableCell>Usuario</TableCell>
+                  <TableCell>{t('user')}</TableCell>
                   <TableCell align="right">
-                    Puntos {' '}
-                    <Tooltip title="La suma de los puntos ganados por crear ideas, comentarios y votos." placement="top-end" arrow>
+                  {t('karma')}{' '}
+                    <Tooltip  title={t('tooltipTabKarma')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
                   </TableCell>
-                  <TableCell align="right"> Origen </TableCell>
+                  <TableCell align="right"> {t('origins')} </TableCell>
                   <TableCell align="right">
          
-                    <Tooltip title="Al agradecer la participación de un usuario, incrementas su engagement." placement="top-end" arrow>
+                    <Tooltip title={t('tooltipTabtank')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
                   </TableCell>
@@ -126,7 +129,7 @@ const ViewOthers = () => {
                   </TableRow>
                 ))}
                 <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
-                  <MenuItem onClick={HandleClickA}>Agradecimento</MenuItem>
+                  <MenuItem onClick={HandleClickA}>{t('tanks')}</MenuItem>
                 </Menu>
               </TableBody>
             </Table>
