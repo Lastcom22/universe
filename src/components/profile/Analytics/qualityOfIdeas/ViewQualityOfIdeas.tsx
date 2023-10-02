@@ -14,6 +14,7 @@ import { Divider } from '@mui/material';
 import SectionTags from './SectionTags';
 import { api } from '@/utils/api';
 import type { Comment } from '@prisma/client';
+import { useTranslations } from 'next-intl';
 
 interface GroupedComments {
   [key: string]: Comment[];
@@ -21,6 +22,7 @@ interface GroupedComments {
 
 
 const QualityOfIdeas = () => {
+  const t = useTranslations('Analytics.ViewQualityOfIdeas');
   ChartJS.register(...registerables);
 
   const optionDonnut = {
@@ -275,13 +277,13 @@ const QualityOfIdeas = () => {
   return (
     <div>
       <div className="mt-9">
-        <h3>Evaluación de viabilidad</h3>
+        <h3>{t('FeasibilityEvaluation')}</h3>
         <div className="my-14">
           <Bubble data={data} />
         </div>
         <div className="my-9">
-          <h3>Evaluación técnica</h3>
-          <h5>A continuación el total de ideas evaluadas, por etapas, su puntuación media y distribución de puntos.</h5>
+          <h3>{t('TechnicalEvaluation')}</h3>
+          <h5>{t('infoTechnical')}</h5>
           <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             <div>
               <TechnicalEvaluation
@@ -290,7 +292,7 @@ const QualityOfIdeas = () => {
                   Tdata: [0, 2, 0, 0, 0, 0, 0, 1, 0, 1, 1]
                 }}
                 chartTexts={{
-                  title: 'Ideas evaluadas',
+                  title: t('IdeasEvaluate'),
                   current: 9,
                   total: 'de 33',
                   percent: 'equivale al 12%',
@@ -305,7 +307,7 @@ const QualityOfIdeas = () => {
                   Tdata: [0, 2, 0, 0, 0, 0, 0, 1, 0, 1, 1]
                 }}
                 chartTexts={{
-                  title: 'Ideas evaluadas',
+                  title: t('IdeasEvaluate'),
                   current: 9,
                   total: 'de 33',
                   percent: 'equivale al 12%',
@@ -320,7 +322,7 @@ const QualityOfIdeas = () => {
                   Tdata: [0, 2, 0, 0, 0, 0, 0, 1, 0, 1, 1]
                 }}
                 chartTexts={{
-                  title: 'Ideas evaluadas',
+                  title: t('IdeasEvaluate'),
                   current: 9,
                   total: 'de 33',
                   percent: 'equivale al 12%',
@@ -335,7 +337,7 @@ const QualityOfIdeas = () => {
                   Tdata: [0, 2, 0, 0, 0, 0, 0, 1, 0, 1, 1]
                 }}
                 chartTexts={{
-                  title: 'Ideas evaluadas',
+                  title: t('IdeasEvaluate'),
                   current: 9,
                   total: 'de 33',
                   percent: 'equivale al 12%',
@@ -351,11 +353,11 @@ const QualityOfIdeas = () => {
         <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="rounded-lg border border-gray-300 p-16">
             <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
-            <h4 className="my-3 text-center text-gray-500">Ideas con adjuntos</h4>
+            <h4 className="my-3 text-center text-gray-500">{t('IdeasWithAttachments')}</h4>
           </div>
           <div className="rounded-lg border border-gray-300 p-16">
             <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
-            <h4 className="my-3 text-center text-gray-500">Ideas no repetidas</h4>
+            <h4 className="my-3 text-center text-gray-500">{t('IdeasNotRepeated')}</h4>
           </div>
         </div>
       </div>
@@ -364,9 +366,9 @@ const QualityOfIdeas = () => {
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <SectionTags
-              title="Tags más utilizados"
+              title= {t('titleTagsIdeas')}
               type='idea'
-              TooltipTex='Los mas repetidos'
+              TooltipTex={t('tooltipIdeasTags')}
               chipData={[
                 { label: 'RR', count: 6 },
                 { label: 'Saludo', count: 6 },
@@ -379,9 +381,9 @@ const QualityOfIdeas = () => {
           </div>
           <div>
             <SectionTags
-              title="Tags más valorados "
+              title={t('titleTagsVote')}
               type='Votos'
-              TooltipTex='Los que acumulan más votos en las ideas en las que aparecen'
+              TooltipTex={t('tooltipIdeasVote')}
               chipData={[
                 { label: 'RR', count: 6 },
                 { label: 'Saludo', count: 6 },
@@ -394,9 +396,9 @@ const QualityOfIdeas = () => {
           </div>
           <div>
             <SectionTags
-              title="Tags más debatidos"
+              title={t('titleTagsCommnets')}
               type='Comentarios'
-              TooltipTex='Los que acumulan más comentarios en las ideas en las que aparecen'
+              TooltipTex={t('tooltipCommnetsTags')}
               chipData={[
                 { label: 'RR', count: 6 },
                 { label: 'Saludo', count: 6 },
@@ -411,7 +413,7 @@ const QualityOfIdeas = () => {
       </div>
       <Divider />
       <div className='mt-9'>
-        <h3>Retorno de la inversión (€)</h3>
+        <h3>{t('ReturnOfInvestment')} (€)</h3>
       <Line options={optionsRoi} data={dataRoi} />
       </div>
     </div>

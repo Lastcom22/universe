@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import React from 'react';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
@@ -8,7 +10,8 @@ import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
 import MenuItem from '@mui/material/MenuItem';
 import Link from 'next/link';
-import { signOut } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
+import { api } from '@/utils/api';
 
 type options = {
   label: string;
@@ -16,8 +19,15 @@ type options = {
   onClick?: string;
 };
 
+
 const ProfileAnalytics = () => {
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
+
+  const { data: session } = useSession();
+
+  const user = session?.user;
+
+  const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
 
   const t = useTranslations('Analytics.Header');
 
@@ -56,7 +66,7 @@ const ProfileAnalytics = () => {
     <Box sx={{ flexGrow: 0 }}>
       <Tooltip title="Open settings">
         <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-          <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
+          <Avatar alt="Remy Sharp" src={userData?.details?.image ?? user?.image ?? ''} />
         </IconButton>
       </Tooltip>
       <Menu

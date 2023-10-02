@@ -8,10 +8,13 @@ import { Tooltip } from '@mui/material';
 import TrapezoidDiv from '@/components/ui-component/CardAnalyticsGeneral/Funnel';
 import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
 import { styled } from '@mui/material/styles';
+import { useTranslations } from 'next-intl';
 import ArrowCircleDownRoundedIcon from '@mui/icons-material/ArrowCircleDownRounded';
 import TableExperts from './ExpertFunnel/TableExpert';
 
 const FunnelInnovation = () => {
+  const t = useTranslations('Analytics.FunnelInnovation');
+
   const BorderLinearProgress = styled(LinearProgress)(() => ({
     height: 20,
     borderRadius: 5,
@@ -26,43 +29,43 @@ const FunnelInnovation = () => {
 
   return (
     <div>
-      <h3>Resumen de actividad</h3>
+      <h3>{t('ActivitySummary')}</h3>
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-6">
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#002e30" number={42} text="Ideas" />
+            <CircleWithNumber backgroundColor="#002e30" number={42} text={t('textCircule')} />
           </div>
-          <h4 className="my-3 text-gray-500">Han entrado</h4>
+          <h4 className="my-3 text-gray-500">{t('infoCircule')}</h4>
         </div>
 
         <div className="mt-6">
           <div className="mb-16 flex justify-center">
-            <ArrowWithText backgroundColor="#777777" text="468 días" />
+            <ArrowWithText backgroundColor="#777777" text={`67 ${t('ArrowWithText1')}`} />
           </div>
         </div>
 
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#00777c" number={42} text="Ideas" />
+            <CircleWithNumber backgroundColor="#00777c" number={42} text={t('textCircule')} />
           </div>
-          <h4 className="my-3 text-gray-500">Se han refinado</h4>
+          <h4 className="my-3 text-gray-500">{t('infoCircule2')}</h4>
         </div>
 
         <div className="mt-6">
           <div className="mb-16 flex justify-center">
-            <ArrowWithText backgroundColor="#777777" text="468 días" />
+            <ArrowWithText backgroundColor="#777777" text={`67 ${t('ArrowWithText1')}`} />
           </div>
         </div>
 
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#00777c" number={42} text="Ideas" />
+            <CircleWithNumber backgroundColor="#00777c" number={42} text={t('textCircule')} />
           </div>
-          <h4 className="my-3 text-gray-500">Se han planificado o implantado</h4>
+          <h4 className="my-3 text-gray-500">{t('infoCircule3')}</h4>
         </div>
 
         <Tooltip
-          title="Tiempo promedio de las ideas desde que se comparten hasta que son planificadas o implantadas."
+          title={t('tooltipInfo')}
           placement="top-end"
           arrow
         >
@@ -74,75 +77,75 @@ const FunnelInnovation = () => {
       </div>
       <Divider />
       <div className="my-9">
-        <h3>Embudo de innovación</h3>
+        <h3>{t('sectionFunnel')}</h3>
         <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
           <div className="space-y-10">
             <TrapezoidDiv day="8" width="400px" colorCircule="#002e30">
               <div>
-                Etapa Inicial
+                {t('init')}
                 <div className="mt-0 lg:mt-6">
                   <BorderLinearProgress variant="determinate" value={50} />
-                  Resivida: 1 / 1
+                {`${t('Revived')}: 1 / 1`}
                 </div>
               </div>
             </TrapezoidDiv>
             <div>
               <Tooltip
                 className="flex justify-center"
-                title="Tiempo promedio en el que las ideas pasan a la siguiente etapa."
+                title={t('arrowTootip')}
                 placement="top-end"
                 arrow
               >
                 <div className="text-gray-400 ">
                   <ArrowCircleDownRoundedIcon />
-                  <h5>0 dias</h5>
+                  <h5>0 {t('day')}</h5>
                 </div>
               </Tooltip>
             </div>
             <TrapezoidDiv day="7" width="360px" height="300px" colorCircule="#00777c">
               <div>
-                Etapa de refinado
+              {t('stage2')}
                 <div className="mt-0 lg:mt-6">
                   <BorderLinearProgress variant="determinate" value={20} />
-                  Necesita mejorar: 1 / 1
+                  {`${t('NeedsImprovement')}: 1 / 1`}
                 </div>
                 <div className="mt-0 lg:mt-6">
                   <BorderLinearProgress variant="determinate" value={50} />
-                  Selecionada: 1 / 1
+                  {`${t('Selected')}: 1 / 1`}
                 </div>
                 <div className="mt-0 lg:mt-6">
                   <BorderLinearProgress variant="determinate" value={10} />
-                  En Estudio: 1 / 1
+                  {`${t('InStudy')}: 1 / 1`}
                 </div>
               </div>
             </TrapezoidDiv>
             <div>
               <Tooltip
                 className="flex justify-center"
-                title="Tiempo promedio en el que las ideas pasan a la siguiente etapa."
+                title={t('TooltipInfoStage2')}
                 placement="top-end"
                 arrow
               >
                 <div className="text-gray-400 ">
                   <ArrowCircleDownRoundedIcon />
-                  <h5>0 dias</h5>
+                  <h5>0 {t('day')}</h5>
                 </div>
               </Tooltip>
             </div>
             <TrapezoidDiv width="310px" height="300px" colorCircule="#00777c">
               <div>
-                Etapa final
+              {t('FinalStage')}
                 <div className="mt-0 lg:mt-6">
                   <BorderLinearProgress variant="determinate" value={20} />
-                  Pranificada: 1 / 1
+                  {`${t('Pranified')}: 1 / 1`}
                 </div>
                 <div className="mt-0 lg:mt-6">
                   <BorderLinearProgress variant="determinate" value={50} />
-                  Implantada: 1 / 1
+                  {`${t('Implemented')}: 1 / 1`}
                 </div>
                 <div className="mt-0 lg:mt-6">
                   <BorderLinearProgress variant="determinate" value={10} />
-                  Premiada: 1 / 1
+                  {`${t('Awarded')}: 1 / 1`}
                 </div>
               </div>
             </TrapezoidDiv>
@@ -153,13 +156,13 @@ const FunnelInnovation = () => {
               <CircleWithNumber backgroundColor="#002e30" number={42} text="Ideas" />
             </div>
             <div style={{ background: '#deded6', borderRadius: '8px' }} className="h-[200px] w-[400px] p-4">
-              <span>Etapa de salida</span>
+              <span>{t('ExitStage')}</span>
               <div className="mt-0 lg:mt-6">
-                <BorderLinearProgress variant="determinate" value={50} />A futuro: 1 / 1
+                <BorderLinearProgress variant="determinate" value={50} /> {`${t('future')}: 1 / 1`}
               </div>
               <div className="mt-0 lg:mt-6">
                 <BorderLinearProgress variant="determinate" value={50} />
-                Archivada: 1 / 1
+                {`${t('Archived')}: 1 / 1`}
               </div>
             </div>
           </div>
@@ -167,8 +170,8 @@ const FunnelInnovation = () => {
       </div>
       <Divider />
       <div className="my-9">
-        <h3>Expertos</h3>
-        <p>Revisa la actividad y carga de trabajo de los expertos.</p>
+        <h3>{t('Expert')}</h3>
+        <p>{t('desExpert')}</p>
         <TableExperts />
       </div>
     </div>

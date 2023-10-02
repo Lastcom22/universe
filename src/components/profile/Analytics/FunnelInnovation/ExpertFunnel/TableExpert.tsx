@@ -3,21 +3,24 @@ import { useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
 import { type Cities } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
+import { useTranslations } from 'next-intl';
 
 
 const TableExperts = () => {
+  const t = useTranslations('Analytics.FunnelInnovation');
+
   const cities = api.cities.getAll.useQuery();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {}
   });
-  const name = 'Nombre';
-  const Area ='Su área está compuesta por';
-  const ideas = 'Ideas en su area'
-  const evolved = 'Ideas evolucionadas';
-  const ideasEvaluated = 'Ideas evaluadas';
-  const activity = 'Última actividad';
+  const name = t('tabName');
+  const Area =t('tabArea');
+  const ideas = t('tabIdeas')
+  const evolved = t('tabEvolved');
+  const ideasEvaluated = t('tabIdeasEvaluated');
+  const activity = t('activity');
 
   const columns: GridColDef[] = [
     {
