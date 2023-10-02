@@ -26,6 +26,10 @@
     "second-lastname": "Second lastname",
     "bio": "Bio",
     "web": "Web",
+    "country": "Country",
+    "city": "City",
+    "labelCountry": "Choose a country",
+    "labelCity": "Choose a City",
     "profile_image": "Profile image"
   },
   "Header": {

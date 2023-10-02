@@ -3,7 +3,7 @@
 import { api } from '@/utils/api';
 import { TextField, MenuItem } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { type User, type UserDetails } from '@prisma/client';
+import { type User, type UserDetails, type Cities, type Countries } from '@prisma/client';
 import { useRouter } from 'next/router';
 import { lazy, useEffect, useState } from 'react';
 import Button from '@/components/ui-component/Button';
@@ -11,7 +11,7 @@ import Button from '@/components/ui-component/Button';
 const Loader = lazy(() => import('@/components/ui-component/Loader'));
 
 interface Props {
-  user?: User & { details: UserDetails | null };
+  user?: User & { details: UserDetails & { cities: Cities & { Countries: Countries } } | null };
 }
 
 const LanguageSelector = ({ user }: Props) => {
@@ -35,7 +35,8 @@ const LanguageSelector = ({ user }: Props) => {
       updateUser.mutate({
         id: user!.id,
         details: {
-          language: selectedLanguage
+          language: selectedLanguage,
+          cityId: user?.details?.cities.id ?? ''
         }
       });
     }

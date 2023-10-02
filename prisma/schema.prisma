@@ -99,7 +99,8 @@ model UserDetails {
   bio            String?
   web            String?
   image          String?
-  country        String?
+  cityId         String?
+  cities         Cities?  @relation(fields: [cityId], references: [id])
 }
 
 model VerificationToken {
@@ -413,9 +414,18 @@ model ValueExtraField {
 model Cities {
   id        String @id @default(cuid())
   name      String
-  country   String
+  countryId String? 
+  Countries Countries? @relation(fields: [countryId], references: [id])
   latitude  String
   longitude String
+  userDetails UserDetails[]
+}
+
+model Countries {
+  id        String @id @default(cuid())
+  name      String
+  code      String?
+  Cities    Cities[]
 }
 
 model Tags {

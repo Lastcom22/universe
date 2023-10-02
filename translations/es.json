@@ -26,6 +26,10 @@
     "second-lastname": "Segundo Apellido",
     "bio": "Bio",
     "web": "Web",
+    "country": "Country",
+    "city": "City",
+    "labelCountry": "Choose a country",
+    "labelCity": "Choose a City",
     "profile_image": "Imagen de perfil"
   },
   "Header": {
@@ -106,6 +110,8 @@
   "Ideas": {
     "filter_status": "Filtrar por estado",
     "description": "Explorar ideas",
+    "openMap": "Ver mapa de ideas",
+    "closeMap": "Cerrar Mapa de ideas",
     "sort": {
       "recent": "Ordenar por mas reciente",
       "most_commented": "Ordenar por más comentada",

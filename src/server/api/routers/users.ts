@@ -67,7 +67,15 @@ export const usersRouter = createTRPCRouter({
           skip: input?.skip ?? 0,
           where: input?.where,
           include: {
-            details: true,
+            details: {
+              include: {
+                cities: {
+                  include: {
+                    Countries: true
+                  }
+                }
+              }
+            },
             ideas: {
               where: {
                 active: true
@@ -104,7 +112,15 @@ export const usersRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        details: true,
+        details: {
+          include: {
+            cities: {
+              include: {
+                Countries: true
+              }
+            }
+          }
+        },
         categories: {
           where: {
             active: true
@@ -192,6 +208,7 @@ export const usersRouter = createTRPCRouter({
             firstName: z.string().optional(),
             firstLastName: z.string().optional(),
             secondLastName: z.string().optional(),
+            cityId: z.string(),
             language: z.string().optional()
           })
           .optional()
