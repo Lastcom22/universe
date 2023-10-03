@@ -1,80 +1,105 @@
-import { GoogleMap, useLoadScript, MarkerF, InfoWindow, MarkerClustererF, MarkerClusterer } from "@react-google-maps/api";
-
-import { useState } from "react";
+import { GoogleMap, useLoadScript, MarkerF, InfoWindow, MarkerClustererF } from '@react-google-maps/api';
+import { useState } from 'react';
+import CircularProgress from '@mui/material/CircularProgress';
+import Box from '@mui/material/Box';
+import { api } from '@/utils/api';
+import Link from 'next/link';
 
 type MarkerType = {
-    id: number;
-    lat: number;
-    lng: number;
-    title: string;
+  key?: string,
+  position: {
+    lat?: number;
+    lng?: number;
+  };
+  title?: string;
+  id?: string;
+};
+
+const Mapa = () => {
+  const { data, isLoading } = api.ideas.getAllMap.useQuery();
+
+  if (isLoading) {
+    <Box sx={{ display: 'flex' }}>
+      <CircularProgress />
+    </Box>;
+  }
+
+  const [selectedMarker, setSelectedMarker] = useState<MarkerType | null>(null);
+
+  const center = { lat: 27.6740842, lng: -26.0175779 };
+
+  const [mapCenter, setMapCenter] = useState(center); 
+
+
+
+  const handleMarkerClick = (marker: MarkerType) => {
+    setSelectedMarker(marker);
+    setMapCenter({ lat: marker.position.lat ?? 0, lng: marker.position.lng ?? 0 }); 
   };
 
-  
-const Mapa = () => {
-    const [selectedMarker, setSelectedMarker] = useState<null | MarkerType>(null);
-    const [markers, setMarker] = useState<MarkerType[]>([
-        { id: 2, lat: -13.056374, lng: -78.052793, title: "Marcador 2" },
-        { id: 3, lat: -14.056374, lng: -37.052793, title: "Marcador 3" },
-        { id: 4, lat: -54.056374, lng: -17.052793, title: "Marcador 1" },
-        { id: 5, lat: -53.056374, lng: -17.052793, title: "Marcador 44" }
-    
-        // Agrega más marcadores según sea necesario
-      ]);
 
-      
-  // Carga la API de Google Maps
   const { isLoaded, loadError } = useLoadScript({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? '',
+    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? ''
   });
 
-  // Maneja los posibles errores de carga
   if (loadError) return <div>Error al cargar el mapa</div>;
   if (!isLoaded) return <div>Cargando el mapa</div>;
 
-  // Define las propiedades del mapa
-  const center = { lat: -12.046374, lng: -77.042793 };
   const zoom = 3;
   const mapContainerStyle = {
-    width: "100%",
-    height: "400px",
+    width: '100%',
+    height: '400px'
   };
 
-  console.log(selectedMarker)
-  // Retorna el componente GoogleMap
-  return (
-    <GoogleMap
-      mapContainerStyle={mapContainerStyle}
-      center={center}
-      zoom={zoom}
-    >
-        {
-            markers.length > 0 && (
-                <MarkerClustererF gridSize={60} minimumClusterSize={2}>
-                {(clusterer) => (
-                  <div>
-                    {markers.map((marker) => (
-                      <MarkerF
-                        key={marker.id}
-                        position={{ lat: marker.lat, lng: marker.lng }}
-                        title={marker.title}
-                        onClick={() => setSelectedMarker(marker)}
-                        clusterer={clusterer}
-                      />
-                    ))}
-                  </div>
-                )}
-              </MarkerClustererF>
-            )
-        }
-      
+  const markers = data?.map((marker, index) => {
+    const latitude = parseFloat(marker.createdBy.details?.cities?.latitude ?? '0') || 0;
+    const longitude = parseFloat(marker.createdBy.details?.cities?.longitude ?? '0') || 0;
 
+    const offset = index * 0.0001;
+
+    return {
+      key: marker.id,
+      position: {
+        lat: latitude + offset,
+        lng: longitude + offset
+      },
+      title: marker.ideaInfo[0]?.title ?? '',
+      id: marker.id
+    };
+  });
+
+  return (
+    <GoogleMap mapContainerStyle={mapContainerStyle} center={mapCenter} zoom={zoom}>
+      {markers && markers?.length > 0 && (
+        <MarkerClustererF gridSize={60} minimumClusterSize={6}>
+          {(clusterer) => (
+            <div>
+              {markers?.map((marker) => (
+                <MarkerF
+                  key={marker.id}
+                  position={marker.position}
+                  title={marker.title}
+                  onClick={() => handleMarkerClick(marker)}
+                  clusterer={clusterer}
+                  icon={{
+                    url: '/assets/images/MarkerIcon.png',
+                    scaledSize: new window.google.maps.Size(30, 30), 
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </MarkerClustererF>
+      )}
       {selectedMarker && (
         <InfoWindow
-          position={{ lat: selectedMarker.lat, lng: selectedMarker.lng }}
+          position={{ lat: selectedMarker.position.lat ?? 0, lng: selectedMarker.position.lng ?? 0 }}
           onCloseClick={() => setSelectedMarker(null)}
         >
-          <div>
+          <div className='text-secondary'>
+            <Link target='_blank' href={`ideas/${selectedMarker?.id ?? ''}/view`}>
             <h2>{selectedMarker.title}</h2>
+            </Link>
           </div>
         </InfoWindow>
       )}

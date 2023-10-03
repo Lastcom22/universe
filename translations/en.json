@@ -110,6 +110,8 @@
   "Ideas": {
     "filter_status": "Filter by status",
     "description": "Explore ideas",
+    "openMap": "View Idea Map",
+    "closeMap": "Close Idea Map",    
     "sort": {
       "recent": "Order by recent",
       "most_commented": "Order by more commented",

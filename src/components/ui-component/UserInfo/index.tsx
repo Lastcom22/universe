@@ -18,6 +18,9 @@ interface UserInfoProps {
 }
 
 const UserInfo = ({ user }: UserInfoProps) => {
+
+    const { data: cities } = api.cities.getCityById.useQuery(user.details.id ?? '');
+
     const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
     const t = useTranslations('UserInfo');
 
@@ -82,7 +85,7 @@ const UserInfo = ({ user }: UserInfoProps) => {
                 </div>
                 <div className="flex relative pb-3">
                     <p className="absolute bottom-7 left-24 text-primary label-text-xs">{`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}</p>
-                    <p className="absolute bottom-2 left-24 label-text-xs">{user.details?.country ?? ''}</p>
+                    <p className="absolute bottom-2 left-24 label-text-xs">{cities?.name ?? ''}</p>
                 </div>
             </div>
         </div>

@@ -8,6 +8,29 @@ import { NotificationCode } from '@prisma/client';
 import createNotification from '@/utils/notifications/createNotifications';
 
 export const ideasRouter = createTRPCRouter({
+  getAllMap: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.idea.findMany({
+      where: {
+        active: true
+      },
+      include:{
+        createdBy: {
+          include:{
+            details:{
+              include:{
+                cities: true
+              }
+            }
+          }
+        },
+
+        ideaInfo: true
+
+      }
+
+    });
+  }),
+
   getAll: protectedProcedure
     .input(
       z

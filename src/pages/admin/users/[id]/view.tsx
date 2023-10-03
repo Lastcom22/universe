@@ -40,7 +40,8 @@ const AdminViewUser = ({
     categories: user.categories.map((c) => ({ id: c.id, label: c.name })),
     details: {
       firstLastName: user.details?.firstLastName ?? '',
-      secondLastName: user.details?.secondLastName ?? ''
+      secondLastName: user.details?.secondLastName ?? '',
+      cityId: user.details?.cityId ?? ''
     }
   });
 

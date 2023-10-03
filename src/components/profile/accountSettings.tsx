@@ -64,8 +64,8 @@ function reducer(state: UserState, action: StateAction) {
   }
 }
 
-interface Props {
-  user?: User & { details: UserDetails & { cities: Cities & { Countries: Countries } } | null };
+ interface Props {
+  user?: User & { details?: UserDetails & { cities?: Cities & { Countries?: Countries } | null } | null };
 }
 
 const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
@@ -82,6 +82,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
    //values
 
    const [IdCountry, setIdCountry] = useState<string | null>(user?.details?.cities?.Countries?.id ?? null);
+   const [NameCountry, setNameCountry] = useState<string | null>(user?.details?.cities?.Countries?.name ?? null);
 
    const actualNameCity = user?.details?.cities?.name;
  
@@ -104,10 +105,11 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
    const [newCity, setNewCity] = useState<null | string>(null)
 
    const NewCityApiGoogle = (newCity: string) => {
-    const apiKey = "AIzaSyDNVgr426RJc9xj2Jwbw1_ng6dqW83nfrU";
-    const apiUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(newCity)}&key=${apiKey}`;
+    const city = newCity || ""; 
+    const country = NameCountry || "";
+    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
+    const apiUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(city + ' ' + country)}&key=${apiKey}`;
   
-    console.log(newCity)
     return fetch(apiUrl)
       .then((response) => response.json())
       .then((data) => {
@@ -117,8 +119,6 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
           const location = result.geometry.location;
           const latitude = location.lat;
           const longitude = location.lng;
-
-          console.log(latitude)
   
           return { formattedAddress, latitude, longitude };
         } else {
@@ -143,8 +143,6 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
     if (newCity && IdCountry) {
       try {
         const NewData = await NewCityApiGoogle(newCity); 
-        console.log(newCity)
-        console.log(NewData)
   
         const createdCity = await saveFn.mutateAsync({
           name: NewData.formattedAddress,
@@ -182,7 +180,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
           value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
         }
       })
-    }).catch((err) => toggleToast(err as string)).finally(()=> window.location.reload())
+    }).catch((err) => toggleToast(err as string)).finally(()=>  window.location.reload())
 
   };
 
@@ -208,9 +206,11 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   const updateEmail = (val: string) => {
     dispatch({ type: 'change_email', email: val });
   };
+  console.log(user)
 
   const updateCountry = (event: React.SyntheticEvent, newValue: Countries | null) => {
     setIdCountry(newValue?.id ?? '')
+    setNameCountry(newValue?.name ?? '')
     setCityValue('')
   };
 
@@ -222,7 +222,6 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
       setSelectedCityId(selectedCity.id);
       setNewCity(null);
     } else {
-      setSelectedCityId(null);
       actualNameCity !== value && setNewCity(value);
     }
   };
@@ -244,7 +243,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         title={t('email')}
         type={'email'}
         required
-        defaultValue={state?.email ?? ''}
+        defaultValue={user?.email ?? ''}
         onChange={updateEmail}
       />
       <InputText
@@ -252,7 +251,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         id={'user-firstName-inpt'}
         title={t('name')}
         type={'text'}
-        defaultValue={state?.details?.firstName ?? ''}
+        defaultValue={user?.details?.firstName ?? ''}
         onChange={updateName}
       />
       <InputText
@@ -260,7 +259,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         id={'user-firstLastName-inpt'}
         title={t('lastname')}
         type={'text'}
-        defaultValue={state?.details?.firstLastName ?? ''}
+        defaultValue={user?.details?.firstLastName ?? ''}
         onChange={updateFirstLastName}
       />
       <InputText
@@ -268,7 +267,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         id={'user-secondLastName-inpt'}
         title={t('second-lastname')}
         type={'text'}
-        defaultValue={state?.details?.secondLastName ?? ''}
+        defaultValue={user?.details?.secondLastName ?? ''}
         onChange={updateSecondLastName}
       />
       

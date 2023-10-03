@@ -5,7 +5,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { type ReactElement, lazy, useState, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
-
 import Layout from '@/layout/index';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
@@ -54,6 +53,7 @@ const Edit = () => {
 
   const { data: userData, isLoading, error } = api.users.get.useQuery({ id: session?.user.id! });
 
+
   if (error) {
     router.push('/notFound').catch((err) => console.error(err));
   }
@@ -61,7 +61,7 @@ const Edit = () => {
   if (isLoading) {
     return <Loader />;
   }
-
+console.log(userData)
   return (
     <>
       <div className="flex justify-center">

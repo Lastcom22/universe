@@ -11,7 +11,7 @@ import Button from '@/components/ui-component/Button';
 const Loader = lazy(() => import('@/components/ui-component/Loader'));
 
 interface Props {
-  user?: User & { details: UserDetails & { cities: Cities & { Countries: Countries } } | null };
+  user?: User & { details: UserDetails & { cities: Cities & { Countries: Countries } | null } | null };
 }
 
 const LanguageSelector = ({ user }: Props) => {
@@ -36,7 +36,7 @@ const LanguageSelector = ({ user }: Props) => {
         id: user!.id,
         details: {
           language: selectedLanguage,
-          cityId: user?.details?.cities.id ?? ''
+          cityId: user?.details?.cities?.id ?? ''
         }
       });
     }
