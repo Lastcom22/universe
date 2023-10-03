@@ -65,7 +65,7 @@ function reducer(state: UserState, action: StateAction) {
 }
 
  interface Props {
-  user?: User & { details?: UserDetails & { cities?: Cities & { Countries?: Countries } | null } | null };
+  user?: User & { details?: UserDetails & { cities?: Cities & { Countries?: Countries | null } | null } | null };
 }
 
 const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
