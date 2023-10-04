@@ -48,6 +48,23 @@ const AdminViewUser = ({
   const pathname = usePathname();
   const update = api.users.update.useMutation();
 
+  const addPoints = api.users.addPoints.useMutation();
+
+  const addKarmas = (type: string) =>{
+    addPoints
+     .mutateAsync({
+      id: user.id,
+      type: type
+    }).then(() => {
+      router.reload();
+    })
+    .catch((err) => {
+      console.error(err);
+    });
+  }
+
+console.log(addPoints)
+
   const roleOptions = useMemo(() => roles.map((role) => ({ id: role.id, label: role.name })), [roles]);
 
   const doBlock = (block = true) => {
@@ -63,6 +80,9 @@ const AdminViewUser = ({
         console.error(err);
       });
   };
+  
+
+  
   const doAnonymize = (anonymous = true) => {
     update
       .mutateAsync({
@@ -127,13 +147,13 @@ const AdminViewUser = ({
         <Button
           label={t('reward')}
           onClick={() => {
-            console.log('reward');
+            addKarmas('k-reward')
           }}
         />
         <Button
           label={t('penalize')}
           onClick={() => {
-            console.log('penalize');
+            addKarmas('k-penalty')
           }}
         />
       </div>
