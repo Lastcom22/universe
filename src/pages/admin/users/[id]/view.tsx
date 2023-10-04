@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
@@ -50,20 +50,21 @@ const AdminViewUser = ({
 
   const addPoints = api.users.addPoints.useMutation();
 
-  const addKarmas = (type: string) =>{
+  const addKarmas = (type: string) => {
     addPoints
-     .mutateAsync({
-      id: user.id,
-      type: type
-    }).then(() => {
-      router.reload();
-    })
-    .catch((err) => {
-      console.error(err);
-    });
-  }
+      .mutateAsync({
+        id: user.id,
+        type: type
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
 
-console.log(addPoints)
+  console.log(addPoints);
 
   const roleOptions = useMemo(() => roles.map((role) => ({ id: role.id, label: role.name })), [roles]);
 
@@ -80,9 +81,7 @@ console.log(addPoints)
         console.error(err);
       });
   };
-  
 
-  
   const doAnonymize = (anonymous = true) => {
     update
       .mutateAsync({
@@ -117,7 +116,7 @@ console.log(addPoints)
 
   const selectedCategoriesIds = useMemo(() => data.categories.map((c) => c.id), [data.categories]);
   const filteredCategories = useMemo(
-    () => categories.filter((c) => !selectedCategoriesIds.includes(c.id)).map((c) => ({id: c.id, label: c.name})),
+    () => categories.filter((c) => !selectedCategoriesIds.includes(c.id)).map((c) => ({ id: c.id, label: c.name })),
     [selectedCategoriesIds, categories]
   );
 
@@ -126,36 +125,52 @@ console.log(addPoints)
       <div className="flex w-full justify-end gap-2">
         {!isUpdating ? (
           <Button
-            label={t('edit')}
+            className="border border-solid border-blue-500"
             onClick={() => {
               setIsUpdating(true);
             }}
-          />
+          >
+            {t('edit')}
+          </Button>
         ) : (
-          <Button label={t('save')} onClick={save} />
+          <Button className="border border-solid border-blue-500" onClick={save}>
+            {t('edit')}
+          </Button>
         )}
         {!user.isBlocked ? (
-          <Button label={t('block')} onClick={() => doBlock()} />
+          <Button className="border border-solid border-blue-500" onClick={() => doBlock()}>
+            {t('block')}
+          </Button>
         ) : (
-          <Button label={t('unblock')} onClick={() => doBlock(false)} />
+          <Button className="border border-solid border-blue-500" onClick={() => doBlock(false)}>
+            {t('unblock')}
+          </Button>
         )}
         {!user.anonymous ? (
-          <Button label={t('anonymize')} onClick={() => doAnonymize()} />
+          <Button className="border border-solid border-blue-500" onClick={() => doAnonymize()}>
+            {t('anonymize')}
+          </Button>
         ) : (
-          <Button label={t('unanonymize')} onClick={() => doAnonymize(false)} />
+          <Button className="border border-solid border-blue-500" onClick={() => doAnonymize(false)}>
+            {t('unanonymize')}
+          </Button>
         )}
         <Button
-          label={t('reward')}
+          className="border border-solid border-blue-500"
           onClick={() => {
-            addKarmas('k-reward')
+            addKarmas('k-reward');
           }}
-        />
+        >
+          {t('reward')}
+        </Button>
         <Button
-          label={t('penalize')}
+          className="border border-solid border-blue-500"
           onClick={() => {
-            addKarmas('k-penalty')
+            addKarmas('k-penalty');
           }}
-        />
+        >
+          {t('penalize')}
+        </Button>
       </div>
       <div className="w-full rounded bg-white p-5 shadow-md">
         <h2 className="mb-6">{t('details')}</h2>
@@ -165,7 +180,7 @@ console.log(addPoints)
           <AvatarEntry label={'avatar'} value={user.details?.image ?? user.image} />
           <hr />
           <SelectEntry
-            label="role"
+            label={"role"}
             options={roleOptions}
             value={data.roleId ?? null}
             editing={isUpdating}
@@ -200,6 +215,8 @@ console.log(addPoints)
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'email'} value={user.email} />
           <hr className=" " />
+          <TextEntry namespace={'AdminUsers'} label={'karma'} value={user.totalKarma} />
+          <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'ideas'} value={user.ideas.length} />
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'comments'} value={user.Comment.length} />
@@ -211,17 +228,17 @@ console.log(addPoints)
             id=""
             disabled={!isUpdating}
             multiple
-            onChange={(_, val) => {            
+            onChange={(_, val) => {
               if (val && Array.isArray(val)) {
                 setData((prev) => ({ ...prev, categories: val }));
-              }  
+              }
             }}
             options={filteredCategories.map((c) => {
               return { id: c.id, label: c.label };
             })}
             title={t('expert_of')}
             onDelete={(val) => {
-              if (isUpdating){
+              if (isUpdating) {
                 setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
               }
             }}
@@ -273,7 +290,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
   const roles = await prisma.role.findMany();
-  const categories = await prisma.category.findMany({where: {active: true}});
+  const categories = await prisma.category.findMany({ where: { active: true } });
 
   return {
     props: {
@@ -291,8 +308,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ideas: user.ideas.map((i) => ({
           ...i,
           createdAt: i.createdAt.getTime(),
-          updatedAt: i.updatedAt.getTime()   
-        })),
+          updatedAt: i.updatedAt.getTime()
+        }))
       }
     }
   };

@@ -21,15 +21,6 @@ const zRelatedFilter = {
     .optional()
 };
 
-export const addkarma = createTRPCRouter({ 
-  addPoints: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.$transaction(async (tx) => {
-      await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
-    })
-    
-  })
-
- })
 export const usersRouter = createTRPCRouter({
   getAll: protectedProcedure
     .input(
