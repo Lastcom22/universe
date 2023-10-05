@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
-
+import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 
@@ -185,6 +185,13 @@ export const usersRouter = createTRPCRouter({
         }
       }
     });
+  }),
+  addPoints: protectedProcedure.input(z.object({id: z.string(),type: z.string()})).mutation(({ ctx, input }) => {
+    const {id, type} = input;
+    return ctx.prisma.$transaction(async (tx) => {
+      await addKarmaPoints(tx, id, type);
+    })
+    
   }),
   update: protectedProcedure
     .input(

@@ -374,6 +374,9 @@ export const ideasRouter = createTRPCRouter({
         if (authors.length == 0) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
         }
+        if (data.attachments?.length !== 0){
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-attach-file');
+        }
         if (contestId) {
 
           await tx.ideaToContest.create({
@@ -600,6 +603,8 @@ export const ideasRouter = createTRPCRouter({
           ideaId: id,
           userId: ctx.session.user.id
         });
+
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-edit-idea');
 
         await createNotification({
           tx: tx,
