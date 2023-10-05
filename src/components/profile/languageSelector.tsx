@@ -10,6 +10,7 @@ import Button from '@/components/ui-component/Button';
 
 const Loader = lazy(() => import('@/components/ui-component/Loader'));
 
+
 interface Props {
   user?: User & { details?: UserDetails & { cities?: Cities & { Countries?: Countries | null } | null } | null };
 }
@@ -18,7 +19,7 @@ const LanguageSelector = ({ user }: Props) => {
   const t = useTranslations('Edit');
   const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? '');
   const router = useRouter();
-  const {data:languages} = api.language.getAll.useQuery();
+  const { data: languages } = api.language.getAll.useQuery();
   const updateUser = api.users.update.useMutation();
 
   useEffect(() => {
