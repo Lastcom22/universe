@@ -1,19 +1,17 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { ExpertFormType, PrismaClient } from '@prisma/client';
-import karmaPoints from './data/karmaPoints.json'
+import karmaPoints from './data/karmaPoints.json';
 const prisma = new PrismaClient();
 
 const createKarma = async () => {
-  const formattedKarma = karmaPoints.map(({id, ...k}) => k)
+  const formattedKarma = karmaPoints.map(({ id, ...k }) => k);
   await prisma.karma.createMany({
     data: formattedKarma,
     skipDuplicates: true
-  })
-}
+  });
+};
 
 async function main() {
-
-
   const adminPermissions = [
     {
       identifier: 'view_notification',
@@ -301,11 +299,10 @@ async function main() {
       ideaId: ideaConcurso.id,
       contestId: contest.id
     }
-  })
+  });
 
+  await createKarma();
 
-  await createKarma()
-  
   const widgets = await prisma.widget.createMany({
     data: [
       {
@@ -341,7 +338,7 @@ async function main() {
         label: 'approvedIdeas'
       }
     ]
-  }) 
+  });
 
   const homePageCMS = await prisma.page.create({
     data: {
@@ -350,8 +347,53 @@ async function main() {
     }
   });
 
+  const coutriesAll = await prisma.countries.createMany({
+    data: [
+      {
+        name: 'Afghanistan',
+        code: 'AF'
+      },
+      {
+        name: 'Albania',
+        code: 'AL'
+      },
+      {
+        name: 'Algeria',
+        code: 'DZ'
+      },
+      {
+        name: 'Andorra',
+        code: 'AD'
+      },
+      {
+        name: 'Angola',
+        code: 'AO'
+      },
+      {
+        name: 'Antigua and Barbuda',
+        code: 'AG'
+      },
+      {
+        name: 'Argentina',
+        code: 'AR'
+      },
+      {
+        name: 'El Salvador',
+        code: 'SV'
+      },
+      {
+        name: 'España',
+        code: 'ES'
+      },
+      {
+        name: 'Portugal',
+        code: 'PO'
+      }
+    ]
+  });
+
   await prisma.$transaction(async (tx) => {
-    const techForm = await tx.expertForm.create({ data: { type: ExpertFormType.TECH, name: "Evaluación técnica" } });
+    const techForm = await tx.expertForm.create({ data: { type: ExpertFormType.TECH, name: 'Evaluación técnica' } });
     const strategyAlign = await tx.expertFormQuestion.create({
       data: {
         name: 'Alineamiento estratégico',
@@ -404,7 +446,7 @@ async function main() {
       }
     });
 
-    const viabilityForm = await tx.expertForm.create({ data: { type: ExpertFormType.VIABILITY, name: "Viability Questionnaire" } });
+    const viabilityForm = await tx.expertForm.create({ data: { type: ExpertFormType.VIABILITY, name: 'Viability Questionnaire' } });
     const cost = await tx.expertFormQuestion.create({
       data: {
         name: 'Coste',

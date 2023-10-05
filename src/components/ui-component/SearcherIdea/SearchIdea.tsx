@@ -17,15 +17,18 @@ import type {
   IdeaToContest,
   ValueExtraField
 } from '@prisma/client';
-import { IconButton } from '@mui/material';
+import { IconButton, Collapse } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { faMapLocation } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
 import InputText from '@/components/ui-component/InputText';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import Mapa from './IdeasMap';
+import Button from '../Button';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -117,6 +120,8 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   const [filters, setFilters] = useState<IdeaWhereInput[]>(appliedFilters);
   const [filteringFields, setFilteringFields] = useState(getFilteringFieldsFromApplied(appliedFilters));
   const [order, setOrder] = useState<OrderBy>(orderOptions[urlOrder]!);
+
+  const [openMap, setOpenMap] = useState(false);
 
   const filteredIdeas = useMemo(() => details?.filter(ideaContainsText(searchField)).sort(sortIdeas(order)), [details, order, searchField]);
 
@@ -222,9 +227,11 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             label={t('filter_status')}
           />
         </div>
-        <div className="mb-8 grid grid-cols-3 max-sm:grid-cols-1">
+        <div className="mb-8 grid grid-cols-4 max-sm:grid-cols-1">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
-
+          <div className="p-9 ">
+          <Button classButton='text-white' onClick={()=> setOpenMap(!openMap)} primary iconRight={faMapLocation} type="submit" label={openMap ? t('closeMap'): (t('openMap'))} />
+          </div>
           <div className="flex gap-0">
             <InputText
               ref={textSearchInputRef}
@@ -257,6 +264,11 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             />
           </div>
         </div>
+        <Collapse in={openMap}>
+        <div className='my-6'>
+        <Mapa />
+        </div>
+        </Collapse>
         {loading && <>...</>}
         {!loading && <SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />}
       </div>

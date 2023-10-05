@@ -6,6 +6,34 @@ export const citiesRouter = createTRPCRouter({
     return ctx.prisma.cities.findMany();
   }),
 
+  getCityByCountryId: protectedProcedure.input(z.string()).query(({ ctx, input }) => {
+    return ctx.prisma.cities.findMany({
+      where: {
+        Countries: {
+          id: input,
+        },
+      },
+    });
+    }),
+
+    getCityById: protectedProcedure.input(z.string()).query(({ ctx, input }) => {
+      return ctx.prisma.cities.findFirst({
+        where: {
+          userDetails: {
+            some: {
+              id: {
+                in: input,
+              },
+            },
+          },
+        },
+        include: { 
+          Countries: true,
+        }
+      });
+    }),
+
+
   create: protectedProcedure.input(z.object({
     name: z.string(),
     country: z.string(),
@@ -15,7 +43,7 @@ export const citiesRouter = createTRPCRouter({
     return ctx.prisma.cities.create({
       data: {
         name: input.name,
-        country: input.country,
+         Countries: { connect: { id: input.country } },
         latitude: input.latitude,
         longitude: input.longitude,
       }

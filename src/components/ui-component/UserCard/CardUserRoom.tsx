@@ -1,4 +1,4 @@
-import type { User, Idea, UserDetails } from '@prisma/client';
+import type { User, Idea, UserDetails } from "@prisma/client";
 import NameWithInitial from '../NameWithInitial';
 import { Divider, Button } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -23,6 +23,9 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom, checkP
   const t = useTranslations('ListUser');
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
   const leaveRoom = api.room.leaveRoom.useMutation();
+
+  const { data: cities } = api.cities.getCityById.useQuery(user.details?.id ?? '');
+
 
   const updateLeaveRoom = () => {
     const confirmed = window.confirm(t('confirm'));
@@ -58,7 +61,7 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom, checkP
         </Link>
         <hr className="absolute left-24 top-16 mt-2 w-1/2" />
         <div className="">
-          <p className="label-text-xs absolute bottom-8 left-24">{user.details?.country}</p>
+          <p className="label-text-xs absolute bottom-8 left-24">{cities?.name ?? ''}</p>
           {isUserRoom && checkPermissionAd ? (
             <>
               <Divider className="mt-2" />

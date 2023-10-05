@@ -7,6 +7,7 @@ import { lifeCycleGroupRouter } from "./routers/lifeCycleGroups";
 import { ideaToUserRouter } from "./routers/ideasToUsers";
 import { commentRouter } from './routers/comments';
 import { categoryRouter } from "./routers/categories"
+import { coutriesRouter } from "./routers/countries";
 import { languageRouter } from "./routers/languages"
 import { tagRouter } from "./routers/tags"
 import { followsRouter } from "./routers/follows";
@@ -50,6 +51,7 @@ export const appRouter = createTRPCRouter({
   role: roleRouter,
   permission: permissionRouter,
   pages: pageRouter,
+  countries: coutriesRouter,
   userDetails: userDetailsRouter,
   ideaExtraField: ideaExtraFieldRouter,
   valueExtraField: valueExtraFieldRouter,
