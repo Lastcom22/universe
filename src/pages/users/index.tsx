@@ -18,7 +18,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
 };
 
 
-Page.messages = ['List', 'ListUser', ...Layout.messages];
+Page.messages = ['List', 'ListUser','Pagination', ...Layout.messages];
 
 export default Page;
 
