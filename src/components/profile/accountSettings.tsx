@@ -140,9 +140,16 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   }, [valuesExtraFromIdeas, userExtraFields])
 
   const doSeveNewCity = async () => {
+    
     if (newCity && IdCountry) {
-      try {
-        const NewData = await NewCityApiGoogle(newCity); 
+      const NewData = await NewCityApiGoogle(newCity); 
+     const newCt = cities?.find((city) => city.name.toUpperCase() === NewData.formattedAddress.toUpperCase());
+      if (newCt){
+        doSave();
+        return null;
+      }
+     try {
+       
   
         const createdCity = await saveFn.mutateAsync({
           name: NewData.formattedAddress,
@@ -274,12 +281,10 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
       <TitleRequired id='user-country-inpt' title={t('country')} required />
       <Autocomplete
         id="country-select-demo"
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         value={dataCountries?.find((country) => country.id === IdCountry) ?? null}
         options={dataCountries ?? []}
         sx={{mb:2}}
         autoHighlight
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
         getOptionLabel={(option) => option.name}
         onChange={updateCountry}
         renderOption={(props, option) => (
