@@ -61,25 +61,25 @@ const Edit = () => {
   if (isLoading) {
     return <Loader />;
   }
-console.log(userData)
+  console.log(userData)
   return (
     <>
       <div className="flex justify-center">
-          <div className="w-1/2 rounded shadow-md bg-white border p-5">
-            <ul className="mb-5 flex list-none">
-              <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
-              <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
-              <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
-            </ul>
-            <div className="w-full">
-              <Suspense>
-                {section === 'account' && <AccountSettings user={userData} />}
-                {section === 'profile' && <ProfileConfig user={userData} />}
-                {section === 'language' && <LanguageSelector user={userData} />}
-              </Suspense>
-            </div>
+        <div className="w-full sm:w-1/2 rounded shadow-md bg-white border p-5">
+          <ul className="mb-5 flex list-none">
+            <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
+            <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
+            <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
+          </ul>
+          <div className="w-full">
+            <Suspense>
+              {section === 'account' && <AccountSettings user={userData} />}
+              {section === 'profile' && <ProfileConfig user={userData} />}
+              {section === 'language' && <LanguageSelector user={userData} />}
+            </Suspense>
           </div>
         </div>
+      </div>
     </>
   );
 };
