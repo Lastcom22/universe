@@ -331,7 +331,7 @@ const UpdateContest = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className="flex justify-center">
-            <div className="w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
               <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
                 {languageData
                   ?.filter((x) => languageIds.includes(x.id))
