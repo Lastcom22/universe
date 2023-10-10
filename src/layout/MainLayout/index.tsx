@@ -30,9 +30,6 @@ const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
         <div className='flex justify-end w-1/12'>
           <Button classButton='max-sm:hidden' label={t("share_idea")} onClick={() => { router.push('/ideas/activity-choose').catch((err) => console.log(err)) }} />
         </div>
-
-
-
         <div className='w-full flex justify-center lg:hidden '>
           <SubMenuMobile list={list} />
         </div>
@@ -77,7 +74,7 @@ const MainLayout = ({
           <div className="container mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 py-16">
 
             <div className='w-full'>
-              <div className="mt-16">{children}</div>
+            <div className="mt-8">{children}</div>
             </div>
 
           </div>

@@ -780,6 +780,14 @@
     "tags": "Tags de las ideas"
   },
   "ListUser": {
+    "filters": {
+      "24h": "24 horas",
+      "7day": "7 dias",
+      "30day": "30 dias",
+      "innovative": "Mostrar solo innovadores",
+      "forDate": "Por Fechas",
+      "forTypeUser": "Por tipo de usuario"
+    },
     "ideas": "Ideas publicadas: ",
     "users": "Usuarios",
     "buttonDeleteRoom": "Expulsar de la sala",

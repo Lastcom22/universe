@@ -1,6 +1,7 @@
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import RoomDetail from '@/components/ui-component/RoomDetail';
 import RoomSideBar from '@/components/ui-component/RoomSideBar';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import type { Room, User, Contest, RoomToLanguage, ContestToLanguage } from '@prisma/client';
@@ -10,6 +11,7 @@ import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
 import { useTranslations } from 'next-intl';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
+import NotAuthorized from '../ui-component/NotAuthorized';
 
 export type RoomProps = Room & {
   ideas: IdeaView[];
@@ -18,20 +20,29 @@ export type RoomProps = Room & {
   roomInfo: RoomToLanguage[];
 };
 
-const ViewRoom = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLanguageProps) => {
+const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('ViewRoom');
 
   const roomId = router.query.id as string;
   const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
+  const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
   const { data: roomData, isLoading, refetch } = api.room.get.useQuery({ id: roomId });
 
-  if (isLoading) {
+  const isAllowed = checkPermission('view_room');
+
+  const isUserInRoom = roomData?.users.some((x) => x.id === user?.id);
+
+  if (isLoading || isLoadingUser) {
     return <Loader />;
   }
   if (!roomData) {
     toggleToast('error_getting_room');
     return null;
+  }
+  
+  if (!isUserInRoom && !isAllowed) {
+    return <NotAuthorized />;
   }
 
   return (
@@ -59,4 +70,4 @@ const ViewRoom = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLangua
   );
 };
 
-export default withSnackbar(withLanguage(ViewRoom));
+export default withSnackbar(withPermission(withLanguage(ViewRoom)));
