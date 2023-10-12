@@ -224,7 +224,7 @@ export const usersRouter = createTRPCRouter({
             firstName: z.string().optional(),
             firstLastName: z.string().optional(),
             secondLastName: z.string().optional(),
-            cityId: z.string(),
+            cityId: z.string().optional(),
             language: z.string().optional()
           })
           .optional()

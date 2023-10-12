@@ -25,6 +25,7 @@ import RadioButtons from '@/components/ui-component/RadioButtons';
 import { FILETYPES_DOC } from '@/utils/config';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
@@ -38,8 +39,9 @@ const CreateContest = ({
   toggleToast,
   uploadFn,
   checkPermission,
-  getLanguageId
-}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+  getLanguageId,
+  sendNotifications
+}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('Contest');
 
   const router = useRouter();
@@ -190,7 +192,10 @@ const CreateContest = ({
         })
         .then((contest) => router.push(`/contests/${contest.id}/view`))
         .catch((err) => console.log(err))
-        .finally(() => setLoading(false));
+        .finally(() => {
+          setLoading(false);
+          sendNotifications();
+        });
     } else {
       toggleToast(t('create_contest_error'));
       console.log({ withImageSuccess, withLegalBasesSuccess });
@@ -307,6 +312,7 @@ const CreateContest = ({
                       />
                     );
                   })}
+                  
                 {languageOptions.length > 0 && (
                   <IconButton onClick={handleClick}>
                     <AddIcon />
@@ -479,4 +485,4 @@ const CreateContest = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withLanguage(CreateContest))));
+export default withSnackbar(withUploadFile(withPermission(withNotification(withLanguage(CreateContest)))));

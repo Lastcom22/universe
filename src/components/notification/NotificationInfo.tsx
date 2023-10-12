@@ -1,13 +1,12 @@
-import { Collapse } from '@mui/material';
-import { useState } from 'react';
-import TitleRequired from '../ui-component/TitleRequired';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
+import { Collapse, TextareaAutosize, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
-import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import parse from 'html-react-parser';
+import CodeIcon from '@mui/icons-material/Code';
+import TitleRequired from '../ui-component/TitleRequired';
+import { useState } from 'react';
 
 export type NotificationLanguageInputInfo = {
   languageId: string;
@@ -22,8 +21,7 @@ export type NotificationLanguageInputInfo = {
 const NotificationInfo = ({
   language,
   info,
-  manageValues,
-  removeLanguage
+  manageValues
 }: {
   language: Language;
   info?: NotificationLanguageInputInfo;
@@ -40,29 +38,18 @@ const NotificationInfo = ({
     subject?: string;
     link?: string;
   }) => void;
-  removeLanguage: (id: string) => void;
 }) => {
   const t = useTranslations('Notification');
-  const [open, setOpen] = useState(false);
+  const [viewing, setViewing] = useState<string | null>('code');
+
+  const handleViewing = (event: React.MouseEvent<HTMLElement>, newViewing: string | null) => {
+    setViewing(newViewing);
+  };
 
   return (
     <>
-      <div
-        className="flex-2 flex cursor-pointer items-center justify-between"
-        onClick={() => {
-          setOpen(!open);
-        }}
-      >
-        <TitleRequired id={`language-${language.id}`} title={language.name} required={false} />
-        <button
-          onClick={() => removeLanguage(language.id)}
-          className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-secondary bg-white transition-colors duration-150"
-        >
-          <FontAwesomeIcon icon={faTrash as IconProp} size="xs" />
-        </button>
-      </div>
-
-      <Collapse in={open} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4">
+      <TitleRequired id={`language-${language.id}`} title={language.name} required={false} />
+      <Collapse in={true} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 px-4 py-1">
         <InputText
           title={t('subject.title')}
           required={true}
@@ -99,18 +86,27 @@ const NotificationInfo = ({
           selectorContainer={t('text.description')}
           textValue={info?.info.defaultText}
         />
-        <SimpleTextInput
-          title={t('email.title')}
-          required={true}
-          theme="snow"
-          changeText={(val: string) => {
-            manageValues({ langId: language.id, email: val });
-          }}
-          id={`create-notification-email-${language.id}`}
-          placeholder={t('email.description')}
-          selectorContainer={t('email.description')}
-          textValue={info?.info.defaultEmailText}
-        />
+        <ToggleButtonGroup value={viewing} exclusive onChange={handleViewing} aria-label="text alignment">
+                <ToggleButton value="code" aria-label="view code" className={`${viewing === 'code' ? 'bg-slate-500' : ''}`}>
+                  <CodeIcon />
+                </ToggleButton>
+              </ToggleButtonGroup>
+
+        {viewing === 'code' && (
+          <>
+            <TitleRequired title={t('email.title')} required={true} />
+            <TextareaAutosize
+              style={{fontSize: '14px'}}
+              value={info?.info.defaultEmailText}
+              className={`my-2 block w-full rounded-md border-2 border-[#ccc] p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
+              onChange={(ev) => {
+                manageValues({ langId: language.id, email: ev.target.value });
+              }}
+            />
+            <p className="text-right text-[10px] text-primary">{t('email.description')}</p>
+          </>
+        )}
+        {viewing !== 'code' && parse(info?.info.defaultEmailText ?? '')}
       </Collapse>
     </>
   );

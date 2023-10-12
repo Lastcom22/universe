@@ -30,7 +30,7 @@ const AllNotifications = () => {
             {notifications.map((notification) => (
               <div key={notification.id} className="flex rounded-md border-b p-2">
                 <div
-                  className="flex cursor-pointer hover:text-secondary"
+                  className="cursor-pointer hover:text-secondary"
                   onClick={() => goToNotificationObject({ id: notification.id, link: notification.link })}
                 >
                   {parse(notification.text)}

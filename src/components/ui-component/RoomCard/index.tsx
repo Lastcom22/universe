@@ -10,14 +10,14 @@ import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Button from '../Button';
 import { useRouter } from 'next/router';
 import { type WithLanguageProps } from '@/hof/withLanguage';
-
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { useMemo, useState } from 'react';
 import { useSession } from "next-auth/react";
 import { RoomAccess, type RoomInvitation } from "@prisma/client";
 import { api } from "@/utils/api";
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
-const RoomCard = ({ room, invitations, getLanguageId, checkPermission }: { room: RoomProps, invitations?: RoomInvitation[] } & WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
+const RoomCard = ({ room, invitations, getLanguageId, checkPermission, sendNotifications }: { room: RoomProps, invitations?: RoomInvitation[] } & WithSnackbarProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
     const router = useRouter();
     const t = useTranslations('RoomList');
     const { data: userSession } = useSession();
@@ -47,7 +47,10 @@ const RoomCard = ({ room, invitations, getLanguageId, checkPermission }: { room:
             userId: userId,
             type: RoomAccess.PETITION
         })
-            .then(() => setPetitionButton(true))
+            .then(() => {
+                setPetitionButton(true)
+                sendNotifications()
+            })
             .catch((err) => console.log(err))
     }
 
@@ -90,4 +93,4 @@ const RoomCard = ({ room, invitations, getLanguageId, checkPermission }: { room:
     )
 };
 
-export default withSnackbar(withPermission(RoomCard));
+export default withSnackbar(withPermission(withNotification(RoomCard)));

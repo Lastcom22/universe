@@ -97,7 +97,18 @@ const CreateNotification = ({
       { value: NotificationCode.RoomMembershipForYouAdded, text: NotificationCode.RoomMembershipForYouAdded },
       { value: NotificationCode.UpdateIdeaByFollowed, text: NotificationCode.UpdateIdeaByFollowed },
       { value: NotificationCode.UpdateIdeaForSubscriber, text: NotificationCode.UpdateIdeaForSubscriber },
-      { value: NotificationCode.UpdateIdeaForExperts, text: NotificationCode.UpdateIdeaForExperts }
+      { value: NotificationCode.CreateIdea, text: NotificationCode.CreateIdea },
+      { value: NotificationCode.ContestInit, text: NotificationCode.ContestInit },
+      { value: NotificationCode.IdeaDuplicate, text: NotificationCode.IdeaDuplicate },
+      { value: NotificationCode.HalfOfTheParticipationPhaseContest, text: NotificationCode.HalfOfTheParticipationPhaseContest },
+      { value: NotificationCode.InitVotingContest, text: NotificationCode.InitVotingContest },
+      { value: NotificationCode.AdvanceNoticeAtTheEndOfTheContest, text: NotificationCode.AdvanceNoticeAtTheEndOfTheContest },
+      { value: NotificationCode.InitDeliberationInContest, text: NotificationCode.InitDeliberationInContest },
+      { value: NotificationCode.NoticePriorToStartContest, text: NotificationCode.NoticePriorToStartContest },
+      { value: NotificationCode.DateEndContest, text: NotificationCode.DateEndContest },
+      { value: NotificationCode.ChangeLifeCycleInIdea, text: NotificationCode.ChangeLifeCycleInIdea },
+      { value: NotificationCode.AddedYouToARoom, text: NotificationCode.AddedYouToARoom },
+      { value: NotificationCode.ExpelledYouFromARoom, text: NotificationCode.ExpelledYouFromARoom },
     ];
   }, []);
 

@@ -45,7 +45,6 @@ const ListUsers = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPer
             return <CardUserRoom 
             key={`user-${user.id}`} 
             user={user} 
-            isUserRoom={true} 
             meUser={user.id === meUser?.id} 
             idRoom={roomId}
             checkPermissionAd={isAllowed}
