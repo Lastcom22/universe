@@ -823,7 +823,7 @@
       "description": "Escribe link sin el host"
     },
     "text": {
-      "title": "Texto",
+      "title": "Texto en perfil",
       "description": "Escribe el texto de la notificación"
     },
     "email": {
