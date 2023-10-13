@@ -119,7 +119,10 @@
       "status": "by status",
       "location": "by location",
       "contest": "by contest",
-      "tags": "by tags"
+      "tags": "by tags",
+      "24h": "24 hours",
+      "7day": "7 days",
+      "30day": "30 days"
 
 
     },
