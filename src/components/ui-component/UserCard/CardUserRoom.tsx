@@ -1,4 +1,4 @@
-import type { User, Idea, UserDetails } from '@prisma/client';
+import type { User, Idea, UserDetails, Cities, Countries } from '@prisma/client';
 import NameWithInitial from '../NameWithInitial';
 import { Divider, Button } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -11,7 +11,7 @@ import React from 'react';
 export interface UserCardProps {
   user: User & {
     ideas: Idea[];
-    details: UserDetails | null;
+    details?: UserDetails & { cities?: Cities & { Countries?: Countries | null } | null } | null ;
   };
   meUser?: boolean;
   idRoom?: string;
@@ -61,7 +61,7 @@ const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, refetch
         </Link>
         <hr className="absolute left-24 top-16 mt-2 w-1/2" />
         <div className="">
-          <p className="label-text-xs absolute bottom-8 left-24">{user.details?.country}</p>
+          <p className="label-text-xs absolute bottom-8 left-24">{user.details?.cities?.Countries?.name}</p>
           {checkPermissionAd ? (
             <>
               <Divider className="mt-2" />
