@@ -138,7 +138,15 @@ export const roomRouter = createTRPCRouter({
                 active: true
               }
             },
-            details: true
+            details: {
+              include:{
+                cities: {
+                  include: {
+                    Countries: true
+                  }
+                }
+              }
+            }
           }
         },
         contest: {
