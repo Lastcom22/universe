@@ -23,9 +23,7 @@ export const ideasRouter = createTRPCRouter({
             }
           }
         },
-
         ideaInfo: true
-
       }
 
     });
@@ -413,11 +411,52 @@ export const ideasRouter = createTRPCRouter({
         if (roomId) {
           await createNotification({
             tx: tx,
+            usersID: [ctx.session.user.id],
             notificationCodes: [NotificationCode.CreateIdeaInRoom],
-            objectId: roomId,
-            objectType: 'room'
+            objectId: ideaCreated.id,
+            objectType: 'idea',
+            secondObjectId: roomId,
+            secondObjectType: 'room'
+          });
+        }else if(contestId){
+          await createNotification({
+            tx: tx,
+            usersID: [ctx.session.user.id],
+            notificationCodes: [NotificationCode.IdeaInContest],
+            objectId: ideaCreated.id,
+            objectType: 'idea',
+            secondObjectId: contestId,
+            secondObjectType: 'contest'
+          });
+        }else {
+          await createNotification({
+            tx: tx,
+            usersID:[ctx.session.user.id],
+            notificationCodes: [NotificationCode.CreateIdea],
+            objectType: 'idea',
+            objectId: ideaCreated.id
           });
         }
+        //notificacion a expertos
+        const UserExperts = await ctx.prisma.user.findMany({
+          where: {
+             categories: {
+              some: {
+                id: ideaCreated.categoryId
+              }
+             }
+          }
+      });
+
+      const expertsIds = UserExperts.map((experts) => experts.id);
+        await createNotification({
+          tx: tx,
+          usersID: expertsIds,
+          notificationCodes: [NotificationCode.expertEvaluationScope],
+          objectType: 'idea',
+          objectId: ideaCreated.id
+        });
+
         await tx.valueExtraField.createMany({
           data: listExtraFields.map((data) => {
             return {
@@ -590,6 +629,13 @@ export const ideasRouter = createTRPCRouter({
           // if the contribution is written by s/else and is my idea
           if (contribution.userId !== oldIdea?.createdById && oldIdea?.createdById === ctx.session.user.id) {
             await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-accept-other-contribution');
+            await createNotification({
+              tx: tx,
+              usersID: [contribution.userId],
+              notificationCodes: [NotificationCode.AcceptedContributionOnIdea],
+              objectId: oldIdea?.id,
+              objectType: 'idea',
+            });
           }
 
           // add points to contribution creator when it is accepted
@@ -610,6 +656,7 @@ export const ideasRouter = createTRPCRouter({
           tx: tx,
           notificationCodes: [NotificationCode.UpdateIdeaForExperts, ...(contributionId ? [NotificationCode.AcceptedContributionOnIdea] : [])],
           objectId: id,
+          usersID: [''],
           objectType: 'idea'
         });
 
@@ -692,6 +739,9 @@ export const ideasRouter = createTRPCRouter({
           },
           where: {
             id: input.id
+          },
+          include: {
+            status: true
           }
         });
 
@@ -703,10 +753,45 @@ export const ideasRouter = createTRPCRouter({
           userId: ctx.session.user.id
         });
 
+        if(input.featured){
+          await createNotification({
+            tx: tx,
+            notificationCodes: [NotificationCode.FeaturedIdea],
+            objectId: input.id,
+            usersID: [oldIdea?.createdById ?? ''],
+            objectType: 'idea'
+          });
+        }
+
+        if(input.categoryId !== oldIdea?.categoryId){
+           //notificacion a expertos
+        const UserExperts = await ctx.prisma.user.findMany({
+          where: {
+             categories: {
+              some: {
+                id: input.categoryId
+              }
+             }
+          }
+      });
+
+      const expertsIds = UserExperts.map((experts) => experts.id);
+        await createNotification({
+          tx: tx,
+          usersID: expertsIds,
+          notificationCodes: [NotificationCode.expertChangeEvaluationScope],
+          objectType: 'category',
+          objectId: input.categoryId,
+          secondObjectId: oldIdea?.categoryId,
+          secondObjectType: 'category'
+        });
+        }
+
         await createNotification({
           tx: tx,
           notificationCodes: [NotificationCode.UpdateIdeaForExperts],
           objectId: input.id,
+          usersID: [oldIdea?.createdById ?? ''],
           objectType: 'idea'
         });
 
@@ -781,6 +866,15 @@ export const ideasRouter = createTRPCRouter({
             id: id
           }
         });
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.IdeaDuplicate],
+          objectId: id,
+          usersID: [createById],
+          objectType: "idea"
+        })
+
         // add points to the person who marks the duplicate idea
         await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-mark-duplicate');
         // add points (negative points) to the person who posted the duplicate idea

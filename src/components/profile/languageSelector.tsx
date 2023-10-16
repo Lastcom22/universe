@@ -37,7 +37,6 @@ const LanguageSelector = ({ user }: Props) => {
         id: user!.id,
         details: {
           language: selectedLanguage,
-          cityId: user?.details?.cities?.id ?? ''
         }
       });
     }

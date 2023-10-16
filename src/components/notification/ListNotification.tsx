@@ -6,7 +6,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPencil, faEye } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
-import Button from '../ui-component/Button';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 
 const ListNotification = ({ checkPermission }: WithPermissionProps) => {
@@ -29,12 +28,6 @@ const ListNotification = ({ checkPermission }: WithPermissionProps) => {
           <div className="justify-first flex w-2/3">
             <h1 className="mt-7 w-2/3">{t('notifications')}</h1>
           </div>
-          <Button
-            label={t('create_notification')}
-            onClick={() => {
-              void router.push('/admin/config/notifications/create');
-            }}
-          />
           <div className="flex w-4/6 flex-row bg-white px-5 pb-10 shadow shadow-gray-400">
 
             <List className="w-full">

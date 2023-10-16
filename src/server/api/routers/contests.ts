@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
-import { ContestVisibility } from '@prisma/client';
+import { ContestVisibility, NotificationCode } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
+import createNotification from '@/utils/notifications/createNotifications';
 
 const zDatesFilter = {
   startDate: z
@@ -172,16 +173,91 @@ export const contestRouter = createTRPCRouter({
       const contestWithRoom =
         roomId !== undefined && roomId !== ''
           ? {
-              ...contest,
-              room: {
-                connect: {
-                  id: roomId
-                }
+            ...contest,
+            room: {
+              connect: {
+                id: roomId
               }
             }
+          }
           : contest;
       return ctx.prisma.$transaction(async (tx) => {
         const contestCreated = await tx.contest.create({ data: contestWithRoom });
+
+        //noti inicio de concurso
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.ContestInit],
+          objectId: contestCreated.id,
+          ofUsers: ctx.session.user.id,
+          sendingDate: data.startDate,
+          objectType: 'contest'
+        });
+        //noti inicio de votacion
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.InitVotingContest],
+          objectId: contestCreated.id,
+          sendingDate: data.voteDate,
+          objectType: 'contest'
+        });
+
+        //noti inicio de deliberacion
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.InitDeliberationInContest],
+          objectId: contestCreated.id,
+          sendingDate: data.deliberationDate,
+          objectType: 'contest'
+        });
+
+        //noti faltando 2 dias para que comienze
+        const startDate = new Date(data.startDate);
+        startDate.setDate(startDate.getDate() - 2);
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.NoticePriorToStartContest],
+          objectId: contestCreated.id,
+          usersID: [ctx.session.user.id],
+          sendingDate: startDate,
+          objectType: 'contest'
+        });
+
+        //noti mitad del concurso
+        const differenceTime = data.endDate.getTime() - data.startDate.getTime();
+        const halfDifference = differenceTime / 2;
+
+        const HalfTime = new Date(data.startDate.getTime() + halfDifference);
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.HalfOfTheParticipationPhaseContest],
+          objectId: contestCreated.id,
+          sendingDate: HalfTime,
+          objectType: 'contest'
+        });
+
+        //noti 2 dias para que finalize
+        const twoDayEndDate = new Date(data.endDate);
+        twoDayEndDate.setDate(twoDayEndDate.getDate() - 2);
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.AdvanceNoticeAtTheEndOfTheContest],
+          objectId: contestCreated.id,
+          sendingDate: twoDayEndDate,
+          objectType: 'contest'
+        });
+
+        //noti fin de contests
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.DateEndContest],
+          objectId: contestCreated.id,
+          sendingDate: data.endDate,
+          objectType: 'contest'
+        });
+
         await createObjectLog({
           tx: tx,
           oldFields: '',
@@ -244,18 +320,19 @@ export const contestRouter = createTRPCRouter({
       const contestWithRoom =
         roomId !== undefined && roomId !== ''
           ? {
-              ...contest,
-              room: {
-                connect: {
-                  id: roomId
-                }
+            ...contest,
+            room: {
+              connect: {
+                id: roomId
               }
             }
+          }
           : contest;
       return ctx.prisma.$transaction(async (tx) => {
         const contestDb = await tx.contest.findUnique({ where: { id: id } });
         await tx.contestToLanguage.deleteMany({ where: { contestId: id } });
         const contestUpdated = await tx.contest.update({ data: contestWithRoom, where: { id: id } });
+        
         await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(contestDb),

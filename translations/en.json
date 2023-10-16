@@ -823,7 +823,7 @@
       "description": "Write link without host"
     },
     "text": {
-      "title": "Text",
+      "title": "Text in profile",
       "description": "Write text of the notification"
     },
     "email": {
@@ -867,7 +867,7 @@
     "approve": "Accept",
     "reject": "Reject",
     "publishedIdeas": "Published ideas: ",
-    "roomRequests": "Pending requests",
+    "roomRequests": "Pending requests in ",
     "sinceInvitation": " ",
     "timeInvitation": " days ago"
   },

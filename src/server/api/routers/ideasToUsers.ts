@@ -90,6 +90,8 @@ export const ideaToUserRouter = createTRPCRouter({
           tx: tx,
           notificationCodes: [NotificationCode.ReceiveVoteOnIdea],
           objectId: input.id,
+          usersID: [idea.updatedById],
+          ofUsers: userId,
           objectType: "idea"
         })
 
