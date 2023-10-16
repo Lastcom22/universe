@@ -22,7 +22,7 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
 
   const idIdea = router.query.id as string;
 
-  const { data: ideaData, isLoading, refetch} = api.ideas.get.useQuery({ id: idIdea });
+  const { data: ideaData, isLoading, refetch } = api.ideas.get.useQuery({ id: idIdea });
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
   const { data: ideaToUserData, isLoading: ideaToUserIsLoading } = api.ideaToUser.get.useQuery({ userId: user!.id, ideaId: idIdea });
 
@@ -43,27 +43,27 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
   }
 
   return (
-  <>
-  {ideaData.duplicate ?  <FlashMessage open={true} severity='warning' title={t("duplicate")}/> : ''}
-  {ideaData.totalViews === 1 ?  <FlashMessage open={true} severity='success' title={t("createSuccess")}/> : ''}  
-    <div className="flex w-full max-w-6xl flex-col">
-      <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'}/>
-      <div className="mb-24 flex flex-row">
-        <IdeaDetail idea={ideaData} />
-        <SidebarIdeaDetail
-          idea={ideaData}
-          lifeCycleGroup={lifeCycleGroupData ?? []}
-          ideaToUser={ideaToUserData ?? undefined}
-          checkPermission={checkPermission}
-        />
+    <>
+      {ideaData.duplicate ? <FlashMessage open={true} severity='warning' title={t("duplicate")} /> : ''}
+      {ideaData.totalViews === 1 ? <FlashMessage open={true} severity='success' title={t("createSuccess")} /> : ''}
+      <div className="flex w-full max-w-6xl flex-col">
+        <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />
+        <div className="mb-24 flex sm:flex-row flex-col">
+          <IdeaDetail idea={ideaData} />
+          <SidebarIdeaDetail
+            idea={ideaData}
+            lifeCycleGroup={lifeCycleGroupData ?? []}
+            ideaToUser={ideaToUserData ?? undefined}
+            checkPermission={checkPermission}
+          />
+        </div>
+        <div className='mt-24'>
+          <IdeaEvaluations idea={ideaData} />
+        </div>
+        <div>
+          <IdeaComment idea={ideaData} />
+        </div>
       </div>
-      <div className='mt-24'>
-        <IdeaEvaluations idea={ideaData} />
-      </div>
-      <div>
-        <IdeaComment idea={ideaData} />
-      </div>
-    </div>
     </>
   );
 };

@@ -111,15 +111,17 @@ const ListUser = () => {
 
   return (
     <>
-     <div className="ideation-top fixed inset-x-0 z-10 mt-16 w-full">
-        <div className="mx-0 flex justify-center gap-4 bg-neutral-200 p-2 text-sm">
-          <div className="mx-4 flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
-            {t('filters.forDate')}{' '}
-            {openDate ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
-          </div>
-          <div className="mx-4 flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
-            {t('filters.forTypeUser')}
-            {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+      <div className="ideation-top fixed inset-x-0 z-10 mt-12 w-full bg-neutral-200">
+        <div className="mx-0 w-10/12">
+          <div className='mx-auto w-64 flex text-center pt-3 text-sm border-t border-white'>
+            <div className="text-xs flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
+              {t('filters.forDate')}{' '}
+              {openDate ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
+            </div>
+            <div className="text-xs mx-4 flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
+              {t('filters.forTypeUser')}
+              {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+            </div>
           </div>
         </div>
       </div>
@@ -168,7 +170,7 @@ const ListUser = () => {
         </div>
       </Collapse>
       <div className="w-full">
-      <h3 className="mb-4 mt-16">{t('users')}</h3>
+        <h3 className="mb-4 mt-16">{t('users')}</h3>
         <div className="grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
           {users?.map((user) => {
             return <UserCard key={`user-${user.id}`} user={user} />;
