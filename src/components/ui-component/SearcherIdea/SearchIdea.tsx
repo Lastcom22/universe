@@ -64,21 +64,6 @@ interface Props {
   handleSortChange: (newSort: IdeaOrderByWithRelationInput) => void;
 }
 
-type filterDate = {
-  createdByIdea?: {
-    some?: {
-      active: boolean;
-    };
-  };
-  createdAt?: {
-    gte?: string;
-    lte?: string;
-  };
-  category?: {
-    in?: string[]; 
-  };
-};
-
 type Indexable<T> = { [key: string]: T };
 
 const ASC = 'asc';
@@ -141,11 +126,6 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   const [filteringFields, setFilteringFields] = useState(getFilteringFieldsFromApplied(appliedFilters));
   const [order, setOrder] = useState<OrderBy>(orderOptions[urlOrder]!);
 
-
-  const [filter, setFilter] = useState<filterDate>({
-    createdByIdea: {},
-    createdAt: {}
-  });
 
   const [openMap, setOpenMap] = useState(false);
 
@@ -241,7 +221,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
 
   return (
     <>
-    <FilterComponent filter={filter} setFilter={setFilter} />
+    <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} />
       <div>
         <div className="mb-8 mt-9 grid grid-cols-3 max-sm:grid-cols-1">
           <SelectWithTitle

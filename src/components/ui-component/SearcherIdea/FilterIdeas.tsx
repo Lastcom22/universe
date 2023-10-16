@@ -1,3 +1,8 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect } from 'react';
@@ -6,36 +11,25 @@ import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { Collapse, Chip } from '@mui/material';
 import { api } from '@/utils/api';
+import { type Prisma } from '@prisma/client';
 
-type filterDate = {
-    createdByIdea?: {
-      some?: {
-        active: boolean;
-      };
-    };
-    createdAt?: {
-      gte?: string;
-      lte?: string;
-    };
-    category?: {
-      in?: string[]; 
-    };
-  };
+type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
-  filter: filterDate;
-  setFilter: React.Dispatch<React.SetStateAction<filterDate>>; 
+  filter: IdeaWhereInput[];
+  setFilter: (newFilters: IdeaWhereInput) => void;
 };
 
 type FilterState = {
-    [languageName: string]: string[];
-  };
+  [languageName: string]: string[];
+};
 
-function FilterComponent({filter,  setFilter }: ChildComponentProps) {
-    const t = useTranslations('Ideas');
+function FilterComponent({ filter, setFilter }: ChildComponentProps) {
+  const t = useTranslations('Ideas');
 
+  console.log(filter);
 
-    const { data: language, isLoading: loadingLanguage } = api.language.getAll.useQuery();
+  const { data: language, isLoading: loadingLanguage } = api.language.getAll.useQuery();
 
   const { data: categorys, isLoading: loadingCategory } = api.category.getAll.useQuery();
 
@@ -45,7 +39,7 @@ function FilterComponent({filter,  setFilter }: ChildComponentProps) {
 
   const { data: contest, isLoading: loadingContest } = api.contest.getAll.useQuery();
 
-  const { data: tags, isLoading: loadingTags } = api.tag.getAll.useQuery();
+  const { data: tags, isLoading: loadingTags } = api.ideaTags.getAll.useQuery();
 
   const uniqueCountrySet = new Set();
 
@@ -69,9 +63,9 @@ function FilterComponent({filter,  setFilter }: ChildComponentProps) {
     })
     .flat();
 
-  console.log(uniqueCountries);
-
   const [activeFilters, setActiveFilters] = useState<FilterState>({});
+
+  const [others, setOthers] = useState({ gte: '', end: '' });
 
   const [openLanguage, setOpenLanguage] = useState(false);
   const [openOthers, setOpenOthers] = useState(false);
@@ -81,6 +75,11 @@ function FilterComponent({filter,  setFilter }: ChildComponentProps) {
   const [openContest, setOpenContest] = useState(false);
   const [openTags, setOpenTags] = useState(false);
 
+  const [filterOptions, setFilterOptions] = useState<{ [key: string]: boolean }>({
+    featuredIdea: false,
+    winningIdea: false,
+    participatingIdea: false
+  });
 
   const [filterDate, setFilterDate] = useState([
     { name: t('filters.24h'), value: 1, active: false },
@@ -89,20 +88,40 @@ function FilterComponent({filter,  setFilter }: ChildComponentProps) {
   ]);
 
   useEffect(() => {
-if (activeFilters['category']){
-  setFilter({...filter, category: {in: activeFilters['category']} })
-}
+    let cumulativeFilter: any = { AND: [] };
+    if (activeFilters['category'] && activeFilters['category'].length > 0) {
+      cumulativeFilter.AND.push({ categoryId: { in: activeFilters['category'] } });
+    }
+    if (activeFilters['language'] && activeFilters['language'].length > 0) {
+      cumulativeFilter.AND.push({ languageId: { in: activeFilters['language'] } });
+    }
+    if (activeFilters['location'] && activeFilters['location'].length > 0) {
+      cumulativeFilter.AND.push({ createdBy: { details: { cities: { countryId: { in: activeFilters['location'] } } } } });
+    }
+    if (activeFilters['contest'] && activeFilters['contest'].length > 0) {
+      cumulativeFilter.AND.push({ ideaToContest: { some: { contestId: { in: activeFilters['contest'] } } } });
+    }
+    if (activeFilters['tag'] && activeFilters['tag'].length > 0) {
+      cumulativeFilter.AND.push({ tags: { some: { id: { in: activeFilters['tag'] } } } });
+    }
+    if (activeFilters['date'] && activeFilters['date'].length > 0) {
+      cumulativeFilter.AND.push({ createdAt: { gte: others.gte, lte: others.end } });
+    }
+    if (activeFilters['others'] && activeFilters['others'].length > 0) {
+      activeFilters['others'].includes('winningIdea') && cumulativeFilter.AND.push({ ideaToContest: { some: { isWinner: true } } });
+      activeFilters['others'].includes('featuredIdea') && cumulativeFilter.AND.push({ featured: true });
+      activeFilters['others'].includes('participatingIdea') && cumulativeFilter.AND.push({ ideaToContest: { some: {} } });
+    }
+    setFilter(cumulativeFilter);
+  }, [activeFilters]);
 
-  },[activeFilters])
-
-
-  const DeleteFilter = () => {
+  const DeleteFilter = (val: string) => {
     const updatedFilterDate = filterDate.map((filter) => ({
       ...filter,
       active: false
     }));
+    handleFilterClick(val, 'date');
     setFilterDate(updatedFilterDate);
-    setFilter({ ...filter, createdAt: {} });
   };
 
   const OnchangeFilterDate = (val: number) => {
@@ -120,33 +139,43 @@ if (activeFilters['category']){
     const gte = Dategte.toISOString();
     const lte = endDate.toISOString();
 
-    setFilter({ ...filter, createdAt: { gte, lte } });
+    handleFilterClick(val.toString(), 'date');
+
+    setOthers({ gte: gte, end: lte });
   };
 
-  const handleFilterClick = (languageId: string, languageName: string) => {
-    if (activeFilters[languageName]?.includes(languageId)) {
+  const handleFilterClick = (ObjectId: string, ObjetName: string) => {
+    if (activeFilters[ObjetName]?.includes(ObjectId)) {
       const updatedFilters = {
         ...activeFilters,
-        [languageName]: activeFilters[languageName]!.filter((id) => id !== languageId)
+        [ObjetName]: activeFilters[ObjetName]!.filter((id) => id !== ObjectId)
       };
       setActiveFilters(updatedFilters);
     } else {
       const updatedFilters = {
         ...activeFilters,
-        [languageName]: [...(activeFilters[languageName] || []), languageId]
+        [ObjetName]: [...(activeFilters[ObjetName] || []), ObjectId]
       };
       setActiveFilters(updatedFilters);
     }
+  };
+
+  const handleFilterClickOthors = (key: string) => {
+    setFilterOptions((prevOptions) => ({
+      ...prevOptions,
+      [key]: !prevOptions[key]
+    }));
+
+    handleFilterClick(key, 'others');
   };
 
   if (loadingLanguage || loadingCategory || loadingStatus || loadingLocation || loadingContest || loadingTags) {
     return <div>Cargando...</div>;
   }
 
-    
-      return (
-        <div>
-         <div className="ideation-top fixed inset-x-0 z-10 mt-16 w-full">
+  return (
+    <div>
+      <div className="ideation-top fixed inset-x-0 z-10 mt-16 w-full">
         <div className="mx-0 flex flex-wrap justify-center gap-4 bg-neutral-200 p-2 text-sm">
           <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
             {t('filters.language')}
@@ -303,7 +332,7 @@ if (activeFilters['category']){
                 <Chip
                   style={{ backgroundColor: '#008489', color: 'white' }}
                   label={item.name}
-                  onDelete={() => handleFilterClick(item.id, 'contest')}
+                  onDelete={() => handleFilterClick(item.id, 'tag')}
                 />
               ) : (
                 <Chip
@@ -323,7 +352,11 @@ if (activeFilters['category']){
           {filterDate.map((item, index) => (
             <div key={index} className="mb-2 mr-2">
               {item.active ? (
-                <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={item.name} onDelete={() => DeleteFilter()} />
+                <Chip
+                  style={{ backgroundColor: '#008489', color: 'white' }}
+                  label={item.name}
+                  onDelete={() => DeleteFilter(item.value.toString())}
+                />
               ) : (
                 <Chip
                   sx={{
@@ -335,10 +368,25 @@ if (activeFilters['category']){
               )}
             </div>
           ))}
+          {Object.keys(filterOptions).map((key) => (
+            <div key={key} className="mb-2 mr-2">
+              {filterOptions[key] ? (
+                <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={key} onDelete={() => handleFilterClickOthors(key)} />
+              ) : (
+                <Chip
+                  sx={{
+                    backgroundColor: '#ffffff'
+                  }}
+                  label={key}
+                  onClick={() => handleFilterClickOthors(key)}
+                />
+              )}
+            </div>
+          ))}
         </div>
       </Collapse>
-        </div>
-      );
-    }
-    
+    </div>
+  );
+}
+
 export default FilterComponent;
