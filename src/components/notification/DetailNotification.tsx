@@ -32,44 +32,41 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
         {!isAllowed && <NotAuthorized />}
         {isAllowed && (
           <>
-            <h1>
-              {notification?.name}{' '}
-              <FontAwesomeIcon
-                title={t('active')}
-                icon={notification?.active ? faCheckSquare as IconProp : faTimesRectangle as IconProp}
-                size="xs"
-                className="mb-1 pl-10"
-              />
-            </h1>
-            <p>
-              <b>{t('code.title')}</b>: {notification?.code}
-            </p>
-            <p>
-              <b>{t('query.title')}</b>: {JSON.stringify(notification?.userQuery)}
-            </p>
-            <p>
-              {notification?.users?.map((u, index) => {
-                return (
-                  <div key={u.id}>
-                    {u.email}
-                    {index < notification?.users.length - 1 ? ', ' : ''}
-                  </div>
-                );
-              })}
-            </p>
+            <div className="p-8">
+              <h1 className="relative mb-2 text-2xl font-semibold">
+                {notification?.name}{' '}
+                <FontAwesomeIcon
+                  title={t('active')}
+                  icon={notification?.active ? (faCheckSquare as IconProp) : (faTimesRectangle as IconProp)}
+                  size="xs"
+                  className="absolute right-0 top-0 mb-1 pl-4 text-green-500"
+                />
+              </h1>
+              <p className="mb-5">
+                <b>{t('code.title')}: </b>
+                {notification?.code}
+              </p>
+            </div>
             {notification?.info.map((x) => {
               return (
-                <div key={x.id}>
-                  <br></br>
-                  <h4>{languageData?.find((l) => l.id === x.languageId)?.name ?? ''}</h4>
-                  <p>
-                    <b>{t('subject.title')}</b>: {x.defaultSubject}
+                <div className="mb-4 mt-9 rounded-lg border p-4 shadow-lg" key={x.id}>
+                  <h4 className="mb-2 text-xl font-semibold">{languageData?.find((l) => l.id === x.languageId)?.name ?? ''}</h4>
+                  <p className="mb-2">
+                    <b>{t('subject.title')}: </b>
+                    {x.defaultSubject}
+                  </p>
+                  <p className="mb-2">
+                    <b>{t('link.title')}: </b>
+                    {x.defaultLink}
+                  </p>
+                  <p className="mb-2">
+                    <b>{t('text.title')}: </b>
+                    <div className="prose">{parse(x.defaultText)}</div>
                   </p>
                   <p>
-                    <b>{t('link.title')}</b>: {x.defaultLink}
+                    <b>{t('email.title')}: </b>
+                    {parse(x.defaultEmailText)}
                   </p>
-                  <b>{t('text.title')}</b>: {parse(x.defaultText)}
-                  <b>{t('email.title')}</b>: {parse(x.defaultEmailText)}
                 </div>
               );
             })}
@@ -85,6 +82,8 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
           </>
         )}
       </div>
+
+      
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
-import { RoomAccess } from '@prisma/client';
+import createNotification from '@/utils/notifications/createNotifications';
+import { NotificationCode, RoomAccess } from '@prisma/client';
 import { z } from 'zod';
 
 export const inivitationRoomRouter = createTRPCRouter({
@@ -20,9 +21,11 @@ export const inivitationRoomRouter = createTRPCRouter({
                     managed: false
                 }
             }),
-            ctx.prisma.roomInvitation.count({where: {
-                managed: false
-            }})
+            ctx.prisma.roomInvitation.count({
+                where: {
+                    managed: false
+                }
+            })
         ])
     }),
     getRoom: protectedProcedure.input(z.object({ take: z.number().optional(), skip: z.number().optional(), roomId: z.string().optional() })).query(({ ctx, input }) => {
@@ -39,13 +42,16 @@ export const inivitationRoomRouter = createTRPCRouter({
                     }
                 },
                 where: {
-                    managed: false
+                    managed: false,
+                    roomId: input.roomId
                 }
             }),
-            ctx.prisma.roomInvitation.count({where: {
-                managed: false,
-                roomId: input.roomId 
-            }})
+            ctx.prisma.roomInvitation.count({
+                where: {
+                    managed: false,
+                    roomId: input.roomId
+                }
+            })
         ])
     }),
     delete: protectedProcedure
@@ -66,8 +72,9 @@ export const inivitationRoomRouter = createTRPCRouter({
                 userId: z.string(),
                 type: z.enum([RoomAccess.INVITATION, RoomAccess.PETITION])
             })
-        ).mutation(({ ctx, input }) => {
-            return ctx.prisma.roomInvitation.create({
+        ).mutation(async ({ ctx, input }) => {
+           
+            const invitation = await ctx.prisma.roomInvitation.create({
                 data: {
                     type: input.type,
                     room: {
@@ -78,18 +85,57 @@ export const inivitationRoomRouter = createTRPCRouter({
                     },
                     createdAt: new Date()
                 }
-            })
+            });
+
+            const admins = await ctx.prisma.user.findMany({
+                where: {
+                   role: {
+                    name: 'ADMIN',
+                   }
+                }
+            });
+            const adminIds = admins.map((admins) => admins.id);
+
+            await ctx.prisma.$transaction(async (tx) => {
+                await createNotification({
+                    tx: tx,
+                    notificationCodes: [NotificationCode.CreateFollower],
+                    objectId: input.roomId,
+                    usersID: adminIds,
+                    ofUsers: ctx.session.user.id,
+                    objectType: 'room'
+                });
+
+            });
+            
+            return invitation;
+           
         }),
     manage: protectedProcedure
         .input(
             z.object({
-                invitationId: z.string()
+                invitationId: z.string(),
+                MangeDelete: z.boolean().optional()
             })
         )
-        .mutation(({ ctx, input }) => {
-            return ctx.prisma.roomInvitation.update({
-                data: {managed: true},
-                where: { id: input.invitationId }
+        .mutation(async({ ctx, input }) => {
+            const DeleteInvitation = await ctx.prisma.roomInvitation.update({
+                data: { managed: true },
+                where: { id: input.invitationId },
             })
+
+            if(input.MangeDelete){
+                await ctx.prisma.$transaction(async (tx) => {
+                    await createNotification({
+                        tx: tx,
+                        notificationCodes: [NotificationCode.RoomAccessRequestRejected],
+                        objectId: DeleteInvitation.roomId,
+                        usersID: [DeleteInvitation.userId],
+                        objectType: 'room'
+                    });
+                });    
+            }
+            
+            return DeleteInvitation
         }),
 });

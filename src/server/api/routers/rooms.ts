@@ -1,7 +1,8 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
-import { RoomAccess } from '@prisma/client';
+import { NotificationCode, RoomAccess } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
+import createNotification from '@/utils/notifications/createNotifications';
 
 export const roomRouter = createTRPCRouter({
   getAll: protectedProcedure
@@ -229,9 +230,9 @@ export const roomRouter = createTRPCRouter({
         }
       };
       return ctx.prisma.$transaction(async (tx) => {
-        const createdRoom = await tx.room.create({ data: room, include:{roomInfo:true} });
-        const sendDateDefault = new Date()
-        sendDateDefault.setMinutes(sendDateDefault.getMinutes()+10);
+        const createdRoom = await tx.room.create({ data: room, include: { roomInfo: true } });
+        const sendDateDefault = new Date();
+        sendDateDefault.setMinutes(sendDateDefault.getMinutes() + 10);
         await createObjectLog({
           tx: tx,
           oldFields: '',
@@ -239,11 +240,11 @@ export const roomRouter = createTRPCRouter({
           objectId: createdRoom.id,
           objectType: 'Room',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
         return createdRoom;
       });
     }),
-    update: protectedProcedure
+  update: protectedProcedure
     .input(
       z.object({
         languagesInfo: z.array(
@@ -287,11 +288,11 @@ export const roomRouter = createTRPCRouter({
           }
         }
       };
-      
+
       return ctx.prisma.$transaction(async (tx) => {
-        const oldRoom = await tx.room.findUnique({where: {id: id}})
-        await tx.roomToLanguage.deleteMany({where: {roomId: id}})
-        const updatedRoom = await tx.room.update({ data: room, where: {id: id}});
+        const oldRoom = await tx.room.findUnique({ where: { id: id } });
+        await tx.roomToLanguage.deleteMany({ where: { roomId: id } });
+        const updatedRoom = await tx.room.update({ data: room, where: { id: id } });
         await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(oldRoom),
@@ -299,7 +300,7 @@ export const roomRouter = createTRPCRouter({
           objectId: id,
           objectType: 'Room',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
         return updatedRoom;
       });
     }),
@@ -321,6 +322,16 @@ export const roomRouter = createTRPCRouter({
             id: input.id
           }
         });
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.AddedYouToARoom],
+          objectId: input.id,
+          usersID: participants,
+          ofUsers: ctx.session.user.id,
+          objectType: 'room'
+        });
+
         await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(room),
@@ -328,7 +339,7 @@ export const roomRouter = createTRPCRouter({
           objectId: input.id,
           objectType: 'Room',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
         return updatedRoom;
       });
     }),
@@ -336,13 +347,14 @@ export const roomRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        user: z.string()
+        user: z.string(),
+        expelled: z.boolean().optional()
       })
     )
-    .mutation(({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       const { user } = input;
 
-      return ctx.prisma.room.update({
+      const leaveRoom = await ctx.prisma.room.update({
         data: {
           users: {
             disconnect: { id: user }
@@ -352,6 +364,39 @@ export const roomRouter = createTRPCRouter({
           id: input.id
         }
       });
+
+      await ctx.prisma.$transaction(async (tx) => {
+        if (input.expelled) {
+          await createNotification({
+            tx: tx,
+            notificationCodes: [NotificationCode.ExpelledYouFromARoom],
+            objectId: input.id,
+            usersID: [user],
+            ofUsers: ctx.session.user.id,
+            objectType: 'room'
+          });
+        } else {
+          const admins = await ctx.prisma.user.findMany({
+            where: {
+              role: {
+                name: 'ADMIN'
+              }
+            }
+          });
+          const adminIds = admins.map((admins) => admins.id);
+
+          await createNotification({
+            tx: tx,
+            notificationCodes: [NotificationCode.IAbandonedRoom],
+            objectId: input.id,
+            usersID: adminIds,
+            ofUsers: ctx.session.user.id,
+            objectType: 'room'
+          });
+        }
+      });
+
+      return leaveRoom;
     }),
   addUserToRoom: protectedProcedure
     .input(
@@ -360,10 +405,10 @@ export const roomRouter = createTRPCRouter({
         user: z.string()
       })
     )
-    .mutation(({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       const { user } = input;
 
-      return ctx.prisma.room.update({
+      const addUserRoom = await ctx.prisma.room.update({
         data: {
           users: {
             connect: { id: user }
@@ -373,5 +418,18 @@ export const roomRouter = createTRPCRouter({
           id: input.id
         }
       });
+
+      await ctx.prisma.$transaction(async (tx) => {
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.RoomAccessRequestAdded],
+          objectId: input.id,
+          usersID: [user],
+          ofUsers: ctx.session.user.id,
+          objectType: 'room'
+        });
+      });
+
+      return addUserRoom;
     })
 });

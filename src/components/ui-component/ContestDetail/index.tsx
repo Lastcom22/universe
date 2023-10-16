@@ -21,10 +21,9 @@ const ContestDetail = ({ contest, getLanguageId }: { contest: ContestProps } & W
           <Image alt={contestInfo?.title ?? ''} src={contest?.image || '/assets/images/contest-r1280x448.png'} width={1980} height={1980} className="max-h-96 w-full rounded-t border" />
           <div className="py-9 px-6">{parse(contestInfo?.description ?? '')}</div>
         </div>
-      </div>
-
-      <div className='my-5'>
+        <div className='my-5'>
         {!!contestInfo?.additionalInformation && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5' className='flex-1' advice={parse(contestInfo.additionalInformation)} />}
+      </div>
       </div>
     </>
   );

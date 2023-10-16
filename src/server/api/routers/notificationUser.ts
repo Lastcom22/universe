@@ -12,7 +12,7 @@ export const notificationUserRouter = createTRPCRouter({
       if (!input.userId) return;
 
       const where = { AND: [{ userId: input.userId }, { seen: false }, { sent: true }] };
-      return ctx.prisma.$transaction([ctx.prisma.notificationUser.findMany({ where }), ctx.prisma.notificationUser.count({ where })]);
+      return ctx.prisma.$transaction([ctx.prisma.notificationUser.findMany({ where, orderBy: { createdAt: 'desc' } }), ctx.prisma.notificationUser.count({ where })]);
     }),
   createMany: protectedProcedure
     .input(

@@ -77,7 +77,6 @@ model User {
   ideaLogs         IdeaLog[]
 
   objectLogs                ObjectLog[]
-  notificationsToBeNotified Notification[]
 }
 
 model Follows {
@@ -489,11 +488,9 @@ model Notification {
 
   name      String
   code      NotificationCode
-  userQuery Json
 
   oneTimeNotification Boolean
   
-  users User[]
 
   info NotificationToLanguage[]
   sent NotificationUser[]
@@ -593,6 +590,25 @@ enum NotificationCode {
   UpdateIdeaByFollowed
   UpdateIdeaForSubscriber
   UpdateIdeaForExperts
+  CreateIdea
+  ContestInit
+  IdeaDuplicate
+  NoticePriorToStartContest
+  HalfOfTheParticipationPhaseContest
+  InitVotingContest
+  AdvanceNoticeAtTheEndOfTheContest
+  InitDeliberationInContest
+  DateEndContest
+  ChangeLifeCycleInIdea
+  AddedYouToARoom
+  ExpelledYouFromARoom
+  RegistrationConfirmation
+  RequestToEnterTheRoom
+  SimilarIdea
+  FeaturedIdea
+  IdeaInContest
+  expertEvaluationScope
+  expertChangeEvaluationScope
 }
 
 // ADMIN CMS

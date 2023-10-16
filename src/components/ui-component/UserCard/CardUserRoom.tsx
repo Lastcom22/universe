@@ -1,7 +1,8 @@
-import type { User, Idea, UserDetails } from "@prisma/client";
+import type { User, Idea, UserDetails } from '@prisma/client';
 import NameWithInitial from '../NameWithInitial';
 import { Divider, Button } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Link from 'next/link';
@@ -12,31 +13,30 @@ export interface UserCardProps {
     ideas: Idea[];
     details: UserDetails | null;
   };
-  isUserRoom?: boolean;
   meUser?: boolean;
   idRoom?: string;
   checkPermissionAd?: boolean;
   refetch: () => Promise<void>
 }
 
-const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom, checkPermissionAd, refetch }: UserCardProps) => {
+const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, refetch, sendNotifications }: UserCardProps & WithNotificationProps) => {
   const t = useTranslations('ListUser');
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
   const leaveRoom = api.room.leaveRoom.useMutation();
 
-  const { data: cities } = api.cities.getCityById.useQuery(user.details?.id ?? '');
-
-
-  const updateLeaveRoom = () => {
+  const updateLeaveRoom = (expelled?: boolean) => {
     const confirmed = window.confirm(t('confirm'));
 
     if (confirmed) {
       leaveRoom
         .mutateAsync({
           id: idRoom ?? '',
-          user: user.id ?? ''
+          user: user.id ?? '',
+          expelled: expelled
         })
-        .then(() => refetch())
+        .then(() => {
+          sendNotifications()
+          refetch().catch((err)=> console.log(err))})
         .catch((err) => {
           console.log(err);
         });
@@ -61,17 +61,17 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom, checkP
         </Link>
         <hr className="absolute left-24 top-16 mt-2 w-1/2" />
         <div className="">
-          <p className="label-text-xs absolute bottom-8 left-24">{cities?.name ?? ''}</p>
-          {isUserRoom && checkPermissionAd ? (
+          <p className="label-text-xs absolute bottom-8 left-24">{user.details?.country}</p>
+          {checkPermissionAd ? (
             <>
               <Divider className="mt-2" />
-              <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={updateLeaveRoom}>
+              <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={()=>updateLeaveRoom(true)}>
                 {meUser ? t('buttonMeUserRoom') : t('buttonDeleteRoom')}
               </Button>
             </>
           ) : (
             meUser && (
-              <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={updateLeaveRoom}>
+              <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={()=>updateLeaveRoom()}>
               {t('buttonMeUserRoom')}
             </Button>
             )
@@ -82,4 +82,4 @@ const CardUserRoom = ({ user, isUserRoom = false, meUser = false, idRoom, checkP
   );
 };
 
-export default CardUserRoom;
+export default withNotification(CardUserRoom);
