@@ -8,7 +8,7 @@ import IdeaTags from '../IdeaTags';
 
 const SidebarIdeaDetail = ({ idea, lifeCycleGroup, ideaToUser, checkPermission }: IdeaProps & WithPermissionProps) => {
 
-	return <div className="w-1/4 rounded flex flex-col max-sm:w-full">
+	return <div className="w-1/4 rounded flex flex-col max-sm:w-full relative">
 		<IdeaActionBar idea={idea} ideaToUser={ideaToUser} checkPermission={checkPermission} />
 		<IdeaStatisticsPanel idea={idea} />
 		<IdeaInfoCreatedPanel idea={idea} />
