@@ -523,7 +523,7 @@ async function main() {
   </tr>         
   <tr>
   <td style="text-align: center; padding: 20px;">
-  <a href="http://localhost:3000${url}" style="display: inline-block; background-color: #e7572c; color: #fff; padding: 10px 20px; text-decoration: none;">${textUrl}</a>
+  <a href="%server${url}" style="display: inline-block; background-color: #e7572c; color: #fff; padding: 10px 20px; text-decoration: none;">${textUrl}</a>
   </td>         
   </tr>   
   </table>      

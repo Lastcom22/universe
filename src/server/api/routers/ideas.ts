@@ -400,6 +400,11 @@ export const ideasRouter = createTRPCRouter({
 
         }
 
+     
+       
+      
+       
+
         await createIdeaLog({
           tx: tx,
           oldFields: '',

@@ -174,8 +174,8 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <div className="flex justify-center">
-          <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+        <div className="flex justify-center w-2/4">
+          <div className="lg:w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             <div className="pb-10">
               <h2>
                 {notification?.code}
