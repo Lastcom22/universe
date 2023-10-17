@@ -92,6 +92,13 @@
     "delete": "Delete",
     "abbreviation": "Abbreviation",
     "city": "City",
+    "karma": {
+      "title": "Edit action points",
+      "name": "Name",
+      "value": "Value",
+      "update": "Update",
+      "cancel": "Cancel"
+    },
     "latitude": "Latitude",
     "longitude": "Longitude",
     "add_city": "Add City",
