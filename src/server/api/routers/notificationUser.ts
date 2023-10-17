@@ -12,7 +12,33 @@ export const notificationUserRouter = createTRPCRouter({
       if (!input.userId) return;
 
       const where = { AND: [{ userId: input.userId }, { seen: false }, { sent: true }] };
-      return ctx.prisma.$transaction([ctx.prisma.notificationUser.findMany({ where, orderBy: { createdAt: 'desc' } }), ctx.prisma.notificationUser.count({ where })]);
+      return ctx.prisma.$transaction([
+        ctx.prisma.notificationUser.findMany({ where, orderBy: { createdAt: 'desc' } }),
+        ctx.prisma.notificationUser.count({ where })
+      ]);
+    }),
+
+  getByUserAll: protectedProcedure
+    .input(
+      z.object({
+        take: z.number().optional(),
+        skip: z.number().optional(),
+        userId: z.string().optional()
+      })
+    )
+    .query(({ ctx, input }) => {
+      if (!input.userId) return;
+
+      const where = { AND: [{ userId: input.userId }, { sent: true }] };
+      return ctx.prisma.$transaction([
+        ctx.prisma.notificationUser.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          where,
+          orderBy: { createdAt: 'desc' }
+        }),
+        ctx.prisma.notificationUser.count({ where })
+      ]);
     }),
   createMany: protectedProcedure
     .input(
@@ -56,5 +82,5 @@ export const notificationUserRouter = createTRPCRouter({
         },
         where: { id: input.id }
       });
-    }),
+    })
 });
