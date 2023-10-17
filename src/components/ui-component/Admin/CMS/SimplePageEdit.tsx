@@ -1,5 +1,6 @@
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
+import Link from 'next/link';
 import Loader from '@/components/ui-component/Loader';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import TabPanel from '@/components/ui-component/TabPanel';
@@ -113,13 +114,9 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
 
   return (
     <>
-      <Button
-        classButton="text-white mb-5"
-        label={t('add_widget_btn')}
-        onClick={() => {
-          setOpen(true);
-        }}
-      />
+      <div>
+        <Button onClick={() => { setOpen(true); }} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
+      </div>
       <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
         <Tab label={t('content')} />
         <Tab label={t('details')} />
@@ -169,8 +166,8 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
           />
         </DialogContent>
         <DialogActions>
-          <Button classButton="text-white" onClick={handleClose} label={t('add_widget_cancel')} />
-          <Button classButton="text-white" onClick={addWidget} label={t('add_widget_btn')} />
+          <Button onClick={handleClose} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_cancel')} </Button>
+          <Button onClick={addWidget} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
         </DialogActions>
       </Dialog>
     </>

@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
+import Link from 'next/link';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
@@ -32,11 +33,9 @@ const EditPage = ({
   return (
     <>
       <div>
-        <Button
-          classButton='text-white'
-          label={t('category.create_category')}
-          onClick={() => void router.push(`${id}/categories/create`)}
-        />
+        <Link href={`.${id}/categories/create`}>
+          <Button className="border border-solid border-blue-500 bg-white">{t('category.create_category')}</Button>
+        </Link>
       </div>
       <div className="h-full min-h-fit w-full rounded bg-white p-5">
         <h1 className='mb-10'>{page.title}</h1>

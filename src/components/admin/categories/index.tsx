@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { api } from '@/utils/api';
 import { Checkbox, FormControlLabel, InputAdornment, TextField } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -111,7 +111,7 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
           <FormControlLabel control={<Checkbox checked={contestExclusive} onChange={(_, checked) => setContestExclusive(checked)} />} label={t("contest_exclusive")} />
           <FormControlLabel control={<Checkbox checked={roomExclusive} onChange={(_, checked) => setRoomExclusive(checked)} />} label={t("room_exclusive")} />
           <FormControlLabel control={<Checkbox checked={selectable} onChange={(_, checked) => setSelectable(checked)} />} label={t("selectable")} />
-          <Button disabled={loading} label="Add" classButton="text-white" onClick={() => { doSave().catch((err) => console.log(err)) }} />
+          <Button disabled={loading} className="border border-solid border-blue-500" onClick={() => { doSave().catch((err) => console.log(err)) }}>{t('add')}</Button>
         </div>
       </div>
     </>
