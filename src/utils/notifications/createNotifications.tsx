@@ -41,6 +41,7 @@ const replaceNotificationInfo = ({
   secondObjectName,
   secondObjectId,
   defaultText,
+  nameServer,
   defaultEmailText,
   defaultSubject,
   userName,
@@ -51,6 +52,7 @@ const replaceNotificationInfo = ({
   userName?: string;
   defaultText: string;
   secondObjectName?: string,
+  nameServer?: string,
   secondObjectId?: string,
   defaultEmailText: string;
   defaultSubject: string;
@@ -63,6 +65,7 @@ const replaceNotificationInfo = ({
       { initial: '%title', final: objectName },
       { initial: '%user', final: userName },
       { initial: '%secondTitle', final: secondObjectName },
+      { initial: '%server', final: nameServer}
     ])
   );
 };
@@ -103,11 +106,13 @@ const createNotificationSending = async ({
 
       const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
+      const hostname = process.env.NEXTAUTH_URL;
       if (!objectTypeToLanguage) {
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
           userName: `<b>${ofUser?.details?.firstName ?? ''}</b>`,
           objectName: `<b>${objectType ?? ''}</b>`,
+          nameServer: hostname,
 
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -165,13 +170,14 @@ const createNotificationSending = async ({
       if (!secondObjectTypeToLanguage) {
 
         const result = await DataByLanguage(objectId, objectTypeToLanguage);
-
+        const hostname = process.env.NEXTAUTH_URL;
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
           userName: `<b>${ofUser?.details?.firstName ?? ''}</b>`,
           objectName: `<b>${result[objectTypeToLanguage.field]! as string ?? objectType}</b>`,
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
+          nameServer: hostname,
           defaultSubject: notInfo?.defaultSubject ?? '',
           defaultLink: notInfo?.defaultLink ?? ''
         });
@@ -198,6 +204,7 @@ const createNotificationSending = async ({
         objectName: `<b>${result[objectTypeToLanguage.field]! as string ?? objectType}</b>`,
         secondObjectName: `<b>${Resultsecond[secondObjectTypeToLanguage.field]! as string ?? secondObjectType}</b>`,
         defaultText: notInfo?.defaultText ?? '',
+        nameServer: hostname,
         defaultEmailText: notInfo?.defaultEmailText ?? '',
         defaultSubject: notInfo?.defaultSubject ?? '',
         defaultLink: notInfo?.defaultLink ?? ''
