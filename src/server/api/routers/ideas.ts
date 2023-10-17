@@ -66,7 +66,9 @@ export const ideasRouter = createTRPCRouter({
                         })
                       })
                       .optional(),
-                    statusId: z.string().optional(),
+                    statusId: z.object({
+                      in: z.array(z.string())
+                    }).optional(),
                     //language
                       languageId: z.object({
                         in: z.array(z.string())
@@ -78,6 +80,7 @@ export const ideasRouter = createTRPCRouter({
                       createdBy: z.object({
                         details: z.object({
                           cities: z.object({
+                            id: z.object({ in: z.array(z.string())}).optional(),
                             countryId: z.object({
                               in: z.array(z.string())
                             }).optional()

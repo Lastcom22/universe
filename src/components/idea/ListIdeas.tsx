@@ -19,7 +19,9 @@ export type FilterType = {
         }[];
       }
     },
-    statusId?: string,
+    statusId?: {
+      in: string[]
+    },
     languageId?: {
       in: string[]
     },
@@ -41,6 +43,9 @@ export type FilterType = {
     createdBy?: {
       details: {
         cities: {
+          id?: {
+            in:  string[]
+          }
           countryId:{
             in:  string[]
           }

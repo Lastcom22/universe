@@ -122,9 +122,13 @@
       "tags": "by tags",
       "24h": "24 hours",
       "7day": "7 days",
-      "30day": "30 days"
-
-
+      "30day": "30 days",
+      "advice": "Sorry, there are no results for your search",
+      "seeMore": "See More",
+      "seeLess": "See Less",
+      "featuredIdea":"Featured Idea",
+      "winningIdea": "Ideas Ganadora",
+      "participatingIdea": "Ideas participantes"
     },
     "sort": {
       "recent": "Order by recent",

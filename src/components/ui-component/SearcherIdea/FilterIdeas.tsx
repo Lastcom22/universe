@@ -5,14 +5,15 @@
 /* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import { Collapse, Chip } from '@mui/material';
+import { Collapse, Chip, IconButton } from '@mui/material';
 import { api } from '@/utils/api';
 import { type Prisma } from '@prisma/client';
-
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
@@ -41,9 +42,35 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
 
   const { data: tags, isLoading: loadingTags } = api.ideaTags.getAll.useQuery();
 
-  const uniqueCountrySet = new Set();
+  const dataCountry = location;
+  const dataCity = location;
 
-  location?.forEach((array) => {
+  const uniqueCountrySet = new Set();
+  const uniqueCitySet = new Set();
+
+  dataCity?.forEach((array) => {
+    array.forEach((item) => {
+      const city = item?.details?.cities;
+      if (city) {
+        if (!uniqueCitySet.has(city.id)) {
+          uniqueCitySet.add(city.id);
+        }
+      }
+    });
+  });
+
+  const uniqueCity = Array.from(uniqueCitySet)
+    .map((countryId) => {
+      return dataCity
+        ?.map((array) => array.find((item) => item?.details?.cities?.id === countryId))
+        .filter(Boolean)
+        .map((item) => item?.details?.cities);
+    })
+    .flat();
+
+  //country
+
+  dataCountry?.forEach((array) => {
     array.forEach((item) => {
       const country = item?.details?.cities?.Countries;
       if (country) {
@@ -56,7 +83,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
 
   const uniqueCountries = Array.from(uniqueCountrySet)
     .map((countryId) => {
-      return location
+      return dataCountry
         ?.map((array) => array.find((item) => item?.details?.cities?.Countries?.id === countryId))
         .filter(Boolean)
         .map((item) => item?.details?.cities?.Countries);
@@ -65,7 +92,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
 
   const [activeFilters, setActiveFilters] = useState<FilterState>({});
 
-  const [others, setOthers] = useState({ gte: '', end: '' });
+  const [dateFilter, setDateFilter] = useState({ gte: '', end: '' });
 
   const [openLanguage, setOpenLanguage] = useState(false);
   const [openOthers, setOpenOthers] = useState(false);
@@ -74,6 +101,21 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
   const [openLocation, setOpenLocation] = useState(false);
   const [openContest, setOpenContest] = useState(false);
   const [openTags, setOpenTags] = useState(false);
+
+  const [seeMore, setSeeMore] = useState({
+    openLanguage: false,
+    openOthers: false,
+    openCategory: false,
+    openStatus: false,
+    openLocation: false,
+    openContest: false,
+    openTags: false,
+    openCity: false
+  });
+
+  useMemo(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [openTags, openContest, openLocation, openCategory, openOthers, openStatus, openLanguage]);
 
   const [filterOptions, setFilterOptions] = useState<{ [key: string]: boolean }>({
     featuredIdea: false,
@@ -98,6 +140,12 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
     if (activeFilters['location'] && activeFilters['location'].length > 0) {
       cumulativeFilter.AND.push({ createdBy: { details: { cities: { countryId: { in: activeFilters['location'] } } } } });
     }
+    if (activeFilters['city'] && activeFilters['city'].length > 0) {
+      cumulativeFilter.AND.push({ createdBy: { details: { cities: { id: { in: activeFilters['city'] } } } } });
+    }
+    if (activeFilters['status'] && activeFilters['status'].length > 0) {
+      cumulativeFilter.AND.push({ statusId: { in: activeFilters['status'] } });
+    }
     if (activeFilters['contest'] && activeFilters['contest'].length > 0) {
       cumulativeFilter.AND.push({ ideaToContest: { some: { contestId: { in: activeFilters['contest'] } } } });
     }
@@ -105,7 +153,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
       cumulativeFilter.AND.push({ tags: { some: { id: { in: activeFilters['tag'] } } } });
     }
     if (activeFilters['date'] && activeFilters['date'].length > 0) {
-      cumulativeFilter.AND.push({ createdAt: { gte: others.gte, lte: others.end } });
+      cumulativeFilter.AND.push({ createdAt: { gte: dateFilter.gte, lte: dateFilter.end } });
     }
     if (activeFilters['others'] && activeFilters['others'].length > 0) {
       activeFilters['others'].includes('winningIdea') && cumulativeFilter.AND.push({ ideaToContest: { some: { isWinner: true } } });
@@ -141,7 +189,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
 
     handleFilterClick(val.toString(), 'date');
 
-    setOthers({ gte: gte, end: lte });
+    setDateFilter({ gte: gte, end: lte });
   };
 
   const handleFilterClick = (ObjectId: string, ObjetName: string) => {
@@ -209,7 +257,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
       </div>
       <Collapse in={openLanguage} timeout="auto" className="mt-22 cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-2">
         <div className="flex flex-wrap justify-center p-4 ">
-          {language?.map((item, index) => (
+          {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
               {activeFilters['language']?.includes(item.id) ? (
                 <Chip
@@ -231,10 +279,18 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
+        {language && language?.length > 15 && (
+          <div className="flex items-center justify-end">
+          <IconButton onClick={() => setSeeMore({ ...seeMore, openLanguage: !seeMore.openLanguage })}>
+            {seeMore.openLanguage ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
+          </IconButton>
+          <h5>{seeMore.openLanguage ? t('filters.seeLess') : t('filters.seeMore') }</h5>
+        </div>
+        )}
       </Collapse>
       <Collapse in={openCategory} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
         <div className="flex flex-wrap justify-center p-4 ">
-          {categorys?.map((item, index) => (
+          {categorys?.slice(0, seeMore.openCategory ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
               {activeFilters['category']?.includes(item.id) ? (
                 <Chip
@@ -254,10 +310,18 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
+        {categorys && categorys?.length > 15 && (
+          <div className="flex items-center justify-end">
+          <IconButton onClick={() => setSeeMore({ ...seeMore, openCategory: !seeMore.openCategory })}>
+            {seeMore.openCategory ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
+          </IconButton>
+          <h5>{seeMore.openCategory ? t('filters.seeLess') : t('filters.seeMore') }</h5>
+        </div>
+        )}
       </Collapse>
       <Collapse in={openStatus} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
         <div className="flex flex-wrap justify-center p-4 ">
-          {status?.map((item, index) => (
+          {status?.slice(0, seeMore.openStatus ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
               {activeFilters['status']?.includes(item.id) ? (
                 <Chip
@@ -277,10 +341,18 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
+        { status && status?.length > 15 && (
+          <div className="flex items-center justify-end">
+          <IconButton onClick={() => setSeeMore({ ...seeMore, openStatus: !seeMore.openStatus })}>
+            {seeMore.openStatus ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
+          </IconButton>
+          <h5>{seeMore.openStatus ? t('filters.seeLess') : t('filters.seeMore') }</h5>
+        </div>
+        )}
       </Collapse>
       <Collapse in={openLocation} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
         <div className="flex flex-wrap justify-center p-4 ">
-          {uniqueCountries?.map((item, index) => (
+          {uniqueCountries?.slice(0, seeMore.openLocation ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
               {activeFilters['location']?.includes(item!.id) ? (
                 <Chip
@@ -300,10 +372,49 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
+        { uniqueCountries.length > 15 && (
+          <div className="flex items-center justify-end">
+          <IconButton onClick={() => setSeeMore({ ...seeMore, openLocation: !seeMore.openLocation })}>
+            {seeMore.openLocation ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
+          </IconButton>
+          <h5>{seeMore.openLocation ? t('filters.seeLess') : t('filters.seeMore') }</h5>
+        </div>
+        )}
+      </Collapse>
+      <Collapse in={openLocation} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
+        <div className="flex flex-wrap justify-center p-4 ">
+          {uniqueCity?.slice(0, seeMore.openCity ? 10000 : 15).map((item, index) => (
+            <div key={index} className="mb-2 mr-2">
+              {activeFilters['city']?.includes(item!.id) ? (
+                <Chip
+                  style={{ backgroundColor: '#008489', color: 'white' }}
+                  label={item!.name}
+                  onDelete={() => handleFilterClick(item!.id, 'city')}
+                />
+              ) : (
+                <Chip
+                  sx={{
+                    backgroundColor: '#ffffff'
+                  }}
+                  label={item!.name}
+                  onClick={() => handleFilterClick(item!.id, 'city')}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+        { uniqueCity.length > 15 && (
+          <div className="flex items-center justify-end">
+          <IconButton onClick={() => setSeeMore({ ...seeMore, openCity: !seeMore.openCity })}>
+            {seeMore.openCity ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
+          </IconButton>
+          <h5>{seeMore.openCity ? t('filters.seeLess') : t('filters.seeMore') }</h5>
+        </div>
+        )}
       </Collapse>
       <Collapse in={openContest} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
         <div className="flex flex-wrap justify-center p-4 ">
-          {contest?.map((item, index) => (
+          {contest?.slice(0, seeMore.openContest ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
               {activeFilters['contest']?.includes(item.id) ? (
                 <Chip
@@ -323,10 +434,18 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
+        {contest && contest?.length > 15 && (
+          <div className="flex items-center justify-end">
+          <IconButton onClick={() => setSeeMore({ ...seeMore, openContest: !seeMore.openContest })}>
+            {seeMore.openContest ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
+          </IconButton>
+          <h5>{seeMore.openContest ? t('filters.seeLess') : t('filters.seeMore') }</h5>
+        </div>
+        )}
       </Collapse>
       <Collapse in={openTags} timeout="auto" className="mt-[-40px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-15px]">
         <div className="flex flex-wrap justify-center p-4 ">
-          {tags?.map((item, index) => (
+          {tags?.slice(0, seeMore.openTags ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
               {activeFilters['tag']?.includes(item.id) ? (
                 <Chip
@@ -346,6 +465,14 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
+        {tags && tags?.length > 15 && (
+          <div className="flex items-center justify-end">
+          <IconButton onClick={() => setSeeMore({ ...seeMore, openTags: !seeMore.openTags })}>
+            {seeMore.openTags ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
+          </IconButton>
+          <h5>{seeMore.openTags ? t('filters.seeLess') : t('filters.seeMore') }</h5>
+        </div>
+        )}
       </Collapse>
       <Collapse in={openOthers} timeout="auto" className="mt-[-25px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-21px]">
         <div className="flex flex-wrap justify-center p-4 ">
@@ -377,7 +504,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
                   sx={{
                     backgroundColor: '#ffffff'
                   }}
-                  label={key}
+                  label={t(`filters.${key}`)}
                   onClick={() => handleFilterClickOthors(key)}
                 />
               )}
