@@ -17,7 +17,7 @@ import { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 
-const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }: { idea: IdeaView, ideaToUser?: IdeaToUserView } & WithPermissionProps & WithNotificationProps) => {
+const IdeaActionBar = ({ idea, ideaToUser, callbackUser, checkPermission, sendNotifications }: { idea: IdeaView, ideaToUser?: IdeaToUserView, callbackUser: () => void } & WithPermissionProps & WithNotificationProps) => {
 
 	// TODO: HACER ESTO BIEN
 	const router = useRouter()
@@ -45,6 +45,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 
 	const doVote = () => {
 		if (user) {
+			
 			voteIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id
@@ -53,13 +54,12 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 				return val;
 			})
 				.then(() => {
-					router.reload()
+					callbackUser()
 				}).catch((err) => {
 					console.log(err)
 				});
 		}
 	};
-
 	const doLike = () => {
 		if (user) {
 			likeIdea.mutateAsync({
