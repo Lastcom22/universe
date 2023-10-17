@@ -30,12 +30,12 @@ export type FilterType = {
       lte?: string;
     },
     categoryId?: {
-      in:  string[]
+      in: string[]
     },
     featured?: boolean,
-    tags: {
-      some: {
-        id: {
+    tags?: {
+      some?: {
+        id?: {
           in:  string[]
         }
       }

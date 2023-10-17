@@ -66,14 +66,15 @@ export const ideasRouter = createTRPCRouter({
                         })
                       })
                       .optional(),
-                    statusId: z.object({
-                      in: z.array(z.string())
-                    }).optional(),
                     //language
                       languageId: z.object({
                         in: z.array(z.string())
                       }).optional(),
                       categoryId: z.object({
+                        in: z.array(z.string())
+                      }).optional(),
+                      //status
+                      statusId: z.object({
                         in: z.array(z.string())
                       }).optional(),
                       //Country

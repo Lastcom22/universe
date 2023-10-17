@@ -5,23 +5,12 @@ import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
+import {type FilterType} from '@/components/idea/ListIdeas'
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
-type FilterType = {
-  AND: {
-    ideaInfo: {
-      some: {
-        OR?: {
-          title?: { contains?: string };
-          description?: { contains?: string };
-        }[];
-      }
-    },
-    statusId?: string;
-  }[];
-};
+
 const ListIdeas = ( {expert }: {expert?: boolean} ) => {
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
