@@ -16,8 +16,8 @@ export type FullUser = User & {
     ideas: IdeaView[]
     rooms: Room[]
     categories: Category[]
-    followers?: { follower: User & {ideas: Idea[], details: UserDetails | null;} }[];
-    following?: { following: User & {ideas: Idea[], details: UserDetails | null;} }[];
+    followers?: { follower: User & { ideas: Idea[], details: UserDetails | null; } }[];
+    following?: { following: User & { ideas: Idea[], details: UserDetails | null; } }[];
     details: UserDetails
 }
 
