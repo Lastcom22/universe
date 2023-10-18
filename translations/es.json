@@ -817,6 +817,7 @@
   "WidgetNotificationList": {
     "read_all": "Marcar como leído",
     "see_all": "Ver todas las notificaciones",
+    "notNotification": "No tienes notificaciones nuevas",
     "TooltipRead": "Mark as read",
     "TooltipUnRead": "Mark as unread"
   },
