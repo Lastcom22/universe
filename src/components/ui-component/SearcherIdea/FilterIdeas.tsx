@@ -223,7 +223,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
 
   return (
     <div>
-      <div className="ideation-top fixed inset-x-0 z-10 mt-16 w-full">
+      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full">
         <div className="mx-0 flex flex-wrap justify-center gap-4 bg-neutral-200 p-2 text-sm">
           <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
             {t('filters.language')}
@@ -288,7 +288,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         )}
       </Collapse>
-      <Collapse in={openCategory} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
+      <Collapse in={openCategory} timeout="auto" className="mt-[-12px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {categorys?.slice(0, seeMore.openCategory ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
@@ -319,7 +319,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         )}
       </Collapse>
-      <Collapse in={openStatus} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
+      <Collapse in={openStatus} timeout="auto" className="mt-[-10px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-11px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {status?.slice(0, seeMore.openStatus ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
@@ -350,7 +350,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         )}
       </Collapse>
-      <Collapse in={openLocation} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
+      <Collapse in={openLocation} timeout="auto" className="mt-[-10px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {uniqueCountries?.slice(0, seeMore.openLocation ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
@@ -403,7 +403,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
-        { uniqueCity.length > 15 && (
+        {uniqueCity.length > 15 && (
           <div className="flex items-center justify-end">
           <IconButton onClick={() => setSeeMore({ ...seeMore, openCity: !seeMore.openCity })}>
             {seeMore.openCity ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
@@ -412,7 +412,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         )}
       </Collapse>
-      <Collapse in={openContest} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
+      <Collapse in={openContest} timeout="auto" className="mt-[-22px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-15px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {contest?.slice(0, seeMore.openContest ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
@@ -443,7 +443,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         )}
       </Collapse>
-      <Collapse in={openTags} timeout="auto" className="mt-[-40px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-15px]">
+      <Collapse in={openTags} timeout="auto" className="mt-[-9px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-3px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {tags?.slice(0, seeMore.openTags ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
@@ -474,7 +474,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         )}
       </Collapse>
-      <Collapse in={openOthers} timeout="auto" className="mt-[-25px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-21px]">
+      <Collapse in={openOthers} timeout="auto" className="mt-[-8px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-11px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {filterDate.map((item, index) => (
             <div key={index} className="mb-2 mr-2">
