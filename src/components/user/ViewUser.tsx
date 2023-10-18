@@ -16,8 +16,8 @@ export type FullUser = User & {
     ideas: IdeaView[]
     rooms: Room[]
     categories: Category[]
-    followers?: { follower: User & {ideas: Idea[], details: UserDetails | null;} }[];
-    following?: { following: User & {ideas: Idea[], details: UserDetails | null;} }[];
+    followers?: { follower: User & { ideas: Idea[], details: UserDetails | null; } }[];
+    following?: { following: User & { ideas: Idea[], details: UserDetails | null; } }[];
     details: UserDetails
 }
 
@@ -27,8 +27,6 @@ const ViewUser = ({ user, isLoading }: { user: FullUser, isLoading?: boolean }) 
 
     const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea)
     const draftIdeas = user.ideas.filter((idea) => idea.state === "DRAFT")
-
-    console.log(user)
 
     if (isLoading) {
         return <Loader />;
