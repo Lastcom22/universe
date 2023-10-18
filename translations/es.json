@@ -891,6 +891,7 @@
     "default": "Opciones"
   },
   "AdminCms": {
+    "add": "Añadir",
     "update_btn": "Actualizar",
     "add_page_btn": "Añadir Pagina",
     "add_repository_item_btn": "Añadir elemento de repositorio",

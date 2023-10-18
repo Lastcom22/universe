@@ -70,7 +70,7 @@ const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
             );
           })}
         </div>
-        <Button disabled={loading} classButton="text-white" onClick={handleClick}>{t('add')}</Button>
+        <Button disabled={loading} className="border border-solid border-blue-500" onClick={handleClick}>{t('add')}</Button>
       </div>
     </>
   );
