@@ -22,7 +22,7 @@ const config = {
         sans: ['Open Sans', 'sans-serif']
       },
       margin: {
-        '22': '8rem', 
+        '22': '6.5rem', 
       }
 
     }

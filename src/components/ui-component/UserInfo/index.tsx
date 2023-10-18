@@ -19,7 +19,7 @@ interface UserInfoProps {
 
 const UserInfo = ({ user }: UserInfoProps) => {
 
-    const { data: cities } = api.cities.getCityById.useQuery(user.details.id ?? '');
+    const { data: cities } = api.cities.getCityById.useQuery(user?.details?.id ?? '');
 
     const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
     const t = useTranslations('UserInfo');

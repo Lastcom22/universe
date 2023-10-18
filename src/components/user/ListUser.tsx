@@ -125,7 +125,7 @@ const ListUser = () => {
           </div>
         </div>
       </div>
-      <Collapse in={openDate} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
+      <Collapse in={openDate} timeout="auto" className="mt-[-20px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {filterDate.map((item, index) => (
             <div key={index} className="mb-2 mr-2">
@@ -148,7 +148,7 @@ const ListUser = () => {
           ))}
         </div>
       </Collapse>
-      <Collapse in={openType} timeout="auto" className="mb-10 cursor-pointer rounded-lg border-t border-white bg-neutral-200 px-4 py-1">
+      <Collapse in={openType} timeout="auto" className="mt-[-9px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
         <div className="flex flex-wrap justify-center p-4 ">
           <div className="mb-2 mr-2">
             {filterType ? (
