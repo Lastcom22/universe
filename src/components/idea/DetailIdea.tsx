@@ -24,7 +24,7 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
 
   const { data: ideaData, isLoading, refetch } = api.ideas.get.useQuery({ id: idIdea });
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
-  const { data: ideaToUserData, isLoading: ideaToUserIsLoading } = api.ideaToUser.get.useQuery({ userId: user!.id, ideaId: idIdea });
+  const { data: ideaToUserData, isLoading: ideaToUserIsLoading, refetch: refetchUser } = api.ideaToUser.get.useQuery({ userId: user!.id, ideaId: idIdea });
 
   const increaseViews = api.ideas.increaseViews.useMutation();
 
@@ -51,6 +51,11 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
         <div className="mb-24 flex sm:flex-row flex-col">
           <IdeaDetail idea={ideaData} />
           <SidebarIdeaDetail
+callback={() => {
+  refetchUser().catch((err) => {
+    console.error(err)
+  })
+}} 
             idea={ideaData}
             lifeCycleGroup={lifeCycleGroupData ?? []}
             ideaToUser={ideaToUserData ?? undefined}
