@@ -73,7 +73,7 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
   return (
     <>
       <div className="flex justify-center items-center w-full">
-        <div className="flex h-full flex-col min-h-fit gap-4 bg-white py-12 px-5 w-1/3 justify-center">
+        <div className="flex h-full flex-col min-h-fit sm:gap-4 bg-white py-12 px-5 sm:w-1/3 justify-center">
           <TextField
             id="outlined-basic"
             value={title}
