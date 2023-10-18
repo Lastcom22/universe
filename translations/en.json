@@ -50,6 +50,7 @@
     },
     "cms": {
       "logo": "Innovation Community",
+      "room": "Rooms",
       "users": "Users",
       "ideas": "Ideas",
       "categories": "Categories",
@@ -1001,7 +1002,25 @@
       "createdAt": "Created date",
       "updatedAt": "Last modification",
       "actions": "Actions",
-      "evaluate": "Evaluate"
+      "evaluate": "Evaluate",
+      "room": {
+        "title": "Name",
+        "AccessPolicy": "Access Policy",
+        "members": "Members",
+        "ideas":"Ideas ",
+        "contest": "Contest",
+        "secret": "Secret",
+        "IdeasOfContes": "Ideas outside of contest",
+        "actions": "Actions",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "INVITATION": "BY INVITATION ONLY",
+        "DIRECT": "DIRECT ACCESS",
+        "PETITION": "BY REQUEST OR INVITATION",
+        "not": "NO",
+        "yes": "YEAH"
+      }
     }
   },
   "Cms": {
@@ -1101,7 +1120,29 @@
     "attachment": "Attachments",
     "edit": "Edit",
     "save": "Save changes",
-    "feature": "Featured"
+    "feature": "Featured",
+
+    "viewRoom": {
+      "details": "Details",
+      "content": "Content",
+      "attachment": "Attachments",
+      "roomDetail": "ROOM DETAILS",
+      "Translations": "Translations",
+       "title": "Name",
+        "AccessPolicy": "Access Policy",
+        "members": "Members",
+        "ideas":"Ideas ",
+        "contest": "Contest",
+        "secret": "Secret",
+        "INVITATION": "BY INVITATION ONLY",
+        "DIRECT": "DIRECT ACCESS",
+        "PETITION": "BY REQUEST OR INVITATION",
+        "not": "NO",
+        "yes": "YEAH",
+        "imagen": "Imagen",
+        "descriptionPublic": "Public Description",
+        "description": "Description"
+    }
   },
   "AdminCategories": {
     "edit": "Edit",

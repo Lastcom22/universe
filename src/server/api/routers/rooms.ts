@@ -312,6 +312,28 @@ export const roomRouter = createTRPCRouter({
         return updatedRoom;
       });
     }),
+    delete: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+
+        const oldRoom = await tx.room.findUnique({ where: { id: input.id } });
+        if (!oldRoom) return
+
+        await tx.room.update({
+          data: {
+            active: false
+          },
+          where: {
+            id: input.id
+          }
+        });
+      });
+    }),
   addParticipants: protectedProcedure
     .input(z.object({ id: z.string(), participants: z.array(z.string()) }))
     .mutation(async ({ ctx, input }) => {

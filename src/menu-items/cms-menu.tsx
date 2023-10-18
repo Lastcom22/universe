@@ -17,6 +17,26 @@ const pages: NavItemType = {
       url: '/admin/ideas'
     },
     {
+      id: 'room',
+      title: 'Rooms',
+      type:'collapse',
+      children:[
+        {
+          id: 'accessrequest',
+          title: 'Access Request',
+          type: 'item',
+          url: '/admin/'
+        },
+        {
+          id: 'rooms',
+          title: 'Rooms',
+          type: 'item',
+          url: '/admin/rooms'
+        }
+      ]
+
+    },
+    {
       id: 'categories',
       title: 'Categorías',
       type: 'item',
