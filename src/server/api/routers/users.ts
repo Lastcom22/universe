@@ -22,6 +22,33 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
+  getByIdeas: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.$transaction([
+      ctx.prisma.user.findMany({
+        where: {
+          createdByIdea: {
+            some: {
+              active: true
+            }
+          }
+        },
+        include: {
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          },
+        }
+      }),
+    ]);
+  }),
+
+
+
   getAll: protectedProcedure
   .input(
     z

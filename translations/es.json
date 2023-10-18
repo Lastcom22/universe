@@ -112,6 +112,25 @@
     "description": "Explorar ideas",
     "openMap": "Ver mapa de ideas",
     "closeMap": "Cerrar Mapa de ideas",
+    "filters": {
+      "others": "otros",
+      "language": "por Idioma",
+      "Category": "por categoría",
+      "status": "por estado",
+      "location": "por ubicación",
+      "contest": "por concurso",
+      "tags": "por etiquetas",
+      "24h": "24 horas",
+      "7day": "7 días",
+      "30day": "30 días",
+      "advice": "Lo siento, no hay resultados para tu búsqueda",
+      "seeMore": "Ver Más",
+      "seeLess": "Ver Menos",
+      "featuredIdea": "Idea Destacada",
+      "winningIdea": "Idea Ganadora",
+      "participatingIdea": "Ideas Participantes"
+    },
+        
     "sort": {
       "recent": "Ordenar por mas reciente",
       "most_commented": "Ordenar por más comentada",

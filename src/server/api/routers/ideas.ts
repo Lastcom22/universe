@@ -37,6 +37,7 @@ export const ideasRouter = createTRPCRouter({
           skip: z.number().optional(),
           filters: z
             .object({
+             
               id: z.union([z.string(), z.object({ in: z.array(z.string()) })]).optional(),
               AND: z
                 .array(
@@ -63,12 +64,58 @@ export const ideasRouter = createTRPCRouter({
                         })
                       })
                       .optional(),
-                    statusId: z.string().optional()
-                  })
+                    //language
+                      languageId: z.object({
+                        in: z.array(z.string())
+                      }).optional(),
+                      categoryId: z.object({
+                        in: z.array(z.string())
+                      }).optional(),
+                      //status
+                      statusId: z.object({
+                        in: z.array(z.string())
+                      }).optional(),
+                      //Country
+                      createdBy: z.object({
+                        details: z.object({
+                          cities: z.object({
+                            id: z.object({ in: z.array(z.string())}).optional(),
+                            countryId: z.object({
+                              in: z.array(z.string())
+                            }).optional()
+                          }).optional()
+                        }).optional()
+                      }).optional(),
+                      //Contest
+                      ideaToContest: z.object({
+                        some: z.object({
+                          isWinner: z.boolean().optional(),
+                          contestId: z.object({
+                            in: z.array(z.string())
+                          }).optional()
+                        }).optional(), 
+                      }).optional(),
+                      //tags
+                      tags: z.object({
+                        some: z.object({
+                          id: z.object({
+                            in: z.array(z.string())
+                          }).optional()
+                        }).optional()
+                      }).optional(),
+                      //Date
+                      createdAt: z.object({
+                        gte: z.string().optional(), 
+                        lte: z.string().optional()  
+                      }).optional(),
+                      //featured
+                      featured: z.boolean().optional(),
+                  }),
                 )
-                .optional()
+                .optional(),
             })
             .optional(),
+            
           sort: z
             .object({
               totalComments: z.enum(['asc', 'desc']).optional(),

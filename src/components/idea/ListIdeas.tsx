@@ -9,9 +9,9 @@ import React from 'react';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
-type FilterType = {
+export type FilterType = {
   AND: {
-    ideaInfo: {
+    ideaInfo?: {
       some: {
         OR?: {
           title?: { contains?: string };
@@ -19,14 +19,56 @@ type FilterType = {
         }[];
       }
     },
-    statusId?: string;
+    statusId?: {
+      in: string[]
+    },
+    languageId?: {
+      in: string[]
+    },
+    createdAt?: {
+      gte?: string;
+      lte?: string;
+    },
+    categoryId?: {
+      in: string[]
+    },
+    featured?: boolean,
+    tags?: {
+      some?: {
+        id?: {
+          in:  string[]
+        }
+      }
+    },
+    createdBy?: {
+      details: {
+        cities: {
+          id?: {
+            in:  string[]
+          }
+          countryId:{
+            in:  string[]
+          }
+        }
+      }
+    },
+    ideaToContest?: {
+      some: {
+        isWinner?: boolean;
+        contestId?: {
+          in:  string[]
+        }
+      }
+    }
   }[];
+ 
 };
 const ListIdeas = () => {
   const router = useRouter();
-  const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
+  const [filters, setFilters] = useState<IdeaWhereInput>({ AND: []});
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
+
 
   const elementsPerPage = 8;
   const { data, isLoading } = api.ideas.getAll.useQuery({
@@ -35,6 +77,9 @@ const ListIdeas = () => {
     filters: filters as FilterType,
     sort
   });
+
+  console.log(data)
+  
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];

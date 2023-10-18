@@ -20,6 +20,9 @@ const config = {
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']
+      },
+      margin: {
+        '22': '8rem', 
       }
 
     }

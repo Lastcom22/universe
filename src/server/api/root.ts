@@ -8,8 +8,9 @@ import { ideaToUserRouter } from "./routers/ideasToUsers";
 import { commentRouter } from './routers/comments';
 import { categoryRouter } from "./routers/categories"
 import { coutriesRouter } from "./routers/countries";
-import { languageRouter } from "./routers/languages"
+import { languageRouter } from "./routers/languages";
 import { tagRouter } from "./routers/tags"
+import { IdeaTagRouter } from "./routers/ideaTags";
 import { followsRouter } from "./routers/follows";
 import { ideaSubscriptionRouter } from "./routers/ideaSubscriptions"
 import { contestRouter } from "./routers/contests"
@@ -60,6 +61,7 @@ export const appRouter = createTRPCRouter({
   revision: revisionRouter,
   invitationRooms: inivitationRoomRouter,
   cities: citiesRouter,
+  ideaTags: IdeaTagRouter,
   follows: followsRouter,
   karma: karmaRouter,
   userToKarma: userToKarmaRouter,
