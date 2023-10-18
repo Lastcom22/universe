@@ -88,6 +88,13 @@
     "activate": "Activar",
     "abbreviation": "Abreviatura",
     "city": "Ciudad",
+    "karma": {
+      "title": "Editar puntos de acción",
+      "name": "Nombre",
+      "value": "Valor",
+      "update": "Actualizar",
+      "cancel": "Cancelar"
+    },    
     "latitude": "Latitud",
     "longitude": "Longitud",
     "add_city": "Añadir Ciudad",
