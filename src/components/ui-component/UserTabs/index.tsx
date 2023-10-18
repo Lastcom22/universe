@@ -64,6 +64,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
 
     const following = user.following?.map((followingData) => followingData.following);
 
+    console.log(user.ideas)
     return (
         <>
             <ul className="mb-10 border-t-2 border-l-2 flex list-none max-sm:flex-wrap gap-y-2 w-full">

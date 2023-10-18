@@ -28,6 +28,8 @@ const ViewUser = ({ user, isLoading }: { user: FullUser, isLoading?: boolean }) 
     const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea)
     const draftIdeas = user.ideas.filter((idea) => idea.state === "DRAFT")
 
+    console.log(user)
+
     if (isLoading) {
         return <Loader />;
     }
