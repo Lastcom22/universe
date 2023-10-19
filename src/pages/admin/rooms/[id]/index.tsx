@@ -47,7 +47,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               }
           },
           users: true,
-          ideas: true,
+          ideas: {
+            include: {
+              ideaInfo: true
+            }
+          },
           contest: true
       }
     });

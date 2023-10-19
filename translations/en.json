@@ -1141,7 +1141,9 @@
         "yes": "YEAH",
         "imagen": "Imagen",
         "descriptionPublic": "Public Description",
-        "description": "Description"
+        "description": "Description",
+        "createArt": "Creation date",
+        "updateArt": "Modification date"
     }
   },
   "AdminCategories": {

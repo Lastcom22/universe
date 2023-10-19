@@ -5,14 +5,15 @@ import { Tab, Tabs, IconButton } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import parse from 'html-react-parser';
-import type { Category, IdeaToLanguage, RoomToLanguage, Language, User } from '@prisma/client';
+import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import type { RoomToLanguage, Language, IdeaToLanguage } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
-import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useRouter } from 'next/router';
-import withNotification from '@/hof/withNotification';
 import { type roomFull } from '@/pages/admin/rooms';
 import Table from '@mui/material/Table';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import Chip from '@mui/material/Chip';
@@ -23,14 +24,36 @@ import Paper from '@mui/material/Paper';
 import DeleteIcon from '@mui/icons-material/Delete';
 import Image from 'next/image';
 
-const AdminViewRoom = ({ room }: { room: roomFull; languages: Language[] }) => {
+const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull & {ideas: IdeaToLanguage }; languages: Language[] } & WithNotificationProps) => {
   const router = useRouter();
   const t = useTranslations('AdminIdeas.viewRoom');
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const translate = useLocalizeOrDefault();
   const [tab, setTab] = useState(0);
+  const leaveRoom = api.room.leaveRoom.useMutation();
+
+
+  const updateLeaveRoom = (expelled?: boolean, idUser?: string) => {
+    const confirmed = window.confirm(t('confirm'));
+
+    if (confirmed) {
+      leaveRoom
+        .mutateAsync({
+          id: room.id ?? '',
+          user: idUser ?? '',
+          expelled: expelled
+        })
+        .then(() => {
+          sendNotifications()
+          router.reload()})
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+  };
 
   const translated = translate<RoomToLanguage & { language: Language }>(room);
+  const translatedIdea = translate<IdeaToLanguage & { language: Language }>(room.ideas);
 
   return (
     <>
@@ -44,10 +67,8 @@ const AdminViewRoom = ({ room }: { room: roomFull; languages: Language[] }) => {
         >
           <Tab label={t('details')} />
           <Tab label={t('content')} />
-          <Tab label={t('attachment')} />
-          <Tab label={t('attachment')} />
-          <Tab label={t('attachment')} />
-          <Tab label={t('content')} />
+          <Tab label={t('members')} />
+          <Tab label={t('ideas')} />
         </Tabs>
         <TabPanel value={tab} index={0}>
           <TableContainer component={Paper}>
@@ -137,8 +158,41 @@ const AdminViewRoom = ({ room }: { room: roomFull; languages: Language[] }) => {
               <TableHead>
                 <TableRow>
                   <TableCell>{t('title')}</TableCell>
-                  <TableCell>fecha de cracion</TableCell>
-                  <TableCell>fecha de modificacion</TableCell>
+                  <TableCell>{t('createArt')}</TableCell>
+                  <TableCell>{t('updateArt')}</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {room.ideas.map((u) => (
+                  <TableRow key={u.id}>
+                      <>
+                        <TableCell align="left">
+                          <div className="flex items-center">
+                            <a>{u.name}</a>
+                          </div>
+                        </TableCell>
+                        <TableCell align="left">{formatter.format(new Date((u.createdAt)))}</TableCell>
+                        <TableCell align="left">{formatter.format(new Date((u.updatedAt)))}</TableCell>
+                        <TableCell align="left"><IconButton onClick={()=> updateLeaveRoom(true, u.id)}><DeleteIcon /></IconButton></TableCell>
+                      </>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </TabPanel>
+
+
+        <TabPanel value={tab} index={3}>
+          <TableContainer component={Paper}>
+            <Table aria-label="simple table">
+              <TableHead>
+                <TableRow>
+                  <TableCell>{t('title')}</TableCell>
+                  <TableCell>{'nombre de usuario'}</TableCell>
+                  <TableCell>{'categoria'}</TableCell>
+                  <TableCell> <ThumbUpOffAltIcon fontSize="small" /></TableCell>
+                  <TableCell><ChatBubbleOutlineIcon fontSize="small" /></TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -154,7 +208,7 @@ const AdminViewRoom = ({ room }: { room: roomFull; languages: Language[] }) => {
                         </TableCell>
                         <TableCell align="left">{formatter.format(new Date((u.createdAt)))}</TableCell>
                         <TableCell align="left">{formatter.format(new Date((u.updatedAt)))}</TableCell>
-                        <TableCell align="left"><IconButton ><DeleteIcon /></IconButton></TableCell>
+                        <TableCell align="left"><IconButton onClick={()=> updateLeaveRoom(true, u.id)}><DeleteIcon /></IconButton></TableCell>
                       </>
                     )}
                   </TableRow>
