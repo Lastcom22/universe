@@ -3,12 +3,20 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import type { Language } from '@prisma/client';
+import type { Contest, Language, Room, RoomToLanguage, User } from '@prisma/client';
 import Admin from '../..';
 import { type ReactElement } from 'react';
 import AdminViewRoom from '@/components/admin/room/ViewRoom'
-import {type roomFull } from '..';
+import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 
+ type roomFull = Room & {
+  roomInfo: (RoomToLanguage & {
+      language: Language;
+    })[];
+    users: User[];
+    contest: Contest[];
+    ideas: FullIdea[];
+}
 
 function Page({ room,
   languages,
@@ -48,8 +56,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           },
           users: true,
           ideas: {
+            where: {
+              active: true
+            },
             include: {
-              ideaInfo: true
+              ideaInfo: {
+                include: {
+                  language: true
+                }
+              },
+              createdBy: true,
+              category: true,
+              comments: true
             }
           },
           contest: true
@@ -76,7 +94,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ideas: room.ideas.map((i)=> ({
             ...i,
             createdAt: i.createdAt.getTime(),
-            updatedAt: i.updatedAt.getTime()
+            updatedAt: i.updatedAt.getTime(),
+            createdBy: {
+              ...i.createdBy,
+              createdAt: i.createdAt.getTime(),
+              updatedAt: i.updatedAt.getTime(),
+              emailVerified: i.createdBy.emailVerified?.getTime() ?? null
+            },
+            comments: i.comments.map((c)=> ({
+              ...c,
+              createdAt: c.createdAt.getTime()
+            }))
         })),
         contest: room.contest.map((c)=> ({
             ...c,

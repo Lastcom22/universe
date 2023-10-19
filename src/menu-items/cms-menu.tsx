@@ -25,7 +25,7 @@ const pages: NavItemType = {
           id: 'accessrequest',
           title: 'Access Request',
           type: 'item',
-          url: '/admin/'
+          url: '/admin/rooms/AccessRequests'
         },
         {
           id: 'rooms',

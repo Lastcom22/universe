@@ -10,7 +10,7 @@ import {
   type GridValueFormatterParams,
   GridActionsCellItem
 } from '@mui/x-data-grid-premium';
-import Chip from '@mui/material/Chip';
+import {Chip, Button} from '@mui/material';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
@@ -23,6 +23,7 @@ import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 
 export type roomFull = Room & {
     roomInfo: (RoomToLanguage & {
@@ -131,7 +132,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       getActions: (params) => {
         return [
           <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/rooms/${params.id}`)} />,
-          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/ideas/${params.id}?edit`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/rooms/${params.id}/update`)} />,
           <GridActionsCellItem
             showInMenu
             key={'delete'}
@@ -147,6 +148,11 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
 
   return (
     <>
+    <div className="flex w-full justify-end">
+        <Link href={`/rooms/create`}>
+          <Button className="border border-solid border-blue-500 mx-5">{t('createRoom')}</Button>
+        </Link>
+      </div>
       <div className="h-full min-h-fit w-full bg-white " style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}

@@ -544,10 +544,7 @@
     "room": {
       "title": "Room",
       "description": "Choose a room",
-      "subtitle": "Select a room to restrict the contest to users in that room",
-      "flashMessage": {
-        "title": "Your idea cannot be published. Please check all required fields!"
-      }
+      "subtitle": "Select a room to restrict the contest to users in that room"
     },
     "addImage": {
       "title": "Contest image",
@@ -670,6 +667,9 @@
     "title": "Roles"
   },
   "Room": {
+    "flashMessage": {
+      "title": "Your idea cannot be published. Please check all required fields!"
+    },
     "newLanguage": {
       "title": "Select language to be added",
       "description": "Selected language will be added to the room"
@@ -1019,7 +1019,14 @@
         "DIRECT": "DIRECT ACCESS",
         "PETITION": "BY REQUEST OR INVITATION",
         "not": "NO",
-        "yes": "YEAH"
+        "yes": "YEAH",
+        "room":"Rooms",
+        "userSolict": "User making the request",
+        "managed": "Managed",
+        "createdAt":"Created At ",
+        "accept": "Accept",
+        "deny": "deny",
+        "createRoom": "Create Room"
       }
     }
   },
@@ -1121,7 +1128,6 @@
     "edit": "Edit",
     "save": "Save changes",
     "feature": "Featured",
-
     "viewRoom": {
       "details": "Details",
       "content": "Content",
@@ -1143,7 +1149,15 @@
         "descriptionPublic": "Public Description",
         "description": "Description",
         "createArt": "Creation date",
-        "updateArt": "Modification date"
+        "updateArt": "Modification date",
+        "leaveTheRoom": "Expel idea from room",
+        "delete": "Delete",
+        "nameUser": "Username",
+        "category": "Category",
+        "deleteuser": "Expel user from the room",
+        "confirm": "Are you sure to perform this action?",
+        "editRoom": "Edit Room",
+        "deleteRoom": "Delete Room"
     }
   },
   "AdminCategories": {

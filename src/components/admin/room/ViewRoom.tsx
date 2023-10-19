@@ -1,17 +1,15 @@
 /* eslint-disable @next/next/no-img-element */
-import Button from '@/components/ui-component/Button';
 import { api } from '@/utils/api';
-import { Tab, Tabs, IconButton } from '@mui/material';
+import { Tab, Tabs, IconButton, Menu, MenuItem, Tooltip, Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import parse from 'html-react-parser';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
-import type { RoomToLanguage, Language, IdeaToLanguage } from '@prisma/client';
+import type { RoomToLanguage, Language, IdeaToLanguage, Room, User, Contest } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useRouter } from 'next/router';
-import { type roomFull } from '@/pages/admin/rooms';
 import Table from '@mui/material/Table';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import TableBody from '@mui/material/TableBody';
@@ -23,8 +21,20 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import DeleteIcon from '@mui/icons-material/Delete';
 import Image from 'next/image';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import Link from 'next/link';
 
-const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull & {ideas: IdeaToLanguage }; languages: Language[] } & WithNotificationProps) => {
+type roomFull = Room & {
+  roomInfo: (RoomToLanguage & {
+    language: Language;
+  })[];
+  users: User[];
+  contest: Contest[];
+  ideas: FullIdea[];
+};
+
+const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages: Language[] } & WithNotificationProps) => {
   const router = useRouter();
   const t = useTranslations('AdminIdeas.viewRoom');
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
@@ -32,6 +42,10 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull & {ideas: I
   const [tab, setTab] = useState(0);
   const leaveRoom = api.room.leaveRoom.useMutation();
 
+  const leaveIdeaRoom = api.ideas.expelIdeaFromRoom.useMutation();
+
+  const deleteIdea = api.ideas.delete.useMutation();
+  const deleteMutation = api.room.delete.useMutation();
 
   const updateLeaveRoom = (expelled?: boolean, idUser?: string) => {
     const confirmed = window.confirm(t('confirm'));
@@ -44,8 +58,9 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull & {ideas: I
           expelled: expelled
         })
         .then(() => {
-          sendNotifications()
-          router.reload()})
+          sendNotifications();
+          router.reload();
+        })
         .catch((err) => {
           console.log(err);
         });
@@ -53,10 +68,60 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull & {ideas: I
   };
 
   const translated = translate<RoomToLanguage & { language: Language }>(room);
-  const translatedIdea = translate<IdeaToLanguage & { language: Language }>(room.ideas);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [selectedRow, setSelectedRow] = useState<FullIdea | null>(null);
+  const open = Boolean(anchorEl);
+  const handleClose = () => {
+    setAnchorEl(null);
+    setSelectedRow(null);
+  };
+
+  const handleClick = (event: React.MouseEvent<HTMLElement>, row: FullIdea) => {
+    setAnchorEl(event.currentTarget);
+    setSelectedRow(row);
+  };
+  const doDelete = (id: string) => {
+    deleteMutation.mutateAsync({ id: id }).then(()=> router.reload()).catch((err) => console.log(err));
+  };
+
+  const HandleClickLeave = () => {
+    leaveIdeaRoom
+    .mutateAsync({
+      id: selectedRow?.id ?? '',
+    })
+    .then(() => {
+      sendNotifications();
+      router.reload();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+  };
+
+  const HandleClickDeleteIdea = () => {
+    deleteIdea
+    .mutateAsync({
+      id: selectedRow?.id ?? '',
+    })
+    .then(() => {
+      sendNotifications();
+      router.reload();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+  };
+
+  console.log(room);
 
   return (
     <>
+    <div className="flex w-full justify-end">
+        <Link href={`/rooms/${room.id}/update`}>
+          <Button className="border border-solid border-blue-500 mx-5">{t('editRoom')}</Button>
+        </Link>
+          <Button className="border border-solid border-blue-500" onClick={()=> doDelete(room.id)}>{t('deleteRoom')}</Button>
+      </div>
       <div className="w-full rounded">
         <Tabs
           className="ml-7"
@@ -87,7 +152,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull & {ideas: I
                   <TableCell align="left">{t('Translations')}</TableCell>
                   <TableCell align="left">
                     {room.roomInfo.map((l, i) => (
-                      <Chip key={i} label={l.language.name} />
+                      <Chip className='mr-2' key={i} label={l.language.name} />
                     ))}
                   </TableCell>
                 </TableRow>
@@ -163,18 +228,25 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull & {ideas: I
                 </TableRow>
               </TableHead>
               <TableBody>
-                {room.ideas.map((u) => (
+                {room.users.map((u) => (
                   <TableRow key={u.id}>
-                      <>
-                        <TableCell align="left">
-                          <div className="flex items-center">
-                            <a>{u.name}</a>
-                          </div>
-                        </TableCell>
-                        <TableCell align="left">{formatter.format(new Date((u.createdAt)))}</TableCell>
-                        <TableCell align="left">{formatter.format(new Date((u.updatedAt)))}</TableCell>
-                        <TableCell align="left"><IconButton onClick={()=> updateLeaveRoom(true, u.id)}><DeleteIcon /></IconButton></TableCell>
-                      </>
+                    <>
+                      <TableCell align="left">
+                        <div className="flex items-center">
+                          <img src={u.image ?? ''} alt={u.name ?? ''} className="mr-2 h-8 w-8 rounded-full" />
+                          <a>{u.name}</a>
+                        </div>
+                      </TableCell>
+                      <TableCell align="left">{formatter.format(new Date(u.createdAt))}</TableCell>
+                      <TableCell align="left">{formatter.format(new Date(u.updatedAt))}</TableCell>
+                      <TableCell align="left">
+                      <Tooltip title={t('deleteuser')}>
+                        <IconButton onClick={() => updateLeaveRoom(true, u.id)}>
+                          <DeleteIcon />
+                        </IconButton>
+                        </Tooltip>
+                      </TableCell>
+                    </>
                   </TableRow>
                 ))}
               </TableBody>
@@ -182,37 +254,52 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull & {ideas: I
           </TableContainer>
         </TabPanel>
 
-
         <TabPanel value={tab} index={3}>
           <TableContainer component={Paper}>
             <Table aria-label="simple table">
               <TableHead>
                 <TableRow>
                   <TableCell>{t('title')}</TableCell>
-                  <TableCell>{'nombre de usuario'}</TableCell>
-                  <TableCell>{'categoria'}</TableCell>
-                  <TableCell> <ThumbUpOffAltIcon fontSize="small" /></TableCell>
-                  <TableCell><ChatBubbleOutlineIcon fontSize="small" /></TableCell>
+                  <TableCell>{t('nameUser')}</TableCell>
+                  <TableCell>{t('category')}</TableCell>
+                  <TableCell>
+                    <ThumbUpOffAltIcon fontSize="small" />
+                  </TableCell>
+                  <TableCell>
+                    <ChatBubbleOutlineIcon fontSize="small" />
+                  </TableCell>
+                  <TableCell>{t('createArt')}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {room.users.map((u) => (
-                  <TableRow key={u.id}>
-                    {u.image && (
+                {room.ideas.map((i) => {
+                  const translatedIdea = translate<IdeaToLanguage & { language: Language }>(i);
+                  return (
+                    <TableRow key={i.id}>
                       <>
                         <TableCell align="left">
                           <div className="flex items-center">
-                            <img src={u.image ?? ''} alt={u.name ?? ''} className="mr-2 h-8 w-8 rounded-full" />
-                            <span>{u.name}</span>
+                            <span> <Link href={`/admin/ideas/${i.id}`} className="text-blue-700 hover:text-orange-500">{translatedIdea?.title ?? ''}</Link></span>
                           </div>
                         </TableCell>
-                        <TableCell align="left">{formatter.format(new Date((u.createdAt)))}</TableCell>
-                        <TableCell align="left">{formatter.format(new Date((u.updatedAt)))}</TableCell>
-                        <TableCell align="left"><IconButton onClick={()=> updateLeaveRoom(true, u.id)}><DeleteIcon /></IconButton></TableCell>
+                        <TableCell align="left"><Link href={`/admin/users/${i.createdBy.id}/view`} className="text-blue-700 hover:text-orange-500">{i.createdBy.name ?? ''}</Link></TableCell>
+                        <TableCell align="left"><Link href={`/admin/categories/${i.category.id}`} className="text-blue-700 hover:text-orange-500">{i.category.name}</Link></TableCell>
+                        <TableCell align="left">{i.totalLikes}</TableCell>
+                        <TableCell align="left"><Link href={`/admin/comments/`} className="text-blue-700 hover:text-orange-500">{i.totalComments}</Link></TableCell>
+                        <TableCell align="left">{formatter.format(new Date(i.updatedAt))}</TableCell>
+                        <TableCell align="left">
+                          <IconButton aria-label="Example" onClick={(event) => handleClick(event, i)}>
+                            <MoreVertIcon />
+                          </IconButton>
+                        </TableCell>
                       </>
-                    )}
-                  </TableRow>
-                ))}
+                    </TableRow>
+                  );
+                })}
+                <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
+                  <MenuItem onClick={HandleClickLeave}>{t('leaveTheRoom')}</MenuItem>
+                  <MenuItem onClick={HandleClickDeleteIdea}>{t('delete')}</MenuItem>
+                </Menu>
               </TableBody>
             </Table>
           </TableContainer>

@@ -52,6 +52,7 @@
       "logo": "Comunidad de Innovación",
       "users": "Usuarios",
       "ideas": "Ideas",
+      "room": "Salas",
       "categories": "Categorias",
       "comments": "Comentarios",
       "expert-area": "Área de Expertos",
@@ -1002,7 +1003,33 @@
       "createdAt": "Fecha de creación",
       "updatedAt": "Última modificación",
       "actions": "Acciones",
-      "evaluate": "Evaluar"
+      "evaluate": "Evaluar",
+      "room": {
+        "title": "Nombre",
+        "AccessPolicy": "Política de Acceso",
+        "members": "Miembros",
+        "ideas": "Ideas",
+        "contest": "Concurso",
+        "secret": "Secreto",
+        "IdeasOfContes": "Ideas fuera del concurso",
+        "actions": "Acciones",
+        "view": "Ver",
+        "edit": "Editar",
+        "delete": "Eliminar",
+        "INVITATION": "SOLO POR INVITACIÓN",
+        "DIRECT": "ACCESO DIRECTO",
+        "PETITION": "POR SOLICITUD O INVITACIÓN",
+        "not": "NO",
+        "yes": "SÍ",
+        "room": "Salas",
+        "userSolict": "Usuario que hace la solicitud",
+        "managed": "Gestionado",
+        "createdAt": "Creado el",
+        "accept": "Aceptar",
+        "deny": "Denegar",
+        "createRoom": "Crear Una sala"
+      }
+      
     }
   },
   "Cms": {
@@ -1102,7 +1129,39 @@
     "attachment": "Adjuntos",
     "edit": "Editar",
     "save": "Guardar cambios",
-    "feature": "Destacar"
+    "feature": "Destacar",
+    "viewRoom": {
+      "details": "Detalles",
+      "content": "Contenido",
+      "attachment": "Adjuntos",
+      "roomDetail": "DETALLES DE LA SALA",
+      "Translations": "Traducciones",
+      "title": "Nombre",
+      "AccessPolicy": "Política de Acceso",
+      "members": "Miembros",
+      "ideas": "Ideas",
+      "contest": "Concurso",
+      "secret": "Secreto",
+      "INVITATION": "SOLO POR INVITACIÓN",
+      "DIRECT": "ACCESO DIRECTO",
+      "PETITION": "POR SOLICITUD O INVITACIÓN",
+      "not": "NO",
+      "yes": "SÍ",
+      "imagen": "Imagen",
+      "descriptionPublic": "Descripción Pública",
+      "description": "Descripción",
+      "createArt": "Fecha de Creación",
+      "updateArt": "Fecha de Modificación",
+      "leaveTheRoom": "Expulsar idea de la sala",
+      "delete": "Eliminar",
+      "nameUser": "Nombre de Usuario",
+      "category": "Categoría",
+      "deleteuser": "Expulsar usuario de la sala",
+      "confirm": "¿Estás seguro de realizar esta acción?",
+      "editRoom": "Editar Sala",
+      "deleteRoom": "Eliminar Sala"
+    }
+    
   },
   "AdminCategories": {
     "edit": "Editar",
