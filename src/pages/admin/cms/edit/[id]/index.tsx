@@ -28,8 +28,6 @@ const EditPage = ({
 }) => {
   const t = useTranslations('AdminCms');
 
-  const router = useRouter();
-
   return (
     <>
       <div>

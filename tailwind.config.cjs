@@ -35,6 +35,11 @@ const config = {
         p: { fontSize: theme('fontSize.sm') }
       });
       addComponents({
+        '.btn-bo':  {
+          backgroundColor: 'white', 
+          border: '1px solid #3b82f6',
+          fontColor: '#3b82f6'
+        },
         '.btn': {
           fontWeight: '600'
         },

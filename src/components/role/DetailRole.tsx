@@ -1,9 +1,8 @@
 import { api } from '@/utils/api';
-import Breadcrumbsrole from '@/components/ui-component/Breadcrumbs';
 import { useRouter } from 'next/router';
 import Loader from '@/components/ui-component/Loader';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
-import { faPencil } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faPencil } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
@@ -24,6 +23,12 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
   const isAllowed = checkPermission('view_role');
   const isAllowedToUpdate = checkPermission('update_role');
 
+  const role = router.query.id as string;
+
+  const goToIndex = (id: string) => {
+    void router.push(`/admin/config/roles`);
+  };
+
   if (isLoading) {
     return <Loader />;
   }
@@ -37,16 +42,14 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          <div className="justify-first flex w-8/12">
-            <Breadcrumbsrole />
-          </div>
-          <div className="flex h-full w-4/6 max-w-6xl flex-col gap-2 rounded-xl bg-white p-10 drop-shadow-lg">
+          <div className="w-4/6 bg-white px-5 py-5 pb-10 shadow shadow-gray-400">
+            <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500 mb-10" active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToIndex(role)} />
             <div className="flex justify-between">
-              <h1 className="text-teal-600">{roleData.name}</h1>
-              {isAllowedToUpdate && <ButtonCircle ideaCardClass="bg-white text-secondary" onlyOnceClick={false} icon={faPencil as IconProp} active={false} onClick={() => goToUpdate(roleData.id)} />}
+              <h1>{roleData.name}</h1>
+              {isAllowedToUpdate && <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500" onlyOnceClick={false} icon={faPencil as IconProp} active={false} onClick={() => goToUpdate(roleData.id)} />}
             </div>
             <div className="mb-6">
-              <h2 className="text-orange-500">{t('permission')}</h2>
+              <h3 className='border-b w-1/5 my-3 uppercase'>{t('permission')}</h3>
               <ul>
                 {roleData.permissions.map((permission) => {
                   return <li key={permission.identifier}>{permission.name}</li>;
@@ -54,7 +57,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
               </ul>
             </div>
             <div>
-              <h2 className="text-orange-500">{t('user')}</h2>
+              <h3 className="border-b w-1/5 mb-3 uppercase">{t('user')}</h3>
               <ul>
                 {roleData.users.map((user) => {
                   return <li key={user.email}>{user.email}</li>;

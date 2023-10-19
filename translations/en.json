@@ -885,6 +885,7 @@
     "create": "Create extra field",
     "view": "View",
     "details": "Extra field details",
+    "page-title": "Idea Extra Fields",
     "id": "id",
     "createdAt": "Created At ",
     "updatedAt": "Updated At ",

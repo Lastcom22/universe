@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { useRouter } from 'next/router';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
@@ -20,14 +20,13 @@ const ListRole = ({ checkPermission }: WithPermissionProps) => {
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <div className="flex h-full w-4/6 max-w-6xl flex-col gap-6 rounded-xl bg-white p-10 pt-10 drop-shadow-lg">
-          <h1 className="mb-10 text-center text-6xl text-teal-600">{t('title')}</h1>
-          <div className="flex justify-center gap-4">
+        <div className="sm:w-4/6 w-full bg-white px-5 py-10 shadow">
+          <div className="flex justify-center gap-4 flex-col sm:flex-row">
             {data?.map((role) => (
-              <Button key={role.name} classButton="text-white" label={role.name} onClick={() => goToView(role.id)} />
+              <Button key={role.name} className="border border-solid border-blue-500" onClick={() => goToView(role.id)}>{role.name}</Button>
             ))}
-          </div>
-        </div>
+          </div >
+        </div >
       )}
     </>
   );
