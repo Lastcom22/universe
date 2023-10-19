@@ -23,8 +23,6 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
   const isAllowed = checkPermission('view_role');
   const isAllowedToUpdate = checkPermission('update_role');
 
-  const role = router.query.id as string;
-
   const goToIndex = () => {
     void router.push(`/admin/config/roles`);
   };
@@ -43,7 +41,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
       {isAllowed && (
         <>
           <div className="w-4/6 bg-white px-5 py-5 pb-10 shadow shadow-gray-400">
-            <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500 mb-10" active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToIndex(role)} />
+            <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500 mb-10" active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToIndex()} />
             <div className="flex justify-between">
               <h1>{roleData.name}</h1>
               {isAllowedToUpdate && <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500" onlyOnceClick={false} icon={faPencil as IconProp} active={false} onClick={() => goToUpdate(roleData.id)} />}
