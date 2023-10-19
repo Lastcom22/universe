@@ -911,12 +911,14 @@
     "create": "Create extra field",
     "view": "View",
     "details": "Extra field details",
+    "page-title": "Idea Extra Fields",
     "id": "id",
     "createdAt": "Created At ",
     "updatedAt": "Updated At ",
     "default": "Options"
   },
   "AdminCms": {
+    "add": "Add",
     "update_btn": "Update",
     "add_page_btn": "Add Page",
     "add_repository_item_btn": "Add repository item",

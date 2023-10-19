@@ -762,8 +762,8 @@ async function main() {
         languageId: languageTestEs.id,
         defaultLink: '/ideas/%id/view',
         defaultSubject: 'idea',
-        defaultText: 'Has recivido un voto de %user en tu idea %title',
-        defaultEmailText: generateEmailContent('Has recivido un voto de %user en tu idea %title','Has recivido un voto de %user en tu idea %title', 'Quiero ver mi idea','/ideas/%id/view')
+        defaultText: 'Has recibido un voto de %user en tu idea %title',
+        defaultEmailText: generateEmailContent('Has recibido un voto de %user en tu idea %title','Has recibido un voto de %user en tu idea %title', 'Quiero ver mi idea','/ideas/%id/view')
        }
      }
     },

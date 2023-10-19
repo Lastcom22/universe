@@ -12,7 +12,7 @@ import { prisma } from '@/server/db';
 import type { Category } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 
 type CategoryWithCount = Category & {
   _count: {
@@ -90,8 +90,8 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
   return (
     <>
       <div className="w-full text-right p-2">
-        <Button label={t('add')} onClick={redirect('/admin/categories/create')} classButton="w-36 text-white" />
-      </div>
+        <Button onClick={redirect('/admin/categories/create')} className="border border-solid border-blue-500">{t('add')}</Button>
+      </div >
       <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
         <DataGridPremium
           apiRef={apiRef}

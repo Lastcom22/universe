@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
+import Link from 'next/link';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -13,7 +14,7 @@ import { useRouter } from 'next/router';
 import React, { type ReactElement } from 'react';
 import Admin from '..';
 
-const AdminCms= ({pages}: {pages: Page[]}) => {
+const AdminCms = ({ pages }: { pages: Page[] }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter()
   const apiRef = useGridApiRef();
@@ -55,29 +56,29 @@ const AdminCms= ({pages}: {pages: Page[]}) => {
       ]
     }
   ];
-  const createPage = () => {
-    router.push("/admin/cms/create").catch((err) => {console.error(err)})
-  }
+
   return (
     <>
-        <div className='w-full text-right p-2'>
-          <Button onClick={createPage} label={t("add_page_btn")} classButton="w-36 text-white" />
-        </div>
-        <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
-          <DataGridPremium
-            apiRef={apiRef}
-            rows={pages ?? []}
-            columns={columns}
-            initialState={initialState}
-            pagination
-            checkboxSelection
-            rowCount={pages.length}
-            columnVisibilityModel={{
-              state: false
-            }}
-            components={{ Toolbar: Toolbar }}
-          />
-        </div>
+      <div className='w-full text-right p-2'>
+        <Link href={`./cms/create`}>
+          <Button className="border border-solid border-blue-500">{t('add_page_btn')}</Button>
+        </Link>
+      </div>
+      <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
+        <DataGridPremium
+          apiRef={apiRef}
+          rows={pages ?? []}
+          columns={columns}
+          initialState={initialState}
+          pagination
+          checkboxSelection
+          rowCount={pages.length}
+          columnVisibilityModel={{
+            state: false
+          }}
+          components={{ Toolbar: Toolbar }}
+        />
+      </div>
     </>
   );
 };
