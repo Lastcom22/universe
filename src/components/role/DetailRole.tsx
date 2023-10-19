@@ -25,7 +25,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
 
   const role = router.query.id as string;
 
-  const goToIndex = (id: string) => {
+  const goToIndex = () => {
     void router.push(`/admin/config/roles`);
   };
 
