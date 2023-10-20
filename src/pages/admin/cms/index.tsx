@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Button } from '@mui/material';
-import Link from 'next/link';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -57,12 +56,16 @@ const AdminCms = ({ pages }: { pages: Page[] }) => {
     }
   ];
 
+  const createPage = (page: string) => {
+    router.push(`/admin/cms/${page}`).catch((err) => {console.error(err)})
+  }
+
   return (
     <>
       <div className='w-full text-right p-2'>
-        <Link href={`./cms/create`}>
-          <Button className="border border-solid border-blue-500">{t('add_page_btn')}</Button>
-        </Link>
+        <Button onClick={()=>createPage('create')} className="border border-solid border-blue-500 mx-2">{t("add_page_btn")}</Button>
+        <Button onClick={()=>createPage('create/pageDirectory')} className="border border-solid border-blue-500 mx-2">{t("add_page_directory")}</Button>
+        <Button onClick={()=>createPage('create/pageCollection')} className="border border-solid border-blue-500 mx-2">{t("add_page_collection")}</Button>
       </div>
       <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
         <DataGridPremium

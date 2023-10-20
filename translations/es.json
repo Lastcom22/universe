@@ -946,6 +946,8 @@
     "menu-item-type-menu-item": "Elemento de menu",
     "menu-item-type-ideation": "Ideación",
     "menu-item-slug": "Ruta",
+    "add_page_directory": "Agregar página de directorio",
+    "add_page_collection": "Agregar página de colección",
     "title": "Titulo",
     "body": "Cuerpo",
     "name": "Nombre",
@@ -956,6 +958,23 @@
     "remove_repository_item": "¿Seguro que quieres borrar '{name}'?",
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
+    "page_directoryAndCollection": {
+      "menu-item-slug": "Slug",
+      "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página.",
+      "menu-item-title": "Título",
+      "title": "Agregar página de directorio",
+      "checkboxMenu": "Menú de ideación visible",
+      "checkboxMenuDesc": "Esta opción hará que se muestre el menú de ideación (Explorar ideas, Concursos, Salas, etc.) cuando visites esta página.",
+      "checkboxEmail": "Mostrar en correo",
+      "addPage": "Guardar página",
+      "cancel": "Cancelar",
+      "menu-item-body": "Cuerpo",
+      "menu-item-position":"Posición",
+      "menu-item-image": "Imagen",
+      "subtitleimagen":"Dimensiones recomendadas: 1280x720 (ancho x altura)",
+      "menu-item-NestedElement": "Anidar elemento en",
+      "titleCollection": "Añadir página colección"
+    },
     "category": {
       "create_category": "Creat Categoría",
       "description": "Categoria"

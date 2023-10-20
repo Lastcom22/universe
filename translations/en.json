@@ -922,6 +922,8 @@
     "add": "Add",
     "update_btn": "Update",
     "add_page_btn": "Add Page",
+    "add_page_directory": "Add directory page",
+    "add_page_collection": "Add collection page",
     "add_repository_item_btn": "Add repository item",
     "select_repository_item_type": "Select Repository Item Type",
     "add_menu_item_btn": "Add menu item",
@@ -959,6 +961,23 @@
     "categories": "Categories",
     "details": "Details",
     "featuredIdea": "Featured Idea",
+    "page_directoryAndCollection": {
+      "menu-item-slug": "Slug",
+      "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page.",
+      "menu-item-title": "Title",
+      "title": "Add directory page",
+      "checkboxMenu": "Ideation menu displayed",
+      "checkboxMenuDesc": "This option will cause the ideation menu (Explore ideas, Contests, Rooms, etc.) to be displayed when you visit this page",
+      "checkboxEmail": "Show it in mail",
+      "addPage": "Save page",
+      "cancel": "Cancel",
+      "menu-item-body": "Body",
+      "menu-item-position": "Position",
+      "menu-item-image": "Image",
+      "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+      "menu-item-NestedElement": "Nest Element in",
+      "titleCollection": "Add Collection Page"
+    },
     "category": {
       "create_category": "Create Category",
       "description": "Category"
