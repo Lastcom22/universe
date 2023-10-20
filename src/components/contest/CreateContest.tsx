@@ -144,7 +144,8 @@ const CreateContest = ({
     let withImageSuccess = true;
     let withLegalBasesSuccess = true;
 
-    if (visibility === '' || !startDate.current?.value || !endDate.current?.value || languageInputs[0]?.info.title === undefined) {
+    if (visibility === '' || !startDate.current?.value || !endDate.current?.value ||
+    !languageInputs.every(langInput => langInput.info.title !== undefined && langInput.info.description !== undefined)) {
       setOpenFlash(true);
       return;
     }
@@ -273,6 +274,7 @@ const CreateContest = ({
   };
 
   const removeLanguage = (id: string) => {
+    setValue(value - 1)
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
@@ -301,7 +303,7 @@ const CreateContest = ({
                           <div>
                             <span>{lang.name}</span>
                             {lang.id !== languageId ? (
-                              <IconButton onClick={() => removeLanguage(lang.id)}>
+                              <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
                                 <ClearIcon sx={{ fontSize: 15 }} />
                               </IconButton>
                             ) : null}
