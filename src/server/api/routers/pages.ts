@@ -8,16 +8,56 @@ export const pageRouter = createTRPCRouter({
     .input(
       z.object({
         title: z.string(),
-        path: z.string()
+        path: z.string(),
+        pageInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              name: z.string().optional(),
+              description: z.string().optional(),
+            })
+          })
+        ),
+        directoryId: z.string().optional(),
+        menu: z.boolean().optional(),
+        email: z.boolean().optional(),
+        image: z.string().optional(),
+        type: z.enum([PageTypes.PAGE, PageTypes.REPOSITORY, PageTypes.DIRECTORY, PageTypes.COLLECTION]),
       })
     )
     .mutation(({ ctx, input }) => {
-      return ctx.prisma.page.create({
-        data: {
-          title: input.title,
-          path: input.path
+
+      const page = {
+        title: input.title,
+        path: input.path,
+        image: input.image,
+        type: input.type,
+        menu: input.menu,
+        email: input.email,
+        ...(input.directoryId
+          ? {
+            directory: {
+              createMany: {
+                data: {
+                  pageColletionId: input.directoryId
+                }
+              }
+            },
+            }
+          : {}),
+        pageInfo: {
+          createMany: {
+            data: input.pageInfo.map((lang) => {
+              return {
+                languageId: lang.languageId,
+                name: lang.info.name || '',
+                description: lang.info.description || '',
+              };
+            })
+          }
         }
-      });
+      }
+      return ctx.prisma.page.create({ data: page, include: { pageInfo: true, directory: true } });
     }),
   getByPath: protectedProcedure
     .input(
@@ -40,6 +80,23 @@ export const pageRouter = createTRPCRouter({
         }
       });
     }),
+
+    getAllDirectory: protectedProcedure
+    .query(({ ctx }) => {
+      return ctx.prisma.page.findMany({
+        where: {
+          type: 'DIRECTORY'
+        },
+        include: {
+          pageInfo: {
+            include: {
+              language: true
+            }
+          }
+        }
+      });
+    }),
+
   getAll: protectedProcedure
     .input(
       z.object({

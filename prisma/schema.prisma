@@ -235,6 +235,7 @@ model Language {
   pageItems            PageItemToTranslation[]
   repositoryCategories RepositoryCategoryToTranslation[]
   footerItems          CmsFooterMenuItemTranslations[]
+  pages                pageToLanguage[]          
 }
 
 model IdeaTag {
@@ -623,12 +624,16 @@ model Widget {
 enum PageTypes {
   PAGE
   REPOSITORY
+  DIRECTORY
+  COLLECTION
 }
 
 model Page {
   id    String  @id @default(cuid())
   title String
   path  String?
+
+  pageInfo        pageToLanguage[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
@@ -639,6 +644,34 @@ model Page {
   repositoryItems PageRepositoryItem[]
   categories      PageRepositoryCategory[]
   active            Boolean             @default(true)
+  menu              Boolean             @default(false)
+  email             Boolean             @default(false)
+  position          Int       @default(0)
+  image             String?
+
+  directory         Directory[]          @relation("directoryPage")
+  collectionPage    Directory[]          @relation("collectionPage")
+}
+
+model Directory {
+  collectionPage    Page @relation("collectionPage", fields: [pageColletionId], references: [id])
+  pageColletionId     String
+
+  directoryPage    Page @relation("directoryPage", fields: [directoryId], references: [id])
+  directoryId  String
+  @@id([directoryId, pageColletionId])
+}
+
+model pageToLanguage {
+  id                String  @id @default(cuid())
+  name              String
+  description       String
+
+  pageId String
+  page   Page   @relation(fields: [pageId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
 }
 
 enum PageRepositoryItemType {

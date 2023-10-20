@@ -8,7 +8,7 @@ import TitleRequired from '@/components/ui-component/TitleRequired';
 export type IdeaLanguageInputInfo = {
   languageId: string;
   info: {
-    title: string | undefined;
+    name: string | undefined;
     description: string | undefined;
   };
 };
@@ -21,7 +21,7 @@ const PageCollectionInfo = ({
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
-  manageValues: ({ langId, title, description }: { langId: string; title?: string; description?: string }) => void;
+  manageValues: ({ langId, name, description }: { langId: string; name?: string; description?: string }) => void;
 }) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const modules: Record<string, string[][]> = {
@@ -40,9 +40,9 @@ const PageCollectionInfo = ({
           required={true}
           id={`create-bag-title-${language.id}`}
           onChange={(val: string) => {
-            manageValues({ langId: language.id, title: val });
+            manageValues({ langId: language.id, name: val });
           }}
-          value={languageInfo?.info.title}
+          value={languageInfo?.info.name}
           className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
           type="search"
         />
