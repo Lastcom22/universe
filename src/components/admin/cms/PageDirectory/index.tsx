@@ -101,7 +101,7 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
   const handleClick = () => {
     save
       .mutateAsync({
-        title: 'Directoty',
+        title: 'Directory',
         path: slug,
         type: 'DIRECTORY',
         pageInfo: languageInputs,

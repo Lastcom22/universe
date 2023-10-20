@@ -39,7 +39,7 @@ export const pageRouter = createTRPCRouter({
             directory: {
               createMany: {
                 data: {
-                  pageColletionId: input.directoryId
+                  pageColletionId: input.directoryId,
                 }
               }
             },

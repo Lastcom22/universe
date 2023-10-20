@@ -21,7 +21,7 @@ type LanguageInputInfo = {
 const CreatePage = () => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
-  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([]);
+  const languageInputs: LanguageInputInfo[] = []
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
 

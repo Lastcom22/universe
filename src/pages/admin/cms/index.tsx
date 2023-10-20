@@ -1,22 +1,36 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { Button } from '@mui/material';
+import { Button, Chip, Tooltip } from '@mui/material';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
+import HomeIcon from '@mui/icons-material/Home';
+import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { DataGridPremium, type GridColDef, useGridApiRef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
-import type { Page } from '@prisma/client';
+import GridOnIcon from '@mui/icons-material/GridOn';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useGridApiRef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem
+} from '@mui/x-data-grid-premium';
+import type { Language, Page, pageToLanguage } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { type ReactElement } from 'react';
 import Admin from '..';
 
-const AdminCms = ({ pages }: { pages: Page[] }) => {
+type prop = Page & {
+  pageInfo?: (pageToLanguage & { language: Language })[];
+};
+
+const AdminCms = ({ pages }: { pages: prop[] }) => {
   const t = useTranslations('AdminCms');
-  const router = useRouter()
+  const router = useRouter();
   const apiRef = useGridApiRef();
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -28,46 +42,83 @@ const AdminCms = ({ pages }: { pages: Page[] }) => {
 
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
-      console.error(err)
-    })
-  }
+      console.error(err);
+    });
+  };
 
-  const columns: GridColDef[] = [
+  const columns: GridColDef<prop>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     {
+      field: 'pageInfo',
+      headerName: t('translations'),
+      renderCell(params) {
+        const infoArray = params.row.pageInfo;
+        const chips = infoArray?.map((info, index) => <Chip key={index} label={info.language.name} color={'primary'} className='mr-2' />);
+
+        return <div>{chips}</div>;
+      }
+    },
+    {
+      field: 'type',
+      headerName: t('translations'),
+      renderCell(params) {
+        const type = params.row.type
+
+        if (type === 'DIRECTORY'){
+          return <div><Tooltip title={t('tooltipDirectory')}><FolderOpenIcon /></Tooltip></div>;
+        }else if (type === 'PAGE'){
+          return <Tooltip title={t('tooltipHome')}><HomeIcon /></Tooltip>
+        }else if (type === 'COLLECTION'){
+          return <Tooltip title={t('tooltipCollection')}><GridOnIcon /></Tooltip>
+        }else {
+          return null
+        }
+
+      
+      }
+    },
+    {
       field: 'title',
-      headerName: 'Title'
+      headerName: t('title')
     },
     {
       field: 'createdAt',
-      headerName: 'Created At'
+      headerName: t('createdAt')
     },
     {
       field: 'updatedAt',
-      headerName: 'Updated At'
+      headerName: t('updatedAt')
     },
     {
       field: 'actions',
       type: 'actions',
-      headerName: 'Action',
+      headerName: t('actions'),
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={"edit"} label="Edit" onClick={redirect(`/admin/cms/edit/${params.id}`)} />
+        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/edit/${params.id}`)} />
       ]
     }
   ];
 
   const createPage = (page: string) => {
-    router.push(`/admin/cms/${page}`).catch((err) => {console.error(err)})
-  }
+    router.push(`/admin/cms/${page}`).catch((err) => {
+      console.error(err);
+    });
+  };
 
   return (
     <>
-      <div className='w-full text-right p-2'>
-        <Button onClick={()=>createPage('create')} className="border border-solid border-blue-500 mx-2">{t("add_page_btn")}</Button>
-        <Button onClick={()=>createPage('create/pageDirectory')} className="border border-solid border-blue-500 mx-2">{t("add_page_directory")}</Button>
-        <Button onClick={()=>createPage('create/pageCollection')} className="border border-solid border-blue-500 mx-2">{t("add_page_collection")}</Button>
+      <div className="w-full p-2 text-right">
+        <Button onClick={() => createPage('create')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_btn')}
+        </Button>
+        <Button onClick={() => createPage('create/pageDirectory')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_directory')}
+        </Button>
+        <Button onClick={() => createPage('create/pageCollection')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_collection')}
+        </Button>
       </div>
-      <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
+      <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={pages ?? []}
@@ -89,13 +140,25 @@ const AdminCms = ({ pages }: { pages: Page[] }) => {
 export default AdminCms;
 AdminCms.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCms.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCms.messages);
 
-  const pages = await prisma.page.findMany()
+  const pages = await prisma.page.findMany({
+    include: {
+      pageInfo: {
+        include: {
+          language: true
+        }
+      }
+    }
+  });
 
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
