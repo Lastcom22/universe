@@ -19,6 +19,7 @@ CreatePage.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreatePage.messages);
 
+  
   return {
     props: {
       messages

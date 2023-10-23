@@ -235,7 +235,9 @@ model Language {
   pageItems            PageItemToTranslation[]
   repositoryCategories RepositoryCategoryToTranslation[]
   footerItems          CmsFooterMenuItemTranslations[]
-  pages                pageToLanguage[]          
+  pages                pageToLanguage[]    
+  PageItemCollectionToTranslation       PageItemCollectionToTranslation[]
+
 }
 
 model IdeaTag {
@@ -626,6 +628,7 @@ enum PageTypes {
   REPOSITORY
   DIRECTORY
   COLLECTION
+  SIMPLE
 }
 
 model Page {
@@ -651,15 +654,73 @@ model Page {
 
   directory         Directory[]          @relation("directoryPage")
   collectionPage    Directory[]          @relation("collectionPage")
+
+  PagesCollectionItems  PagesCollectionItems[]
 }
 
 model Directory {
-  collectionPage    Page @relation("collectionPage", fields: [pageColletionId], references: [id])
+  directoryPage   Page @relation("collectionPage", fields: [pageColletionId], references: [id])
   pageColletionId     String
 
-  directoryPage    Page @relation("directoryPage", fields: [directoryId], references: [id])
+  collectionPage Page @relation("directoryPage", fields: [directoryId], references: [id])
   directoryId  String
   @@id([directoryId, pageColletionId])
+}
+
+enum ItemPageCollectionTypes {
+  MODAL
+  VIDEO
+  ARCHIVE
+  LINK
+  ARTICLE
+}
+
+model PagesCollectionItems {
+  id String @id @default(cuid())
+
+  image    String?
+  position Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  pageId String
+  page   Page   @relation(fields: [pageId], references: [id])
+
+  type ItemPageCollectionTypes @default(LINK)
+
+  openNewPage  Boolean             @default(false)
+
+  attachments  PageCollectionItemAttachment[]
+  translations PageItemCollectionToTranslation[]
+
+  active            Boolean             @default(true)
+}
+model PageItemCollectionToTranslation {
+  itemId   String
+  pageItem PagesCollectionItems @relation(fields: [itemId], references: [id])
+  langId   String
+  lang     Language           @relation(fields: [langId], references: [id])
+  title    String
+  body     String
+  url      String?
+
+  @@id([itemId, langId])
+}
+
+model PageCollectionItemAttachment {
+  id String @id @default(cuid())
+
+  name String
+  size String
+  type String
+  path String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  itemId String
+  item   PagesCollectionItems @relation(fields: [itemId], references: [id])
 }
 
 model pageToLanguage {

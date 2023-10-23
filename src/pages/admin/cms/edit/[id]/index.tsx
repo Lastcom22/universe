@@ -14,7 +14,7 @@ import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin
 import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import CollectionPageEdit from '@/components/ui-component/Admin/CMS/PageCollection';
+import CollectionPageEdit, {type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
 
 const EditPage = ({
@@ -24,7 +24,7 @@ const EditPage = ({
   widgets
 }: {
   id: string;
-  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[]; } & Repository & { categories: FullRepositoryCategory[] };
+  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[]; } & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
   languages: Language[];
   widgets: Widget[];
 }) => {
@@ -72,6 +72,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           language: true
         }
       },
+      PagesCollectionItems: {
+        include:{
+          attachments: true,
+          translations: true
+        }
+      },
       widgets: {
         include: {
           widget: true
@@ -114,7 +120,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: formatter.format(at.createdAt),
         updatedAt: formatter.format(at.updatedAt)
       }))
+    })),
+    PagesCollectionItems: page.PagesCollectionItems.map((item) => ({
+      ...item,
+      createdAt: formatter.format(item.createdAt),
+      updatedAt: formatter.format(item.updatedAt),
+      attachments: item.attachments.map((at) => ({
+        ...at,
+        createdAt: formatter.format(at.createdAt),
+        updatedAt: formatter.format(at.updatedAt)
+      }))
     }))
+
   };
 
   return {
