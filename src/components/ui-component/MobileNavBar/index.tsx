@@ -8,7 +8,7 @@ import { faBars } from '@fortawesome/free-solid-svg-icons';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api } from '@/utils/api';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -24,8 +24,13 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
   const translate = useLocalizeOrDefault();
   const { data: menuList, isLoading } = api.cmsMenuItem.getAllMenuItems.useQuery();
   const router = useRouter();
+  const [menuIdeation, setMenuideation] = useState<boolean>(false)
 
-  const isTrue = pages.children?.find((x)=> x.url === router.pathname)
+  useEffect(()=>{
+    const isTrue = pages.children?.find((x)=> x.url === router.pathname || router.pathname === '/ideation')
+    console.log(isTrue)
+    setMenuideation(isTrue ? true : false)
+  },[router])
 
   if (isLoading) {
     return null;
@@ -52,7 +57,7 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
           <Box className={'top-18 fixed left-0 z-50 h-screen w-full bg-white'}>
             <List>
               {menuList && menuList.map((listItem) => {
-                 if (listItem.url === '/ideation' && isTrue){
+                 if (listItem.url === '/ideation' && menuIdeation){
                   return (
                     <>
                     <div className="bg-red-500 h-1 w-full"></div>
@@ -72,7 +77,6 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
                        <ListItem key={x.id}>
                          <ListItemText
                            primary={x.title}
-   
                          />
                        </ListItem>
                      </Link>
@@ -82,7 +86,6 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
                   );
                  }else{
                   return (
-                 
                     <Link key={'href'} href={listItem.url ?? ""}>
                       <ListItem key={listItem.id}>
                         <ListItemText
@@ -97,8 +100,6 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
                     </Link>
                   );
                  }
-
-              
               })}
             </List>
           </Box>
