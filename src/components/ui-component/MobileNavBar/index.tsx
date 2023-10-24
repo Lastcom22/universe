@@ -15,12 +15,17 @@ import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { CmsMenuItemTranslations, Language } from '@prisma/client';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Logo from '../Logo';
+import { useRouter } from 'next/router';
+import pages from '@/menu-items/idea-menu';
 import ProfileSection from '@/layout/Header/ProfileSection';
 
 function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
   const [open, setOpen] = useState(false);
   const translate = useLocalizeOrDefault();
   const { data: menuList, isLoading } = api.cmsMenuItem.getAllMenuItems.useQuery();
+  const router = useRouter();
+
+  const isTrue = pages.children?.find((x)=> x.url === router.pathname)
 
   if (isLoading) {
     return null;
@@ -47,20 +52,53 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
           <Box className={'top-18 fixed left-0 z-50 h-screen w-full bg-white'}>
             <List>
               {menuList && menuList.map((listItem) => {
-                return (
-                  <Link key={'href'} href={listItem.url ?? ""}>
-                    <ListItem key={listItem.id}>
-                      <ListItemText
-                        primary={translate<
-                          CmsMenuItemTranslations & {
-                            lang: Language;
-                          }
-                        >(listItem).text}
+                 if (listItem.url === '/ideation' && isTrue){
+                  return (
+                    <>
+                    <div className="bg-red-500 h-1 w-full"></div>
+                    <Link key={'href'} href={listItem.url ?? ""}>
+                      <ListItem key={listItem.id}>
+                        <ListItemText
+                          primary={translate<
+                            CmsMenuItemTranslations & {
+                              lang: Language;
+                            }
+                          >(listItem).text}
+                        />
+                      </ListItem>
+                    </Link>
+                    {pages.children?.map((x)=> (
+                       <Link key={'href'} href={x.url ?? ""}>
+                       <ListItem key={x.id}>
+                         <ListItemText
+                           primary={x.title}
+   
+                         />
+                       </ListItem>
+                     </Link>
+                    ))}
+                    </>
+                    
+                  );
+                 }else{
+                  return (
+                 
+                    <Link key={'href'} href={listItem.url ?? ""}>
+                      <ListItem key={listItem.id}>
+                        <ListItemText
+                          primary={translate<
+                            CmsMenuItemTranslations & {
+                              lang: Language;
+                            }
+                          >(listItem).text}
+  
+                        />
+                      </ListItem>
+                    </Link>
+                  );
+                 }
 
-                      />
-                    </ListItem>
-                  </Link>
-                );
+              
               })}
             </List>
           </Box>
