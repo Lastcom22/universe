@@ -1,13 +1,17 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import type {
   Language,
+  PageCollectionItemAttachment,
+  PageItemCollectionToTranslation,
   PageItemToTranslation,
   PageRepositoryCategory,
   PageRepositoryItem,
   PageRepositoryItemAttachment,
   PageRepositoryItemCategory,
+  PagesCollectionItems,
   RepositoryCategoryToTranslation
 } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
@@ -15,6 +19,7 @@ import { type ReactElement } from 'react';
 import { env } from '@/env.mjs';
 import ViewLinkItem from './ViewLinkItem';
 import ViewFileItem from './ViewFileItem';
+import ViewArticleItem from './ViewArticle';
 
 export type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -24,18 +29,25 @@ export type FullRepositoryItem = PageRepositoryItem & {
   };
 };
 
+type CollectionItemFull = PagesCollectionItems & {
+  attachments: PageCollectionItemAttachment[];
+  translations: (PageItemCollectionToTranslation & { lang: Language })[];
+};
+
+
 const CmsViewItem = ({
   repositoryItem,
   bucketName
 }: {
-  repositoryItem: FullRepositoryItem;
+  repositoryItem: FullRepositoryItem | CollectionItemFull ;
   slug: string;
   item: string;
   bucketName: string;
 }) => {
   return (
     <>
-      {repositoryItem.type === 'LINK' && <ViewLinkItem repositoryItem={repositoryItem} />}
+     {repositoryItem.type === 'ARTICLE' && <ViewArticleItem repositoryItem={repositoryItem as CollectionItemFull} />}
+      {repositoryItem.type === 'LINK' && <ViewLinkItem repositoryItem={repositoryItem as FullRepositoryItem } />}
       {repositoryItem.type === 'ATTACHMENT' && <ViewFileItem bucketName={bucketName} repositoryItem={repositoryItem} />}
     </>
   );
@@ -79,15 +91,47 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-
-
   if (!repositoryItem) {
+    const ItemCollection = await prisma.pagesCollectionItems.findUnique({
+      where: {
+        id: item as string
+      },
+      include: {
+        attachments: true,
+        translations: {
+          include: {
+            lang: true
+          }
+        }
+      }
+    });
+
+    if(!ItemCollection){
+      return {
+        redirect: {
+          permanent: false,
+          destination: '/404'
+        }
+      };
+    }
+
     return {
-      redirect: {
-        permanent: false,
-        destination: '/404'
+      props: {
+        messages,
+        slug,
+        item,
+        bucketName: env.GCS_BUCKET_NAME,
+        repositoryItem: {
+          ...ItemCollection,
+          createdAt: ItemCollection.createdAt.getTime(),
+          updatedAt: ItemCollection.updatedAt.getTime(),
+          attachments: ItemCollection.attachments.map((at) => {
+            return { ...at, createdAt: at.createdAt.getTime(), updatedAt: at.updatedAt.getTime() };
+          })
+        }
       }
     };
+   
   }
 
   return {

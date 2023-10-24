@@ -14,7 +14,6 @@ import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import ArticleIcon from '@mui/icons-material/Article';
 import InsertLinkIcon from '@mui/icons-material/InsertLink';
 import VideoFileIcon from '@mui/icons-material/VideoFile';
-import PageDetails from './PageDetails';
 
 export type ItemCollection = { PagesCollectionItems: (PagesCollectionItems & { attachments: PageCollectionItemAttachment[] })[] };
 
@@ -117,8 +116,8 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
     <div className="" style={{ height: 800 }}>
       <div>
         <Button onClick={() => { router.push(`../create/pageCollection/${id}/AddItemArchive`).catch((err)=> console.log(err))}} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('addFile')} </Button>
-        <Button onClick={() => { setOpen(true); }} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('addLink')} </Button>
-        <Button onClick={() => { setOpen(true); }} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('addArticle')} </Button>
+        <Button onClick={() => { router.push(`../create/pageCollection/${id}/AddItemLink`).catch((err)=> console.log(err))}} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('addLink')} </Button>
+        <Button onClick={() => { router.push(`../create/pageCollection/${id}/AddItemArticle`).catch((err)=> console.log(err)) }} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('addArticle')} </Button>
         <Button onClick={() => { setOpen(true); }} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('addModalArticle')} </Button>
         <Button onClick={() => { setOpen(true); }} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('addVideo')} </Button>
         <Button onClick={() => { setOpen(true); }} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('see')} </Button>

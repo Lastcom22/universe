@@ -987,6 +987,7 @@
       "menu-item-body": "Body",
       "menu-item-position": "Position",
       "menu-item-image": "Image",
+      "menu-item-archived": "archived",
       "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
       "menu-item-NestedElement": "Nest Element in",
       "titleCollection": "Add Collection Page"

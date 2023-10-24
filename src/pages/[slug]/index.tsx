@@ -12,6 +12,7 @@ import type {
   PageItemCollectionToTranslation,
   PageRepositoryCategory,
   PageRepositoryItem,
+  pageToLanguage,
   PagesCollectionItems,
   PageRepositoryItemAttachment,
   PageCollectionItemAttachment,
@@ -46,6 +47,7 @@ type PageCategory = PageRepositoryCategory & { translations: (RepositoryCategory
 type FullPage = Page & {
   widgets: (PageToWidget & { widget: Widget })[];
   repositoryItems: RepositoryItemFull[];
+  pageInfo:pageToLanguage[];
   PagesCollectionItems: CollectionItemFull[];
   categories: PageCategory[];
 };
@@ -146,7 +148,7 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
 
 export default CmsPage;
 
-CmsPage.messages = [...Layout.messages];
+CmsPage.messages = [...Layout.messages, 'Cms'];
 CmsPage.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
@@ -167,6 +169,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               lang: true
             }
           }
+        }
+      },
+      pageInfo: {
+        include: {
+          language: true,
         }
       },
       PagesCollectionItems:{

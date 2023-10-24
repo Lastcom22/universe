@@ -223,12 +223,12 @@ const AddItemArchive = ({ idPage, getLanguageId, uploadFn }: { idPage: string } 
         />
 
         <TextFieldWithTitle
-          title={t('menu-item-image')}
+          title={t('menu-item-archived')}
           required={false}
           id="input-file-image-room"
           type={'file'}
           onChange={onFileUpload}
-          inputProps={{ multiple: false, accept: ['image/*'] }}
+          inputProps={{ multiple: false}}
           subtitle={t('subtitleimagen')}
         />
 

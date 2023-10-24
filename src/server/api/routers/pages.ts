@@ -548,7 +548,7 @@ export const pageRouter = createTRPCRouter({
       z.object({
         pageId: z.string(),
         position: z.number().optional(),
-        imagen: z.string().optional(),
+        image: z.string().optional(),
         type: z.enum([
           ItemPageCollectionTypes.ARCHIVE,
           ItemPageCollectionTypes.ARTICLE,
@@ -556,20 +556,20 @@ export const pageRouter = createTRPCRouter({
           ItemPageCollectionTypes.MODAL,
           ItemPageCollectionTypes.VIDEO
         ]),
-        openNewPage: z.boolean(),
+        openNewPage: z.boolean().optional(),
         attachment: z.object({
           name: z.string(),
           size: z.string(),
           type: z.string(),
           path: z.string()
-        }),
+        }).optional(),
         translations: z.array(
           z.object({
             languageId: z.string(),
             info: z.object({
               name: z.string().optional(),
               description: z.string().optional(),
-              url: z.string().optional()
+              link: z.string().optional()
             })
           })
         )
@@ -578,7 +578,7 @@ export const pageRouter = createTRPCRouter({
 
     .mutation(({ ctx, input }) => {
       const page = {
-        imagen: input.imagen,
+        image: input.image,
         position: input.position,
         pageId: input.pageId,
         type: input.type,
@@ -604,7 +604,7 @@ export const pageRouter = createTRPCRouter({
             data: input.translations.map((lang) => {
               return {
                 langId: lang.languageId,
-                url: lang.info.url || '',
+                url: lang.info.link || '',
                 body: lang.info.description || '',
                 title: lang.info.name || ''
               };
