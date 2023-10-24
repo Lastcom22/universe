@@ -1,0 +1,83 @@
+import * as React from 'react';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import IconButton from '@mui/material/IconButton';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars } from '@fortawesome/free-solid-svg-icons';
+import { ListItem, Typography, ListItemText, List, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
+import { useState } from 'react';
+import Link from 'next/link';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { useTranslations } from 'next-intl';
+import pages from '@/menu-items/cms-menu';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+
+function MobileNavBarCMS() {
+  const [open, setOpen] = useState(false);
+  const t = useTranslations(`Header`);
+
+  console.log(pages);
+
+  return (
+    <div className="p-l-0 w-full flex-1">
+      <AppBar position="static" color="transparent" elevation={0}>
+        <Toolbar className="flex justify-between">
+          <Box
+            sx={{
+              width: 228,
+              display: 'flex'
+            }}
+          >
+            <Box component={'span'} alignItems={'center'} sx={{ display: { xs: 'flex' }, flexGrow: 1 }}>
+              <Link href={'/admin'}>
+                <Typography variant="h1" className="text-lg">
+                  {t('cms.logo')}
+                </Typography>
+              </Link>
+            </Box>
+          </Box>
+          <Box>
+            <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ ml: 2 }} onClick={() => setOpen(!open)}>
+              <FontAwesomeIcon icon={faBars as IconProp} />
+            </IconButton>
+          </Box>
+        </Toolbar>
+      </AppBar>
+      {open && (
+        <Box className={'top-18 fixed left-0 z-50 h-screen w-full bg-white'} style={{ overflowY: 'auto' }}>
+          <List>
+            {pages &&
+              pages.children?.map((listItem, index) =>
+                listItem.type === 'collapse' ? (
+                  <Accordion key={index}>
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
+                      <Typography>{listItem.title}</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      {listItem.children?.map((col, colIndex) => (
+                        <Link key={colIndex} href={col.url ?? ''}>
+                          <ListItem key={colIndex}>
+                            <ListItemText primary={col.title} />
+                          </ListItem>
+                        </Link>
+                      ))}
+                    </AccordionDetails>
+                  </Accordion>
+                ) : (
+                  <Link key={index} href={listItem.url ?? ''}>
+                    <ListItem key={index}>
+                      <ListItemText primary={listItem.title} />
+                    </ListItem>
+                  </Link>
+                )
+              )}
+          </List>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+export default MobileNavBarCMS;
+MobileNavBarCMS.messages = ['Header'];
