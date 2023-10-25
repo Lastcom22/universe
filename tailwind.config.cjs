@@ -66,7 +66,12 @@ const config = {
           fontSize: '0.87rem',
         },
         '.ideation-top': {
-          top: '92px',
+          top: '22px',
+        },
+        '@media (min-width: 640px)': {
+          '.sm\\:ideation-top': {
+            top: '92px',
+          }
         },
       });
     })

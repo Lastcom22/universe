@@ -19,8 +19,8 @@ const pages: NavItemType = {
     {
       id: 'room',
       title: 'Rooms',
-      type:'collapse',
-      children:[
+      type: 'collapse',
+      children: [
         {
           id: 'accessrequest',
           title: 'Access Request',
@@ -82,7 +82,7 @@ const pages: NavItemType = {
 
     {
       id: 'config',
-      title: 'Configuraaaación',
+      title: 'config',
       type: 'collapse',
       children: [
         {

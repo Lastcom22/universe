@@ -31,7 +31,7 @@ function MobileNavBarCMS() {
           >
             <Box component={'span'} alignItems={'center'} sx={{ display: { xs: 'flex' }, flexGrow: 1 }}>
               <Link href={'/admin'}>
-                <Typography variant="h1" className="text-lg">
+                <Typography variant="h1" className="text-lg text-white">
                   {t('cms.logo')}
                 </Typography>
               </Link>
@@ -39,7 +39,7 @@ function MobileNavBarCMS() {
           </Box>
           <Box>
             <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ ml: 2 }} onClick={() => setOpen(!open)}>
-              <FontAwesomeIcon icon={faBars as IconProp} />
+              <FontAwesomeIcon icon={faBars as IconProp} size="xs" className='text-white' />
             </IconButton>
           </Box>
         </Toolbar>
@@ -50,7 +50,7 @@ function MobileNavBarCMS() {
             {pages &&
               pages.children?.map((listItem, index) =>
                 listItem.type === 'collapse' ? (
-                  <Accordion key={index}>
+                  <Accordion className="shadow-none" key={index}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
                       <Typography>{listItem.title}</Typography>
                     </AccordionSummary>
