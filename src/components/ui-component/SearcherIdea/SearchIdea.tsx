@@ -189,7 +189,6 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             <Button
               classButton="text-white"
               onClick={() => setOpenMap(!openMap)}
-              secondary
               iconRight={faMapLocation}
               type="submit"
               label={openMap ? t('closeMap') : t('openMap')}

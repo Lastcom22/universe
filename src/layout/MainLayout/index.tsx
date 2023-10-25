@@ -9,7 +9,6 @@ import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import Footer from '@/components/ui-component/Footer';
 import { useRouter } from 'next/router';
-import SubMenuMobile from '@/components/ui-component/SubMenuMobile';
 import React from 'react';
 
 const Widgets = lazy(() => import('@/components/widgets'));
@@ -70,8 +69,8 @@ const MainLayout = ({
         {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
           <div className="container sm:mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 py-16">
 
-            <div className='w-full p-5 sm:p-0'>
-              <div className="mt-8">{children}</div>
+            <div className='w-full p-4 sm:p-0'>
+              <div>{children}</div>
             </div>
 
           </div>

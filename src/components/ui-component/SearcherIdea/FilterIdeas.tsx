@@ -223,7 +223,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
 
   return (
     <div>
-      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full">
+      <div className="ideation-top sm:top-[92px] fixed inset-x-0 z-10 w-full">
         <div className="mx-0 mt-3 flex flex-wrap sm:justify-center gap-4 sm:bg-neutral-200 p-2 py-4 text-xs">
           <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
             {t('filters.language')}
