@@ -223,8 +223,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
 
   return (
     <div>
-      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full">
-        <div className="mx-0 flex flex-wrap justify-center gap-4 bg-neutral-200 p-2 text-sm">
+      <div className="ideation-top sm:top-[92px] fixed inset-x-0 z-10 w-full">
+        <div className="mx-0 mt-3 flex flex-wrap sm:justify-center gap-4 sm:bg-neutral-200 p-2 py-4 text-xs">
           <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
             {t('filters.language')}
             {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
@@ -255,7 +255,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
           </div>
         </div>
       </div>
-      <Collapse in={openLanguage} timeout="auto" className="mt-22 cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-2">
+      <Collapse in={openLanguage} timeout="auto" className="mt-22 cursor-pointer bg-neutral-200 px-4 py-1 lg:mt-2">
         <div className="flex flex-wrap justify-center p-4 ">
           {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
             <div key={index} className="mb-2 mr-2">
@@ -281,11 +281,11 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         {language && language?.length > 15 && (
           <div className="flex items-center justify-end">
-          <IconButton onClick={() => setSeeMore({ ...seeMore, openLanguage: !seeMore.openLanguage })}>
-            {seeMore.openLanguage ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
-          </IconButton>
-          <h5>{seeMore.openLanguage ? t('filters.seeLess') : t('filters.seeMore') }</h5>
-        </div>
+            <IconButton onClick={() => setSeeMore({ ...seeMore, openLanguage: !seeMore.openLanguage })}>
+              {seeMore.openLanguage ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
+            </IconButton>
+            <h5>{seeMore.openLanguage ? t('filters.seeLess') : t('filters.seeMore')}</h5>
+          </div>
         )}
       </Collapse>
       <Collapse in={openCategory} timeout="auto" className="mt-[-12px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
@@ -312,11 +312,11 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         {categorys && categorys?.length > 15 && (
           <div className="flex items-center justify-end">
-          <IconButton onClick={() => setSeeMore({ ...seeMore, openCategory: !seeMore.openCategory })}>
-            {seeMore.openCategory ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
-          </IconButton>
-          <h5>{seeMore.openCategory ? t('filters.seeLess') : t('filters.seeMore') }</h5>
-        </div>
+            <IconButton onClick={() => setSeeMore({ ...seeMore, openCategory: !seeMore.openCategory })}>
+              {seeMore.openCategory ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
+            </IconButton>
+            <h5>{seeMore.openCategory ? t('filters.seeLess') : t('filters.seeMore')}</h5>
+          </div>
         )}
       </Collapse>
       <Collapse in={openStatus} timeout="auto" className="mt-[-10px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-11px]">
@@ -341,13 +341,13 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
-        { status && status?.length > 15 && (
+        {status && status?.length > 15 && (
           <div className="flex items-center justify-end">
-          <IconButton onClick={() => setSeeMore({ ...seeMore, openStatus: !seeMore.openStatus })}>
-            {seeMore.openStatus ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
-          </IconButton>
-          <h5>{seeMore.openStatus ? t('filters.seeLess') : t('filters.seeMore') }</h5>
-        </div>
+            <IconButton onClick={() => setSeeMore({ ...seeMore, openStatus: !seeMore.openStatus })}>
+              {seeMore.openStatus ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
+            </IconButton>
+            <h5>{seeMore.openStatus ? t('filters.seeLess') : t('filters.seeMore')}</h5>
+          </div>
         )}
       </Collapse>
       <Collapse in={openLocation} timeout="auto" className="mt-[-10px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
@@ -372,13 +372,13 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           ))}
         </div>
-        { uniqueCountries.length > 15 && (
+        {uniqueCountries.length > 15 && (
           <div className="flex items-center justify-end">
-          <IconButton onClick={() => setSeeMore({ ...seeMore, openLocation: !seeMore.openLocation })}>
-            {seeMore.openLocation ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
-          </IconButton>
-          <h5>{seeMore.openLocation ? t('filters.seeLess') : t('filters.seeMore') }</h5>
-        </div>
+            <IconButton onClick={() => setSeeMore({ ...seeMore, openLocation: !seeMore.openLocation })}>
+              {seeMore.openLocation ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
+            </IconButton>
+            <h5>{seeMore.openLocation ? t('filters.seeLess') : t('filters.seeMore')}</h5>
+          </div>
         )}
       </Collapse>
       <Collapse in={openLocation} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1">
@@ -405,11 +405,11 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         {uniqueCity.length > 15 && (
           <div className="flex items-center justify-end">
-          <IconButton onClick={() => setSeeMore({ ...seeMore, openCity: !seeMore.openCity })}>
-            {seeMore.openCity ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
-          </IconButton>
-          <h5>{seeMore.openCity ? t('filters.seeLess') : t('filters.seeMore') }</h5>
-        </div>
+            <IconButton onClick={() => setSeeMore({ ...seeMore, openCity: !seeMore.openCity })}>
+              {seeMore.openCity ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
+            </IconButton>
+            <h5>{seeMore.openCity ? t('filters.seeLess') : t('filters.seeMore')}</h5>
+          </div>
         )}
       </Collapse>
       <Collapse in={openContest} timeout="auto" className="mt-[-22px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-15px]">
@@ -436,11 +436,11 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         {contest && contest?.length > 15 && (
           <div className="flex items-center justify-end">
-          <IconButton onClick={() => setSeeMore({ ...seeMore, openContest: !seeMore.openContest })}>
-            {seeMore.openContest ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
-          </IconButton>
-          <h5>{seeMore.openContest ? t('filters.seeLess') : t('filters.seeMore') }</h5>
-        </div>
+            <IconButton onClick={() => setSeeMore({ ...seeMore, openContest: !seeMore.openContest })}>
+              {seeMore.openContest ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
+            </IconButton>
+            <h5>{seeMore.openContest ? t('filters.seeLess') : t('filters.seeMore')}</h5>
+          </div>
         )}
       </Collapse>
       <Collapse in={openTags} timeout="auto" className="mt-[-9px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-3px]">
@@ -467,11 +467,11 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
         </div>
         {tags && tags?.length > 15 && (
           <div className="flex items-center justify-end">
-          <IconButton onClick={() => setSeeMore({ ...seeMore, openTags: !seeMore.openTags })}>
-            {seeMore.openTags ?  <ArrowUpwardIcon sx={{ fontSize: 20 }} />:  <ArrowDownwardIcon sx={{ fontSize: 20 }} /> }
-          </IconButton>
-          <h5>{seeMore.openTags ? t('filters.seeLess') : t('filters.seeMore') }</h5>
-        </div>
+            <IconButton onClick={() => setSeeMore({ ...seeMore, openTags: !seeMore.openTags })}>
+              {seeMore.openTags ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
+            </IconButton>
+            <h5>{seeMore.openTags ? t('filters.seeLess') : t('filters.seeMore')}</h5>
+          </div>
         )}
       </Collapse>
       <Collapse in={openOthers} timeout="auto" className="mt-[-8px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-11px]">

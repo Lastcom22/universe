@@ -181,7 +181,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
 
   return (
     <>
-    <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} />
+      <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} />
       <div>
         <div className="my-8 grid grid-cols-4 max-sm:grid-cols-1">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
@@ -189,7 +189,6 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             <Button
               classButton="text-white"
               onClick={() => setOpenMap(!openMap)}
-              primary
               iconRight={faMapLocation}
               type="submit"
               label={openMap ? t('closeMap') : t('openMap')}
@@ -232,7 +231,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           </div>
         </Collapse>
         {loading && <>...</>}
-        {!loading && filteredIdeas && filteredIdeas.length > 0 ? (<SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />): (<Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5' className='flex-1' advice={t('filters.advice')} />) }
+        {!loading && filteredIdeas && filteredIdeas.length > 0 ? (<SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />) : (<Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5' className='flex-1' advice={t('filters.advice')} />)}
       </div>
     </>
   );
