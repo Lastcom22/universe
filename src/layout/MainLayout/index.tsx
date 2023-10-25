@@ -15,7 +15,6 @@ const Widgets = lazy(() => import('@/components/widgets'));
 
 const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
   const t = useTranslations("Header.menu");
-  const list = [{ title: "cms.users", link: "/" }, { title: "cms.ideas", link: "/" }, { title: "cms.categories", link: "/" }, { title: "cms.comments", link: "/" }, { title: "cms.expert-area", link: "/" }, { title: "cms.cms", link: "/" }, { title: "cms.config", link: "/" }]
 
   const router = useRouter();
   return (
