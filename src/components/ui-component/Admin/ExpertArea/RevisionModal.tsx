@@ -71,19 +71,19 @@ const RevisionModal = ({
   const t = useTranslations('AdminExpertArea');
 
   const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
-console.log(data)
+  console.log(data)
   return (
     <Dialog
       open={open}
       fullWidth
-      maxWidth={'xl'}
+      maxWidth={'lg'}
       onClose={() => {
         setEvalutaionTab(0);
         setOpen(false);
       }}
     >
       <DialogTitle sx={{ m: 0, p: 2 }}>
-        {data?.ideaInfo.map((info)=> info.title ) ?? ''}
+        {data?.ideaInfo.map((info) => info.title) ?? ''}
         <IconButton
           aria-label="close"
           onClick={() => {
@@ -102,7 +102,7 @@ console.log(data)
       <Divider />
       <DialogContent>
         {data && (
-          <InfoIdea idea={data}/>
+          <InfoIdea idea={data} />
         )}
         <Tabs value={evaluationTab} onChange={(_, val: number) => setEvalutaionTab(val)}>
           <Tab label={t('general')} />
@@ -145,15 +145,15 @@ console.log(data)
           {data && <RevisionTab idea={data} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={4}>
-         {isLoading && <Loader />}
-         {data && <CommentHistoric idea={data} />}
+          {isLoading && <Loader />}
+          {data && <CommentHistoric idea={data} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={5}>
-         {isLoading && <Loader />}
-         {data &&   <Historic idea={data}/>}
+          {isLoading && <Loader />}
+          {data && <Historic idea={data} />}
         </TabPanel>
       </DialogContent>
-    </Dialog>
+    </Dialog >
   );
 };
 
