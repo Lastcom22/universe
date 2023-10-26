@@ -9,7 +9,6 @@ import Admin from '../../';
 import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
 import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
-import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import CollectionPageEdit, {type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
 import CreatePageSimpleUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageSimpleUpdate';
@@ -25,7 +24,6 @@ const EditPage = ({
   languages: Language[];
   widgets: Widget[];
 }) => {
-  const translate = useLocalizeOrDefault();
 
   return (
     <>
@@ -33,7 +31,7 @@ const EditPage = ({
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
         {page.type === 'COLLECTION' && <CollectionPageEdit page={page} id={id} languages={languages} />}
         {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page}  />}
-        {page.type === 'SIMPLE' && <CreatePageSimpleUpdate />}
+        {page.type === 'SIMPLE' && <CreatePageSimpleUpdate page={page}/>}
     </>
   );
 };

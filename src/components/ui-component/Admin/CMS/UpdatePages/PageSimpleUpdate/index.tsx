@@ -21,6 +21,9 @@ import React, { useState, useEffect, useMemo, type BaseSyntheticEvent } from 're
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import PageSimpleInfoUpdate from './infoPageSimple';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
+import type { Directory, Language, Page, pageToLanguage } from '@prisma/client';
+import type { ItemCollection } from '../../PageCollection';
+import type { FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -30,10 +33,18 @@ type LanguageInputInfo = {
   };
 };
 
-const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn }: WithLanguageProps & WithUploadFileProps) => {
+type props = Page &
+ItemCollection & {
+  categories: FullRepositoryCategory[];
+  pageInfo: (pageToLanguage & { language: Language })[];
+  directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
+};
+
+const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & WithLanguageProps & WithUploadFileProps) => {
+  
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const router = useRouter();
-  const [slug, setSlug] = useState('');
+  const [slug, setSlug] = useState(page.path ?? '');
   const [imagen, setImage] = useState<File[]>([]);
 
   const [value, setValue] = useState(0);
@@ -47,7 +58,14 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn }: WithLanguageProps &
 
   const { data: languageData } = api.language.getAll.useQuery();
 
-  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([]);
+  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>(
+    page.pageInfo.map((info) => {
+      return {
+        languageId: info.languageId,
+        info: { name: info.name, description: info.description }
+      };
+    }) ?? ([] as LanguageInputInfo[])
+  );
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
 
