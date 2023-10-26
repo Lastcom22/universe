@@ -5,7 +5,7 @@ import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Language, Page, Widget, pageToLanguage } from '@prisma/client';
+import type { Directory, Language, Page, Widget, pageToLanguage } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import React, { type ReactElement } from 'react';
@@ -16,6 +16,7 @@ import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategorie
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import CollectionPageEdit, {type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
+import SimpleHtmlPageEdit from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 
 const EditPage = ({
   id,
@@ -24,7 +25,7 @@ const EditPage = ({
   widgets
 }: {
   id: string;
-  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[]; } & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
+  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[];  directory: (Directory & {directoryPage: Page & {pageInfo: (pageToLanguage & { language: Language })[]}} )[]} & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
   languages: Language[];
   widgets: Widget[];
 }) => {
@@ -44,8 +45,8 @@ const translated = translate<pageToLanguage & {language: Language;}>(page);
         {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
         {page.type === 'COLLECTION' && <CollectionPageEdit page={page} id={id} languages={languages} />}
-        {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page} id={id} languages={languages} />}
-
+        {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page}  />}
+        {page.type === 'SIMPLE' && <SimpleHtmlPageEdit page={page} />}
       </div>
     </>
   );
@@ -70,6 +71,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       pageInfo: {
         include: {
           language: true
+        }
+      },
+      directory: {
+        include: {
+          directoryPage: {
+            include: {
+              pageInfo: true
+            }
+          }
         }
       },
       PagesCollectionItems: {
@@ -130,6 +140,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: formatter.format(at.createdAt),
         updatedAt: formatter.format(at.updatedAt)
       }))
+    })),
+    directory: page.directory.map((item) => ({
+      ...item,
+      directoryPage: {
+        ...item.directoryPage,
+        createdAt: formatter.format(item.directoryPage.createdAt),
+        updatedAt: formatter.format(item.directoryPage.updatedAt),
+      }
     }))
 
   };

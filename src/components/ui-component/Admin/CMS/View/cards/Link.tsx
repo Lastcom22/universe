@@ -21,7 +21,6 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
 
   const info = item.translations.find((x) => x.langId === languageId) ?? item.translations[0];
 
-  console.log(info)
   return (
     <div>
       <Link href={info?.url ?? ''} target={item.openNewPage ? "_blank": '_parent'}>

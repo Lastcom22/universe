@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Widgets from '@/components/widgets';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -32,6 +34,8 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faLink, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import ViewPageCollection from '@/components/ui-component/Admin/CMS/View/PageCollection';
+import ViewPageDirectory from '@/components/ui-component/Admin/CMS/View/PageDirectory';
+import ViewPageSimple from '@/components/ui-component/Admin/CMS/View/PageSimple';
 
 type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -96,8 +100,6 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
   const [items, setItems] = useState<RepositoryItemFull[]>(page.repositoryItems);
   const [filters, setFilters] = useState<string[]>([]);
 
-  console.log(slug, page)
-
   const filterByCategory = (catId: string, action: 'ADD' | 'DEL' = 'ADD') => {
     let newFilters = filters;
     if (action === 'DEL') {
@@ -137,10 +139,12 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
           </>
         )}
       </div>
-      <div className="bg-white shadow-md">
+      <div className="bg-white shadow-md pb-1">
         {page.type === 'REPOSITORY' && <RepositoryView slug={slug} repositoryItems={items} categories={page.categories} />}
         {page.type === 'PAGE' && <Widgets slug={slug} />}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} />}
+        {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} />}
+        {page.type === 'SIMPLE' && <ViewPageSimple page={page} />}
       </div>
     </div>
   );
@@ -150,7 +154,8 @@ export default CmsPage;
 
 CmsPage.messages = [...Layout.messages, 'Cms'];
 CmsPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  const menu = page.props.page.menu;
+  return <Layout variant={menu ? 'main': 'withoutMenu'}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -177,6 +182,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       PagesCollectionItems:{
+        orderBy: {
+          position: 'asc'
+        },
         include: {
           attachments: true,
           translations: {

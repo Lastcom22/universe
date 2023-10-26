@@ -21,7 +21,7 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: props; langua
 
   const info = item.translations.find((x) => x.langId === languageId) ?? item.translations[0];
 
-  console.log(info)
+ 
   return (
     <div>
     <Link href={`/${slug}/${item.id}`} target={item.openNewPage ? "_blank": '_parent'}>
@@ -37,9 +37,9 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: props; langua
             <Typography gutterBottom variant="h6" component="div">
               {parse(info?.title ?? '')}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {parse(info?.body ?? '')}
-            </Typography>
+              <div>
+                <Typography className="line-clamp-2 overflow-hidden text-2xl leading-7">{parse(info?.body ?? '')}</Typography>
+              </div>
           </CardContent>
         </CardActionArea>
       </Card>

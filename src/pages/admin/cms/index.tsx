@@ -7,6 +7,7 @@ import { prisma } from '@/server/db';
 import HomeIcon from '@mui/icons-material/Home';
 import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import { getUserLocaleMessages } from '@/utils/messages';
+import DescriptionIcon from '@mui/icons-material/Description';
 import GridOnIcon from '@mui/icons-material/GridOn';
 import {
   DataGridPremium,
@@ -21,6 +22,8 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { type ReactElement } from 'react';
 import Admin from '..';
+import Link from 'next/link';
+import { api } from '@/utils/api';
 
 type prop = Page & {
   pageInfo?: (pageToLanguage & { language: Language })[];
@@ -30,6 +33,8 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const apiRef = useGridApiRef();
+
+  const { data: meUser } = api.users.me.useQuery();
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -53,33 +58,63 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
       headerName: t('translations'),
       renderCell(params) {
         const infoArray = params.row.pageInfo;
-        const chips = infoArray?.map((info, index) => <Chip key={index} label={info.language.name} color={'primary'} className='mr-2' />);
+        const chips = infoArray?.map((info, index) => <Chip key={index} label={info.language.name} color={'primary'} className="mr-2" />);
 
         return <div>{chips}</div>;
       }
     },
     {
       field: 'type',
-      headerName: t('translations'),
+      headerName: t('type'),
       renderCell(params) {
-        const type = params.row.type
+        const type = params.row.type;
 
-        if (type === 'DIRECTORY'){
-          return <div><Tooltip title={t('tooltipDirectory')}><FolderOpenIcon /></Tooltip></div>;
-        }else if (type === 'PAGE'){
-          return <Tooltip title={t('tooltipHome')}><HomeIcon /></Tooltip>
-        }else if (type === 'COLLECTION'){
-          return <Tooltip title={t('tooltipCollection')}><GridOnIcon /></Tooltip>
-        }else {
-          return null
+        if (type === 'DIRECTORY') {
+          return (
+            <div>
+              <Tooltip title={t('tooltipDirectory')}>
+                <FolderOpenIcon />
+              </Tooltip>
+            </div>
+          );
+        } else if (type === 'PAGE') {
+          return (
+            <Tooltip title={t('tooltipHome')}>
+              <HomeIcon />
+            </Tooltip>
+          );
+        } else if (type === 'COLLECTION') {
+          return (
+            <Tooltip title={t('tooltipCollection')}>
+              <GridOnIcon />
+            </Tooltip>
+          );
+        } else if (type === 'SIMPLE') {
+          return (
+            <Tooltip title={t('tooltipSimple')}>
+              <DescriptionIcon />
+            </Tooltip>
+          );
+        } else {
+          return null;
         }
-
-      
       }
     },
     {
       field: 'title',
-      headerName: t('title')
+      width: 400,
+      headerName: t('title'),
+      renderCell(params) {
+        return (
+          <span>
+            <Link href={`/${params.row.path ?? ''}`} target='_blank' className="text-blue-700 hover:text-orange-500">
+              {params?.row.pageInfo?.find((x) => x.language.abbreviation === meUser?.details?.language)?.name ??
+                params?.row.pageInfo?.[0]?.name ??
+                ''}
+            </Link>
+          </span>
+        );
+      }
     },
     {
       field: 'createdAt',
@@ -94,7 +129,8 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
       type: 'actions',
       headerName: t('actions'),
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/edit/${params.id}`)} />
+        <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/update/${params.id}`)} />
       ]
     }
   ];
@@ -116,6 +152,9 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
         </Button>
         <Button onClick={() => createPage('create/pageCollection')} className="mx-2 border border-solid border-blue-500">
           {t('add_page_collection')}
+        </Button>
+        <Button onClick={() => createPage('create/pageSimple')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_simple')}
         </Button>
       </div>
       <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600 }}>

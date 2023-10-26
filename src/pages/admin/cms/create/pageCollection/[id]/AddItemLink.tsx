@@ -7,18 +7,18 @@ import Admin from '../..';
 import Create from '@/components/admin/cms/pageCollection/AddItems/ItemLink/Create';
 
 
-const AddItemsArchive = ({id}: {id: string}) => {
+const AddItemsLink = ({id}: {id: string}) => {
   return <Create idPage={id}/>
 };
 
-export default AddItemsArchive;
-AddItemsArchive.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
-AddItemsArchive.getLayout = function getLayout(page: ReactElement) {
+export default AddItemsLink;
+AddItemsLink.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+AddItemsLink.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, AddItemsArchive.messages);
+  const messages = await getUserLocaleMessages(context, AddItemsLink.messages);
   const { id } = context.query;
 
   return {

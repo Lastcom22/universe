@@ -22,7 +22,7 @@ export const pageRouter = createTRPCRouter({
         menu: z.boolean().optional(),
         email: z.boolean().optional(),
         image: z.string().optional(),
-        type: z.enum([PageTypes.PAGE, PageTypes.REPOSITORY, PageTypes.DIRECTORY, PageTypes.COLLECTION])
+        type: z.enum([PageTypes.PAGE, PageTypes.REPOSITORY, PageTypes.DIRECTORY, PageTypes.COLLECTION, PageTypes.SIMPLE])
       })
     )
     .mutation(({ ctx, input }) => {
@@ -89,6 +89,57 @@ export const pageRouter = createTRPCRouter({
         pageInfo: {
           include: {
             language: true
+          }
+        }
+      }
+    });
+  }),
+
+  getById: protectedProcedure
+  .input(
+    z.object({
+      id: z.string().optional(),
+      path: z.string().optional()
+    })
+  )
+  .query(({ ctx, input }) => {
+    return ctx.prisma.page.findFirst({
+      where: {
+        OR: [{ id: input.id }, { path: input.path }]
+      },
+      orderBy: {
+        position: 'asc'
+      },
+      include: {
+        pageInfo: {
+         include:{
+          language: true
+         }
+        },
+        collectionPage: {
+          include: {
+            collectionPage: {
+              include: {
+                PagesCollectionItems: {
+                  orderBy: {
+                    position: 'asc'
+                  },
+                  include:{
+                    attachments: true,
+                    translations: {
+                      include: {
+                        lang: true
+                      }
+                    }
+                  },
+                },
+                pageInfo: {
+                  include: {
+                    language: true
+                  }
+                }
+              }
+            }
           }
         }
       }

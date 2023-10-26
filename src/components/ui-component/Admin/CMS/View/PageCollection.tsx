@@ -13,7 +13,9 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import ViewItemArchive from './cards/archive';
 import ViewItemLink from './cards/Link';
 import ViewItemArticle from './cards/Article';
-
+import ViewItemModal from './cards/Modal';
+import ViewItemVideo from './cards/Video';
+import { Divider } from '@mui/material';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -33,7 +35,8 @@ const ViewPageCollection = ({ page, getLanguageId }: { page: FullPage } & WithLa
   return (
     <div>
       <div className="bg-gray-200 p-4">
-        <h2 className="mb-2 text-2xl font-bold"> {parse(info?.name ?? '')}</h2>
+        <h2 className="mb-4 text-2xl font-bold"> {parse(info?.name ?? '')}</h2>
+        <Divider className='my-6'/>
         <Image src={page.image ?? ''} width={500} height={500} alt="Descripción de la imagen" className="mx-auto my-auto" />
         <div className="my-5">{parse(info?.description ?? '')}</div>
       </div>
@@ -45,12 +48,18 @@ const ViewPageCollection = ({ page, getLanguageId }: { page: FullPage } & WithLa
             ) : item.type === 'LINK' ? (
               <ViewItemLink page={item} languageId={languageId} />
             ) : item.type === 'ARTICLE' ? (
-                <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''}/>
-            ) : (null)
-           }
+              <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
+            ) : item.type === 'MODAL' ? (
+              <ViewItemModal page={item} languageId={languageId} />
+            ) : item.type === 'VIDEO' ? (
+              <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
+            ) : null}
           </div>
         ))}
       </div>
+      <b className='flex justify-end mr-8 text-sm p-5'>
+        {page.PagesCollectionItems.length} ITEMS
+      </b>
     </div>
   );
 };

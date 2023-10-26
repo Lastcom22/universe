@@ -73,9 +73,9 @@ const ViewItemArchive = ({ page, languageId }: { page: props; languageId: string
                 <Typography gutterBottom variant="h6" component="div">
                   {parse(info?.title ?? '')}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {parse(info?.body ?? '')}
-                </Typography>
+                <div>
+                <Typography className="line-clamp-2 overflow-hidden text-2xl leading-7">{parse(info?.body ?? '')}</Typography>
+              </div>
               </CardContent>
             </div>
           </CardActionArea>
