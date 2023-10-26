@@ -1006,7 +1006,11 @@
       "menu-item-archived": "archived",
       "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
       "menu-item-NestedElement": "Nest Element in",
-      "titleCollection": "Add Collection Page"
+      "titleCollection": "Add Collection Page",
+      "modalDelete": {
+        "messageDialog": "Are you sure to delete the image?",
+        "textButton": "Confirm"
+      }
     },
     "category": {
       "create_category": "Create Category",

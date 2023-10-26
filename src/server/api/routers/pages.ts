@@ -17,7 +17,7 @@ export const pageRouter = createTRPCRouter({
               description: z.string().optional()
             })
           })
-        ),
+        ).optional(),
         directoryId: z.string().optional(),
         menu: z.boolean().optional(),
         email: z.boolean().optional(),
@@ -44,20 +44,97 @@ export const pageRouter = createTRPCRouter({
               }
             }
           : {}),
-        pageInfo: {
-          createMany: {
-            data: input.pageInfo.map((lang) => {
-              return {
-                languageId: lang.languageId,
-                name: lang.info.name || '',
-                description: lang.info.description || ''
-              };
-            })
-          }
-        }
+          ...(input.pageInfo
+            ? {
+              pageInfo: {
+                createMany: {
+                  data: input.pageInfo.map((lang) => {
+                    return {
+                      languageId: lang.languageId,
+                      name: lang.info.name || '',
+                      description: lang.info.description || ''
+                    };
+                  })
+                }
+              }
+            }:{}),
       };
       return ctx.prisma.page.create({ data: page, include: { pageInfo: true, directory: true } });
     }),
+
+    UpdatePage: protectedProcedure
+    .input(
+      z.object({
+        pageId: z.string(),
+        title: z.string(),
+        path: z.string(),
+        pageInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              name: z.string().optional(),
+              description: z.string().optional()
+            })
+          })
+        ).optional(),
+        directoryId: z.string().optional(),
+        menu: z.boolean().optional(),
+        email: z.boolean().optional(),
+        image: z.string().optional(),
+        type: z.enum([PageTypes.PAGE, PageTypes.REPOSITORY, PageTypes.DIRECTORY, PageTypes.COLLECTION, PageTypes.SIMPLE])
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+
+      const pageId = input.pageId;
+  
+      const updatedPage = {
+        title: input.title,
+        path: input.path,
+        image: input.image,
+        type: input.type,
+        menu: input.menu,
+        email: input.email,
+        ...(input.directoryId
+          ? {
+              directory: {
+                createMany: {
+                  data: {
+                    pageColletionId: input.directoryId
+                  }
+                }
+              }
+            }
+          : {}),
+        ...(input.pageInfo
+          ? {
+            pageInfo: {
+              createMany: {
+                data: input.pageInfo.map((lang) => {
+                  return {
+                    languageId: lang.languageId,
+                    name: lang.info.name || '',
+                    description: lang.info.description || ''
+                  };
+                })
+              }
+            }
+            }
+          : {}),
+      };
+      
+      return ctx.prisma.$transaction(async (tx) => {
+        await tx.pageToLanguage.deleteMany({ where: { pageId: pageId } });
+        return ctx.prisma.page.update({
+          where: {
+            id: pageId
+          },
+          data: updatedPage,
+          include: { pageInfo: true, directory: true }
+        });
+      });
+    }),
+
   getByPath: protectedProcedure
     .input(
       z.object({

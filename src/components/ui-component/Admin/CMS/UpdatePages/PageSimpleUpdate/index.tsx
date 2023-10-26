@@ -17,13 +17,14 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
-import React, { useState, useEffect, useMemo, type BaseSyntheticEvent } from 'react';
+import React, { useState, useEffect, useRef, useMemo, type BaseSyntheticEvent } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import PageSimpleInfoUpdate from './infoPageSimple';
-import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import type { Directory, Language, Page, pageToLanguage } from '@prisma/client';
 import type { ItemCollection } from '../../PageCollection';
 import type { FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
+import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
+import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -45,14 +46,19 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const router = useRouter();
   const [slug, setSlug] = useState(page.path ?? '');
+  const [imagePath, setImagePath] = useState<string>('');
+  const [open, setOpen] = useState(false);
   const [imagen, setImage] = useState<File[]>([]);
+  const [uploadedImages, setUploadedImages] = useState<string[]>([...(page?.image ? [page.image] : [])]);
+
 
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
+  const openMenuLang = Boolean(anchorEl);
+  const dialogRef = useRef();
 
-  const [menuShow, setMenuShow] = useState<boolean>(false);
-  const [emailShow, setEmailShow] = useState<boolean>(false);
+  const [menuShow, setMenuShow] = useState<boolean>(page.menu ?? false);
+  const [emailShow, setEmailShow] = useState<boolean>(page.email ?? false);
 
   const languageId = getLanguageId();
 
@@ -111,7 +117,7 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
   const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
-  const handleClose = () => {
+  const handleCloseMenu = () => {
     setAnchorEl(null);
   };
 
@@ -120,7 +126,7 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
     setAnchorEl(null);
   };
 
-  const save = api.pages.create.useMutation();
+  const Update = api.pages.UpdatePage.useMutation();
 
   const handleClick = async() => {
 
@@ -137,8 +143,9 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
         )[0] ?? '';
     }
     if (withImageSuccess) {
-    save
+      await Update
       .mutateAsync({
+        pageId: page.id,
         title: 'Page simple',
         path: slug,
         type: 'SIMPLE',
@@ -155,6 +162,21 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
       });
     }
   };
+  const removeImgCallback = (imagePath: string) => {
+    setOpen(true);
+    setImagePath(imagePath);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const deleteImage = () => {
+    setUploadedImages((prev) => {
+      return prev.filter((it) => it !== imagePath);
+    });
+    setOpen(false);
+  };
   const onImageUpload = (e: BaseSyntheticEvent) => {
     const value = e.target.files as FileList;
 
@@ -162,12 +184,38 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
 
     const fileList = Array.from(value);
     setImage(fileList);
+    // Display the new and old images
+    const urlPromises = fileList.map((file) => {
+      return new Promise((res) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => {
+          res(reader?.result);
+        };
+      });
+    });
+    Promise.all(urlPromises)
+      .then((value) => {
+        setUploadedImages((prev) => {
+          return [...prev, ...(value as string[])];
+        });
+      })
+      .catch((err) => console.log(err));
   };
-
   const ITEM_HEIGHT = 48;
+
+  console.log(languageInputs)
 
   return (
     <>
+          <ModalConfirmationDelete
+            ref={dialogRef}
+            open={open}
+            closeModal={handleClose}
+            onConfirm={deleteImage}
+            messageDialog={t('modalDelete.messageDialog')}
+            textButton={t('modalDelete.textButton')}
+          />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('title')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
@@ -198,8 +246,8 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
           )}
           <Menu
             anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
+            open={openMenuLang}
+            onClose={handleCloseMenu}
             PaperProps={{
               style: {
                 maxHeight: ITEM_HEIGHT * 4.5,
@@ -237,7 +285,7 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
           className="my-4 w-full"
           onChange={(ev) => setSlug(ev.target.value)}
         />
-         <TextFieldWithTitle
+         <InputFieldWithTitle
           title={t('menu-item-image')}
           required={false}
           id="input-file-image-room"
@@ -245,11 +293,13 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
           onChange={onImageUpload}
           inputProps={{ multiple: false, accept: ['image/*'] }}
           subtitle={t('subtitleimagen')}
+          images={uploadedImages}
+          removeImgCallback={removeImgCallback}
         />
          <FormGroup>
-          <FormControlLabel control={<Checkbox  />} label={t('checkboxMenu')} onChange={(e: any)=> setMenuShow(e.target.checked as boolean)} />
+          <FormControlLabel control={<Checkbox checked={menuShow} />} label={t('checkboxMenu')} onChange={(e: any)=> setMenuShow(e.target.checked as boolean)} />
           <b className='text-[11px]'>{t('checkboxMenuDesc')}</b>
-          <FormControlLabel className='mt-4' control={<Checkbox  />} label={t('checkboxEmail')} onChange={(e: any)=> setEmailShow(e.target.checked as boolean)}/>
+          <FormControlLabel className='mt-4' control={<Checkbox checked={emailShow} />} label={t('checkboxEmail')} onChange={(e: any)=> setEmailShow(e.target.checked as boolean)}/>
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
@@ -260,7 +310,6 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
           >
             {t('addPage')}
           </Button>
-
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
             {t('cancel')}
           </Button>
