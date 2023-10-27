@@ -6,10 +6,11 @@ import IdeaStatisticsPanel from '@/components/ui-component/IdeaStatisticsPanel';
 import { type WithPermissionProps } from '@/hof/withPermission';
 import IdeaTags from '../IdeaTags';
 
-const SidebarIdeaDetail = ({ idea, lifeCycleGroup, ideaToUser, checkPermission }: IdeaProps & WithPermissionProps) => {
 
-	return <div className="w-1/4 rounded flex flex-col max-sm:w-full">
-		<IdeaActionBar idea={idea} ideaToUser={ideaToUser} checkPermission={checkPermission} />
+const SidebarIdeaDetail = ({ idea, callback, lifeCycleGroup, ideaToUser, checkPermission }: IdeaProps & { callback: () => void } & WithPermissionProps) => {
+
+	return <div className="w-1/4 rounded flex flex-col max-sm:w-full relative">
+		<IdeaActionBar idea={idea} ideaToUser={ideaToUser} checkPermission={checkPermission} callbackUser={callback} />
 		<IdeaStatisticsPanel idea={idea} />
 		<IdeaInfoCreatedPanel idea={idea} />
 		<IdeaLifeCyclePanel idea={idea} groupCycles={lifeCycleGroup} />

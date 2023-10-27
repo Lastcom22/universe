@@ -77,7 +77,6 @@ model User {
   ideaLogs         IdeaLog[]
 
   objectLogs                ObjectLog[]
-  notificationsToBeNotified Notification[]
 }
 
 model Follows {
@@ -99,7 +98,8 @@ model UserDetails {
   bio            String?
   web            String?
   image          String?
-  country        String?
+  cityId         String?
+  cities         Cities?  @relation(fields: [cityId], references: [id])
 }
 
 model VerificationToken {
@@ -413,9 +413,18 @@ model ValueExtraField {
 model Cities {
   id        String @id @default(cuid())
   name      String
-  country   String
+  countryId String? 
+  Countries Countries? @relation(fields: [countryId], references: [id])
   latitude  String
   longitude String
+  userDetails UserDetails[]
+}
+
+model Countries {
+  id        String @id @default(cuid())
+  name      String
+  code      String?
+  Cities    Cities[]
 }
 
 model Tags {
@@ -479,11 +488,9 @@ model Notification {
 
   name      String
   code      NotificationCode
-  userQuery Json
 
   oneTimeNotification Boolean
   
-  users User[]
 
   info NotificationToLanguage[]
   sent NotificationUser[]
@@ -583,6 +590,25 @@ enum NotificationCode {
   UpdateIdeaByFollowed
   UpdateIdeaForSubscriber
   UpdateIdeaForExperts
+  CreateIdea
+  ContestInit
+  IdeaDuplicate
+  NoticePriorToStartContest
+  HalfOfTheParticipationPhaseContest
+  InitVotingContest
+  AdvanceNoticeAtTheEndOfTheContest
+  InitDeliberationInContest
+  DateEndContest
+  ChangeLifeCycleInIdea
+  AddedYouToARoom
+  ExpelledYouFromARoom
+  RegistrationConfirmation
+  RequestToEnterTheRoom
+  SimilarIdea
+  FeaturedIdea
+  IdeaInContest
+  expertEvaluationScope
+  expertChangeEvaluationScope
 }
 
 // ADMIN CMS

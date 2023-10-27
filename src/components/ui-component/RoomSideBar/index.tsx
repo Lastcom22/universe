@@ -8,6 +8,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import type { RoomProps } from '@/components/room/ViewRoom';
 import NameWithInitial from '@/components/ui-component/NameWithInitial'
 import AutocompleteWithTitle, { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
@@ -19,7 +20,7 @@ import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 
 
-const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkPermission }: { room: RoomProps, refetchDataRoom: () => Promise<void> } & WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
+const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkPermission, sendNotifications }: { room: RoomProps, refetchDataRoom: () => Promise<void> } & WithSnackbarProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
     const t = useTranslations('ViewRoom');
     const router = useRouter()
     const { data: dataUser } = useSession();
@@ -64,7 +65,10 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
             participants: autoCompleteValueParticipants.map((user) => user.id)
         })
             .then((val) => { toggleToast(t('room_member_added'), 'success'); return val })
-            .then((val) => { refetchDataRoom().catch(err => console.log(err)); return val })
+            .then((val) => { 
+                sendNotifications()
+                refetchDataRoom().catch(err => console.log(err)); return val 
+            })
             .catch((err) => console.log(err))
             .finally(() => setLoading(false))
     }
@@ -80,7 +84,10 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
             user: dataUser?.user.id ?? ''
         })
             .then((val) => { toggleToast(t('room_left'), 'success'); return val; })
-            .then((val) => { refetchDataRoom().catch(err => console.log(err)); return val; })
+            .then((val) => { 
+                sendNotifications()
+                refetchDataRoom().catch(err => console.log(err)); return val;
+             })
             .then(() => router.push('/rooms'))
             .catch((err) => { console.log(err); toggleToast(t("error_update_room")) })
             .finally(() => setLoading(false))
@@ -194,4 +201,4 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
     )
 };
 
-export default withSnackbar(withPermission(RoomSideBar));
+export default withSnackbar(withPermission(withNotification(RoomSideBar)));

@@ -1,4 +1,4 @@
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
@@ -37,7 +37,7 @@ const CreatePage = () => {
       <div className="h-full min-h-fit w-full flex gap-4 bg-white py-12 px-5">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={slug} variant="standard" label={t('menu-item-slug')} onChange={(ev) => setSlug(ev.target.value)} />
-        <Button label="Add" classButton='text-white' onClick={handleClick} />
+        <Button className='border border-solid border-blue-500' onClick={handleClick}>{t('add')}</Button>
       </div>
     </>
   );

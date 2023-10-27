@@ -26,6 +26,10 @@
     "second-lastname": "Segundo Apellido",
     "bio": "Bio",
     "web": "Web",
+    "country": "Country",
+    "city": "City",
+    "labelCountry": "Choose a country",
+    "labelCity": "Choose a City",
     "profile_image": "Imagen de perfil"
   },
   "Header": {
@@ -48,6 +52,7 @@
       "logo": "Comunidad de Innovación",
       "users": "Usuarios",
       "ideas": "Ideas",
+      "room": "Salas",
       "categories": "Categorias",
       "comments": "Comentarios",
       "expert-area": "Área de Expertos",
@@ -210,6 +215,13 @@
     "activate": "Activar",
     "abbreviation": "Abreviatura",
     "city": "Ciudad",
+    "karma": {
+      "title": "Editar puntos de acción",
+      "name": "Nombre",
+      "value": "Valor",
+      "update": "Actualizar",
+      "cancel": "Cancelar"
+    },    
     "latitude": "Latitud",
     "longitude": "Longitud",
     "add_city": "Añadir Ciudad",
@@ -233,6 +245,27 @@
   "Ideas": {
     "filter_status": "Filtrar por estado",
     "description": "Explorar ideas",
+    "openMap": "Ver mapa de ideas",
+    "closeMap": "Cerrar Mapa de ideas",
+    "filters": {
+      "others": "otros",
+      "language": "por Idioma",
+      "Category": "por categoría",
+      "status": "por estado",
+      "location": "por ubicación",
+      "contest": "por concurso",
+      "tags": "por etiquetas",
+      "24h": "24 horas",
+      "7day": "7 días",
+      "30day": "30 días",
+      "advice": "Lo siento, no hay resultados para tu búsqueda",
+      "seeMore": "Ver Más",
+      "seeLess": "Ver Menos",
+      "featuredIdea": "Idea Destacada",
+      "winningIdea": "Idea Ganadora",
+      "participatingIdea": "Ideas Participantes"
+    },
+        
     "sort": {
       "recent": "Ordenar por mas reciente",
       "most_commented": "Ordenar por más comentada",
@@ -646,7 +679,7 @@
     },
     "addImage": {
       "title": "Imagen del concurso",
-      "subtitle": "Tamaño recomendado 1280px x 450px "
+      "subtitle": "Tamaño recomendado 1280px x 450px"
     },
     "addLegalBases": {
       "title": "Bases legales"
@@ -789,7 +822,8 @@
       "description": "Selecciona una categoria"
     },
     "image": {
-      "title": "Imagen de la sala"
+      "title": "Imagen de la sala",
+      "subtitle": "Tamaño recomendado 1280px x 450px "
     },
     "access": {
       "title": "Política de acceso",
@@ -900,6 +934,14 @@
     "tags": "Tags de las ideas"
   },
   "ListUser": {
+    "filters": {
+      "24h": "24 horas",
+      "7day": "7 dias",
+      "30day": "30 dias",
+      "innovative": "Mostrar solo innovadores",
+      "forDate": "Por Fechas",
+      "forTypeUser": "Por tipo de usuario"
+    },
     "ideas": "Ideas publicadas: ",
     "users": "Usuarios",
     "buttonDeleteRoom": "Expulsar de la sala",
@@ -910,6 +952,7 @@
   "WidgetNotificationList": {
     "read_all": "Marcar como leído",
     "see_all": "Ver todas las notificaciones",
+    "notNotification": "No tienes notificaciones nuevas",
     "TooltipRead": "Mark as read",
     "TooltipUnRead": "Mark as unread"
   },
@@ -935,7 +978,7 @@
       "description": "Escribe link sin el host"
     },
     "text": {
-      "title": "Texto",
+      "title": "Texto en perfil",
       "description": "Escribe el texto de la notificación"
     },
     "email": {
@@ -979,7 +1022,7 @@
     "approve": "Aceptar",
     "reject": "Rechazar",
     "publishedIdeas": "Ideas publicadas: ",
-    "roomRequests": "Solicitudes pendientes",
+    "roomRequests": "Solicitudes pendientes en ",
     "sinceInvitation": "Hace ",
     "timeInvitation": " días"
   },
@@ -997,12 +1040,14 @@
     "create": "Añadir extra field",
     "view": "Ver",
     "details": "Detalles de extra field",
+    "page-title": "Idea Extra Fields",
     "id": "id",
     "createdAt": "Creado ",
     "updatedAt": "Última modificación",
     "default": "Opciones"
   },
   "AdminCms": {
+    "add": "Añadir",
     "update_btn": "Actualizar",
     "add_page_btn": "Añadir Pagina",
     "add_repository_item_btn": "Añadir elemento de repositorio",
@@ -1087,7 +1132,33 @@
       "createdAt": "Fecha de creación",
       "updatedAt": "Última modificación",
       "actions": "Acciones",
-      "evaluate": "Evaluar"
+      "evaluate": "Evaluar",
+      "room": {
+        "title": "Nombre",
+        "AccessPolicy": "Política de Acceso",
+        "members": "Miembros",
+        "ideas": "Ideas",
+        "contest": "Concurso",
+        "secret": "Secreto",
+        "IdeasOfContes": "Ideas fuera del concurso",
+        "actions": "Acciones",
+        "view": "Ver",
+        "edit": "Editar",
+        "delete": "Eliminar",
+        "INVITATION": "SOLO POR INVITACIÓN",
+        "DIRECT": "ACCESO DIRECTO",
+        "PETITION": "POR SOLICITUD O INVITACIÓN",
+        "not": "NO",
+        "yes": "SÍ",
+        "room": "Salas",
+        "userSolict": "Usuario que hace la solicitud",
+        "managed": "Gestionado",
+        "createdAt": "Creado el",
+        "accept": "Aceptar",
+        "deny": "Denegar",
+        "createRoom": "Crear Una sala"
+      }
+      
     }
   },
   "Cms": {
@@ -1157,6 +1228,7 @@
     "ideas": "Ideas",
     "comments": "Comentarios",
     "details": "Detalles",
+    "karma":"Karma",
     "activation_link": "Enlace de activación",
     "verified": "Cuenta verificada",
     "view": "Ver",
@@ -1186,13 +1258,47 @@
     "attachment": "Adjuntos",
     "edit": "Editar",
     "save": "Guardar cambios",
-    "feature": "Destacar"
+    "feature": "Destacar",
+    "viewRoom": {
+      "details": "Detalles",
+      "content": "Contenido",
+      "attachment": "Adjuntos",
+      "roomDetail": "DETALLES DE LA SALA",
+      "Translations": "Traducciones",
+      "title": "Nombre",
+      "AccessPolicy": "Política de Acceso",
+      "members": "Miembros",
+      "ideas": "Ideas",
+      "contest": "Concurso",
+      "secret": "Secreto",
+      "INVITATION": "SOLO POR INVITACIÓN",
+      "DIRECT": "ACCESO DIRECTO",
+      "PETITION": "POR SOLICITUD O INVITACIÓN",
+      "not": "NO",
+      "yes": "SÍ",
+      "imagen": "Imagen",
+      "descriptionPublic": "Descripción Pública",
+      "description": "Descripción",
+      "createArt": "Fecha de Creación",
+      "updateArt": "Fecha de Modificación",
+      "leaveTheRoom": "Expulsar idea de la sala",
+      "delete": "Eliminar",
+      "nameUser": "Nombre de Usuario",
+      "category": "Categoría",
+      "deleteuser": "Expulsar usuario de la sala",
+      "confirm": "¿Estás seguro de realizar esta acción?",
+      "editRoom": "Editar Sala",
+      "deleteRoom": "Eliminar Sala"
+    }
+    
   },
   "AdminCategories": {
+    "edit": "Editar",
     "add": "Añadir",
     "title": "Categoria",
     "color": "Color",
     "contest_exclusive": "Exclusiva para concursos",
+    "image": "Imagen",
     "room_exclusive": "Exclusiva para salas",
     "selectable": "Seleccionable",
     "ideas": "Ideas",

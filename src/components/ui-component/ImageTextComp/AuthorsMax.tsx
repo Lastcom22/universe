@@ -6,7 +6,7 @@ interface Props {
 }
 
 const NameWithInitialAuthors = ({ authors }: Props) => {
-  const MAX_AUTHORS = 4;
+  const MAX_AUTHORS = 3;
 
   if (!authors || authors.length === 0) {
     return null;

@@ -50,7 +50,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 	const { data } = useSession();
 	const user = data?.user;
 	const voteIdea = api.ideaToUser.addVote.useMutation();
-	const ideaInteraction = idea.userInteractions.find((interaction) => interaction.userId === user?.id);
+	const ideaInteraction = idea.userInteractions?.find((interaction) => interaction.userId === user?.id);
 
 	if (!idea || !idea.ideaInfo) {
 		return null
@@ -130,7 +130,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 						</div>
 
 						<div>
-							<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={310} height={300} className='h-56 object-cover' />
+							<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={370} height={300} className='h-56 object-cover' />
 						</div>
 						<div className="pt-3 h-72 bg-white px-4">
 							<p className="text-xs h-7">{idea.category.name}</p>

@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { type Language } from '@prisma/client';
+import {type RoomToLanguage, type Language } from '@prisma/client';
 import { useCallback } from 'react';
 import useUserLanguage from './useUserLanguage';
 
 export interface WithTranslations { translations: { lang: Language }[] }
 export interface WithIdeaInfo { ideaInfo: {language: Language}[]}
+export interface WithRoomInfo { roomInfo: {language: Language}[]}
 
 const useLocalizeOrDefault = () => {
   const [_, abbreviation] = useUserLanguage()
@@ -12,7 +13,7 @@ const useLocalizeOrDefault = () => {
     return abbreviation ?? "ES";
   }, [abbreviation]);
 
-  return <T extends {lang?: Language, language?: Language}>(data: WithTranslations | WithIdeaInfo) => {
+  return <T extends {lang?: Language, language?: Language}>(data: WithTranslations | WithIdeaInfo | WithRoomInfo) => {
     let translation = null
     
     const locale = getLanguage()
@@ -28,6 +29,12 @@ const useLocalizeOrDefault = () => {
       translation = castedData.ideaInfo.find((tr) => tr.language.abbreviation === locale.toUpperCase());
       if (!translation && castedData.ideaInfo.length) {
         translation = castedData.ideaInfo[0];
+      }
+    } else if (data.hasOwnProperty("roomInfo")) {
+      const castedData = data as WithRoomInfo
+      translation = castedData.roomInfo.find((tr) => tr.language.abbreviation === locale.toUpperCase());
+      if (!translation && castedData.roomInfo.length) {
+        translation = castedData.roomInfo[0];
       }
     }
     

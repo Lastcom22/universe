@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { api } from '@/utils/api';
 import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
 import { useRouter } from 'next/router';
@@ -9,9 +9,9 @@ import React from 'react';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
-type FilterType = {
+export type FilterType = {
   AND: {
-    ideaInfo: {
+    ideaInfo?: {
       some: {
         OR?: {
           title?: { contains?: string };
@@ -19,14 +19,56 @@ type FilterType = {
         }[];
       }
     },
-    statusId?: string;
+    statusId?: {
+      in: string[]
+    },
+    languageId?: {
+      in: string[]
+    },
+    createdAt?: {
+      gte?: string;
+      lte?: string;
+    },
+    categoryId?: {
+      in: string[]
+    },
+    featured?: boolean,
+    tags?: {
+      some?: {
+        id?: {
+          in:  string[]
+        }
+      }
+    },
+    createdBy?: {
+      details: {
+        cities: {
+          id?: {
+            in:  string[]
+          }
+          countryId:{
+            in:  string[]
+          }
+        }
+      }
+    },
+    ideaToContest?: {
+      some: {
+        isWinner?: boolean;
+        contestId?: {
+          in:  string[]
+        }
+      }
+    }
   }[];
+ 
 };
-const ListIdeas = ( {expert }: {expert?: boolean} ) => {
+const ListIdeas = () => {
   const router = useRouter();
-  const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
+  const [filters, setFilters] = useState<IdeaWhereInput>({ AND: []});
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
+
 
   const elementsPerPage = 8;
   const { data, isLoading } = api.ideas.getAll.useQuery({
@@ -35,23 +77,13 @@ const ListIdeas = ( {expert }: {expert?: boolean} ) => {
     filters: filters as FilterType,
     sort
   });
-  const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
+
+  console.log(data)
+  
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
-  const [ideas, setIdeas] = useState(!isLoading && data ? data[0] ?? [] : []);
-  const [totalIdeas, setTotalIdeas] = useState(!isLoading && data ? data[1] ?? 0 : 0);
-  
-  useEffect(() => {
-    if (expert) {
-      if (!isLoadingUser && user && data) {
-        const ideasFilter = data[0].filter((idea) => user.categories.some((categori) => categori.id === idea.category.id));
-        setIdeas(ideasFilter);
-        setTotalIdeas(ideasFilter.length);
-      }
-    } 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expert, data, isLoading]);
-  
+  const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
+
   const viewing = elementsPerPage * (currentPage + 1);
 
   const handleSortChange = (newSort: IdeaOrderByWithRelationInput) => {
@@ -112,6 +144,7 @@ const ListIdeas = ( {expert }: {expert?: boolean} ) => {
           }}
         />
       </div>
+
     </>
   );
 };

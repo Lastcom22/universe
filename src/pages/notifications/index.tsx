@@ -14,7 +14,7 @@ function Page() {
 Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
-Page.messages = ['WidgetNotificationList', 'AllNotifications', ...Layout.messages];
+Page.messages = ['WidgetNotificationList', 'AllNotifications', 'Pagination', ...Layout.messages];
 
 export default Page;
 

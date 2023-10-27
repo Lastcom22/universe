@@ -37,7 +37,7 @@ const EvaluationEntry = ({
           form.map((answer) => {
             return (
               <div key={`${user.id}_${answer.expertFieldId}`}>
-                <span className="mr-2 font-bold">{answer.expertField.questions.name}:</span>
+                <span className="mr-2">{answer.expertField.questions.name}:</span>
                 {answer.expertField.name}
               </div>
             );

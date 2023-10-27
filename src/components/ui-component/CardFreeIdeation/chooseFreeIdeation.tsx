@@ -14,12 +14,12 @@ const FreeIdeationCardChoose = () => {
     const goToCreateIdea = () => {
         router.push("/ideas/create").catch((err) => console.log(err))
     }
-    
+
     return (
         <div className="rounded shadow-md bg-white border relative">
-            <div className="relative h-64 overflow-hidden bg-cover bg-center">
+            <div className="relative h-48 overflow-hidden bg-cover bg-center">
                 <Link href="/ideas/create">
-                    <Image alt="FreeIdeation" src='/assets/images/pollo-lolo.jpg' width={600} height={0} className="w-full" />
+                    <Image alt="FreeIdeation" src='/assets/images/new_idea_tematica_libre.png' width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
                         <FontAwesomeIcon icon={faLightbulb as IconProp} size="lg" className="ml-4 bg-primary border border-white p-2 text-white" />
                     </div>
@@ -29,9 +29,9 @@ const FreeIdeationCardChoose = () => {
                 <h3 className="mb-5">{t("titleFreeIdeation")}</h3>
             </div>
             <div className="text-sm grid border-t-slate-400 items-center bg-slate-100 py-4 px-4 absolute w-full bottom-0">
-                    <div className="flex justify-center">
-                        <Button classButton="text-white w-60" onClick={() => goToCreateIdea()} label={t("CardChoose.CreateIdea")} />
-                    </div>
+                <div className="flex justify-center">
+                    <Button classButton="text-white w-60" onClick={() => goToCreateIdea()} label={t("CardChoose.CreateIdea")} />
+                </div>
             </div>
         </div>
     )

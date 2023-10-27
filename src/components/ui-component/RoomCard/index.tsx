@@ -10,14 +10,14 @@ import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Button from '../Button';
 import { useRouter } from 'next/router';
 import { type WithLanguageProps } from '@/hof/withLanguage';
-
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { useMemo, useState } from 'react';
 import { useSession } from "next-auth/react";
 import { RoomAccess, type RoomInvitation } from "@prisma/client";
 import { api } from "@/utils/api";
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
-const RoomCard = ({ room, invitations, getLanguageId, checkPermission }: { room: RoomProps, invitations?: RoomInvitation[] } & WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
+const RoomCard = ({ room, invitations, getLanguageId, checkPermission, sendNotifications }: { room: RoomProps, invitations?: RoomInvitation[] } & WithSnackbarProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
     const router = useRouter();
     const t = useTranslations('RoomList');
     const { data: userSession } = useSession();
@@ -47,21 +47,24 @@ const RoomCard = ({ room, invitations, getLanguageId, checkPermission }: { room:
             userId: userId,
             type: RoomAccess.PETITION
         })
-            .then(() => setPetitionButton(true))
+            .then(() => {
+                setPetitionButton(true)
+                sendNotifications()
+            })
             .catch((err) => console.log(err))
     }
 
     return (
         <div className="rounded shadow-md bg-white border relative">
-            <div className="relative h-64 overflow-hidden bg-cover bg-center">
+            <div className="relative sm:h-48 overflow-hidden bg-cover bg-center">
                 <Link href={room.access === RoomAccess.DIRECT ? `/rooms/${room.id ?? ''}/view` : '/rooms'}>
-                    <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/pollo-lolo.jpg'} width={600} height={0} className="w-full" />
+                    <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/room.png'} width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
                         <FontAwesomeIcon icon={faComment as IconProp} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />
                     </div>
                 </Link>
             </div>
-            <div className="bg-primary label-text-xs absolute text-white top-60 p-1 rounded right-1">
+            <div className="bg-primary label-text-xs absolute text-white sm:top-44 top-28 p-1 rounded right-1">
                 {t(roomAccessTypeText[room.access])}
             </div>
             <div className="p-4 w-full">
@@ -90,4 +93,4 @@ const RoomCard = ({ room, invitations, getLanguageId, checkPermission }: { room:
     )
 };
 
-export default withSnackbar(withPermission(RoomCard));
+export default withSnackbar(withPermission(withNotification(RoomCard)));
