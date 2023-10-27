@@ -23,7 +23,7 @@ const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea; updateIdea: (idea: F
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState(idea.tags.map((x) => x.name) ?? []);
-
+  console.log({toAddTags, deletedTags})
   const [category, setCategory] = useState(idea?.categoryId ?? '');
   const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
   const [loading, setLoading] = useState(false);
