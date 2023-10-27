@@ -76,6 +76,7 @@ const RevisionModal = ({
     <Dialog
       open={open}
       fullWidth
+      disablePortal
       maxWidth={'lg'}
       onClose={() => {
         setEvalutaionTab(0);

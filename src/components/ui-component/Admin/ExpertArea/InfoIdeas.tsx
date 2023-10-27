@@ -32,7 +32,7 @@ const InfoIdea = ({ idea }: { idea: FullIdea }) => {
           ))}
         </Typography>
       </div>
-      <div className="mb-3 rounded p-4 shadow-md">
+      <div className="mb-5 rounded p-4 shadow-md">
         <Typography className="text-sm" variant="subtitle1">
           <b>{t("Content")}: </b>
         </Typography>
