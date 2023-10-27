@@ -8,11 +8,11 @@ const CookieConsentComponent = () => {
       location="bottom"
       buttonText={t('buttonAccept')}
       cookieName="myAwesomeCookieName2"
-      style={{ background: '#bdbdbd' }}
-      buttonStyle={{ color: '#fff', background: '#ce3e13' }}
+      style={{ background: '#f2f2f2' }}
+      buttonStyle={{ color: '#fff', background: '#2e71df', borderRadius: '5px' }}
       expires={150}
     >
-      <p className="text-black">{t('cookieText')}</p>
+      <p className="text-black text-xs">{t('cookieText')}</p>
     </CookieConsent>
   );
 };

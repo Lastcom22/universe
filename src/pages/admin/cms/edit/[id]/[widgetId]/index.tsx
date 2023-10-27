@@ -9,12 +9,11 @@ import type { Language, PageToWidget, Prisma, Widget } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import React, { type ReactNode, type ReactElement, useState } from 'react';
-
 import Admin from '../../../';
 import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import type { HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import type { SlideVideoContent } from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import HTMLWidget from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
@@ -73,12 +72,10 @@ const EditPage = ({
         {getWidgetEditor(widget, { updateFn })}
 
         <Button
-          classButton='text-white'
-          label={t('update_btn')}
+          className="border border-solid border-blue-500"
           onClick={() => {
             doUpdate();
-          }}
-        />
+          }}>{t('update_btn')}</Button>
       </div>
     </>
   );
@@ -119,7 +116,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id,
       widgetId,
       langs,
-      widget: page.widgets.find((w) => w.widgetId === widgetId) ?? {content: ''}
+      widget: page.widgets.find((w) => w.widgetId === widgetId) ?? { content: '' }
     }
   };
 }

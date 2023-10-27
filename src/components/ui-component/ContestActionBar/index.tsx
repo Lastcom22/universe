@@ -12,7 +12,7 @@ const ContestActionBar = ({ contest }: { contest: ContestProps }) => {
       <div className="pt-5 flex flex-row justify-end">
         <Tooltip title="Editar">
           <Link href={`/contests/${contest.id}/update`}>
-            <ButtonCircle onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
+            <ButtonCircle ideaCardClass="bg-white text-secondary hover:shadow-xl" ideaViewClass={true} onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
           </Link>
         </Tooltip>
       </div>

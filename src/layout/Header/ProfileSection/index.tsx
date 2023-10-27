@@ -52,19 +52,26 @@ const ProfileSection = () => {
   const { data: notificationsData, isLoading, refetch } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
   const [notifications, notificationsCount] = (isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0]);
 
+  const OnclickNotifications = () => {
+    setOpenNotifications((prev) => !prev)
+    refetch().catch((err) => {
+      console.error(err)
+    })
+  }
+
+
   return (
     <>
       <div className="relative w-max">
-        <div className="absolute right-0 pt-4 pr-2 -top-2">
+        <div className="absolute right-0 pt-4 pr-2 sm:top-0 bottom-2">
           <FontAwesomeIcon
             icon={faBell as IconProp}
-            className="flex h-6 w-6 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
-            onClick={() => setOpenNotifications((prev) => !prev)}
+            className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
+            onClick={OnclickNotifications}
             size="lg"
           />
-          {notificationsCount > 0 && (
-            <>
-            <div className="absolute top-10 left-6 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>
+          <>
+            {notificationsCount > 0 && (<div className="absolute top-4 left-5 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>)}
             <Collapse
               orientation="vertical"
               in={openNotifications}
@@ -78,8 +85,8 @@ const ProfileSection = () => {
                 setOpenNotifications(false)
               }} />
             </Collapse>
-            </>
-          )}
+          </>
+
         </div>
       </div>
       <Avatar
@@ -173,4 +180,4 @@ const ProfileSection = () => {
 };
 
 export default ProfileSection;
-ProfileSection.messages = ['Header'];
+ProfileSection.messages = ['Header', ...WidgetNotificationList.messages];

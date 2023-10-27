@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
-
+import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 
@@ -22,52 +22,96 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
+  getByIdeas: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.$transaction([
+      ctx.prisma.user.findMany({
+        where: {
+          createdByIdea: {
+            some: {
+              active: true
+            }
+          }
+        },
+        include: {
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          },
+        }
+      }),
+    ]);
+  }),
+
+
+
   getAll: protectedProcedure
-    .input(
-      z
-        .object({
-          take: z.number().optional(),
-          skip: z.number().optional(),
-          where: z
-            .object({
-              email: z.object({ in: z.array(z.string()) }).optional(),
+  .input(
+    z
+      .object({
+        take: z.number().optional(),
+        skip: z.number().optional(),
+        where: z
+          .object({
+            email: z.object({ in: z.array(z.string()) }).optional(),
 
-              // Begin filter by experts
-              NOT: z
-                .object({
-                  categories: z
-                    .object({
-                      none: z.object({})
-                    })
-                    .optional()
-                })
-                .optional(),
-              // End filter by experts
-
-              // Begin filter by being part of the object
-              OR: z
-                .array(
-                  z.object({
-                    ideas: z.object(zRelatedFilter).optional(),
-                    createdByIdea: z.object(zRelatedFilter).optional()
+            // Begin filter by experts
+            NOT: z
+              .object({
+                categories: z
+                  .object({
+                    none: z.object({})
                   })
-                )
-                .optional(),
-              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
-              // End filter by being part of the object
-            })
-            .optional()
-        })
-        .optional()
-    )
-    .query(({ ctx, input }) => {
+                  .optional()
+              })
+              .optional(),
+            // End filter by experts
+
+            // Begin filter by being part of the object
+            
+                  ideas: z.object(zRelatedFilter).optional(),
+                  createdAt: z.object({
+                    gte: z.string().optional(),  // Greater than or equal to
+                    lte: z.string().optional()   // Less than or equal to
+                  }).optional(),
+                  createdByIdea: z.object({
+                    some: z.object({
+                      active: z.boolean().optional()
+                    }).optional()
+                  }).optional(),
+             
+             
+            rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional(),
+            // End filter by being part of the object
+
+            // Begin filter by date range
+
+            // End filter by date range
+          })
+          .optional(),
+      })
+      .optional()
+  )
+  .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
           where: input?.where,
           include: {
-            details: true,
+            details: {
+              include: {
+                cities: {
+                  include: {
+                    Countries: true
+                  }
+                }
+              }
+            },
             ideas: {
               where: {
                 active: true
@@ -104,7 +148,15 @@ export const usersRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        details: true,
+        details: {
+          include: {
+            cities: {
+              include: {
+                Countries: true
+              }
+            }
+          }
+        },
         categories: {
           where: {
             active: true
@@ -170,6 +222,13 @@ export const usersRouter = createTRPCRouter({
       }
     });
   }),
+  addPoints: protectedProcedure.input(z.object({id: z.string(),type: z.string()})).mutation(({ ctx, input }) => {
+    const {id, type} = input;
+    return ctx.prisma.$transaction(async (tx) => {
+      await addKarmaPoints(tx, id, type);
+    })
+    
+  }),
   update: protectedProcedure
     .input(
       z.object({
@@ -192,6 +251,7 @@ export const usersRouter = createTRPCRouter({
             firstName: z.string().optional(),
             firstLastName: z.string().optional(),
             secondLastName: z.string().optional(),
+            cityId: z.string().optional(),
             language: z.string().optional()
           })
           .optional()

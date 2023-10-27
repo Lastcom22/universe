@@ -63,37 +63,39 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
   return (
     <div className="rounded border hover:shadow-md">
       <Link href={`/contests/${contest?.id ?? ''}/view`}>
-        <div className={oneColumn ? "grid grid-cols-2 gap-4 max-sm:grid-cols-1" : "grid grid-cols-1 mb-10"}>
+        <div className={oneColumn ? "grid grid-cols-2 max-sm:grid-cols-1" : "grid grid-cols-1"}>
           <div className="h-auto max-h-52 overflow-hidden relative">
             <div className="absolute top-5 rounded">
-              <FontAwesomeIcon icon={faTrophy as IconProp} size="sm" className="bg-primary text-white p-3 ml-4" />
+              <FontAwesomeIcon icon={faTrophy as IconProp} size="lg" className="bg-primary text-white p-2 ml-4" />
             </div>
             {contest.visibility === ContestVisibility.PRIVATE &&
               <div className="absolute top-5 right-4">
-                <span className="text-xs bg-primary text-white p-1 rounded z-10">
-                  <FontAwesomeIcon icon={faLock as IconProp} /> {t('private')}
+                <span className="label-text-xs bg-primary text-white p-1 rounded-sm z-10">
+                  <FontAwesomeIcon icon={faLock as IconProp} size="xs" /> {t('private')}
                 </span>
               </div>
             }
             {contest.room &&
-              <div className="absolute top-5  right-20 rounded">
+              <div className="absolute top-5 right-20 rounded">
                 <FontAwesomeIcon icon={faComment as IconProp} size="sm" className="bg-primary text-white p-2 ml-4" title={roomInfo?.name} />
               </div>
             }
-            {contest.image && <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="object-contain" />}
+            <div className='w-full'>
+              <Image alt={contestInfo?.title ?? ''} src={contest.image || '/assets/images/contest.png'} width={600} height={0} className="w-full bg-cover" />
+            </div>
           </div>
-          <div>
-            <h2 className={oneColumn ? "mt-2 h-16 text-xl " : "mt-2 ml-5 text-xl"}>{contestInfo?.title}</h2>
+          <div className='bg-white pb-8 pl-6'>
+            <h2 className={oneColumn ? "mt-3 h-16 text-xl " : "mt-3 ml-5 text-xl"}>{contestInfo?.title}</h2>
             <div className={oneColumn ? "mr-5 text-primary" : "mt-8 mx-auto text-primary w-11/12"}>
               <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
             </div>
             <div className="flex flex-row justify-between	pr-8 pl-6 mt-3">
-              <div className="text-primary max-sm:pr-4 -ml-4">
+              <div className="text-primary max-sm:pr-4 ml-2">
                 <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto" />
                 <span className="text-xs "> {daysLeft} {t('days_to_share_ideas')}</span>
               </div>
               <div className="flex flex-wrap flex-row items-center max-sm:flex-nowrap">
-                <span className={`m-1 h-2 w-2 text-xs mb-12`}>
+                <span className={`m-1 h-2 w-2 mb-12 text-primary label-text-xs`}>
                   {cicleInfo.label}
                 </span>
                 {cicleInfo.elements}
@@ -101,26 +103,30 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 border-t-2 border-t-sky-500 bg-slate-100 py-4 px-4">
+        <div className="grid grid-row-2 border-t border-t-sky-500 bg-neutral-100 py-4 px-4">
+          <div className='flex justify-between'>
+            <div>
+              <FontAwesomeIcon icon={faLightbulb as IconProp} size="sm" className="m-auto" />
+              <span className="pr-5 font-bold"> {t('ideas')} {contest.ideas.length} </span>
+            </div>
+            <span>
+              <Button classButton="text-white" label={t('view_contest')} />
+            </span>
+          </div>
           <div>
-            <FontAwesomeIcon icon={faLightbulb as IconProp} size="sm" className="m-auto" />
-            <span className="border-r-2 border-gray-600 pr-5 font-bold"> {t('ideas')} {contest.ideas.length} </span>
-            <span className="pr-5 pl-5">
+            <span className="pr-3 border-r border-r-black text-xs">
               <FontAwesomeIcon icon={faEye as IconProp} /> {totalInfo.views}
             </span>
-            <span className="pr-5">
+            <span className="pr-3 pl-3 border-r border-r-black text-xs">
               <FontAwesomeIcon icon={faComment as IconProp} /> {totalInfo.comments}
             </span>
-            <span>
+            <span className='pl-3 text-xs'>
               <FontAwesomeIcon icon={faThumbsUp as IconProp} /> {totalInfo.likes}
             </span>
           </div>
-          <div className="text-right">
-            <Button classButton="text-white" label={t('view_contest')} />
-          </div>
         </div>
-      </Link>
-    </div>
+      </Link >
+    </div >
   );
 };
 

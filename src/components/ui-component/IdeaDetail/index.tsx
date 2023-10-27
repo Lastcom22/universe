@@ -74,11 +74,11 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         {idea.valueExtraField.length > 0 &&
           <div className="mt-5 rounded border bg-white p-10 shadow-md">
             <div className="mb-5">
-              <p>{t('title')} </p>
+              <p className='font-semibold'>{t('title')} </p>
               <p>{extraField?.title}</p>
             </div>
             <div className="mb-5">
-              <p>{t('description')} </p>
+              <p className='font-semibold'>{t('description')} </p>
               <p>{extraField?.description}</p>
             </div>
           </div>
@@ -123,8 +123,8 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           <div className="mt-5 rounded border bg-white p-7 shadow-md">
             <div className='flex flex-row justify-between'>
               <h4>concurso</h4>
-              <span className='rounded bg-primary p-1 text-sm text-white'>
-                <FontAwesomeIcon icon={faUser as IconProp} className='pl-2' size='xs' />
+              <span className='rounded bg-primary p-1 text-xs text-white'>
+                <FontAwesomeIcon icon={faUser as IconProp} className='mr-1' size='xs' />
                 {t('participate-label')}
               </span>
             </div>

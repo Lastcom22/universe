@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
-import {type WidgetType } from '@/components/widgets';
+import { type WidgetType } from '@/components/widgets';
 
 export interface FeaturedContent {
   ids: {
@@ -10,9 +10,9 @@ export interface FeaturedContent {
   }[]
 }
 
-const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedContent} }) => {
+const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedContent } }) => {
   const t = useTranslations('Home');
-  
+
   const { data } = api.ideas.getAll.useQuery({
     filters: {
       id: { in: widget.content.ids.map((idea) => idea.id) }

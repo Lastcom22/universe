@@ -4,6 +4,9 @@ import type { LinkTarget, NavItemType } from '@/types';
 import { ListItemButton, ListItemText, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faExternalLink } from '@fortawesome/free-solid-svg-icons';
 import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
 
 interface NavItemProps {
@@ -13,7 +16,7 @@ interface NavItemProps {
 }
 const NavItem = ({ item, parentId }: NavItemProps) => {
   const t = useTranslations(`Header.${parentId}`);
-  
+
   const isSelected = false;
   let itemTarget: LinkTarget = '_self';
   if (item.target) {
@@ -32,12 +35,13 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
   return (
     <>
       <ListItemButton {...listItemProps} disabled={item.disabled}>
-        <ListItemText          
+        <ListItemText
           primary={
             <Typography variant={isSelected ? 'h5' : 'body1'} color="inherit" sx={{
-				textTransform: 'uppercase'
-			}}>
-             {item.title}
+              textTransform: 'capitalize'
+            }}>
+              {item.title}
+              {item.title === 'portal' && (<FontAwesomeIcon icon={faExternalLink as IconProp} size="xs" />)}
             </Typography>
           }
           secondary={

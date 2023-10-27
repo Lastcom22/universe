@@ -18,7 +18,7 @@ const ConfigLanguages = () => {
   const router = useRouter();
   const activateFn = api.language.activate.useMutation();
   const t = useTranslations('AdminConfig');
-  const Language = api.language.getAll.useQuery();
+  const Language = api.language.getAllFromTable.useQuery();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -47,7 +47,7 @@ const ConfigLanguages = () => {
     { field: 'abbreviation', headerName: tabbreviation },
     { field: 'actions', headerName: tactions, type: 'actions',getActions(params: GridRowParams<Language>) {
       return [
-      <GridActionsCellItem showInMenu key={"activate"} label={t('activate')} onClick={() => {activateFn.mutateAsync({active:!params.row.active, id:params.row.id }).then(()=> router.reload()).catch(err => console.log(err)) } } />
+      <GridActionsCellItem showInMenu key={"activate"} label={params.row.active ? t('deactivate') :  t('activate')} onClick={() => {activateFn.mutateAsync({active:!params.row.active, id:params.row.id }).then(()=> router.reload()).catch(err => console.log(err)) } } />
       ]
       },}
     

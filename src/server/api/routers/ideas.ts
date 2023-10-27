@@ -8,6 +8,27 @@ import { NotificationCode } from '@prisma/client';
 import createNotification from '@/utils/notifications/createNotifications';
 
 export const ideasRouter = createTRPCRouter({
+  getAllMap: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.idea.findMany({
+      where: {
+        active: true
+      },
+      include:{
+        createdBy: {
+          include:{
+            details:{
+              include:{
+                cities: true
+              }
+            }
+          }
+        },
+        ideaInfo: true
+      }
+
+    });
+  }),
+
   getAll: protectedProcedure
     .input(
       z
@@ -16,6 +37,7 @@ export const ideasRouter = createTRPCRouter({
           skip: z.number().optional(),
           filters: z
             .object({
+             
               id: z.union([z.string(), z.object({ in: z.array(z.string()) })]).optional(),
               AND: z
                 .array(
@@ -42,12 +64,58 @@ export const ideasRouter = createTRPCRouter({
                         })
                       })
                       .optional(),
-                    statusId: z.string().optional()
-                  })
+                    //language
+                      languageId: z.object({
+                        in: z.array(z.string())
+                      }).optional(),
+                      categoryId: z.object({
+                        in: z.array(z.string())
+                      }).optional(),
+                      //status
+                      statusId: z.object({
+                        in: z.array(z.string())
+                      }).optional(),
+                      //Country
+                      createdBy: z.object({
+                        details: z.object({
+                          cities: z.object({
+                            id: z.object({ in: z.array(z.string())}).optional(),
+                            countryId: z.object({
+                              in: z.array(z.string())
+                            }).optional()
+                          }).optional()
+                        }).optional()
+                      }).optional(),
+                      //Contest
+                      ideaToContest: z.object({
+                        some: z.object({
+                          isWinner: z.boolean().optional(),
+                          contestId: z.object({
+                            in: z.array(z.string())
+                          }).optional()
+                        }).optional(), 
+                      }).optional(),
+                      //tags
+                      tags: z.object({
+                        some: z.object({
+                          id: z.object({
+                            in: z.array(z.string())
+                          }).optional()
+                        }).optional()
+                      }).optional(),
+                      //Date
+                      createdAt: z.object({
+                        gte: z.string().optional(), 
+                        lte: z.string().optional()  
+                      }).optional(),
+                      //featured
+                      featured: z.boolean().optional(),
+                  }),
                 )
-                .optional()
+                .optional(),
             })
             .optional(),
+            
           sort: z
             .object({
               totalComments: z.enum(['asc', 'desc']).optional(),
@@ -354,6 +422,9 @@ export const ideasRouter = createTRPCRouter({
         if (authors.length == 0) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
         }
+        if (data.attachments?.length !== 0){
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-attach-file');
+        }
         if (contestId) {
 
           await tx.ideaToContest.create({
@@ -379,6 +450,11 @@ export const ideasRouter = createTRPCRouter({
 
         }
 
+     
+       
+      
+       
+
         await createIdeaLog({
           tx: tx,
           oldFields: '',
@@ -390,11 +466,52 @@ export const ideasRouter = createTRPCRouter({
         if (roomId) {
           await createNotification({
             tx: tx,
+            usersID: [ctx.session.user.id],
             notificationCodes: [NotificationCode.CreateIdeaInRoom],
-            objectId: roomId,
-            objectType: 'room'
+            objectId: ideaCreated.id,
+            objectType: 'idea',
+            secondObjectId: roomId,
+            secondObjectType: 'room'
+          });
+        }else if(contestId){
+          await createNotification({
+            tx: tx,
+            usersID: [ctx.session.user.id],
+            notificationCodes: [NotificationCode.IdeaInContest],
+            objectId: ideaCreated.id,
+            objectType: 'idea',
+            secondObjectId: contestId,
+            secondObjectType: 'contest'
+          });
+        }else {
+          await createNotification({
+            tx: tx,
+            usersID:[ctx.session.user.id],
+            notificationCodes: [NotificationCode.CreateIdea],
+            objectType: 'idea',
+            objectId: ideaCreated.id
           });
         }
+        //notificacion a expertos
+        const UserExperts = await ctx.prisma.user.findMany({
+          where: {
+             categories: {
+              some: {
+                id: ideaCreated.categoryId
+              }
+             }
+          }
+      });
+
+      const expertsIds = UserExperts.map((experts) => experts.id);
+        await createNotification({
+          tx: tx,
+          usersID: expertsIds,
+          notificationCodes: [NotificationCode.expertEvaluationScope],
+          objectType: 'idea',
+          objectId: ideaCreated.id
+        });
+
         await tx.valueExtraField.createMany({
           data: listExtraFields.map((data) => {
             return {
@@ -567,6 +684,13 @@ export const ideasRouter = createTRPCRouter({
           // if the contribution is written by s/else and is my idea
           if (contribution.userId !== oldIdea?.createdById && oldIdea?.createdById === ctx.session.user.id) {
             await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-accept-other-contribution');
+            await createNotification({
+              tx: tx,
+              usersID: [contribution.userId],
+              notificationCodes: [NotificationCode.AcceptedContributionOnIdea],
+              objectId: oldIdea?.id,
+              objectType: 'idea',
+            });
           }
 
           // add points to contribution creator when it is accepted
@@ -581,10 +705,13 @@ export const ideasRouter = createTRPCRouter({
           userId: ctx.session.user.id
         });
 
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-edit-idea');
+
         await createNotification({
           tx: tx,
           notificationCodes: [NotificationCode.UpdateIdeaForExperts, ...(contributionId ? [NotificationCode.AcceptedContributionOnIdea] : [])],
           objectId: id,
+          usersID: [''],
           objectType: 'idea'
         });
 
@@ -667,6 +794,9 @@ export const ideasRouter = createTRPCRouter({
           },
           where: {
             id: input.id
+          },
+          include: {
+            status: true
           }
         });
 
@@ -678,10 +808,45 @@ export const ideasRouter = createTRPCRouter({
           userId: ctx.session.user.id
         });
 
+        if(input.featured){
+          await createNotification({
+            tx: tx,
+            notificationCodes: [NotificationCode.FeaturedIdea],
+            objectId: input.id,
+            usersID: [oldIdea?.createdById ?? ''],
+            objectType: 'idea'
+          });
+        }
+
+        if(input.categoryId !== oldIdea?.categoryId){
+           //notificacion a expertos
+        const UserExperts = await ctx.prisma.user.findMany({
+          where: {
+             categories: {
+              some: {
+                id: input.categoryId
+              }
+             }
+          }
+      });
+
+      const expertsIds = UserExperts.map((experts) => experts.id);
+        await createNotification({
+          tx: tx,
+          usersID: expertsIds,
+          notificationCodes: [NotificationCode.expertChangeEvaluationScope],
+          objectType: 'category',
+          objectId: input.categoryId,
+          secondObjectId: oldIdea?.categoryId,
+          secondObjectType: 'category'
+        });
+        }
+
         await createNotification({
           tx: tx,
           notificationCodes: [NotificationCode.UpdateIdeaForExperts],
           objectId: input.id,
+          usersID: [oldIdea?.createdById ?? ''],
           objectType: 'idea'
         });
 
@@ -707,6 +872,38 @@ export const ideasRouter = createTRPCRouter({
         );
       });
     }),
+
+  expelIdeaFromRoom: protectedProcedure
+  .input(
+    z.object({
+      id: z.string()
+    })
+  )
+  .mutation(({ ctx, input }) => {
+    return ctx.prisma.$transaction(async (tx) => {
+
+      const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
+      if (!oldIdea) return
+
+      await tx.idea.update({
+        data: {
+          roomId: null
+        },
+        where: {
+          id: input.id
+        }
+      });
+
+      await createIdeaLog({
+        tx: tx,
+        oldFields: JSON.stringify(oldIdea),
+        newFields: JSON.stringify("{deleted: true}"),
+        ideaId: oldIdea.id,
+        userId: ctx.session.user.id
+      });
+    });
+  }),
+
   delete: protectedProcedure
     .input(
       z.object({
@@ -756,6 +953,15 @@ export const ideasRouter = createTRPCRouter({
             id: id
           }
         });
+
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.IdeaDuplicate],
+          objectId: id,
+          usersID: [createById],
+          objectType: "idea"
+        })
+
         // add points to the person who marks the duplicate idea
         await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-mark-duplicate');
         // add points (negative points) to the person who posted the duplicate idea

@@ -120,7 +120,7 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
     }
   ];
   return (
-    <div className="grid grid-cols-4 gap-2">
+    <div className="grid sm:grid-cols-4 gap-2">
       {items.map((item) => {
         return <DashboardItem title={item.title} info={item.info} icon={item.icon} link={item.link} key={item.title} />;
       })}

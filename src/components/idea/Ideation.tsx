@@ -36,13 +36,13 @@ const Ideation = ({ checkPermission }: WithPermissionProps) => {
             </Link>
           </div>
         )}
-        <h1>{t('featured_idea')}</h1>
+        <h1 className="p-3 sm:p-0">{t('featured_idea')}</h1>
         {featuredIdea.map((ft) => (
           <div className="mt-8 mb-8 flex w-full gap-5" key={ft.id}>
             <IdeaComponent key={`featured-idea`} idea={ft} lifeCycleGroup={lifeCycleGroupData ?? []} fullWidth={true} />
           </div>
         ))}
-        <h1>{t('most_recent')}</h1>
+        <h1 className="p-3 sm:p-0">{t('most_recent')}</h1>
         <div className="mt-8 flex w-full gap-5 ">
           <SearchList filteredIdeas={ideas} lifeCycleGroupData={lifeCycleGroupData} />
         </div>

@@ -4,6 +4,7 @@ const plugin = require('tailwindcss/plugin');
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
+  important: "#__next",
   theme: {
     extend: {
       colors: {
@@ -19,6 +20,9 @@ const config = {
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']
+      },
+      margin: {
+        '22': '6.5rem', 
       }
 
     }
@@ -34,6 +38,11 @@ const config = {
         p: { fontSize: theme('fontSize.sm') }
       });
       addComponents({
+        '.btn-bo':  {
+          backgroundColor: 'white', 
+          border: '1px solid #3b82f6',
+          fontColor: '#3b82f6'
+        },
         '.btn': {
           fontWeight: '600'
         },
@@ -57,7 +66,7 @@ const config = {
           fontSize: '0.87rem',
         },
         '.ideation-top': {
-          top: '76px',
+          top: '22px',
         },
       });
     })

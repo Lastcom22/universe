@@ -26,19 +26,13 @@
     "second-lastname": "Second lastname",
     "bio": "Bio",
     "web": "Web",
+    "country": "Country",
+    "city": "City",
+    "labelCountry": "Choose a country",
+    "labelCity": "Choose a City",
     "profile_image": "Profile image"
   },
   "Header": {
-    "WidgetListNotification": {
-      "read_all": "Mark all as read",
-      "see_all": "See all notifications",
-      "TooltipRead": "Mark as read",
-      "TooltipUnRead": "Mark as unread"
-    },
-    "allNotifications": {
-      "no-notifications": "No Notifications to show",
-      "notifications-title": "Your Notifications"
-    },
     "menu": {
       "explore": "Explore Ideas",
       "concursos": "Contests",
@@ -56,6 +50,7 @@
     },
     "cms": {
       "logo": "Innovation Community",
+      "room": "Rooms",
       "users": "Users",
       "ideas": "Ideas",
       "categories": "Categories",
@@ -98,6 +93,13 @@
     "delete": "Delete",
     "abbreviation": "Abbreviation",
     "city": "City",
+    "karma": {
+      "title": "Edit action points",
+      "name": "Name",
+      "value": "Value",
+      "update": "Update",
+      "cancel": "Cancel"
+    },
     "latitude": "Latitude",
     "longitude": "Longitude",
     "add_city": "Add City",
@@ -116,6 +118,26 @@
   "Ideas": {
     "filter_status": "Filter by status",
     "description": "Explore ideas",
+    "openMap": "View Idea Map",
+    "closeMap": "Close Idea Map",    
+    "filters": {
+      "others": "others",
+      "language": "by Language",
+      "Category": "by category",
+      "status": "by status",
+      "location": "by location",
+      "contest": "by contest",
+      "tags": "by tags",
+      "24h": "24 hours",
+      "7day": "7 days",
+      "30day": "30 days",
+      "advice": "Sorry, there are no results for your search",
+      "seeMore": "See More",
+      "seeLess": "See Less",
+      "featuredIdea":"Featured Idea",
+      "winningIdea": "Ideas Ganadora",
+      "participatingIdea": "Ideas participantes"
+    },
     "sort": {
       "recent": "Order by recent",
       "most_commented": "Order by more commented",
@@ -135,6 +157,7 @@
       "last": "Last"
     },
     "show": "Showing",
+    "ideas_of": "of",
     "of": "of"
   },
   "IdeaInfo": {
@@ -164,6 +187,16 @@
     "select_category": "Select category",
     "send_idea": "Create an idea",
     "save_draft": "Save Draft",
+    "title": {
+      "title": "Title",
+      "description": "Write the content of the Title",
+      "subtitle": "We recommend you write a descriptive title and not too long."
+    },
+    "body": {
+      "title": "Body",
+      "description": "Write the body content",
+      "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
+    },
     "addImage": {
       "title": "Add main image",
       "description": "Write the body content",
@@ -209,6 +242,16 @@
     "select_category": "Select category",
     "send_idea": "Update an idea",
     "save_draft": "Save Draft",
+    "title": {
+      "title": "Title",
+      "description": "Write the content of the Title",
+      "subtitle": "We recommend you write a descriptive title and not too long."
+    },
+    "body": {
+      "title": "Body",
+      "description": "Write the body content",
+      "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
+    },
     "addImage": {
       "title": "Add main image",
       "description": "Write the body content",
@@ -449,10 +492,11 @@
     "by-contest-type": "By contest type",
     "start": "Start",
     "vote": "Vote",
+    "deliberating": "Deliberating",
     "deliberation": "Deliberation",
     "end": "End",
     "days_to_share_ideas": "days to share ideas",
-    "ideas": "Ideas: ",
+    "ideas": "Ideas ",
     "view_contest": "View contest",
     "private": "Private",
     "contestStage": {
@@ -467,6 +511,7 @@
       "day": " day",
       "months": " months",
       "month": " month",
+      "lastest-ideas": "We are sorry, there are no results for your search.",
       "start": "Start, ",
       "voting": "Voting, ",
       "deliberation": "Deliberation, ",
@@ -482,7 +527,7 @@
     },
     "visibilityStatus": {
       "button": "Private",
-      "title": "Privacity",
+      "title": "Privacy",
       "rooms": "Explore rooms"
     },
     "title": {
@@ -499,10 +544,7 @@
     "room": {
       "title": "Room",
       "description": "Choose a room",
-      "subtitle": "Select a room to restrict the contest to users in that room",
-      "flashMessage": {
-        "title": "Your idea cannot be published. Please check all required fields!"
-      }
+      "subtitle": "Select a room to restrict the contest to users in that room"
     },
     "addImage": {
       "title": "Contest image",
@@ -625,6 +667,9 @@
     "title": "Roles"
   },
   "Room": {
+    "flashMessage": {
+      "title": "Your idea cannot be published. Please check all required fields!"
+    },
     "newLanguage": {
       "title": "Select language to be added",
       "description": "Selected language will be added to the room"
@@ -649,7 +694,8 @@
       "description": "Select a category"
     },
     "image": {
-      "title": "Room image"
+      "title": "Room image",
+      "subtitle": "Recommended size 1280px x 450px"
     },
     "access": {
       "title": "Access policy",
@@ -670,8 +716,8 @@
     "room_member_added": "Member has been added",
     "room_left": "You have left the room",
     "sidebar": {
-      "ideas": "Ideas: ",
-      "users": "Users",
+      "ideas": "Ideas ",
+      "users": "Members",
       "see-all": "See all",
       "see-less": "See less",
       "contest": "Contest",
@@ -687,6 +733,7 @@
     "error_update_room": "No se ha podido actualizar la sala"
   },
   "RoomList": {
+    "buttonLink": "Create a room",
     "view_room": "Go to room",
     "users": "Users",
     "ideas": "Ideas",
@@ -727,7 +774,10 @@
     "of-total-ideas-received": "of the total ideas received",
     "new-comments-on": "New comments on",
     "new-votes-in": "New votes in",
-    "changed-state": "have changed state"
+    "changed-state": "have changed state",
+    "txtInfoIdea": "Activity of ideas in the last week",
+    "secctionIdea": "Dynamize your area",
+    "flashMessageExpert": "In this section you can see all the ideas belonging to your area of ​​expertise. It is displayed by creation date but you can use the sort options to filter them."
   },
   "ViewUser": {
     "points": "Your points",
@@ -746,21 +796,42 @@
       "rooms": "Rooms",
       "favorites": "Favorites",
       "draft": "Drafts",
+      "followers": "My followers",
+      "following": "Following",
+      "follow": "Followers",
+      "clearFollowing": "No Following to show",
+      "clearFollowers": "No followers to show",
       "comments": "Comments"
     },
     "tags": "Idea tags"
   },
   "ListUser": {
+    "filters": {
+      "24h": "24 hours",
+      "7day": "7 days",
+      "30day": "30 days",
+      "innovative": "Show only innovative",
+      "forDate": "By Dates",
+      "forTypeUser": "By User Type"
+    },
     "ideas": "Published ideas: ",
     "users": "Users",
+    "buttonDeleteRoom": "Expel from the room",
+    "buttonMeUserRoom": "Leave room",
+    "confirm": "You are about to remove a user from this room",
     "member-date": "Member since"
   },
-  
   "WidgetNotificationList": {
     "read_all": "Mark all as read",
-    "see_all": "See all notifications"
+    "see_all": "See all notifications",
+    "notNotification": "You have no new notifications",
+    "TooltipRead": "Mark as read",
+    "TooltipUnRead": "Mark as unread"
   },
-  
+  "AllNotifications": {
+    "no-notifications": "No Notifications to show",
+    "notifications-title": "Your Notifications"
+  },
   "Notification": {
     "active": "Active",
     "save": "Save",
@@ -779,7 +850,7 @@
       "description": "Write link without host"
     },
     "text": {
-      "title": "Text",
+      "title": "Text in profile",
       "description": "Write text of the notification"
     },
     "email": {
@@ -823,7 +894,7 @@
     "approve": "Accept",
     "reject": "Reject",
     "publishedIdeas": "Published ideas: ",
-    "roomRequests": "Pending requests",
+    "roomRequests": "Pending requests in ",
     "sinceInvitation": " ",
     "timeInvitation": " days ago"
   },
@@ -841,12 +912,14 @@
     "create": "Create extra field",
     "view": "View",
     "details": "Extra field details",
+    "page-title": "Idea Extra Fields",
     "id": "id",
     "createdAt": "Created At ",
     "updatedAt": "Updated At ",
     "default": "Options"
   },
   "AdminCms": {
+    "add": "Add",
     "update_btn": "Update",
     "add_page_btn": "Add Page",
     "add_repository_item_btn": "Add repository item",
@@ -976,7 +1049,32 @@
       "createdAt": "Created date",
       "updatedAt": "Last modification",
       "actions": "Actions",
-      "evaluate": "Evaluate"
+      "evaluate": "Evaluate",
+      "room": {
+        "title": "Name",
+        "AccessPolicy": "Access Policy",
+        "members": "Members",
+        "ideas":"Ideas ",
+        "contest": "Contest",
+        "secret": "Secret",
+        "IdeasOfContes": "Ideas outside of contest",
+        "actions": "Actions",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "INVITATION": "BY INVITATION ONLY",
+        "DIRECT": "DIRECT ACCESS",
+        "PETITION": "BY REQUEST OR INVITATION",
+        "not": "NO",
+        "yes": "YEAH",
+        "room":"Rooms",
+        "userSolict": "User making the request",
+        "managed": "Managed",
+        "createdAt":"Created At ",
+        "accept": "Accept",
+        "deny": "deny",
+        "createRoom": "Create Room"
+      }
     }
   },
   "Cms": {
@@ -1046,6 +1144,7 @@
     "ideas": "Ideas",
     "comments": "Comments",
     "details": "Details",
+    "karma":"Karma",
     "activation_link": "Activation link",
     "verified": "Email already verified",
     "view": "View",
@@ -1058,7 +1157,9 @@
     "error_activating": "Something has happened while verifying your email address"
   },
   "UserInfo": {
-    "member-date": "Member since"
+    "member-date": "Member since",
+    "tooltipAdd": "Follow",
+    "tooltipDel": "Stop following"
   },
   "AdminIdeas": {
     "id": "Id",
@@ -1073,13 +1174,46 @@
     "attachment": "Attachments",
     "edit": "Edit",
     "save": "Save changes",
-    "feature": "Featured"
+    "feature": "Featured",
+    "viewRoom": {
+      "details": "Details",
+      "content": "Content",
+      "attachment": "Attachments",
+      "roomDetail": "ROOM DETAILS",
+      "Translations": "Translations",
+       "title": "Name",
+        "AccessPolicy": "Access Policy",
+        "members": "Members",
+        "ideas":"Ideas ",
+        "contest": "Contest",
+        "secret": "Secret",
+        "INVITATION": "BY INVITATION ONLY",
+        "DIRECT": "DIRECT ACCESS",
+        "PETITION": "BY REQUEST OR INVITATION",
+        "not": "NO",
+        "yes": "YEAH",
+        "imagen": "Imagen",
+        "descriptionPublic": "Public Description",
+        "description": "Description",
+        "createArt": "Creation date",
+        "updateArt": "Modification date",
+        "leaveTheRoom": "Expel idea from room",
+        "delete": "Delete",
+        "nameUser": "Username",
+        "category": "Category",
+        "deleteuser": "Expel user from the room",
+        "confirm": "Are you sure to perform this action?",
+        "editRoom": "Edit Room",
+        "deleteRoom": "Delete Room"
+    }
   },
   "AdminCategories": {
+    "edit": "Edit",
     "add": "Add",
-    "title": "CAtegory",
+    "title": "Category",
     "color": "Color",
     "contest_exclusive": "Contest exclusive",
+    "image": "Image",
     "room_exclusive": "Room exclusive",
     "selectable": "Selectable",
     "ideas": "Ideas",

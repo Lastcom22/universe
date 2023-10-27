@@ -4,17 +4,19 @@ import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useTranslations } from 'next-intl';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend } from 'chart.js';
-import { Bar, Doughnut } from 'react-chartjs-2';
+import { Bar } from 'react-chartjs-2';
 import type { IdeaView } from '@/components/ui-component/Idea';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { faMagnifyingGlass, faCertificate, faComment, faThumbsUp, faRightLeft } from '@fortawesome/free-solid-svg-icons';
+import { faCertificate, faComment, faThumbsUp, faRightLeft } from '@fortawesome/free-solid-svg-icons';
 import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
 import CardSummaryIdeas from '@/components/ui-component/CardSummaryIdeas';
 import Button from '@/components/ui-component/Button';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
+import { Typography } from '@mui/material';
+import ListIdeas from '../idea/ideaExpert';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const ExpertArea = ({ }: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
@@ -96,30 +98,7 @@ const ExpertArea = ({ }: WithPermissionProps) => {
       }
     ]
   };
-
-  // options doughnut
-  const optionsCircle = {
-    cutout: '90%',
-    plugins: {
-      legend: {
-        display: false
-      }
-    }
-  };
-
-  // data doughnut
-  const dataCircle = {
-    labels: ['Orange', 'Grey'],
-    datasets: [
-      {
-        label: 'Sin evaluar',
-        data: [85, 15],
-        backgroundColor: ['rgb(229, 90, 0)', 'rgb(203, 203, 203)'],
-        hoverOffset: 4
-      }
-    ]
-  };
-
+  
   if (ideasIsLoading || lifeCycleIsLoading || lifeCycleHistoricIsLoading || commentsIsLoading || interactionsIsLoading) {
     return <Loader />;
   }
@@ -147,43 +126,9 @@ const ExpertArea = ({ }: WithPermissionProps) => {
               </div>
             </div>
           </div>
-
-          <div className="flex w-full max-w-6xl flex-row">
-            <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
-              <div className="flex h-[80%] flex-row">
-                <div className="m-2 w-1/3">
-                  <Doughnut options={optionsCircle} data={dataCircle} />
-                </div>
-                <div className="m-2 w-2/3">
-                  <p className="text-xl">
-                    <b>0</b>
-                  </p>
-                  <p className="text-xl text-secondary">{t('untested-ideas')}</p>
-                </div>
-              </div>
-              <div className="mt-4 flex w-full flex-row justify-end p-3">
-                <Button label={t('test')} classButton="rounded bg-secondary text-white text-xs" />
-              </div>
-            </div>
-
-            <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
-              <div className="flex h-[80%] flex-row">
-                <div className="m-2">
-                  <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xl" className="ml-auto" />
-                </div>
-                <div className="m-2">
-                  <p className="text-xl">
-                    <b>0</b>
-                  </p>
-                  <p className="text-xl text-secondary">{t('idea-suggestions')}</p>
-                </div>
-              </div>
-              <div className="mt-4 flex w-full flex-row items-end justify-end p-3">
-                <Button label={t('review')} classButton="rounded bg-secondary text-white text-xs" />
-              </div>
-            </div>
+          <div className="my-5 ml-2">
+            <Typography variant='h6'>{t("txtInfoIdea")}</Typography>
           </div>
-
           <div className="flex w-full max-w-6xl flex-row">
             <CardSummaryIdeas
               icon={faCertificate as IconProp}
@@ -223,6 +168,13 @@ const ExpertArea = ({ }: WithPermissionProps) => {
               textSecondaryLeft={true}
               hasInfoPercent={false}
             />
+          </div>
+          <div className="my-5 ml-2">
+            <Typography variant='h6'>{t("secctionIdea")}</Typography>
+          </div>
+          <div className='my-6 border-solid rounded-lg p-4'>
+            <FlashMessage open={true} severity='info' title={t("flashMessageExpert")}/>
+            <ListIdeas expert={true}/>
           </div>
         </>
       )}

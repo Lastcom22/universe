@@ -14,7 +14,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['ViewUser', 'UserInfo', ...Layout.messages];
+Page.messages = ['ViewUser', 'ListUser', 'UserInfo', ...Layout.messages];
 
 export default Page;
 
@@ -50,16 +50,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           comments: true,
           tags: true,
           userInteractions: true,
-          valueExtraField: {
-            include: {
-              ideaExtraField: true
-            }
-          },
-          ideaToContest: {
-            include: {
-              contest: true
-            }
-          }
         }
       },
       details: true,
@@ -73,7 +63,50 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       subscriptions: {
         include: {
-          idea: true
+          idea: {
+            include: {
+              ideaInfo: {
+                include: {
+                  language: true
+                }
+              },
+              authors: true,
+              createdBy: true,
+              category: true,
+              status: true,
+              comments: true,
+              tags: true,
+              userInteractions: true,
+            }
+          }
+        }
+      },
+      followers: {
+        include: {
+          follower: {
+            include: {
+              ideas: {
+                where: {
+                  active: true
+                }
+               },
+              details: true
+            }
+          }
+        }
+      },
+      following: {
+        include: {
+          following: {
+            include: {
+              ideas: {
+                where: {
+                  active: true
+                }
+               },
+              details: true
+            }
+          }
         }
       }
     }
@@ -87,7 +120,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
-  
+
   return {
     props: {
       messages,
@@ -96,9 +129,56 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
-        subscriptions: user.subscriptions.map((s) => 
-          ({ ...s, idea: { ...s.idea, createdAt: s.idea.createdAt.getTime(), updatedAt: s.idea.updatedAt.getTime() } })
+        subscriptions: user.subscriptions.map((s) => ({ 
+          ...s,
+          idea: {
+            ...s.idea,
+            createdAt: s.idea.createdAt.getTime(),
+            authors: s.idea.authors.map((a) => ({
+            ...a,
+              emailVerified: a.emailVerified?.getTime() ?? null,
+              createdAt: a.createdAt.getTime(),
+              updatedAt: a.updatedAt.getTime()
+            })),
+            comments: s.idea.comments.map((c) => ({
+              createdAt: c.createdAt.getTime()
+            })),
+            createdBy: {
+              ...s.idea.createdBy,
+              emailVerified: s.idea.createdBy.emailVerified?.getTime() ?? null,
+              createdAt: s.idea.createdBy.createdAt.getTime(),
+              updatedAt: s.idea.createdBy.updatedAt.getTime()
+            },
+            updatedAt: s.idea.updatedAt.getTime(),
+            userInteractions: s.idea.userInteractions.map((ui) => ({
+              ...ui,
+              createdAt: ui.createdAt.getTime()
+            }))
+          }
+         
+         })
         ),
+        followers: user.followers.map((f) => ({
+          ...f,
+          follower: {
+            ...f.follower,
+            createdAt: f.follower.createdAt.getTime(),
+            updatedAt: f.follower.updatedAt.getTime()
+          }
+        })),
+        following: user.following.map((f) => ({
+          ...f,
+          following: {
+            ...f.following,
+            ideas: f.following.ideas.map((idea) => ({
+              ...idea,
+              createdAt: idea.createdAt.getTime(),
+              updatedAt: idea.updatedAt.getTime()
+            })),
+            createdAt: f.following.createdAt.getTime(),
+            updatedAt: f.following.updatedAt.getTime()
+          }
+        })),
         ideas: user.ideas.map((idea) => ({
           ...idea,
           authors: idea.authors.map((a) => ({

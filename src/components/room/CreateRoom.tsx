@@ -1,9 +1,14 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
+import { IconButton, Menu, MenuItem } from '@mui/material';
+import ClearIcon from '@mui/icons-material/Clear';
+import AddIcon from '@mui/icons-material/Add';
 import { useRouter } from 'next/router';
+import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import { useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent, useCallback, useEffect } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
@@ -17,11 +22,9 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import RoomInfo from './RoomInfo';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMinus, faPlus } from '@fortawesome/free-solid-svg-icons';
-import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import SelectWithTitle, { type SelectInput } from '../ui-component/SelectWithTitle';
+import { type SelectInput } from '../ui-component/SelectWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { StyledTab, StyledTabs } from '../ui-component/tabs';
 
 export type RoomLanguageInputInfo = {
   languageId: string;
@@ -56,7 +59,11 @@ const CreateRoom = ({
   const [languageInputs, setLanguageInputs] = useState<RoomLanguageInputInfo[]>([]);
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
-  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+
+  const [value, setValue] = useState(0);
+
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
 
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -115,8 +122,12 @@ const CreateRoom = ({
     let imageUrl = '';
     let withImageSuccess = true;
 
-    if(accessType === null || secretRoom === ''){
-      setOpenFlash(true)
+    if (
+      accessType === null ||
+      secretRoom === '' ||
+      !languageInputs.every(langInput => langInput.info.name !== undefined && langInput.info.description !== undefined)
+    ) {
+      setOpenFlash(true);
       return;
     }
 
@@ -171,126 +182,180 @@ const CreateRoom = ({
     description?: string;
     publicDescription?: string;
   }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
-
-    if (!langInput) {
+    const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
+  
+    if (langInputIndex === -1) {
       const input = [
         ...languageInputs,
-        { languageId: langId, info: { name: name, description: description, publicDescription: publicDescription } }
+        {
+          languageId: langId,
+          info: {
+            name: name,
+            description: description,
+            publicDescription: publicDescription
+          }
+        }
       ];
       setLanguageInputs(input);
     } else {
       const newLangInput = {
-        languageId: langInput.languageId,
+        languageId: langId,
         info: {
-          name: name || langInput.info.name,
-          description: description || langInput.info.description,
-          publicDescription: publicDescription || langInput.info.publicDescription
+          name: name !== undefined ? name : languageInputs[langInputIndex]?.info.name,
+          description: description !== undefined ? description : languageInputs[langInputIndex]?.info.description,
+          publicDescription:
+            publicDescription !== undefined ? publicDescription : languageInputs[langInputIndex]?.info.publicDescription
         }
       };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
+  
+      const input = [...languageInputs];
+      input[langInputIndex] = newLangInput;
       setLanguageInputs(input);
     }
   }
 
-  const removeLanguage = (id: string) => {
-    setLanguageIds((prev) => prev.filter((x) => x !== id));
+  const OnClickNewValue = (val: string) => {
+    setLanguageIds((prev) => [...prev, val]);
+    setAnchorEl(null);
   };
 
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const removeLanguage = (id: string) => {
+    setValue(value - 1)
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+    setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  const ITEM_HEIGHT = 48;
+
   const isAllowed = checkPermission('create_room');
+
+  console.log(languageInputs)
 
   return (
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-        {openFlash && <FlashMessage open={true} severity='error' title={t("flashMessage.title")}/>}
-          <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            <div className="flex w-full pb-10">
-              <button
-                onClick={() => setSelectNewLanguage((prev) => !prev)}
-                className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-white transition-colors duration-150 hover:bg-orange-600"
-              >
-                <FontAwesomeIcon icon={selectNewLanguage ? faMinus as IconProp : faPlus as IconProp} size="xs" />
-              </button>
-            </div>
-            {languageData
-              ?.filter((x) => languageIds.includes(x.id))
-              .map((lang) => {
-                return (
-                  <div key={`${lang.id}`}>
-                    <RoomInfo language={lang} manageValues={manageLanguageInputs} removeLanguage={removeLanguage} />
-                  </div>
-                );
-              })}
-            {selectNewLanguage && (
-              <SelectWithTitle
-                title={t('newLanguage.title')}
-                label={t('newLanguage.description')}
-                required={false}
-                onChange={(val) => {
-                  setLanguageIds((prev) => [...prev, val]);
-                  setSelectNewLanguage(false);
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+          <div className="flex justify-center">
+            <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
+              <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
+                {languageData
+                  ?.filter((x) => languageIds.includes(x.id))
+                  .map((lang, i) => {
+                    return (
+                      <StyledTab
+                        label={
+                          <div>
+                            <span>{lang.name}</span>
+                            {lang.id !== languageId ? (
+                              <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
+                                <ClearIcon sx={{ fontSize: 15 }} />
+                              </IconButton>
+                            ) : null}
+                          </div>
+                        }
+                        key={`${lang.abbreviation}-tab`}
+                        {...a11yProps(i)}
+                      />
+                    );
+                  })}
+                {languageOptions.length > 0 && (
+                  <IconButton onClick={handleClick}>
+                    <AddIcon />
+                  </IconButton>
+                )}
+                
+                <Menu
+                  anchorEl={anchorEl}
+                  open={open}
+                  onClose={handleClose}
+                  PaperProps={{
+                    style: {
+                      maxHeight: ITEM_HEIGHT * 4.5,
+                      width: '20ch'
+                    }
+                  }}
+                >
+                  {languageOptions.map((lang) => (
+                    <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
+                      {lang.text}
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </StyledTabs>
+              {languageData
+                ?.filter((x) => languageIds.includes(x.id))
+                .map((lang, i) => {
+                  return (
+                    <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
+                      <div key={`${lang.id}`}>
+                        <RoomInfo language={lang} manageValues={manageLanguageInputs}  info={languageInputs.find((x) => x.languageId === lang.id)}/>
+                      </div>
+                    </TabPanel>
+                  );
+                })}
+              <AutocompleteWithTitle
+                title={t('category.title')}
+                id="category-of-room"
+                value={autoCompleteValueCategory}
+                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                  setAutoCompleteValueCategory(value as AutocompleteInput[]);
                 }}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="language-select"
-                options={languageOptions}
-                containerClassName="border-b"
+                onDelete={onDeleteCategory}
+                isOptionEqualToValue={(props, value) => value.id === props.id}
+                multiple={true}
+                options={categoryOptions}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                containerClassName=""
               />
-            )}
-            <AutocompleteWithTitle
-              title={t('category.title')}
-              id="category-of-room"
-              value={autoCompleteValueCategory}
-              onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                setAutoCompleteValueCategory(value as AutocompleteInput[]);
-              }}
-              onDelete={onDeleteCategory}
-              isOptionEqualToValue={(props, value) => value.id === props.id}
-              multiple={true}
-              options={categoryOptions}
-              renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
-              containerClassName=""
-            />
-            <TextFieldWithTitle
-              title={t('image.title')}
-              required={false}
-              id="input-file-image-room"
-              type={'file'}
-              onChange={onImageUpload}
-              inputProps={{ multiple: false, accept: ['image/*'] }}
-            />
-            <RadioButtons
-              containerClassName="mb-3 border-b"
-              options={roomAccessTypes}
-              title={t('access.title')}
-              required={true}
-              defaultValue={'false'}
-              row
-              id={'title-secret-room'}
-              value={accessType}
-              onChange={(ev, val) => setAccessType(val as RoomAccess)}
-            />
-            <RadioButtons
-              options={secretRoomSelect}
-              title={t('secret.title')}
-              required={true}
-              defaultValue={'false'}
-              row
-              id={'title-secret-room'}
-              value={secretRoom}
-              onChange={(ev, val) => setSecretRoom(val)}
-            />
-          </div>
-          <div className="flex flex-1 flex-row justify-end">
-            <Button
-              classButton="w-56 mt-5 text-white max-sm:w-full "
-              label={t('save')}
-              onClick={() => {
-                createRoom().catch((err) => console.log(err));
-              }}
-            />
+              <TextFieldWithTitle
+                title={t('image.title')}
+                subtitle={t('image.subtitle')}
+                required={false}
+                id="input-file-image-room"
+                type={'file'}
+                onChange={onImageUpload}
+                inputProps={{ multiple: false, accept: ['image/*'] }}
+              />
+              <RadioButtons
+                containerClassName="mb-3 border-b"
+                options={roomAccessTypes}
+                title={t('access.title')}
+                required={true}
+                defaultValue={'false'}
+                row
+                id={'title-secret-room'}
+                value={accessType}
+                onChange={(ev, val) => setAccessType(val as RoomAccess)}
+              />
+              <RadioButtons
+                options={secretRoomSelect}
+                title={t('secret.title')}
+                required={true}
+                defaultValue={'false'}
+                row
+                id={'title-secret-room'}
+                value={secretRoom}
+                onChange={(ev, val) => setSecretRoom(val)}
+              />
+
+              <div className="flex flex-1 flex-row justify-end">
+                <Button
+                  classButton="w-56 mt-5 text-white max-sm:w-full "
+                  label={t('save')}
+                  onClick={() => {
+                    createRoom().catch((err) => console.log(err));
+                  }}
+                />
+              </div>
+            </div>
           </div>
           {loading && <LoadingCircle />}
         </>

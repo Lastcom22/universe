@@ -9,6 +9,18 @@ export const languageRouter = createTRPCRouter({
       }
     });
   }),
+  getAllFromTable: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.language.findMany({
+      orderBy: [
+        {
+          active: 'desc',
+        },
+        {
+          name: 'asc',
+        },
+      ],
+    });
+  }),
   getId: protectedProcedure.input(z.object({ abbreviation: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.language.findUniqueOrThrow({ where: { abbreviation: input.abbreviation.toUpperCase() } }).then((val) => val.id);
   }),

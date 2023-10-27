@@ -1,9 +1,4 @@
 import { Collapse } from '@mui/material';
-import { useState } from 'react';
-import TitleRequired from '../ui-component/TitleRequired';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
@@ -21,7 +16,6 @@ const IdeaInfo = ({
   language,
   languageInfo,
   manageValues,
-  removeLanguage
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
@@ -29,25 +23,10 @@ const IdeaInfo = ({
   removeLanguage: (id: string) => void;
 }) => {
   const t = useTranslations('IdeaInfo');
-  const [open, setOpen] = useState(false);
+
   return (
     <>
-      <div
-        className="flex-2 mr-4 flex cursor-pointer items-center justify-between"
-        onClick={() => {
-          setOpen(!open);
-        }}
-      >
-        <TitleRequired id={`language-${language.id}`} title={language.name} required={false} />
-        <button
-          onClick={() => removeLanguage(language.id)}
-          className="focus:shadow-outline mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-secondary bg-white transition-colors duration-150"
-        >
-          <FontAwesomeIcon icon={faTrash as IconProp} size="xs" />
-        </button>
-      </div>
-
-      <Collapse in={open} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4">
+      <Collapse in={true} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4">
         <InputText
           title={t('title.title')}
           required={true}

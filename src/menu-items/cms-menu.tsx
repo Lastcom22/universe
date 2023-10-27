@@ -17,6 +17,26 @@ const pages: NavItemType = {
       url: '/admin/ideas'
     },
     {
+      id: 'room',
+      title: 'Rooms',
+      type: 'collapse',
+      children: [
+        {
+          id: 'accessrequest',
+          title: 'Access Request',
+          type: 'item',
+          url: '/admin/rooms/AccessRequests'
+        },
+        {
+          id: 'rooms',
+          title: 'Rooms',
+          type: 'item',
+          url: '/admin/rooms'
+        }
+      ]
+
+    },
+    {
       id: 'categories',
       title: 'Categorías',
       type: 'item',
@@ -62,7 +82,7 @@ const pages: NavItemType = {
 
     {
       id: 'config',
-      title: 'Configuraaaación',
+      title: 'config',
       type: 'collapse',
       children: [
         {
@@ -113,19 +133,26 @@ const pages: NavItemType = {
           type: 'item',
           url: '/admin/config/karma'
         },
-				{
-					id: 'ideaExtraField',
-					title: 'Idea Extra Field',
-					type: 'item',
-					url: '/admin/config/ideaExtraFields'
-				},
-				{
-					id: 'userExtraField',
-					title: 'User Extra Field',
-					type: 'item',
-					url: '/admin/config/userExtraFields'
-				}
+        {
+          id: 'ideaExtraField',
+          title: 'Idea Extra Field',
+          type: 'item',
+          url: '/admin/config/ideaExtraFields'
+        },
+        {
+          id: 'userExtraField',
+          title: 'User Extra Field',
+          type: 'item',
+          url: '/admin/config/userExtraFields'
+        }
       ]
+    },
+    {
+      id: 'portal',
+      title: 'portal',
+      target: true,
+      type: 'item',
+      url: '/ideation'
     }
   ]
 };
