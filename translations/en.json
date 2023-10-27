@@ -975,6 +975,22 @@
     }
   },
   "AdminExpertArea": {
+    "similarIdeas": {
+      "content": "Content: ",
+      "idea": "Ideas",
+      "ManageIdeas": "Manage Similar Ideas",
+      "IsSimilarIdea": "Do you think this idea is similar to another existing one?",
+      "createArt": "Created on ",
+      "markRelated": "Mark as Related",
+      "markPrincipal": "Mark as Principal",
+      "DiscardSuggestion": "Discard Suggestion",
+      "MarkAsRelated": "Mark as Related",
+      "descRelated": "indicates that the suggested idea is thematically similar to the evaluated idea. Both will be displayed as related ideas in the view of ideas.",
+      "descDiscard": "removes the idea from the list of similar ideas because it is considered to have its own value and is not related.",
+      "MarkAsPrimary": "Mark as Principal",
+      "descPrimary": "indicates that the idea being evaluated is a duplicate of the suggested idea and will be marked as such. The suggested idea will be displayed as the principal idea.",
+      "btnConfrim": "Confirm and close the window"
+    },    
     "category": "Category",
     "general": "General",
     "viability_revision": "Viability Rev.",

@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { api } from '@/utils/api';
 
 import { useState } from 'react';
-import { useRouter } from 'next/router';
+// import { useRouter } from 'next/router';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
@@ -17,7 +17,7 @@ import Link from 'next/link';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
-  const router = useRouter();
+  // const router = useRouter();
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
   const idContest = idea.ideaToContest[0]?.contestId as string
   const idIdeaExtraField = idea.valueExtraField[0]?.ideaExtraFieldId as string
@@ -37,6 +37,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
 
   const handleOpenModal = () => {
     setOpenModal(true);
+    setLoading(false) //QUITAR
   };
   
   // Cierra el modal
@@ -44,26 +45,26 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
     setOpenModal(false);
   };
   
-  const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
+  // const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
 
-  const setDuplicate = () => {
-    setLoading(true);
-    markAsDuplicate
-      .mutateAsync({
-        id: idea.id,
-        duplicate: true,
-        createById: idea.createdById
-      })
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.log(err);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
+  // const setDuplicate = () => {
+  //   setLoading(true);
+  //   markAsDuplicate
+  //     .mutateAsync({
+  //       id: idea.id,
+  //       duplicate: true,
+  //       createById: idea.createdById
+  //     })
+  //     .then(() => {
+  //       router.reload();
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // };
 
   return (
     <>

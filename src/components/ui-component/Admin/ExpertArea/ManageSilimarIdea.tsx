@@ -33,6 +33,7 @@ import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import type { Prisma } from '@prisma/client';
 import type { FilterType } from '@/components/idea/ListIdeas';
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
@@ -48,11 +49,13 @@ const ManageSimilarIdeasModal = ({
 }) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
 
+  const t = useTranslations('AdminExpertArea.similarIdeas');
+
   const [expanded, setExpanded] = useState<string | false>(false);
 
   const { data: ideasData, isLoading: isLoadingIdeas } = api.ideas.getAll.useQuery({ filters: filters as FilterType });
 
-  const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
+  const { data, isLoading } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
 
   const handelChangeFilter = (value: string) => {
     const newFilters: FilterType = { AND: [] };
@@ -68,7 +71,6 @@ const ManageSimilarIdeasModal = ({
 
       newFilters.AND.push(searchCondition);
     }
-
     setFilters(newFilters);
   };
 
@@ -106,8 +108,8 @@ const ManageSimilarIdeasModal = ({
       </DialogTitle>
       <Divider />
       <DialogContent>
-        <div className="mt-3">
-          <b>Contenido: </b>
+        <div className="mt-3 bg-gray-200 p-4 rounded-md">
+          <b>{t('content')} </b>
           <div className="my-5"> {data?.ideaInfo.map((info) => info.description) ?? ''}</div>
         </div>
         <Divider />
@@ -118,11 +120,11 @@ const ManageSimilarIdeasModal = ({
         </div>
         <div className="my-5 border border-gray-300  p-9">
           <div className="mb-4">
-            <h4 className="font-bold">Gestionar ideas similares</h4>
+            <h4 className="font-bold">{t('ManageIdeas')}</h4>
           </div>
           <Divider />
           <div className="my-3">
-            <p className="font-bold">¿Crees que esta idea es similar de otra ya existente?</p>
+            <p className="font-bold">{t('IsSimilarIdea')}</p>
             <div className="flex w-full gap-0">
               <InputText
                 className="my-0 p-3"
@@ -132,13 +134,13 @@ const ManageSimilarIdeasModal = ({
                 id="search-idea-input"
                 onChange={(value) => handelChangeFilter(value)}
               />
-              <IconButton className="mr-8" onClick={() => console.log('lolo')}>
+              <IconButton className="mr-8" onClick={() => console.log('f?')}>
                 <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />{' '}
               </IconButton>
             </div>
             <Divider />
             <div>
-              <RadioGroup aria-label="ideas" name="ideas">
+              <RadioGroup aria-label={t('idea')} name={t('idea')}>
                 {totalIdeas > 0 &&
                   ideas.slice(0, 2).map((idea) => (
                     <div key={idea.id}>
@@ -159,7 +161,7 @@ const ManageSimilarIdeasModal = ({
                           />
                           <div className="flex flex-grow items-center justify-end">
                             <div>
-                              <Typography className="font-normal text-gray-600">{`Creada el ${new Date(
+                              <Typography className="font-normal text-gray-600">{`${t('createArt')} ${new Date(
                                 idea.createdAt
                               ).toLocaleDateString()}`}</Typography>
                             </div>
@@ -168,10 +170,10 @@ const ManageSimilarIdeasModal = ({
                         <AccordionDetails className="flex justify-end">
                           <div className="flex space-x-4">
                             <Button variant="contained" className="bg-yellow-500 text-white">
-                              {'Marcar Como relacionada'}
+                              {t('markRelated')}
                             </Button>
                             <Button variant="contained" className="bg-red-500 text-white">
-                              {'Marcar como principal'}
+                              {t('markPrincipal')}
                             </Button>
                           </div>
                         </AccordionDetails>
@@ -181,14 +183,13 @@ const ManageSimilarIdeasModal = ({
               </RadioGroup>
             </div>
             <Divider />
-            <div className="mt-4 rounded-lg bg-blue-100 p-4">
+            <div className="mt-4 rounded-lg bg-blue-100 p-4 text-sm">
               <div className="mb-2 flex items-center">
                 <div className="mr-2">
                   <CloseIcon />
                 </div>
                 <div>
-                  <b>Descartar sugerencia</b> elimina la idea del listado de ideas similares por considerarse que tiene valor propio y no
-                  está relacionada.
+                  <b>{t('DiscardSuggestion')}</b> {t('descDiscard')}
                 </div>
               </div>
               <div className="mb-2 flex items-center">
@@ -196,8 +197,7 @@ const ManageSimilarIdeasModal = ({
                   <FileCopyIcon />
                 </div>
                 <div>
-                  <b>Marcar como relacionada</b> indica que la idea sugerida tiene similitud temática con la idea evaluada. Ambas pasarán a
-                  mostrarse como ideas relacionadas en la vista de las ideas.
+                  <b>{t('MarkAsRelated')}</b>{t('descRelated')}
                 </div>
               </div>
               <div className="flex items-center">
@@ -205,8 +205,7 @@ const ManageSimilarIdeasModal = ({
                   <ContentCopyIcon />
                 </div>
                 <div>
-                  <b>Marcar como principal</b> indica que la idea que se está evaluando es un duplicado de la idea sugerida y pasará a
-                  marcarse como tal. La idea sugerida se mostrará como idea principal.
+                  <b>{t('MarkAsPrimary')}</b>{t('descPrimary')}
                 </div>
               </div>
             </div>
@@ -214,7 +213,7 @@ const ManageSimilarIdeasModal = ({
             <div className="my-4 flex justify-between">
               <h1></h1>
               <Button variant="contained" className="bg-blue-500 text-white">
-                {'Comfirmar y cerrar la ventana'}
+                {t('btnConfrim')}
               </Button>
             </div>
           </div>

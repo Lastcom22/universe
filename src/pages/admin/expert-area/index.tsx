@@ -23,10 +23,9 @@ import { useTranslations } from 'next-intl';
 import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSilimarIdea';
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
-
   const [open, setOpen] = useState(false);
   const [openManger, setOpenManager] = useState(false);
-  const [stateIdeas, setStateIdeas] = useState(ideas)
+  const [stateIdeas, setStateIdeas] = useState(ideas);
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
   const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
   const [managerIdea, setManagerIdea] = useState<string | null>(null);
@@ -34,8 +33,8 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 
   const updateIdea = (idea: FullIdea) => {
     console.log(idea, stateIdeas);
-    setStateIdeas((prev) => prev.map((id) => id.id === idea.id ? idea : id))
-  }
+    setStateIdeas((prev) => prev.map((id) => (id.id === idea.id ? idea : id)));
+  };
 
   const evaluations = {
     data: [],
@@ -75,7 +74,6 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const tcreatedAt = t('grid.createdAt');
   const tupdatedAt = t('grid.updatedAt');
   const tactions = t('grid.actions');
-
 
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
@@ -194,11 +192,20 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       field: 'actions',
       headerClassName: 'text-blue-500',
       headerName: tactions,
-      headerAlign:'center' ,
+      headerAlign: 'center',
       type: 'actions',
       getActions(params) {
         if (!user?.categories.find((c) => c.id === params.row.categoryId)) {
-          return [];
+          return [
+            <GridActionsCellItem
+              showInMenu
+              key={'anotherAction'}
+              label={t('grid.ideasSimilares')}
+              onClick={() => {
+                ManagerIdea(params.row.id);
+              }}
+            />
+          ];
         }
         return [
           <GridActionsCellItem
@@ -239,8 +246,8 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
           components={{ Toolbar: Toolbar }}
         />
       </div>
-      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea}/>
-      <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea}/>
+      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />
+      <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea} />
     </>
   );
 };
@@ -248,7 +255,11 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 export default AdminExpertArea;
 AdminExpertArea.messages = ['AdminExpertArea', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
