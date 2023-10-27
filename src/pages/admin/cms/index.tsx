@@ -16,7 +16,7 @@ import {
   useKeepGroupedColumnsHidden,
   GridActionsCellItem
 } from '@mui/x-data-grid-premium';
-import type { Language, Page, pageToLanguage } from '@prisma/client';
+import type { Directory, Language, Page, pageToLanguage } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
@@ -27,12 +27,14 @@ import { api } from '@/utils/api';
 
 type prop = Page & {
   pageInfo?: (pageToLanguage & { language: Language })[];
+  directory?: (Directory &{directoryPage: Page & {pageInfo?: (pageToLanguage & { language: Language })[];} })[];
 };
 
 const AdminCms = ({ pages }: { pages: prop[] }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const apiRef = useGridApiRef();
+  const deleteMutation = api.pages.deletePage.useMutation();
 
   const { data: meUser } = api.users.me.useQuery();
 
@@ -45,6 +47,14 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
     }
   });
 
+  const doDelete = (id: string) => {
+    if (window.confirm(t('confrimDelete'))) {
+      deleteMutation.mutateAsync({ id: id })
+        .then(() => router.reload())
+        .catch((err) => console.log(err));
+    }
+  };
+
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
       console.error(err);
@@ -52,7 +62,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
   };
 
   const columns: GridColDef<prop>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 90, filterable: false, pinnable: true },
     {
       field: 'pageInfo',
       headerName: t('translations'),
@@ -101,8 +111,31 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
       }
     },
     {
+      field: 'Anidado',
+      width: 260,
+      headerName: 'Anidar elemento en',
+      renderCell(params) {
+        if (params.row.directory) {
+          const pageInfo = params.row.directory[0]?.directoryPage.pageInfo;
+          const languageAbbreviation = meUser?.details?.language;
+      
+          const name = pageInfo?.find((x) => x.language.abbreviation === languageAbbreviation)?.name || pageInfo ? pageInfo[0]?.name : '';
+      
+          return (
+            <span>
+              <Link href={`/${params.row.directory[0]?.directoryPage.path || ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
+                {name}
+              </Link>
+            </span>
+          );
+        } else {
+          return null;
+        }
+      }
+    },
+    {
       field: 'title',
-      width: 400,
+      width: 300,
       headerName: t('title'),
       renderCell(params) {
         return (
@@ -128,10 +161,18 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
       field: 'actions',
       type: 'actions',
       headerName: t('actions'),
-      getActions: (params) => [
+      getActions: (params) => {
+        const actions = [
         <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/update/${params.id}`)} />
-      ]
+        <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/update/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'edit'} label={t('delete')} onClick={()=>doDelete(params.id as string)} />
+        ]
+        const pageAction = [
+          <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
+        ]
+        return params.row.type === 'PAGE' ? pageAction : actions
+      }
+        
     }
   ];
 
@@ -190,7 +231,23 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCms.messages);
 
   const pages = await prisma.page.findMany({
+    where: {
+      active: true
+    },
     include: {
+      directory: {
+        include: {
+          directoryPage: {
+            include: {
+              pageInfo: {
+                include: {
+                  language: true
+                }
+              }
+            }
+          }
+        }
+      },
       pageInfo: {
         include: {
           language: true
@@ -204,7 +261,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const formattedPages = pages.map((page) => ({
     ...page,
     createdAt: formatter.format(page.createdAt),
-    updatedAt: formatter.format(page.updatedAt)
+    updatedAt: formatter.format(page.updatedAt),
+    directory: page.directory.map((di)=>({
+      ...di,
+      directoryPage: {
+        ...di.directoryPage,
+        createdAt: formatter.format(di.directoryPage.createdAt),
+        updatedAt: formatter.format(di.directoryPage.updatedAt)
+      }
+       
+   
+    }))
   }));
 
   return {

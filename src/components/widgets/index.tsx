@@ -21,7 +21,7 @@ export interface WidgetType {
   pageId: string;
 }
 
-const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => string }) => {
+export const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => string }) => {
   const widgets = new Map<string, ReactElement>([
     ['lastIdeas', <LastIdeas key={`lastIdeas-${widget.widgetId}`} widget={widget} />],
     ['slideVideo', <SlideVideo key={`slideVideo-${widget.widgetId}`} widget={widget} />],

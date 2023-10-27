@@ -238,7 +238,6 @@ const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & W
         <div>
           <SelectWithTitle
             title={t('menu-item-NestedElement')}
-            required={false}
             onChange={(val) => {
               setNestedElement(val);
             }}

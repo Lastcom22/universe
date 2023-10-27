@@ -46,7 +46,7 @@ const translated = translate<pageToLanguage & {language: Language;}>(page);
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
         {page.type === 'COLLECTION' && <CollectionPageEdit page={page} id={id} languages={languages} />}
         {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page}  />}
-        {page.type === 'SIMPLE' && <SimpleHtmlPageEdit page={page} />}
+        {page.type === 'SIMPLE' && <SimpleHtmlPageEdit page={page} id={id} widgets={widgets}/>}
       </div>
     </>
   );
@@ -83,6 +83,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       PagesCollectionItems: {
+        where: {
+          active: true
+        },
         include:{
           attachments: true,
           translations: true

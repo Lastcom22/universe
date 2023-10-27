@@ -2,19 +2,17 @@ import React from 'react';
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
-import ViewPageCollection from './PageCollection'
-
+import ViewPageCollection from './PageCollection';
 
 const ViewPageDirectory = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
-  const { data: PageData, isLoading } = api.pages.getById.useQuery({id});
+  const { data: PageData, isLoading } = api.pages.getById.useQuery({ id });
 
-  if(isLoading){
-    return null
+  if (isLoading) {
+    return null;
   }
   const info = PageData?.pageInfo.find((x) => x.languageId === languageId) ?? PageData?.pageInfo[0];
-
 
   return (
     <div>
@@ -23,14 +21,14 @@ const ViewPageDirectory = ({ id, getLanguageId }: { id: string } & WithLanguageP
         <div className="my-5">{parse(info?.description ?? '')}</div>
       </div>
       <div>
-        {PageData?.collectionPage.map((x, index)=> (
-            <div className='mb-8' key={index}>
-              <ViewPageCollection page={x.collectionPage}/>
+        {PageData?.collectionPage
+          .filter((page) => page.collectionPage.active === true)
+          .map((x, index) => (
+            <div className="mb-8" key={index}>
+              <ViewPageCollection page={x.collectionPage} />
             </div>
-
-        ))}
-        
-    </div>
+          ))}
+      </div>
     </div>
   );
 };

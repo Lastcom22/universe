@@ -144,7 +144,7 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
         {page.type === 'PAGE' && <Widgets slug={slug} />}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} />}
-        {page.type === 'SIMPLE' && <ViewPageSimple page={page} />}
+        {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug}/>}
       </div>
     </div>
   );
@@ -152,7 +152,7 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
 
 export default CmsPage;
 
-CmsPage.messages = [...Layout.messages, 'Cms'];
+CmsPage.messages = [...Layout.messages, 'Cms', 'Home'];
 CmsPage.getLayout = function getLayout(page: ReactElement) {
   const menu = page.props.page.menu;
   return <Layout variant={menu ? 'main': 'withoutMenu'}>{page}</Layout>;
@@ -164,7 +164,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const page = await prisma.page.findFirstOrThrow({
     where: {
-      path: slug as string
+      path: slug as string,
+      active: true
     },
     include: {
       categories: {
@@ -181,7 +182,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           language: true,
         }
       },
-      PagesCollectionItems:{
+      PagesCollectionItems: {
+        where: {
+          active: true
+        },
         orderBy: {
           position: 'asc'
         },

@@ -2,49 +2,42 @@ import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Directory, Language, Page, Widget, pageToLanguage } from '@prisma/client';
+import type { Directory, Language, Page, pageToLanguage } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../../';
-import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
-import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
+import { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
+import { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
-import CollectionPageEdit, {type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
-import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
+import CreatePageCollectionUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageCollection';
+import CreatePageDirectoryUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageDirectory';
 import CreatePageSimpleUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageSimpleUpdate';
+import type{ ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 
-const EditPage = ({
-  id,
-  page,
-  languages,
-  widgets
+const UpdatePage = ({
+  page
 }: {
-  id: string;
   page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[];  directory: (Directory & {directoryPage: Page & {pageInfo: (pageToLanguage & { language: Language })[]}} )[]} & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
-  languages: Language[];
-  widgets: Widget[];
 }) => {
 
   return (
     <>
-        {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
-        {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
-        {page.type === 'COLLECTION' && <CollectionPageEdit page={page} id={id} languages={languages} />}
-        {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page}  />}
+        {page.type === 'COLLECTION' && <CreatePageCollectionUpdate page={page} />}
+        {page.type === 'DIRECTORY' && <CreatePageDirectoryUpdate page={page}  />}
         {page.type === 'SIMPLE' && <CreatePageSimpleUpdate page={page}/>}
     </>
   );
 };
 
-export default EditPage;
+export default UpdatePage;
 
-EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
-EditPage.getLayout = function getLayout(page: ReactElement) {
+UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+UpdatePage.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, EditPage.messages);
+  const messages = await getUserLocaleMessages(context, UpdatePage.messages);
   const { id } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -95,11 +88,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-
-  const widgets = await prisma.widget.findMany();
-
-  const languages = await prisma.language.findMany()
-
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const formattedPage = {
     ...page,
@@ -139,10 +127,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      id,
       page: formattedPage,
-      widgets,
-      languages
     }
   };
 }

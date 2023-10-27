@@ -17,7 +17,7 @@ import Paper from '@mui/material/Paper';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import { Dialog, DialogActions, DialogContent, DialogTitle, Tab, Tabs } from '@mui/material';
+import { Tab, Tabs } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid-premium';
 import type {
   Page,
@@ -44,11 +44,8 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
   const t = useTranslations('AdminCms');
   const router = useRouter();
 
-  const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState({ name: '', id: '' });
-  const [action, setAction] = useState<'DEL' | null>(null);
 
-  const deleteMutation = api.pages.removeRepositoryItem.useMutation();
+  const deleteMutation = api.pages.removeItemCollection.useMutation();
 
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
@@ -56,12 +53,13 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
     });
   };
 
-  const doRemove = () => {
-    setOpen(false);
-    setLoading(true);
-    if (selected.id) {
+  const doRemove = (id: string) => {
+    const shouldDelete = window.confirm(t('confirmDeleteItems'));
+  
+    if (shouldDelete) {
+      setLoading(true);
       deleteMutation
-        .mutateAsync({ id: selected.id })
+        .mutateAsync({ id: id })
         .catch((err) => {
           console.error(err);
         })
@@ -71,12 +69,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
         });
     }
   };
-
-  const deleteRow = (itemId: string) => {
-    setSelected({ id: itemId, name: itemId });
-    setAction('DEL');
-    setOpen(true);
-  };
+  
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
@@ -98,32 +91,32 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
         if (type === 'ARCHIVE') {
           return (
             <div>
-              <Tooltip title={t('tooltipDirectory')}>
+              <Tooltip title={t('archived')}>
                 <InsertDriveFileIcon />
               </Tooltip>
             </div>
           );
         } else if (type === 'ARTICLE') {
           return (
-            <Tooltip title={t('tooltipHome')}>
+            <Tooltip title={t('article')}>
               <ArticleIcon />
             </Tooltip>
           );
         } else if (type === 'LINK') {
           return (
-            <Tooltip title={t('tooltipCollection')}>
+            <Tooltip title={t('Link')}>
               <InsertLinkIcon />
             </Tooltip>
           );
         } else if (type === 'MODAL') {
           return (
-            <Tooltip title={t('tooltipCollection')}>
+            <Tooltip title={t('modal')}>
               <ArticleIcon />
             </Tooltip>
           );
         } else if (type === 'VIDEO') {
           return (
-            <Tooltip title={t('tooltipCollection')}>
+            <Tooltip title={t('Video')}>
               <VideoFileIcon />
             </Tooltip>
           );
@@ -148,8 +141,9 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
       headerName: 'Actions',
       getActions(params) {
         return [
-          <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/repository/${params.id}`)} />,
-          <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string)} />
+          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`../viewItemCollection/${params.id}/ArchiveView`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`../update/${params.id}/UpdateItems`)} />,
+          <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />
         ];
       }
     }
@@ -208,25 +202,6 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
         </Button>
       </div>
       <DataGridPremium columns={columns} rows={page.PagesCollectionItems} />
-      {action === 'DEL' && (
-        <Dialog open={open} onClose={() => setOpen(false)}>
-          <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
-          <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
-          <DialogActions>
-            <Button
-              onClick={() => {
-                setOpen(true);
-              }}
-              className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
-            >
-              {t('see')}{' '}
-            </Button>
-            <Button onClick={doRemove} className="mb-5 mr-2 border border-solid border-blue-500 bg-white">
-              {t('see')}{' '}
-            </Button>
-          </DialogActions>
-        </Dialog>
-      )}
     </div>
   );
 };
