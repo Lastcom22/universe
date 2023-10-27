@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
@@ -5,7 +6,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { useGridApiRef } from '@mui/x-data-grid-premium';
+import { GridActionsCellItem, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@mui/x-data-grid-premium';
 import { type Karma } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
@@ -20,6 +21,11 @@ const ConfigKarma = () => {
     apiRef,
     initialState: {}
   });
+  const redirect = (url: string) => () => {
+    router.push(url).catch((err) => {
+      console.error(err);
+    });
+  };
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 240 },
@@ -42,11 +48,21 @@ const ConfigKarma = () => {
     {
       field: 'value',
       headerName: 'Value',
-      width: 300,
+      width: 50,
       editable: true,
       renderCell(params) {
         return <div className={`p-2`}>{params.value ?? 0}</div>;
       }
+    },
+    {
+      field: 'actions',
+      type: 'actions',
+      width: 300,
+      getActions(params) {
+        return [
+            <GridActionsCellItem showInMenu key={'view'} label={'edit'} onClick={redirect(`./karma/${params.id}/edit`)} />,
+        ];
+    }   
     },
 
   ];

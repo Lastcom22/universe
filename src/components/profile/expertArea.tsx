@@ -15,7 +15,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import { Typography } from '@mui/material';
-import ListIdeas from '../idea/ListIdeas';
+import ListIdeas from '../idea/ideaExpert';
 import FlashMessage from '@/utils/flash-messages/messages';
 
 const ExpertArea = ({ }: WithPermissionProps) => {

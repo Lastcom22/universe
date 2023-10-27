@@ -9,9 +9,10 @@ import SelectWithTitle from "../ui-component/SelectWithTitle";
 import { RoomAccess } from "@prisma/client";
 import { useTranslations } from "next-intl";
 import withLanguage, { type WithLanguageProps } from "@/hof/withLanguage";
+import Button from '@/components/ui-component/Button';
+import Link from "next/link";
 
-
-const ListRoom = ({getLanguageId}: WithLanguageProps) => {
+const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
     const router = useRouter();
     const t = useTranslations("RoomList");
 
@@ -19,7 +20,7 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     const [filter, setFilter] = useState<RoomAccess>()
 
     const { data: invitationsListData } = api.invitationRooms.getALL.useQuery({})
-    
+
     const filterOptions = [
         { value: RoomAccess.DIRECT, text: t("optonsRoomAccess.direct") },
         { value: RoomAccess.INVITATION, text: t("optonsRoomAccess.invitation") },
@@ -27,13 +28,13 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     ]
 
     const elementsPerPage = 8;
-    
+
     const { data: roomsData, isLoading } = api.room.getAll.useQuery({
         take: elementsPerPage,
         skip: currentPage * elementsPerPage,
         filter: filter
     });
-    
+
     const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
     const [invitationList] = isLoading ? [[], 0] : invitationsListData ?? [[], 0]
 
@@ -47,7 +48,7 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
     const viewing = elementsPerPage * (currentPage + 1);
 
     return (
-        <div className="w-full max-w-6xl max-sm:max-w-none max-sm:w-80">
+        <div className="w-full max-w-6xl">
             <SelectWithTitle
                 title={t("filterOfPolicyAccess")}
                 label={t("filterOfPolicyAccess")}
@@ -58,7 +59,12 @@ const ListRoom = ({getLanguageId}: WithLanguageProps) => {
                 required={false}
                 options={filterOptions}
             />
-            <div className="grid gap-x-4 gap-y-12 grid-cols-2 max-sm:grid-cols-1">
+            <div className='w-full flex justify-end'>
+                <Link href={'/rooms/create'}>
+                    <Button label={t('buttonLink')} classButton='text-white my-4 ' />
+                </Link>
+            </div>
+            <div className="grid gap-x-4 gap-y-12 sm:grid-cols-2 grid-cols-1">
                 {rooms.map((room) => {
                     const invitationsOfRoom = invitationList?.filter((invitation) => invitation.roomId === room.id)
                     return <RoomCard key={`room-${room.id}`} room={room as RoomProps} invitations={invitationsOfRoom} getLanguageId={getLanguageId} />

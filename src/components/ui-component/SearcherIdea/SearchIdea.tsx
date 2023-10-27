@@ -1,3 +1,6 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
@@ -21,11 +24,17 @@ import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { faMapLocation } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import { Collapse } from '@mui/material';
 
 import InputText from '@/components/ui-component/InputText';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import Mapa from './IdeasMap';
+import Button from '../Button';
+import FilterComponent from './FilterIdeas';
+import Advice from '../Advice';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -37,7 +46,7 @@ type IdeaProps = {
   comments: prismaComment[];
   userInteractions: IdeaToUser[];
   ideaToContest: IdeaToContest[];
-	valueExtraField: ValueExtraField[];
+  valueExtraField: ValueExtraField[];
   authors: User[];
   tags: IdeaTag[];
   ideaInfo: IdeaToLanguage[];
@@ -56,7 +65,6 @@ interface Props {
   handleSortChange: (newSort: IdeaOrderByWithRelationInput) => void;
 }
 
-type Indexable<T> = { [key: string]: T };
 
 const ASC = 'asc';
 const DESC = 'desc';
@@ -65,8 +73,8 @@ function ideaContainsText(text: string) {
   const lowerText = text.toLowerCase();
 
   return (idea: IdeaProps) => {
-    const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]!
-    return ideaInfo.title.toLowerCase().includes(lowerText) || ideaInfo.description.toLowerCase().includes(lowerText);
+    const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0]!;
+    return ideaInfo?.title?.toLowerCase().includes(lowerText) || ideaInfo?.description?.toLowerCase().includes(lowerText);
   };
 }
 
@@ -84,18 +92,6 @@ function sortIdeas(order: OrderBy) {
     return fieldA < fieldB ? -1 * (order.direction === 'asc' ? 1 : -1) : fieldA > fieldB ? 1 * (order.direction === 'asc' ? 1 : -1) : 0;
   };
 }
-
-const AVAILABLE_FILTER_FIELDS = ['statusId'];
-const getFilteringFieldsFromApplied = (appliedFilters: IdeaWhereInput[]) => {
-  const fields = appliedFilters.reduce((acc, filter) => {
-    const filterName = Object.keys(filter)[0] ?? '';
-    if (AVAILABLE_FILTER_FIELDS.includes(filterName)) {
-      return { ...acc, statusId: (filter as Indexable<any>)[filterName] };
-    }
-    return acc;
-  }, {});
-  return fields;
-};
 
 function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
@@ -115,8 +111,10 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
 
   const [searchField, setSearchField] = useState(urlSearch);
   const [filters, setFilters] = useState<IdeaWhereInput[]>(appliedFilters);
-  const [filteringFields, setFilteringFields] = useState(getFilteringFieldsFromApplied(appliedFilters));
   const [order, setOrder] = useState<OrderBy>(orderOptions[urlOrder]!);
+
+
+  const [openMap, setOpenMap] = useState(false);
 
   const filteredIdeas = useMemo(() => details?.filter(ideaContainsText(searchField)).sort(sortIdeas(order)), [details, order, searchField]);
 
@@ -129,24 +127,6 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
       handleSortChange({ [orderOpt.fieldName]: orderOpt.direction ?? 'asc' });
       setOrder(orderOptions[value]!);
     }
-  };
-
-  const onFilterChange = (field: string) => (filterItemId: string) => {
-    const newFilteringFields = Object.keys(filteringFields).reduce((acc, f) => {
-      return { ...acc, [f]: f === field ? filterItemId : (filteringFields as Indexable<IdeaWhereInput>)[f] };
-    }, {});
-
-    setFilteringFields(newFilteringFields);
-
-    setFilters((old) => {
-      const newFilters = old.reduce((acc, filter) => {
-        if (filter.hasOwnProperty(field)) {
-          return acc;
-        }
-        return [...acc, filter];
-      }, [] as IdeaWhereInput[]);
-      return [...newFilters, { [field]: filterItemId }];
-    });
   };
 
   const handleSearch = () => {
@@ -169,7 +149,6 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             }
           }
           return [...acc, filter];
-
         }, [] as IdeaWhereInput[]);
         return [...newFilters, { ideaInfo: { some: { OR: [{ title: { contains: value } }, { description: { contains: value } }] } } }];
       });
@@ -200,31 +179,21 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     filterChangeCallback({ AND: filters.filter((item) => (Array.isArray(item) ? item.length : true)) });
   }, [filters, filterChangeCallback]);
 
-  interface OptionsProps {
-    value: string;
-    text: string;
-  }
-  const lifeCycles: OptionsProps[] =
-    lifeCycleGroupData?.reduce((acc, item) => {
-      return [...acc, ...item.lifeCycle.map((lc) => ({ value: lc.id, text: lc.name }))];
-    }, [] as OptionsProps[]) ?? [];
-
   return (
     <>
+      <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} />
       <div>
-        <div className="mb-8 grid grid-cols-3 max-sm:grid-cols-1">
-          <SelectWithTitle
-            onChange={onFilterChange('statusId')}
-            containerClassName="my-0 flex-1"
-            id="filter-status"
-            options={lifeCycles}
-            value={filteringFields?.statusId ?? lifeCycles.length > 0 ? lifeCycles[0]?.value : undefined}
-            label={t('filter_status')}
-          />
-        </div>
-        <div className="mb-8 grid grid-cols-3 max-sm:grid-cols-1">
+        <div className="my-8 grid grid-cols-4 max-sm:grid-cols-1">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
-
+          <div className="p-9 ">
+            <Button
+              classButton="text-white"
+              onClick={() => setOpenMap(!openMap)}
+              iconRight={faMapLocation}
+              type="submit"
+              label={openMap ? t('closeMap') : t('openMap')}
+            />
+          </div>
           <div className="flex gap-0">
             <InputText
               ref={textSearchInputRef}
@@ -237,8 +206,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
               onChange={handleSearch}
             />
             <IconButton className="mr-8" onClick={handleSearch}>
-              {' '}
-              <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />{' '}
+              <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />
             </IconButton>
           </div>
           <div className="flex gap-0">
@@ -257,8 +225,13 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
             />
           </div>
         </div>
+        <Collapse in={openMap}>
+          <div className="my-6">
+            <Mapa />
+          </div>
+        </Collapse>
         {loading && <>...</>}
-        {!loading && <SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />}
+        {!loading && filteredIdeas && filteredIdeas.length > 0 ? (<SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />) : (<Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5' className='flex-1' advice={t('filters.advice')} />)}
       </div>
     </>
   );

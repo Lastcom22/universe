@@ -4,12 +4,16 @@ import Pagination from '@/components/ui-component/Pagination';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import InvitationRoomCard from '../ui-component/InvitationRoomCard';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import { useTranslations } from 'next-intl';
 
-const InvitationRoomList = () => {
+
+const InvitationRoomList = ({getLanguageId}: WithLanguageProps) => {
   const router = useRouter();
   const t = useTranslations('ListRoomInvitation');
+
+  const languageId = getLanguageId();
 
   const roomId = router.query.id as string;
 
@@ -27,9 +31,11 @@ const InvitationRoomList = () => {
     roomId: roomId
   });
 
+  const {data: roomInfo, isLoading: isLoadingRoom} = api.room.get.useQuery({id: roomId})
+
   const [invitationsRooms, totalInvitationsRooms] = isLoading ? [[], 0] : invitationsRoomsData ?? [[], 0];
 
-  if (isLoading) {
+  if (isLoading || isLoadingRoom) {
     return <Loader />;
   }
   if (!invitationsRoomsData) {
@@ -37,11 +43,13 @@ const InvitationRoomList = () => {
   }
 
   const viewing = elementsPerPage * (currentPage + 1);
+  const ideaInfo = roomInfo?.roomInfo.find((x) => x.languageId === languageId) || roomInfo?.roomInfo[0];
+
 
   return (
     <div className="w-full max-w-6xl">
       <BreadcrumbsIdea />
-      <h2 className="mb-5">{t('roomRequests')}</h2>
+      <h2 className="mb-5">{ `${t('roomRequests')} ${ideaInfo?.name ?? ''}`}</h2>
       <div className="grid grid-cols-4 gap-4">
         {invitationsRooms.map((invitation) => {
           return (
@@ -103,4 +111,4 @@ const InvitationRoomList = () => {
   );
 };
 
-export default InvitationRoomList;
+export default withLanguage(InvitationRoomList);

@@ -17,7 +17,7 @@ import { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 
-const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }: { idea: IdeaView, ideaToUser?: IdeaToUserView } & WithPermissionProps & WithNotificationProps) => {
+const IdeaActionBar = ({ idea, ideaToUser, callbackUser, checkPermission, sendNotifications }: { idea: IdeaView, ideaToUser?: IdeaToUserView, callbackUser: () => void } & WithPermissionProps & WithNotificationProps) => {
 
 	// TODO: HACER ESTO BIEN
 	const router = useRouter()
@@ -45,6 +45,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 
 	const doVote = () => {
 		if (user) {
+			
 			voteIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id
@@ -53,13 +54,12 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 				return val;
 			})
 				.then(() => {
-					router.reload()
+					callbackUser()
 				}).catch((err) => {
 					console.log(err)
 				});
 		}
 	};
-
 	const doLike = () => {
 		if (user) {
 			likeIdea.mutateAsync({
@@ -89,7 +89,7 @@ const IdeaActionBar = ({ idea, ideaToUser, checkPermission, sendNotifications }:
 	const isAllowedToUpdate = checkPermission('update_idea')
 	return (
 		<>
-			<div className='flex flex-row mb-2 justify-end max-sm:gap-3 my-2'>
+			<div className='flex flex-row mb-2 sm:justify-end sm:p-0 sm:z-0 sm:bg-transparent max-sm:gap-3 my-2 sm:static fixed right-0 p-3 bg-white bottom-0 w-full justify-center z-10'>
 				<Tooltip title="Gestionar">
 					<Link href={'#'}>
 						<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faCertificate as IconProp} active={true} />

@@ -1,4 +1,4 @@
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import Loader from '@/components/ui-component/Loader';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -70,7 +70,7 @@ const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
             );
           })}
         </div>
-        <Button label={t('add')} disabled={loading} classButton="text-white" onClick={handleClick} />
+        <Button disabled={loading} className="border border-solid border-blue-500" onClick={handleClick}>{t('add')}</Button>
       </div>
     </>
   );

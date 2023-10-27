@@ -63,7 +63,7 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
   return (
     <div className="rounded border hover:shadow-md">
       <Link href={`/contests/${contest?.id ?? ''}/view`}>
-        <div className={oneColumn ? "grid grid-cols-2 gap-4 max-sm:grid-cols-1" : "grid grid-cols-1"}>
+        <div className={oneColumn ? "grid grid-cols-2 max-sm:grid-cols-1" : "grid grid-cols-1"}>
           <div className="h-auto max-h-52 overflow-hidden relative">
             <div className="absolute top-5 rounded">
               <FontAwesomeIcon icon={faTrophy as IconProp} size="lg" className="bg-primary text-white p-2 ml-4" />
@@ -80,9 +80,11 @@ const PresentContestComponent = ({ contest, oneColumn, getLanguageId }: { contes
                 <FontAwesomeIcon icon={faComment as IconProp} size="sm" className="bg-primary text-white p-2 ml-4" title={roomInfo?.name} />
               </div>
             }
-            {contest.image && <Image alt={contestInfo?.title ?? ''} src={contest.image || ''} width={600} height={0} className="object-contain" />}
+            <div className='w-full'>
+              <Image alt={contestInfo?.title ?? ''} src={contest.image || '/assets/images/contest.png'} width={600} height={0} className="w-full bg-cover" />
+            </div>
           </div>
-          <div className='bg-white pb-10'>
+          <div className='bg-white pb-8 pl-6'>
             <h2 className={oneColumn ? "mt-3 h-16 text-xl " : "mt-3 ml-5 text-xl"}>{contestInfo?.title}</h2>
             <div className={oneColumn ? "mr-5 text-primary" : "mt-8 mx-auto text-primary w-11/12"}>
               <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />

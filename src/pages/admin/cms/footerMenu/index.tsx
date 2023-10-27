@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { GUARDS, LAYOUT } from '@/constants';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -109,10 +109,10 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
 
   return (
     <>
-        <div className="w-full text-right p-2">
-          <Button onClick={createPage} label={t('add_menu_item_btn')} classButton="w-36 text-white" />
-        </div>
-        <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
+      <div className="w-full text-right p-2">
+        <Button onClick={createPage} className="border border-solid border-blue-500">{t('add_menu_item_btn')}</Button>
+      </div>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={cmsMenuItems ?? []}
