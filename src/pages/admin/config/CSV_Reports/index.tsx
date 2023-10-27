@@ -11,8 +11,6 @@ import { type Cities } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import Link from 'next/link';
-import { Button } from '@mui/material';
 
 
 const ConfigSacks = () => {

@@ -276,7 +276,7 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
             disabled={!languageInputs[0]?.info.title || !!languageInputs[0]?.info.description || !visibilidad}
-            onClick={()=> console.log('gg')}
+            onClick={()=> toggleToast('click')}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
             {t('Create')}

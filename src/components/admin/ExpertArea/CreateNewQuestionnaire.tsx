@@ -2,7 +2,6 @@ import { useState } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import { useTranslations } from 'next-intl';
 import { Button, Checkbox, FormControlLabel, FormGroup, TextField } from '@mui/material';
-import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
@@ -55,6 +54,7 @@ console.log({title, active, type})
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
             disabled={!title}
+            onClick={() =>  toggleToast('click')}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
             {t('save')}

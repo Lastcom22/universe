@@ -157,7 +157,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
             disabled={!typeName || !languageInputs[0]?.info.title }
-            onClick={()=> console.log('click')}
+            onClick={()=> toggleToast('click')}
             className="border-solid border-blue-400 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
             {t('guard')}
