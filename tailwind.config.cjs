@@ -12,6 +12,7 @@ const config = {
         primary: '#1CAFB5',
         primaryDark: '#14777b',
         primaryDarker: '#0f585b',
+        ColorHeaderMetabo: '#222222',
         secondaryLight: '#ff4c17',
         secondary: '#ce3e13',
         secondaryDark: '#aa3411',
