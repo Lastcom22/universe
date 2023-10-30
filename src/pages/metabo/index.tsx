@@ -3,7 +3,7 @@ import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import { LAYOUT } from '@/constants';
 import Layout from "@/layout";
-import SelectAccount from "@/components/profile/Metabo";
+import SelectAccount from "@/components/profile/metabo/Metabo";
 
 function Page() {
   return <SelectAccount />
@@ -13,7 +13,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.metabo}>{page}</Layout>;
 };
 
-Page.messages = ['ExpertArea','Analytics','Pagination', ...Layout.messages];
+Page.messages = ['Pagination', ...Layout.messages];
 
 export default Page;
 

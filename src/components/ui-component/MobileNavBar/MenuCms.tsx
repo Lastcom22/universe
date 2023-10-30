@@ -17,7 +17,6 @@ function MobileNavBarCMS() {
   const [open, setOpen] = useState(false);
   const t = useTranslations(`Header`);
 
-  console.log(pages);
 
   return (
     <div className="p-l-0 w-full flex-1">
