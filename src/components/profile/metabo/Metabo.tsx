@@ -8,11 +8,11 @@ import FormControl from '@mui/material/FormControl';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
 
 const SelectAccount = () => {
-  const [age, setAge] = React.useState('');
+  const [account, setAccount] = React.useState('');
   const router = useRouter();
 
   const handleChange = (event: SelectChangeEvent) => {
-    setAge(event.target.value as string);
+    setAccount(event.target.value as string);
   };
 
   const newAccount = () => {
@@ -20,14 +20,15 @@ const SelectAccount = () => {
   };
 
   return (
-    <div className="flex items-center justify-center">
-      <div className="flex flex-col lg:flex-row">
+    <div className='w-full'>
+     
+      <div className="flex flex-col lg:flex-row lg:p-8 p-3">
         <div className="m-2 w-full rounded p-4 text-center shadow-md lg:w-full lg:p-16" style={{ backgroundColor: '#7fd0c8' }}>
-          <h2 className="mb-8 px-16">Choose an account</h2>
-          <Box sx={{ minWidth: 120 }}>
+          <h2 className="mb-8 px-10">Choose an account</h2>
+          <Box>
             <FormControl fullWidth>
-              <InputLabel id="demo-simple-select-label">Age</InputLabel>
-              <Select value={age} label="Age" onChange={handleChange} sx={{ backgroundColor: 'white' }}>
+              <InputLabel id="demo-simple-select-label">Account</InputLabel>
+              <Select value={account} label="Account" onChange={handleChange} sx={{ backgroundColor: 'white' }}>
                 <MenuItem value="">
                   <em>Select</em>
                 </MenuItem>
@@ -39,7 +40,7 @@ const SelectAccount = () => {
           </Box>
         </div>
         <div className="m-2 w-full rounded p-4 text-center shadow-md lg:w-full lg:p-16" style={{ backgroundColor: '#7fd0c8' }}>
-          <h2 className="mb-8 px-16" style={{ whiteSpace: 'nowrap' }}>
+          <h2 className="mb-5 " style={{ whiteSpace: 'nowrap' }}>
             Create a new account
           </h2>
           <button onClick={newAccount} className="mt-2 rounded bg-white px-4 py-2">
@@ -48,6 +49,7 @@ const SelectAccount = () => {
         </div>
       </div>
     </div>
+    
   );
 };
 

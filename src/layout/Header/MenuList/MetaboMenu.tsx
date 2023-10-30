@@ -12,12 +12,12 @@ export const ListMenu: menu[] = [
   {
     name: 'accounts',
     header: 'Accounts',
-    url: '/metabo/accounts'
+    url: '/metabo'
   },
   {
     name: 'sibling_accounts',
     header: 'Sibling Accounts',
-    url: 'metabo/sibling_accounts'
+    url: '/metabo/sibling_accounts'
   },
   {
     name: 'oauth_applications',

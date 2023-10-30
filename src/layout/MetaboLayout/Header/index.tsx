@@ -23,7 +23,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
           }}
         >
           <Box component={'span'} alignItems={'center'} justifyContent={'center'} sx={{ display: { xs: 'none', md: 'flex' }, flexGrow: 1 }}>
-            <Link href={'/admin'}>
+            <Link href={'/metabo'}>
               <Typography variant='h1' className='text-lg'>{'MetaBo'}</Typography>
             </Link>
           </Box>
