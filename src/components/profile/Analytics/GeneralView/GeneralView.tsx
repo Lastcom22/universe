@@ -51,7 +51,7 @@ const GeneralView = ({dateStart, dateEnd}: Props) => {
   console.log({timeDiff, pruere})
 
   if (isLoading) {
-    return '.....';
+    return <>.....</>;
   }
 
   let interval;
@@ -63,7 +63,7 @@ const GeneralView = ({dateStart, dateEnd}: Props) => {
     interval = 'month';
   }
 
-  function groupCommentsByInterval(userss: User[], interval: string) {
+  const groupCommentsByInterval = (userss: User[], interval: string) => {
     const groupedComments: GroupedComments = {};
 
     const startDate = new Date(DateStart); // Fecha de inicio

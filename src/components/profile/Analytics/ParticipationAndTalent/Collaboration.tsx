@@ -29,7 +29,7 @@ const Collaboration = () => {
   const { data: commentsData, isLoading: commentsIsLoading } = api.comment.getAll.useQuery();
 
   if (commentsIsLoading) {
-    return '.....';
+    return <>....</>;
   }
 
   let interval;

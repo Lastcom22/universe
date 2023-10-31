@@ -62,7 +62,7 @@ const TalentIndividual = () => {
                       {row.name}
                     </TableCell>
                     <TableCell align="right">{row.totalKarma}</TableCell>
-                    <TableCell align="right">{row.details?.country ?? ''}</TableCell>
+                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
                     <TableCell align="right">
                       <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
                         <MoreVertIcon />
@@ -97,7 +97,7 @@ const TalentIndividual = () => {
                       {row.name}
                     </TableCell>
                     <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.country ?? ''}</TableCell>
+                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
                     <TableCell align="right">
                       <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
                         <MoreVertIcon />
@@ -127,7 +127,7 @@ const TalentIndividual = () => {
                       {row.name}
                     </TableCell>
                     <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.country ?? ''}</TableCell>
+                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
                     <TableCell align="right">
                       <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
                         <MoreVertIcon />
