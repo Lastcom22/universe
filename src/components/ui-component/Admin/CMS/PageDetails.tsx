@@ -63,7 +63,7 @@ const PageDetails = ({
 				  id,
 				  title,
 				  path: path ?? undefined,
-				  type: type,
+				  type: 'COLLECTION',
 				  widgets: { id: widget.widgetId, content: widget?.content },
 				  action: 'UPD'
 				})

@@ -1,23 +1,43 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { Button } from '@mui/material';
-import Link from 'next/link';
+import { Button, Chip, Tooltip } from '@mui/material';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
+import HomeIcon from '@mui/icons-material/Home';
+import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { DataGridPremium, type GridColDef, useGridApiRef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
-import type { Page } from '@prisma/client';
+import DescriptionIcon from '@mui/icons-material/Description';
+import GridOnIcon from '@mui/icons-material/GridOn';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useGridApiRef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem
+} from '@mui/x-data-grid-premium';
+import type { Directory, Language, Page, pageToLanguage } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { type ReactElement } from 'react';
 import Admin from '..';
+import Link from 'next/link';
+import { api } from '@/utils/api';
 
-const AdminCms = ({ pages }: { pages: Page[] }) => {
+type prop = Page & {
+  pageInfo?: (pageToLanguage & { language: Language })[];
+  directory?: (Directory & { directoryPage: Page & { pageInfo?: (pageToLanguage & { language: Language })[]; } })[];
+};
+
+const AdminCms = ({ pages }: { pages: prop[] }) => {
   const t = useTranslations('AdminCms');
-  const router = useRouter()
+  const router = useRouter();
   const apiRef = useGridApiRef();
+  const deleteMutation = api.pages.deletePage.useMutation();
+
+  const { data: meUser } = api.users.me.useQuery();
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -27,44 +47,158 @@ const AdminCms = ({ pages }: { pages: Page[] }) => {
     }
   });
 
+  const doDelete = (id: string) => {
+    if (window.confirm(t('confrimDelete'))) {
+      deleteMutation.mutateAsync({ id: id })
+        .then(() => router.reload())
+        .catch((err) => console.log(err));
+    }
+  };
+
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
-      console.error(err)
-    })
-  }
+      console.error(err);
+    });
+  };
 
-  const columns: GridColDef[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+  const columns: GridColDef<prop>[] = [
+    { field: 'id', headerName: 'ID', width: 90, filterable: false, pinnable: true },
+    {
+      field: 'pageInfo',
+      headerName: t('translations'),
+      renderCell(params) {
+        const infoArray = params.row.pageInfo;
+        const chips = infoArray?.map((info, index) => <Chip key={index} label={info.language.name} color={'primary'} className="mr-2" />);
+
+        return <div>{chips}</div>;
+      }
+    },
+    {
+      field: 'type',
+      headerName: t('type'),
+      renderCell(params) {
+        const type = params.row.type;
+
+        if (type === 'DIRECTORY') {
+          return (
+            <div>
+              <Tooltip title={t('tooltipDirectory')}>
+                <FolderOpenIcon />
+              </Tooltip>
+            </div>
+          );
+        } else if (type === 'PAGE') {
+          return (
+            <Tooltip title={t('tooltipHome')}>
+              <HomeIcon />
+            </Tooltip>
+          );
+        } else if (type === 'COLLECTION') {
+          return (
+            <Tooltip title={t('tooltipCollection')}>
+              <GridOnIcon />
+            </Tooltip>
+          );
+        } else if (type === 'SIMPLE') {
+          return (
+            <Tooltip title={t('tooltipSimple')}>
+              <DescriptionIcon />
+            </Tooltip>
+          );
+        } else {
+          return null;
+        }
+      }
+    },
+    {
+      field: 'Anidado',
+      width: 260,
+      headerName: 'Anidar elemento en',
+      renderCell(params) {
+        if (params.row.directory) {
+          const pageInfo = params.row.directory[0]?.directoryPage.pageInfo;
+          const languageAbbreviation = meUser?.details?.language;
+
+          const name = pageInfo?.find((x) => x.language.abbreviation === languageAbbreviation)?.name || pageInfo ? pageInfo[0]?.name : '';
+
+          return (
+            <span>
+              <Link href={`/${params.row.directory[0]?.directoryPage.path || ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
+                {name}
+              </Link>
+            </span>
+          );
+        } else {
+          return null;
+        }
+      }
+    },
     {
       field: 'title',
-      headerName: 'Title'
+      width: 300,
+      headerName: t('title'),
+      renderCell(params) {
+        return (
+          <span>
+            <Link href={`/${params.row.path ?? ''}`} target='_blank' className="text-blue-700 hover:text-orange-500">
+              {params?.row.pageInfo?.find((x) => x.language.abbreviation === meUser?.details?.language)?.name ??
+                params?.row.pageInfo?.[0]?.name ??
+                ''}
+            </Link>
+          </span>
+        );
+      }
     },
     {
       field: 'createdAt',
-      headerName: 'Created At'
+      headerName: t('createdAt')
     },
     {
       field: 'updatedAt',
-      headerName: 'Updated At'
+      headerName: t('updatedAt')
     },
     {
       field: 'actions',
       type: 'actions',
-      headerName: 'Action',
-      getActions: (params) => [
-        <GridActionsCellItem showInMenu key={"edit"} label="Edit" onClick={redirect(`/admin/cms/edit/${params.id}`)} />
-      ]
+      headerName: t('actions'),
+      getActions: (params) => {
+        const actions = [
+          <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/update/${params.id}`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('delete')} onClick={() => doDelete(params.id as string)} />
+        ]
+        const pageAction = [
+          <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
+        ]
+        return params.row.type === 'PAGE' ? pageAction : actions
+      }
+
     }
   ];
 
+  const createPage = (page: string) => {
+    router.push(`/admin/cms/${page}`).catch((err) => {
+      console.error(err);
+    });
+  };
+
   return (
     <>
-      <div className='w-full text-right p-2'>
-        <Link href={`./cms/create`}>
-          <Button className="border border-solid border-blue-500">{t('add_page_btn')}</Button>
-        </Link>
+      <div className="w-full p-2 text-right">
+        <Button onClick={() => createPage('create')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_btn')}
+        </Button>
+        <Button onClick={() => createPage('create/pageDirectory')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_directory')}
+        </Button>
+        <Button onClick={() => createPage('create/pageCollection')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_collection')}
+        </Button>
+        <Button onClick={() => createPage('create/pageSimple')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_simple')}
+        </Button>
       </div>
-      <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
+      <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={pages ?? []}
@@ -86,20 +220,58 @@ const AdminCms = ({ pages }: { pages: Page[] }) => {
 export default AdminCms;
 AdminCms.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCms.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCms.messages);
 
-  const pages = await prisma.page.findMany()
+  const pages = await prisma.page.findMany({
+    where: {
+      active: true
+    },
+    include: {
+      directory: {
+        include: {
+          directoryPage: {
+            include: {
+              pageInfo: {
+                include: {
+                  language: true
+                }
+              }
+            }
+          }
+        }
+      },
+      pageInfo: {
+        include: {
+          language: true
+        }
+      }
+    }
+  });
 
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const formattedPages = pages.map((page) => ({
     ...page,
     createdAt: formatter.format(page.createdAt),
-    updatedAt: formatter.format(page.updatedAt)
+    updatedAt: formatter.format(page.updatedAt),
+    directory: page.directory.map((di) => ({
+      ...di,
+      directoryPage: {
+        ...di.directoryPage,
+        createdAt: formatter.format(di.directoryPage.createdAt),
+        updatedAt: formatter.format(di.directoryPage.updatedAt)
+      }
+
+
+    }))
   }));
 
   return {

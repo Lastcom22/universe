@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Widgets from '@/components/widgets';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -9,9 +11,13 @@ import type {
   Language,
   Page,
   PageItemToTranslation,
+  PageItemCollectionToTranslation,
   PageRepositoryCategory,
   PageRepositoryItem,
+  pageToLanguage,
+  PagesCollectionItems,
   PageRepositoryItemAttachment,
+  PageCollectionItemAttachment,
   PageRepositoryItemCategory,
   PageToWidget,
   RepositoryCategoryToTranslation,
@@ -27,17 +33,26 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faLink, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
+import ViewPageCollection from '@/components/ui-component/Admin/CMS/View/PageCollection';
+import ViewPageDirectory from '@/components/ui-component/Admin/CMS/View/PageDirectory';
+import ViewPageSimple from '@/components/ui-component/Admin/CMS/View/PageSimple';
 
 type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
   translations: (PageItemToTranslation & { lang: Language })[];
   categories: PageRepositoryItemCategory[];
 };
+type CollectionItemFull = PagesCollectionItems & {
+  attachments: PageCollectionItemAttachment[];
+  translations: (PageItemCollectionToTranslation & { lang: Language })[];
+};
 type PageCategory = PageRepositoryCategory & { translations: (RepositoryCategoryToTranslation & { lang: Language })[] };
 
 type FullPage = Page & {
   widgets: (PageToWidget & { widget: Widget })[];
   repositoryItems: RepositoryItemFull[];
+  pageInfo: pageToLanguage[];
+  PagesCollectionItems: CollectionItemFull[];
   categories: PageCategory[];
 };
 
@@ -124,9 +139,12 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
           </>
         )}
       </div>
-      <div className="bg-white shadow-md">
+      <div className=" pb-1">
         {page.type === 'REPOSITORY' && <RepositoryView slug={slug} repositoryItems={items} categories={page.categories} />}
         {page.type === 'PAGE' && <Widgets slug={slug} />}
+        {page.type === 'COLLECTION' && <ViewPageCollection page={page} />}
+        {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} />}
+        {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}
       </div>
     </div>
   );
@@ -134,9 +152,10 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
 
 export default CmsPage;
 
-CmsPage.messages = [...Layout.messages];
+CmsPage.messages = [...Layout.messages, 'Cms', 'Home'];
 CmsPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  const menu = page.props.page.menu;
+  return <Layout variant={menu ? 'main' : 'withoutMenu'}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -145,11 +164,33 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const page = await prisma.page.findFirstOrThrow({
     where: {
-      path: slug as string
+      path: slug as string,
+      active: true
     },
     include: {
       categories: {
         include: {
+          translations: {
+            include: {
+              lang: true
+            }
+          }
+        }
+      },
+      pageInfo: {
+        include: {
+          language: true,
+        }
+      },
+      PagesCollectionItems: {
+        where: {
+          active: true
+        },
+        orderBy: {
+          position: 'asc'
+        },
+        include: {
+          attachments: true,
           translations: {
             include: {
               lang: true
@@ -185,6 +226,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: page.createdAt.getTime(),
         updatedAt: page.updatedAt.getTime(),
         repositoryItems: page.repositoryItems.map((it) => {
+          return {
+            ...it,
+            createdAt: it.createdAt.getTime(),
+            updatedAt: it.updatedAt.getTime(),
+            attachments: it.attachments.map((at) => {
+              return { ...at, createdAt: at.createdAt.getTime(), updatedAt: at.updatedAt.getTime() };
+            })
+          };
+        }),
+        PagesCollectionItems: page.PagesCollectionItems.map((it) => {
           return {
             ...it,
             createdAt: it.createdAt.getTime(),

@@ -237,6 +237,9 @@ model Language {
   pageItems            PageItemToTranslation[]
   repositoryCategories RepositoryCategoryToTranslation[]
   footerItems          CmsFooterMenuItemTranslations[]
+  pages                pageToLanguage[]    
+  PageItemCollectionToTranslation       PageItemCollectionToTranslation[]
+
 }
 
 model IdeaTag {
@@ -625,12 +628,17 @@ model Widget {
 enum PageTypes {
   PAGE
   REPOSITORY
+  DIRECTORY
+  COLLECTION
+  SIMPLE
 }
 
 model Page {
   id    String  @id @default(cuid())
   title String
   path  String?
+
+  pageInfo        pageToLanguage[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
@@ -641,6 +649,92 @@ model Page {
   repositoryItems PageRepositoryItem[]
   categories      PageRepositoryCategory[]
   active            Boolean             @default(true)
+  menu              Boolean             @default(false)
+  email             Boolean             @default(false)
+  position          Int       @default(0)
+  image             String?
+
+  directory         Directory[]          @relation("directoryPage")
+  collectionPage    Directory[]          @relation("collectionPage")
+
+  PagesCollectionItems  PagesCollectionItems[]
+}
+
+model Directory {
+  directoryPage   Page @relation("collectionPage", fields: [pageColletionId], references: [id])
+  pageColletionId     String
+
+  collectionPage Page @relation("directoryPage", fields: [directoryId], references: [id])
+  directoryId  String
+  @@id([directoryId, pageColletionId])
+}
+
+enum ItemPageCollectionTypes {
+  MODAL
+  VIDEO
+  ARCHIVE
+  LINK
+  ARTICLE
+}
+
+model PagesCollectionItems {
+  id String @id @default(cuid())
+
+  image    String?
+  position Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  pageId String
+  page   Page   @relation(fields: [pageId], references: [id])
+
+  type ItemPageCollectionTypes @default(LINK)
+
+  openNewPage  Boolean             @default(false)
+
+  attachments  PageCollectionItemAttachment[]
+  translations PageItemCollectionToTranslation[]
+
+  active            Boolean             @default(true)
+}
+model PageItemCollectionToTranslation {
+  itemId   String
+  pageItem PagesCollectionItems @relation(fields: [itemId], references: [id])
+  langId   String
+  lang     Language           @relation(fields: [langId], references: [id])
+  title    String
+  body     String
+  url      String?
+
+  @@id([itemId, langId])
+}
+
+model PageCollectionItemAttachment {
+  id String @id @default(cuid())
+
+  name String
+  size String
+  type String
+  path String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  itemId String
+  item   PagesCollectionItems @relation(fields: [itemId], references: [id])
+}
+
+model pageToLanguage {
+  id                String  @id @default(cuid())
+  name              String
+  description       String
+
+  pageId String
+  page   Page   @relation(fields: [pageId], references: [id])
+
+  languageId String
+  language   Language @relation(fields: [languageId], references: [id])
 }
 
 enum PageRepositoryItemType {

@@ -5,7 +5,7 @@ import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Language, Page, Widget } from '@prisma/client';
+import type { Directory, Language, Page, Widget, pageToLanguage } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import React, { type ReactElement } from 'react';
@@ -13,6 +13,10 @@ import Admin from '../../';
 import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
 import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
+import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+import CollectionPageEdit, { type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
+import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
+import SimpleHtmlPageEdit from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 
 const EditPage = ({
   id,
@@ -21,23 +25,30 @@ const EditPage = ({
   widgets
 }: {
   id: string;
-  page: Page & { widgets: WidgetType[] } & Repository & { categories: FullRepositoryCategory[] };
+  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[]; directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[] } & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
   languages: Language[];
   widgets: Widget[];
 }) => {
   const t = useTranslations('AdminCms');
+  const translate = useLocalizeOrDefault();
 
+  const translated = translate<pageToLanguage & { language: Language; }>(page);
   return (
     <>
       <div>
-        <Link href={`.${id}/categories/create`}>
-          <Button className="border border-solid border-blue-500 bg-white">{t('category.create_category')}</Button>
-        </Link>
+        {page.type === 'REPOSITORY' && (
+          <Link href={`.${id}/categories/create`}>
+            <Button className="border border-solid border-blue-500 bg-white">{t('category.create_category')}</Button>
+          </Link>
+        )}
       </div>
       <div className="h-full min-h-fit w-full rounded bg-white p-5">
-        <h1 className='mb-10'>{page.title}</h1>
+        <h1 className='mb-10'>{translated?.name ?? page.title}</h1>
         {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
+        {page.type === 'COLLECTION' && <CollectionPageEdit page={page} id={id} languages={languages} />}
+        {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page} />}
+        {page.type === 'SIMPLE' && <SimpleHtmlPageEdit page={page} id={id} widgets={widgets} />}
       </div>
     </>
   );
@@ -59,6 +70,29 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
+      pageInfo: {
+        include: {
+          language: true
+        }
+      },
+      directory: {
+        include: {
+          directoryPage: {
+            include: {
+              pageInfo: true
+            }
+          }
+        }
+      },
+      PagesCollectionItems: {
+        where: {
+          active: true
+        },
+        include: {
+          attachments: true,
+          translations: true
+        }
+      },
       widgets: {
         include: {
           widget: true
@@ -101,7 +135,26 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: formatter.format(at.createdAt),
         updatedAt: formatter.format(at.updatedAt)
       }))
+    })),
+    PagesCollectionItems: page.PagesCollectionItems.map((item) => ({
+      ...item,
+      createdAt: formatter.format(item.createdAt),
+      updatedAt: formatter.format(item.updatedAt),
+      attachments: item.attachments.map((at) => ({
+        ...at,
+        createdAt: formatter.format(at.createdAt),
+        updatedAt: formatter.format(at.updatedAt)
+      }))
+    })),
+    directory: page.directory.map((item) => ({
+      ...item,
+      directoryPage: {
+        ...item.directoryPage,
+        createdAt: formatter.format(item.directoryPage.createdAt),
+        updatedAt: formatter.format(item.directoryPage.updatedAt),
+      }
     }))
+
   };
 
   return {

@@ -10,9 +10,18 @@ import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
 
+type LanguageInputInfo = {
+  languageId: string;
+  info: {
+    title: string | undefined;
+    description: string | undefined;
+  };
+};
+
 const CreatePage = () => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
+  const languageInputs: LanguageInputInfo[] = []
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
 
@@ -22,7 +31,9 @@ const CreatePage = () => {
     save
       .mutateAsync({
         title,
-        path: slug
+        path: slug,
+        type: 'PAGE',
+        pageInfo: languageInputs
       })
       .then(() => {
         router.back();

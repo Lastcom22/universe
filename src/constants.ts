@@ -1,13 +1,15 @@
 import { type ReactElement } from "react";
 
-export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'analytics'
+export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu' | 'analytics'
 
 export const LAYOUT = {
 	widgets: 'widgets',
 	main: 'main',
 	noauth: 'noauth',
+
 	minimal: 'minimal',
 	cms: 'cms',
+	withoutMenu: 'withoutMenu',
 	analytics: 'analytics'
 }
 
