@@ -79,7 +79,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        return localize<IdeaToLanguage & { language: Language }>(params.row).title;
+        return localize<IdeaToLanguage & { language: Language }>(params.row)?.title ?? '';
       }
     },
     {

@@ -136,6 +136,15 @@ const ProfileSection = () => {
                           }
                         />
                       </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText
+                          primary={
+                            <Link href={`/analytics`}>
+                              <Typography variant="body2">{t('ProfileSection.analytics')}</Typography>
+                            </Link>
+                          }
+                        />
+                      </ListItemButton>
                       {(userData?.categories.length ?? 0) > 0 && (
                         <ListItemButton>
                           <Link href={`/expert-area`}>
