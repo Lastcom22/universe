@@ -116,6 +116,15 @@
     "view_more_ideas": "Ver más ideas",
     "create_idea": "Crear una idea"
   },
+  "AbuseReport": {
+    "title": "Denunciar como inapropiado",
+    "description": "Selecciona el tipo de mal uso que has detectado y coméntanos brevemente por qué crees que es inapropiado.",
+    "type": "Tipo",
+    "descType": "Seleccione un tipo",
+    "reason": "Razon",
+    "send":"Enviar denuncia"
+
+  },
   "Ideas": {
     "filter_status": "Filtrar por estado",
     "description": "Explorar ideas",
