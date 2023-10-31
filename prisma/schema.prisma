@@ -742,6 +742,13 @@ enum PageRepositoryItemType {
   ATTACHMENT
 }
 
+model tagsItems {
+  id    String @id @default(cuid())
+  name  String @unique
+  item  PageRepositoryItem[] @relation("ItemToItemTag")
+}
+
+
 model PageRepositoryItem {
   id String @id @default(cuid())
 
@@ -755,6 +762,8 @@ model PageRepositoryItem {
   page   Page   @relation(fields: [pageId], references: [id])
 
   type PageRepositoryItemType @default(LINK)
+
+  tags    tagsItems[]           @relation("ItemToItemTag")
 
   attachments  PageRepositoryItemAttachment[]
   translations PageItemToTranslation[]

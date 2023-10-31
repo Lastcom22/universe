@@ -8,6 +8,7 @@ import HomeIcon from '@mui/icons-material/Home';
 import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import { getUserLocaleMessages } from '@/utils/messages';
 import DescriptionIcon from '@mui/icons-material/Description';
+import PhotoAlbumIcon from '@mui/icons-material/PhotoAlbum';
 import GridOnIcon from '@mui/icons-material/GridOn';
 import {
   DataGridPremium,
@@ -105,6 +106,12 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
               <DescriptionIcon />
             </Tooltip>
           );
+        }else if (type === 'REPOSITORY') {
+          return (
+            <Tooltip title={t('tooltipRepository')}>
+              <PhotoAlbumIcon />
+            </Tooltip>
+          );
         } else {
           return null;
         }
@@ -196,6 +203,9 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
         </Button>
         <Button onClick={() => createPage('create/pageSimple')} className="mx-2 border border-solid border-blue-500">
           {t('add_page_simple')}
+        </Button>
+        <Button onClick={() => createPage('create/pageRepository')} className="mx-2 border border-solid border-blue-500">
+          {t('add_page_Repository')}
         </Button>
       </div>
       <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600 }}>

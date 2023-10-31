@@ -1224,6 +1224,7 @@
     "tooltipHome": "Home Page",
     "tooltipCollection": "Collection Page",
     "tooltipSimple": "Simple Page",
+    "tooltipRepository": "Repository Page",
     "type":"Type",
     "YEAH": "YEAH",
     "pageName": "Page",
@@ -1243,6 +1244,7 @@
     "update_btn": "Update",
     "add_page_btn": "Add Page",
     "add_page_simple": "Add Page Simple",
+    "add_page_Repository": "Add Page Repository",
     "add_page_directory": "Add directory page",
     "add_page_collection": "Add collection page",
     "add_repository_item_btn": "Add repository item",
@@ -1319,6 +1321,7 @@
       "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
       "menu-item-NestedElement": "Nest Element in",
       "titleCollection": "Add Collection Page",
+      "titleRepository": "Add Repository Page",
       "modalDelete": {
         "messageDialog": "Are you sure to delete the image?",
         "textButton": "Confirm"
