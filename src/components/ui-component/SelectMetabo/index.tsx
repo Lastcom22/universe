@@ -9,10 +9,7 @@ export type typesSelectMetabo = {
   select?: boolean;
   onChange?: (value: string) => void;
   label: string;
-  items: {
-    value: string;
-    name: string;
-  }[];
+  items: string[];
 };
 
 const SelectMetabo = ({ value, onChange, items, label, select }: typesSelectMetabo) => {
@@ -36,8 +33,8 @@ const SelectMetabo = ({ value, onChange, items, label, select }: typesSelectMeta
           )}
 
           {items.map((it, i) => (
-            <MenuItem key={i} value={it.value}>
-              {it.name}
+            <MenuItem key={i} value={it}>
+              {it}
             </MenuItem>
           ))}
         </Select>
