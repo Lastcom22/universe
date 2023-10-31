@@ -7,6 +7,8 @@ import {
   FormLabel,
   Radio,
   RadioGroup,
+  Typography,
+  TextareaAutosize
 } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
@@ -107,6 +109,16 @@ const ViabilityTab = ({
           );
         })}
       </div>
+      <div className="my-5">
+          <Typography variant="subtitle1">{t("viabilityTab.Comments")}</Typography>
+          <TextareaAutosize
+            placeholder={t("viabilityTab.placeholderComment")}
+            className="min-h-66 w-full border border-solid border-gray-300 p-4"
+          />
+          <Typography variant="caption" display="block" gutterBottom>
+          {t("viabilityTab.descriptionComment")}
+          </Typography>
+        </div>
       {saving && <Loader />}
       <Button disabled={saving} label={t('save')} onClick={doAddRevision} />
     </div>

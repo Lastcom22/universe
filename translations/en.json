@@ -1138,6 +1138,13 @@
     }
   },
   "AdminExpertArea": {
+    "user":"Users",
+    "Votes": "Votes",
+    "Comments": "Comments",
+    "State": "Status",
+    "Authors": "Authors",
+    "Content": "Content",
+    "viewIdea": "See idea",
     "category": "Category",
     "general": "General",
     "viability_revision": "Viability Rev.",
@@ -1160,6 +1167,44 @@
     "total_score": "Total Score",
     "answers": "Answers",
     "status": "Status",
+    "general_module": {
+    "description-Categories": "You can change the category of the idea",
+    "description-status": "Evolve the idea in its life cycle",
+    "comment": "Add a comment",
+    "placeholderComment": "Write your comment here...",
+    "descriptionComment": "Add a comment to your status change assessment. Comments in the initial status of Received will not be recorded, it is It is necessary to evolve the status of the contribution to include a comment.",
+    "tags": "Tags",
+    "descriptionTags": "Press enter after adding",
+    "subtitleTags": "Add keywords, separated by commas, to make it easier to find your idea.",
+    "extrafield": "Test idea extra field"
+    },
+    "viabilityTab": {
+     "Comments": "Comments",
+     "placeholderComment":"Write your comment here...",
+     "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
+    },
+    "techTab": {
+      "Comments": "Comments",
+      "placeholderComment":"Write your comment here...",
+      "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
+     },
+     "commentHistoric": {
+      "commentsUser": "Comment the Users",
+      "Comments": "New comment",
+      "placeholderComment":"Write your comment here...",
+      "descriptionComment": "Comment visible by all users who can see the idea",
+      "save": "New comment"
+     },
+     "historicTab": {
+      "time1": "1 day ago",
+      "time2": "day ago",
+      "title": "History of idea management",
+      "historicCategory": "Historical categories",
+      "descripciónCategory": "The idea was created by the author within the category",
+      "by": "by",
+      "titleStatus": "Historical lifecycle state changes",
+      "descripciónStatus": "The idea was marked as"
+     },
     "grid": {
       "title": "Title",
       "category": "Category",

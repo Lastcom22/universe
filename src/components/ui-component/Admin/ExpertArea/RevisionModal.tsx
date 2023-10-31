@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { type AlertColor, Dialog, DialogContent, Tab, Tabs } from '@mui/material';
+import { type AlertColor, Dialog, DialogContent, DialogTitle, IconButton, Divider, Tab, Tabs } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 import TabPanel from '@/components/ui-component/TabPanel';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
 import type {
   Category,
@@ -26,7 +26,10 @@ import withSnackbar from '@/hoc/withSnackbar';
 import ViabilityTab from './ViabilityTab';
 import TechTab from './TechTab';
 import RevisionTab from './RevisionTab';
-import Button from '@/components/ui-component/Button';
+import InfoIdea from './InfoIdeas';
+import GeneralTab from './GeneralTab';
+import CommentHistoric from './CommentsHistoric'
+import Historic from './Historic';
 
 export type FormQuestion = ExpertFormQuestion & {
   form: ExpertForm & { questions: (ExpertFormQuestion & { fields: ExpertFormField[] })[] };
@@ -36,7 +39,7 @@ export type FullField = ExpertFormField & {
 };
 export type FullIdea = Idea & {
   category: Category;
-  comments: Comment[];
+  comments: Array<Comment & { user: User }>;
   ideaInfo: (IdeaToLanguage & {
     language: Language;
   })[];
@@ -49,73 +52,6 @@ export type FullIdea = Idea & {
     expertField: FullField;
     user: User;
   })[];
-};
-
-const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea, updateIdea: (idea: FullIdea) => void}) => {
-  const t = useTranslations('AdminExpertArea');
-  const { data: categories, isLoading: isLoadingCategories } = api.category.getAll.useQuery();
-  const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
-  const update = api.ideas.update.useMutation();
-  const [category, setCategory] = useState(idea?.categoryId ?? '');
-  const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
-  const [loading, setLoading] = useState(false)
-
-  useEffect(() => {
-    setCategory(idea?.categoryId ?? '');
-  }, [idea]);
-
-  const doSave = () => {
-    setLoading(true)
-    update.mutateAsync({
-      id: idea.id,
-      statusId: lifeCycle,
-      categoryId: category,
-      createdById: idea.createdById
-    })
-    .then(() => {
-      updateIdea({
-        ...idea, 
-        statusId: lifeCycle, 
-        status: lifeCycleData!.find((lcd) => lcd.id === lifeCycle)!,
-        categoryId: category,
-        category: categories!.find((ct) => ct.id === category)!
-      })
-    })
-    .catch((err) => {
-      console.log(err)
-    }).finally(() => {
-      setLoading(false)
-    })
-  }
-
-  return (
-    <>
-      <h2>{t('modify')}</h2>
-      <div>
-        {!isLoadingCategories && (
-          <SelectWithTitle
-            id="select-category"
-            value={category}
-            options={categories?.map((c) => ({ text: c.name, value: c.id })) ?? []}
-            label={t('category')}
-            onChange={(val) => setCategory(val)}
-          />
-        )}
-      </div>
-      <div>
-        {!isLoadingLifeCycle && (
-          <SelectWithTitle
-            id="select-status"
-            value={lifeCycle}
-            onChange={(val) => setLifeCycle(val)}
-            options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
-            label={t('status')}
-          />
-        )}
-      </div>
-      <Button disabled={loading} label={t('save')} onClick={doSave} />
-    </>
-  );
 };
 
 const RevisionModal = ({
@@ -135,18 +71,40 @@ const RevisionModal = ({
   const t = useTranslations('AdminExpertArea');
 
   const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
-
+  console.log(data)
   return (
     <Dialog
       open={open}
       fullWidth
-      maxWidth={'xl'}
+      disablePortal
+      maxWidth={'lg'}
       onClose={() => {
         setEvalutaionTab(0);
         setOpen(false);
       }}
     >
+      <DialogTitle sx={{ m: 0, p: 2 }}>
+        {data?.ideaInfo.map((info) => info.title) ?? ''}
+        <IconButton
+          aria-label="close"
+          onClick={() => {
+            setEvalutaionTab(0);
+            setOpen(false);
+          }}
+          sx={{
+            position: 'absolute',
+            right: 8,
+            top: 8,
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      </DialogTitle>
+      <Divider />
       <DialogContent>
+        {data && (
+          <InfoIdea idea={data} />
+        )}
         <Tabs value={evaluationTab} onChange={(_, val: number) => setEvalutaionTab(val)}>
           <Tab label={t('general')} />
           <Tab label={t('viability_revision')} />
@@ -188,13 +146,15 @@ const RevisionModal = ({
           {data && <RevisionTab idea={data} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={4}>
-          comment
+          {isLoading && <Loader />}
+          {data && <CommentHistoric idea={data} />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={5}>
-          historic
+          {isLoading && <Loader />}
+          {data && <Historic idea={data} />}
         </TabPanel>
       </DialogContent>
-    </Dialog>
+    </Dialog >
   );
 };
 

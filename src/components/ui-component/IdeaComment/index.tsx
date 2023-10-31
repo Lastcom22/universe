@@ -70,7 +70,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
   };
 
   const postComment = async ({ comment, isContribution }: { comment: string; isContribution: boolean }) => {
-    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id }).then((val)=>{sendNotifications(); return val}).then(()=>refetch())
+    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id, type: 'IDEA' }).then((val)=>{sendNotifications(); return val}).then(()=>refetch())
   };
 
   const handleSubmit = (e: React.SyntheticEvent) => {
