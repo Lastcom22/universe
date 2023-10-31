@@ -27,7 +27,7 @@ import { api } from '@/utils/api';
 
 type prop = Page & {
   pageInfo?: (pageToLanguage & { language: Language })[];
-  directory?: (Directory &{directoryPage: Page & {pageInfo?: (pageToLanguage & { language: Language })[];} })[];
+  directory?: (Directory & { directoryPage: Page & { pageInfo?: (pageToLanguage & { language: Language })[]; } })[];
 };
 
 const AdminCms = ({ pages }: { pages: prop[] }) => {
@@ -118,9 +118,9 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
         if (params.row.directory) {
           const pageInfo = params.row.directory[0]?.directoryPage.pageInfo;
           const languageAbbreviation = meUser?.details?.language;
-      
+
           const name = pageInfo?.find((x) => x.language.abbreviation === languageAbbreviation)?.name || pageInfo ? pageInfo[0]?.name : '';
-      
+
           return (
             <span>
               <Link href={`/${params.row.directory[0]?.directoryPage.path || ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
@@ -163,16 +163,16 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
       headerName: t('actions'),
       getActions: (params) => {
         const actions = [
-        <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/update/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'edit'} label={t('delete')} onClick={()=>doDelete(params.id as string)} />
+          <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/update/${params.id}`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('delete')} onClick={() => doDelete(params.id as string)} />
         ]
         const pageAction = [
           <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
         ]
         return params.row.type === 'PAGE' ? pageAction : actions
       }
-        
+
     }
   ];
 
@@ -262,15 +262,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     ...page,
     createdAt: formatter.format(page.createdAt),
     updatedAt: formatter.format(page.updatedAt),
-    directory: page.directory.map((di)=>({
+    directory: page.directory.map((di) => ({
       ...di,
       directoryPage: {
         ...di.directoryPage,
         createdAt: formatter.format(di.directoryPage.createdAt),
         updatedAt: formatter.format(di.directoryPage.updatedAt)
       }
-       
-   
+
+
     }))
   }));
 

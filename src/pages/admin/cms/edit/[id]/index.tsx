@@ -14,7 +14,7 @@ import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin
 import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import CollectionPageEdit, {type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
+import CollectionPageEdit, { type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
 import SimpleHtmlPageEdit from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 
@@ -25,28 +25,30 @@ const EditPage = ({
   widgets
 }: {
   id: string;
-  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[];  directory: (Directory & {directoryPage: Page & {pageInfo: (pageToLanguage & { language: Language })[]}} )[]} & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
+  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[]; directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[] } & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
   languages: Language[];
   widgets: Widget[];
 }) => {
   const t = useTranslations('AdminCms');
   const translate = useLocalizeOrDefault();
 
-const translated = translate<pageToLanguage & {language: Language;}>(page);
+  const translated = translate<pageToLanguage & { language: Language; }>(page);
   return (
     <>
       <div>
-        <Link href={`.${id}/categories/create`}>
-          <Button className="border border-solid border-blue-500 bg-white">{t('category.create_category')}</Button>
-        </Link>
+        {page.type === 'REPOSITORY' && (
+          <Link href={`.${id}/categories/create`}>
+            <Button className="border border-solid border-blue-500 bg-white">{t('category.create_category')}</Button>
+          </Link>
+        )}
       </div>
       <div className="h-full min-h-fit w-full rounded bg-white p-5">
         <h1 className='mb-10'>{translated?.name ?? page.title}</h1>
         {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
         {page.type === 'COLLECTION' && <CollectionPageEdit page={page} id={id} languages={languages} />}
-        {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page}  />}
-        {page.type === 'SIMPLE' && <SimpleHtmlPageEdit page={page} id={id} widgets={widgets}/>}
+        {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page} />}
+        {page.type === 'SIMPLE' && <SimpleHtmlPageEdit page={page} id={id} widgets={widgets} />}
       </div>
     </>
   );
@@ -86,7 +88,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         where: {
           active: true
         },
-        include:{
+        include: {
           attachments: true,
           translations: true
         }

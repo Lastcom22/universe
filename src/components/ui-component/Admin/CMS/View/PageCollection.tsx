@@ -34,11 +34,11 @@ const ViewPageCollection = ({ page, getLanguageId }: { page: FullPage } & WithLa
 
   return (
     <div>
-      <div className="bg-gray-200 p-4">
-        <h2 className="mb-4 text-2xl font-bold"> {parse(info?.name ?? '')}</h2>
-        <Divider className='my-6'/>
-        <Image src={page.image ?? ''} width={500} height={500} alt="Descripción de la imagen" className="mx-auto my-auto" />
-        <div className="my-5">{parse(info?.description ?? '')}</div>
+      <div className=" p-4">
+        <h2 className="mb-4 text-2xl"> {parse(info?.name ?? '')}</h2>
+        <Divider className='my-6' />
+        <Image src={page.image ?? ''} width={1280} height={350} alt="Descripción de la imagen" className="mx-auto my-auto h-96 object-contain" />
+        <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
       <div className="flex flex-wrap">
         {page.PagesCollectionItems.map((item) => (

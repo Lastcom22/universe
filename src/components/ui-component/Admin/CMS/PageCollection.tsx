@@ -55,7 +55,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
 
   const doRemove = (id: string) => {
     const shouldDelete = window.confirm(t('confirmDeleteItems'));
-  
+
     if (shouldDelete) {
       setLoading(true);
       deleteMutation
@@ -69,7 +69,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
         });
     }
   };
-  
+
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
@@ -196,7 +196,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
           onClick={() => {
             router.push(`/${page.path}`).catch((err) => console.log(err));
           }}
-          className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
+          className="mb-5 mr-2 border border-solid bg-blue-500 text-white"
         >
           {t('see')}{' '}
         </Button>
@@ -214,11 +214,11 @@ const CollectionPageEdit = ({
   id: string;
   languages: Language[];
   page: Page &
-    ItemCollection & {
-      categories: FullRepositoryCategory[];
-      pageInfo: (pageToLanguage & { language: Language })[];
-      directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
-    };
+  ItemCollection & {
+    categories: FullRepositoryCategory[];
+    pageInfo: (pageToLanguage & { language: Language })[];
+    directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
+  };
 } & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();

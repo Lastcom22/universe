@@ -23,15 +23,15 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
 
   return (
     <div>
-      <Link href={info?.url ?? ''} target={item.openNewPage ? "_blank": '_parent'}>
-        <Card sx={{ maxWidth: 245 }} className="my-8">
+      <Link href={info?.url ?? ''} target={item.openNewPage ? "_blank" : '_parent'}>
+        <Card sx={{ maxWidth: 245 }} className="my-8 h-72">
           <CardActionArea>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div className="border-solid-1 absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
-                <FontAwesomeIcon icon={faLink as IconProp} size="lg" onClick={() => console.log('ddd')} />
+                <FontAwesomeIcon icon={faLink as IconProp} size="lg" />
               </div>
-              <CardMedia component="img" image={item.image ?? '/assets/images/FileDefault.jpg'} alt="green iguana" />
-              <CardContent className="z-10 mt-[-23px] bg-zinc-50">
+              <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green iguana" />
+              <CardContent className="z-10 ">
                 <Typography gutterBottom variant="h6" component="div">
                   {parse(info?.title ?? '')}
                 </Typography>

@@ -51,7 +51,7 @@ type PageCategory = PageRepositoryCategory & { translations: (RepositoryCategory
 type FullPage = Page & {
   widgets: (PageToWidget & { widget: Widget })[];
   repositoryItems: RepositoryItemFull[];
-  pageInfo:pageToLanguage[];
+  pageInfo: pageToLanguage[];
   PagesCollectionItems: CollectionItemFull[];
   categories: PageCategory[];
 };
@@ -139,12 +139,12 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
           </>
         )}
       </div>
-      <div className="bg-white shadow-md pb-1">
+      <div className=" pb-1">
         {page.type === 'REPOSITORY' && <RepositoryView slug={slug} repositoryItems={items} categories={page.categories} />}
         {page.type === 'PAGE' && <Widgets slug={slug} />}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} />}
-        {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug}/>}
+        {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}
       </div>
     </div>
   );
@@ -155,7 +155,7 @@ export default CmsPage;
 CmsPage.messages = [...Layout.messages, 'Cms', 'Home'];
 CmsPage.getLayout = function getLayout(page: ReactElement) {
   const menu = page.props.page.menu;
-  return <Layout variant={menu ? 'main': 'withoutMenu'}>{page}</Layout>;
+  return <Layout variant={menu ? 'main' : 'withoutMenu'}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
