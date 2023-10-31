@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useState, type ReactElement } from 'react';
 import Admin from '../..';
+import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 
 const CreateQuestionField = ({ id }: { id: string }) => {
   const t = useTranslations('AdminConfig');
@@ -42,10 +43,11 @@ const CreateQuestionField = ({ id }: { id: string }) => {
 
   return (
     <>
-      <div className="w-full bg-white" style={{ height: 800 }}>
-        <TextField required label={t('name')} value={name} onChange={(ev) => setName(ev.target.value)} />
-        <TextField label={t('weight')} type={'number'} value={weight} onChange={(ev) => setWeight(parseInt(ev.target.value))} />
-        <Button classButton="text-white" label={t('add_new_question')} onClick={doCreate} disabled={!name} />
+       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+       <ArticleWithTitle title={t('addOptions')} />
+        <TextField className='my-4 w-full' required label={t('name')} value={name} onChange={(ev) => setName(ev.target.value)} />
+        <TextField className='my-4 w-full'label={t('weight')} type={'number'} value={weight} onChange={(ev) => setWeight(parseInt(ev.target.value))} />
+        <Button classButton="text-white" label={t('save_tag')} onClick={doCreate} disabled={!name} />
         {loading && <Loader />}
       </div>
     </>

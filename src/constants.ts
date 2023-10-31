@@ -1,6 +1,6 @@
 import { type ReactElement } from "react";
 
-export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu'
+export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu' | 'analytics'
 
 export const LAYOUT = {
 	widgets: 'widgets',
@@ -9,7 +9,8 @@ export const LAYOUT = {
 
 	minimal: 'minimal',
 	cms: 'cms',
-	withoutMenu: 'withoutMenu'
+	withoutMenu: 'withoutMenu',
+	analytics: 'analytics'
 }
 
 export interface Props {
@@ -22,6 +23,7 @@ export const GUARDS = {
 	CMS: "cms",
 	BACKOFFICE: "backoffice",
 	ADMIN: "admin",
-	AUTH: "auth"
+	AUTH: "auth",
+	Analytics: 'analytics'
 
 } 

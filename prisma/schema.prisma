@@ -216,6 +216,8 @@ model Comment {
   ideaId String
   idea   Idea   @relation(fields: [ideaId], references: [id])
 
+  type String @default("IDEA")
+
   createdAt DateTime @default(now())
   active            Boolean             @default(true)
 }
@@ -878,6 +880,14 @@ model CmsMenuItemTranslations {
 enum ExpertFormType {
   VIABILITY
   TECH
+}
+
+enum IdeaEvaluationComment {
+  IDEA
+  GENERAL
+  VIABILITY
+  TECH
+  REVISION
 }
 
 // this model won't have a create, due to the form only being created in the seed

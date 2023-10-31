@@ -63,29 +63,29 @@ const ProfileSection = () => {
   return (
     <>
       <div className="relative w-max">
-        <div className="absolute right-0 pt-4 pr-2 -top-0">
+        <div className="absolute right-0 pt-4 pr-2 sm:top-0 bottom-2">
           <FontAwesomeIcon
             icon={faBell as IconProp}
             className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
             onClick={OnclickNotifications}
             size="lg"
           />
-            <>
-             {notificationsCount > 0 && (<div className="absolute top-4 left-5 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>)} 
-              <Collapse
-                orientation="vertical"
-                in={openNotifications}
-                timeout="auto"
-                className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
-              >
-                <WidgetNotificationList notifications={notifications} callback={() => {
-                  refetch().catch((err) => {
-                    console.error(err)
-                  })
-                  setOpenNotifications(false)
-                }} />
-              </Collapse>
-            </>
+          <>
+            {notificationsCount > 0 && (<div className="absolute top-4 left-5 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>)}
+            <Collapse
+              orientation="vertical"
+              in={openNotifications}
+              timeout="auto"
+              className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
+            >
+              <WidgetNotificationList notifications={notifications} callback={() => {
+                refetch().catch((err) => {
+                  console.error(err)
+                })
+                setOpenNotifications(false)
+              }} />
+            </Collapse>
+          </>
 
         </div>
       </div>
@@ -132,6 +132,15 @@ const ProfileSection = () => {
                           primary={
                             <Link href={`/admin`}>
                               <Typography variant="body2">{t('ProfileSection.admin-area')}</Typography>
+                            </Link>
+                          }
+                        />
+                      </ListItemButton>
+                      <ListItemButton>
+                        <ListItemText
+                          primary={
+                            <Link href={`/analytics`}>
+                              <Typography variant="body2">{t('ProfileSection.analytics')}</Typography>
                             </Link>
                           }
                         />

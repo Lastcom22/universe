@@ -19,8 +19,8 @@ const pages: NavItemType = {
     {
       id: 'room',
       title: 'Rooms',
-      type:'collapse',
-      children:[
+      type: 'collapse',
+      children: [
         {
           id: 'accessrequest',
           title: 'Access Request',
@@ -82,9 +82,21 @@ const pages: NavItemType = {
 
     {
       id: 'config',
-      title: 'Configuraaaación',
+      title: 'config',
       type: 'collapse',
       children: [
+        {
+          id: 'Gbags',
+          title: 'Group of bags',
+          type: 'item',
+          url: '/admin/config/groupOfBags'
+        },
+        {
+          id: 'bags',
+          title: 'Bags',
+          type: 'item',
+          url: '/admin/config/bags'
+        },
         {
           id: 'cities',
           title: 'Cities',
@@ -92,10 +104,34 @@ const pages: NavItemType = {
           url: '/admin/config/cities'
         },
         {
+          id: 'report_type',
+          title: 'Abuse report type',
+          type: 'item',
+          url: '/admin/config/abuseReportType'
+        },
+        {
+          id: 'reportedContent',
+          title: 'Reported content',
+          type: 'item',
+          url: '/admin/config/reportedContent'
+        },
+        {
+          id: 'Departments',
+          title: 'Departments',
+          type: 'item',
+          url: '/admin/config/departments'
+        },
+        {
           id: 'tags',
           title: 'Tags',
           type: 'item',
           url: '/admin/config/tags'
+        },
+        {
+          id: 'csv',
+          title: 'CSV Reports',
+          type: 'item',
+          url: '/admin/config/CSV_Reports'
         },
         {
           id: 'language',

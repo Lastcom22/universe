@@ -4,7 +4,7 @@ import { lazy } from 'react';
 import { MENULIST } from '@/menu-items';
 import { type MenuListVariant } from '@/menu-items/index';
 import { useTranslations } from 'next-intl';
-import MobileNavBar from '@/components/ui-component/MobileNavBar';
+import MobileNavBarCMS from '@/components/ui-component/MobileNavBar/MenuCms';
 
 
 const MenuList = lazy(() => import('@/layout/Header/MenuList'));
@@ -17,7 +17,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
       <div className="m-auto flex w-full">
 
         <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '10000vw', padding: 0 }}>
-          <MobileNavBar />
+          <MobileNavBarCMS />
         </Box>
         {/* logo */}
         <Box
