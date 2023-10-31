@@ -1,0 +1,97 @@
+import { GUARDS, LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { api } from '@/utils/api';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import Admin from '..';
+import { GridActionsCellItem, type GridRowParams, useGridApiRef } from '@mui/x-data-grid-premium';
+import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
+import { type Cities } from '@prisma/client';
+import Toolbar from '@/components/ui-component/Table/Toolbar';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/router';
+
+const ConfigAbuseReport = () => {
+  const t = useTranslations('AdminConfig.ConfigAbuseReport');
+  const cities = api.cities.getAll.useQuery();
+  const apiRef = useGridApiRef();
+  const initialState = useKeepGroupedColumnsHidden({
+    apiRef,
+    initialState: {}
+  });
+  const tId = t('fieldId');
+  const tType = t('feildType');
+  const tfeildElement = t('feildElement');
+  const tFeildStatus = t('feildStatus');
+  const tFeildManaged = t('feildManaged');
+  const tFeildReason = t('feildReason');
+  const tFeildComplaints = t('feildComplaints');
+  const tFeildAction = t('feildAction');
+  const deleteFn = api.cities.delete.useMutation();
+  const router = useRouter();
+
+  const columns: GridColDef[] = [
+    { field: 'id', headerName: tId, width: 90 },
+    {
+      field: 'type',
+      headerName: tType,
+      width: 90,
+      valueGetter(params: GridValueGetterParams<Cities>) {
+        return `${params.row.name ?? ''}`;
+      }
+    },
+    { field: 'feildElement', headerName: tfeildElement, width: 110 },
+    { field: 'latitude', headerName: tFeildStatus, width: 120 },
+    { field: 'longitudeM', headerName: tFeildManaged, width: 200 },
+    { field: 'longitude2', headerName: tFeildReason, width: 150 },
+    { field: 'longitude3', headerName: tFeildComplaints, width: 210 },
+    { field: 'actions', headerName: tFeildAction, type: 'actions',getActions(params) {
+      return [
+      <GridActionsCellItem 
+          showInMenu 
+          key={"delete"} 
+          label={t('delete')} 
+          onClick={() => {
+              const row = params.row as GridRowParams<Cities>
+              deleteFn.mutateAsync((row.id as string))
+              .then(()=> router.reload()).catch(err => console.log(err)) 
+            }} />
+      ]
+      },}
+  ];
+  const rows = cities.data;
+
+  return (
+    <>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+        <DataGridPremium
+          apiRef={apiRef}
+          rows={rows ?? []}
+          loading={cities.isLoading}
+          columns={columns}
+          initialState={initialState}
+          pagination
+          checkboxSelection
+          components={{ Toolbar: Toolbar }}
+        />
+      </div>
+    </>
+  );
+};
+
+export default ConfigAbuseReport;
+ConfigAbuseReport.messages = ['ConfigCities', ...Admin.messages, ...Layout.messages];
+ConfigAbuseReport.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, ConfigAbuseReport.messages);
+
+  return {
+    props: {
+      messages
+    }
+  };
+}

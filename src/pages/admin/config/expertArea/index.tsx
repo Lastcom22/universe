@@ -18,6 +18,8 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { type ReactElement } from 'react';
 import Admin from '..';
+import Link from 'next/link';
+import { Button } from '@mui/material';
 
 const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
   const apiRef = useGridApiRef();
@@ -81,6 +83,11 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
 
   return (
     <>
+     <div className="flex w-full justify-end">
+        <Link href={`./expertArea/create`}>
+          <Button className="border border-solid border-blue-500">{t('AddQuestions')}</Button>
+        </Link>
+      </div>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
         <DataGridPremium
           apiRef={apiRef}
