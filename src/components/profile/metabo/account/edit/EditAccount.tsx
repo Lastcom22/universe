@@ -280,7 +280,7 @@ const EditAccount = () => {
           <Grid item xs={12} md={6}>
             <Box>
               <div>
-                <SelectMetabo items={ValueBoolean} label="Lifecycle" value="true" />
+                <SelectMetabo items={ValueBoolean} label="style" value="true" />
                 <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">
                   Show the style and locales of other account. Use account name (mutua for example). Leave blank to use the account name
                 </p>
@@ -288,6 +288,8 @@ const EditAccount = () => {
             </Box>
           </Grid>
         </Grid>
+
+        {/*Login And Registration */}
 
         <div className="mb-4 mt-9 flex justify-center text-center">
           <h3>Login And Registration</h3>
@@ -302,7 +304,7 @@ const EditAccount = () => {
           <Grid item xs={12} md={6}>
             <Box>
               <div>
-                <SelectMetabo items={ValueBoolean} label="Lifecycle" value="true" />
+                <SelectMetabo items={ValueBoolean} label="Require" value="true" />
                 <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">
                   If true, the only things a user can view are the authentication, forgot_password or registration (if allowed) forms. When
                   false the user can browse the site but not generate contents. When partial, the user can browse also the home page
@@ -311,8 +313,6 @@ const EditAccount = () => {
             </Box>
           </Grid>
         </Grid>
-        
-       
         <Grid container spacing={2} className="my-5">
           <Grid item xs={12} md={3}>
             <Box>
@@ -322,7 +322,7 @@ const EditAccount = () => {
           <Grid item xs={12} md={6}>
             <Box>
               <div>
-                <SelectMetabo items={ValueBoolean} label="Lifecycle" value="true" />
+                <SelectMetabo items={ValueBoolean} label="with its email" value="true" />
                 <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">
                   If true, the only things a user can view are the authentication, forgot_password or registration (if allowed) forms. When
                   false the user can browse the site but not generate contents. When partial, the user can browse also the home page
@@ -341,7 +341,7 @@ const EditAccount = () => {
           <Grid item xs={12} md={6}>
             <Box>
               <div>
-                <SelectMetabo items={ValueBoolean} label="Lifecycle" value="true" />
+                <SelectMetabo items={ValueBoolean} label="Show complete" value="true" />
                 <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">
                 The identifier of the user across the front can be the login (login attribute) or the complete name (first_name and last_name attributes concatenation)
                 </p>
@@ -377,7 +377,7 @@ const EditAccount = () => {
           <Grid item xs={12} md={6}>
             <Box>
               <div>
-                <SelectMetabo items={ValueBoolean} label="Lifecycle" value="true" />
+                <SelectMetabo items={ValueBoolean} label="Authenticate" value="true" />
                 <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">
                 Display authentication, registration, forgot_password forms and content pages without top menu, top main buttons to create ideas, problems or rooms and footer
                 </p>
@@ -395,7 +395,7 @@ const EditAccount = () => {
           <Grid item xs={12} md={6}>
             <Box>
               <div>
-                <SelectMetabo items={ValueBoolean} label="Lifecycle" value="true" />
+                <SelectMetabo items={ValueBoolean} label="Force" value="true" />
                 <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">
                 This feature will force user to change his/her password if in his/her user account have the flag `required_password_changed` to `false`.
                 </p>
@@ -484,6 +484,63 @@ const EditAccount = () => {
           </Grid>
         </Grid>
 
+         {/*Login And Registration */}
+
+         <div className="mb-4 mt-9 flex justify-center text-center">
+          <h3>Abstract Concept</h3>
+        </div>
+
+        <Grid container spacing={2} className="my-5">
+          <Grid item xs={12} md={3}>
+            <Box>
+              <h6 className="mr-2 flex font-semibold text-sm text-right">Path for help link below categories select editing concepts:</h6>
+            </Box>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Box>
+            <div>
+                <TextAreaMetabo />
+                <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">Path for help link below categories select editing concepts. Ex: `/page/categories` (blank to deactivate)'.</p>
+              </div>
+            </Box>
+          </Grid>
+        </Grid>
+
+        <Grid container spacing={2} className="my-5">
+          <Grid item xs={12} md={3}>
+            <Box>
+              <h6 className="mr-2 flex font-semibold text-sm text-right">Intellectual rights available creating/editing concepts:</h6>
+            </Box>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Box>
+              <div>
+                <SelectMetabo items={ValueBoolean} label="creating/editing" value="true" />
+                <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">
+                Collect Intellectual rights creating/editing concepts
+                </p>
+              </div>
+            </Box>
+          </Grid>
+        </Grid>
+
+        <Grid container spacing={2} className="my-5">
+          <Grid item xs={12} md={3}>
+            <Box>
+              <h6 className="mr-2 flex font-semibold text-sm text-right">Allow contests:</h6>
+            </Box>
+          </Grid>
+          <Grid item xs={12} md={6}>
+            <Box>
+              <div>
+                <SelectMetabo items={ValueBoolean} label="creating/editing" value="true" />
+                <p className="mt-2 w-full text-gray-500 md:mt-0 md:w-[505px]">
+                With this option in the menu the users will be able to see the contest
+                </p>
+              </div>
+            </Box>
+          </Grid>
+        </Grid>
 
 
       </div>
