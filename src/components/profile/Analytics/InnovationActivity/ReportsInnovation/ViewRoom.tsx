@@ -130,7 +130,7 @@ const ViewRoom = () => {
                       {row.name}
                     </TableCell>
                     <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.country ?? ''}</TableCell>
+                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
                     <TableCell align="right">
                       <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
                         <MoreVertIcon />
