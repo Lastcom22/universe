@@ -1,0 +1,94 @@
+import { GUARDS, LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { prisma } from '@/server/db';
+import { getUserLocaleMessages } from '@/utils/messages';
+import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PageRepositoryCategory, PageRepositoryItem, PageRepositoryItemCategory } from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
+import React, { type ReactElement } from 'react';
+import Admin from '../../..';
+import UpdateItemArchiveRepository from '@/components/ui-component/Admin/CMS/UpdateItems/Repository/ArchiveItem/archive';
+
+const UpdatePage = ({
+    id,
+  items
+}: {
+    id: string;
+  items: PageRepositoryItem & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment; categories: PageRepositoryItemCategory & {category: PageRepositoryCategory}[] }
+}) => {
+
+  return (
+    <>
+        {items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} idItem={id}/>}
+       
+    </>
+  );
+};
+
+export default UpdatePage;
+
+UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+UpdatePage.getLayout = function getLayout(page: ReactElement) {
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+};
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, UpdatePage.messages);
+  const { id } = context.query;
+
+  const items = await prisma.pageRepositoryItem.findUniqueOrThrow({
+    where: {
+      id: id as string
+    },
+    include: {
+      attachments: true,
+      tags:true,
+      categories: {
+        include: {
+            category: {
+                include: {
+                    translations: {
+                        include: {
+                            lang: true
+                        }
+                    }
+                }
+            }
+        }
+      },
+      translations: {
+        include:{
+          lang: true
+        }
+      }
+    }
+  });
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const formattedItems = {
+    ...items,
+
+    createdAt: formatter.format(items?.createdAt),
+    updatedAt: formatter.format(items.updatedAt),
+    attachments: items.attachments.map((att)=>({
+      ...att,
+      createdAt: formatter.format(att?.createdAt),
+      updatedAt: formatter.format(att?.updatedAt)
+    })),
+    categories: {
+        ...items.categories,
+        category: items.categories.map((cat)=>({
+            ...cat,
+            createdAt: formatter.format(cat.category.createdAt),
+            updatedAt: formatter.format(cat.category.updatedAt)
+        }))
+    }
+  }
+  
+
+  return {
+    props: {
+      messages,
+      id,
+      items: formattedItems
+    }
+  };
+}

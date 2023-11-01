@@ -1320,6 +1320,7 @@
       "categoryTitle": "Category",
       "tagsTitle": "Tags",
       "TitleLink": "Crate item Link",
+      "editItemRepositoryArchive": "Edit Archived",
       "subtitleTag": "Add keywords, separated by commas, to make it easier to find your item.",
       "menu-item-image": "Image",
       "menu-item-archived": "archived",

@@ -132,7 +132,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
             label={t('view')}
             onClick={redirect(`../viewItemCollection/${params.id}/ArchiveView`)}
           />,
-          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`../update/${params.id}/UpdateItems`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`../update/${params.id}/itemsRepository`)} />,
           <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />
         ];
       }
