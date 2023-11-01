@@ -932,16 +932,16 @@ export const pageRouter = createTRPCRouter({
       await tx.pageItemCollectionToTranslation.deleteMany({ where: { itemId: input.id } });
     
       if (input.attachment && input.attachment.name) {
-        const existingDirectory = await tx.pageCollectionItemAttachment.findFirst({
+        const existingAttachment = await tx.pageCollectionItemAttachment.findFirst({
           where: {
             itemId: input.id,
           },
         });
     
-        if (existingDirectory) {
+        if (existingAttachment) {
           await tx.pageCollectionItemAttachment.update({
             where: {
-              id: existingDirectory.id
+              id: existingAttachment.id
             },
             data: {
               name: input.attachment.name,
@@ -964,6 +964,132 @@ export const pageRouter = createTRPCRouter({
       }
     
       await tx.pagesCollectionItems.update({
+        where: { id: input.id },
+        data: updatedItem,
+        include: { translations: true, attachments: true }
+      });
+    });
+  }),
+
+  updateItemRepository: protectedProcedure
+  .input(
+    z.object({
+      id: z.string(), 
+      position: z.number().optional(),
+      categoryId: z.string().optional(),
+      listToDeleteTags: z.array(z.string()),
+      listToAddTags: z.array(z.string()),
+      image: z.string().optional(),
+      type: z.enum([
+        PageRepositoryItemType.ATTACHMENT,
+        PageRepositoryItemType.LINK
+      ]),
+      openNewPage: z.boolean().optional(),
+      ShowInScialNetwoks: z.boolean().optional(),
+      attachment: z.object({
+        name: z.string(),
+        size: z.string(),
+        type: z.string(),
+        path: z.string()
+      }).optional(),
+      translations: z.array(
+        z.object({
+          languageId: z.string(),
+          info: z.object({
+            name: z.string().optional(),
+            description: z.string().optional(),
+            link: z.string().optional()
+          })
+        })
+      )
+    })
+  )
+  .mutation(async ({ ctx, input }) => {
+    const updatedItem = {
+      image: input.image,
+      position: input.position,
+      type: input.type,
+      tags: {
+        connectOrCreate: input.listToAddTags.map((t) => {
+          return {
+            where: { name: t },
+            create: { name: t }
+          };
+        }),
+        disconnect: input.listToDeleteTags?.map((t) => {
+          return { name: t };
+        })
+      },
+      openNewPage: input.openNewPage,
+      socialNetworks: input.ShowInScialNetwoks,
+
+      translations: {
+        createMany: {
+          data: input.translations.map((lang) => {
+            return {
+              langId: lang.languageId,
+              url: lang.info.link || '',
+              body: lang.info.description || '',
+              title: lang.info.name || ''
+            };
+          })
+        }
+      }
+    };
+    return ctx.prisma.$transaction(async (tx) => {
+      await tx.pageItemToTranslation.deleteMany({ where: { itemId: input.id } });
+
+
+      if(input.categoryId){
+        await tx.pageRepositoryItemCategory.deleteMany({
+          where: {
+            itemId: input.id
+          }
+        })
+  
+          await tx.pageRepositoryItemCategory.create({
+            data: {
+             categoryId: input.categoryId ?? '',
+             itemId: input.id ?? ''
+            }
+          })
+     
+      }
+
+    
+      if (input.attachment && input.attachment.name) {
+        const existingAttactment = await tx.pageRepositoryItemAttachment.findFirst({
+          where: {
+            itemId: input.id,
+          },
+        });
+    
+        if (existingAttactment) {
+          await tx.pageRepositoryItemAttachment.update({
+            where: {
+              id: existingAttactment.id
+            },
+            data: {
+              name: input.attachment.name,
+              size: input.attachment.size,
+              type: input.attachment.type,
+              path: input.attachment.path
+            }
+          });
+        } else {
+          await tx.pageRepositoryItemAttachment.create({
+            data: {
+              itemId: input.id,
+              name: input.attachment.name,
+              size: input.attachment.size,
+              type: input.attachment.type,
+              path: input.attachment.path
+            },
+          });
+        }
+      }
+    
+      await tx.pageRepositoryItem.update({
         where: { id: input.id },
         data: updatedItem,
         include: { translations: true, attachments: true }

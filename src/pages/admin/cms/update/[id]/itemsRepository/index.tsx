@@ -17,10 +17,8 @@ import Admin from '../../..';
 import UpdateItemArchiveRepository from '@/components/ui-component/Admin/CMS/UpdateItems/Repository/ArchiveItem/archive';
 
 const UpdatePage = ({
-  id,
   items
 }: {
-  id: string;
   items: PageRepositoryItem & {
     translations: (PageItemToTranslation & { language: Language })[];
     attachments: PageCollectionItemAttachment;
@@ -28,7 +26,7 @@ const UpdatePage = ({
     tags: tagsItems[];
   };
 }) => {
-  return <>{items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} idItem={id} />}</>;
+  return <>{items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} />}</>;
 };
 
 export default UpdatePage;

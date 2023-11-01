@@ -31,7 +31,7 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: { idItem: string, item: PageRepositoryItem & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment; tags: tagsItems[]; categories: PageRepositoryItemCategory & {category: PageRepositoryCategory}[] } } & WithLanguageProps & WithUploadFileProps) => {
+const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: PageRepositoryItem & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment; tags: tagsItems[]; categories: PageRepositoryItemCategory & {category: PageRepositoryCategory}[] } } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   const router = useRouter();
@@ -47,6 +47,9 @@ const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: 
   const [showInScialNetwoks, setShowInScialNetwoks] = useState(item.socialNetworks)
 
   const languageId = getLanguageId();
+
+  const [toAddTags, setToAddTags] = useState<string[]>([]);
+  const [deletedTags, setDeletedTags] = useState<string[]>([]);
 
   const { data: languageData } = api.language.getAll.useQuery();
 
@@ -81,7 +84,14 @@ const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: 
   }, [tagData]);
 
   const deleteTag = useCallback((val: string) => {
+    setDeletedTags((prev) => [...prev, val]);
     setAutoCompleteValueTag((autoCompleteValue) => autoCompleteValue.filter((filterTag) => val !== filterTag));
+  }, []);
+
+  const addTag = useCallback((val: string | string[]) => {
+    const newTags = !Array.isArray(val) ? [val] : val;
+    setToAddTags(newTags);
+    setAutoCompleteValueTag(newTags);
   }, []);
 
   const languageOptions = useMemo(() => {
@@ -135,7 +145,7 @@ const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: 
     setAnchorEl(null);
   };
 
-  const create = api.pages.addItemRepository.useMutation();
+  const Update = api.pages.updateItemRepository.useMutation();
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
@@ -162,10 +172,15 @@ const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: 
         )[0] ?? '';
     }
     if (withAttachments) {
-      create
+        const operationsTags = {
+            toDelete: deletedTags,
+            toAdd: toAddTags.filter((tag) => !deletedTags.includes(tag))
+          };
+      Update
         .mutateAsync({
-          pageId: '',
-          tags: autoCompleteValueTag,
+          id: item.id,
+          listToDeleteTags: operationsTags.toDelete,
+          listToAddTags: operationsTags.toAdd,
           categoryId: category,
           attachment: processedFile,
           position,
@@ -278,7 +293,7 @@ const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: 
           id="tags-of-ideas"
           value={autoCompleteValueTag}
           onChange={(event: SyntheticEvent, value: string | string[] | null) => {
-            setAutoCompleteValueTag(value as string[]);
+            addTag(value ?? []);
           }}
           multiple={true}
           onDelete={deleteTag}
@@ -300,7 +315,7 @@ const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: 
          <FormGroup>
           <FormControlLabel
             className="mt-4"
-            control={<Checkbox />}
+            control={<Checkbox checked={showInScialNetwoks} />}
             label={'¿Mostrar acciones para compartir en redes sociales?'}
             onChange={(e: any) => setShowInScialNetwoks(e.target.checked as boolean)}
           />
