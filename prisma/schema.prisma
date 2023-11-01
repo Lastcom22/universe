@@ -765,6 +765,10 @@ model PageRepositoryItem {
 
   tags    tagsItems[]           @relation("ItemToItemTag")
 
+  openNewPage  Boolean          @default(false)
+
+  socialNetworks  Boolean       @default(false)
+
   attachments  PageRepositoryItemAttachment[]
   translations PageItemToTranslation[]
   categories   PageRepositoryItemCategory[]

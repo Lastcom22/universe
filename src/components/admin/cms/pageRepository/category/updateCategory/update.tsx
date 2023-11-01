@@ -26,7 +26,6 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
   const [value, setValue] = useState(0);
 
   const router = useRouter();
-  console.log(category)
 
   const Update = api.pages.UpdateCategory.useMutation();
 

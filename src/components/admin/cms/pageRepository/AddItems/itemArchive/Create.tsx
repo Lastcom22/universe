@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -42,6 +42,8 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
   const [category, setCategory] = useState<string>('');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+
+  const [showInScialNetwoks, setShowInScialNetwoks] = useState(false)
 
   const languageId = getLanguageId();
 
@@ -159,7 +161,7 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
           categoryId: category,
           attachment: processedFile,
           position,
-          openNewPage: false,
+          ShowInScialNetwoks: showInScialNetwoks,
           type: 'ATTACHMENT',
           translations: languageInputs
         })
@@ -287,6 +289,14 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
           subtitle={t('subtitleimagen')}
         />
 
+         <FormGroup>
+          <FormControlLabel
+            className="mt-4"
+            control={<Checkbox />}
+            label={'¿Mostrar acciones para compartir en redes sociales?'}
+            onChange={(e: any) => setShowInScialNetwoks(e.target.checked as boolean)}
+          />
+        </FormGroup>
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
             disabled={!languageInputs[0]?.info.name || !languageInputs[0]?.info.description}

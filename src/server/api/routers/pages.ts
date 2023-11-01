@@ -433,6 +433,7 @@ export const pageRouter = createTRPCRouter({
           PageRepositoryItemType.LINK
         ]),
         openNewPage: z.boolean().optional(),
+        ShowInScialNetwoks: z.boolean().optional(),
         attachment: z.object({
           name: z.string(),
           size: z.string(),
@@ -469,6 +470,8 @@ export const pageRouter = createTRPCRouter({
           }:
           {}),
         pageId: input.pageId,
+        openNewPage: input.openNewPage,
+        socialNetworks: input.ShowInScialNetwoks,
         type: input.type,
         ...(input.attachment
           ? {
