@@ -76,6 +76,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
     },
     {
       field: 'type',
+      width: 80,
       headerName: t('type'),
       renderCell(params) {
         const type = params.row.type;
@@ -119,7 +120,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
     },
     {
       field: 'Anidado',
-      width: 260,
+      width: 100,
       headerName: 'Anidar elemento en',
       renderCell(params) {
         if (params.row.directory) {
@@ -158,10 +159,12 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
     },
     {
       field: 'createdAt',
+      width: 200,
       headerName: t('createdAt')
     },
     {
       field: 'updatedAt',
+      width: 200,
       headerName: t('updatedAt')
     },
     {

@@ -5,9 +5,33 @@ import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import { Chip, Dialog, Button, DialogActions, DialogContent, DialogTitle, Paper, Tab, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tabs, Tooltip } from '@mui/material';
+import {
+  Chip,
+  Dialog,
+  Button,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Paper,
+  Tab,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Tabs,
+  Tooltip
+} from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid-premium';
-import type { Page, PageRepositoryItem, PageRepositoryItemAttachment, PageItemToTranslation, Language, pageToLanguage } from '@prisma/client';
+import type {
+  Page,
+  PageRepositoryItem,
+  PageRepositoryItemAttachment,
+  PageItemToTranslation,
+  Language,
+  pageToLanguage
+} from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
@@ -21,10 +45,8 @@ import Image from 'next/image';
 export type Repository = Page & { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
 
 const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Repository; setLoading: (it: boolean) => void }) => {
-  
   const t = useTranslations('AdminCms');
   const router = useRouter();
-
 
   const deleteMutation = api.pages.removeItemCollection.useMutation();
 
@@ -50,7 +72,6 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
         });
     }
   };
-
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
@@ -83,7 +104,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
               <InsertLinkIcon />
             </Tooltip>
           );
-        } 
+        }
       }
     },
     {
@@ -102,7 +123,12 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
       headerName: 'Actions',
       getActions(params) {
         return [
-          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`../viewItemCollection/${params.id}/ArchiveView`)} />,
+          <GridActionsCellItem
+            showInMenu
+            key={'view'}
+            label={t('view')}
+            onClick={redirect(`../viewItemCollection/${params.id}/ArchiveView`)}
+          />,
           <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`../update/${params.id}/UpdateItems`)} />,
           <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />
         ];
@@ -119,7 +145,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
           }}
           className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
         >
-          {t('addFile')}{' '}
+          {t('addFile')}
         </Button>
         <Button
           onClick={() => {
@@ -127,8 +153,11 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
           }}
           className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
         >
-          {t('addLink')}{' '}
+          {t('addLink')}
         </Button>
+        <Link href={`${id}/categories/create`}>
+          <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white">{t('category.create_category')}</Button>
+        </Link>
         <Button
           onClick={() => {
             router.push(`/${page.path ?? ''}`).catch((err) => console.log(err));
@@ -180,11 +209,11 @@ const RepositoryCategories = ({
   };
 
   const columns: GridColDef[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 300, filterable: false, pinnable: true },
     {
       field: 'name',
       headerName: 'Category',
-      width: 200,
+      width: 400,
       filterable: false,
       pinnable: true,
       renderCell(params: GridRenderCellParams<PageRepositoryItem & { translations: PageItemToTranslation[] }>) {
@@ -210,8 +239,7 @@ const RepositoryCategories = ({
         <Dialog open={open} onClose={() => setOpen(false)}>
           <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
-          <DialogActions>
-          </DialogActions>
+          <DialogActions></DialogActions>
         </Dialog>
       )}
     </>
@@ -225,8 +253,11 @@ const RepositoryPageEdit = ({
 }: {
   id: string;
   languages: Language[];
-  page: Page & Repository &  { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] } & { pageInfo: (pageToLanguage & { language: Language })[];};
-}& WithLanguageProps) => {
+  page: Page &
+    Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] } & {
+      pageInfo: (pageToLanguage & { language: Language })[];
+    };
+} & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
 
@@ -238,12 +269,16 @@ const RepositoryPageEdit = ({
     <>
       <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
         <Tab label={t('content')} />
+        <Tab label={t('categories')} />
         <Tab label={t('details')} />
       </Tabs>
       <TabPanel value={tab} index={0}>
         <RepositoryContents page={page} setLoading={setLoading} id={id} />
       </TabPanel>
       <TabPanel value={tab} index={1}>
+        <RepositoryCategories page={page} setLoading={setLoading} id={id} />
+      </TabPanel>
+      <TabPanel value={tab} index={2}>
         <TableContainer component={Paper}>
           <Table aria-label="simple table">
             <TableHead>

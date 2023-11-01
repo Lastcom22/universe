@@ -1313,6 +1313,7 @@
       "checkboxMenuDesc": "This option will cause the ideation menu (Explore ideas, Contests, Rooms, etc.) to be displayed when you visit this page",
       "checkboxEmail": "Show it in mail",
       "addPage": "Save page",
+      "addCategory": "Save Category",
       "cancel": "Cancel",
       "menu-item-body": "Body",
       "menu-item-position": "Position",
@@ -1322,6 +1323,7 @@
       "menu-item-NestedElement": "Nest Element in",
       "titleCollection": "Add Collection Page",
       "titleRepository": "Add Repository Page",
+      "titleCategory": "Add Category in Page",
       "modalDelete": {
         "messageDialog": "Are you sure to delete the image?",
         "textButton": "Confirm"

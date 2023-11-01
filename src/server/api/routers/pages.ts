@@ -959,8 +959,10 @@ export const pageRouter = createTRPCRouter({
         pageId: z.string(),
         translations: z.array(
           z.object({
-            title: z.string(),
-            lang: z.string()
+            languageId: z.string(),
+            info: z.object({
+              name: z.string().optional()
+            })
           })
         )
       })
@@ -975,8 +977,8 @@ export const pageRouter = createTRPCRouter({
         input.translations.map((tr) => {
           return ctx.prisma.repositoryCategoryToTranslation.create({
             data: {
-              title: tr.title,
-              langId: tr.lang,
+              title: tr.info.name ?? '',
+              langId: tr.languageId,
               categoryId: category.id
             }
           });

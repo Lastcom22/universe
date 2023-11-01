@@ -1,13 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Button } from '@mui/material';
-import Link from 'next/link';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import type { Directory, Language, Page, Widget, pageToLanguage } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
-import { useTranslations } from 'next-intl';
 import React, { type ReactElement } from 'react';
 import Admin from '../../';
 import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
@@ -29,19 +26,12 @@ const EditPage = ({
   languages: Language[];
   widgets: Widget[];
 }) => {
-  const t = useTranslations('AdminCms');
+
   const translate = useLocalizeOrDefault();
 
   const translated = translate<pageToLanguage & { language: Language; }>(page);
   return (
     <>
-      <div>
-        {page.type === 'REPOSITORY' && (
-          <Link href={`.${id}/categories/create`}>
-            <Button className="border border-solid border-blue-500 bg-white">{t('category.create_category')}</Button>
-          </Link>
-        )}
-      </div>
       <div className="h-full min-h-fit w-full rounded bg-white p-5">
         <h1 className='mb-10'>{translated?.name ?? page.title}</h1>
         {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
