@@ -21,7 +21,7 @@ import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import UpdateItemArchiveRepoitoryInfo from './infoArchive';
-import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PageRepositoryCategory, PageRepositoryItem, PageRepositoryItemCategory } from '@prisma/client';
+import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PageRepositoryCategory, PageRepositoryItem, PageRepositoryItemCategory, tagsItems } from '@prisma/client';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -31,20 +31,20 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: { idItem: string, item: PageRepositoryItem & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment; categories: PageRepositoryItemCategory & {category: PageRepositoryCategory}[] } } & WithLanguageProps & WithUploadFileProps) => {
+const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: { idItem: string, item: PageRepositoryItem & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment; tags: tagsItems[]; categories: PageRepositoryItemCategory & {category: PageRepositoryCategory}[] } } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   const router = useRouter();
-  const [position, setPosition] = useState(0);
+  const [position, setPosition] = useState(item.position);
 
-  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
+  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(item.tags.map((tag)=> tag.name));
 
   const [value, setValue] = useState(0);
-  const [category, setCategory] = useState<string>('');
+  const [category, setCategory] = useState<string>(item.categories[0]?.category.id ?? '');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
-  const [showInScialNetwoks, setShowInScialNetwoks] = useState(false)
+  const [showInScialNetwoks, setShowInScialNetwoks] = useState(item.socialNetworks)
 
   const languageId = getLanguageId();
 
@@ -54,7 +54,14 @@ const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: 
 
   const { data: tagData } = api.pages.getAllTags.useQuery();
 
-  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([]);
+  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>(
+    item.translations.map((info) => {
+        return {
+          languageId: info.langId,
+          info: { name: info.title, description: info.body }
+        };
+      }) ?? ([] as LanguageInputInfo[])
+  );
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
 
@@ -258,6 +265,7 @@ const UpdateItemArchiveRepository = ({ idItem, item, getLanguageId, uploadFn }: 
 
         <SelectWithTitle
           title={t('categoryTitle')}
+          value={category}
           onChange={(val) => setCategory(val)}
           className="rounded-md border-2 px-4 focus:outline-none"
           id="Category-select"

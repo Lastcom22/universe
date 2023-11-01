@@ -2,33 +2,44 @@ import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PageRepositoryCategory, PageRepositoryItem, PageRepositoryItemCategory } from '@prisma/client';
+import type {
+  Language,
+  PageCollectionItemAttachment,
+  PageItemToTranslation,
+  PageRepositoryCategory,
+  PageRepositoryItem,
+  PageRepositoryItemCategory,
+  tagsItems
+} from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../../..';
 import UpdateItemArchiveRepository from '@/components/ui-component/Admin/CMS/UpdateItems/Repository/ArchiveItem/archive';
 
 const UpdatePage = ({
-    id,
+  id,
   items
 }: {
-    id: string;
-  items: PageRepositoryItem & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment; categories: PageRepositoryItemCategory & {category: PageRepositoryCategory}[] }
+  id: string;
+  items: PageRepositoryItem & {
+    translations: (PageItemToTranslation & { language: Language })[];
+    attachments: PageCollectionItemAttachment;
+    categories: PageRepositoryItemCategory & { category: PageRepositoryCategory }[];
+    tags: tagsItems[];
+  };
 }) => {
-
-  return (
-    <>
-        {items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} idItem={id}/>}
-       
-    </>
-  );
+  return <>{items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} idItem={id} />}</>;
 };
 
 export default UpdatePage;
 
 UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 UpdatePage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -41,22 +52,22 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     },
     include: {
       attachments: true,
-      tags:true,
+      tags: true,
       categories: {
         include: {
-            category: {
+          category: {
+            include: {
+              translations: {
                 include: {
-                    translations: {
-                        include: {
-                            lang: true
-                        }
-                    }
+                  lang: true
                 }
+              }
             }
+          }
         }
       },
       translations: {
-        include:{
+        include: {
           lang: true
         }
       }
@@ -65,24 +76,22 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const formattedItems = {
     ...items,
-
     createdAt: formatter.format(items?.createdAt),
     updatedAt: formatter.format(items.updatedAt),
-    attachments: items.attachments.map((att)=>({
+    attachments: items.attachments.map((att) => ({
       ...att,
       createdAt: formatter.format(att?.createdAt),
       updatedAt: formatter.format(att?.updatedAt)
     })),
-    categories: {
-        ...items.categories,
-        category: items.categories.map((cat)=>({
-            ...cat,
-            createdAt: formatter.format(cat.category.createdAt),
-            updatedAt: formatter.format(cat.category.updatedAt)
-        }))
-    }
-  }
-  
+    categories: items.categories.map((cat) => ({
+      ...cat,
+      category: {
+        ...cat.category,
+        createdAt: formatter.format(cat.category.createdAt),
+        updatedAt: formatter.format(cat.category.updatedAt)
+      }
+    }))
+  };
 
   return {
     props: {
