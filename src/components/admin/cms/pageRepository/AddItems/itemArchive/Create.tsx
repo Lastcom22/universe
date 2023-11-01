@@ -257,7 +257,6 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
 
         <SelectWithTitle
           title={t('categoryTitle')}
-          required={true}
           onChange={(val) => setCategory(val)}
           className="rounded-md border-2 px-4 focus:outline-none"
           id="Category-select"

@@ -152,7 +152,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
         </Button>
         <Button
           onClick={() => {
-            router.push(`../create/pageCollection/${id}/AddItemLink`).catch((err) => console.log(err));
+            router.push(`../create/pageRepository/${id}/addLink`).catch((err) => console.log(err));
           }}
           className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
         >
