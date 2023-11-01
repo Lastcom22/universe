@@ -8,7 +8,6 @@ import CreateRepositoryItem from '../repository/[item]';
 import React, { type ReactElement } from 'react';
 
 const CreatePage = ({ pageId }: { pageId: string }) => {
-  console.log(pageId)
   return <CreateCategory pageId={pageId} />;
 };
 

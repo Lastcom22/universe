@@ -947,9 +947,12 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      return ctx.prisma.pageRepositoryCategory.delete({
+      return ctx.prisma.pageRepositoryCategory.update({
         where: {
           id: input.id
+        },
+        data: {
+          active: false
         }
       });
     }),

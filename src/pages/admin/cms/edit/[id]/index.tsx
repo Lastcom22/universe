@@ -95,6 +95,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       categories: {
+        where: {
+          active: true
+        },
         include: {
           translations: {
             include: {
@@ -143,7 +146,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: formatter.format(item.directoryPage.createdAt),
         updatedAt: formatter.format(item.directoryPage.updatedAt),
       }
+    })),
+    categories: page.categories.map((cate)=> ({
+      ...cate,
+      createdAt: formatter.format(cate.createdAt),
+      updatedAt: formatter.format(cate.updatedAt)
     }))
+    
 
   };
 

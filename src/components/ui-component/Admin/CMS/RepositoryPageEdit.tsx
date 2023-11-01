@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
@@ -37,7 +40,6 @@ import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import InsertLinkIcon from '@mui/icons-material/InsertLink';
 import DescriptionIcon from '@mui/icons-material/Description';
-import PageDetails from './PageDetails';
 import type { WidgetType } from './SimplePageEdit';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -174,14 +176,16 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
 
 const RepositoryCategories = ({
   page,
-  setLoading
+  setLoading,
+  getLanguageId
 }: {
   id: string;
   page: Page & Repository & { categories: FullRepositoryCategory[] };
   setLoading: (it: boolean) => void;
-}) => {
-  const t = useTranslations();
+}& WithLanguageProps) => {
+  const t = useTranslations('AdminCms');
   const router = useRouter();
+  const LanguageId = getLanguageId();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState({ name: '', id: '' });
   const [action, setAction] = useState<'DEL' | null>(null);
@@ -202,22 +206,23 @@ const RepositoryCategories = ({
         });
     }
   };
-  const deleteRow = (itemId: string) => {
-    setSelected({ id: itemId, name: itemId });
+  const deleteRow = (itemId: string, name: string) => {
+    setSelected({ id: itemId, name: name });
     setAction('DEL');
     setOpen(true);
   };
 
   const columns: GridColDef[] = [
-    { field: 'id', headerName: 'ID', width: 300, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     {
       field: 'name',
       headerName: 'Category',
-      width: 400,
+      width: 300,
       filterable: false,
       pinnable: true,
       renderCell(params: GridRenderCellParams<PageRepositoryItem & { translations: PageItemToTranslation[] }>) {
-        return params.row.translations.length ? params.row.translations[0]?.title : '';
+        const info = params.row.translations.find((x) => x.langId === LanguageId)?.title ?? params.row.translations[0]?.title;
+        return info ?? '';
       }
     },
     {
@@ -235,7 +240,8 @@ const RepositoryCategories = ({
       type: 'actions',
       headerName: 'Actions',
       getActions(params) {
-        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string)} />];
+        const info = params.row.translations.find((x: { langId: string; }) => x.langId === LanguageId)?.title ?? params.row.translations[0]?.title;
+        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />];
       }
     }
   ];
@@ -249,7 +255,10 @@ const RepositoryCategories = ({
         <Dialog open={open} onClose={() => setOpen(false)}>
           <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
-          <DialogActions></DialogActions>
+          <DialogActions>
+          <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={doRemove}>{t('remove_repository_item_remove')}</Button>
+          <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={() => setOpen(false)}>{t('remove_repository_item_cancel')}</Button>
+          </DialogActions>
         </Dialog>
       )}
     </>
@@ -286,7 +295,7 @@ const RepositoryPageEdit = ({
         <RepositoryContents page={page} setLoading={setLoading} id={id} />
       </TabPanel>
       <TabPanel value={tab} index={1}>
-        <RepositoryCategories page={page} setLoading={setLoading} id={id} />
+        <RepositoryCategories page={page} setLoading={setLoading} id={id} getLanguageId={getLanguageId} />
       </TabPanel>
       <TabPanel value={tab} index={2}>
         <TableContainer component={Paper}>
