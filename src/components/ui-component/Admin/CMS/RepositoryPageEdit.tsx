@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
@@ -175,6 +176,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
 };
 
 const RepositoryCategories = ({
+  id,
   page,
   setLoading,
   getLanguageId
@@ -241,7 +243,7 @@ const RepositoryCategories = ({
       headerName: 'Actions',
       getActions(params) {
         const info = params.row.translations.find((x: { langId: string; }) => x.langId === LanguageId)?.title ?? params.row.translations[0]?.title;
-        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />];
+        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />,<GridActionsCellItem showInMenu key={'Update'} label="Update" onClick={() => router.push(`${id}/categories/${params.id}/update`).catch((err)=> console.log(err))} />];
       }
     }
   ];

@@ -956,6 +956,37 @@ export const pageRouter = createTRPCRouter({
         }
       });
     }),
+
+    UpdateCategory: protectedProcedure
+    .input(
+      z.object({
+        CategoryId: z.string(),
+        translations: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              name: z.string().optional()
+            })
+          })
+        )
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        await tx.repositoryCategoryToTranslation.deleteMany({ where: { categoryId: input.CategoryId } });
+    
+        for (const tr of input.translations) {
+          await tx.repositoryCategoryToTranslation.create({
+            data: {
+              title: tr.info.name ?? '',
+              langId: tr.languageId,
+              categoryId: input.CategoryId
+            }
+          });
+        }
+      });
+    }),
+
   createCategory: protectedProcedure
     .input(
       z.object({
