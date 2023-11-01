@@ -144,7 +144,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
       <div>
         <Button
           onClick={() => {
-            router.push(`../create/pageCollection/${id}/AddItemArchive`).catch((err) => console.log(err));
+            router.push(`../create/pageRepository/${id}/addArchive`).catch((err) => console.log(err));
           }}
           className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
         >
@@ -243,14 +243,14 @@ const RepositoryCategories = ({
       headerName: 'Actions',
       getActions(params) {
         const info = params.row.translations.find((x: { langId: string; }) => x.langId === LanguageId)?.title ?? params.row.translations[0]?.title;
-        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />,<GridActionsCellItem showInMenu key={'Update'} label="Update" onClick={() => router.push(`${id}/categories/${params.id}/update`).catch((err)=> console.log(err))} />];
+        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />,<GridActionsCellItem showInMenu key={'Update'} label="Edit" onClick={() => router.push(`${id}/categories/${params.id}/update`).catch((err)=> console.log(err))} />];
       }
     }
   ];
 
   return (
     <>
-      <div className="" style={{ height: 800 }}>
+      <div style={{ height: 800 }}>
         <DataGridPremium columns={columns} rows={page.categories} />
       </div>
       {action === 'DEL' && (
