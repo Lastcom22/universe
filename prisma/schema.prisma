@@ -777,9 +777,6 @@ model PageRepositoryItemCategory {
   categoryId String
   category   PageRepositoryCategory @relation(fields: [categoryId], references: [id])
 
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @default(now()) @updatedAt
-
   @@id([itemId, categoryId])
 }
 
@@ -789,6 +786,8 @@ model PageRepositoryCategory {
   pageId          String
   page            Page                              @relation(fields: [pageId], references: [id])
   repositoryItems PageRepositoryItemCategory[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @default(now()) @updatedAt
   active            Boolean             @default(true)
 }
 

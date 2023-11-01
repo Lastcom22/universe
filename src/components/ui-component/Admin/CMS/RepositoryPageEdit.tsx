@@ -221,6 +221,16 @@ const RepositoryCategories = ({
       }
     },
     {
+      field: 'createdAt',
+      width: 220,
+      headerName: t('createdAt')
+    },
+    {
+      field: 'updatedAt',
+      width: 220,
+      headerName: t('updatedAt')
+    },
+    {
       field: 'actions',
       type: 'actions',
       headerName: 'Actions',
