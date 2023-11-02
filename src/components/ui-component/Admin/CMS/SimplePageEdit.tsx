@@ -1,4 +1,3 @@
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import { Button } from '@mui/material';
 import Loader from '@/components/ui-component/Loader';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
@@ -12,6 +11,7 @@ import { useRouter } from 'next/router';
 import React, { useMemo, useState } from 'react';
 import PageDetails from './PageDetails';
 import { type Repository } from './RepositoryPageEdit';
+import type{ FullRepositoryCategory } from './PageSimpleHtml';
 
 export type WidgetType = PageToWidget & { widget: Widget };
 type PageType = Page & Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] };

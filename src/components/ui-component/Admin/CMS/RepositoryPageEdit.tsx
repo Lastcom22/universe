@@ -3,7 +3,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
@@ -44,6 +43,7 @@ import DescriptionIcon from '@mui/icons-material/Description';
 import type { WidgetType } from './SimplePageEdit';
 import Link from 'next/link';
 import Image from 'next/image';
+import type{ FullRepositoryCategory } from './PageSimpleHtml';
 
 export type Repository = Page & { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
 

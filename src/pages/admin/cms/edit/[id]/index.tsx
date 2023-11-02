@@ -9,11 +9,10 @@ import React, { type ReactElement } from 'react';
 import Admin from '../../';
 import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
 import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import CollectionPageEdit, { type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
-import SimpleHtmlPageEdit from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
+import SimpleHtmlPageEdit, {type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 
 const EditPage = ({
   id,

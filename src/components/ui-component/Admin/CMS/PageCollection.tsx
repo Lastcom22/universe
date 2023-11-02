@@ -2,7 +2,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import { Button, Tooltip } from '@mui/material';
 import parse from 'html-react-parser';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
@@ -37,6 +36,7 @@ import InsertLinkIcon from '@mui/icons-material/InsertLink';
 import VideoFileIcon from '@mui/icons-material/VideoFile';
 import Link from 'next/link';
 import Image from 'next/image';
+import type{ FullRepositoryCategory } from './PageSimpleHtml';
 
 export type ItemCollection = Page & { PagesCollectionItems: (PagesCollectionItems & { attachments: PageCollectionItemAttachment[] })[] };
 

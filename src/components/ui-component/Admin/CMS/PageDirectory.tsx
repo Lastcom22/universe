@@ -1,4 +1,3 @@
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import { Chip, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import TabPanel from '@/components/ui-component/TabPanel';
 import { Tab, Tabs } from '@mui/material';
@@ -8,6 +7,7 @@ import React, {  useState } from 'react';
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type Repository } from './RepositoryPageEdit';
+import {type FullRepositoryCategory } from './PageSimpleHtml';
 
 export type WidgetType = PageToWidget;
 type PageType = Page &
