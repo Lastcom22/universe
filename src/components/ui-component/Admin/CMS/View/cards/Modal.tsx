@@ -51,8 +51,8 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
       <Card sx={{ width: 215, height: 300 }} className="my-8">
         <CardActionArea onClick={handleClickOpen}>
           <div className="flex h-full items-center justify-center">
-            <div className="border-solid-1 absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
-              <FontAwesomeIcon icon={faNewspaper as IconProp} size="lg" />
+            <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
+              <FontAwesomeIcon icon={faNewspaper as IconProp} size="sm" />
             </div>
             <CardMedia component="img" image={item.image ?? '/assets/images/FileDefault.jpg'} alt="green iguana" className="object-cover" />
           </div>
@@ -70,8 +70,7 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
           sx={{
             position: 'absolute',
             right: 8,
-            top: 8,
-            color: (theme) => theme.palette.grey[500]
+            top: 8
           }}
         >
           <CloseIcon />

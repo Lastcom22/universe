@@ -26,7 +26,7 @@ const IdeaInfo = ({
 
   return (
     <>
-      <Collapse in={true} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4">
+      <Collapse in={true} timeout="auto" className="my-4 cursor-pointer rounded-lg py-1 px-4">
         <InputText
           title={t('title.title')}
           required={true}
