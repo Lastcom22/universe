@@ -4,7 +4,6 @@ import Admin from '@/pages/admin';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import CreateCategory from '@/components/admin/cms/pageRepository/category';
-import CreateRepositoryItem from '../repository/[item]';
 import React, { type ReactElement } from 'react';
 
 const CreatePage = ({ pageId }: { pageId: string }) => {
@@ -21,7 +20,7 @@ CreatePage.getLayout = function getLayout(page: ReactElement) {
   );
 };
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, CreateRepositoryItem.messages);
+  const messages = await getUserLocaleMessages(context, CreatePage.messages);
 
   const { id } = context.query;
 

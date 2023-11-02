@@ -1,4 +1,3 @@
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import TabPanel from '@/components/ui-component/TabPanel';
 import { Tab, Tabs } from '@mui/material';
@@ -13,6 +12,11 @@ import { useRouter } from 'next/router';
 import { DataGridPremium, GridActionsCellItem, type GridColDef } from '@mui/x-data-grid-premium';
 import { api } from '@/utils/api';
 import SelectWithTitle from '../../SelectWithTitle';
+import type { PageRepositoryCategory, RepositoryCategoryToTranslation } from '@prisma/client';
+
+type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
+export type FullRepositoryCategory = PageRepositoryCategory & { translations: TranslatedCategory[] };
+
 
 export type WidgetType = PageToWidget & { widget: Widget };
 type PageType = Page &

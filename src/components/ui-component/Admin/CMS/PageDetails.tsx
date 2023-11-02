@@ -63,7 +63,7 @@ const PageDetails = ({
 				  id,
 				  title,
 				  path: path ?? undefined,
-				  type: 'COLLECTION',
+				  type: 'PAGE',
 				  widgets: { id: widget.widgetId, content: widget?.content },
 				  action: 'UPD'
 				})
@@ -129,11 +129,10 @@ const PageDetails = ({
 			id="edit-cms-page-type"
 			options={[
 			  { text: 'Page', value: 'PAGE' },
-			  { text: 'Repository', value: 'REPOSITORY' }
 			]}
 			value={type}
 			onChange={(value) => {
-			  setType(value as 'PAGE' | 'REPOSITORY');
+			  setType(value as 'PAGE');
 			}}
 		  />
 		)}
