@@ -52,7 +52,9 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
   const [filters, setFilters] = useState<string[]>([]);
   const [filtersTags, setFiltersTags] = useState<string[]>([]);
 
-  const { data: tagData } = api.pages.getByPageTags.useQuery({PageId: page.id});
+  const { data: tagData } = api.pages.getByPageTags.useQuery({ PageId: page.id });
+
+  const { data: itemsData } = api.pages.getItemsRepository.useQuery({});
 
   const filterByCategory = (catId: string, action: 'ADD' | 'DEL' = 'ADD') => {
     let newFilters = filters;
@@ -61,11 +63,16 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
     } else {
       newFilters = [...filters, catId];
     }
-    setItems(
-      newFilters.length
-        ? page.repositoryItems.filter((ri) => ri.categories.filter((c) => newFilters.includes(c.categoryId)).length > 0)
-        : page.repositoryItems
-    );
+
+    if (filtersTags.length) {
+      setItems(newFilters.length ? page.repositoryItems.filter((ri) => ri.categories.filter((c) => newFilters.includes(c.categoryId)).length > 0): page.repositoryItems.filter((ri) => ri.tags.filter((c) => filtersTags.includes(c.id)).length > 0))
+    } else {
+      setItems(
+        newFilters.length
+          ? page.repositoryItems.filter((ri) => ri.categories.filter((c) => newFilters.includes(c.categoryId)).length > 0)
+          : page.repositoryItems
+      );
+    }
 
     setFilters(() => newFilters);
   };
@@ -77,16 +84,21 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
     } else {
       newFilters = [...filtersTags, tagId];
     }
-    setItems(
-      newFilters.length
-        ? page.repositoryItems.filter((ri) => ri.tags.filter((c) => newFilters.includes(c.id)).length > 0)
-        : page.repositoryItems
-    );
+
+    if (filters.length) {
+      setItems(newFilters.length ? items.filter((ri) => ri.tags.filter((c) => newFilters.includes(c.id)).length > 0) : page.repositoryItems.filter((ri) => ri.categories.filter((c) => filters.includes(c.categoryId)).length > 0));
+    } else {
+      setItems(
+        newFilters.length
+          ? page.repositoryItems.filter((ri) => ri.tags.filter((c) => newFilters.includes(c.id)).length > 0)
+          : page.repositoryItems
+      );
+    }
 
     setFiltersTags(() => newFilters);
   };
 
-
+  console.log(itemsData)
 
   const info = page.pageInfo[0];
   return (
@@ -104,15 +116,15 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
 
-      <div className="flex lg:flex-row flex-col">
-        <div className="w-full md:w-1/1">
-          <div className="grid w-full lg:grid-cols-3 lg:gap-3 grid-cols-1 gap-5 m-2">
+      <div className="flex flex-col lg:flex-row">
+        <div className="md:w-1/1 w-full">
+          <div className="m-2 grid w-full grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-3">
             {items.map((item) => (
               <RepositoryItemView item={item} slug={slug} key={item.id} />
             ))}
           </div>
         </div>
-        <div className="flex ml-7 md:w-1/3">
+        <div className="ml-7 flex md:w-1/3">
           <div className="w-full">
             {page.categories.length > 0 && (
               <>
@@ -134,14 +146,10 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
                 <h2 className="mb-6 border-b-2 pb-3">{t('FilterTags')}</h2>
                 <ul className="mb-10 flex gap-2">
                   {tagData?.map((tag) => {
-                    const filtered = filters.includes(tag.id);
+                    const filtered = filtersTags.includes(tag.id);
                     return (
                       <li key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
-                        <Chip
-                          clickable
-                          label={tag.name}
-                          color={filtered ? 'primary' : 'default'}
-                        />
+                        <Chip clickable label={tag.name} color={filtered ? 'primary' : 'default'} />
                       </li>
                     );
                   })}
