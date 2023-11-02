@@ -89,6 +89,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       repositoryItems: {
+        where:{
+          active: true
+        },
         include: {
           attachments: true,
           translations: true

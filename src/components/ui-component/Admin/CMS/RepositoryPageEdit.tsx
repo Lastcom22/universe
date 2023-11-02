@@ -51,7 +51,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
   const t = useTranslations('AdminCms');
   const router = useRouter();
 
-  const deleteMutation = api.pages.removeItemCollection.useMutation();
+  const deleteMutation = api.pages.removeItemRepository.useMutation();
 
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
@@ -130,7 +130,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
             showInMenu
             key={'view'}
             label={t('view')}
-            onClick={redirect(`../viewItemCollection/${params.id}/ArchiveView`)}
+            onClick={redirect(`../viewItemRepository/${params.id}`)}
           />,
           <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`../update/${params.id}/itemsRepository`)} />,
           <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />

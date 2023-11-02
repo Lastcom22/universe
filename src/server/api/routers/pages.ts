@@ -806,6 +806,34 @@ export const pageRouter = createTRPCRouter({
       });
     }),
 
+    getAllItemRepository: protectedProcedure
+    .input(
+      z.object({
+        id: z.string().optional(),
+        path: z.string().optional()
+      })
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.pageRepositoryItem.findFirst({
+        where: {
+          OR: [{ id: input.id }]
+        },
+        include: {
+          translations: {
+            include: {
+              lang: true
+            }
+          },
+          attachments: true,
+          page: {
+            include: {
+              pageInfo: true
+            }
+          }
+        }
+      });
+    }),
+
   addItemCollection: protectedProcedure
     .input(
       z.object({
@@ -1118,6 +1146,22 @@ export const pageRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.pagesCollectionItems.update({
+        where: {
+          id: input.id
+        },
+        data: {
+          active: false
+        }
+      });
+    }),
+    removeItemRepository: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.pageRepositoryItem.update({
         where: {
           id: input.id
         },

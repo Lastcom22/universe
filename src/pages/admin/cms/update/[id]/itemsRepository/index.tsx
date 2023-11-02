@@ -15,6 +15,7 @@ import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../../..';
 import UpdateItemArchiveRepository from '@/components/ui-component/Admin/CMS/UpdateItems/Repository/ArchiveItem/archive';
+import UpdateItemLinkRepository from '@/components/ui-component/Admin/CMS/UpdateItems/Repository/LinkItem/linkItem';
 
 const UpdatePage = ({
   items
@@ -26,7 +27,11 @@ const UpdatePage = ({
     tags: tagsItems[];
   };
 }) => {
-  return <>{items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} />}</>;
+  return <>
+  {items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} />}
+  {items.type === 'LINK' && <UpdateItemLinkRepository item={items} />}
+  </>;
+
 };
 
 export default UpdatePage;
