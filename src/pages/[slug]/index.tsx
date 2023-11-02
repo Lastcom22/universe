@@ -19,7 +19,8 @@ import type {
   PageRepositoryItemCategory,
   PageToWidget,
   RepositoryCategoryToTranslation,
-  Widget
+  Widget,
+  tagsItems
 } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
@@ -31,6 +32,7 @@ import RepositoryView from '@/components/ui-component/Admin/CMS/View/PageReposit
 export type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
   translations: (PageItemToTranslation & { lang: Language })[];
+  tags: tagsItems[];
   categories: PageRepositoryItemCategory[];
 };
 type CollectionItemFull = PagesCollectionItems & {
@@ -127,6 +129,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         include: {
           attachments: true,
           categories: true,
+          tags: true,
           translations: {
             include: {
               lang: true

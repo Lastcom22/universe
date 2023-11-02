@@ -398,6 +398,24 @@ export const pageRouter = createTRPCRouter({
       return ctx.prisma.tagsItems.findMany();
     }),
 
+    getByPageTags: protectedProcedure
+    .input(
+      z.object({
+        PageId: z.string()
+      })
+    )
+    .query(({input, ctx }) => {
+      return ctx.prisma.tagsItems.findMany({
+        where: {
+          item: {
+            some: {
+              pageId: input.PageId
+            }
+          }
+        }
+      });
+    }),
+
     getCategoryItem: protectedProcedure
     .input(
       z.object({

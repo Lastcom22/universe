@@ -13,7 +13,8 @@ import type {
   PagesCollectionItems,
   RepositoryCategoryToTranslation,
   Widget,
-  pageToLanguage
+  pageToLanguage,
+  tagsItems
 } from '@prisma/client';
 import Image from 'next/image';
 import RepositoryItemView from './cards/Repository/CardItems';
@@ -21,9 +22,11 @@ import parse from 'html-react-parser';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
+import { api } from '@/utils/api';
 
 type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
+  tags: tagsItems[];
   translations: (PageItemToTranslation & { lang: Language })[];
   categories: PageRepositoryItemCategory[];
 };
@@ -42,11 +45,14 @@ export type FullPage = Page & {
 };
 
 const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory[]; page: FullPage }) => {
-  const t = useTranslations('');
+  const t = useTranslations('Cms');
 
   const localize = useLocalizeOrDefault();
   const [items, setItems] = useState<RepositoryItemFull[]>(page.repositoryItems);
   const [filters, setFilters] = useState<string[]>([]);
+  const [filtersTags, setFiltersTags] = useState<string[]>([]);
+
+  const { data: tagData } = api.pages.getByPageTags.useQuery({PageId: page.id});
 
   const filterByCategory = (catId: string, action: 'ADD' | 'DEL' = 'ADD') => {
     let newFilters = filters;
@@ -63,6 +69,25 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
 
     setFilters(() => newFilters);
   };
+
+  const filterByTags = (tagId: string, action: 'ADD' | 'DEL' = 'ADD') => {
+    let newFilters = filtersTags;
+    if (action === 'DEL') {
+      newFilters = filtersTags.filter((c) => c !== tagId);
+    } else {
+      newFilters = [...filtersTags, tagId];
+    }
+    setItems(
+      newFilters.length
+        ? page.repositoryItems.filter((ri) => ri.tags.filter((c) => newFilters.includes(c.id)).length > 0)
+        : page.repositoryItems
+    );
+
+    setFiltersTags(() => newFilters);
+  };
+
+
+
   const info = page.pageInfo[0];
   return (
     <>
@@ -91,7 +116,7 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
           <div className="w-full">
             {page.categories.length > 0 && (
               <>
-                <h2 className="mb-6 border-b-2 pb-3">{t('categories')}</h2>
+                <h2 className="mb-6 border-b-2 pb-3">{t('FilterCategory')}</h2>
                 <ul className="mb-10 flex gap-2">
                   {page.categories.map((cat) => {
                     const filtered = filters.includes(cat.id);
@@ -100,6 +125,21 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
                         <Chip
                           clickable
                           label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
+                          color={filtered ? 'primary' : 'default'}
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+                <h2 className="mb-6 border-b-2 pb-3">{t('FilterTags')}</h2>
+                <ul className="mb-10 flex gap-2">
+                  {tagData?.map((tag) => {
+                    const filtered = filters.includes(tag.id);
+                    return (
+                      <li key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
+                        <Chip
+                          clickable
+                          label={tag.name}
                           color={filtered ? 'primary' : 'default'}
                         />
                       </li>
