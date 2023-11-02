@@ -17,7 +17,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
-import React, { useState, useEffect, useMemo, useCallback, type BaseSyntheticEvent, type SyntheticEvent } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, type BaseSyntheticEvent, type SyntheticEvent, useRef } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
@@ -31,6 +31,8 @@ import type {
   PageRepositoryItemCategory,
   tagsItems
 } from '@prisma/client';
+import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
+import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -57,14 +59,25 @@ const UpdateItemLinkRepository = ({
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   const router = useRouter();
+
+  const dialogRef = useRef();
+
   const [position, setPosition] = useState(item.position);
 
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
 
+  const [uploadedImages, setUploadedImages] = useState<string[]>([...(item?.image ? [item.image] : [])]);
+
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
+  const openMenu = Boolean(anchorEl);
+
+  const [open, setOpen] = useState(false);
+
+  const [imagePath, setImagePath] = useState<string>('');
+
+  const [imagen, setImage] = useState<File[]>([]);
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(item.tags.map((tag) => tag.name));
 
@@ -170,7 +183,7 @@ const UpdateItemLinkRepository = ({
   const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
-  const handleClose = () => {
+  const handleCloseMenu = () => {
     setAnchorEl(null);
   };
 
@@ -180,16 +193,15 @@ const UpdateItemLinkRepository = ({
   };
 
   const create = api.pages.updateItemRepository.useMutation();
-  const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
     let withImageSuccess = true;
     let imageUrl = '';
 
-    if (img && img.length > 0) {
+    if (imagen && imagen.length > 0) {
       imageUrl =
         (
-          await uploadFn(img, () => {
+          await uploadFn(imagen, () => {
             withImageSuccess = false;
           })
         )[0] ?? '';
@@ -218,19 +230,60 @@ const UpdateItemLinkRepository = ({
     }
   };
 
+  const removeImgCallback = (imagePath: string) => {
+    setOpen(true);
+    setImagePath(imagePath);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const deleteImage = () => {
+    setUploadedImages((prev) => {
+      return prev.filter((it) => it !== imagePath);
+    });
+    setOpen(false);
+  };
+
   const onImageUpload = (e: BaseSyntheticEvent) => {
     const value = e.target.files as FileList;
 
     if (!value) return;
 
     const fileList = Array.from(value);
-    setImg(fileList);
+    setImage(fileList);
+    // Display the new and old images
+    const urlPromises = fileList.map((file) => {
+      return new Promise((res) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => {
+          res(reader?.result);
+        };
+      });
+    });
+    Promise.all(urlPromises)
+      .then((value) => {
+        setUploadedImages((prev) => {
+          return [...prev, ...(value as string[])];
+        });
+      })
+      .catch((err) => console.log(err));
   };
 
   const ITEM_HEIGHT = 48;
   console.log(languageInputs);
   return (
     <>
+    <ModalConfirmationDelete
+            ref={dialogRef}
+            open={open}
+            closeModal={handleClose}
+            onConfirm={deleteImage}
+            messageDialog={t('modalDelete.messageDialog')}
+            textButton={t('modalDelete.textButton')}
+          />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('TitleLinkUpdate')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
@@ -261,8 +314,8 @@ const UpdateItemLinkRepository = ({
           )}
           <Menu
             anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
+            open={openMenu}
+            onClose={handleCloseMenu}
             PaperProps={{
               style: {
                 maxHeight: ITEM_HEIGHT * 4.5,
@@ -301,14 +354,16 @@ const UpdateItemLinkRepository = ({
           onChange={(ev) => setPosition(parseInt(ev.target.value))}
         />
 
-        <TextFieldWithTitle
-          title={'Imagen'}
+         <InputFieldWithTitle
+          title={t('menu-item-image')}
           required={false}
           id="input-file-image-room"
           type={'file'}
-          inputProps={{ multiple: false, accept: ['image/*'] }}
           onChange={onImageUpload}
+          inputProps={{ multiple: false, accept: ['image/*'] }}
           subtitle={t('subtitleimagen')}
+          images={uploadedImages}
+          removeImgCallback={removeImgCallback}
         />
 
         <SelectWithTitle
