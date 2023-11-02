@@ -27,26 +27,27 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
     return <></>;
   }
   return (
-    <div className="flex justify-center">
-      <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+    <div className="w-full">
+      <div className="py-8">
+        <h1 className="relative mb-2 text-2xl font-semibold">
+          {notification?.name}{' '}
+          <FontAwesomeIcon
+            title={t('active')}
+            icon={notification?.active ? (faCheckSquare as IconProp) : (faTimesRectangle as IconProp)}
+            size="xs"
+            className="absolute right-0 top-0 mb-1 pl-4 text-green-500"
+          />
+        </h1>
+        <p className="mb-5">
+          <b>{t('code.title')}: </b>
+          {notification?.code}
+        </p>
+      </div>
+      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         {!isAllowed && <NotAuthorized />}
         {isAllowed && (
           <>
-            <div className="p-8">
-              <h1 className="relative mb-2 text-2xl font-semibold">
-                {notification?.name}{' '}
-                <FontAwesomeIcon
-                  title={t('active')}
-                  icon={notification?.active ? (faCheckSquare as IconProp) : (faTimesRectangle as IconProp)}
-                  size="xs"
-                  className="absolute right-0 top-0 mb-1 pl-4 text-green-500"
-                />
-              </h1>
-              <p className="mb-5">
-                <b>{t('code.title')}: </b>
-                {notification?.code}
-              </p>
-            </div>
+
             {notification?.info.map((x) => {
               return (
                 <div className="mb-4 mt-9 rounded-lg border p-4 shadow-lg" key={x.id}>
@@ -83,7 +84,7 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
         )}
       </div>
 
-      
+
     </div>
   );
 };

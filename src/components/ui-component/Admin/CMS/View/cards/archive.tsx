@@ -59,8 +59,8 @@ const ViewItemArchive = ({ page, languageId }: { page: props; languageId: string
         <Card sx={{ maxWidth: 245 }} className="my-8 h-72">
           <CardActionArea>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div className="border-solid-1 absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
-                <FontAwesomeIcon icon={getIconByFileType(typeFile as string)} size="lg" />
+              <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
+                <FontAwesomeIcon icon={getIconByFileType(typeFile as string)} size="sm" />
               </div>
               {typeFile === 'application/pdf' ? (
                 <PdfViewer pdf={pdf ?? ''} />

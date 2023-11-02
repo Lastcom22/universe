@@ -22,7 +22,7 @@ const TextAreaWithTitle = React.forwardRef(
     ref: React.ForwardedRef<HTMLTextAreaElement>
   ) => {
     return (
-      <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+      <div className={`my-5 w-full bg-white ${containerClassName ?? ''}`}>
         <TitleRequired id={id} title={title} required={required} />
         <TextareaAutosize
           minRows={rows}

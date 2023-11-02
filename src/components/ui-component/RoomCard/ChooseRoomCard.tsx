@@ -41,7 +41,7 @@ const RoomCardChoose = ({ room, getLanguageId }: { room: RoomProps, invitations?
             <div className="py-8 pl-3 mb-14">
                 <h3 className="text-secondary mb-5">{roomInfo?.name}</h3>
             </div>
-            <div className="text-sm grid border-t-slate-400 items-center bg-slate-100 py-4 px-4 absolute w-full bottom-0">
+            <div className="text-sm grid border-t-slate-400 items-center py-4 px-4 absolute w-full bottom-0">
                 {userSession && (
                     <div className="flex justify-center">
                         <Button classButton="text-white w-60" onClick={() => goToCreateIdea(room.id)} label={t("CardChoose.CreateIdea")} />

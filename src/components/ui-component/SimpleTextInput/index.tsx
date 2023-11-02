@@ -48,7 +48,7 @@ const SimpleTextInput = ({
   };
 
   return (
-    <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+    <div className={`my-5 w-full bg-white ${containerClassName ?? ''}`}>
       <TitleRequired id={id} title={title} required={required} />
       <ReactQuillDynamic
         modules={modules}

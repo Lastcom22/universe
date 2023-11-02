@@ -28,12 +28,12 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
         <Card sx={{ width: 215, height: 300 }} className="my-8 h-72">
           <CardActionArea>
             <div className="flex h-full items-center justify-center">
-              <div className="border-solid-1 absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
-                <FontAwesomeIcon icon={faVideo as IconProp} size="lg" />
+              <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border-2">
+                <FontAwesomeIcon icon={faVideo as IconProp} size="sm" />
               </div>
               <iframe width="560" height="150" src={`https://www.youtube.com/embed/${video ?? ''}`} frameBorder="0" allowFullScreen></iframe>
             </div>
-            <CardContent className="z-10 bg-zinc-50">
+            <CardContent className="z-10">
               <Typography gutterBottom variant="h6" component="div">
                 {parse(info?.title ?? '')}
               </Typography>
