@@ -432,7 +432,6 @@ export const pageRouter = createTRPCRouter({
             AND: z
               .array(
                 z.object({
-                  active: z.boolean().optional(),
                   tags: z
                     .object({
                       some: z
@@ -455,16 +454,27 @@ export const pageRouter = createTRPCRouter({
                         .optional()
                     })
                     .optional(),
-
                   type: z.enum([PageRepositoryItemType.ATTACHMENT, PageRepositoryItemType.LINK]).optional(),
-
                   translations: z
                     .object({
                       some: z
                         .object({
-                          title: z.object({
-                            contains: z.string().optional()
-                          })
+                          OR: z
+                          .array(
+                            z.object({
+                              title: z
+                                .object({
+                                  contains: z.string().optional()
+                                })
+                                .optional(),
+                                 body: z
+                                .object({
+                                  contains: z.string().optional()
+                                })
+                                .optional()
+                            })
+                          )
+                          .optional()
                         })
                         .optional()
                     })
@@ -473,14 +483,36 @@ export const pageRouter = createTRPCRouter({
               )
               .optional()
           })
+          .optional(),
+          sort: z
+          .object({
+            position: z.enum(['asc', 'desc']).optional(),
+            createdAt: z.enum(['asc', 'desc']).optional()
+          })
           .optional()
-      })
+      }).optional()
     )
     .query(({ input, ctx }) => {
       return ctx.prisma.pageRepositoryItem.findMany({
         take: input?.take ?? 100,
         skip: input?.skip ?? 0,
+        orderBy: input?.sort ?? undefined,
         where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
+     
+        include:{
+          attachments: true,
+          categories: {
+            include: {
+              category: true
+            }
+          },
+          translations: {
+            include:{
+              lang: true
+            }
+          },
+          tags: true
+        }
       });
     }),
 

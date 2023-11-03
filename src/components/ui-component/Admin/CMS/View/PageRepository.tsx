@@ -1,4 +1,10 @@
-import { Chip, Divider } from '@mui/material';
+/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable prefer-const */
+import { Chip, Divider, FormControl, InputLabel, MenuItem, Select, type SelectChangeEvent } from '@mui/material';
 import type {
   Language,
   Page,
@@ -11,6 +17,7 @@ import type {
   PageRepositoryItemCategory,
   PageToWidget,
   PagesCollectionItems,
+  Prisma,
   RepositoryCategoryToTranslation,
   Widget,
   pageToLanguage,
@@ -21,7 +28,13 @@ import RepositoryItemView from './cards/Repository/CardItems';
 import parse from 'html-react-parser';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import CircularProgress from '@mui/material/CircularProgress';
+import Box from '@mui/material/Box';
+import SearchIcon from '@mui/icons-material/Search';
+import IconButton from '@mui/material/IconButton';
+import Paper from '@mui/material/Paper';
+import InputBase from '@mui/material/InputBase';
+import React, { useEffect, useState } from 'react';
 import { api } from '@/utils/api';
 
 type RepositoryItemFull = PageRepositoryItem & {
@@ -44,37 +57,71 @@ export type FullPage = Page & {
   categories: PageCategory[];
 };
 
+type ItemsWhereInput = Prisma.PageRepositoryItemWhereInput;
+type SortItems = Prisma.PageRepositoryItemOrderByWithRelationInput;
+
+type Filter = {
+  AND: {
+    tags?: {
+      some: {
+        id: {
+          in: string[];
+        };
+      };
+    };
+    categories?: {
+      some?: {
+        categoryId: {
+          in: string[];
+        };
+      };
+    };
+    type?: 'ATTACHMENT' | 'LINK';
+
+    translations?: {
+      some: {
+        OR?: {
+          title?: { contains?: string };
+          body?: { contains?: string };
+        }[];
+      };
+    };
+  }[];
+};
+
 const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory[]; page: FullPage }) => {
   const t = useTranslations('Cms');
 
   const localize = useLocalizeOrDefault();
-  const [items, setItems] = useState<RepositoryItemFull[]>(page.repositoryItems);
-  const [filters, setFilters] = useState<string[]>([]);
+  const [Categoryfilters, setCategoryFilters] = useState<string[]>([]);
+
+  const [filters, setFilters] = useState<ItemsWhereInput>({ AND: [] });
+  const [sort, setSort] = useState<SortItems>({ position: 'asc' });
+
+  const [BySort, setBysort] = useState('');
+
+  const [filtersType, setFiltersType] = useState<string>('');
+
   const [filtersTags, setFiltersTags] = useState<string[]>([]);
 
-  const { data: tagData } = api.pages.getByPageTags.useQuery({ PageId: page.id });
+  const [filtersSearch, setFiltersSearch] = useState<string>('');
 
-  const { data: itemsData } = api.pages.getItemsRepository.useQuery({});
+  const { data: tagData, isLoading } = api.pages.getByPageTags.useQuery({ PageId: page.id });
+
+  const { data: itemsData } = api.pages.getItemsRepository.useQuery({
+    filters: filters as Filter,
+    sort
+  });
 
   const filterByCategory = (catId: string, action: 'ADD' | 'DEL' = 'ADD') => {
-    let newFilters = filters;
+    let newFilters = Categoryfilters;
     if (action === 'DEL') {
-      newFilters = filters.filter((c) => c !== catId);
+      newFilters = Categoryfilters.filter((c) => c !== catId);
     } else {
-      newFilters = [...filters, catId];
+      newFilters = [...Categoryfilters, catId];
     }
 
-    if (filtersTags.length) {
-      setItems(newFilters.length ? page.repositoryItems.filter((ri) => ri.categories.filter((c) => newFilters.includes(c.categoryId)).length > 0): page.repositoryItems.filter((ri) => ri.tags.filter((c) => filtersTags.includes(c.id)).length > 0))
-    } else {
-      setItems(
-        newFilters.length
-          ? page.repositoryItems.filter((ri) => ri.categories.filter((c) => newFilters.includes(c.categoryId)).length > 0)
-          : page.repositoryItems
-      );
-    }
-
-    setFilters(() => newFilters);
+    setCategoryFilters(() => newFilters);
   };
 
   const filterByTags = (tagId: string, action: 'ADD' | 'DEL' = 'ADD') => {
@@ -84,26 +131,47 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
     } else {
       newFilters = [...filtersTags, tagId];
     }
-
-    if (filters.length) {
-      setItems(newFilters.length ? items.filter((ri) => ri.tags.filter((c) => newFilters.includes(c.id)).length > 0) : page.repositoryItems.filter((ri) => ri.categories.filter((c) => filters.includes(c.categoryId)).length > 0));
-    } else {
-      setItems(
-        newFilters.length
-          ? page.repositoryItems.filter((ri) => ri.tags.filter((c) => newFilters.includes(c.id)).length > 0)
-          : page.repositoryItems
-      );
-    }
-
     setFiltersTags(() => newFilters);
   };
 
-  console.log(itemsData)
+  useEffect(() => {
+    let cumulativeFilter: any = { AND: [] };
+    if (Categoryfilters.length > 0) {
+      cumulativeFilter.AND.push({ categories: { some: { categoryId: { in: Categoryfilters } } } });
+    }
+    if (filtersTags.length > 0) {
+      cumulativeFilter.AND.push({ tags: { some: { id: { in: filtersTags } } } });
+    }
+    if (filtersType) {
+      cumulativeFilter.AND.push({ type: filtersType });
+    }
+    if (filtersSearch) {
+      cumulativeFilter.AND.push({
+        translations: {
+          some: { OR: [{ title: { contains: filtersSearch.toLowerCase() } }, { body: { contains: filtersSearch.toLowerCase() } }] }
+        }
+      });
+    }
+
+    setFilters(cumulativeFilter);
+  }, [Categoryfilters, filtersTags, filtersType, filtersSearch]);
+
+  const handleChange = (event: SelectChangeEvent) => {
+    setBysort(event.target.value as string);
+
+    if ((event.target.value as string) === 'ancient') {
+      setSort({ createdAt: 'desc' });
+    } else if ((event.target.value as string) === 'recent') {
+      setSort({ createdAt: 'asc' });
+    } else {
+      setSort({ position: 'asc' });
+    }
+  };
 
   const info = page.pageInfo[0];
   return (
     <>
-      <div className=" p-4">
+      <div className="p-4">
         <h2 className="mb-4 text-2xl"> {parse(info?.name ?? '')}</h2>
         <Divider className="my-6" />
         <Image
@@ -115,23 +183,66 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
         />
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
-
       <div className="flex flex-col lg:flex-row">
-        <div className="md:w-1/1 w-full">
-          <div className="m-2 grid w-full grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-3">
-            {items.map((item) => (
-              <RepositoryItemView item={item} slug={slug} key={item.id} />
-            ))}
+        {isLoading ? (
+          <div className="md:w-1/1 w-full">
+            <Box sx={{ display: 'flex', justifyContent: 'center', justifyItems: 'center' }}>
+              <CircularProgress />
+            </Box>
           </div>
-        </div>
+        ) : (
+          <div className="md:w-1/1 w-full">
+            <div className="m-2 grid w-full grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-3">
+              {itemsData?.map((item) => (
+                <RepositoryItemView item={item} slug={slug} key={item.id} />
+              ))}
+            </div>
+          </div>
+        )}
         <div className="ml-7 flex md:w-1/3">
           <div className="w-full">
+            <div>
+               <h3 className="mb-2 border-b-2 pb-3">{t('sort')}</h3>
+              <FormControl fullWidth className='mb-6' variant="filled">
+                <InputLabel id="demo-simple-select-label">Sort</InputLabel>
+                <Select labelId="demo-simple-select-label" id="demo-simple-select" value={BySort} label="Age" onChange={handleChange}>
+                  <MenuItem value={'position'}>{t('sortRelevance')}</MenuItem>
+                  <MenuItem value={'recent'}>{t('sortRecent')}</MenuItem>
+                  <MenuItem value={'ancient'}>{t('sortOldest')}</MenuItem>
+                </Select>
+              </FormControl>
+            </div>
+            <div>
+              <h3 className="mb-2 border-b-2 pb-3">{t('search')}</h3>
+              <Paper className="mb-6" component="form" sx={{ p: '2px 4px', display: 'flex', alignItems: 'center' }}>
+                <InputBase
+                  sx={{ ml: 1, flex: 1 }}
+                  placeholder={t('searchPlaceh')}
+                  onChange={(e) => setFiltersSearch(e.target.value as string)}
+                  inputProps={{ 'aria-label': t('searchPlaceh') }}
+                />
+                <IconButton type="button" sx={{ p: '10px' }} aria-label="search">
+                  <SearchIcon />
+                </IconButton>
+              </Paper>
+            </div>
+            <div>
+              <h3 className="mb-6 border-b-2 pb-3">{t('FilterType')}</h3>
+              <ul className="mb-10 flex gap-2">
+                <li onClick={() => (filtersType === 'ATTACHMENT' ? setFiltersType('') : setFiltersType('ATTACHMENT'))}>
+                  <Chip clickable label={t('ATTACHMENT')} color={filtersType === 'ATTACHMENT' ? 'primary' : 'default'} />
+                </li>
+                <li onClick={() => (filtersType === 'LINK' ? setFiltersType('') : setFiltersType('LINK'))}>
+                  <Chip clickable label={t('LINK')} color={filtersType === 'LINK' ? 'primary' : 'default'} />
+                </li>
+              </ul>
+            </div>
             {page.categories.length > 0 && (
               <>
-                <h2 className="mb-6 border-b-2 pb-3">{t('FilterCategory')}</h2>
-                <ul className="mb-10 flex gap-2">
+                <h3 className="mb-6 border-b-2 pb-3">{t('FilterCategory')}</h3>
+                <ul className="mb-10 flex flex-wrap gap-2">
                   {page.categories.map((cat) => {
-                    const filtered = filters.includes(cat.id);
+                    const filtered = Categoryfilters.includes(cat.id);
                     return (
                       <li key={cat.id} onClick={() => filterByCategory(cat.id, filtered ? 'DEL' : 'ADD')}>
                         <Chip
@@ -143,19 +254,21 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
                     );
                   })}
                 </ul>
-                <h2 className="mb-6 border-b-2 pb-3">{t('FilterTags')}</h2>
-                <ul className="mb-10 flex gap-2">
-                  {tagData?.map((tag) => {
-                    const filtered = filtersTags.includes(tag.id);
-                    return (
-                      <li key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
-                        <Chip clickable label={tag.name} color={filtered ? 'primary' : 'default'} />
-                      </li>
-                    );
-                  })}
-                </ul>
               </>
             )}
+            <div>
+              <h2 className="mb-6 border-b-2 pb-3">{t('FilterTags')}</h2>
+              <ul className="mb-10 flex flex-wrap gap-2">
+                {tagData?.map((tag) => {
+                  const filtered = filtersTags.includes(tag.id);
+                  return (
+                    <li key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
+                      <Chip clickable label={tag.name} color={filtered ? 'primary' : 'default'} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
