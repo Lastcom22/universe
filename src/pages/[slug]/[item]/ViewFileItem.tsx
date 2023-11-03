@@ -10,9 +10,10 @@ import { useTranslations } from 'next-intl';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { pdfjs } from 'react-pdf';
 import type { FullRepositoryItem } from '.';
+import PopoverSocialMediaRepository from '@/components/ui-component/PopoverSocialMedia/shareInRepository';
 import parse from 'html-react-parser';
 import dynamic from 'next/dynamic';
-import type{ Language, PageItemToTranslation } from '@prisma/client';
+import type { Language, PageItemToTranslation } from '@prisma/client';
 
 const PdfViewer = dynamic(() => import('../../../components/ui-component/PdfViewer/ViewItem'));
 
@@ -47,25 +48,28 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
         <BreadcrumbsIdea id={repositoryItem.id} name={localized.title} />
       </div>
       <div className="w-full bg-white p-10 shadow-md">
-        <div className='flex w-full justify-between'>
-        <div className='flex gap-3'>
-          <FontAwesomeIcon icon={faFilePdf as IconProp} size="lg" className="m-auto" />
-          <h1>{localized.title}</h1>
-        </div>
-        <div>
-          {repositoryItem.attachments.map((att) => {
-            if (att.type === 'application/pdf') {
-              return (
-                <Link key={att.id} href={att.path} target={'_blank'}>
-                  <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
-                    {t('download')}
-                  </div>
-                </Link>
-              );
-            }
-            return null;
-          })}
-        </div>
+        <div className="flex w-full justify-between">
+          <div className="flex gap-3">
+            <FontAwesomeIcon icon={faFilePdf as IconProp} size="lg" className="m-auto" />
+            <h1>{localized.title}</h1>
+          </div>
+          <div>
+            <div className="flex gap-7">
+              {repositoryItem.socialNetworks && <PopoverSocialMediaRepository item={repositoryItem} />}
+              {repositoryItem.attachments.map((att) => {
+                if (att.type === 'application/pdf') {
+                  return (
+                    <Link key={att.id} href={att.path} target={'_blank'}>
+                      <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
+                        {t('download')}
+                      </div>
+                    </Link>
+                  );
+                }
+                return null;
+              })}
+            </div>
+          </div>
         </div>
         <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">

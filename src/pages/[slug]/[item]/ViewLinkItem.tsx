@@ -5,6 +5,7 @@ import Link from 'next/link';
 import parse from 'html-react-parser';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import PopoverSocialMediaRepository from '@/components/ui-component/PopoverSocialMedia/shareInRepository';
 import { faLink } from '@fortawesome/free-solid-svg-icons';
 import type { PageItemToTranslation, Language } from '@prisma/client';
 import type { FullRepositoryItem } from '.';
@@ -28,11 +29,14 @@ const ViewLinkItem = ({ repositoryItem }: { repositoryItem: FullRepositoryItem }
             <h1>{localized.title}</h1>
           </div>
           <div>
-            <Link href={localized.url ?? '#'} target={'_blank'}>
-              <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
-                {t('open_link')}
-              </div>
-            </Link>
+            <div className="flex gap-7">
+              <PopoverSocialMediaRepository item={repositoryItem} />
+              <Link href={localized.url ?? '#'} target={'_blank'}>
+                <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
+                  {t('open_link')}
+                </div>
+              </Link>
+            </div>
           </div>
         </div>
 
