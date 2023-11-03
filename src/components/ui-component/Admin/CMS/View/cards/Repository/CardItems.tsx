@@ -1,38 +1,79 @@
-import type{ RepositoryItemFull } from "@/pages/[slug]";
+import type { RepositoryItemFull } from '@/pages/[slug]';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import{ PageRepositoryItemType, type Language, type PageItemToTranslation } from "@prisma/client";
-import Link from "next/link";
-import Image from "next/image";
+import { PageRepositoryItemType, type Language, type PageItemToTranslation } from '@prisma/client';
+import Link from 'next/link';
+import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faLink, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
+import { pdfjs } from 'react-pdf';
+import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 
 const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItemFull }) => {
-    const getLocalized = useLocalizeOrDefault();
-    const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' });
-    const translation = getLocalized<PageItemToTranslation & { lang: Language }>(item);
-  
-    return (
-      <Link href={`/${slug}/${item.id}`}>
-        <div className="flex">
-          <div className="relative h-96 rounded bg-white hover:shadow-lg">
-            <div>
-              {item.image && <Image width={270} height={250} src={item.image} alt={''} className="h-40 max-h-screen rounded-t	object-cover" />}
-            </div>
-            <div className="z-2 10 absolute right-0 top-36 h-9 w-7 rounded-tl-md bg-white px-2 py-0">
-              {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink as IconProp} size="xs" className="" />}
-              {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faFilePdf as IconProp} size="xs" className="" />}
-            </div>
-            <div className="relative px-3 py-4">
-              <h3 className="h-8">{translation.title}</h3>
-              <HTMLEllipsis unsafeHTML={translation.body} maxLine={2} ellipsis="..." basedOn="letters" className="mt-6 pt-10 text-sm" />
-              <p className="absolute right-2 top-48 text-right text-xs">{formatter.format(item.createdAt)}</p>
-            </div>
+  const getLocalized = useLocalizeOrDefault();
+  const [pdf, setPdf] = useState<string | null>(null);
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' });
+  const translation = getLocalized<PageItemToTranslation & { lang: Language }>(item);
+  const [typeFile, setTypeFile] = useState<string>('');
+
+  useEffect(() => {
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
+  }, []);
+
+  useEffect(() => {
+    item.attachments.map((att) => {
+      const path = `https://universe-2023.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/universe-2023/`, '')}`;
+      setTypeFile(att.type);
+      return fetch(path, {})
+        .then((val) => val.arrayBuffer())
+        .then((val) => {
+          const blob = new Blob([val], { type: att.type });
+          setPdf(URL.createObjectURL(blob));
+        });
+    });
+  }, [item]);
+
+  const PdfViewer = dynamic(() => import('@/components/ui-component/PdfViewer'));
+
+  return (
+    <Link href={`/${slug}/${item.id}`}>
+      <div className="flex">
+        <div className="relative h-96 rounded bg-white hover:shadow-lg">
+          {item.type === PageRepositoryItemType.ATTACHMENT &&
+            (typeFile === 'application/pdf' ? (
+              <div className="h-[160px] w-[270px]">
+                <PdfViewer maxHeight={150} pdf={pdf ?? ''} />
+              </div>
+            ) : (
+              <Image
+                width={270}
+                height={250}
+                src="/assets/images/FileDefault.jpg"
+                alt={'Error'}
+                className="h-40 max-h-screen rounded-t object-cover"
+              />
+            ))}
+
+          <div>
+            {item.image && item.type === PageRepositoryItemType.LINK && (
+              <Image width={270} height={250} src={item.image} alt={''} className="h-40 max-h-screen rounded-t	object-cover" />
+            )}
+          </div>
+          <div className="z-2 10 absolute right-0 top-36 h-9 w-7 rounded-tl-md bg-white px-2 py-0">
+            {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink as IconProp} size="xs" className="" />}
+            {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faFilePdf as IconProp} size="xs" className="" />}
+          </div>
+          <div className="relative px-3 py-4">
+            <h3 className="h-8">{translation.title}</h3>
+            <HTMLEllipsis unsafeHTML={translation.body} maxLine={2} ellipsis="..." basedOn="letters" className="mt-6 pt-10 text-sm" />
+            <p className="absolute right-2 top-48 text-right text-xs">{formatter.format(item.createdAt)}</p>
           </div>
         </div>
-      </Link>
-    );
-  };
+      </div>
+    </Link>
+  );
+};
 
-export default RepositoryItemView
+export default RepositoryItemView;

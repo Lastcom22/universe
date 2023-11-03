@@ -63,13 +63,13 @@ const ViewItemArchive = ({ page, languageId }: { page: props; languageId: string
                 <FontAwesomeIcon icon={getIconByFileType(typeFile as string)} size="lg" />
               </div>
               {typeFile === 'application/pdf' ? (
-                <PdfViewer pdf={pdf ?? ''} />
+                <PdfViewer maxHeight={300} pdf={pdf ?? ''} />
               ) : (
                 <div style={{ height: 370 }}>
                   <CardMedia component="img" image="/assets/images/FileDefault.jpg" alt="green iguana" />
                 </div>
               )}
-              <CardContent className="z-10 mt-[-180px] bg-zinc-50">
+              <CardContent className="z-10 mt-[-180px] h-[500px] bg-zinc-50">
                 <Typography gutterBottom variant="h6" component="div">
                   {parse(info?.title ?? '')}
                 </Typography>
