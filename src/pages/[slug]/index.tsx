@@ -65,7 +65,7 @@ const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
 
 export default CmsPage;
 
-CmsPage.messages = [...Layout.messages, 'Cms', 'Home'];
+CmsPage.messages = [...Layout.messages, 'Cms', 'Home', 'Pagination'];
 CmsPage.getLayout = function getLayout(page: ReactElement) {
   const menu = page.props.page.menu;
   return <Layout variant={menu === false ? 'withoutMenu' : 'main'}>{page}</Layout>;

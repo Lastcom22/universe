@@ -24,6 +24,7 @@ import type {
   tagsItems
 } from '@prisma/client';
 import Image from 'next/image';
+import Pagination from '@/components/ui-component/Pagination';
 import RepositoryItemView from './cards/Repository/CardItems';
 import parse from 'html-react-parser';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -32,6 +33,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
 import SearchIcon from '@mui/icons-material/Search';
 import IconButton from '@mui/material/IconButton';
+import { useRouter } from 'next/router';
 import Paper from '@mui/material/Paper';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import InputBase from '@mui/material/InputBase';
@@ -90,9 +92,14 @@ type Filter = {
   }[];
 };
 
-const RepositoryView = ({ slug, page, getLanguageId }: { slug: string; categories: PageCategory[]; page: FullPage }& WithLanguageProps) => {
+const RepositoryView = ({
+  slug,
+  page,
+  getLanguageId
+}: { slug: string; categories: PageCategory[]; page: FullPage } & WithLanguageProps) => {
   const t = useTranslations('Cms');
   const languageId = getLanguageId();
+  const router = useRouter();
 
   const localize = useLocalizeOrDefault();
   const [Categoryfilters, setCategoryFilters] = useState<string[]>([]);
@@ -108,12 +115,21 @@ const RepositoryView = ({ slug, page, getLanguageId }: { slug: string; categorie
 
   const [filtersSearch, setFiltersSearch] = useState<string>('');
 
+  const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
+
   const { data: tagData, isLoading } = api.pages.getByPageTags.useQuery({ PageId: page.id });
 
+  const elementsPerPage = 15;
   const { data: itemsData } = api.pages.getItemsRepository.useQuery({
+    take: elementsPerPage,
+    skip: currentPage * elementsPerPage,
     filters: filters as Filter,
     sort
   });
+
+  const viewing = elementsPerPage * (currentPage + 1);
+
+  const totalItems = itemsData?.length ?? 0;
 
   const filterByCategory = (catId: string, action: 'ADD' | 'DEL' = 'ADD') => {
     let newFilters = Categoryfilters;
@@ -205,8 +221,8 @@ const RepositoryView = ({ slug, page, getLanguageId }: { slug: string; categorie
         <div className="ml-7 flex md:w-1/3">
           <div className="w-full">
             <div>
-               <h3 className="mb-2 border-b-2 pb-3">{t('sort')}</h3>
-              <FormControl fullWidth className='mb-6' variant="filled">
+              <h3 className="mb-2 border-b-2 pb-3">{t('sort')}</h3>
+              <FormControl fullWidth className="mb-6" variant="filled">
                 <InputLabel id="demo-simple-select-label">Sort</InputLabel>
                 <Select labelId="demo-simple-select-label" id="demo-simple-select" value={BySort} label="Age" onChange={handleChange}>
                   <MenuItem value={'position'}>{t('sortRelevance')}</MenuItem>
@@ -275,6 +291,48 @@ const RepositoryView = ({ slug, page, getLanguageId }: { slug: string; categorie
           </div>
         </div>
       </div>
+      <Pagination
+        viewing={viewing > totalItems ? totalItems : viewing}
+        total={totalItems}
+        elementsPerPage={elementsPerPage}
+        currentPage={currentPage}
+        isFirst={currentPage === 0}
+        isLast={(currentPage + 1) * elementsPerPage >= totalItems}
+        goToPage={(pageNum: number) => () => {
+          router.query.page = pageNum.toString();
+          void router.push(router);
+          setCurrentPage(pageNum);
+        }}
+        prevPage={() =>
+          setCurrentPage((prev) => {
+            const tmp = prev - 1;
+            const page = tmp < 0 ? 0 : tmp;
+            router.query.page = page.toString();
+            void router.push(router);
+            return page;
+          })
+        }
+        nextPage={() =>
+          setCurrentPage((prev) => {
+            const tmp = prev + 1;
+            const page = tmp * elementsPerPage > totalItems ? totalItems / elementsPerPage - 1 : tmp;
+            router.query.page = page.toString();
+            void router.push(router);
+            return page;
+          })
+        }
+        firstPage={() => {
+          router.query.page = '0';
+          void router.push(router);
+          setCurrentPage(0);
+        }}
+        lastPage={() => {
+          const page = Math.ceil(totalItems / elementsPerPage) - 1;
+          router.query.page = page.toString();
+          void router.push(router);
+          setCurrentPage(page);
+        }}
+      />
     </>
   );
 };

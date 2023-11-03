@@ -98,7 +98,6 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
             </Grid>
           </Grid>
         </DialogContent>
-
         <DialogActions>
           <Button autoFocus onClick={handleClose}>
             close
