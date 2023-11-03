@@ -44,11 +44,11 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
   return (
     <>
       <div className="flex w-full">
-        <BreadcrumbsIdea />
+        <BreadcrumbsIdea id={repositoryItem.id} name={localized.title} />
       </div>
       <div className="w-full bg-white p-10 shadow-md">
         <div className='flex w-full justify-between'>
-        <div className='flex'>
+        <div className='flex gap-3'>
           <FontAwesomeIcon icon={faFilePdf as IconProp} size="lg" className="m-auto" />
           <h1>{localized.title}</h1>
         </div>
@@ -66,7 +66,6 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
             return null;
           })}
         </div>
-
         </div>
         <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">
