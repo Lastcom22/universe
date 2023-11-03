@@ -35,12 +35,11 @@ type CollectionItemFull = PagesCollectionItems & {
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
 
-
 const CmsViewItem = ({
   repositoryItem,
   bucketName
 }: {
-  repositoryItem: FullRepositoryItem | CollectionItemFull ;
+  repositoryItem: FullRepositoryItem | CollectionItemFull;
   slug: string;
   item: string;
   bucketName: string;
@@ -48,9 +47,9 @@ const CmsViewItem = ({
   return (
     <>
       {repositoryItem.type === 'ARTICLE' && <ViewArticleItem repositoryItem={repositoryItem as CollectionItemFull} />}
-      {repositoryItem.type === 'LINK' && <ViewLinkItem repositoryItem={repositoryItem as FullRepositoryItem } />}
+      {repositoryItem.type === 'LINK' && <ViewLinkItem repositoryItem={repositoryItem as FullRepositoryItem} />}
       {repositoryItem.type === 'ATTACHMENT' && <ViewFileItem bucketName={bucketName} repositoryItem={repositoryItem} />}
-      {repositoryItem.type === 'VIDEO' && <ViewVideoItem repositoryItem={repositoryItem as CollectionItemFull}  />}
+      {repositoryItem.type === 'VIDEO' && <ViewVideoItem repositoryItem={repositoryItem as CollectionItemFull} />}
     </>
   );
 };
@@ -108,7 +107,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     });
 
-    if(!ItemCollection){
+    if (!ItemCollection) {
       return {
         redirect: {
           permanent: false,
@@ -133,7 +132,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       }
     };
-   
   }
 
   return {
@@ -144,6 +142,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       bucketName: env.GCS_BUCKET_NAME,
       repositoryItem: {
         ...repositoryItem,
+        categories: repositoryItem.categories.map((ca) => ({
+          ...ca,
+          category: {
+            ...ca.category,
+            createdAt: ca.category.createdAt.getTime(),
+            updatedAt: ca.category.updatedAt.getTime()
+          }
+        })),
         createdAt: repositoryItem.createdAt.getTime(),
         updatedAt: repositoryItem.updatedAt.getTime(),
         attachments: repositoryItem.attachments.map((at) => {

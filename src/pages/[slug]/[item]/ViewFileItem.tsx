@@ -6,18 +6,31 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-//import dynamic from 'next/dynamic';
-//import type { Language, PageItemToTranslation } from '@prisma/client';
-//import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+import { useTranslations } from 'next-intl';
+import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+import { pdfjs } from 'react-pdf';
 import type { FullRepositoryItem } from '.';
+import parse from 'html-react-parser';
+import dynamic from 'next/dynamic';
+import type{ Language, PageItemToTranslation } from '@prisma/client';
+
+const PdfViewer = dynamic(() => import('../../../components/ui-component/PdfViewer/ViewItem'));
 
 const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepositoryItem; bucketName: string }) => {
+  const t = useTranslations('Cms');
+  const localize = useLocalizeOrDefault();
+  const localized = localize<PageItemToTranslation & { lang: Language }>(repositoryItem);
+
   const [pdf, setPdf] = useState<string | null>(null);
 
-  //const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   useEffect(() => {
-    repositoryItem?.attachments.map((att) => {
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
+  }, []);
+
+  useEffect(() => {
+    repositoryItem.attachments.map((att) => {
       const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/${bucketName}/`, '')}`;
       return fetch(path, {})
         .then((val) => val.arrayBuffer())
@@ -33,15 +46,19 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
       <div className="flex w-full">
         <BreadcrumbsIdea />
       </div>
-
       <div className="w-full bg-white p-10 shadow-md">
-        <div className="flex w-full justify-end">
-          {repositoryItem?.attachments.map((att) => {
+        <div className='flex w-full justify-between'>
+        <div className='flex'>
+          <FontAwesomeIcon icon={faFilePdf as IconProp} size="lg" className="m-auto" />
+          <h1>{localized.title}</h1>
+        </div>
+        <div>
+          {repositoryItem.attachments.map((att) => {
             if (att.type === 'application/pdf') {
               return (
                 <Link key={att.id} href={att.path} target={'_blank'}>
                   <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
-                    descargar
+                    {t('download')}
                   </div>
                 </Link>
               );
@@ -49,21 +66,19 @@ const ViewFileItem = ({ repositoryItem, bucketName }: { repositoryItem: FullRepo
             return null;
           })}
         </div>
-        <div className="flex w-36 justify-start">
-          <FontAwesomeIcon icon={faFilePdf as IconProp} size="lg" className="m-auto" />
-          <h1>Faltaaa...</h1>
+
         </div>
         <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">
-          <div>Faltaaa---</div>
+          <div>{parse(localized.body)}</div>
           <div className="mt-5 text-xs">
-            {repositoryItem?.id ?? ''}
+            {t('published_at')}: {formatter.format(new Date(repositoryItem.createdAt))}
           </div>
         </div>
         {pdf &&
-          repositoryItem?.attachments.map((att) => {
+          repositoryItem.attachments.map((att) => {
             if (att.type === 'application/pdf') {
-              return '';
+              return <PdfViewer pdf={pdf} key={att.id} />;
             }
             return null;
           })}
