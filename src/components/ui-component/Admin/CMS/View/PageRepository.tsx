@@ -33,6 +33,7 @@ import Box from '@mui/material/Box';
 import SearchIcon from '@mui/icons-material/Search';
 import IconButton from '@mui/material/IconButton';
 import Paper from '@mui/material/Paper';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import InputBase from '@mui/material/InputBase';
 import React, { useEffect, useState } from 'react';
 import { api } from '@/utils/api';
@@ -89,8 +90,9 @@ type Filter = {
   }[];
 };
 
-const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory[]; page: FullPage }) => {
+const RepositoryView = ({ slug, page, getLanguageId }: { slug: string; categories: PageCategory[]; page: FullPage }& WithLanguageProps) => {
   const t = useTranslations('Cms');
+  const languageId = getLanguageId();
 
   const localize = useLocalizeOrDefault();
   const [Categoryfilters, setCategoryFilters] = useState<string[]>([]);
@@ -168,7 +170,8 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
     }
   };
 
-  const info = page.pageInfo[0];
+  const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
+
   return (
     <>
       <div className="p-4">
@@ -276,4 +279,4 @@ const RepositoryView = ({ slug, page }: { slug: string; categories: PageCategory
   );
 };
 
-export default RepositoryView;
+export default withLanguage(RepositoryView);
