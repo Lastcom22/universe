@@ -36,7 +36,7 @@ const InputText = React.forwardRef(({ id, title, type, required, disabled, defau
           if (onChange) onChange(ev.target.value);
         }}
       />
-      <p className='text-primary text-[10px] text-right'>
+      <p className='text-primary label-text-xs text-right'>
         {subtitle}
       </p>
     </div>

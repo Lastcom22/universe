@@ -60,7 +60,7 @@ const SimpleTextInput = ({
         bounds={selectorContainer}
         onBlur={onBlur ?? emptyAction}
       />
-      <p className="text-right text-[10px] text-primary">{subtitle}</p>
+      <p className="text-right label-text-xs">{subtitle}</p>
     </div>
   );
 };

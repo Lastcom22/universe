@@ -35,7 +35,7 @@ const AddItemLinkInfo = ({
 
 
   return (
-    <div className='cursor-pointer rounded-lg py-1 px-4'>
+    <div className='cursor-pointer rounded-lg py-1 px-1'>
       <InputText
         title={t('menu-item-title')}
         required={true}
@@ -56,7 +56,7 @@ const AddItemLinkInfo = ({
         value={languageInfo?.info.description}
         className="cursor-pointer border-2 bg-inherit "
       />
-      <p className="text-right text-[10px] text-primary">{t('charactersMax')}</p>
+      <p className="text-right label-text-xs text-primary">{t('charactersMax')}</p>
 
       <InputText
         title={'URL del enlace'}
@@ -69,7 +69,7 @@ const AddItemLinkInfo = ({
         className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
         type="search"
       />
-      <p className="text-right text-[10px] text-primary">{'La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ).'}</p>
+      <p className="text-right label-text-xs text-primary">{'La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ).'}</p>
     </div>
   );
 };
