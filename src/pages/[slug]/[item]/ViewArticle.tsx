@@ -15,15 +15,14 @@ type CollectionItemFull = PagesCollectionItems & {
 
 const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repositoryItem: CollectionItemFull } & WithLanguageProps) => {
   const languageId = getLanguageId();
-  const timestamp = CollectionItem.createdAt;
-  const date = new Date(timestamp);
-  const isoString = date.toISOString();
+  const timestamp = CollectionItem?.createdAt ?? '';
+  const isoString = timestamp ? new Date(timestamp).toISOString() : '';
 
-  const info = CollectionItem.translations.find((x) => x.langId === languageId) ?? CollectionItem.translations[0];
+  const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
   return (
     <>
       <div className="flex w-full">
-        <BreadcrumbsIdea id={CollectionItem.id} name={info?.title}/>
+        <BreadcrumbsIdea id={CollectionItem?.id} name={info?.title ?? ''}/>
       </div>
 
       <div className="w-full bg-white p-10 shadow-md">
@@ -31,7 +30,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { re
         <div className="px-10 py-10">
           <div className="mt-5">
             <Image
-              src={CollectionItem.image ?? ''}
+              src={CollectionItem?.image ?? ''}
               width={500}
               height={500}
               alt="Descripción de la imagen"
@@ -41,7 +40,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { re
         </div>
         <div className='flex justify-end '>
           <div className='bg-green-600 p-1 rounded-lg text-neutral-50 text-sm'>
-          {formatRelativeDate(isoString)}
+          {formatRelativeDate(isoString ?? '')}
           </div>
          
           </div>

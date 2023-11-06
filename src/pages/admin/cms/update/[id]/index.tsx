@@ -8,11 +8,12 @@ import React, { type ReactElement } from 'react';
 import Admin from '../../';
 import { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
 import { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import CreatePageCollectionUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageCollection';
 import CreatePageDirectoryUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageDirectory';
 import CreatePageSimpleUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageSimpleUpdate';
+import RepositoryUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageRepository';
 import type{ ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
+import {type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 
 const UpdatePage = ({
   page
@@ -25,6 +26,7 @@ const UpdatePage = ({
         {page.type === 'COLLECTION' && <CreatePageCollectionUpdate page={page} />}
         {page.type === 'DIRECTORY' && <CreatePageDirectoryUpdate page={page}  />}
         {page.type === 'SIMPLE' && <CreatePageSimpleUpdate page={page}/>}
+        {page.type === 'REPOSITORY' && <RepositoryUpdate page={page}/>}
     </>
   );
 };
@@ -76,15 +78,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           translations: true
         }
       },
-      categories: {
-        include: {
-          translations: {
-            include: {
-              lang: true
-            }
-          }
-        }
-      }
     }
   });
 

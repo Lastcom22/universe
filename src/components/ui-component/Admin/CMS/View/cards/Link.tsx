@@ -11,6 +11,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faLink } from '@fortawesome/free-solid-svg-icons';
 import parse from 'html-react-parser';
 import Link from 'next/link';
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 
 type props = PagesCollectionItems & {
   translations: (PageItemToTranslation & { lang: Language })[];
@@ -35,9 +36,7 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
                 <Typography gutterBottom variant="h6" component="div">
                   {parse(info?.title ?? '')}
                 </Typography>
-                <Typography variant="body2">
-                  {parse(info?.body ?? '')}
-                </Typography>
+                <HTMLEllipsis unsafeHTML={info?.body ?? ''} maxLine={2} ellipsis="..." basedOn="letters" className=" text-sm" />
               </CardContent>
             </div>
           </CardActionArea>

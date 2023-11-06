@@ -25,7 +25,7 @@ type CollectionItemFull = PagesCollectionItems & {
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
 
-type FullPage = Page & {
+export type FullPage = Page & {
   pageInfo: pageToLanguage[];
   PagesCollectionItems: CollectionItemFull[];
 };

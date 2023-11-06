@@ -21,11 +21,11 @@ import React, { useState, useEffect, useRef, useMemo, type BaseSyntheticEvent } 
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import type { Directory, Language, Page, pageToLanguage } from '@prisma/client';
 import type { ItemCollection } from '../../PageCollection';
-import type { FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import PageCollectionInfoUpdate from './infoPageCollection';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+import type{ FullRepositoryCategory } from '../../PageSimpleHtml';
 
 type LanguageInputInfo = {
   languageId: string;

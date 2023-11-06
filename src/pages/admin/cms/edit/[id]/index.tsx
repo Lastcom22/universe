@@ -1,22 +1,18 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Button } from '@mui/material';
-import Link from 'next/link';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import type { Directory, Language, Page, Widget, pageToLanguage } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
-import { useTranslations } from 'next-intl';
 import React, { type ReactElement } from 'react';
 import Admin from '../../';
 import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
 import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import CollectionPageEdit, { type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
-import SimpleHtmlPageEdit from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
+import SimpleHtmlPageEdit, {type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 
 const EditPage = ({
   id,
@@ -29,19 +25,12 @@ const EditPage = ({
   languages: Language[];
   widgets: Widget[];
 }) => {
-  const t = useTranslations('AdminCms');
+
   const translate = useLocalizeOrDefault();
 
   const translated = translate<pageToLanguage & { language: Language; }>(page);
   return (
     <>
-      <div>
-        {page.type === 'REPOSITORY' && (
-          <Link href={`.${id}/categories/create`}>
-            <Button className="border border-solid border-blue-500 bg-white">{t('category.create_category')}</Button>
-          </Link>
-        )}
-      </div>
       <div className="h-full min-h-fit w-full rounded bg-white p-5">
         <h1 className='mb-10'>{translated?.name ?? page.title}</h1>
         {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
@@ -99,12 +88,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       repositoryItems: {
+        where:{
+          active: true
+        },
         include: {
           attachments: true,
           translations: true
         }
       },
       categories: {
+        where: {
+          active: true
+        },
         include: {
           translations: {
             include: {
@@ -153,7 +148,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: formatter.format(item.directoryPage.createdAt),
         updatedAt: formatter.format(item.directoryPage.updatedAt),
       }
+    })),
+    categories: page.categories.map((cate)=> ({
+      ...cate,
+      createdAt: formatter.format(cate.createdAt),
+      updatedAt: formatter.format(cate.updatedAt)
     }))
+    
 
   };
 

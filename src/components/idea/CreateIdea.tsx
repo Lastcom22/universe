@@ -75,10 +75,7 @@ const CreateIdea = ({
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
-
-  console.log(languageId,languageIds)
-  console.log('jjdddd')
-
+  
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);

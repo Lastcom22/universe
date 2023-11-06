@@ -15,16 +15,16 @@ type CollectionItemFull = PagesCollectionItems & {
 
 const ViewVideoItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repositoryItem: CollectionItemFull } & WithLanguageProps) => {
   const languageId = getLanguageId();
-  const timestamp = CollectionItem.createdAt;
-  const date = new Date(timestamp);
-  const isoString = date.toISOString();
+  const timestamp = CollectionItem?.createdAt ?? '';
+  const isoString = timestamp ? new Date(timestamp).toISOString() : '';
 
-  const info = CollectionItem.translations.find((x) => x.langId === languageId) ?? CollectionItem.translations[0];
+  const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
   const video = obtenerIDDeYouTube(info?.url ?? '');
+
   return (
     <>
       <div className="flex w-full">
-        <BreadcrumbsIdea id={CollectionItem.id} name={info?.title} />
+        <BreadcrumbsIdea id={CollectionItem?.id} name={info?.title ?? ''} />
       </div>
 
       <div className="w-full bg-white p-10 shadow-md">
@@ -40,8 +40,8 @@ const ViewVideoItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repo
             ></iframe>
           </div>
         </div>
-        <div className="flex justify-end ">
-          <div className="rounded-lg bg-green-600 p-1 text-sm text-neutral-50">{formatRelativeDate(isoString)}</div>
+        <div className="flex justify-end">
+          <div className="rounded-lg bg-green-600 p-1 text-sm text-neutral-50">{formatRelativeDate(isoString ?? '')}</div>
         </div>
         <div className="mx-auto p-8 text-center">{parse(info?.body ?? '')}</div>
       </div>
@@ -50,3 +50,4 @@ const ViewVideoItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repo
 };
 
 export default withLanguage(ViewVideoItem);
+
