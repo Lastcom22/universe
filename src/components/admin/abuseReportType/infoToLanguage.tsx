@@ -21,20 +21,20 @@ const AbuseInfo = ({
 }) => {
   const t = useTranslations('AdminConfig.AbuseReportTypes.CreateReportType');
   return (
-    <div className='cursor-pointer rounded-lg bg-gray-100 py-1 px-4'>
-        <InputText
-          title={t('Name')}
-          required={true}
-          id={`create-idea-title-${language.id}`}
-          onChange={(val: string) => {
-            manageValues({ langId: language.id, title: val });
-          }}
-          value={languageInfo?.info.title}
-          className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-          type="search"
-          placeholder={t('description')}
-          subtitle={t('SubTitle')}
-        />
+    <div className='cursor-pointer rounded-lg py-1 px-4'>
+      <InputText
+        title={t('Name')}
+        required={true}
+        id={`create-idea-title-${language.id}`}
+        onChange={(val: string) => {
+          manageValues({ langId: language.id, title: val });
+        }}
+        value={languageInfo?.info.title}
+        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        type="search"
+        placeholder={t('description')}
+        subtitle={t('SubTitle')}
+      />
     </div>
   );
 };

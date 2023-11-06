@@ -2,7 +2,7 @@ import { Chip, Paper, Table, TableBody, TableCell, TableContainer, TableHead, Ta
 import TabPanel from '@/components/ui-component/TabPanel';
 import { Tab, Tabs } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, {  useState } from 'react';
+import React, { useState } from 'react';
 import parse from 'html-react-parser';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
@@ -14,15 +14,15 @@ import type { PageCollectionItemAttachment } from '@prisma/client';
 
 const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
 
-const {data, isLoading} = api.pages.getAllItem.useQuery({id})
+  const { data, isLoading } = api.pages.getAllItem.useQuery({ id })
 
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
   const [tab, setTab] = useState(0);
 
- 
 
-  if(isLoading) return <>....</>
+
+  if (isLoading) return <>....</>
 
   function bytesToMegabytes(bytes: number) {
     const megabytes = bytes / (1024 * 1024);
@@ -37,26 +37,26 @@ const {data, isLoading} = api.pages.getAllItem.useQuery({id})
       width: 400,
     },
     {
-        field: 'size',
-        headerName: 'Size',
-        headerClassName: 'text-blue-500',
-        width: 90,
-        renderCell(params) {
-            const fileSizeInMB = bytesToMegabytes(parseInt(params.row.size));
-            return fileSizeInMB;
-          }
+      field: 'size',
+      headerName: 'Size',
+      headerClassName: 'text-blue-500',
+      width: 90,
+      renderCell(params) {
+        const fileSizeInMB = bytesToMegabytes(parseInt(params.row.size));
+        return fileSizeInMB;
+      }
     },
     {
-        field: 'type',
-        headerName: 'Type',
-        headerClassName: 'text-blue-500',
-        width: 100,
+      field: 'type',
+      headerName: 'Type',
+      headerClassName: 'text-blue-500',
+      width: 100,
 
-        renderCell(params) {
-            return  <Chip className="mr-2"  label={params.row.type} />
-          }
+      renderCell(params) {
+        return <Chip className="mr-2" label={params.row.type} />
+      }
     },
-    
+
     {
       field: 'createdAt',
       headerName: t('createdAt'),
@@ -68,14 +68,14 @@ const {data, isLoading} = api.pages.getAllItem.useQuery({id})
       }
     },
     {
-        field: 'updatedAt',
-        headerName: t('updatedAt'),
-        headerClassName: 'text-blue-500',
-        type: 'Date',
-        width: 100,
-        valueGetter(params) {
-          return new Date(params.value as unknown as number);
-        }
+      field: 'updatedAt',
+      headerName: t('updatedAt'),
+      headerClassName: 'text-blue-500',
+      type: 'Date',
+      width: 100,
+      valueGetter(params) {
+        return new Date(params.value as unknown as number);
+      }
     }
   ];
 
@@ -87,91 +87,91 @@ const {data, isLoading} = api.pages.getAllItem.useQuery({id})
 
   return (
     <>
-    <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
-        <Tab label={t('details')} />
-        <Tab label={t('Attached')} />
-      </Tabs>
-      <TabPanel value={tab} index={0} className="h-full">
-        <TableContainer component={Paper} className="w-full p-4">
-          <Table aria-label="simple table">
-            <TableHead>
-              <TableRow>
-                <TableCell colSpan={3}>{t('ContentDetails')}</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              <TableRow>
-                <TableCell align="left">ID</TableCell>
-                <TableCell align="left">{data?.id ?? ''}</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell align="left">{t('Translations')}</TableCell>
-                <TableCell align="left">
-                  {data?.translations.map((l, i) => (
-                    <Chip className="mr-2" key={i} label={l.lang.name} />
-                  ))}
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell align="left">{t('title')}</TableCell>
-                <TableCell align="left">{parse(infoItem?.title ?? '')}</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell align="left">{t('body')}</TableCell>
-                <TableCell align="left">{parse(infoItem?.body ?? '')}</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell align="left">{t('position')}</TableCell>
-                <TableCell align="left">
-                 {data?.position ?? ''}
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell align="left">{t('pageName')}</TableCell>
-                <TableCell align="left">
-                <Link
-                    href={`/${data?.page.path ?? ''}`}
-                    target="_blank"
-                    className="text-blue-700 hover:text-orange-500"
-                  >
-                    {infoPage?.name ?? ''}
-                  </Link>
-                </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell align="left">{t('createArt')}</TableCell>
-                <TableCell align="left">{formatter.format(new Date(data?.createdAt as unknown as string))}</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell align="left">{t('updateArt')}</TableCell>
-                <TableCell align="left">{formatter.format(new Date(data?.updatedAt as unknown as string))}</TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </TabPanel>
-      <TabPanel value={tab} index={1} className="h-full">
-        {data?.attachments && (
-        <div className="h-full min-h-fit w-full bg-white " style={{ height: 700 }}>
-        <DataGridPremium
-          rows={data?.attachments}
-          columns={columns}
-          pagination
-          checkboxSelection
-          rowCount={data?.attachments.length ?? 0}
-          columnVisibilityModel={{
-            state: false
-          }}
-          components={{ Toolbar: Toolbar }}
-        />
-      </div>
-        )}
-      
-      </TabPanel>
+      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+        <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
+          <Tab label={t('details')} />
+          <Tab label={t('Attached')} />
+        </Tabs>
+        <TabPanel value={tab} index={0} className="h-full">
+          <TableContainer component={Paper} className="w-full p-4">
+            <Table aria-label="simple table">
+              <TableHead>
+                <TableRow>
+                  <TableCell colSpan={3}>{t('ContentDetails')}</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow>
+                  <TableCell align="left">ID</TableCell>
+                  <TableCell align="left">{data?.id ?? ''}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell align="left">{t('Translations')}</TableCell>
+                  <TableCell align="left">
+                    {data?.translations.map((l, i) => (
+                      <Chip className="mr-2" key={i} label={l.lang.name} />
+                    ))}
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell align="left">{t('title')}</TableCell>
+                  <TableCell align="left">{parse(infoItem?.title ?? '')}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell align="left">{t('body')}</TableCell>
+                  <TableCell align="left">{parse(infoItem?.body ?? '')}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell align="left">{t('position')}</TableCell>
+                  <TableCell align="left">
+                    {data?.position ?? ''}
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell align="left">{t('pageName')}</TableCell>
+                  <TableCell align="left">
+                    <Link
+                      href={`/${data?.page.path ?? ''}`}
+                      target="_blank"
+                      className="text-blue-700 hover:text-orange-500"
+                    >
+                      {infoPage?.name ?? ''}
+                    </Link>
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell align="left">{t('createArt')}</TableCell>
+                  <TableCell align="left">{formatter.format(new Date(data?.createdAt as unknown as string))}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell align="left">{t('updateArt')}</TableCell>
+                  <TableCell align="left">{formatter.format(new Date(data?.updatedAt as unknown as string))}</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </TabPanel>
+        <TabPanel value={tab} index={1} className="h-full">
+          {data?.attachments && (
+            <div className="h-full min-h-fit w-full bg-white " style={{ height: 700 }}>
+              <DataGridPremium
+                rows={data?.attachments}
+                columns={columns}
+                pagination
+                checkboxSelection
+                rowCount={data?.attachments.length ?? 0}
+                columnVisibilityModel={{
+                  state: false
+                }}
+                components={{ Toolbar: Toolbar }}
+              />
+            </div>
+          )}
+
+        </TabPanel>
       </div>
     </>
-);
+  );
 
 };
 

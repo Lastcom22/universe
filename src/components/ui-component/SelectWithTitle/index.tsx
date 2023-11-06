@@ -23,9 +23,9 @@ const SelectWithTitle = React.forwardRef(
     ref: React.ForwardedRef<HTMLSelectElement>
   ) => {
     return (
-      <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+      <div className={`my-5 w-full bg-white ${containerClassName ?? ''}`}>
         <TitleRequired id={id} title={title} required={required} />
-        <FormControl variant="outlined" style={{ width: '100%'}}>
+        <FormControl variant="outlined" style={{ width: '100%' }}>
           <InputLabel id={`test-select-label-${id}`}>{label}</InputLabel>
           <Select
             label={label}

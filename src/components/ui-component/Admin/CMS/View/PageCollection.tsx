@@ -40,22 +40,24 @@ const ViewPageCollection = ({ page, getLanguageId }: { page: FullPage } & WithLa
         <Image src={page.image ?? ''} width={1280} height={350} alt="Descripción de la imagen" className="mx-auto my-auto h-96 object-contain" />
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
-      <div className="flex flex-wrap">
-        {page.PagesCollectionItems.map((item) => (
-          <div key={item.id} className="w-full p-2 sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5">
-            {item.type === 'ARCHIVE' ? (
-              <ViewItemArchive page={item} languageId={languageId} />
-            ) : item.type === 'LINK' ? (
-              <ViewItemLink page={item} languageId={languageId} />
-            ) : item.type === 'ARTICLE' ? (
-              <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
-            ) : item.type === 'MODAL' ? (
-              <ViewItemModal page={item} languageId={languageId} />
-            ) : item.type === 'VIDEO' ? (
-              <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
-            ) : null}
-          </div>
-        ))}
+      <div className='m-0'>
+        <div className="flex flex-wrap">
+          {page.PagesCollectionItems.map((item) => (
+            <div key={item.id} className="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 p-2">
+              {item.type === 'ARCHIVE' ? (
+                <ViewItemArchive page={item} languageId={languageId} />
+              ) : item.type === 'LINK' ? (
+                <ViewItemLink page={item} languageId={languageId} />
+              ) : item.type === 'ARTICLE' ? (
+                <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
+              ) : item.type === 'MODAL' ? (
+                <ViewItemModal page={item} languageId={languageId} />
+              ) : item.type === 'VIDEO' ? (
+                <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
+              ) : null}
+            </div>
+          ))}
+        </div>
       </div>
       <b className='flex justify-end mr-8 text-sm p-5'>
         {page.PagesCollectionItems.length} ITEMS

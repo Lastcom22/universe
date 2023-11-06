@@ -27,8 +27,8 @@ const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
         </div>
         <div className='flex justify-end w-1/12'>
           <Button classButton='max-sm:hidden' label={t("share_idea")} onClick={() => { router.push('/ideas/activity-choose').catch((err) => console.log(err)) }} />
+        </div>
       </div>
-    </div>
     </>
   );
 };

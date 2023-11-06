@@ -28,8 +28,8 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
         <Card sx={{ maxWidth: 245 }} className="my-8 h-72">
           <CardActionArea>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div className="border-solid-1 absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
-                <FontAwesomeIcon icon={faLink as IconProp} size="lg" />
+              <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
+                <FontAwesomeIcon icon={faLink as IconProp} size="sm" />
               </div>
               <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green iguana" />
               <CardContent className="z-10 ">

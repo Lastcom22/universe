@@ -45,7 +45,7 @@ const AutocompleteWithTitle = React.forwardRef(
     disabled
   }: AutocompleteWithTitleProps) => {
     return (
-      <div className={`my-5 w-full break-words ${containerClassName ?? ''}`}>
+      <div className={`my-5 w-full break-words bg-white ${containerClassName ?? ''}`}>
         <TitleRequired id={id} title={title} required={required} />
 
         <Autocomplete
@@ -66,15 +66,15 @@ const AutocompleteWithTitle = React.forwardRef(
                 color={'secondary'}
                 onDelete={() => { onDelete?.(value); }}
               />
-              }
-              )}
+            }
+            )}
         />
         <p className="text-right text-[10px] text-primary ">{subtitle}</p>
 
-        {advice && value.length > 0 && <Advice 
-        parentClassName="w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border"
-        className="flex flex-1"
-        advice={advice} />}
+        {advice && value.length > 0 && <Advice
+          parentClassName="w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border"
+          className="flex flex-1"
+          advice={advice} />}
       </div>
     );
   }
