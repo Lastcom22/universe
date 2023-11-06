@@ -67,7 +67,7 @@ const config = {
           fontSize: '0.87rem',
         },
         '.ideation-top': {
-          top: '22px',
+          top: '100px',
         },
       });
     })
