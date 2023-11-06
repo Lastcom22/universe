@@ -194,7 +194,7 @@ const RepositoryView = ({
         <h2 className="mb-4 text-2xl"> {parse(info?.name ?? '')}</h2>
         <Divider className="my-6" />
         <Image
-          src={page.image ?? ''}
+          src={page.image || '/assets/images/cms_page_default.png'}
           width={1280}
           height={350}
           alt="Descripción de la imagen"
@@ -204,27 +204,27 @@ const RepositoryView = ({
       </div>
       <div className="flex flex-col lg:flex-row">
         {isLoading ? (
-          <div className="md:w-1/1 w-full">
+          <div className="w-full">
             <Box sx={{ display: 'flex', justifyContent: 'center', justifyItems: 'center' }}>
               <CircularProgress />
             </Box>
           </div>
         ) : (
-          <div className="md:w-1/1 w-full">
-            <div className="m-2 grid w-full grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-3">
+          <div className="w-full">
+            <div className="m-2 grid w-full grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-3">
               {itemsData?.map((item) => (
                 <RepositoryItemView item={item} slug={slug} key={item.id} />
               ))}
             </div>
           </div>
         )}
-        <div className="ml-7 flex md:w-1/3">
+        <div className="ml-7 flex sm:w-1/3">
           <div className="w-full">
             <div>
               <h3 className="mb-2 border-b-2 pb-3">{t('sort')}</h3>
               <FormControl fullWidth className="mb-6" variant="filled">
                 <InputLabel id="demo-simple-select-label">Sort</InputLabel>
-                <Select labelId="demo-simple-select-label" id="demo-simple-select" value={BySort} label="Age" onChange={handleChange}>
+                <Select className="bg-white" labelId="demo-simple-select-label" id="demo-simple-select" value={BySort} label="Age" onChange={handleChange}>
                   <MenuItem value={'position'}>{t('sortRelevance')}</MenuItem>
                   <MenuItem value={'recent'}>{t('sortRecent')}</MenuItem>
                   <MenuItem value={'ancient'}>{t('sortOldest')}</MenuItem>
@@ -249,10 +249,10 @@ const RepositoryView = ({
               <h3 className="mb-6 border-b-2 pb-3">{t('FilterType')}</h3>
               <ul className="mb-10 flex gap-2">
                 <li onClick={() => (filtersType === 'ATTACHMENT' ? setFiltersType('') : setFiltersType('ATTACHMENT'))}>
-                  <Chip clickable label={t('ATTACHMENT')} color={filtersType === 'ATTACHMENT' ? 'primary' : 'default'} />
+                  <Chip clickable label={t('ATTACHMENT')} className='bg-white rounded-none border border-solid border-black text-xs' />
                 </li>
                 <li onClick={() => (filtersType === 'LINK' ? setFiltersType('') : setFiltersType('LINK'))}>
-                  <Chip clickable label={t('LINK')} color={filtersType === 'LINK' ? 'primary' : 'default'} />
+                  <Chip clickable label={t('LINK')} className='bg-white rounded-none border border-solid border-black text-xs' />
                 </li>
               </ul>
             </div>
@@ -267,7 +267,7 @@ const RepositoryView = ({
                         <Chip
                           clickable
                           label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
-                          color={filtered ? 'primary' : 'default'}
+                          className='bg-white rounded-none border border-solid border-black text-xs'
                         />
                       </li>
                     );
@@ -282,7 +282,7 @@ const RepositoryView = ({
                   const filtered = filtersTags.includes(tag.id);
                   return (
                     <li key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
-                      <Chip clickable label={tag.name} color={filtered ? 'primary' : 'default'} />
+                      <Chip clickable label={tag.name} className='bg-white rounded-none border border-solid border-black text-xs' />
                     </li>
                   );
                 })}
@@ -290,7 +290,7 @@ const RepositoryView = ({
             </div>
           </div>
         </div>
-      </div>
+      </div >
       <Pagination
         viewing={viewing > totalItems ? totalItems : viewing}
         total={totalItems}
