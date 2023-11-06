@@ -6,7 +6,11 @@
   "Login": {
     "title": "Sign in",
     "google": "Sign in with Google",
-    "azure": "Sign in with Azure"
+    "azure": "Sign in with Azure",
+    "InitSSO": "Or sign in with",
+    "Email": "Email",
+    "password": "Password",
+    "necessary": "Necessary"
   },
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",
