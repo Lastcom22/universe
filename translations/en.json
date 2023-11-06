@@ -10,7 +10,11 @@
     "InitSSO": "Or sign in with",
     "Email": "Email",
     "password": "Password",
-    "necessary": "Necessary"
+    "necessary": "Necessary",
+    "forgottenPass": "Have you forgotten your password?",
+    "remember": "Remember me",
+    "createAccount": "Don't have an account yet?",
+    "register": "Register"
   },
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",

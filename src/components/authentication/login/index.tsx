@@ -79,7 +79,7 @@ const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
                     <Divider className='mb-5'/>
                     {getProviderButton(emailProvider)}
                     <div className="mt-4">
-                        <p className="text-gray-600 text-sm">O inicia sesión con:</p>
+                        <p className="text-gray-600 text-sm">{t('InitSSO')}</p>
                         {getProviderButton(googleProvider)}
                         </div>
                     </div>

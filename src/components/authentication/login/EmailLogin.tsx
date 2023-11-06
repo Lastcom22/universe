@@ -60,22 +60,22 @@ const EmailLogin = ({ provider }: Props) => {
                 <abbr title="necesario" className="cursor-help">
                   *
                 </abbr>
-                Contraseña:
+                {t('password')}
               </label>
-              <TextField value={''} placeholder={'Contraseña'} className="w-full" />
+              <TextField value={''} placeholder={t('password')} className="w-full" />
             </div>
           </div>
-          <FormControlLabel control={<Checkbox size="small" />} label="Remember me" />
+          <FormControlLabel control={<Checkbox size="small" />} label={t('remember')} />
         </div>
         <Link href={'x'} className="flex text-secondary text-xs justify-end p-1">
-        ¿Ha olvidado su contraseña?
+        {t('forgottenPass')}
           </Link>
         <Button classButton="text-white w-full" label="Sign in" onClick={doLogin} />
         <Divider className="mt-3" />
         <div className="flex justify-between p-2">
-          <p>¿Todavía no tienes cuenta?</p>
+          <p>{t('createAccount')}</p>
           <Link href={'x'} className="text-secondary">
-            Registrarse
+            {t('register')}
           </Link>
         </div>
       </div>
