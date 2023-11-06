@@ -34,28 +34,28 @@ const AddItemArchiveInfo = ({
 
 
   return (
-    <div className='cursor-pointer rounded-lg bg-gray-100 py-1 px-4'>
-        <InputText
-          title={t('menu-item-title')}
-          required={true}
-          id={`create-bag-title-${language.id}`}
-          onChange={(val: string) => {
-            manageValues({ langId: language.id, name: val });
-          }}
-          value={languageInfo?.info.name}
-          className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-          type="search"
-        />
-          <TitleRequired required title={t('menu-item-body')} />
-        <ReactQuill
-          modules={modules}
-          onChange={(val: string) => {
-            manageValues({ langId: language.id, description: val });
-          }}
-          value={languageInfo?.info.description}
-          className="cursor-pointer border-2 bg-inherit "
-        />
-        <p className="text-right text-[10px] text-primary">{t('charactersMax')}</p>
+    <div className='cursor-pointer rounded-lg py-1 px-4'>
+      <InputText
+        title={t('menu-item-title')}
+        required={true}
+        id={`create-bag-title-${language.id}`}
+        onChange={(val: string) => {
+          manageValues({ langId: language.id, name: val });
+        }}
+        value={languageInfo?.info.name}
+        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        type="search"
+      />
+      <TitleRequired required title={t('menu-item-body')} />
+      <ReactQuill
+        modules={modules}
+        onChange={(val: string) => {
+          manageValues({ langId: language.id, description: val });
+        }}
+        value={languageInfo?.info.description}
+        className="cursor-pointer border-2 bg-inherit "
+      />
+      <p className="text-right text-[10px] text-primary">{t('charactersMax')}</p>
 
     </div>
   );

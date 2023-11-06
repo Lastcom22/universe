@@ -91,7 +91,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
         if (type === 'ARCHIVE') {
           return (
             <div>
-              <Tooltip title={t('archived')}>
+              <Tooltip title={t('archive')}>
                 <InsertDriveFileIcon />
               </Tooltip>
             </div>
@@ -104,7 +104,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
           );
         } else if (type === 'LINK') {
           return (
-            <Tooltip title={t('Link')}>
+            <Tooltip title={t('link')}>
               <InsertLinkIcon />
             </Tooltip>
           );
@@ -116,7 +116,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
           );
         } else if (type === 'VIDEO') {
           return (
-            <Tooltip title={t('Video')}>
+            <Tooltip title={t('video')}>
               <VideoFileIcon />
             </Tooltip>
           );

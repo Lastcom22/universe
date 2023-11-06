@@ -157,7 +157,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
   };
   console.log(languageId)
 
- 
+
   const removeLanguage = (id: string) => {
     setLanguageIds((prev) => prev.filter((x) => x !== id));
   };
@@ -174,16 +174,16 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <div className="flex justify-center w-2/4">
-          <div className="lg:w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            <div className="pb-10">
-              <h2>
-                {notification?.code}
-                <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={t('active')} />
-              </h2>
-            </div>
+        <div className="w-full">
+          <div className="pb-10">
+            <h2>
+              {notification?.code}
+              <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={t('active')} />
+            </h2>
+          </div>
+          <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             <div className="flex w-full">
-            <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
+              <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
                 {languageData
                   ?.filter((x) => languageIds.includes(x.id))
                   .map((lang, i) => {
@@ -204,7 +204,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
                       />
                     );
                   })}
-                  
+
                 {languageOptions.length > 0 && (
                   <IconButton onClick={handleClick}>
                     <AddIcon />
@@ -240,7 +240,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
                       manageValues={manageLanguageInputs}
                       info={languageInputs.find((x) => x.languageId === lang.id)}
                     />
-                </TabPanel>
+                  </TabPanel>
                 );
               })}
             <InputText
