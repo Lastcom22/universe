@@ -5,14 +5,34 @@ import { useTranslations } from 'next-intl';
 
 const Register = () => {
   const t = useTranslations('Login');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [passwordConfirm, setPasswordConfirm] = useState('');
-  const [name, setName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [country, setCountry] = useState('');
-  const [city, setCity] = useState('');
-  const [lang, setLang] = useState('');
+  const [formValues, setFormValues] = useState({
+    email: '',
+    password: '',
+    passwordConfirm: '',
+    name: '',
+    lastName: '',
+    country: '',
+    city: '',
+    lang: '',
+  });
+  
+  const [errors, setErrors] = useState({
+    email: '',
+    password: '',
+    passwordConfirm: '',
+    name: '',
+    lastName: '',
+    country: '',
+    city: '',
+    lang: '',
+  });
+
+  const onChangeValue = (e: HTMLInputElement) =>{
+    setFormValues({ ...formValues, [e.name]: e.value });
+    console.log(formValues)
+  } 
+  
+
   return (
     <div className="flex mt-5 w-80 items-center justify-center lg:w-1/2">
       <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
@@ -22,53 +42,64 @@ const Register = () => {
           <InputText
             className="max-sm: justify-center"
             id={'user-email-inpt'}
+            name='email'
             title={t('email')}
             type={'email'}
             required
-            defaultValue={email}
+            value={formValues.email}
+            onChange={onChangeValue}
           />
-           <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={password} />
+           <InputText id={'user-username-inpt'}
+            title={t('password')} 
+            type={'password'} 
+            required 
+            name='password'
+            onChange={onChangeValue}
+            value={formValues.password} />
           <InputText
             className="max-sm: justify-center"
-            id={'user-firstName-inpt'}
+            id={'user-passwordConfirm-inpt'}
+            title={t('passwordConfirm')}
+            type={'password'}
+            onChange={onChangeValue}
+            name='passwordConfirm'
+            value={formValues.passwordConfirm}
+          />
+          <InputText
+            className="max-sm: justify-center"
+            id={'user-name-inpt'}
             title={t('name')}
             type={'text'}
-            defaultValue={passwordConfirm}
+            onChange={onChangeValue}
+            defaultValue={formValues.name}
+          />
+          <InputText
+            className="max-sm: justify-center"
+            id={'user-lastName-inpt'}
+            title={t('lastname')}
+            type={'text'}
+            defaultValue={formValues.lastName}
           />
           <InputText
             className="max-sm: justify-center"
             id={'user-firstLastName-inpt'}
             title={t('lastname')}
             type={'text'}
-            defaultValue={name}
+            defaultValue={formValues.country}
           />
           <InputText
             className="max-sm: justify-center"
             id={'user-firstLastName-inpt'}
             title={t('lastname')}
             type={'text'}
-            defaultValue={lastName}
-          />
-          <InputText
-            className="max-sm: justify-center"
-            id={'user-firstLastName-inpt'}
-            title={t('lastname')}
-            type={'text'}
-            defaultValue={country}
-          />
-          <InputText
-            className="max-sm: justify-center"
-            id={'user-firstLastName-inpt'}
-            title={t('lastname')}
-            type={'text'}
-            defaultValue={city}
+            defaultValue={formValues.city}
           />
           <InputText
             className="max-sm: justify-center"
             id={'user-secondLastName-inpt'}
             title={t('second-lastname')}
             type={'text'}
-            defaultValue={lang}
+            defaultValue={formValues.lang}
           />
         </div>
       </div>
