@@ -40,10 +40,10 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
   return (
     <Link href={`/${slug}/${item.id}`}>
       <div className="flex">
-        <div className="relative h-96 rounded bg-white hover:shadow-lg">
+        <div className="relative h-96 rounded flex-1 m-2 bg-white hover:shadow-lg">
           {item.type === PageRepositoryItemType.ATTACHMENT &&
             (typeFile === 'application/pdf' ? (
-              <div className="h-[160px] w-[270px]">
+              <div>
                 <PdfViewer maxHeight={150} pdf={pdf ?? ''} />
               </div>
             ) : (
@@ -65,10 +65,10 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
             {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink as IconProp} size="xs" className="" />}
             {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faFilePdf as IconProp} size="xs" className="" />}
           </div>
-          <div className="relative px-3 py-4">
+          <div className=" px-3 py-4 flex-1 m-2">
             <h3 className="h-8">{translation.title}</h3>
             <HTMLEllipsis unsafeHTML={translation.body} maxLine={2} ellipsis="..." basedOn="letters" className="mt-6 pt-10 text-sm" />
-            <p className="absolute right-2 top-48 text-right text-xs">{formatter.format(item.createdAt)}</p>
+            <p className="absolute right-2 top-80 text-right text-xs">{formatter.format(item.createdAt)}</p>
           </div>
         </div>
       </div>
