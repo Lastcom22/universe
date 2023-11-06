@@ -113,11 +113,11 @@ const RevisionModal = ({
           <Tab label={t('comment_historic')} />
           <Tab label={t('historic')} />
         </Tabs>
-        <TabPanel value={evaluationTab} index={0}>
+        <TabPanel value={evaluationTab} index={0} className='border border-solid border-gray p-3 mt-2'>
           {isLoading && <Loader />}
           {data && <GeneralTab idea={data} updateIdea={updateIdea} />}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={1}>
+        <TabPanel value={evaluationTab} index={1} className='border border-solid border-gray p-3 mt-2'>
           {isLoading && <Loader />}
           {data && (
             <ViabilityTab
@@ -129,7 +129,7 @@ const RevisionModal = ({
             />
           )}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={2}>
+        <TabPanel value={evaluationTab} index={2} className='border border-solid border-gray mt-2'>
           {isLoading && <Loader />}
           {data && (
             <TechTab
@@ -141,15 +141,15 @@ const RevisionModal = ({
             />
           )}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={3}>
+        <TabPanel value={evaluationTab} index={3} className='border border-solid border-gray mt-2'>
           {isLoading && <Loader />}
           {data && <RevisionTab idea={data} />}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={4}>
+        <TabPanel value={evaluationTab} index={4} className='border border-solid border-gray mt-2'>
           {isLoading && <Loader />}
           {data && <CommentHistoric idea={data} />}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={5}>
+        <TabPanel value={evaluationTab} index={5} className='border border-solid border-gray mt-2'>
           {isLoading && <Loader />}
           {data && <Historic idea={data} />}
         </TabPanel>

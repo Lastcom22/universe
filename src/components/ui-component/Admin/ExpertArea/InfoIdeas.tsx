@@ -36,7 +36,9 @@ const InfoIdea = ({ idea }: { idea: FullIdea }) => {
         <Typography className="text-sm" variant="subtitle1">
           <b>{t("Content")}: </b>
         </Typography>
-        <Typography variant="subtitle1">{idea?.ideaInfo?.map((idea) => idea.description)}</Typography>
+        <div className="max-h-20 overflow-hidden line-clamp-3">
+          <Typography variant="subtitle1">{idea?.ideaInfo?.map((idea) => idea.description)}</Typography>
+        </div>
       </div>
       <div className="mb-3 flex justify-end">
         <Link href={`/ideas/${idea.id}/view`} target='_blank'>

@@ -6,7 +6,7 @@ import { type FullIdea } from './RevisionModal';
 import { api } from '@/utils/api';
 import { useEffect, useState, useCallback, type SyntheticEvent } from 'react';
 import { Typography, TextField, type AutocompleteRenderInputParams } from '@mui/material';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import Loader from '@/components/ui-component/Loader';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { TextareaAutosize } from '@mui/material';
@@ -23,7 +23,7 @@ const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea; updateIdea: (idea: F
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState(idea.tags.map((x) => x.name) ?? []);
-  console.log({toAddTags, deletedTags})
+  console.log({ toAddTags, deletedTags })
   const [category, setCategory] = useState(idea?.categoryId ?? '');
   const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
   const [loading, setLoading] = useState(false);
@@ -82,9 +82,10 @@ const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea; updateIdea: (idea: F
                 value={category}
                 options={categories?.map((c) => ({ text: c.name, value: c.id })) ?? []}
                 label={t('category')}
+                className="mt-2 text-xs"
                 onChange={(val) => setCategory(val)}
               />
-              <Typography variant="caption" display="block" className="mt--9" gutterBottom>
+              <Typography variant="caption" display="block" className="mt-2 text-xs" gutterBottom>
                 {t("general_module.description-Categories")}
               </Typography>
             </div>
@@ -94,14 +95,14 @@ const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea; updateIdea: (idea: F
           {!isLoadingLifeCycle && (
             <>
               <SelectWithTitle
-                containerClassName="mb-0"
+                containerClassName="mb-0 text-xs"
                 id="select-status"
                 value={lifeCycle}
                 onChange={(val) => setLifeCycle(val)}
                 options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
                 label={t('status')}
               />
-              <Typography variant="caption" display="block" gutterBottom>
+              <Typography variant="caption" display="block" gutterBottom className="text-xs">
                 {t("general_module.description-status")}
               </Typography>
             </>
@@ -116,7 +117,7 @@ const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea; updateIdea: (idea: F
             className="min-h-66 w-full border border-solid border-gray-300 p-4"
           />
           <Typography variant="caption" display="block" gutterBottom>
-          {t("general_module.descriptionComment")}
+            {t("general_module.descriptionComment")}
           </Typography>
         </div>
         <div className="w-1/2 pl-4">
@@ -141,7 +142,7 @@ const GeneralTab = ({ idea, updateIdea }: { idea: FullIdea; updateIdea: (idea: F
         <TextField fullWidth label="fullWidth" id="fullWidth" required />
       </div>
       {loading && <Loader />}
-      <Button disabled={loading} label={t('save')} onClick={doSave} />
+      <Button disabled={loading} className="btn-bo" onClick={doSave}>{t('save')}</Button>
     </div>
   );
 };
