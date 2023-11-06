@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import InputText from '@/components/ui-component/InputText';
-import { useState } from 'react';
-import { Divider, Autocomplete, TextField, Box } from '@mui/material';
+import { useState, useEffect } from 'react';
+import { Divider, Autocomplete, TextField, Box, MenuItem } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import type { Countries } from '@prisma/client';
@@ -38,8 +39,16 @@ const Register = () => {
     city: '',
     lang: ''
   });
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('');
+  const { data: languages } = api.language.getAll.useQuery();
 
   const { data: cities } = api.cities.getCityByCountryId.useQuery(formValues.country ?? '');
+
+  useEffect(() => {
+    if (selectedLanguage === '' && languages) {
+      setSelectedLanguage(languages[0]!.abbreviation);
+    }
+  }, [languages, selectedLanguage]);
 
   const onChangeValue = (e: HTMLInputElement) => {
     setFormValues({ ...formValues, [e.name]: e.value });
@@ -59,7 +68,7 @@ const Register = () => {
     }
   };
 
-  console.log(dataCountries);
+  console.log(dataCountries, errors, setErrors, NameCountry, nameCity);
 
   return (
     <div className="mt-5 flex w-80 items-center justify-center lg:w-1/2">
@@ -143,6 +152,23 @@ const Register = () => {
             type={'text'}
             defaultValue={formValues.lang}
           />
+          <TextField
+            select
+            value={selectedLanguage}
+            required
+            label={t('ui-language')}
+            onChange={(ev) => setSelectedLanguage(ev.target.value)}
+            helperText={t('helper-language')}
+          >
+            {languages &&
+              languages.map((option) => {
+                return (
+                  <MenuItem key={option.id} value={option.abbreviation}>
+                    {option.abbreviation}
+                  </MenuItem>
+                );
+              })}
+          </TextField>
         </div>
       </div>
     </div>
