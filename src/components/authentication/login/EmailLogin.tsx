@@ -74,7 +74,7 @@ const EmailLogin = ({ provider }: Props) => {
         <Divider className="mt-3" />
         <div className="flex justify-between p-2">
           <p>{t('createAccount')}</p>
-          <Link href={'x'} className="text-secondary">
+          <Link href={'/users/sign_up'} className="text-secondary">
             {t('register')}
           </Link>
         </div>

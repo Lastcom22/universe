@@ -14,8 +14,8 @@ const Azure = '/assets/images/icons/social-azure.svg';
 const GoogleButton = ({ provider }: { provider: Provider }) => {
   const t = useTranslations('Login');
   return (
-    <Grid item xs={12} className='my-3' >
-      <Button  disableElevation fullWidth onClick={() => signIn(provider.id)} size="large" variant="outlined">
+    <Grid item xs={12} className="my-3">
+      <Button disableElevation fullWidth onClick={() => signIn(provider.id)} size="large" variant="outlined">
         <Box sx={{ display: 'flex', mr: { xs: 1, sm: 2 }, width: 20, height: 20, marginRight: 16 }}>
           <Image src={Google} alt="Berry Dashboard" layout="intrinsic" width={16} height={16} />
         </Box>
@@ -66,24 +66,23 @@ const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
   const googleProvider: Provider | undefined = providersList.find((provider) => provider.id === 'google');
   const azureProvider: Provider | undefined = providersList.find((provider) => provider.id === 'azure-ad');
   const emailProvider: Provider | undefined = providersList.find((provider) => provider.id === 'email');
-  console.log(providersList)
+  console.log(providersList);
 
   if (!googleProvider || !azureProvider || !emailProvider) return null;
 
   return (
     <>
-
-      <div className="flex items-center justify-center h-screen lg:w-1/3 w-80">
-                <div className="bg-white rounded-lg shadow-md p-8 max-w-md w-full">
-                    <h2 className="text-2xl font-semibold text-gray-800 mb-4">{t('title')}</h2>
-                    <Divider className='mb-5'/>
-                    {getProviderButton(emailProvider)}
-                    <div className="mt-4">
-                        <p className="text-gray-600 text-sm">{t('InitSSO')}</p>
-                        {getProviderButton(googleProvider)}
-                        </div>
-                    </div>
-                </div>
+      <div className="flex h-screen w-80 items-center justify-center lg:w-1/3">
+        <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
+          <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
+          <Divider className="mb-5" />
+          {getProviderButton(emailProvider)}
+          <div className="mt-4">
+            <p className="text-sm text-gray-600">{t('InitSSO')}</p>
+            {getProviderButton(googleProvider)}
+          </div>
+        </div>
+      </div>
     </>
   );
 };
