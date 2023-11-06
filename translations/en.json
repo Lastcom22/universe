@@ -19,6 +19,7 @@
       "email": "Email",
       "createAccount": "Create an account",
       "password": "Password",
+      "labelCountry":"Choose a country",
       "passwordConfirm": "Confirm Password",
       "name": "Name",
       "lastname": "last Name",

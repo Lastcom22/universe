@@ -5,20 +5,20 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import Register from '@/components/authentication/register';
 
-const Login = () => {
+const sign_up = () => {
   return <Register />;
 };
 
-Login.getLayout = function getLayout(page: ReactElement) {
+sign_up.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.noauth}>{page}</Layout>;
 };
 
-Login.messages = ['Login', ...Layout.messages];
+sign_up.messages = ['Login', ...Layout.messages];
 
-export default Login;
+export default sign_up;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, Login.messages);
+  const messages = await getUserLocaleMessages(context, sign_up.messages);
 
   return {
     props: {

@@ -1,10 +1,22 @@
 import InputText from '@/components/ui-component/InputText';
 import { useState } from 'react';
-import { Divider } from '@mui/material';
+import { Divider, Autocomplete, TextField, Box } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { api } from '@/utils/api';
+import type { Countries } from '@prisma/client';
+import TitleRequired from '@/components/ui-component/TitleRequired';
 
 const Register = () => {
   const t = useTranslations('Login.sign_up');
+
+  const { data: dataCountries } = api.countries.getAll.useQuery() as {
+    data: Countries[] | null;
+  };
+
+  const [NameCountry, setNameCountry] = useState<string | null>('');
+  const [cityValue, setCityValue] = useState<string | null>('');
+  const [nameCity, setNameCity] = useState<null | string>(null);
+
   const [formValues, setFormValues] = useState({
     email: '',
     password: '',
@@ -13,9 +25,9 @@ const Register = () => {
     lastName: '',
     country: '',
     city: '',
-    lang: '',
+    lang: ''
   });
-  
+
   const [errors, setErrors] = useState({
     email: '',
     password: '',
@@ -24,16 +36,33 @@ const Register = () => {
     lastName: '',
     country: '',
     city: '',
-    lang: '',
+    lang: ''
   });
 
-  const onChangeValue = (e: HTMLInputElement) =>{
+  const { data: cities } = api.cities.getCityByCountryId.useQuery(formValues.country ?? '');
+
+  const onChangeValue = (e: HTMLInputElement) => {
     setFormValues({ ...formValues, [e.name]: e.value });
-  } 
-  
+  };
+
+  const updateCountry = (event: React.SyntheticEvent, newValue: Countries | null) => {
+    setFormValues({ ...formValues, country: newValue?.id ?? '' });
+    setNameCountry(newValue?.name ?? '');
+    setCityValue('');
+  };
+
+  const updateCity = (event: React.SyntheticEvent, value: string) => {
+    const selectedCity = cities?.find((city) => city.name.toUpperCase() === value.toUpperCase());
+    if (selectedCity) {
+      setFormValues({ ...formValues, city: selectedCity.id ?? '' });
+      setNameCity(null);
+    }
+  };
+
+  console.log(dataCountries);
 
   return (
-    <div className="flex mt-5 w-80 items-center justify-center lg:w-1/2">
+    <div className="mt-5 flex w-80 items-center justify-center lg:w-1/2">
       <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('createAccount')}</h2>
         <Divider className="mb-5" />
@@ -41,27 +70,29 @@ const Register = () => {
           <InputText
             className="max-sm: justify-center"
             id={'user-email-inpt'}
-            name='email'
+            name="email"
             title={t('email')}
             type={'email'}
             required
             value={formValues.email}
             onChange={onChangeValue}
           />
-           <InputText id={'user-username-inpt'}
-            title={t('password')} 
-            type={'password'} 
-            required 
-            name='password'
+          <InputText
+            id={'user-username-inpt'}
+            title={t('password')}
+            type={'password'}
+            required
+            name="password"
             onChange={onChangeValue}
-            value={formValues.password} />
+            value={formValues.password}
+          />
           <InputText
             className="max-sm: justify-center"
             id={'user-passwordConfirm-inpt'}
             title={t('passwordConfirm')}
             type={'password'}
             onChange={onChangeValue}
-            name='passwordConfirm'
+            name="passwordConfirm"
             value={formValues.passwordConfirm}
           />
           <InputText
@@ -79,19 +110,31 @@ const Register = () => {
             type={'text'}
             defaultValue={formValues.lastName}
           />
-          <InputText
-            className="max-sm: justify-center"
-            id={'user-firstLastName-inpt'}
-            title={t('country')}
-            type={'text'}
-            defaultValue={formValues.country}
+          <TitleRequired id="user-country-inpt" title={t('country')} required />
+          <Autocomplete
+            id="country-select-demo"
+            options={dataCountries ?? []}
+            sx={{ mb: 2 }}
+            autoHighlight
+            getOptionLabel={(option) => option.name}
+            onChange={updateCountry}
+            renderOption={(props, option) => (
+              <Box component="li" {...props}>
+                {option.name} ({option.code})
+              </Box>
+            )}
+            renderInput={(params) => <TextField {...params} label={t('labelCountry')} />}
           />
-          <InputText
-            className="max-sm: justify-center"
-            id={'user-firstLastName-inpt'}
-            title={t('city')}
-            type={'text'}
-            defaultValue={formValues.city}
+          <TitleRequired id="user-country-inpt" title={t('city')} required />
+          <Autocomplete
+            id="country-select-demo"
+            value={cityValue}
+            options={cities?.map((options) => options.name) ?? []}
+            freeSolo
+            sx={{ mb: 5 }}
+            onInputChange={updateCity}
+            autoHighlight
+            renderInput={(params) => <TextField {...params} />}
           />
           <InputText
             className="max-sm: justify-center"
