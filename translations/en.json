@@ -1246,7 +1246,7 @@
     "archived": "Archive",
     "article": "Article",
     "modal": "Article Modal",
-    "link": "Link",
+    "linkPage": "Link",
     "video": "Video",
     "add": "Add",
     "update_btn": "Update",
@@ -1354,9 +1354,6 @@
       "type": "Type: ",
       "createdAt": "Created At: ",
       "updatedAt": "Updated At: "
-    },
-    "link": {
-      "url_helper": "The URL can be an absolute address (https://example.com/to/path) or relative (/to/path)"
     }
   },
   "AdminExpertArea": {

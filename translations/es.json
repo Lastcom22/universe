@@ -1336,9 +1336,6 @@
       "type": "Tipo: ",
       "createdAt": "Created At: ",
       "updatedAt": "Updated At: "
-    },
-    "link": {
-      "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
     }
   },
   "AdminExpertArea": {
