@@ -149,8 +149,6 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         return null;
       }
      try {
-       
-  
         const createdCity = await saveFn.mutateAsync({
           name: NewData.formattedAddress,
           country: IdCountry,

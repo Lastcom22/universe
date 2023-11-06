@@ -14,7 +14,19 @@
     "forgottenPass": "Have you forgotten your password?",
     "remember": "Remember me",
     "createAccount": "Don't have an account yet?",
-    "register": "Register"
+    "register": "Register",
+    "sign_up": {
+      "email": "Email",
+      "createAccount": "Create an account",
+      "password": "Password",
+      "passwordConfirm": "Confirm Password",
+      "name": "Name",
+      "lastname": "last Name",
+      "country": "Country",
+      "city": "City",
+      "lang": "Interface language"
+
+    }
   },
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",

@@ -4,7 +4,7 @@ import { Divider } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
 const Register = () => {
-  const t = useTranslations('Login');
+  const t = useTranslations('Login.sign_up');
   const [formValues, setFormValues] = useState({
     email: '',
     password: '',
@@ -29,14 +29,13 @@ const Register = () => {
 
   const onChangeValue = (e: HTMLInputElement) =>{
     setFormValues({ ...formValues, [e.name]: e.value });
-    console.log(formValues)
   } 
   
 
   return (
     <div className="flex mt-5 w-80 items-center justify-center lg:w-1/2">
       <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-        <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
+        <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('createAccount')}</h2>
         <Divider className="mb-5" />
         <div>
           <InputText
@@ -83,21 +82,21 @@ const Register = () => {
           <InputText
             className="max-sm: justify-center"
             id={'user-firstLastName-inpt'}
-            title={t('lastname')}
+            title={t('country')}
             type={'text'}
             defaultValue={formValues.country}
           />
           <InputText
             className="max-sm: justify-center"
             id={'user-firstLastName-inpt'}
-            title={t('lastname')}
+            title={t('city')}
             type={'text'}
             defaultValue={formValues.city}
           />
           <InputText
             className="max-sm: justify-center"
             id={'user-secondLastName-inpt'}
-            title={t('second-lastname')}
+            title={t('lang')}
             type={'text'}
             defaultValue={formValues.lang}
           />
