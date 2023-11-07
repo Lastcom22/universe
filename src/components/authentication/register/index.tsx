@@ -73,13 +73,13 @@ const Register = () => {
   console.log(dataCountries, errors, setErrors, NameCountry, nameCity);
 
   return (
-    <div className="mt-5 flex w-80 items-center justify-center lg:w-1/2">
+    <div className="mt-10 flex w-1/2 items-center justify-center">
       <div className="w-full rounded-lg bg-white p-8 shadow-md">
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('createAccount')}</h2>
         <Divider className="mb-5" />
-        <div>
+        <div className='text-sm'>
           <InputText
-            className="max-sm: justify-center"
+            className="max-sm: justify-center form-height"
             id={'user-email-inpt'}
             name="email"
             title={t('email')}
@@ -89,6 +89,7 @@ const Register = () => {
             onChange={onChangeValue}
           />
           <InputText
+            className="form-height"
             id={'user-username-inpt'}
             title={t('password')}
             type={'password'}
@@ -98,7 +99,7 @@ const Register = () => {
             value={formValues.password}
           />
           <InputText
-            className="max-sm: justify-center"
+            className="max-sm: justify-center form-height"
             id={'user-passwordConfirm-inpt'}
             title={t('passwordConfirm')}
             type={'password'}
@@ -107,7 +108,7 @@ const Register = () => {
             value={formValues.passwordConfirm}
           />
           <InputText
-            className="max-sm: justify-center"
+            className="max-sm: justify-center form-height"
             id={'user-name-inpt'}
             title={t('name')}
             type={'text'}
@@ -115,7 +116,7 @@ const Register = () => {
             defaultValue={formValues.name}
           />
           <InputText
-            className="max-sm: justify-center"
+            className="max-sm: justify-center form-height"
             id={'user-lastName-inpt'}
             title={t('lastname')}
             type={'text'}
@@ -134,7 +135,7 @@ const Register = () => {
                 {option.name} ({option.code})
               </Box>
             )}
-            renderInput={(params) => <TextField {...params} label={t('labelCountry')} />}
+            renderInput={(params) => <TextField {...params} InputProps={{ style: { height: '35px' } }} />}
           />
           <TitleRequired id="user-country-inpt" title={t('city')} required />
           <Autocomplete
@@ -145,7 +146,7 @@ const Register = () => {
             sx={{ mb: 2 }}
             onInputChange={updateCity}
             autoHighlight
-            renderInput={(params) => <TextField {...params} />}
+            renderInput={(params) => <TextField {...params} InputProps={{ style: { height: '35px' } }} />}
           />
           <TitleRequired id="user-language-inpt" title={t('lang')} required />
           <TextField
@@ -153,9 +154,13 @@ const Register = () => {
             value={selectedLanguage}
             required
             className="w-full"
-            label={t('lang')}
             onChange={(ev) => setSelectedLanguage(ev.target.value)}
             helperText={t('descLanguage')}
+            InputProps={{
+              style: {
+                height: '35px'
+              },
+            }}
           >
             {languages &&
               languages.map((option) => {
@@ -166,7 +171,7 @@ const Register = () => {
                 );
               })}
           </TextField>
-          <div className="my-4">
+          <div className="my-6">
             <FormControlLabel control={<Checkbox size="small" />} label={<p className="text-sm">{t('checkboxDesc')}</p>} />
           </div>
           <p>
@@ -185,8 +190,8 @@ const Register = () => {
 
           <Button classButton="text-white w-full my-3" label={t('register')} onClick={() => console.log('save')} />
           <Divider className="mt-3" />
-          <div className="flex justify-between p-2">
-            <p>{t('login')}</p>
+          <div className="flex justify-between p-3 bg-gray-100">
+            <p className='font-bold'>{t('login')}</p>
             <Link href={'/login'} className="text-secondary">
               {t('linklogin')}
             </Link>

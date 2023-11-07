@@ -6,6 +6,7 @@ import { Divider } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
+import { Typography } from '@mui/material';
 
 interface Props {
   provider: Provider;
@@ -41,18 +42,23 @@ const EmailLogin = ({ provider }: Props) => {
           <div className="flex w-full flex-col gap-3">
             <div>
               <label htmlFor={t('Email')} className="mb-2 block text-sm font-bold text-gray-700">
-                <abbr title={t('necessary')} className="cursor-help">
+                <abbr title={t('necessary')} className="cursor-help required">
                   *
                 </abbr>
-               {t('Email')}
+                {t('Email')}
               </label>
               <TextField
                 value={email}
                 onChange={handleEmailChange}
                 className="w-full"
-                placeholder={t('Email')}
                 error={!!emailError}
                 helperText={emailError}
+                required={true}
+                InputProps={{
+                  style: {
+                    height: '35px'
+                  },
+                }}
               />
             </div>
             <div>
@@ -62,19 +68,32 @@ const EmailLogin = ({ provider }: Props) => {
                 </abbr>
                 {t('password')}
               </label>
-              <TextField value={''} placeholder={t('password')} className="w-full" />
+              <TextField
+                value={''}
+                className="w-full"
+                required={true}
+                InputProps={{
+                  style: {
+                    height: '35px'
+                  },
+                }} />
             </div>
           </div>
-          <FormControlLabel control={<Checkbox size="small" />} label={t('remember')} />
+          <FormControlLabel
+            control={<Checkbox size="small" />}
+            label={<Typography variant="body2" style={{ fontSize: '12px' }}>
+              {t('remember')}
+            </Typography>}
+          />
         </div>
         <Link href={'x'} className="flex text-secondary text-xs justify-end p-1">
-        {t('forgottenPass')}
-          </Link>
-        <Button classButton="text-white w-full" label="Sign in" onClick={doLogin} />
+          {t('forgottenPass')}
+        </Link>
+        <Button classButton="text-white w-full mt-2 h-10" label="Sign in" onClick={doLogin} />
         <Divider className="mt-3" />
-        <div className="flex justify-between p-2">
-          <p>{t('createAccount')}</p>
-          <Link href={'/users/sign_up'} className="text-secondary">
+        <div className="flex justify-between p-3 bg-gray-100">
+          <p className='font-bold'>{t('createAccount')}</p>
+          <Link href={'/users/sign_up'} className="text-secondary text-sm">
             {t('register')}
           </Link>
         </div>

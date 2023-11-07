@@ -7,8 +7,8 @@ import MenuList from './MenuList';
 
 const Header = ({ empty, unauthorized }: { empty?: boolean; unauthorized?: boolean }) => {
   return (
-    <div className="flex w-full justify-items-center ">
-      <div className="m-auto flex w-full max-w-6xl flex-row max-sm:hidden">
+    <div className="flex w-full justify-items-center">
+      <div className="m-auto flex w-full max-w-6xl flex-row max-sm:hidden header-height">
         {/* logo */}
         <Box
           sx={{

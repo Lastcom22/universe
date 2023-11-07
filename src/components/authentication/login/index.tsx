@@ -7,6 +7,7 @@ import { Divider } from '@mui/material';
 import Image from 'next/image';
 import EmailLogin from '@/components/authentication/login/EmailLogin';
 import { useTranslations } from 'next-intl';
+import Footer from '@/components/ui-component/Footer';
 
 const Google = '/assets/images/icons/social-google.svg';
 const Azure = '/assets/images/icons/social-azure.svg';
@@ -71,19 +72,18 @@ const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
   if (!googleProvider || !azureProvider || !emailProvider) return null;
 
   return (
-    <>
-      <div className="flex h-screen w-80 items-center justify-center lg:w-1/3">
-        <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
-          <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
-          <Divider className="mb-5" />
-          {getProviderButton(emailProvider)}
-          <div className="mt-4">
-            <p className="text-sm text-gray-600">{t('InitSSO')}</p>
-            {getProviderButton(googleProvider)}
-          </div>
+    <div className="flex w-1/3 items-center justify-center">
+      <div className="w-full rounded-lg bg-white p-8 shadow-md">
+        <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
+        <Divider className="mb-5" />
+        {getProviderButton(emailProvider)}
+        <div className="mt-4">
+          <p className="text-sm text-gray-600">{t('InitSSO')}</p>
+          {getProviderButton(googleProvider)}
         </div>
       </div>
-    </>
+    </div>
+
   );
 };
 
