@@ -48,7 +48,7 @@ const SimpleTextInput = ({
   };
 
   return (
-    <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+    <div className={`my-5 w-full bg-white ${containerClassName ?? ''}`}>
       <TitleRequired id={id} title={title} required={required} />
       <ReactQuillDynamic
         modules={modules}
@@ -60,7 +60,7 @@ const SimpleTextInput = ({
         bounds={selectorContainer}
         onBlur={onBlur ?? emptyAction}
       />
-      <p className="text-right text-[10px] text-primary">{subtitle}</p>
+      <p className="text-right label-text-xs">{subtitle}</p>
     </div>
   );
 };

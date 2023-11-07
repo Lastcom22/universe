@@ -7,12 +7,14 @@ import {
   FormLabel,
   Radio,
   RadioGroup,
+  Typography,
+  TextareaAutosize
 } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { useSession } from 'next-auth/react';
 import { type FullIdea } from './RevisionModal';
 
@@ -91,6 +93,7 @@ const ViabilityTab = ({
               <FormControl>
                 <FormLabel>{q.name}</FormLabel>
                 <RadioGroup
+                  className='text-xs'
                   value={viabilityOptions[q.id] ?? ''}
                   onChange={(ev, val) => {
                     setViabilityOptions((prev) => ({ ...prev, [q.id]: val }));
@@ -107,8 +110,18 @@ const ViabilityTab = ({
           );
         })}
       </div>
+      <div className="my-5">
+        <Typography variant="subtitle1">{t("viabilityTab.Comments")}</Typography>
+        <TextareaAutosize
+          placeholder={t("viabilityTab.placeholderComment")}
+          className="min-h-66 w-full border border-solid border-gray-300 p-4"
+        />
+        <Typography variant="caption" display="block" gutterBottom>
+          {t("viabilityTab.descriptionComment")}
+        </Typography>
+      </div>
       {saving && <Loader />}
-      <Button disabled={saving} label={t('save')} onClick={doAddRevision} />
+      <Button disabled={saving} className="btn-bo" onClick={doAddRevision}>{t('save')}</Button>
     </div>
   );
 };

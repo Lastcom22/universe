@@ -1,0 +1,40 @@
+
+import { useTranslations } from 'next-intl';
+import { type Language } from '@prisma/client';
+import InputText from '@/components/ui-component/InputText';
+
+export type IdeaLanguageInputInfo = {
+  languageId: string;
+  info: {
+    title: string | undefined;
+  };
+};
+
+const DepartamentInfo = ({
+  language,
+  languageInfo,
+  manageValues,
+}: {
+  language: Language;
+  languageInfo?: IdeaLanguageInputInfo;
+  manageValues: ({ langId, title }: { langId: string; title?: string; }) => void;
+}) => {
+  const t = useTranslations('AdminConfig.Departments.createDepartament');
+  return (
+    <div className='cursor-pointer rounded-lg py-1 px-1'>
+      <InputText
+        title={t('name')}
+        required={true}
+        id={`create-bag-title-${language.id}`}
+        onChange={(val: string) => {
+          manageValues({ langId: language.id, title: val });
+        }}
+        value={languageInfo?.info.title}
+        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        type="search"
+      />
+    </div>
+  );
+};
+
+export default DepartamentInfo;

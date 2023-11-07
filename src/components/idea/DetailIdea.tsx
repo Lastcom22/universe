@@ -24,7 +24,11 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
 
   const { data: ideaData, isLoading, refetch } = api.ideas.get.useQuery({ id: idIdea });
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
-  const { data: ideaToUserData, isLoading: ideaToUserIsLoading, refetch: refetchUser } = api.ideaToUser.get.useQuery({ userId: user!.id, ideaId: idIdea });
+  const {
+    data: ideaToUserData,
+    isLoading: ideaToUserIsLoading,
+    refetch: refetchUser
+  } = api.ideaToUser.get.useQuery({ userId: user!.id, ideaId: idIdea });
 
   const increaseViews = api.ideas.increaseViews.useMutation();
 
@@ -44,25 +48,25 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
 
   return (
     <>
-      {ideaData.duplicate ? <FlashMessage open={true} severity='warning' title={t("duplicate")} /> : ''}
-      {ideaData.totalViews === 1 ? <FlashMessage open={true} severity='success' title={t("createSuccess")} /> : ''}
+      {ideaData.duplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
+      {ideaData.totalViews === 1 ? <FlashMessage open={true} severity="success" title={t('createSuccess')} /> : ''}
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />
-        <div className="mb-24 flex sm:flex-row flex-col">
+        <div className="mb-24 flex flex-col sm:flex-row">
           <IdeaDetail idea={ideaData} />
           <SidebarIdeaDetail
-callback={() => {
-  refetchUser().catch((err) => {
-    console.error(err)
-  })
-}} 
+            callback={() => {
+              refetchUser().catch((err) => {
+                console.error(err);
+              });
+            }}
             idea={ideaData}
             lifeCycleGroup={lifeCycleGroupData ?? []}
             ideaToUser={ideaToUserData ?? undefined}
             checkPermission={checkPermission}
           />
         </div>
-        <div className='mt-24'>
+        <div className="mt-24">
           <IdeaEvaluations idea={ideaData} />
         </div>
         <div>

@@ -179,6 +179,9 @@ export const ideasRouter = createTRPCRouter({
         comments: {
           where: {
             active: true
+          },
+          include: {
+            user: true
           }
         },
         userInteractions: true,

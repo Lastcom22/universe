@@ -113,7 +113,11 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
             )}
           </div>
           <div className="w-1/2 text-end text-xs hover:cursor-pointer">
+           
+           
+            <Link href={`../../ideas/abuse_reports`}>
             {t('inappropriate')}
+            </Link>
             <span className="px-2">
               <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
             </span>

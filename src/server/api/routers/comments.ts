@@ -62,17 +62,40 @@ export const commentRouter = createTRPCRouter({
       }
     });
   }),
+
+  getCommentsByType: protectedProcedure.input(z.object({type: z.enum(['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION']) })).query(async ({ ctx, input }) => {
+    const { type } = input;
+
+    const comments = await ctx.prisma.comment.findMany({
+      where: {
+        type: type
+      },
+      include: {
+        idea: true,
+        user: true
+      }
+    });
+
+    return comments;
+  }),
+
   create: protectedProcedure
     .input(
       z.object({
         body: z.string(),
         isContribution: z.boolean(),
         userId: z.string(),
-        ideaId: z.string() // idea id
+        ideaId: z.string(),
+        type: z.enum(['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION'])
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { userId, ideaId, ...data } = input;
+      const { userId, ideaId, type, ...data } = input;
+
+      if (!['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION'].includes(type)) {
+        throw new Error('Invalid type value');
+      }
+
       return ctx.prisma.$transaction(async (tx) => {
         const idea = await tx.idea.findUniqueOrThrow({
           where: {
