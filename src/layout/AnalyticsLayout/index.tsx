@@ -11,7 +11,7 @@ const AnalyticsLayout = ({ children }: { children: ReactNode }) => {
         <link rel="icon" href="/favicon.png" />
       </Head>
       <div className="m-auto w-full">
-        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-HeaderAnalytica text-white" elevation={0}>
+        <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-headerAnalytics text-white" elevation={0}>
           <Toolbar>
             <Header />
           </Toolbar>

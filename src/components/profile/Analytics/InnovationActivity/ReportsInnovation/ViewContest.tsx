@@ -121,7 +121,7 @@ const ViewContest = () => {
   };
   return (
     <div>
-      <div className="bg-HeaderAnalytica p-4 text-white">
+      <div className="bg-headerAnalytics p-4 text-white">
         <h3>
           Test concurso Demos *name*
           <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
@@ -131,11 +131,11 @@ const ViewContest = () => {
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
           <CardGeneral counter={5} title={t('CardTitle1')} />
-          <CardGeneral counter={5} title={t('CardTitle2')}  />
-          <CardGeneral counter={5} title={t('CardTitle3')}  />
+          <CardGeneral counter={5} title={t('CardTitle2')} />
+          <CardGeneral counter={5} title={t('CardTitle3')} />
           <CardGeneral counter={5} title={t('CardTitle4')} />
-          <CardGeneral counter={5} title={t('CardTitle5')}  />
-          <CardGeneral counter={5} title={t('CardTitle6')}  />
+          <CardGeneral counter={5} title={t('CardTitle5')} />
+          <CardGeneral counter={5} title={t('CardTitle6')} />
         </div>
 
         <div className="my-16">
