@@ -14,6 +14,9 @@ import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWi
 import type { HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import type { SlideVideoContent } from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
 import { Button } from '@mui/material';
+import type { RankingContent } from '@/components/ui-component/Admin/Widgets/RankingUsers';
+import RankingUsersWidget from '@/components/ui-component/Admin/Widgets/RankingUsers';
+import CarrouselWidget, {type CarrouselContent } from '@/components/ui-component/Admin/Widgets/CarrouselWidget';
 import { useTranslations } from 'next-intl';
 import HTMLWidget from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
@@ -44,7 +47,9 @@ const EditPage = ({
       slideVideo: <SlideVideoWidget content={widget.content as SlideVideoContent} langs={langs} updateFn={updateFn} />,
       spotlight: <SpotlightWidget content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
       contests: <ContestsWidget content={widget.content} updateFn={updateFn} />,
-      HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />
+      HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
+      Ranking: <RankingUsersWidget  content={widget.content as RankingContent} langs={langs} updateFn={updateFn}  />,
+      Carrousel: <CarrouselWidget  content={widget.content as CarrouselContent} langs={langs} updateFn={updateFn}  />,
     };
     return options.hasOwnProperty(widget.widget.label ?? '') ? (options[widget.widget.label ?? '']! as ReactNode) : null;
   };

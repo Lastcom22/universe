@@ -9,6 +9,9 @@ import { type FeaturedContent } from '@/components/ui-component/Widgets/Featured
 
 const SlideVideo = lazy(() => import('@/components/ui-component/Widgets/SlideVideo'));
 const HTMLWidget = lazy(() => import('@/components/ui-component/Widgets/HTMLWidget'));
+const Counter = lazy(() => import('@/components/ui-component/Widgets/Counters'));
+const RankingWidget = lazy(() => import('@/components/ui-component/Widgets/Ranking'));
+const Carrousel = lazy(() => import('@/components/ui-component/Widgets/Carrousel'));
 const LastIdeas = lazy(() => import('@/components/ui-component/Widgets/LastIdeas'));
 const Contest = lazy(() => import('@/components/ui-component/Widgets/Contests'));
 const FeaturedIdeas = lazy(() => import('@/components/ui-component/Widgets/FeaturedIdeas'));
@@ -26,6 +29,9 @@ export const instanciateWidget = (widget: WidgetType, config: { getLanguageId: (
     ['lastIdeas', <LastIdeas key={`lastIdeas-${widget.widgetId}`} widget={widget} />],
     ['slideVideo', <SlideVideo key={`slideVideo-${widget.widgetId}`} widget={widget} />],
     ['HTML', <HTMLWidget key={`HTMLWidget-${widget.widgetId}`} widget={widget} />],
+    ['Contadores', <Counter key={`ContadoresWidget-${widget.widgetId}`} />],
+    ['Ranking', <RankingWidget key={`RankingWidget-${widget.widgetId}`} widget={widget} />],
+    ['Carrousel', <Carrousel key={`RankingWidget-${widget.widgetId}`} />],
     [
       'contests',
       <Contest key={`contests-${widget.widgetId}`} widget={widget as WidgetType & { content: ContestContent }} config={config} />

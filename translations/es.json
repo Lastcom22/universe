@@ -110,6 +110,42 @@
     }
   },
   "AdminConfig": {
+    "CreateCarrousel": {
+      "createVideo": "Crear Video",
+      "createSlide": "Crear Diapositiva",
+      "position": "Posición",
+      "imagen": "Imagen",
+      "subtitleimagen":"Dimensiones recomendadas: 1280x720 (ancho x alto)",
+      "addVideo":"Agregar Video",
+      "addSlide": "Agregar Diapositiva",
+      "cancel": "Cancelar",
+      "title": "Titulo",
+      "body":"Cuerpo",
+      "UrlVideo": "URL del video",
+      "charactersMax":"Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
+    },
+    "SLIDE": "Diapositiva",
+    "video": "Video",
+    "createdAt": "Fecha de creación",
+    "updatedAt": "Actualizado el",
+    "addSLIDE": "Agregar Diapositiva",
+    "addVideo": "Agregar Video",
+    "createRanking": {
+      "create_ranking_error": "Error al crear el ranking",
+      "add_ranking": "Crear Ranking",
+      "id_tag": "id del usuario",
+      "position": "Posición",
+      "save_tag": "Guardar",
+      "cancel_tag":"Cancelar"
+    },
+    "rankin": {
+      "id": "id",
+      "delete":"Eliminar",
+      "add_user": "Agregar nuevo usuario",
+      "name": "Nombre",
+      "position":"Posición",
+      "actions":"Acciones"
+      },
     "ConfigAbuseReport": {
       "fieldId": "Id",
       "feildType": "Tipo",
@@ -684,6 +720,15 @@
     "reject_contribution": "Ignorar contribución"
   },
   "Home": {
+    "ranking": {
+      "SeccionRanking": "Ranking de innovadores",
+      "seeUser": "Ver todos los usuarios"
+    },
+    "contadores": {
+      "ideas": "Ideas compartidas",
+      "Concursos": "Concursos lanzados",
+      "innovadores": "Innovadores"
+    },
     "last_ideas_header": "Última Ideas",
     "featured_ideas_header": "Ideas Destacadas",
     "title": "Universe",
@@ -1252,6 +1297,10 @@
     "default": "Opciones"
   },
   "AdminCms": {
+    "chooseType": "Seleccionar el tipo",
+    "points": "Por Puntos",
+    "manual": "Manual",
+    "seeUser": "Ver manual",
     "add": "Añadir",
     "Link": "Enlace",
     "tooltipRepository": "Pagina Repositorio",

@@ -75,6 +75,7 @@ model User {
   totalKarma       Int                @default(0)
   karmaHistoric    UserToKarma[]
   ideaLogs         IdeaLog[]
+  rankings         Ranking[]
 
   objectLogs                ObjectLog[]
 }
@@ -239,6 +240,7 @@ model Language {
   footerItems          CmsFooterMenuItemTranslations[]
   pages                pageToLanguage[]    
   PageItemCollectionToTranslation       PageItemCollectionToTranslation[]
+  Carousel             CarouselToTranslation[]
 
 }
 
@@ -841,6 +843,50 @@ model PageToWidget {
   position Int    @default(0)
 
   @@id([pageId, widgetId])
+}
+
+model Ranking {
+  id        String     @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id])
+  position  String
+}
+
+enum CarouselItemType {
+  VIDEO
+  SLIDE
+}
+
+enum TextAlignType {
+  TEXT_LEFT
+  TEXT_RIGHT
+  DEFAULT
+}
+
+
+model cms_carousels {
+  id   String     @id @default(cuid())
+  image    String?
+  position Int     @default(0)
+  translations  CarouselToTranslation[]
+  
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @default(now()) @updatedAt
+  type             CarouselItemType @default(SLIDE)
+  active           Boolean  @default(true)
+  textAlign        TextAlignType  @default(DEFAULT)
+}
+
+model CarouselToTranslation {
+  carouseld   String
+  carouselsItem cms_carousels @relation(fields: [carouseld], references: [id])
+  langId   String
+  lang     Language           @relation(fields: [langId], references: [id])
+  title    String
+  body     String?
+  url      String?
+
+  @@id([carouseld, langId])
 }
 
 enum CmsMenuItemType {
