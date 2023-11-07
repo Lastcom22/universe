@@ -81,6 +81,8 @@
       "hub": "Ideas Hub"
     },
     "cms": {
+      "FilterCategory": "Filtrar por categoría",
+      "FilterTags": "Filtrar por Etiquetas",
       "logo": "Comunidad de Innovación",
       "users": "Usuarios",
       "ideas": "Ideas",
@@ -1251,6 +1253,10 @@
   },
   "AdminCms": {
     "add": "Añadir",
+    "Link": "Enlace",
+    "tooltipRepository": "Pagina Repositorio",
+    "add_page_Repository": "Añadir Pagina Repositorio",
+    "titleRepository": "Añadir Pagina Repositorio",
     "translations": "Traducciones",
     "createdAt": "Creado el",
     "updatedAt": "Actualizado el",
@@ -1329,6 +1335,12 @@
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
     "page_directoryAndCollection": {
+      "titleCategory": "Añadir Categoria en la Pagina",
+      "addCategory": "Guardar Categoria",
+      "TitleLink": "Crear item enlace",
+      "subtitleTag": "Puedes añadir tags, separados por comas, que faciliten la búsqueda de la pagina",
+      "editItemRepositoryArchive": "Editar Archivo",
+      "TitleLinkUpdate": "Actualizar elemento Enlace",
       "updatePageSimple": "Actualizar página simple",
       "updatePageDirectory": "Actualizar página de directorio",
       "updatePageCollection": "Actualizar página de colección",
@@ -1344,7 +1356,9 @@
       "menu-item-body": "Cuerpo",
       "menu-item-position": "Posición",
       "menu-item-image": "Imagen",
-      "menu-item-archived": "archivado",
+      "tagsTitle": "Tags",
+      "categoryTitle": "Categorias",
+      "menu-item-archived": "Archivo",
       "subtitleimagen": "Dimensiones recomendadas: 1280x720 (ancho x alto)",
       "menu-item-NestedElement": "Anidar elemento en",
       "titleCollection": "Agregar página de colección",
@@ -1354,7 +1368,7 @@
       }
     },
     "category": {
-      "create_category": "Creat Categoría",
+      "create_category": "Crear Categoría",
       "description": "Categoria"
     },
     "featuredIdea": "Idea Destacada",
@@ -1473,6 +1487,17 @@
     }
   },
   "Cms": {
+    "FilterCategory": "Filtrar por categoría",
+    "FilterTags": "Filtrar por tags",
+    "FilterType": "Filtrar por tipo",
+    "search": "Buscar",
+    "searchPlaceh": "Buscar por termino",
+    "sortRelevance": "Ordenar por relevancia",
+    "sortRecent": "Ordenar por recientes",
+    "sortOldest": "Ordenar por antiguas",
+    "sort": "Ordenar por",
+    "ATTACHMENT": "Archivo",
+    "LINK": "Enlace",
     "open_link": "Abrir enlace",
     "download": "Descargar",
     "published_at": "Fecha de publicación",

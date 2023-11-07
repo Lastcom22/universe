@@ -1253,6 +1253,7 @@
     "createdAt": "Created At",
     "updatedAt": "Updated At",
     "actions": "Actions",
+    "Link": "Link",
     "tooltipHome": "Home Page",
     "tooltipCollection": "Collection Page",
     "tooltipSimple": "Simple Page",
