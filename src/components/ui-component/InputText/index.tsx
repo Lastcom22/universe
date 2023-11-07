@@ -61,7 +61,7 @@ const InputText = React.forwardRef(
             }
           }}
         />
-        <p className="text-right text-[10px] text-primary">{subtitle}</p>
+        <p className="text-right label-text-xs text-primary">{subtitle}</p>
       </div>
     );
   }

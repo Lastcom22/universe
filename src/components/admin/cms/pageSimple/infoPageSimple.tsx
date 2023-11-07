@@ -22,7 +22,7 @@ const PageSimpleInfo = ({
 }) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   return (
-    <div className='cursor-pointer rounded-lg py-1 px-4'>
+    <div className='cursor-pointer rounded-lg py-1 px-1'>
       <InputText
         title={t('menu-item-title')}
         required={true}

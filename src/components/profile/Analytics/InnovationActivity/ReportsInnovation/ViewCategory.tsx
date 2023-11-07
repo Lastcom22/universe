@@ -77,7 +77,7 @@ const ViewCategory = () => {
 
   return (
     <div>
-      <div className="bg-HeaderAnalytica p-4 text-white">
+      <div className="bg-headerAnalytics p-4 text-white">
         <h3>
           Test Category *name*
           <Chip label="Category" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
@@ -109,7 +109,7 @@ const ViewCategory = () => {
                   </TableCell>
                   <TableCell align="right"> {t('origins')} </TableCell>
                   <TableCell align="right">
-         
+
                     <Tooltip title={t('tooltipTabtank')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>

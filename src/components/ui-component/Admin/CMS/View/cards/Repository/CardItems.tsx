@@ -50,15 +50,15 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
               <Image
                 width={270}
                 height={250}
-                src="/assets/images/FileDefault.jpg"
+                src="/assets/images/cms_file.pn"
                 alt={'Error'}
                 className="h-40 max-h-screen rounded-t object-cover"
               />
             ))}
 
           <div>
-            {item.image && item.type === PageRepositoryItemType.LINK && (
-              <Image width={270} height={250} src={item.image} alt={''} className="h-40 max-h-screen rounded-t	object-cover" />
+            {item.type === PageRepositoryItemType.LINK && (
+              <Image width={270} height={250} src={item.image || '/assets/images/cms_file.png'} alt={''} className="h-40 max-h-screen rounded-t	object-cover" />
             )}
           </div>
           <div className="z-2 10 absolute right-0 top-36 h-9 w-7 rounded-tl-md bg-white px-2 py-0">

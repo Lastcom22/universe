@@ -16,8 +16,8 @@ const config = {
         secondary: '#ce3e13',
         secondaryDark: '#aa3411',
         secondaryDarker: '#76250d',
-        HeaderAnalytica: '#252e3d',
-        background: '#f5f5f5'
+        headerAnalytics: '#252e3d',
+        body: '#f5f5f5'
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']

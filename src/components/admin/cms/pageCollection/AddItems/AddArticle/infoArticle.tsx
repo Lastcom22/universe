@@ -34,7 +34,7 @@ const AddItemArticleInfo = ({
 
 
   return (
-    <div className='cursor-pointer rounded-lg py-1 px-4'>
+    <div className='cursor-pointer rounded-lg py-1 px-1'>
       <InputText
         title={t('menu-item-title')}
         required={true}
@@ -55,7 +55,7 @@ const AddItemArticleInfo = ({
         value={languageInfo?.info.description}
         className="cursor-pointer border-2 bg-inherit "
       />
-      <p className="text-right text-[10px] text-primary">{t('charactersMax')}</p>
+      <p className="text-right label-text-xs text-primary">{t('charactersMax')}</p>
 
     </div>
   );

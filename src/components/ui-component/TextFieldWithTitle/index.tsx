@@ -34,7 +34,7 @@ export const TextFieldWithTitle = ({
       <div className="my-3 flex w-full items-center rounded-lg shadow shadow-slate-400">
         <TextField required={required} onChange={onChange} defaultValue={defaultValue} type={type} className="w-full" inputProps={inputProps} />
       </div>
-      <p className="border-b text-right text-[10px] text-primary">{subtitle}</p>
+      <p className="border-b text-right label-text-xs">{subtitle}</p>
     </div>
   );
 };

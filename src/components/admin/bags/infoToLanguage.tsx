@@ -23,7 +23,7 @@ const SacksInfo = ({
 }) => {
   const t = useTranslations('AdminConfig.Sacks.createSacks');
   return (
-    <div className='cursor-pointer rounded-lg py-1 px-4'>
+    <div className='cursor-pointer rounded-lg py-1 px-1'>
       <InputText
         title={t('name')}
         required={true}
