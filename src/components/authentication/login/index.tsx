@@ -7,7 +7,6 @@ import { Divider } from '@mui/material';
 import Image from 'next/image';
 import EmailLogin from '@/components/authentication/login/EmailLogin';
 import { useTranslations } from 'next-intl';
-import Footer from '@/components/ui-component/Footer';
 
 const Google = '/assets/images/icons/social-google.svg';
 const Azure = '/assets/images/icons/social-azure.svg';
