@@ -39,6 +39,12 @@ const config = {
         p: { fontSize: theme('fontSize.sm') }
       });
       addComponents({
+        '.header-height': {
+          minHeight: '60px'
+        },
+        '.form-height': {
+          minHeight: '35px'
+        },
         '.btn-bo':  {
           backgroundColor: 'white', 
           border: '1px solid #3b82f6',
@@ -67,7 +73,7 @@ const config = {
           fontSize: '0.87rem',
         },
         '.ideation-top': {
-          top: '100px',
+          top: '92px',
         },
       });
     })

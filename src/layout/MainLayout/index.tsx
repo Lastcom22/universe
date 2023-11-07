@@ -19,7 +19,7 @@ const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
   const router = useRouter();
   return (
     <>
-      <div className='flex gap-4 text-sm w-full justify-center sm:bg-neutral-200 p-3'>
+      <div className='flex gap-4 text-sm w-full justify-center sm:bg-neutral-200 p'>
         <div className="flex gap-4 text-sm w-2/3 justify-center">
           {pageMenu.children?.map((item) => {
             return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
@@ -75,7 +75,9 @@ const MainLayout = ({
           </div>
         </main>)}
       </div>
-      <Footer />
+      <div className='mt-12'>
+        <Footer />
+      </div>
     </>
   );
 };
