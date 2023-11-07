@@ -1,11 +1,13 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import InputText from '@/components/ui-component/InputText';
 import { useState, useEffect } from 'react';
-import { Divider, Autocomplete, TextField, Box, MenuItem } from '@mui/material';
+import { Divider, Autocomplete, TextField, Box, MenuItem, FormControlLabel, Checkbox } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import type { Countries } from '@prisma/client';
 import TitleRequired from '@/components/ui-component/TitleRequired';
+import Button from '@/components/ui-component/Button';
+import Link from 'next/link';
 
 const Register = () => {
   const t = useTranslations('Login.sign_up');
@@ -72,7 +74,7 @@ const Register = () => {
 
   return (
     <div className="mt-5 flex w-80 items-center justify-center lg:w-1/2">
-      <div className="w-full max-w-md rounded-lg bg-white p-8 shadow-md">
+      <div className="w-full rounded-lg bg-white p-8 shadow-md">
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('createAccount')}</h2>
         <Divider className="mb-5" />
         <div>
@@ -140,25 +142,20 @@ const Register = () => {
             value={cityValue}
             options={cities?.map((options) => options.name) ?? []}
             freeSolo
-            sx={{ mb: 5 }}
+            sx={{ mb: 2 }}
             onInputChange={updateCity}
             autoHighlight
             renderInput={(params) => <TextField {...params} />}
           />
-          <InputText
-            className="max-sm: justify-center"
-            id={'user-secondLastName-inpt'}
-            title={t('lang')}
-            type={'text'}
-            defaultValue={formValues.lang}
-          />
+          <TitleRequired id="user-language-inpt" title={t('lang')} required />
           <TextField
             select
             value={selectedLanguage}
             required
-            label={t('ui-language')}
+            className="w-full"
+            label={t('lang')}
             onChange={(ev) => setSelectedLanguage(ev.target.value)}
-            helperText={t('helper-language')}
+            helperText={t('descLanguage')}
           >
             {languages &&
               languages.map((option) => {
@@ -169,6 +166,31 @@ const Register = () => {
                 );
               })}
           </TextField>
+          <div className="my-4">
+            <FormControlLabel control={<Checkbox size="small" />} label={<p className="text-sm">{t('checkboxDesc')}</p>} />
+          </div>
+          <p>
+            {t('consentPart1')}
+            <b>{t('consentPart')}</b>
+            {t('consentPart2')}
+            <a href="" className="text-secondary">
+              {t('privacyPolicy')}
+            </a>
+            {t('consentPart3')}
+            <a href="" className="text-secondary">
+              {t('termsOfUse')}
+            </a>
+            {t('consentPart4')}
+          </p>
+
+          <Button classButton="text-white w-full my-3" label={t('register')} onClick={() => console.log('save')} />
+          <Divider className="mt-3" />
+          <div className="flex justify-between p-2">
+            <p>{t('login')}</p>
+            <Link href={'/login'} className="text-secondary">
+              {t('linklogin')}
+            </Link>
+          </div>
         </div>
       </div>
     </div>
