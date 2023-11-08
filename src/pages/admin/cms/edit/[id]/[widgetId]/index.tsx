@@ -21,6 +21,7 @@ import HTMLWidget from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
 import ContestsWidget from '@/components/ui-component/Admin/Widgets/ContestsWidget';
 import SpotlightWidget from '@/components/ui-component/Admin/Widgets/SpotlightWidget';
+import HtmlFullWidthWidget from '@/components/ui-component/Admin/Widgets/HtmlFullWidth';
 
 const EditPage = ({
   id,
@@ -47,6 +48,7 @@ const EditPage = ({
       spotlight: <SpotlightWidget content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
       contests: <ContestsWidget content={widget.content} updateFn={updateFn} />,
       HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
+      htmlfullwidth: <HtmlFullWidthWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
       Ranking: <RankingUsersWidget  content={widget.content as RankingContent} langs={langs} updateFn={updateFn}  />,
     };
     return options.hasOwnProperty(widget.widget.label ?? '') ? (options[widget.widget.label ?? '']! as ReactNode) : null;

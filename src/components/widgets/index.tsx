@@ -6,10 +6,12 @@ import withLanguage from '@/hof/withLanguage';
 import type { PageToWidget, Prisma, Widget } from '@prisma/client';
 import { type ContestContent } from '@/components/ui-component/Widgets/Contests';
 import { type FeaturedContent } from '@/components/ui-component/Widgets/FeaturedIdeas';
+import HtmlFullWidthWidget from '../ui-component/Widgets/HtmlFullWidth';
 
 const SlideVideo = lazy(() => import('@/components/ui-component/Widgets/SlideVideo'));
 const HTMLWidget = lazy(() => import('@/components/ui-component/Widgets/HTMLWidget'));
 const Counter = lazy(() => import('@/components/ui-component/Widgets/Counters'));
+const IdeaImplantadaWidget = lazy(() => import('@/components/ui-component/Widgets/IdeaImplantada'));
 const RankingWidget = lazy(() => import('@/components/ui-component/Widgets/Ranking'));
 const Carrousel = lazy(() => import('@/components/ui-component/Widgets/Carrousel'));
 const LastIdeas = lazy(() => import('@/components/ui-component/Widgets/LastIdeas'));
@@ -29,9 +31,11 @@ export const instanciateWidget = (widget: WidgetType, config: { getLanguageId: (
     ['lastIdeas', <LastIdeas key={`lastIdeas-${widget.widgetId}`} widget={widget} />],
     ['slideVideo', <SlideVideo key={`slideVideo-${widget.widgetId}`} widget={widget} />],
     ['HTML', <HTMLWidget key={`HTMLWidget-${widget.widgetId}`} widget={widget} />],
+    ['htmlfullwidth', <HtmlFullWidthWidget key={`HTMLWidgetFullWidth-${widget.widgetId}`} widget={widget} />],
     ['Contadores', <Counter key={`ContadoresWidget-${widget.widgetId}`} />],
     ['Ranking', <RankingWidget key={`RankingWidget-${widget.widgetId}`} widget={widget} />],
     ['Carrousel', <Carrousel key={`RankingWidget-${widget.widgetId}`} />],
+    ['ideaimplantada', <IdeaImplantadaWidget key={`IdeaImplantadaWidget-${widget.widgetId}`} />],
     [
       'contests',
       <Contest key={`contests-${widget.widgetId}`} widget={widget as WidgetType & { content: ContestContent }} config={config} />
