@@ -99,7 +99,6 @@ const ListUser = () => {
     setFilterType(!filterType);
   };
 
-  console.log(filter);
 
   if (error) {
     router.push('/notFound').catch((err) => console.error(err));
@@ -111,11 +110,11 @@ const ListUser = () => {
 
   return (
     <>
-      <div className="ideation-top fixed inset-x-0 z-10 mt-12 w-full bg-neutral-200">
+      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
         <div className="mx-0 w-10/12">
           <div className='mx-auto w-64 flex text-center pt-3 text-sm border-t border-white'>
             <div className="text-xs flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
-              {t('filters.forDate')}{' '}
+              {t('filters.forDate')}
               {openDate ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
             </div>
             <div className="text-xs mx-4 flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
@@ -124,7 +123,7 @@ const ListUser = () => {
             </div>
           </div>
         </div>
-      </div>
+  
       <Collapse in={openDate} timeout="auto" className="mt-[-20px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {filterDate.map((item, index) => (
@@ -169,6 +168,7 @@ const ListUser = () => {
           </div>
         </div>
       </Collapse>
+      </div>
       <div className="w-full">
         <h3 className="mb-4 mt-16">{t('users')}</h3>
         <div className="grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
