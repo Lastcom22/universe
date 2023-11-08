@@ -321,7 +321,7 @@ const UpdateIdea = ({
             messageDialog={t('modalDelete.messageDialog')}
             textButton={t('modalDelete.textButton')}
           />
-          <div className=" mt-5 bg-white px-5 py-2 pb-10 shadow shadow-gray-400">
+          <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
             {languageData
               ?.filter((x) => languageIds.includes(x.id))
               .map((lang) => {

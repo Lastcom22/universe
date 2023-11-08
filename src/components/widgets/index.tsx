@@ -60,7 +60,7 @@ function Widgets({ getLanguageId, slug }: { getLanguageId: () => string; slug?: 
   }, [data]);
 
   if (isLoading) return <Loader />;
-  return <div className="mx-auto w-full max-w-6xl">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>;
+  return <div className="my-36 mx-auto w-full max-w-6xl">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>;
 }
 
 export default withLanguage(Widgets);
