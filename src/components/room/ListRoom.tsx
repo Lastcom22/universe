@@ -85,7 +85,6 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
           </div>
         </Collapse>
       </div>
-
       <div className="w-full max-w-6xl mt-8">
         <div className="flex w-full justify-end">
           <Link href={'/rooms/create'}>
