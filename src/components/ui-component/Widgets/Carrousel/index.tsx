@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigation, Pagination } from 'swiper/modules';
+import { Navigation, Pagination, A11y } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import parse from 'html-react-parser';
@@ -28,7 +28,7 @@ const Carrousel = ({ getLanguageId }: WithLanguageProps) => {
         }}
         navigation={true}
         className="mySwiper"
-        modules={[Pagination, Navigation]}
+        modules={[Pagination, Navigation, A11y]}
         style={{ height: '400px' }}
       >
         {data?.map((carr) => {

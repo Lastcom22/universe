@@ -3,7 +3,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
-import Admin from '../../..';
+import Admin from '../../../..';
 import AddItem from '@/components/ui-component/Admin/CMS/Carrousel/CreateItems/Create';
 
 

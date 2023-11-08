@@ -110,6 +110,35 @@
     }
   },
   "AdminConfig": {
+    "details": "Detalles",
+    "ContentDetailsVideo": "Detalles de Video",
+    "ContentDetailsSlide": "Detalles de Diapositiva",
+    "Translations": "Traducciones",
+    "title": "Título",
+    "body": "Cuerpo",
+    "position": "Posición",
+    "createArt":"Fecha de Creación",
+    "updateArt":"Fecha de Modificación",
+    "imagen": "Imagen",
+    "urlVideo": "Link del video",
+    "view": "Ver",
+    "edit": "Editar",
+    "UpdateCarrousel": {
+      "updateSlide": "Actualizar Diapositiva",
+      "updateVideo": "Actualizar Video",
+      "position": "Posición",
+      "imagen": "Imagen",
+      "update":"Guardar",
+      "subtitleimagen":"Dimensiones recomendadas: 1280x720 (ancho x alto)",
+       "messageDialog":"¿Estás seguro de eliminar la imagen?",
+       "textButton":"Confirmar",
+       "title": "Titulo",
+      "body":"Cuerpo",
+      "cancel": "Cancelar",
+      "UrlVideo": "URL del video",
+      "charactersMax":"Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
+
+    },
     "CreateCarrousel": {
       "createVideo": "Crear Video",
       "createSlide": "Crear Diapositiva",

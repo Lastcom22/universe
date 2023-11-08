@@ -12,9 +12,9 @@ const CarrouselViewItems = () => {
   const t = useTranslations('AdminConfig');
   const router = useRouter();
 
-  const { data, isLoading } = api.carrousel.getAll.useQuery();
+  const { data, isLoading, refetch } = api.carrousel.getAll.useQuery();
 
-  const deleteMutation = api.pages.removeItemRepository.useMutation();
+  const deleteMutation = api.carrousel.delete.useMutation();
 
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
@@ -32,7 +32,7 @@ const CarrouselViewItems = () => {
           console.error(err);
         })
         .finally(() => {
-          router.reload();
+          refetch().catch((err)=> console.log(err))
         });
     }
   };
@@ -87,8 +87,8 @@ const CarrouselViewItems = () => {
       headerName: 'Actions',
       getActions(params) {
         return [
-          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`../viewItemRepository/${params.id}`)} />,
-          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`../update/${params.id}/itemsRepository`)} />,
+          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`./cms_carousels/${params.id}/view`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`./cms_carousels/${params.id}/update`)} />,
           <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />
         ];
       }
@@ -104,7 +104,7 @@ const CarrouselViewItems = () => {
       <div>
         <Button
           onClick={() => {
-            router.push(`./cms_carousels/SLIDE/create`).catch((err) => console.log(err));
+            router.push(`./cms_carousels/create/SLIDE/create`).catch((err) => console.log(err));
           }}
           className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
         >
@@ -112,7 +112,7 @@ const CarrouselViewItems = () => {
         </Button>
         <Button
           onClick={() => {
-            router.push(`./cms_carousels/VIDEO/create`).catch((err) => console.log(err));
+            router.push(`./cms_carousels/create/VIDEO/create`).catch((err) => console.log(err));
           }}
           className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
         >

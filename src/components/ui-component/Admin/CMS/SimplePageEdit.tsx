@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Button } from '@mui/material';
 import Loader from '@/components/ui-component/Loader';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
@@ -66,10 +67,18 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
     handleClose();
   };
 
-  const redirect = (url: string) => () => {
-    router.push(url).catch((err) => {
-      console.error(err);
-    });
+  const redirect = (url: string, name?: string) => () => {
+console.log(name)
+    if(name === 'Carrousel'){
+      router.push('/admin/config/cms_carousels').catch((err) => {
+        console.error(err);
+      });
+    }else{
+      router.push(url).catch((err) => {
+        console.error(err);
+      });
+    }
+   
   };
 
   const columns: GridColDef[] = [
@@ -98,7 +107,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
       type: 'actions',
       headerName: 'Actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`, params.row.widget.name as string)} />,
         <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
       ]
     }
