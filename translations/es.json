@@ -853,6 +853,7 @@
     "active-contest": "Activo",
     "planned-contest": "Proximo",
     "finished-contest": "Finalizado",
+    "Filter": "por tipo de concurso",
     "by-contest-type": "Por tipo de concurso",
     "start": "Inicio",
     "deliberation": "Deliberación",
@@ -1073,6 +1074,7 @@
     "filterOfPolicyAccess": "Access Policy",
     "requestAccess": "Solicitar acceso",
     "requestAlready": "Ya has solicitado acceso",
+    "Filter": "por políticas de acceso",
     "optonsRoomAccess": {
       "direct": "Direct Access",
       "invitation": "By invitation",

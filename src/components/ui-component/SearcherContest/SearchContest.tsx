@@ -1,17 +1,18 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import PresentContestComponent from '@/components/ui-component/Contest/PresentContestComponent';
 import PastContestComponent from '@/components/ui-component/Contest/PastContestComponent';
 import NextContestComponent from '@/components/ui-component/Contest/NextContestComponent';
 import Button from '@/components/ui-component/Button';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { type ContestProps } from '@/components/contest/DetailContest';
-import { faTimes } from '@fortawesome/free-solid-svg-icons';
-import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import Link from 'next/link';
+import { Chip, Collapse } from '@mui/material';
 
 interface Props {
   loading: boolean;
@@ -22,6 +23,7 @@ interface Props {
 
 function SearchContest({ loading, details, filterStatusChange, status, getLanguageId }: Props & WithLanguageProps) {
   const t = useTranslations('Contest');
+  const [open, setOpen] = useState(false)
   const separatedContests = useMemo(
     () => {
       const now = new Date();
@@ -56,20 +58,38 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
     <>
       <div>
 
-        <div className="mb-8 grid grid-cols-3 gap-12">
-          {filterStatus?.map((st) => {
-            return (
-              <Button
-                key={st.value}
-                label={st.text}
-                iconLeft={status.includes(st.value) ? faTimes as IconProp : undefined}
-                primary
-                classButton={`${status.includes(st.value) ? 'bg-primary text-white border-black' : 'bg-white text-black'}`}
-                onClick={() => {
-                  filterStatusChange(st.value);
-                }} />
-            );
-          })}
+      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
+        <div className="w-10/12">
+          <div className='mx-auto w-64 flex text-center pt-3 text-sm border-t border-white'>
+            <div className="text-xs flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
+              {t('Filter')}
+              {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
+            </div>
+          </div>
+        </div>
+        <Collapse in={open} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
+        <div className="flex flex-wrap justify-center p-4 ">
+          {filterStatus.map((st) => (
+            <div key={st.value} className="mb-2 mr-2">
+              {status.includes(st.value) ? (
+                <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={st.text} onDelete={() => filterStatusChange(st.value)} />
+              ) : (
+                <Chip
+                  sx={{
+                    '& .MuiChip-label': {
+                      display: 'block',
+                      whiteSpace: 'normal'
+                    },
+                    backgroundColor: '#ffffff'
+                  }}
+                  label={st.text}
+                  onClick={() => filterStatusChange(st.value)}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      </Collapse>
         </div>
         <div className='w-full flex justify-end'>
           <Link href={'/contests/create'}>

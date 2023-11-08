@@ -111,7 +111,7 @@ const ListUser = () => {
   return (
     <>
       <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
-        <div className="mx-0 w-10/12">
+        <div className="w-10/12">
           <div className='mx-auto w-64 flex text-center pt-3 text-sm border-t border-white'>
             <div className="text-xs flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
               {t('filters.forDate')}
@@ -123,8 +123,7 @@ const ListUser = () => {
             </div>
           </div>
         </div>
-  
-      <Collapse in={openDate} timeout="auto" className="mt-[-20px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
+      <Collapse in={openDate} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
         <div className="flex flex-wrap justify-center p-4 ">
           {filterDate.map((item, index) => (
             <div key={index} className="mb-2 mr-2">
@@ -147,7 +146,7 @@ const ListUser = () => {
           ))}
         </div>
       </Collapse>
-      <Collapse in={openType} timeout="auto" className="mt-[-9px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
+      <Collapse in={openType} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
         <div className="flex flex-wrap justify-center p-4 ">
           <div className="mb-2 mr-2">
             {filterType ? (
