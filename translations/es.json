@@ -754,10 +754,10 @@
       "SeccionRanking": "Ranking de innovadores",
       "seeUser": "Ver todos los usuarios"
     },
-    "contadores": {
+    "counters": {
       "ideas": "Ideas compartidas",
-      "Concursos": "Concursos lanzados",
-      "innovadores": "Innovadores"
+      "contests": "Concursos lanzados",
+      "innovators": "Innovadores"
     },
     "last_ideas_header": "Última Ideas",
     "featured_ideas_header": "Ideas Destacadas",

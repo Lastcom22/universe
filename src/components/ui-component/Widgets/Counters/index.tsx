@@ -8,7 +8,7 @@ import Loader from '@/components/ui-component/Loader';
 
 const CounterSection = () => {
 
-    const t = useTranslations('Home.contadores');
+    const t = useTranslations('Home.counters');
 
     const { data, isLoading } = api.ideas.getAll.useQuery();
 
@@ -34,14 +34,14 @@ console.log(data?.length)
         <div className="w-full lg:w-1/3 px-4 mb-4 lg:mb-0">
           <div className="bg-white p-6 rounded-lg shadow-lg text-center">
             <FontAwesomeIcon icon={faTrophy as IconProp} style={{ color: '#252f3c' }} className="text-4xl mb-2" />
-            <p className="text-xl font-semibold">{t('Concursos')}</p>
+            <p className="text-xl font-semibold">{t('contests')}</p>
             <p className="text-3xl font-bold">{contest?.length}</p>
           </div>
         </div>
         <div className="w-full lg:w-1/3 px-4">
           <div className="bg-white p-6 rounded-lg shadow-lg text-center">
             <FontAwesomeIcon icon={faUsers as IconProp} style={{ color: '#1cafb4' }} className="text-4xl mb-2" />
-            <p className="text-xl font-semibold">{t('innovadores')}</p>
+            <p className="text-xl font-semibold">{t('innovators')}</p>
             <p className="text-3xl font-bold">{user?.length}</p>
           </div>
         </div>
