@@ -34,7 +34,7 @@ export const instanciateWidget = (widget: WidgetType, config: { getLanguageId: (
     ['htmlfullwidth', <HtmlFullWidthWidget key={`HTMLWidgetFullWidth-${widget.widgetId}`} widget={widget} />],
     ['Contadores', <Counter key={`ContadoresWidget-${widget.widgetId}`} />],
     ['Ranking', <RankingWidget key={`RankingWidget-${widget.widgetId}`} widget={widget} />],
-    ['Carrousel', <Carrousel key={`RankingWidget-${widget.widgetId}`} />],
+    ['Carrousel', <Carrousel key={`RankingWidget-${widget.widgetId}`} widget={widget}/>],
     ['ideaimplantada', <IdeaImplantadaWidget key={`IdeaImplantadaWidget-${widget.widgetId}`} />],
     [
       'contests',

@@ -67,18 +67,12 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
     handleClose();
   };
 
-  const redirect = (url: string, name?: string) => () => {
-console.log(name)
-    if(name === 'Carrousel'){
-      router.push('/admin/config/cms_carousels').catch((err) => {
-        console.error(err);
-      });
-    }else{
+  const redirect = (url: string) => () => {
+
       router.push(url).catch((err) => {
         console.error(err);
       });
-    }
-   
+    
   };
 
   const columns: GridColDef[] = [
@@ -107,7 +101,7 @@ console.log(name)
       type: 'actions',
       headerName: 'Actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`, params.row.widget.name as string)} />,
+        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`)} />,
         <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
       ]
     }

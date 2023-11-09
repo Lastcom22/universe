@@ -134,16 +134,15 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
   };
 
   const Update = api.carrousel.Update.useMutation();
-  const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
     let withImageSuccess = true;
     let imageUrl = '';
 
-    if (img && img.length > 0) {
+    if (imagen && imagen.length > 0) {
       imageUrl =
         (
-          await uploadFn(img, () => {
+          await uploadFn(imagen, () => {
             withImageSuccess = false;
           })
         )[0] ?? '';

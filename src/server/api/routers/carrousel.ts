@@ -3,9 +3,17 @@ import { CarouselItemType, TextAlignType } from '@prisma/client';
 import { z } from 'zod';
 
 export const CarrouselRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
+  getAll: protectedProcedure
+  .input(
+    z.object({
+      id: z.array(z.string())
+    }))
+  .query(({ ctx, input }) => {
     return ctx.prisma.cms_carousels.findMany({
       where: {
+        id:{
+          in: input.id
+        },
         active: true
       },
       orderBy: {

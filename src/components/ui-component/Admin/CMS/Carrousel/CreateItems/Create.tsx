@@ -24,6 +24,8 @@ import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import AddItemInfo from './info';
+import type { PageToWidget } from '@prisma/client';
+import { type contentCarrousel } from '../View';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -34,8 +36,16 @@ type LanguageInputInfo = {
   };
 };
 
-const AddItem = ({ type, getLanguageId, uploadFn }: { type: 'VIDEO' | 'SLIDE' } & WithLanguageProps & WithUploadFileProps) => {
+const AddItem = ({
+  type,
+  widget,
+  content,
+  getLanguageId,
+  uploadFn
+}: { type: 'VIDEO' | 'SLIDE'; widget: PageToWidget; content: { ids: contentCarrousel[] } } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.CreateCarrousel');
+
+  const [ids, setIds] = useState<contentCarrousel[]>(content.ids || []);
 
   const router = useRouter();
   const [position, setPosition] = useState(0);
@@ -98,6 +108,7 @@ const AddItem = ({ type, getLanguageId, uploadFn }: { type: 'VIDEO' | 'SLIDE' } 
     }
   }
 
+  console.log(ids);
   const removeLanguage = (id: string) => {
     setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
@@ -117,6 +128,23 @@ const AddItem = ({ type, getLanguageId, uploadFn }: { type: 'VIDEO' | 'SLIDE' } 
   };
 
   const create = api.carrousel.create.useMutation();
+  const update = api.pages.updateWidget.useMutation();
+
+  const doUpdate = (newId: string) => {
+    update
+      .mutateAsync({
+        id: widget.pageId,
+        widgetId: widget.widgetId,
+        content: { ids: [...ids, { id: newId }] }
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
@@ -141,7 +169,11 @@ const AddItem = ({ type, getLanguageId, uploadFn }: { type: 'VIDEO' | 'SLIDE' } 
           type: type,
           translations: languageInputs
         })
-        .then(() => router.back())
+        .then((createdObject) => {
+          const newId = createdObject.id;
+          setIds((prev) => [...prev, { id: newId }]);
+          doUpdate(newId);
+        })
         .catch((err) => console.log(err))
         .finally(() => console.log('ready'));
     }
@@ -157,7 +189,6 @@ const AddItem = ({ type, getLanguageId, uploadFn }: { type: 'VIDEO' | 'SLIDE' } 
   };
 
   const ITEM_HEIGHT = 48;
-  console.log(languageInputs);
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">

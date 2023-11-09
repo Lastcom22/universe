@@ -57,14 +57,10 @@ const CarrouselItemView = ({ id, getLanguageId }: { id: string } & WithLanguageP
                   <TableCell align="left">{t('title')}</TableCell>
                   <TableCell align="left">{parse(infoItem?.title ?? '')}</TableCell>
                 </TableRow>
-                {data?.type === 'SLIDE' && (
-                  <TableRow>
-                    <TableCell align="left">{t('imagen')}</TableCell>
-                    <TableCell align="left">
-                      {data?.image && <Image src={data?.image ?? ''} width={320} height={180} alt="Imagen de la page"></Image>}
-                    </TableCell>
-                  </TableRow>
-                )}
+                <TableRow>
+                  <TableCell align="left">{t('body')}</TableCell>
+                  <TableCell align="left">{parse(infoItem?.body ?? '')}</TableCell>
+                </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('position')}</TableCell>
                   <TableCell align="left">{data?.position ?? ''}</TableCell>

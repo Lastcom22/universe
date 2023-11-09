@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigation, Pagination, A11y } from 'swiper/modules';
+import { Navigation, Pagination, A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import parse from 'html-react-parser';
@@ -10,9 +10,15 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
+import { type Prisma } from '@prisma/client';
+import { type contentCarrousel } from '../../Admin/CMS/Carrousel/View';
 
-const Carrousel = ({ getLanguageId }: WithLanguageProps) => {
-  const { data, isLoading } = api.carrousel.getAll.useQuery();
+const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content: Prisma.JsonValue } } & WithLanguageProps) => {
+  const widgetContent = widget.content as { ids: contentCarrousel[] };
+  const ids = widgetContent.ids?.map((id) => id);
+  const allIds = ids?.map((item) => item.id);
+
+  const { data, isLoading } = api.carrousel.getAll.useQuery({ id: allIds ?? [] });
 
   const languageId = getLanguageId();
 
@@ -26,9 +32,13 @@ const Carrousel = ({ getLanguageId }: WithLanguageProps) => {
         pagination={{
           type: 'progressbar'
         }}
+        autoplay={{
+          delay: 3500,
+          disableOnInteraction: false,
+        }}
         navigation={true}
         className="mySwiper"
-        modules={[Pagination, Navigation, A11y]}
+        modules={[Pagination, Navigation, A11y, Autoplay]}
         style={{ height: '400px' }}
       >
         {data?.map((carr) => {

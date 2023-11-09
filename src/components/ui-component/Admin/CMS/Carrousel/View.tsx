@@ -1,18 +1,27 @@
 import { api } from '@/utils/api';
 import { Button, Tooltip } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid-premium';
-import type { cms_carousels, CarouselToTranslation } from '@prisma/client';
+import type { cms_carousels, CarouselToTranslation, PageToWidget } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useState } from 'react';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import SlideshowIcon from '@mui/icons-material/Slideshow';
+import AddItem from './CreateItems/Create';
 
-const CarrouselViewItems = () => {
+export type contentCarrousel = {
+  id: string;
+}
+
+const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content: { ids: contentCarrousel[] }}) => {
   const t = useTranslations('AdminConfig');
   const router = useRouter();
 
-  const { data, isLoading, refetch } = api.carrousel.getAll.useQuery();
+  const [create, setCreate] = useState<'SLIDE' | 'VIDEO' | undefined>();
+  const ids = content.ids?.map((id)=> id)
+  const allIds = ids?.map(item => item.id);
+
+  const { data, isLoading, refetch } = api.carrousel.getAll.useQuery({id: allIds ?? []});
 
   const deleteMutation = api.carrousel.delete.useMutation();
 
@@ -32,7 +41,7 @@ const CarrouselViewItems = () => {
           console.error(err);
         })
         .finally(() => {
-          refetch().catch((err)=> console.log(err))
+          refetch().catch((err) => console.log(err));
         });
     }
   };
@@ -87,8 +96,8 @@ const CarrouselViewItems = () => {
       headerName: 'Actions',
       getActions(params) {
         return [
-          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`./cms_carousels/${params.id}/view`)} />,
-          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`./cms_carousels/${params.id}/update`)} />,
+          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/config/cms_carousels/${params.id}/view`)} />,
+          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/config/cms_carousels/${params.id}/update`)} />,
           <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />
         ];
       }
@@ -99,12 +108,16 @@ const CarrouselViewItems = () => {
     return <>...</>;
   }
 
+  if (create) {
+    return <AddItem type={create} widget={widget} content={content} />;
+  }
+
   return (
-    <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+    <div className="w-full bg-white" style={{ height: 700 }}>
       <div>
         <Button
           onClick={() => {
-            router.push(`./cms_carousels/create/SLIDE/create`).catch((err) => console.log(err));
+            setCreate('SLIDE');
           }}
           className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
         >
@@ -112,7 +125,7 @@ const CarrouselViewItems = () => {
         </Button>
         <Button
           onClick={() => {
-            router.push(`./cms_carousels/create/VIDEO/create`).catch((err) => console.log(err));
+            setCreate('VIDEO');
           }}
           className="mb-5 mr-2 border border-solid border-blue-500 bg-white"
         >
