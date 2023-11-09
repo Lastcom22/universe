@@ -12,14 +12,13 @@ import type { FullRepositoryItem } from '.';
 const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullRepositoryItem } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
-  const info = repositoryItem.translations?.find((x) => x.langId === languageId) ?? repositoryItem.translations[0];
-
+  const info = repositoryItem?.translations?.find((x) => x.langId === languageId) || repositoryItem?.translations[0];
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   return (
     <>
       <div className="flex w-full">
-        <BreadcrumbsIdea id={repositoryItem.id} name={info?.title ?? ''} />
+        <BreadcrumbsIdea id={repositoryItem?.id} name={info?.title ?? ''} />
       </div>
       <div className="w-full bg-white p-10 shadow-md">
         <div className="flex w-full justify-between">
@@ -42,7 +41,9 @@ const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullR
         <hr className="ml-10 mt-10 " />
         <div className="px-10 py-10">
           <div>{parse(info?.body ?? '')}</div>
-          <div className="mt-5 text-xs">Published at: {formatter.format(new Date(repositoryItem.createdAt))}</div>
+          <div className="mt-5 text-xs">
+            Published at: {repositoryItem?.createdAt ? formatter.format(new Date(repositoryItem.createdAt)) : 'Fecha no disponible'}
+          </div>
         </div>
       </div>
     </>
