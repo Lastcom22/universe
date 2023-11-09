@@ -12,7 +12,8 @@ import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import { Chip, Collapse } from '@mui/material';
+import { Collapse } from '@mui/material';
+import ChipFilter from '../ui-component/ChipFilter';
 
 const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
   const router = useRouter();
@@ -65,27 +66,18 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
           <div className="flex flex-wrap justify-center p-4 ">
             {filterOptions.map((st) => (
               <div key={st.value} className="mb-2 mr-2">
-                {filter?.includes(st.value) ? (
-                  <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={st.text} onDelete={() => setFilter(undefined)} />
-                ) : (
-                  <Chip
-                    sx={{
-                      '& .MuiChip-label': {
-                        display: 'block',
-                        whiteSpace: 'normal'
-                      },
-                      backgroundColor: '#ffffff'
-                    }}
-                    label={st.text}
-                    onClick={() => setFilter(st.value as RoomAccess)}
-                  />
-                )}
+                <ChipFilter
+                  active={filter?.includes(st.value) ?? false}
+                  onClick={() => setFilter(st.value as RoomAccess)}
+                  label={st.text}
+                  onDelete={() => setFilter(undefined)}
+                />
               </div>
             ))}
           </div>
         </Collapse>
       </div>
-      <div className="w-full max-w-6xl mt-8">
+      <div className="mt-8 w-full max-w-6xl">
         <div className="flex w-full justify-end">
           <Link href={'/rooms/create'}>
             <Button label={t('buttonLink')} classButton="text-white my-4 " />

@@ -12,37 +12,35 @@ import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { type ContestProps } from '@/components/contest/DetailContest';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import Link from 'next/link';
-import { Chip, Collapse } from '@mui/material';
+import { Collapse } from '@mui/material';
+import ChipFilter from '../ChipFilter';
 
 interface Props {
   loading: boolean;
   details: ContestProps[] | undefined;
   filterStatusChange: (value: string) => void;
-  status: string[]
+  status: string[];
 }
 
 function SearchContest({ loading, details, filterStatusChange, status, getLanguageId }: Props & WithLanguageProps) {
   const t = useTranslations('Contest');
-  const [open, setOpen] = useState(false)
-  const separatedContests = useMemo(
-    () => {
-      const now = new Date();
-      return details?.reduce(
-        (acc, elem) => {
-          return {
-            active:
-              status.length == 0 || status.includes('active')
-                ? [...acc.active, ...(elem.startDate <= now && elem.endDate >= now ? [elem] : [])]
-                : [],
-            past: status.length == 0 || status.includes('past') ? [...acc.past, ...(elem.endDate <= now ? [elem] : [])] : [],
-            next: status.length == 0 || status.includes('next') ? [...acc.next, ...(elem.startDate >= now ? [elem] : [])] : []
-          };
-        },
-        { active: [] as ContestProps[], past: [] as ContestProps[], next: [] as ContestProps[] }
-      )
-    },
-    [details, status]
-  );
+  const [open, setOpen] = useState(false);
+  const separatedContests = useMemo(() => {
+    const now = new Date();
+    return details?.reduce(
+      (acc, elem) => {
+        return {
+          active:
+            status.length == 0 || status.includes('active')
+              ? [...acc.active, ...(elem.startDate <= now && elem.endDate >= now ? [elem] : [])]
+              : [],
+          past: status.length == 0 || status.includes('past') ? [...acc.past, ...(elem.endDate <= now ? [elem] : [])] : [],
+          next: status.length == 0 || status.includes('next') ? [...acc.next, ...(elem.startDate >= now ? [elem] : [])] : []
+        };
+      },
+      { active: [] as ContestProps[], past: [] as ContestProps[], next: [] as ContestProps[] }
+    );
+  }, [details, status]);
 
   interface OptionsProps {
     value: string;
@@ -57,43 +55,33 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
   return (
     <>
       <div>
-
-      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
-        <div className="w-10/12">
-          <div className='mx-auto w-64 flex text-center pt-3 text-sm border-t border-white'>
-            <div className="text-xs flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
-              {t('Filter')}
-              {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
+        <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
+          <div className="w-10/12">
+            <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
+              <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
+                {t('Filter')}
+                {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
+              </div>
             </div>
           </div>
-        </div>
-        <Collapse in={open} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
-        <div className="flex flex-wrap justify-center p-4 ">
-          {filterStatus.map((st) => (
-            <div key={st.value} className="mb-2 mr-2">
-              {status.includes(st.value) ? (
-                <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={st.text} onDelete={() => filterStatusChange(st.value)} />
-              ) : (
-                <Chip
-                  sx={{
-                    '& .MuiChip-label': {
-                      display: 'block',
-                      whiteSpace: 'normal'
-                    },
-                    backgroundColor: '#ffffff'
-                  }}
-                  label={st.text}
-                  onClick={() => filterStatusChange(st.value)}
-                />
-              )}
+          <Collapse in={open} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
+            <div className="flex flex-wrap justify-center p-4 ">
+              {filterStatus.map((st) => (
+                <div key={st.value} className="mb-2 mr-2">
+                  <ChipFilter
+                    active={status.includes(st.value) ?? false}
+                    label={st.text}
+                    onClick={() => filterStatusChange(st.value)}
+                    onDelete={() => filterStatusChange(st.value)}
+                  />
+                </div>
+              ))}
             </div>
-          ))}
+          </Collapse>
         </div>
-      </Collapse>
-        </div>
-        <div className='w-full flex justify-end'>
+        <div className="flex w-full justify-end">
           <Link href={'/contests/create'}>
-            <Button label={t('buttonLink')} classButton='text-white my-4 ' />
+            <Button label={t('buttonLink')} classButton="text-white my-4 " />
           </Link>
         </div>
         {loading && <>...</>}
@@ -102,7 +90,11 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
             {separatedContests?.active && separatedContests?.active.length > 0 && (
               <div>
                 <h1 className="mb-6">{t('active-contest')}</h1>
-                <div className={`grid w-full gap-x-4 gap-y-12 max-sm:grid-cols-1 ${separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                <div
+                  className={`grid w-full gap-x-4 gap-y-12 max-sm:grid-cols-1 ${
+                    separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'
+                  }`}
+                >
                   {separatedContests?.active.map((contest) => {
                     return (
                       <PresentContestComponent
@@ -117,7 +109,7 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
               </div>
             )}
             {separatedContests?.next && separatedContests?.next.length > 0 && (
-              <div className='my-14'>
+              <div className="my-14">
                 <h1 className="my-6">{t('planned-contest')}</h1>
                 <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
                   {separatedContests?.next.map((contest) => {

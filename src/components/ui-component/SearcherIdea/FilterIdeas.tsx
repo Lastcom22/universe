@@ -9,11 +9,12 @@ import { useState, useEffect, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import { Collapse, Chip, IconButton } from '@mui/material';
+import { Collapse, IconButton } from '@mui/material';
 import { api } from '@/utils/api';
 import { type Prisma } from '@prisma/client';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import ChipFilter from '../ChipFilter';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
@@ -225,7 +226,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
     <div>
       <div className="mt-[-55px] w-full">
         <div className="fixed inset-x-0 z-10">
-          <div className="relative flex flex-wrap lg:gap-3 p-2 py-4 text-xs sm:justify-center sm:bg-neutral-200 mt-8 lg:mt-0">
+          <div className="relative mt-8 flex flex-wrap p-2 py-4 text-xs sm:justify-center sm:bg-neutral-200 lg:mt-0 lg:gap-3">
             <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
               {t('filters.language')}
               {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
@@ -256,28 +257,17 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           </div>
         </div>
-        <div className='p-0.5 lg:mx-[-55px] mx-[-15px]'>
-          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer bg-neutral-200 lg:mt-12 mt-24">
+        <div className="mx-[-15px] p-0.5 lg:mx-[-55px]">
+          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer mt-24 bg-neutral-200 lg:mt-12">
             <div className="flex flex-wrap justify-center p-2">
               {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
-                  {activeFilters['language']?.includes(item.id) ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={item.name}
-                      onDelete={() => handleFilterClick(item.id, 'language')}
-                    />
-                  ) : (
-                    <>
-                      <Chip
-                        sx={{
-                          backgroundColor: '#ffffff'
-                        }}
-                        label={item.name}
-                        onClick={() => handleFilterClick(item.id, 'language')}
-                      />
-                    </>
-                  )}
+                  <ChipFilter
+                    active={activeFilters['language']?.includes(item.id) ?? false}
+                    label={item.name}
+                    onDelete={() => handleFilterClick(item.id, 'language')}
+                    onClick={() => handleFilterClick(item.id, 'language')}
+                  />
                 </div>
               ))}
             </div>
@@ -294,21 +284,12 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             <div className="flex flex-wrap justify-center p-4 ">
               {categorys?.slice(0, seeMore.openCategory ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
-                  {activeFilters['category']?.includes(item.id) ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={item.name}
-                      onDelete={() => handleFilterClick(item.id, 'category')}
-                    />
-                  ) : (
-                    <Chip
-                      sx={{
-                        backgroundColor: '#ffffff'
-                      }}
-                      label={item.name}
-                      onClick={() => handleFilterClick(item.id, 'category')}
-                    />
-                  )}
+                  <ChipFilter
+                    active={activeFilters['category']?.includes(item.id) ?? false}
+                    label={item.name}
+                    onDelete={() => handleFilterClick(item.id, 'category')}
+                    onClick={() => handleFilterClick(item.id, 'category')}
+                  />
                 </div>
               ))}
             </div>
@@ -325,21 +306,12 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             <div className="flex flex-wrap justify-center p-4 ">
               {status?.slice(0, seeMore.openStatus ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
-                  {activeFilters['status']?.includes(item.id) ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={item.name}
-                      onDelete={() => handleFilterClick(item.id, 'status')}
-                    />
-                  ) : (
-                    <Chip
-                      sx={{
-                        backgroundColor: '#ffffff'
-                      }}
-                      label={item.name}
-                      onClick={() => handleFilterClick(item.id, 'status')}
-                    />
-                  )}
+                  <ChipFilter
+                    active={activeFilters['status']?.includes(item.id) ?? false}
+                    label={item.name}
+                    onDelete={() => handleFilterClick(item.id, 'status')}
+                    onClick={() => handleFilterClick(item.id, 'status')}
+                  />
                 </div>
               ))}
             </div>
@@ -356,21 +328,12 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             <div className="flex flex-wrap justify-center p-4 ">
               {uniqueCountries?.slice(0, seeMore.openLocation ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
-                  {activeFilters['location']?.includes(item!.id) ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={item!.name}
-                      onDelete={() => handleFilterClick(item!.id, 'location')}
-                    />
-                  ) : (
-                    <Chip
-                      sx={{
-                        backgroundColor: '#ffffff'
-                      }}
-                      label={item!.name}
-                      onClick={() => handleFilterClick(item!.id, 'location')}
-                    />
-                  )}
+                  <ChipFilter
+                    active={activeFilters['location']?.includes(item!.id) ?? false}
+                    label={item!.name}
+                    onDelete={() => handleFilterClick(item!.id, 'location')}
+                    onClick={() => handleFilterClick(item!.id, 'location')}
+                  />
                 </div>
               ))}
             </div>
@@ -387,21 +350,12 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             <div className="flex flex-wrap justify-center p-4 ">
               {uniqueCity?.slice(0, seeMore.openCity ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
-                  {activeFilters['city']?.includes(item!.id) ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={item!.name}
-                      onDelete={() => handleFilterClick(item!.id, 'city')}
-                    />
-                  ) : (
-                    <Chip
-                      sx={{
-                        backgroundColor: '#ffffff'
-                      }}
-                      label={item!.name}
-                      onClick={() => handleFilterClick(item!.id, 'city')}
-                    />
-                  )}
+                  <ChipFilter
+                    active={activeFilters['city']?.includes(item!.id) ?? false}
+                    label={item!.name}
+                    onDelete={() => handleFilterClick(item!.id, 'city')}
+                    onClick={() => handleFilterClick(item!.id, 'city')}
+                  />
                 </div>
               ))}
             </div>
@@ -414,25 +368,16 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openContest} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openContest} timeout="auto" className="cursor-pointer bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
               {contest?.slice(0, seeMore.openContest ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
-                  {activeFilters['contest']?.includes(item.id) ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={item.contestInfo[0]?.title ?? ''}
-                      onDelete={() => handleFilterClick(item.id, 'contest')}
-                    />
-                  ) : (
-                    <Chip
-                      sx={{
-                        backgroundColor: '#ffffff'
-                      }}
-                      label={item.contestInfo[0]?.title ?? ''}
-                      onClick={() => handleFilterClick(item.id, 'contest')}
-                    />
-                  )}
+                  <ChipFilter
+                    active={activeFilters['contest']?.includes(item.id) ?? false}
+                    onDelete={() => handleFilterClick(item.id, 'contest')}
+                    label={item.contestInfo[0]?.title ?? ''}
+                    onClick={() => handleFilterClick(item.id, 'contest')}
+                  />
                 </div>
               ))}
             </div>
@@ -449,21 +394,12 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             <div className="flex flex-wrap justify-center p-4 ">
               {tags?.slice(0, seeMore.openTags ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
-                  {activeFilters['tag']?.includes(item.id) ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={item.name}
-                      onDelete={() => handleFilterClick(item.id, 'tag')}
-                    />
-                  ) : (
-                    <Chip
-                      sx={{
-                        backgroundColor: '#ffffff'
-                      }}
-                      label={item.name}
-                      onClick={() => handleFilterClick(item.id, 'tag')}
-                    />
-                  )}
+                  <ChipFilter
+                    active={activeFilters['tag']?.includes(item.id) ?? false}
+                    label={item.name}
+                    onDelete={() => handleFilterClick(item.id, 'tag')}
+                    onClick={() => handleFilterClick(item.id, 'tag')}
+                  />
                 </div>
               ))}
             </div>
@@ -480,40 +416,22 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             <div className="flex flex-wrap justify-center p-4 ">
               {filterDate.map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
-                  {item.active ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={item.name}
-                      onDelete={() => DeleteFilter(item.value.toString())}
-                    />
-                  ) : (
-                    <Chip
-                      sx={{
-                        backgroundColor: '#ffffff'
-                      }}
-                      label={item.name}
-                      onClick={() => OnchangeFilterDate(item.value)}
-                    />
-                  )}
+                  <ChipFilter
+                    active={item.active}
+                    label={item.name}
+                    onDelete={() => DeleteFilter(item.value.toString())}
+                    onClick={() => OnchangeFilterDate(item.value)}
+                  />
                 </div>
               ))}
               {Object.keys(filterOptions).map((key) => (
                 <div key={key} className="mb-2 mr-2">
-                  {filterOptions[key] ? (
-                    <Chip
-                      style={{ backgroundColor: '#008489', color: 'white' }}
-                      label={key}
-                      onDelete={() => handleFilterClickOthors(key)}
-                    />
-                  ) : (
-                    <Chip
-                      sx={{
-                        backgroundColor: '#ffffff'
-                      }}
-                      label={t(`filters.${key}`)}
-                      onClick={() => handleFilterClickOthors(key)}
-                    />
-                  )}
+                  <ChipFilter
+                    active={filterOptions[key] ?? false}
+                    label={t(`filters.${key}`)}
+                    onDelete={() => handleFilterClickOthors(key)}
+                    onClick={() => handleFilterClickOthors(key)}
+                  />
                 </div>
               ))}
             </div>
