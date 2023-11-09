@@ -1,14 +1,18 @@
 import { type ReactElement } from "react";
 
-export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'metabo'
+
+export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu' | 'analytics' | 'metabo'
 
 export const LAYOUT = {
 	widgets: 'widgets',
 	main: 'main',
 	noauth: 'noauth',
+
 	minimal: 'minimal',
 	cms: 'cms',
-	metabo: 'metabo'
+  metabo: 'metabo',
+	withoutMenu: 'withoutMenu',
+	analytics: 'analytics'
 }
 
 export interface Props {
@@ -21,6 +25,7 @@ export const GUARDS = {
 	CMS: "cms",
 	BACKOFFICE: "backoffice",
 	ADMIN: "admin",
-	AUTH: "auth"
+	AUTH: "auth",
+	Analytics: 'analytics'
 
 } 

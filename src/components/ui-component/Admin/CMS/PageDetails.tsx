@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
 import Button from '@/components/ui-component/Button';
 import { api } from '@/utils/api';
 import { IconButton, TextField } from '@mui/material';
@@ -16,6 +15,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import HTMLWidget, { type HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import { type WidgetType } from './SimplePageEdit';
+import type{ FullRepositoryCategory } from './PageSimpleHtml';
 
 type Repository = { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
 
@@ -63,7 +63,7 @@ const PageDetails = ({
 				  id,
 				  title,
 				  path: path ?? undefined,
-				  type: type,
+				  type: 'PAGE',
 				  widgets: { id: widget.widgetId, content: widget?.content },
 				  action: 'UPD'
 				})
@@ -129,11 +129,10 @@ const PageDetails = ({
 			id="edit-cms-page-type"
 			options={[
 			  { text: 'Page', value: 'PAGE' },
-			  { text: 'Repository', value: 'REPOSITORY' }
 			]}
 			value={type}
 			onChange={(value) => {
-			  setType(value as 'PAGE' | 'REPOSITORY');
+			  setType(value as 'PAGE');
 			}}
 		  />
 		)}

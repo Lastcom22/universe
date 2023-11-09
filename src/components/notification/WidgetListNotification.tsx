@@ -90,9 +90,9 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
           })}
         </div>
       ) : (
-        <div className="rounded border border-gray-200 bg-gray-100 p-4 text-center text-gray-600">
-          <FeedbackIcon />
-          <p className="text-lg">No tienes notificaciones nuevas</p>
+        <div className="rounded p-4 text-center text-gray-600">
+          <FeedbackIcon className='text-secondary' />
+          <p className="text-sm">No tienes notificaciones nuevas</p>
         </div>
       )}
 

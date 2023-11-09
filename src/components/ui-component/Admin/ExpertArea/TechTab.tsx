@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { type AlertColor, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
+import { type AlertColor, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Typography, TextareaAutosize } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
@@ -99,6 +99,16 @@ const TechTab = ({
           );
         })}
       </div>
+      <div className="my-5">
+          <Typography variant="subtitle1">{t("techTab.Comments")}</Typography>
+          <TextareaAutosize
+            placeholder={t("techTab.placeholderComment")}
+            className="min-h-66 w-full border border-solid border-gray-300 p-4"
+          />
+          <Typography variant="caption" display="block" gutterBottom>
+          {t("techTab.descriptionComment")}
+          </Typography>
+        </div>
       {saving && <Loader />}
       <Button disabled={saving} label={t('save')} onClick={doAddRevision} />
     </div>

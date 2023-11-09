@@ -11,6 +11,7 @@ import CmsGuard from '@/utils/route-guard/CmsGuard';
 import { type ReactElement } from 'react';
 import CookieConsentComponent from '@/components/ui-component/CookieConsentComponent';
 import MetaboLayout from './MetaboLayout';
+import AnalyticsLayout from './AnalyticsLayout';
 
 const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
   return <>{children}</>
@@ -47,6 +48,11 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
         <MainLayout withMenu withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
+    [LAYOUT.withoutMenu]: (
+      <AuthGuard>
+        <MainLayout withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
+      </AuthGuard>
+    ),
     [LAYOUT.widgets]: (
       <AuthGuard>
         <MainLayout widgets>{children}<CookieConsentComponent/></MainLayout>
@@ -60,11 +66,16 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
     [LAYOUT.metabo]: (
       <GuardComponent>
         <MetaboLayout>{children}<CookieConsentComponent/></MetaboLayout>
+       </GuardComponent>
+        ),
+    [LAYOUT.analytics]: (
+      <GuardComponent>
+        <AnalyticsLayout>{children}<CookieConsentComponent/></AnalyticsLayout>
       </GuardComponent>
-    )
+       )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;
   return layouts[variant]!;
 }
 
-Layout.messages = ['Header', 'Layout', 'Cookie', ...MainLayout.messages];
+Layout.messages = ['Header', 'Layout', 'Cookie','Analytics', ...MainLayout.messages];

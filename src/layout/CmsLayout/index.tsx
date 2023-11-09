@@ -10,7 +10,7 @@ const CmsLayout = ({ children }: { children: ReactNode }) => {
         <title>Admin Area</title>
         <link rel="icon" href="/favicon.png" />
       </Head>
-      <div className="m-auto w-full">
+      <div className="m-auto w-full bg-body">
         <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-blue-500 text-white" elevation={0}>
           <Toolbar>
             <Header />

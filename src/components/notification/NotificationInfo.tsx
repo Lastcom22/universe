@@ -87,23 +87,23 @@ const NotificationInfo = ({
           textValue={info?.info.defaultText}
         />
         <ToggleButtonGroup value={viewing} exclusive onChange={handleViewing} aria-label="text alignment">
-                <ToggleButton value="code" aria-label="view code" className={`${viewing === 'code' ? 'bg-slate-500' : ''}`}>
-                  <CodeIcon />
-                </ToggleButton>
-              </ToggleButtonGroup>
+          <ToggleButton value="code" aria-label="view code" className={`${viewing === 'code' ? 'bg-slate-500' : ''}`}>
+            <CodeIcon />
+          </ToggleButton>
+        </ToggleButtonGroup>
 
         {viewing === 'code' && (
           <>
             <TitleRequired title={t('email.title')} required={true} />
             <TextareaAutosize
-              style={{fontSize: '14px'}}
+              style={{ fontSize: '14px' }}
               value={info?.info.defaultEmailText}
               className={`my-2 block w-full rounded-md border-2 border-[#ccc] p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
               onChange={(ev) => {
                 manageValues({ langId: language.id, email: ev.target.value });
               }}
             />
-            <p className="text-right text-[10px] text-primary">{t('email.description')}</p>
+            <p className="text-right label-text-xs text-primary">{t('email.description')}</p>
           </>
         )}
         {viewing !== 'code' && parse(info?.info.defaultEmailText ?? '')}

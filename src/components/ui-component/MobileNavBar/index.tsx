@@ -28,7 +28,6 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
 
   useEffect(()=>{
     const isTrue = pages.children?.find((x)=> x.url === router.pathname || router.pathname === '/ideation')
-    console.log(isTrue)
     setMenuideation(isTrue ? true : false)
   },[router])
 

@@ -21,7 +21,7 @@ export interface WidgetType {
   pageId: string;
 }
 
-const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => string }) => {
+export const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => string }) => {
   const widgets = new Map<string, ReactElement>([
     ['lastIdeas', <LastIdeas key={`lastIdeas-${widget.widgetId}`} widget={widget} />],
     ['slideVideo', <SlideVideo key={`slideVideo-${widget.widgetId}`} widget={widget} />],
@@ -60,7 +60,7 @@ function Widgets({ getLanguageId, slug }: { getLanguageId: () => string; slug?: 
   }, [data]);
 
   if (isLoading) return <Loader />;
-  return <div className="mx-auto w-full max-w-6xl mt-32">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>;
+  return <div className="my-36 mx-auto w-full max-w-6xl">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>;
 }
 
 export default withLanguage(Widgets);

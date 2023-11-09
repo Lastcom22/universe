@@ -116,7 +116,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
         if (params.row.managed) {
             return [];
           }
-          console.log(params.row.roomId)
+
         return [
           <GridActionsCellItem showInMenu key={'deny'} label={t('deny')} onClick={()=> deleteInvitation(params.id as string, true)} />,
           <GridActionsCellItem

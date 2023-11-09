@@ -6,6 +6,7 @@ import useUserLanguage from './useUserLanguage';
 export interface WithTranslations { translations: { lang: Language }[] }
 export interface WithIdeaInfo { ideaInfo: {language: Language}[]}
 export interface WithRoomInfo { roomInfo: {language: Language}[]}
+export interface WithPageInfo { pageInfo: {language: Language}[]}
 
 const useLocalizeOrDefault = () => {
   const [_, abbreviation] = useUserLanguage()
@@ -13,7 +14,7 @@ const useLocalizeOrDefault = () => {
     return abbreviation ?? "ES";
   }, [abbreviation]);
 
-  return <T extends {lang?: Language, language?: Language}>(data: WithTranslations | WithIdeaInfo | WithRoomInfo) => {
+  return <T extends {lang?: Language, language?: Language}>(data: WithTranslations | WithIdeaInfo | WithRoomInfo | WithPageInfo) => {
     let translation = null
     
     const locale = getLanguage()
@@ -35,6 +36,12 @@ const useLocalizeOrDefault = () => {
       translation = castedData.roomInfo.find((tr) => tr.language.abbreviation === locale.toUpperCase());
       if (!translation && castedData.roomInfo.length) {
         translation = castedData.roomInfo[0];
+      }
+    } else if (data.hasOwnProperty("pageInfo")) {
+      const castedData = data as WithPageInfo
+      translation = castedData.pageInfo.find((tr) => tr.language.abbreviation === locale.toUpperCase());
+      if (!translation && castedData.pageInfo.length) {
+        translation = castedData.pageInfo[0];
       }
     }
     

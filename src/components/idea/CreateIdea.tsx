@@ -46,6 +46,7 @@ const CreateIdea = ({
   const router = useRouter();
   const languageId = getLanguageId();
 
+
   const roomId = router.query.roomId as string;
 
   const { data: categoryData } = api.category.getAll.useQuery();
@@ -74,7 +75,7 @@ const CreateIdea = ({
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
-
+  
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
@@ -223,7 +224,7 @@ const CreateIdea = ({
   };
 
   const isAllowed = checkPermission('create_idea');
-
+  
   return (
     <>
       {!isAllowed && <NotAuthorized />}

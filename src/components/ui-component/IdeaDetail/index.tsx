@@ -1,19 +1,23 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import parse from 'html-react-parser';
 import { faCopy, faTriangleExclamation, faFile, faDownload, faUser } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '@/components/ui-component/Idea';
+import ModalComponent from '@/components/ui-component/ModalSimilarIdeas';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { api } from '@/utils/api';
+
 import { useState } from 'react';
-import { useRouter } from 'next/router';
+// import { useRouter } from 'next/router';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
 
+
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
-  const router = useRouter();
+  // const router = useRouter();
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
   const idContest = idea.ideaToContest[0]?.contestId as string
   const idIdeaExtraField = idea.valueExtraField[0]?.ideaExtraFieldId as string
@@ -23,31 +27,44 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const [hovered, setHovered] = useState<number | null>(null);
 
   const [loading, setLoading] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
+
+
 
   // if (!contestData) {
   //   return null;
   // }
 
-  const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
-
-  const setDuplicate = () => {
-    setLoading(true);
-    markAsDuplicate
-      .mutateAsync({
-        id: idea.id,
-        duplicate: true,
-        createById: idea.createdById
-      })
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.log(err);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+  const handleOpenModal = () => {
+    setOpenModal(true);
+    setLoading(false) //QUITAR
   };
+  
+  // Cierra el modal
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
+  
+  // const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
+
+  // const setDuplicate = () => {
+  //   setLoading(true);
+  //   markAsDuplicate
+  //     .mutateAsync({
+  //       id: idea.id,
+  //       duplicate: true,
+  //       createById: idea.createdById
+  //     })
+  //     .then(() => {
+  //       router.reload();
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //     })
+  //     .finally(() => {
+  //       setLoading(false);
+  //     });
+  // };
 
   return (
     <>
@@ -87,7 +104,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         <div className="mt-5 flex flex-row">
           <div className="w-1/2 text-xs hover:cursor-pointer">
             {!idea.duplicate && (
-              <div onClick={setDuplicate}>
+              <div onClick={handleOpenModal}>
                 {t('duplicated')}
                 <span className="px-2">
                   <FontAwesomeIcon icon={faCopy as IconProp} />
@@ -96,7 +113,11 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
             )}
           </div>
           <div className="w-1/2 text-end text-xs hover:cursor-pointer">
+           
+           
+            <Link href={`../../ideas/abuse_reports`}>
             {t('inappropriate')}
+            </Link>
             <span className="px-2">
               <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
             </span>
@@ -139,6 +160,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         )}
       </div>
       {loading && <LoadingCircle />}
+      <ModalComponent open={openModal} onClose={handleCloseModal} />
     </>
   );
 };

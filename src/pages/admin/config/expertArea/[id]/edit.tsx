@@ -57,9 +57,9 @@ const Question = ({ question, total, elems, id }: { question: FullQuestion; tota
     <div className="h-fit bg-white p-8 shadow-lg">
       <h2 className="text-lg font-semibold">
         {question.name} | {t('weight')}: {question.weight} ({getPercentage(question.weight, total, elems)})
-        <div>
+        <div className='grid justify-items-end '>
           <IconButton onClick={() => doDeleteQuestion(question.id)}>
-            <DeleteIcon />
+            <DeleteIcon className='text-red-500'/>
           </IconButton>
         </div>
       </h2>

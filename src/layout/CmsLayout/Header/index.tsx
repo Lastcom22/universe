@@ -32,7 +32,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
             </Link>
           </Box>
         </Box>
-        
+
         <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: '30px', textTransform: 'capitalize' }}>
           {!empty && <MenuList variant={MENULIST.cms as MenuListVariant} />}
         </Box>

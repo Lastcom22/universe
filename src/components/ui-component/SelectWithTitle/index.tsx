@@ -25,7 +25,7 @@ const SelectWithTitle = React.forwardRef(
     return (
       <div className={`my-5 w-full ${containerClassName ?? ''}`}>
         <TitleRequired id={id} title={title} required={required} />
-        <FormControl variant="outlined" style={{ width: '100%'}}>
+        <FormControl variant="outlined" style={{ width: '100%' }}>
           <InputLabel id={`test-select-label-${id}`}>{label}</InputLabel>
           <Select
             label={label}
@@ -46,7 +46,7 @@ const SelectWithTitle = React.forwardRef(
             })}
           </Select>
         </FormControl>
-        {subtitle && <p className="text-right text-[10px] text-primary ">{subtitle}</p>}
+        {subtitle && <p className="text-right label-text-xs text-primary ">{subtitle}</p>}
       </div>
     );
   }
