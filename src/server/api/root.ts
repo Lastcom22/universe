@@ -2,6 +2,7 @@ import { createTRPCRouter } from "@/server/api/trpc";
 import { usersRouter } from './routers/users';
 import { ideasRouter } from "./routers/ideas";
 import { lifeCycleRouter } from "./routers/lifeCycle";
+import { rankingRouter } from "./routers/ranking";
 import { lifeCycleHistoricRouter } from "./routers/lifeCycleHistoric";
 import { lifeCycleGroupRouter } from "./routers/lifeCycleGroups";
 import { ideaToUserRouter } from "./routers/ideasToUsers";
@@ -15,6 +16,7 @@ import { followsRouter } from "./routers/follows";
 import { ideaSubscriptionRouter } from "./routers/ideaSubscriptions"
 import { contestRouter } from "./routers/contests"
 import { roomRouter } from "./routers/rooms"
+import { CarrouselRouter } from "./routers/carrousel"
 import { roleRouter } from "./routers/roles";
 import { permissionRouter } from "./routers/permissions";
 import { pageRouter } from "./routers/pages";
@@ -63,6 +65,8 @@ export const appRouter = createTRPCRouter({
   cities: citiesRouter,
   ideaTags: IdeaTagRouter,
   follows: followsRouter,
+  ranking: rankingRouter,
+  carrousel: CarrouselRouter,
   karma: karmaRouter,
   userToKarma: userToKarmaRouter,
   notification: notificationRouter,

@@ -270,6 +270,70 @@
   },
 
   "AdminConfig": {
+    "details": "Details",
+    "ContentDetailsVideo": "Video Details",
+    "ContentDetailsSlide": "Slide Details",
+    "Translations": "Translations",
+    "title": "Title",
+    "body": "Body",
+    "position": "Position",
+    "createArt": "Creation Date",
+    "updateArt": "Modification Date",
+    "imagen": "Image",
+    "urlVideo": "Video Link",
+    "view": "View",
+    "edit": "Edit",
+    "UpdateCarrousel": {
+      "updateSlide": "Update Slide",
+      "updateVideo": "Update Video",
+      "position": "Position",
+      "imagen": "Image",
+      "update": "Save",
+      "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+      "messageDialog": "Are you sure you want to delete the image?",
+      "textButton": "Confirm",
+      "title": "Title",
+      "body": "Body",
+      "cancel": "Cancel",
+      "UrlVideo": "Video URL",
+      "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page."
+    },
+    "CreateCarrousel": {
+      "createVideo": "Create Video",
+      "createSlide": "Create Slide",
+      "position": "Position",
+      "imagen": "Image",
+      "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+      "addVideo": "Add Video",
+      "addSlide": "Add Slide",
+      "cancel": "Cancel",
+      "title": "Title",
+      "body": "Body",
+      "UrlVideo": "Video URL",
+      "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page."
+    },
+    "SLIDE": "Slide",
+    "video": "Video",
+    "createdAt": "Creation Date",
+    "updatedAt": "Updated At",
+    "addSLIDE": "Add Slide",
+    "addVideo": "Add Video",
+    "createRanking": {
+      "create_ranking_error": "Error creating the ranking",
+      "add_ranking": "Create Ranking",
+      "id_tag": "User ID",
+      "position": "Position",
+      "save_tag": "Save",
+      "cancel_tag": "Cancel"
+    },
+    "rankin": {
+      "id": "ID",
+      "delete": "Delete",
+      "add_user": "Add New User",
+      "name": "Name",
+      "position": "Position",
+      "actions": "Actions"
+    },
     "ContentComplaints": {
       "fieldId": "Id",
       "feildType": "Type",
@@ -681,6 +745,16 @@
     "reject_contribution": "Ignore conttribution"
   },
   "Home": {
+    "IdeaImplantada": "Implemented Idea",
+    "ranking": {
+      "SeccionRanking": "Innovator Ranking",
+      "seeUser": "See All Users"
+    },
+    "counters": {
+      "ideas": "Shared Ideas",
+      "contests": "Launched Contests",
+      "innovators": "Innovators"
+    },
     "last_ideas_header": "Last Ideas",
     "featured_ideas_header": "Featured Ideas",
     "title": "Universe",
@@ -1249,6 +1323,10 @@
     "default": "Options"
   },
   "AdminCms": {
+    "chooseType": "Select the type",
+    "points": "By Points",
+    "manual": "Manual",
+    "seeUser": "View Manual",
     "translations": "Translations",
     "createdAt": "Created At",
     "updatedAt": "Updated At",
