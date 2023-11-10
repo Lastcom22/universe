@@ -869,6 +869,7 @@
     }
   },
   "Contest": {
+    "Filter": "by contest type",
     "newLanguage": {
       "title": "Select language to be added",
       "description": "Selected language will be added to the contest"
@@ -1137,6 +1138,7 @@
     "error_update_room": "No se ha podido actualizar la sala"
   },
   "RoomList": {
+    "Filter": "by access policies",
     "buttonLink": "Create a room",
     "view_room": "Go to room",
     "users": "Users",

@@ -121,7 +121,7 @@ const AddItemModal = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & 
           pageId: idPage,
           position,
           image: imageUrl,
-          type: 'ARTICLE',
+          type: 'MODAL',
           translations: languageInputs
         })
         .then(() => router.back())
