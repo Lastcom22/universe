@@ -6,7 +6,39 @@
   "Login": {
     "title": "Sign in",
     "google": "Sign in with Google",
-    "azure": "Sign in with Azure"
+    "azure": "Sign in with Azure",
+    "InitSSO": "Or sign in with:",
+    "Email": "Email",
+    "password": "Password",
+    "necessary": "Necessary",
+    "forgottenPass": "Have you forgotten your password?",
+    "remember": "Remember me",
+    "createAccount": "Don't have an account yet?",
+    "register": "Register",
+    "sign_up": {
+      "email": "Email",
+      "createAccount": "Create an account",
+      "password": "Password",
+      "labelCountry": "Choose a country",
+      "passwordConfirm": "Confirm Password",
+      "name": "Name",
+      "lastname": "last Name",
+      "country": "Country",
+      "city": "City",
+      "descLanguage": "Select the language in which you want to view the Innovation Community. Only the interface will change.",
+      "lang": "Interface language",
+      "checkboxDesc": "If you are not interested in taking part in analyzes or questionnaires of a commercial nature to obtain your opinion about certain products and services offered through this Website in order to manage, improve and expand the products and services offered therein, please Please check the attached box.",
+      "login": "Do you already have an account?",
+      "linklogin": "Login",
+      "register": "Sign In",
+      "consentPart1": "Pulsando ",
+      "consentPart": "Sign In ",
+      "consentPart2": "acepto la ",
+      "privacyPolicy": "Política de privacidad ",
+      "consentPart3": "y los ",
+      "termsOfUse": "Términos de Uso ",
+      "consentPart4": "que he leído y comprendo"
+    }
   },
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",
@@ -234,10 +266,74 @@
       "titleTagsCommnets": "Most Discussed Tags",
       "tooltipCommnetsTags": "Those accumulating the most comments on ideas where they appear",
       "ReturnOfInvestment": "Return on Investment"
-    }    
+    }
   },
-    
+
   "AdminConfig": {
+    "details": "Details",
+    "ContentDetailsVideo": "Video Details",
+    "ContentDetailsSlide": "Slide Details",
+    "Translations": "Translations",
+    "title": "Title",
+    "body": "Body",
+    "position": "Position",
+    "createArt": "Creation Date",
+    "updateArt": "Modification Date",
+    "imagen": "Image",
+    "urlVideo": "Video Link",
+    "view": "View",
+    "edit": "Edit",
+    "UpdateCarrousel": {
+      "updateSlide": "Update Slide",
+      "updateVideo": "Update Video",
+      "position": "Position",
+      "imagen": "Image",
+      "update": "Save",
+      "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+      "messageDialog": "Are you sure you want to delete the image?",
+      "textButton": "Confirm",
+      "title": "Title",
+      "body": "Body",
+      "cancel": "Cancel",
+      "UrlVideo": "Video URL",
+      "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page."
+    },
+    "CreateCarrousel": {
+      "createVideo": "Create Video",
+      "createSlide": "Create Slide",
+      "position": "Position",
+      "imagen": "Image",
+      "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+      "addVideo": "Add Video",
+      "addSlide": "Add Slide",
+      "cancel": "Cancel",
+      "title": "Title",
+      "body": "Body",
+      "UrlVideo": "Video URL",
+      "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page."
+    },
+    "SLIDE": "Slide",
+    "video": "Video",
+    "createdAt": "Creation Date",
+    "updatedAt": "Updated At",
+    "addSLIDE": "Add Slide",
+    "addVideo": "Add Video",
+    "createRanking": {
+      "create_ranking_error": "Error creating the ranking",
+      "add_ranking": "Create Ranking",
+      "id_tag": "User ID",
+      "position": "Position",
+      "save_tag": "Save",
+      "cancel_tag": "Cancel"
+    },
+    "rankin": {
+      "id": "ID",
+      "delete": "Delete",
+      "add_user": "Add New User",
+      "name": "Name",
+      "position": "Position",
+      "actions": "Actions"
+    },
     "ContentComplaints": {
       "fieldId": "Id",
       "feildType": "Type",
@@ -249,23 +345,23 @@
       "feildAction": "Actions"
     },
     "AbuseReportTypes": {
-    "fieldId": "Id",
-    "feildTranslations": "Translations",
-    "feildTypeName": "Type Name",
-    "feildName": "Name",
-    "feildCreated": "Created",
-    "feildLastmodification": "Last modification",
-    "feildAction": "Actions",
-    "addReportType": "Add Abuse Report Type",
-    "CreateReportType": {
-      "AddAbuseReportType": "Add Abuse Report Type",
-      "TypeName": "Type name",
-      "Name": "name",
-      "description": "Abuse report type name",
-      "SubTitle": "Abuse Report Type",
-      "guard": "Save Abuse report type",
-      "Cancel": "Cancel"
-    }
+      "fieldId": "Id",
+      "feildTranslations": "Translations",
+      "feildTypeName": "Type Name",
+      "feildName": "Name",
+      "feildCreated": "Created",
+      "feildLastmodification": "Last modification",
+      "feildAction": "Actions",
+      "addReportType": "Add Abuse Report Type",
+      "CreateReportType": {
+        "AddAbuseReportType": "Add Abuse Report Type",
+        "TypeName": "Type name",
+        "Name": "name",
+        "description": "Abuse report type name",
+        "SubTitle": "Abuse Report Type",
+        "guard": "Save Abuse report type",
+        "Cancel": "Cancel"
+      }
     },
     "Sacks": {
       "fieldId": "Id",
@@ -279,9 +375,9 @@
       "addSacks": "add Bag",
       "createSacks": {
         "newBag": "New Bag",
-        "name":"Name",
+        "name": "Name",
         "placeholderName": "Enter a name for the new bag",
-        "description":"Extra param description",
+        "description": "Extra param description",
         "placeholderDesc": "Enter information for the new bag",
         "Visibilidad": "Visibilidad",
         "Transparent": "Transparent",
@@ -338,7 +434,7 @@
         "save": "Save Changes",
         "cancel": "Cancel"
       }
-    },    
+    },
     "Departments": {
       "fieldId": "Id",
       "feildTranslations": "Translations",
@@ -353,16 +449,16 @@
         "newDepartament": "New Department",
         "create": "Save Department",
         "cancel": "Cancel"
-      }      
-      },
-      "CreateQuestionnaire": {
-        "NewQuestionsComponent": "Add a new evaluation questionnaire",
-        "title": "Title",
-        "active": "Active",
-        "type": "Type",
-        "save": "Save Changes",
-        "cancel": "Cancel"
-      },
+      }
+    },
+    "CreateQuestionnaire": {
+      "NewQuestionsComponent": "Add a new evaluation questionnaire",
+      "title": "Title",
+      "active": "Active",
+      "type": "Type",
+      "save": "Save Changes",
+      "cancel": "Cancel"
+    },
     "AddQuestions": "Add evaluation questionnaire",
     "add_new_question": "Add new question",
     "weight": "Weight",
@@ -409,7 +505,7 @@
     "filter_status": "Filter by status",
     "description": "Explore ideas",
     "openMap": "View Idea Map",
-    "closeMap": "Close Idea Map",    
+    "closeMap": "Close Idea Map",
     "filters": {
       "others": "others",
       "language": "by Language",
@@ -424,7 +520,7 @@
       "advice": "Sorry, there are no results for your search",
       "seeMore": "See More",
       "seeLess": "See Less",
-      "featuredIdea":"Featured Idea",
+      "featuredIdea": "Featured Idea",
       "winningIdea": "Ideas Ganadora",
       "participatingIdea": "Ideas participantes"
     },
@@ -472,7 +568,7 @@
   },
   "DetailIdea": {
     "duplicate": "This idea has been marked as duplicate content. Our editors will review your content to see if it really is duplicated.",
-    "createSuccess":"Your idea has been successfully created."
+    "createSuccess": "Your idea has been successfully created."
   },
   "CreateIdea": {
     "flashMessage": {
@@ -649,6 +745,16 @@
     "reject_contribution": "Ignore conttribution"
   },
   "Home": {
+    "IdeaImplantada": "Implemented Idea",
+    "ranking": {
+      "SeccionRanking": "Innovator Ranking",
+      "seeUser": "See All Users"
+    },
+    "counters": {
+      "ideas": "Shared Ideas",
+      "contests": "Launched Contests",
+      "innovators": "Innovators"
+    },
     "last_ideas_header": "Last Ideas",
     "featured_ideas_header": "Featured Ideas",
     "title": "Universe",
@@ -1054,7 +1160,7 @@
     "choose": "Where do you want to share your idea?",
     "contest": "Contest",
     "freeIdeation": "Free ideation",
-    "titleFreeIdeation":"Share your ideas in one of the community categories.",
+    "titleFreeIdeation": "Share your ideas in one of the community categories.",
     "CardChoose": {
       "CreateIdea": "Participate"
     }
@@ -1217,19 +1323,24 @@
     "default": "Options"
   },
   "AdminCms": {
+    "chooseType": "Select the type",
+    "points": "By Points",
+    "manual": "Manual",
+    "seeUser": "View Manual",
     "translations": "Translations",
     "createdAt": "Created At",
     "updatedAt": "Updated At",
     "actions": "Actions",
+    "Link": "Link",
     "tooltipHome": "Home Page",
     "tooltipCollection": "Collection Page",
     "tooltipSimple": "Simple Page",
     "tooltipRepository": "Repository Page",
-    "type":"Type",
+    "type": "Type",
     "YEAH": "YEAH",
     "pageName": "Page",
     "Attached": "attachments",
-    "Translations":"Translations",
+    "Translations": "Translations",
     "pageDetails": "Page Details",
     "ContentDetails": "Content Details",
     "linkedPage": "Nest element in",
@@ -1238,7 +1349,7 @@
     "archived": "Archive",
     "article": "Article",
     "modal": "Article Modal",
-    "link": "Link",
+    "linkPage": "Link",
     "video": "Video",
     "add": "Add",
     "update_btn": "Update",
@@ -1256,10 +1367,10 @@
     "view": "View",
     "edit": "Edit",
     "delete": "Delete",
-    "confirmDeleteItems": "¿Estás seguro de que quieres eliminar este elemento?",
+    "confirmDeleteItems": "Are you sure you want to delete this item?",
     "confrimDelete": "Are you sure you want to delete this page?",
     "createArt": "Creation date",
-    "updateArt":"Modification date",
+    "updateArt": "Modification date",
     "imagen": "Imagen",
     "add_file_btn": "Add file to repository",
     "update_link_btn": "Update link to repository",
@@ -1346,13 +1457,26 @@
       "type": "Type: ",
       "createdAt": "Created At: ",
       "updatedAt": "Updated At: "
-    },
-    "link": {
-      "url_helper": "The URL can be an absolute address (https://example.com/to/path) or relative (/to/path)"
     }
   },
   "AdminExpertArea": {
-    "user":"Users",
+    "similarIdeas": {
+      "content": "Content: ",
+      "idea": "Ideas",
+      "ManageIdeas": "Manage Similar Ideas",
+      "IsSimilarIdea": "Do you think this idea is similar to another existing one?",
+      "createArt": "Created on ",
+      "markRelated": "Mark as Related",
+      "markPrincipal": "Mark as Principal",
+      "DiscardSuggestion": "Discard Suggestion",
+      "MarkAsRelated": "Mark as Related",
+      "descRelated": "indicates that the suggested idea is thematically similar to the evaluated idea. Both will be displayed as related ideas in the view of ideas.",
+      "descDiscard": "removes the idea from the list of similar ideas because it is considered to have its own value and is not related.",
+      "MarkAsPrimary": "Mark as Principal",
+      "descPrimary": "indicates that the idea being evaluated is a duplicate of the suggested idea and will be marked as such. The suggested idea will be displayed as the principal idea.",
+      "btnConfrim": "Confirm and close the window"
+    },  
+    "user": "Users",
     "Votes": "Votes",
     "Comments": "Comments",
     "State": "Status",
@@ -1382,34 +1506,34 @@
     "answers": "Answers",
     "status": "Status",
     "general_module": {
-    "description-Categories": "You can change the category of the idea",
-    "description-status": "Evolve the idea in its life cycle",
-    "comment": "Add a comment",
-    "placeholderComment": "Write your comment here...",
-    "descriptionComment": "Add a comment to your status change assessment. Comments in the initial status of Received will not be recorded, it is It is necessary to evolve the status of the contribution to include a comment.",
-    "tags": "Tags",
-    "descriptionTags": "Press enter after adding",
-    "subtitleTags": "Add keywords, separated by commas, to make it easier to find your idea.",
-    "extrafield": "Test idea extra field"
+      "description-Categories": "You can change the category of the idea",
+      "description-status": "Evolve the idea in its life cycle",
+      "comment": "Add a comment",
+      "placeholderComment": "Write your comment here...",
+      "descriptionComment": "Add a comment to your status change assessment. Comments in the initial status of Received will not be recorded, it is It is necessary to evolve the status of the contribution to include a comment.",
+      "tags": "Tags",
+      "descriptionTags": "Press enter after adding",
+      "subtitleTags": "Add keywords, separated by commas, to make it easier to find your idea.",
+      "extrafield": "Test idea extra field"
     },
     "viabilityTab": {
-     "Comments": "Comments",
-     "placeholderComment":"Write your comment here...",
-     "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
+      "Comments": "Comments",
+      "placeholderComment": "Write your comment here...",
+      "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
     },
     "techTab": {
       "Comments": "Comments",
-      "placeholderComment":"Write your comment here...",
+      "placeholderComment": "Write your comment here...",
       "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
-     },
-     "commentHistoric": {
+    },
+    "commentHistoric": {
       "commentsUser": "Comment the Users",
       "Comments": "New comment",
-      "placeholderComment":"Write your comment here...",
+      "placeholderComment": "Write your comment here...",
       "descriptionComment": "Comment visible by all users who can see the idea",
       "save": "New comment"
-     },
-     "historicTab": {
+    },
+    "historicTab": {
       "time1": "1 day ago",
       "time2": "day ago",
       "title": "History of idea management",
@@ -1418,9 +1542,10 @@
       "by": "by",
       "titleStatus": "Historical lifecycle state changes",
       "descripciónStatus": "The idea was marked as"
-     },
+    },
     "grid": {
       "title": "Title",
+      "ideasSimilares": "Manage Similar Ideas",
       "category": "Category",
       "status": "Status",
       "createdAt": "Created date",
@@ -1431,7 +1556,7 @@
         "title": "Name",
         "AccessPolicy": "Access Policy",
         "members": "Members",
-        "ideas":"Ideas ",
+        "ideas": "Ideas ",
         "contest": "Contest",
         "secret": "Secret",
         "IdeasOfContes": "Ideas outside of contest",
@@ -1444,10 +1569,10 @@
         "PETITION": "BY REQUEST OR INVITATION",
         "not": "NO",
         "yes": "YEAH",
-        "room":"Rooms",
+        "room": "Rooms",
         "userSolict": "User making the request",
         "managed": "Managed",
-        "createdAt":"Created At ",
+        "createdAt": "Created At ",
         "accept": "Accept",
         "deny": "deny",
         "createRoom": "Create Room"
@@ -1532,7 +1657,7 @@
     "ideas": "Ideas",
     "comments": "Comments",
     "details": "Details",
-    "karma":"Karma",
+    "karma": "Karma",
     "activation_link": "Activation link",
     "verified": "Email already verified",
     "view": "View",
@@ -1569,30 +1694,30 @@
       "attachment": "Attachments",
       "roomDetail": "ROOM DETAILS",
       "Translations": "Translations",
-       "title": "Name",
-        "AccessPolicy": "Access Policy",
-        "members": "Members",
-        "ideas":"Ideas ",
-        "contest": "Contest",
-        "secret": "Secret",
-        "INVITATION": "BY INVITATION ONLY",
-        "DIRECT": "DIRECT ACCESS",
-        "PETITION": "BY REQUEST OR INVITATION",
-        "not": "NO",
-        "yes": "YEAH",
-        "imagen": "Imagen",
-        "descriptionPublic": "Public Description",
-        "description": "Description",
-        "createArt": "Creation date",
-        "updateArt": "Modification date",
-        "leaveTheRoom": "Expel idea from room",
-        "delete": "Delete",
-        "nameUser": "Username",
-        "category": "Category",
-        "deleteuser": "Expel user from the room",
-        "confirm": "Are you sure to perform this action?",
-        "editRoom": "Edit Room",
-        "deleteRoom": "Delete Room"
+      "title": "Name",
+      "AccessPolicy": "Access Policy",
+      "members": "Members",
+      "ideas": "Ideas ",
+      "contest": "Contest",
+      "secret": "Secret",
+      "INVITATION": "BY INVITATION ONLY",
+      "DIRECT": "DIRECT ACCESS",
+      "PETITION": "BY REQUEST OR INVITATION",
+      "not": "NO",
+      "yes": "YEAH",
+      "imagen": "Imagen",
+      "descriptionPublic": "Public Description",
+      "description": "Description",
+      "createArt": "Creation date",
+      "updateArt": "Modification date",
+      "leaveTheRoom": "Expel idea from room",
+      "delete": "Delete",
+      "nameUser": "Username",
+      "category": "Category",
+      "deleteuser": "Expel user from the room",
+      "confirm": "Are you sure to perform this action?",
+      "editRoom": "Edit Room",
+      "deleteRoom": "Delete Room"
     }
   },
   "AdminCategories": {

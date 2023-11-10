@@ -12,6 +12,7 @@ const config = {
         primary: '#1CAFB5',
         primaryDark: '#14777b',
         primaryDarker: '#0f585b',
+        ColorHeaderMetabo: '#222222',
         secondaryLight: '#ff4c17',
         secondary: '#ce3e13',
         secondaryDark: '#aa3411',
@@ -39,6 +40,12 @@ const config = {
         p: { fontSize: theme('fontSize.sm') }
       });
       addComponents({
+        '.header-height': {
+          minHeight: '60px'
+        },
+        '.form-height': {
+          minHeight: '35px'
+        },
         '.btn-bo':  {
           backgroundColor: 'white', 
           border: '1px solid #3b82f6',
@@ -67,7 +74,7 @@ const config = {
           fontSize: '0.87rem',
         },
         '.ideation-top': {
-          top: '22px',
+          top: '92px',
         },
       });
     })

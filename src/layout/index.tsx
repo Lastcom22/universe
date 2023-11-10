@@ -10,6 +10,7 @@ import BackofficeGuard from '@/utils/route-guard/BackofficeGuard';
 import CmsGuard from '@/utils/route-guard/CmsGuard';
 import { type ReactElement } from 'react';
 import CookieConsentComponent from '@/components/ui-component/CookieConsentComponent';
+import MetaboLayout from './MetaboLayout';
 import AnalyticsLayout from './AnalyticsLayout';
 
 const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
@@ -21,7 +22,7 @@ const getGuard = (guard: string) => {
     [GUARDS.AUTH]: AuthGuard,
     [GUARDS.ADMIN]: AdminGuard,
     [GUARDS.BACKOFFICE]: BackofficeGuard,
-    [GUARDS.CMS]: CmsGuard,
+    [GUARDS.CMS]: CmsGuard
   }
 
   return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard
@@ -62,11 +63,16 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
         <CmsLayout>{children}<CookieConsentComponent/></CmsLayout>
       </GuardComponent>
     ),
+    [LAYOUT.metabo]: (
+      <GuardComponent>
+        <MetaboLayout>{children}<CookieConsentComponent/></MetaboLayout>
+       </GuardComponent>
+        ),
     [LAYOUT.analytics]: (
       <GuardComponent>
         <AnalyticsLayout>{children}<CookieConsentComponent/></AnalyticsLayout>
       </GuardComponent>
-    )
+       )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;
   return layouts[variant]!;

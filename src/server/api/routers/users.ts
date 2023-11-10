@@ -222,6 +222,32 @@ export const usersRouter = createTRPCRouter({
       }
     });
   }),
+  getUsersWithIdeas: protectedProcedure
+    .query(async ({ ctx }) => {
+      const usersWithIdeas = await ctx.prisma.user.findMany({
+        where: {
+          ideas: {
+            some: {
+              active: true,
+            },
+          },
+        },
+        orderBy: {
+          totalKarma: 'desc',
+        },
+        include: {
+          details: true,
+          ideas: {
+            where: {
+              active: true,
+            },
+          },
+        },
+      });
+
+      return usersWithIdeas;
+    }),
+
   addPoints: protectedProcedure.input(z.object({id: z.string(),type: z.string()})).mutation(({ ctx, input }) => {
     const {id, type} = input;
     return ctx.prisma.$transaction(async (tx) => {

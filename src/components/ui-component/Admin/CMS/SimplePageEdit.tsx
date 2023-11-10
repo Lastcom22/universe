@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Button } from '@mui/material';
 import Loader from '@/components/ui-component/Loader';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
@@ -67,9 +68,11 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   };
 
   const redirect = (url: string) => () => {
-    router.push(url).catch((err) => {
-      console.error(err);
-    });
+
+      router.push(url).catch((err) => {
+        console.error(err);
+      });
+    
   };
 
   const columns: GridColDef[] = [

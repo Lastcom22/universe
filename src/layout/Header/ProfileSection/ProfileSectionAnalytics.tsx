@@ -88,13 +88,13 @@ const ProfileAnalytics = () => {
         {Items.map((setting, i) => (
           <MenuItem key={i} onClick={handleCloseUserMenu}>
             {setting.link === '0' ? (
-             <Typography onClick={handleLogout} variant="body2">
-             {setting.label}
-           </Typography>
+              <Typography onClick={handleLogout} variant="body2">
+                {setting.label}
+              </Typography>
             ) : (
-               <Link href={setting.link}>
-               <Typography variant="body2">{setting.label}</Typography>
-             </Link>
+              <Link href={setting.link}>
+                <Typography variant="body2">{setting.label}</Typography>
+              </Link>
             )}
           </MenuItem>
         ))}

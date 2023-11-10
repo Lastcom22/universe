@@ -14,11 +14,15 @@ import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWi
 import type { HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import type { SlideVideoContent } from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
 import { Button } from '@mui/material';
+import type { RankingContent } from '@/components/ui-component/Admin/Widgets/RankingUsers';
+import RankingUsersWidget from '@/components/ui-component/Admin/Widgets/RankingUsers';
 import { useTranslations } from 'next-intl';
 import HTMLWidget from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
 import ContestsWidget from '@/components/ui-component/Admin/Widgets/ContestsWidget';
 import SpotlightWidget from '@/components/ui-component/Admin/Widgets/SpotlightWidget';
+import HtmlFullWidthWidget from '@/components/ui-component/Admin/Widgets/HtmlFullWidth';
+import CarrouselViewItems, {type contentCarrousel } from '@/components/ui-component/Admin/CMS/Carrousel/View';
 
 const EditPage = ({
   id,
@@ -44,7 +48,10 @@ const EditPage = ({
       slideVideo: <SlideVideoWidget content={widget.content as SlideVideoContent} langs={langs} updateFn={updateFn} />,
       spotlight: <SpotlightWidget content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
       contests: <ContestsWidget content={widget.content} updateFn={updateFn} />,
-      HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />
+      HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
+      htmlfullwidth: <HtmlFullWidthWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
+      Ranking: <RankingUsersWidget  content={widget.content as RankingContent} langs={langs} updateFn={updateFn}  />,
+      Carrousel: <CarrouselViewItems widget={widget as PageToWidget } content={widget.content as { ids: contentCarrousel[] }}  />,
     };
     return options.hasOwnProperty(widget.widget.label ?? '') ? (options[widget.widget.label ?? '']! as ReactNode) : null;
   };
@@ -53,6 +60,7 @@ const EditPage = ({
     setData(content);
   };
   const doUpdate = () => {
+    console.log(data)
     update
       .mutateAsync({
         id: id,
@@ -68,21 +76,25 @@ const EditPage = ({
   };
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white  p-6" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white p-6" style={{ height: 800 }}>
         {getWidgetEditor(widget, { updateFn })}
-
-        <Button
-          className="border border-solid border-blue-500"
-          onClick={() => {
-            doUpdate();
-          }}>{t('update_btn')}</Button>
+        {
+          widget.widget.label !== 'Carrousel' && (
+            <Button
+            className="border border-solid border-blue-500"
+            onClick={() => {
+              doUpdate();
+            }}>{t('update_btn')}</Button>
+          )
+        }
+       
       </div>
     </>
   );
 };
 
 export default EditPage;
-EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+EditPage.messages = ['AdminCms','AdminConfig', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };

@@ -6,7 +6,39 @@
   "Login": {
     "title": "Iniciar sesion",
     "google": "Iniciar sesión con Google",
-    "azure": "Iniciar sesión con Azure"
+    "azure": "Iniciar sesión con Azure",
+    "InitSSO": "O iniciar sesión con:",
+    "Email": "Correo electrónico",
+    "password": "Contraseña",
+    "necessary": "Necesario",
+    "forgottenPass": "¿Has olvidado tu contraseña?",
+    "remember": "Recuérdame",
+    "createAccount": "¿Todavía no tienes una cuenta?",
+    "register": "Registrarse",
+    "sign_up": {
+      "email": "Correo electrónico",
+      "createAccount": "Crear una cuenta",
+      "password": "Contraseña",
+      "labelCountry": "Seleccionar un país",
+      "passwordConfirm": "Confirmar contraseña",
+      "name": "Nombre",
+      "lastname": "Apellido",
+      "country": "País",
+      "city": "Ciudad",
+      "descLanguage": "Selecciona el idioma en el que deseas ver la Comunidad de Innovación. Solo cambiará la interfaz.",
+      "lang": "Idioma de la interfaz",
+      "checkboxDesc": "Si no estás interesado en participar en análisis o encuestas de naturaleza comercial para obtener tu opinión sobre ciertos productos y servicios ofrecidos a través de este sitio web con el fin de gestionar, mejorar y ampliar los productos y servicios ofrecidos en él, por favor marca la casilla adjunta.",
+      "login": "¿Ya tienes una cuenta?",
+      "linklogin": "Iniciar sesión",
+      "register": "Registrarse",
+      "consentPart1": "Al hacer clic en ",
+      "consentPart": "Registrarse",
+      "consentPart2": "acepto la ",
+      "privacyPolicy": "Política de privacidad",
+      "consentPart3": "y los ",
+      "termsOfUse": "Términos de Uso",
+      "consentPart4": "que he leído y comprendo"
+    }
   },
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",
@@ -49,6 +81,8 @@
       "hub": "Ideas Hub"
     },
     "cms": {
+      "FilterCategory": "Filtrar por categoría",
+      "FilterTags": "Filtrar por Etiquetas",
       "logo": "Comunidad de Innovación",
       "users": "Usuarios",
       "ideas": "Ideas",
@@ -76,6 +110,71 @@
     }
   },
   "AdminConfig": {
+    "details": "Detalles",
+    "ContentDetailsVideo": "Detalles de Video",
+    "ContentDetailsSlide": "Detalles de Diapositiva",
+    "Translations": "Traducciones",
+    "title": "Título",
+    "body": "Cuerpo",
+    "position": "Posición",
+    "createArt":"Fecha de Creación",
+    "updateArt":"Fecha de Modificación",
+    "imagen": "Imagen",
+    "urlVideo": "Link del video",
+    "view": "Ver",
+    "edit": "Editar",
+    "UpdateCarrousel": {
+      "updateSlide": "Actualizar Diapositiva",
+      "updateVideo": "Actualizar Video",
+      "position": "Posición",
+      "imagen": "Imagen",
+      "update":"Guardar",
+      "subtitleimagen":"Dimensiones recomendadas: 1280x720 (ancho x alto)",
+       "messageDialog":"¿Estás seguro de eliminar la imagen?",
+       "textButton":"Confirmar",
+       "title": "Titulo",
+      "body":"Cuerpo",
+      "cancel": "Cancelar",
+      "UrlVideo": "URL del video",
+      "charactersMax":"Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
+
+    },
+    "CreateCarrousel": {
+      "createVideo": "Crear Video",
+      "createSlide": "Crear Diapositiva",
+      "position": "Posición",
+      "imagen": "Imagen",
+      "subtitleimagen":"Dimensiones recomendadas: 1280x720 (ancho x alto)",
+      "addVideo":"Agregar Video",
+      "addSlide": "Agregar Diapositiva",
+      "cancel": "Cancelar",
+      "title": "Titulo",
+      "body":"Cuerpo",
+      "UrlVideo": "URL del video",
+      "charactersMax":"Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
+    },
+    "SLIDE": "Diapositiva",
+    "video": "Video",
+    "createdAt": "Fecha de creación",
+    "updatedAt": "Actualizado el",
+    "addSLIDE": "Agregar Diapositiva",
+    "addVideo": "Agregar Video",
+    "createRanking": {
+      "create_ranking_error": "Error al crear el ranking",
+      "add_ranking": "Crear Ranking",
+      "id_tag": "id del usuario",
+      "position": "Posición",
+      "save_tag": "Guardar",
+      "cancel_tag":"Cancelar"
+    },
+    "rankin": {
+      "id": "id",
+      "delete":"Eliminar",
+      "add_user": "Agregar nuevo usuario",
+      "name": "Nombre",
+      "position":"Posición",
+      "actions":"Acciones"
+      },
     "ConfigAbuseReport": {
       "fieldId": "Id",
       "feildType": "Tipo",
@@ -104,102 +203,102 @@
         "SubTitle": "Abuse Report Type",
         "Cancel": "Cancelar"
       }
-      },
-      "Sacks": {
-        "fieldId": "ID",
-        "feildTranslations": "Traducciones",
-        "feildName": "Nombre",
-        "Visibility": "Visibilidad",
-        "Groupofsacks": "Grupo de sacos",
-        "Created": "Creado",
-        "ideas": "Ideas",
-        "feildAction": "Acciones",
-        "addSacks": "Añadir Sacos",
-        "createSacks": {
-          "newBag": "New Saco",
-          "name": "Nombre",
-          "placeholderName": "Escriba un nombre para el nuevo saco",
-          "description": "Descripción del parámetro adicional",
-          "placeholderDesc": "Escriba información para el nuevo saco",
-          "Visibilidad": "Visibilidad",
-          "Transparent": "Transparente",
-          "visibleToUsers": "¿El saco es visible para los usuarios?",
-          "listOfExploration": "¿Las ideas en este saco son visibles en la lista de exploración?",
-          "advancedExploration": "¿Las ideas en este saco son visibles en la lista de exploración avanzada?",
-          "Opaque": "Opaco",
-          "Invisible": "Invisible",
-          "Armored": "Blindados",
-          "Permissions": "Permisos",
-          "BlockVotes": "Bloquear votos",
-          "BlockComments": "Bloquear comentarios",
-          "BlockEdition": "Bloquear edición",
-          "HidePending": "Ocultar ideas pendientes por evaluar en el área de expertos",
-          "HideIdeasInSimilar": "Ocultar ideas en búsquedas similares",
-          "BagGroup": "Grupo de sacos",
-          "Delete": "Eliminar",
-          "Create": "Crear Saco"
-        }
-      },
-      "CSV": {
+    },
+    "Sacks": {
+      "fieldId": "ID",
+      "feildTranslations": "Traducciones",
+      "feildName": "Nombre",
+      "Visibility": "Visibilidad",
+      "Groupofsacks": "Grupo de sacos",
+      "Created": "Creado",
+      "ideas": "Ideas",
+      "feildAction": "Acciones",
+      "addSacks": "Añadir Sacos",
+      "createSacks": {
+        "newBag": "New Saco",
         "name": "Nombre",
-        "description": "Descripción",
-        "NewMechanism": "¿Nuevo mecanismo?",
-        "feildAction": "Acciones",
-        "download": "Descargar"
-      },
-      "groupOfBags": {
-        "fieldId": "ID",
-        "feildTranslations": "Traducciones",
-        "feildName": "Nombre",
-        "bags": "Sacos",
-        "problems": "Disponible en los problemas",
-        "contest": "Disponible en los concursos",
-        "outOfContest": "fuera de concurso",
-        "position": "Posición", 
-        "feildAction": "Acciones",
-        "addGroupBags": "Añadir Grupo de Sacos",
-        "create": {
-          "newGroupBag": "Añadir Grupo de sacos",
-          "name":"Nombre",
-          "placeholderName":"Escriba un nombre para el grupo de saco",
-          "disProblem": "Disponible en los problemas",
-          "selectProblem": "Seleccione un reto",
-          "delete":"Eliminar",
-          "adProblem": "Añadir reto",
-          "availableOutOfContest": "Disponible fuera de los concursos",
-          "AvailableInContests": "Disponible en los concursos",
-          "addContest": "Añadir Concurso",
-          "selectContest": "Selecciona un concurso",
-          "MinimumNumberOfSelections": "Número mínimo de selecciones",
-          "MaximumNumberOfSelections": "Número máximo de selecciones",
-          "position":"Posición",
-          "save":"Guardar cambios",
-          "cancel":"Cancelar" 
-        }
-      },
-      "Departments": {
-        "fieldId": "Id",
-        "feildTranslations": "Traducciones",
-        "feildName": "Nombre",
-        "feildCreated": "Creada",
-        "feildLastmodification": "Fecha de ultima modificacion",
-        "feildAction": "Acciones",
-        "addDepartament": "Añadir Departamento",
-        "createDepartament": {
-          "name":"Nombre",
-          "country": "País",
-          "newDepartament": "Nuevo Departamento",
-          "create": "Guardar departamento",
-          "cancel": "Cancelar"
-        }
-      },
+        "placeholderName": "Escriba un nombre para el nuevo saco",
+        "description": "Descripción del parámetro adicional",
+        "placeholderDesc": "Escriba información para el nuevo saco",
+        "Visibilidad": "Visibilidad",
+        "Transparent": "Transparente",
+        "visibleToUsers": "¿El saco es visible para los usuarios?",
+        "listOfExploration": "¿Las ideas en este saco son visibles en la lista de exploración?",
+        "advancedExploration": "¿Las ideas en este saco son visibles en la lista de exploración avanzada?",
+        "Opaque": "Opaco",
+        "Invisible": "Invisible",
+        "Armored": "Blindados",
+        "Permissions": "Permisos",
+        "BlockVotes": "Bloquear votos",
+        "BlockComments": "Bloquear comentarios",
+        "BlockEdition": "Bloquear edición",
+        "HidePending": "Ocultar ideas pendientes por evaluar en el área de expertos",
+        "HideIdeasInSimilar": "Ocultar ideas en búsquedas similares",
+        "BagGroup": "Grupo de sacos",
+        "Delete": "Eliminar",
+        "Create": "Crear Saco"
+      }
+    },
+    "CSV": {
+      "name": "Nombre",
+      "description": "Descripción",
+      "NewMechanism": "¿Nuevo mecanismo?",
+      "feildAction": "Acciones",
+      "download": "Descargar"
+    },
+    "groupOfBags": {
+      "fieldId": "ID",
+      "feildTranslations": "Traducciones",
+      "feildName": "Nombre",
+      "bags": "Sacos",
+      "problems": "Disponible en los problemas",
+      "contest": "Disponible en los concursos",
+      "outOfContest": "fuera de concurso",
+      "position": "Posición",
+      "feildAction": "Acciones",
+      "addGroupBags": "Añadir Grupo de Sacos",
+      "create": {
+        "newGroupBag": "Añadir Grupo de sacos",
+        "name": "Nombre",
+        "placeholderName": "Escriba un nombre para el grupo de saco",
+        "disProblem": "Disponible en los problemas",
+        "selectProblem": "Seleccione un reto",
+        "delete": "Eliminar",
+        "adProblem": "Añadir reto",
+        "availableOutOfContest": "Disponible fuera de los concursos",
+        "AvailableInContests": "Disponible en los concursos",
+        "addContest": "Añadir Concurso",
+        "selectContest": "Selecciona un concurso",
+        "MinimumNumberOfSelections": "Número mínimo de selecciones",
+        "MaximumNumberOfSelections": "Número máximo de selecciones",
+        "position": "Posición",
+        "save": "Guardar cambios",
+        "cancel": "Cancelar"
+      }
+    },
+    "Departments": {
+      "fieldId": "Id",
+      "feildTranslations": "Traducciones",
+      "feildName": "Nombre",
+      "feildCreated": "Creada",
+      "feildLastmodification": "Fecha de ultima modificacion",
+      "feildAction": "Acciones",
+      "addDepartament": "Añadir Departamento",
+      "createDepartament": {
+        "name": "Nombre",
+        "country": "País",
+        "newDepartament": "Nuevo Departamento",
+        "create": "Guardar departamento",
+        "cancel": "Cancelar"
+      }
+    },
     "CreateQuestionnaire": {
       "NewQuestionsComponent": "Añadir un nuevo cuestionario de evaluaciones",
       "title": "Title",
       "active": "Activar",
-      "type":"Tipo",
-      "save":"Guardar cambios",
-      "cancel":"Cancelar"
+      "type": "Tipo",
+      "save": "Guardar cambios",
+      "cancel": "Cancelar"
     },
     "AddQuestions": "Añadir cuestionario de evaluaciones",
     "add_tag": "Añadir Etiqueta",
@@ -222,7 +321,7 @@
       "value": "Valor",
       "update": "Actualizar",
       "cancel": "Cancelar"
-    },    
+    },
     "latitude": "Latitud",
     "longitude": "Longitud",
     "add_city": "Añadir Ciudad",
@@ -249,8 +348,7 @@
     "type": "Tipo",
     "descType": "Seleccione un tipo",
     "reason": "Razon",
-    "send":"Enviar denuncia"
-
+    "send": "Enviar denuncia"
   },
   "Ideas": {
     "filter_status": "Filtrar por estado",
@@ -275,7 +373,7 @@
       "winningIdea": "Idea Ganadora",
       "participatingIdea": "Ideas Participantes"
     },
-        
+
     "sort": {
       "recent": "Ordenar por mas reciente",
       "most_commented": "Ordenar por más comentada",
@@ -312,7 +410,7 @@
   },
   "DetailIdea": {
     "duplicate": "Esta idea ha sido marcada como contenido duplicado. Nuestros editores revisarán su contenido para ver si realmente está duplicado.",
-    "createSuccess":"Tu idea se ha creado correctamente."
+    "createSuccess": "Tu idea se ha creado correctamente."
   },
   "CreateIdea": {
     "flashMessage": {
@@ -537,7 +635,7 @@
       "CardTitle5": "Votos ",
       "CardTitle6": "Posibles participantes ",
       "ContestAll": "Concursos totales",
-      "userActive":"Usuarios activos ",
+      "userActive": "Usuarios activos ",
       "ideasOut": "Ideas fuera de otras actividades"
     },
     "FunnelInnovation": {
@@ -651,6 +749,16 @@
     "reject_contribution": "Ignorar contribución"
   },
   "Home": {
+    "IdeaImplantada": "Idea Implantada",
+    "ranking": {
+      "SeccionRanking": "Ranking de innovadores",
+      "seeUser": "Ver todos los usuarios"
+    },
+    "counters": {
+      "ideas": "Ideas compartidas",
+      "contests": "Concursos lanzados",
+      "innovators": "Innovadores"
+    },
     "last_ideas_header": "Última Ideas",
     "featured_ideas_header": "Ideas Destacadas",
     "title": "Universe",
@@ -820,6 +928,7 @@
     "active-contest": "Activo",
     "planned-contest": "Proximo",
     "finished-contest": "Finalizado",
+    "Filter": "por tipo de concurso",
     "by-contest-type": "Por tipo de concurso",
     "start": "Inicio",
     "deliberation": "Deliberación",
@@ -1040,6 +1149,7 @@
     "filterOfPolicyAccess": "Access Policy",
     "requestAccess": "Solicitar acceso",
     "requestAlready": "Ya has solicitado acceso",
+    "Filter": "por políticas de acceso",
     "optonsRoomAccess": {
       "direct": "Direct Access",
       "invitation": "By invitation",
@@ -1056,7 +1166,7 @@
     "choose": "Dónde quieres compartir tu idea?",
     "contest": "Concurso",
     "FreeIdeation": "Ideacion Libre",
-    "titleFreeIdeation":"Comparta sus ideas en una de las categorías de la comunidad.",
+    "titleFreeIdeation": "Comparta sus ideas en una de las categorías de la comunidad.",
     "CardChoose": {
       "CreateIdea": "Participar"
     }
@@ -1219,7 +1329,15 @@
     "default": "Opciones"
   },
   "AdminCms": {
+    "chooseType": "Seleccionar el tipo",
+    "points": "Por Puntos",
+    "manual": "Manual",
+    "seeUser": "Ver manual",
     "add": "Añadir",
+    "Link": "Enlace",
+    "tooltipRepository": "Pagina Repositorio",
+    "add_page_Repository": "Añadir Pagina Repositorio",
+    "titleRepository": "Añadir Pagina Repositorio",
     "translations": "Traducciones",
     "createdAt": "Creado el",
     "updatedAt": "Actualizado el",
@@ -1298,6 +1416,12 @@
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
     "page_directoryAndCollection": {
+      "titleCategory": "Añadir Categoria en la Pagina",
+      "addCategory": "Guardar Categoria",
+      "TitleLink": "Crear item enlace",
+      "subtitleTag": "Puedes añadir tags, separados por comas, que faciliten la búsqueda de la pagina",
+      "editItemRepositoryArchive": "Editar Archivo",
+      "TitleLinkUpdate": "Actualizar elemento Enlace",
       "updatePageSimple": "Actualizar página simple",
       "updatePageDirectory": "Actualizar página de directorio",
       "updatePageCollection": "Actualizar página de colección",
@@ -1313,7 +1437,9 @@
       "menu-item-body": "Cuerpo",
       "menu-item-position": "Posición",
       "menu-item-image": "Imagen",
-      "menu-item-archived": "archivado",
+      "tagsTitle": "Tags",
+      "categoryTitle": "Categorias",
+      "menu-item-archived": "Archivo",
       "subtitleimagen": "Dimensiones recomendadas: 1280x720 (ancho x alto)",
       "menu-item-NestedElement": "Anidar elemento en",
       "titleCollection": "Agregar página de colección",
@@ -1321,9 +1447,9 @@
         "messageDialog": "¿Estás seguro de eliminar la imagen?",
         "textButton": "Confirmar"
       }
-    },    
+    },
     "category": {
-      "create_category": "Creat Categoría",
+      "create_category": "Crear Categoría",
       "description": "Categoria"
     },
     "featuredIdea": "Idea Destacada",
@@ -1336,13 +1462,26 @@
       "type": "Tipo: ",
       "createdAt": "Created At: ",
       "updatedAt": "Updated At: "
-    },
-    "link": {
-      "url_helper": "La URL puede ser una dirección absoluta (https://example.com/to/path) o relativa (/to/path)"
     }
   },
   "AdminExpertArea": {
-    "user":"Usuarios",
+    "similarIdeas": {
+      "content": "Contenido: ",
+      "idea":"Ideas",
+      "ManageIdeas": "Gestionar ideas similares",
+      "IsSimilarIdea": "¿Crees que esta idea es similar de otra ya existente?",
+      "createArt":"Creada el ",
+      "markRelated": "Marcar Como relacionada",
+      "markPrincipal": "Marcar como principal",
+      "DiscardSuggestion": "Descartar sugerencia",
+      "MarkAsRelated": "Marcar como relacionada",
+      "descRelated": "indica que la idea sugerida tiene similitud temática con la idea evaluada. Ambas pasarán a mostrarse como ideas relacionadas en la vista de las ideas.",
+      "descDiscard": "elimina la idea del listado de ideas similares por considerarse que tiene valor propio y no está relacionada.",
+      "MarkAsPrimary": "Marcar como principal",
+      "descPrimary": "indica que la idea que se está evaluando es un duplicado de la idea sugerida y pasará a marcarse como tal. La idea sugerida se mostrará como idea principal.",
+      "btnConfrim": "Comfirmar y cerrar la ventana"
+    },
+    "user": "Usuarios",
     "Votes": "Votos",
     "Comments": "Comentarios",
     "State": "Estado",
@@ -1395,11 +1534,11 @@
     "commentHistoric": {
       "commentsUser": "Comentarios de usuario",
       "Comments": "Nuevo comentario",
-      "placeholderComment":"Escriba aqui su comentario...",
+      "placeholderComment": "Escriba aqui su comentario...",
       "descriptionComment": "Comentario visible por todos los usuarios que puedan ver la idea",
       "save": "Neevo comentario"
-     },
-     "historicTab": {
+    },
+    "historicTab": {
       "time1": "Hace 1 dia",
       "time2": "dia",
       "title": "Histórico de gestión de la idea",
@@ -1408,10 +1547,11 @@
       "by": "por",
       "titleStatus": "Histórico cambios de estado del ciclo de vida",
       "descripciónStatus": "La idea fue marcada como"
-     },
+    },
     "grid": {
       "title": "Título",
       "category": "Categoría",
+      "ideasSimilares": "Gestionar ideas similares",
       "status": "Estado",
       "createdAt": "Fecha de creación",
       "updatedAt": "Última modificación",
@@ -1442,10 +1582,20 @@
         "deny": "Denegar",
         "createRoom": "Crear Una sala"
       }
-      
     }
   },
   "Cms": {
+    "FilterCategory": "Filtrar por categoría",
+    "FilterTags": "Filtrar por tags",
+    "FilterType": "Filtrar por tipo",
+    "search": "Buscar",
+    "searchPlaceh": "Buscar por termino",
+    "sortRelevance": "Ordenar por relevancia",
+    "sortRecent": "Ordenar por recientes",
+    "sortOldest": "Ordenar por antiguas",
+    "sort": "Ordenar por",
+    "ATTACHMENT": "Archivo",
+    "LINK": "Enlace",
     "open_link": "Abrir enlace",
     "download": "Descargar",
     "published_at": "Fecha de publicación",
@@ -1512,7 +1662,7 @@
     "ideas": "Ideas",
     "comments": "Comentarios",
     "details": "Detalles",
-    "karma":"Karma",
+    "karma": "Karma",
     "activation_link": "Enlace de activación",
     "verified": "Cuenta verificada",
     "view": "Ver",
@@ -1574,7 +1724,6 @@
       "editRoom": "Editar Sala",
       "deleteRoom": "Eliminar Sala"
     }
-    
   },
   "AdminCategories": {
     "edit": "Editar",

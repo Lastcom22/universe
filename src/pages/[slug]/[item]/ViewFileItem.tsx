@@ -24,7 +24,7 @@ const ViewFileItem = ({
 
   const [pdf, setPdf] = useState<string | null>(null);
 
-  const info = repositoryItem.translations?.find((x) => x.langId === languageId) ?? repositoryItem.translations[0] ?? { title: '', body: '' };
+  const info = repositoryItem?.translations?.find((x) => x.langId === languageId) || repositoryItem?.translations[0];
 
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
@@ -47,7 +47,7 @@ const ViewFileItem = ({
   return (
     <>
       <div className="flex w-full">
-        <BreadcrumbsIdea id={repositoryItem.id ?? ''} name={info?.title ?? ''} />
+        <BreadcrumbsIdea id={repositoryItem?.id ?? ''} name={info?.title ?? ''} />
       </div>
       <div className="w-full bg-white p-10 shadow-md">
         <div className="flex w-full justify-between">
@@ -57,8 +57,8 @@ const ViewFileItem = ({
           </div>
           <div>
             <div className="flex gap-7">
-              {repositoryItem.socialNetworks && <PopoverSocialMediaRepository item={repositoryItem} />}
-              {repositoryItem.attachments.map((att) => {
+              {repositoryItem?.socialNetworks && <PopoverSocialMediaRepository item={repositoryItem} />}
+              {repositoryItem?.attachments.map((att) => {
                 if (att.type === 'application/pdf') {
                   return (
                     <Link key={att.id} href={att.path} target={'_blank'}>
@@ -76,10 +76,12 @@ const ViewFileItem = ({
         <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">
           <div>{parse(info?.body ?? '')}</div>
-          <div className="mt-5 text-xs">Published at: {formatter.format(new Date(repositoryItem.createdAt))}</div>
+          <div className="mt-5 text-xs">
+            Published at: {repositoryItem?.createdAt ? formatter.format(new Date(repositoryItem.createdAt)) : 'Fecha no disponible'}
+          </div>
         </div>
         {pdf &&
-          repositoryItem.attachments.map((att) => {
+          repositoryItem?.attachments.map((att) => {
             if (att.type === 'application/pdf') {
               return <PdfViewer pdf={pdf} key={att.id} />;
             }

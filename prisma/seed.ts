@@ -330,6 +330,30 @@ async function main() {
         label: 'lastIdeas'
       },
       {
+        name: 'Carrousel',
+        label: 'Carrousel'
+      },
+      {
+        name: 'Contadores',
+        label: 'Contadores'
+      },
+      {
+        name: 'Ranking',
+        label: 'Ranking'
+      },
+      {
+        name: 'Idea Implantada',
+        label: 'ideaimplantada'
+      },
+      {
+        name: 'Html full width',
+        label: 'htmlfullwidth'
+      },
+      {
+        name: 'Carrosel Patrocinadores',
+        label: 'CarroselCliente'
+      },
+      {
         name: 'Featured Ideas',
         label: 'spotlight'
       },

@@ -194,10 +194,10 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
               label={openMap ? t('closeMap') : t('openMap')}
             />
           </div>
-          <div className="flex gap-0">
+          <div className="flex gap-0 items-center">
             <InputText
               ref={textSearchInputRef}
-              className="my-0 p-3"
+              className="my-0 p-3 h-10"
               containerClassName="my-0 flex-1"
               type="search"
               placeholder="Search Idea"
@@ -209,8 +209,9 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
               <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />
             </IconButton>
           </div>
-          <div className="flex gap-0">
+          <div className="flex gap-0 items-center">
             <SelectWithTitle
+              className='h-10 bg-white'
               onChange={onSortChange}
               containerClassName="my-0 flex-1"
               id="sort-order-filter"
