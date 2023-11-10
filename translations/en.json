@@ -770,7 +770,7 @@
     "flashMessage": {
       "title": "Your idea cannot be published. Please check all required fields!"
     },
-    "buttonLink": "Create a contest",
+    "create_contest": "Create a contest",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
       "textButton": "Confirm"
@@ -1031,7 +1031,7 @@
     "error_update_room": "No se ha podido actualizar la sala"
   },
   "RoomList": {
-    "buttonLink": "Create a room",
+    "create_room": "Create a room",
     "view_room": "Go to room",
     "users": "Users",
     "ideas": "Ideas",

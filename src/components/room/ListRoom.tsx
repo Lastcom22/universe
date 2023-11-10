@@ -61,7 +61,7 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
             />
             <div className='w-full flex justify-end'>
                 <Link href={'/rooms/create'}>
-                    <Button label={t('buttonLink')} classButton='text-white my-4 ' />
+                    <Button label={t('create_room')} classButton='text-white my-4 ' />
                 </Link>
             </div>
             <div className="grid gap-x-4 gap-y-12 sm:grid-cols-2 grid-cols-1">

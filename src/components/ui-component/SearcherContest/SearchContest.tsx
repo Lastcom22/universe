@@ -11,6 +11,7 @@ import { type ContestProps } from '@/components/contest/DetailContest';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type WithLanguageProps } from '@/hof/withLanguage';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import Link from 'next/link';
 
 interface Props {
@@ -20,7 +21,7 @@ interface Props {
   status: string[]
 }
 
-function SearchContest({ loading, details, filterStatusChange, status, getLanguageId }: Props & WithLanguageProps) {
+function SearchContest({ checkPermission, loading, details, filterStatusChange, status, getLanguageId }: Props & WithLanguageProps & WithPermissionProps) {
   const t = useTranslations('Contest');
   const separatedContests = useMemo(
     () => {
@@ -52,6 +53,8 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
     { value: 'past', text: t('finished-contest') }
   ];
 
+  const isAllowedToCreateaContest = checkPermission('create_contest');
+
   return (
     <>
       <div>
@@ -71,11 +74,13 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
             );
           })}
         </div>
-        <div className='w-full flex justify-end'>
-          <Link href={'/contests/create'}>
-            <Button label={t('buttonLink')} classButton='text-white my-4 ' />
-          </Link>
-        </div>
+        {isAllowedToCreateaContest && (
+          <div className='w-full flex justify-end'>
+            <Link href={'/contests/create'}>
+              <Button label={t('create_contest')} classButton='text-white my-4 ' />
+            </Link>
+          </div>
+        )}
         {loading && <>...</>}
         {!loading && (
           <>
@@ -123,4 +128,4 @@ function SearchContest({ loading, details, filterStatusChange, status, getLangua
   );
 }
 
-export default SearchContest;
+export default withPermission(SearchContest);
