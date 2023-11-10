@@ -1,121 +1,143 @@
-import { api } from "@/utils/api";
-import Loader from "@/components/ui-component/Loader";
-import RoomCard from "@/components/ui-component/RoomCard";
-import type { RoomProps } from "./ViewRoom";
-import Pagination from "@/components/ui-component/Pagination";
-import { useState } from "react";
-import { useRouter } from "next/router";
-import SelectWithTitle from "../ui-component/SelectWithTitle";
-import { RoomAccess } from "@prisma/client";
-import { useTranslations } from "next-intl";
-import withLanguage, { type WithLanguageProps } from "@/hof/withLanguage";
+import { api } from '@/utils/api';
+import Loader from '@/components/ui-component/Loader';
+import RoomCard from '@/components/ui-component/RoomCard';
+import type { RoomProps } from './ViewRoom';
+import Pagination from '@/components/ui-component/Pagination';
+import { useState } from 'react';
+import { useRouter } from 'next/router';
+import { RoomAccess } from '@prisma/client';
+import { useTranslations } from 'next-intl';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import Button from '@/components/ui-component/Button';
-import Link from "next/link";
+import Link from 'next/link';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
+import { Collapse } from '@mui/material';
+import ChipFilter from '../ui-component/ChipFilter';
 
 const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
-    const router = useRouter();
-    const t = useTranslations("RoomList");
+  const router = useRouter();
+  const t = useTranslations('RoomList');
 
-    const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
-    const [filter, setFilter] = useState<RoomAccess>()
+  const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
+  const [filter, setFilter] = useState<RoomAccess>();
+  const [open, setOpen] = useState(false);
 
-    const { data: invitationsListData } = api.invitationRooms.getALL.useQuery({})
+  const { data: invitationsListData } = api.invitationRooms.getALL.useQuery({});
 
-    const filterOptions = [
-        { value: RoomAccess.DIRECT, text: t("optonsRoomAccess.direct") },
-        { value: RoomAccess.INVITATION, text: t("optonsRoomAccess.invitation") },
-        { value: RoomAccess.PETITION, text: t("optonsRoomAccess.petition") }
-    ]
+  const filterOptions = [
+    { value: RoomAccess.DIRECT, text: t('optonsRoomAccess.direct') },
+    { value: RoomAccess.INVITATION, text: t('optonsRoomAccess.invitation') },
+    { value: RoomAccess.PETITION, text: t('optonsRoomAccess.petition') }
+  ];
 
-    const elementsPerPage = 8;
+  const elementsPerPage = 8;
 
-    const { data: roomsData, isLoading } = api.room.getAll.useQuery({
-        take: elementsPerPage,
-        skip: currentPage * elementsPerPage,
-        filter: filter
-    });
+  const { data: roomsData, isLoading } = api.room.getAll.useQuery({
+    take: elementsPerPage,
+    skip: currentPage * elementsPerPage,
+    filter: filter
+  });
 
-    const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
-    const [invitationList] = isLoading ? [[], 0] : invitationsListData ?? [[], 0]
+  const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
+  const [invitationList] = isLoading ? [[], 0] : invitationsListData ?? [[], 0];
 
-    if (isLoading) {
-        return <Loader />;
-    }
-    if (!roomsData) {
-        return null;
-    }
+  if (isLoading) {
+    return <Loader />;
+  }
+  if (!roomsData) {
+    return null;
+  }
 
-    const viewing = elementsPerPage * (currentPage + 1);
+  const viewing = elementsPerPage * (currentPage + 1);
 
-    return (
-        <div className="w-full max-w-6xl">
-            <SelectWithTitle
-                title={t("filterOfPolicyAccess")}
-                label={t("filterOfPolicyAccess")}
-                onChange={(val) => setFilter(val as RoomAccess)}
-                value={filter}
-                key="filter-room"
-                id="1"
-                required={false}
-                options={filterOptions}
-            />
-            <div className='w-full flex justify-end'>
-                <Link href={'/rooms/create'}>
-                    <Button label={t('buttonLink')} classButton='text-white my-4 ' />
-                </Link>
+  return (
+    <>
+      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
+        <div className="w-10/12">
+          <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
+            <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
+              {t('Filter')}
+              {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
             </div>
-            <div className="grid gap-x-4 gap-y-12 sm:grid-cols-2 grid-cols-1">
-                {rooms.map((room) => {
-                    const invitationsOfRoom = invitationList?.filter((invitation) => invitation.roomId === room.id)
-                    return <RoomCard key={`room-${room.id}`} room={room as RoomProps} invitations={invitationsOfRoom} getLanguageId={getLanguageId} />
-                })}
-            </div>
-            <div className="flex justify-end mt-5">
-                <Pagination
-                    viewing={viewing > totalRooms ? totalRooms : viewing}
-                    total={totalRooms}
-                    elementsPerPage={elementsPerPage}
-                    currentPage={currentPage}
-                    isFirst={currentPage === 0}
-                    isLast={(currentPage + 1) * elementsPerPage >= totalRooms}
-                    goToPage={(pageNum: number) => () => {
-                        router.query.page = pageNum.toString();
-                        void router.push(router);
-                        setCurrentPage(pageNum);
-                    }}
-                    prevPage={() =>
-                        setCurrentPage((prev) => {
-                            const tmp = prev - 1;
-                            const page = tmp < 0 ? 0 : tmp;
-                            router.query.page = page.toString();
-                            void router.push(router);
-                            return page;
-                        })
-                    }
-                    nextPage={() =>
-                        setCurrentPage((prev) => {
-                            const tmp = prev + 1;
-                            const page = tmp * elementsPerPage > totalRooms ? totalRooms / elementsPerPage - 1 : tmp;
-                            router.query.page = page.toString();
-                            void router.push(router);
-                            return page;
-                        })
-                    }
-                    firstPage={() => {
-                        router.query.page = '0';
-                        void router.push(router);
-                        setCurrentPage(0);
-                    }}
-                    lastPage={() => {
-                        const page = Math.ceil(totalRooms / elementsPerPage) - 1;
-                        router.query.page = page.toString();
-                        void router.push(router);
-                        setCurrentPage(page);
-                    }}
-                />
-            </div>
+          </div>
         </div>
-    )
+        <Collapse in={open} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
+          <div className="flex flex-wrap justify-center p-4 ">
+            {filterOptions.map((st) => (
+              <div key={st.value} className="mb-2 mr-2">
+                <ChipFilter
+                  active={filter?.includes(st.value) ?? false}
+                  onClick={() => setFilter(st.value as RoomAccess)}
+                  label={st.text}
+                  onDelete={() => setFilter(undefined)}
+                />
+              </div>
+            ))}
+          </div>
+        </Collapse>
+      </div>
+      <div className="mt-8 w-full max-w-6xl">
+        <div className="flex w-full justify-end">
+          <Link href={'/rooms/create'}>
+            <Button label={t('buttonLink')} classButton="text-white my-4 " />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2">
+          {rooms.map((room) => {
+            const invitationsOfRoom = invitationList?.filter((invitation) => invitation.roomId === room.id);
+            return (
+              <RoomCard key={`room-${room.id}`} room={room as RoomProps} invitations={invitationsOfRoom} getLanguageId={getLanguageId} />
+            );
+          })}
+        </div>
+        <div className="mt-5 flex justify-end">
+          <Pagination
+            viewing={viewing > totalRooms ? totalRooms : viewing}
+            total={totalRooms}
+            elementsPerPage={elementsPerPage}
+            currentPage={currentPage}
+            isFirst={currentPage === 0}
+            isLast={(currentPage + 1) * elementsPerPage >= totalRooms}
+            goToPage={(pageNum: number) => () => {
+              router.query.page = pageNum.toString();
+              void router.push(router);
+              setCurrentPage(pageNum);
+            }}
+            prevPage={() =>
+              setCurrentPage((prev) => {
+                const tmp = prev - 1;
+                const page = tmp < 0 ? 0 : tmp;
+                router.query.page = page.toString();
+                void router.push(router);
+                return page;
+              })
+            }
+            nextPage={() =>
+              setCurrentPage((prev) => {
+                const tmp = prev + 1;
+                const page = tmp * elementsPerPage > totalRooms ? totalRooms / elementsPerPage - 1 : tmp;
+                router.query.page = page.toString();
+                void router.push(router);
+                return page;
+              })
+            }
+            firstPage={() => {
+              router.query.page = '0';
+              void router.push(router);
+              setCurrentPage(0);
+            }}
+            lastPage={() => {
+              const page = Math.ceil(totalRooms / elementsPerPage) - 1;
+              router.query.page = page.toString();
+              void router.push(router);
+              setCurrentPage(page);
+            }}
+          />
+        </div>
+      </div>
+    </>
+  );
 };
 
 export default withLanguage(ListRoom);

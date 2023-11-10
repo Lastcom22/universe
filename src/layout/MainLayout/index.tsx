@@ -28,7 +28,7 @@ const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
             return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
           })}
         </div>
-        <div className='flex justify-end w-1/12'>
+        <div className='flex justify-end'>
           <Button className='max-sm:hidden bg-secondary text-white text-xs capitalize p-2' onClick={() => { router.push('/ideas/activity-choose').catch((err) => console.log(err)) }}>
             {t("share_idea")}
             <FontAwesomeIcon
@@ -77,7 +77,7 @@ const MainLayout = ({
         {!widgets && (<main className="flex min-h-screen flex-col items-center bg-background">
           <div className="container sm:mt-20 flex max-w-6xl flex-col items-center justify-center gap-12 py-16">
 
-            <div className='w-full p-4 sm:p-0 mt-9'>
+            <div className='w-full p-4 sm:p-0 mt-6'>
               <div>{children}</div>
             </div>
           </div>

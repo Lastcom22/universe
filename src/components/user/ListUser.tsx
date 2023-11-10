@@ -10,6 +10,7 @@ import UserCard from '@/components/ui-component/UserCard';
 import Pagination from '@/components/ui-component/Pagination';
 import { useState } from 'react';
 import React from 'react';
+import ChipFilter from '../ui-component/ChipFilter';
 
 type filterDate = {
   createdByIdea?: {
@@ -23,7 +24,6 @@ type filterDate = {
   };
 };
 
-
 const ListUser = () => {
   const t = useTranslations('ListUser');
   const router = useRouter();
@@ -33,13 +33,11 @@ const ListUser = () => {
   const [openType, setOpenType] = useState(false);
   const [filterType, setFilterType] = useState(false);
 
-
   const elementsPerPage = 8;
 
   const [filter, setFilter] = useState<filterDate>({
     createdByIdea: {},
-    createdAt: {
-    }
+    createdAt: {}
   });
 
   const {
@@ -99,8 +97,6 @@ const ListUser = () => {
     setFilterType(!filterType);
   };
 
-  console.log(filter);
-
   if (error) {
     router.push('/notFound').catch((err) => console.error(err));
   }
@@ -111,26 +107,38 @@ const ListUser = () => {
 
   return (
     <>
-      <div className="ideation-top fixed inset-x-0 z-10 mt-12 w-full bg-neutral-200">
-        <div className="mx-0 w-10/12">
-          <div className='mx-auto w-64 flex text-center pt-3 text-sm border-t border-white'>
-            <div className="text-xs flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
-              {t('filters.forDate')}{' '}
+      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
+        <div className="w-10/12">
+          <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
+            <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
+              {t('filters.forDate')}
               {openDate ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
             </div>
-            <div className="text-xs mx-4 flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
+            <div className="mx-4 flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
               {t('filters.forTypeUser')}
               {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
           </div>
         </div>
-      </div>
-      <Collapse in={openDate} timeout="auto" className="mt-[-20px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
-        <div className="flex flex-wrap justify-center p-4 ">
-          {filterDate.map((item, index) => (
-            <div key={index} className="mb-2 mr-2">
-              {item.active ? (
-                <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={item.name} onDelete={() => DeleteFilter()} />
+        <Collapse in={openDate} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
+          <div className="flex flex-wrap justify-center p-4 ">
+            {filterDate.map((item, index) => (
+              <div key={index} className="mb-2 mr-2">
+                <ChipFilter
+                  active={item.active}
+                  label={item.name}
+                  onDelete={() => DeleteFilter()}
+                  onClick={() => OnchangeFilterDate(item.value)}
+                />
+              </div>
+            ))}
+          </div>
+        </Collapse>
+        <Collapse in={openType} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
+          <div className="flex flex-wrap justify-center p-4 ">
+            <div className="mb-2 mr-2">
+              {filterType ? (
+                <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={t('filters.innovative')} onDelete={onchangeInn} />
               ) : (
                 <Chip
                   sx={{
@@ -140,35 +148,14 @@ const ListUser = () => {
                     },
                     backgroundColor: '#ffffff'
                   }}
-                  label={item.name}
-                  onClick={() => OnchangeFilterDate(item.value)}
+                  label={t('filters.innovative')}
+                  onClick={onchangeInn}
                 />
               )}
             </div>
-          ))}
-        </div>
-      </Collapse>
-      <Collapse in={openType} timeout="auto" className="mt-[-9px] cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
-        <div className="flex flex-wrap justify-center p-4 ">
-          <div className="mb-2 mr-2">
-            {filterType ? (
-              <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={t('filters.innovative')} onDelete={onchangeInn} />
-            ) : (
-              <Chip
-                sx={{
-                  '& .MuiChip-label': {
-                    display: 'block',
-                    whiteSpace: 'normal'
-                  },
-                  backgroundColor: '#ffffff'
-                }}
-                label={t('filters.innovative')}
-                onClick={onchangeInn}
-              />
-            )}
           </div>
-        </div>
-      </Collapse>
+        </Collapse>
+      </div>
       <div className="w-full">
         <h3 className="mb-4 mt-16">{t('users')}</h3>
         <div className="grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
@@ -224,6 +211,5 @@ const ListUser = () => {
     </>
   );
 };
-
 
 export default ListUser;
