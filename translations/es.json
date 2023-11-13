@@ -106,7 +106,8 @@
       "profile": "Tu perfil",
       "settings": "Ajustes",
       "help": "Ayuda",
-      "exit": "Salir"
+      "exit": "Salir",
+      "metabo": "Metabo"
     }
   },
   "AdminConfig": {
