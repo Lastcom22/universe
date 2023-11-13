@@ -19,9 +19,11 @@ import type {
   IdeaToUser,
   Language,
   LifeCycle,
+  LifeCycleHistoric,
   User
 } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import withSnackbar from '@/hoc/withSnackbar';
 import ViabilityTab from './ViabilityTab';
 import TechTab from './TechTab';
@@ -48,6 +50,7 @@ export type FullIdea = Idea & {
   userInteractions: IdeaToUser[];
   tags: IdeaTag[];
   authors: User[];
+  lifeCycleHistoric: (LifeCycleHistoric & {user: User; status: LifeCycle;})[];
   revisions: (ExpertAnswer & {
     expertField: FullField;
     user: User;
@@ -59,19 +62,21 @@ const RevisionModal = ({
   evaluatingIdea,
   setOpen,
   toggleToast,
-  updateIdea
+  updateIdea,
+  getLanguageId
 }: {
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   toggleToast: (msg: string, sev?: AlertColor) => void;
   updateIdea: (idea: FullIdea) => void
-}) => {
+} & WithLanguageProps ) => {
   const [evaluationTab, setEvalutaionTab] = useState(0);
   const t = useTranslations('AdminExpertArea');
 
+  const LanguageId = getLanguageId();
+
   const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
-  console.log(data)
   return (
     <Dialog
       open={open}
@@ -84,7 +89,7 @@ const RevisionModal = ({
       }}
     >
       <DialogTitle sx={{ m: 0, p: 2 }}>
-        {data?.ideaInfo.map((info) => info.title) ?? ''}
+        {data?.ideaInfo.find((info) => info.languageId === LanguageId)?.title ?? ''}
         <IconButton
           aria-label="close"
           onClick={() => {
@@ -103,7 +108,7 @@ const RevisionModal = ({
       <Divider />
       <DialogContent>
         {data && (
-          <InfoIdea idea={data} />
+          <InfoIdea idea={data} lang={LanguageId}/>
         )}
         <Tabs value={evaluationTab} onChange={(_, val: number) => setEvalutaionTab(val)}>
           <Tab label={t('general')} />
@@ -115,7 +120,11 @@ const RevisionModal = ({
         </Tabs>
         <TabPanel value={evaluationTab} index={0} className='border border-solid border-gray p-3 mt-2'>
           {isLoading && <Loader />}
-          {data && <GeneralTab idea={data} updateIdea={updateIdea} />}
+          {data && <GeneralTab idea={data} updateIdea={updateIdea}
+          refetchIdea={async () => {
+            await refetch();
+          }}
+          />}
         </TabPanel>
         <TabPanel value={evaluationTab} index={1} className='border border-solid border-gray p-3 mt-2'>
           {isLoading && <Loader />}
@@ -158,4 +167,4 @@ const RevisionModal = ({
   );
 };
 
-export default withSnackbar(RevisionModal);
+export default withSnackbar(withLanguage(RevisionModal));

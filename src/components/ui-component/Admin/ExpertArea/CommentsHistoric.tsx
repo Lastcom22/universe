@@ -21,6 +21,37 @@ const CommentHistoric = ({ idea }: { idea: FullIdea | null | undefined }) => {
       <div className="mb-3 flex justify-end">
         <Button disabled={false} label={t('commentHistoric.save')} onClick={() => console.log('jjs')} />
       </div>
+
+      <List>
+        {idea?.lifeCycleHistoric && idea?.lifeCycleHistoric?.length > 0 && <Typography variant="h6">{t('commentHistoric.commentsExpert')}</Typography>}
+        {idea?.lifeCycleHistoric?.map((comment, index) => {
+          if(!comment.comment){
+            return null
+          }
+          return (
+            <ListItem key={index}>
+              <ListItemAvatar>
+                <Avatar alt={comment.user.name ?? ''} src={comment.user.image ?? ''} />
+              </ListItemAvatar>
+              <ListItemText
+                primary={comment.user.name ?? ''}
+                secondary={
+                  <span className="my-2">
+                    <React.Fragment>
+                      <Typography variant="body2" color="text.secondary">
+                        {new Date(comment.createdAt ?? '').toLocaleString()}
+                      </Typography>
+                      {comment.comment ?? ''}
+                    </React.Fragment>
+                    <Divider className="mt-4" />
+                  </span>
+                }
+              />
+            </ListItem>
+          )
+        } )}
+      </List>
+
       <List>
         {idea?.comments && idea?.comments?.length > 0 && <Typography variant="h6">{t('commentHistoric.commentsUser')}</Typography>}
         {idea?.comments?.map((comment, index) => (

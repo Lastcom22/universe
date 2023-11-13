@@ -55,7 +55,7 @@ const UpdateIdea = ({
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
-  const { data: tagData } = api.tag.getAll.useQuery();
+  const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();

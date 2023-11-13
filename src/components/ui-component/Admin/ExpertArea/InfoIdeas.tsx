@@ -2,9 +2,10 @@ import React from 'react';
 import { Typography, Button } from '@mui/material';
 import { type FullIdea } from './RevisionModal';
 import { useTranslations } from 'next-intl';
+import parse from 'html-react-parser';
 import Link from 'next/link';
 
-const InfoIdea = ({ idea }: { idea: FullIdea }) => {
+const InfoIdea = ({ idea, lang }: { idea: FullIdea, lang: string }) => {
   const t = useTranslations("AdminExpertArea");
   return (
     <div>
@@ -37,7 +38,7 @@ const InfoIdea = ({ idea }: { idea: FullIdea }) => {
           <b>{t("Content")}: </b>
         </Typography>
         <div className="max-h-20 overflow-hidden line-clamp-3">
-          <Typography variant="subtitle1">{idea?.ideaInfo?.map((idea) => idea.description)}</Typography>
+          <Typography variant="subtitle1">{parse(idea?.ideaInfo?.find((idea) => idea.languageId === lang)?.description ?? '')}</Typography>
         </div>
       </div>
       <div className="mb-3 flex justify-end">

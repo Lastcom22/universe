@@ -1514,6 +1514,8 @@
       "placeholderComment": "Write your comment here...",
       "descriptionComment": "Add a comment to your status change assessment. Comments in the initial status of Received will not be recorded, it is It is necessary to evolve the status of the contribution to include a comment.",
       "tags": "Tags",
+      "Tag": "Tag",
+      "tagDesc": "You can add a tag to the idea",
       "descriptionTags": "Press enter after adding",
       "subtitleTags": "Add keywords, separated by commas, to make it easier to find your idea.",
       "extrafield": "Test idea extra field"
@@ -1529,6 +1531,7 @@
       "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
     },
     "commentHistoric": {
+      "commentsExpert": "State change comment",
       "commentsUser": "Comment the Users",
       "Comments": "New comment",
       "placeholderComment": "Write your comment here...",
@@ -1543,7 +1546,8 @@
       "descripciónCategory": "The idea was created by the author within the category",
       "by": "by",
       "titleStatus": "Historical lifecycle state changes",
-      "descripciónStatus": "The idea was marked as"
+      "descripciónStatus": "The idea was marked as",
+      "descripCreate": "The idea was created and the status was assigned"
     },
     "grid": {
       "title": "Title",
