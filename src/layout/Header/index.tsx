@@ -16,7 +16,7 @@ const Header = ({ empty, unauthorized }: { empty?: boolean; unauthorized?: boole
             display: { xs: 'none', lg: 'flex' }
           }}
         >
-          <Box component={'span'} alignItems={'center'} justifyContent={'center'} sx={{ display: { xs: 'none', md: 'flex' }, flexGrow: 1 }}>
+          <Box component={'span'} alignItems={'center'} sx={{ display: { xs: 'none', md: 'flex' }, flexGrow: 1 }}>
             <Link href={'/'}>
               <Logo />
             </Link>
