@@ -1,17 +1,17 @@
-import React from 'react';
+import React from "react";
+import Player from "react-player";
 import { Navigation, Pagination, A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import parse from 'html-react-parser';
 import 'swiper/css/pagination';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { type Prisma } from '@prisma/client';
 import { type contentCarrousel } from '../../Admin/CMS/Carrousel/View';
-import { obtenerPlataformaDeVideo } from '@/utils/FormatVideo/VideoHostname';
+
 
 const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content: Prisma.JsonValue } } & WithLanguageProps) => {
   const widgetContent = widget.content as { ids: contentCarrousel[] };
@@ -33,8 +33,9 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
           type: 'progressbar'
         }}
         autoplay={{
-          delay: 3500,
-          disableOnInteraction: false,
+          delay: 4500,
+          pauseOnMouseEnter: true,
+          disableOnInteraction: false
         }}
         navigation={true}
         className="mySwiper"
@@ -43,7 +44,6 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
       >
         {data?.map((carr) => {
           const info = carr.translations.find((x) => x.langId === languageId) ?? carr.translations[0];
-          const video = obtenerPlataformaDeVideo(info?.url ?? '');
 
           return (
             <SwiperSlide key={carr.id}>
@@ -60,12 +60,9 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
                     <div>{parse(info?.body ?? '')}</div>
                   ) : (
                     <div>
-                      <iframe
-                        src={video ?? ''}
-                        title={`YouTube Video ${carr.position}`}
-                        className="h-80 w-96"
-                      ></iframe>
+                        <Player url={info?.url ?? ''} initialWidth={400} width={600} height={350} controls={true} loop={true} light={true}></Player>
                     </div>
+                    
                   )}
                 </div>
               </div>

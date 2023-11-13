@@ -1,9 +1,14 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-floating-promises */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import Card from '@mui/material/Card';
 import { CardActionArea } from '@mui/material';
 import React, { useState } from 'react';
+import Player from "react-player";
 import CloseIcon from '@mui/icons-material/Close';
 import DialogActions from '@mui/material/DialogActions';
 import { styled } from '@mui/material/styles';
@@ -14,7 +19,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faVideo } from '@fortawesome/free-solid-svg-icons';
 import parse from 'html-react-parser';
 import Link from 'next/link';
-import { obtenerIDDeYouTube } from '@/utils/FormatVideo/youtubeFormat';
+
 
 type props = PagesCollectionItems & {
   translations: (PageItemToTranslation & { lang: Language })[];
@@ -32,10 +37,7 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
 
 const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; languageId: string; slug: string }) => {
   const info = item.translations.find((x) => x.langId === languageId) ?? item.translations[0];
-
-  const video = obtenerIDDeYouTube(info?.url ?? '');
-
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false)
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -43,20 +45,18 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
   const handleClose = () => {
     setOpen(false);
   };
+  
   return (
     <div>
       <Card sx={{ width: 215, height: 300 }} className="my-8 h-72">
         <CardActionArea>
           <div className="flex h-full items-center justify-center">
             <div className="border-solid-1 absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
-              <FontAwesomeIcon icon={faVideo as IconProp} size="lg" />
+              <FontAwesomeIcon onClick={handleClickOpen} icon={faVideo as IconProp} size="lg" />
             </div>
-            <div onClick={handleClickOpen} style={{ cursor: 'pointer' }}>
-              <div className="video-container">
-                <img src={`https://img.youtube.com/vi/${video ?? ''}/maxresdefault.jpg`} alt="Video Thumbnail" />
-                <div className="play-button"></div>
-              </div>
             </div>
+            <div style={{ cursor: 'pointer' }} onClick={handleClickOpen}>
+            <Player url={info?.url ?? ''} onClick={null} pip={true} controls={false} width={'100%'} height={130} light={true}></Player>
           </div>
           <Link href={`/${slug}/${item.id}`} target={item.openNewPage ? '_blank' : '_parent'}>
             <CardContent className="z-10 bg-zinc-50">
@@ -87,14 +87,7 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
         <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={6}>
-              <iframe
-                onClick={handleClickOpen}
-                width="470"
-                height="350"
-                src={`https://www.youtube.com/embed/${video ?? ''}`}
-                frameBorder="0"
-                allowFullScreen
-              ></iframe>
+            <Player url={info?.url ?? ''} width={500} height={350} controls={true}></Player>
             </Grid>
           </Grid>
         </DialogContent>
