@@ -49,30 +49,32 @@ const ConfigSacks = () => {
     { field: 'longitude2', headerName: Groupofsacks, width: 150 },
     { field: 'longitude4', headerName: tfeildCreated, width: 140 },
     { field: 'longitude3', headerName: tideas, width: 100 },
-    { field: 'actions', headerName: tFeildAction, type: 'actions',getActions(params) {
-      return [
-      <GridActionsCellItem 
-          showInMenu 
-          key={"delete"} 
-          label={t('delete')} 
-          onClick={() => {
+    {
+      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={"delete"}
+            label={t('delete')}
+            onClick={() => {
               const row = params.row as GridRowParams<Cities>
               deleteFn.mutateAsync((row.id as string))
-              .then(()=> router.reload()).catch(err => console.log(err)) 
+                .then(() => router.reload()).catch(err => console.log(err))
             }} />
-      ]
-      },}
+        ]
+      },
+    }
   ];
   const rows = cities.data;
 
   return (
     <>
-     <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end">
         <Link href={`./bags/create`}>
           <Button className="border border-solid border-blue-500">{t('addSacks')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

@@ -61,8 +61,8 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
       />
       <div className="mt-10">
         <div className="flex flex-row">
-          <div className="m-1 rounded-full  text-center text-xl text-white max-sm:py-4">
-            <NameWithInitial onlyInitial name={user?.name ?? ''} />
+          <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
+            <NameWithInitial onlyInitial name={user?.name ?? ''} classSize='w-10 h-10 pt-1' />
           </div>
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
             <div className="mb-2 flex flex-row">

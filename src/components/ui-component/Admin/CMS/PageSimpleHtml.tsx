@@ -3,7 +3,7 @@ import TabPanel from '@/components/ui-component/TabPanel';
 import { Tab, Tabs } from '@mui/material';
 import type { Language, Page, PageToWidget, Widget, pageToLanguage } from '@prisma/client';
 import { useTranslations } from 'next-intl';
-import React, {  useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type Repository } from './RepositoryPageEdit';
@@ -122,7 +122,7 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
 
   return (
     <>
-     <div>
+      <div>
         <Button onClick={() => { setOpen(true); }} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
       </div>
       <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
@@ -130,36 +130,36 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
         <Tab label={t('content')} />
       </Tabs>
       <TabPanel value={tab} index={0} className="h-full">
-      <TableContainer component={Paper}>
-      <div className="" style={{ height: 800 }}>
-          <DataGridPremium
-            columns={columns}
-            rows={formattedRows}
-            processRowUpdate={(newRow) => {
-              const castedRow = newRow as WidgetType & { id: string };
-              if (isNaN(castedRow.position)) {
-                return;
-              }
-              updateWidget
-                .mutateAsync({
-                  id: castedRow.pageId,
-                  widgetId: castedRow.widgetId,
-                  position: castedRow.position
-                })
-                .then(() => {
-                  router.reload();
-                })
-                .catch((err) => {
-                  console.error(err);
-                });
-            }}
-            onProcessRowUpdateError={(err) => {
-              console.log(err);
-            }}
-          />
-        </div>
+        <TableContainer component={Paper}>
+          <div className="" style={{ height: 500 }}>
+            <DataGridPremium
+              columns={columns}
+              rows={formattedRows}
+              processRowUpdate={(newRow) => {
+                const castedRow = newRow as WidgetType & { id: string };
+                if (isNaN(castedRow.position)) {
+                  return;
+                }
+                updateWidget
+                  .mutateAsync({
+                    id: castedRow.pageId,
+                    widgetId: castedRow.widgetId,
+                    position: castedRow.position
+                  })
+                  .then(() => {
+                    router.reload();
+                  })
+                  .catch((err) => {
+                    console.error(err);
+                  });
+              }}
+              onProcessRowUpdateError={(err) => {
+                console.log(err);
+              }}
+            />
+          </div>
 
-      </TableContainer>
+        </TableContainer>
       </TabPanel>
       <TabPanel value={tab} index={1} className="h-full">
         <TableContainer component={Paper}>

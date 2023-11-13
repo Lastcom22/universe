@@ -45,21 +45,21 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
   const handleClose = () => {
     setOpen(false);
   };
-  
+
   return (
     <div>
-      <Card sx={{ width: 215, height: 300 }} className="my-8 h-72">
+      <Card className="my-8 h-80">
         <CardActionArea>
           <div className="flex h-full items-center justify-center">
-            <div className="border-solid-1 absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
-              <FontAwesomeIcon onClick={handleClickOpen} icon={faVideo as IconProp} size="lg" />
+            <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
+              <FontAwesomeIcon onClick={handleClickOpen} icon={faVideo as IconProp} size="sm" />
             </div>
-            </div>
-            <div style={{ cursor: 'pointer' }} onClick={handleClickOpen}>
-            <Player url={info?.url ?? ''} onClick={null} pip={true} controls={false} width={'100%'} height={130} light={true}></Player>
+          </div>
+          <div style={{ cursor: 'pointer' }} onClick={handleClickOpen}>
+            <Player url={info?.url ?? ''} onClick={null} pip={true} controls={false} width={'100%'} height={170} light={true}></Player>
           </div>
           <Link href={`/${slug}/${item.id}`} target={item.openNewPage ? '_blank' : '_parent'}>
-            <CardContent className="z-10 bg-zinc-50">
+            <CardContent className="z-10">
               <Typography gutterBottom variant="h6" component="div">
                 {parse(info?.title ?? '')}
               </Typography>
@@ -87,7 +87,7 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
         <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={6}>
-            <Player url={info?.url ?? ''} width={500} height={350} controls={true}></Player>
+              <Player url={info?.url ?? ''} width={500} height={350} controls={true}></Player>
             </Grid>
           </Grid>
         </DialogContent>

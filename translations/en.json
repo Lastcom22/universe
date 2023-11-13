@@ -877,7 +877,7 @@
     "flashMessage": {
       "title": "Your idea cannot be published. Please check all required fields!"
     },
-    "buttonLink": "Create a contest",
+    "create_contest": "Create a contest",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
       "textButton": "Confirm"
@@ -1138,8 +1138,8 @@
     "error_update_room": "No se ha podido actualizar la sala"
   },
   "RoomList": {
+    "create_room": "Create a room",
     "Filter": "by access policies",
-    "buttonLink": "Create a room",
     "view_room": "Go to room",
     "users": "Users",
     "ideas": "Ideas",
@@ -1415,6 +1415,7 @@
     "details": "Details",
     "featuredIdea": "Featured Idea",
     "page_directoryAndCollection": {
+      "add_page_simple": "Add Page Simple",
       "updatePageSimple": "Update simple page",
       "updatePageDirectory": "Update Page directory",
       "updatePageCollection": "Update Page Collection",

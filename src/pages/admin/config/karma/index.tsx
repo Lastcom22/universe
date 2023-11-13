@@ -60,9 +60,9 @@ const ConfigKarma = () => {
       width: 300,
       getActions(params) {
         return [
-            <GridActionsCellItem showInMenu key={'view'} label={'edit'} onClick={redirect(`./karma/${params.id}/edit`)} />,
+          <GridActionsCellItem showInMenu key={'view'} label={'edit'} onClick={redirect(`./karma/${params.id}/edit`)} />,
         ];
-    }   
+      }
     },
 
   ];
@@ -70,7 +70,7 @@ const ConfigKarma = () => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}
@@ -81,11 +81,11 @@ const ConfigKarma = () => {
             console.log(nRow)
             UpdateKarma.mutateAsync({
               id: nRow.id,
-              name: nRow.name, 
+              name: nRow.name,
               value: Number(nRow.value),
             })
-            .then(() => router.reload())
-            .catch((err) => console.log(err))
+              .then(() => router.reload())
+              .catch((err) => console.log(err))
           }}
           initialState={initialState}
           pagination
