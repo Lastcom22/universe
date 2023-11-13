@@ -869,6 +869,7 @@
     }
   },
   "Contest": {
+    "Filter": "by contest type",
     "newLanguage": {
       "title": "Select language to be added",
       "description": "Selected language will be added to the contest"
@@ -1138,6 +1139,7 @@
   },
   "RoomList": {
     "create_room": "Create a room",
+    "Filter": "by access policies",
     "view_room": "Go to room",
     "users": "Users",
     "ideas": "Ideas",

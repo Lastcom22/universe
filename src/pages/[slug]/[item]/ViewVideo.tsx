@@ -1,12 +1,12 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-floating-promises */
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
-//import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import React from 'react';
+import Player from "react-player";
 import parse from 'html-react-parser';
 import type { Language, PageCollectionItemAttachment, PageItemCollectionToTranslation, PagesCollectionItems } from '@prisma/client';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { formatRelativeDate } from '@/utils/dates/newDateFormat';
-import { obtenerIDDeYouTube } from '@/utils/FormatVideo/youtubeFormat';
-//import type { PageItemToTranslation, Language } from '@prisma/client';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -19,7 +19,7 @@ const ViewVideoItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repo
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
 
   const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
-  const video = obtenerIDDeYouTube(info?.url ?? '');
+
 
   return (
     <>
@@ -30,14 +30,8 @@ const ViewVideoItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repo
       <div className="w-full bg-white p-10 shadow-md">
         <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">
-          <div className="mt-5">
-            <iframe
-              className="w-full"
-              height="370"
-              src={`https://www.youtube.com/embed/${video ?? ''}`}
-              frameBorder="0"
-              allowFullScreen
-            ></iframe>
+          <div className="mt-5 flex justify-center">
+          <Player url={info?.url ?? ''} initialWidth={400} width={800} height={350} controls={true} loop={true}></Player>
           </div>
         </div>
         <div className="flex justify-end">
