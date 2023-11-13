@@ -1415,6 +1415,7 @@
     "details": "Details",
     "featuredIdea": "Featured Idea",
     "page_directoryAndCollection": {
+      "add_page_simple": "Add Page Simple",
       "updatePageSimple": "Update simple page",
       "updatePageDirectory": "Update Page directory",
       "updatePageCollection": "Update Page Collection",

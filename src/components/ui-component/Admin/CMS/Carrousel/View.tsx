@@ -13,15 +13,15 @@ export type contentCarrousel = {
   id: string;
 }
 
-const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content: { ids: contentCarrousel[] }}) => {
+const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content: { ids: contentCarrousel[] } }) => {
   const t = useTranslations('AdminConfig');
   const router = useRouter();
 
   const [create, setCreate] = useState<'SLIDE' | 'VIDEO' | undefined>();
-  const ids = content.ids?.map((id)=> id)
+  const ids = content.ids?.map((id) => id)
   const allIds = ids?.map(item => item.id);
 
-  const { data, isLoading, refetch } = api.carrousel.getAll.useQuery({id: allIds ?? []});
+  const { data, isLoading, refetch } = api.carrousel.getAll.useQuery({ id: allIds ?? [] });
 
   const deleteMutation = api.carrousel.delete.useMutation();
 
@@ -113,7 +113,7 @@ const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content
   }
 
   return (
-    <div className="w-full bg-white" style={{ height: 700 }}>
+    <div className="w-full bg-white" style={{ height: 500 }}>
       <div>
         <Button
           onClick={() => {

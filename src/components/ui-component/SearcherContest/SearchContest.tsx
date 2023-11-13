@@ -59,7 +59,7 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
     <>
       <div>
         <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
-          <div className="w-10/12">
+          <div className="w-10/12 p-2">
             <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
               <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
                 {t('Filter')}
@@ -96,9 +96,8 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
               <div>
                 <h1 className="mb-6">{t('active-contest')}</h1>
                 <div
-                  className={`grid w-full gap-x-4 gap-y-12 max-sm:grid-cols-1 ${
-                    separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'
-                  }`}
+                  className={`grid w-full gap-x-4 gap-y-12 max-sm:grid-cols-1 ${separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'
+                    }`}
                 >
                   {separatedContests?.active.map((contest) => {
                     return (

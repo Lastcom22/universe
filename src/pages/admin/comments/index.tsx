@@ -108,7 +108,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white">
         <DataGridPremium
           apiRef={apiRef}
           rows={comments}

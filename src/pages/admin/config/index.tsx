@@ -6,11 +6,11 @@ import { type ReactElement } from 'react';
 import Admin from '..';
 
 const AdminConfig = () => {
-  
+
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
-      CONFIG
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+        CONFIG
       </div>
     </>
   );

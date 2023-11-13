@@ -36,16 +36,17 @@ const ConfigTags = () => {
       width: 300,
       renderCell(params: GridRenderCellParams<Tags>) {
         return (
-          <Chip 
-          label={params.value as string} 
-          style={{ backgroundColor: params.row.color }} />
+          <Chip
+            label={params.value as string}
+            style={{ backgroundColor: params.row.color }} />
         );
       }
     },
-    { field: 'actions', headerName: tactions, type: 'actions',getActions(params: GridRowParams<Tags>) {
-      return [
-      <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => {deleteFn.mutateAsync(params.row.id).then(()=> router.reload()).catch(err => console.log(err)) } } />
-      ]
+    {
+      field: 'actions', headerName: tactions, type: 'actions', getActions(params: GridRowParams<Tags>) {
+        return [
+          <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => { deleteFn.mutateAsync(params.row.id).then(() => router.reload()).catch(err => console.log(err)) }} />
+        ]
       }
     }
   ];
@@ -58,7 +59,7 @@ const ConfigTags = () => {
           <Button className="border border-solid border-blue-500">{t('add_tag')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

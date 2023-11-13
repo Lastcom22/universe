@@ -1416,6 +1416,7 @@
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
     "page_directoryAndCollection": {
+      "add_page_simple": "Add Page Simple",
       "titleCategory": "Añadir Categoria en la Pagina",
       "addCategory": "Guardar Categoria",
       "TitleLink": "Crear item enlace",

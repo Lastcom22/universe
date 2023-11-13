@@ -46,25 +46,27 @@ const ConfigAbuseReport = () => {
     { field: 'longitudeM', headerName: tFeildManaged, width: 200 },
     { field: 'longitude2', headerName: tFeildReason, width: 150 },
     { field: 'longitude3', headerName: tFeildComplaints, width: 210 },
-    { field: 'actions', headerName: tFeildAction, type: 'actions',getActions(params) {
-      return [
-      <GridActionsCellItem 
-          showInMenu 
-          key={"delete"} 
-          label={t('delete')} 
-          onClick={() => {
+    {
+      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={"delete"}
+            label={t('delete')}
+            onClick={() => {
               const row = params.row as GridRowParams<Cities>
               deleteFn.mutateAsync((row.id as string))
-              .then(()=> router.reload()).catch(err => console.log(err)) 
+                .then(() => router.reload()).catch(err => console.log(err))
             }} />
-      ]
-      },}
+        ]
+      },
+    }
   ];
   const rows = cities.data;
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

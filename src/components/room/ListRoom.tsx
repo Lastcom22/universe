@@ -54,7 +54,7 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
   return (
     <>
       <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
-        <div className="w-10/12">
+        <div className="w-10/12 p-2">
           <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
               {t('Filter')}
@@ -79,9 +79,9 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
       </div>
       <div className="mt-8 w-full max-w-6xl">
         <div className="flex w-full justify-end">
-                <Link href={'/rooms/create'}>
-                    <Button label={t('create_room')} classButton='text-white my-4 ' />
-                </Link>
+          <Link href={'/rooms/create'}>
+            <Button label={t('create_room')} classButton='text-white my-4 ' />
+          </Link>
         </div>
         <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2">
           {rooms.map((room) => {

@@ -28,9 +28,9 @@ const ConfigGroupBags = () => {
   const tfeildName = t('feildName');
   const tBags = t('bags')
   const tContest = t('contest');
-  const tProblems= t('problems');
+  const tProblems = t('problems');
   const tOutOfContest = t('outOfContest');
-  const tposition= t('position');
+  const tposition = t('position');
   const tFeildAction = t('feildAction');
   const deleteFn = api.cities.delete.useMutation();
   const router = useRouter();
@@ -51,30 +51,32 @@ const ConfigGroupBags = () => {
     { field: 'longitude4', headerName: tOutOfContest, width: 160 },
     { field: 'longitude3', headerName: tProblems, width: 160 },
     { field: 'longitude3', headerName: tposition, width: 90 },
-    { field: 'actions', headerName: tFeildAction, type: 'actions',getActions(params) {
-      return [
-      <GridActionsCellItem 
-          showInMenu 
-          key={"delete"} 
-          label={t('delete')} 
-          onClick={() => {
+    {
+      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={"delete"}
+            label={t('delete')}
+            onClick={() => {
               const row = params.row as GridRowParams<Cities>
               deleteFn.mutateAsync((row.id as string))
-              .then(()=> router.reload()).catch(err => console.log(err)) 
+                .then(() => router.reload()).catch(err => console.log(err))
             }} />
-      ]
-      },}
+        ]
+      },
+    }
   ];
   const rows = cities.data;
 
   return (
     <>
-     <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end">
         <Link href={`./groupOfBags/create`}>
           <Button className="border border-solid border-blue-500">{t('addGroupBags')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

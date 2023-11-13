@@ -153,7 +153,7 @@ const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguagePro
         </TabPanel>
         <TabPanel value={tab} index={1} className="h-full">
           {data?.attachments && (
-            <div className="h-full min-h-fit w-full bg-white " style={{ height: 700 }}>
+            <div className="h-full min-h-fit w-full bg-white " style={{ height: 500 }}>
               <DataGridPremium
                 rows={data?.attachments}
                 columns={columns}

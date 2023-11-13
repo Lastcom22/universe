@@ -15,9 +15,9 @@ import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
-import {type roomFull } from '@/pages/admin/rooms';
+import { type roomFull } from '@/pages/admin/rooms';
 
-type props = RoomInvitation & {room: roomFull; user: User} 
+type props = RoomInvitation & { room: roomFull; user: User }
 
 
 const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }: { roomInvitation: props[]; totalRoomsInvitation: number } & WithNotificationProps) => {
@@ -37,25 +37,25 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
 
   const deleteInvitation = (invitation: string, MangeDelete?: boolean) => {
     manageInvitation.mutateAsync({
-        invitationId: invitation,
-        MangeDelete: MangeDelete
+      invitationId: invitation,
+      MangeDelete: MangeDelete
     })
-    .then(()=> {
+      .then(() => {
         sendNotifications()
         router.reload()
-    }).catch((err) => console.log(err))
-}
+      }).catch((err) => console.log(err))
+  }
   const acceptInvitation = (idIRoom: string, useId: string, idInvitation: string) => {
     updateRoom.mutateAsync({
-        id: idIRoom,
-        user: useId
+      id: idIRoom,
+      user: useId
     })
-    .then(() => {
+      .then(() => {
         deleteInvitation(idInvitation)
         sendNotifications()
-    })
-    .catch((err) => console.log(err))
-}
+      })
+      .catch((err) => console.log(err))
+  }
 
   const t = useTranslations('AdminExpertArea.grid.room');
   const ttitle = t('room');
@@ -63,7 +63,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
   const tsmanaged = t('managed');
   const tscreatedAt = t('contest');
   const tsactions = t('actions');
-  
+
 
   const columns: GridColDef<props>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, filterable: false, pinnable: true },
@@ -75,7 +75,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        const translated = translate<RoomToLanguage & {language: Language;}>(params.row.room);
+        const translated = translate<RoomToLanguage & { language: Language; }>(params.row.room);
         return translated.name;
       }
     },
@@ -94,10 +94,10 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
       width: 200,
       headerClassName: 'text-blue-500',
       renderCell(params) {
-        return <Chip label={params.value ? t('yes'): t('not')} color={params.value ? 'primary' : 'default'}/> 
+        return <Chip label={params.value ? t('yes') : t('not')} color={params.value ? 'primary' : 'default'} />
       }
     },
-    
+
     {
       field: 'createdAt',
       headerName: tscreatedAt,
@@ -114,11 +114,11 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
       headerName: tsactions,
       getActions: (params) => {
         if (params.row.managed) {
-            return [];
-          }
+          return [];
+        }
 
         return [
-          <GridActionsCellItem showInMenu key={'deny'} label={t('deny')} onClick={()=> deleteInvitation(params.id as string, true)} />,
+          <GridActionsCellItem showInMenu key={'deny'} label={t('deny')} onClick={() => deleteInvitation(params.id as string, true)} />,
           <GridActionsCellItem
             showInMenu
             key={'acept'}
@@ -134,7 +134,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white " style={{ height: 700 }}>
+      <div className="h-full min-h-fit w-full bg-white " style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={roomInvitation}

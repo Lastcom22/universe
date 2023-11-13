@@ -45,23 +45,25 @@ const ConfigLanguages = () => {
       }
     },
     { field: 'abbreviation', headerName: tabbreviation },
-    { field: 'actions', headerName: tactions, type: 'actions',getActions(params: GridRowParams<Language>) {
-      return [
-      <GridActionsCellItem showInMenu key={"activate"} label={params.row.active ? t('deactivate') :  t('activate')} onClick={() => {activateFn.mutateAsync({active:!params.row.active, id:params.row.id }).then(()=> router.reload()).catch(err => console.log(err)) } } />
-      ]
-      },}
-    
+    {
+      field: 'actions', headerName: tactions, type: 'actions', getActions(params: GridRowParams<Language>) {
+        return [
+          <GridActionsCellItem showInMenu key={"activate"} label={params.row.active ? t('deactivate') : t('activate')} onClick={() => { activateFn.mutateAsync({ active: !params.row.active, id: params.row.id }).then(() => router.reload()).catch(err => console.log(err)) }} />
+        ]
+      },
+    }
+
   ];
   const rows = Language.data;
 
   return (
     <>
-    <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end">
         <Link href={`./languages/create`}>
           <Button className="border border-solid border-blue-500">{t('add_language')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

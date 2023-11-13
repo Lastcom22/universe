@@ -108,9 +108,9 @@ const ManageSimilarIdeasModal = ({
       </DialogTitle>
       <Divider />
       <DialogContent>
-        <div className="mt-3 bg-gray-200 p-4 rounded-md">
+        <div className="mb-5 rounded p-4 shadow-md">
           <b>{t('content')} </b>
-          <div className="my-5"> {data?.ideaInfo.map((info) => info.description) ?? ''}</div>
+          <div className="max-h-20 overflow-hidden line-clamp-3"> {data?.ideaInfo.map((info) => info.description) ?? ''}</div>
         </div>
         <Divider />
         <div className="mt-3 flex justify-end">

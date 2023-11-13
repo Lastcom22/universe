@@ -56,7 +56,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
   const t = useTranslations('AdminExpertArea');
   const ttitle = t('grid.title');
   const tstatus = t('grid.status');
-  
+
   const calcAverage = useAverageIdeaRevisions();
 
   const columns: GridColDef<FullIdea>[] = [
@@ -69,7 +69,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        const translated = translate<IdeaToLanguage & {language: Language;}>(params.row);
+        const translated = translate<IdeaToLanguage & { language: Language; }>(params.row);
         return translated.title;
       }
     },
@@ -200,7 +200,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white " style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white " style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={ideas}
