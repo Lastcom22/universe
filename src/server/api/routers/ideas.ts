@@ -181,6 +181,11 @@ export const ideasRouter = createTRPCRouter({
             createdBy: true,
             authors: true,
             tags: true,
+            lifeCycleHistoric: {
+              include: {
+                user: true
+              }
+            },
             ideaInfo: {
               include: {
                 language: true
@@ -302,6 +307,11 @@ export const ideasRouter = createTRPCRouter({
             createdBy: true,
             authors: true,
             tags: true,
+            lifeCycleHistoric: {
+              include: {
+                user: true
+              }
+            },
             ideaInfo: {
               include: {
                 language: true

@@ -57,6 +57,11 @@ export const contestRouter = createTRPCRouter({
                   category: true,
                   status: true,
                   tags: true,
+                  lifeCycleHistoric: {
+                    include: {
+                      user: true
+                    }
+                  },
                   userInteractions: true,
                   valueExtraField: {
                     include: {
@@ -99,6 +104,11 @@ export const contestRouter = createTRPCRouter({
                 category: true,
                 status: true,
                 tags: true,
+                lifeCycleHistoric: {
+                  include: {
+                    user: true
+                  }
+                },
                 userInteractions: true,
                 valueExtraField: {
                   include: {
