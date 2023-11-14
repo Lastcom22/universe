@@ -257,7 +257,8 @@ export const ideasRouter = createTRPCRouter({
                 }
               }
             },
-            user: true
+            user: true,
+            comment: true
           }
         }
       }
@@ -341,7 +342,12 @@ export const ideasRouter = createTRPCRouter({
         createdBy: true,
         authors: true,
         tags: true,
-        ideaInfo: true
+        ideaInfo: true,
+        lifeCycleHistoric: {
+          include: {
+            user: true
+          }
+        }
       }
     });
   }),
@@ -813,7 +819,17 @@ export const ideasRouter = createTRPCRouter({
         categoryId: z.string().optional(),
         featured: z.boolean().optional(),
         info: z.array(z.object({ langId: z.string(), title: z.string(), infoId: z.string().optional() })).optional(),
-        createdById: z.string()
+        createdById: z.string(),
+        listExtraFields: z
+        .array(
+          z.object({
+            ideaId: z.string(),
+            ideaExtraFieldId: z.string(),
+            value: z.string(),
+            id: z.string().optional()
+          })
+        )
+        .optional(),
       })
     )
     .mutation(({ ctx, input }) => {
@@ -865,6 +881,30 @@ export const ideasRouter = createTRPCRouter({
           include: {
             status: true
           }
+        });
+
+        input.listExtraFields?.map(async (data) => {
+          await tx.valueExtraField.upsert({
+            where: data.id ? { id: data.id } : { id: '' },
+            update: {
+              ideaExtraField: {
+                connect: { id: data.ideaExtraFieldId }
+              },
+              idea: {
+                connect: { id: data.ideaId }
+              },
+              value: data.value
+            },
+            create: {
+              ideaExtraField: {
+                connect: { id: data.ideaExtraFieldId }
+              },
+              idea: {
+                connect: { id: data.ideaId }
+              },
+              value: data.value
+            }
+          });
         });
 
         if(input.statusId){

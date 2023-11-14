@@ -2,17 +2,20 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type ReactNode, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import type { ExpertAnswer, ExpertFormField, User } from '@prisma/client';
+import type { Comment, ExpertAnswer, ExpertFormField, User } from '@prisma/client';
 import { type FormQuestion, type FullField, type FullIdea } from './RevisionModal';
 import SchoolIcon from '@mui/icons-material/School';
+import {Divider} from '@mui/material';
 import Link from 'next/link';
 import useAverageIdeaRevisions, { calculateAverage } from '@/hooks/useAverageIdeaRevisions';
 
 const EvaluationEntry = ({
   user,
+  comment,
   form
 }: {
   user: User;
+  comment?: string;
   form: (ExpertAnswer & {
     expertField: FullField;
     user: User;
@@ -43,6 +46,8 @@ const EvaluationEntry = ({
             );
           })}
       </div>
+      <p className='my-2'>{t('comment')} {comment} </p>
+      <Divider />
     </div>
   );
 };
@@ -64,8 +69,7 @@ const RevisionTab = ({ idea }: { idea: FullIdea }) => {
   const t = useTranslations('AdminExpertArea');
   const calcAverage = useAverageIdeaRevisions();
 
-
-  const { techAverage, viabilityAverage, revisions } = useMemo(() => calcAverage(idea), [idea])
+  const { techAverage, viabilityAverage, revisions } = useMemo(() => calcAverage(idea), [idea]);
   const revisionsByUserAndForm = useMemo(() => {
     return Object.keys(revisions).reduce(
       (acc, user) => {
@@ -82,10 +86,12 @@ const RevisionTab = ({ idea }: { idea: FullIdea }) => {
           viability: (ExpertAnswer & {
             expertField: FullField;
             user: User;
+            comment: Comment;
           })[];
           tech: (ExpertAnswer & {
             expertField: FullField;
             user: User;
+            comment: Comment;
           })[];
         };
       }
@@ -100,6 +106,7 @@ const RevisionTab = ({ idea }: { idea: FullIdea }) => {
         [] as (ExpertAnswer & {
           expertField: FullField;
           user: User;
+          comment: Comment;
         })[]
       );
   }, [idea]);
@@ -111,6 +118,7 @@ const RevisionTab = ({ idea }: { idea: FullIdea }) => {
         [] as (ExpertAnswer & {
           expertField: FullField;
           user: User;
+          comment: Comment;
         })[]
       );
   }, [idea]);
@@ -134,11 +142,15 @@ const RevisionTab = ({ idea }: { idea: FullIdea }) => {
       <div>
         {Object.keys(revisionsByUserAndForm).reduce((acc, user) => {
           const forms = revisionsByUserAndForm[user]!;
-          const userInfo = forms.tech[0]!.user;
+          const userInfo = forms.tech[0]?.user || forms.viability[0]?.user;
+          const commentViability = forms.viability[0]?.comment.body as string;
+          const commentTechy = forms.tech[0]?.comment.body as string;
+
+          if (!userInfo) return [];
           return [
             ...acc,
-            <EvaluationEntry key={`${user}_tech`} user={userInfo} form={forms.tech} />,
-            <EvaluationEntry key={`${user}_viability`} user={userInfo} form={forms.viability} />
+            <EvaluationEntry key={`${user}_tech`} comment={commentTechy} user={userInfo} form={forms.tech} />,
+            <EvaluationEntry key={`${user}_viability`} comment={commentViability} user={userInfo} form={forms.viability} />
           ];
         }, [] as ReactNode[])}
       </div>

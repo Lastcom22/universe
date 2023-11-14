@@ -735,6 +735,7 @@
     "comment-placeholder": "My opinion on the idea is....",
     "comment-send": "Send comment",
     "comment-title": "Comments",
+    "comment-Expert": "Expert comments",
     "contribution-info-additional": "Tips for a good contribution: Contribute suggestions for improvement in a clear and concrete way. You can also suggest possible applications of the idea to other areas or sectors.",
     "contribution-info": "The contribution is a relevant input on the content of the idea to improve it and increase its value. The author of the idea will review your contribution and can validate it so that it is displayed in a prominent way. If accepted, you will receive recognition as a contributor",
     "contribution-placeholder": "My contribution to the idea is....",
@@ -1462,6 +1463,7 @@
     }
   },
   "AdminExpertArea": {
+    "comment": "Comment: ",
     "similarIdeas": {
       "content": "Content: ",
       "idea": "Ideas",

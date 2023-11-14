@@ -224,6 +224,8 @@ model Comment {
 
   type String @default("IDEA")
 
+  revisions    ExpertAnswer[]
+
   createdAt DateTime @default(now())
   active            Boolean             @default(true)
 }
@@ -1005,8 +1007,11 @@ model ExpertAnswer {
   user   User   @relation(fields: [userId], references: [id])
 
   // these are helpers to speed up filtering
-  type   ExpertFormType
+  type   ExpertFormType 
   formId String
+
+  commentId    String
+  comment      Comment   @relation(fields: [commentId], references: [id])
 
   createdAt DateTime @default(now())
 

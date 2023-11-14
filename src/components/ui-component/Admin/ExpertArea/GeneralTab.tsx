@@ -10,6 +10,16 @@ import { Button } from '@mui/material';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { TextareaAutosize } from '@mui/material';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import { ExtraFieldType } from '@prisma/client';
+import ExtraFieldDisplay from '../../ExtraFieldDisplay';
+
+interface ExtraFields {
+  ideaExtraFieldId: string;
+  value: string;
+  type: ExtraFieldType;
+  ideaId: string;
+  id: string;
+}
 
 const GeneralTab = ({
   idea,
@@ -22,6 +32,8 @@ const GeneralTab = ({
 }) => {
   const t = useTranslations('AdminExpertArea');
   const { data: tagToIdea } = api.tagToIdea.getAll.useQuery();
+  const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
+  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
   const { data: tagData, isLoading: tagLoading } = api.tag.getAll.useQuery();
   const { data: categories, isLoading: isLoadingCategories } = api.category.getAll.useQuery();
   const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
@@ -36,6 +48,8 @@ const GeneralTab = ({
   const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
   const [loading, setLoading] = useState(false);
   const [comment, setComment] = useState(idea.lifeCycleHistoric[0]?.comment ?? '');
+
+  const [extraField, setExtraField] = useState<ExtraFields[]>([]);
 
   const addTag = useCallback((val: string | string[]) => {
     const newTags = !Array.isArray(val) ? [val] : val;
@@ -52,6 +66,22 @@ const GeneralTab = ({
     setCategory(idea?.categoryId ?? '');
   }, [idea]);
 
+  useEffect(() => {
+    if (valuesExtraFromIdeas) {
+      setExtraField(
+        valuesExtraFromIdeas?.map((val) => {
+          return {
+            ideaExtraFieldId: val.ideaExtraFieldId,
+            id: val.id,
+            ideaId: val.ideaId,
+            value: val.value,
+            type: ideaExtraFields?.find((item) => item.id === val.ideaExtraFieldId)?.type
+          } as ExtraFields;
+        })
+      );
+    }
+  }, [valuesExtraFromIdeas, ideaExtraFields]);
+
   const doSave = () => {
     setLoading(true);
     update
@@ -63,7 +93,15 @@ const GeneralTab = ({
         tagId: tag,
         listToDeleteTags: deletedTags,
         createdById: idea.createdById,
-        Comment: comment
+        Comment: comment,
+        listExtraFields: extraField.map((extra) => {
+          return {
+            id: extra.id,
+            ideaExtraFieldId: extra.ideaExtraFieldId,
+            ideaId: extra.ideaId,
+            value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
+          };
+        }),
       })
       .then(() => {
         updateIdea({
@@ -172,15 +210,44 @@ const GeneralTab = ({
       )}
 
       <div className="my-4 w-full">
-        <Typography variant="subtitle1">{t('general_module.extrafield')}</Typography>
-        <TextField fullWidth label="fullWidth" id="fullWidth" required />
+      <div className="mb-2 border-b">
+              {ideaExtraFields?.map((extra) => {
+                return (
+                  <ExtraFieldDisplay
+                    options={extra.options ?? ''}
+                    id={extra.id}
+                    key={`extraField-${extra.id}`}
+                    type={extra.type}
+                    title={extra.title}
+                    require={extra.required}
+                    onChange={(val) =>
+                      setExtraField(
+                        (prev) =>
+                          [
+                            ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
+                            {
+                              ideaExtraFieldId: extra.id,
+                              id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
+                              ideaId: idea.id,
+                              value: val as string,
+                              type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
+                            }
+                          ] as ExtraFields[]
+                      )
+                    }
+                    placeholder={extra.placeholder ?? ''}
+                    value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+                  />
+                );
+              })}
+            </div>
       </div>
       <Button disabled={loading} className="btn-bo" onClick={doSave}>
         {t('save')}
       </Button>
       {loading && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
-          <CircularProgress />
+          <CircularProgress className='text-secondary' />
         </div>
       )}
     </div>

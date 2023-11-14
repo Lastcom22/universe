@@ -30,7 +30,7 @@ import TechTab from './TechTab';
 import RevisionTab from './RevisionTab';
 import InfoIdea from './InfoIdeas';
 import GeneralTab from './GeneralTab';
-import CommentHistoric from './CommentsHistoric'
+import CommentHistoric from './CommentsHistoric';
 import Historic from './Historic';
 
 export type FormQuestion = ExpertFormQuestion & {
@@ -50,10 +50,11 @@ export type FullIdea = Idea & {
   userInteractions: IdeaToUser[];
   tags: IdeaTag[];
   authors: User[];
-  lifeCycleHistoric: (LifeCycleHistoric & {user: User; status: LifeCycle;})[];
+  lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
   revisions: (ExpertAnswer & {
     expertField: FullField;
     user: User;
+    comment: Comment;
   })[];
 };
 
@@ -69,8 +70,8 @@ const RevisionModal = ({
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   toggleToast: (msg: string, sev?: AlertColor) => void;
-  updateIdea: (idea: FullIdea) => void
-} & WithLanguageProps ) => {
+  updateIdea: (idea: FullIdea) => void;
+} & WithLanguageProps) => {
   const [evaluationTab, setEvalutaionTab] = useState(0);
   const t = useTranslations('AdminExpertArea');
 
@@ -99,7 +100,7 @@ const RevisionModal = ({
           sx={{
             position: 'absolute',
             right: 8,
-            top: 8,
+            top: 8
           }}
         >
           <CloseIcon />
@@ -107,9 +108,7 @@ const RevisionModal = ({
       </DialogTitle>
       <Divider />
       <DialogContent>
-        {data && (
-          <InfoIdea idea={data} lang={LanguageId}/>
-        )}
+        {data && <InfoIdea idea={data} lang={LanguageId} />}
         <Tabs value={evaluationTab} onChange={(_, val: number) => setEvalutaionTab(val)}>
           <Tab label={t('general')} />
           <Tab label={t('viability_revision')} />
@@ -118,15 +117,19 @@ const RevisionModal = ({
           <Tab label={t('comment_historic')} />
           <Tab label={t('historic')} />
         </Tabs>
-        <TabPanel value={evaluationTab} index={0} className='border border-solid border-gray p-3 mt-2'>
+        <TabPanel value={evaluationTab} index={0} className="border-gray mt-2 border border-solid p-3">
           {isLoading && <Loader />}
-          {data && <GeneralTab idea={data} updateIdea={updateIdea}
-          refetchIdea={async () => {
-            await refetch();
-          }}
-          />}
+          {data && (
+            <GeneralTab
+              idea={data}
+              updateIdea={updateIdea}
+              refetchIdea={async () => {
+                await refetch();
+              }}
+            />
+          )}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={1} className='border border-solid border-gray p-3 mt-2'>
+        <TabPanel value={evaluationTab} index={1} className="border-gray mt-2 border border-solid p-3">
           {isLoading && <Loader />}
           {data && (
             <ViabilityTab
@@ -138,7 +141,7 @@ const RevisionModal = ({
             />
           )}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={2} className='border border-solid border-gray mt-2'>
+        <TabPanel value={evaluationTab} index={2} className="border-gray mt-2 border border-solid">
           {isLoading && <Loader />}
           {data && (
             <TechTab
@@ -150,20 +153,27 @@ const RevisionModal = ({
             />
           )}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={3} className='border border-solid border-gray mt-2'>
+        <TabPanel value={evaluationTab} index={3} className="border-gray mt-2 border border-solid">
           {isLoading && <Loader />}
           {data && <RevisionTab idea={data} />}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={4} className='border border-solid border-gray mt-2'>
+        <TabPanel value={evaluationTab} index={4} className="border-gray mt-2 border border-solid">
           {isLoading && <Loader />}
-          {data && <CommentHistoric idea={data} />}
+          {data && (
+            <CommentHistoric
+              idea={data}
+              refetchIdea={async () => {
+                await refetch();
+              }}
+            />
+          )}
         </TabPanel>
-        <TabPanel value={evaluationTab} index={5} className='border border-solid border-gray mt-2'>
+        <TabPanel value={evaluationTab} index={5} className="border-gray mt-2 border border-solid">
           {isLoading && <Loader />}
           {data && <Historic idea={data} />}
         </TabPanel>
       </DialogContent>
-    </Dialog >
+    </Dialog>
   );
 };
 
