@@ -29,8 +29,6 @@ type FilterState = {
 function FilterComponent({ filter, setFilter }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
-  console.log(filter);
-
   const { data: language, isLoading: loadingLanguage } = api.language.getAll.useQuery();
 
   const { data: categorys, isLoading: loadingCategory } = api.category.getAll.useQuery();
@@ -258,8 +256,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
           </div>
         </div>
         <div className="mx-[-15px] p-0.5 lg:mx-[-55px]">
-          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer mt-24 bg-neutral-200 lg:mt-12">
-            <div className="flex flex-wrap justify-center p-2">
+          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer mt-24 lg:mt-12">
+            <div className="flex flex-wrap justify-center p-2 pt-5 bg-neutral-200 mt-2 w-1/4 mx-auto ">
               {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
@@ -280,7 +278,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openCategory} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openCategory} timeout="auto" className="cursor-pointer bg-neutral-200 mt-2 w-1/4 mx-auto">
             <div className="flex flex-wrap justify-center p-4 ">
               {categorys?.slice(0, seeMore.openCategory ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -302,7 +300,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openStatus} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openStatus} timeout="auto" className="cursor-pointer bg-neutral-200 mt-2 w-1/4 mx-auto">
             <div className="flex flex-wrap justify-center p-4 ">
               {status?.slice(0, seeMore.openStatus ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -346,8 +344,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openLocation} timeout="auto" className="cursor-pointer  bg-neutral-200">
-            <div className="flex flex-wrap justify-center p-4 ">
+          <Collapse in={openLocation} timeout="auto" className="cursor-pointer w-1/4 mx-auto mt-2 bg-neutral-200">
+            <div className="flex flex-wrap justify-center p-4">
               {uniqueCity?.slice(0, seeMore.openCity ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
@@ -368,8 +366,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openContest} timeout="auto" className="cursor-pointer bg-neutral-200">
-            <div className="flex flex-wrap justify-center p-4 ">
+          <Collapse in={openContest} timeout="auto" className="cursor-pointer w-1/4 mx-auto mt-2 bg-neutral-200">
+            <div className="flex flex-wrap justify-center p-4">
               {contest?.slice(0, seeMore.openContest ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
@@ -390,8 +388,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openTags} timeout="auto" className="cursor-pointer  bg-neutral-200">
-            <div className="flex flex-wrap justify-center p-4 ">
+          <Collapse in={openTags} timeout="auto" className="cursor-pointer w-1/4 mx-auto mt-2 bg-neutral-200">
+            <div className="flex flex-wrap justify-center p-4">
               {tags?.slice(0, seeMore.openTags ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
@@ -412,8 +410,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openOthers} timeout="auto" className="cursor-pointer  bg-neutral-200">
-            <div className="flex flex-wrap justify-center p-4 ">
+          <Collapse in={openOthers} timeout="auto" className="cursor-pointer w-1/4 mx-auto mt-2 bg-neutral-200">
+            <div className="flex flex-wrap justify-center p-4">
               {filterDate.map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
