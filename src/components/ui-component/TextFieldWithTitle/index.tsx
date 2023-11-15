@@ -28,7 +28,7 @@ export const TextFieldWithTitle = ({
 }: TextFieldWithTitleProps) => {
   return (
 
-    <div className={`my-5 w-full bg-white ${containerClassName ?? ''}`}>
+    <div className={`my-5 w-full ${containerClassName ?? ''}`}>
       <TitleRequired id={id} title={title} required={required} />
 
       <div className="my-3 flex w-full items-center rounded-lg shadow shadow-slate-400">
