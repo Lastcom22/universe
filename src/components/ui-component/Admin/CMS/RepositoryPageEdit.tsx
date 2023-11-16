@@ -43,7 +43,7 @@ import DescriptionIcon from '@mui/icons-material/Description';
 import type { WidgetType } from './SimplePageEdit';
 import Link from 'next/link';
 import Image from 'next/image';
-import type{ FullRepositoryCategory } from './PageSimpleHtml';
+import type { FullRepositoryCategory } from './PageSimpleHtml';
 
 export type Repository = Page & { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
 
@@ -140,7 +140,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
   ];
 
   return (
-    <div className="" style={{ height: 800 }}>
+    <div className="" style={{ height: 500 }}>
       <div>
         <Button
           onClick={() => {
@@ -184,7 +184,7 @@ const RepositoryCategories = ({
   id: string;
   page: Page & Repository & { categories: FullRepositoryCategory[] };
   setLoading: (it: boolean) => void;
-}& WithLanguageProps) => {
+} & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const LanguageId = getLanguageId();
@@ -243,14 +243,14 @@ const RepositoryCategories = ({
       headerName: 'Actions',
       getActions(params) {
         const info = params.row.translations.find((x: { langId: string; }) => x.langId === LanguageId)?.title ?? params.row.translations[0]?.title;
-        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />,<GridActionsCellItem showInMenu key={'Update'} label="Edit" onClick={() => router.push(`${id}/categories/${params.id}/update`).catch((err)=> console.log(err))} />];
+        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />, <GridActionsCellItem showInMenu key={'Update'} label="Edit" onClick={() => router.push(`${id}/categories/${params.id}/update`).catch((err) => console.log(err))} />];
       }
     }
   ];
 
   return (
     <>
-      <div style={{ height: 800 }}>
+      <div>
         <DataGridPremium columns={columns} rows={page.categories} />
       </div>
       {action === 'DEL' && (
@@ -258,8 +258,8 @@ const RepositoryCategories = ({
           <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
           <DialogActions>
-          <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={doRemove}>{t('remove_repository_item_remove')}</Button>
-          <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={() => setOpen(false)}>{t('remove_repository_item_cancel')}</Button>
+            <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={doRemove}>{t('remove_repository_item_remove')}</Button>
+            <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={() => setOpen(false)}>{t('remove_repository_item_cancel')}</Button>
           </DialogActions>
         </Dialog>
       )}
@@ -275,9 +275,9 @@ const RepositoryPageEdit = ({
   id: string;
   languages: Language[];
   page: Page &
-    Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] } & {
-      pageInfo: (pageToLanguage & { language: Language })[];
-    };
+  Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] } & {
+    pageInfo: (pageToLanguage & { language: Language })[];
+  };
 } & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();

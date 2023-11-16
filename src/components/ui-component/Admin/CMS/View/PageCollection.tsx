@@ -41,9 +41,9 @@ const ViewPageCollection = ({ page, getLanguageId }: { page: FullPage } & WithLa
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
       <div className='m-0'>
-        <div className="flex flex-wrap">
+        <div className="flex flex-1 flex-wrap">
           {page.PagesCollectionItems.map((item) => (
-            <div key={item.id} className="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 p-2">
+            <div key={item.id} className="w-full sm:w-1/4 p-2">
               {item.type === 'ARCHIVE' ? (
                 <ViewItemArchive page={item} languageId={languageId} />
               ) : item.type === 'LINK' ? (

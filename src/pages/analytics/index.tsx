@@ -1,7 +1,7 @@
 import { getUserLocaleMessages } from "@/utils/messages";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
-import { LAYOUT } from '@/constants';
+import {GUARDS, LAYOUT } from '@/constants';
 import Layout from "@/layout";
 import Analytics from "@/components/profile/Analytics/Analytics";
 
@@ -10,7 +10,7 @@ function Page() {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.analytics}>{page}</Layout>;
+  return <Layout variant={LAYOUT.analytics} guard={GUARDS.ADMIN}>{page}</Layout>;
 };
 
 Page.messages = ['ExpertArea','Analytics','Pagination', ...Layout.messages];

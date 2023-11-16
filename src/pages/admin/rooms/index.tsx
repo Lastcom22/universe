@@ -10,7 +10,7 @@ import {
   type GridValueFormatterParams,
   GridActionsCellItem
 } from '@mui/x-data-grid-premium';
-import {Chip, Button} from '@mui/material';
+import { Chip, Button } from '@mui/material';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
@@ -26,12 +26,12 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 export type roomFull = Room & {
-    roomInfo: (RoomToLanguage & {
-        language: Language;
-      })[];
-      users: User[];
-      contest: Contest[];
-      ideas: Idea[];
+  roomInfo: (RoomToLanguage & {
+    language: Language;
+  })[];
+  users: User[];
+  contest: Contest[];
+  ideas: Idea[];
 }
 
 const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: number }) => {
@@ -49,7 +49,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
   });
 
   const doDelete = (id: string) => {
-    deleteMutation.mutateAsync({ id: id }).then(()=> router.reload()).catch((err) => console.log(err));
+    deleteMutation.mutateAsync({ id: id }).then(() => router.reload()).catch((err) => console.log(err));
   };
 
   const redirect = (url: string) => () => {
@@ -66,7 +66,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
   const tscontest = t('contest');
   const tssecret = t('secret');
   const tsactions = t('actions');
-  
+
 
   const columns: GridColDef<roomFull>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, filterable: false, pinnable: true },
@@ -78,19 +78,19 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        const translated = translate<RoomToLanguage & {language: Language;}>(params.row);
+        const translated = translate<RoomToLanguage & { language: Language; }>(params.row);
         return translated.name;
       }
     },
     {
-        field: 'access',
-        width: 150,
-        headerName: tsAccessPolicy,
-        headerClassName: 'text-blue-500',
-        renderCell(params) {
-          return <Chip label={t(`${params.value}`)} color={params.value !== 'INVITATION' ? 'primary' : 'default'}/> 
-        }
-      },
+      field: 'access',
+      width: 150,
+      headerName: tsAccessPolicy,
+      headerClassName: 'text-blue-500',
+      renderCell(params) {
+        return <Chip label={t(`${params.value}`)} color={params.value !== 'INVITATION' ? 'primary' : 'default'} />
+      }
+    },
     {
       field: 'users',
       headerName: tsmembers,
@@ -107,7 +107,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
         return params.value.length;
       }
     },
-    
+
     {
       field: 'contest',
       headerName: tscontest,
@@ -117,13 +117,13 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       }
     },
     {
-        field: 'secret',
-        headerName: tssecret,
-        headerClassName: 'text-blue-500',
-        renderCell(params) {
-          return <Chip label={params.value ? t('yes'): t('not')} color={params.value ? 'primary' : 'default'}/> 
-        }
-      },
+      field: 'secret',
+      headerName: tssecret,
+      headerClassName: 'text-blue-500',
+      renderCell(params) {
+        return <Chip label={params.value ? t('yes') : t('not')} color={params.value ? 'primary' : 'default'} />
+      }
+    },
     {
       field: 'actions',
       type: 'actions',
@@ -148,12 +148,12 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
 
   return (
     <>
-    <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end">
         <Link href={`/rooms/create`}>
           <Button className="border border-solid border-blue-500 mx-5">{t('createRoom')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white " style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white " style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rooms}
@@ -190,14 +190,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       active: true
     },
     include: {
-        roomInfo: {
-            include: {
-                language: true
-            }
-        },
-        users: true,
-        ideas: true,
-        contest: true
+      roomInfo: {
+        include: {
+          language: true
+        }
+      },
+      users: true,
+      ideas: true,
+      contest: true
     }
   });
 
@@ -208,22 +208,22 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       rooms: rooms.map((r) => ({
         ...r,
-        ideas: r.ideas.map((i)=> ({
-            ...i,
-            createdAt: i.createdAt.getTime(),
-            updatedAt: i.updatedAt.getTime(),
+        ideas: r.ideas.map((i) => ({
+          ...i,
+          createdAt: i.createdAt.getTime(),
+          updatedAt: i.updatedAt.getTime(),
         })),
-        contest: r.contest.map((c)=> ({
-            ...c,
-            startDate: c.startDate.getTime(),
-            voteDate: c.voteDate?.getTime(),
-            deliberationDate: c.deliberationDate?.getDate(),
-            endDate: c.endDate.getTime()
+        contest: r.contest.map((c) => ({
+          ...c,
+          startDate: c.startDate.getTime(),
+          voteDate: c.voteDate?.getTime(),
+          deliberationDate: c.deliberationDate?.getDate(),
+          endDate: c.endDate.getTime()
         })),
-        users: r.users.map((u)=>({
-            ...u,
-            createdAt: u.createdAt.getTime(),
-            updatedAt: u.updatedAt.getTime()
+        users: r.users.map((u) => ({
+          ...u,
+          createdAt: u.createdAt.getTime(),
+          updatedAt: u.updatedAt.getTime()
         }))
       })),
       totalRooms

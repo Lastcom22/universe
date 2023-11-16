@@ -16,7 +16,7 @@ const TableExperts = () => {
     initialState: {}
   });
   const name = t('tabName');
-  const Area =t('tabArea');
+  const Area = t('tabArea');
   const ideas = t('tabIdeas')
   const evolved = t('tabEvolved');
   const ideasEvaluated = t('tabIdeasEvaluated');
@@ -34,14 +34,14 @@ const TableExperts = () => {
     { field: 'country', headerName: Area, width: 250 },
     { field: 'latitude', headerName: evolved, width: 190 },
     { field: 'longitude', headerName: ideas, width: 160 },
-    { field: 'lonitude', headerName: ideasEvaluated, width: 160  },
-    { field: 'actions', headerName: activity, width: 160  }
+    { field: 'lonitude', headerName: ideasEvaluated, width: 160 },
+    { field: 'actions', headerName: activity, width: 160 }
   ];
   const rows = cities.data;
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white mt-9" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white mt-9" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

@@ -12,7 +12,7 @@ import { useRouter } from 'next/router';
 import React, { useMemo, useState } from 'react';
 import PageDetails from './PageDetails';
 import { type Repository } from './RepositoryPageEdit';
-import type{ FullRepositoryCategory } from './PageSimpleHtml';
+import type { FullRepositoryCategory } from './PageSimpleHtml';
 
 export type WidgetType = PageToWidget & { widget: Widget };
 type PageType = Page & Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] };
@@ -69,10 +69,10 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
 
   const redirect = (url: string) => () => {
 
-      router.push(url).catch((err) => {
-        console.error(err);
-      });
-    
+    router.push(url).catch((err) => {
+      console.error(err);
+    });
+
   };
 
   const columns: GridColDef[] = [
@@ -125,7 +125,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
         <Tab label={t('details')} />
       </Tabs>
       <TabPanel value={tab} index={0} className="h-full">
-        <div className="" style={{ height: 800 }}>
+        <div>
           <DataGridPremium
             columns={columns}
             rows={formattedRows}

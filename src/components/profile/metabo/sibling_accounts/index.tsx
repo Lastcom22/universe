@@ -54,7 +54,7 @@ const Sibling_accounts = () => {
         New sibling Accounts
       </button>
 
-      <div className="mt-8 h-full min-h-fit w-full bg-white" style={{ height: 700 }}>
+      <div className="mt-8 h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={[]}

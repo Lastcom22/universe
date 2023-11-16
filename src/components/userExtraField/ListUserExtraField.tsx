@@ -8,7 +8,7 @@ import type { UserExtraField } from "@prisma/client";
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridValueGetterParams, useGridApiRef } from "@mui/x-data-grid-premium";
 import Toolbar from "../ui-component/Table/Toolbar";
 
-const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFields: UserExtraField[]} & WithPermissionProps) => {
+const ListUserExtraField = ({ userExtraFields, checkPermission }: { userExtraFields: UserExtraField[] } & WithPermissionProps) => {
     const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
     const apiRef = useGridApiRef();
@@ -25,8 +25,8 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFiel
         removeExtra.mutateAsync({
             id: id
         })
-        .then(() => router.reload())
-        .catch((err) => console.log(err))
+            .then(() => router.reload())
+            .catch((err) => console.log(err))
     }
 
     const redirect = (url: string) => () => {
@@ -74,16 +74,16 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: {userExtraFiel
 
     const isAllowed = checkPermission('view_user_extra_fields');
 
-    return(
+    return (
         <>
-            {!isAllowed && <NotAuthorized/>}
+            {!isAllowed && <NotAuthorized />}
             {isAllowed && (
                 <div className="flex h-full w-full flex-col gap-6 drop-shadow-lg">
                     <div className="flex justify-between">
                         <h1 className=" text-3xl">Users extra fields</h1>
                         <Button classButton="text-white" label={t("create")} onClick={() => createUserExtraField()} />
                     </div>
-                    <div className="rounded bg-white p-5" style={{height: 800}}>
+                    <div className="rounded bg-white p-5" style={{ height: 500 }}>
                         <DataGridPremium
                             apiRef={apiRef}
                             rows={userExtraFields ?? []}

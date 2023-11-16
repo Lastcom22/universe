@@ -84,7 +84,7 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
                         <h1 className="uppercase">{t("page-title")}</h1>
                         <Button className="btn-bo" onClick={() => goToCreateIdeaExtraField()}>{t("create")}</Button>
                     </div>
-                    <div className="rounded bg-white p-5" style={{ height: 800 }}>
+                    <div className="rounded bg-white p-5" style={{ height: 500 }}>
                         <DataGridPremium
                             apiRef={apiRef}
                             rows={ideasExtraFields ?? []}

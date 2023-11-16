@@ -33,7 +33,7 @@ const ConfigRanking = () => {
 
   const columns: GridColDef[] = [
 
-    { field: 'id', headerName: tid,  width: 280, },
+    { field: 'id', headerName: tid, width: 280, },
     {
       field: 'name',
       headerName: tname,
@@ -42,20 +42,22 @@ const ConfigRanking = () => {
         return `${params.row.user.name ?? ''}`;
       }
     },
-    { field: 'position', headerName: tposition,  width: 350, },
-    { field: 'actions', headerName: tactions, type: 'actions',getActions(params) {
-      return [
-      <GridActionsCellItem 
-          showInMenu 
-          key={"delete"} 
-          label={t('delete')} 
-          onClick={() => {
+    { field: 'position', headerName: tposition, width: 350, },
+    {
+      field: 'actions', headerName: tactions, type: 'actions', getActions(params) {
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={"delete"}
+            label={t('delete')}
+            onClick={() => {
               const row = params.row as GridRowParams<Ranking>
               deleteFn.mutateAsync((row.id as string))
-              .then(()=> router.reload()).catch(err => console.log(err)) 
+                .then(() => router.reload()).catch(err => console.log(err))
             }} />
-      ]
-      },}
+        ]
+      },
+    }
   ];
   const rows = ranking.data;
 
@@ -66,7 +68,7 @@ const ConfigRanking = () => {
           <Button className="border border-solid border-blue-500">{t('add_user')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

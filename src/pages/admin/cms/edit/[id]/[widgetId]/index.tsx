@@ -22,7 +22,7 @@ import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideo
 import ContestsWidget from '@/components/ui-component/Admin/Widgets/ContestsWidget';
 import SpotlightWidget from '@/components/ui-component/Admin/Widgets/SpotlightWidget';
 import HtmlFullWidthWidget from '@/components/ui-component/Admin/Widgets/HtmlFullWidth';
-import CarrouselViewItems, {type contentCarrousel } from '@/components/ui-component/Admin/CMS/Carrousel/View';
+import CarrouselViewItems, { type contentCarrousel } from '@/components/ui-component/Admin/CMS/Carrousel/View';
 
 const EditPage = ({
   id,
@@ -50,8 +50,8 @@ const EditPage = ({
       contests: <ContestsWidget content={widget.content} updateFn={updateFn} />,
       HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
       htmlfullwidth: <HtmlFullWidthWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
-      Ranking: <RankingUsersWidget  content={widget.content as RankingContent} langs={langs} updateFn={updateFn}  />,
-      Carrousel: <CarrouselViewItems widget={widget as PageToWidget } content={widget.content as { ids: contentCarrousel[] }}  />,
+      Ranking: <RankingUsersWidget content={widget.content as RankingContent} langs={langs} updateFn={updateFn} />,
+      Carrousel: <CarrouselViewItems widget={widget as PageToWidget} content={widget.content as { ids: contentCarrousel[] }} />,
     };
     return options.hasOwnProperty(widget.widget.label ?? '') ? (options[widget.widget.label ?? '']! as ReactNode) : null;
   };
@@ -76,25 +76,25 @@ const EditPage = ({
   };
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white p-6" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white p-6" style={{ height: 500 }}>
         {getWidgetEditor(widget, { updateFn })}
         {
           widget.widget.label !== 'Carrousel' && (
             <Button
-            className="border border-solid border-blue-500"
-            onClick={() => {
-              doUpdate();
-            }}>{t('update_btn')}</Button>
+              className="border border-solid border-blue-500"
+              onClick={() => {
+                doUpdate();
+              }}>{t('update_btn')}</Button>
           )
         }
-       
+
       </div>
     </>
   );
 };
 
 export default EditPage;
-EditPage.messages = ['AdminCms','AdminConfig', ...Admin.messages, ...Layout.messages];
+EditPage.messages = ['AdminCms', 'AdminConfig', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };

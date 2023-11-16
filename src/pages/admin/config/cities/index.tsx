@@ -43,19 +43,21 @@ const ConfigCities = () => {
     { field: 'country', headerName: tcountry, width: 250 },
     { field: 'latitude', headerName: tlatitude },
     { field: 'longitude', headerName: tlongitude },
-    { field: 'actions', headerName: tactions, type: 'actions',getActions(params) {
-      return [
-      <GridActionsCellItem 
-          showInMenu 
-          key={"delete"} 
-          label={t('delete')} 
-          onClick={() => {
+    {
+      field: 'actions', headerName: tactions, type: 'actions', getActions(params) {
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={"delete"}
+            label={t('delete')}
+            onClick={() => {
               const row = params.row as GridRowParams<Cities>
               deleteFn.mutateAsync((row.id as string))
-              .then(()=> router.reload()).catch(err => console.log(err)) 
+                .then(() => router.reload()).catch(err => console.log(err))
             }} />
-      ]
-      },}
+        ]
+      },
+    }
   ];
   const rows = cities.data;
 
@@ -66,7 +68,7 @@ const ConfigCities = () => {
           <Button className="border border-solid border-blue-500">{t('add_city')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

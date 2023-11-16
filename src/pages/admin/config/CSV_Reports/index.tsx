@@ -22,7 +22,7 @@ const ConfigSacks = () => {
     initialState: {}
   });
   const tfeildName = t('name');
-  const tDescription= t('description')
+  const tDescription = t('description')
   const NewMechanism = t('NewMechanism');
   const tFeildAction = t('feildAction');
   const deleteFn = api.cities.delete.useMutation();
@@ -32,25 +32,27 @@ const ConfigSacks = () => {
     { field: 'latitude', headerName: tfeildName, width: 250 },
     { field: 'longitudeM', headerName: tDescription, width: 370 },
     { field: 'longitude2', headerName: NewMechanism, width: 290 },
-    { field: 'actions', headerName: tFeildAction, type: 'actions',getActions(params) {
-      return [
-      <GridActionsCellItem 
-          showInMenu 
-          key={"download"} 
-          label={t('download')} 
-          onClick={() => {
+    {
+      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={"download"}
+            label={t('download')}
+            onClick={() => {
               const row = params.row as GridRowParams<Cities>
               deleteFn.mutateAsync((row.id as string))
-              .then(()=> router.reload()).catch(err => console.log(err)) 
+                .then(() => router.reload()).catch(err => console.log(err))
             }} />
-      ]
-      },}
+        ]
+      },
+    }
   ];
   const rows = cities.data;
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

@@ -47,30 +47,32 @@ const ConfigAbuseReport = () => {
     { field: 'latitude', headerName: tfeildName, width: 150 },
     { field: 'longitudeM', headerName: tfeildCreated, width: 200 },
     { field: 'longitude2', headerName: tfeildLastmodification, width: 200 },
-    { field: 'actions', headerName: tFeildAction, type: 'actions',getActions(params) {
-      return [
-      <GridActionsCellItem 
-          showInMenu 
-          key={"delete"} 
-          label={t('delete')} 
-          onClick={() => {
+    {
+      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={"delete"}
+            label={t('delete')}
+            onClick={() => {
               const row = params.row as GridRowParams<Cities>
               deleteFn.mutateAsync((row.id as string))
-              .then(()=> router.reload()).catch(err => console.log(err)) 
+                .then(() => router.reload()).catch(err => console.log(err))
             }} />
-      ]
-      },}
+        ]
+      },
+    }
   ];
   const rows = cities.data;
 
   return (
     <>
-     <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end">
         <Link href={`./abuseReportType/create`}>
           <Button className="border border-solid border-blue-500">{t('addReportType')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}
