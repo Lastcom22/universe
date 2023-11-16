@@ -183,7 +183,7 @@ const CreateRoom = ({
     publicDescription?: string;
   }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
-  
+
     if (langInputIndex === -1) {
       const input = [
         ...languageInputs,
@@ -207,7 +207,7 @@ const CreateRoom = ({
             publicDescription !== undefined ? publicDescription : languageInputs[langInputIndex]?.info.publicDescription
         }
       };
-  
+
       const input = [...languageInputs];
       input[langInputIndex] = newLangInput;
       setLanguageInputs(input);
@@ -234,8 +234,6 @@ const CreateRoom = ({
   const ITEM_HEIGHT = 48;
 
   const isAllowed = checkPermission('create_room');
-
-  console.log(languageInputs)
 
   return (
     <>
@@ -271,7 +269,7 @@ const CreateRoom = ({
                     <AddIcon />
                   </IconButton>
                 )}
-                
+
                 <Menu
                   anchorEl={anchorEl}
                   open={open}
@@ -296,7 +294,7 @@ const CreateRoom = ({
                   return (
                     <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <div key={`${lang.id}`}>
-                        <RoomInfo language={lang} manageValues={manageLanguageInputs}  info={languageInputs.find((x) => x.languageId === lang.id)}/>
+                        <RoomInfo language={lang} manageValues={manageLanguageInputs} info={languageInputs.find((x) => x.languageId === lang.id)} />
                       </div>
                     </TabPanel>
                   );

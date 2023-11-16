@@ -83,12 +83,12 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
 
   return (
     <>
-     <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end">
         <Link href={`./expertArea/create`}>
           <Button className="border border-solid border-blue-500">{t('AddQuestions')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={forms ?? []}

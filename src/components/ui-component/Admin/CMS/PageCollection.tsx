@@ -36,7 +36,7 @@ import InsertLinkIcon from '@mui/icons-material/InsertLink';
 import VideoFileIcon from '@mui/icons-material/VideoFile';
 import Link from 'next/link';
 import Image from 'next/image';
-import type{ FullRepositoryCategory } from './PageSimpleHtml';
+import type { FullRepositoryCategory } from './PageSimpleHtml';
 
 export type ItemCollection = Page & { PagesCollectionItems: (PagesCollectionItems & { attachments: PageCollectionItemAttachment[] })[] };
 
@@ -150,7 +150,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
   ];
 
   return (
-    <div className="" style={{ height: 800 }}>
+    <div className="" style={{ height: 500 }}>
       <div>
         <Button
           onClick={() => {

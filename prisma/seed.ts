@@ -350,10 +350,6 @@ async function main() {
         label: 'htmlfullwidth'
       },
       {
-        name: 'Carrosel Patrocinadores',
-        label: 'CarroselCliente'
-      },
-      {
         name: 'Featured Ideas',
         label: 'spotlight'
       },

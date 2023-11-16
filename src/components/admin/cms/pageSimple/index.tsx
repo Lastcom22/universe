@@ -31,7 +31,7 @@ type LanguageInputInfo = {
 };
 
 const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithUploadFileProps) => {
-  const t = useTranslations('AdminCms.page_directoryAndCollection');
+  const t = useTranslations('AdminCms');
   const router = useRouter();
   const [slug, setSlug] = useState('');
   const [imagen, setImage] = useState<File[]>([]);
@@ -104,7 +104,7 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
 
   const save = api.pages.create.useMutation();
 
-  const handleClick = async() => {
+  const handleClick = async () => {
 
     let imageUrl = '';
     let withImageSuccess = true;
@@ -119,22 +119,22 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
         )[0] ?? '';
     }
     if (withImageSuccess) {
-    save
-      .mutateAsync({
-        title: 'Page simple',
-        path: slug,
-        type: 'SIMPLE',
-        image: imageUrl,
-        pageInfo: languageInputs,
-        menu: menuShow,
-        email: emailShow
-      })
-      .then(() => {
-        router.back();
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+      save
+        .mutateAsync({
+          title: 'Page simple',
+          path: slug,
+          type: 'SIMPLE',
+          image: imageUrl,
+          pageInfo: languageInputs,
+          menu: menuShow,
+          email: emailShow
+        })
+        .then(() => {
+          router.back();
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     }
   };
   const onImageUpload = (e: BaseSyntheticEvent) => {
@@ -151,7 +151,7 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        <ArticleWithTitle title={t('title')} />
+        <ArticleWithTitle title={t('add_page_simple')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
             ?.filter((x) => languageIds.includes(x.id))
@@ -219,7 +219,7 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
           className="my-4 w-full"
           onChange={(ev) => setSlug(ev.target.value)}
         />
-         <TextFieldWithTitle
+        <TextFieldWithTitle
           title={t('menu-item-image')}
           required={false}
           id="input-file-image-room"
@@ -228,10 +228,10 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
           inputProps={{ multiple: false, accept: ['image/*'] }}
           subtitle={t('subtitleimagen')}
         />
-         <FormGroup>
-          <FormControlLabel control={<Checkbox  />} label={t('checkboxMenu')} onChange={(e: any)=> setMenuShow(e.target.checked as boolean)} />
+        <FormGroup>
+          <FormControlLabel control={<Checkbox />} label={t('checkboxMenu')} onChange={(e: any) => setMenuShow(e.target.checked as boolean)} />
           <b className='text-[11px]'>{t('checkboxMenuDesc')}</b>
-          <FormControlLabel className='mt-4' control={<Checkbox  />} label={t('checkboxEmail')} onChange={(e: any)=> setEmailShow(e.target.checked as boolean)}/>
+          <FormControlLabel className='mt-4' control={<Checkbox />} label={t('checkboxEmail')} onChange={(e: any) => setEmailShow(e.target.checked as boolean)} />
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">

@@ -106,7 +106,8 @@
       "profile": "Tu perfil",
       "settings": "Ajustes",
       "help": "Ayuda",
-      "exit": "Salir"
+      "exit": "Salir",
+      "metabo": "Metabo"
     }
   },
   "AdminConfig": {
@@ -880,7 +881,7 @@
     "flashMessage": {
       "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
     },
-    "buttonLink": "Crear un concurso",
+    "create_contest": "Crear un concurso",
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
       "textButton": "Confirmar"
@@ -1142,7 +1143,7 @@
     "error_update_room": "The room cant be updated"
   },
   "RoomList": {
-    "buttonLink": "Crear una sala",
+    "create_room": "Crear una sala",
     "view_room": "Ir a sala",
     "users": "Usuarios",
     "ideas": "Ideas",
@@ -1416,6 +1417,7 @@
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
     "page_directoryAndCollection": {
+      "add_page_simple": "Add Page Simple",
       "titleCategory": "Añadir Categoria en la Pagina",
       "addCategory": "Guardar Categoria",
       "TitleLink": "Crear item enlace",

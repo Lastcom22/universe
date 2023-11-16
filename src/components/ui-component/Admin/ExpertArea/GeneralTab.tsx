@@ -136,7 +136,7 @@ const GeneralTab = ({
                 value={category}
                 options={categories?.map((c) => ({ text: c.name, value: c.id })) ?? []}
                 label={t('category')}
-                className="mt-2 text-xs"
+                className="mt-2 "
                 onChange={(val) => setCategory(val)}
               />
               <Typography variant="caption" display="block" className="mt-2 text-xs" gutterBottom>

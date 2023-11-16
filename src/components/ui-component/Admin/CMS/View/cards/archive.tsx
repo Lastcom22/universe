@@ -56,20 +56,20 @@ const ViewItemArchive = ({ page, languageId }: { page: props; languageId: string
   return (
     <div>
       <Link href={page.attachments[0]?.path ?? ''} target="_blank">
-        <Card sx={{ maxWidth: 245 }} className="my-8 h-72">
+        <Card className="my-8 h-80">
           <CardActionArea>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
                 <FontAwesomeIcon icon={getIconByFileType(typeFile as string)} size="sm" />
               </div>
               {typeFile === 'application/pdf' ? (
-                <PdfViewer maxHeight={300} pdf={pdf ?? ''} />
+                <PdfViewer maxHeight={170} pdf={pdf ?? ''} />
               ) : (
-                <div style={{ height: 370 }}>
-                  <CardMedia component="img" image="/assets/images/FileDefault.jpg" alt="green iguana" />
+                <div>
+                  <CardMedia component="img" image="/assets/images/cms_file.png" alt="green iguana" className='object-cover h-auto' />
                 </div>
               )}
-              <CardContent className="z-10 mt-[-180px] h-[500px] bg-zinc-50">
+              <CardContent className="z-10 hover:bg-white">
                 <Typography gutterBottom variant="h6" component="div">
                   {parse(info?.title ?? '')}
                 </Typography>

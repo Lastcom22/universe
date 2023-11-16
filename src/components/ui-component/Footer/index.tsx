@@ -18,8 +18,8 @@ const Footer = () => {
 
   return (
     <footer className="w-full">
-      <div className="h-48 bg-primaryDark pt-2">
-        <div className="mx-auto w-4/5 mt-12 align-baseline">
+      <div className="h-40 bg-primaryDark pt-2">
+        <div className="mx-auto w-4/5 mt-7 align-baseline">
           <div className='flex items-center justify-between p-6'>
             <div className='w-1/5'>
               <Link href={'/'}>

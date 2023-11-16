@@ -83,7 +83,7 @@ const UserInfo = ({ user }: UserInfoProps) => {
                         {isUser ? (<ButtonCircle ideaCardClass="bg-white text-secondary" onlyOnceClick={false} icon={faGear as IconProp} onClick={() => editUserUrl(user.id)} active={false} />) : !isFollow ? (<ButtonCircleFollower onlyOnceClick={false} icon={faUserPlus as IconProp} onClick={() => doSave()} active={false} tooltip={t('tooltipAdd')} />) : (<ButtonCircleFollower onlyOnceClick={false} icon={faUserMinus as IconProp} onClick={() => deleteFOllow()} active={true} tooltip={t('tooltipDel')} />)}
                     </div>
                 </div>
-                <div className="mx-auto sm:ml-24 sm:w-1/4 flex flex-col justify-center sm:justify-normal pb-3">
+                <div className="absolute top-52 left-32 sm:top-64 sm:left-auto mx-auto sm:ml-24 sm:w-1/4 flex flex-col justify-center sm:justify-normal pb-3">
                     <p className="text-primary label-text-xs">{`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}</p>
                     <p className="label-text-xs">{cities?.name ?? ''}</p>
                 </div>
