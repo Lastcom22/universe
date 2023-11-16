@@ -721,7 +721,12 @@
   "IdeaEvaluations": {
     "button-average-score": "Average score",
     "title-evaluation-viability": "Viability evaluation",
+    "average_tech_revision":"Average tech score: ",
+    "average_viability_revision": "Average viability score: ",
     "title-evaluation-technical": "Technical evaluation",
+    "total_score":"Total Score",
+    "invalid_idea":"Invalid idea",
+    "comment":"Comment: ",
     "no-evaluations": "No evaluations yet"
   },
   "IdeaTags": {
@@ -1545,8 +1550,9 @@
       "time2": "day ago",
       "title": "History of idea management",
       "historicCategory": "Historical categories",
+      "historicategoryChange": "The idea was changed to the category", 
       "descripciónCategory": "The idea was created by the author within the category",
-      "by": "by",
+      "by": "by ",
       "titleStatus": "Historical lifecycle state changes",
       "descripciónStatus": "The idea was marked as",
       "descripCreate": "The idea was created and the status was assigned"

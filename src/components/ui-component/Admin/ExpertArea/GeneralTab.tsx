@@ -6,7 +6,7 @@ import { type FullIdea } from './RevisionModal';
 import { api } from '@/utils/api';
 import { useEffect, useState, useCallback, type SyntheticEvent } from 'react';
 import { Typography, CircularProgress, TextField, type AutocompleteRenderInputParams } from '@mui/material';
-import { Button } from '@mui/material';
+import Button from '@/components/ui-component/Button';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { TextareaAutosize } from '@mui/material';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
@@ -242,9 +242,7 @@ const GeneralTab = ({
               })}
             </div>
       </div>
-      <Button disabled={loading} className="btn-bo" onClick={doSave}>
-        {t('save')}
-      </Button>
+      <Button disabled={loading} label={t('save')} onClick={doSave} />
       {loading && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
           <CircularProgress className='text-secondary' />

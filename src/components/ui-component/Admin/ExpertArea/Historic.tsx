@@ -13,20 +13,25 @@ const Historic = ({ idea }: { idea: FullIdea }) => {
       <h2>{t('title')}</h2>
       <div className="my-3 w-1/2 rounded-md bg-blue-100 p-4">
         <h3 className="mb-3 text-xl font-semibold">{t('historicCategory')}</h3>
-        <Chip label={formatRelativeDate(idea.createdAt as unknown as string)} />
-        <div className="text-gray-700">
+        {idea.CategoryHistoric.map((catH, index)=> (
+          <div className='my-3' key={index}>
+            <Chip label={formatRelativeDate(catH.createdAt as unknown as string)} />
+            <div className="text-gray-700">
           <p>
-            {t('descripciónCategory')} <b>{idea.category.name ?? ''}</b> {t('by')}
-            <Link href={`/users/${idea.createdBy.id}/view`} target="_blank">
+            {index === idea.CategoryHistoric.length - 1 ? t('descripciónCategory'): t('historicategoryChange')} <b>{catH.category.name ?? ''}</b> {t('by')}
+            <Link href={`/users/${catH.user.id ?? ''}/view`} target="_blank">
               <Chip
                 color="primary"
                 clickable
                 avatar={<Avatar alt="Natacha" src={idea.createdBy.image ?? ''} />}
-                label={idea.createdBy.name}
+                label={catH.user.name}
               />
             </Link>
           </p>
         </div>
+          </div>
+        ))}
+      
       </div>
       <div className="w-1/2 rounded-md bg-blue-100 p-4">
         <h3 className="mb-3 text-xl font-semibold">{t('titleStatus')}</h3>

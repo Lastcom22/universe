@@ -238,6 +238,15 @@ export const ideasRouter = createTRPCRouter({
         createdBy: true,
         authors: true,
         tags: true,
+        CategoryHistoric: {
+          orderBy:{
+            createdAt: 'desc'
+          },
+          include:{
+            user: true,
+            category: true
+          }
+        },
         ideaInfo: {
           include: {
             language: true
@@ -336,6 +345,9 @@ export const ideasRouter = createTRPCRouter({
         comments: {
           where: {
             active: true
+          },
+          include: {
+            user: true
           }
         },
         userInteractions: true,
@@ -352,10 +364,44 @@ export const ideasRouter = createTRPCRouter({
         createdBy: true,
         authors: true,
         tags: true,
-        ideaInfo: true,
+        CategoryHistoric: {
+          include: {
+            user: true,
+            category: true
+          }
+        },
+        revisions: {
+          include: {
+            expertField: {
+              include: {
+                questions: {
+                  include: {
+                    form: {
+                      include: {
+                        questions: {
+                          include: {
+                            fields: true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            user: true,
+            comment: true
+          }
+        },
+        ideaInfo: {
+          include: {
+            language: true
+          }
+        },
         lifeCycleHistoric: {
           include: {
-            user: true
+            user: true,
+            status: true
           }
         }
       }
@@ -479,6 +525,14 @@ export const ideasRouter = createTRPCRouter({
             }
           })
         }
+         
+        await tx.categoryHistoric.create({
+          data:{
+            categoryId: categoryId,
+            ideaId:  ideaCreated.id ?? '',
+            userId:  ctx.session.user.id
+          }
+        })
 
         if (authors.length == 0) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
@@ -959,7 +1013,14 @@ export const ideasRouter = createTRPCRouter({
           });
         }
 
-        if (input.categoryId !== oldIdea?.categoryId) {
+        if (input.categoryId && input.categoryId !== oldIdea?.categoryId) {
+          await tx.categoryHistoric.create({
+            data: {
+              userId: ctx.session.user.id,
+              ideaId: oldIdea?.id ?? '',
+              categoryId: input.categoryId,
+            }
+          })
           //notificacion a expertos
           const UserExperts = await ctx.prisma.user.findMany({
             where: {

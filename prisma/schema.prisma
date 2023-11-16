@@ -77,6 +77,7 @@ model User {
   ideaLogs         IdeaLog[]
   rankings         Ranking[]
   CycleHistoric    LifeCycleHistoric[]
+  CategoryHistoric CategoryHistoric[]
 
   objectLogs                ObjectLog[]
 }
@@ -169,6 +170,7 @@ model Idea {
   ideaToContest     IdeaToContest[]
   userInteractions  IdeaToUser[]
   lifeCycleHistoric LifeCycleHistoric[]
+  CategoryHistoric  CategoryHistoric[]
   tags              IdeaTag[]           @relation("IdeaToIdeaTag")
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
@@ -321,8 +323,20 @@ model Category {
   ideas            Idea[]
   contests         Contest[]
   rooms            Room[]
+  CategoryHistoric CategoryHistoric[]
   users            User[]
-  active            Boolean             @default(true)
+  active           Boolean             @default(true)
+}
+
+model CategoryHistoric {
+  id          String    @id @default(cuid())
+  categoryId  String
+  ideaId      String
+  createdAt   DateTime  @default(now())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  idea        Idea      @relation(fields: [ideaId], references: [id])
+  category    Category  @relation(fields: [categoryId], references: [id])
 }
 
 model Room {
@@ -1015,5 +1029,5 @@ model ExpertAnswer {
 
   createdAt DateTime @default(now())
 
-  @@id([expertFieldId, userId])
+  @@id([ideaId, userId, expertFieldId])
 }

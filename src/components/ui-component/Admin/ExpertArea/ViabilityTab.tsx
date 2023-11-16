@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
-import { Button } from '@mui/material';
+import Button from '@/components/ui-component/Button';
 import { useSession } from 'next-auth/react';
 import { type FullIdea } from './RevisionModal';
 
@@ -146,9 +146,7 @@ const ViabilityTab = ({
           <CircularProgress className='text-secondary' />
         </div>
       )}
-      <Button disabled={saving} className="btn-bo" onClick={CreateComment}>
-        {t('save')}
-      </Button>
+      <Button label={t('save')} disabled={saving} onClick={CreateComment} />
     </div>
   );
 };

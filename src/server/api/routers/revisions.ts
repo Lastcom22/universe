@@ -91,13 +91,15 @@ export const revisionRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       if (input.length < 1) return;
       const formId = input[0]?.formId
+      const ideaId = input[0]?.ideaId
       const userIds = input.reduce((acc, inpt) => ({...acc, [inpt.userId]: inpt.userId}),{} as {[key: string]: string})
       return ctx.prisma.$transaction([
         // first we remove all the previous revisions to this form from this user
         ...Object.keys(userIds).map((uid) => ctx.prisma.expertAnswer.deleteMany({
           where: {
             userId: uid,
-            formId: formId
+            formId: formId,
+            ideaId: ideaId
           }
         })),
         // then we create the new ones

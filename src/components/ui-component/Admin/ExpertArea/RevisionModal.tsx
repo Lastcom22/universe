@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import type {
   Category,
+  CategoryHistoric,
   Comment,
   ExpertAnswer,
   ExpertForm,
@@ -51,6 +52,7 @@ export type FullIdea = Idea & {
   tags: IdeaTag[];
   authors: User[];
   lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
+  CategoryHistoric: (CategoryHistoric & { user: User; category: Category })[];
   revisions: (ExpertAnswer & {
     expertField: FullField;
     user: User;
@@ -90,7 +92,7 @@ const RevisionModal = ({
       }}
     >
       <DialogTitle sx={{ m: 0, p: 2 }}>
-        {data?.ideaInfo.find((info) => info.languageId === LanguageId)?.title ?? ''}
+        {data?.ideaInfo.find((info) => info.languageId === LanguageId)?.title ?? data?.ideaInfo[0]?.title ?? ''}
         <IconButton
           aria-label="close"
           onClick={() => {

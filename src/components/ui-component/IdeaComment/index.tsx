@@ -13,18 +13,21 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 import * as React from 'react';
 import FormCommentContribution from '@/components/ui-component/IdeaComment/formCommentContribution';
-import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import ViewCommentExpert from '../CommentView/commentExpert';
 
 const TAKE = 3;
 
-const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotificationProps) => {
+const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
   const [value, setValue] = useState('1');
   const [isPosting, setIsPosting] = useState(false);
   const [offset, setOffset] = useState(0);
-  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[]; contributions: CommentIdeaView[] }>({comments: [], contributions: []});
-  const [count, setCount] = useState(0)
+  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[]; contributions: CommentIdeaView[] }>({
+    comments: [],
+    contributions: []
+  });
+  const [count, setCount] = useState(0);
   const { ref, inView } = useInView({
     threshold: 0.7
   });
@@ -38,15 +41,15 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
 
   const createComment = api.comment.create.useMutation();
 
-  console.log('idea',idea)
+  console.log('idea', idea);
 
   useEffect(() => {
     if (!commentsData || !commentsData[0]) {
-        return
+      return;
     }
-    const [comments, count] = commentsData
-    setCount(count)
-    
+    const [comments, count] = commentsData;
+    setCount(count);
+
     const newParsed = comments.reduce(
       (acc, comment: CommentIdeaView) => {
         return {
@@ -55,7 +58,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
         };
       },
       { comments: [] as CommentIdeaView[], contributions: [] as CommentIdeaView[] }
-    )
+    );
     setParsedComments((oldParsed) => ({
       comments: [...oldParsed.comments, ...newParsed.comments],
       contributions: [...oldParsed.contributions, ...newParsed.contributions]
@@ -73,7 +76,13 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
   };
 
   const postComment = async ({ comment, isContribution }: { comment: string; isContribution: boolean }) => {
-    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id, type: 'IDEA' }).then((val)=>{sendNotifications(); return val}).then(()=>refetch())
+    await createComment
+      .mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id, type: 'IDEA' })
+      .then((val) => {
+        sendNotifications();
+        return val;
+      })
+      .then(() => refetch());
   };
 
   const handleSubmit = (e: React.SyntheticEvent) => {
@@ -138,34 +147,36 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
           </div>
         </div>
       </div>
+      {idea.lifeCycleHistoric.length - 1 > 0 && (
+        <>
+          <div>
+            <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
+              {idea.lifeCycleHistoric.length - 1} {t('comment-Expert')}
+            </h2>
+          </div>
+          <div>
+            {idea.lifeCycleHistoric.map((comment, i) => {
+              if (i !== 0) {
+                return <ViewCommentExpert key={`comment-${i}`} body={comment.comment ?? ''} userName={comment.user.name ?? ''} />;
+              }
+            })}
+            <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
+            <div ref={ref} />
+          </div>
+        </>
+      )}
       <div>
-        <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
-          {idea.lifeCycleHistoric.length - 1} {t('comment-Expert')}
-        </h2>
-      </div>
+            <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
+              {count} {t('comment-title')}
+            </h2>
+          </div>
       <div>
-        {idea.lifeCycleHistoric.map((comment, i) => {
-           if (i !== 0){
-            return <ViewCommentExpert key={`comment-${i}`} body={comment.comment ?? ''} userName={comment.user.name ?? ''} />;
-           }
-        })}
-        <div className='flex justify-center mb-7 mt-7'>
-            {isLoading && <CircularProgress size={20} />}
-        </div>
-        <div ref={ref} />
-      </div>
-      <div>
-        <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
-          {count} {t('comment-title')}
-        </h2>
-      </div>
-      <div>
-        {parsedComments?.comments?.filter((idea)=> idea.type === 'IDEA').map((comment, i) => {
-          return <CommentView key={`comment-${i}`} comment={comment} />;
-        })}
-        <div className='flex justify-center mb-7 mt-7'>
-            {isLoading && <CircularProgress size={20} />}
-        </div>
+        {parsedComments?.comments
+          ?.filter((idea) => idea.type === 'IDEA')
+          .map((comment, i) => {
+            return <CommentView key={`comment-${i}`} comment={comment} />;
+          })}
+        <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
         <div ref={ref} />
       </div>
     </>

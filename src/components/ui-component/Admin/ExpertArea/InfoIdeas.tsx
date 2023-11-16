@@ -4,46 +4,60 @@ import { type FullIdea } from './RevisionModal';
 import { useTranslations } from 'next-intl';
 import parse from 'html-react-parser';
 import Link from 'next/link';
+import Image from 'next/image';
 
-const InfoIdea = ({ idea, lang }: { idea: FullIdea, lang: string }) => {
-  const t = useTranslations("AdminExpertArea");
+const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
+  const t = useTranslations('AdminExpertArea');
   return (
     <div>
-      <div className="mb-5 max-w-md rounded bg-gray-50 p-4 shadow-md">
-        <Typography className="text-sm" variant="subtitle1">
-          <b>{t("user")}: </b>
-          {idea.createdBy.name ?? ''}
-        </Typography>
-        <Typography className="text-sm" variant="subtitle1">
-          <b>{t("Votes")}: </b>
-          {idea.totalVotes ?? ''}
-        </Typography>
-        <Typography className="text-sm" variant="subtitle1">
-          <b>{t("Comments")}: </b>
-          {idea.totalComments ?? ''}{' '}
-        </Typography>
-        <Typography className="text-sm" variant="subtitle1">
-          <b>{t("State")}: </b>
-          {idea.status.name ?? ''}{' '}
-        </Typography>
-        <Typography className="text-sm" variant="subtitle1">
-          <b>{t("Authors")}: </b>
-          {idea?.authors?.map((author, index) => (
-            <span key={index}>{author.name}</span>
-          ))}
-        </Typography>
+      <div className="mb-5 flex rounded bg-gray-50 p-4 shadow-md">
+        {idea.image && (
+          <div className="mr-4 w-1/2">
+            <Image src={idea.image ?? ''} width={500} height={700} alt="error" />
+          </div>
+        )}
+
+        <div>
+          <Typography className="p-2 text-sm" variant="subtitle1">
+            <b>{t('user')}: </b>
+            {idea.createdBy.name ?? ''}
+          </Typography>
+          <Typography className="p-2 text-sm" variant="subtitle1">
+            <b>{t('Votes')}: </b>
+            {idea.totalVotes ?? ''}
+          </Typography>
+          <Typography className="p-2 text-sm" variant="subtitle1">
+            <b>{t('Comments')}: </b>
+            {idea.totalComments ?? ''}{' '}
+          </Typography>
+          <Typography className="p-2 text-sm" variant="subtitle1">
+            <b>{t('State')}: </b>
+            {idea.status.name ?? ''}{' '}
+          </Typography>
+          <Typography className="p-2 text-sm" variant="subtitle1">
+            <b>{t('Authors')}: </b>
+            {idea?.authors?.map((author, index) => (
+              <span key={index}>{author.name}</span>
+            ))}
+          </Typography>
+        </div>
       </div>
+
       <div className="mb-5 rounded p-4 shadow-md">
         <Typography className="text-sm" variant="subtitle1">
-          <b>{t("Content")}: </b>
+          <b>{t('Content')}: </b>
         </Typography>
-        <div className="max-h-20 overflow-hidden line-clamp-3">
-          <Typography variant="subtitle1">{parse(idea?.ideaInfo?.find((idea) => idea.languageId === lang)?.description ?? '')}</Typography>
+        <div className="line-clamp-3 max-h-20 overflow-hidden">
+          <Typography variant="subtitle1">
+            {parse(idea?.ideaInfo?.find((idea) => idea.languageId === lang)?.description ?? idea?.ideaInfo[0]?.description ?? '')}
+          </Typography>
         </div>
       </div>
       <div className="mb-3 flex justify-end">
-        <Link href={`/ideas/${idea.id}/view`} target='_blank'>
-          <Button className="text-sm capitalize" variant="outlined">{t("viewIdea")}</Button>
+        <Link href={`/ideas/${idea.id}/view`} target="_blank">
+          <Button className="text-sm capitalize" variant="outlined">
+            {t('viewIdea')}
+          </Button>
         </Link>
       </div>
     </div>
