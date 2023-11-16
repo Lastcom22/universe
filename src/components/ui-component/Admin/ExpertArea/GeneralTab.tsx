@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
@@ -39,15 +40,17 @@ const GeneralTab = ({
   const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
   const update = api.ideas.update.useMutation();
 
-
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState(idea.tags.map((x) => x.name) ?? []);
   const [category, setCategory] = useState(idea?.categoryId ?? '');
   const [tag, setTag] = useState(idea.tagId ?? '');
+  const [ROI, setROI] = useState(idea.ROI ?? '');
   const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
   const [loading, setLoading] = useState(false);
   const [comment, setComment] = useState(idea.lifeCycleHistoric[0]?.comment ?? '');
+
+  const [errorCurrent, setErrorCurrent] = useState(false);
 
   const [extraField, setExtraField] = useState<ExtraFields[]>([]);
 
@@ -83,6 +86,10 @@ const GeneralTab = ({
   }, [valuesExtraFromIdeas, ideaExtraFields]);
 
   const doSave = () => {
+    if (!isValidCurrency(ROI)) {
+      setErrorCurrent(true);
+      return;
+    }
     setLoading(true);
     update
       .mutateAsync({
@@ -91,6 +98,7 @@ const GeneralTab = ({
         categoryId: category,
         listToAddTags: toAddTags,
         tagId: tag,
+        ROI: ROI,
         listToDeleteTags: deletedTags,
         createdById: idea.createdById,
         Comment: comment,
@@ -101,7 +109,7 @@ const GeneralTab = ({
             ideaId: extra.ideaId,
             value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
           };
-        }),
+        })
       })
       .then(() => {
         updateIdea({
@@ -111,17 +119,26 @@ const GeneralTab = ({
           categoryId: category,
           category: categories!.find((ct) => ct.id === category)!
         });
-      return refetchIdea();
+        return refetchIdea();
       })
       .catch((err) => {
         console.log(err);
       })
       .finally(() => {
         setLoading(false);
+        setErrorCurrent(false);
       });
   };
 
-  console.log('idea:', idea);
+  const handleROIChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setROI(value);
+  };
+
+  const isValidCurrency = (value: string): boolean => {
+    const currencyRegex = /^[0-9]\d*(((,\d{3}){1})?(\.\d{0,2})?)$/;
+    return currencyRegex.test(value);
+  };
 
   return (
     <div>
@@ -149,8 +166,9 @@ const GeneralTab = ({
           {!isLoadingLifeCycle && (
             <>
               <SelectWithTitle
-                containerClassName="mb-0 text-xs"
+                containerClassName="mb-0"
                 id="select-status"
+                className="mt-2 text-xs"
                 value={lifeCycle}
                 onChange={(val) => setLifeCycle(val)}
                 options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
@@ -163,14 +181,14 @@ const GeneralTab = ({
           )}
         </div>
       </div>
-      <div className="mb-4 flex">
+      <div className="mb-3 flex">
         <div className="mt-5 w-1/2 pr-4">
           <Typography variant="subtitle1">{t('general_module.comment')}</Typography>
           <TextareaAutosize
             placeholder={t('general_module.placeholderComment')}
             className="min-h-66 w-full border border-solid border-gray-300 p-4"
             value={comment}
-            onChange={((e)=> setComment(e.target.value))}
+            onChange={(e) => setComment(e.target.value)}
           />
           <Typography variant="caption" display="block" gutterBottom>
             {t('general_module.descriptionComment')}
@@ -193,59 +211,69 @@ const GeneralTab = ({
           />
         </div>
       </div>
-      {!tagLoading && (
-        <div className="w-1/2 pr-4">
-          <SelectWithTitle
-            containerClassName="mb-0 "
-            id="select-tag"
-            value={tag}
-            options={tagData?.map((c) => ({ text: c.name, value: c.id })) ?? []}
-            label={t('general_module.Tag')}
-            onChange={(val) => setTag(val)}
-          />
+
+      <div className="item-center flex justify-center">
+        {!tagLoading && (
+          <div className="mt-2.5 w-1/2">
+            <SelectWithTitle
+              containerClassName="mb-0 "
+              id="select-tag"
+              value={tag}
+              options={tagData?.map((c) => ({ text: c.name, value: c.id })) ?? []}
+              label={t('general_module.Tag')}
+              onChange={(val) => setTag(val)}
+            />
+            <Typography variant="caption" display="block" className="mt-2 text-xs" gutterBottom>
+              {t('general_module.tagDesc')}
+            </Typography>
+          </div>
+        )}
+        <div className="ml-8 w-1/2">
+          <Typography variant="subtitle1">{t('general_module.titleROI')}</Typography>
+          <TextField error={errorCurrent} value={ROI} onChange={handleROIChange} fullWidth label="ROI" id="fullWidth" className="text-xs" />
           <Typography variant="caption" display="block" className="mt-2 text-xs" gutterBottom>
-            {t('general_module.tagDesc')}
+            {t('general_module.DecROI')}
           </Typography>
         </div>
-      )}
+      </div>
 
       <div className="my-4 w-full">
-      <div className="mb-2 border-b">
-              {ideaExtraFields?.map((extra) => {
-                return (
-                  <ExtraFieldDisplay
-                    options={extra.options ?? ''}
-                    id={extra.id}
-                    key={`extraField-${extra.id}`}
-                    type={extra.type}
-                    title={extra.title}
-                    require={extra.required}
-                    onChange={(val) =>
-                      setExtraField(
-                        (prev) =>
-                          [
-                            ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
-                            {
-                              ideaExtraFieldId: extra.id,
-                              id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
-                              ideaId: idea.id,
-                              value: val as string,
-                              type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
-                            }
-                          ] as ExtraFields[]
-                      )
-                    }
-                    placeholder={extra.placeholder ?? ''}
-                    value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
-                  />
-                );
-              })}
-            </div>
+        <div className="mb-2 border-b">
+          {ideaExtraFields?.map((extra) => {
+            return (
+              <ExtraFieldDisplay
+                options={extra.options ?? ''}
+                id={extra.id}
+                key={`extraField-${extra.id}`}
+                type={extra.type}
+                title={extra.title}
+                require={extra.required}
+                onChange={(val) =>
+                  setExtraField(
+                    (prev) =>
+                      [
+                        ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
+                        {
+                          ideaExtraFieldId: extra.id,
+                          id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
+                          ideaId: idea.id,
+                          value: val as string,
+                          type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
+                        }
+                      ] as ExtraFields[]
+                  )
+                }
+                placeholder={extra.placeholder ?? ''}
+                value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+              />
+            );
+          })}
+        </div>
       </div>
       <Button disabled={loading} label={t('save')} onClick={doSave} />
       {loading && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
-          <CircularProgress className='text-secondary' />
+          <CircularProgress className="text-secondary" />
         </div>
       )}
     </div>

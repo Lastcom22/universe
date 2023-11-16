@@ -716,7 +716,7 @@
   "IdeaLifeCycle": {
     "created-at-title": "Life cycle state",
     "created-at-since": "",
-    "created-at-months": "months ago idea marked as"
+    "created-at-time": " ago idea marked as"
   },
   "IdeaEvaluations": {
     "button-average-score": "Average score",
@@ -1515,6 +1515,8 @@
     "answers": "Answers",
     "status": "Status",
     "general_module": {
+      "titleROI": "Return on Investment (ROI, €)",
+      "DecROI": "Enter the estimated or real economic value (€) that the idea would generate",
       "description-Categories": "You can change the category of the idea",
       "description-status": "Evolve the idea in its life cycle",
       "comment": "Add a comment",

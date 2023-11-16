@@ -27,7 +27,7 @@ export type IdeaView = (Idea & {
 	userInteractions: IdeaToUser[];
 	ideaToContest: IdeaToContest[];
 	valueExtraField: ValueExtraField[];
-	lifeCycleHistoric: (LifeCycleHistoric & {user: User})[];
+	lifeCycleHistoric: (LifeCycleHistoric & {user: User; status: LifeCycle;})[];
 })
 
 export type LifeCycleGroupView = (LifeCycleGroup & {

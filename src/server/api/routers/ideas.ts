@@ -877,6 +877,7 @@ export const ideasRouter = createTRPCRouter({
         id: z.string(),
         tagId: z.string().optional(),
         Comment: z.string().optional(),
+        ROI: z.string().optional(),
         statusId: z.string().optional(),
         listToDeleteTags: z.array(z.string()).optional(),
         listToAddTags: z.array(z.string()).optional(),
@@ -919,6 +920,7 @@ export const ideasRouter = createTRPCRouter({
 
         const ideaUpdated = await tx.idea.update({
           data: {
+            ...(input.ROI ? { ROI: input.ROI } : {}),
             ...(input.statusId ? { statusId: input.statusId } : {}),
             ...(input.featured ? { featured: input.featured } : {}),
             ...(input.categoryId ? { categoryId: input.categoryId } : {}),
