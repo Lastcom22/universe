@@ -50,6 +50,7 @@ export const contestRouter = createTRPCRouter({
             include: {
               idea: {
                 include: {
+                  attachments: true,
                   ideaInfo: true,
                   authors: true,
                   createdBy: true,
@@ -59,7 +60,8 @@ export const contestRouter = createTRPCRouter({
                   tags: true,
                   lifeCycleHistoric: {
                     include: {
-                      user: true
+                      user: true,
+                      status: true
                     }
                   },
                   userInteractions: true,
@@ -98,6 +100,7 @@ export const contestRouter = createTRPCRouter({
             idea: {
               include: {
                 ideaInfo: true,
+                attachments: true,
                 authors: true,
                 createdBy: true,
                 comments: true,
@@ -106,7 +109,8 @@ export const contestRouter = createTRPCRouter({
                 tags: true,
                 lifeCycleHistoric: {
                   include: {
-                    user: true
+                    user: true,
+                    status: true
                   }
                 },
                 userInteractions: true,

@@ -53,6 +53,7 @@ export const commentRouter = createTRPCRouter({
       include: {
         idea: {
           include: {
+            attachments: true,
             category: true,
             authors: true,
             tags: true,

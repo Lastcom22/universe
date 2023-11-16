@@ -1,13 +1,17 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { Typography, Button } from '@mui/material';
 import { type FullIdea } from './RevisionModal';
 import { useTranslations } from 'next-intl';
 import parse from 'html-react-parser';
 import Link from 'next/link';
 import Image from 'next/image';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { faDownload, faFile } from '@fortawesome/free-solid-svg-icons';
 
 const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
   const t = useTranslations('AdminExpertArea');
+  const [hovered, setHovered] = useState<number | null>(null);
   return (
     <div>
       <div className="mb-5 flex rounded bg-gray-50 p-4 shadow-md">
@@ -53,6 +57,23 @@ const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
           </Typography>
         </div>
       </div>
+      {idea.attachments?.length !== 0 && (
+          <div className="mt-20">
+            <div className='flex gap-3'>
+            {idea.attachments.map((attachment, index: number) => {
+              return (
+                <div key={index} className="rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
+                  <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
+                  <Link href={attachment.path} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
+                   {attachment.name}
+                  </Link>
+                </div>
+              );
+            })}
+            </div>
+           
+          </div>
+        )}
       <div className="mb-3 flex justify-end">
         <Link href={`/ideas/${idea.id}/view`} target="_blank">
           <Button className="text-sm capitalize" variant="outlined">

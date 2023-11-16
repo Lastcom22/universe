@@ -19,7 +19,8 @@ import type {
   IdeaToLanguage,
   IdeaToContest,
   ValueExtraField,
-  LifeCycleHistoric
+  LifeCycleHistoric,
+  AttachmentIdea
 } from '@prisma/client';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -43,6 +44,7 @@ type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 type IdeaProps = {
   createdBy: User;
   category: Category;
+  attachments: AttachmentIdea[],
   status: LifeCycle;
   comments: prismaComment[];
   userInteractions: IdeaToUser[];
@@ -50,7 +52,7 @@ type IdeaProps = {
   valueExtraField: ValueExtraField[];
   authors: User[];
   tags: IdeaTag[];
-  lifeCycleHistoric: (LifeCycleHistoric & {user: User})[];
+  lifeCycleHistoric: (LifeCycleHistoric & {user: User, status: LifeCycle})[];
   ideaInfo: IdeaToLanguage[];
 } & Idea;
 

@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import type {
+  AttachmentIdea,
   Category,
   CategoryHistoric,
   Comment,
@@ -48,6 +49,7 @@ export type FullIdea = Idea & {
   })[];
   createdBy: User;
   status: LifeCycle;
+  attachments: AttachmentIdea[];
   userInteractions: IdeaToUser[];
   tags: IdeaTag[];
   authors: User[];

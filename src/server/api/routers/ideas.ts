@@ -161,6 +161,7 @@ export const ideasRouter = createTRPCRouter({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
           include: {
             category: true,
+            attachments: true,
             status: true,
             comments: {
               where: {
@@ -183,7 +184,8 @@ export const ideasRouter = createTRPCRouter({
             tags: true,
             lifeCycleHistoric: {
               include: {
-                user: true
+                user: true,
+                status: true
               }
             },
             ideaInfo: {
@@ -207,6 +209,7 @@ export const ideasRouter = createTRPCRouter({
       include: {
         category: true,
         status: true,
+        attachments: true,
         comments: {
           where: {
             active: true
@@ -227,7 +230,7 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         lifeCycleHistoric: {
-          orderBy:{
+          orderBy: {
             createdAt: 'desc'
           },
           include: {
@@ -239,10 +242,10 @@ export const ideasRouter = createTRPCRouter({
         authors: true,
         tags: true,
         CategoryHistoric: {
-          orderBy:{
+          orderBy: {
             createdAt: 'desc'
           },
-          include:{
+          include: {
             user: true,
             category: true
           }
@@ -296,6 +299,7 @@ export const ideasRouter = createTRPCRouter({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
           include: {
             category: true,
+            attachments: true,
             status: true,
             comments: {
               where: {
@@ -318,7 +322,8 @@ export const ideasRouter = createTRPCRouter({
             tags: true,
             lifeCycleHistoric: {
               include: {
-                user: true
+                user: true,
+                status: true
               }
             },
             ideaInfo: {
@@ -356,6 +361,7 @@ export const ideasRouter = createTRPCRouter({
             ideaExtraField: true
           }
         },
+        attachments: true,
         ideaToContest: {
           include: {
             contest: true
@@ -418,7 +424,15 @@ export const ideasRouter = createTRPCRouter({
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
         roomId: z.string().optional(),
-        attachments: z.array(z.string()).optional(),
+        attachments: z
+          .array(
+            z.object({
+              name: z.string(),
+              size: z.string(),
+              type: z.string(),
+              path: z.string()
+            })
+          ),
         listExtraFields: z.array(
           z.object({
             ideaExtraFieldId: z.string(),
@@ -492,6 +506,18 @@ export const ideasRouter = createTRPCRouter({
             { id: ctx.session.user.id }
           ]
         },
+        attachments: {
+          createMany: {
+            data: input.attachments?.map((att) => {
+              return {
+                name: att.name,
+                size: att.size,
+                type: att.type,
+                path: att.path
+              };
+            })
+          }
+        },
         ideaInfo: {
           createMany: {
             data: languagesInfo.map((lang) => {
@@ -516,29 +542,26 @@ export const ideasRouter = createTRPCRouter({
           data: { ...ideaWithRoom }
         });
 
-        if(initialStatus){
+        if (initialStatus) {
           await tx.lifeCycleHistoric.create({
             data: {
               userId: ctx.session.user.id,
               ideaId: ideaCreated.id ?? '',
               statusId: initialStatus.id
             }
-          })
+          });
         }
-         
+
         await tx.categoryHistoric.create({
-          data:{
+          data: {
             categoryId: categoryId,
-            ideaId:  ideaCreated.id ?? '',
-            userId:  ctx.session.user.id
+            ideaId: ideaCreated.id ?? '',
+            userId: ctx.session.user.id
           }
-        })
+        });
 
         if (authors.length == 0) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
-        }
-        if (data.attachments?.length !== 0) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-attach-file');
         }
         if (contestId) {
           await tx.ideaToContest.create({
@@ -644,7 +667,15 @@ export const ideasRouter = createTRPCRouter({
         authors: z.array(z.string()),
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
-        attachments: z.array(z.string()).optional(),
+        attachments: z
+        .array(
+          z.object({
+            name: z.string(),
+            size: z.string(),
+            type: z.string(),
+            path: z.string()
+          })
+        ),
         contributionId: z.string().optional(),
         listToDeleteTags: z.array(z.string()),
         listToAddTags: z.array(z.string()),
@@ -725,6 +756,8 @@ export const ideasRouter = createTRPCRouter({
 
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+        await tx.attachmentIdea.deleteMany({ where: { ideaId: id } });
+
         listExtraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
             where: data.id ? { id: data.id } : { id: '' },
@@ -755,9 +788,20 @@ export const ideasRouter = createTRPCRouter({
             languageId: languageId,
             state: data.state,
             image: data.image,
-            attachments: data.attachments,
             tags: idea.tags,
             authors: idea.authors,
+            attachments: {
+              createMany: {
+                data: input.attachments?.map((att) => {
+                  return {
+                    name: att.name,
+                    size: att.size,
+                    type: att.type,
+                    path: att.path
+                  };
+                })
+              }
+            },
             ideaInfo: {
               createMany: {
                 data: languagesInfo.map((lang) => {
@@ -886,15 +930,15 @@ export const ideasRouter = createTRPCRouter({
         info: z.array(z.object({ langId: z.string(), title: z.string(), infoId: z.string().optional() })).optional(),
         createdById: z.string(),
         listExtraFields: z
-        .array(
-          z.object({
-            ideaId: z.string(),
-            ideaExtraFieldId: z.string(),
-            value: z.string(),
-            id: z.string().optional()
-          })
-        )
-        .optional(),
+          .array(
+            z.object({
+              ideaId: z.string(),
+              ideaExtraFieldId: z.string(),
+              value: z.string(),
+              id: z.string().optional()
+            })
+          )
+          .optional()
       })
     )
     .mutation(({ ctx, input }) => {
@@ -915,7 +959,7 @@ export const ideasRouter = createTRPCRouter({
         const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
         const DatalifeCycleHistoric = await tx.lifeCycleHistoric.findFirst({
           where: { ideaId: input.id, statusId: input.statusId },
-          orderBy: { createdAt: 'desc' },
+          orderBy: { createdAt: 'desc' }
         });
 
         const ideaUpdated = await tx.idea.update({
@@ -973,19 +1017,19 @@ export const ideasRouter = createTRPCRouter({
           });
         });
 
-        if(input.statusId){
-          if(oldIdea?.statusId === input.statusId){
-            if (DatalifeCycleHistoric){
+        if (input.statusId) {
+          if (oldIdea?.statusId === input.statusId) {
+            if (DatalifeCycleHistoric) {
               await tx.lifeCycleHistoric.update({
-                where:{
-                 id: DatalifeCycleHistoric.id
+                where: {
+                  id: DatalifeCycleHistoric.id
                 },
                 data: {
                   comment: input.Comment
                 }
-              })
+              });
             }
-          }else {
+          } else {
             await tx.lifeCycleHistoric.create({
               data: {
                 userId: ctx.session.user.id,
@@ -993,7 +1037,7 @@ export const ideasRouter = createTRPCRouter({
                 statusId: input.statusId,
                 comment: input.Comment
               }
-            })
+            });
           }
         }
 
@@ -1020,9 +1064,9 @@ export const ideasRouter = createTRPCRouter({
             data: {
               userId: ctx.session.user.id,
               ideaId: oldIdea?.id ?? '',
-              categoryId: input.categoryId,
+              categoryId: input.categoryId
             }
-          })
+          });
           //notificacion a expertos
           const UserExperts = await ctx.prisma.user.findMany({
             where: {

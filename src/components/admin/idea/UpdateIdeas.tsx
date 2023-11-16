@@ -1,9 +1,9 @@
 import Button from '@/components/ui-component/Button';
 import { api } from '@/utils/api';
-import { Tab, Tabs } from '@mui/material';
+import { Tab, Tabs, Chip } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import type { Category, IdeaToLanguage, Language, User } from '@prisma/client';
+import type { AttachmentIdea, Category, IdeaToLanguage, Language, User } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
 import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -13,6 +13,8 @@ import TextEntry from '@/components/ui-component/Admin/TextEntry';
 import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
 import CheckboxEntry from '@/components/ui-component/Admin/CheckboxEntry';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import { DataGridPremium, type GridColDef } from '@mui/x-data-grid-premium';
+import Toolbar from '@/components/ui-component/Table/Toolbar';
 
 
 
@@ -45,6 +47,62 @@ const AdminViewIdea = ({
     const [featured, setFeatured] = useState(idea.featured);
 
     const update = api.ideas.update.useMutation();
+
+    function bytesToMegabytes(bytes: number) {
+      const megabytes = bytes / (1024 * 1024);
+      return megabytes.toFixed(2) + " MB";
+    }
+
+    const columns: GridColDef<AttachmentIdea>[] = [
+      { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, filterable: false, pinnable: true },
+      {
+        field: 'name',
+        headerName: 'name',
+        headerClassName: 'text-blue-500',
+        width: 400,
+      },
+      {
+        field: 'size',
+        headerName: 'Size',
+        headerClassName: 'text-blue-500',
+        width: 90,
+        renderCell(params) {
+          const fileSizeInMB = bytesToMegabytes(parseInt(params.row.size));
+          return fileSizeInMB;
+        }
+      },
+      {
+        field: 'type',
+        headerName: 'Type',
+        headerClassName: 'text-blue-500',
+        width: 100,
+  
+        renderCell(params) {
+          return <Chip className="mr-2" label={params.row.type} />
+        }
+      },
+  
+      {
+        field: 'createdAt',
+        headerName: t('createdAt'),
+        headerClassName: 'text-blue-500',
+        type: 'Date',
+        width: 150,
+        valueGetter(params) {
+          return formatter.format(new Date(params.value as unknown as number));
+        }
+      },
+      {
+        field: 'updatedAt',
+        headerName: t('updatedAt'),
+        headerClassName: 'text-blue-500',
+        type: 'Date',
+        width: 150,
+        valueGetter(params) {
+          return formatter.format(new Date(params.value as unknown as number));
+        }
+      }
+    ];
 
     const save = () => {
       setLoading(true);
@@ -141,9 +199,22 @@ const AdminViewIdea = ({
             {parse(translated.description)}
           </TabPanel>
           <TabPanel value={tab} index={2}>
-            {idea.attachments.map((a, i) => {
-              return <p key={i}>{a}</p>;
-            })}
+          {idea?.attachments && (
+            <div className="h-full min-h-fit w-full bg-white " style={{ height: 500 }}>
+              <DataGridPremium
+                rows={idea?.attachments}
+                columns={columns}
+                pagination
+                checkboxSelection
+                rowCount={idea?.attachments.length ?? 0}
+                columnVisibilityModel={{
+                  state: false
+                }}
+                components={{ Toolbar: Toolbar }}
+              />
+            </div>
+          )}
+
           </TabPanel>
         </div>
       </>

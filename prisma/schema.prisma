@@ -159,7 +159,7 @@ model Idea {
   state             IdeaState           @default(DRAFT)
   totalVotes        Int                 @default(0)
   languageId        String
-  attachments       String[]
+  attachments       AttachmentIdea[]
   comments          Comment[]
   category          Category            @relation(fields: [categoryId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
@@ -184,6 +184,21 @@ model Idea {
   featured          Boolean             @default(false)
   duplicate         Boolean             @default(false)
   active            Boolean             @default(true)
+}
+
+model AttachmentIdea {
+  id String @id @default(cuid())
+
+  name String
+  size String
+  type String
+  path String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  ideaId String
+  idea   Idea @relation(fields: [ideaId], references: [id])
 }
 
 model IdeaToLanguage {
