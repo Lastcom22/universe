@@ -180,6 +180,7 @@ model Idea {
   tag               Tags?               @relation(fields: [tagId], references: [id])
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
+  ROI               String?
   featured          Boolean             @default(false)
   duplicate         Boolean             @default(false)
   active            Boolean             @default(true)
