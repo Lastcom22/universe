@@ -17,24 +17,49 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import Button from '../Button';
+import { useRouter } from 'next/router';
 import type { Prisma } from '@prisma/client';
 import type { FilterType } from '@/components/idea/ListIdeas';
 import { api } from '@/utils/api';
+import {type IdeaView } from '../Idea';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 interface ModalComponentProps {
   open: boolean;
+  idea: IdeaView;
   onClose: () => void;
 }
 
-const ModalComponent = ({ open, onClose }: ModalComponentProps) => {
+const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
+  const [ideaReportId, setIdeaReportId] = useState('');
+  const router = useRouter();
 
   const { data, isLoading } = api.ideas.getAll.useQuery({ filters: filters as FilterType });
 
-  const handleClose = () => {
-    onClose();
+  const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
+
+  const [loading, setLoading] = useState(false);
+
+  const setDuplicate = () => {
+    setLoading(true)
+    markAsDuplicate
+      .mutateAsync({
+        id: ideaReportId,
+        duplicate: true,
+        mainIdeaId: idea.id,
+        createById: idea.createdById
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handelChangeFilter = (value: string) => {
@@ -44,7 +69,7 @@ const ModalComponent = ({ open, onClose }: ModalComponentProps) => {
       const searchCondition = {
         ideaInfo: {
           some: {
-            OR: [{ title: { contains: value } }, { description: { contains: value } }]
+            OR: [{ title: { contains: value.toLowerCase() } }, { description: { contains: value.toLowerCase() } }]
           }
         }
       };
@@ -57,14 +82,16 @@ const ModalComponent = ({ open, onClose }: ModalComponentProps) => {
 
   const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
 
-  console.log(ideas);
+  const handleClose = () => {
+    onClose();
+  };
+
   return (
     <div>
       <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth disablePortal>
         <DialogTitle>
           <div className="flex items-center justify-between">
             <span>Reportar como contenido duplicado</span>
-
             <IconButton edge="end" color="inherit" onClick={handleClose} aria-label="close">
               <CloseIcon />
             </IconButton>
@@ -94,7 +121,7 @@ const ModalComponent = ({ open, onClose }: ModalComponentProps) => {
                   <div key={idea.id}>
                     <FormControlLabel
                       value={idea.id}
-                      control={<Radio />}
+                      control={<Radio onChange={() => setIdeaReportId(idea.id)} checked={ideaReportId === idea.id} />}
                       label={
                         <Typography style={{ color: '#cc5734' }}>
                           <a href={`/ideas/${idea.id}/view`}>
@@ -108,15 +135,15 @@ const ModalComponent = ({ open, onClose }: ModalComponentProps) => {
                 ))}
             </RadioGroup>
             {isLoading && (
-               <Box sx={{ display: 'flex' }}>
-               <CircularProgress />
-             </Box>
+              <Box sx={{ display: 'flex' }}>
+                <CircularProgress />
+              </Box>
             )}
           </div>
           <Divider />
           <div className="flex justify-between">
             <h1></h1>
-            <Button label="Enviar" classButton="mt-5" primary={true} />
+            <Button label="Enviar" disabled={!ideaReportId} onClick={setDuplicate} classButton="mt-5" primary={true} />
           </div>
         </DialogContent>
       </Dialog>

@@ -74,6 +74,7 @@ model User {
   revisions        ExpertAnswer[]
   totalKarma       Int                @default(0)
   karmaHistoric    UserToKarma[]
+  managedSimilar    managedSimilarIdeas[]
   ideaLogs         IdeaLog[]
   rankings         Ranking[]
 
@@ -173,9 +174,29 @@ model Idea {
   valueExtraField   ValueExtraField[]
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
-  featured          Boolean             @default(false)
-  duplicate         Boolean             @default(false)
-  active            Boolean             @default(true)
+  featured          Boolean              @default(false)
+  managedSimilar    managedSimilarIdeas[]
+  reportDuplicate   Boolean              @default(false)
+  mainIdeas         IdeasDuplicate[]     @relation("relatedIdea")
+  relatedIdeas      IdeasDuplicate[]     @relation("mainIdea")
+  active            Boolean              @default(true)
+}
+
+model IdeasDuplicate {
+  mainIdea        Idea @relation("mainIdea", fields: [mainIdeaId], references: [id])
+  mainIdeaId      String
+  relatedIdea     Idea @relation("relatedIdea", fields: [relatedIdeaId], references: [id])
+  relatedIdeaId   String
+  @@id([mainIdeaId, relatedIdeaId])
+}
+
+model managedSimilarIdeas {
+  id              String    @id @default(cuid())
+  ideaId          String
+  idea            Idea      @relation(fields: [ideaId], references: [id])
+  mainIdeaId      String
+  userId          String
+  User            User       @relation(fields: [userId], references: [id])
 }
 
 model IdeaToLanguage {

@@ -1,4 +1,4 @@
-import type { IdeaToLanguage, Idea, User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag, IdeaToContest, ValueExtraField } from '@prisma/client';
+import type { IdeaToLanguage, Idea, User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag, IdeaToContest, ValueExtraField, managedSimilarIdeas } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -24,6 +24,7 @@ export type IdeaView = (Idea & {
 	status?: LifeCycle;
 	comments: Comment[];
 	tags: IdeaTag[];
+	managedSimilar?: (managedSimilarIdeas & {user: User}[])
 	userInteractions: IdeaToUser[];
 	ideaToContest: IdeaToContest[];
 	valueExtraField: ValueExtraField[];

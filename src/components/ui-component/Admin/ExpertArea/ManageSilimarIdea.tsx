@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
+/* eslint-disable @typescript-eslint/restrict-template-expressions */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
@@ -51,11 +53,13 @@ const ManageSimilarIdeasModal = ({
 
   const t = useTranslations('AdminExpertArea.similarIdeas');
 
+  const DeleteDuplicate = api.ideas.deleteManegerDuplicate.useMutation();
+
   const [expanded, setExpanded] = useState<string | false>(false);
 
   const { data: ideasData, isLoading: isLoadingIdeas } = api.ideas.getAll.useQuery({ filters: filters as FilterType });
 
-  const { data, isLoading } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
+  const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
 
   const handelChangeFilter = (value: string) => {
     const newFilters: FilterType = { AND: [] };
@@ -79,7 +83,32 @@ const ManageSimilarIdeasModal = ({
   };
 
   const [ideas, totalIdeas] = isLoadingIdeas ? [[], 0] : ideasData ?? [[], 0];
+  console.log('test', data);
 
+  const { data: ideaReport, isLoading: loadingReport } = api.ideas.get.useQuery({ id: data?.managedSimilar[0]?.mainIdeaId });
+
+
+
+  const deleteReport = () => {
+    if (!data?.managedSimilar[0]?.id || !data?.id){
+       return;
+    }
+    DeleteDuplicate
+    .mutateAsync({
+       id: data?.managedSimilar[0]?.id,
+       idIdea: data?.id
+     })
+     .then(() => {
+      refetch()
+     })
+     .catch((err) => {
+       console.log(err);
+     })
+     .finally(() => {
+      console.log('');
+     });
+
+  }
   return (
     <Dialog
       open={open}
@@ -110,7 +139,7 @@ const ManageSimilarIdeasModal = ({
       <DialogContent>
         <div className="mb-5 rounded p-4 shadow-md">
           <b>{t('content')} </b>
-          <div className="max-h-20 overflow-hidden line-clamp-3"> {data?.ideaInfo.map((info) => info.description) ?? ''}</div>
+          <div className="line-clamp-3 max-h-20 overflow-hidden"> {data?.ideaInfo.map((info) => info.description) ?? ''}</div>
         </div>
         <Divider />
         <div className="mt-3 flex justify-end">
@@ -124,6 +153,61 @@ const ManageSimilarIdeasModal = ({
           </div>
           <Divider />
           <div className="my-3">
+            <div className="my-3">
+              {ideaReport && (
+                <div className="my-8">
+                  <Accordion expanded={expanded === ideaReport.id} onChange={handleChangeAcord(ideaReport.id)}>
+                    <AccordionSummary aria-controls="panel1bh-content" id="panel1bh-header">
+                      <FormControlLabel
+                        value={ideaReport.id}
+                        control={<Radio />}
+                        label={
+                          <>
+                            <Typography>
+                              {ideaReport.ideaInfo[0]?.title ?? ''}
+                              <a href={`/ideas/${ideaReport.id}/view`}>
+                                <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
+                              </a>
+                            </Typography>
+                            <Typography fontSize={11}>
+                              {'reportado por '}
+                              <a
+                                href={`/users/${data?.managedSimilar[0]?.User.id ?? ''}/view`}
+                                className="text-blue-600 hover:text-secondary"
+                              >
+                                {data?.managedSimilar[0]?.User.name ?? ''}
+                              </a>
+                            </Typography>
+                          </>
+                        }
+                      />
+                      <div className="flex flex-grow items-center justify-end">
+                        <div>
+                          <Typography className="font-normal text-gray-600">{`${t('createArt')} ${new Date(
+                            ideaReport.createdAt
+                          ).toLocaleDateString()}`}</Typography>
+                        </div>
+                      </div>
+                    </AccordionSummary>
+                    <AccordionDetails className="flex justify-end">
+                      <div className="flex space-x-4">
+                        <Button variant="contained" className="bg-white text-black" onClick={deleteReport}>
+                          {'Descartar'}
+                        </Button>
+                        <Button variant="contained" className="bg-yellow-500 text-white">
+                          {t('markRelated')}
+                        </Button>
+                        <Button variant="contained" className="bg-red-500 text-white">
+                          {t('markPrincipal')}
+                        </Button>
+                      </div>
+                    </AccordionDetails>
+                  </Accordion>
+                </div>
+              )}
+              <Divider />
+            </div>
+
             <p className="font-bold">{t('IsSimilarIdea')}</p>
             <div className="flex w-full gap-0">
               <InputText
@@ -153,7 +237,6 @@ const ManageSimilarIdeasModal = ({
                               <Typography>
                                 {idea.ideaInfo[0]?.title ?? ''}
                                 <a href={`/ideas/${idea.id}/view`}>
-                                  {idea.ideaInfo[0]?.title ?? ''}
                                   <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
                                 </a>
                               </Typography>
@@ -197,7 +280,8 @@ const ManageSimilarIdeasModal = ({
                   <FileCopyIcon />
                 </div>
                 <div>
-                  <b>{t('MarkAsRelated')}</b>{t('descRelated')}
+                  <b>{t('MarkAsRelated')}</b>
+                  {t('descRelated')}
                 </div>
               </div>
               <div className="flex items-center">
@@ -205,7 +289,8 @@ const ManageSimilarIdeasModal = ({
                   <ContentCopyIcon />
                 </div>
                 <div>
-                  <b>{t('MarkAsPrimary')}</b>{t('descPrimary')}
+                  <b>{t('MarkAsPrimary')}</b>
+                  {t('descPrimary')}
                 </div>
               </div>
             </div>
