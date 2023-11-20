@@ -27,12 +27,14 @@ import { api } from '@/utils/api';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
+import parse from 'html-react-parser';
 import InputText from '../../InputText';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import type { Prisma } from '@prisma/client';
 import type { FilterType } from '@/components/idea/ListIdeas';
 import { useState } from 'react';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
@@ -40,14 +42,17 @@ type IdeaWhereInput = Prisma.IdeaWhereInput;
 const ManageSimilarIdeasModal = ({
   open,
   evaluatingIdea,
-  setOpen
+  setOpen,
+  getLanguageId
 }: {
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   updateIdea: (idea: FullIdea) => void;
-}) => {
+} & WithLanguageProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
+
+  const LanguageId = getLanguageId();
 
   const t = useTranslations('AdminExpertArea.similarIdeas');
 
@@ -64,7 +69,7 @@ const ManageSimilarIdeasModal = ({
       const searchCondition = {
         ideaInfo: {
           some: {
-            OR: [{ title: { contains: value } }, { description: { contains: value } }]
+            OR: [{ title: { contains: value.toLowerCase() } }, { description: { contains: value.toLowerCase() } }]
           }
         }
       };
@@ -80,6 +85,8 @@ const ManageSimilarIdeasModal = ({
 
   const [ideas, totalIdeas] = isLoadingIdeas ? [[], 0] : ideasData ?? [[], 0];
 
+  const ideaInfo = data?.ideaInfo.find((i)=> i.languageId === LanguageId) ?? data?.ideaInfo[0]
+
   return (
     <Dialog
       open={open}
@@ -91,7 +98,7 @@ const ManageSimilarIdeasModal = ({
       }}
     >
       <DialogTitle sx={{ m: 0, p: 2 }}>
-        {data?.ideaInfo.map((info) => info.title) ?? ''}
+        {ideaInfo?.title ?? ''}
         <IconButton
           aria-label="close"
           onClick={() => {
@@ -110,7 +117,7 @@ const ManageSimilarIdeasModal = ({
       <DialogContent>
         <div className="mb-5 rounded p-4 shadow-md">
           <b>{t('content')} </b>
-          <div className="max-h-20 overflow-hidden line-clamp-3"> {data?.ideaInfo.map((info) => info.description) ?? ''}</div>
+          <div className="max-h-20 overflow-hidden line-clamp-3"> {parse(ideaInfo?.description ?? '')}</div>
         </div>
         <Divider />
         <div className="mt-3 flex justify-end">
@@ -229,4 +236,4 @@ const ManageSimilarIdeasModal = ({
   );
 };
 
-export default withSnackbar(ManageSimilarIdeasModal);
+export default withSnackbar(withLanguage(ManageSimilarIdeasModal));

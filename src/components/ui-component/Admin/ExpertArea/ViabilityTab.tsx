@@ -1,20 +1,12 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
-import {
-  type AlertColor,
-  FormControl,
-  FormControlLabel,
-  FormLabel,
-  Radio,
-  RadioGroup,
-  Typography,
-  TextareaAutosize
-} from '@mui/material';
+import { type AlertColor, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Typography, TextareaAutosize, CircularProgress } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
-import { Button } from '@mui/material';
+import Button from '@/components/ui-component/Button';
 import { useSession } from 'next-auth/react';
 import { type FullIdea } from './RevisionModal';
 
@@ -27,12 +19,15 @@ const ViabilityTab = ({
   toggleToast: (msg: string, sev?: AlertColor) => void;
   refetchIdea: () => Promise<void>;
 }) => {
+  const { data: session } = useSession();
   const { data: form, isLoading } = api.revision.getViabilityForm.useQuery();
   const [saving, setSaving] = useState(false);
+  const [comment, setComment] = useState('');
   const t = useTranslations('AdminExpertArea');
   const [viabilityOptions, setViabilityOptions] = useState<{ [key: string]: string | null }>({});
   const addRevision = api.revision.submitReview.useMutation();
-  const { data: session } = useSession();
+  const commentCreate = api.comment.create.useMutation();
+  
 
   useEffect(() => {
     if (form && session?.user) {
@@ -43,37 +38,59 @@ const ViabilityTab = ({
         };
       }, viabilityOptions as { [key: string]: string | null });
       setViabilityOptions(newOpts);
+
+      const revision = idea.revisions.find((c) => c.userId === session.user.id && c.formId === form.id);
+      const commentBody = revision?.comment.body ?? '';
+      setComment(commentBody);
     }
   }, [form, session]);
 
-  const doAddRevision = () => {
-    if (!session?.user || !form) {
-      return;
-    }
-    setSaving(true);
-    addRevision
-      .mutateAsync(
-        Object.keys(viabilityOptions).map((opt) => {
-          return {
-            userId: session.user.id,
-            type: form.type,
-            ideaId: idea.id,
-            formId: form.id,
-            expertFieldId: viabilityOptions[opt]!
-          };
-        })
-      )
-      .then(() => {
-        toggleToast(t('revision_added'), 'success');
-        return refetchIdea();
-      })
-      .catch((err) => {
-        console.error(err);
-        toggleToast(t('revision_error'), 'error');
-      })
-      .finally(() => {
-        setSaving(false);
+  const CreateComment = async () => {
+    try {
+      if (!session?.user || !form) {
+        return;
+      }
+      setSaving(true);
+      const commentObject = await commentCreate.mutateAsync({
+        body: comment,
+        ideaId: idea.id,
+        isContribution: false,
+        type: 'REVISION',
+        userId: session.user.id
       });
+
+      await doAddRevision(commentObject.id);
+    } catch (error) {
+      console.error(error);
+      toggleToast(t('comment_error'), 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const doAddRevision = async (idComment: string) => {
+    try {
+      if (!session?.user || !form) {
+        return;
+      }
+
+      await addRevision.mutateAsync(
+        Object.keys(viabilityOptions).map((opt) => ({
+          userId: session.user.id,
+          type: form.type,
+          ideaId: idea.id,
+          formId: form.id,
+          commentId: idComment,
+          expertFieldId: viabilityOptions[opt]!
+        }))
+      );
+
+      toggleToast(t('revision_added'), 'success');
+      await refetchIdea();
+    } catch (error) {
+      console.error(error);
+      toggleToast(t('revision_error'), 'error');
+    }
   };
 
   if (!form && isLoading) {
@@ -82,6 +99,8 @@ const ViabilityTab = ({
   if (!isLoading && !form) {
     return <>{t('no_active_form')}</>;
   }
+
+  console.log(comment);
 
   return (
     <div>
@@ -93,7 +112,7 @@ const ViabilityTab = ({
               <FormControl>
                 <FormLabel>{q.name}</FormLabel>
                 <RadioGroup
-                  className='text-xs'
+                  className="text-xs"
                   value={viabilityOptions[q.id] ?? ''}
                   onChange={(ev, val) => {
                     setViabilityOptions((prev) => ({ ...prev, [q.id]: val }));
@@ -111,17 +130,23 @@ const ViabilityTab = ({
         })}
       </div>
       <div className="my-5">
-        <Typography variant="subtitle1">{t("viabilityTab.Comments")}</Typography>
+        <Typography variant="subtitle1">{t('viabilityTab.Comments')}</Typography>
         <TextareaAutosize
-          placeholder={t("viabilityTab.placeholderComment")}
+          value={comment}
+          placeholder={t('viabilityTab.placeholderComment')}
           className="min-h-66 w-full border border-solid border-gray-300 p-4"
+          onChange={(e) => setComment(e.target.value)}
         />
         <Typography variant="caption" display="block" gutterBottom>
-          {t("viabilityTab.descriptionComment")}
+          {t('viabilityTab.descriptionComment')}
         </Typography>
       </div>
-      {saving && <Loader />}
-      <Button disabled={saving} className="btn-bo" onClick={doAddRevision}>{t('save')}</Button>
+      {saving && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className='text-secondary' />
+        </div>
+      )}
+      <Button label={t('save')} disabled={saving} onClick={CreateComment} />
     </div>
   );
 };

@@ -118,8 +118,8 @@
     "title": "Título",
     "body": "Cuerpo",
     "position": "Posición",
-    "createArt":"Fecha de Creación",
-    "updateArt":"Fecha de Modificación",
+    "createArt": "Fecha de Creación",
+    "updateArt": "Fecha de Modificación",
     "imagen": "Imagen",
     "urlVideo": "Link del video",
     "view": "Ver",
@@ -129,30 +129,29 @@
       "updateVideo": "Actualizar Video",
       "position": "Posición",
       "imagen": "Imagen",
-      "update":"Guardar",
-      "subtitleimagen":"Dimensiones recomendadas: 1280x720 (ancho x alto)",
-       "messageDialog":"¿Estás seguro de eliminar la imagen?",
-       "textButton":"Confirmar",
-       "title": "Titulo",
-      "body":"Cuerpo",
+      "update": "Guardar",
+      "subtitleimagen": "Dimensiones recomendadas: 1280x720 (ancho x alto)",
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar",
+      "title": "Titulo",
+      "body": "Cuerpo",
       "cancel": "Cancelar",
       "UrlVideo": "URL del video",
-      "charactersMax":"Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
-
+      "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
     },
     "CreateCarrousel": {
       "createVideo": "Crear Video",
       "createSlide": "Crear Diapositiva",
       "position": "Posición",
       "imagen": "Imagen",
-      "subtitleimagen":"Dimensiones recomendadas: 1280x720 (ancho x alto)",
-      "addVideo":"Agregar Video",
+      "subtitleimagen": "Dimensiones recomendadas: 1280x720 (ancho x alto)",
+      "addVideo": "Agregar Video",
       "addSlide": "Agregar Diapositiva",
       "cancel": "Cancelar",
       "title": "Titulo",
-      "body":"Cuerpo",
+      "body": "Cuerpo",
       "UrlVideo": "URL del video",
-      "charactersMax":"Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
+      "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
     },
     "SLIDE": "Diapositiva",
     "video": "Video",
@@ -166,16 +165,16 @@
       "id_tag": "id del usuario",
       "position": "Posición",
       "save_tag": "Guardar",
-      "cancel_tag":"Cancelar"
+      "cancel_tag": "Cancelar"
     },
     "rankin": {
       "id": "id",
-      "delete":"Eliminar",
+      "delete": "Eliminar",
       "add_user": "Agregar nuevo usuario",
       "name": "Nombre",
-      "position":"Posición",
-      "actions":"Acciones"
-      },
+      "position": "Posición",
+      "actions": "Acciones"
+    },
     "ConfigAbuseReport": {
       "fieldId": "Id",
       "feildType": "Tipo",
@@ -721,9 +720,14 @@
   "IdeaLifeCycle": {
     "created-at-title": "Estado del ciclo de vida",
     "created-at-since": "Hace",
-    "created-at-months": "meses idea marcada como"
+    "created-at-time": " idea marcada como"
   },
   "IdeaEvaluations": {
+    "average_tech_revision": "Puntuación técnica promedio: ",
+    "average_viability_revision": "Puntuación de viabilidad promedio: ",
+    "total_score": "Puntuación total",
+    "invalid_idea": "Idea inválida",
+    "comment": "Comentario: ",
     "button-average-score": "Puntuación promedio",
     "title-evaluation-viability": "Evaluación de viabilidad",
     "title-evaluation-technical": "Evaluación técnica",
@@ -740,6 +744,7 @@
     "comment-placeholder": "Mi opinion sobre la idea es....",
     "comment-send": "Enviar comentario",
     "comment-title": "Comentarios",
+    "comment-Expert": "Comentarios de expertos",
     "contribution-info-additional": "Consejos para una buena contribución: Aporta sugerencias de mejora de forma clara y concreta. También puedes sugerir posibles aplicaciones de la idea a otros ámbitos o sectores.",
     "contribution-info": "La contribución es una aportación relevante sobre el contenido de la idea para mejorarla e incrementar su valor. El autor de la idea revisará tu contribución y podrá validarla para que se muestre de una manera destacada. Si es aceptada, recibirás reconocimiento como contribuidor.",
     "contribution-placeholder": "Mi contribución a la idea es....",
@@ -1467,12 +1472,13 @@
     }
   },
   "AdminExpertArea": {
+    "comment": "Comentario: ",
     "similarIdeas": {
       "content": "Contenido: ",
-      "idea":"Ideas",
+      "idea": "Ideas",
       "ManageIdeas": "Gestionar ideas similares",
       "IsSimilarIdea": "¿Crees que esta idea es similar de otra ya existente?",
-      "createArt":"Creada el ",
+      "createArt": "Creada el ",
       "markRelated": "Marcar Como relacionada",
       "markPrincipal": "Marcar como principal",
       "DiscardSuggestion": "Descartar sugerencia",
@@ -1513,12 +1519,16 @@
     "answers": "Respuestas",
     "status": "Estado",
     "general_module": {
+      "titleROI": "Retorno de la Inversión (ROI, €)",
+      "DecROI": "Ingresa el valor económico estimado o real (€) que generaría la idea",
       "description-Categories": "Puedes cambiar la categoría de la idea",
       "description-status": "Haz evolucionar la idea en su ciclo de vida",
       "comment": "Añade un comentario",
       "placeholderComment": "Escriba aqui su comentario...",
       "descriptionComment": "Añade un comentario a tu evaluación de cambio de estado. Los comentarios en estado inicial de Recibida no se registrarán, es necesario evolucionar de estado la aportación para incluir un comentario.",
       "tags": "Tags",
+      "Tag": "Etiqueta",
+      "tagDesc": "Puedes agregar una etiqueta a la idea",
       "descriptionTags": "Presione ENTER luego de añadir tags",
       "subtitleTags": "Puedes añadir tags, separados por comas, que faciliten la búsqueda de la idea",
       "extrafield": "Test idea extra field"
@@ -1534,6 +1544,7 @@
       "descriptionComment": "Añade tu comentario sobre la viabilidad de la idea. Sólo será visible por otros expertos"
     },
     "commentHistoric": {
+      "commentsExpert": "Comentario de cambio de estado",
       "commentsUser": "Comentarios de usuario",
       "Comments": "Nuevo comentario",
       "placeholderComment": "Escriba aqui su comentario...",
@@ -1545,10 +1556,12 @@
       "time2": "dia",
       "title": "Histórico de gestión de la idea",
       "historicCategory": "Histórico categorías",
+      "historicategoryChange": "La idea se cambió a la categoría",
       "descripciónCategory": "La idea fue creada por el autor dentro de la categoría",
-      "by": "por",
+      "by": "por ",
       "titleStatus": "Histórico cambios de estado del ciclo de vida",
-      "descripciónStatus": "La idea fue marcada como"
+      "descripciónStatus": "La idea fue marcada como",
+      "descripCreate": "La idea fue creada y se asignó el estado"
     },
     "grid": {
       "title": "Título",

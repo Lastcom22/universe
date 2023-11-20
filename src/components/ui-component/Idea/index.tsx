@@ -1,4 +1,4 @@
-import type { IdeaToLanguage, Idea, User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag, IdeaToContest, ValueExtraField } from '@prisma/client';
+import type { IdeaToLanguage, Idea, User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag, IdeaToContest, ValueExtraField, LifeCycleHistoric, AttachmentIdea } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -21,12 +21,14 @@ export type IdeaView = (Idea & {
 	authors: User[];
 	createdBy: User;
 	category: Category;
+	attachments: AttachmentIdea[];
 	status?: LifeCycle;
 	comments: Comment[];
 	tags: IdeaTag[];
 	userInteractions: IdeaToUser[];
 	ideaToContest: IdeaToContest[];
 	valueExtraField: ValueExtraField[];
+	lifeCycleHistoric: (LifeCycleHistoric & {user: User; status: LifeCycle;})[];
 })
 
 export type LifeCycleGroupView = (LifeCycleGroup & {

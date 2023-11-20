@@ -1,13 +1,12 @@
 import type { IdeaView } from '@/components/ui-component/Idea';
 import IdeaLifeCycle from '@/components/ui-component/Idea/IdeaLifeCycle';
 import type { LifeCycleGroupView } from '@/components/ui-component/Idea';
-import { getMonthsDiff } from '@/utils/dates/datesUtils';
 import { useTranslations } from 'next-intl';
+import { formatRelativeDate } from '@/utils/dates/newDateFormat';
 
 const IdeaLifeCyclePanel = ({ idea, groupCycles }: { idea: IdeaView, groupCycles: LifeCycleGroupView[] }) => {
 
 	const t = useTranslations('IdeaLifeCycle');
-	const monthsDiff = getMonthsDiff(idea.createdAt)
 
 	return <div className="rounded border shadow-md bg-white max-sm:flex sm:flex-wrap flex-col">
 		<p className='p-2'>{t("created-at-title")}</p>
@@ -15,8 +14,13 @@ const IdeaLifeCyclePanel = ({ idea, groupCycles }: { idea: IdeaView, groupCycles
 			<IdeaLifeCycle currentCycle={idea.status?.name ?? ''} statusSize='h-3 w-3' groupCycles={groupCycles} detailView size='lg' />
 		</div>
 		<div className="text-xs bg-gray-100 p-4 text-primaryDark">
-			<p className="label-text-xs text-gray-600">{t("created-at-since")} {monthsDiff} {t("created-at-months")}</p>
-			<span className="label-text-xs">{idea.status?.name ?? ''}</span>
+			{idea.lifeCycleHistoric.map((his)=>(
+				<div key={his.id} className='my-2'>
+				<p className="label-text-xs text-gray-600">{formatRelativeDate(his.createdAt as unknown as string ?? '')}{t('created-at-time')}</p>
+			    <span className="label-text-xs">{his.status?.name ?? ''}</span>
+				</div>
+			))}
+			
 		</div>
 	</div>
 

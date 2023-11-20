@@ -32,6 +32,13 @@ export const roomRouter = createTRPCRouter({
                 category: true,
                 status: true,
                 tags: true,
+                attachments: true,
+                lifeCycleHistoric: {
+                  include: {
+                    user: true,
+                    status: true
+                  }
+                },
                 userInteractions: true,
                 valueExtraField: {
                   include: {
@@ -64,6 +71,7 @@ export const roomRouter = createTRPCRouter({
                   include: {
                     idea: {
                       include: {
+                        attachments: true,
                         ideaInfo: true,
                         createdBy: true,
                         category: true,
@@ -111,12 +119,19 @@ export const roomRouter = createTRPCRouter({
             active: true
           },
           include: {
+            attachments: true,
             authors: true,
             createdBy: true,
             comments: true,
             category: true,
             status: true,
             tags: true,
+            lifeCycleHistoric: {
+              include: {
+                user: true,
+                status: true
+              }
+            },
             userInteractions: true,
             valueExtraField: {
               include: {

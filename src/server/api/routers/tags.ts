@@ -19,5 +19,5 @@ export const tagRouter = createTRPCRouter({
   }),
   
   delete: protectedProcedure.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.tags.delete({where: {id: input}})})
-}); 
+});
   
