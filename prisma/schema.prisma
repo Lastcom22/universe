@@ -177,17 +177,30 @@ model Idea {
   featured          Boolean              @default(false)
   managedSimilar    managedSimilarIdeas[]
   reportDuplicate   Boolean              @default(false)
-  mainIdeas         IdeasDuplicate[]     @relation("relatedIdea")
-  relatedIdeas      IdeasDuplicate[]     @relation("mainIdea")
+
+  mainIdea          IdeasDuplicate[]     @relation("mainIdea")
+  duplicateIdea     IdeasDuplicate[]     @relation("duplicateIdea")
+
+  similarIdeasA     SimilarityRelationship[] @relation("SimilarIdeasA")
+  similarIdeasB     SimilarityRelationship[] @relation("SimilarIdeasB")
+  
   active            Boolean              @default(true)
 }
 
+model SimilarityRelationship {
+  id      String    @id @default(cuid())
+  ideaA   Idea      @relation("SimilarIdeasA", fields: [ideaAId], references: [id])
+  ideaAId String
+  ideaB   Idea      @relation("SimilarIdeasB", fields: [ideaBId], references: [id])
+  ideaBId String
+}
+
 model IdeasDuplicate {
-  mainIdea        Idea @relation("mainIdea", fields: [mainIdeaId], references: [id])
-  mainIdeaId      String
-  relatedIdea     Idea @relation("relatedIdea", fields: [relatedIdeaId], references: [id])
-  relatedIdeaId   String
-  @@id([mainIdeaId, relatedIdeaId])
+  id                String        @id @default(cuid())
+  mainIdea          Idea          @relation("mainIdea", fields: [mainIdeaId], references: [id])
+  mainIdeaId        String
+  duplicateIdea     Idea          @relation("duplicateIdea", fields: [duplicateIdeaId], references: [id])
+  duplicateIdeaId   String
 }
 
 model managedSimilarIdeas {
@@ -196,7 +209,7 @@ model managedSimilarIdeas {
   idea            Idea      @relation(fields: [ideaId], references: [id])
   mainIdeaId      String
   userId          String
-  User            User       @relation(fields: [userId], references: [id])
+  User            User      @relation(fields: [userId], references: [id])
 }
 
 model IdeaToLanguage {

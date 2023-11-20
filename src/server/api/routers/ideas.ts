@@ -190,6 +190,24 @@ export const ideasRouter = createTRPCRouter({
             ideaExtraField: true
           }
         },
+        mainIdea: {
+          include: {
+            duplicateIdea: {
+              include: {
+                ideaInfo: true
+              }
+            }
+          }
+        },
+        duplicateIdea: {
+         include: {
+          mainIdea: {
+            include: {
+              ideaInfo: true
+            }
+          }
+         }
+        },
         managedSimilar: {
           include:{
             User: true

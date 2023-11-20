@@ -9,11 +9,21 @@ ALTER TABLE "Idea" DROP COLUMN "duplicate",
 ADD COLUMN     "reportDuplicate" BOOLEAN NOT NULL DEFAULT false;
 
 -- CreateTable
-CREATE TABLE "IdeasDuplicate" (
-    "mainIdeaId" TEXT NOT NULL,
-    "relatedIdeaId" TEXT NOT NULL,
+CREATE TABLE "SimilarityRelationship" (
+    "id" TEXT NOT NULL,
+    "ideaAId" TEXT NOT NULL,
+    "ideaBId" TEXT NOT NULL,
 
-    CONSTRAINT "IdeasDuplicate_pkey" PRIMARY KEY ("mainIdeaId","relatedIdeaId")
+    CONSTRAINT "SimilarityRelationship_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "IdeasDuplicate" (
+    "id" TEXT NOT NULL,
+    "mainIdeaId" TEXT NOT NULL,
+    "duplicateIdeaId" TEXT NOT NULL,
+
+    CONSTRAINT "IdeasDuplicate_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -27,10 +37,16 @@ CREATE TABLE "managedSimilarIdeas" (
 );
 
 -- AddForeignKey
+ALTER TABLE "SimilarityRelationship" ADD CONSTRAINT "SimilarityRelationship_ideaAId_fkey" FOREIGN KEY ("ideaAId") REFERENCES "Idea"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "SimilarityRelationship" ADD CONSTRAINT "SimilarityRelationship_ideaBId_fkey" FOREIGN KEY ("ideaBId") REFERENCES "Idea"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "IdeasDuplicate" ADD CONSTRAINT "IdeasDuplicate_mainIdeaId_fkey" FOREIGN KEY ("mainIdeaId") REFERENCES "Idea"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "IdeasDuplicate" ADD CONSTRAINT "IdeasDuplicate_relatedIdeaId_fkey" FOREIGN KEY ("relatedIdeaId") REFERENCES "Idea"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "IdeasDuplicate" ADD CONSTRAINT "IdeasDuplicate_duplicateIdeaId_fkey" FOREIGN KEY ("duplicateIdeaId") REFERENCES "Idea"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "managedSimilarIdeas" ADD CONSTRAINT "managedSimilarIdeas_ideaId_fkey" FOREIGN KEY ("ideaId") REFERENCES "Idea"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

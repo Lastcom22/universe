@@ -78,8 +78,6 @@ const ListIdeas = () => {
     sort
   });
 
-  console.log(data)
-  
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];

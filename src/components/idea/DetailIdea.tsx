@@ -13,6 +13,7 @@ import useOnMountEffect from '@/hooks/useOnMountEffect';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { useTranslations } from 'next-intl';
+import ViewSimilarsIdeas from '../ui-component/IdeasSimilars';
 
 const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
   const t = useTranslations('DetailIdea');
@@ -71,6 +72,9 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
         </div>
         <div>
           <IdeaComment idea={ideaData} />
+        </div>
+        <div>
+          <ViewSimilarsIdeas id={ideaData.id} />
         </div>
       </div>
     </>

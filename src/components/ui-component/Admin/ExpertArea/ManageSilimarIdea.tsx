@@ -26,6 +26,8 @@ import FileCopyIcon from '@mui/icons-material/FileCopy';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import withSnackbar from '@/hoc/withSnackbar';
 import { api } from '@/utils/api';
+import { useRouter } from 'next/router';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
@@ -42,18 +44,37 @@ type IdeaWhereInput = Prisma.IdeaWhereInput;
 const ManageSimilarIdeasModal = ({
   open,
   evaluatingIdea,
-  setOpen
+  setOpen,
+  getLanguageId
 }: {
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   updateIdea: (idea: FullIdea) => void;
-}) => {
+} & WithLanguageProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
 
   const t = useTranslations('AdminExpertArea.similarIdeas');
+  const router = useRouter();
+  const langId = getLanguageId();
+
+  const [ideasRelations, setIdeasRelations] = useState<string[]>([]);
+  const [ideasMains, setIdeasMains] = useState<string[]>([]);
+
+  const {
+    data: relatedRelationships,
+    isLoading: ideasSimilarityIsLoading,
+    refetch: refetchRelation
+  } = api.SimilarityRelationship.getRelationWithIdea.useQuery({
+    id: evaluatingIdea ?? ''
+  });
 
   const DeleteDuplicate = api.ideas.deleteManegerDuplicate.useMutation();
+  const SimilarityRelationship = api.SimilarityRelationship.create.useMutation();
+  const DeleteRelation = api.SimilarityRelationship.delete.useMutation();
+
+  const createDuplicationIdea = api.duplicateIdea.create.useMutation();
+  const DeleteMainAndDuplicate = api.duplicateIdea.delete.useMutation();
 
   const [expanded, setExpanded] = useState<string | false>(false);
 
@@ -68,7 +89,7 @@ const ManageSimilarIdeasModal = ({
       const searchCondition = {
         ideaInfo: {
           some: {
-            OR: [{ title: { contains: value } }, { description: { contains: value } }]
+            OR: [{ title: { contains: value.toLowerCase() } }, { description: { contains: value.toLowerCase() } }]
           }
         }
       };
@@ -78,37 +99,134 @@ const ManageSimilarIdeasModal = ({
     setFilters(newFilters);
   };
 
+  const relationshipsForIdea = relatedRelationships
+    ?.filter((relationship) => relationship.ideaAId === evaluatingIdea || relationship.ideaBId === evaluatingIdea)
+    .map((relationship) => {
+      const otherIdea = relationship.ideaAId === evaluatingIdea ? relationship.ideaB : relationship.ideaA;
+      const relatedRelationshipsId = relationship.id;
+      return { otherIdea, relatedRelationshipsId };
+    });
+
   const handleChangeAcord = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
     setExpanded(isExpanded ? panel : false);
   };
 
   const [ideas, totalIdeas] = isLoadingIdeas ? [[], 0] : ideasData ?? [[], 0];
-  console.log('test', data);
 
   const { data: ideaReport, isLoading: loadingReport } = api.ideas.get.useQuery({ id: data?.managedSimilar[0]?.mainIdeaId });
 
-
+  const FiterIdeas = ideas.slice(0, 2).filter((f) => f.id !== data?.id);
 
   const deleteReport = () => {
-    if (!data?.managedSimilar[0]?.id || !data?.id){
-       return;
+    if (!data?.managedSimilar[0]?.id || !data?.id) {
+      return;
     }
-    DeleteDuplicate
-    .mutateAsync({
-       id: data?.managedSimilar[0]?.id,
-       idIdea: data?.id
-     })
-     .then(() => {
-      refetch()
-     })
-     .catch((err) => {
-       console.log(err);
-     })
-     .finally(() => {
-      console.log('');
-     });
+    DeleteDuplicate.mutateAsync({
+      id: data?.managedSimilar[0]?.id,
+      idIdea: data?.id
+    })
+      .then(() => {
+        refetch();
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+      .finally(() => {
+        console.log('');
+      });
+  };
 
+  const HandelDeleteRelation = (id: string) => {
+    DeleteRelation.mutateAsync({
+      id: id
+    })
+      .then(() => {
+        refetchRelation();
+      })
+      .catch((err) => console.log(err));
+  };
+
+  const HandelDeleteMainAndDuplicate = (id: string) => {
+    DeleteMainAndDuplicate.mutateAsync({
+      id: id
+    })
+      .then(() => {
+        refetch();
+      })
+      .catch((err) => console.log(err));
+  };
+
+  const HandelClick = () => {
+    if (!ideasRelations || !data) {
+      return;
+    }
+
+    SimilarityRelationship.mutateAsync({
+      ideaBId: ideasRelations,
+      id: data.id
+    })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+      .finally(() => {
+        console.log('finally');
+      });
+
+    if (ideasMains && data) {
+      createDuplicationIdea
+        .mutateAsync({
+          mainIdea: ideasMains,
+          id: data.id
+        })
+        .then(() => {
+          router.reload();
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+        .finally(() => {
+          console.log('finally');
+        });
+    }
+  };
+
+  const onChangeActionDuplicate = (id: string) => {
+    if (ideasRelations.includes(id)) {
+      const filteredIds = ideasRelations.filter((existingId) => existingId !== id);
+      setIdeasRelations(filteredIds);
+    }
+
+    if (ideasMains.includes(id)) {
+      const filteredIds = ideasMains.filter((existingId) => existingId !== id);
+      setIdeasMains(filteredIds);
+    } else {
+      setIdeasMains([...ideasMains, id]);
+    }
+  };
+
+  const onChangeActionRelation = (id: string) => {
+    if (ideasMains.includes(id)) {
+      const filteredIds = ideasMains.filter((existingId) => existingId !== id);
+      setIdeasMains(filteredIds);
+    }
+
+    if (ideasRelations.includes(id)) {
+      const filteredIds = ideasRelations.filter((existingId) => existingId !== id);
+      setIdeasRelations(filteredIds);
+    } else {
+      setIdeasRelations([...ideasRelations, id]);
+    }
+  };
+
+  if (isLoading || ideasSimilarityIsLoading || loadingReport) {
+    return <>....</>;
   }
+
+  console.log('data', data);
+
   return (
     <Dialog
       open={open}
@@ -147,161 +265,263 @@ const ManageSimilarIdeasModal = ({
             <Button variant="outlined">{'ver idea'}</Button>
           </Link>
         </div>
-        <div className="my-5 border border-gray-300  p-9">
-          <div className="mb-4">
-            <h4 className="font-bold">{t('ManageIdeas')}</h4>
-          </div>
-          <Divider />
-          <div className="my-3">
-            <div className="my-3">
-              {ideaReport && (
-                <div className="my-8">
-                  <Accordion expanded={expanded === ideaReport.id} onChange={handleChangeAcord(ideaReport.id)}>
-                    <AccordionSummary aria-controls="panel1bh-content" id="panel1bh-header">
-                      <FormControlLabel
-                        value={ideaReport.id}
-                        control={<Radio />}
-                        label={
-                          <>
-                            <Typography>
-                              {ideaReport.ideaInfo[0]?.title ?? ''}
-                              <a href={`/ideas/${ideaReport.id}/view`}>
-                                <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
-                              </a>
-                            </Typography>
-                            <Typography fontSize={11}>
-                              {'reportado por '}
-                              <a
-                                href={`/users/${data?.managedSimilar[0]?.User.id ?? ''}/view`}
-                                className="text-blue-600 hover:text-secondary"
-                              >
-                                {data?.managedSimilar[0]?.User.name ?? ''}
-                              </a>
-                            </Typography>
-                          </>
-                        }
-                      />
-                      <div className="flex flex-grow items-center justify-end">
-                        <div>
-                          <Typography className="font-normal text-gray-600">{`${t('createArt')} ${new Date(
-                            ideaReport.createdAt
-                          ).toLocaleDateString()}`}</Typography>
+        <div className="my-5 border border-gray-300 p-9">
+          {(relationshipsForIdea && relationshipsForIdea?.length > 0) ||
+          (data?.mainIdea && data.mainIdea.length > 0) ||
+          (data?.duplicateIdea && data.duplicateIdea.length > 0) ? (
+            <div>
+              {relationshipsForIdea && relationshipsForIdea?.length > 0 && (
+                <div>
+                  <h3>ideas Relacionadas</h3>
+                  {relationshipsForIdea?.map((rel) => {
+                    const ideaInfo = rel.otherIdea.ideaInfo.find((i) => i.languageId === langId) ?? rel.otherIdea.ideaInfo[0];
+                    return (
+                      <div className="my-5" key={rel.otherIdea.id}>
+                        <a href={`/ideas/${rel.otherIdea.id}/view`} target="_blank" className="text-blue-500 hover:text-secondary">
+                          {ideaInfo?.title}
+                        </a>
+                        <div className="mt-3">
+                          <Button
+                            variant="contained"
+                            className="bg-white text-black"
+                            onClick={() => HandelDeleteRelation(rel.relatedRelationshipsId)}
+                          >
+                            <CloseIcon /> {'Descartar'}
+                          </Button>
                         </div>
                       </div>
-                    </AccordionSummary>
-                    <AccordionDetails className="flex justify-end">
-                      <div className="flex space-x-4">
-                        <Button variant="contained" className="bg-white text-black" onClick={deleteReport}>
-                          {'Descartar'}
-                        </Button>
-                        <Button variant="contained" className="bg-yellow-500 text-white">
-                          {t('markRelated')}
-                        </Button>
-                        <Button variant="contained" className="bg-red-500 text-white">
-                          {t('markPrincipal')}
-                        </Button>
-                      </div>
-                    </AccordionDetails>
-                  </Accordion>
+                    );
+                  })}
                 </div>
               )}
-              <Divider />
-            </div>
+              {data?.mainIdea && data.mainIdea.length > 0 && (
+                <div className="my-5">
+                  <h3>idea prinsipal de: </h3>
 
-            <p className="font-bold">{t('IsSimilarIdea')}</p>
-            <div className="flex w-full gap-0">
-              <InputText
-                className="my-0 p-3"
-                containerClassName="my-0 flex-1"
-                type="search"
-                placeholder="Search Idea"
-                id="search-idea-input"
-                onChange={(value) => handelChangeFilter(value)}
-              />
-              <IconButton className="mr-8" onClick={() => console.log('f?')}>
-                <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />{' '}
-              </IconButton>
+                  {data?.mainIdea?.map((main) => {
+                    const ideaInfoMain = main.duplicateIdea.ideaInfo.find((i) => i.languageId === langId) ?? main.duplicateIdea.ideaInfo[0];
+                    return (
+                      <div className="my-5" key={main.id}>
+                        <a href={`/ideas/${main.duplicateIdea.id}/view`} target="_blank" className="text-blue-500 hover:text-secondary">
+                          {ideaInfoMain?.title}
+                        </a>
+                        <div className="mt-3">
+                          <Button variant="contained" className="bg-white text-black" onClick={() => HandelDeleteMainAndDuplicate(main.id)}>
+                            <CloseIcon /> {'Descartar'}
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {data?.duplicateIdea && data.duplicateIdea.length > 0 && (
+                <div className="my-5">
+                  <h3>idea duplicada de: </h3>
+
+                  {data?.duplicateIdea?.map((duplicate) => {
+                    const ideaInfoDuplicate =
+                      duplicate.mainIdea.ideaInfo.find((i) => i.languageId === langId) ?? duplicate.mainIdea.ideaInfo[0];
+                    return (
+                      <div className="my-5" key={duplicate.id}>
+                        <a href={`/ideas/${duplicate.mainIdea.id}/view`} target="_blank" className="text-blue-500 hover:text-secondary">
+                          {ideaInfoDuplicate?.title}
+                        </a>
+                        <div className="mt-3">
+                          <Button
+                            variant="contained"
+                            className="bg-white text-black"
+                            onClick={() => HandelDeleteMainAndDuplicate(duplicate.id)}
+                          >
+                            <CloseIcon /> {'Descartar'}
+                          </Button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-            <Divider />
-            <div>
-              <RadioGroup aria-label={t('idea')} name={t('idea')}>
-                {totalIdeas > 0 &&
-                  ideas.slice(0, 2).map((idea) => (
-                    <div key={idea.id}>
-                      <Accordion expanded={expanded === idea.id} onChange={handleChangeAcord(idea.id)}>
+          ) : (
+            <>
+              <div className="mb-4">
+                <h4 className="font-bold">{t('ManageIdeas')}</h4>
+              </div>
+              <Divider />
+              <div className="my-3">
+                <div className="my-3">
+                  {ideaReport && (
+                    <div className="my-8">
+                      <Accordion expanded={expanded === ideaReport.id} onChange={handleChangeAcord(ideaReport.id)}>
                         <AccordionSummary aria-controls="panel1bh-content" id="panel1bh-header">
                           <FormControlLabel
-                            value={idea.id}
+                            value={ideaReport.id}
                             control={<Radio />}
                             label={
-                              <Typography>
-                                {idea.ideaInfo[0]?.title ?? ''}
-                                <a href={`/ideas/${idea.id}/view`}>
-                                  <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
-                                </a>
-                              </Typography>
+                              <>
+                                <Typography>
+                                  {ideasRelations.includes(ideaReport.id) && <FileCopyIcon fontSize="small" />}
+                                  {ideasMains.includes(ideaReport.id) && <ContentCopyIcon fontSize="small" />}
+                                  {ideaReport.ideaInfo[0]?.title ?? ''}
+                                  <a href={`/ideas/${ideaReport.id}/view`}>
+                                    <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
+                                  </a>
+                                </Typography>
+                                <Typography fontSize={11}>
+                                  {'reportado por '}
+                                  <a
+                                    href={`/users/${data?.managedSimilar[0]?.User.id ?? ''}/view`}
+                                    className="text-blue-600 hover:text-secondary"
+                                  >
+                                    {data?.managedSimilar[0]?.User.name ?? ''}
+                                  </a>
+                                </Typography>
+                              </>
                             }
                           />
                           <div className="flex flex-grow items-center justify-end">
                             <div>
                               <Typography className="font-normal text-gray-600">{`${t('createArt')} ${new Date(
-                                idea.createdAt
+                                ideaReport.createdAt
                               ).toLocaleDateString()}`}</Typography>
                             </div>
                           </div>
                         </AccordionSummary>
                         <AccordionDetails className="flex justify-end">
                           <div className="flex space-x-4">
-                            <Button variant="contained" className="bg-yellow-500 text-white">
-                              {t('markRelated')}
+                            <Button variant="contained" className="bg-white text-black" onClick={deleteReport}>
+                              {'Descartar'}
                             </Button>
-                            <Button variant="contained" className="bg-red-500 text-white">
-                              {t('markPrincipal')}
+                            <Button
+                              variant="contained"
+                              onClick={() => onChangeActionRelation(ideaReport.id)}
+                              className={ideasRelations.includes(ideaReport.id) ? 'bg-yellow-800 text-white' : 'bg-yellow-500 text-white'}
+                            >
+                              {ideasRelations.includes(ideaReport.id) ? t('UnmarkRelated') : t('markRelated')}
+                            </Button>
+                            <Button
+                              variant="contained"
+                              onClick={() => onChangeActionDuplicate(ideaReport.id)}
+                              className={ideasMains.includes(ideaReport.id) ? 'bg-red-900 text-white' : 'bg-red-500 text-white'}
+                            >
+                              {ideasMains.includes(ideaReport.id) ? t('UnmarkPrincipal') : t('markPrincipal')}
                             </Button>
                           </div>
                         </AccordionDetails>
                       </Accordion>
                     </div>
-                  ))}
-              </RadioGroup>
-            </div>
-            <Divider />
-            <div className="mt-4 rounded-lg bg-blue-100 p-4 text-sm">
-              <div className="mb-2 flex items-center">
-                <div className="mr-2">
-                  <CloseIcon />
+                  )}
+                  <Divider />
                 </div>
-                <div>
-                  <b>{t('DiscardSuggestion')}</b> {t('descDiscard')}
-                </div>
-              </div>
-              <div className="mb-2 flex items-center">
-                <div className="mr-2">
-                  <FileCopyIcon />
-                </div>
-                <div>
-                  <b>{t('MarkAsRelated')}</b>
-                  {t('descRelated')}
-                </div>
-              </div>
-              <div className="flex items-center">
-                <div className="mr-2">
-                  <ContentCopyIcon />
-                </div>
-                <div>
-                  <b>{t('MarkAsPrimary')}</b>
-                  {t('descPrimary')}
-                </div>
-              </div>
-            </div>
 
-            <div className="my-4 flex justify-between">
-              <h1></h1>
-              <Button variant="contained" className="bg-blue-500 text-white">
-                {t('btnConfrim')}
-              </Button>
-            </div>
-          </div>
+                <p className="font-bold">{t('IsSimilarIdea')}</p>
+                <div className="flex w-full gap-0">
+                  <InputText
+                    className="my-0 p-3"
+                    containerClassName="my-0 flex-1"
+                    type="search"
+                    placeholder="Search Idea"
+                    id="search-idea-input"
+                    onChange={(value) => handelChangeFilter(value)}
+                  />
+                  <IconButton className="mr-8" onClick={() => console.log('f?')}>
+                    <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />{' '}
+                  </IconButton>
+                </div>
+                <Divider />
+                <div>
+                  <RadioGroup aria-label={t('idea')} name={t('idea')}>
+                    {totalIdeas > 0 &&
+                      FiterIdeas.map((idea) => (
+                        <div key={idea.id}>
+                          <Accordion expanded={expanded === idea.id} onChange={handleChangeAcord(idea.id)}>
+                            <AccordionSummary aria-controls="panel1bh-content" id="panel1bh-header">
+                              <FormControlLabel
+                                value={idea.id}
+                                control={<Radio />}
+                                label={
+                                  <Typography>
+                                    {ideasRelations.includes(idea.id) && <FileCopyIcon fontSize="small" />}
+                                    {ideasMains.includes(idea.id) && <ContentCopyIcon fontSize="small" />}
+
+                                    {idea.ideaInfo[0]?.title ?? ''}
+                                    <a href={`/ideas/${idea.id}/view`}>
+                                      <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
+                                    </a>
+                                  </Typography>
+                                }
+                              />
+                              <div className="flex flex-grow items-center justify-end">
+                                <div>
+                                  <Typography className="font-normal text-gray-600">{`${t('createArt')} ${new Date(
+                                    idea.createdAt
+                                  ).toLocaleDateString()}`}</Typography>
+                                </div>
+                              </div>
+                            </AccordionSummary>
+                            <AccordionDetails className="flex justify-end">
+                              <div className="flex space-x-4">
+                                <Button
+                                  variant="contained"
+                                  className={ideasRelations.includes(idea.id) ? 'bg-yellow-800 text-white' : 'bg-yellow-500 text-white'}
+                                  onClick={() => onChangeActionRelation(idea.id)}
+                                >
+                                  {ideasRelations.includes(idea.id) ? t('UnmarkRelated') : t('markRelated')}
+                                </Button>
+                                <Button
+                                  variant="contained"
+                                  onClick={() => onChangeActionDuplicate(idea.id)}
+                                  className={ideasMains.includes(idea.id) ? 'bg-red-900 text-white' : 'bg-red-500 text-white'}
+                                >
+                                  {ideasMains.includes(idea.id) ? t('UnmarkPrincipal') : t('markPrincipal')}
+                                </Button>
+                              </div>
+                            </AccordionDetails>
+                          </Accordion>
+                        </div>
+                      ))}
+                  </RadioGroup>
+                </div>
+                <Divider />
+                <div className="mt-4 rounded-lg bg-blue-100 p-4 text-sm">
+                  <div className="mb-2 flex items-center">
+                    <div className="mr-2">
+                      <CloseIcon />
+                    </div>
+                    <div>
+                      <b>{t('DiscardSuggestion')}</b> {t('descDiscard')}
+                    </div>
+                  </div>
+                  <div className="mb-2 flex items-center">
+                    <div className="mr-2">
+                      <FileCopyIcon />
+                    </div>
+                    <div>
+                      <b>{t('MarkAsRelated')}</b>
+                      {t('descRelated')}
+                    </div>
+                  </div>
+                  <div className="flex items-center">
+                    <div className="mr-2">
+                      <ContentCopyIcon />
+                    </div>
+                    <div>
+                      <b>{t('MarkAsPrimary')}</b>
+                      {t('descPrimary')}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="my-4 flex justify-between">
+                  <h1></h1>
+                  <Button variant="contained" onClick={HandelClick} className="bg-blue-500 text-white">
+                    {t('btnConfrim')}
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
         </div>
         {isLoading ||
           (isLoadingIdeas && (
@@ -314,4 +534,4 @@ const ManageSimilarIdeasModal = ({
   );
 };
 
-export default withSnackbar(ManageSimilarIdeasModal);
+export default withSnackbar(withLanguage(ManageSimilarIdeasModal));

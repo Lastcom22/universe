@@ -40,10 +40,8 @@ const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
 
   const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
 
-  const [loading, setLoading] = useState(false);
 
   const setDuplicate = () => {
-    setLoading(true)
     markAsDuplicate
       .mutateAsync({
         id: ideaReportId,
@@ -57,9 +55,6 @@ const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
       .catch((err) => {
         console.log(err);
       })
-      .finally(() => {
-        setLoading(false);
-      });
   };
 
   const handelChangeFilter = (value: string) => {
