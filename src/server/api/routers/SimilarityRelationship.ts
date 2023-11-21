@@ -67,6 +67,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
         ideaA: {
           include:{
             category: true,
+            attachments: true,
             status: true,
             comments: {
               where: {
@@ -87,6 +88,12 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
             createdBy: true,
             authors: true,
             tags: true,
+            lifeCycleHistoric: {
+              include: {
+                user: true,
+                status: true
+              }
+            },
             ideaInfo: {
               include: {
                 language: true
@@ -97,6 +104,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
         ideaB: {
           include:{
             category: true,
+            attachments: true,
             status: true,
             comments: {
               where: {
@@ -117,6 +125,12 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
             createdBy: true,
             authors: true,
             tags: true,
+            lifeCycleHistoric: {
+              include: {
+                user: true,
+                status: true
+              }
+            },
             ideaInfo: {
               include: {
                 language: true

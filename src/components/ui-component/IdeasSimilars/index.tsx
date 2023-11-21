@@ -1,7 +1,11 @@
 import { api } from '@/utils/api';
 import IdeaComponent from '@/components/ui-component/Idea';
+import { useTranslations } from 'next-intl';
 
 const ViewSimilarsIdeas = ({ id }: { id: string }) => {
+
+  const t = useTranslations('IdeaDetail');
+
   const { data: relatedRelationships, isLoading: ideasSimilarityIsLoading } = api.SimilarityRelationship.getRelationWithIdea.useQuery({
     id: id
   });
@@ -21,7 +25,7 @@ const ViewSimilarsIdeas = ({ id }: { id: string }) => {
 
   return (
     <>
-  {relationshipsForIdea.length > 0 && <h2 className='mb-16'>Ideas relacionadas</h2>}
+  {relationshipsForIdea.length > 0 && <h2 className='mb-16'>{t('titleViewSimilarIdea')}</h2>}
     <div className="w-full grid grid-cols-1 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0 gap-x-4 gap-y-12">
       {relationshipsForIdea.map((idea) => (
         <div key={idea.id}>

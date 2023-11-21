@@ -701,6 +701,7 @@
     "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "IdeaDetail": {
+    "titleViewSimilarIdea": "Related ideas",
     "ideaDuplicate": "This idea has been marked as duplicate of",
     "mainIdea": "This idea has several duplicates",
     "duplicated": "Report as duplicate",
