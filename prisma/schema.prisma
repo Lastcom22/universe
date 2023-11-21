@@ -77,6 +77,8 @@ model User {
   managedSimilar    managedSimilarIdeas[]
   ideaLogs         IdeaLog[]
   rankings         Ranking[]
+  CycleHistoric    LifeCycleHistoric[]
+  CategoryHistoric CategoryHistoric[]
 
   objectLogs                ObjectLog[]
 }
@@ -135,8 +137,10 @@ model LifeCycleHistoric {
   ideaId    String
   createdAt DateTime  @default(now())
   userId    String
+  user      User      @relation(fields: [userId], references: [id])
   idea      Idea      @relation(fields: [ideaId], references: [id])
   status    LifeCycle @relation(fields: [statusId], references: [id])
+  comment   String?
 }
 
 model Idea {
@@ -156,7 +160,7 @@ model Idea {
   state             IdeaState           @default(DRAFT)
   totalVotes        Int                 @default(0)
   languageId        String
-  attachments       String[]
+  attachments       AttachmentIdea[]
   comments          Comment[]
   category          Category            @relation(fields: [categoryId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
@@ -167,11 +171,15 @@ model Idea {
   ideaToContest     IdeaToContest[]
   userInteractions  IdeaToUser[]
   lifeCycleHistoric LifeCycleHistoric[]
+  CategoryHistoric  CategoryHistoric[]
   tags              IdeaTag[]           @relation("IdeaToIdeaTag")
   authors           User[]              @relation("ideaAuthors")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
   valueExtraField   ValueExtraField[]
+  tagId             String? 
+  tag               Tags?               @relation(fields: [tagId], references: [id])
+  ROI               String?
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
   featured          Boolean              @default(false)
@@ -210,6 +218,21 @@ model managedSimilarIdeas {
   mainIdeaId      String
   userId          String
   User            User      @relation(fields: [userId], references: [id])
+}
+
+model AttachmentIdea {
+  id String @id @default(cuid())
+
+  name String
+  size String
+  type String
+  path String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  ideaId String
+  idea   Idea @relation(fields: [ideaId], references: [id])
 }
 
 model IdeaToLanguage {
@@ -252,6 +275,8 @@ model Comment {
   idea   Idea   @relation(fields: [ideaId], references: [id])
 
   type String @default("IDEA")
+
+  revisions    ExpertAnswer[]
 
   createdAt DateTime @default(now())
   active            Boolean             @default(true)
@@ -348,8 +373,20 @@ model Category {
   ideas            Idea[]
   contests         Contest[]
   rooms            Room[]
+  CategoryHistoric CategoryHistoric[]
   users            User[]
-  active            Boolean             @default(true)
+  active           Boolean             @default(true)
+}
+
+model CategoryHistoric {
+  id          String    @id @default(cuid())
+  categoryId  String
+  ideaId      String
+  createdAt   DateTime  @default(now())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  idea        Idea      @relation(fields: [ideaId], references: [id])
+  category    Category  @relation(fields: [categoryId], references: [id])
 }
 
 model Room {
@@ -469,9 +506,12 @@ model Countries {
 }
 
 model Tags {
-  id    String @id @default(cuid())
-  name  String
-  color String
+  id        String @id @default(cuid())
+  name      String
+  color     String
+  ideas     Idea[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
 }
 
 model Karma {
@@ -1031,10 +1071,13 @@ model ExpertAnswer {
   user   User   @relation(fields: [userId], references: [id])
 
   // these are helpers to speed up filtering
-  type   ExpertFormType
+  type   ExpertFormType 
   formId String
+
+  commentId    String
+  comment      Comment   @relation(fields: [commentId], references: [id])
 
   createdAt DateTime @default(now())
 
-  @@id([expertFieldId, userId])
+  @@id([ideaId, userId, expertFieldId])
 }

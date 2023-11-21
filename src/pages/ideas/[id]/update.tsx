@@ -33,6 +33,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       status: true,
       comments: true,
       tags: true,
+      attachments: true,
       userInteractions: true,
       valueExtraField: {
         include: {
@@ -82,6 +83,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }),
         comments: ideaDb.comments.map((x) => {
           return { ...x, createdAt: x.createdAt.getTime() };
+        }),
+        attachments: ideaDb.attachments.map((att)=> {
+          return {
+            ...att,
+            createdAt: att.createdAt.getTime(), 
+            updatedAt: att.updatedAt.getTime(), 
+          }
         })
       }
     }

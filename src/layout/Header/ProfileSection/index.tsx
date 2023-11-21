@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
-import { Avatar, ClickAwayListener, Collapse, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
+import { Avatar, ClickAwayListener, Badge,type BadgeProps, Collapse, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -12,6 +12,13 @@ import WidgetNotificationList from '@/components/notification/WidgetListNotifica
 import { useTranslations } from 'next-intl';
 //import { type NotificationUser } from '@prisma/client';// delete
 import { api } from '@/utils/api';
+import styled from '@emotion/styled';
+
+const StyledBadge = styled(Badge)<BadgeProps>(() => ({
+  '& .MuiBadge-badge': {
+    backgroundColor: '#ce3e13',
+  },
+}));
 
 const ProfileSection = () => {
   const t = useTranslations('Header');
@@ -64,14 +71,15 @@ const ProfileSection = () => {
     <>
       <div className="relative w-max">
         <div className="absolute right-0 pt-4 pr-2 sm:top-0 bottom-2">
+        <StyledBadge badgeContent={notificationsCount} color="primary" overlap="circular">
           <FontAwesomeIcon
             icon={faBell as IconProp}
             className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
             onClick={OnclickNotifications}
             size="lg"
           />
+          </StyledBadge>
           <>
-            {notificationsCount > 0 && (<div className="absolute top-4 left-5 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>)}
             <Collapse
               orientation="vertical"
               in={openNotifications}

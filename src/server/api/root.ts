@@ -12,6 +12,7 @@ import { coutriesRouter } from "./routers/countries";
 import { languageRouter } from "./routers/languages";
 import { tagRouter } from "./routers/tags"
 import { IdeaTagRouter } from "./routers/ideaTags";
+import { tagToIdeaRouter } from "./routers/tagsToIdea";
 import { followsRouter } from "./routers/follows";
 import { ideaSubscriptionRouter } from "./routers/ideaSubscriptions"
 import { contestRouter } from "./routers/contests"
@@ -60,6 +61,7 @@ export const appRouter = createTRPCRouter({
   pages: pageRouter,
   countries: coutriesRouter,
   userDetails: userDetailsRouter,
+  tagToIdea: tagToIdeaRouter,
   ideaExtraField: ideaExtraFieldRouter,
   valueExtraField: valueExtraFieldRouter,
   userExtraField: userExtraFieldRouter,

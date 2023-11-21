@@ -43,6 +43,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
+      attachments: true,
       ideaInfo: {
         include: {
           language: true
@@ -75,6 +76,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ...idea,
         createdAt: idea.createdAt.getTime(),
         updatedAt: idea.updatedAt.getTime(),
+        attachments: idea.attachments.map((att)=> {
+          return {
+            ...att,
+            createdAt: att.createdAt.getTime(), 
+            updatedAt: att.updatedAt.getTime(), 
+          }
+        }),
         createdBy: {
           ...idea.createdBy,
           createdAt: idea.createdAt.getTime(),

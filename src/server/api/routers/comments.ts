@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import createNotification from '@/utils/notifications/createNotifications'
+import createNotification from '@/utils/notifications/createNotifications';
 import { NotificationCode } from '@prisma/client';
 
 export const commentRouter = createTRPCRouter({
@@ -39,7 +39,8 @@ export const commentRouter = createTRPCRouter({
         }),
         ctx.prisma.comment.count({
           where: {
-            ideaId: input.ideaId
+            ideaId: input.ideaId,
+            type: 'IDEA'
           }
         })
       ]);
@@ -52,6 +53,7 @@ export const commentRouter = createTRPCRouter({
       include: {
         idea: {
           include: {
+            attachments: true,
             category: true,
             authors: true,
             tags: true,
@@ -63,21 +65,23 @@ export const commentRouter = createTRPCRouter({
     });
   }),
 
-  getCommentsByType: protectedProcedure.input(z.object({type: z.enum(['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION']) })).query(async ({ ctx, input }) => {
-    const { type } = input;
+  getCommentsByType: protectedProcedure
+    .input(z.object({ type: z.enum(['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION']) }))
+    .query(async ({ ctx, input }) => {
+      const { type } = input;
 
-    const comments = await ctx.prisma.comment.findMany({
-      where: {
-        type: type
-      },
-      include: {
-        idea: true,
-        user: true
-      }
-    });
+      const comments = await ctx.prisma.comment.findMany({
+        where: {
+          type: type
+        },
+        include: {
+          idea: true,
+          user: true
+        }
+      });
 
-    return comments;
-  }),
+      return comments;
+    }),
 
   create: protectedProcedure
     .input(
@@ -106,6 +110,7 @@ export const commentRouter = createTRPCRouter({
         const comment = await tx.comment.create({
           data: {
             ...data,
+            type: type,
             user: {
               connect: {
                 id: userId
@@ -120,7 +125,7 @@ export const commentRouter = createTRPCRouter({
         });
 
         if (idea.createdById !== ctx.session.user.id) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile')
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile');
         }
         await createObjectLog({
           tx: tx,
@@ -129,20 +134,20 @@ export const commentRouter = createTRPCRouter({
           objectId: comment.id,
           objectType: 'Comment',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
 
-        if(userId !== idea.createdById){
+        if (userId !== idea.createdById) {
           await createNotification({
             tx: tx,
             notificationCodes: [input.isContribution ? NotificationCode.ReceiveContributionOnIdea : NotificationCode.ReceiveCommentOnIdea],
             objectId: ideaId,
             usersID: [idea.createdById],
             ofUsers: userId,
-            objectType: "idea"
-          })
+            objectType: 'idea'
+          });
         }
 
-        return tx.idea.update({
+        const countComment = await tx.idea.update({
           data: {
             totalComments: idea.totalComments + 1
           },
@@ -150,6 +155,12 @@ export const commentRouter = createTRPCRouter({
             id: ideaId
           }
         });
+
+        if (input.type === 'REVISION') {
+          return comment;
+        } else {
+          return countComment;
+        }
       });
     }),
   delete: protectedProcedure
@@ -185,7 +196,7 @@ export const commentRouter = createTRPCRouter({
           objectId: commentId,
           objectType: 'Comment',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
 
         return tx.idea.update({
           data: {
@@ -209,10 +220,9 @@ export const commentRouter = createTRPCRouter({
       const { commentId, commentUserId, ideaUserId } = input;
 
       return ctx.prisma.$transaction(async (tx) => {
-
         // if the contribution is written by s/else and is my idea
         if (commentUserId !== ideaUserId && ideaUserId === ctx.session.user.id) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-ignore-other-contribution')
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-ignore-other-contribution');
         }
 
         return ctx.prisma.comment.update({

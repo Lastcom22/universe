@@ -119,19 +119,22 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           </div>
         </div>
 
-        {idea.attachments.length !== 0 && (
-          <div className="mt-20 w-1/3">
+        {idea.attachments?.length !== 0 && (
+          <div className="mt-20">
             <h2 className="mb-2">{t('attachments')}</h2>
-            {idea.attachments.map((attachment: string, index: number) => {
+            <div className='flex gap-3'>
+            {idea.attachments.map((attachment, index: number) => {
               return (
-                <div key={index} className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
+                <div key={index} className="rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
                   <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
-                  <Link href={attachment} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
-                    {t("name-attachments")} {index + 1}
+                  <Link href={attachment.path} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
+                   {attachment.name}
                   </Link>
                 </div>
               );
             })}
+            </div>
+           
           </div>
         )}
 

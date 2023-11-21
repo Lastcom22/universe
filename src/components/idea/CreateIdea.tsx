@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
@@ -34,6 +36,13 @@ interface ExtraFieldsCreate {
   type: ExtraFieldType;
 }
 
+type attachment = {
+      path: string;
+      name: string;
+      size: string;
+      type: string;
+}
+
 const CreateIdea = ({
   contestId,
   toggleToast,
@@ -51,7 +60,7 @@ const CreateIdea = ({
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
-  const { data: tagData } = api.tag.getAll.useQuery();
+  const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
@@ -134,8 +143,8 @@ const CreateIdea = ({
   }
 
   const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
+    setLoading(true);
     let imageUrl = '';
-    let attachmentUrls: string[] = [];
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
     if (category === '' || languageId === '' || languageInputs[0]?.info.title === undefined) {
@@ -149,20 +158,40 @@ const CreateIdea = ({
           await uploadFn(image, () => {
             withImageSuccess = false;
             toggleToast(t('upload_image_error'));
+            setLoading(false);
           })
         )[0] ?? '';
     }
 
+    let processedFiles: attachment[] = [];
+
     if (attachment && attachment.length > 0) {
-      attachmentUrls = await uploadFn(attachment, () => {
-        withAttachmentSuccess = false;
-        toggleToast(t('upload_attachments_error'));
+      const processedFilesPromises = attachment.map(async (file, index) => {
+          
+        const dataUpload: File[] = [attachment[index]!]
+        
+        const processedFile = {
+          path: '',
+          name: file?.name ?? '',
+          size: `${file?.size ?? ''}`,
+          type: file?.type ?? ''
+        };
+    
+        processedFile.path = (
+          await uploadFn(dataUpload, () => {
+            withAttachmentSuccess = false;
+            console.log('error al subir archivos');
+          })
+        )[index] ?? '';
+    
+        return processedFile;
       });
+    
+      processedFiles = await Promise.all(processedFilesPromises);
     }
 
     if (withImageSuccess && withAttachmentSuccess) {
       createIdeaMutation.reset();
-      setLoading(true);
       await createIdeaMutation
         .mutateAsync({
           categoryId: category,
@@ -173,7 +202,7 @@ const CreateIdea = ({
           authors: autoCompleteValueAuthor.map((x) => x.id),
           image: imageUrl,
           roomId: roomId,
-          attachments: attachmentUrls,
+          attachments: processedFiles,
           listExtraFields: extraField.map((field) => {
             return {
               ideaExtraFieldId: field.ideaExtraFieldId,

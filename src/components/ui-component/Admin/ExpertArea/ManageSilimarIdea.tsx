@@ -38,6 +38,7 @@ import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import type { Prisma } from '@prisma/client';
 import type { FilterType } from '@/components/idea/ListIdeas';
 import { useState } from 'react';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
@@ -55,6 +56,8 @@ const ManageSimilarIdeasModal = ({
   updateIdea: (idea: FullIdea) => void;
 } & WithLanguageProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
+
+  const LanguageId = getLanguageId();
 
   const t = useTranslations('AdminExpertArea.similarIdeas');
   const router = useRouter();

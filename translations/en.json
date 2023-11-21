@@ -719,12 +719,17 @@
   "IdeaLifeCycle": {
     "created-at-title": "Life cycle state",
     "created-at-since": "",
-    "created-at-months": "months ago idea marked as"
+    "created-at-time": " ago idea marked as"
   },
   "IdeaEvaluations": {
     "button-average-score": "Average score",
     "title-evaluation-viability": "Viability evaluation",
+    "average_tech_revision":"Average tech score: ",
+    "average_viability_revision": "Average viability score: ",
     "title-evaluation-technical": "Technical evaluation",
+    "total_score":"Total Score",
+    "invalid_idea":"Invalid idea",
+    "comment":"Comment: ",
     "no-evaluations": "No evaluations yet"
   },
   "IdeaTags": {
@@ -738,6 +743,7 @@
     "comment-placeholder": "My opinion on the idea is....",
     "comment-send": "Send comment",
     "comment-title": "Comments",
+    "comment-Expert": "Expert comments",
     "contribution-info-additional": "Tips for a good contribution: Contribute suggestions for improvement in a clear and concrete way. You can also suggest possible applications of the idea to other areas or sectors.",
     "contribution-info": "The contribution is a relevant input on the content of the idea to improve it and increase its value. The author of the idea will review your contribution and can validate it so that it is displayed in a prominent way. If accepted, you will receive recognition as a contributor",
     "contribution-placeholder": "My contribution to the idea is....",
@@ -1466,6 +1472,7 @@
     }
   },
   "AdminExpertArea": {
+    "comment": "Comment: ",
     "similarIdeas": {
       "btncancel": "Cancel",
       "ideasRelated": "Related ideas",
@@ -1520,12 +1527,16 @@
     "answers": "Answers",
     "status": "Status",
     "general_module": {
+      "titleROI": "Return on Investment (ROI, €)",
+      "DecROI": "Enter the estimated or real economic value (€) that the idea would generate",
       "description-Categories": "You can change the category of the idea",
       "description-status": "Evolve the idea in its life cycle",
       "comment": "Add a comment",
       "placeholderComment": "Write your comment here...",
       "descriptionComment": "Add a comment to your status change assessment. Comments in the initial status of Received will not be recorded, it is It is necessary to evolve the status of the contribution to include a comment.",
       "tags": "Tags",
+      "Tag": "Tag",
+      "tagDesc": "You can add a tag to the idea",
       "descriptionTags": "Press enter after adding",
       "subtitleTags": "Add keywords, separated by commas, to make it easier to find your idea.",
       "extrafield": "Test idea extra field"
@@ -1541,6 +1552,7 @@
       "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
     },
     "commentHistoric": {
+      "commentsExpert": "State change comment",
       "commentsUser": "Comment the Users",
       "Comments": "New comment",
       "placeholderComment": "Write your comment here...",
@@ -1552,10 +1564,12 @@
       "time2": "day ago",
       "title": "History of idea management",
       "historicCategory": "Historical categories",
+      "historicategoryChange": "The idea was changed to the category", 
       "descripciónCategory": "The idea was created by the author within the category",
-      "by": "by",
+      "by": "by ",
       "titleStatus": "Historical lifecycle state changes",
-      "descripciónStatus": "The idea was marked as"
+      "descripciónStatus": "The idea was marked as",
+      "descripCreate": "The idea was created and the status was assigned"
     },
     "grid": {
       "title": "Title",

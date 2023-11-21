@@ -67,7 +67,7 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
             checkPermission={checkPermission}
           />
         </div>
-        <div className="mt-24">
+        <div className="mt-2">
           <IdeaEvaluations idea={ideaData} />
         </div>
         <div>
