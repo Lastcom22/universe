@@ -39,6 +39,7 @@ export const commentRouter = createTRPCRouter({
         }),
         ctx.prisma.comment.count({
           where: {
+            active: true,
             ideaId: input.ideaId,
             type: 'IDEA'
           }
@@ -182,7 +183,7 @@ export const commentRouter = createTRPCRouter({
 
         await tx.comment.update({
           data: {
-            active: true
+            active: false
           },
           where: {
             id: commentId
