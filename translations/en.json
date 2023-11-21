@@ -702,6 +702,7 @@
   },
   "IdeaDetail": {
     "ideaDuplicate": "This idea has been marked as duplicate of",
+    "mainIdea": "This idea has several duplicates",
     "duplicated": "Report as duplicate",
     "inappropriate": "Denounce as inappropriate",
     "title": "Title",
