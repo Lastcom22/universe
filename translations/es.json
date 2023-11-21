@@ -704,6 +704,7 @@
     "message": "Lo sentimos, no estás autorizado para ver la página que estás buscando."
   },
   "IdeaDetail": {
+    "titleViewSimilarIdea": "Ideas relacionadas",
     "ideaDuplicate": "Esta idea ha sido marcada como duplicada de",
     "mainIdea": "Esta idea tiene varias duplicadas",
     "duplicated": "Reportar como duplicada",
