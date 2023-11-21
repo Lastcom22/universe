@@ -64,7 +64,7 @@ const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
       const searchCondition = {
         ideaInfo: {
           some: {
-            OR: [{ title: { contains: value.toLowerCase() } }, { description: { contains: value.toLowerCase() } }]
+            OR: [{ title: { contains: value, mode: 'insensitive' as const } }, { description: { contains: value, mode: 'insensitive' as const } }]
           }
         }
       };

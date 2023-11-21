@@ -26,8 +26,6 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
 
-
-
   // if (!contestData) {
   //   return null;
   // }

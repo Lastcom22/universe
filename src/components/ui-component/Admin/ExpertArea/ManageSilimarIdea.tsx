@@ -31,6 +31,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
+import parse from 'html-react-parser';
 import InputText from '../../InputText';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
@@ -38,6 +39,7 @@ import type { Prisma } from '@prisma/client';
 import type { FilterType } from '@/components/idea/ListIdeas';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
@@ -89,7 +91,10 @@ const ManageSimilarIdeasModal = ({
       const searchCondition = {
         ideaInfo: {
           some: {
-            OR: [{ title: { contains: value.toLowerCase() } }, { description: { contains: value.toLowerCase() } }]
+            OR: [
+              { title: { contains: value, mode: 'insensitive' as const } },
+              { description: { contains: value, mode: 'insensitive' as const } }
+            ]
           }
         }
       };
@@ -115,7 +120,7 @@ const ManageSimilarIdeasModal = ({
 
   const { data: ideaReport, isLoading: loadingReport } = api.ideas.get.useQuery({ id: data?.managedSimilar[0]?.mainIdeaId });
 
-  const FiterIdeas = ideas.slice(0, 2).filter((f) => f.id !== data?.id);
+  const FiterIdeas = ideas.filter((f) => f.id !== data?.id);
 
   const deleteReport = () => {
     if (!data?.managedSimilar[0]?.id || !data?.id) {
@@ -225,8 +230,6 @@ const ManageSimilarIdeasModal = ({
     return <>....</>;
   }
 
-  console.log('data', data);
-
   return (
     <Dialog
       open={open}
@@ -238,7 +241,7 @@ const ManageSimilarIdeasModal = ({
       }}
     >
       <DialogTitle sx={{ m: 0, p: 2 }}>
-        {data?.ideaInfo.map((info) => info.title) ?? ''}
+        {data?.ideaInfo.find((info) => info.languageId === langId)?.title ?? data?.ideaInfo[0]?.title ?? ''}
         <IconButton
           aria-label="close"
           onClick={() => {
@@ -255,14 +258,22 @@ const ManageSimilarIdeasModal = ({
       </DialogTitle>
       <Divider />
       <DialogContent>
+        {data?.image && (
+          <div className="mr-4 w-1/2">
+            <Image src={data?.image ?? ''} width={500} height={700} alt="error" />
+          </div>
+        )}
         <div className="mb-5 rounded p-4 shadow-md">
           <b>{t('content')} </b>
-          <div className="line-clamp-3 max-h-20 overflow-hidden"> {data?.ideaInfo.map((info) => info.description) ?? ''}</div>
+          <div className="line-clamp-3 max-h-20 overflow-hidden">
+            {' '}
+            {parse(data?.ideaInfo.find((info) => info.languageId === langId)?.description ?? data?.ideaInfo[0]?.description ?? '')}
+          </div>
         </div>
         <Divider />
         <div className="mt-3 flex justify-end">
           <Link href={`/ideas/${data?.id ?? ''}/view`} target="_blank">
-            <Button variant="outlined">{'ver idea'}</Button>
+            <Button variant="outlined">{t('viewIdea')}</Button>
           </Link>
         </div>
         <div className="my-5 border border-gray-300 p-9">
@@ -272,7 +283,7 @@ const ManageSimilarIdeasModal = ({
             <div>
               {relationshipsForIdea && relationshipsForIdea?.length > 0 && (
                 <div>
-                  <h3>ideas Relacionadas</h3>
+                  <h3>{t('ideasRelated')}</h3>
                   {relationshipsForIdea?.map((rel) => {
                     const ideaInfo = rel.otherIdea.ideaInfo.find((i) => i.languageId === langId) ?? rel.otherIdea.ideaInfo[0];
                     return (
@@ -286,7 +297,7 @@ const ManageSimilarIdeasModal = ({
                             className="bg-white text-black"
                             onClick={() => HandelDeleteRelation(rel.relatedRelationshipsId)}
                           >
-                            <CloseIcon /> {'Descartar'}
+                            <CloseIcon /> {t('btncancel')}
                           </Button>
                         </div>
                       </div>
@@ -296,7 +307,7 @@ const ManageSimilarIdeasModal = ({
               )}
               {data?.mainIdea && data.mainIdea.length > 0 && (
                 <div className="my-5">
-                  <h3>idea prinsipal de: </h3>
+                  <h3>{t('ideaMain')} </h3>
 
                   {data?.mainIdea?.map((main) => {
                     const ideaInfoMain = main.duplicateIdea.ideaInfo.find((i) => i.languageId === langId) ?? main.duplicateIdea.ideaInfo[0];
@@ -307,7 +318,7 @@ const ManageSimilarIdeasModal = ({
                         </a>
                         <div className="mt-3">
                           <Button variant="contained" className="bg-white text-black" onClick={() => HandelDeleteMainAndDuplicate(main.id)}>
-                            <CloseIcon /> {'Descartar'}
+                            <CloseIcon /> {t('btncancel')}
                           </Button>
                         </div>
                       </div>
@@ -318,7 +329,7 @@ const ManageSimilarIdeasModal = ({
 
               {data?.duplicateIdea && data.duplicateIdea.length > 0 && (
                 <div className="my-5">
-                  <h3>idea duplicada de: </h3>
+                  <h3>{t('ideaDuplicate')} </h3>
 
                   {data?.duplicateIdea?.map((duplicate) => {
                     const ideaInfoDuplicate =
@@ -334,7 +345,7 @@ const ManageSimilarIdeasModal = ({
                             className="bg-white text-black"
                             onClick={() => HandelDeleteMainAndDuplicate(duplicate.id)}
                           >
-                            <CloseIcon /> {'Descartar'}
+                            <CloseIcon /> {t('btncancel')}
                           </Button>
                         </div>
                       </div>
@@ -369,7 +380,7 @@ const ManageSimilarIdeasModal = ({
                                   </a>
                                 </Typography>
                                 <Typography fontSize={11}>
-                                  {'reportado por '}
+                                  {t('reportBy')}
                                   <a
                                     href={`/users/${data?.managedSimilar[0]?.User.id ?? ''}/view`}
                                     className="text-blue-600 hover:text-secondary"
@@ -391,7 +402,7 @@ const ManageSimilarIdeasModal = ({
                         <AccordionDetails className="flex justify-end">
                           <div className="flex space-x-4">
                             <Button variant="contained" className="bg-white text-black" onClick={deleteReport}>
-                              {'Descartar'}
+                              {t('btncancel')}
                             </Button>
                             <Button
                               variant="contained"
@@ -425,15 +436,15 @@ const ManageSimilarIdeasModal = ({
                     id="search-idea-input"
                     onChange={(value) => handelChangeFilter(value)}
                   />
-                  <IconButton className="mr-8" onClick={() => console.log('f?')}>
-                    <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />{' '}
+                  <IconButton className="mr-8">
+                    <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />
                   </IconButton>
                 </div>
                 <Divider />
                 <div>
                   <RadioGroup aria-label={t('idea')} name={t('idea')}>
                     {totalIdeas > 0 &&
-                      FiterIdeas.map((idea) => (
+                      FiterIdeas.slice(0, 2).map((idea) => (
                         <div key={idea.id}>
                           <Accordion expanded={expanded === idea.id} onChange={handleChangeAcord(idea.id)}>
                             <AccordionSummary aria-controls="panel1bh-content" id="panel1bh-header">

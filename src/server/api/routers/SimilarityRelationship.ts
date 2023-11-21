@@ -11,6 +11,26 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
   )
   .mutation(async ({ ctx, input }) => {
     const { ideaBId, id } = input;
+   const maneged = await ctx.prisma.managedSimilarIdeas.findFirst({
+      where:{
+        ideaId: id
+      }
+    })
+    if (maneged){
+      await ctx.prisma.managedSimilarIdeas.delete({
+        where: {
+          id: maneged.id
+        }
+      })
+      await ctx.prisma.idea.update({
+        where: {
+          id: maneged.ideaId
+        },
+        data: {
+          reportDuplicate: false
+        }
+      })
+    }
     const relationshipCreationPromises = ideaBId.map((idB) => {
       return ctx.prisma.similarityRelationship.create({
         data: {

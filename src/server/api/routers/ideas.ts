@@ -50,12 +50,14 @@ export const ideasRouter = createTRPCRouter({
                               z.object({
                                 title: z
                                   .object({
-                                    contains: z.string().toLowerCase().optional(),
+                                    contains: z.string().optional(),
+                                    mode: z.literal('insensitive')
                                   })
                                   .optional(),
                                 description: z
                                   .object({
-                                    contains: z.string().toLowerCase().optional(),
+                                    contains: z.string().optional(),
+                                    mode: z.literal('insensitive')
                                   })
                                   .optional()
                               })
@@ -308,6 +310,24 @@ export const ideasRouter = createTRPCRouter({
         id: input.id
       },
       include: {
+        mainIdea: {
+          include: {
+            duplicateIdea: {
+              include: {
+                ideaInfo: true
+              }
+            },
+          }
+        },
+         duplicateIdea:{
+          include: {
+            mainIdea: {
+              include: {
+                ideaInfo: true
+              }
+            },
+          }
+         },
         category: true,
         status: true,
         comments: {
