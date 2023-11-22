@@ -84,8 +84,8 @@ type Filter = {
     translations?: {
       some: {
         OR?: {
-          title?: { contains?: string };
-          body?: { contains?: string };
+          title?: { contains?: string; mode: 'insensitive' };
+          body?: { contains?: string; mode: 'insensitive' };
         }[];
       };
     };
@@ -166,7 +166,7 @@ const RepositoryView = ({
     if (filtersSearch) {
       cumulativeFilter.AND.push({
         translations: {
-          some: { OR: [{ title: { contains: filtersSearch.toLowerCase() } }, { body: { contains: filtersSearch.toLowerCase() } }] }
+          some: { OR: [{ title: { contains: filtersSearch, mode: 'insensitive' as const} }, { body: { contains: filtersSearch, mode: 'insensitive' as const } }] }
         }
       });
     }

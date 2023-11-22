@@ -33,6 +33,8 @@ import { karmaRouter } from "./routers/karma";
 import { userToKarmaRouter } from "./routers/userToKarma";
 import { notificationRouter } from "./routers/notification";
 import { notificationUserRouter } from "./routers/notificationUser";
+import { SimilarityRelationshipRouter } from "./routers/SimilarityRelationship";
+import { DuplicateIdeasRouter } from "./routers/duplicateIdeas";
 /**
  * This is the primary router for your server.
  *
@@ -49,6 +51,8 @@ export const appRouter = createTRPCRouter({
   category: categoryRouter,
   language: languageRouter,
   tag: tagRouter,
+  SimilarityRelationship: SimilarityRelationshipRouter,
+  duplicateIdea: DuplicateIdeasRouter,
   ideaSubscription: ideaSubscriptionRouter,
   contest: contestRouter,
   room: roomRouter,
