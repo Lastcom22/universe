@@ -14,61 +14,59 @@ export type FilterType = {
     ideaInfo?: {
       some: {
         OR?: {
-          title?: { contains?: string };
-          description?: { contains?: string };
+          title?: { contains?: string; mode: 'insensitive' };
+          description?: { contains?: string; mode: 'insensitive' };
         }[];
-      }
-    },
+      };
+    };
     statusId?: {
-      in: string[]
-    },
+      in: string[];
+    };
     languageId?: {
-      in: string[]
-    },
+      in: string[];
+    };
     createdAt?: {
       gte?: string;
       lte?: string;
-    },
+    };
     categoryId?: {
-      in: string[]
-    },
-    featured?: boolean,
+      in: string[];
+    };
+    featured?: boolean;
     tags?: {
       some?: {
         id?: {
-          in:  string[]
-        }
-      }
-    },
+          in: string[];
+        };
+      };
+    };
     createdBy?: {
       details: {
         cities: {
           id?: {
-            in:  string[]
-          }
-          countryId:{
-            in:  string[]
-          }
-        }
-      }
-    },
+            in: string[];
+          };
+          countryId: {
+            in: string[];
+          };
+        };
+      };
+    };
     ideaToContest?: {
       some: {
         isWinner?: boolean;
         contestId?: {
-          in:  string[]
-        }
-      }
-    }
+          in: string[];
+        };
+      };
+    };
   }[];
- 
 };
 const ListIdeas = () => {
   const router = useRouter();
-  const [filters, setFilters] = useState<IdeaWhereInput>({ AND: []});
+  const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
-
 
   const elementsPerPage = 8;
   const { data, isLoading } = api.ideas.getAll.useQuery({
@@ -78,8 +76,6 @@ const ListIdeas = () => {
     sort
   });
 
-  console.log(data)
-  
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
@@ -144,7 +140,6 @@ const ListIdeas = () => {
           }}
         />
       </div>
-
     </>
   );
 };

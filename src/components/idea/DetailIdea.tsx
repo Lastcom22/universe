@@ -13,6 +13,7 @@ import useOnMountEffect from '@/hooks/useOnMountEffect';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { useTranslations } from 'next-intl';
+import ViewSimilarsIdeas from '../ui-component/IdeasSimilars';
 
 const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
   const t = useTranslations('DetailIdea');
@@ -48,7 +49,7 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
 
   return (
     <>
-      {ideaData.duplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
+      {ideaData.reportDuplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
       {ideaData.totalViews === 1 ? <FlashMessage open={true} severity="success" title={t('createSuccess')} /> : ''}
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />
@@ -71,6 +72,9 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
         </div>
         <div>
           <IdeaComment idea={ideaData} />
+        </div>
+        <div>
+          <ViewSimilarsIdeas id={ideaData.id} />
         </div>
       </div>
     </>

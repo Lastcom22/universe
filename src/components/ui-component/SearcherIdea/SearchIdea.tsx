@@ -139,7 +139,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
     }
     const value = textSearchInputRef.current.value;
 
-    if (value.length) {
+    if (value.length > 0) {
       router.query.search = value;
       void router.push(router);
 
@@ -154,7 +154,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           }
           return [...acc, filter];
         }, [] as IdeaWhereInput[]);
-        return [...newFilters, { ideaInfo: { some: { OR: [{ title: { contains: value } }, { description: { contains: value } }] } } }];
+        return [...newFilters, { ideaInfo: { some: { OR: [{ title: { contains: value, mode: 'insensitive' as const } }, { description: { contains: value, mode: 'insensitive' as const } }] } } }];
       });
     } else {
       const { query } = router;

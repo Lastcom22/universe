@@ -75,6 +75,7 @@ model User {
   revisions        ExpertAnswer[]
   totalKarma       Int                @default(0)
   karmaHistoric    UserToKarma[]
+  managedSimilar    managedSimilarIdeas[]
   ideaLogs         IdeaLog[]
   rankings         Ranking[]
   CycleHistoric    LifeCycleHistoric[]
@@ -180,12 +181,45 @@ model Idea {
   valueExtraField   ValueExtraField[]
   tagId             String? 
   tag               Tags?               @relation(fields: [tagId], references: [id])
+  ROI               String?
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
-  ROI               String?
-  featured          Boolean             @default(false)
-  duplicate         Boolean             @default(false)
-  active            Boolean             @default(true)
+  featured          Boolean              @default(false)
+  managedSimilar    managedSimilarIdeas[]
+  reportDuplicate   Boolean              @default(false)
+
+  mainIdea          IdeasDuplicate[]     @relation("mainIdea")
+  duplicateIdea     IdeasDuplicate[]     @relation("duplicateIdea")
+
+  similarIdeasA     SimilarityRelationship[] @relation("SimilarIdeasA")
+  similarIdeasB     SimilarityRelationship[] @relation("SimilarIdeasB")
+  
+  active            Boolean              @default(true)
+}
+
+model SimilarityRelationship {
+  id      String    @id @default(cuid())
+  ideaA   Idea      @relation("SimilarIdeasA", fields: [ideaAId], references: [id])
+  ideaAId String
+  ideaB   Idea      @relation("SimilarIdeasB", fields: [ideaBId], references: [id])
+  ideaBId String
+}
+
+model IdeasDuplicate {
+  id                String        @id @default(cuid())
+  mainIdea          Idea          @relation("mainIdea", fields: [mainIdeaId], references: [id])
+  mainIdeaId        String
+  duplicateIdea     Idea          @relation("duplicateIdea", fields: [duplicateIdeaId], references: [id])
+  duplicateIdeaId   String
+}
+
+model managedSimilarIdeas {
+  id              String    @id @default(cuid())
+  ideaId          String
+  idea            Idea      @relation(fields: [ideaId], references: [id])
+  mainIdeaId      String
+  userId          String
+  User            User      @relation(fields: [userId], references: [id])
 }
 
 model AttachmentIdea {
