@@ -11,7 +11,8 @@ export const ideasRouter = createTRPCRouter({
   getAllMap: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.idea.findMany({
       where: {
-        active: true
+        active: true,
+        state: 'PUBLISHED'
       },
       include: {
         createdBy: {
@@ -158,7 +159,7 @@ export const ideasRouter = createTRPCRouter({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
           orderBy: input?.sort ?? undefined,
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined,
           include: {
             category: true,
             attachments: true,
@@ -361,6 +362,7 @@ export const ideasRouter = createTRPCRouter({
             ideaExtraField: true
           }
         },
+        contributor: true,
         attachments: true,
         ideaToContest: {
           include: {
@@ -424,15 +426,14 @@ export const ideasRouter = createTRPCRouter({
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
         roomId: z.string().optional(),
-        attachments: z
-          .array(
-            z.object({
-              name: z.string(),
-              size: z.string(),
-              type: z.string(),
-              path: z.string()
-            })
-          ),
+        attachments: z.array(
+          z.object({
+            name: z.string(),
+            size: z.string(),
+            type: z.string(),
+            path: z.string()
+          })
+        ),
         listExtraFields: z.array(
           z.object({
             ideaExtraFieldId: z.string(),
@@ -587,72 +588,74 @@ export const ideasRouter = createTRPCRouter({
           }
         }
 
-        await createIdeaLog({
-          tx: tx,
-          oldFields: '',
-          newFields: JSON.stringify(ideaCreated),
-          ideaId: ideaCreated.id,
-          userId: ctx.session.user.id
-        });
+        if (input.state === 'PUBLISHED') {
+          await createIdeaLog({
+            tx: tx,
+            oldFields: '',
+            newFields: JSON.stringify(ideaCreated),
+            ideaId: ideaCreated.id,
+            userId: ctx.session.user.id
+          });
 
-        if (roomId) {
-          await createNotification({
-            tx: tx,
-            usersID: [ctx.session.user.id],
-            notificationCodes: [NotificationCode.CreateIdeaInRoom],
-            objectId: ideaCreated.id,
-            objectType: 'idea',
-            secondObjectId: roomId,
-            secondObjectType: 'room'
+          if (roomId) {
+            await createNotification({
+              tx: tx,
+              usersID: [ctx.session.user.id],
+              notificationCodes: [NotificationCode.CreateIdeaInRoom],
+              objectId: ideaCreated.id,
+              objectType: 'idea',
+              secondObjectId: roomId,
+              secondObjectType: 'room'
+            });
+          } else if (contestId) {
+            await createNotification({
+              tx: tx,
+              usersID: [ctx.session.user.id],
+              notificationCodes: [NotificationCode.IdeaInContest],
+              objectId: ideaCreated.id,
+              objectType: 'idea',
+              secondObjectId: contestId,
+              secondObjectType: 'contest'
+            });
+          } else {
+            await createNotification({
+              tx: tx,
+              usersID: [ctx.session.user.id],
+              notificationCodes: [NotificationCode.CreateIdea],
+              objectType: 'idea',
+              objectId: ideaCreated.id
+            });
+          }
+          //notificacion a expertos
+          const UserExperts = await ctx.prisma.user.findMany({
+            where: {
+              categories: {
+                some: {
+                  id: ideaCreated.categoryId
+                }
+              }
+            }
           });
-        } else if (contestId) {
+
+          const expertsIds = UserExperts.map((experts) => experts.id);
           await createNotification({
             tx: tx,
-            usersID: [ctx.session.user.id],
-            notificationCodes: [NotificationCode.IdeaInContest],
-            objectId: ideaCreated.id,
-            objectType: 'idea',
-            secondObjectId: contestId,
-            secondObjectType: 'contest'
-          });
-        } else {
-          await createNotification({
-            tx: tx,
-            usersID: [ctx.session.user.id],
-            notificationCodes: [NotificationCode.CreateIdea],
+            usersID: expertsIds,
+            notificationCodes: [NotificationCode.expertEvaluationScope],
             objectType: 'idea',
             objectId: ideaCreated.id
           });
+
+          await tx.valueExtraField.createMany({
+            data: listExtraFields.map((data) => {
+              return {
+                ideaExtraFieldId: data.ideaExtraFieldId,
+                ideaId: ideaCreated.id,
+                value: data.value
+              };
+            })
+          });
         }
-        //notificacion a expertos
-        const UserExperts = await ctx.prisma.user.findMany({
-          where: {
-            categories: {
-              some: {
-                id: ideaCreated.categoryId
-              }
-            }
-          }
-        });
-
-        const expertsIds = UserExperts.map((experts) => experts.id);
-        await createNotification({
-          tx: tx,
-          usersID: expertsIds,
-          notificationCodes: [NotificationCode.expertEvaluationScope],
-          objectType: 'idea',
-          objectId: ideaCreated.id
-        });
-
-        await tx.valueExtraField.createMany({
-          data: listExtraFields.map((data) => {
-            return {
-              ideaExtraFieldId: data.ideaExtraFieldId,
-              ideaId: ideaCreated.id,
-              value: data.value
-            };
-          })
-        });
 
         return ideaCreated;
       });
@@ -667,8 +670,7 @@ export const ideasRouter = createTRPCRouter({
         authors: z.array(z.string()),
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
-        attachments: z
-        .array(
+        attachments: z.array(
           z.object({
             name: z.string(),
             size: z.string(),
@@ -677,6 +679,7 @@ export const ideasRouter = createTRPCRouter({
           })
         ),
         contributionId: z.string().optional(),
+        idUserContribution: z.string().optional(),
         listToDeleteTags: z.array(z.string()),
         listToAddTags: z.array(z.string()),
         listToDeleteAuthors: z.array(z.string()),
@@ -703,7 +706,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, listExtraFields, contributionId, languagesInfo, ...data } = input;
+      const { id, categoryId, languageId, idUserContribution, listExtraFields, contributionId, languagesInfo, ...data } = input;
 
       const idea = {
         ...data,
@@ -789,6 +792,15 @@ export const ideasRouter = createTRPCRouter({
             state: data.state,
             image: data.image,
             tags: idea.tags,
+            ...(contributionId && idUserContribution
+              ? {
+                  contributor: {
+                    connect: {
+                      id: idUserContribution
+                    }
+                  }
+                }
+              : {}),
             authors: idea.authors,
             attachments: {
               createMany: {
@@ -824,7 +836,6 @@ export const ideasRouter = createTRPCRouter({
               id: contributionId
             }
           });
-
           await tx.comment.update({
             data: {
               accepted: true

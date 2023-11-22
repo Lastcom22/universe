@@ -13,6 +13,7 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
   const t = useTranslations('Edit');
   const [bio, setBio] = useState<string>(user?.details?.bio ?? '');
   const [web, setWeb] = useState<string>(user?.details?.web ?? '');
+  const [isValidURL, setIsValidURL] = useState(true);
   const [loading, setLoading] = useState(false);
   const [imageFile, setImageFile] = useState<File[] | null>(null);
   const router = useRouter();
@@ -43,6 +44,16 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
     }
 
     if(!user?.id) return
+
+    const urlPattern = new RegExp('^(ftp|http|https):\/\/[^ "]+$');
+
+    if (urlPattern.test(web)) {
+      setIsValidURL(true);
+    } else {
+      setIsValidURL(false);
+      setLoading(false);
+      return;
+    }
 
     update
       .mutateAsync({
@@ -79,7 +90,7 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
         <>
           <div className="flex flex-col gap-5">
             <TextField label={t('bio')} value={bio} onChange={(ev) => setBio(ev.target.value)} />
-            <TextField label={t('web')} value={web} onChange={(ev) => setWeb(ev.target.value)} />
+            <TextField label={t('web')} error={!isValidURL} value={web} onChange={(ev) => setWeb(ev.target.value)} />
             <div>
               <p>{t('profile_image')}</p>
               <TextFieldWithTitle

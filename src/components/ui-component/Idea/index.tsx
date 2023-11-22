@@ -20,6 +20,7 @@ export type IdeaView = (Idea & {
 	ideaInfo: IdeaToLanguage[];
 	authors: User[];
 	createdBy: User;
+	contributor?: User[];
 	category: Category;
 	attachments: AttachmentIdea[];
 	status?: LifeCycle;

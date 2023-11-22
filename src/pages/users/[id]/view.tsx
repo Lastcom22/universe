@@ -162,6 +162,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...f,
           follower: {
             ...f.follower,
+            ideas: f.follower.ideas.map((idea) => ({
+              ...idea,
+              createdAt: idea.createdAt.getTime(),
+              updatedAt: idea.updatedAt.getTime()
+            })),
             createdAt: f.follower.createdAt.getTime(),
             updatedAt: f.follower.updatedAt.getTime()
           }

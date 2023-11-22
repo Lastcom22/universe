@@ -63,6 +63,7 @@ model User {
   sessions         Session[]
   details          UserDetails?
   ideas            Idea[]             @relation("ideaAuthors")
+  Contributor      Idea[]             @relation("ideaContributor")
   rooms            Room[]
   categories       Category[]
   languages        Language[]
@@ -79,7 +80,7 @@ model User {
   CycleHistoric    LifeCycleHistoric[]
   CategoryHistoric CategoryHistoric[]
 
-  objectLogs                ObjectLog[]
+  objectLogs       ObjectLog[]
 }
 
 model Follows {
@@ -173,6 +174,7 @@ model Idea {
   CategoryHistoric  CategoryHistoric[]
   tags              IdeaTag[]           @relation("IdeaToIdeaTag")
   authors           User[]              @relation("ideaAuthors")
+  contributor       User[]              @relation("ideaContributor")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
   valueExtraField   ValueExtraField[]

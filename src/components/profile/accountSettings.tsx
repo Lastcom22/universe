@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl';
 import { TextField, Autocomplete, Box }from '@mui/material';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import TitleRequired from '../ui-component/TitleRequired';
+import { useRouter } from 'next/router';
 
 interface ExtraFieldsCreate {
   userExtraFieldId: string,
@@ -74,6 +75,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
     email: '',
     details: {}
   });
+  const router = useRouter();
 
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromUser.useQuery({ userId: user?.id ?? '' })
 
@@ -174,7 +176,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         firstName: state.details?.firstName ?? '',
         firstLastName: state.details?.firstLastName ?? '',
         secondLastName: state.details?.secondLastName ?? '',
-        cityId: IdNewCity ?? selectedCityId ?? '',
+        cityId: IdNewCity ?? selectedCityId ?? undefined,
       },
       extraFields: extraField.map((extra) => {
         return {
@@ -185,7 +187,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
           value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
         }
       })
-    }).catch((err) => toggleToast(err as string)).finally(()=>  window.location.reload())
+    }).catch((err) => toggleToast(err as string)).finally(()=> router.reload())
 
   };
 

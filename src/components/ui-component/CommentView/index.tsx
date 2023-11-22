@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import { useRef } from 'react';
 import { useSession } from 'next-auth/react';
+import { formatRelativeDate } from '@/utils/dates/newDateFormat';
 import { CircularProgress } from '@mui/material';
 import * as React from 'react';
 import NameWithInitial from '../NameWithInitial';
@@ -75,7 +76,7 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
               <Link href={`../../users/${comment?.user?.id}/view`}>
                 <div className="items-start text-secondary">{comment?.user?.name}</div>
               </Link>
-              <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{comment?.createdAt.toLocaleDateString('es-ES')}</div>
+              <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{formatRelativeDate(comment?.createdAt as unknown as string)}</div>
             </div>
             <hr />
             <div className="mt-2">

@@ -75,16 +75,15 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
     setValue(newValue);
   };
 
-  console.log(count)
-
   const postComment = async ({ comment, isContribution }: { comment: string; isContribution: boolean }) => {
     await createComment
       .mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id, type: 'IDEA' })
       .then((val) => {
         sendNotifications();
-        router.reload()
+        router.reload();
         return val;
-      }).catch((err)=> console.log(err))
+      })
+      .catch((err) => console.log(err));
   };
 
   const handleSubmit = (e: React.SyntheticEvent) => {
@@ -100,7 +99,6 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
       .catch(() => console.error('refetch error'))
       .finally(() => {
         setIsPosting(false);
-        
         contributionFormRef.current?.reset();
         commentFormRef.current?.reset();
       });
@@ -109,7 +107,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   return (
     <>
       {parsedComments?.contributions?.map((contribution, i) => {
-        return <ContributionView key={`contribution-${i}`} comment={contribution} userId={user?.id}/>;
+        return <ContributionView key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
       })}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
@@ -160,7 +158,14 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
           <div>
             {idea.lifeCycleHistoric.map((comment, i) => {
               if (i !== 0) {
-                return <ViewCommentExpert key={`comment-${i}`} body={comment.comment ?? ''} userName={comment.user.name ?? ''} idUser={comment.user.id ?? ''}/>;
+                return (
+                  <ViewCommentExpert
+                    key={`comment-${i}`}
+                    body={comment.comment ?? ''}
+                    userName={comment.user.name ?? ''}
+                    idUser={comment.user.id ?? ''}
+                  />
+                );
               }
             })}
             <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
