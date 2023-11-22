@@ -48,12 +48,14 @@ export const ideasRouter = createTRPCRouter({
                               z.object({
                                 title: z
                                   .object({
-                                    contains: z.string().optional()
+                                    contains: z.string().optional(),
+                                    mode: z.literal('insensitive')
                                   })
                                   .optional(),
                                 description: z
                                   .object({
-                                    contains: z.string().optional()
+                                    contains: z.string().optional(),
+                                    mode: z.literal('insensitive')
                                   })
                                   .optional()
                               })
@@ -224,6 +226,29 @@ export const ideasRouter = createTRPCRouter({
             ideaExtraField: true
           }
         },
+        mainIdea: {
+          include: {
+            duplicateIdea: {
+              include: {
+                ideaInfo: true
+              }
+            }
+          }
+        },
+        duplicateIdea: {
+         include: {
+          mainIdea: {
+            include: {
+              ideaInfo: true
+            }
+          }
+         }
+        },
+        managedSimilar: {
+          include:{
+            User: true
+          }
+        },
         ideaToContest: {
           include: {
             contest: true
@@ -345,6 +370,24 @@ export const ideasRouter = createTRPCRouter({
         id: input.id
       },
       include: {
+        mainIdea: {
+          include: {
+            duplicateIdea: {
+              include: {
+                ideaInfo: true
+              }
+            },
+          }
+        },
+         duplicateIdea:{
+          include: {
+            mainIdea: {
+              include: {
+                ideaInfo: true
+              }
+            },
+          }
+         },
         category: true,
         status: true,
         comments: {
@@ -1180,23 +1223,55 @@ export const ideasRouter = createTRPCRouter({
         });
       });
     }),
+    deleteManegerDuplicate: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        idIdea: z.string(),
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        await tx.managedSimilarIdeas.delete({
+         where: {
+          id: input.id
+         }
+        })
+        await tx.idea.update({
+          data: {
+            reportDuplicate: false
+          },
+          where: {
+            id: input.idIdea
+          }
+        });
+      });
+    }),
   markAsDuplicate: protectedProcedure
     .input(
       z.object({
         id: z.string(),
         duplicate: z.boolean(),
-        createById: z.string()
+        createById: z.string(),
+        mainIdeaId: z.string()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, duplicate, createById } = input;
+      const { id, duplicate, createById, mainIdeaId } = input;
       return ctx.prisma.$transaction(async (tx) => {
+        await tx.managedSimilarIdeas.create({
+          data: {
+            ideaId: mainIdeaId,
+            mainIdeaId: id,
+            userId: ctx.session.user.id
+          }
+        })
         await tx.idea.update({
           data: {
-            duplicate: duplicate
+            reportDuplicate: duplicate
           },
           where: {
-            id: id
+            id: mainIdeaId
           }
         });
 

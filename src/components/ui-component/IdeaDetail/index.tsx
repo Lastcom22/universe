@@ -7,9 +7,7 @@ import ModalComponent from '@/components/ui-component/ModalSimilarIdeas';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { api } from '@/utils/api';
-
 import { useState } from 'react';
-// import { useRouter } from 'next/router';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
@@ -17,7 +15,6 @@ import Link from 'next/link';
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
-  // const router = useRouter();
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
   const idContest = idea.ideaToContest[0]?.contestId as string
   const idIdeaExtraField = idea.valueExtraField[0]?.ideaExtraFieldId as string
@@ -28,8 +25,6 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
 
   const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
-
-
 
   // if (!contestData) {
   //   return null;
@@ -103,7 +98,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
 
         <div className="mt-5 flex flex-row">
           <div className="w-1/2 text-xs hover:cursor-pointer">
-            {!idea.duplicate && (
+            {!idea.reportDuplicate && (
               <div onClick={handleOpenModal}>
                 {t('duplicated')}
                 <span className="px-2">
@@ -163,7 +158,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         )}
       </div>
       {loading && <LoadingCircle />}
-      <ModalComponent open={openModal} onClose={handleCloseModal} />
+      <ModalComponent idea={idea} open={openModal} onClose={handleCloseModal} />
     </>
   );
 };

@@ -464,12 +464,14 @@ export const pageRouter = createTRPCRouter({
                             z.object({
                               title: z
                                 .object({
-                                  contains: z.string().optional()
+                                  contains: z.string().optional(),
+                                  mode: z.literal('insensitive')
                                 })
                                 .optional(),
                                  body: z
                                 .object({
-                                  contains: z.string().optional()
+                                  contains: z.string().optional(),
+                                  mode: z.literal('insensitive')
                                 })
                                 .optional()
                             })
