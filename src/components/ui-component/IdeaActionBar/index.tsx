@@ -100,7 +100,7 @@ const IdeaActionBar = ({ idea, ideaToUser, callbackUser, checkPermission, sendNo
 						<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
 					</Link>
 				</Tooltip>}
-				<PopoverSocialMedia className="p-2" idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+				<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
 
 				<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faShareAlt as IconProp} active={false} onClick={handleClickPopover} />
 				<Tooltip title="Votar idea">
