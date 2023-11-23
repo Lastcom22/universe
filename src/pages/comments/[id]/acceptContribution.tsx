@@ -28,7 +28,7 @@ const AcceptContribution = ({ }) => {
   return (
     <>
       <div className="flex w-full flex-col">
-        <div className={`${showAlert ? '' : "hidden"} w-full rounded border-[#A9DAE4] border-2 bg-[#D0EFF5] p-8 text-sm shadow-md`}>
+        <div className={`${showAlert ? '' : "hidden"} w-full rounded border-[#A9DAE4] border-2 bg-[#D0EFF5] p-8 text-sm shadow-md my-4`}>
           <div className="mb-5 flex flex-row">
             <div className="flex-1 items-start text-cyan-700">
               <h1>{t("title_alert")}</h1>
@@ -44,7 +44,8 @@ const AcceptContribution = ({ }) => {
         </div>
         {commentData?.idea && (
           <div className="flex-row flex max-sm:flex-col">
-            <div className="w-2/5 mr-2 mt-5 flex flex-row max-sm:flex-col w-full">
+            <div className="w-2/5 mr-2 mt-5 flex-row max-sm:flex-col max-sm:w-full">
+              
               <div className="w-full rounded border border-l-4 border-y-0 border-r-0 border-primary bg-[#e8e8e8] p-8 text-sm shadow-md">
                 <h1 className='pb-2'>{t("sugested_contribution")}</h1>
                 <div className="mb-5 flex flex-row">
@@ -58,11 +59,12 @@ const AcceptContribution = ({ }) => {
                   <p>{commentData?.body}</p>
                 </div>
               </div>
+             
             </div>
             {
               commentData.idea &&
               <div className='w-3/5 max-sm:w-full'>
-                <UpdateIdea idea={commentData.idea as IdeaView} fromContribution={true} />
+                <UpdateIdea idea={commentData.idea as IdeaView} fromContribution={true} idUserContribution={commentData.userId}/>
               </div>
             }
           </div>
@@ -76,7 +78,7 @@ AcceptContribution.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-AcceptContribution.messages = ['Idea', 'IdeaDetail', 'IdeaComments', 'IdeaComment', 'UpdateIdea', 'AcceptContribution', ...Layout.messages];
+AcceptContribution.messages = ['Idea', 'IdeaDetail','IdeaInfo', 'IdeaComments', 'IdeaComment', 'UpdateIdea', 'AcceptContribution', ...Layout.messages];
 
 export default AcceptContribution;
 

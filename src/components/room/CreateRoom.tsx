@@ -237,7 +237,7 @@ const CreateRoom = ({
 
   return (
     <>
-      {!isAllowed && <NotAuthorized />}
+      {isAllowed === false && <NotAuthorized />}
       {isAllowed && (
         <>
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}

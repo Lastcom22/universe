@@ -316,6 +316,10 @@ export const pageRouter = createTRPCRouter({
         }
       });
     }),
+    deleteWidGet: protectedProcedure.input(z.object({id: z.string(), widgetId: z.string()})).mutation(({ ctx, input }) => {
+      return ctx.prisma.pageToWidget.delete({ where: { pageId_widgetId: {  pageId: input.id,
+        widgetId: input.widgetId} } });
+    }),
   update: protectedProcedure
     .input(
       z.object({
@@ -329,7 +333,7 @@ export const pageRouter = createTRPCRouter({
             content: z.any().optional()
           })
           .optional(),
-        action: z.enum(['ADD', 'UPD', 'DEL']).optional()
+        action: z.enum(['ADD', 'UPD']).optional()
       })
     )
     .mutation(({ ctx, input }) => {
@@ -347,17 +351,6 @@ export const pageRouter = createTRPCRouter({
                   create: {
                     widgetId: input.widgets?.id,
                     content: {}
-                  }
-                }
-              }
-            }
-          : input.action === 'DEL'
-          ? {
-              widgets: {
-                disconnect: {
-                  pageId_widgetId: {
-                    pageId: input.id,
-                    widgetId: input.widgets?.id
                   }
                 }
               }

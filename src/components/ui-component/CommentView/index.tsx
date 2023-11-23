@@ -4,12 +4,15 @@ import { faTrash, faTriangleExclamation } from '@fortawesome/free-solid-svg-icon
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
+import { useRouter } from 'next/router';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import { useRef } from 'react';
 import { useSession } from 'next-auth/react';
+import { formatRelativeDate } from '@/utils/dates/newDateFormat';
 import { CircularProgress } from '@mui/material';
 import * as React from 'react';
 import NameWithInitial from '../NameWithInitial';
+import Link from 'next/link';
 export type CommentIdeaView = Comment & {
   user: User;
   idea: Idea;
@@ -17,6 +20,7 @@ export type CommentIdeaView = Comment & {
 
 const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const t = useTranslations('IdeaComment');
+  const router = useRouter();
 
   const [open, setOpen] = React.useState(false);
   const [isDeleting, setIsDeleting] = React.useState(false);
@@ -41,6 +45,7 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
     deleteComment({ commentId, ideaId })
       .catch(() => console.error('refetch error'))
       .finally(() => {
+        router.reload();
         setIsDeleting(false);
       });
   };
@@ -61,13 +66,17 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
       />
       <div className="mt-10">
         <div className="flex flex-row">
-          <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
-            <NameWithInitial onlyInitial name={user?.name ?? ''} classSize='w-10 h-10 pt-1' />
-          </div>
+            <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
+            <Link href={`../../users/${comment?.user?.id}/view`}>
+              <NameWithInitial onlyInitial name={comment?.user?.name ?? ''} classSize="w-16 h-16 p-4" />
+              </Link>
+            </div>
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
             <div className="mb-2 flex flex-row">
-              <div className="items-start text-secondary">{comment?.user?.name}</div>
-              <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{comment?.createdAt.toLocaleDateString('es-ES')}</div>
+              <Link href={`../../users/${comment?.user?.id}/view`}>
+                <div className="items-start text-secondary">{comment?.user?.name}</div>
+              </Link>
+              <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{formatRelativeDate(comment?.createdAt as unknown as string)}</div>
             </div>
             <hr />
             <div className="mt-2">
@@ -80,7 +89,9 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
                     <CircularProgress size={15} />
                   </span>
                 )}
-                {comment.userId == user?.id && <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />}
+                {comment.userId == user?.id && (
+                  <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
+                )}
               </p>
               <p className="hover:cursor-pointer">
                 {comment.userId !== user?.id && (

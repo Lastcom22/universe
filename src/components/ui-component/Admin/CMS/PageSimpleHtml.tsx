@@ -30,19 +30,16 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
   const [open, setOpen] = useState(false);
   const update = api.pages.update.useMutation();
   const updateWidget = api.pages.updateWidget.useMutation();
+  const deleteWidget = api.pages.deleteWidGet.useMutation();
 
   const [widgetId, setWidgetId] = useState<string>('-1');
 
   const removeWidget = (widgetId: string) => () => {
     if (widgetId !== '-1') {
-      update
+      deleteWidget
         .mutateAsync({
           id,
-          type: 'SIMPLE',
-          widgets: {
-            id: widgetId
-          },
-          action: 'DEL'
+          widgetId: widgetId
         })
         .then(() => {
           router.reload();

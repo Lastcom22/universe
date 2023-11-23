@@ -12,7 +12,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['Idea','DetailIdea','IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', 'IdeaTags', 'IdeaComment', ...Layout.messages];
+Page.messages = ['Idea','DetailIdea','Ideacontributor', 'IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', 'IdeaTags', 'IdeaComment', ...Layout.messages];
 
 export default Page;
 

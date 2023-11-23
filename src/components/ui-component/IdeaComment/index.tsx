@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { Box, Tab } from '@mui/material';
 import { TabPanel, TabContext, TabList } from '@mui/lab';
@@ -5,6 +6,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
+import { useRouter } from 'next/router';
 import CommentView, { type CommentIdeaView } from '@/components/ui-component/CommentView';
 import ContributionView from '@/components/ui-component/ContributionView';
 import { useSession } from 'next-auth/react';
@@ -31,17 +33,15 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const { ref, inView } = useInView({
     threshold: 0.7
   });
-
+  const router = useRouter();
   const { data } = useSession();
   const user = data?.user;
   const contributionFormRef = useRef<HTMLFormElement>(null);
   const commentFormRef = useRef<HTMLFormElement>(null);
 
-  const { data: commentsData, isLoading, refetch } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
+  const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
 
   const createComment = api.comment.create.useMutation();
-
-  console.log('idea', idea);
 
   useEffect(() => {
     if (!commentsData || !commentsData[0]) {
@@ -80,9 +80,10 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
       .mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id, type: 'IDEA' })
       .then((val) => {
         sendNotifications();
+        router.reload();
         return val;
       })
-      .then(() => refetch());
+      .catch((err) => console.log(err));
   };
 
   const handleSubmit = (e: React.SyntheticEvent) => {
@@ -106,7 +107,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   return (
     <>
       {parsedComments?.contributions?.map((contribution, i) => {
-        return <ContributionView key={`contribution-${i}`} comment={contribution} />;
+        return <ContributionView key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
       })}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
@@ -157,7 +158,14 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
           <div>
             {idea.lifeCycleHistoric.map((comment, i) => {
               if (i !== 0) {
-                return <ViewCommentExpert key={`comment-${i}`} body={comment.comment ?? ''} userName={comment.user.name ?? ''} />;
+                return (
+                  <ViewCommentExpert
+                    key={`comment-${i}`}
+                    body={comment.comment ?? ''}
+                    userName={comment.user.name ?? ''}
+                    idUser={comment.user.id ?? ''}
+                  />
+                );
               }
             })}
             <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
@@ -166,10 +174,10 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
         </>
       )}
       <div>
-            <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
-              {count} {t('comment-title')}
-            </h2>
-          </div>
+        <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
+          {count} {t('comment-title')}
+        </h2>
+      </div>
       <div>
         {parsedComments?.comments
           ?.filter((idea) => idea.type === 'IDEA')
