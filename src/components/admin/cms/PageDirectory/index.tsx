@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import PageDirectoryInfo from './InfoPageDirectory';
@@ -33,6 +33,7 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const [loading, setLoading] = useState(false);
 
   const [menuShow, setMenuShow] = useState<boolean>(false);
   const [emailShow, setEmailShow] = useState<boolean>(false);
@@ -79,7 +80,7 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
   }
 
   const removeLanguage = (id: string) => {
-    setValue(value - 1)
+    setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
@@ -99,6 +100,7 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
   const save = api.pages.create.useMutation();
 
   const handleClick = () => {
+    setLoading(true);
     save
       .mutateAsync({
         title: 'Directory',
@@ -189,10 +191,19 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
           className="my-4 w-full"
           onChange={(ev) => setSlug(ev.target.value)}
         />
-         <FormGroup>
-          <FormControlLabel control={<Checkbox  />} label={t('checkboxMenu')} onChange={(e: any)=> setMenuShow(e.target.checked as boolean)} />
-          <b className='text-[11px]'>{t('checkboxMenuDesc')}</b>
-          <FormControlLabel className='mt-4' control={<Checkbox  />} label={t('checkboxEmail')} onChange={(e: any)=> setEmailShow(e.target.checked as boolean)}/>
+        <FormGroup>
+          <FormControlLabel
+            control={<Checkbox />}
+            label={t('checkboxMenu')}
+            onChange={(e: any) => setMenuShow(e.target.checked as boolean)}
+          />
+          <b className="text-[11px]">{t('checkboxMenuDesc')}</b>
+          <FormControlLabel
+            className="mt-4"
+            control={<Checkbox />}
+            label={t('checkboxEmail')}
+            onChange={(e: any) => setEmailShow(e.target.checked as boolean)}
+          />
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
@@ -207,6 +218,11 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
             {t('cancel')}
           </Button>
+          {loading && (
+            <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+              <CircularProgress className="text-secondary" />
+            </div>
+          )}
         </div>
       </div>
     </>

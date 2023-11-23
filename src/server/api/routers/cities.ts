@@ -3,7 +3,11 @@ import { z } from 'zod';
 
 export const citiesRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.cities.findMany();
+    return ctx.prisma.cities.findMany({
+      include: {
+        Countries: true
+      }
+    });
   }),
 
   getCityByCountryId: protectedProcedure.input(z.string()).query(({ ctx, input }) => {
@@ -43,7 +47,7 @@ export const citiesRouter = createTRPCRouter({
     return ctx.prisma.cities.create({
       data: {
         name: input.name,
-         Countries: { connect: { id: input.country } },
+        Countries: { connect: { id: input.country } },
         latitude: input.latitude,
         longitude: input.longitude,
       }

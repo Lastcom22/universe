@@ -990,6 +990,7 @@ model CmsFooterMenuItem {
   id           String                          @id @default(cuid())
   position     Int                             @default(0)
   translations CmsFooterMenuItemTranslations[]
+  active       Boolean                         @default(true)
 }
 
 model CmsFooterMenuItemTranslations {

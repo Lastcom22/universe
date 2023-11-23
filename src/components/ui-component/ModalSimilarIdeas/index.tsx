@@ -21,7 +21,7 @@ import { useRouter } from 'next/router';
 import type { Prisma } from '@prisma/client';
 import type { FilterType } from '@/components/idea/ListIdeas';
 import { api } from '@/utils/api';
-import {type IdeaView } from '../Idea';
+import { type IdeaView } from '../Idea';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
@@ -31,17 +31,18 @@ interface ModalComponentProps {
   onClose: () => void;
 }
 
-const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
+const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [ideaReportId, setIdeaReportId] = useState('');
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const { data, isLoading } = api.ideas.getAll.useQuery({ filters: filters as FilterType });
 
   const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
 
-
   const setDuplicate = () => {
+    setLoading(true);
     markAsDuplicate
       .mutateAsync({
         id: ideaReportId,
@@ -54,7 +55,7 @@ const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
       })
       .catch((err) => {
         console.log(err);
-      })
+      });
   };
 
   const handelChangeFilter = (value: string) => {
@@ -64,7 +65,10 @@ const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
       const searchCondition = {
         ideaInfo: {
           some: {
-            OR: [{ title: { contains: value, mode: 'insensitive' as const } }, { description: { contains: value, mode: 'insensitive' as const } }]
+            OR: [
+              { title: { contains: value, mode: 'insensitive' as const } },
+              { description: { contains: value, mode: 'insensitive' as const } }
+            ]
           }
         }
       };
@@ -111,23 +115,26 @@ const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
           <div>
             <h4 style={{ color: '#008489' }}>Selecciona una de las ideas sugeridas: </h4>
             <RadioGroup aria-label="ideas" name="ideas">
-              {totalIdeas > 0 &&
-                ideas.slice(0, 9).map((idea) => (
-                  <div key={idea.id}>
-                    <FormControlLabel
-                      value={idea.id}
-                      control={<Radio onChange={() => setIdeaReportId(idea.id)} checked={ideaReportId === idea.id} />}
-                      label={
-                        <Typography style={{ color: '#cc5734' }}>
-                          <a href={`/ideas/${idea.id}/view`}>
-                            {idea.ideaInfo[0]?.title ?? ''}
-                            <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
-                          </a>
-                        </Typography>
-                      }
-                    />
-                  </div>
-                ))}
+              {totalIdeas - 1 > 0 &&
+                ideas
+                  .filter((i) => i.id !== idea.id)
+                  .slice(0, 9)
+                  .map((idea) => (
+                    <div key={idea.id}>
+                      <FormControlLabel
+                        value={idea.id}
+                        control={<Radio onChange={() => setIdeaReportId(idea.id)} checked={ideaReportId === idea.id} />}
+                        label={
+                          <Typography style={{ color: '#cc5734' }}>
+                            <a href={`/ideas/${idea.id}/view`}>
+                              {idea.ideaInfo[0]?.title ?? ''}
+                              <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
+                            </a>
+                          </Typography>
+                        }
+                      />
+                    </div>
+                  ))}
             </RadioGroup>
             {isLoading && (
               <Box sx={{ display: 'flex' }}>
@@ -136,8 +143,9 @@ const ModalComponent = ({idea, open, onClose }: ModalComponentProps) => {
             )}
           </div>
           <Divider />
-          <div className="flex justify-between">
-            <h1></h1>
+          <div className="flex justify-end">
+            <div className="absolute m-7 mr-20">{loading && <CircularProgress size={20} className="text-secondary" />}</div>
+
             <Button label="Enviar" disabled={!ideaReportId} onClick={setDuplicate} classButton="mt-5" primary={true} />
           </div>
         </DialogContent>

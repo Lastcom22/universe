@@ -151,7 +151,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
             <Link href={`/${params.row.path ?? ''}`} target='_blank' className="text-blue-700 hover:text-orange-500">
               {params?.row.pageInfo?.find((x) => x.language.abbreviation === meUser?.details?.language)?.name ??
                 params?.row.pageInfo?.[0]?.name ??
-                ''}
+                params?.row.title ?? ''}
             </Link>
           </span>
         );

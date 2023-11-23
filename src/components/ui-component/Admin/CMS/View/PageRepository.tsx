@@ -119,14 +119,9 @@ const RepositoryView = ({
 
   const { data: tagData, isLoading } = api.pages.getByPageTags.useQuery({ PageId: page.id });
 
-  const [isActive, setIsActive] = useState(false);
-
-  const handleClick = () => {
-    setIsActive(!isActive);
-  };
-
   const elementsPerPage = 15;
   const { data: itemsData } = api.pages.getItemsRepository.useQuery({
+    idPage: page.id,
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
     filters: filters as Filter,
@@ -258,15 +253,15 @@ const RepositoryView = ({
                   <Chip
                     clickable
                     label={t('ATTACHMENT')}
-                    className={`rounded-none border border-solid border-black text-xs ${isActive ? 'bg-slate-50' : ''}`}
-                    onClick={handleClick} />
+                    className={`rounded-none border border-solid border-black text-xs ${filtersType === 'ATTACHMENT' ? '' : 'bg-white'}`}
+                   />
                 </li>
                 <li onClick={() => (filtersType === 'LINK' ? setFiltersType('') : setFiltersType('LINK'))}>
                   <Chip
                     clickable
                     label={t('LINK')}
-                    className={`rounded-none border border-solid border-black text-xs ${isActive ? 'bg-slate-50' : ''}`}
-                    onClick={handleClick} />
+                    className={`rounded-none border border-solid border-black text-xs ${filtersType === 'LINK' ? '' : 'bg-white'}`}
+                    />
                 </li>
               </ul>
             </div>
@@ -281,7 +276,7 @@ const RepositoryView = ({
                         <Chip
                           clickable
                           label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
-                          className='bg-white rounded-none border border-solid border-black text-xs'
+                          className={`rounded-none border border-solid border-black text-xs ${filtered ? '': 'bg-white'}`}
                         />
                       </li>
                     );
@@ -296,7 +291,7 @@ const RepositoryView = ({
                   const filtered = filtersTags.includes(tag.id);
                   return (
                     <li key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
-                      <Chip clickable label={tag.name} className='bg-white rounded-none border border-solid border-black text-xs' />
+                      <Chip clickable label={tag.name} className={`rounded-none border border-solid border-black text-xs ${filtered ? '': 'bg-white'}`} />
                     </li>
                   );
                 })}

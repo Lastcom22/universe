@@ -7,7 +7,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { type AutocompleteRenderInputParams } from '@mui/material';
+import { CircularProgress, type AutocompleteRenderInputParams } from '@mui/material';
 import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
@@ -74,6 +74,7 @@ const UpdateItemLinkRepository = ({
   const openMenu = Boolean(anchorEl);
 
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const [imagePath, setImagePath] = useState<string>('');
 
@@ -195,6 +196,7 @@ const UpdateItemLinkRepository = ({
   const create = api.pages.updateItemRepository.useMutation();
 
   const handleClick = async () => {
+    setLoading(true)
     let withImageSuccess = true;
     let imageUrl = '';
 
@@ -411,6 +413,11 @@ const UpdateItemLinkRepository = ({
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

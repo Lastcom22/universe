@@ -5,7 +5,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -48,6 +48,7 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
   const [slug, setSlug] = useState(page.path ?? '');
   const [imagePath, setImagePath] = useState<string>('');
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [imagen, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(page?.image ? [page.image] : [])]);
 
@@ -129,6 +130,7 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
   const Update = api.pages.UpdatePage.useMutation();
 
   const handleClick = async() => {
+    setLoading(true)
 
     let imageUrl = '';
     let withImageSuccess = true;
@@ -314,6 +316,11 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

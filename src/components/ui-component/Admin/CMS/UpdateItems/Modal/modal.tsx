@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -37,6 +37,8 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
   const router = useRouter();
   const [imagePath, setImagePath] = useState<string>('');
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  
   const [position, setPosition] = useState(item.position);
 
   const [value, setValue] = useState(0);
@@ -114,6 +116,7 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
   const update = api.pages.updateItemCollection.useMutation();
 
   const handleClick = async () => {
+    setLoading(true)
     let imageUrl = '';
     let withImageSuccess = true;
 
@@ -197,7 +200,7 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
             textButton={t('modalDelete.textButton')}
           />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        <ArticleWithTitle title={t('titleCollection')} />
+        <ArticleWithTitle title={t('update_Modal')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
             ?.filter((x) => languageIds.includes(x.id))
@@ -290,6 +293,11 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

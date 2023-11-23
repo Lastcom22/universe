@@ -364,7 +364,7 @@ const UpdateIdea = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className="flex justify-center">
-            <div className={`w-full ${fromContribution ? '' : 'sm:w-4/6'}  bg-white px-5 pb-10 pt-10 shadow shadow-gray-400`}>
+            <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400`}>
               {languageData
                 ?.filter((x) => languageIds.includes(x.id))
                 .map((lang) => {

@@ -8,7 +8,7 @@
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
 import { type AutocompleteRenderInputParams } from '@mui/material';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import FormControl from '@mui/material/FormControl';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
@@ -49,6 +49,8 @@ const AddItem = ({
 
   const router = useRouter();
   const [position, setPosition] = useState(0);
+
+  const [loading, setLoading] = useState(false);
 
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -108,7 +110,6 @@ const AddItem = ({
     }
   }
 
-  console.log(ids);
   const removeLanguage = (id: string) => {
     setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
@@ -131,6 +132,7 @@ const AddItem = ({
   const update = api.pages.updateWidget.useMutation();
 
   const doUpdate = (newId: string) => {
+    setLoading(true)
     update
       .mutateAsync({
         id: widget.pageId,
@@ -298,6 +300,11 @@ const AddItem = ({
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

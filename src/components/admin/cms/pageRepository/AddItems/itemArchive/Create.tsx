@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -42,6 +42,7 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
   const [category, setCategory] = useState<string>('');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const [loading, setLoading] = useState(false);
 
   const [showInScialNetwoks, setShowInScialNetwoks] = useState(false)
 
@@ -131,6 +132,7 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
+    setLoading(true)
     let withAttachments = true;
 
     const processedFile = {
@@ -308,6 +310,11 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

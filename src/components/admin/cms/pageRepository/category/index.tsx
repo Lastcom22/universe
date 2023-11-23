@@ -2,7 +2,7 @@ import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
 import AddIcon from '@mui/icons-material/Add';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import ClearIcon from '@mui/icons-material/Clear';
 import { useTranslations } from 'next-intl';
@@ -22,6 +22,8 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const [loading, setLoading] = useState(false);
+
   const [value, setValue] = useState(0);
 
   const router = useRouter();
@@ -87,6 +89,7 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
   };
 
   const doCreate = () => {
+    setLoading(true)
     createFn
       .mutateAsync({
         pageId,
@@ -176,6 +179,11 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

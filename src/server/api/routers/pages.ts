@@ -417,6 +417,7 @@ export const pageRouter = createTRPCRouter({
   getItemsRepository: protectedProcedure
     .input(
       z.object({
+        idPage: z.string(),
         take: z.number().optional(),
         skip: z.number().optional(),
 
@@ -492,7 +493,7 @@ export const pageRouter = createTRPCRouter({
         take: input?.take ?? 100,
         skip: input?.skip ?? 0,
         orderBy: input?.sort ?? undefined,
-        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
+        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
      
         include:{
           attachments: true,
