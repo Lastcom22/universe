@@ -30,7 +30,8 @@ const ContributionView = ({ comment }: Props) => {
   return (
     <div className="mt-10">
       <div className="flex flex-row">
-        <div><NameWithInitial onlyInitial={true} name={comment?.user.name ?? ''} className='flex justify-center p-1 place-self-center' /></div>
+        <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-2">
+          <NameWithInitial onlyInitial={true} name={comment?.user.name ?? ''} classSize='w-10 h-10 py-1 mr-1' /></div>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
           <div className="mb-5 flex flex-row">
             <div className="items-start text-secondary flex-1">{comment?.user.name}</div>

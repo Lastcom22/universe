@@ -34,12 +34,12 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
     setOpenModal(true);
     setLoading(false) //QUITAR
   };
-  
+
   // Cierra el modal
   const handleCloseModal = () => {
     setOpenModal(false);
   };
-  
+
   // const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
 
   // const setDuplicate = () => {
@@ -67,14 +67,14 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         <h1 className="mb-5 text-xl ">{ideaInfo?.title}</h1>
         <div className="bg-white shadow-md max-sm:mt-7">
           {idea.image && (
-            <div className='bg-slate-100  max-h-96 h-auto w-auto'>
+            <div className='bg-slate-100 max-h-96 h-auto w-auto'>
               <Image
                 alt={ideaInfo?.title ?? ''}
                 src={idea.image}
-                className="max-h-96 h-auto w-auto text-center align-center  border m-auto"
+                className="max-h-96 h-auto w-auto text-center align-center border m-auto bg-transparent"
                 width={0}
                 height={0}
-                sizes="100vw"
+                sizes="150vw"
               />
             </div>
           )}
@@ -86,12 +86,8 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         {idea.valueExtraField.length > 0 &&
           <div className="mt-5 rounded border bg-white p-10 shadow-md">
             <div className="mb-5">
-              <p className='font-semibold'>{t('title')} </p>
-              <p>{extraField?.title}</p>
-            </div>
-            <div className="mb-5">
-              <p className='font-semibold'>{t('description')} </p>
-              <p>{extraField?.description}</p>
+              <span className='font-semibold'>{extraField?.title}</span>
+              <span className='font-semibold'>:{extraField?.description}</span>
             </div>
           </div>
         }
@@ -108,10 +104,10 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
             )}
           </div>
           <div className="w-1/2 text-end text-xs hover:cursor-pointer">
-           
-           
+
+
             <Link href={`../../ideas/abuse_reports`}>
-            {t('inappropriate')}
+              {t('inappropriate')}
             </Link>
             <span className="px-2">
               <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
@@ -123,18 +119,18 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           <div className="mt-20">
             <h2 className="mb-2">{t('attachments')}</h2>
             <div className='flex gap-3'>
-            {idea.attachments.map((attachment, index: number) => {
-              return (
-                <div key={index} className="rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
-                  <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
-                  <Link href={attachment.path} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
-                   {attachment.name}
-                  </Link>
-                </div>
-              );
-            })}
+              {idea.attachments.map((attachment, index: number) => {
+                return (
+                  <div key={index} className="rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
+                    <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
+                    <Link href={attachment.path} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
+                      {attachment.name}
+                    </Link>
+                  </div>
+                );
+              })}
             </div>
-           
+
           </div>
         )}
 

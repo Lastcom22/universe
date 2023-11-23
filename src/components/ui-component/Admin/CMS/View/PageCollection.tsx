@@ -37,7 +37,7 @@ const ViewPageCollection = ({ page, getLanguageId }: { page: FullPage } & WithLa
       <div className=" p-4">
         <h2 className="mb-4 text-2xl"> {parse(info?.name ?? '')}</h2>
         <Divider className='my-6' />
-        <Image src={page.image ?? ''} width={1280} height={350} alt="Descripción de la imagen" className="mx-auto my-auto h-96 object-contain" />
+        <Image src={page.image || '/assets/images/cms_page_default.png'} width={1280} height={350} alt="Descripción de la imagen" className="mx-auto my-auto h-96 object-contain" />
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
       <div className='m-0'>

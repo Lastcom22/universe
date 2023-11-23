@@ -45,7 +45,7 @@ const IdeaActionBar = ({ idea, ideaToUser, callbackUser, checkPermission, sendNo
 
 	const doVote = () => {
 		if (user) {
-			
+
 			voteIdea.mutateAsync({
 				id: idea.id,
 				userId: user.id
@@ -100,9 +100,9 @@ const IdeaActionBar = ({ idea, ideaToUser, callbackUser, checkPermission, sendNo
 						<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
 					</Link>
 				</Tooltip>}
-				<PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+				<PopoverSocialMedia className="p-2" idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
 
-				<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faShareAlt as IconProp} active={true} onClick={handleClickPopover} />
+				<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faShareAlt as IconProp} active={false} onClick={handleClickPopover} />
 				<Tooltip title="Votar idea">
 					<ButtonCircle ideaCardClass="bg-white text-secondary" ideaViewClass={true} onlyOnceClick={false} icon={faThumbsUp as IconProp} active={!!ideaToUser?.hasVoted} onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
 				</Tooltip>

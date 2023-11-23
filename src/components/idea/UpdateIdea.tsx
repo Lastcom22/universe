@@ -176,28 +176,28 @@ const UpdateIdea = ({
       size: att.size,
       type: att.type
     }));
-    
+
     if (attachment && attachment.length > 0) {
       const processedFilesPromises = attachment.map(async (file, index) => {
         const dataUpload: File[] = [attachment[index]!];
-        
+
         const processedFile = {
           path: '',
           name: file?.name ?? '',
           size: `${file?.size ?? ''}`,
           type: file?.type ?? ''
         };
-    
+
         processedFile.path = (
           await uploadFn(dataUpload, () => {
             withAttachmentSuccess = false;
             console.log('error al subir archivos');
           })
         )[index] ?? '';
-    
+
         return processedFile;
       });
-    
+
       const newProcessedFiles = await Promise.all(processedFilesPromises);
       processedFiles = [...processedFiles, ...newProcessedFiles];
     }
@@ -347,7 +347,7 @@ const UpdateIdea = ({
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <>
+        <div className="flex justify-center">
           <ModalConfirmationDelete
             ref={dialogRef}
             open={open}
@@ -491,7 +491,7 @@ const UpdateIdea = ({
             </div>
           </div>
           {loading && <LoadingCircle />}
-        </>
+        </div>
       )}
     </>
   );

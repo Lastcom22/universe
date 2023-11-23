@@ -3,19 +3,27 @@ import InputText from "../InputText";
 import SelectWithTitle from "../SelectWithTitle";
 import SimpleTextInput from "../SimpleTextInput";
 import { ExtraFieldType } from "@prisma/client";
-import Button from "../Button";
+import { Button } from "@mui/material";
 import { useTranslations } from "next-intl";
 
 const typeOptions = () => {
     return [
-        {text: ExtraFieldType.STRING,
-        value: ExtraFieldType.STRING},
-        {text: ExtraFieldType.AUTOCOMPLETE,
-        value: ExtraFieldType.AUTOCOMPLETE},
-        {text: ExtraFieldType.BOOLEAN,
-        value: ExtraFieldType.BOOLEAN},
-        {text: ExtraFieldType.NUMBER,
-        value: ExtraFieldType.NUMBER},
+        {
+            text: ExtraFieldType.STRING,
+            value: ExtraFieldType.STRING
+        },
+        {
+            text: ExtraFieldType.AUTOCOMPLETE,
+            value: ExtraFieldType.AUTOCOMPLETE
+        },
+        {
+            text: ExtraFieldType.BOOLEAN,
+            value: ExtraFieldType.BOOLEAN
+        },
+        {
+            text: ExtraFieldType.NUMBER,
+            value: ExtraFieldType.NUMBER
+        },
     ]
 }
 
@@ -35,7 +43,7 @@ interface Props {
     require: boolean;
     setRequire: () => void;
     mutation: () => void;
-} 
+}
 
 const ExtraFieldsInput = ({
     title,
@@ -56,17 +64,17 @@ const ExtraFieldsInput = ({
 }: Props) => {
     const t = useTranslations("CreateEditExtraFields")
 
-    return(
+    return (
         <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-                    <InputText type="search" title={t("title")} required onChange={(val) => setTitle(val as string)} id='ideaExtraField-title' placeholder={t("title")} value={title} />
-                    <InputText type="search" title={t("identification")} required onChange={(val) => setIdentification(val as string)} id='ideaExtraField-identification' placeholder={t("identification")} value={identification} />
-                    <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholder(val as string)} id='ideaExtraField-placeholder' placeholder={t("placeholder")} value={placeholder} />
-                    <InputText type="search" title={t("options")} onChange={(val) => setOptions(val as string)} id='ideaExtraField-options' placeholder={t("options")} value={options} />
-                    <SimpleTextInput title={t("description")} changeText={(val) => setDescription(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={description} />
-                    <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setType(val)} value={type}/>
-                    <FormControlLabel control={<Checkbox onChange={setRequire} value={require} />} label={t("required")} />
-                    <Button label={t("send")} onClick={mutation} />
-                </div>
+            <InputText type="search" title={t("title")} required onChange={(val) => setTitle(val as string)} id='ideaExtraField-title' placeholder={t("title")} value={title} />
+            <InputText type="search" title={t("identification")} required onChange={(val) => setIdentification(val as string)} id='ideaExtraField-identification' placeholder={t("identification")} value={identification} />
+            <InputText type="search" title={t("placeholder")} onChange={(val) => setPlaceholder(val as string)} id='ideaExtraField-placeholder' placeholder={t("placeholder")} value={placeholder} />
+            <InputText type="search" title={t("options")} onChange={(val) => setOptions(val as string)} id='ideaExtraField-options' placeholder={t("options")} value={options} />
+            <SimpleTextInput title={t("description")} changeText={(val) => setDescription(val)} id="ideaExtraField-description" placeholder={t("description")} textValue={description} />
+            <SelectWithTitle options={typeOptions()} id="ideasExtraField-type" label={t("type")} required onChange={(val) => setType(val)} value={type} />
+            <FormControlLabel control={<Checkbox onChange={setRequire} value={require} />} label={t("required")} />
+            <Button className="border-solid border-blue-400 bg-blue-500 text-white hover:bg-white hover:text-sky-500 hover:border-blue-500 hover:border-solid" onClick={mutation}>{t("send")}</Button>
+        </div>
     )
 }
 

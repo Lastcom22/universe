@@ -119,6 +119,12 @@ const RepositoryView = ({
 
   const { data: tagData, isLoading } = api.pages.getByPageTags.useQuery({ PageId: page.id });
 
+  const [isActive, setIsActive] = useState(false);
+
+  const handleClick = () => {
+    setIsActive(!isActive);
+  };
+
   const elementsPerPage = 15;
   const { data: itemsData } = api.pages.getItemsRepository.useQuery({
     take: elementsPerPage,
@@ -166,7 +172,7 @@ const RepositoryView = ({
     if (filtersSearch) {
       cumulativeFilter.AND.push({
         translations: {
-          some: { OR: [{ title: { contains: filtersSearch, mode: 'insensitive' as const} }, { body: { contains: filtersSearch, mode: 'insensitive' as const } }] }
+          some: { OR: [{ title: { contains: filtersSearch, mode: 'insensitive' as const } }, { body: { contains: filtersSearch, mode: 'insensitive' as const } }] }
         }
       });
     }
@@ -249,10 +255,18 @@ const RepositoryView = ({
               <h3 className="mb-6 border-b-2 pb-3">{t('FilterType')}</h3>
               <ul className="mb-10 flex gap-2">
                 <li onClick={() => (filtersType === 'ATTACHMENT' ? setFiltersType('') : setFiltersType('ATTACHMENT'))}>
-                  <Chip clickable label={t('ATTACHMENT')} className='bg-white rounded-none border border-solid border-black text-xs' />
+                  <Chip
+                    clickable
+                    label={t('ATTACHMENT')}
+                    className={`rounded-none border border-solid border-black text-xs ${isActive ? 'bg-slate-50' : ''}`}
+                    onClick={handleClick} />
                 </li>
                 <li onClick={() => (filtersType === 'LINK' ? setFiltersType('') : setFiltersType('LINK'))}>
-                  <Chip clickable label={t('LINK')} className='bg-white rounded-none border border-solid border-black text-xs' />
+                  <Chip
+                    clickable
+                    label={t('LINK')}
+                    className={`rounded-none border border-solid border-black text-xs ${isActive ? 'bg-slate-50' : ''}`}
+                    onClick={handleClick} />
                 </li>
               </ul>
             </div>
