@@ -719,6 +719,9 @@
   "IdeaInfoAuthor": {
     "created-by": "Creado por"
   },
+  "Ideacontributor": {
+    "users": "Contribuidores"
+  },
   "IdeaLifeCycle": {
     "created-at-title": "Estado del ciclo de vida",
     "created-at-since": "Hace",
@@ -752,7 +755,7 @@
     "contribution-placeholder": "Mi contribución a la idea es....",
     "contribution-send": "Enviar contribución",
     "contribution-title": "Contribuciones",
-    "contribution-title-singular": "Contribución",
+    "contribution-title-singular": "Contribución ",
     "accept_contributtion": "Aceptar la contribución y editar la idea",
     "reject_contribution": "Ignorar contribución"
   },

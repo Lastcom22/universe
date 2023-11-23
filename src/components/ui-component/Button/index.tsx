@@ -6,6 +6,7 @@ import { pickColorBasedOnBackground } from '@/utils/color';
 interface Props {
   label: string;
   primary?: boolean;
+  white?: boolean;
   disabled?: boolean;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   classButton?: string;
@@ -15,17 +16,17 @@ interface Props {
   type?: 'submit' | 'reset' | 'button' | undefined;
 }
 
-const Button = ({ label, primary, disabled, onClick, iconLeft, iconRight, classButton, classSize, type }: Props) => {
+const Button = ({ label, primary, white, disabled, onClick, iconLeft, iconRight, classButton, classSize, type }: Props) => {
   return (
     <button
       className={`
-	${disabled ? 'bg-slate-300' : primary ? 'bg-primary' : 'bg-secondary'} 
+	${disabled ? 'bg-slate-300' : primary ? 'bg-primary' : white ? 'white' : 'bg-secondary'} 
 	${disabled ? 'hover:bg-slate-300' : primary ? 'hover:bg-accent-primary' : 'bg-accent-secondary'}
 	${classButton ?? ''}
 	${classSize ?? 'px-3 py-2'}
   rounded text-xs font-normal shadow-md shadow-slate-400
 	`}
-      style={{ color: pickColorBasedOnBackground(disabled ? "#CBD5E1" : primary ? '#00AFB5' : '#CE3E13') }}
+      style={{ color: pickColorBasedOnBackground(disabled ? "#CBD5E1" : primary || white ? '#00AFB5' : '#CE3E13') }}
       type={type}
       onClick={onClick}
       disabled={disabled}

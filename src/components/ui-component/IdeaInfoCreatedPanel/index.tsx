@@ -4,6 +4,7 @@ import type { IdeaView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
 import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import Link from 'next/link';
 
 const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaInfoAuthor');
@@ -15,13 +16,16 @@ const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
         {idea.authors.map((user) => {
           return (
             <>
-              <div key={user.id} className="flex flex-row max-sm:flex-wrap">
+            <Link href={`../../users/${user.id}/view`}>
+            <div key={user.id} className="flex flex-row max-sm:flex-wrap hover:shadow-md">
                 <div className="m-1
                 rounded-full bg-teal-600 text-center text-white ">
                   <NameWithInitial onlyInitial={true} name={user.name || ''} classSize='px-3 py-2 h-10 w-10 ' />
                 </div>
                 <div className="ml-2 flex items-center text-sm">{user.name}</div>
               </div>
+            </Link>
+              
             </>
           );
         })}

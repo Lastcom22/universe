@@ -35,7 +35,6 @@ const ViewUser = ({ user, isLoading }: { user: FullUser, isLoading?: boolean }) 
         return null;
     }
 
-
     return (
         <>
             <div>

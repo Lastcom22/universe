@@ -21,6 +21,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const update = api.pages.update.useMutation();
+  const deleteWidget = api.pages.deleteWidGet.useMutation();
   const updateWidget = api.pages.updateWidget.useMutation();
 
   const [tab, setTab] = useState(0);
@@ -30,13 +31,10 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
 
   const removeWidget = (widgetId: string) => () => {
     if (widgetId !== '-1') {
-      update
+      deleteWidget
         .mutateAsync({
           id,
-          widgets: {
-            id: widgetId
-          },
-          action: 'DEL'
+          widgetId: widgetId
         })
         .then(() => {
           router.reload();
