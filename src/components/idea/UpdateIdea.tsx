@@ -354,7 +354,7 @@ const UpdateIdea = ({
     <>
       {isAllowed === false && <NotAuthorized />}
       {isAllowed && (
-        <>
+        <div className="flex justify-center">
           <ModalConfirmationDelete
             ref={dialogRef}
             open={open}
@@ -500,7 +500,7 @@ const UpdateIdea = ({
             </div>
           </div>
           {loading && <LoadingCircle />}
-        </>
+        </div>
       )}
     </>
   );

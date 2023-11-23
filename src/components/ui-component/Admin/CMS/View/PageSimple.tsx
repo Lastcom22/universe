@@ -29,7 +29,7 @@ export type FullPage = Page & {
   pageInfo: pageToLanguage[];
   PagesCollectionItems: CollectionItemFull[];
 };
- interface WidgetType {
+interface WidgetType {
   type: string;
   content: Prisma.JsonValue;
   position: number;
@@ -69,13 +69,13 @@ const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage, slug: s
 
   return (
     <div>
-      <div className="bg-gray-200 p-4">
+      <div className="p-4">
         <h2 className="mb-4 text-2xl font-bold"> {parse(info?.name ?? '')}</h2>
-        <Divider className='my-6'/>
-        <Image src={page.image ?? ''} width={500} height={500} alt="Descripción de la imagen" className="mx-auto my-auto" />
+        <Divider className='my-6' />
+        <Image src={page.image || '/assets/images/cms_page_default.png'} width={800} height={500} alt="Descripción de la imagen" className="mx-auto my-auto" />
       </div>
-      <div className="m-9">{parse(info?.description ?? '')}</div>
-      <div className="mx-auto p-9 w-full max-w-6xl mt-32">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>
+      <div className="mx-auto px-9">{parse(info?.description ?? '')}</div>
+      <div className="mx-auto p-9 w-full max-w-6xl mt-16">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>
     </div>
   );
 };

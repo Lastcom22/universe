@@ -32,8 +32,8 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
                 <FontAwesomeIcon icon={faLink as IconProp} size="sm" />
               </div>
               <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green iguana" className="object-cover hover:bg-white" />
-              <CardContent className="z-10 hover:bg-white">
-                <Typography gutterBottom variant="h6" component="div">
+              <CardContent className="z-10 hover:bg-white max-h-fit">
+                <Typography gutterBottom variant="h6" component="div" className='hover:bg-white'>
                   {parse(info?.title ?? '')}
                 </Typography>
                 <HTMLEllipsis unsafeHTML={info?.body ?? ''} maxLine={2} ellipsis="..." basedOn="letters" className=" text-sm" />

@@ -52,12 +52,14 @@ export type FullPage = Page & {
 const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
   return (
     <div className="w-full">
-      <div className=" pb-1">
+      <div className="pb-1">
         {page.type === 'REPOSITORY' && <RepositoryView slug={slug} categories={page.categories} page={page} />}
         {page.type === 'PAGE' && <Widgets slug={slug} />}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} />}
-        {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}
+        <div className='bg-white'>
+          {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}
+        </div>
       </div>
     </div>
   );
@@ -83,7 +85,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       categories: {
         where: {
-         active: true
+          active: true
         },
         include: {
           translations: {
