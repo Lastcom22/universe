@@ -41,62 +41,65 @@ export const usersRouter = createTRPCRouter({
                 }
               }
             }
-          },
+          }
         }
-      }),
+      })
     ]);
   }),
 
-
-
   getAll: protectedProcedure
-  .input(
-    z
-      .object({
-        take: z.number().optional(),
-        skip: z.number().optional(),
-        where: z
-          .object({
-            email: z.object({ in: z.array(z.string()) }).optional(),
+    .input(
+      z
+        .object({
+          take: z.number().optional(),
+          skip: z.number().optional(),
+          where: z
+            .object({
+              email: z.object({ in: z.array(z.string()) }).optional(),
 
-            // Begin filter by experts
-            NOT: z
-              .object({
-                categories: z
-                  .object({
-                    none: z.object({})
-                  })
-                  .optional()
-              })
-              .optional(),
-            // End filter by experts
+              // Begin filter by experts
+              NOT: z
+                .object({
+                  categories: z
+                    .object({
+                      none: z.object({})
+                    })
+                    .optional()
+                })
+                .optional(),
+              // End filter by experts
 
-            // Begin filter by being part of the object
-            
-                  ideas: z.object(zRelatedFilter).optional(),
-                  createdAt: z.object({
-                    gte: z.string().optional(),  // Greater than or equal to
-                    lte: z.string().optional()   // Less than or equal to
-                  }).optional(),
-                  createdByIdea: z.object({
-                    some: z.object({
+              // Begin filter by being part of the object
+
+              ideas: z.object(zRelatedFilter).optional(),
+              createdAt: z
+                .object({
+                  gte: z.string().optional(), // Greater than or equal to
+                  lte: z.string().optional() // Less than or equal to
+                })
+                .optional(),
+              createdByIdea: z
+                .object({
+                  some: z
+                    .object({
                       active: z.boolean().optional()
-                    }).optional()
-                  }).optional(),
-             
-             
-            rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional(),
-            // End filter by being part of the object
+                    })
+                    .optional()
+                })
+                .optional(),
 
-            // Begin filter by date range
+              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
+              // End filter by being part of the object
 
-            // End filter by date range
-          })
-          .optional(),
-      })
-      .optional()
-  )
-  .query(({ ctx, input }) => {
+              // Begin filter by date range
+
+              // End filter by date range
+            })
+            .optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
@@ -222,38 +225,36 @@ export const usersRouter = createTRPCRouter({
       }
     });
   }),
-  getUsersWithIdeas: protectedProcedure
-    .query(async ({ ctx }) => {
-      const usersWithIdeas = await ctx.prisma.user.findMany({
-        where: {
-          ideas: {
-            some: {
-              active: true,
-            },
-          },
-        },
-        orderBy: {
-          totalKarma: 'desc',
-        },
-        include: {
-          details: true,
-          ideas: {
-            where: {
-              active: true,
-            },
-          },
-        },
-      });
+  getUsersWithIdeas: protectedProcedure.query(async ({ ctx }) => {
+    const usersWithIdeas = await ctx.prisma.user.findMany({
+      where: {
+        ideas: {
+          some: {
+            active: true
+          }
+        }
+      },
+      orderBy: {
+        totalKarma: 'desc'
+      },
+      include: {
+        details: true,
+        ideas: {
+          where: {
+            active: true
+          }
+        }
+      }
+    });
 
-      return usersWithIdeas;
-    }),
+    return usersWithIdeas;
+  }),
 
-  addPoints: protectedProcedure.input(z.object({id: z.string(),type: z.string()})).mutation(({ ctx, input }) => {
-    const {id, type} = input;
+  addPoints: protectedProcedure.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
+    const { id, type } = input;
     return ctx.prisma.$transaction(async (tx) => {
       await addKarmaPoints(tx, id, type);
-    })
-    
+    });
   }),
   update: protectedProcedure
     .input(
@@ -261,13 +262,17 @@ export const usersRouter = createTRPCRouter({
         id: z.string(),
         name: z.string().optional(),
         email: z.string().optional(),
-        extraFields: z.array(
-          z.object({
-            userId: z.string(),
-            userExtraFieldId: z.string(),
-            value: z.string(),
-            id: z.string().optional(),
-          })).optional(),
+        deleteCategory: z.array(z.string()).optional(),
+        extraFields: z
+          .array(
+            z.object({
+              userId: z.string(),
+              userExtraFieldId: z.string(),
+              value: z.string(),
+              id: z.string().optional()
+            })
+          )
+          .optional(),
         isBlocked: z.boolean().optional(),
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
@@ -284,12 +289,12 @@ export const usersRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, details, categories, extraFields, ...data } = input;
+      const { id, details, deleteCategory, categories, extraFields, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
         extraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
-            where: (data.id ? { id: data.id } : { id: '' }),
+            where: data.id ? { id: data.id } : { id: '' },
             update: {
               userExtraField: {
                 connect: { id: data.userExtraFieldId }
@@ -308,27 +313,36 @@ export const usersRouter = createTRPCRouter({
               },
               value: data.value
             }
-          })
-        })
+          });
+        });
         const userUpdated = await tx.user.update({
           data: {
             ...data,
             ...(details
               ? {
-                details: {
-                  upsert: {
-                    create: details,
-                    update: details
+                  details: {
+                    upsert: {
+                      create: details,
+                      update: details
+                    }
                   }
                 }
-              }
               : {}),
             ...(categories
               ? {
-                categories: {
-                  connect: categories.map((c) => ({ id: c.id }))
+                  categories: {
+                    connect: categories.map((c) => ({ id: c.id }))
+                  }
                 }
-              }
+              : {}),
+            ...(deleteCategory && deleteCategory?.length > 0
+              ? {
+                  categories: {
+                    disconnect: deleteCategory.map((c)=> {
+                      return { id: c }
+                    })
+                  }
+                }
               : {})
           },
           where: {

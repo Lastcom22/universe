@@ -12,7 +12,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { usePathname } from 'next/navigation';
-import { useMemo, useState, type ReactElement } from 'react';
+import { useMemo, useState, type ReactElement, useCallback } from 'react';
 import { type FullUser } from '..';
 import Admin from '../..';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
@@ -41,15 +41,19 @@ const AdminViewUser = ({
     details: {
       firstLastName: user.details?.firstLastName ?? '',
       secondLastName: user.details?.secondLastName ?? '',
-      cityId: user.details?.cityId ?? ''
+      cityId: user.details?.cityId ?? undefined
     }
   });
+
+  const [deleteCategory, setDeleteCategory] = useState<string[]>([]);
 
   const router = useRouter();
   const pathname = usePathname();
   const update = api.users.update.useMutation();
 
   const addPoints = api.users.addPoints.useMutation();
+
+  console.log(deleteCategory)
 
   const addKarmas = (type: string) => {
     addPoints
@@ -65,7 +69,11 @@ const AdminViewUser = ({
       });
   };
 
-  console.log(addPoints);
+  const ActionDeleteCategory = useCallback((val: string) => {
+    if(!deleteCategory.includes(val)){
+      setDeleteCategory((prev) => [...prev, val]);
+    }
+  }, [deleteCategory]);
 
   const roleOptions = useMemo(() => roles.map((role) => ({ id: role.id, label: role.name })), [roles]);
 
@@ -101,7 +109,8 @@ const AdminViewUser = ({
       .mutateAsync({
         id: user.id,
         ...data,
-        roleId: data.roleId ?? ''
+        roleId: data.roleId ?? '',
+        deleteCategory: deleteCategory
       })
       .catch((err) => {
         console.error(err);
@@ -232,6 +241,10 @@ const AdminViewUser = ({
             onChange={(_, val) => {
               if (val && Array.isArray(val)) {
                 setData((prev) => ({ ...prev, categories: val }));
+                setDeleteCategory((prev) => {
+                  const idsToRemove = val.map((x) => x.id);
+                  return prev.filter((c) => !idsToRemove.includes(c));
+                });                
               }
             }}
             options={filteredCategories.map((c) => {
@@ -241,6 +254,7 @@ const AdminViewUser = ({
             onDelete={(val) => {
               if (isUpdating) {
                 setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
+                ActionDeleteCategory(val.id)
               }
             }}
             renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category')} />}
