@@ -5,7 +5,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -39,6 +39,7 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const [loading, setLoading] = useState(false);
 
   const [menuShow, setMenuShow] = useState<boolean>(false);
   const [emailShow, setEmailShow] = useState<boolean>(false);
@@ -105,7 +106,7 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
   const save = api.pages.create.useMutation();
 
   const handleClick = async () => {
-
+    setLoading(true)
     let imageUrl = '';
     let withImageSuccess = true;
 
@@ -220,18 +221,18 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
           onChange={(ev) => setSlug(ev.target.value)}
         />
         <TextFieldWithTitle
-          title={t('menu-item-image')}
+          title={t('page_directoryAndCollection.menu-item-image')}
           required={false}
           id="input-file-image-room"
           type={'file'}
           onChange={onImageUpload}
           inputProps={{ multiple: false, accept: ['image/*'] }}
-          subtitle={t('subtitleimagen')}
+          subtitle={t('page_directoryAndCollection.subtitleimagen')}
         />
         <FormGroup>
-          <FormControlLabel control={<Checkbox />} label={t('checkboxMenu')} onChange={(e: any) => setMenuShow(e.target.checked as boolean)} />
-          <b className='text-[11px]'>{t('checkboxMenuDesc')}</b>
-          <FormControlLabel className='mt-4' control={<Checkbox />} label={t('checkboxEmail')} onChange={(e: any) => setEmailShow(e.target.checked as boolean)} />
+          <FormControlLabel control={<Checkbox />} label={t('page_directoryAndCollection.checkboxMenu')} onChange={(e: any) => setMenuShow(e.target.checked as boolean)} />
+          <b className='text-[11px]'>{t('page_directoryAndCollection.checkboxMenuDesc')}</b>
+          <FormControlLabel className='mt-4' control={<Checkbox />} label={t('page_directoryAndCollection.checkboxEmail')} onChange={(e: any) => setEmailShow(e.target.checked as boolean)} />
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
@@ -240,12 +241,17 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
-            {t('addPage')}
+            {t('page_directoryAndCollection.addPage')}
           </Button>
 
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
-            {t('cancel')}
+            {t('page_directoryAndCollection.cancel')}
           </Button>
+          {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
         </div>
       </div>
     </>

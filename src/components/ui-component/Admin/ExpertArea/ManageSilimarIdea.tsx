@@ -38,6 +38,7 @@ import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import type { Prisma } from '@prisma/client';
 import type { FilterType } from '@/components/idea/ListIdeas';
 import { useState } from 'react';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
@@ -47,13 +48,14 @@ const ManageSimilarIdeasModal = ({
   open,
   evaluatingIdea,
   setOpen,
-  getLanguageId
+  getLanguageId,
+  sendNotifications
 }: {
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   updateIdea: (idea: FullIdea) => void;
-} & WithLanguageProps) => {
+} & WithLanguageProps & WithNotificationProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
 
   const t = useTranslations('AdminExpertArea.similarIdeas');
@@ -184,10 +186,12 @@ const ManageSimilarIdeasModal = ({
       createDuplicationIdea
         .mutateAsync({
           mainIdea: ideasMains,
-          id: data.id
+          id: data.id,
+          createById: data.createdById
         })
         .then(() => {
           router.reload();
+          sendNotifications()
         })
         .catch((err) => {
           console.log(err);
@@ -545,4 +549,4 @@ const ManageSimilarIdeasModal = ({
   );
 };
 
-export default withSnackbar(withLanguage(ManageSimilarIdeasModal));
+export default withSnackbar(withLanguage(withNotification(ManageSimilarIdeasModal)));

@@ -46,14 +46,23 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
               <div>
                 <PdfViewer maxHeight={150} pdf={pdf ?? ''} />
               </div>
-            ) : (
+            ) : typeFile.includes('image') ? (
               <Image
                 width={270}
                 height={250}
-                src="/assets/images/cms_file.pn"
+                src={item.attachments[0]?.path ?? ''}
                 alt={'Error'}
                 className="h-40 max-h-screen rounded-t object-cover"
               />
+            ): 
+            (
+              <Image
+              width={270}
+              height={250}
+              src="/assets/images/cms_file.png"
+              alt={'Error'}
+              className="h-40 max-h-screen rounded-t object-cover"
+            />
             ))}
 
           <div>

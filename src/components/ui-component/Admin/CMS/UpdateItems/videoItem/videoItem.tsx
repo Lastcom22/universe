@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, CircularProgress, Button } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -37,6 +37,8 @@ const UpdateItemVideo = ({ item, getLanguageId }: { item: PagesCollectionItems &
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const openMenu = Boolean(anchorEl);
+
+  const [loading, setLoading] = useState(false);
 
   const languageId = getLanguageId();
 
@@ -108,6 +110,7 @@ const UpdateItemVideo = ({ item, getLanguageId }: { item: PagesCollectionItems &
   const update = api.pages.updateItemCollection.useMutation();
 
   const handleClick = () => {
+    setLoading(true)
       update
         .mutateAsync({
           id: item.id,
@@ -125,7 +128,7 @@ const UpdateItemVideo = ({ item, getLanguageId }: { item: PagesCollectionItems &
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        <ArticleWithTitle title={t('titleCollection')} />
+        <ArticleWithTitle title={t('update_video')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
             ?.filter((x) => languageIds.includes(x.id))
@@ -204,6 +207,11 @@ const UpdateItemVideo = ({ item, getLanguageId }: { item: PagesCollectionItems &
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

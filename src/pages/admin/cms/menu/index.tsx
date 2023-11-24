@@ -32,7 +32,7 @@ const AdminCmsMenu = ({
 
   const [loading, setLoading] = useState(false)
 
-  const deleteFn = api.cmsMenuItem.deleteFooter.useMutation()
+  const deleteFn = api.cmsMenuItem.delete.useMutation()
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -141,6 +141,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCmsMenu.messages);
 
   const cmsMenuItems = await prisma.cmsMenuItem.findMany({
+    where:{
+     active: true
+    },
     include: {
       translations: {
         include: {

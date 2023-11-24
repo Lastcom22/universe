@@ -71,10 +71,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           emailVerified: ideaDb.createdBy.emailVerified?.getTime() ?? null
         },
         authors: ideaDb.authors.map((x) => {
-          return { 
-            ...x, 
-            createdAt: x.createdAt.getTime(), 
-            updatedAt: x.updatedAt.getTime(), 
+          return {
+            ...x,
+            createdAt: x.createdAt.getTime(),
+            updatedAt: x.updatedAt.getTime(),
             emailVerified: x.emailVerified?.getTime() ?? null
           };
         }),
@@ -84,12 +84,24 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         comments: ideaDb.comments.map((x) => {
           return { ...x, createdAt: x.createdAt.getTime() };
         }),
-        attachments: ideaDb.attachments.map((att)=> {
+        valueExtraField: ideaDb.valueExtraField.map((extra) => {
+          return {
+            ...extra,
+            createdAt: extra.createdAt.getTime(),
+            updatedAt: extra.updatedAt.getTime(),
+            ideaExtraField: {
+              ...extra.ideaExtraField,
+              createdAt: extra.ideaExtraField?.createdAt.getTime(),
+              updatedAt: extra.ideaExtraField?.updatedAt.getTime()
+            }
+          };
+        }),
+        attachments: ideaDb.attachments.map((att) => {
           return {
             ...att,
-            createdAt: att.createdAt.getTime(), 
-            updatedAt: att.updatedAt.getTime(), 
-          }
+            createdAt: att.createdAt.getTime(),
+            updatedAt: att.updatedAt.getTime()
+          };
         })
       }
     }

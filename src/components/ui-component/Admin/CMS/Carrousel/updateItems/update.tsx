@@ -8,7 +8,7 @@
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
 import { type AutocompleteRenderInputParams } from '@mui/material';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, CircularProgress, FormControlLabel, Checkbox } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import FormControl from '@mui/material/FormControl';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
@@ -45,6 +45,8 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
 
   const [position, setPosition] = useState(data?.position ?? 0);
   const [open, setOpen] = useState(false);
+
+  const [loading, setLoading] = useState(false);
 
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(data?.image ? [data.image] : [])]);
   const [imagen, setImage] = useState<File[]>([]);
@@ -136,6 +138,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
   const Update = api.carrousel.Update.useMutation();
 
   const handleClick = async () => {
+    setLoading(true)
     let withImageSuccess = true;
     let imageUrl = '';
 
@@ -327,6 +330,11 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

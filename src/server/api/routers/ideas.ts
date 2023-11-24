@@ -1268,7 +1268,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, duplicate, createById, mainIdeaId } = input;
+      const { id, duplicate, mainIdeaId } = input;
       return ctx.prisma.$transaction(async (tx) => {
         await tx.managedSimilarIdeas.create({
           data: {
@@ -1285,19 +1285,6 @@ export const ideasRouter = createTRPCRouter({
             id: mainIdeaId
           }
         });
-
-        await createNotification({
-          tx: tx,
-          notificationCodes: [NotificationCode.IdeaDuplicate],
-          objectId: id,
-          usersID: [createById],
-          objectType: 'idea'
-        });
-
-        // add points to the person who marks the duplicate idea
-        await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-mark-duplicate');
-        // add points (negative points) to the person who posted the duplicate idea
-        await addKarmaPoints(tx, createById, 'k-idea-duplicate');
       });
     })
 });

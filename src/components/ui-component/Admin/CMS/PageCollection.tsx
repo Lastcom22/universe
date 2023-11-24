@@ -91,7 +91,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
         if (type === 'ARCHIVE') {
           return (
             <div>
-              <Tooltip title={t('archive')}>
+              <Tooltip title={t('archived')}>
                 <InsertDriveFileIcon />
               </Tooltip>
             </div>
@@ -104,7 +104,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
           );
         } else if (type === 'LINK') {
           return (
-            <Tooltip title={t('link')}>
+            <Tooltip title={t('linkPage')}>
               <InsertLinkIcon />
             </Tooltip>
           );

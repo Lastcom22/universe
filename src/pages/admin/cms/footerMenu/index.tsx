@@ -146,6 +146,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCmsFooterMenu.messages);
 
   const cmsMenuItems = await prisma.cmsFooterMenuItem.findMany({
+    where: {
+      active: true
+    },
     include: {
       translations: {
         include: {

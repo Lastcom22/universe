@@ -1,14 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import parse from 'html-react-parser';
-import { faCopy, faTriangleExclamation, faFile, faDownload, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faCopy, faTriangleExclamation, faFile, faDownload } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import ModalComponent from '@/components/ui-component/ModalSimilarIdeas';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { api } from '@/utils/api';
 import { useState } from 'react';
-import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
 
@@ -23,43 +22,15 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const { data: extraField } = api.ideaExtraField.get.useQuery({ id: idIdeaExtraField });
   const [hovered, setHovered] = useState<number | null>(null);
 
-  const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
-
-  // if (!contestData) {
-  //   return null;
-  // }
 
   const handleOpenModal = () => {
     setOpenModal(true);
-    setLoading(false) //QUITAR
   };
 
-  // Cierra el modal
   const handleCloseModal = () => {
     setOpenModal(false);
   };
-
-  // const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
-
-  // const setDuplicate = () => {
-  //   setLoading(true);
-  //   markAsDuplicate
-  //     .mutateAsync({
-  //       id: idea.id,
-  //       duplicate: true,
-  //       createById: idea.createdById
-  //     })
-  //     .then(() => {
-  //       router.reload();
-  //     })
-  //     .catch((err) => {
-  //       console.log(err);
-  //     })
-  //     .finally(() => {
-  //       setLoading(false);
-  //     });
-  // };
 
   return (
     <>
@@ -87,7 +58,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           <div className="mt-5 rounded border bg-white p-10 shadow-md">
             <div className="mb-5">
               <span className='font-semibold'>{extraField?.title}</span>
-              <span className='font-semibold'>:{extraField?.description}</span>
+              <span>: {idea?.valueExtraField?.map((v)=> v.value)}</span>
             </div>
           </div>
         }
@@ -137,11 +108,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         {idea.ideaToContest.length > 0 && (
           <div className="mt-5 rounded border bg-white p-7 shadow-md">
             <div className='flex flex-row justify-between'>
-              <h4>concurso</h4>
-              <span className='rounded bg-primary p-1 text-xs text-white'>
-                <FontAwesomeIcon icon={faUser as IconProp} className='mr-1' size='xs' />
-                {t('participate-label')}
-              </span>
+              <h4>{t('contest')}</h4>
             </div>
             <div>
               <Link href={`/contests/${contestData?.id ?? ''}/view`}>
@@ -153,7 +120,6 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
           </div>
         )}
       </div>
-      {loading && <LoadingCircle />}
       <ModalComponent idea={idea} open={openModal} onClose={handleCloseModal} />
     </>
   );

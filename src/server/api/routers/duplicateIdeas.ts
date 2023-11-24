@@ -1,4 +1,7 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import addKarmaPoints from '@/utils/karma/karma-points';
+import createNotification from '@/utils/notifications/createNotifications';
+import { NotificationCode } from '@prisma/client';
 import { z } from 'zod';
 
 export const DuplicateIdeasRouter = createTRPCRouter({
@@ -6,7 +9,8 @@ export const DuplicateIdeasRouter = createTRPCRouter({
   .input(
     z.object({
       mainIdea: z.array(z.string()),
-      id: z.string()
+      id: z.string(),
+      createById: z.string()
     })
   )
   .mutation(async ({ ctx, input }) => {
@@ -32,12 +36,27 @@ export const DuplicateIdeasRouter = createTRPCRouter({
       })
     }
     const ideasDuplicateCreationPromises = mainIdea.map((idMain) => {
-      return ctx.prisma.ideasDuplicate.create({
-        data: {
-          mainIdeaId: idMain,
-          duplicateIdeaId: id
-        }
-      });
+      return ctx.prisma.$transaction(async (tx) => {
+        await tx.ideasDuplicate.create({
+          data: {
+            mainIdeaId: idMain,
+            duplicateIdeaId: id
+          }
+        });
+        await createNotification({
+          tx: tx,
+          notificationCodes: [NotificationCode.IdeaDuplicate],
+          objectId: id,
+          usersID: [input.createById],
+          objectType: 'idea'
+        });
+
+        // add points to the person who marks the duplicate idea
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-mark-duplicate');
+        // add points (negative points) to the person who posted the duplicate idea
+        await addKarmaPoints(tx, input.createById, 'k-idea-duplicate');
+      })
+      
     });
 
     try {

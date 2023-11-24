@@ -5,7 +5,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import PageCollectionInfo from './InfoPageCollection';
@@ -47,6 +47,7 @@ const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   const [menuShow, setMenuShow] = useState<boolean>(false);
   const [emailShow, setEmailShow] = useState<boolean>(false);
   const open = Boolean(anchorEl);
+  const [loading, setLoading] = useState(false);
 
   const languageId = getLanguageId();
 
@@ -120,6 +121,7 @@ const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   const save = api.pages.create.useMutation();
 
   const handleClick = async () => {
+    setLoading(true)
     let imageUrl = '';
     let withImageSuccess = true;
 
@@ -293,6 +295,11 @@ const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & W
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
             {t('cancel')}
           </Button>
+          {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
         </div>
       </div>
     </>

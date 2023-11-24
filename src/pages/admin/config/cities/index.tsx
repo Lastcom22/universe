@@ -7,7 +7,7 @@ import { type ReactElement } from 'react';
 import Admin from '..';
 import { GridActionsCellItem, type GridRowParams, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
-import { type Cities } from '@prisma/client';
+import type{ Countries, Cities } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import Link from 'next/link';
 import { Button } from '@mui/material';
@@ -40,7 +40,9 @@ const ConfigCities = () => {
         return `${params.row.name ?? ''}`;
       }
     },
-    { field: 'country', headerName: tcountry, width: 250 },
+    { field: 'country', headerName: tcountry, width: 250, valueGetter(params: GridValueGetterParams<Cities & {Countries: Countries}>) {
+      return `${params.row.Countries.name ?? ''}`;
+    } },
     { field: 'latitude', headerName: tlatitude },
     { field: 'longitude', headerName: tlongitude },
     {

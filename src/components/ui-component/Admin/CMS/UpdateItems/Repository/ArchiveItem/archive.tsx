@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -43,6 +43,7 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
   const [category, setCategory] = useState<string>(item.categories[0]?.category.id ?? '');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const [loading, setLoading] = useState(false);
 
   const [showInScialNetwoks, setShowInScialNetwoks] = useState(item.socialNetworks)
 
@@ -149,6 +150,7 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
+    setLoading(true)
     let withAttachments = true;
 
     const processedFile = {
@@ -332,6 +334,11 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
             {t('cancel')}
           </Button>
         </div>
+        {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
       </div>
     </>
   );

@@ -3,7 +3,8 @@ import { useRouter } from "next/router";
 import Button from "../ui-component/Button";
 import { useTranslations } from "next-intl";
 import type  { UserExtraField } from "@prisma/client";
-import { TextField } from "@mui/material";
+import { TextField } from "@mui/material"
+import parse from 'html-react-parser';
 
 const TextEntry = ({
     label,
@@ -72,7 +73,7 @@ const DetailUserExtraField = ({userExtraField}: {userExtraField: UserExtraField}
                 <hr className="my-3"/>
                 <TextEntry label={'title'} value={userExtraField.title} />
                 <hr className="my-3"/>
-                <TextEntry label={'description'} value={userExtraField.description} />
+                <TextEntry label={'description'} value={parse(userExtraField.description) as string} />
                 <hr className="my-3"/>
                 <TextEntry label={'options'} value={userExtraField.options} />
                 <hr className="my-3"/>
