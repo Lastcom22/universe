@@ -256,6 +256,52 @@ export const usersRouter = createTRPCRouter({
       await addKarmaPoints(tx, id, type);
     });
   }),
+
+  updateMass: protectedProcedure
+    .input(
+      z.object({
+        idRoom: z.string(),
+        idUsers: z.array(z.string()),
+        deleteInRoom: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idRoom, idUsers, deleteInRoom } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idUsers.map(async (user) => {
+            if (deleteInRoom) {
+              await tx.user.update({
+                where: {
+                  id: user
+                },
+                data: {
+                  rooms: {
+                    disconnect: {
+                      id: idRoom
+                    }
+                  }
+                }
+              });
+            } else {
+              await tx.user.update({
+                where: {
+                  id: user
+                },
+                data: {
+                  rooms: {
+                    connect: {
+                      id: idRoom
+                    }
+                  }
+                }
+              });
+            }
+          })
+        );
+      });
+    }),
+
   update: protectedProcedure
     .input(
       z.object({
@@ -338,8 +384,8 @@ export const usersRouter = createTRPCRouter({
             ...(deleteCategory && deleteCategory?.length > 0
               ? {
                   categories: {
-                    disconnect: deleteCategory.map((c)=> {
-                      return { id: c }
+                    disconnect: deleteCategory.map((c) => {
+                      return { id: c };
                     })
                   }
                 }

@@ -7,16 +7,20 @@ import {
   type GridColDef,
   useKeepGroupedColumnsHidden,
   type GridValueFormatterParams,
-  GridActionsCellItem
+  GridActionsCellItem,
+  GridToolbar,
+  GridToolbarContainer,
+  type GridRowSelectionModel,
+  type GridRowId
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { type ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import Admin from '..';
+import React from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import type { Category, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
@@ -28,6 +32,9 @@ import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import FormDialog from '@/components/ui-component/ModalsMassActions/ModalIdeas';
+
+export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
 const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: number }) => {
   const deleteMutation = api.ideas.delete.useMutation();
@@ -57,6 +64,8 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
   const ttitle = t('grid.title');
   const tstatus = t('grid.status');
 
+  const [idRows, setIdRows] = useState<string[]>([]);
+
   const calcAverage = useAverageIdeaRevisions();
 
   const columns: GridColDef<FullIdea>[] = [
@@ -69,7 +78,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       filterable: false,
       pinnable: true,
       renderCell(params) {
-        const translated = translate<IdeaToLanguage & { language: Language; }>(params.row);
+        const translated = translate<IdeaToLanguage & { language: Language }>(params.row);
         return translated.title;
       }
     },
@@ -198,6 +207,20 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     }
   ];
 
+  const handleGetSelectedIds = (selectionModel: GridRowSelectionModel) => {
+    setIdRows(convertRowIdsToStrings(selectionModel));
+  };
+
+  const CustomToolbar = () => {
+    return (
+      <GridToolbarContainer>
+        <GridToolbar />
+        <div>
+          <FormDialog idsSelect={idRows} />
+        </div>
+      </GridToolbarContainer>
+    );
+  };
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white " style={{ height: 500 }}>
@@ -209,10 +232,11 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
           pagination
           checkboxSelection
           rowCount={totalIdeas}
+          onRowSelectionModelChange={handleGetSelectedIds}
           columnVisibilityModel={{
             state: false
           }}
-          components={{ Toolbar: Toolbar }}
+          components={{ Toolbar: CustomToolbar }}
         />
       </div>
     </>
@@ -250,7 +274,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const totalIdeas = await prisma.idea.count({ where: { active: true } });
+  const totalIdeas = await prisma.idea.count({ where: { active: true, state: 'PUBLISHED' } });
 
   return {
     props: {
