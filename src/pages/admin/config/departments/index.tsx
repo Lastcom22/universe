@@ -23,11 +23,11 @@ const ConfigAbuseReport = () => {
     initialState: {}
   });
   const tId = t('fieldId');
-  const tfeildTranslations = t('feildTranslations');
-  const tfeildName = t('feildName');
-  const tfeildCreated = t('feildCreated');
-  const tfeildLastmodification = t('feildLastmodification');
-  const tFeildAction = t('feildAction');
+  const tfieldTranslations = t('fieldTranslations');
+  const tfieldName = t('fieldName');
+  const tfieldCreated = t('fieldCreated');
+  const tfieldLastmodification = t('fieldLastmodification');
+  const tfieldAction = t('fieldAction');
   const deleteFn = api.cities.delete.useMutation();
   const router = useRouter();
 
@@ -35,17 +35,17 @@ const ConfigAbuseReport = () => {
     { field: 'id', headerName: tId, width: 80 },
     {
       field: 'type',
-      headerName: tfeildTranslations,
+      headerName: tfieldTranslations,
       width: 120,
       valueGetter(params: GridValueGetterParams<Cities>) {
         return `${params.row.name ?? ''}`;
       }
     },
-    { field: 'latitude', headerName: tfeildName, width: 190 },
-    { field: 'longitudeM', headerName: tfeildCreated, width: 210 },
-    { field: 'longitude2', headerName: tfeildLastmodification, width: 210 },
+    { field: 'latitude', headerName: tfieldName, width: 190 },
+    { field: 'longitudeM', headerName: tfieldCreated, width: 210 },
+    { field: 'longitude2', headerName: tfieldLastmodification, width: 210 },
     {
-      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+      field: 'actions', headerName: tfieldAction, type: 'actions', getActions(params) {
         return [
           <GridActionsCellItem
             showInMenu

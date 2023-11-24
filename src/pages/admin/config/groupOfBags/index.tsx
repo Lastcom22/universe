@@ -24,14 +24,14 @@ const ConfigGroupBags = () => {
     initialState: {}
   });
   const tId = t('fieldId');
-  const tfeildTranslations = t('feildTranslations');
-  const tfeildName = t('feildName');
+  const tfieldTranslations = t('fieldTranslations');
+  const tfieldName = t('fieldName');
   const tBags = t('bags')
   const tContest = t('contest');
   const tProblems = t('problems');
   const tOutOfContest = t('outOfContest');
   const tposition = t('position');
-  const tFeildAction = t('feildAction');
+  const tfieldAction = t('fieldAction');
   const deleteFn = api.cities.delete.useMutation();
   const router = useRouter();
 
@@ -39,20 +39,20 @@ const ConfigGroupBags = () => {
     { field: 'id', headerName: tId, width: 80 },
     {
       field: 'type',
-      headerName: tfeildTranslations,
+      headerName: tfieldTranslations,
       width: 120,
       valueGetter(params: GridValueGetterParams<Cities>) {
         return `${params.row.name ?? ''}`;
       }
     },
-    { field: 'latitude', headerName: tfeildName, width: 150 },
+    { field: 'latitude', headerName: tfieldName, width: 150 },
     { field: 'longitudeM', headerName: tBags, width: 110 },
     { field: 'longitude2', headerName: tContest, width: 190 },
     { field: 'longitude4', headerName: tOutOfContest, width: 160 },
     { field: 'longitude3', headerName: tProblems, width: 160 },
     { field: 'longitude3', headerName: tposition, width: 90 },
     {
-      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+      field: 'actions', headerName: tfieldAction, type: 'actions', getActions(params) {
         return [
           <GridActionsCellItem
             showInMenu

@@ -21,13 +21,13 @@ const ConfigAbuseReport = () => {
     initialState: {}
   });
   const tId = t('fieldId');
-  const tType = t('feildType');
-  const tfeildElement = t('feildElement');
-  const tFeildStatus = t('feildStatus');
-  const tFeildManaged = t('feildManaged');
-  const tFeildReason = t('feildReason');
-  const tFeildComplaints = t('feildComplaints');
-  const tFeildAction = t('feildAction');
+  const tType = t('fieldType');
+  const tfieldElement = t('fieldElement');
+  const tFieldStatus = t('fieldStatus');
+  const tFieldManaged = t('fieldManaged');
+  const tFieldReason = t('fieldReason');
+  const tFieldComplaints = t('fieldComplaints');
+  const tFieldAction = t('fieldAction');
   const deleteFn = api.cities.delete.useMutation();
   const router = useRouter();
 
@@ -41,13 +41,13 @@ const ConfigAbuseReport = () => {
         return `${params.row.name ?? ''}`;
       }
     },
-    { field: 'feildElement', headerName: tfeildElement, width: 110 },
-    { field: 'latitude', headerName: tFeildStatus, width: 120 },
-    { field: 'longitudeM', headerName: tFeildManaged, width: 200 },
-    { field: 'longitude2', headerName: tFeildReason, width: 150 },
-    { field: 'longitude3', headerName: tFeildComplaints, width: 210 },
+    { field: 'fieldElement', headerName: tfieldElement, width: 110 },
+    { field: 'latitude', headerName: tFieldStatus, width: 120 },
+    { field: 'longitudeM', headerName: tFieldManaged, width: 200 },
+    { field: 'longitude2', headerName: tFieldReason, width: 150 },
+    { field: 'longitude3', headerName: tFieldComplaints, width: 210 },
     {
-      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+      field: 'actions', headerName: tFieldAction, type: 'actions', getActions(params) {
         return [
           <GridActionsCellItem
             showInMenu

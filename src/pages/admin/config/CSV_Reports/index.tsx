@@ -21,19 +21,19 @@ const ConfigSacks = () => {
     apiRef,
     initialState: {}
   });
-  const tfeildName = t('name');
+  const tfieldName = t('name');
   const tDescription = t('description')
   const NewMechanism = t('NewMechanism');
-  const tFeildAction = t('feildAction');
+  const tfieldAction = t('fieldAction');
   const deleteFn = api.cities.delete.useMutation();
   const router = useRouter();
 
   const columns: GridColDef[] = [
-    { field: 'latitude', headerName: tfeildName, width: 250 },
+    { field: 'latitude', headerName: tfieldName, width: 250 },
     { field: 'longitudeM', headerName: tDescription, width: 370 },
     { field: 'longitude2', headerName: NewMechanism, width: 290 },
     {
-      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+      field: 'actions', headerName: tfieldAction, type: 'actions', getActions(params) {
         return [
           <GridActionsCellItem
             showInMenu
