@@ -87,7 +87,7 @@ const UserInfo = ({ user }: UserInfoProps) => {
           <div className="flex w-12 justify-end">
             {isUser ? (
               <ButtonCircle
-                ideaCardClass="bg-white text-secondary"
+                ideaCardClass="bg-white text-secondary hover:shadow-md"
                 onlyOnceClick={false}
                 icon={faGear as IconProp}
                 onClick={() => editUserUrl(user.id)}

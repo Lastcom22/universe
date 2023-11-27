@@ -257,8 +257,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           </div>
         </div>
-        <div className="mx-[-15px] p-0.5 lg:mx-[-55px]">
-          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer mt-24 bg-neutral-200 lg:mt-12">
+        <div className=" p-0.5">
+          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer mt-16 bg-neutral-200">
             <div className="flex flex-wrap justify-center p-2">
               {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">

@@ -357,7 +357,7 @@
       "CreateReportType": {
         "AddAbuseReportType": "Add Abuse Report Type",
         "TypeName": "Type name",
-        "Name": "name",
+        "Name": "Name",
         "description": "Abuse report type name",
         "SubTitle": "Abuse Report Type",
         "guard": "Save Abuse report type",
