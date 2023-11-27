@@ -658,6 +658,7 @@ enum NotificationCode {
   AddedAsAuthorOnIdea
   CreateCommentOnIdeaForSubscriber
   CreateFollower
+  RelatedIdea
   CreateIdeaByFollowed
   CreateIdeaInRoom
   DeleteAbuseReportOnComment

@@ -3,18 +3,19 @@
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
+import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem, GridToolbarContainer, GridToolbar, type GridRowSelectionModel } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
 import type { Idea, IdeaToLanguage, User, UserDetails } from '@prisma/client';
 import Link from 'next/link';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
+import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
+import { convertRowIdsToStrings } from '../ideas';
 
 type FullComment = Comment & {
   user: User & { details: UserDetails; createdAt: number; updatedAt: number };
@@ -26,6 +27,9 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   const deleteFn = api.comment.delete.useMutation();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  const [idRows, setIdRows] = useState<string[]>([]);
+   
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -106,6 +110,22 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
     }
   ];
 
+  const CustomToolbar = () => {
+    return (
+      <GridToolbarContainer>
+        <GridToolbar />
+        <div>
+          <FormDialogDelete idsSelect={idRows} type='COMM' />
+        </div>
+      </GridToolbarContainer>
+    );
+  };
+
+  const handleGetSelectedIds = (selectionModel: GridRowSelectionModel) => {
+    setIdRows(convertRowIdsToStrings(selectionModel));
+  };
+
+
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white">
@@ -117,10 +137,8 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
           pagination
           loading={loading}
           checkboxSelection
-          columnVisibilityModel={{
-            state: false
-          }}
-          components={{ Toolbar: Toolbar }}
+          onRowSelectionModelChange={handleGetSelectedIds}
+          components={{ Toolbar: CustomToolbar }}
         />
       </div>
     </>
@@ -128,7 +146,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
 };
 
 export default AdminComments;
-AdminComments.messages = ['AdminComments', ...Admin.messages, ...Layout.messages];
+AdminComments.messages = ['AdminComments', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminComments.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>

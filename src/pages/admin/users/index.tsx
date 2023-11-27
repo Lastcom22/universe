@@ -8,7 +8,8 @@ import {
   type GridValueGetterParams,
   GridToolbarContainer,
   GridToolbar,
-  type GridRowSelectionModel
+  type GridRowSelectionModel,
+  GridToolbarQuickFilter
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -93,19 +94,21 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
     }
   ];
 
-
   const handleGetSelectedIds = (selectionModel: GridRowSelectionModel) => {
     setIdRows(convertRowIdsToStrings(selectionModel));
   };
 
   const CustomToolbar = () => {
     return (
-      <GridToolbarContainer>
-        <GridToolbar />
-        <div>
-          <FormDialogUsers idsSelect={idRows} />
-        </div>
-      </GridToolbarContainer>
+      <div className="flex justify-between">
+        <GridToolbarContainer>
+          <GridToolbar />
+          <div>
+            <FormDialogUsers idsSelect={idRows} />
+          </div>
+        </GridToolbarContainer>
+        <GridToolbarQuickFilter />
+      </div>
     );
   };
 
@@ -130,7 +133,11 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
 export default AdminUsers;
 
 AdminUsers.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 AdminUsers.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];

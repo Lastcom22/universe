@@ -11,7 +11,7 @@ import {
   GridToolbar,
   GridToolbarContainer,
   type GridRowSelectionModel,
-  type GridRowId
+  type GridRowId,
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -233,9 +233,6 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
           checkboxSelection
           rowCount={totalIdeas}
           onRowSelectionModelChange={handleGetSelectedIds}
-          columnVisibilityModel={{
-            state: false
-          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>

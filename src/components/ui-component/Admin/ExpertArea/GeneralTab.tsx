@@ -10,6 +10,7 @@ import { Typography, CircularProgress, TextField, type AutocompleteRenderInputPa
 import Button from '@/components/ui-component/Button';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { TextareaAutosize } from '@mui/material';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import { ExtraFieldType } from '@prisma/client';
 import ExtraFieldDisplay from '../../ExtraFieldDisplay';
@@ -25,12 +26,13 @@ interface ExtraFields {
 const GeneralTab = ({
   idea,
   updateIdea,
-  refetchIdea
+  refetchIdea,
+  sendNotifications
 }: {
   idea: FullIdea;
   updateIdea: (idea: FullIdea) => void;
   refetchIdea: () => Promise<void>;
-}) => {
+} & WithNotificationProps) => {
   const t = useTranslations('AdminExpertArea');
   const { data: tagToIdea } = api.tagToIdea.getAll.useQuery();
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
@@ -86,7 +88,7 @@ const GeneralTab = ({
   }, [valuesExtraFromIdeas, ideaExtraFields]);
 
   const doSave = () => {
-    if (!isValidCurrency(ROI)) {
+    if (ROI && !isValidCurrency(ROI)) {
       setErrorCurrent(true);
       return;
     }
@@ -119,6 +121,7 @@ const GeneralTab = ({
           categoryId: category,
           category: categories!.find((ct) => ct.id === category)!
         });
+        sendNotifications();
         return refetchIdea();
       })
       .catch((err) => {
@@ -279,4 +282,4 @@ const GeneralTab = ({
     </div>
   );
 };
-export default GeneralTab;
+export default withNotification(GeneralTab);

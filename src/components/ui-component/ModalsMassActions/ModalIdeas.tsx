@@ -8,9 +8,13 @@ import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { CircularProgress, Menu, MenuItem } from '@mui/material';
 import { api } from '@/utils/api';
 import SelectWithTitle from '../SelectWithTitle';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { useRouter } from 'next/router';
+import { useTranslations } from 'next-intl';
 
-export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
+function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & WithNotificationProps) {
+  const t = useTranslations(`AdminIdeas.modalMass`);
+
   const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
   const [lifeCycle, setLifeCycle] = React.useState('');
 
@@ -66,7 +70,10 @@ export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
         idIdeas: idsSelect,
         idStatus: lifeCycle
       })
-      .then(() => router.reload())
+      .then(() => {
+        router.reload();
+        sendNotifications();
+      })
       .catch((err) => console.log(err));
   };
 
@@ -77,7 +84,10 @@ export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
         idIdeas: idsSelect,
         idCategory: category
       })
-      .then(() => router.reload())
+      .then(() => {
+        router.reload();
+        sendNotifications();
+      })
       .catch((err) => console.log(err));
   };
 
@@ -105,7 +115,7 @@ export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
       .catch((err) => console.log(err));
   };
 
-  const HandelContes = (action: boolean) => {
+  const HandelContest = (action: boolean) => {
     setLoading(true);
     updateContestMass
       .mutateAsync({
@@ -144,7 +154,7 @@ export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
   return (
     <React.Fragment>
       <Button variant="text" disabled={idsSelect.length <= 0} ref={anchorEl} onClick={handleClick} endIcon={<ArrowDropDownIcon />}>
-        ACCIONES EN MASA
+        {t('btn')}
       </Button>
       <Menu
         anchorEl={anchorEl.current}
@@ -154,19 +164,19 @@ export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
         anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         onClose={handleClose}
       >
-        <MenuItem onClick={() => setOpenState(true)}>Cambio de estado</MenuItem>
-        <MenuItem onClick={() => setOpenCategory(true)}>Cambiar Categoria</MenuItem>
-        <MenuItem onClick={() => handelmenuRoom(false)}>Meter a una sala</MenuItem>
-        <MenuItem onClick={() => handelmenuRoom(true)}>Expulsar de sala</MenuItem>
-        <MenuItem onClick={() => handelmenuTags(false)}>añadir tags</MenuItem>
-        <MenuItem onClick={() => handelmenuTags(true)}>delete tags</MenuItem>
-        <MenuItem onClick={() => handelmenuContest(false)}>añadir contest</MenuItem>
-        <MenuItem onClick={() => handelmenuContest(true)}>delete contest</MenuItem>
-        <MenuItem onClick={() => setOpenDeleteIdeas(true)}>delete</MenuItem>
+        <MenuItem onClick={() => setOpenState(true)}>{t('menuStatus')}</MenuItem>
+        <MenuItem onClick={() => setOpenCategory(true)}>{t('menuCategory')}</MenuItem>
+        <MenuItem onClick={() => handelmenuRoom(false)}>{t('menuRoom')}</MenuItem>
+        <MenuItem onClick={() => handelmenuRoom(true)}>{t('menuExpRoom')}</MenuItem>
+        <MenuItem onClick={() => handelmenuTags(false)}>{t('menuTag')}</MenuItem>
+        <MenuItem onClick={() => handelmenuTags(true)}>{t('menuExpTag')}</MenuItem>
+        <MenuItem onClick={() => handelmenuContest(false)}>{t('menuContest')}</MenuItem>
+        <MenuItem onClick={() => handelmenuContest(true)}>{t('menuExpContest')}</MenuItem>
+        <MenuItem onClick={() => setOpenDeleteIdeas(true)}>{t('delete')}</MenuItem>
       </Menu>
 
       <Dialog disablePortal open={openState} onClose={() => setOpenState(false)}>
-        <DialogTitle>¿Seguro que quieres hacer esto?</DialogTitle>
+        <DialogTitle>{t('dialogTitle')}</DialogTitle>
         <DialogContent>
           {!isLoadingLifeCycle && (
             <>
@@ -177,22 +187,22 @@ export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
                 value={lifeCycle}
                 onChange={(val) => setLifeCycle(val)}
                 options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
-                label={'status'}
+                label={t('status')}
               />
             </>
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpenState(false)}>Cancel</Button>
+          <Button onClick={() => setOpenState(false)}>{t('cancel')}</Button>
           <Button onClick={HandelStatus} disabled={!lifeCycle}>
-            Guardar
+            {t('Save')}
           </Button>
           {loading && <CircularProgress className="text-blue-300" size={20} />}
         </DialogActions>
       </Dialog>
 
       <Dialog disablePortal open={openCategory} onClose={() => setOpenCategory(false)}>
-        <DialogTitle>¿Seguro que quieres hacer esto?</DialogTitle>
+        <DialogTitle>{t('dialogTitle')}</DialogTitle>
         <DialogContent>
           {!isLoadingCategories && (
             <div>
@@ -201,23 +211,23 @@ export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
                 id="select-category"
                 value={category}
                 options={categories?.map((c) => ({ text: c.name, value: c.id })) ?? []}
-                label={'category'}
+                label={t('category')}
                 onChange={(val) => setCategory(val)}
               />
             </div>
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpenCategory(false)}>Cancel</Button>
+          <Button onClick={() => setOpenCategory(false)}>{t('cancel')}</Button>
           <Button onClick={HandelCategory} disabled={!category}>
-            Guardar
+            {t('Save')}
           </Button>
           {loading && <CircularProgress className="text-blue-300" size={20} />}
         </DialogActions>
       </Dialog>
 
       <Dialog disablePortal open={openNewRoom} onClose={() => setOpenNewRoom(false)}>
-        <DialogTitle>¿Seguro que quieres hacer esto?</DialogTitle>
+        <DialogTitle>{t('dialogTitle')}</DialogTitle>
         <DialogContent>
           {!isLoadingRoom && !openDeleteRoom && (
             <div>
@@ -226,80 +236,82 @@ export default function FormDialog({ idsSelect }: { idsSelect: string[] }) {
                 id="select-category"
                 value={roomId}
                 options={rooms?.map((r) => ({ text: r.roomInfo[0]?.name ?? '', value: r.id })) ?? []}
-                label={'Room'}
+                label={t('room')}
                 onChange={(val) => setRoomId(val)}
               />
             </div>
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpenNewRoom(false)}>Cancel</Button>
+          <Button onClick={() => setOpenNewRoom(false)}>{t('cancel')}</Button>
           <Button onClick={() => HandelRoom(openDeleteRoom)} disabled={openDeleteRoom ? false : !roomId}>
-            Guardar
+            {t('Save')}
           </Button>
           {loading && <CircularProgress className="text-blue-300" size={20} />}
         </DialogActions>
       </Dialog>
 
       <Dialog disablePortal open={openTags} onClose={() => setOpenTags(false)}>
-        <DialogTitle>¿Seguro que quieres hacer esto?</DialogTitle>
+        <DialogTitle>{t('dialogTitle')}</DialogTitle>
         <DialogContent>
-          {!tagLoading && !openDelTags && (
+          {!tagLoading && (
             <div>
               <SelectWithTitle
                 containerClassName="mb-0"
                 id="select-category"
                 value={tag}
                 options={tagData?.map((t) => ({ text: t.name, value: t.id })) ?? []}
-                label={'tags'}
+                label={t('tags')}
                 onChange={(val) => setTag(val)}
               />
             </div>
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpenTags(false)}>Cancel</Button>
+          <Button onClick={() => setOpenTags(false)}>{t('cancel')}</Button>
           <Button onClick={() => HandelTag(openDelTags)} disabled={openDelTags ? false : !tag}>
-            Guardar
+            {t('Save')}
           </Button>
           {loading && <CircularProgress className="text-blue-300" size={20} />}
         </DialogActions>
       </Dialog>
 
       <Dialog disablePortal open={openContest} onClose={() => setOpenContest(false)}>
-        <DialogTitle>¿Seguro que quieres hacer esto?</DialogTitle>
+        <DialogTitle>{t('dialogTitle')}</DialogTitle>
         <DialogContent>
-          {!isLoadingContest && !openDelContest && (
+          {!isLoadingContest && (
             <div>
               <SelectWithTitle
                 containerClassName="mb-0"
                 id="select-category"
                 value={contestId}
                 options={contest?.map((t) => ({ text: t.contestInfo[0]?.title ?? '', value: t.id })) ?? []}
-                label={'Contest'}
+                label={t('contest')}
                 onChange={(val) => setContestId(val)}
               />
             </div>
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpenContest(false)}>Cancel</Button>
-          <Button onClick={() => HandelContes(openDelContest)} disabled={openDelContest ? false : !contestId}>
-            Guardar
+          <Button onClick={() => setOpenContest(false)}>{t('cancel')}</Button>
+          <Button onClick={() => HandelContest(openDelContest)} disabled={openDelContest ? false : !contestId}>
+            {t('Save')}
           </Button>
           {loading && <CircularProgress className="text-blue-300" size={20} />}
         </DialogActions>
       </Dialog>
 
       <Dialog disablePortal open={openDeleteIdea} onClose={() => setOpenDeleteIdeas(false)}>
-        <DialogTitle>¿Seguro que quieres hacer esto?</DialogTitle>
+        <DialogTitle>{t('dialogTitle')}</DialogTitle>
         <DialogContent></DialogContent>
         <DialogActions>
-          <Button onClick={() => setOpenDeleteIdeas(false)}>Cancel</Button>
-          <Button onClick={HandelDeleteIdea}>Guardar</Button>
+          <Button onClick={() => setOpenDeleteIdeas(false)}>{t('cancel')}</Button>
+          <Button onClick={HandelDeleteIdea}>{t('delete')}</Button>
           {loading && <CircularProgress className="text-blue-300" size={20} />}
         </DialogActions>
       </Dialog>
     </React.Fragment>
   );
 }
+
+export default withNotification(FormDialog);

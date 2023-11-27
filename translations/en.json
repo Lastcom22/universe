@@ -270,6 +270,13 @@
     }
   },
 
+  "modalDeleteMass": {
+    "title": "Delete",
+    "btn": "Mass actions",
+    "desc": "Are you sure to delete these elements?",
+    "Cancel": "Cancel"
+  },
+
   "AdminConfig": {
     "details": "Details",
     "ContentDetailsVideo": "Video Details",
@@ -1705,11 +1712,26 @@
     "view": "View",
     "role": "Role",
     "category": "Category",
-    "expert_of": "Expert of"
+    "expert_of": "Expert of",
+    "ModalMass": {
+      "btn": "Mass Actions",
+      "addRoom": "Add selected users to a room",
+      "delRoom": "Remove selected users from a room",
+      "titleAdd": "Choose a room to add selected users to",
+      "TitleDel": "Choose a room to remove selected users from",
+      "cancel": "Cancel",
+      "save": "Save"
+    }
   },
   "ActivateUser": {
     "successfully_activated": "Email address verified",
     "error_activating": "Something has happened while verifying your email address"
+  },
+  "ModalReportDuplicateIdea": {
+    "title": "Report as Duplicate Content",
+    "subTitle": "Tell us the main idea",
+    "selectIdeas": "Select one of the suggested ideas:",
+    "send": "Send"
   },
   "UserInfo": {
     "member-date": "Member since",
@@ -1730,6 +1752,26 @@
     "edit": "Edit",
     "save": "Save changes",
     "feature": "Featured",
+      "modalMass": {
+        "btn": "Mass Actions",
+        "menuStatus": "Change Status",
+        "menuCategory": "Change Category",
+        "menuRoom": "Add to Room",
+        "menuExpRoom": "Extract from Room",
+        "menuTag": "Add Tag",
+        "menuExpTag": "Remove Tag",
+        "menuContest": "Add to Contest",
+        "menuExpContest": "Remove from Contest",
+        "delete": "Delete",
+        "dialogTitle": "Are you sure you want to perform this action?",
+        "status": "Status",
+        "cancel": "Cancel",
+        "Save": "Save",
+        "category": "Category",
+        "room": "Rooms",
+        "tags": "Tags",
+        "contest": "Contest"
+    },
     "viewRoom": {
       "details": "Details",
       "content": "Content",

@@ -9,9 +9,12 @@ import { Menu, CircularProgress, MenuItem } from '@mui/material';
 import { api } from '@/utils/api';
 import SelectWithTitle from '../SelectWithTitle';
 import { useRouter } from 'next/router';
+import { useTranslations } from 'next-intl';
 
 export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) {
   const [open, setOpen] = React.useState(false);
+
+  const t = useTranslations('AdminUsers.ModalMass');
 
   const router = useRouter();
   const [loading, setLoading] = React.useState(false);
@@ -30,6 +33,11 @@ export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) 
 
   const handleClickMenu = () => {
     setOpen(true);
+  };
+
+  const CloseDialog = () => {
+    setOpenAddRoom(false);
+    setDeleteRooms(false);
   };
 
   const handleClose = () => {
@@ -56,7 +64,7 @@ export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) 
   return (
     <React.Fragment>
       <Button variant="text" disabled={idsSelect.length <= 0} ref={anchorEl} onClick={handleClickMenu} endIcon={<ArrowDropDownIcon />}>
-        ACCIONES EN MASA
+      {t('btn')}
       </Button>
       <Menu
         anchorEl={anchorEl.current}
@@ -66,12 +74,12 @@ export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) 
         anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
         onClose={handleClose}
       >
-        <MenuItem onClick={() => handleClickDialog(false)}>Añadir a sala</MenuItem>
-        <MenuItem onClick={() => handleClickDialog(true)}>borrar de sala</MenuItem>
+        <MenuItem onClick={() => handleClickDialog(false)}>{t('addRoom')}</MenuItem>
+        <MenuItem onClick={() => handleClickDialog(true)}>{t('delRoom')}</MenuItem>
       </Menu>
 
       <Dialog open={openAddRoom} onClose={handleClose}>
-        <DialogTitle>{DeleteRooms ? 'borrar' : 'añadir'}</DialogTitle>
+        <DialogTitle>{DeleteRooms ? t('TitleDel') : t('titleAdd')}</DialogTitle>
         <DialogContent>
           {!isLoadingRoom && (
             <div>
@@ -87,8 +95,8 @@ export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) 
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
-          <Button onClick={() => HandelRoom(DeleteRooms)}>Save</Button>
+          <Button onClick={CloseDialog}>{t('cancel')}</Button>
+          <Button onClick={() => HandelRoom(DeleteRooms)}>{t('save')}</Button>
           {loading && <CircularProgress className="text-blue-300" size={20} />}
         </DialogActions>
       </Dialog>
