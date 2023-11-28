@@ -1210,6 +1210,8 @@
     "new-votes-in": "Votos nuevos en",
     "changed-state": "han cambiado de estado",
     "txtInfoIdea": "Activity of ideas in the last week",
+    "ViewIdeasRepor": "Revisar",
+    "TextIdeasReport": "Sugerencias de ideas similares por revisar",
     "secctionIdea": "Dinamiza tu área",
     "flashMessageExpert": "En esta sección puedes ver todas las ideas pertenecientes a tu área de experto. Se muestra por fecha de creación pero puedes utilizar las opciones de ordenación para filtrarlas."
   },
@@ -1603,6 +1605,7 @@
       "title": "Título",
       "category": "Categoría",
       "ideasSimilares": "Gestionar ideas similares",
+      "btnFilter": "Sugeridas como similares",
       "status": "Estado",
       "createdAt": "Fecha de creación",
       "updatedAt": "Última modificación",

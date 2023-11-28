@@ -639,6 +639,10 @@ enum ExtraFieldType {
   DATE
   NUMBER
   BOOLEAN
+  RADIO
+  TIME
+  HIDDEN
+  CHECK
 }
 
 enum IdeaState {

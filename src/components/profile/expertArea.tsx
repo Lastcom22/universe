@@ -7,7 +7,7 @@ import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, ArcElement, T
 import { Bar } from 'react-chartjs-2';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { faCertificate, faComment, faThumbsUp, faRightLeft } from '@fortawesome/free-solid-svg-icons';
+import { faCertificate, faCopy, faArrowRight, faComment, faThumbsUp, faRightLeft } from '@fortawesome/free-solid-svg-icons';
 import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
 import CardSummaryIdeas from '@/components/ui-component/CardSummaryIdeas';
 import Button from '@/components/ui-component/Button';
@@ -17,6 +17,7 @@ import { useRouter } from 'next/router';
 import { Typography } from '@mui/material';
 import ListIdeas from '../idea/ideaExpert';
 import FlashMessage from '@/utils/flash-messages/messages';
+import CardEvaluate from '../ui-component/CardSummaryIdeas/CardEvaluate';
 
 const ExpertArea = ({ }: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
@@ -98,6 +99,11 @@ const ExpertArea = ({ }: WithPermissionProps) => {
       }
     ]
   };
+
+  const RouterRedirect = () =>{
+    router.push({ pathname: '/admin/expert-area', query: { search: 'true' } }).catch((err) => console.log(err));
+  }
+  const countIdeasReport = ideasData?.[0].filter((x)=> x.reportDuplicate).length ?? 0
   
   if (ideasIsLoading || lifeCycleIsLoading || lifeCycleHistoricIsLoading || commentsIsLoading || interactionsIsLoading) {
     return <Loader />;
@@ -126,6 +132,17 @@ const ExpertArea = ({ }: WithPermissionProps) => {
               </div>
             </div>
           </div>
+          <div className="flex w-full max-w-6xl flex-row">
+            <CardEvaluate
+              icon={faCopy as IconProp}
+              onClick={RouterRedirect}
+              iconBtn={faArrowRight as IconProp}
+              num={countIdeasReport}
+              texBtn={t('ViewIdeasRepor')}
+              textDes={t('TextIdeasReport')}
+
+            />
+            </div>
           <div className="my-5 ml-2">
             <Typography variant='h6'>{t("txtInfoIdea")}</Typography>
           </div>
