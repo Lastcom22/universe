@@ -76,7 +76,7 @@ const EditPage = ({
   };
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white p-6" style={{ height: 500 }}>
+      <div className="h-full min-h-fit w-full bg-white p-6">
         {getWidgetEditor(widget, { updateFn })}
         {
           widget.widget.label !== 'Carrousel' && (
