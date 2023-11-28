@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
 import { Divider } from '@mui/material';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';

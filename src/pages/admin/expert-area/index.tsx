@@ -20,7 +20,7 @@ import { api } from '@/utils/api';
 import { Chip } from '@mui/material';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import { useTranslations } from 'next-intl';
-import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSilimarIdea';
+import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const [open, setOpen] = useState(false);
