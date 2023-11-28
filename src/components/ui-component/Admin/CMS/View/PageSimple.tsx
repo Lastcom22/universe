@@ -14,7 +14,6 @@ import type {
 } from '@prisma/client';
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import { Divider } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
