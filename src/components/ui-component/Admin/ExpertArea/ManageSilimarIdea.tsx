@@ -3,6 +3,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import {
   Dialog,
   DialogContent,
@@ -379,7 +380,7 @@ const ManageSimilarIdeasModal = ({
                                 <Typography>
                                   {ideasRelations.includes(ideaReport.id) && <FileCopyIcon fontSize="small" />}
                                   {ideasMains.includes(ideaReport.id) && <ContentCopyIcon fontSize="small" />}
-                                  {ideaReport.ideaInfo[0]?.title ?? ''}
+                                  {ideaReport.ideaInfo.find((i) => i.languageId === langId)?.title ?? ideaReport.ideaInfo[0]?.title ?? ''}
                                   <a href={`/ideas/${ideaReport.id}/view`}>
                                     <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
                                   </a>
