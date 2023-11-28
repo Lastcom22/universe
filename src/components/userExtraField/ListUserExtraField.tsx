@@ -1,5 +1,5 @@
 import { api } from "@/utils/api";
-import Button from "../ui-component/Button";
+import { Button } from "@mui/material";
 import { useRouter } from "next/router";
 import withPermission, { type WithPermissionProps } from "@/hof/withPermission";
 import NotAuthorized from "../ui-component/NotAuthorized";
@@ -81,7 +81,7 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: { userExtraFie
                 <div className="flex h-full w-full flex-col gap-6 drop-shadow-lg">
                     <div className="flex justify-between">
                         <h1 className=" text-3xl">Users extra fields</h1>
-                        <Button classButton="text-white" label={t("create")} onClick={() => createUserExtraField()} />
+                        <Button className="btn-bo" onClick={() => createUserExtraField()}>{t("create")}</Button>
                     </div>
                     <div className="rounded bg-white p-5" style={{ height: 500 }}>
                         <DataGridPremium

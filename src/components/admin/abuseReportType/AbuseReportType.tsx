@@ -70,7 +70,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
 
   const removeLanguage = (id: string) => {
     setLanguageIds((prev) => prev.filter((x) => x !== id));
-    setLanguageInputs((prev)=> prev.filter((x)=> x.languageId !== id))
+    setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id))
   };
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -85,7 +85,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
     setAnchorEl(null);
   };
 
-  console.log({languageInputs, typeName})
+  console.log({ languageInputs, typeName })
 
   const ITEM_HEIGHT = 48;
   return (
@@ -113,10 +113,10 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
                 />
               );
             })}
-            {languageOptions.length > 0 && (
-          <IconButton onClick={handleClick}>
-            <AddIcon />
-          </IconButton>
+          {languageOptions.length > 0 && (
+            <IconButton onClick={handleClick}>
+              <AddIcon />
+            </IconButton>
           )}
           <Menu
             anchorEl={anchorEl}
@@ -142,7 +142,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
             return (
               <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                 <InputLabel>{lang.name}</InputLabel>
-                <AbuseInfo language={lang} manageValues={manageLanguageInputs} languageInfo={languageInputs.find((x)=> x.languageId === lang.id)}  />
+                <AbuseInfo language={lang} manageValues={manageLanguageInputs} languageInfo={languageInputs.find((x) => x.languageId === lang.id)} />
               </TabPanel>
             );
           })}
@@ -156,8 +156,8 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
         />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!typeName || !languageInputs[0]?.info.title }
-            onClick={()=> toggleToast('click')}
+            disabled={!typeName || !languageInputs[0]?.info.title}
+            onClick={() => toggleToast('click')}
             className="border-solid border-blue-400 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
             {t('guard')}

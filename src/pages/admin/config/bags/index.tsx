@@ -24,13 +24,13 @@ const ConfigSacks = () => {
     initialState: {}
   });
   const tId = t('fieldId');
-  const tfeildTranslations = t('feildTranslations');
-  const tfeildName = t('feildName');
+  const tfieldTranslations = t('fieldTranslations');
+  const tfieldName = t('fieldName');
   const tVisibility = t('Visibility')
   const Groupofsacks = t('Groupofsacks');
   const tideas = t('ideas')
-  const tfeildCreated = t('Created');
-  const tFeildAction = t('feildAction');
+  const tfieldCreated = t('Created');
+  const tfieldAction = t('fieldAction');
   const deleteFn = api.cities.delete.useMutation();
   const router = useRouter();
 
@@ -38,19 +38,19 @@ const ConfigSacks = () => {
     { field: 'id', headerName: tId, width: 80 },
     {
       field: 'type',
-      headerName: tfeildTranslations,
+      headerName: tfieldTranslations,
       width: 120,
       valueGetter(params: GridValueGetterParams<Cities>) {
         return `${params.row.name ?? ''}`;
       }
     },
-    { field: 'latitude', headerName: tfeildName, width: 150 },
+    { field: 'latitude', headerName: tfieldName, width: 150 },
     { field: 'longitudeM', headerName: tVisibility, width: 170 },
     { field: 'longitude2', headerName: Groupofsacks, width: 150 },
-    { field: 'longitude4', headerName: tfeildCreated, width: 140 },
+    { field: 'longitude4', headerName: tfieldCreated, width: 140 },
     { field: 'longitude3', headerName: tideas, width: 100 },
     {
-      field: 'actions', headerName: tFeildAction, type: 'actions', getActions(params) {
+      field: 'actions', headerName: tfieldAction, type: 'actions', getActions(params) {
         return [
           <GridActionsCellItem
             showInMenu

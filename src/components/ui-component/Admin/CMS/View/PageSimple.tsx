@@ -14,7 +14,6 @@ import type {
 } from '@prisma/client';
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import { Divider } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
@@ -69,10 +68,8 @@ const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage, slug: s
 
   return (
     <div>
-      <div className="p-4">
-        <h2 className="mb-4 text-2xl font-bold"> {parse(info?.name ?? '')}</h2>
-        <Divider className='my-6' />
-        <Image src={page.image || '/assets/images/cms_page_default.png'} width={800} height={500} alt="Descripción de la imagen" className="mx-auto my-auto" />
+      <div className="mx-auto my-auto w-full h-300">
+        <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />
       </div>
       <div className="mx-auto px-9">{parse(info?.description ?? '')}</div>
       <div className="mx-auto p-9 w-full max-w-6xl mt-16">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>
