@@ -267,7 +267,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       createdBy: true,
       category: true,
       status: true,
-      revisions: true
+      revisions: {
+        include: {
+          expertField: {
+            include:{
+              questions: true
+            }
+          }
+        }
+      }
     }
   });
 
@@ -285,7 +293,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: i.createdAt.getTime(),
           updatedAt: i.updatedAt.getTime(),
           emailVerified: i.createdBy.emailVerified?.getTime() ?? null
-        }
+        },
+        revisions: i.revisions.map((r)=> ({
+          ...r,
+          createdAt: r.createdAt.getTime()
+        }))
       })),
       totalIdeas
     }
