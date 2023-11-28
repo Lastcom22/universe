@@ -8,22 +8,26 @@ import {
   type GridColDef,
   useKeepGroupedColumnsHidden,
   type GridValueFormatterParams,
-  GridActionsCellItem
+  GridActionsCellItem,
+  GridToolbarContainer,
+  GridToolbar,
+  type GridRowSelectionModel
 } from '@mui/x-data-grid-premium';
 import { Chip, Button } from '@mui/material';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { type ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import type { Contest, RoomToLanguage, Language, Idea, User, Room } from '@prisma/client';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
+import { convertRowIdsToStrings } from '../ideas';
 
 export type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -39,6 +43,10 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
   const apiRef = useGridApiRef();
   const translate = useLocalizeOrDefault();
   const router = useRouter();
+
+  const [idRows, setIdRows] = useState<string[]>([]);
+
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -146,6 +154,21 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
     }
   ];
 
+  const CustomToolbar = () => {
+    return (
+      <GridToolbarContainer>
+        <GridToolbar />
+        <div>
+          <FormDialogDelete idsSelect={idRows} type='ROOM' />
+        </div>
+      </GridToolbarContainer>
+    );
+  };
+
+  const handleGetSelectedIds = (selectionModel: GridRowSelectionModel) => {
+    setIdRows(convertRowIdsToStrings(selectionModel));
+  };
+
   return (
     <>
       <div className="flex w-full justify-end">
@@ -162,10 +185,8 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
           pagination
           checkboxSelection
           rowCount={totalRooms}
-          columnVisibilityModel={{
-            state: false
-          }}
-          components={{ Toolbar: Toolbar }}
+          onRowSelectionModelChange={handleGetSelectedIds}
+          components={{ Toolbar: CustomToolbar }}
         />
       </div>
     </>
@@ -173,7 +194,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
 };
 
 export default AdminRooms;
-AdminRooms.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
+AdminRooms.messages = ['AdminExpertArea', 'modalDeleteMass', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminRooms.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>

@@ -237,16 +237,16 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         duplicateIdea: {
-         include: {
-          mainIdea: {
-            include: {
-              ideaInfo: true
+          include: {
+            mainIdea: {
+              include: {
+                ideaInfo: true
+              }
             }
           }
-         }
         },
         managedSimilar: {
-          include:{
+          include: {
             User: true
           }
         },
@@ -377,18 +377,18 @@ export const ideasRouter = createTRPCRouter({
               include: {
                 ideaInfo: true
               }
-            },
+            }
           }
         },
-         duplicateIdea:{
+        duplicateIdea: {
           include: {
             mainIdea: {
               include: {
                 ideaInfo: true
               }
-            },
+            }
           }
-         },
+        },
         category: true,
         status: true,
         comments: {
@@ -987,7 +987,7 @@ export const ideasRouter = createTRPCRouter({
           .array(
             z.object({
               ideaId: z.string(),
-              ideaExtraFieldId: z.string(),
+              ideaExtraFieldId: z.string().nullable(),
               value: z.string(),
               id: z.string().optional()
             })
@@ -1048,27 +1048,29 @@ export const ideasRouter = createTRPCRouter({
         });
 
         input.listExtraFields?.map(async (data) => {
-          await tx.valueExtraField.upsert({
-            where: data.id ? { id: data.id } : { id: '' },
-            update: {
-              ideaExtraField: {
-                connect: { id: data.ideaExtraFieldId }
+          if (data.ideaExtraFieldId){
+            await tx.valueExtraField.upsert({
+              where: data.id ? { id: data.id } : { id: '' },
+              update: {
+                ideaExtraField: {
+                  connect: { id: data.ideaExtraFieldId }
+                },
+                idea: {
+                  connect: { id: data.ideaId }
+                },
+                value: data.value
               },
-              idea: {
-                connect: { id: data.ideaId }
-              },
-              value: data.value
-            },
-            create: {
-              ideaExtraField: {
-                connect: { id: data.ideaExtraFieldId }
-              },
-              idea: {
-                connect: { id: data.ideaId }
-              },
-              value: data.value
-            }
-          });
+              create: {
+                ideaExtraField: {
+                  connect: { id: data.ideaExtraFieldId }
+                },
+                idea: {
+                  connect: { id: data.ideaId }
+                },
+                value: data.value
+              }
+            });
+          }
         });
 
         if (input.statusId) {
@@ -1092,6 +1094,15 @@ export const ideasRouter = createTRPCRouter({
                 comment: input.Comment
               }
             });
+
+            await createNotification({
+              tx: tx,
+              notificationCodes: [NotificationCode.ChangeLifeCycleInIdea],
+              objectId: input.id,
+              usersID: [oldIdea?.createdById ?? ''],
+              objectType: 'idea'
+            });
+
           }
         }
 
@@ -1234,20 +1245,20 @@ export const ideasRouter = createTRPCRouter({
         });
       });
     }),
-    deleteManegerDuplicate: protectedProcedure
+  deleteManegerDuplicate: protectedProcedure
     .input(
       z.object({
         id: z.string(),
-        idIdea: z.string(),
+        idIdea: z.string()
       })
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
         await tx.managedSimilarIdeas.delete({
-         where: {
-          id: input.id
-         }
-        })
+          where: {
+            id: input.id
+          }
+        });
         await tx.idea.update({
           data: {
             reportDuplicate: false
@@ -1258,6 +1269,260 @@ export const ideasRouter = createTRPCRouter({
         });
       });
     }),
+
+  updateStateMass: protectedProcedure
+    .input(
+      z.object({
+        idStatus: z.string(),
+        idIdeas: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idStatus, idIdeas } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+
+            if (oldIdea?.statusId !== idStatus) {
+              await tx.idea.update({
+                where: {
+                  id: idea
+                },
+                data: {
+                  statusId: idStatus
+                }
+              });
+
+              await createNotification({
+                tx: tx,
+                notificationCodes: [NotificationCode.ChangeLifeCycleInIdea],
+                objectId: idea,
+                usersID: [oldIdea?.createdById ?? ''],
+                objectType: 'idea'
+              });
+
+              await tx.lifeCycleHistoric.create({
+                data: {
+                  ideaId: idea,
+                  userId: ctx.session.user.id,
+                  statusId: idStatus
+                }
+              });
+            }
+          })
+        );
+      });
+    }),
+
+  updateCategoryMass: protectedProcedure
+    .input(
+      z.object({
+        idCategory: z.string(),
+        idIdeas: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idCategory, idIdeas } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+
+            if (oldIdea?.categoryId !== idCategory) {
+              await tx.idea.update({
+                where: {
+                  id: idea
+                },
+                data: {
+                  categoryId: idCategory
+                }
+              });
+
+              const UserExperts = await ctx.prisma.user.findMany({
+                where: {
+                  categories: {
+                    some: {
+                      id: idCategory
+                    }
+                  }
+                }
+              });
+    
+              const expertsIds = UserExperts.map((experts) => experts.id);
+              await createNotification({
+                tx: tx,
+                usersID: expertsIds,
+                notificationCodes: [NotificationCode.expertChangeEvaluationScope],
+                objectType: 'category',
+                objectId: idCategory,
+                secondObjectId: oldIdea?.categoryId,
+                secondObjectType: 'category'
+              });
+
+              await tx.categoryHistoric.create({
+                data: {
+                  ideaId: idea,
+                  userId: ctx.session.user.id,
+                  categoryId: idCategory
+                }
+              });
+            }
+          })
+        );
+      });
+    }),
+
+  updateRoomMass: protectedProcedure
+    .input(
+      z.object({
+        idRoom: z.string(),
+        idIdeas: z.array(z.string()),
+        deleteRoom: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idRoom, idIdeas, deleteRoom } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+
+            if (oldIdea?.roomId !== idRoom) {
+              await tx.idea.update({
+                where: {
+                  id: idea
+                },
+                data: {
+                  roomId: deleteRoom ? null : idRoom
+                }
+              });
+            }
+          })
+        );
+      });
+    }),
+
+  updateTagMass: protectedProcedure
+    .input(
+      z.object({
+        idTags: z.string(),
+        idIdeas: z.array(z.string()),
+        deleteTag: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idTags, idIdeas, deleteTag } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+
+            if (deleteTag) {
+              if (oldIdea?.tagId === idTags) {
+                await tx.idea.update({
+                  where: {
+                    id: idea
+                  },
+                  data: {
+                    tagId: null
+                  }
+                });
+              }
+            } else {
+              if (oldIdea?.tagId !== idTags) {
+                await tx.idea.update({
+                  where: {
+                    id: idea
+                  },
+                  data: {
+                    tagId: idTags
+                  }
+                });
+              }
+            }
+          })
+        );
+      });
+    }),
+
+  DeleteIdeaMass: protectedProcedure
+    .input(
+      z.object({
+        idIdeas: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idIdeas } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            await tx.idea.update({
+              where: {
+                id: idea
+              },
+              data: {
+                active: false
+              }
+            });
+          })
+        );
+      });
+    }),
+
+  updateContestMass: protectedProcedure
+    .input(
+      z.object({
+        idContest: z.string(),
+        idIdeas: z.array(z.string()),
+        deleteContest: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idContest, idIdeas, deleteContest } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const contest = await tx.ideaToContest.findFirst({ where: { ideaId: idea } });
+
+            if (deleteContest) {
+              if(contest && contest.contestId === idContest){
+                await tx.ideaToContest.delete({
+                  where: {
+                    ideaId_contestId: {
+                      contestId: contest?.contestId,
+                      ideaId: idea
+                    }
+                  }
+                });
+              }
+            } else {
+              if (contest) {
+                await tx.ideaToContest.update({
+                  where: {
+                    ideaId_contestId: {
+                      contestId: contest.contestId,
+                      ideaId: idea
+                    }
+                  },
+                  data: {
+                    contestId: idContest
+                  }
+                });
+              } else {
+                await tx.ideaToContest.create({
+                  data: {
+                    contestId: idContest,
+                    ideaId: idea
+                  }
+                });
+              }
+            }
+          })
+        );
+      });
+    }),
+
   markAsDuplicate: protectedProcedure
     .input(
       z.object({
@@ -1276,7 +1541,7 @@ export const ideasRouter = createTRPCRouter({
             mainIdeaId: id,
             userId: ctx.session.user.id
           }
-        })
+        });
         await tx.idea.update({
           data: {
             reportDuplicate: duplicate

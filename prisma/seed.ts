@@ -684,7 +684,7 @@ async function main() {
   const ChangeLifeCycleInIdea = await prisma.notification.create({
     data: 
        {
-     name: 'Un experto ha combiado el estado de tu idea %title',
+     name: 'Un experto ha cambiado el estado de tu idea %title',
      oneTimeNotification: false,
      code: 'ChangeLifeCycleInIdea',
      info: {
@@ -692,8 +692,26 @@ async function main() {
         languageId: languageTestEs.id,
         defaultLink: '/ideas/%id/view',
         defaultSubject: 'idea',
-        defaultText: 'Un experto ha combiado el estado de tu idea %title',
-        defaultEmailText: generateEmailContent('Un experto ha combiado el estado de tu idea %title','texto personalizado','texto pendiente', '/ideas/%id/view')
+        defaultText: 'Un experto ha cambiado el estado de tu idea %title',
+        defaultEmailText: generateEmailContent('Un experto ha cambiado el estado de tu idea %title','texto personalizado','texto pendiente', '/ideas/%id/view')
+       }
+     }
+    },
+  });
+
+  const RelatedIdea = await prisma.notification.create({
+    data: 
+       {
+     name: 'Un experto marca tu idea %title como similar',
+     oneTimeNotification: false,
+     code: 'RelatedIdea',
+     info: {
+      create: {
+        languageId: languageTestEs.id,
+        defaultLink: '/ideas/%id/view',
+        defaultSubject: 'idea',
+        defaultText: 'Hay una idea muy similar a la tuya ¡Descúbrela!',
+        defaultEmailText: generateEmailContent('Un experto marca tu idea %title como similar','Un experto de la comunidad ha considerado que tu idea %title tiene una temática muy similar a la %secondTitle y por tanto las ha marcado como ideas relacionadas. Esto significa que a partir de ahora al visitar cualquiera de las dos ideas, la otra se mostrará como relacionada.mEntra y descubre esta idea similar a la tuya, puedes votarla, comentarla o contribuir a ella.','Ver mi idea', '/ideas/%id/view')
        }
      }
     },
@@ -1003,9 +1021,8 @@ async function main() {
   });
 
   const expertChangeEvaluationScope = await prisma.notification.create({
-    data: 
-       {
-     name: 'contribucion Aceptada',
+    data: {
+     name: 'Cambio de categoria',
      oneTimeNotification: false,
      code: 'expertChangeEvaluationScope',
      info: {

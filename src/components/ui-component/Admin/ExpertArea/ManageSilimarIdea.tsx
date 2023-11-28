@@ -174,6 +174,7 @@ const ManageSimilarIdeasModal = ({
     })
       .then(() => {
         router.reload();
+        sendNotifications()
       })
       .catch((err) => {
         console.log(err);

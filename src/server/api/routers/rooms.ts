@@ -443,6 +443,31 @@ export const roomRouter = createTRPCRouter({
 
       return leaveRoom;
     }),
+
+  deleteMass: protectedProcedure
+    .input(
+      z.object({
+        idRooms: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idRooms } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idRooms.map(async (room) => {
+            await tx.room.update({
+              where: {
+                id: room
+              },
+              data: {
+                active: false
+              }
+            });
+          })
+        );
+      });
+    }),
+
   addUserToRoom: protectedProcedure
     .input(
       z.object({

@@ -5,19 +5,24 @@ import {
   GridActionsCellItem,
   useKeepGroupedColumnsHidden,
   type GridColDef,
-  type GridValueGetterParams
+  type GridValueGetterParams,
+  GridToolbarContainer,
+  GridToolbar,
+  type GridRowSelectionModel,
+  GridToolbarQuickFilter
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { type ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Admin from '..';
 import type { Idea, Role, User, UserDetails } from '@prisma/client';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { prisma } from '@/server/db';
 import LightbulbIcon from '@mui/icons-material/Lightbulb';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
+import FormDialogUsers from '@/components/ui-component/ModalsMassActions/ModelUsers';
+import { convertRowIdsToStrings } from '../ideas';
 
 export type FullUser = User & {
   role: Role;
@@ -33,6 +38,8 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
     apiRef,
     initialState: {}
   });
+
+  const [idRows, setIdRows] = useState<string[]>([]);
 
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
@@ -87,6 +94,24 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
     }
   ];
 
+  const handleGetSelectedIds = (selectionModel: GridRowSelectionModel) => {
+    setIdRows(convertRowIdsToStrings(selectionModel));
+  };
+
+  const CustomToolbar = () => {
+    return (
+      <div className="flex justify-between">
+        <GridToolbarContainer>
+          <GridToolbar />
+          <div>
+            <FormDialogUsers idsSelect={idRows} />
+          </div>
+        </GridToolbarContainer>
+        <GridToolbarQuickFilter />
+      </div>
+    );
+  };
+
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
@@ -97,7 +122,8 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
           initialState={initialState}
           pagination
           checkboxSelection
-          components={{ Toolbar: Toolbar }}
+          components={{ Toolbar: CustomToolbar }}
+          onRowSelectionModelChange={handleGetSelectedIds}
         />
       </div>
     </>
@@ -107,7 +133,11 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
 export default AdminUsers;
 
 AdminUsers.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 AdminUsers.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];

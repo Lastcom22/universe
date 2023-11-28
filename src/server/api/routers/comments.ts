@@ -237,6 +237,29 @@ export const commentRouter = createTRPCRouter({
         });
       });
     }),
+    deleteMass: protectedProcedure
+    .input(
+      z.object({
+        idComments: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idComments } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idComments.map(async (comm) => {
+            await tx.comment.update({
+              where: {
+                id: comm
+              },
+              data: {
+                active: false
+              }
+            });
+          })
+        );
+      });
+    }),
   getCommentsUser: protectedProcedure
     .input(
       z.object({

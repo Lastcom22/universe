@@ -22,6 +22,7 @@ import type { Prisma } from '@prisma/client';
 import type { FilterType } from '@/components/idea/ListIdeas';
 import { api } from '@/utils/api';
 import { type IdeaView } from '../Idea';
+import { useTranslations } from 'next-intl';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
@@ -36,6 +37,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
   const [ideaReportId, setIdeaReportId] = useState('');
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const t = useTranslations(`ModalReportDuplicateIdea`);
 
   const { data, isLoading } = api.ideas.getAll.useQuery({ filters: filters as FilterType });
 
@@ -90,14 +92,14 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
       <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth disablePortal>
         <DialogTitle>
           <div className="flex items-center justify-between">
-            <span>Reportar como contenido duplicado</span>
+            <span>{t('title')}</span>
             <IconButton edge="end" color="inherit" onClick={handleClose} aria-label="close">
               <CloseIcon />
             </IconButton>
           </div>
         </DialogTitle>
         <DialogContent className="w-full">
-          <h5 style={{ color: '#008489' }}>Indícanos la idea principal</h5>
+          <h5 style={{ color: '#008489' }}>{t('subTitle')}</h5>
           <div className="flex w-full gap-0">
             <InputText
               className="my-0 p-3"
@@ -113,7 +115,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
           </div>
           <Divider />
           <div>
-            <h4 style={{ color: '#008489' }}>Selecciona una de las ideas sugeridas: </h4>
+            <h4 style={{ color: '#008489' }}>{t('selectIdeas')} </h4>
             <RadioGroup aria-label="ideas" name="ideas">
               {totalIdeas - 1 > 0 &&
                 ideas
@@ -146,7 +148,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
           <div className="flex justify-end">
             <div className="absolute m-7 mr-20">{loading && <CircularProgress size={20} className="text-secondary" />}</div>
 
-            <Button label="Enviar" disabled={!ideaReportId} onClick={setDuplicate} classButton="mt-5" primary={true} />
+            <Button label={t('send')} disabled={!ideaReportId} onClick={setDuplicate} classButton="mt-5" primary={true} />
           </div>
         </DialogContent>
       </Dialog>

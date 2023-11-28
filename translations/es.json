@@ -396,6 +396,18 @@
     "ideas_of": "de",
     "of": "de"
   },
+  "ModalReportDuplicateIdea": {
+    "title": "Reportar como contenido duplicado",
+    "subTitle":"Indícanos la idea principal",
+    "selectIdeas": "Selecciona una de las ideas sugeridas: ",
+    "send": "Enviar"
+  },
+  "modalDeleteMass": {
+    "title": "Eliminar",
+    "btn": "Acciones en masa",
+    "desc": "¿Estás seguro de eliminar estos elementos?",
+    "Cancel": "Cancelar"
+  },
   "IdeaInfo": {
     "title": {
       "title": "Título",
@@ -1707,7 +1719,16 @@
     "view": "Ver",
     "role": "Rol",
     "category": "Category",
-    "expert_of": "Expert of"
+    "expert_of": "Expert of",
+    "ModalMass": {
+      "btn":"Acciones en masa",
+      "addRoom": "Añadir usuarios seleccionados a una sala",
+      "delRoom": "Expulsar a los usuarios seleccionados de una sala",
+      "titleAdd": "Elija una sala a la que añadir a los usuarios seleccionados",
+      "TitleDel": "Elija una sala de la que expulsar a los usuarios seleccionados",
+      "cancel": "Cancelar",
+      "save": "Guardar"
+    }
   },
   "ActivateUser": {
     "successfully_activated": "Dirección de correo verificada",
@@ -1732,6 +1753,26 @@
     "edit": "Editar",
     "save": "Guardar cambios",
     "feature": "Destacar",
+    "modalMass": {
+      "btn": "Acciones en masa",
+      "menuStatus": "Cambiar de estado",
+      "menuCategory": "Cambiar de categoría",
+      "menuRoom": "Añadir a una sala",
+      "menuExpRoom": "Extraer de la sala",
+      "menuTag": "Añadir pegatina",
+      "menuExpTag": "Quitar pegatina",
+      "menuContest": "Añadir a un concurso",
+      "menuExpContest": "Sacar de un concurso",
+      "delete": "Eliminar",
+      "dialogTitle": "¿Estás seguro de realizar esta acción?",
+      "status": "Estado",
+      "cancel":"Cancelar",
+      "Save": "Guardar",
+      "category":"Categoria",
+      "room": "Salas",
+      "tags":"Etiquetas",
+      "contest": "Concurso"
+    },
     "viewRoom": {
       "details": "Detalles",
       "content": "Contenido",

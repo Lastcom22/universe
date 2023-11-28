@@ -104,6 +104,8 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
       });
   };
 
+  const countComments = idea.lifeCycleHistoric.filter(item => item.comment !== null).length;
+
   return (
     <>
       {parsedComments?.contributions?.map((contribution, i) => {
@@ -152,12 +154,12 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
         <>
           <div>
             <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
-              {idea.lifeCycleHistoric.length - 1} {t('comment-Expert')}
+              {countComments} {t('comment-Expert')}
             </h2>
           </div>
           <div>
             {idea.lifeCycleHistoric.map((comment, i) => {
-              if (i !== 0) {
+              if (comment.comment) {
                 return (
                   <ViewCommentExpert
                     key={`comment-${i}`}
