@@ -107,15 +107,15 @@ const AddItemArticle = ({ idPage, getLanguageId, uploadFn }: { idPage: string } 
     setLoading(true)
     let withImageSuccess = true;
     let imageUrl = '';
-    
+
     if (img && img.length > 0) {
-        imageUrl =
-          (
-            await uploadFn(img, () => {
-              withImageSuccess = false;
-            })
-          )[0] ?? '';
-      }
+      imageUrl =
+        (
+          await uploadFn(img, () => {
+            withImageSuccess = false;
+          })
+        )[0] ?? '';
+    }
 
     if (withImageSuccess) {
       create
@@ -142,7 +142,7 @@ const AddItemArticle = ({ idPage, getLanguageId, uploadFn }: { idPage: string } 
   };
 
   const ITEM_HEIGHT = 48;
-console.log(languageInputs)
+  console.log(languageInputs)
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
@@ -238,10 +238,10 @@ console.log(languageInputs)
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

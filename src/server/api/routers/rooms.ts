@@ -16,7 +16,7 @@ export const roomRouter = createTRPCRouter({
     .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([
         ctx.prisma.room.findMany({
-          where: { access: input.filter },
+          where: { access: input.filter, active: true },
           take: input.take ?? 100,
           skip: input.skip ?? 0,
           include: {

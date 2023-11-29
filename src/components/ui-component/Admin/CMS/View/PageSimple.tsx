@@ -67,7 +67,7 @@ const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage, slug: s
   if (isLoading) return <Loader />;
 
   return (
-    <div>
+    <div className='shadow-md'>
       <div className="mx-auto my-auto w-full h-300">
         <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />
       </div>
