@@ -7,8 +7,9 @@ interface props {
   value: string;
   title: string;
   options: string;
+  required: boolean
 }
-const CheckboxField = ({ value, title, onChange, options }: props) => {
+const CheckboxField = ({ value, title, onChange, options, required }: props) => {
   const [checkedValues, setCheckedValues] = useState<{ [key: string]: boolean }>({});
   useEffect(() => {
     const parseValue = () => {
@@ -42,6 +43,7 @@ const CheckboxField = ({ value, title, onChange, options }: props) => {
     <FormGroup>
       {options?.split(',').map((option, index) => (
         <FormControlLabel
+          required={required}
           key={index}
           control={
             <Checkbox

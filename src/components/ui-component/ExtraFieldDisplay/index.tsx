@@ -28,7 +28,7 @@ interface Props {
 const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, value, options }: Props) => {
   if (type === ExtraFieldType.CHECK) {
     return (
-        <CheckboxField title={title} onChange={onChange} options={options} value={value} />
+        <CheckboxField required={require} title={title} onChange={onChange} options={options} value={value} />
     )
    
   }
@@ -63,7 +63,7 @@ const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, va
   }
   if (type === ExtraFieldType.RADIO) {
     return (
-      <FormControl component="fieldset">
+      <FormControl required={require} component="fieldset">
         <FormLabel component="legend">{title}</FormLabel>
         <RadioGroup row aria-label={title} name={`extra-field-${id}`} value={value} onChange={(event) => onChange(event.target.value)}>
           {options?.split(',').map((option, index) => (
