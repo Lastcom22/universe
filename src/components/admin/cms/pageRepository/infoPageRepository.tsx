@@ -34,7 +34,7 @@ const PageRepositoryInfo = ({
 
 
   return (
-    <div className='cursor-pointer rounded-lg bg-white py-1 px-4'>
+    <div className='cursor-pointer rounded-lg bg-slate-100 py-1 px-4'>
       <InputText
         title={t('menu-item-title')}
         required={true}

@@ -34,7 +34,7 @@ const UpdateItemArchiveRepoitoryInfo = ({
 
 
   return (
-    <div className='cursor-pointer rounded-lg py-1 px-1'>
+    <div className='cursor-pointer rounded-lg bg-slate-100 py-1 px-3'>
       <InputText
         title={t('menu-item-title')}
         required={true}

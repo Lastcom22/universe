@@ -90,7 +90,9 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
       }
       {(filteredContestData && filteredContestData.length !== 1 || newDataRooms && newDataRooms.length !== 1) && (
         <div className="mb-10">
-          <h2 className="mb-3 text-xl">{t('contest')}</h2>
+          {(filteredContestData && filteredContestData.length !== 0 &&
+            <h2 className="mb-3">{t('contest')}</h2>
+          )}
           <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
             {filteredContestData?.map((contest) => (
               <ContestCardChoose cardChoose={false} key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />
@@ -99,9 +101,11 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
         </div>
       )}
 
-      {(newDataRooms && newDataRooms.length !== 1 || filteredContestData && filteredContestData.length !== 1) && (
+      {(newDataRooms && newDataRooms.length !== 1 || newDataRooms && newDataRooms.length !== 0 || filteredContestData && filteredContestData.length !== 1) && (
         <div className="mb-10">
-          <h2 className="mb-3 text-xl">{t('room')}</h2>
+          {newDataRooms.length !== 0 && (
+            <h2 className="mb-3">{t('room')}</h2>
+          )}
           <div className="grid grid-cols-2 flex-wrap gap-x-4 gap-y-12 max-sm:grid-cols-1">
             {newDataRooms.map((room) => (
               <RoomCardChoose cardChoose={false} key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />

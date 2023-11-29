@@ -85,8 +85,6 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
     setAnchorEl(null);
   };
 
-  console.log({ languageInputs, typeName })
-
   const ITEM_HEIGHT = 48;
   return (
     <>
