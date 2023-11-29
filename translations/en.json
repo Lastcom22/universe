@@ -1328,6 +1328,8 @@
   },
   "CreateEditExtraFields": {
     "title": "Title",
+    "class": "Class",
+    "optionsDetails": "one,two,three",
     "placeholder": "Placeholder",
     "description": "Description",
     "type": "Type",

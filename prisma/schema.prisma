@@ -471,6 +471,7 @@ model IdeaExtraField {
   description    String
   options        String?
   required       Boolean
+  class          String?
   createdAt      DateTime          @default(now())
   updatedAt      DateTime          @default(now()) @updatedAt
 }

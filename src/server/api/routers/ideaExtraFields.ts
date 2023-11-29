@@ -23,6 +23,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         title: z.string(),
         options: z.string().optional(),
         description: z.string(),
+        class: z.string().optional(),
         placeholder: z.string(),
         identification: z.string(),
         required: z.boolean(),
@@ -53,6 +54,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         options: z.string().optional(),
         description: z.string(),
         placeholder: z.string(),
+        class: z.string().optional(),
         identification: z.string(),
         required: z.boolean(),
         type: z.enum([

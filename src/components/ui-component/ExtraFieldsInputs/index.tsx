@@ -41,10 +41,6 @@ const typeOptions = () => {
       value: ExtraFieldType.DATE
     },
     {
-      text: ExtraFieldType.HIDDEN,
-      value: ExtraFieldType.HIDDEN
-    },
-    {
       text: ExtraFieldType.CHECK,
       value: ExtraFieldType.CHECK
     }
@@ -54,6 +50,8 @@ const typeOptions = () => {
 interface Props {
   title: string;
   setTitle: (val: string) => void;
+  className: string;
+  setClass: (val: string) => void;
   identification: string;
   setIdentification: (val: string) => void;
   placeholder: string;
@@ -72,6 +70,8 @@ interface Props {
 const ExtraFieldsInput = ({
   title,
   setTitle,
+  className,
+  setClass,
   identification,
   setIdentification,
   placeholder,
@@ -121,7 +121,7 @@ const ExtraFieldsInput = ({
         title={t('options')}
         onChange={(val) => setOptions(val as string)}
         id="ideaExtraField-options"
-        placeholder={t('options')}
+        placeholder={t('optionsDetails')}
         value={options}
       />
       <SimpleTextInput
@@ -138,6 +138,14 @@ const ExtraFieldsInput = ({
         required
         onChange={(val) => setType(val)}
         value={type}
+      />
+        <InputText
+        type="search"
+        title={t('class')}
+        onChange={(val) => setClass(val as string)}
+        id="ideaExtraField-title"
+        placeholder={t('class')}
+        value={className}
       />
       <FormControlLabel control={<Checkbox onChange={setRequire} value={require} />} label={t('required')} />
       <Button

@@ -26,6 +26,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
   const router = useRouter();
 
   const [titleIdeaExtraField, setTitleIdeaExtraField] = useState<string>();
+  const [classIdeaExtraField, setClassIdeaExtraField] = useState<string>();
   const [identificationIdeaExtraField, setIdentificationIdeaExtraField] = useState<string>();
   const [placeholderIdeaExtraField, setPlaceholderIdeaExtraField] = useState<string>();
   const [descriptionIdeaExtraField, setDescriptionIdeaExtraField] = useState<string>();
@@ -42,6 +43,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
         identification: identificationIdeaExtraField ?? '',
         placeholder: placeholderIdeaExtraField ?? '',
         title: titleIdeaExtraField ?? '',
+        class: classIdeaExtraField,
         required: requireIdeaExtraField ?? false,
         options: optionsValue,
         type: typeIdeaExtraField ?? ExtraFieldType.STRING
@@ -59,6 +61,8 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
       {isAllowed && (
         <ExtraFieldsInput
           title={titleIdeaExtraField as string}
+          className={classIdeaExtraField as string}
+          setClass={(val) => setClassIdeaExtraField(val)}
           setTitle={(val) => setTitleIdeaExtraField(val)}
           identification={identificationIdeaExtraField as string}
           setIdentification={(val) => setIdentificationIdeaExtraField(val)}

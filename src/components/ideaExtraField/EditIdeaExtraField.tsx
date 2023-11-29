@@ -10,6 +10,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
     const router = useRouter();
 
     const [titleIdeaExtraField, setTitleIdeaExtraField] = useState<string>(ideaExtraField?.title ?? '');
+    const [classIdeaExtraField, setClassIdeaExtraField] = useState<string>(ideaExtraField?.class ?? '');
     const [identificationIdeaExtraField, setIdentificationIdeaExtraField] = useState<string>(ideaExtraField?.identification ?? '');
     const [placeholderIdeaExtraField, setPlaceholderIdeaExtraField] = useState<string>(ideaExtraField?.placeholder ?? '');
     const [descriptionIdeaExtraField, setDescriptionIdeaExtraField] = useState<string>(ideaExtraField?.description ?? '');
@@ -26,6 +27,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
             identification: identificationIdeaExtraField ?? '',
             placeholder: placeholderIdeaExtraField ?? '',
             title: titleIdeaExtraField ?? '',
+            options: optionsValue ?? '',
             required: requireIdeaExtraField ?? false,
             type: typeIdeaExtraField ?? ExtraFieldType.STRING
         })
@@ -41,6 +43,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
             {isAllowed && <ExtraFieldsInput title={titleIdeaExtraField} setTitle={(val) => setTitleIdeaExtraField(val)}
             identification={identificationIdeaExtraField} setIdentification={(val) => setIdentificationIdeaExtraField(val)} 
             placeholder={placeholderIdeaExtraField} setPlaceholder={(val) => setPlaceholderIdeaExtraField(val)}
+            className={classIdeaExtraField} setClass={(val) => setClassIdeaExtraField(val)}
             options={optionsValue} setOptions={(val) => setOptionsValue(val)}
             description={descriptionIdeaExtraField} setDescription={(val) => setDescriptionIdeaExtraField(val)}
             type={typeIdeaExtraField} setType={(val) => setTypeIdeaExtraField(val as ExtraFieldType)}

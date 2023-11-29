@@ -13,6 +13,7 @@ import {
 } from '@mui/material';
 import { type SyntheticEvent } from 'react';
 import CheckboxField from './checkboxChange';
+import TextAreaWithTitle from '../TextAreaWithTitle';
 
 interface Props {
   type: ExtraFieldType;
@@ -26,11 +27,11 @@ interface Props {
 }
 
 const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, value, options }: Props) => {
+
   if (type === ExtraFieldType.CHECK) {
     return (
         <CheckboxField required={require} title={title} onChange={onChange} options={options} value={value} />
     )
-   
   }
   if (type === ExtraFieldType.STRING || type === ExtraFieldType.NUMBER) {
     return (
@@ -42,6 +43,7 @@ const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, va
         id={`extra-field-${id}`}
         placeholder={placeholder ?? ''}
         value={value}
+        
       />
     );
   }
@@ -72,7 +74,33 @@ const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, va
         </RadioGroup>
       </FormControl>
     );
-  } else {
+  } if (type === ExtraFieldType.DATE || type === ExtraFieldType.TIME) {
+    return (
+      <InputText
+      title={title}
+      required={require}
+      id="create-contest-startDate"
+      value={value}
+      onChange={(val) => onChange(val as string | boolean | null)}
+      className="rounded-md border-2 px-4 py-2 focus:outline-none"
+      type={type === ExtraFieldType.TIME ? 'time' : 'datetime-local'}
+    />
+    );
+  }
+  if (type === ExtraFieldType.LONGTEXT) {
+    return (
+      <TextAreaWithTitle
+      title={title}
+      
+      required={require}
+      id="create-contest-startDate"
+      value={value}
+      onChange={(val) => onChange(val as string | boolean | null)}
+      className="rounded-md border-2 px-4 py-2 focus:outline-none"
+    />
+    );
+  }
+   else {
     return null;
   }
 };
