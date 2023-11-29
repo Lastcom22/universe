@@ -24,8 +24,6 @@ const IdeaImplantadaWidget = () => {
     return <Loader />;
   }
 
-  console.log(ideas);
-
   return (
     <>
       <h3 className="mt-6">{t('IdeaImplantada')}</h3>
@@ -35,7 +33,7 @@ const IdeaImplantadaWidget = () => {
           ?.filter((idea) => idea.status.name === 'Implantada')
           .map((idea) => (
             <div key={idea.id} className="m-3">
-              <IdeaComponent idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []}/>
+              <IdeaComponent idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />
             </div>
           ))}
       </div>

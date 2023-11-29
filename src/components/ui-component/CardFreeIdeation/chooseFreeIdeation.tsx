@@ -7,7 +7,7 @@ import Link from 'next/link';
 import Button from '../Button';
 import { useRouter } from 'next/router';
 
-const FreeIdeationCardChoose = () => {
+const FreeIdeationCardChoose = ({ cardChoose }: { cardChoose: boolean; }) => {
     const router = useRouter();
     const t = useTranslations('ChooseActivity');
 
@@ -17,7 +17,7 @@ const FreeIdeationCardChoose = () => {
 
     return (
         <div className="rounded shadow-md bg-white border relative">
-            <div className="relative h-48 overflow-hidden bg-cover bg-center">
+            <div className={cardChoose ? "h-38" : "relative h-48 overflow-hidden bg-cover bg-center"}>
                 <Link href="/ideas/create">
                     <Image alt="FreeIdeation" src='/assets/images/new_idea_tematica_libre.png' width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
