@@ -1,4 +1,4 @@
-import { faPencil, faLightbulb, faUsers, faTrophy } from '@fortawesome/free-solid-svg-icons';
+import { faPencil, faLightbulb, faUsers, faTrophy, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type AutocompleteRenderInputParams, TextField, Tooltip } from "@mui/material";
@@ -28,6 +28,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
     const { data: usersData } = api.users.getAll.useQuery()
     const addParticipantsToRoom = api.room.addParticipants.useMutation()
     const leaveRoom = api.room.leaveRoom.useMutation()
+    const deleteMutation = api.room.delete.useMutation();
 
     const [autoCompleteValueParticipants, setAutoCompleteValueParticipants] = useState<AutocompleteInput[]>([])
     const [loading, setLoading] = useState(false);
@@ -65,9 +66,9 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
             participants: autoCompleteValueParticipants.map((user) => user.id)
         })
             .then((val) => { toggleToast(t('room_member_added'), 'success'); return val })
-            .then((val) => { 
+            .then((val) => {
                 sendNotifications()
-                refetchDataRoom().catch(err => console.log(err)); return val 
+                refetchDataRoom().catch(err => console.log(err)); return val
             })
             .catch((err) => console.log(err))
             .finally(() => setLoading(false))
@@ -75,6 +76,9 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
 
     console.log({ toggleToast })
 
+    const doDelete = (id: string) => {
+        deleteMutation.mutateAsync({ id: id }).then(() => router.reload()).catch((err) => console.log(err));
+    };
 
     const updateLeaveRoom = () => {
         setLoading(true);
@@ -84,10 +88,10 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
             user: dataUser?.user.id ?? ''
         })
             .then((val) => { toggleToast(t('room_left'), 'success'); return val; })
-            .then((val) => { 
+            .then((val) => {
                 sendNotifications()
                 refetchDataRoom().catch(err => console.log(err)); return val;
-             })
+            })
             .then(() => router.push('/rooms'))
             .catch((err) => { console.log(err); toggleToast(t("error_update_room")) })
             .finally(() => setLoading(false))
@@ -99,9 +103,10 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
                 <div className='flex justify-end mb-7'>
                     <Tooltip title="edit room">
                         <Link href={`/rooms/${room.id}/update`}>
-                            <ButtonCircle ideaCardClass="bg-white text-secondary" onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
+                            <ButtonCircle ideaCardClass="bg-white text-secondary hover:shadow-xl" onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
                         </Link>
                     </Tooltip>
+                    <ButtonCircle ideaCardClass="bg-white text-secondary hover:shadow-xl" onlyOnceClick={false} icon={faTrash as IconProp} active={false} onClick={() => doDelete(room.id)} />
                 </div>
                 <div>
                     <Button classButton="w-full text-white" onClick={() => { goToCreateIdea() }} label={t('button')} />
@@ -122,15 +127,15 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
                             {room.users.slice(0, 3).map((user) => {
                                 return (
                                     <>
-                                      <div key={user.id} className="flex flex-row max-sm:flex-wrap">
-                                        <div className="m-1
+                                        <div key={user.id} className="flex flex-row max-sm:flex-wrap">
+                                            <div className="m-1
                                         rounded-full bg-teal-600 text-center text-white ">
-                                          <NameWithInitial onlyInitial={true} name={user.name || ''} classSize='px-3 py-2 h-10 w-10 ' />
+                                                <NameWithInitial onlyInitial={true} name={user.name || ''} classSize='px-3 py-2 h-10 w-10 ' />
+                                            </div>
+                                            <div className="ml-2 flex items-center text-sm">{user.name}</div>
                                         </div>
-                                        <div className="ml-2 flex items-center text-sm">{user.name}</div>
-                                      </div>
                                     </>
-                                  );
+                                );
                             })}
                         </div>
                     </div>
@@ -141,41 +146,41 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
                     </div>
                 </div>
                 {isAllowed && (
-                <div className='rounded shadow-md bg-white mt-5'>
-                    <div className="px-3 py-2">
-                        <div className='w-full'>
-                            <AutocompleteWithTitle
-                                title={t('sidebar.addPartitcipantsTitle')}
-                                id="room-members"
-                                value={autoCompleteValueParticipants}
-                                onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                                    setAutoCompleteValueParticipants(value as AutocompleteInput[]);
-                                }}
-                                onDelete={deleteParticipants}
-                                multiple={true}
-                                options={optionsParticipants}
-                                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('sidebar.addPartitcipantsSubtitle')} />}
-                                containerClassName=""
-                                subtitle={t('sidebar.addPartitcipantsDescription')}
-                            />
+                    <div className='rounded shadow-md bg-white mt-5'>
+                        <div className="px-3 py-2">
+                            <div className='w-full'>
+                                <AutocompleteWithTitle
+                                    title={t('sidebar.addPartitcipantsTitle')}
+                                    id="room-members"
+                                    value={autoCompleteValueParticipants}
+                                    onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                                        setAutoCompleteValueParticipants(value as AutocompleteInput[]);
+                                    }}
+                                    onDelete={deleteParticipants}
+                                    multiple={true}
+                                    options={optionsParticipants}
+                                    renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('sidebar.addPartitcipantsSubtitle')} />}
+                                    containerClassName=""
+                                    subtitle={t('sidebar.addPartitcipantsDescription')}
+                                />
+                            </div>
+                            <div className='flex justify-end'>
+                                <Button
+                                    classButton="w-24 max-sm:flex justify-center items-center"
+                                    label={t("sidebar.addParticipant")}
+                                    disabled={loading}
+                                    onClick={() => {
+                                        updateRoom();
+                                        setAutoCompleteValueParticipants([] as AutocompleteInput[])
+                                    }}
+                                />
+                            </div>
                         </div>
-                        <div className='flex justify-end'>
-                            <Button
-                                classButton="w-24 max-sm:flex justify-center items-center"
-                                label={t("sidebar.addParticipant")}
-                                disabled={loading}
-                                onClick={() => {
-                                    updateRoom();
-                                    setAutoCompleteValueParticipants([] as AutocompleteInput[])
-                                }}
-                            />
+                        <div className="bg-neutral-100 text-white border-t-2 border-t-slate-200 text-sm flex justify-end  mt-3 px-2 py-2">
+                            <Link href={`/rooms/${room.id}/awaitingRequests`} className='text-secondary'>{t('sidebar.requests')}</Link>
                         </div>
                     </div>
-                    <div className="bg-neutral-100 text-white border-t-2 border-t-slate-200 text-sm flex justify-end  mt-3 px-2 py-2">
-                        <Link href={`/rooms/${room.id}/awaitingRequests`} className='text-secondary'>{t('sidebar.requests')}</Link>
-                    </div>
-                </div>
-                 )}
+                )}
                 {room.contest?.length > 0 &&
                     <div className='rounded shadow-md bg-white mt-3 px-3 py-3'>
                         <div className='flex flex-row align-center'>
@@ -196,7 +201,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
                 <div className='mt-5 flex justify-end'>
                     <Button label={t('sidebar.leaveRoom')} classButton='text-white' onClick={() => updateLeaveRoom()} />
                 </div>
-            </div>
+            </div >
         </>
     )
 };
