@@ -101,7 +101,7 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
         </div>
       )}
 
-      {(newDataRooms && newDataRooms.length !== 1 || newDataRooms && newDataRooms.length !== 0 || filteredContestData && filteredContestData.length !== 1) && (
+      {(newDataRooms && newDataRooms.length !== 1 || filteredContestData && filteredContestData.length !== 1) && (
         <div className="mb-10">
           {newDataRooms.length !== 0 && (
             <h2 className="mb-3">{t('room')}</h2>
