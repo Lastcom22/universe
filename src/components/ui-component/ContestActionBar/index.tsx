@@ -26,7 +26,7 @@ const ContestActionBar = ({ contest }: { contest: ContestProps }) => {
           </Link>
         </Tooltip>
         <Tooltip title="Borrar">
-          <ButtonCircle ideaCardClass="bg-white text-secondary hover:shadow-xl" onlyOnceClick={false} icon={faTrash as IconProp} active={false} onClick={() => doDelete(contest.id as string)} />
+          <ButtonCircle ideaCardClass="bg-white text-secondary hover:shadow-xl" onlyOnceClick={false} icon={faTrash as IconProp} active={false} onClick={() => doDelete(contest.id)} />
         </Tooltip>
 
       </div>

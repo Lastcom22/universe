@@ -106,7 +106,7 @@ const RoomSideBar = ({ room, refetchDataRoom, toggleToast, getLanguageId, checkP
                             <ButtonCircle ideaCardClass="bg-white text-secondary hover:shadow-xl" onlyOnceClick={false} icon={faPencil as IconProp} active={false} />
                         </Link>
                     </Tooltip>
-                    <ButtonCircle ideaCardClass="bg-white text-secondary hover:shadow-xl" onlyOnceClick={false} icon={faTrash as IconProp} active={false} onClick={() => doDelete(room.id as string)} />
+                    <ButtonCircle ideaCardClass="bg-white text-secondary hover:shadow-xl" onlyOnceClick={false} icon={faTrash as IconProp} active={false} onClick={() => doDelete(room.id)} />
                 </div>
                 <div>
                     <Button classButton="w-full text-white" onClick={() => { goToCreateIdea() }} label={t('button')} />
