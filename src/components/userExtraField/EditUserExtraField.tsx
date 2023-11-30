@@ -23,7 +23,6 @@ const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraFiel
     const editUserExtraEdit = () => {
         userExtraFieldMutation.mutateAsync({
             id: userExtraField.id,
-            description: descriptionUserExtraField ?? '',
             identification: identificationUserExtraField ?? '',
             placeholder: placeholderUserExtraField ?? '',
             title: titleUserExtraField ?? '',
@@ -40,7 +39,7 @@ const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraFiel
     return(
         <>
             {!isAllowed && <NotAuthorized/>}
-            {isAllowed  && <ExtraFieldsInput  title={titleUserExtraField} setTitle={(val) => setTitleUserExtraField(val)}
+            {isAllowed  && <ExtraFieldsInput user  title={titleUserExtraField} setTitle={(val) => setTitleUserExtraField(val)}
             identification={identificationUserExtraField} setIdentification={(val) => setIdentificationUserExtraField(val)} 
             className={classIdeaExtraField} setClass={(val) => setClassIdeaExtraField(val)}
             placeholder={placeholderUserExtraField} setPlaceholder={(val) => setPlaceholderUserExtraField(val)}

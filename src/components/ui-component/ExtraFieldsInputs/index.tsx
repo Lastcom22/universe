@@ -63,6 +63,7 @@ interface Props {
   type: ExtraFieldType;
   setType: (val: string) => void;
   require: boolean;
+  user: boolean;
   setRequire: () => void;
   mutation: () => void;
 }
@@ -70,6 +71,7 @@ interface Props {
 const ExtraFieldsInput = ({
   title,
   setTitle,
+  user,
   className,
   setClass,
   identification,
@@ -124,13 +126,16 @@ const ExtraFieldsInput = ({
         placeholder={t('optionsDetails')}
         value={options}
       />
-      <SimpleTextInput
-        title={t('description')}
-        changeText={(val) => setDescription(val)}
-        id="ideaExtraField-description"
-        placeholder={t('description')}
-        textValue={description}
-      />
+      {!user && (
+        <SimpleTextInput
+          title={t('description')}
+          changeText={(val) => setDescription(val)}
+          id="ideaExtraField-description"
+          placeholder={t('description')}
+          textValue={description}
+        />
+      )}
+      <div className='mt-9'>
       <SelectWithTitle
         options={typeOptions()}
         id="ideasExtraField-type"
@@ -139,7 +144,9 @@ const ExtraFieldsInput = ({
         onChange={(val) => setType(val)}
         value={type}
       />
-        <InputText
+      </div>
+      
+      <InputText
         type="search"
         title={t('class')}
         onChange={(val) => setClass(val as string)}
@@ -147,7 +154,7 @@ const ExtraFieldsInput = ({
         placeholder={t('class')}
         value={className}
       />
-      <FormControlLabel control={<Checkbox onChange={setRequire} value={require} />} label={t('required')} />
+      <FormControlLabel control={<Checkbox onChange={setRequire} value={require} checked={require} />} label={t('required')} />
       <Button
         className="border-solid border-blue-400 bg-blue-500 text-white hover:border-solid hover:border-blue-500 hover:bg-white hover:text-sky-500"
         onClick={mutation}

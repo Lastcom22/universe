@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
@@ -34,6 +35,8 @@ import Box from '@mui/material/Box';
 import SearchIcon from '@mui/icons-material/Search';
 import IconButton from '@mui/material/IconButton';
 import { useRouter } from 'next/router';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import EditIcon from '@mui/icons-material/Edit';
 import Paper from '@mui/material/Paper';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import InputBase from '@mui/material/InputBase';
@@ -95,11 +98,13 @@ type Filter = {
 const RepositoryView = ({
   slug,
   page,
-  getLanguageId
-}: { slug: string; categories: PageCategory[]; page: FullPage } & WithLanguageProps) => {
+  getLanguageId,
+  checkPermission
+}: { slug: string; categories: PageCategory[]; page: FullPage } & WithLanguageProps & WithPermissionProps) => {
   const t = useTranslations('Cms');
   const languageId = getLanguageId();
   const router = useRouter();
+  const isAllowed = checkPermission('create_page');
 
   const localize = useLocalizeOrDefault();
   const [Categoryfilters, setCategoryFilters] = useState<string[]>([]);
@@ -167,7 +172,12 @@ const RepositoryView = ({
     if (filtersSearch) {
       cumulativeFilter.AND.push({
         translations: {
-          some: { OR: [{ title: { contains: filtersSearch, mode: 'insensitive' as const } }, { body: { contains: filtersSearch, mode: 'insensitive' as const } }] }
+          some: {
+            OR: [
+              { title: { contains: filtersSearch, mode: 'insensitive' as const } },
+              { body: { contains: filtersSearch, mode: 'insensitive' as const } }
+            ]
+          }
         }
       });
     }
@@ -192,15 +202,30 @@ const RepositoryView = ({
   return (
     <>
       <div className="p-4">
+        {isAllowed && (
+          <div className="mb-3 flex w-full justify-end">
+            <IconButton
+              className="h-9 w-9 rounded-full text-secondary shadow-md"
+              aria-label="delete"
+              size="small"
+              onClick={() => router.push(`admin/cms/update/${page.id ?? ''}`).catch((err) => console.log(err))}
+            >
+              <EditIcon fontSize="inherit" />
+            </IconButton>
+          </div>
+        )}
         <h2 className="mb-4 text-2xl"> {parse(info?.name ?? '')}</h2>
         <Divider className="my-6" />
-        <Image
-          src={page.image || '/assets/images/cms_page_default.png'}
-          width={1280}
-          height={350}
-          alt="Descripción de la imagen"
-          className="mx-auto my-auto h-96 object-contain"
-        />
+        {page.image && (
+          <Image
+            src={page.image || '/assets/images/cms_page_default.png'}
+            width={1280}
+            height={350}
+            alt="Descripción de la imagen"
+            className="mx-auto my-auto h-96 object-contain"
+          />
+        )}
+
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
       <div className="flex flex-col lg:flex-row">
@@ -225,7 +250,14 @@ const RepositoryView = ({
               <h3 className="mb-2 border-b-2 pb-3">{t('sort')}</h3>
               <FormControl fullWidth className="mb-6" variant="filled">
                 <InputLabel id="demo-simple-select-label">Sort</InputLabel>
-                <Select className="bg-white" labelId="demo-simple-select-label" id="demo-simple-select" value={BySort} label="Age" onChange={handleChange}>
+                <Select
+                  className="bg-white"
+                  labelId="demo-simple-select-label"
+                  id="demo-simple-select"
+                  value={BySort}
+                  label="Age"
+                  onChange={handleChange}
+                >
                   <MenuItem value={'position'}>{t('sortRelevance')}</MenuItem>
                   <MenuItem value={'recent'}>{t('sortRecent')}</MenuItem>
                   <MenuItem value={'ancient'}>{t('sortOldest')}</MenuItem>
@@ -254,14 +286,14 @@ const RepositoryView = ({
                     clickable
                     label={t('ATTACHMENT')}
                     className={`rounded-none border border-solid border-black text-xs ${filtersType === 'ATTACHMENT' ? '' : 'bg-white'}`}
-                   />
+                  />
                 </li>
                 <li onClick={() => (filtersType === 'LINK' ? setFiltersType('') : setFiltersType('LINK'))}>
                   <Chip
                     clickable
                     label={t('LINK')}
                     className={`rounded-none border border-solid border-black text-xs ${filtersType === 'LINK' ? '' : 'bg-white'}`}
-                    />
+                  />
                 </li>
               </ul>
             </div>
@@ -276,7 +308,7 @@ const RepositoryView = ({
                         <Chip
                           clickable
                           label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
-                          className={`rounded-none border border-solid border-black text-xs ${filtered ? '': 'bg-white'}`}
+                          className={`rounded-none border border-solid border-black text-xs ${filtered ? '' : 'bg-white'}`}
                         />
                       </li>
                     );
@@ -291,7 +323,11 @@ const RepositoryView = ({
                   const filtered = filtersTags.includes(tag.id);
                   return (
                     <li key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
-                      <Chip clickable label={tag.name} className={`rounded-none border border-solid border-black text-xs ${filtered ? '': 'bg-white'}`} />
+                      <Chip
+                        clickable
+                        label={tag.name}
+                        className={`rounded-none border border-solid border-black text-xs ${filtered ? '' : 'bg-white'}`}
+                      />
                     </li>
                   );
                 })}
@@ -299,7 +335,7 @@ const RepositoryView = ({
             </div>
           </div>
         </div>
-      </div >
+      </div>
       <Pagination
         viewing={viewing > totalItems ? totalItems : viewing}
         total={totalItems}
@@ -346,4 +382,4 @@ const RepositoryView = ({
   );
 };
 
-export default withLanguage(RepositoryView);
+export default withPermission(withLanguage(RepositoryView));

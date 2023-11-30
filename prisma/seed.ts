@@ -102,6 +102,10 @@ async function main() {
       name: 'View user extra fields'
     },
     {
+      identifier: 'create_page',
+      name: 'Create page'
+    },
+    {
       identifier: 'create_update_user_extra_field',
       name: 'Create & update user extra fields'
     },

@@ -6,7 +6,7 @@
 import InputText from '@/components/ui-component/InputText';
 import { api } from '@/utils/api';
 import { ExtraFieldType, type User, type UserDetails, type Cities, type Countries } from '@prisma/client';
-import React, { useEffect, useReducer, useState } from 'react';
+import React, { useEffect, useReducer, useState, useMemo } from 'react';
 import Button from '@/components/ui-component/Button';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { useTranslations } from 'next-intl';
@@ -14,6 +14,7 @@ import { TextField, Autocomplete, Box } from '@mui/material';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import TitleRequired from '../ui-component/TitleRequired';
 import { useRouter } from 'next/router';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 interface ExtraFieldsCreate {
   userExtraFieldId: string;
@@ -76,13 +77,13 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
     details: {}
   });
   const router = useRouter();
+  const [openFlash, setOpenFlash] = useState(false);
 
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromUser.useQuery({ userId: user?.id ?? '' });
 
   const [extraField, setExtraField] = useState<ExtraFieldsCreate[]>([]);
 
   //values
-
   const [IdCountry, setIdCountry] = useState<string | null>(user?.details?.cities?.Countries?.id ?? null);
   const [NameCountry, setNameCountry] = useState<string | null>(user?.details?.cities?.Countries?.name ?? null);
 
@@ -210,6 +211,12 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
     }
   }, [user]);
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   const updateName = (val: string) => {
     dispatch({ type: 'change_name', details: { firstName: val } });
   };
@@ -241,6 +248,24 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   };
 
   const handleSaveClick = () => {
+    let hasEmptyRequiredField = false;
+
+  if (userExtraFields && extraField) {
+    userExtraFields.forEach((extra) => {
+      if (extra.required) {
+        const requiredExtraField = extraField.find((value) => value.userExtraFieldId === extra.id);
+        if (!requiredExtraField || !requiredExtraField.value) {
+          console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
+          hasEmptyRequiredField = true;
+        }
+      }
+    });
+  }
+
+  if (hasEmptyRequiredField || !IdCountry || (!selectedCityId && !newCity)) {
+    setOpenFlash(true);
+    return;
+  }
     doSeveNewCity().catch((error) => {
       toggleToast(t('create_city_error'));
       console.error(error);
@@ -249,6 +274,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   return (
     <>
+     {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
       <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={user?.name ?? ''} disabled />
       <InputText
         className="max-sm: justify-center"
@@ -314,10 +340,10 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
       {user &&
         userExtraFields?.map((extra) => {
           return (
+            <div  key={`extraField-${extra.id}`} className='my-3'>
             <ExtraFieldDisplay
               options={extra.options ?? ''}
               id={extra.id}
-              key={`extraField-${extra.id}`}
               type={extra.type}
               title={extra.title}
               require={extra.required}
@@ -336,6 +362,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
               placeholder={extra.placeholder ?? ''}
               value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value ?? ''}
             />
+            </div>
           );
         })}
       <div className="flex w-full justify-end">

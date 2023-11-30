@@ -31,7 +31,7 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
     <>
       <ListItemButton onClick={() => setOpen((prev) => !prev)}>
         <ListItemText
-          primary={<Typography>{t(menu.id)}</Typography>}
+          primary={<Typography>{menu.id && menu.id?.length < 20 ? t(menu.id): menu.title}</Typography>}
           secondary={
             menu.caption && (
               <Typography variant="caption" display={'block'} gutterBottom>

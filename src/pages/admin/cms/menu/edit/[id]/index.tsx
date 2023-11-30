@@ -48,7 +48,7 @@ const EditMenuItem = ({
         url,
         parent,
         position,
-        translations: Object.keys(translations).map((tr) => ({ langId: tr, text: translations[tr], itemId: id }))
+        translations: Object.keys(translations).filter((cl) => translations[cl]).map((tr) => ({ langId: tr, text: translations[tr], itemId: id }))
       })
       .then(() => {
         router.back();
@@ -160,12 +160,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const formattedItems = cmsMenuItems.map((menu) => ({
     ...menu,
     createdAt: formatter.format(menu.createdAt),
-    updatedAt: formatter.format(menu.updatedAt)
+    updatedAt: formatter.format(menu.updatedAt),
   }));
 
   const formattedMenuItem = {...menuItem, 
     createdAt: formatter.format(menuItem.createdAt),
     updatedAt: formatter.format(menuItem.updatedAt),
+    parent: {
+    ...menuItem.parent,
+    createdAt: formatter.format(menuItem.parent?.createdAt),
+    updatedAt: formatter.format(menuItem.parent?.updatedAt),
+    }
+   
   }
   return {
     props: {

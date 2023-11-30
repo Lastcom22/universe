@@ -8,10 +8,10 @@ import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/cli
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 
 type FullMenuContent = CmsMenuItemTranslations & {
-    lang: Language;
-  };
+  lang: Language;
+};
 
-const formatMenuItems = (menuList: CmsMenuItem[]) => {
+const formatMenuItems = (menuList: (CmsMenuItem & { children?: CmsMenuItem[] | null })[]) => {
   return [
     {
       id: 'cms',
@@ -21,7 +21,15 @@ const formatMenuItems = (menuList: CmsMenuItem[]) => {
           id: item.id,
           title: item.title,
           url: item.url ?? '#',
-          type: 'item'
+          type: item.children &&  item.children.length > 0 ? 'collapse': 'item',
+          children: item.children?.map((c)=> {
+            return {
+              id: c.id,
+              title: c.title,
+              url: c.url ?? '#',
+              type: 'item'
+            }
+          })
         };
       })
     }
@@ -36,7 +44,16 @@ const MenuList = ({ variant }: { variant?: MenuListVariant }) => {
 
   const menu = variant
     ? menuItems[variant]
-    : formatMenuItems(menuList?.map((m) => ({ ...m, title: translate<FullMenuContent>(m).text })) ?? []);
+    : formatMenuItems(
+      menuList?.filter((p) => !p.parentId).map((m) => ({
+        ...m,
+        title: translate<FullMenuContent>(m).text,
+        children: m.children.map((ch) => ({
+          ...ch,
+          title: translate<FullMenuContent>(ch).text,
+        })),
+      })) ?? []
+    );
 
   const navItems = menu.map((item) => {
     if (item.type === 'group') {

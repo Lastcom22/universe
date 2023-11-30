@@ -150,7 +150,7 @@ const CreateIdea = ({
       setLoading(false);
       return;
     }
-
+    let hasEmptyRequiredField = false;
     if (ideaExtraFields && extraField) {
       ideaExtraFields.forEach((extra) => {
         if (extra.required) {
@@ -160,11 +160,14 @@ const CreateIdea = ({
             console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
             setOpenFlash(true);
             setLoading(false);
+            hasEmptyRequiredField = true;
             return;
           }
         }
       });
     }
+    if (hasEmptyRequiredField) return
+    
     if (image && image.length > 0) {
       imageUrl =
         (

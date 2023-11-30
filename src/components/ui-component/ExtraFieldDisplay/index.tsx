@@ -14,6 +14,7 @@ import {
 import { type SyntheticEvent } from 'react';
 import CheckboxField from './checkboxChange';
 import TextAreaWithTitle from '../TextAreaWithTitle';
+import TitleRequired from '../TitleRequired';
 
 interface Props {
   type: ExtraFieldType;
@@ -27,11 +28,8 @@ interface Props {
 }
 
 const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, value, options }: Props) => {
-
   if (type === ExtraFieldType.CHECK) {
-    return (
-        <CheckboxField required={require} title={title} onChange={onChange} options={options} value={value} />
-    )
+    return <CheckboxField required={require} title={title} onChange={onChange} options={options} value={value} />;
   }
   if (type === ExtraFieldType.STRING || type === ExtraFieldType.NUMBER) {
     return (
@@ -43,7 +41,6 @@ const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, va
         id={`extra-field-${id}`}
         placeholder={placeholder ?? ''}
         value={value}
-        
       />
     );
   }
@@ -52,15 +49,18 @@ const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, va
   }
   if (type === ExtraFieldType.AUTOCOMPLETE) {
     return (
-      <Autocomplete
-        renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={title} />}
-        options={options?.split(',').map((it) => it.trim()) ?? []}
-        title={title}
-        onChange={(event: SyntheticEvent, value: string | null) => onChange(value)}
-        id={`extra-field-${id}`}
-        placeholder={placeholder ?? ''}
-        value={value}
-      />
+      <>
+        <TitleRequired id={id} title={title} required={require} />
+        <Autocomplete
+          renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={title} />}
+          options={options?.split(',').map((it) => it.trim()) ?? []}
+          title={title}
+          onChange={(event: SyntheticEvent, value: string | null) => onChange(value ?? '')}
+          id={`extra-field-${id}`}
+          placeholder={placeholder ?? ''}
+          value={value}
+        />
+      </>
     );
   }
   if (type === ExtraFieldType.RADIO) {
@@ -74,33 +74,32 @@ const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, va
         </RadioGroup>
       </FormControl>
     );
-  } if (type === ExtraFieldType.DATE || type === ExtraFieldType.TIME) {
+  }
+  if (type === ExtraFieldType.DATE || type === ExtraFieldType.TIME) {
     return (
       <InputText
-      title={title}
-      required={require}
-      id="create-contest-startDate"
-      value={value}
-      onChange={(val) => onChange(val as string | boolean | null)}
-      className="rounded-md border-2 px-4 py-2 focus:outline-none"
-      type={type === ExtraFieldType.TIME ? 'time' : 'datetime-local'}
-    />
+        title={title}
+        required={require}
+        id="create-contest-startDate"
+        value={value}
+        onChange={(val) => onChange(val as string | boolean | null)}
+        className="rounded-md border-2 px-4 py-2 focus:outline-none"
+        type={type === ExtraFieldType.TIME ? 'time' : 'datetime-local'}
+      />
     );
   }
   if (type === ExtraFieldType.LONGTEXT) {
     return (
       <TextAreaWithTitle
-      title={title}
-      
-      required={require}
-      id="create-contest-startDate"
-      value={value}
-      onChange={(val) => onChange(val as string | boolean | null)}
-      className="rounded-md border-2 px-4 py-2 focus:outline-none"
-    />
+        title={title}
+        required={require}
+        id="create-contest-startDate"
+        value={value}
+        onChange={(val) => onChange(val as string | boolean | null)}
+        className="rounded-md border-2 px-4 py-2 focus:outline-none"
+      />
     );
-  }
-   else {
+  } else {
     return null;
   }
 };

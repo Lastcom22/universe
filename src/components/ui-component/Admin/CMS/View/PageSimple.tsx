@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import React from 'react';
 import parse from 'html-react-parser';
 import type {
@@ -10,14 +11,17 @@ import type {
   Prisma,
   PageToWidget,
   Widget
-
 } from '@prisma/client';
+import EditIcon from '@mui/icons-material/Edit';
+import { IconButton } from '@mui/material';
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useEffect, useState } from 'react';
 import { api } from '@/utils/api';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import Loader from '@/components/ui-component/Loader';
 import { instanciateWidget } from '@/components/widgets';
+import { useRouter } from 'next/router';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -36,9 +40,15 @@ interface WidgetType {
   pageId: string;
 }
 
-
-const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage, slug: string } & WithLanguageProps) => {
+const ViewPageSimple = ({
+  page,
+  slug,
+  getLanguageId,
+  checkPermission
+}: { page: FullPage; slug: string } & WithLanguageProps & WithPermissionProps) => {
   const languageId = getLanguageId();
+  const router = useRouter();
+  const isAllowed = checkPermission('create_page');
 
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
 
@@ -67,14 +77,32 @@ const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage, slug: s
   if (isLoading) return <Loader />;
 
   return (
-    <div className='shadow-md'>
-      <div className="mx-auto my-auto w-full h-300">
-        <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />
+    <div className="p-2 shadow-md">
+      {isAllowed && (
+        <div className="mb-3 flex w-full justify-end">
+          <IconButton
+            className="h-9 w-9 rounded-full text-secondary shadow-md"
+            aria-label="delete"
+            size="small"
+            onClick={() => router.push(`admin/cms/update/${page.id ?? ''}`).catch((err) => console.log(err))}
+          >
+            <EditIcon fontSize="inherit" />
+          </IconButton>
+        </div>
+      )}
+      <div className="h-300 mx-auto my-auto w-full">
+        {page.image && <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />}
       </div>
-      <div className="mx-auto px-9">{parse(info?.description ?? '')}</div>
-      <div className="mx-auto p-9 w-full max-w-6xl mt-16">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>
+      <div className="mx-auto px-9">
+        <div>
+          <div className="mx-auto px-9">{parse(info?.description ?? '')}</div>
+        </div>
+      </div>
+      <div className="mx-auto mt-16 w-full max-w-6xl p-9">
+        {widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}
+      </div>
     </div>
   );
 };
 
-export default withLanguage(ViewPageSimple);
+export default withPermission(withLanguage(ViewPageSimple));

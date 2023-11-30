@@ -45,6 +45,10 @@
     "rate_our_software": "Rate our software at"
   },
   "Edit": {
+    "flashMessage": {
+      "title": "Cannot be updated. Please review all required fields!"
+    },
+    "create_city_error": "There was an error creating the city, please try again.",
     "account": "Account",
     "profile": "Profile",
     "language": "Language",
