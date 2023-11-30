@@ -17,7 +17,8 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
     const [optionsValue, setOptionsValue] = useState<string>();
     const [requireUserExtraField, setRequireUserExtraField] = useState<boolean>();
     const [typeUserExtraField, setTypeUserExtraField] = useState<ExtraFieldType>();
-
+    const [classIdeaExtraField, setClassIdeaExtraField] = useState<string>();
+    
     const userExtraFieldMutation = api.userExtraField.create.useMutation();
 
     const createUserExtraField = () => {
@@ -28,6 +29,7 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
             title: titleUserExtraField ?? '',
             required: requireUserExtraField ?? false,
             options: optionsValue,
+            class: classIdeaExtraField ?? '',
             type: typeUserExtraField ?? ExtraFieldType.STRING
         })
             .then((val) => router.push(`/admin/config/userExtraFields/${val.id}/view`))
@@ -39,7 +41,8 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
     if (!isAllowed) return <NotAuthorized />
 
     return (
-        <ExtraFieldsInput title={titleUserExtraField as string} setTitle={(val) => setTitleUserExtraField(val)}
+        <ExtraFieldsInput title={titleUserExtraField as string}  className={classIdeaExtraField as string}
+        setClass={(val) => setClassIdeaExtraField(val)} setTitle={(val) => setTitleUserExtraField(val)}
             identification={identificationUserExtraField as string} setIdentification={(val) => setIdentificationUserExtraField(val)} 
             placeholder={placeholderUserExtraField as string} setPlaceholder={(val) => setPlaceholderUserExtraField(val)}
             options={optionsValue as string} setOptions={(val) => setOptionsValue(val)}

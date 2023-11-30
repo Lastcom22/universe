@@ -16,6 +16,7 @@ const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraFiel
     const [optionsValue, setOptionsValue] = useState<string>(userExtraField?.options ?? '');
     const [requireUserExtraField, setRequireUserExtraField] = useState<boolean>(userExtraField?.required ?? false);
     const [typeUserExtraField, setTypeUserExtraField] = useState<ExtraFieldType>(userExtraField?.type ?? ExtraFieldType.STRING);
+    const [classIdeaExtraField, setClassIdeaExtraField] = useState<string>(userExtraField?.class ?? '');
 
     const userExtraFieldMutation = api.userExtraField.edit.useMutation();
 
@@ -26,6 +27,7 @@ const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraFiel
             identification: identificationUserExtraField ?? '',
             placeholder: placeholderUserExtraField ?? '',
             title: titleUserExtraField ?? '',
+            class: classIdeaExtraField ?? '',
             required: requireUserExtraField ?? false,
             type: typeUserExtraField ?? ExtraFieldType.STRING
         })
@@ -38,8 +40,9 @@ const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraFiel
     return(
         <>
             {!isAllowed && <NotAuthorized/>}
-            {isAllowed  && <ExtraFieldsInput title={titleUserExtraField} setTitle={(val) => setTitleUserExtraField(val)}
+            {isAllowed  && <ExtraFieldsInput  title={titleUserExtraField} setTitle={(val) => setTitleUserExtraField(val)}
             identification={identificationUserExtraField} setIdentification={(val) => setIdentificationUserExtraField(val)} 
+            className={classIdeaExtraField} setClass={(val) => setClassIdeaExtraField(val)}
             placeholder={placeholderUserExtraField} setPlaceholder={(val) => setPlaceholderUserExtraField(val)}
             options={optionsValue} setOptions={(val) => setOptionsValue(val)}
             description={descriptionUserExtraField} setDescription={(val) => setDescriptionUserExtraField(val)}

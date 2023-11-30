@@ -1,13 +1,21 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem,
+  GridToolbarContainer,
+  GridToolbar
+} from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { useState, type ReactElement } from 'react';
+import { useState, type ReactElement, useEffect } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { prisma } from '@/server/db';
+import { useRouter } from 'next/router';
 import type { IdeaToLanguage, Language } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
@@ -17,12 +25,14 @@ import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import { api } from '@/utils/api';
-import { Chip } from '@mui/material';
+import { Chip, Button } from '@mui/material';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import { useTranslations } from 'next-intl';
 import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
 
 const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
+  const router = useRouter();
+
   const [open, setOpen] = useState(false);
   const [openManger, setOpenManager] = useState(false);
   const [stateIdeas, setStateIdeas] = useState(ideas);
@@ -35,6 +45,14 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     console.log(idea, stateIdeas);
     setStateIdeas((prev) => prev.map((id) => (id.id === idea.id ? idea : id)));
   };
+  const similarFilter = router.query.search;
+  useEffect(() => {
+    if (similarFilter && similarFilter === 'true') {
+      setStateIdeas(ideas.filter((x) => x.reportDuplicate));
+    } else {
+      setStateIdeas(ideas);
+    }
+  }, [router.query.search, ideas]);
 
   const evaluations = {
     data: [],
@@ -228,6 +246,26 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       }
     }
   ];
+  const handleButtonClick = () => {
+    if (similarFilter && similarFilter === 'true') {
+      router.push({ pathname: router.pathname, query: undefined }).catch((err) => console.log(err));
+    } else {
+      router.push({ pathname: router.pathname, query: { search: 'true' } }).catch((err) => console.log(err));
+    }
+  };
+
+  const CustomToolbar = () => {
+    return (
+      <GridToolbarContainer>
+        <GridToolbar />
+        <div>
+          <Button variant="text" className={`${similarFilter ? 'text-orange-500' : ''}`} onClick={handleButtonClick}>
+            {t('grid.btnFilter')}
+          </Button>
+        </div>
+      </GridToolbarContainer>
+    );
+  };
 
   return (
     <>
@@ -243,7 +281,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
           columnVisibilityModel={{
             state: false
           }}
-          components={{ Toolbar: Toolbar }}
+          components={{ Toolbar: CustomToolbar }}
         />
       </div>
       <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />

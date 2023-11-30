@@ -455,6 +455,7 @@ model UserExtraField {
   placeholder    String
   identification String
   description    String
+  class          String?
   required       Boolean
   options        String?
   createdAt      DateTime          @default(now())
@@ -471,6 +472,7 @@ model IdeaExtraField {
   description    String
   options        String?
   required       Boolean
+  class          String?
   createdAt      DateTime          @default(now())
   updatedAt      DateTime          @default(now()) @updatedAt
 }
@@ -639,6 +641,10 @@ enum ExtraFieldType {
   DATE
   NUMBER
   BOOLEAN
+  RADIO
+  TIME
+  HIDDEN
+  CHECK
 }
 
 enum IdeaState {

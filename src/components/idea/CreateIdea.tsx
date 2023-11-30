@@ -37,11 +37,11 @@ interface ExtraFieldsCreate {
 }
 
 type attachment = {
-      path: string;
-      name: string;
-      size: string;
-      type: string;
-}
+  path: string;
+  name: string;
+  size: string;
+  type: string;
+};
 
 const CreateIdea = ({
   contestId,
@@ -54,7 +54,6 @@ const CreateIdea = ({
   const t = useTranslations('CreateIdea');
   const router = useRouter();
   const languageId = getLanguageId();
-
 
   const roomId = router.query.roomId as string;
 
@@ -84,7 +83,7 @@ const CreateIdea = ({
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
   const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
-  
+
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
@@ -124,7 +123,6 @@ const CreateIdea = ({
     }
   }, [openFlash]);
 
-
   function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
     const langInput = languageInputs.find((lang) => lang.languageId === langId);
 
@@ -149,9 +147,24 @@ const CreateIdea = ({
     let withAttachmentSuccess = true;
     if (category === '' || languageId === '' || languageInputs[0]?.info.title === undefined) {
       setOpenFlash(true);
+      setLoading(false);
       return;
     }
 
+    if (ideaExtraFields && extraField) {
+      ideaExtraFields.forEach((extra) => {
+        if (extra.required) {
+          const requiredExtraField = extraField.find((value) => value.ideaExtraFieldId === extra.id);
+
+          if (!requiredExtraField || !requiredExtraField.value) {
+            console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
+            setOpenFlash(true);
+            setLoading(false);
+            return;
+          }
+        }
+      });
+    }
     if (image && image.length > 0) {
       imageUrl =
         (
@@ -167,26 +180,26 @@ const CreateIdea = ({
 
     if (attachment && attachment.length > 0) {
       const processedFilesPromises = attachment.map(async (file, index) => {
-          
-        const dataUpload: File[] = [attachment[index]!]
-        
+        const dataUpload: File[] = [attachment[index]!];
+
         const processedFile = {
           path: '',
           name: file?.name ?? '',
           size: `${file?.size ?? ''}`,
           type: file?.type ?? ''
         };
-    
-        processedFile.path = (
-          await uploadFn(dataUpload, () => {
-            withAttachmentSuccess = false;
-            console.log('error al subir archivos');
-          })
-        )[index] ?? '';
-    
+
+        processedFile.path =
+          (
+            await uploadFn(dataUpload, () => {
+              withAttachmentSuccess = false;
+              console.log('error al subir archivos');
+            })
+          )[0] ?? '';
+
         return processedFile;
       });
-    
+
       processedFiles = await Promise.all(processedFilesPromises);
     }
 
@@ -253,16 +266,16 @@ const CreateIdea = ({
   };
 
   const isAllowed = checkPermission('create_idea');
-  
+
   return (
     <>
       {isAllowed === false && <NotAuthorized />}
       {isAllowed && (
         <>
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity='error' title={t("flashMessage.title")} />}
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
 
           <div className="flex justify-center">
-            <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
               {languageData
                 ?.filter((x) => languageIds.includes(x.id))
                 .map((lang) => {

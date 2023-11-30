@@ -195,7 +195,7 @@ const UpdateIdea = ({
               withAttachmentSuccess = false;
               console.log('error al subir archivos');
             })
-          )[index] ?? '';
+          )[0] ?? '';
 
         return processedFile;
       });

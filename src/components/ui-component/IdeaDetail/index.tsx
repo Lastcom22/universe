@@ -10,16 +10,15 @@ import { api } from '@/utils/api';
 import { useState } from 'react';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
+import ExtraFieldView from '../ViewIdeaExtraField';
 
 
 const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
   const idContest = idea.ideaToContest[0]?.contestId as string
-  const idIdeaExtraField = idea.valueExtraField[0]?.ideaExtraFieldId as string
 
   const { data: contestData } = api.contest.get.useQuery({ id: idContest })
-  const { data: extraField } = api.ideaExtraField.get.useQuery({ id: idIdeaExtraField });
   const [hovered, setHovered] = useState<number | null>(null);
 
   const [openModal, setOpenModal] = useState(false);
@@ -55,12 +54,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         </div>
 
         {idea.valueExtraField.length > 0 &&
-          <div className="mt-5 rounded border bg-white p-10 shadow-md">
-            <div className="mb-5">
-              <span className='font-semibold'>{extraField?.title}</span>
-              <span>: {idea?.valueExtraField?.map((v)=> v.value)}</span>
-            </div>
-          </div>
+         <ExtraFieldView idea={idea} />
         }
 
         <div className="mt-5 flex flex-row">
