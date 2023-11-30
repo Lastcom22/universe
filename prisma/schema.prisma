@@ -455,6 +455,7 @@ model UserExtraField {
   placeholder    String
   identification String
   description    String
+  class          String?
   required       Boolean
   options        String?
   createdAt      DateTime          @default(now())
