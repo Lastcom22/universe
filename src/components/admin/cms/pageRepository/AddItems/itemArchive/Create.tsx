@@ -21,6 +21,7 @@ import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AddItemArchiveRepoitoryInfo from './infoArchiveItem';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -32,6 +33,7 @@ type LanguageInputInfo = {
 
 const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
+  const [openFlash, setOpenFlash] = useState(false);
 
   const router = useRouter();
   const [position, setPosition] = useState(0);
@@ -89,6 +91,12 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
@@ -132,6 +140,11 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || file.length === 0) {
+      setOpenFlash(true);
+      return;
+    }
+
     setLoading(true)
     let withAttachments = true;
 
@@ -188,6 +201,7 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('AddItemsArchiveRepository')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -282,7 +296,7 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
 
         <TextFieldWithTitle
           title={t('menu-item-archived')}
-          required={false}
+          required={true}
           id="input-file-image-room"
           type={'file'}
           onChange={onFileUpload}
@@ -300,7 +314,6 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
         </FormGroup>
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name || !languageInputs[0]?.info.description}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

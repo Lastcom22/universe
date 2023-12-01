@@ -1443,6 +1443,10 @@
     "details": "Details",
     "featuredIdea": "Featured Idea",
     "page_directoryAndCollection": {
+      "flashMessage":{
+        "title": "Please review all required fields"
+      },
+      "updateRepository": "Update page Repository",
       "add_page_simple": "Add Page Simple",
       "add_link": "Add Link",
       "add_article": "Add Article",

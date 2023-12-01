@@ -16,7 +16,7 @@ const SlideVideo = ({ widget }: { widget: { type: string; content: Prisma.JsonVa
   return (
     <div className="mt-20 overflow-hidden rounded-none bg-cover bg-no-repeat">
       <Video url={videoUrl} />
-      <div className="video-slide-header m-auto max-w-6xl pt-10 pb-10">
+      <div className="video-slide-header m-auto max-w-6xl pb-10">
         <div className="slide-text">
           <h1 className="border-l-8 border-cyan-500 pt-8 pb-8 pl-5 text-5xl font-medium">{content.title}</h1>
           <div className="video-desc">{parse(content.desc)}</div>

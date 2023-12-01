@@ -132,7 +132,6 @@ const AddItem = ({
   const update = api.pages.updateWidget.useMutation();
 
   const doUpdate = (newId: string) => {
-    setLoading(true)
     update
       .mutateAsync({
         id: widget.pageId,
@@ -150,6 +149,7 @@ const AddItem = ({
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
+    setLoading(true)
     let withImageSuccess = true;
     let imageUrl = '';
 

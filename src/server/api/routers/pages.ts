@@ -116,7 +116,7 @@ export const pageRouter = createTRPCRouter({
       const updatedPage = {
         title: input.title,
         path: input.path,
-        image: input.image,
+        ...(input.image ? { image: input.image } : {}),
         type: input.type,
         menu: input.menu,
         email: input.email,

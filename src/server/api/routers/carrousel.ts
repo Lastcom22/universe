@@ -131,7 +131,7 @@ export const CarrouselRouter = createTRPCRouter({
                 })
               }
             },
-            image: input.image,
+            ...(input.image ? { image: input.image}: {}),
             type: input.type,
             textAlign: input.textAlign
           }

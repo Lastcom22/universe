@@ -195,9 +195,6 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
   return (
     <>
       <div className="w-full p-2 text-right">
-        <Button onClick={() => createPage('create')} className="mx-2 border border-solid border-blue-500">
-          {t('add_page_btn')}
-        </Button>
         <Button onClick={() => createPage('create/pageDirectory')} className="mx-2 border border-solid border-blue-500">
           {t('add_page_directory')}
         </Button>

@@ -23,6 +23,7 @@ import React, { useState, useEffect, useMemo, type BaseSyntheticEvent } from 're
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import type { Language, pageToLanguage } from '@prisma/client';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -34,6 +35,8 @@ type LanguageInputInfo = {
 
 const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
+  const [openFlash, setOpenFlash] = useState(false);
+
   const translate = useLocalizeOrDefault();
 
   const router = useRouter();
@@ -79,6 +82,12 @@ const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & W
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
@@ -121,6 +130,10 @@ const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   const save = api.pages.create.useMutation();
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || !slug) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true)
     let imageUrl = '';
     let withImageSuccess = true;
@@ -166,10 +179,10 @@ const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & W
 
   const ITEM_HEIGHT = 48;
 
-  console.log(nestedElement);
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('titleCollection')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -286,7 +299,6 @@ const CreatePageCollection = ({ getLanguageId, uploadFn }: WithLanguageProps & W
 
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name || !languageInputs[0]?.info.description}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

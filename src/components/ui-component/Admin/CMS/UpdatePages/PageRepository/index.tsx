@@ -217,7 +217,7 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
             textButton={t('modalDelete.textButton')}
           />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        <ArticleWithTitle title={t('updatePageSimple')} />
+        <ArticleWithTitle title={t('updateRepository')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
             ?.filter((x) => languageIds.includes(x.id))

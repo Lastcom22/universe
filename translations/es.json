@@ -1448,6 +1448,10 @@
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
     "page_directoryAndCollection": {
+      "flashMessage":{
+        "title": "Porfavor revise todos los campos requeridos"
+      },
+      "updateRepository": "Editar pagina repositorio",
       "addFile":"Agregar Archivo",
       "add_link": "Agregar Enlace",
       "add_article": "Agregar Articulo",

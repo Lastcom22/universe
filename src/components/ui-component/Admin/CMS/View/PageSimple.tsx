@@ -90,8 +90,12 @@ const ViewPageSimple = ({
           </IconButton>
         </div>
       )}
-      <div className="h-300 mx-auto my-auto w-full">
-        {page.image && <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />}
+      <div className="h-300 flex items-center justify-center">
+        {page.image && (
+          <div className="max-w-full">
+            <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />
+          </div>
+        )}
       </div>
       <div className="mx-auto px-9">
         <div>

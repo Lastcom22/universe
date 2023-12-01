@@ -225,7 +225,6 @@ const RepositoryView = ({
             className="mx-auto my-auto h-96 object-contain"
           />
         )}
-
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
       <div className="flex flex-col lg:flex-row">
