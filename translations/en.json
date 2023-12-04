@@ -284,6 +284,7 @@
   "AdminConfig": {
     "details": "Details",
     "ContentDetailsVideo": "Video Details",
+    "cardWidgetView": "Card Widget Details",
     "ContentDetailsSlide": "Slide Details",
     "Translations": "Translations",
     "title": "Title",
@@ -295,6 +296,24 @@
     "urlVideo": "Video Link",
     "view": "View",
     "edit": "Edit",
+    "addCard": "Add Card",
+    "cardWidget": {
+      "create": "Create Card",
+      "position": "Position",
+      "imagen": "Image",
+      "newWindows": "Open in a new window?",
+      "save":"Save changes",
+      "cancel":"Cancel",
+      "subtitleimagen":"Recommended dimensions: 1280x720 (width x height)",
+      "title": "Title",
+      "body": "Body",
+      "charactersMax":"It must be a brief explanation (maximum 400 characters) of the content that will be on that page.",
+      "Url": "Url",
+      "textUrl": "Url text",
+      "updateTitle": "Update card",
+      "messageDialog": "Are you sure you want to delete the image?",
+      "textButton": "Confirm"
+    },
     "UpdateCarrousel": {
       "updateSlide": "Update Slide",
       "updateVideo": "Update Video",

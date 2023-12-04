@@ -949,7 +949,7 @@ enum TextAlignType {
 
 model translationsCardWidget {
   cardWidgetId       String
-  carouselsItem     cardWidget @relation(fields: [cardWidgetId], references: [id])
+  cardWidgetItem     cardWidget @relation(fields: [cardWidgetId], references: [id])
   langId   String
   lang     Language           @relation(fields: [langId], references: [id])
   title    String?
@@ -968,6 +968,8 @@ model cardWidget {
   openNewPage      Boolean  @default(false)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @default(now()) @updatedAt
+
+    active         Boolean             @default(true)
 }
 
 

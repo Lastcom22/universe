@@ -18,6 +18,7 @@ CREATE TABLE "cardWidget" (
     "openNewPage" BOOLEAN NOT NULL DEFAULT false,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "active" BOOLEAN NOT NULL DEFAULT true,
 
     CONSTRAINT "cardWidget_pkey" PRIMARY KEY ("id")
 );

@@ -117,6 +117,7 @@
   "AdminConfig": {
     "details": "Detalles",
     "ContentDetailsVideo": "Detalles de Video",
+    "cardWidgetView": " Detalles de Widget tarjeta",
     "ContentDetailsSlide": "Detalles de Diapositiva",
     "Translations": "Traducciones",
     "title": "Título",
@@ -128,6 +129,25 @@
     "urlVideo": "Link del video",
     "view": "Ver",
     "edit": "Editar",
+    "addCard": "Añadir Tarjeta",
+    "cardWidget": {
+      "create": "Crear Tarjeta",
+      "position": "Posición",
+      "imagen": "Imagen",
+      "newWindows": "¿Abrir en una nueva ventana?",
+      "save": "Guardar cambios",
+      "cancel": "Cancelar",
+      "subtitleimagen": "Dimensiones recomendadas: 1280x720 (ancho x alto)",
+      "title": "Título",
+      "body": "Cuerpo",
+      "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página.",
+      "Url": "URL",
+      "textUrl": "Texto del URL",
+      "updateTitle": "Actualizar tarjeta",
+      "messageDialog": "¿Estás seguro de que quieres eliminar la imagen?",
+      "textButton": "Confirmar"
+    },
+
     "UpdateCarrousel": {
       "updateSlide": "Actualizar Diapositiva",
       "updateVideo": "Actualizar Video",
@@ -402,7 +422,7 @@
   },
   "ModalReportDuplicateIdea": {
     "title": "Reportar como contenido duplicado",
-    "subTitle":"Indícanos la idea principal",
+    "subTitle": "Indícanos la idea principal",
     "selectIdeas": "Selecciona una de las ideas sugeridas: ",
     "send": "Enviar"
   },
@@ -1448,16 +1468,16 @@
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
     "page_directoryAndCollection": {
-      "flashMessage":{
+      "flashMessage": {
         "title": "Porfavor revise todos los campos requeridos"
       },
       "updateRepository": "Editar pagina repositorio",
-      "addFile":"Agregar Archivo",
+      "addFile": "Agregar Archivo",
       "add_link": "Agregar Enlace",
       "add_article": "Agregar Articulo",
       "add_Modal": "Agregar Modal",
       "add_video": "Agregar Video",
-      "updateFile":"Editar Archivo",
+      "updateFile": "Editar Archivo",
       "update_link": "Editar Enlace",
       "update_article": "Editar Articulo",
       "update_Modal": "Editar Modal",
@@ -1528,7 +1548,7 @@
       "markRelated": "Marcar Como relacionada",
       "markPrincipal": "Marcar como principal",
       "UnmarkRelated": "Desmarcar como Relacionada",
-       "UnmarkPrincipal": "Desmarcar como Principal",
+      "UnmarkPrincipal": "Desmarcar como Principal",
       "DiscardSuggestion": "Descartar sugerencia",
       "MarkAsRelated": "Marcar como relacionada",
       "descRelated": " indica que la idea sugerida tiene similitud temática con la idea evaluada. Ambas pasarán a mostrarse como ideas relacionadas en la vista de las ideas.",
@@ -1734,7 +1754,7 @@
     "category": "Category",
     "expert_of": "Expert of",
     "ModalMass": {
-      "btn":"Acciones en masa",
+      "btn": "Acciones en masa",
       "addRoom": "Añadir usuarios seleccionados a una sala",
       "delRoom": "Expulsar a los usuarios seleccionados de una sala",
       "titleAdd": "Elija una sala a la que añadir a los usuarios seleccionados",
@@ -1779,11 +1799,11 @@
       "delete": "Eliminar",
       "dialogTitle": "¿Estás seguro de realizar esta acción?",
       "status": "Estado",
-      "cancel":"Cancelar",
+      "cancel": "Cancelar",
       "Save": "Guardar",
-      "category":"Categoria",
+      "category": "Categoria",
       "room": "Salas",
-      "tags":"Etiquetas",
+      "tags": "Etiquetas",
       "contest": "Concurso"
     },
     "viewRoom": {
