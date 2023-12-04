@@ -39,7 +39,7 @@ const PageSimpleInfo = ({
           manageValues({ langId: language.id, name: val });
         }}
         value={languageInfo?.info.name}
-        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        className="cursor-pointer rounded-md border bg-inherit px-4 py-2 focus:outline-none"
         type="search"
       />
       <div>
@@ -55,7 +55,7 @@ const PageSimpleInfo = ({
             required={true}
             placeholder="HTML"
             style={{ minHeight: '90px' }}
-            className={`my-2 block w-full rounded-md border-2 border-[#ccc] bg-inherit p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
+            className={`my-2 block w-full rounded-md border border-[#ccc] bg-inherit p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
             onChange={(val) => {
               manageValues({ langId: language.id, description: val.target.value });
             }}

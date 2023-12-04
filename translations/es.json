@@ -167,6 +167,7 @@
       "createVideo": "Crear Video",
       "createSlide": "Crear Diapositiva",
       "position": "Posición",
+      "desVideo": "La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ). Solo se accepta URLs de YouTube o Videmo.",
       "imagen": "Imagen",
       "subtitleimagen": "Dimensiones recomendadas: 1280x720 (ancho x alto)",
       "addVideo": "Agregar Video",

@@ -70,6 +70,7 @@ const CreateIdea = ({
   const [loading, setLoading] = useState(false);
 
   const [openFlash, setOpenFlash] = useState(false);
+  const [errorImg, setErrorImg] = useState(false);
 
   const [category, setCategory] = useState<string>('');
 
@@ -118,10 +119,10 @@ const CreateIdea = ({
   }, [usersData]);
 
   useMemo(() => {
-    if (openFlash) {
+    if (openFlash || errorImg) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [openFlash]);
+  }, [openFlash, errorImg]);
 
   function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
     const langInput = languageInputs.find((lang) => lang.languageId === langId);
@@ -166,7 +167,23 @@ const CreateIdea = ({
         }
       });
     }
-    if (hasEmptyRequiredField) return
+    if (hasEmptyRequiredField) return;
+
+    const acceptedImageTypes = [
+      'image/gif',
+      'image/jpeg',
+      'image/png',
+      'image/svg+xml',
+      'image/webp',
+      'image/bmp',
+      'image/tiff',
+      'image/x-icon'
+    ];
+    if (image && image[0]?.type && !acceptedImageTypes.includes(image[0]?.type)) {
+      setErrorImg(true);
+      setLoading(false);
+      return;
+    }
     
     if (image && image.length > 0) {
       imageUrl =
@@ -276,6 +293,7 @@ const CreateIdea = ({
       {isAllowed && (
         <>
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+          {errorImg && <FlashMessage setOpenFlash={setErrorImg} open severity="error" title={t('flashMessage.errorImg')} />}
 
           <div className="flex justify-center">
             <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">

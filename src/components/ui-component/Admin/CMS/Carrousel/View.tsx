@@ -113,7 +113,7 @@ const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content
   }
 
   return (
-    <div className="w-full bg-white" style={{ height: 500 }}>
+    <div className="w-full bg-white pb-11" style={{ height: 500 }}>
       <div>
         <Button
           onClick={() => {

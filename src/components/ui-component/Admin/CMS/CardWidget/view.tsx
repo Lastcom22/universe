@@ -99,7 +99,8 @@ const CardWidgetViewItem = ({ widget, content, getLanguageId }: { widget: PageTo
   }
 
   return (
-    <div className="w-full bg-white pb-9" style={{ height: 500 }}>
+    <>
+     <div className="w-full bg-white pb-9" style={{ height: 500 }}>
       <div className='my-3'>
         <Button
           onClick={() => {
@@ -112,6 +113,8 @@ const CardWidgetViewItem = ({ widget, content, getLanguageId }: { widget: PageTo
       </div>
       <DataGridPremium columns={columns} rows={data} />
     </div>
+    </>
+   
   );
 };
 

@@ -73,7 +73,7 @@ const AddItemInfo = ({
           />
           <p className="label-text-xs text-right text-primary">
             {
-              'La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ). Solo se accepta URLs de YouTube o Videmo.'
+              t('desVideo')
             }
           </p>
         </>

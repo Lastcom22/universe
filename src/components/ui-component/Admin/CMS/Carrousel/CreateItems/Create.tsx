@@ -26,6 +26,7 @@ import AutocompleteWithTitleFreesolo from '@/components/ui-component/Autocomplet
 import AddItemInfo from './info';
 import type { PageToWidget } from '@prisma/client';
 import { type contentCarrousel } from '../View';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -44,6 +45,7 @@ const AddItem = ({
   uploadFn
 }: { type: 'VIDEO' | 'SLIDE'; widget: PageToWidget; content: { ids: contentCarrousel[] } } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.CreateCarrousel');
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [ids, setIds] = useState<contentCarrousel[]>(content.ids || []);
 
@@ -110,6 +112,12 @@ const AddItem = ({
     }
   }
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   const removeLanguage = (id: string) => {
     setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
@@ -149,6 +157,10 @@ const AddItem = ({
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || (!input?.info.description && !input?.info.link))) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true)
     let withImageSuccess = true;
     let imageUrl = '';
@@ -194,6 +206,7 @@ const AddItem = ({
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={type === 'VIDEO' ? t('createVideo') : t('createSlide')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -290,7 +303,6 @@ const AddItem = ({
         </FormControl>
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

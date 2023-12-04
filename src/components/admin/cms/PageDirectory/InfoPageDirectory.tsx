@@ -31,7 +31,7 @@ const PageDirectoryInfo = ({
           manageValues({ langId: language.id, name: val });
         }}
         value={languageInfo?.info.name}
-        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         type="search"
       />
       <TextAreaWithTitle
@@ -42,7 +42,7 @@ const PageDirectoryInfo = ({
           manageValues({ langId: language.id, description: val });
         }}
         value={languageInfo?.info.description}
-        className="cursor-pointer rounder-md border-2 bg-inherit px-4 py-2 min-h-20 focus:outline-none"
+        className="cursor-pointer rounder-md border-1 bg-inherit px-4 py-2 min-h-20 focus:outline-none"
         style={{ minHeight: '90px' }}
         subtitle={t('charactersMax')}
       />

@@ -298,6 +298,9 @@
     "edit": "Edit",
     "addCard": "Add Card",
     "cardWidget": {
+      "flashMessage": {
+        "title": "Your idea cannot be published. Please check all required fields!"
+      },
       "create": "Create Card",
       "position": "Position",
       "imagen": "Image",
@@ -330,8 +333,12 @@
       "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page."
     },
     "CreateCarrousel": {
+      "flashMessage": {
+        "title": "Your idea cannot be published. Please check all required fields!"
+      },
       "createVideo": "Create Video",
       "createSlide": "Create Slide",
+      "desVideo": "The URL can be an absolute address ( https://example.com/to/path ) or a relative address ( /to/path ). Only YouTube or Videmo URLs are accepted.",
       "position": "Position",
       "imagen": "Image",
       "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
@@ -603,7 +610,8 @@
   },
   "CreateIdea": {
     "flashMessage": {
-      "title": "Your idea cannot be published. Please check all required fields!"
+      "title": "Your idea cannot be published. Please check all required fields!",
+      "errorImg": "Please choose another image with a correct format!"
     },
     "newLanguage": {
       "title": "Select language to be added",

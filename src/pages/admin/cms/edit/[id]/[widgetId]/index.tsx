@@ -26,6 +26,7 @@ import CarrouselViewItems, { type contentCarrousel } from '@/components/ui-compo
 import { type contentTypeCardWidget } from '@/components/ui-component/Admin/CMS/CardWidget/view';
 import CardWidgetViewItem from '@/components/ui-component/Admin/CMS/CardWidget/view';
 
+
 const EditPage = ({
   id,
   widgetId,
@@ -115,6 +116,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
+      pageInfo: {
+        include: {
+          language: true
+        }
+      },
       widgets: {
         include: {
           widget: true
@@ -128,7 +134,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       active: true
     }
   });
-
+  
   return {
     props: {
       messages,
