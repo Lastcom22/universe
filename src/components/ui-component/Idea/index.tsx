@@ -136,7 +136,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 						</div>
 
 						<div>
-							<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={350} height={300} className='h-52 object-cover' />
+							<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={350} height={300} className='h-52 object-cover w-full' />
 						</div>
 						<div className="pt-3 h-72 bg-white px-4">
 							<p className="text-xs h-7">{idea.category.name}</p>

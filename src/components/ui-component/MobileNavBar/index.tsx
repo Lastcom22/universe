@@ -60,7 +60,7 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
                   return (
                     <>
                     <div className="bg-red-500 h-1 w-full"></div>
-                    <Link key={'href'} href={listItem.url ?? ""}>
+                    <Link key={'href'} href={listItem.url ?? ""} onClick={()=>setOpen(false)}>
                       <ListItem key={listItem.id}>
                         <ListItemText
                           primary={translate<
@@ -72,7 +72,7 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
                       </ListItem>
                     </Link>
                     {pages.children?.map((x)=> (
-                       <Link key={'href'} href={x.url ?? ""}>
+                       <Link key={'href'} href={x.url ?? ""} onClick={()=>setOpen(false)}>
                        <ListItem key={x.id}>
                          <ListItemText
                            primary={x.title}
@@ -85,7 +85,7 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
                   );
                  }else{
                   return (
-                    <Link key={'href'} href={listItem.url ?? ""}>
+                    <Link key={'href'} href={listItem.url ?? ""} onClick={()=>setOpen(false)}>
                       <ListItem key={listItem.id}>
                         <ListItemText
                           primary={translate<

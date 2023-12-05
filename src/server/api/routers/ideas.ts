@@ -199,7 +199,7 @@ export const ideasRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.idea.count({
-          where: input?.filters ?? undefined
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined,
         })
       ]);
     }),

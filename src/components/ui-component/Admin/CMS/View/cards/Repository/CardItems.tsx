@@ -52,7 +52,7 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
                 height={250}
                 src={item.attachments[0]?.path ?? ''}
                 alt={'Error'}
-                className="h-40 max-h-screen rounded-t object-cover"
+                className="h-40 max-h-screen rounded-t object-cover w-full"
               />
             ): 
             (
@@ -61,13 +61,13 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
               height={250}
               src="/assets/images/cms_file.png"
               alt={'Error'}
-              className="h-40 max-h-screen rounded-t object-cover"
+              className="h-40 max-h-screen rounded-t object-cover w-full"
             />
             ))}
 
           <div>
             {item.type === PageRepositoryItemType.LINK && (
-              <Image width={270} height={250} src={item.image || '/assets/images/cms_file.png'} alt={''} className="h-40 max-h-screen rounded-t	object-cover" />
+              <Image width={270} height={250} src={item.image || '/assets/images/cms_file.png'} alt={'error'} className="h-40 max-h-screen rounded-t	object-cover w-full" />
             )}
           </div>
           <div className="z-2 10 absolute right-0 top-36 h-9 w-7 rounded-tl-md bg-white px-2 py-0">

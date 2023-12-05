@@ -125,7 +125,7 @@ const CreateRoom = ({
     if (
       accessType === null ||
       secretRoom === '' ||
-      !languageInputs.every(langInput => langInput.info.name !== undefined && langInput.info.description !== undefined)
+      languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.publicDescription)
     ) {
       setOpenFlash(true);
       return;

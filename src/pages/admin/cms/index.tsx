@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { Button, Chip, Tooltip } from '@mui/material';
+import { Chip, Tooltip } from '@mui/material';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -25,10 +25,16 @@ import React, { type ReactElement } from 'react';
 import Admin from '..';
 import Link from 'next/link';
 import { api } from '@/utils/api';
+import Backdrop from '@mui/material/Backdrop';
+import SpeedDial from '@mui/material/SpeedDial';
+import EditIcon from '@mui/icons-material/Edit';
+import SpeedDialIcon from '@mui/material/SpeedDialIcon';
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 
 type prop = Page & {
   pageInfo?: (pageToLanguage & { language: Language })[];
-  directory?: (Directory & { directoryPage: Page & { pageInfo?: (pageToLanguage & { language: Language })[]; } })[];
+  directory?: (Directory & { directoryPage: Page & { pageInfo?: (pageToLanguage & { language: Language })[] } })[];
 };
 
 const AdminCms = ({ pages }: { pages: prop[] }) => {
@@ -37,20 +43,20 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
   const apiRef = useGridApiRef();
   const deleteMutation = api.pages.deletePage.useMutation();
 
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
   const { data: meUser } = api.users.me.useQuery();
 
   const initialState = useKeepGroupedColumnsHidden({
-    apiRef,
-    initialState: {
-      pinnedColumns: {
-        left: ['__check__', 'id']
-      }
-    }
+    apiRef
   });
 
   const doDelete = (id: string) => {
     if (window.confirm(t('confrimDelete'))) {
-      deleteMutation.mutateAsync({ id: id })
+      deleteMutation
+        .mutateAsync({ id: id })
         .then(() => router.reload())
         .catch((err) => console.log(err));
     }
@@ -107,7 +113,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
               <DescriptionIcon />
             </Tooltip>
           );
-        }else if (type === 'REPOSITORY') {
+        } else if (type === 'REPOSITORY') {
           return (
             <Tooltip title={t('tooltipRepository')}>
               <PhotoAlbumIcon />
@@ -131,7 +137,11 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
 
           return (
             <span>
-              <Link href={`/${params.row.directory[0]?.directoryPage.path || ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
+              <Link
+                href={`/${params.row.directory[0]?.directoryPage.path || ''}`}
+                target="_blank"
+                className="text-blue-700 hover:text-orange-500"
+              >
                 {name}
               </Link>
             </span>
@@ -148,10 +158,11 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
       renderCell(params) {
         return (
           <span>
-            <Link href={`/${params.row.path ?? ''}`} target='_blank' className="text-blue-700 hover:text-orange-500">
+            <Link href={`/${params.row.path ?? ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
               {params?.row.pageInfo?.find((x) => x.language.abbreviation === meUser?.details?.language)?.name ??
                 params?.row.pageInfo?.[0]?.name ??
-                params?.row.title ?? ''}
+                params?.row.title ??
+                ''}
             </Link>
           </span>
         );
@@ -176,13 +187,12 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
           <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
           <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/update/${params.id}`)} />,
           <GridActionsCellItem showInMenu key={'edit'} label={t('delete')} onClick={() => doDelete(params.id as string)} />
-        ]
+        ];
         const pageAction = [
-          <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />,
-        ]
-        return params.row.type === 'PAGE' ? pageAction : actions
+          <GridActionsCellItem showInMenu key={'edit'} label={t('view')} onClick={redirect(`/admin/cms/edit/${params.id}`)} />
+        ];
+        return params.row.type === 'PAGE' ? pageAction : actions;
       }
-
     }
   ];
 
@@ -192,23 +202,19 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
     });
   };
 
+  const actions = [
+    { icon: <FolderOpenIcon />, name: t('add_page_directory'), onclickB: () => createPage('create/pageDirectory') },
+    { icon: <GridOnIcon />, name: t('add_page_collection'), onclickB: () => createPage('create/pageCollection') },
+    { icon: <DescriptionIcon />, name: t('add_page_simple'), onclickB: () => createPage('create/pageSimple') },
+    { icon: <PhotoAlbumIcon />, name: t('add_page_Repository'), onclickB: () => createPage('create/pageRepository') }
+  ];
+
   return (
     <>
-      <div className="w-full p-2 text-right">
-        <Button onClick={() => createPage('create/pageDirectory')} className="mx-2 border border-solid border-blue-500">
-          {t('add_page_directory')}
-        </Button>
-        <Button onClick={() => createPage('create/pageCollection')} className="mx-2 border border-solid border-blue-500">
-          {t('add_page_collection')}
-        </Button>
-        <Button onClick={() => createPage('create/pageSimple')} className="mx-2 border border-solid border-blue-500">
-          {t('add_page_simple')}
-        </Button>
-        <Button onClick={() => createPage('create/pageRepository')} className="mx-2 border border-solid border-blue-500">
-          {t('add_page_Repository')}
-        </Button>
-      </div>
-      <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600 }}>
+     <div className='w-full text-left ml-7'>
+  <BreadcrumbsIdea />
+</div>
+      <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600, position: 'relative' }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={pages ?? []}
@@ -222,6 +228,28 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
           }}
           components={{ Toolbar: Toolbar }}
         />
+
+        <Backdrop open={open} />
+        <SpeedDial
+          ariaLabel="SpeedDial tooltip example"
+          sx={{ position: 'fixed', bottom: 16, right: 22, '& .MuiFab-primary': { backgroundColor: '#1976d2', color: 'ffff' } }}
+          icon={<SpeedDialIcon openIcon={<EditIcon />} />}
+          onClose={handleClose}
+          onOpen={handleOpen}
+          open={open}
+        >
+          {actions.map((action) => (
+            <SpeedDialAction
+              sx={{ zIndex: 12 }}
+              key={action.name}
+              className="bg-white"
+              icon={action.icon}
+              tooltipTitle={<span style={{ whiteSpace: 'nowrap', display: 'inline-block' }}>{action.name}</span>}
+              tooltipOpen
+              onClick={action.onclickB}
+            />
+          ))}
+        </SpeedDial>
       </div>
     </>
   );
@@ -243,6 +271,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const pages = await prisma.page.findMany({
     where: {
       active: true
+    },
+    orderBy: {
+      createdAt: 'asc'
     },
     include: {
       directory: {
@@ -279,8 +310,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: formatter.format(di.directoryPage.createdAt),
         updatedAt: formatter.format(di.directoryPage.updatedAt)
       }
-
-
     }))
   }));
 

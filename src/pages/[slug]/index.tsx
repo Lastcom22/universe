@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
@@ -27,6 +28,10 @@ import React, { type ReactElement } from 'react';
 import ViewPageCollection from '@/components/ui-component/Admin/CMS/View/PageCollection';
 import ViewPageDirectory from '@/components/ui-component/Admin/CMS/View/PageDirectory';
 import ViewPageSimple from '@/components/ui-component/Admin/CMS/View/PageSimple';
+import EditIcon from '@mui/icons-material/Edit';
+import { IconButton } from '@mui/material';
+import { useRouter } from 'next/router';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import RepositoryView from '@/components/ui-component/Admin/CMS/View/PageRepository';
 
 export type RepositoryItemFull = PageRepositoryItem & {
@@ -49,32 +54,52 @@ export type FullPage = Page & {
   categories: PageCategory[];
 };
 
-const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
+const CmsPage = ({ slug, page, checkPermission }: { slug: string; page: FullPage } & WithPermissionProps) => {
+  const isAllowed = checkPermission('create_page');
+  const router = useRouter();
+
   return (
-    <div className="w-full">
+    <div className="w-full" style={{ position: 'relative' }}>
+      {isAllowed && (
+        <div className="mb-3 flex justify-end">
+          <IconButton
+            className="h-9 w-9 rounded-full text-secondary shadow-lg hover:bg-secondary hover:text-white"
+            aria-label="delete"
+            size="small"
+            style={{ position: 'absolute', top: 0, right: 0 }}
+            onClick={() => router.push(`admin/cms/update/${page.id ?? ''}`).catch((err) => console.log(err))}
+          >
+            <EditIcon fontSize="inherit" />
+          </IconButton>
+        </div>
+      )}
       <div className="pb-1">
         {page.type === 'REPOSITORY' && <RepositoryView slug={slug} categories={page.categories} page={page} />}
         {page.type === 'PAGE' && <Widgets slug={slug} />}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} />}
-        <div className='bg-white'>
-          {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}
-        </div>
+        <div className="bg-white">{page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}</div>
       </div>
     </div>
   );
 };
 
-export default CmsPage;
+const appPage = ({ slug, page }: { slug: string; page: FullPage }) => {
+  const CmspagePermission = withPermission(CmsPage);
 
-CmsPage.messages = [...Layout.messages, 'Cms', 'Home','Contest', 'Pagination'];
-CmsPage.getLayout = function getLayout(page: ReactElement) {
+  return <CmspagePermission page={page} slug={slug} />;
+};
+
+export default appPage;
+
+appPage.messages = [...Layout.messages, 'Cms', 'Home', 'Contest', 'Pagination'];
+appPage.getLayout = function getLayout(page: ReactElement) {
   const menu = page.props.page.menu;
   return <Layout variant={menu === false ? 'withoutMenu' : 'main'}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, CmsPage.messages);
+  const messages = await getUserLocaleMessages(context, appPage.messages);
   const { slug } = context.query;
 
   const page = await prisma.page.findFirstOrThrow({

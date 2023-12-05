@@ -17,7 +17,7 @@ const CardWidgetView = ({ id, getLanguageId }: { id: string } & WithLanguageProp
   const itemInfo = data?.translations.find((il) => il.langId === langId) ?? data?.translations[0];
 
   return (
-    <div className="flex">
+    <div className="flex sm:mx-0 mr-4">
   <div className="relative m-2 h-96 flex-1 rounded bg-white shadow-lg">
     <Link href={itemInfo?.url ?? ''} target={`${data?.openNewPage ? '_blank' : '_parent'}`}>
       <div className="overflow-hidden rounded-t">

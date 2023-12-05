@@ -30,24 +30,22 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const handleCloseModal = () => {
     setOpenModal(false);
   };
-
+console.log(idea.category.image)
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
         <h1 className="mb-5 text-xl ">{ideaInfo?.title}</h1>
         <div className="bg-white shadow-md max-sm:mt-7">
-          {idea.image && (
             <div className='bg-slate-100 max-h-96 h-auto w-auto'>
               <Image
                 alt={ideaInfo?.title ?? ''}
-                src={idea.image}
+                src={idea.image || idea.category.image || ''}
                 className="max-h-96 h-auto w-auto text-center align-center border m-auto bg-transparent"
                 width={0}
                 height={0}
                 sizes="150vw"
               />
             </div>
-          )}
           <div className="rounded-b p-10">
             <div className="mb-5">{parse(ideaInfo?.description ?? '')}</div>
           </div>

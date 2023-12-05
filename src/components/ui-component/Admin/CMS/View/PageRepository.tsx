@@ -35,8 +35,6 @@ import Box from '@mui/material/Box';
 import SearchIcon from '@mui/icons-material/Search';
 import IconButton from '@mui/material/IconButton';
 import { useRouter } from 'next/router';
-import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import EditIcon from '@mui/icons-material/Edit';
 import Paper from '@mui/material/Paper';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import InputBase from '@mui/material/InputBase';
@@ -98,13 +96,11 @@ type Filter = {
 const RepositoryView = ({
   slug,
   page,
-  getLanguageId,
-  checkPermission
-}: { slug: string; categories: PageCategory[]; page: FullPage } & WithLanguageProps & WithPermissionProps) => {
+  getLanguageId
+}: { slug: string; categories: PageCategory[]; page: FullPage } & WithLanguageProps) => {
   const t = useTranslations('Cms');
   const languageId = getLanguageId();
   const router = useRouter();
-  const isAllowed = checkPermission('create_page');
 
   const localize = useLocalizeOrDefault();
   const [Categoryfilters, setCategoryFilters] = useState<string[]>([]);
@@ -202,18 +198,6 @@ const RepositoryView = ({
   return (
     <>
       <div className="p-4">
-        {isAllowed && (
-          <div className="mb-3 flex w-full justify-end">
-            <IconButton
-              className="h-9 w-9 rounded-full text-secondary shadow-md"
-              aria-label="delete"
-              size="small"
-              onClick={() => router.push(`admin/cms/update/${page.id ?? ''}`).catch((err) => console.log(err))}
-            >
-              <EditIcon fontSize="inherit" />
-            </IconButton>
-          </div>
-        )}
         <h2 className="mb-4 text-2xl"> {parse(info?.name ?? '')}</h2>
         <Divider className="my-6" />
         {page.image && (
@@ -381,4 +365,4 @@ const RepositoryView = ({
   );
 };
 
-export default withPermission(withLanguage(RepositoryView));
+export default withLanguage(RepositoryView);
