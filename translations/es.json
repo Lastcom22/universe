@@ -799,6 +799,7 @@
   },
   "Home": {
     "IdeaImplantada": "Idea Implantada",
+    "seeIdeas": "Ver Ideas",
     "ranking": {
       "SeccionRanking": "Ranking de innovadores",
       "seeUser": "Ver todos los usuarios"

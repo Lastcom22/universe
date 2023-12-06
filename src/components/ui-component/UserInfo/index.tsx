@@ -114,15 +114,15 @@ const UserInfo = ({ user }: UserInfoProps) => {
           </div>
         </div>
         <div className="absolute left-32 top-52 mx-auto flex flex-col justify-center pb-3 sm:left-auto sm:top-64 sm:ml-24 sm:w-1/4 sm:justify-normal">
-          <p className="label-text-xs text-primary">{`${t('member-date')}: ${formatter.format(
+          <p className="label-text-xs max-sm:my-1 text-primary">{`${t('member-date')}: ${formatter.format(
             new Date(user.createdAt as unknown as number)
           )}`}</p>
           <p className="label-text-xs">{cities?.name ?? ''}</p>
           <Link href={user?.details?.web ?? ''} target="_blank">
-            <p className="label-text-xs text-secondary">{user?.details?.web ?? ''}</p>
+            <p className="label-text-xs max-sm:my-2 text-secondary">{user?.details?.web ?? ''}</p>
           </Link>
         </div>
-        {user?.details?.bio && <div className="mt-6 w-full label-text-xs rounded-md bg-gray-100 p-3">{user?.details?.bio}</div>}
+        {user?.details?.bio && <div className="sm:mt-7 mt-12 w-full label-text-xs rounded-md bg-gray-100 p-3">{user?.details?.bio}</div>}
       </div>
     </div>
   );

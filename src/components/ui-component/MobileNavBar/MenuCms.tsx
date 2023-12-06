@@ -44,7 +44,7 @@ function MobileNavBarCMS() {
         </Toolbar>
       </AppBar>
       {open && (
-        <Box className={'top-18 fixed left-0 z-50 h-screen w-full bg-white'} style={{ overflowY: 'auto' }}>
+        <Box className={'top-18 fixed left-0 z-50 h-auto w-full bg-white '} style={{ maxHeight: '600px', overflowY: 'auto' }}>
           <List>
             {pages &&
               pages.children?.map((listItem, index) =>

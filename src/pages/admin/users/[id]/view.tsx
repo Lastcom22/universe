@@ -132,7 +132,7 @@ const AdminViewUser = ({
 
   return (
     <>
-      <div className="flex w-full justify-end gap-2">
+      <div className="sm:flex w-full justify-end gap-2 max-sm:grid max-sm:grid-cols-2 ">
         {!isUpdating ? (
           <Button
             className="border border-solid border-blue-500"

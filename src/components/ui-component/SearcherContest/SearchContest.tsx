@@ -58,7 +58,7 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
   return (
     <>
       <div>
-        <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
+        <div className="sm:ideation-top sm:fixed inset-x-0 z-10 sm:mt-14 w-full sm:bg-neutral-200">
           <div className="w-10/12 p-2">
             <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
               <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
@@ -113,7 +113,7 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
               </div>
             )}
             {separatedContests?.next && separatedContests?.next.length > 0 && (
-              <div className="my-14">
+              <div className="sm:my-14">
                 <h1 className="my-6">{t('planned-contest')}</h1>
                 <div className="grid w-full grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
                   {separatedContests?.next.map((contest) => {

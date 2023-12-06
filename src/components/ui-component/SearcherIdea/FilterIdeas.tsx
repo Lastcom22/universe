@@ -225,8 +225,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
   return (
     <div>
       <div className="mt-[-55px] w-full">
-        <div className="fixed inset-x-0 z-10">
-          <div className="relative mt-8 flex flex-wrap p-2 py-4 text-xs sm:justify-center sm:bg-neutral-200 lg:mt-0 lg:gap-3">
+        <div className="sm:fixed inset-x-0 z-10">
+          <div className="relative sm:mt-8 flex flex-wrap p-2 py-4 text-xs sm:justify-center sm:bg-neutral-200 lg:mt-0 lg:gap-3">
             <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
               {t('filters.language')}
               {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
@@ -257,8 +257,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
             </div>
           </div>
         </div>
-        <div className=" p-0.5">
-          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer mt-16 bg-neutral-200">
+        <div className="p-0.5">
+          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer sm:mt-12 bg-neutral-200">
             <div className="flex flex-wrap justify-center p-2">
               {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">

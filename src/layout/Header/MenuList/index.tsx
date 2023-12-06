@@ -7,11 +7,11 @@ import Loader from '@/components/ui-component/Loader';
 import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 
-type FullMenuContent = CmsMenuItemTranslations & {
+export type FullMenuContent = CmsMenuItemTranslations & {
   lang: Language;
 };
 
-const formatMenuItems = (menuList: (CmsMenuItem & { children?: CmsMenuItem[] | null })[]) => {
+export const formatMenuItems = (menuList: (CmsMenuItem & { children?: CmsMenuItem[] | null })[]) => {
   return [
     {
       id: 'cms',

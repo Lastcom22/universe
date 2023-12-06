@@ -22,14 +22,14 @@ const MenuPage = ({ }: { withCmsMenu?: boolean }) => {
   const router = useRouter();
   return (
     <>
-      <div className='flex gap-4 text-sm w-full justify-center sm:bg-neutral-200 p-3'>
-        <div className="flex items-center gap-4 text-sm w-2/3 justify-center">
+      <div className='flex gap-4 text-sm w-full justify-center bg-neutral-200 p-3 '>
+        <div className="flex sm:items-center gap-4 text-sm sm:w-2/3 sm:justify-center">
           {pageMenu.children?.map((item) => {
             return <Link className='max-sm:hidden' href={item.url ?? ''} key={item.id}>{t(item.id)}</Link>;
           })}
         </div>
-        <div className='flex justify-end'>
-          <Button className='max-sm:hidden bg-secondary text-white text-xs capitalize p-2' onClick={() => { router.push('/ideas/activity-choose').catch((err) => console.log(err)) }}>
+        <div className='flex sm:justify-end max-sm:w-full'>
+          <Button className='bg-secondary text-white text-xs capitalize p-2 max-sm:w-full' onClick={() => { router.push('/ideas/activity-choose').catch((err) => console.log(err)) }}>
             {t("share_idea")}
             <FontAwesomeIcon
               icon={faLightbulb as IconProp}
@@ -66,7 +66,7 @@ const MainLayout = ({
             <Header />
           </Toolbar>
         </AppBar>
-        <div className='fixed ideation-top w-full z-20 mb-10'>
+        <div className='fixed sm:ideation-top w-full z-20 sm:mb-10 max-sm:bottom-0'>
           {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
         </div>
         {widgets && (

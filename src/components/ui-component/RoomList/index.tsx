@@ -6,7 +6,7 @@ import withLanguage, { type WithLanguageProps } from "@/hof/withLanguage";
 const RoomListOfCards = ({rooms, getLanguageId}: {rooms: Room[]} & WithLanguageProps) => {
     return (
         <>
-            <div className="grid gap-x-4 gap-y-12 grid-cols-2">
+            <div className="grid gap-x-4 gap-y-12 sm:grid-cols-2 grid-cols-1">
                 {rooms.map((room) => {return <RoomCard key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />})}
             </div>
         </>
