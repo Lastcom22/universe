@@ -51,7 +51,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
     { field: 'id', headerName: 'ID', width: 240 },
     {
       field: 'fullName',
-      headerName: 'Nombre y apellidos',
+      headerName: t('username'),
       width: 300,
       valueGetter(params: GridValueGetterParams<User>) {
         return `${params.row.name ?? ''}`;
@@ -68,7 +68,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
     },
     {
       field: 'emailVerified',
-      headerName: 'Verified',
+      headerName: t('titleVerified'),
       type: 'boolean',
       headerAlign: 'center',
       align: 'center',
@@ -79,7 +79,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
     { field: 'email', headerName: 'Email', width: 250 },
     {
       field: 'role',
-      headerName: 'Rol',
+      headerName: t('role'),
       renderCell(params) {
         return params.row.role?.name;
       }
@@ -87,7 +87,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
     {
       field: 'actions',
       type: 'actions',
-      headerName: 'Actions',
+      headerName: t('actions'),
       getActions(params) {
         return [<GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/users/${params.id}/view`)} />];
       }
@@ -114,7 +114,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+      <div className="h-full min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={users ?? []}

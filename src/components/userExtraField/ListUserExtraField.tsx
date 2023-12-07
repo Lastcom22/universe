@@ -25,7 +25,7 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: { userExtraFie
         removeExtra.mutateAsync({
             id: id
         })
-            .then(() => router.reload())
+            .then(() => router.push('/admin/config/userExtraFields/'))
             .catch((err) => console.log(err))
     }
 

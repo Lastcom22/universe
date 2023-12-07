@@ -87,12 +87,15 @@ const RoomSideBar = ({
       .finally(() => setLoading(false));
   };
 
-  console.log({ toggleToast });
-
   const doDelete = (id: string) => {
     deleteMutation
       .mutateAsync({ id: id })
-      .then(() => router.reload())
+      .then(() =>{
+        void router.push({
+          pathname: '/rooms',
+          query: { roomId: room.id }
+        });
+      })
       .catch((err) => console.log(err));
   };
 

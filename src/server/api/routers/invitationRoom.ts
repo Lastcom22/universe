@@ -99,7 +99,7 @@ export const inivitationRoomRouter = createTRPCRouter({
             await ctx.prisma.$transaction(async (tx) => {
                 await createNotification({
                     tx: tx,
-                    notificationCodes: [NotificationCode.CreateFollower],
+                    notificationCodes: [NotificationCode.RequestToEnterTheRoom],
                     objectId: input.roomId,
                     usersID: adminIds,
                     ofUsers: ctx.session.user.id,

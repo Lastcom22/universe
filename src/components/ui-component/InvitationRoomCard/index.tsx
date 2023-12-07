@@ -48,8 +48,7 @@ const InvitationRoomCard = ({invitation, refetch, sendNotifications}: Invitation
         })
         .catch((err) => console.log(err))
     }
-    
-    console.log(invitation.user.name)
+
     return(
         <>
             <div className="rounded bg-white border-2 hover:shadow-md py-5 px-3">

@@ -26,10 +26,8 @@ type FilterState = {
   [languageName: string]: string[];
 };
 
-function FilterComponent({ filter, setFilter }: ChildComponentProps) {
+function FilterComponent({ setFilter }: ChildComponentProps) {
   const t = useTranslations('Ideas');
-
-  console.log(filter);
 
   const { data: language, isLoading: loadingLanguage } = api.language.getAll.useQuery();
 
@@ -42,6 +40,8 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
   const { data: contest, isLoading: loadingContest } = api.contest.getAll.useQuery();
 
   const { data: tags, isLoading: loadingTags } = api.ideaTags.getAll.useQuery();
+
+  const {data:tagsIdea, isLoading: loadingTagsIdea} = api.tag.getAll.useQuery();
 
   const dataCountry = location;
   const dataCity = location;
@@ -118,12 +118,6 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [openTags, openContest, openLocation, openCategory, openOthers, openStatus, openLanguage]);
 
-  const [filterOptions, setFilterOptions] = useState<{ [key: string]: boolean }>({
-    featuredIdea: false,
-    winningIdea: false,
-    participatingIdea: false
-  });
-
   const [filterDate, setFilterDate] = useState([
     { name: t('filters.24h'), value: 1, active: false },
     { name: t('filters.7day'), value: 7, active: false },
@@ -152,6 +146,9 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
     }
     if (activeFilters['tag'] && activeFilters['tag'].length > 0) {
       cumulativeFilter.AND.push({ tags: { some: { id: { in: activeFilters['tag'] } } } });
+    }
+    if (activeFilters['tagIdea'] && activeFilters['tagIdea'].length > 0) {
+      cumulativeFilter.AND.push({ tagId: { in: activeFilters['tagIdea'] }  });
     }
     if (activeFilters['date'] && activeFilters['date'].length > 0) {
       cumulativeFilter.AND.push({ createdAt: { gte: dateFilter.gte, lte: dateFilter.end } });
@@ -209,16 +206,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
     }
   };
 
-  const handleFilterClickOthors = (key: string) => {
-    setFilterOptions((prevOptions) => ({
-      ...prevOptions,
-      [key]: !prevOptions[key]
-    }));
-
-    handleFilterClick(key, 'others');
-  };
-
-  if (loadingLanguage || loadingCategory || loadingStatus || loadingLocation || loadingContest || loadingTags) {
+  if (loadingLanguage || loadingCategory || loadingStatus || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
     return <div>Cargando...</div>;
   }
 
@@ -227,38 +215,38 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
       <div className="mt-[-55px] w-full">
         <div className="sm:fixed inset-x-0 z-10">
           <div className="relative sm:mt-8 flex flex-wrap p-2 py-4 text-xs sm:justify-center sm:bg-neutral-200 lg:mt-0 lg:gap-3">
-            <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
+            <div className="flex hover: hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
               {t('filters.language')}
               {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
+            <div className="flex hover: hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
               {t('filters.Category')}
               {openCategory ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenStatus(!openStatus)}>
+            <div className="flex hover: hover:text-secondary" onClick={() => setOpenStatus(!openStatus)}>
               {t('filters.status')}
               {openStatus ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLocation(!openLocation)}>
+            <div className="flex hover: hover:text-secondary" onClick={() => setOpenLocation(!openLocation)}>
               {t('filters.location')}
               {openLocation ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenContest(!openContest)}>
+            <div className="flex hover: hover:text-secondary" onClick={() => setOpenContest(!openContest)}>
               {t('filters.contest')}
               {openContest ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenTags(!openTags)}>
+            <div className="flex hover: hover:text-secondary" onClick={() => setOpenTags(!openTags)}>
               {t('filters.tags')}
               {openTags ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
+            <div className="flex hover: hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
               {t('filters.others')}
               {openOthers ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
           </div>
         </div>
         <div className="p-0.5">
-          <Collapse in={openLanguage} timeout="auto" className="w-cursor-pointer sm:mt-12 bg-neutral-200">
+          <Collapse in={openLanguage} timeout="auto" className="w- sm:mt-12 bg-neutral-200">
             <div className="flex flex-wrap justify-center p-2">
               {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -280,7 +268,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openCategory} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openCategory} timeout="auto" className="bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
               {categorys?.slice(0, seeMore.openCategory ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -302,7 +290,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openStatus} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openStatus} timeout="auto" className="bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
               {status?.slice(0, seeMore.openStatus ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -324,7 +312,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openLocation} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openLocation} timeout="auto" className="bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
               {uniqueCountries?.slice(0, seeMore.openLocation ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -346,7 +334,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openLocation} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openLocation} timeout="auto" className="bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
               {uniqueCity?.slice(0, seeMore.openCity ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -368,7 +356,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openContest} timeout="auto" className="cursor-pointer bg-neutral-200">
+          <Collapse in={openContest} timeout="auto" className=" bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
               {contest?.slice(0, seeMore.openContest ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -390,7 +378,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openTags} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openTags} timeout="auto" className="  bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
               {tags?.slice(0, seeMore.openTags ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -412,7 +400,7 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
               </div>
             )}
           </Collapse>
-          <Collapse in={openOthers} timeout="auto" className="cursor-pointer  bg-neutral-200">
+          <Collapse in={openOthers} timeout="auto" className="  bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
               {filterDate.map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
@@ -424,13 +412,13 @@ function FilterComponent({ filter, setFilter }: ChildComponentProps) {
                   />
                 </div>
               ))}
-              {Object.keys(filterOptions).map((key) => (
-                <div key={key} className="mb-2 mr-2">
+              {tagsIdea?.map((key) => (
+                <div key={key.id} className="mb-2 mr-2">
                   <ChipFilter
-                    active={filterOptions[key] ?? false}
-                    label={t(`filters.${key}`)}
-                    onDelete={() => handleFilterClickOthors(key)}
-                    onClick={() => handleFilterClickOthors(key)}
+                    active={activeFilters['tagIdea']?.includes(key.id) ?? false}
+                    label={key.name}
+                    onDelete={() => handleFilterClick(key.id, 'tagIdea')}
+                    onClick={() => handleFilterClick(key.id, 'tagIdea')}
                   />
                 </div>
               ))}

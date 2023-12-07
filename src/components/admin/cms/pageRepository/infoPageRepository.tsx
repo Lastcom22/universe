@@ -34,7 +34,7 @@ const PageRepositoryInfo = ({
 
 
   return (
-    <div className='cursor-pointer rounded-lg bg-slate-100 py-1 px-4'>
+    <div className='rounded-lg bg-slate-100 py-1 px-4'>
       <InputText
         title={t('menu-item-title')}
         required={true}
@@ -43,7 +43,7 @@ const PageRepositoryInfo = ({
           manageValues({ langId: language.id, name: val });
         }}
         value={languageInfo?.info.name}
-        className="cursor-pointer rounded-lg bg-slate-100 py-1 px-3"
+        className="rounded-lg bg-slate-100 py-1 px-3"
         type="search"
       />
       <TitleRequired required title={t('menu-item-body')} />
@@ -53,7 +53,7 @@ const PageRepositoryInfo = ({
           manageValues({ langId: language.id, description: val });
         }}
         value={languageInfo?.info.description}
-        className="cursor-pointer rounded-md bg-inherit "
+        className="rounded-md bg-inherit "
       />
       <p className="text-right label-text-xs text-primary">{t('charactersMax')}</p>
 

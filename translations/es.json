@@ -1750,6 +1750,9 @@
     "details": "Detalles",
     "karma": "Karma",
     "activation_link": "Enlace de activación",
+    "titleVerified": "Verificada",
+    "actions":"Acciones",
+    "username":"Nombre de usuario",
     "verified": "Cuenta verificada",
     "view": "Ver",
     "role": "Rol",
@@ -1843,6 +1846,7 @@
   "AdminCategories": {
     "edit": "Editar",
     "add": "Añadir",
+    "save": "Guardar",
     "title": "Categoria",
     "color": "Color",
     "contest_exclusive": "Exclusiva para concursos",

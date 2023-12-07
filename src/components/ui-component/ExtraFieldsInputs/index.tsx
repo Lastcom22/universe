@@ -91,7 +91,7 @@ const ExtraFieldsInput = ({
   const t = useTranslations('CreateEditExtraFields');
 
   return (
-    <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
+    <div className="h-full sm:w-4/6 w-full rounded-xl bg-white p-10 drop-shadow-lg">
       <InputText
         type="search"
         title={t('title')}

@@ -67,7 +67,7 @@ function DetailPermission({ checkPermission }: WithPermissionProps) {
                 textButton={t('permission-delete-button')}
               />
               <h1 className="justify-first flex w-8/12">{permission?.name}</h1>
-              <div className=" flex w-4/6 flex-row bg-white px-5 pt-5 pb-10 shadow shadow-gray-400">
+              <div className=" flex sm:w-4/6 w-full flex-row bg-white px-5 pt-5 pb-10 shadow shadow-gray-400">
                 <div className="grow">
                   {permission?.roles && permission?.roles.length > 0 && (
                     <div className="mb-3">

@@ -100,7 +100,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                     <ListItem
                       key={p.id}
                       secondaryAction={
-                        <>
+                        <div className='max-sm:-mr-4'>
                           {isAllowedToUpdate && <FontAwesomeIcon
                             icon={faPencil as IconProp}
                             size="xs"
@@ -127,11 +127,11 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                               setOpen(true);
                             }}
                           />}
-                        </>
+                        </div>
                       }
                     >
-                      <ListItemText>
-                        {p.name} ({p.identifier})
+                      <ListItemText className=''>
+                      <div style={{ wordBreak: 'break-all' }} className='max-sm:w-3/4'> {p.name} ({p.identifier})</div>
                       </ListItemText>
                     </ListItem>
                   );
@@ -139,7 +139,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
               </List>
             )}
           </div>
-          <div className="flex w-4/6 justify-end">
+          <div className="flex sm:w-4/6 justify-end">
             <Pagination
               viewing={viewing > totalPermissions ? totalPermissions : viewing}
               total={totalPermissions}

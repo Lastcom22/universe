@@ -55,7 +55,7 @@ function MobileNavBarCMS() {
                     </AccordionSummary>
                     <AccordionDetails>
                       {listItem.children?.map((col, colIndex) => (
-                        <Link key={colIndex} href={col.url ?? ''}>
+                        <Link key={colIndex} href={col.url ?? ''} onClick={()=>setOpen(false)}>
                           <ListItem key={colIndex}>
                             <ListItemText primary={col.title} />
                           </ListItem>
@@ -64,7 +64,7 @@ function MobileNavBarCMS() {
                     </AccordionDetails>
                   </Accordion>
                 ) : (
-                  <Link key={index} href={listItem.url ?? ''}>
+                  <Link key={index} href={listItem.url ?? ''} onClick={()=>setOpen(false)}>
                     <ListItem key={index}>
                       <ListItemText primary={listItem.title} />
                     </ListItem>

@@ -105,7 +105,7 @@ const ViabilityTab = ({
   return (
     <div>
       <h2>{form!.name}</h2>
-      <div className="my-5 flex w-full justify-center gap-10">
+      <div className="my-5 flex w-full justify-center gap-10 max-sm:flex-col">
         {form!.questions.map((q) => {
           return (
             <div key={q.id} className={'flex-1'}>
@@ -142,7 +142,7 @@ const ViabilityTab = ({
         </Typography>
       </div>
       {saving && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
           <CircularProgress className='text-secondary' />
         </div>
       )}

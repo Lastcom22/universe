@@ -11,7 +11,7 @@ const Historic = ({ idea }: { idea: FullIdea }) => {
   return (
     <div>
       <h2>{t('title')}</h2>
-      <div className="my-3 w-1/2 rounded-md bg-blue-100 p-4">
+      <div className="my-3 sm:w-1/2 w-full rounded-md bg-blue-100 p-4">
         <h3 className="mb-3 text-xl font-semibold">{t('historicCategory')}</h3>
         {idea.CategoryHistoric.map((catH, index)=> (
           <div className='my-3' key={index}>
@@ -33,7 +33,7 @@ const Historic = ({ idea }: { idea: FullIdea }) => {
         ))}
       
       </div>
-      <div className="w-1/2 rounded-md bg-blue-100 p-4">
+      <div className="sm:w-1/2 w-full rounded-md bg-blue-100 p-4">
         <h3 className="mb-3 text-xl font-semibold">{t('titleStatus')}</h3>
 
         {idea.lifeCycleHistoric.map((history, index) => (

@@ -36,7 +36,7 @@ const ListNotification = ({ checkPermission }: WithPermissionProps) => {
                   <ListItem
                     key={not.id}
                     secondaryAction={
-                      <>
+                      <div className='max-sm:-mr-7'>
                         {isAllowedToUpdate && (
                           <FontAwesomeIcon
                             icon={faPencil as IconProp}
@@ -51,11 +51,11 @@ const ListNotification = ({ checkPermission }: WithPermissionProps) => {
                           className="px-2 hover:cursor-pointer"
                           onClick={() => changeView(not.id, 'view')}
                         />
-                      </>
+                      </div>
                     }
                   >
                     <ListItemText>
-                      {not.name} ({not.code})
+                    <div style={{ wordBreak: 'break-all' }}> {not.name} ({not.code})</div>
                     </ListItemText>
                   </ListItem>
                 );

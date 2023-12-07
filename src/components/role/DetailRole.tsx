@@ -40,7 +40,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          <div className="w-4/6 bg-white px-5 py-5 pb-10 shadow shadow-gray-400">
+          <div className="sm:w-4/6 w-full bg-white px-5 py-5 pb-10 shadow shadow-gray-400">
             <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500 mb-10" active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToIndex()} />
             <div className="flex justify-between">
               <h1>{roleData.name}</h1>

@@ -78,7 +78,7 @@ export const categoryRouter = createTRPCRouter({
           contestExclusive: input.contestExclusive,
           roomExclusive: input.roomExclusive,
           selectable: input.selectable,
-          image: input?.image
+          ...(input?.image ? { image: input?.image}: {}),
         },
         where: {
           id: input.id

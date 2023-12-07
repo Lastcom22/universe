@@ -269,7 +269,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+      <div className="h-full min-h-fit w-full bg-white sm:h-[500px] h-[700px]" >
         <DataGridPremium
           apiRef={apiRef}
           rows={stateIdeas ?? []}

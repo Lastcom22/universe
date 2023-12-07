@@ -104,7 +104,7 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
           router.push(`/admin/config/expertArea/${id}/create`).catch((err) => console.error(err));
         }}
       />
-      <div className="grid grid-cols-3 gap-4 w-full" style={{ height: 500 }}>
+      <div className="grid sm:grid-cols-3 max-sm:grid-cols-1 gap-4 w-full">
         {form.questions.map((question) => (
           <Question key={question.id} question={question} total={total} elems={form.questions.length} id={id} />
         ))}

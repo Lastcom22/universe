@@ -113,7 +113,7 @@ const RevisionModal = ({
       <Divider />
       <DialogContent>
         {data && <InfoIdea idea={data} lang={LanguageId} />}
-        <Tabs value={evaluationTab} onChange={(_, val: number) => setEvalutaionTab(val)}>
+        <Tabs value={evaluationTab} onChange={(_, val: number) => setEvalutaionTab(val)}  scrollButtons='auto' variant="scrollable" allowScrollButtonsMobile>
           <Tab label={t('general')} />
           <Tab label={t('viability_revision')} />
           <Tab label={t('tech_revision')} />

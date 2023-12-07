@@ -30,7 +30,7 @@ const PageSimpleInfo = ({
   };
 
   return (
-    <div className="cursor-pointer rounded-lg bg-slate-100 px-3 py-1">
+    <div className="rounded-lg bg-slate-100 px-3 py-1">
       <InputText
         title={t('menu-item-title')}
         required={true}
