@@ -130,6 +130,13 @@ model LifeCycle {
   ideas             Idea[]
   LifeCycleGroup    LifeCycleGroup      @relation(fields: [LifeCycleGroupId], references: [id])
   lifeCycleHistoric LifeCycleHistoric[]
+  image             String?
+  vote              Boolean             @default(false)
+  comment           Boolean             @default(false)
+  contribute        Boolean             @default(false)
+  edit              Boolean             @default(false)
+
+  active            Boolean             @default(true)
 }
 
 model LifeCycleHistoric {

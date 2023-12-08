@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "LifeCycle" ADD COLUMN     "active" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "comment" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "contribute" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "edit" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "image" TEXT,
+ADD COLUMN     "vote" BOOLEAN NOT NULL DEFAULT false;

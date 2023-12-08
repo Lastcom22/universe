@@ -115,7 +115,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
       } 
     }
   ];
-
+  
   const handleClose = () => {
     setWidgetId('-1');
     setOpen(false);

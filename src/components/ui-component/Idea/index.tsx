@@ -111,7 +111,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 								)}
 							</div>
 							<div className='w-4/5 border-l-2 pr-5'>
-								{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} width detailView avatarSize='h-8 w-8 py-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='sm' />}
+								{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} image={idea.status.image ?? ''} width avatarSize='h-8 w-8 py-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='sm' />}
 							</div>
 							<div className='flex flex- none align-middle border-l items-center'>
 								<Tooltip title="Votar idea">
@@ -151,8 +151,8 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
 								<NameWithInitialAuthors authors={idea.authors} />
 							)}
 						</div>
-						<div className='flex flex-col border-l'>
-							{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
+						<div className='flex flex-col border-l w-2/4'>
+							{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} image={idea.status.image ?? ''} avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
 						</div>
 						<div className='flex flex- none align-middle border-l items-center'>
 							<Tooltip title="Votar idea">

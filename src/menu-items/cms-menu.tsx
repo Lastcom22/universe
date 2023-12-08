@@ -43,6 +43,12 @@ const pages: NavItemType = {
       url: '/admin/categories'
     },
     {
+      id: 'status',
+      title: 'Status',
+      type: 'item',
+      url: '/admin/status'
+    },
+    {
       id: 'comments',
       title: 'Comentarios',
       type: 'item',
@@ -50,7 +56,7 @@ const pages: NavItemType = {
     },
     {
       id: 'expert-area',
-      title: 'Área de expertos',
+      title: 'Área Expertos',
       type: 'item',
       url: '/admin/expert-area'
     },

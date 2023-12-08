@@ -1866,5 +1866,35 @@
     "selectable": "Selectable",
     "ideas": "Ideas",
     "view": "View"
+  },
+
+  "AdminStatus": {
+    "edit": "Edit",
+    "add": "Add",
+    "save": "Save",
+    "title": "Status",
+    "image": "Image",
+    "ideas": "Ideas",
+    "name": "Name",
+    "order": "Order",
+    "vote": "Vote",
+    "comment":"Comment",
+    "contribute": "Contribute",
+    "actions": "Actions",
+    "CycleGroup": "Life cycle group",
+    "delete": "Delete",
+    "view": "View",
+    "cancel":"Cancel",
+    "createStatus": "Create Status",
+    "permissions":"Permissions",
+    "detailsImage": "A 60 x 60 pixel image is recommended",
+    "details": "Details",
+    "detailsStatus": "Details Status",
+    "update":"Update",
+    "modalDelete": {
+      "messageDialog": "Are you sure to delete the image?",
+      "textButton": "Confirm"
+    }
+    
   }
 }

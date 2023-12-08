@@ -66,7 +66,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
               </div>
             )}
           </div>
-          <div className="sm:w-1/2 sm:text-end text-xs hover:cursor-pointer">
+          <div className="sm:w-1/2 sm:text-end text-xs hover:cursor-pointer max-sm:mb-3">
             <Link href={`../../ideas/abuse_reports`}>
               {t('inappropriate')}
             </Link>

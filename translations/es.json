@@ -741,6 +741,12 @@
     "message": "Lo sentimos, no estás autorizado para ver la página que estás buscando."
   },
   "IdeaDetail": {
+    "manage": "Gestionar",
+    "share": "Compartir",
+    "vote": "Votar idea",
+    "favorite": "Marcar como favorita",
+    "UnMarkFavorite": "Desmarcar como favorita",
+    "edit": "Editar",
     "titleViewSimilarIdea": "Ideas relacionadas",
     "ideaDuplicate": "Esta idea ha sido marcada como duplicada de",
     "mainIdea": "Esta idea tiene varias duplicadas",
@@ -1855,5 +1861,34 @@
     "selectable": "Seleccionable",
     "ideas": "Ideas",
     "view": "Ver"
+  },
+  "AdminStatus": {
+    "edit": "Editar",
+    "add": "Agregar",
+    "save": "Guardar",
+    "title": "Estado",
+    "image": "Imagen",
+    "ideas": "Ideas",
+    "name": "Nombre",
+    "order": "Orden",
+    "vote": "Voto",
+    "update":"Actualizar",
+    "comment": "Comentario",
+    "contribute": "Contribuir",
+    "actions": "Acciones",
+    "CycleGroup": "Grupo de ciclo de vida",
+    "delete": "Eliminar",
+    "view": "Ver",
+    "cancel": "Cancelar",
+    "createStatus": "Crear estado",
+    "permissions": "Permisos",
+    "detailsImage": "Se recomienda una imagen de 60 x 60 píxeles",
+    "details": "Detalles",
+    "detailsStatus": "Detalles del estado",
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    }
   }
+  
 }
