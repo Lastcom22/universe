@@ -5,14 +5,16 @@ import { Checkbox, FormControlLabel, TextField } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { CircularProgress } from '@mui/material';
 import { useRouter } from 'next/router';
-import React, { useState, type BaseSyntheticEvent } from 'react';
+import React, { useState,useMemo, type BaseSyntheticEvent } from 'react';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import TitleRequired from '@/components/ui-component/TitleRequired';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const CreateStatus = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminStatus');
+  const [openFlash, setOpenFlash] = useState(false);
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [vote, setVote] = useState(false);
@@ -28,7 +30,18 @@ const CreateStatus = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadF
 
   const saveFn = api.lifeCycle.create.useMutation();
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
+
   const doSave = async () => {
+    if (!title || image.length <= 0 || !order || !cycleGroup) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
@@ -86,6 +99,7 @@ const CreateStatus = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadF
     <>
       <div className="flex w-full items-center justify-center">
         <div className="flex h-full min-h-fit flex-col justify-center bg-white px-5 py-12 sm:w-2/3 sm:gap-4">
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           <h2 className="my-3">{t('createStatus')}</h2>
           <TitleRequired id={'name'} title={t('name')} required noneMargin />
           <TextField

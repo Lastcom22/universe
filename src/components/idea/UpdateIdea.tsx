@@ -353,7 +353,8 @@ const UpdateIdea = ({
   return (
     <>
       {isAllowed === false && <NotAuthorized />}
-      {isAllowed && (
+      {!idea.status?.edit && router.back()}
+      {isAllowed && idea.status?.edit && (
         <div className="flex justify-center">
           <ModalConfirmationDelete
             ref={dialogRef}

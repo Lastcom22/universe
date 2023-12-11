@@ -745,6 +745,8 @@
     "favorite": "Mark as favorite",
     "UnMarkFavorite": "Unmark as favorite",
     "edit":"Edit",
+    "stateEdit": "This idea cannot be edited at this time due to its status.",
+    "stateVote": "This idea cannot be voted on at this time due to its status.",
     "titleViewSimilarIdea": "Related ideas",
     "ideaDuplicate": "This idea has been marked as duplicate of",
     "mainIdea": "This idea has several duplicates",
@@ -784,6 +786,7 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "ErrorCommentState": "This idea cannot be commented on at this time due to its status.",
     "comment-delete-button": "Delete",
     "comment-delete-message": "Are you sure you want to delete the comment?",
     "comment-info-additional": "If you think you can contribute relevant content that increases the value of the idea, try sending a contribution.",
@@ -1869,6 +1872,9 @@
   },
 
   "AdminStatus": {
+    "flashMessage": {
+      "title": "The action cannot be performed. Please review all required fields!"
+    },
     "edit": "Edit",
     "add": "Add",
     "save": "Save",

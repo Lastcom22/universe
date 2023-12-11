@@ -28,7 +28,7 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: props; langua
         <Card className="my-8 h-80">
           <CardActionArea className='bg-white'>
             <div className="flex h-full items-center justify-center">
-              <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border hover:border-2">
+              <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border">
                 <FontAwesomeIcon icon={faNewspaper as IconProp} size="sm" />
               </div>
               <div>

@@ -747,6 +747,8 @@
     "favorite": "Marcar como favorita",
     "UnMarkFavorite": "Desmarcar como favorita",
     "edit": "Editar",
+    "stateEdit": "Esta idea no puede ser editada en este momento debido a su estado.",
+    "stateVote": "Esta idea no puede ser votada en este momento debido a su estado.",
     "titleViewSimilarIdea": "Ideas relacionadas",
     "ideaDuplicate": "Esta idea ha sido marcada como duplicada de",
     "mainIdea": "Esta idea tiene varias duplicadas",
@@ -786,6 +788,7 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "ErrorCommentState": "Esta idea no puede ser comentada en este momento debido a su estado.",
     "comment-delete-button": "Borrar",
     "comment-delete-message": "¿Estás seguro que quieres eliminar el comentario?",
     "comment-info-additional": "Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
@@ -1863,6 +1866,9 @@
     "view": "Ver"
   },
   "AdminStatus": {
+    "flashMessage": {
+      "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
+    },
     "edit": "Editar",
     "add": "Agregar",
     "save": "Guardar",

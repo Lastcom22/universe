@@ -316,10 +316,9 @@ export const pageRouter = createTRPCRouter({
         }
       });
     }),
-    deleteWidGet: protectedProcedure.input(z.object({id: z.string(), widgetId: z.string()})).mutation(({ ctx, input }) => {
-      return ctx.prisma.pageToWidget.delete({ where: { pageId_widgetId: {  pageId: input.id,
-        widgetId: input.widgetId} } });
-    }),
+  deleteWidGet: protectedProcedure.input(z.object({ id: z.string(), widgetId: z.string() })).mutation(({ ctx, input }) => {
+    return ctx.prisma.pageToWidget.delete({ where: { pageId_widgetId: { pageId: input.id, widgetId: input.widgetId } } });
+  }),
   update: protectedProcedure
     .input(
       z.object({
@@ -414,79 +413,143 @@ export const pageRouter = createTRPCRouter({
       });
     }),
 
-  getItemsRepository: protectedProcedure
+  getItemsCollections: protectedProcedure
     .input(
-      z.object({
-        idPage: z.string(),
-        take: z.number().optional(),
-        skip: z.number().optional(),
+      z
+        .object({
+          idPage: z.string(),
+          take: z.number().optional(),
+          skip: z.number().optional(),
 
-        filters: z
-          .object({
-            AND: z
-              .array(
+          filters: z
+            .object({
+              AND: z.array(
                 z.object({
-                  tags: z
-                    .object({
-                      some: z
-                        .object({
-                          id: z.object({
-                            in: z.array(z.string())
-                          })
-                        })
-                        .optional()
-                    })
-                    .optional(),
-                  categories: z
-                    .object({
-                      some: z
-                        .object({
-                          categoryId: z.object({
-                            in: z.array(z.string())
-                          })
-                        })
-                        .optional()
-                    })
-                    .optional(),
-                  type: z.enum([PageRepositoryItemType.ATTACHMENT, PageRepositoryItemType.LINK]).optional(),
                   translations: z
                     .object({
                       some: z
                         .object({
                           OR: z
-                          .array(
-                            z.object({
-                              title: z
-                                .object({
-                                  contains: z.string().optional(),
-                                  mode: z.literal('insensitive')
-                                })
-                                .optional(),
-                                 body: z
-                                .object({
-                                  contains: z.string().optional(),
-                                  mode: z.literal('insensitive')
-                                })
-                                .optional()
-                            })
-                          )
-                          .optional()
+                            .array(
+                              z.object({
+                                title: z
+                                  .object({
+                                    contains: z.string().optional(),
+                                    mode: z.literal('insensitive')
+                                  })
+                                  .optional(),
+                                body: z
+                                  .object({
+                                    contains: z.string().optional(),
+                                    mode: z.literal('insensitive')
+                                  })
+                                  .optional()
+                              })
+                            )
+                            .optional()
                         })
                         .optional()
                     })
                     .optional()
                 })
               )
-              .optional()
-          })
-          .optional(),
+            })
+            .optional()
+        })
+        .optional()
+    )
+    .query(({ input, ctx }) => {
+      return ctx.prisma.pagesCollectionItems.findMany({
+        take: input?.take ?? 100,
+        skip: input?.skip ?? 0,
+        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
+        orderBy: { position: 'asc' },
+        include: {
+          attachments: true,
+          translations: {
+            include: {
+              lang: true
+            }
+          }
+        }
+      });
+    }),
+
+  getItemsRepository: protectedProcedure
+    .input(
+      z
+        .object({
+          idPage: z.string(),
+          take: z.number().optional(),
+          skip: z.number().optional(),
+
+          filters: z
+            .object({
+              AND: z
+                .array(
+                  z.object({
+                    tags: z
+                      .object({
+                        some: z
+                          .object({
+                            id: z.object({
+                              in: z.array(z.string())
+                            })
+                          })
+                          .optional()
+                      })
+                      .optional(),
+                    categories: z
+                      .object({
+                        some: z
+                          .object({
+                            categoryId: z.object({
+                              in: z.array(z.string())
+                            })
+                          })
+                          .optional()
+                      })
+                      .optional(),
+                    type: z.enum([PageRepositoryItemType.ATTACHMENT, PageRepositoryItemType.LINK]).optional(),
+                    translations: z
+                      .object({
+                        some: z
+                          .object({
+                            OR: z
+                              .array(
+                                z.object({
+                                  title: z
+                                    .object({
+                                      contains: z.string().optional(),
+                                      mode: z.literal('insensitive')
+                                    })
+                                    .optional(),
+                                  body: z
+                                    .object({
+                                      contains: z.string().optional(),
+                                      mode: z.literal('insensitive')
+                                    })
+                                    .optional()
+                                })
+                              )
+                              .optional()
+                          })
+                          .optional()
+                      })
+                      .optional()
+                  })
+                )
+                .optional()
+            })
+            .optional(),
           sort: z
-          .object({
-            position: z.enum(['asc', 'desc']).optional(),
-            createdAt: z.enum(['asc', 'desc']).optional()
-          })
-          .optional()
-      }).optional()
+            .object({
+              position: z.enum(['asc', 'desc']).optional(),
+              createdAt: z.enum(['asc', 'desc']).optional()
+            })
+            .optional()
+        })
+        .optional()
     )
     .query(({ input, ctx }) => {
       return ctx.prisma.pageRepositoryItem.findMany({
@@ -494,8 +557,8 @@ export const pageRouter = createTRPCRouter({
         skip: input?.skip ?? 0,
         orderBy: input?.sort ?? undefined,
         where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
-     
-        include:{
+
+        include: {
           attachments: true,
           categories: {
             include: {
@@ -503,7 +566,7 @@ export const pageRouter = createTRPCRouter({
             }
           },
           translations: {
-            include:{
+            include: {
               lang: true
             }
           },
@@ -623,8 +686,7 @@ export const pageRouter = createTRPCRouter({
       };
       return ctx.prisma.pageRepositoryItem.create({ data: Item, include: { translations: true, attachments: true } });
     }),
- 
-  
+
   getAllItem: protectedProcedure
     .input(
       z.object({

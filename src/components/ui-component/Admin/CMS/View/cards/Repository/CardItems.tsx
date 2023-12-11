@@ -11,7 +11,7 @@ import { pdfjs } from 'react-pdf';
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 
-const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItemFull }) => {
+const RepositoryItemView = ({ slug, item, bucketName }: { slug: string; item: RepositoryItemFull; bucketName: string }) => {
   const getLocalized = useLocalizeOrDefault();
   const [pdf, setPdf] = useState<string | null>(null);
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' });
@@ -24,7 +24,7 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
 
   useEffect(() => {
     item.attachments.map((att) => {
-      const path = `https://universe-2023.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/universe-2023/`, '')}`;
+      const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/${bucketName}/`, '')}`;
       setTypeFile(att.type);
       return fetch(path, {})
         .then((val) => val.arrayBuffer())
@@ -33,7 +33,7 @@ const RepositoryItemView = ({ slug, item }: { slug: string; item: RepositoryItem
           setPdf(URL.createObjectURL(blob));
         });
     });
-  }, [item]);
+  }, [item, bucketName]);
 
   const PdfViewer = dynamic(() => import('@/components/ui-component/PdfViewer'));
 

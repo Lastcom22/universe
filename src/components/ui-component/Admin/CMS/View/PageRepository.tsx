@@ -96,8 +96,9 @@ type Filter = {
 const RepositoryView = ({
   slug,
   page,
+  bucketName,
   getLanguageId
-}: { slug: string; categories: PageCategory[]; page: FullPage } & WithLanguageProps) => {
+}: { slug: string; categories: PageCategory[]; page: FullPage; bucketName: string } & WithLanguageProps) => {
   const t = useTranslations('Cms');
   const languageId = getLanguageId();
   const router = useRouter();
@@ -222,7 +223,7 @@ const RepositoryView = ({
           <div className="w-full">
             <div className="m-2 grid w-full grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-3">
               {itemsData?.map((item) => (
-                <RepositoryItemView item={item} slug={slug} key={item.id} />
+                <RepositoryItemView item={item} slug={slug} key={item.id} bucketName={bucketName} />
               ))}
             </div>
           </div>

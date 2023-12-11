@@ -36,6 +36,7 @@ const IdeaActionBar = ({
   const [openPopover, setOpenPopover] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
 
+
   const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(e.currentTarget);
     setOpenPopover(true);
@@ -112,14 +113,14 @@ const IdeaActionBar = ({
           </Link>
         </Tooltip>
         {isAllowedToUpdate && (
-          <Tooltip title={t('edit')}>
-            <Link href={`/ideas/${idea.id}/update`}>
+          <Tooltip title={idea.status?.edit ? t('edit'): t('stateEdit')}>
+            <Link href={`${idea.status?.edit ? `/ideas/${idea.id}/update` : '#'}`}>
               <ButtonCircle
                 ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
                 ideaViewClass={true}
                 onlyOnceClick={false}
                 icon={faPencil as IconProp}
-                active={false}
+                active={!idea.status?.edit}
               />
             </Link>
           </Tooltip>
@@ -137,7 +138,7 @@ const IdeaActionBar = ({
             />
           </div>
         </Tooltip>
-        <Tooltip title={`${ideaToUser?.hasVoted ? '' : t('vote')}`}>
+        <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? '' : t('vote')}`}>
           <div>
             <ButtonCircle
               ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}
@@ -145,8 +146,8 @@ const IdeaActionBar = ({
               classActive={`${ideaToUser?.hasVoted ? 'hover:cursor-no-drop' : ''}`}
               onlyOnceClick={false}
               icon={faThumbsUp as IconProp}
-              active={ideaToUser?.hasVoted}
-              onClick={!ideaToUser?.hasVoted ? doVote : undefined}
+              active={ideaToUser?.hasVoted || !idea.status?.vote}
+              onClick={idea.status?.vote && !ideaToUser?.hasVoted ? doVote : undefined}
             />
           </div>
         </Tooltip>

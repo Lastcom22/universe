@@ -5,17 +5,18 @@ import { Checkbox, FormControlLabel, TextField } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { CircularProgress } from '@mui/material';
 import { useRouter } from 'next/router';
-import React, { useState, type BaseSyntheticEvent, useRef } from 'react';
+import React, { useState, useMemo, type BaseSyntheticEvent, useRef } from 'react';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 import { type statusAndGroup } from '@/pages/admin/status/[id]/edit';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup } & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminStatus');
-
+  const [openFlash, setOpenFlash] = useState(false);
   const dialogRef = useRef();
 
   const router = useRouter();
@@ -37,11 +38,21 @@ const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup 
 
   const [cycleGroup, setCycleGroup] = useState(status.LifeCycleGroupId);
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   const { data: cycleLifeGroup, isLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   const Update = api.lifeCycle.update.useMutation();
 
   const doSave = async () => {
+    if (!title || !order || !cycleGroup) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
@@ -141,6 +152,7 @@ const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup 
           textButton={t('modalDelete.textButton')}
         />
         <div className="flex h-full min-h-fit flex-col justify-center bg-white px-5 py-12 sm:w-2/3 sm:gap-4">
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           <h2 className="my-3">{t('createStatus')}</h2>
           <TitleRequired id={'name'} title={t('name')} required noneMargin />
           <TextField

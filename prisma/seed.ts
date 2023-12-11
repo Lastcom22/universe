@@ -186,9 +186,31 @@ async function main() {
     }
   });
 
-  const lifeCycleGroup = await prisma.lifeCycleGroup.create({
+  const lifeCycleGroupInitial = await prisma.lifeCycleGroup.create({
     data: {
-      name: 'initials'
+      name: 'Initial stage',
+      order: 0
+    }
+  });
+
+  const lifeCycleGroupRefined = await prisma.lifeCycleGroup.create({
+    data: {
+      name: 'Refined stage',
+      order: 1
+    }
+  });
+
+  const lifeCycleGroupFinal = await prisma.lifeCycleGroup.create({
+    data: {
+      name: 'Final stage',
+      order: 2
+    }
+  });
+
+  const lifeCycleGroupOutput = await prisma.lifeCycleGroup.create({
+    data: {
+      name: 'Output stage',
+      order: 3
     }
   });
 
@@ -196,25 +218,115 @@ async function main() {
     data: {
       name: 'received',
       order: 0,
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
       LifeCycleGroup: {
         connect: {
-          id: lifeCycleGroup.id
+          id: lifeCycleGroupInitial.id
         }
       }
     }
   });
 
-  const lifeCycledDelivered = await prisma.lifeCycle.create({
+  const lifeCycledSelected = await prisma.lifeCycle.create({
     data: {
-      name: 'delivered',
+      name: 'selected',
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
       order: 1,
       LifeCycleGroup: {
         connect: {
-          id: lifeCycleGroup.id
+          id: lifeCycleGroupRefined.id
         }
       }
     }
   });
+
+  const lifeCycledImprove = await prisma.lifeCycle.create({
+    data: {
+      name: 'to improve',
+      order: 2,
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupRefined.id
+        }
+      }
+    }
+  });
+
+  const lifeCycledPlanned = await prisma.lifeCycle.create({
+    data: {
+      name: 'planned',
+      order: 3,
+      edit: false,
+      comment: true,
+      contribute: true,
+      vote: true,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupFinal.id
+        }
+      }
+    }
+  });
+
+  const lifeCycledImplanted = await prisma.lifeCycle.create({
+    data: {
+      name: 'implanted',
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
+      order: 4,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupFinal.id
+        }
+      }
+    }
+  });
+
+  const lifeCycledArchived = await prisma.lifeCycle.create({
+    data: {
+      name: 'archived',
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
+      order: 5,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupFinal.id
+        }
+      }
+    }
+  });
+
+  const lifeCycledFuture = await prisma.lifeCycle.create({
+    data: {
+      name: 'to future',
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
+      order: 6,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupOutput.id
+        }
+      }
+    }
+  });
+
+
 
   const languageTest = await prisma.language.create({
     data: {
@@ -268,7 +380,7 @@ async function main() {
       updatedById: userUser.id,
       categoryId: categoryTest.id,
       languageId: languageTest.id,
-      statusId: lifeCycleInitial.id,
+      statusId: lifeCycledSelected.id,
       authors: {
         connect: [
           {
@@ -295,7 +407,7 @@ async function main() {
       updatedById: adminUser.id,
       categoryId: categoryTest.id,
       languageId: languageTest.id,
-      statusId: lifeCycledDelivered.id,
+      statusId: lifeCycleInitial.id,
       authors: {
         connect: [
           {

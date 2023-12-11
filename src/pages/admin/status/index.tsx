@@ -160,6 +160,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     where: {
       active: true
     },
+    orderBy: {
+      order: 'asc'
+    },
     include: {
       _count: {
         select: {
