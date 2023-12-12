@@ -90,11 +90,11 @@ const Analytics = ({}: WithPermissionProps) => {
       <div className="lg:flex lg:justify-between ml-16 justify-center space-y-2">
         <h3>Analytics</h3>
         <div className="lg:flex lg:flex-wrap lg:items-center lg:space-x-1 space-y-2 space-x-2">
-          <Chip label={t('day')} variant="outlined"  sx={{ backgroundColor: active === 'day' ? '#007bff' : '', color: active === 'day' ? 'white' : 'black' }} onClick={()=> handleSixMonthsClick(1, 'day')} className='mt-1'/>
-          <Chip label={t('month')} sx={{ backgroundColor: active === 'week' ? '#007bff' : '', color: active === 'week' ? 'white' : 'black'}} variant="outlined" onClick={()=> handleSixMonthsClick(6, 'week')} />
-          <Chip label={t('allTime')} sx={{ backgroundColor: active === 'all' ? '#007bff' : '', color: active === 'all' ? 'white' : 'black'}} variant="outlined"  onClick={() => handelAllTime('all')} />
+          <Chip label={t('day')} variant="outlined"  sx={{ backgroundColor: active === 'day' ? '#007bff' : '', color: active === 'day' ? 'white' : 'black' }} onClick={()=> handleSixMonthsClick(1, 'day')} className='mt-1 hover:bg-blue-600'/>
+          <Chip label={t('month')} sx={{ backgroundColor: active === 'week' ? '#007bff' : '', color: active === 'week' ? 'white' : 'black'}} variant="outlined" onClick={()=> handleSixMonthsClick(6, 'week')} className=' hover:bg-blue-600' />
+          <Chip label={t('allTime')} sx={{ backgroundColor: active === 'all' ? '#007bff' : '', color: active === 'all' ? 'white' : 'black'}} variant="outlined"  onClick={() => handelAllTime('all')} className=' hover:bg-blue-600'/>
           <input
-            className="rounded-md border border-2 border-[#ccc] p-1 px-3 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]"
+            className="rounded-md border border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]"
             required={true}
             onChange={(val)=> OnchangeStartDate(val.target.value)}
             id="create-contest-startDate"
@@ -102,7 +102,7 @@ const Analytics = ({}: WithPermissionProps) => {
             type="date"
           />
           <input
-            className="rounded-md border border-2 border-[#ccc] p-1 px-3 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]"
+            className="rounded-md border border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]"
             required={true}
             onChange={(val)=> OnchangeEndDate(val.target.value)}
             id="create-contest-startDate"

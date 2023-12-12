@@ -121,7 +121,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
                   src={idea.image || idea.category.image || ''}
                   width={600}
                   height={0}
-                  className="object-contain"
+                  className="object-contain max-sm:h-full"
                 />
               </div>
               <div className="pr-3">
@@ -143,7 +143,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
                   <NameWithInitialAuthors authors={idea.authors} />
                 )}
               </div>
-              <div className="w-4/5 border-l-2 pr-5">
+              <div className="sm:w-4/5 border-l-2 sm:pr-5">
                 {idea.status && (
                   <IdeaLifeCycle
                     currentCycle={idea.status.name}
