@@ -36,18 +36,16 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
         <h1 className="mb-5 text-xl ">{ideaInfo?.title}</h1>
         <div className="bg-white shadow-md max-sm:mt-7">
-          {idea.image && (
             <div className='bg-slate-100 max-h-96 h-auto w-auto'>
               <Image
                 alt={ideaInfo?.title ?? ''}
-                src={idea.image}
+                src={idea.image || idea.category.image || ''}
                 className="max-h-96 h-auto w-auto text-center align-center border m-auto bg-transparent"
                 width={0}
                 height={0}
                 sizes="150vw"
               />
             </div>
-          )}
           <div className="rounded-b p-10">
             <div className="mb-5">{parse(ideaInfo?.description ?? '')}</div>
           </div>
@@ -57,7 +55,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
          <ExtraFieldView idea={idea} />
         }
 
-        <div className="mt-5 flex flex-row">
+        <div className="mt-5 flex flex-row max-sm:flex-col max-sm:gap-3">
           <div className="w-1/2 text-xs hover:cursor-pointer">
             {!idea.reportDuplicate && (
               <div onClick={handleOpenModal}>
@@ -68,9 +66,7 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
               </div>
             )}
           </div>
-          <div className="w-1/2 text-end text-xs hover:cursor-pointer">
-
-
+          <div className="sm:w-1/2 sm:text-end text-xs hover:cursor-pointer max-sm:mb-3">
             <Link href={`../../ideas/abuse_reports`}>
               {t('inappropriate')}
             </Link>
@@ -81,9 +77,9 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
         </div>
 
         {idea.attachments?.length !== 0 && (
-          <div className="mt-20">
+          <div className="sm:mt-20 mt-10">
             <h2 className="mb-2">{t('attachments')}</h2>
-            <div className='flex gap-3'>
+            <div className='flex sm:gap-3 max-sm:flex-col'>
               {idea.attachments.map((attachment, index: number) => {
                 return (
                   <div key={index} className="rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">

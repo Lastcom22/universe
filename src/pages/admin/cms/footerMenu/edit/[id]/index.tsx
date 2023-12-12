@@ -37,7 +37,7 @@ const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuI
       .mutateAsync({
         id,
         position,
-        translations: Object.keys(translations).map((tr) => ({ langId: tr, name: translations[tr], url, itemId: id }))
+        translations: Object.keys(translations).filter((cl) => translations[cl]).map((tr) => ({ langId: tr, name: translations[tr], url, itemId: id }))
       })
       .then(() => {
         router.back();

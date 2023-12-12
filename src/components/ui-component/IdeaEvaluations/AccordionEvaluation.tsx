@@ -42,7 +42,7 @@ const AccordionEvaluate = ({
   return (
     <>
       <div className="my-9 border-b-2 border-gray-300 p-4 shadow-md hover:shadow-lg">
-        <div className="flex justify-between">
+        <div className="flex justify-between max-sm:flex-col">
           <div>
             <div className="flex items-center gap-3">
               <div>
@@ -59,7 +59,7 @@ const AccordionEvaluate = ({
               </div>
             </div>
             <div className="my-5">
-              <div className="flex gap-24">
+              <div className="flex sm:gap-24 max-sm:flex-col">
                 {hasAnyInvalid && <>{t('invalid_idea')}</>}
                 {!hasAnyInvalid &&
                   form.map((answer) => {

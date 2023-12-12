@@ -54,7 +54,7 @@ const RoomInfo = ({
         />
         <SimpleTextInput
           title={t('publicDescription.title')}
-          required={false}
+          required={true}
           theme="snow"
           changeText={(txt) => manageValues({ langId: language.id, publicDescription: txt })}
           id={`create-room-additional-info-${language.id}`}

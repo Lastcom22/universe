@@ -19,10 +19,13 @@ import RankingUsersWidget from '@/components/ui-component/Admin/Widgets/RankingU
 import { useTranslations } from 'next-intl';
 import HTMLWidget from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
-import ContestsWidget from '@/components/ui-component/Admin/Widgets/ContestsWidget';
+import ContestsWidget, { type dataContestWidget } from '@/components/ui-component/Admin/Widgets/ContestsWidget';
 import SpotlightWidget from '@/components/ui-component/Admin/Widgets/SpotlightWidget';
 import HtmlFullWidthWidget from '@/components/ui-component/Admin/Widgets/HtmlFullWidth';
 import CarrouselViewItems, { type contentCarrousel } from '@/components/ui-component/Admin/CMS/Carrousel/View';
+import { type contentTypeCardWidget } from '@/components/ui-component/Admin/CMS/CardWidget/view';
+import CardWidgetViewItem from '@/components/ui-component/Admin/CMS/CardWidget/view';
+
 
 const EditPage = ({
   id,
@@ -47,11 +50,12 @@ const EditPage = ({
     const options: { [key: string]: ReactNode } = {
       slideVideo: <SlideVideoWidget content={widget.content as SlideVideoContent} langs={langs} updateFn={updateFn} />,
       spotlight: <SpotlightWidget content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
-      contests: <ContestsWidget content={widget.content} updateFn={updateFn} />,
+      contests: <ContestsWidget content={widget.content as dataContestWidget} updateFn={updateFn} />,
       HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
       htmlfullwidth: <HtmlFullWidthWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
       Ranking: <RankingUsersWidget content={widget.content as RankingContent} langs={langs} updateFn={updateFn} />,
       Carrousel: <CarrouselViewItems widget={widget as PageToWidget} content={widget.content as { ids: contentCarrousel[] }} />,
+      cards: <CardWidgetViewItem widget={widget as PageToWidget} content={widget.content as { ids: contentTypeCardWidget[] }} />
     };
     return options.hasOwnProperty(widget.widget.label ?? '') ? (options[widget.widget.label ?? '']! as ReactNode) : null;
   };
@@ -60,7 +64,7 @@ const EditPage = ({
     setData(content);
   };
   const doUpdate = () => {
-    console.log(data)
+    console.log(data);
     update
       .mutateAsync({
         id: id,
@@ -78,16 +82,16 @@ const EditPage = ({
     <>
       <div className="h-full min-h-fit w-full bg-white p-6">
         {getWidgetEditor(widget, { updateFn })}
-        {
-          widget.widget.label !== 'Carrousel' && (
-            <Button
-              className="border border-solid border-blue-500"
-              onClick={() => {
-                doUpdate();
-              }}>{t('update_btn')}</Button>
-          )
-        }
-
+        {widget.widget.label !== 'Carrousel' && widget.widget.label !== 'cards' && (
+          <Button
+            className="border border-solid border-blue-500"
+            onClick={() => {
+              doUpdate();
+            }}
+          >
+            {t('update_btn')}
+          </Button>
+        )}
       </div>
     </>
   );
@@ -96,7 +100,11 @@ const EditPage = ({
 export default EditPage;
 EditPage.messages = ['AdminCms', 'AdminConfig', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -108,6 +116,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
+      pageInfo: {
+        include: {
+          language: true
+        }
+      },
       widgets: {
         include: {
           widget: true
@@ -121,7 +134,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       active: true
     }
   });
-
+  
   return {
     props: {
       messages,

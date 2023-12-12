@@ -3,6 +3,7 @@ import { Button } from '@mui/material';
 import { api } from '@/utils/api';
 import { Checkbox, FormControlLabel, InputAdornment, TextField } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { CircularProgress} from '@mui/material';
 import { useRouter } from 'next/router';
 import React, { useState, type BaseSyntheticEvent } from 'react';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
@@ -114,6 +115,11 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
           <Button disabled={loading} className="border border-solid border-blue-500" onClick={() => { doSave().catch((err) => console.log(err)) }}>{t('add')}</Button>
         </div>
       </div>
+      {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
     </>
   );
 };

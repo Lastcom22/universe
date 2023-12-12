@@ -59,7 +59,6 @@ const ViewFileItem = ({
             <div className="flex gap-7">
               {repositoryItem?.socialNetworks && <PopoverSocialMediaRepository item={repositoryItem} />}
               {repositoryItem?.attachments.map((att) => {
-                if (att.type === 'application/pdf') {
                   return (
                     <Link key={att.id} href={att.path} target={'_blank'}>
                       <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
@@ -67,8 +66,6 @@ const ViewFileItem = ({
                       </div>
                     </Link>
                   );
-                }
-                return null;
               })}
             </div>
           </div>

@@ -38,7 +38,7 @@ const AdminCmsMenu = ({
     apiRef,
     initialState: {
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });

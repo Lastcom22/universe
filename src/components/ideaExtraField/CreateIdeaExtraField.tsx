@@ -60,6 +60,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
     <>
       {isAllowed && (
         <ExtraFieldsInput
+          user={false}
           title={titleIdeaExtraField as string}
           className={classIdeaExtraField as string}
           setClass={(val) => setClassIdeaExtraField(val)}

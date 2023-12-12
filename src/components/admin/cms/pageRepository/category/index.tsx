@@ -10,6 +10,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import type { SelectInput } from '@/components/ui-component/SelectWithTitle';
 import CategoryInfo from './infoCategory';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -20,6 +21,8 @@ type LanguageInputInfo = {
 
 const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLanguageProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
+  const [openFlash, setOpenFlash] = useState(false);
+
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const [loading, setLoading] = useState(false);
@@ -49,6 +52,12 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   function manageLanguageInputs({ langId, name }: { langId: string; name?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
@@ -89,6 +98,10 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
   };
 
   const doCreate = () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name)) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true)
     createFn
       .mutateAsync({
@@ -108,6 +121,7 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('titleCategory')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -169,7 +183,6 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
           })}
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name}
             onClick={doCreate}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
@@ -180,7 +193,7 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
           <CircularProgress className="text-secondary" />
         </div>
       )}

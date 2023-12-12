@@ -5,6 +5,8 @@ import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
 import Loader from '@/components/ui-component/Loader';
 import UserCard from '../../UserCard';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { Divider } from '@mui/material';
 import { useRouter } from 'next/router';
 import Button from '../../Button';
@@ -39,20 +41,20 @@ const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.Jso
     <>
       <h3 className="mt-6">{t('SeccionRanking')}</h3>
       <Divider />
-      <div className="my-10 flex flex-wrap">
+      <div className="my-10 flex flex-wrap max-sm:flex-col pr-3">
         {content.desc === 'manual'
           ? ranking?.map((users) => (
-              <div key={users.id} className="mx-2 w-1/4">
+              <div key={users.id} className="mx-2 sm:w-1/4 w-full ">
                 <UserCard key={`user-${users.id}`} user={users.user} />
               </div>
             ))
           : user?.slice(0, 10).map((users) => (
-              <div key={users.id} className="mx-2 w-1/4">
+              <div key={users.id} className="mx-2 sm:w-1/4 w-full">
                 <UserCard key={`user-${users.id}`} user={users} />
               </div>
             ))}
-        {user?.length && user?.length > 10 && <Button classButton='justify-end' label={t('seeUser')} onClick={handelClick} />}
       </div>
+      {user?.length && user?.length > 1 && <div className='flex justify-end'><Button iconRight={faArrowRight as IconProp} classButton='justify-end' label={t('seeUser')} onClick={handelClick} /> </div> }
     </>
   );
 };

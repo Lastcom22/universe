@@ -18,8 +18,7 @@ const ConfigKarma = () => {
   const UpdateKarma = api.karma.update.useMutation();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
-    apiRef,
-    initialState: {}
+    apiRef
   });
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
@@ -57,7 +56,7 @@ const ConfigKarma = () => {
     {
       field: 'actions',
       type: 'actions',
-      width: 300,
+      width: 200,
       getActions(params) {
         return [
           <GridActionsCellItem showInMenu key={'view'} label={'edit'} onClick={redirect(`./karma/${params.id}/edit`)} />,
@@ -70,7 +69,7 @@ const ConfigKarma = () => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[600px]" >
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}

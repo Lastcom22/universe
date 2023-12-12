@@ -52,7 +52,6 @@ export const userExtraFieldRouter = createTRPCRouter({
       z.object({
         title: z.string(),
         options: z.string().optional(),
-        description: z.string(),
         placeholder: z.string(),
         class: z.string().optional(),
         identification: z.string(),

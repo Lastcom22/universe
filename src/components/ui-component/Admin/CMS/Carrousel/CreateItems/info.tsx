@@ -32,7 +32,7 @@ const AddItemInfo = ({
   };
 
   return (
-    <div className="rounded-lgpy-1 cursor-pointer px-4">
+    <div className="cursor-pointer rounded-lg bg-slate-100 py-1 px-3">
       <InputText
         title={t('title')}
         required={true}
@@ -41,7 +41,7 @@ const AddItemInfo = ({
           manageValues({ langId: language.id, name: val });
         }}
         value={languageInfo?.info.name}
-        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         type="search"
       />
 
@@ -54,7 +54,7 @@ const AddItemInfo = ({
               manageValues({ langId: language.id, description: val });
             }}
             value={languageInfo?.info.description}
-            className="cursor-pointer border-2 bg-inherit "
+            className="cursor-pointer rounded-md bg-inherit "
           />
           <p className="label-text-xs text-right text-primary">{t('charactersMax')}</p>
         </>
@@ -68,12 +68,12 @@ const AddItemInfo = ({
               manageValues({ langId: language.id, link: val });
             }}
             value={languageInfo?.info.link}
-            className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+            className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
             type="search"
           />
           <p className="label-text-xs text-right text-primary">
             {
-              'La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ). Solo se accepta URLs de YouTube o Videmo.'
+              t('desVideo')
             }
           </p>
         </>

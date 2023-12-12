@@ -14,6 +14,7 @@ const Counter = lazy(() => import('@/components/ui-component/Widgets/Counters'))
 const IdeaImplantadaWidget = lazy(() => import('@/components/ui-component/Widgets/IdeaImplantada'));
 const RankingWidget = lazy(() => import('@/components/ui-component/Widgets/Ranking'));
 const Carrousel = lazy(() => import('@/components/ui-component/Widgets/Carrousel'));
+const CardWidget = lazy(() => import('@/components/ui-component/Widgets/Card'));
 const LastIdeas = lazy(() => import('@/components/ui-component/Widgets/LastIdeas'));
 const Contest = lazy(() => import('@/components/ui-component/Widgets/Contests'));
 const FeaturedIdeas = lazy(() => import('@/components/ui-component/Widgets/FeaturedIdeas'));
@@ -40,6 +41,7 @@ export const instanciateWidget = (widget: WidgetType, config: { getLanguageId: (
       'contests',
       <Contest key={`contests-${widget.widgetId}`} widget={widget as WidgetType & { content: ContestContent }} config={config} />
     ],
+    ['cards', <CardWidget key={`RankingWidget-${widget.widgetId}`} widget={widget}/>],
     ['spotlight', <FeaturedIdeas key={`featured-${widget.widgetId}`} widget={widget as WidgetType & { content: FeaturedContent }} />]
   ]);
 

@@ -1,12 +1,16 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import InputText from '@/components/ui-component/InputText';
 import 'react-quill/dist/quill.snow.css';
-import { InputLabel, Tab, Tabs } from '@mui/material';
+import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
+import { InputLabel, Tab, Tabs, CircularProgress } from '@mui/material';
 import type { Language } from '@prisma/client';
-import React, { useEffect, useState } from 'react';
+import React, { type BaseSyntheticEvent, useEffect, useState } from 'react';
 
 import dynamic from 'next/dynamic';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
+import TextFieldWithTitle from '../../TextFieldWithTitle';
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
@@ -14,33 +18,75 @@ export type SlideVideoContent = {
   [key: string]: {
     desc: string;
     title: string;
+    url?: string;
+    type?: string;
   };
 };
 
 const SlideVideoWidget = ({
   content,
   langs,
-  updateFn
+  updateFn,
+  uploadFn
 }: {
   content: SlideVideoContent;
   langs: Language[];
   updateFn: (content: SlideVideoContent) => void;
-}) => {
+} & WithUploadFileProps) => {
   const [value, setValue] = useState(0);
   const [data, setData] = useState<SlideVideoContent>(content);
+  const [isLoadingMultimedia, setLoadingMultimedia] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const modules: Record<string, string[][]> = {
-    toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],
-      ['link', 'clean'],
-      ['code-block']
-    ]
+    toolbar: [['bold', 'italic', 'underline', 'strike'], ['link', 'clean'], ['code-block']]
   };
 
+  const HandelClickSave = async (lan: Language, file:File[]) => {
+    let imageUrl = '';
+    const type = file[0]?.type;
+    let withImageSuccess = true;
+
+    if (file && file.length > 0) {
+      setLoading(true)
+      imageUrl =
+        (
+          await uploadFn(file, () => {
+            withImageSuccess = false;
+            console.log('error');
+            setLoading(false)
+          })
+        )[0] ?? '';
+    }
+
+    if (withImageSuccess) {
+      setData((prev) => ({
+        ...prev,
+        [lan.abbreviation]: { ...(prev.hasOwnProperty(lan.abbreviation) ? prev[lan.abbreviation] : {}), url: imageUrl, type: type } as {
+          desc: string;
+          url: string;
+          type: string;
+          title: string;
+        }
+      }));
+      setLoadingMultimedia(true)
+    }
+    
+    setLoading(false)
+  };
+
+  const onImageUpload = (e: BaseSyntheticEvent, lan: Language) => {
+    const value = e.target.files as FileList;
+
+    if (!value) return;
+
+    const fileList = Array.from(value);
+    HandelClickSave(lan,fileList).catch((err)=> console.log(err))
+  };
 
   useEffect(() => {
     updateFn(data);
-  }, [updateFn, data])
+  }, [updateFn, data]);
 
   return (
     <>
@@ -64,6 +110,8 @@ const SlideVideoWidget = ({
                     title: val as string
                   } as {
                     desc: string;
+                    url: string;
+                    type: string;
                     title: string;
                   }
                 }));
@@ -79,16 +127,33 @@ const SlideVideoWidget = ({
                   ...prev,
                   [lan.abbreviation]: { ...(prev.hasOwnProperty(lan.abbreviation) ? prev[lan.abbreviation] : {}), desc: text } as {
                     desc: string;
+                    url: string;
+                    type: string;
                     title: string;
                   }
                 }));
               }}
             />
+            <TextFieldWithTitle
+              title={'Imagen o video'}
+              required={false}
+              succes={isLoadingMultimedia}
+              id="input-file-image-video"
+              subtitle={'Imagen o Video'}
+              type={'file'}
+              onChange={(e)=>onImageUpload(e, lan)}
+              inputProps={{ multiple: false, accept: ['image/*', 'video/*'] }}
+            />
           </TabPanel>
         );
-      })}      
+      })}
+      {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
     </>
   );
 };
 
-export default SlideVideoWidget;
+export default withUploadFile(SlideVideoWidget);

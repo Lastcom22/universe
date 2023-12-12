@@ -107,7 +107,7 @@ const ListUser = () => {
 
   return (
     <>
-      <div className="ideation-top fixed inset-x-0 z-10 mt-14 w-full bg-neutral-200">
+      <div className="sm:ideation-top sm:fixed inset-x-0 z-10 sm:mt-14 w-full sm:bg-neutral-200">
         <div className="w-10/12 p-2">
           <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
@@ -157,7 +157,7 @@ const ListUser = () => {
         </Collapse>
       </div>
       <div className="w-full">
-        <h3 className="mb-4 mt-16">{t('users')}</h3>
+        <h3 className="mb-4 sm:mt-16">{t('users')}</h3>
         <div className="grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
           {users?.map((user) => {
             return <UserCard key={`user-${user.id}`} user={user} />;

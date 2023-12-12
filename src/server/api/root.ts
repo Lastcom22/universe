@@ -35,6 +35,7 @@ import { notificationRouter } from "./routers/notification";
 import { notificationUserRouter } from "./routers/notificationUser";
 import { SimilarityRelationshipRouter } from "./routers/SimilarityRelationship";
 import { DuplicateIdeasRouter } from "./routers/duplicateIdeas";
+import { CardWidget } from "./routers/cardWidget";
 /**
  * This is the primary router for your server.
  *
@@ -71,6 +72,7 @@ export const appRouter = createTRPCRouter({
   cities: citiesRouter,
   ideaTags: IdeaTagRouter,
   follows: followsRouter,
+  cardWidget: CardWidget,
   ranking: rankingRouter,
   carrousel: CarrouselRouter,
   karma: karmaRouter,

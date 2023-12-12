@@ -41,7 +41,7 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
     if (!isAllowed) return <NotAuthorized />
 
     return (
-        <ExtraFieldsInput title={titleUserExtraField as string}  className={classIdeaExtraField as string}
+        <ExtraFieldsInput user title={titleUserExtraField as string}  className={classIdeaExtraField as string}
         setClass={(val) => setClassIdeaExtraField(val)} setTitle={(val) => setTitleUserExtraField(val)}
             identification={identificationUserExtraField as string} setIdentification={(val) => setIdentificationUserExtraField(val)} 
             placeholder={placeholderUserExtraField as string} setPlaceholder={(val) => setPlaceholderUserExtraField(val)}

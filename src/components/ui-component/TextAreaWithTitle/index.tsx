@@ -35,7 +35,7 @@ const TextAreaWithTitle = React.forwardRef(
           onChange={(ev) => {
             if (onChange) onChange(ev.target.value);
           }}
-          className={`my-2 block w-full rounded-md border-2 border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''
+          className={`my-2 block w-full rounded-md border border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''
             }`}
         />
         <p className="text-right label-text-xs ">{subtitle}</p>

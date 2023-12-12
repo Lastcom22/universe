@@ -45,6 +45,10 @@
     "rate_our_software": "Rate our software at"
   },
   "Edit": {
+    "flashMessage": {
+      "title": "Cannot be updated. Please review all required fields!"
+    },
+    "create_city_error": "There was an error creating the city, please try again.",
     "account": "Account",
     "profile": "Profile",
     "language": "Language",
@@ -280,6 +284,7 @@
   "AdminConfig": {
     "details": "Details",
     "ContentDetailsVideo": "Video Details",
+    "cardWidgetView": "Card Widget Details",
     "ContentDetailsSlide": "Slide Details",
     "Translations": "Translations",
     "title": "Title",
@@ -291,6 +296,27 @@
     "urlVideo": "Video Link",
     "view": "View",
     "edit": "Edit",
+    "addCard": "Add Card",
+    "cardWidget": {
+      "flashMessage": {
+        "title": "Your idea cannot be published. Please check all required fields!"
+      },
+      "create": "Create Card",
+      "position": "Position",
+      "imagen": "Image",
+      "newWindows": "Open in a new window?",
+      "save":"Save changes",
+      "cancel":"Cancel",
+      "subtitleimagen":"Recommended dimensions: 1280x720 (width x height)",
+      "title": "Title",
+      "body": "Body",
+      "charactersMax":"It must be a brief explanation (maximum 400 characters) of the content that will be on that page.",
+      "Url": "Url",
+      "textUrl": "Url text",
+      "updateTitle": "Update card",
+      "messageDialog": "Are you sure you want to delete the image?",
+      "textButton": "Confirm"
+    },
     "UpdateCarrousel": {
       "updateSlide": "Update Slide",
       "updateVideo": "Update Video",
@@ -307,8 +333,12 @@
       "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page."
     },
     "CreateCarrousel": {
+      "flashMessage": {
+        "title": "Your idea cannot be published. Please check all required fields!"
+      },
       "createVideo": "Create Video",
       "createSlide": "Create Slide",
+      "desVideo": "The URL can be an absolute address ( https://example.com/to/path ) or a relative address ( /to/path ). Only YouTube or Videmo URLs are accepted.",
       "position": "Position",
       "imagen": "Image",
       "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
@@ -580,7 +610,8 @@
   },
   "CreateIdea": {
     "flashMessage": {
-      "title": "Your idea cannot be published. Please check all required fields!"
+      "title": "Your idea cannot be published. Please check all required fields!",
+      "errorImg": "Please choose another image with a correct format!"
     },
     "newLanguage": {
       "title": "Select language to be added",
@@ -708,6 +739,14 @@
     "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "IdeaDetail": {
+    "manage": "Manage",
+    "share":"Share",
+    "vote": "Vote Idea",
+    "favorite": "Mark as favorite",
+    "UnMarkFavorite": "Unmark as favorite",
+    "edit":"Edit",
+    "stateEdit": "This idea cannot be edited at this time due to its status.",
+    "stateVote": "This idea cannot be voted on at this time due to its status.",
     "titleViewSimilarIdea": "Related ideas",
     "ideaDuplicate": "This idea has been marked as duplicate of",
     "mainIdea": "This idea has several duplicates",
@@ -747,6 +786,7 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "ErrorCommentState": "This idea cannot be commented on at this time due to its status.",
     "comment-delete-button": "Delete",
     "comment-delete-message": "Are you sure you want to delete the comment?",
     "comment-info-additional": "If you think you can contribute relevant content that increases the value of the idea, try sending a contribution.",
@@ -766,6 +806,7 @@
   },
   "Home": {
     "IdeaImplantada": "Implemented Idea",
+    "seeIdeas": "See Ideas",
     "ranking": {
       "SeccionRanking": "Innovator Ranking",
       "seeUser": "See All Users"
@@ -1439,6 +1480,10 @@
     "details": "Details",
     "featuredIdea": "Featured Idea",
     "page_directoryAndCollection": {
+      "flashMessage":{
+        "title": "Please review all required fields"
+      },
+      "updateRepository": "Update page Repository",
       "add_page_simple": "Add Page Simple",
       "add_link": "Add Link",
       "add_article": "Add Article",
@@ -1709,10 +1754,13 @@
     "firstLastName": "First lastname",
     "secondLastName": "Second lastname",
     "ideas": "Ideas",
+    "username":"Username",
+    "actions":"Actions",
     "comments": "Comments",
     "details": "Details",
     "karma": "Karma",
     "activation_link": "Activation link",
+    "titleVerified": "verified",
     "verified": "Email already verified",
     "view": "View",
     "role": "Role",
@@ -1812,6 +1860,7 @@
   "AdminCategories": {
     "edit": "Edit",
     "add": "Add",
+    "save": "Save",
     "title": "Category",
     "color": "Color",
     "contest_exclusive": "Contest exclusive",
@@ -1820,5 +1869,38 @@
     "selectable": "Selectable",
     "ideas": "Ideas",
     "view": "View"
+  },
+
+  "AdminStatus": {
+    "flashMessage": {
+      "title": "The action cannot be performed. Please review all required fields!"
+    },
+    "edit": "Edit",
+    "add": "Add",
+    "save": "Save",
+    "title": "Status",
+    "image": "Image",
+    "ideas": "Ideas",
+    "name": "Name",
+    "order": "Order",
+    "vote": "Vote",
+    "comment":"Comment",
+    "contribute": "Contribute",
+    "actions": "Actions",
+    "CycleGroup": "Life cycle group",
+    "delete": "Delete",
+    "view": "View",
+    "cancel":"Cancel",
+    "createStatus": "Create Status",
+    "permissions":"Permissions",
+    "detailsImage": "A 60 x 60 pixel image is recommended",
+    "details": "Details",
+    "detailsStatus": "Details Status",
+    "update":"Update",
+    "modalDelete": {
+      "messageDialog": "Are you sure to delete the image?",
+      "textButton": "Confirm"
+    }
+    
   }
 }

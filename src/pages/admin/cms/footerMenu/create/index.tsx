@@ -32,7 +32,7 @@ const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
       .mutateAsync({
         url,
         position,
-        translations: Object.keys(translations).map((tr) => ({ langId: tr, name: translations[tr], url }))
+        translations: Object.keys(translations).filter((cl) => translations[cl]).map((tr) => ({ langId: tr, name: translations[tr], url }))
       })
       .then(() => {
         router.back();

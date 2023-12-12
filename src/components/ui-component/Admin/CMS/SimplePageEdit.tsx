@@ -23,6 +23,8 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   const update = api.pages.update.useMutation();
   const deleteWidget = api.pages.deleteWidGet.useMutation();
   const updateWidget = api.pages.updateWidget.useMutation();
+  
+  const notEdit = ['Contadores', 'lastIdeas', 'ideaimplantada', 'approvedIdeas']
 
   const [tab, setTab] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -99,13 +101,21 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
       field: 'actions',
       type: 'actions',
       headerName: 'Actions',
-      getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
-      ]
+      getActions: (params) => {
+        if(!notEdit.includes((params.row as { widget: Widget }).widget.label ?? '')){
+          return [
+            <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`)} />,
+            <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
+          ]
+        }else {
+          return [
+            <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
+          ]
+        }
+      } 
     }
   ];
-
+  
   const handleClose = () => {
     setWidgetId('-1');
     setOpen(false);

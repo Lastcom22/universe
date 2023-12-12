@@ -71,7 +71,14 @@ export const ideasRouter = createTRPCRouter({
                         in: z.array(z.string())
                       })
                       .optional(),
+                      //category
                     categoryId: z
+                      .object({
+                        in: z.array(z.string())
+                      })
+                      .optional(),
+                      //tagforIdea
+                      tagId: z
                       .object({
                         in: z.array(z.string())
                       })
@@ -199,7 +206,7 @@ export const ideasRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.idea.count({
-          where: input?.filters ?? undefined
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined,
         })
       ]);
     }),
@@ -833,7 +840,7 @@ export const ideasRouter = createTRPCRouter({
             categoryId: categoryId,
             languageId: languageId,
             state: data.state,
-            image: data.image,
+            ...(data.image ? { image: data.image}: {}),
             tags: idea.tags,
             ...(contributionId && idUserContribution
               ? {

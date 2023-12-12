@@ -4,7 +4,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
 import ViewPageCollection from './PageCollection';
 
-const ViewPageDirectory = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
+const ViewPageDirectory = ({ id, bucketName, getLanguageId }: { id: string, bucketName: string } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   const { data: PageData, isLoading } = api.pages.getById.useQuery({ id });
@@ -25,7 +25,7 @@ const ViewPageDirectory = ({ id, getLanguageId }: { id: string } & WithLanguageP
           .filter((page) => page.collectionPage.active === true)
           .map((x, index) => (
             <div className="mb-8" key={index}>
-              <ViewPageCollection page={x.collectionPage} />
+              <ViewPageCollection page={x.collectionPage} bucketName={bucketName}/>
             </div>
           ))}
       </div>

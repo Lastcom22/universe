@@ -50,7 +50,7 @@ const InvitationRoomList = ({getLanguageId}: WithLanguageProps) => {
     <div className="w-full max-w-6xl">
       <BreadcrumbsIdea />
       <h2 className="mb-5">{ `${t('roomRequests')} ${ideaInfo?.name ?? ''}`}</h2>
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid sm:grid-cols-4 gap-4 grid-cols-1">
         {invitationsRooms.map((invitation) => {
           return (
             <InvitationRoomCard

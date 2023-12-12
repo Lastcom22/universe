@@ -10,7 +10,13 @@ import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 
-export default function FormDialogDelete({ idsSelect, type }: { idsSelect: string[]; type: 'CAT' | 'ROOM' | 'CONTEST' | 'COMM' }) {
+export default function FormDialogDelete({
+  idsSelect,
+  type
+}: {
+  idsSelect: string[];
+  type: 'CAT' | 'ROOM' | 'CONTEST' | 'COMM' | 'STATUS';
+}) {
   const [open, setOpen] = React.useState(false);
   const t = useTranslations(`modalDeleteMass`);
 
@@ -22,6 +28,7 @@ export default function FormDialogDelete({ idsSelect, type }: { idsSelect: strin
   const DeleteCatMass = api.category.deleteMass.useMutation();
   const DeleteRoomMass = api.room.deleteMass.useMutation();
   const DeleteCommMass = api.comment.deleteMass.useMutation();
+  const DeleteStatusMass = api.lifeCycle.deleteMass.useMutation();
 
   const anchorEl = React.useRef(null);
 
@@ -54,6 +61,12 @@ export default function FormDialogDelete({ idsSelect, type }: { idsSelect: strin
     } else if (type === 'COMM') {
       DeleteCommMass.mutateAsync({
         idComments: idsSelect
+      })
+        .then(() => router.reload())
+        .catch((err) => console.log(err));
+    } else if (type === 'STATUS') {
+      DeleteStatusMass.mutateAsync({
+        idStatus: idsSelect
       })
         .then(() => router.reload())
         .catch((err) => console.log(err));

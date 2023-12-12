@@ -18,31 +18,37 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
     return { ...acc, [lan.id]: '' };
   }, {});
 
-	const router = useRouter()
-	const save = api.cmsMenuItem.create.useMutation()
+  const router = useRouter();
+  const save = api.cmsMenuItem.create.useMutation();
   const [title, setTitle] = useState('');
-  const [url, setUrl] = useState<string|undefined>(undefined);
+  const [url, setUrl] = useState<string | undefined>(undefined);
   const [position, setPosition] = useState(0);
-  const [type, setType] = useState<string|undefined>(undefined);
-  const [parent, setParent] = useState<string|undefined>(undefined);
+  const [type, setType] = useState<string | undefined>(undefined);
+  const [parent, setParent] = useState<string | undefined>(undefined);
   const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
-	
-	const handleClick = () => {
-		save.mutateAsync({
-			title,
-			url,
-			parent,
-			position,
-			translations: Object.keys(translations).map((tr) => ({langId: tr, text: translations[tr]}))
-		}).then(() => {
-			router.back()
-		}).catch((err) => {
-			console.log(err)
-		})
-	}
+
+  const handleClick = () => {
+    save
+      .mutateAsync({
+        title,
+        url,
+        parent,
+        position,
+        translations: Object.keys(translations)
+          .filter((cl) => translations[cl])
+          .map((tr) => ({ langId: tr, text: translations[tr] }))
+      })
+      .then(() => {
+        router.back();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+  console.log(Object.keys(translations).filter((cl) => cl));
 
   return (
-    <div className="flex h-full flex-col justify-start gap-6 bg-white p-10 rounded">
+    <div className="flex h-full flex-col justify-start gap-6 rounded bg-white p-10">
       <div className="flex gap-2">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
@@ -106,7 +112,7 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
           );
         })}
       </div>
-      <Button label="Add" classButton='text-white' onClick={handleClick}/>
+      <Button label="Add" classButton="text-white" onClick={handleClick} />
     </div>
   );
 };
@@ -114,7 +120,11 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
 export default CreateMenuItem;
 CreateMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

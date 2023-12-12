@@ -70,7 +70,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
 
     return (
         <>
-            <ul className="mb-10 border-t-2 border-l-2 flex list-none max-sm:flex-wrap gap-y-2 w-full">
+            <ul className="mb-10 border-t-2 border-l-2 flex list-none max-sm:flex-col gap-y-2 w-full">
                 <StyledBadge className="basis-1/6 border-r-2" badgeContent={user.ideas.filter((x)=> x.state === 'PUBLISHED').length}>
                     <Tab label={t('tab.ideas')} onClick={setSection} section={section} sectionTarget={Sections.ideas} />
                 </StyledBadge>
@@ -107,9 +107,9 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
                                         {t('tab.follow')}
                                     </div>
                                 </StyledBadge>
-                                <div className="flex flex-wrap">
+                                <div className="flex flex-wrap max-sm:flex-col">
                                     {followers?.map((follower) => (
-                                        <div key={follower.id} className='w-1/4'>
+                                        <div key={follower.id} className='w-1/4 max-sm:w-full'>
                                             <UserCard key={`user-${follower.id}`} user={follower} />
                                         </div>
                                     ))}
@@ -122,9 +122,9 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
                                         {t('tab.following')}
                                     </div>
                                 </StyledBadge>
-                                <div className="flex flex-wrap">
+                                <div className="flex flex-wrap max-sm:flex-col">
                                     {following?.map((follow) => (
-                                        <div key={follow.id} className='w-1/4'>
+                                        <div key={follow.id} className='w-1/4 max-sm:w-full'>
                                             <UserCard key={`user-${follow.id}`} user={follow} />
                                         </div>
                                     ))}

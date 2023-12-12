@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import Button from '@/components/ui-component/Button';
+import { CircularProgress} from '@mui/material';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -52,7 +53,7 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
           contestExclusive,
           roomExclusive,
           selectable,
-          image: imageUrl
+          image: imageUrl ?? null
         })
         .then(() => {
           router.back();
@@ -93,7 +94,9 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
         )}
       </div>
       <div className="w-full rounded bg-white p-5 shadow-md">
+      <div className='my-2'>
         <TextEntry label="title" value={name} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setName(val)} />
+        </div>
         <TextEntry label="color" value={color} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setColor(val)} />
         <CheckboxEntry
           editing={isUpdating}
@@ -126,6 +129,11 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
             inputProps={{ multiple: false, accept: ['image/*'] }}
           /></div>
       </div>
+      {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
     </>
   );
 };

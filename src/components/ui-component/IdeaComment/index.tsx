@@ -94,14 +94,17 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
     };
     const isContribution = !!target.isContribution.value;
     const comment = target.comment.value;
-    setIsPosting(true);
-    postComment({ comment, isContribution })
-      .catch(() => console.error('refetch error'))
-      .finally(() => {
-        setIsPosting(false);
-        contributionFormRef.current?.reset();
-        commentFormRef.current?.reset();
-      });
+    if (comment){
+      setIsPosting(true);
+      postComment({ comment, isContribution })
+        .catch(() => console.error('refetch error'))
+        .finally(() => {
+          setIsPosting(false);
+          contributionFormRef.current?.reset();
+          commentFormRef.current?.reset();
+        });
+    }
+    
   };
 
   const countComments = idea.lifeCycleHistoric.filter(item => item.comment !== null).length;
@@ -119,11 +122,13 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
               <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleChange} aria-label="lab API tabs example">
                   <Tab label="Comments" value="1" />
-                  {!(idea.status?.order === 0) && <Tab label="Contributions" value="2" />}
+                  {(idea.status?.contribute) && <Tab label="Contributions" value="2" />}
                 </TabList>
               </Box>
               <TabPanel value="1">
                 <FormCommentContribution
+                  commentposibility={idea.status?.comment}
+                  TooltipErrorComment={t('ErrorCommentState')}
                   ref={commentFormRef}
                   isContribution={false}
                   isPosting={isPosting}

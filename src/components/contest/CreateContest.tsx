@@ -144,11 +144,17 @@ const CreateContest = ({
     let withImageSuccess = true;
     let withLegalBasesSuccess = true;
 
-    if (visibility === '' || !startDate.current?.value || !endDate.current?.value ||
-    !languageInputs.every(langInput => langInput.info.title !== undefined && langInput.info.description !== undefined)) {
+    if (
+      visibility === '' ||
+      !startDate.current?.value ||
+      !endDate.current?.value ||
+      !languageInputs.every((langInput) => langInput.info.title !== undefined && langInput.info.description !== undefined)
+    ) {
       setOpenFlash(true);
       return;
     }
+
+    setLoading(true);
 
     if (image && image.length > 0) {
       imageUrl =
@@ -176,7 +182,6 @@ const CreateContest = ({
 
     if (withImageSuccess && withLegalBasesSuccess) {
       createContestMutation.reset();
-      setLoading(true);
       await createContestMutation
         .mutateAsync({
           languagesInfo: languageInputs,
@@ -274,7 +279,7 @@ const CreateContest = ({
   };
 
   const removeLanguage = (id: string) => {
-    setValue(value - 1)
+    setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
@@ -292,7 +297,7 @@ const CreateContest = ({
         <>
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
           <div className="flex justify-center">
-            <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
               <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
                 {languageData
                   ?.filter((x) => languageIds.includes(x.id))
@@ -314,7 +319,7 @@ const CreateContest = ({
                       />
                     );
                   })}
-                  
+
                 {languageOptions.length > 0 && (
                   <IconButton onClick={handleClick}>
                     <AddIcon />

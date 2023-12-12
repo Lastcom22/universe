@@ -56,12 +56,12 @@ const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, refetch
             />
             <div className="label-text-xs absolute top-12 left-24 text-primary">
               {`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}
+              <p className="label-text-xs text-black">{user.details?.cities?.Countries?.name}</p>
             </div>
           </div>
         </Link>
-        <hr className="absolute left-24 top-16 mt-2 w-1/2" />
+        <hr className="absolute left-24 top-16 mt-6 w-1/2" />
         <div className="">
-          <p className="label-text-xs absolute bottom-8 left-24">{user.details?.cities?.Countries?.name}</p>
           {checkPermissionAd ? (
             <>
               <Divider className="mt-2" />

@@ -146,8 +146,8 @@ const GeneralTab = ({
   return (
     <div>
       <h2>{t('modify')}</h2>
-      <div className="flex">
-        <div className="w-1/2 pr-4">
+      <div className="flex max-sm:flex-col">
+        <div className="sm:w-1/2 sm:pr-4 w-full">
           {!isLoadingCategories && (
             <div>
               <SelectWithTitle
@@ -165,7 +165,7 @@ const GeneralTab = ({
             </div>
           )}
         </div>
-        <div className="w-1/2 pl-4">
+        <div className="sm:w-1/2 sm:pl-4 w-full">
           {!isLoadingLifeCycle && (
             <>
               <SelectWithTitle
@@ -184,8 +184,8 @@ const GeneralTab = ({
           )}
         </div>
       </div>
-      <div className="mb-3 flex">
-        <div className="mt-5 w-1/2 pr-4">
+      <div className="mb-3 flex max-sm:flex-col">
+        <div className="mt-5 sm:w-1/2 sm:pr-4 w-full">
           <Typography variant="subtitle1">{t('general_module.comment')}</Typography>
           <TextareaAutosize
             placeholder={t('general_module.placeholderComment')}
@@ -197,7 +197,7 @@ const GeneralTab = ({
             {t('general_module.descriptionComment')}
           </Typography>
         </div>
-        <div className="w-1/2 pl-4">
+        <div className="sm:w-1/2 sm:pl-4 w-full">
           <AutocompleteWithTitleFreesolo
             title={t('general_module.tags')}
             required={false}
@@ -215,9 +215,9 @@ const GeneralTab = ({
         </div>
       </div>
 
-      <div className="item-center flex justify-center">
+      <div className="item-center flex justify-center max-sm:flex-col">
         {!tagLoading && (
-          <div className="mt-2.5 w-1/2">
+          <div className="sm:mt-2.5 sm:w-1/2 w-full">
             <SelectWithTitle
               containerClassName="mb-0 "
               id="select-tag"
@@ -231,7 +231,7 @@ const GeneralTab = ({
             </Typography>
           </div>
         )}
-        <div className="ml-8 w-1/2">
+        <div className="sm:ml-8 sm:w-1/2 w-full max-sm:my-3">
           <Typography variant="subtitle1">{t('general_module.titleROI')}</Typography>
           <TextField error={errorCurrent} value={ROI} onChange={handleROIChange} fullWidth label="ROI" id="fullWidth" className="text-xs" />
           <Typography variant="caption" display="block" className="mt-2 text-xs" gutterBottom>
@@ -275,7 +275,7 @@ const GeneralTab = ({
       </div>
       <Button disabled={loading} label={t('save')} onClick={doSave} />
       {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
           <CircularProgress className="text-secondary" />
         </div>
       )}

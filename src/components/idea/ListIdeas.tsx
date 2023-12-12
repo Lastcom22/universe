@@ -29,6 +29,9 @@ export type FilterType = {
       gte?: string;
       lte?: string;
     };
+    tagId?:{
+      in: string[];
+    };
     categoryId?: {
       in: string[];
     };

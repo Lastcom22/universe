@@ -45,6 +45,10 @@
     "rate_our_software": "Evalúa nuestro software en"
   },
   "Edit": {
+    "flashMessage": {
+      "title": "No puede ser actualizado. ¡Por favor revise todos los campos requeridos!"
+    },
+    "create_city_error": "There was an error creating the city, please try again.",
     "account": "Cuenta",
     "profile": "Perfil",
     "language": "Idiomas",
@@ -113,6 +117,7 @@
   "AdminConfig": {
     "details": "Detalles",
     "ContentDetailsVideo": "Detalles de Video",
+    "cardWidgetView": " Detalles de Widget tarjeta",
     "ContentDetailsSlide": "Detalles de Diapositiva",
     "Translations": "Traducciones",
     "title": "Título",
@@ -124,6 +129,25 @@
     "urlVideo": "Link del video",
     "view": "Ver",
     "edit": "Editar",
+    "addCard": "Añadir Tarjeta",
+    "cardWidget": {
+      "create": "Crear Tarjeta",
+      "position": "Posición",
+      "imagen": "Imagen",
+      "newWindows": "¿Abrir en una nueva ventana?",
+      "save": "Guardar cambios",
+      "cancel": "Cancelar",
+      "subtitleimagen": "Dimensiones recomendadas: 1280x720 (ancho x alto)",
+      "title": "Título",
+      "body": "Cuerpo",
+      "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página.",
+      "Url": "URL",
+      "textUrl": "Texto del URL",
+      "updateTitle": "Actualizar tarjeta",
+      "messageDialog": "¿Estás seguro de que quieres eliminar la imagen?",
+      "textButton": "Confirmar"
+    },
+
     "UpdateCarrousel": {
       "updateSlide": "Actualizar Diapositiva",
       "updateVideo": "Actualizar Video",
@@ -143,6 +167,7 @@
       "createVideo": "Crear Video",
       "createSlide": "Crear Diapositiva",
       "position": "Posición",
+      "desVideo": "La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ). Solo se accepta URLs de YouTube o Videmo.",
       "imagen": "Imagen",
       "subtitleimagen": "Dimensiones recomendadas: 1280x720 (ancho x alto)",
       "addVideo": "Agregar Video",
@@ -398,7 +423,7 @@
   },
   "ModalReportDuplicateIdea": {
     "title": "Reportar como contenido duplicado",
-    "subTitle":"Indícanos la idea principal",
+    "subTitle": "Indícanos la idea principal",
     "selectIdeas": "Selecciona una de las ideas sugeridas: ",
     "send": "Enviar"
   },
@@ -716,6 +741,14 @@
     "message": "Lo sentimos, no estás autorizado para ver la página que estás buscando."
   },
   "IdeaDetail": {
+    "manage": "Gestionar",
+    "share": "Compartir",
+    "vote": "Votar idea",
+    "favorite": "Marcar como favorita",
+    "UnMarkFavorite": "Desmarcar como favorita",
+    "edit": "Editar",
+    "stateEdit": "Esta idea no puede ser editada en este momento debido a su estado.",
+    "stateVote": "Esta idea no puede ser votada en este momento debido a su estado.",
     "titleViewSimilarIdea": "Ideas relacionadas",
     "ideaDuplicate": "Esta idea ha sido marcada como duplicada de",
     "mainIdea": "Esta idea tiene varias duplicadas",
@@ -755,6 +788,7 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "ErrorCommentState": "Esta idea no puede ser comentada en este momento debido a su estado.",
     "comment-delete-button": "Borrar",
     "comment-delete-message": "¿Estás seguro que quieres eliminar el comentario?",
     "comment-info-additional": "Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
@@ -774,6 +808,7 @@
   },
   "Home": {
     "IdeaImplantada": "Idea Implantada",
+    "seeIdeas": "Ver Ideas",
     "ranking": {
       "SeccionRanking": "Ranking de innovadores",
       "seeUser": "Ver todos los usuarios"
@@ -1444,12 +1479,16 @@
     "remove_repository_item_cancel": "Cancelar",
     "remove_repository_item_remove": "Borrar",
     "page_directoryAndCollection": {
-      "addFile":"Agregar Archivo",
+      "flashMessage": {
+        "title": "Porfavor revise todos los campos requeridos"
+      },
+      "updateRepository": "Editar pagina repositorio",
+      "addFile": "Agregar Archivo",
       "add_link": "Agregar Enlace",
       "add_article": "Agregar Articulo",
       "add_Modal": "Agregar Modal",
       "add_video": "Agregar Video",
-      "updateFile":"Editar Archivo",
+      "updateFile": "Editar Archivo",
       "update_link": "Editar Enlace",
       "update_article": "Editar Articulo",
       "update_Modal": "Editar Modal",
@@ -1520,7 +1559,7 @@
       "markRelated": "Marcar Como relacionada",
       "markPrincipal": "Marcar como principal",
       "UnmarkRelated": "Desmarcar como Relacionada",
-       "UnmarkPrincipal": "Desmarcar como Principal",
+      "UnmarkPrincipal": "Desmarcar como Principal",
       "DiscardSuggestion": "Descartar sugerencia",
       "MarkAsRelated": "Marcar como relacionada",
       "descRelated": " indica que la idea sugerida tiene similitud temática con la idea evaluada. Ambas pasarán a mostrarse como ideas relacionadas en la vista de las ideas.",
@@ -1720,13 +1759,16 @@
     "details": "Detalles",
     "karma": "Karma",
     "activation_link": "Enlace de activación",
+    "titleVerified": "Verificada",
+    "actions":"Acciones",
+    "username":"Nombre de usuario",
     "verified": "Cuenta verificada",
     "view": "Ver",
     "role": "Rol",
     "category": "Category",
     "expert_of": "Expert of",
     "ModalMass": {
-      "btn":"Acciones en masa",
+      "btn": "Acciones en masa",
       "addRoom": "Añadir usuarios seleccionados a una sala",
       "delRoom": "Expulsar a los usuarios seleccionados de una sala",
       "titleAdd": "Elija una sala a la que añadir a los usuarios seleccionados",
@@ -1771,11 +1813,11 @@
       "delete": "Eliminar",
       "dialogTitle": "¿Estás seguro de realizar esta acción?",
       "status": "Estado",
-      "cancel":"Cancelar",
+      "cancel": "Cancelar",
       "Save": "Guardar",
-      "category":"Categoria",
+      "category": "Categoria",
       "room": "Salas",
-      "tags":"Etiquetas",
+      "tags": "Etiquetas",
       "contest": "Concurso"
     },
     "viewRoom": {
@@ -1813,6 +1855,7 @@
   "AdminCategories": {
     "edit": "Editar",
     "add": "Añadir",
+    "save": "Guardar",
     "title": "Categoria",
     "color": "Color",
     "contest_exclusive": "Exclusiva para concursos",
@@ -1821,5 +1864,37 @@
     "selectable": "Seleccionable",
     "ideas": "Ideas",
     "view": "Ver"
+  },
+  "AdminStatus": {
+    "flashMessage": {
+      "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
+    },
+    "edit": "Editar",
+    "add": "Agregar",
+    "save": "Guardar",
+    "title": "Estado",
+    "image": "Imagen",
+    "ideas": "Ideas",
+    "name": "Nombre",
+    "order": "Orden",
+    "vote": "Voto",
+    "update":"Actualizar",
+    "comment": "Comentario",
+    "contribute": "Contribuir",
+    "actions": "Acciones",
+    "CycleGroup": "Grupo de ciclo de vida",
+    "delete": "Eliminar",
+    "view": "Ver",
+    "cancel": "Cancelar",
+    "createStatus": "Crear estado",
+    "permissions": "Permisos",
+    "detailsImage": "Se recomienda una imagen de 60 x 60 píxeles",
+    "details": "Detalles",
+    "detailsStatus": "Detalles del estado",
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "textButton": "Confirmar"
+    }
   }
+  
 }

@@ -35,7 +35,7 @@ const EvaluationEntry = ({
         <b> {t('total_score')}</b>: {calculateAverage(1, form)} / {getMaxValueOfForm(form)}
       </p>
       <b className="my-2">{t('answers')}</b>
-      <div className="flex gap-4">
+      <div className="flex gap-4 max-sm:flex-col">
         {hasAnyInvalid && <>{t('invalid_idea')}</>}
         {!hasAnyInvalid &&
           form.map((answer) => {

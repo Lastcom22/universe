@@ -20,7 +20,7 @@ const UserCard = ({ user }: UserCardProps) => {
 
     return (
         <>
-            <Link href={`users/${user.id}/view`}>
+            <Link href={`/users/${user.id}/view`}>
                 <div className="rounded bg-white border-2 hover:shadow-md relative py-8 px-3">
                     <div>
                         <NameWithInitial classSize="w-16 h-16 py-3 px-5 text-2xl text-3xl" classNameForName=" text-base absolute top-3 left-24 w-40 pt-1 truncate ..." name={user.name ?? ' '} key={`user-${user.id}`} />

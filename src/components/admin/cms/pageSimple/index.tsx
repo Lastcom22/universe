@@ -21,6 +21,7 @@ import React, { useState, useEffect, useMemo, type BaseSyntheticEvent } from 're
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import PageSimpleInfo from './infoPageSimple';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -32,6 +33,8 @@ type LanguageInputInfo = {
 
 const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms');
+  const [openFlash, setOpenFlash] = useState(false);
+
   const router = useRouter();
   const [slug, setSlug] = useState('');
   const [imagen, setImage] = useState<File[]>([]);
@@ -63,6 +66,12 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
@@ -104,8 +113,12 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
   };
 
   const save = api.pages.create.useMutation();
-
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || !slug) {
+      setOpenFlash(true);
+      return;
+    }
+
     setLoading(true)
     let imageUrl = '';
     let withImageSuccess = true;
@@ -151,7 +164,9 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
 
   return (
     <>
+    
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('add_page_simple')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -237,7 +252,6 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
 
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name || !languageInputs[0]?.info.description}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >
@@ -248,7 +262,7 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
             {t('page_directoryAndCollection.cancel')}
           </Button>
           {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-50">
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
           <CircularProgress className="text-secondary" />
         </div>
       )}

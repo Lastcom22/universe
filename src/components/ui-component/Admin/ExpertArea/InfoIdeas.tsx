@@ -59,7 +59,7 @@ const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
       </div>
       {idea.attachments?.length !== 0 && (
           <div className="mt-20">
-            <div className='flex gap-3'>
+            <div className='flex gap-3 max-sm:flex-col'>
             {idea.attachments.map((attachment, index: number) => {
               return (
                 <div key={index} className="rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">

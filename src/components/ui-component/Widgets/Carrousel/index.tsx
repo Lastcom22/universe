@@ -1,5 +1,5 @@
-import React from "react";
-import Player from "react-player";
+import React, { useState, useEffect } from 'react';
+import Player from 'react-player';
 import { Navigation, Pagination, A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -12,11 +12,23 @@ import Loader from '@/components/ui-component/Loader';
 import { type Prisma } from '@prisma/client';
 import { type contentCarrousel } from '../../Admin/CMS/Carrousel/View';
 
-
 const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content: Prisma.JsonValue } } & WithLanguageProps) => {
   const widgetContent = widget.content as { ids: contentCarrousel[] };
   const ids = widgetContent.ids?.map((id) => id);
   const allIds = ids?.map((item) => item.id);
+  const [playerWidth, setPlayerWidth] = useState(600);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const newWidth = window.innerWidth >= 768 ? 600 : 300;
+      setPlayerWidth(newWidth);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   const { data, isLoading } = api.carrousel.getAll.useQuery({ id: allIds ?? [] });
 
@@ -60,9 +72,16 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
                     <div>{parse(info?.body ?? '')}</div>
                   ) : (
                     <div>
-                        <Player url={info?.url ?? ''} initialWidth={400} width={600} height={350} controls={true} loop={true} light={true}></Player>
+                      <Player
+                        url={info?.url ?? ''}
+                        initialWidth={400}
+                        width={playerWidth}
+                        height={350}
+                        controls={true}
+                        loop={true}
+                        light={true}
+                      ></Player>
                     </div>
-                    
                   )}
                 </div>
               </div>

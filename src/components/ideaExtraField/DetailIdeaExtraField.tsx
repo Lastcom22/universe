@@ -48,7 +48,7 @@ const DetailIdeaExtraField = ({ ideaExtrafield }: { ideaExtrafield: IdeaExtraFie
     removeExtra.mutateAsync({
       id: id
     })
-      .then(() => router.reload())
+      .then(() => router.push('/config/ideaExtraFields'))
       .catch((err) => console.log(err))
   }
 

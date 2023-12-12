@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Widgets from '@/components/widgets';
 import Layout from '@/layout';
+import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import type {
@@ -27,6 +29,9 @@ import React, { type ReactElement } from 'react';
 import ViewPageCollection from '@/components/ui-component/Admin/CMS/View/PageCollection';
 import ViewPageDirectory from '@/components/ui-component/Admin/CMS/View/PageDirectory';
 import ViewPageSimple from '@/components/ui-component/Admin/CMS/View/PageSimple';
+import EditIcon from '@mui/icons-material/Edit';
+import { IconButton } from '@mui/material';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import RepositoryView from '@/components/ui-component/Admin/CMS/View/PageRepository';
 
 export type RepositoryItemFull = PageRepositoryItem & {
@@ -49,32 +54,66 @@ export type FullPage = Page & {
   categories: PageCategory[];
 };
 
-const CmsPage = ({ slug, page }: { slug: string; page: FullPage }) => {
+const CmsPage = ({
+  slug,
+  page,
+  bucketName,
+  checkPermission
+}: { slug: string; page: FullPage; bucketName: string } & WithPermissionProps) => {
+  const isAllowed = checkPermission('create_page');
+
+  const handleOpenNewWindow = () => {
+    const pageId = page.id ?? '';
+    const newWindow = window.open(`/admin/cms/update/${pageId}`, '_blank', 'noopener');
+    if (newWindow) {
+      newWindow.opener = null;
+    }
+  };
+
   return (
-    <div className="w-full">
-      <div className="pb-1">
-        {page.type === 'REPOSITORY' && <RepositoryView slug={slug} categories={page.categories} page={page} />}
-        {page.type === 'PAGE' && <Widgets slug={slug} />}
-        {page.type === 'COLLECTION' && <ViewPageCollection page={page} />}
-        {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} />}
-        <div className='bg-white'>
-          {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}
+    <div className="w-full" style={{ position: 'relative' }}>
+      {isAllowed && (
+        <div className="flex justify-end">
+          <div className="absolute sm:-mr-11 sm:-mt-4">
+            <IconButton
+              className="h-9 w-9 rounded-full text-secondary shadow-lg hover:bg-secondary hover:text-white"
+              aria-label="delete"
+              size="small"
+              style={{ position: 'absolute', top: 0, right: 0 }}
+              onClick={handleOpenNewWindow}
+            >
+              <EditIcon fontSize="inherit" />
+            </IconButton>
+          </div>
         </div>
+      )}
+      <div className="pb-1">
+        {page.type === 'REPOSITORY' && <RepositoryView slug={slug} bucketName={bucketName} categories={page.categories} page={page} />}
+        {page.type === 'PAGE' && <Widgets slug={slug} />}
+        {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} />}
+        {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName} />}
+        <div className="bg-white">{page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}</div>
       </div>
     </div>
   );
 };
 
-export default CmsPage;
+const appPage = ({ slug, page, bucketName }: { slug: string; page: FullPage; bucketName: string }) => {
+  const CmspagePermission = withPermission(CmsPage);
 
-CmsPage.messages = [...Layout.messages, 'Cms', 'Home', 'Pagination'];
-CmsPage.getLayout = function getLayout(page: ReactElement) {
+  return <CmspagePermission page={page} slug={slug} bucketName={bucketName} />;
+};
+
+export default appPage;
+
+appPage.messages = [...Layout.messages, 'Cms', 'Home', 'Contest', 'Pagination'];
+appPage.getLayout = function getLayout(page: ReactElement) {
   const menu = page.props.page.menu;
   return <Layout variant={menu === false ? 'withoutMenu' : 'main'}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, CmsPage.messages);
+  const messages = await getUserLocaleMessages(context, appPage.messages);
   const { slug } = context.query;
 
   const page = await prisma.page.findFirstOrThrow({
@@ -100,43 +139,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           language: true
         }
       },
-      PagesCollectionItems: {
-        where: {
-          active: true
-        },
-        orderBy: {
-          position: 'asc'
-        },
-        include: {
-          attachments: true,
-          translations: {
-            include: {
-              lang: true
-            }
-          }
-        }
-      },
       widgets: {
         include: {
           widget: true
-        }
-      },
-      repositoryItems: {
-        orderBy: {
-          position: 'asc'
-        },
-        where: {
-          active: true
-        },
-        include: {
-          attachments: true,
-          categories: true,
-          tags: true,
-          translations: {
-            include: {
-              lang: true
-            }
-          }
         }
       }
     }
@@ -146,6 +151,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       slug,
+      bucketName: env.GCS_BUCKET_NAME,
       page: {
         ...page,
         createdAt: page.createdAt.getTime(),
@@ -154,27 +160,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...cat,
           createdAt: cat.createdAt.getTime(),
           updatedAt: cat.updatedAt.getTime()
-        })),
-        repositoryItems: page.repositoryItems.map((it) => {
-          return {
-            ...it,
-            createdAt: it.createdAt.getTime(),
-            updatedAt: it.updatedAt.getTime(),
-            attachments: it.attachments.map((at) => {
-              return { ...at, createdAt: at.createdAt.getTime(), updatedAt: at.updatedAt.getTime() };
-            })
-          };
-        }),
-        PagesCollectionItems: page.PagesCollectionItems.map((it) => {
-          return {
-            ...it,
-            createdAt: it.createdAt.getTime(),
-            updatedAt: it.updatedAt.getTime(),
-            attachments: it.attachments.map((at) => {
-              return { ...at, createdAt: at.createdAt.getTime(), updatedAt: at.updatedAt.getTime() };
-            })
-          };
-        })
+        }))
       }
     }
   };

@@ -87,7 +87,7 @@ const ProfileSection = () => {
               orientation="vertical"
               in={openNotifications}
               timeout="auto"
-              className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
+              className="absolute -left-40 sm:-right-40 my-4 right-30 -translate-x-50 sm:-translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
             >
               <WidgetNotificationList notifications={notifications} callback={() => {
                 refetch().catch((err) => {

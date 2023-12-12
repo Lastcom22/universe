@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import React from 'react';
 import parse from 'html-react-parser';
 import type {
@@ -10,7 +11,6 @@ import type {
   Prisma,
   PageToWidget,
   Widget
-
 } from '@prisma/client';
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
@@ -36,8 +36,7 @@ interface WidgetType {
   pageId: string;
 }
 
-
-const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage, slug: string } & WithLanguageProps) => {
+const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage; slug: string } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
@@ -67,12 +66,22 @@ const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage, slug: s
   if (isLoading) return <Loader />;
 
   return (
-    <div className='shadow-md'>
-      <div className="mx-auto my-auto w-full h-300">
-        <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />
+    <div className="p-2 shadow-md">
+      <div className="h-300 flex items-center justify-center">
+        {page.image && (
+          <div className="max-w-full">
+            <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />
+          </div>
+        )}
       </div>
-      <div className="mx-auto px-9">{parse(info?.description ?? '')}</div>
-      <div className="mx-auto p-9 w-full max-w-6xl mt-16">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>
+      <div className="mx-auto px-9">
+        <div>
+          <div className="mx-auto px-9">{parse(info?.description ?? '')}</div>
+        </div>
+      </div>
+      <div className="mx-auto mt-16 w-full max-w-6xl p-9">
+        {widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}
+      </div>
     </div>
   );
 };

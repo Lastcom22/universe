@@ -40,7 +40,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
     return(
         <>
             {!isAllowed && <NotAuthorized/>}
-            {isAllowed && <ExtraFieldsInput title={titleIdeaExtraField} setTitle={(val) => setTitleIdeaExtraField(val)}
+            {isAllowed && <ExtraFieldsInput user={false} title={titleIdeaExtraField} setTitle={(val) => setTitleIdeaExtraField(val)}
             identification={identificationIdeaExtraField} setIdentification={(val) => setIdentificationIdeaExtraField(val)} 
             placeholder={placeholderIdeaExtraField} setPlaceholder={(val) => setPlaceholderIdeaExtraField(val)}
             className={classIdeaExtraField} setClass={(val) => setClassIdeaExtraField(val)}

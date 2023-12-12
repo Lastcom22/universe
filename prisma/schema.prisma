@@ -130,6 +130,13 @@ model LifeCycle {
   ideas             Idea[]
   LifeCycleGroup    LifeCycleGroup      @relation(fields: [LifeCycleGroupId], references: [id])
   lifeCycleHistoric LifeCycleHistoric[]
+  image             String?
+  vote              Boolean             @default(false)
+  comment           Boolean             @default(false)
+  contribute        Boolean             @default(false)
+  edit              Boolean             @default(false)
+
+  active            Boolean             @default(true)
 }
 
 model LifeCycleHistoric {
@@ -302,6 +309,7 @@ model Language {
   pages                pageToLanguage[]    
   PageItemCollectionToTranslation       PageItemCollectionToTranslation[]
   Carousel             CarouselToTranslation[]
+  CardWidget           translationsCardWidget[]
 
 }
 
@@ -944,6 +952,31 @@ enum TextAlignType {
   TEXT_LEFT
   TEXT_RIGHT
   DEFAULT
+}
+
+model translationsCardWidget {
+  cardWidgetId       String
+  cardWidgetItem     cardWidget @relation(fields: [cardWidgetId], references: [id])
+  langId   String
+  lang     Language           @relation(fields: [langId], references: [id])
+  title    String?
+  body     String?
+  url      String?
+  titleUrl String?
+
+   @@id([cardWidgetId, langId])
+}
+
+model cardWidget {
+  id               String     @id @default(cuid())
+  image            String?
+  translations     translationsCardWidget[] 
+  position         Int     @default(0)
+  openNewPage      Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @default(now()) @updatedAt
+
+    active         Boolean             @default(true)
 }
 
 

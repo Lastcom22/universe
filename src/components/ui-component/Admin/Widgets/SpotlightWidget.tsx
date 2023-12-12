@@ -10,20 +10,27 @@ import IdeaComponent from '@/components/ui-component/Idea';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { Language, IdeaToLanguage } from '@prisma/client';
 
+
 const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInput[]}; updateFn: (content: {ids: AutocompleteInput[]}) => void }) => {
   const { data, isLoading } = api.ideas.getAll.useQuery();
   const translate = useLocalizeOrDefault();
 
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
-  const [selected, setSelected] = useState<AutocompleteInput[]>(content?.ids ?? []);
+  const [selected, setSelected] = useState(content?.ids ?? []);
   const t = useTranslations('AdminCms');
 
-  useEffect(() => {
-    if (selected.length) updateFn({ ids: selected });
-  }, [updateFn, selected])
+  const [format, setFormat] = useState({ ids: selected })
 
-  if (isLoading) {
+  useEffect(() => {
+    setFormat({ ids: selected });
+  }, [selected]);
+
+  useEffect(() => {
+    if (selected.length) updateFn(format);
+  }, [updateFn, format, selected])
+
+  if (isLoading || lifeCycleGroupIsLoading) {
     return <Loader />;
   }
   if (!data || !lifeCycleGroupData) {
@@ -52,11 +59,11 @@ const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInp
         id="contest-select-widget"
       />
       <>
-        <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12">
+        <div className="grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0 my-9">
           {selected.map((item) => {
             const idea = ideas.find((i) => i.id === item.id);
             if (!idea) return null;
-            return <IdeaComponent key={idea.id} fullWidth idea={idea} lifeCycleGroup={lifeCycleGroupData} />;
+            return <IdeaComponent key={idea.id} idea={idea} lifeCycleGroup={lifeCycleGroupData} />;
           })}
         </div>
       </>

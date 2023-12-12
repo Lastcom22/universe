@@ -1,5 +1,22 @@
-import type { IdeaToLanguage, Idea, User, Category, LifeCycle, LifeCycleGroup, Comment, IdeaToUser, IdeaTag, IdeaToContest, ValueExtraField, managedSimilarIdeas, IdeasDuplicate, LifeCycleHistoric, AttachmentIdea, IdeaExtraField } from '@prisma/client';
-import HTMLEllipsis from 'react-lines-ellipsis/lib/html'
+import type {
+  IdeaToLanguage,
+  Idea,
+  User,
+  Category,
+  LifeCycle,
+  LifeCycleGroup,
+  Comment,
+  IdeaToUser,
+  IdeaTag,
+  IdeaToContest,
+  ValueExtraField,
+  managedSimilarIdeas,
+  IdeasDuplicate,
+  LifeCycleHistoric,
+  AttachmentIdea,
+  IdeaExtraField
+} from '@prisma/client';
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
 import Link from 'next/link';
 import IdeaLifeCycle from '@/components/ui-component/Idea/IdeaLifeCycle';
@@ -16,158 +33,223 @@ import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import NameWithInitialAuthors from '../ImageTextComp/AuthorsMax';
 
-export type IdeaView = (Idea & {
-	ideaInfo: IdeaToLanguage[];
-	authors: User[];
-	createdBy: User;
-	contributor?: User[];
-	category: Category;
-	attachments: AttachmentIdea[];
-	status?: LifeCycle;
-	comments: Comment[];
-	tags: IdeaTag[];
-	managedSimilar?: (managedSimilarIdeas & { user: User }[])
-	userInteractions: IdeaToUser[];
-	ideaToContest: IdeaToContest[];
-	valueExtraField: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
-	lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle; })[];
-	mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea & { ideaInfo: IdeaToLanguage[]; } })[];
-	duplicateIdea?: (IdeasDuplicate & { mainIdea: Idea & { ideaInfo: IdeaToLanguage[]; } })[];
-})
+export type IdeaView = Idea & {
+  ideaInfo: IdeaToLanguage[];
+  authors: User[];
+  createdBy: User;
+  contributor?: User[];
+  category: Category;
+  attachments: AttachmentIdea[];
+  status?: LifeCycle;
+  comments: Comment[];
+  tags: IdeaTag[];
+  managedSimilar?: managedSimilarIdeas & { user: User }[];
+  userInteractions: IdeaToUser[];
+  ideaToContest: IdeaToContest[];
+  valueExtraField: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
+  lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
+  mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea & { ideaInfo: IdeaToLanguage[] } })[];
+  duplicateIdea?: (IdeasDuplicate & { mainIdea: Idea & { ideaInfo: IdeaToLanguage[] } })[];
+};
 
-export type LifeCycleGroupView = (LifeCycleGroup & {
-	lifeCycle: LifeCycle[];
-})
+export type LifeCycleGroupView = LifeCycleGroup & {
+  lifeCycle: LifeCycle[];
+};
 
-export type IdeaToUserView = (IdeaToUser)
+export type IdeaToUserView = IdeaToUser;
 
 export interface IdeaProps {
-	idea: IdeaView,
-	lifeCycleGroup: LifeCycleGroupView[]
-	ideaToUser?: IdeaToUser,
-	numComments?: number,
-	winner?: boolean,
-	fullWidth?: boolean
+  idea: IdeaView;
+  lifeCycleGroup: LifeCycleGroupView[];
+  ideaToUser?: IdeaToUser;
+  numComments?: number;
+  winner?: boolean;
+  fullWidth?: boolean;
 }
 
 const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, sendNotifications }: IdeaProps & WithNotificationProps) => {
-	const router = useRouter()
+  const router = useRouter();
 
-	const { data } = useSession();
-	const user = data?.user;
-	const voteIdea = api.ideaToUser.addVote.useMutation();
-	const ideaInteraction = idea.userInteractions?.find((interaction) => interaction.userId === user?.id);
+  const { data } = useSession();
+  const user = data?.user;
+  const voteIdea = api.ideaToUser.addVote.useMutation();
+  const ideaInteraction = idea.userInteractions?.find((interaction) => interaction.userId === user?.id);
 
-	if (!idea || !idea.ideaInfo) {
-		return null
-	}
+  if (!idea || !idea.ideaInfo) {
+    return null;
+  }
 
-	const doVote = () => {
-		if (user) {
-			voteIdea.mutateAsync({
-				id: idea.id,
-				userId: user.id
-			}).then((val) => {
-				sendNotifications();
-				return val;
-			})
-				.then(() => {
-					router.reload()
-				}).catch((err) => {
-					console.log(err)
-				});
-		}
-	};
+  const doVote = () => {
+    if (user) {
+      voteIdea
+        .mutateAsync({
+          id: idea.id,
+          userId: user.id
+        })
+        .then((val) => {
+          sendNotifications();
+          return val;
+        })
+        .then(() => {
+          router.reload();
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    }
+  };
 
-	const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]
+  const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
 
-	return (
-		<>
-			{fullWidth && (
-				<div className="shadow-md rounded-lg border hover:shadow-lg">
-					<Link href={`/ideas/${idea?.id ?? ''}/view`}>
-						<div className='grid grid-cols-2 gap-4 '>
-							<div className='h-60 overflow-hidden relative'>
-								<div>
-									<div className='bg-red-700 justify-items-end text-white py-2 px-2' >
-										<div className='flex justify-between'>
-											<FontAwesomeIcon icon={faStar as IconProp} className='pl-2' size='lg' />
-											<IdeaStatisticsBar idea={idea} size="xs" />
-										</div>
-									</div>
-								</div>
-								<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={600} height={0} className='object-contain' />
-							</div>
-							<div className="pr-3">
-								<p className='text-xs pt-3'>{idea.category.name}</p>
-								<h3 className='pt-4'>{ideaInfo?.title}</h3>
-								<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters' className='text-sm pt-10' />
-							</div>
-						</div>
-						<div className="grid grid-cols-3 border-t-2 bg-slate-50">
-							<div className='w-4/5 p-2'>
-								{idea.authors.length === 1 ? <NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' /> : (
-									<NameWithInitialAuthors authors={idea.authors} />
-								)}
-							</div>
-							<div className='w-4/5 border-l-2 pr-5'>
-								{idea.status && <IdeaLifeCycle currentCycle={idea.status.name} width detailView avatarSize='h-8 w-8 py-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='sm' />}
-							</div>
-							<div className='flex flex- none align-middle border-l items-center'>
-								<Tooltip title="Votar idea">
-									<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
-										ideaViewClass={false} onlyOnceClick={false}
-										icon={faThumbsUp as IconProp}
-										active={ideaInteraction?.hasVoted}
-										onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
-								</Tooltip>
-							</div>
-						</div>
-					</Link>
-				</div>
-			)}
-			{!fullWidth && (
-				<div className="rounded-lg border hover:shadow-md">
-					<Link href={`/ideas/${idea?.id ?? ''}/view`}>
-						<div className={`${winner ? 'bg-violet-900 justify-between flex flex-row py-1 px-1' : 'bg-red-700 justify-items-end py-1 px-1'} text-white  rounded-t`} >
-							{winner && <div className='flex text-yellow-400 items-center'>
-								<FontAwesomeIcon icon={faTrophy as IconProp} className='pl-2' /></div>}
-							<IdeaStatisticsBar idea={idea} size="xs" />
-						</div>
+  return (
+    <>
+      {fullWidth && (
+        <div className="rounded-lg border shadow-md hover:shadow-lg">
+          <Link href={`/ideas/${idea?.id ?? ''}/view`}>
+            <div className="grid grid-cols-2 gap-4 ">
+              <div className="relative h-60 overflow-hidden">
+                <div>
+                  <div className="justify-items-end bg-red-700 px-2 py-2 text-white">
+                    <div className="flex justify-between">
+                      <FontAwesomeIcon icon={faStar as IconProp} className="pl-2" size="lg" />
+                      <IdeaStatisticsBar idea={idea} size="xs" />
+                    </div>
+                  </div>
+                </div>
+                <Image
+                  alt={idea.category.name}
+                  src={idea.image || idea.category.image || ''}
+                  width={600}
+                  height={0}
+                  className="object-contain"
+                />
+              </div>
+              <div className="pr-3">
+                <p className="pt-3 text-xs">{idea.category.name}</p>
+                <h3 className="pt-4">{ideaInfo?.title}</h3>
+                <HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis="..." basedOn="letters" className="pt-10 text-sm" />
+              </div>
+            </div>
+            <div className="grid grid-cols-3 border-t-2 bg-slate-50">
+              <div className="w-4/5 p-2">
+                {idea.authors.length === 1 ? (
+                  <NameWithInitial
+                    name={idea.createdBy?.name || ''}
+                    withInitialSize="w-auto"
+                    classSize="w-8 h-8 pt-1"
+                    classNameForName="label-text-xs pl-1 w-24 truncate ..."
+                  />
+                ) : (
+                  <NameWithInitialAuthors authors={idea.authors} />
+                )}
+              </div>
+              <div className="w-4/5 border-l-2 pr-5">
+                {idea.status && (
+                  <IdeaLifeCycle
+                    currentCycle={idea.status.name}
+                    image={idea.status.image ?? ''}
+                    width
+                    avatarSize="h-8 w-8 py-1"
+                    statusSize="h-2 w-2"
+                    groupCycles={lifeCycleGroup}
+                    size="sm"
+                  />
+                )}
+              </div>
+              {idea.status?.vote && (
+                <div className="flex- none flex items-center border-l align-middle">
+                  <Tooltip title="Votar idea">
+                    <ButtonCircle
+                      ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+                      ideaViewClass={false}
+                      onlyOnceClick={false}
+                      icon={faThumbsUp as IconProp}
+                      active={ideaInteraction?.hasVoted}
+                      onClick={!ideaToUser?.hasVoted ? doVote : undefined}
+                    />
+                  </Tooltip>
+                </div>
+              )}
+            </div>
+          </Link>
+        </div>
+      )}
+      {!fullWidth && (
+        <div className="rounded-lg border hover:shadow-md">
+          <Link href={`/ideas/${idea?.id ?? ''}/view`}>
+            <div
+              className={`${
+                winner ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end bg-red-700 px-1 py-1'
+              } rounded-t  text-white`}
+            >
+              {winner && (
+                <div className="flex items-center text-yellow-400">
+                  <FontAwesomeIcon icon={faTrophy as IconProp} className="pl-2" />
+                </div>
+              )}
+              <IdeaStatisticsBar idea={idea} size="xs" />
+            </div>
 
-						<div>
-							<Image alt={idea.category.name} src={idea.image || idea.category.image || ''} width={350} height={300} className='h-52 object-cover' />
-						</div>
-						<div className="pt-3 h-72 bg-white px-4">
-							<p className="text-xs h-7">{idea.category.name}</p>
-							<h3 className="text-xl h-28 max-h-28">{ideaInfo?.title}</h3>
-							<HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis='...' basedOn='letters' className='text-sm' />
-						</div>
-					</Link>
+            <div>
+              <Image
+                alt={idea.category.name}
+                src={idea.image || idea.category.image || ''}
+                width={350}
+                height={300}
+                className="h-52 w-full object-cover"
+              />
+            </div>
+            <div className="h-72 bg-white px-4 pt-3">
+              <p className="h-7 text-xs">{idea.category.name}</p>
+              <h3 className="h-28 max-h-28 text-xl">{ideaInfo?.title}</h3>
+              <HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis="..." basedOn="letters" className="text-sm" />
+            </div>
+          </Link>
 
-					<div className="flex flex-row rounded-b bg-background h-18 border-t">
-						<div className="flex flex-none w-2/5 flex-row items-center p-2">
-							{idea.authors.length === 1 ? <NameWithInitial name={idea.createdBy?.name || ''} withInitialSize='w-auto' classSize='w-8 h-8 pt-1' classNameForName='label-text-xs pl-1 w-24 truncate ...' /> : (
-								<NameWithInitialAuthors authors={idea.authors} />
-							)}
-						</div>
-						<div className='flex flex-col border-l'>
-							{idea?.status && <IdeaLifeCycle currentCycle={idea.status.name} detailView avatarSize='w-8 h-8 pt-1' statusSize='h-2 w-2' groupCycles={lifeCycleGroup} size='xs' />}
-						</div>
-						<div className='flex flex- none align-middle border-l items-center'>
-							<Tooltip title="Votar idea">
-								<ButtonCircle ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
-									ideaViewClass={false} onlyOnceClick={false}
-									icon={faThumbsUp as IconProp}
-									active={ideaInteraction?.hasVoted}
-									onClick={!ideaToUser?.hasVoted ? doVote : undefined} />
-							</Tooltip>
-						</div>
-					</div>
-				</div>
-			)}
-		</>
-	)
+          <div className="bg-background h-18 flex flex-row rounded-b border-t">
+            <div className="flex w-2/5 flex-none flex-row items-center p-2">
+              {idea.authors.length === 1 ? (
+                <NameWithInitial
+                  name={idea.createdBy?.name || ''}
+                  withInitialSize="w-auto"
+                  classSize="w-8 h-8 pt-1"
+                  classNameForName="label-text-xs pl-1 w-24 truncate ..."
+                />
+              ) : (
+                <NameWithInitialAuthors authors={idea.authors} />
+              )}
+            </div>
+            <div className="flex w-2/4 flex-col border-l">
+              {idea?.status && (
+                <IdeaLifeCycle
+                  currentCycle={idea.status.name}
+                  image={idea.status.image ?? ''}
+                  avatarSize="w-8 h-8 pt-1"
+                  statusSize="h-2 w-2"
+                  groupCycles={lifeCycleGroup}
+                  size="xs"
+                />
+              )}
+            </div>
+            {idea.status?.vote && (
+              <div className="flex- none flex items-center border-l align-middle">
+                <Tooltip title="Votar idea">
+                  <ButtonCircle
+                    ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+                    ideaViewClass={false}
+                    onlyOnceClick={false}
+                    icon={faThumbsUp as IconProp}
+                    active={ideaInteraction?.hasVoted}
+                    onClick={!ideaToUser?.hasVoted ? doVote : undefined}
+                  />
+                </Tooltip>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
 };
 
 export default withNotification(IdeaComponent);

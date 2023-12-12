@@ -56,7 +56,8 @@ const ManageSimilarIdeasModal = ({
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   updateIdea: (idea: FullIdea) => void;
-} & WithLanguageProps & WithNotificationProps) => {
+} & WithLanguageProps &
+  WithNotificationProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
 
   const t = useTranslations('AdminExpertArea.similarIdeas');
@@ -175,7 +176,7 @@ const ManageSimilarIdeasModal = ({
     })
       .then(() => {
         router.reload();
-        sendNotifications()
+        sendNotifications();
       })
       .catch((err) => {
         console.log(err);
@@ -193,7 +194,7 @@ const ManageSimilarIdeasModal = ({
         })
         .then(() => {
           router.reload();
-          sendNotifications()
+          sendNotifications();
         })
         .catch((err) => {
           console.log(err);
@@ -406,21 +407,29 @@ const ManageSimilarIdeasModal = ({
                           </div>
                         </AccordionSummary>
                         <AccordionDetails className="flex justify-end">
-                          <div className="flex space-x-4">
-                            <Button variant="contained" className="bg-white text-black" onClick={deleteReport}>
+                          <div className="flex flex-col sm:flex-row sm:space-x-4">
+                            <Button variant="contained" className="bg-white text-xs text-black sm:text-base" onClick={deleteReport}>
                               {t('btncancel')}
                             </Button>
                             <Button
                               variant="contained"
                               onClick={() => onChangeActionRelation(ideaReport.id)}
-                              className={ideasRelations.includes(ideaReport.id) ? 'bg-yellow-800 text-white' : 'bg-yellow-500 text-white'}
+                              className={
+                                ideasRelations.includes(ideaReport.id)
+                                  ? 'bg-yellow-800 text-xs text-white sm:text-base'
+                                  : 'bg-yellow-500 text-xs text-white sm:text-base'
+                              }
                             >
                               {ideasRelations.includes(ideaReport.id) ? t('UnmarkRelated') : t('markRelated')}
                             </Button>
                             <Button
                               variant="contained"
                               onClick={() => onChangeActionDuplicate(ideaReport.id)}
-                              className={ideasMains.includes(ideaReport.id) ? 'bg-red-900 text-white' : 'bg-red-500 text-white'}
+                              className={
+                                ideasMains.includes(ideaReport.id)
+                                  ? 'bg-red-900 text-xs text-white sm:text-base'
+                                  : 'bg-red-500 text-xs text-white sm:text-base'
+                              }
                             >
                               {ideasMains.includes(ideaReport.id) ? t('UnmarkPrincipal') : t('markPrincipal')}
                             </Button>
@@ -478,18 +487,26 @@ const ManageSimilarIdeasModal = ({
                               </div>
                             </AccordionSummary>
                             <AccordionDetails className="flex justify-end">
-                              <div className="flex space-x-4">
+                              <div className="flex flex-col sm:flex-row sm:space-x-4">
                                 <Button
                                   variant="contained"
-                                  className={ideasRelations.includes(idea.id) ? 'bg-yellow-800 text-white' : 'bg-yellow-500 text-white'}
                                   onClick={() => onChangeActionRelation(idea.id)}
+                                  className={
+                                    ideasRelations.includes(idea.id)
+                                      ? 'bg-yellow-800 text-xs text-white sm:text-base'
+                                      : 'bg-yellow-500 text-xs text-white sm:text-base'
+                                  }
                                 >
                                   {ideasRelations.includes(idea.id) ? t('UnmarkRelated') : t('markRelated')}
                                 </Button>
                                 <Button
                                   variant="contained"
                                   onClick={() => onChangeActionDuplicate(idea.id)}
-                                  className={ideasMains.includes(idea.id) ? 'bg-red-900 text-white' : 'bg-red-500 text-white'}
+                                  className={
+                                    ideasMains.includes(idea.id)
+                                      ? 'bg-red-900 text-xs text-white sm:text-base'
+                                      : 'bg-red-500 text-xs text-white sm:text-base'
+                                  }
                                 >
                                   {ideasMains.includes(idea.id) ? t('UnmarkPrincipal') : t('markPrincipal')}
                                 </Button>
@@ -501,7 +518,7 @@ const ManageSimilarIdeasModal = ({
                   </RadioGroup>
                 </div>
                 <Divider />
-                <div className="mt-4 rounded-lg bg-blue-100 p-4 text-sm">
+                <div className="mt-4 rounded-lg bg-blue-100 p-4 text-xs sm:text-sm">
                   <div className="mb-2 flex items-center">
                     <div className="mr-2">
                       <CloseIcon />

@@ -142,6 +142,7 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
   }, [t]);
 
   const updateRoom = async () => {
+    setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
 
@@ -155,7 +156,6 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
         )[0] ?? '';
     }
     if (withImageSuccess) {
-      setLoading(true);
       await updateRoomMutation
         .mutateAsync({
           languagesInfo: languageInputs,
