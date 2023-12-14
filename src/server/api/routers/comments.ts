@@ -126,6 +126,25 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
+        if (!input.isContribution){
+          await tx.ideaToUser.upsert({ 
+            create: {
+              userId: userId,
+              ideaId: ideaId,
+              hasView: true,
+              hasLiked: false, 
+              hasVoted: false,
+              comment: true
+            },
+            update: {
+              comment: true
+            },
+            where: {
+              userId_ideaId: {userId, ideaId: ideaId}
+            }
+          })
+        }
+
         if (idea.createdById !== ctx.session.user.id) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile');
         }

@@ -11,9 +11,10 @@ type props = {
   tooltip?: string;
   link?: string;
   textLink?: string;
+  url?: string;
 };
 
-const CardGeneral = ({ icon, info, counter, title, tooltip, link, textLink }: props) => {
+const CardGeneral = ({ icon, info, counter, url, title, tooltip, link, textLink }: props) => {
   return (
     <div className="rounded-lg border border-gray-300 bg-white p-4">
       <h5 className="text-lg font-medium">
@@ -24,11 +25,11 @@ const CardGeneral = ({ icon, info, counter, title, tooltip, link, textLink }: pr
           </Tooltip>
         )}
       </h5>
-      <h1 className="mb-4 mt-2 text-5xl">{counter}</h1>
+      <h1 className={`mb-4 mt-2 text-5xl ${counter === 0 ? 'text-gray-400': ''}`}>{counter}</h1>
       {link ? (
         <h6 className="text-sm font-thin text-gray-500">
           {info}
-          <a href="link" className="text-blue-500 underline hover:cursor-pointer">
+          <a href={url ?? '#'} className="text-blue-500 underline hover:cursor-pointer">
             {textLink} <ArrowForwardIosIcon fontSize="inherit" />
           </a>
         </h6>

@@ -21,6 +21,9 @@ const Analytics = ({}: WithPermissionProps) => {
   const [startDateProps, setStartDateProps] = useState('');
   const [endDateProps, setEndDateProps] = useState('');
 
+  const [rawDateEnd, setRawDateEnd] = useState<string>()
+  const [rawDateStar, setRawDateStar] = useState<string>()
+
   const handleChange = (event: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
   };
@@ -40,6 +43,8 @@ const Analytics = ({}: WithPermissionProps) => {
     setActive(activeP)
 
     setStartDateProps(formattedStartDateStr)
+    setRawDateStar(sixMonthsAgo.toISOString())
+
   };
 
   const handelAllTime = (activep: string) => {
@@ -54,6 +59,7 @@ const Analytics = ({}: WithPermissionProps) => {
     setActive(activep)
 
     setStartDateProps(formattedStartDateStr)
+    setRawDateStar(sixMonthsAgo.toISOString())
 
   }
 
@@ -62,6 +68,9 @@ const Analytics = ({}: WithPermissionProps) => {
     const formattedStartDate = new Date(currentDate);
     formattedStartDate.setMonth(formattedStartDate.getMonth() - 1);
     const formattedEndDate = currentDate;
+
+    setRawDateEnd(formattedEndDate.toISOString())
+    setRawDateStar(formattedStartDate.toISOString())
 
     const formattedStartDateStr = formattedStartDate.toISOString().substr(0, 10);
     const formattedEndDateStr = formattedEndDate.toISOString().substr(0, 10);
@@ -83,6 +92,8 @@ const Analytics = ({}: WithPermissionProps) => {
 
   const OnchangeEndDate = (val: string) => {
     setEndDateProps(val)
+    const DateEnd = new Date(val).toISOString()
+    setRawDateEnd(DateEnd)
   }
 
   return (
@@ -123,10 +134,10 @@ const Analytics = ({}: WithPermissionProps) => {
             </TabList>
           </Box>
           <TabPanel value="1">
-            <GeneralView dateStart={startDateProps} dateEnd={endDateProps} />
+            <GeneralView dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
           <TabPanel value="2">
-            <ParticipationAndTalent />
+            <ParticipationAndTalent dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}/>
           </TabPanel>
           <TabPanel value="3">
             <ActivityInnovation />

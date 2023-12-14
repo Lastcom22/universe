@@ -260,6 +260,8 @@ model IdeaToUser {
   userId    String
   ideaId    String
   createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  comment   Boolean
   hasLiked  Boolean
   hasView   Boolean
   hasVoted  Boolean  @default(false)

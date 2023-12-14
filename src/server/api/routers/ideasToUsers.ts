@@ -54,6 +54,7 @@ export const ideaToUserRouter = createTRPCRouter({
             ideaId: id,
             hasView: true,
             hasLiked: false, 
+            comment: false,
             hasVoted: true,
           },
           update: {
@@ -127,6 +128,7 @@ export const ideaToUserRouter = createTRPCRouter({
             userId: userId,
             ideaId: id,
             hasView: true,
+            comment: false,
             hasLiked: true, 
             hasVoted: false,
           },
