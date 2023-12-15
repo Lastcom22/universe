@@ -16,7 +16,8 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
 
-const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
+
+const ParticipationAndTalent = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
   const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
@@ -25,6 +26,7 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
   });
 
   ChartJS.register(...registerables);
+
 
   const centerTextPlugin = {
     id: 'centerText',
@@ -71,16 +73,6 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
     }
   };
 
-  const dataDonut = {
-    labels: ['users', 'none'],
-    datasets: [
-      {
-        data: [70, 30],
-        backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
-        borderWidth: 2
-      }
-    ]
-  };
 
   if (userActiveLoading || userRegisterLoading || !userRegister || !userActive) {
     return <>....</>;
@@ -92,12 +84,21 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
 
   const confirmedUser = userRegister[0]?.filter((user) => user.confirmed).length;
 
-  const userReadOnly = userActive
-    ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.hasView && !fil.comment && !fil.hasVoted))
-    .filter((fil) => fil.user.ideas.length <= 0);
+  //only Read
 
+  const userReadOnly = userActive
+    ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted)).filter((user)=> user.ideas.length === 0)
+   
   const [totalOnlyRead, subtractionUser] = [userReadOnly.length, userActive.length - userReadOnly.length];
 
+//comments and vote
+
+const userCommentAnVote = userActive
+?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted)).filter((user)=> user.user.ideas.length === 0)
+
+console.log(userCommentAnVote)
+
+const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVote.length, userActive.length - userCommentAnVote.length];
 
   const dataDonutReadOnly = {
     labels: ['users', 'rest'],
@@ -109,6 +110,28 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
       }
     ]
   };
+
+  const dataDonutCommentOrVote = {
+    labels: ['users', 'rest'],
+    datasets: [
+      {
+        data: [totalOnlyCommentAnVote, subtractionUserCommentAnVote],
+        backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
+        borderWidth: 2
+      }
+    ]
+  }
+
+  const dataDonutWithIdeas = {
+    labels: ['users', 'rest'],
+    datasets: [
+      {
+        data: [UserToIdeas.length, userActive.length - UserToIdeas.length],
+        backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
+        borderWidth: 2
+      }
+    ]
+  }
   return (
     <div>
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
@@ -138,18 +161,18 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
         </div>
 
         <div className="rounded-lg border border-gray-300 p-9">
-          <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
+          <Doughnut options={optionDonnut} data={dataDonutCommentOrVote} plugins={[centerTextPlugin]} />
           <h4 className="my-3 text-center text-gray-500">{t('donnut2')}</h4>
         </div>
 
         <div className="rounded-lg border border-gray-300 p-9">
-          <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
+          <Doughnut options={optionDonnut} data={dataDonutWithIdeas} plugins={[centerTextPlugin]} />
           <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
         </div>
       </div>
       <Divider />
       <div className="my-9">
-        <TalentIndividual />
+        <TalentIndividual rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
       </div>
       <Divider className="my-9" />
       <div>

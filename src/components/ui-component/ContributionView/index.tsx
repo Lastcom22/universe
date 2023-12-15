@@ -74,39 +74,42 @@ const ContributionView = ({ comment, userId }: Props) => {
           </Link>
         </div>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
-          <div className="mb-5 flex flex-row">
+          <div className="mb-5 flex ms:flex-row max-sm:flex-col sm:justify-between">
             <Link href={`../../users/${comment?.user?.id}/view`}>
               <div className="flex-1 items-start text-secondary">{comment?.user.name}</div>
             </Link>
-            <span className="mx-3 ml-auto rounded bg-gray-100 p-1 text-xs text-black">
+            <div className='flex flex-row '>
+            <span className="mx-3 sm:ml-auto rounded bg-gray-100 p-1 text-xs text-black" >
               {formatRelativeDate(comment?.createdAt as unknown as string)}
             </span>
             {comment?.accepted && (
-              <span className="flex items-center rounded bg-gray-100 p-1">
+              <span className="flex items-center rounded bg-gray-100 p-1 ">
                 <span className="text-xs text-black">{t('contribution-title-singular')}</span>
                 <FontAwesomeIcon icon={faCodePullRequest as IconProp} className="ml-1 text-xs text-secondary" />
               </span>
             )}
+            </div>
+            
           </div>
           <hr />
           <div className="mt-2 flex flex-col">
             <p>{comment?.body}</p>
 
-            <div className="ml-auto mt-2 flex flex-row">
+            <div className="ml-auto mt-2 flex sm:flex-row max-sm:flex-col max-sm:gap-3">
               {!comment?.accepted && (
                 <>
                   {comment.idea.createdById === userId && (
                     <>
                       <Button
                         label={t('reject_contribution')}
-                        classButton="ml-auto mx-2 text-primary"
+                        classButton="ml-auto mx-2 text-primary max-sm:w-full"
                         onClick={doIgnoreContribution}
                         white
                       />
                       <Link href={`/comments/${comment?.id}/acceptContribution`}>
                         <Button
                           label={t('accept_contributtion')}
-                          classButton="ml-auto rounded bg-secondary text-white p-1 text-xs text-black mx-2"
+                          classButton="ml-auto rounded max-sm:w-full bg-secondary text-white p-1 text-xs text-black mx-2"
                         />
                       </Link>
                     </>

@@ -79,7 +79,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           };
         }),
         userInteractions: ideaDb.userInteractions.map((x) => {
-          return { ...x, createdAt: x.createdAt.getTime() };
+          return { ...x, createdAt: x.createdAt.getTime(), updatedAt: x.updatedAt.getTime()};
         }),
         comments: ideaDb.comments.map((x) => {
           return { ...x, createdAt: x.createdAt.getTime() };

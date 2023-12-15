@@ -55,6 +55,8 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     }
   });
 
+  
+
   const dataValuesFiltered = dataIdeasTotal.filter((value) => value && value.length > 0);
 
 
@@ -70,7 +72,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
   const ideasFinalStage = ideaEvolved.filter((stateGroup)=> stateGroup.order === 2)
 
   const ideaToContest = dataValuesFiltered
-    .map((ideas: any) => {
+    .filter((ideas: any) => {
       if (ideas && ideas.length > 0 && ideas[0]?.ideaToContest && ideas[0].ideaToContest.length > 0) {
         return ideas[0].ideaToContest[0]?.contestId;
       }

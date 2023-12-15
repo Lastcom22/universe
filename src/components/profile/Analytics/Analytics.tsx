@@ -92,8 +92,10 @@ const Analytics = ({}: WithPermissionProps) => {
 
   const OnchangeEndDate = (val: string) => {
     setEndDateProps(val)
-    const DateEnd = new Date(val).toISOString()
-    setRawDateEnd(DateEnd)
+    const DateEnd = new Date(val);
+    DateEnd.setDate(DateEnd.getDate() + 1); 
+    const DateEndISO = DateEnd.toISOString();
+    setRawDateEnd(DateEndISO)
   }
 
   return (

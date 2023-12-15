@@ -13,12 +13,19 @@ import { api } from '@/utils/api';
 import type { User } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 
-const TalentIndividual = () => {
+type PropsAnalytic = {
+  rawDateStar?: string;
+  rawDateEnd?: string;
+};
+
+const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
 
   const { data: usersData, isLoading } = api.users.getAll.useQuery();
 
   const [users] = isLoading ? [[], 0] : usersData ?? [[], 0];
+
+  const { data: userToKarma, isLoading: isLoadingUserToKarma } = api.users.userToKarma.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
@@ -38,6 +45,12 @@ const TalentIndividual = () => {
     console.log(selectedRow?.id);
   };
 
+  if (isLoadingUserToKarma || !userToKarma) {
+    <>....</>;
+  }
+
+  console.log(userToKarma);
+
   return (
     <div>
       <h3 className="mb-12">{t('IndividualTalent')}</h3>
@@ -56,20 +69,23 @@ const TalentIndividual = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {users.map((row) => (
-                  <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                    <TableCell component="th" scope="row">
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.totalKarma}</TableCell>
-                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
-                    <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {userToKarma?.map((row) => {
+                 const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+                  return (
+                    <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                      <TableCell component="th" scope="row">
+                        {row.name}
+                      </TableCell>
+                      <TableCell align="right">{totalKarmas}</TableCell>
+                      <TableCell align="left">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
+                      <TableCell align="right">
+                        <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
                 <Menu anchorEl={anchorEl} open={openKarma} onClose={handleClose}>
                   <MenuItem onClick={HandleClickA}>{t('Thank')}</MenuItem>
                 </Menu>
