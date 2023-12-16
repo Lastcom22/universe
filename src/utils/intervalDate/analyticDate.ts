@@ -7,6 +7,8 @@ interface GroupedComments {
 export const groupCommentsByInterval = (objetc: Idea[], DateStart: Date, DateEnd: Date) => {
   const groupedComments: GroupedComments = {};
 
+  const dataFormat: Idea[] = [];
+
   const startDate = new Date(DateStart); // Fecha de inicio
   const endDate = new Date(DateEnd); // Fecha de fin
   const currentDate = new Date(startDate);
@@ -70,8 +72,11 @@ export const groupCommentsByInterval = (objetc: Idea[], DateStart: Date, DateEnd
 
     if (key !== undefined) {
       groupedComments[key]?.push(ObjectItm);
+      if (create >= startDate && create <= endDate) {
+          dataFormat.push(ObjectItm);
+      }
     }
   });
 
-  return groupedComments;
+  return {groupedComments,dataFormat};
 };

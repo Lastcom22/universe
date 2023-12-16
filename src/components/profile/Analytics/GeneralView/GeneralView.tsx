@@ -43,7 +43,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
   }
 
 
-  const groupedComments = groupCommentsByInterval(ideass, DateStart, DateEnd);
+  const {groupedComments, dataFormat} = groupCommentsByInterval(ideass, DateStart, DateEnd);
 
   const labels = Object.keys(groupedComments);
 
@@ -55,7 +55,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     }
   });
 
-  
+  console.log(dataFormat)
 
   const dataValuesFiltered = dataIdeasTotal.filter((value) => value && value.length > 0);
 
