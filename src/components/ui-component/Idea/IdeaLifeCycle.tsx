@@ -21,7 +21,7 @@ const IdeaLifeCycle = ({ currentCycle, groupCycles, image, detailView, size, ava
   console.log(statusSize);
   return (
     <div className="my-3 flex items-center justify-between">
-      <div className={`${width ? 'w-1/4' : 'w-2/4'} ${detailView ? 'mr-3' : ''}`}>
+      <div className={`${width ? 'sm:w-1/4' : 'w-2/4'} ${detailView ? 'mr-3' : ''}`}>
         <div className={`${detailView ? `${avatarSize ?? 'h-12 w-12 py-2 '}` : 'h-8 w-8'} m-1 rounded-full`}>
           <img src={image || '/assets/images/StatusDefault.png'} alt="error" />
         </div>

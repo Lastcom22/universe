@@ -40,7 +40,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const commentFormRef = useRef<HTMLFormElement>(null);
 
   const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
-
+  
   const createComment = api.comment.create.useMutation();
 
   useEffect(() => {
@@ -94,7 +94,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
     };
     const isContribution = !!target.isContribution.value;
     const comment = target.comment.value;
-    if (comment){
+    if (comment) {
       setIsPosting(true);
       postComment({ comment, isContribution })
         .catch(() => console.error('refetch error'))
@@ -104,10 +104,11 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
           commentFormRef.current?.reset();
         });
     }
-    
   };
 
-  const countComments = idea.lifeCycleHistoric.filter(item => item.comment !== null).length;
+  const countComments = idea.lifeCycleHistoric.filter((item) => item.comment).length;
+
+
 
   return (
     <>
@@ -122,7 +123,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
               <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleChange} aria-label="lab API tabs example">
                   <Tab label="Comments" value="1" />
-                  {(idea.status?.contribute) && <Tab label="Contributions" value="2" />}
+                  {idea.status?.contribute && <Tab label="Contributions" value="2" />}
                 </TabList>
               </Box>
               <TabPanel value="1">
@@ -155,15 +156,18 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
           </div>
         </div>
       </div>
-      {idea.lifeCycleHistoric.length - 1 > 0 && (
+      {idea.lifeCycleHistoric.length > 0 && (
         <>
-          <div>
-            <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
-              {countComments} {t('comment-Expert')}
-            </h2>
-          </div>
+          {countComments > 0 && (
+            <div>
+              <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
+                {countComments} {t('comment-Expert')}
+              </h2>
+            </div>
+          )}
           <div>
             {idea.lifeCycleHistoric.map((comment, i) => {
+              console.log(comment);
               if (comment.comment) {
                 return (
                   <ViewCommentExpert

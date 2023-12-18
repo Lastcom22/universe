@@ -152,7 +152,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             updatedAt: s.idea.updatedAt.getTime(),
             userInteractions: s.idea.userInteractions.map((ui) => ({
               ...ui,
-              createdAt: ui.createdAt.getTime()
+              createdAt: ui.createdAt.getTime(),
+              updatedAt: ui.updatedAt.getTime()
             }))
           }
          
@@ -206,7 +207,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
           userInteractions: idea.userInteractions.map((ui) => ({
             ...ui,
-            createdAt: ui.createdAt.getTime()
+            createdAt: ui.createdAt.getTime(),
+            updatedAt: ui.updatedAt.getTime()
           }))
         }))
       }

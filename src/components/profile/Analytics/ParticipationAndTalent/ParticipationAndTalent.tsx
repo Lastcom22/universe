@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/restrict-template-expressions */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/restrict-plus-operands */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -6,31 +9,45 @@ import React from 'react';
 import { Divider } from '@mui/material';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
-import { PolarArea, Doughnut } from 'react-chartjs-2';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import { Doughnut } from 'react-chartjs-2';
 import TalentIndividual from './TalentIndividual';
 import Collaboration from './Collaboration';
 import { useTranslations } from 'next-intl';
+import { api } from '@/utils/api';
+import { type PropsAnalytic } from '../GeneralView/GeneralView';
 
-const ParticipationAndTalent = () => {
+
+const ParticipationAndTalent = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
+  const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
+
+  const { data: userRegister, isLoading: userRegisterLoading } = api.users.getAll.useQuery({
+    where: { createdAt: { gte: rawDateStar, lte: rawDateEnd } }
+  });
 
   ChartJS.register(...registerables);
+
 
   const centerTextPlugin = {
     id: 'centerText',
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    beforeDraw: (chart: { width: any; height: any; ctx: any }) => {
+    beforeDraw: (chart: {
+      [x: string]: any; width: any; height: any; ctx: any 
+}) => {
       const width = chart.width;
       const height = chart.height;
       const ctx = chart.ctx;
+
+      const data = chart.data.datasets[0].data;
+      const count = (data[0] / (data[0] + data[1])) * 100;
+
       ctx.restore();
       // Definir el tamaño de la fuente para el texto grande
       const fontSizeBig = (height / 120).toFixed(2);
       ctx.font = fontSizeBig + 'em sans-serif';
       ctx.textBaseline = 'middle';
       // Definir el texto grande y su posición
-      const textBig = '75%'; // El texto que quieres mostrar
+      const textBig = `${count}%` // El texto que quieres mostrar
       const textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
       const textYBig = height / 2 - 20; // Restar un poco para dejar espacio al texto pequeño
       // Dibujar el texto grande
@@ -39,7 +56,7 @@ const ParticipationAndTalent = () => {
       const fontSizeSmall = (height / 250).toFixed(2);
       ctx.font = fontSizeSmall + 'em sans-serif';
       // Definir el texto pequeño y su posición
-      const textSmall = '0/9'; // El texto que quieres mostrar
+      const textSmall = `${data[0]} / ${(data[0] + data[1])}`; // El texto que quieres mostrar
       const textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
       const textYSmall = height / 2 + 10; // Sumar un poco para dejar espacio al texto grande
       // Dibujar el texto pequeño
@@ -55,152 +72,111 @@ const ParticipationAndTalent = () => {
       }
     }
   };
-  const options = {
-    responsive: true,
-    scales: {
-      y: {
-        display: false
-      }
-    }
-  };
-  const dataDonut = {
-    labels: ['users', 'none'],
+
+
+  if (userActiveLoading || userRegisterLoading || !userRegister || !userActive) {
+    return <>....</>;
+  }
+
+  const UserToIdeas = userActive?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
+
+  const withIdeas = UserToIdeas && userActive && (UserToIdeas?.length / userActive?.length) * 100;
+
+  const confirmedUser = userRegister[0]?.filter((user) => user.confirmed).length;
+
+  //only Read
+
+  const userReadOnly = userActive
+    ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted)).filter((user)=> user.ideas.length === 0)
+   
+  const [totalOnlyRead, subtractionUser] = [userReadOnly.length, userActive.length - userReadOnly.length];
+
+//comments and vote
+
+const userCommentAnVote = userActive
+?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted)).filter((user)=> user.user.ideas.length === 0)
+
+console.log(userCommentAnVote)
+
+const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVote.length, userActive.length - userCommentAnVote.length];
+
+  const dataDonutReadOnly = {
+    labels: ['users', 'rest'],
     datasets: [
       {
-        data: [70, 30],
+        data: [totalOnlyRead, subtractionUser],
         backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
         borderWidth: 2
       }
     ]
   };
 
-  const data = {
-    labels: [ t('CreativeCapacity'), t('Thoughts'), t('PotentialUtility')],
+  const dataDonutCommentOrVote = {
+    labels: ['users', 'rest'],
     datasets: [
       {
-        label: t('CreativeCapacity'),
-        data: [5, 0, 0],
-        fill: true,
-        backgroundColor: ['rgb(228,166,166, 0.4)', 'rgb(182,209,171, 0.4)', 'rgb(162,185,231, 0.2)'],
-        borderColor: 'rgb(228,166,166)'
-      },
-      {
-        label: t('Thoughts'),
-        data: [0, 0, 0],
-        fill: true,
-        backgroundColor: 'rgb(182,209,171, 0.2)',
-        borderColor: 'rgb(182,209,171)'
-      },
-      {
-        label: t('PotentialUtility'),
-        data: [0, 0, 5],
-        fill: true,
-        backgroundColor: 'rgb(162,185,231, 0.2)',
-        borderColor: 'rgb(162,185,231)'
+        data: [totalOnlyCommentAnVote, subtractionUserCommentAnVote],
+        backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
+        borderWidth: 2
       }
     ]
-  };
+  }
+
+  const dataDonutWithIdeas = {
+    labels: ['users', 'rest'],
+    datasets: [
+      {
+        data: [UserToIdeas.length, userActive.length - UserToIdeas.length],
+        backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
+        borderWidth: 2
+      }
+    ]
+  }
   return (
     <div>
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
         <CardGeneral
-          counter={0}
+          counter={userActive?.length ?? 0}
           tooltip={t('tooltiCard1')}
           icon={true}
-          info={t('infoCard1')}
+          info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas || 0}${t('infoCard1')}`}
           title={t('titleCard1')}
         />
         <CardGeneral
-          counter={2}
-          info={t('infoCard2')}
-          link="/"
-          textLink={t('textCrad2')}
+          counter={userRegister[0]?.length ?? 0}
+          info={userRegister[0]?.length > 0 ? `${(confirmedUser / userRegister[0]?.length) * 100}${t('userConfirmad')}` : t('infoCard2')}
+          url="/contests"
+          link={userRegister[0]?.length === 0 ? '/' : undefined}
+          textLink={userRegister[0]?.length === 0 ? t('textCrad2') : undefined}
           title={t('titleCard2')}
         />
       </div>
 
       <Divider />
-
-      <div className="my-9">
-        <div className="flex items-center justify-between">
-          <h3>{t('CommunityTalent')}</h3>
-          <div className="flex w-2/4 space-x-4">
-            <SelectWithTitle
-              label={t('Departament')}
-              required={false}
-              onChange={(val) => console.log('Seleccionado:', val)}
-              className="flex-grow rounded-md border-2 focus:outline-none"
-              id="Department-select"
-              options={[]}
-            />
-            <SelectWithTitle
-              label={t('city')}
-              required={false}
-              onChange={(val) => console.log('Seleccionado:', val)}
-              className="flex-grow rounded-md border-2 focus:outline-none"
-              id="City-select"
-              options={[]}
-            />
-          </div>
-        </div>
-        <div>
-          <h5>{t('IndependentTimePeriod')}</h5>
-          <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <div className="h-[auto] w-full md:w-[400px] lg:w-[300px]">
-              <PolarArea options={options} data={data} />
-              <div className="text-center">
-                <h5 className="font-thin">{t('Creativity')}</h5>
-              </div>
-              <div className="mt-3 border border-gray-300 p-2 text-xs">
-               {t('textInfo')}
-              </div>
-            </div>
-            <div className="h-[auto] w-full md:w-[400px] lg:w-[300px]">
-              <PolarArea options={options} data={data} />
-              <div className="text-center">
-                <h5 className="font-thin">{t('Collaboration')}</h5>
-              </div>
-              <div className="mt-3 border border-gray-300 p-2 text-xs">
-                {t('textInfoColaboration')}
-              </div>
-            </div>
-            <div className="h-[auto] w-full md:w-[400px] lg:w-[300px]">
-              <PolarArea options={options} data={data} />
-              <div className="text-center">
-                <h5 className="font-thin">{t('Entrepreneurship')}</h5>
-              </div>
-              <div className="mt-3 border border-gray-300 p-2 text-xs">
-                {t('textinfoEntrepre')}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <Divider />
-      <h3 className='mt-9'>{t('Engagement')}</h3>
+      <h3 className="mt-9">{t('Engagement')}</h3>
       <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
         <div className="rounded-lg border border-gray-300 p-9">
-          <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
-          <h4 className='text-gray-500 my-3 text-center'>{t('UserEngagement')}</h4>
+          <Doughnut options={optionDonnut} data={dataDonutReadOnly} plugins={[centerTextPlugin]} />
+          <h4 className="my-3 text-center text-gray-500">{t('UserEngagement')}</h4>
         </div>
 
         <div className="rounded-lg border border-gray-300 p-9">
-          <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
-          <h4 className='text-gray-500 my-3 text-center'>{t('donnut2')}</h4>
+          <Doughnut options={optionDonnut} data={dataDonutCommentOrVote} plugins={[centerTextPlugin]} />
+          <h4 className="my-3 text-center text-gray-500">{t('donnut2')}</h4>
         </div>
 
         <div className="rounded-lg border border-gray-300 p-9">
-          <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
-          <h4 className='text-gray-500 my-3 text-center'>{t('donnut3')}</h4>
+          <Doughnut options={optionDonnut} data={dataDonutWithIdeas} plugins={[centerTextPlugin]} />
+          <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
         </div>
       </div>
       <Divider />
-      <div className='my-9'>
-        <TalentIndividual />
+      <div className="my-9">
+        <TalentIndividual rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
       </div>
-      <Divider className='my-9' />
+      <Divider className="my-9" />
       <div>
-      <Collaboration />
+        <Collaboration />
       </div>
     </div>
   );

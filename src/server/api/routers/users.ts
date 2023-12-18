@@ -250,6 +250,122 @@ export const usersRouter = createTRPCRouter({
     return usersWithIdeas;
   }),
 
+  userToKarma: protectedProcedure.input(
+    z
+      .object({
+        gte: z.string().optional(),
+        lte: z.string().optional() 
+      })
+      .optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const usersActives = await ctx.prisma.user.findMany({
+      where: {
+       karmaHistoric: {
+        some: {
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        }
+       }
+      },
+      include: {
+        karmaHistoric: {
+          include: {
+            karma: true
+          }
+        },
+        details: {
+          include: {
+            cities: {
+              include: {
+                Countries: true
+              }
+            }
+          }
+        }
+      }
+
+    });
+
+    return usersActives;
+  }),
+
+  userActive: protectedProcedure.input(
+    z
+      .object({
+        gte: z.string().optional(),
+        lte: z.string().optional() 
+      })
+      .optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const usersActives = await ctx.prisma.user.findMany({
+      where: {
+        OR: [
+          {
+            IdeaToUser: {
+              some: {
+                AND: [
+                  {
+                    OR: [
+                      { hasVoted: true },
+                      { hasView: true },
+                      { comment: true }
+                    ]
+                  },
+                  {
+                    updatedAt: {
+                      gte: input?.gte,
+                      lte: input?.lte
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            AND: [
+              {
+                ideas: {
+                  some: {
+                    AND: [
+                      { active: true },
+                      {
+                        createdAt: {
+                          gte: input?.gte,
+                          lte: input?.lte
+                        }
+                      },
+                      { state: 'PUBLISHED' }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      include: {
+        ideas: true,
+        IdeaToUser: {
+          include: {
+            user: {
+              include: {
+                ideas: true
+              }
+            }
+          }
+        },
+      }
+
+    });
+
+    return usersActives;
+  }),
+
   addPoints: protectedProcedure.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
     const { id, type } = input;
     return ctx.prisma.$transaction(async (tx) => {
