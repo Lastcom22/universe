@@ -469,6 +469,60 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
+  getIdeasWithContributor: protectedProcedure
+  .input(
+    z.object({
+      gte: z.string().optional(),
+      lte: z.string().optional()
+    }).optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const ideasWithContributor = await ctx.prisma.idea.findMany({
+      where: {
+        createdAt: {
+          gte: input?.gte,
+          lte: input?.lte
+        }
+      },
+      include: {
+        contributor: true
+      }
+    });
+
+    const ideasWithinDateRangeWithContributor = ideasWithContributor.filter(
+      idea => idea.contributor.length > 0
+    );
+
+    return ideasWithinDateRangeWithContributor;
+  }),
+
+  getAutorsWithIdeas: protectedProcedure
+  .input(
+    z.object({
+      gte: z.string().optional(),
+      lte: z.string().optional()
+    }).optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const ideasWithinDateRange = await ctx.prisma.idea.findMany({
+      where: {
+        createdAt: {
+          gte: input?.gte,
+          lte: input?.lte
+        }
+      },
+      include: {
+        authors: true
+      }
+    });
+
+    const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter(
+      idea => idea.authors.length > 1
+    );
+
+    return ideasWithinDateRangeWithMultipleAuthors;
+  }),
+  
   create: protectedProcedure
     .input(
       z.object({

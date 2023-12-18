@@ -18,6 +18,27 @@ export const commentRouter = createTRPCRouter({
       }
     });
   }),
+  getAllAnalytics: protectedProcedure.input(
+    z.object({
+      gte: z.string().optional(),
+      lte: z.string().optional()
+    }).optional()
+  )
+  .query(({ ctx, input }) => {
+    return ctx.prisma.comment.findMany({
+      where: {
+        active: true,
+        createdAt: {
+          gte: input?.gte,
+          lte: input?.lte
+        }
+      },
+      include: {
+        idea: true,
+        user: true
+      }
+    });
+  }),
   getCommentsIdea: protectedProcedure
     .input(z.object({ ideaId: z.string(), offset: z.number().optional(), take: z.number().optional() }))
     .query(({ ctx, input }) => {

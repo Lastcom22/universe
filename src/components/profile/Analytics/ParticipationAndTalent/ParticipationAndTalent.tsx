@@ -176,7 +176,7 @@ const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVot
       </div>
       <Divider className="my-9" />
       <div>
-        <Collaboration />
+        <Collaboration rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
       </div>
     </div>
   );
