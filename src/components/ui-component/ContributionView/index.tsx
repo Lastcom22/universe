@@ -117,11 +117,11 @@ const ContributionView = ({ comment, userId }: Props) => {
                 </>
               )}
               {comment.userId === userId ? (
+                 <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
                 <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
-              ) : (
-                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
-                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
                 </p>
+              ) : (
+                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
               )}
             </div>
           </div>

@@ -1085,7 +1085,7 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        if (input.statusId) {
+        if (input.statusId && oldIdea) {
           if (oldIdea?.statusId === input.statusId) {
             if (DatalifeCycleHistoric) {
               await tx.lifeCycleHistoric.update({
@@ -1098,6 +1098,14 @@ export const ideasRouter = createTRPCRouter({
               });
             }
           } else {
+            await tx.idea.update({
+              where: {
+                id: oldIdea?.id,
+              },
+              data: {
+                totalComments: oldIdea.totalComments + 1
+              }
+            })
             await tx.lifeCycleHistoric.create({
               data: {
                 userId: ctx.session.user.id,
@@ -1111,6 +1119,7 @@ export const ideasRouter = createTRPCRouter({
               tx: tx,
               notificationCodes: [NotificationCode.ChangeLifeCycleInIdea],
               objectId: input.id,
+              comment: input.Comment,
               usersID: [oldIdea?.createdById ?? ''],
               objectType: 'idea'
             });

@@ -40,7 +40,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const commentFormRef = useRef<HTMLFormElement>(null);
 
   const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
-
+  
   const createComment = api.comment.create.useMutation();
 
   useEffect(() => {
@@ -107,6 +107,8 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   };
 
   const countComments = idea.lifeCycleHistoric.filter((item) => item.comment).length;
+
+
 
   return (
     <>

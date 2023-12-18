@@ -40,6 +40,7 @@ const replaceNotificationInfo = ({
   objectName,
   secondObjectName,
   secondObjectId,
+  comment,
   defaultText,
   nameServer,
   defaultEmailText,
@@ -51,6 +52,7 @@ const replaceNotificationInfo = ({
   objectName?: string;
   userName?: string;
   defaultText: string;
+  comment?: string,
   secondObjectName?: string,
   nameServer?: string,
   secondObjectId?: string,
@@ -65,7 +67,8 @@ const replaceNotificationInfo = ({
       { initial: '%title', final: objectName },
       { initial: '%user', final: userName },
       { initial: '%secondTitle', final: secondObjectName },
-      { initial: '%server', final: nameServer}
+      { initial: '%server', final: nameServer},
+      { initial: '%comment', final: comment}
     ])
   );
 };
@@ -75,6 +78,7 @@ const createNotificationSending = async ({
   notification,
   objectId,
   objectType,
+  comment,
   secondObjectId,
   secondObjectType,
   sendDate,
@@ -86,6 +90,7 @@ const createNotificationSending = async ({
   objectId?: string;
   secondObjectId?: string;
   secondObjectType?: string;
+  comment?: string,
   objectType?: string;
   sendDate: Date;
   users: UserNotificatios[];
@@ -113,6 +118,7 @@ const createNotificationSending = async ({
           userName: `<b>${ofUser?.name ?? ''}</b>`,
           objectName: `<b>${objectType ?? ''}</b>`,
           nameServer: hostname,
+          comment: comment,
 
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -178,6 +184,7 @@ const createNotificationSending = async ({
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
           nameServer: hostname,
+          comment: comment,
           defaultSubject: notInfo?.defaultSubject ?? '',
           defaultLink: notInfo?.defaultLink ?? ''
         });
@@ -205,6 +212,7 @@ const createNotificationSending = async ({
         secondObjectName: `<b>${Resultsecond[secondObjectTypeToLanguage.field]! as string ?? secondObjectType}</b>`,
         defaultText: notInfo?.defaultText ?? '',
         nameServer: hostname,
+        comment: comment,
         defaultEmailText: notInfo?.defaultEmailText ?? '',
         defaultSubject: notInfo?.defaultSubject ?? '',
         defaultLink: notInfo?.defaultLink ?? ''
@@ -233,6 +241,7 @@ const createNotification = async ({
   tx,
   notificationCodes,
   objectId,
+  comment,
   secondObjectId,
   secondObjectType,
   objectType,
@@ -245,6 +254,7 @@ const createNotification = async ({
   notificationCodes?: NotificationCode[];
   objectId?: string;
   objectType?: string;
+  comment?: string;
   ofUsers?: string;
   secondObjectId?: string;
   secondObjectType?: string;
@@ -289,6 +299,7 @@ const createNotification = async ({
       objectType: objectType,
       secondObjectType: secondObjectType,
       secondObjectId: secondObjectId,
+      comment: comment,
 
       users: NewUsers,
       ofUser: ofUser,
@@ -323,6 +334,8 @@ const createNotification = async ({
         secondObjectType: secondObjectType,
         objectType: objectType,
         users: AllUsers,
+        comment: comment,
+
         ofUser: ofUser,
         sendDate: sendingDate ?? sendDateDefault
       });
@@ -335,6 +348,8 @@ const createNotification = async ({
         secondObjectId: secondObjectId,
         secondObjectType: secondObjectType,
         objectType: objectType,
+        comment: comment,
+
         users: NewUsers,
         ofUser: ofUser,
         sendDate: sendingDate ?? sendDateDefault
