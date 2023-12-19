@@ -65,6 +65,13 @@ export const ideaToUserRouter = createTRPCRouter({
           }
         })
 
+        await tx.historicVoted.createMany({
+          data: {
+            ideaId: id,
+            userId: userId
+          }
+        })
+
         await tx.ideaSubscription.upsert({
           create: {
             userId: userId,

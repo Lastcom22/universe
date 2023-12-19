@@ -106,6 +106,32 @@ export const roomRouter = createTRPCRouter({
         ctx.prisma.room.count()
       ]);
     }),
+
+    getRoomAnalyticsActive: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.room.findMany({
+        where: {
+          active: true,
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          ideas: true,
+          roomInfo: true,
+        }
+      });
+    }),
+
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.room.findUniqueOrThrow({
       where: {

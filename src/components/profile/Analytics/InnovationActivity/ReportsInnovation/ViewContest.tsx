@@ -14,6 +14,7 @@ import React from 'react';
 import { IconButton, Menu, MenuItem } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
@@ -25,9 +26,45 @@ import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
+import { rawFormat } from '@/utils/dates/rawFormat';
+import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 
-const ViewContest = () => {
+type PropsAnalytic = {
+  dateStart: string;
+  dateEnd: string;
+  rawDateStar?: string;
+  rawDateEnd?: string;
+  id?: string;
+};
+
+const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalytic & WithLanguageProps ) => {
   const t = useTranslations('Analytics.InnovationActivity');
+  const LangId = getLanguageId();
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  const { data: dataContest, isLoading: isLoadingContest } = api.contest.getContestAnalytics.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd,
+    id: id ?? ''
+  });
+
+  
+  const dateStartContest = rawFormat(dataContest?.startDate as unknown as string ?? '')
+  const dateEndContest = rawFormat(dataContest?.endDate as unknown as string ?? '')
+
+
+
+  const filteredObjectsContest = dataContest?.ideas.filter(obj =>
+    new Date(obj.idea.createdAt) >= new Date(rawDateStar ?? '') && new Date(obj.idea.createdAt) <= new Date(rawDateEnd ?? '')
+  );
+
+  const totalInfo = filteredObjectsContest?.reduce(
+    (acc, elem) => {
+      return { views: acc.views + elem.idea?.totalViews ?? 0, comments: acc.comments + elem.idea?.totalComments ?? 0, voted: acc.voted + elem.idea?.totalVotes ?? 0 };
+    },
+    { views: 0, comments: 0, voted: 0 }
+  );
+
 
   const { data: usersData, isLoading } = api.users.getAll.useQuery();
 
@@ -53,6 +90,18 @@ const ViewContest = () => {
     console.log(selectedRow?.id);
   };
 
+  const ideasInContest = dataContest?.ideas.map((idea)=> idea.idea)
+
+  if(isLoadingContest || !ideasInContest) return <>...</>
+
+
+  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(ideasInContest, new Date(dateStartContest), new Date(dateEndContest))
+
+  const labels = Object.keys(ideas);
+
+  const dataValues = labels.map((label) => ideas[label]?.length || 0);
+
+
   const options = {
     responsive: true,
     scales: {
@@ -63,11 +112,11 @@ const ViewContest = () => {
     }
   };
   const data = {
-    labels: [0, 1, 3, 4],
+    labels: labels,
     datasets: [
       {
         label: 'Usuarios',
-        data: [2, 1, 5, 4],
+        data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)'
@@ -123,18 +172,18 @@ const ViewContest = () => {
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
-          Test concurso Demos *name*
+        {dataContest?.contestInfo.find((lan)=> lan.languageId === LangId)?.title ?? dataContest?.contestInfo[0]?.title ?? ''}
           <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
-          <h5>Desde el 13/10/2021 hasta 31/10/2023</h5>
+          <h5>{`${t('from')} ${formatter.format(dataContest?.startDate)} ${t('until')} ${formatter.format(dataContest?.endDate)}`}</h5>
         </h3>
       </div>
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
-          <CardGeneral counter={5} title={t('CardTitle1')} />
-          <CardGeneral counter={5} title={t('CardTitle2')} />
-          <CardGeneral counter={5} title={t('CardTitle3')} />
-          <CardGeneral counter={5} title={t('CardTitle4')} />
-          <CardGeneral counter={5} title={t('CardTitle5')} />
+          <CardGeneral counter={dataContest?.ideas.length ?? 0} title={t('CardTitle3')} />
+          <CardGeneral counter={filteredObjectsContest?.length ?? 0} title={ t('CardTitle1')} />
+          <CardGeneral counter={totalInfo?.views ?? 0} title={t('CardTitle2')} />
+          <CardGeneral counter={totalInfo?.comments ?? 0} title={t('CardTitle4')} />
+          <CardGeneral counter={totalInfo?.voted ?? 0} title={t('CardTitle5')} />
           <CardGeneral counter={5} title={t('CardTitle6')} />
         </div>
 
@@ -216,4 +265,4 @@ const ViewContest = () => {
   );
 };
 
-export default ViewContest;
+export default withLanguage(ViewContest);

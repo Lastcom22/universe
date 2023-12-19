@@ -8,7 +8,7 @@
 /* eslint-disable prefer-const */
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
-import { Bar } from 'react-chartjs-2';
+import { Line } from 'react-chartjs-2';
 import Chip from '@mui/material/Chip';
 import React from 'react';
 import { IconButton, Menu, MenuItem } from '@mui/material';
@@ -25,9 +25,31 @@ import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
+import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 
-const ViewCategory = () => {
+type PropsAnalytic = {
+  dateStart: string;
+  dateEnd: string;
+  rawDateStar?: string;
+  rawDateEnd?: string;
+  id?: string;
+};
+
+const ViewCategory = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id }: PropsAnalytic ) => {
   const t = useTranslations('Analytics.InnovationActivity');
+
+  const dateStartWithTime = `${dateStart}T00:00:00`;
+  const DateEnd = new Date(`${dateEnd}T23:59:59`);
+
+  const DateStart = new Date(dateStartWithTime);
+
+  const { data: dataIdea, isLoading: isLoadingIdea } = api.category.getCategoryAnalytics.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd,
+    id: id ?? ''
+  });
+
+
 
   const { data: usersData, isLoading } = api.users.getAll.useQuery();
 
@@ -53,6 +75,16 @@ const ViewCategory = () => {
     console.log(selectedRow?.id);
   };
 
+
+  if (isLoading || isLoadingIdea || !dataIdea || !dataIdea.ideas) {return <>....</>}
+
+
+  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(dataIdea?.ideas, DateStart, DateEnd)
+
+  const labels = Object.keys(ideas);
+
+  const dataValues = labels.map((label) => ideas[label]?.length || 0);
+
   const options = {
     responsive: true,
     scales: {
@@ -63,11 +95,11 @@ const ViewCategory = () => {
     }
   };
   const data = {
-    labels: [0, 1, 3, 4],
+    labels: labels,
     datasets: [
       {
-        label: 'Usuarios',
-        data: [2, 1, 5, 4],
+        label: `${t('ideasRange')} ${t(interval ?? 'years')}`,
+        data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)'
@@ -78,20 +110,19 @@ const ViewCategory = () => {
   return (
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
-        <h3>
-          Test Category *name*
-          <Chip label="Category" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
-          <h5>Desde el 13/10/2021 hasta 31/10/2023</h5>
+        <h3 className='flex gap-4'>
+          {dataIdea?.name}
+          <Chip label="Category" sx={{ backgroundColor: '#777777', color: 'white' }} />
         </h3>
       </div>
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1">
-          <CardGeneral counter={5} title={t('CardTitle3')} />
+          <CardGeneral counter={dataIdea?.ideas.length ?? 0} title={t('CardTitle3')} />
         </div>
 
         <div className="my-16">
           <h4>{t('ideasCategory')}</h4>
-          <Bar options={options} data={data} />
+          <Line options={options} data={data} />
         </div>
 
         <div className="my-16">
@@ -102,14 +133,13 @@ const ViewCategory = () => {
                 <TableRow>
                   <TableCell>{t('user')}</TableCell>
                   <TableCell align="right">
-                    {t('karma')} {' '}
+                    {t('karma')}{' '}
                     <Tooltip title={t('tooltipTabKarma')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
                   </TableCell>
                   <TableCell align="right"> {t('origins')} </TableCell>
                   <TableCell align="right">
-
                     <Tooltip title={t('tooltipTabtank')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>

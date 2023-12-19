@@ -479,6 +479,8 @@ export const ideasRouter = createTRPCRouter({
   .query(async ({ ctx, input }) => {
     const ideasWithContributor = await ctx.prisma.idea.findMany({
       where: {
+        active: true,
+        state: 'PUBLISHED',
         createdAt: {
           gte: input?.gte,
           lte: input?.lte
@@ -496,6 +498,37 @@ export const ideasRouter = createTRPCRouter({
     return ideasWithinDateRangeWithContributor;
   }),
 
+  getIdeasOutOfActivity: protectedProcedure
+  .input(
+    z.object({
+      gte: z.string().optional(),
+      lte: z.string().optional()
+    }).optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const ideasOutOfActivityRange = await ctx.prisma.idea.findMany({
+      where: {
+        active: true,
+        state: 'PUBLISHED',
+        createdAt: {
+          gte: input?.gte,
+          lte: input?.lte
+        }
+      },
+      include: {
+        Room: true,
+        ideaToContest: true,
+        ideaInfo: true
+      }
+    });
+
+    const ideasOutOfActivity = ideasOutOfActivityRange.filter(
+      idea => !idea.roomId && idea.ideaToContest.length <= 0
+    );
+
+    return ideasOutOfActivity;
+  }),
+
   getAutorsWithIdeas: protectedProcedure
   .input(
     z.object({
@@ -506,6 +539,8 @@ export const ideasRouter = createTRPCRouter({
   .query(async ({ ctx, input }) => {
     const ideasWithinDateRange = await ctx.prisma.idea.findMany({
       where: {
+        active: true,
+        state: 'PUBLISHED',
         createdAt: {
           gte: input?.gte,
           lte: input?.lte

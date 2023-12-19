@@ -11,15 +11,20 @@ import { Line } from 'react-chartjs-2';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import type { Comment } from '@prisma/client';
 import { useTranslations } from 'next-intl';
-import {type PropsAnalytic } from './TalentIndividual';
-import { groupCommentsByInterval } from '@/utils/intervalDate/analyticDate';
+import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
+import { type PropsAnalytic } from '../GeneralView/GeneralView';
 
 interface GroupedComments {
   [key: string]: Comment[];
 }
 
-const Collaboration = ({ rawDateStar, rawDateEnd }: PropsAnalytic)  => {
+const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
+
+  const { data: historicVoted, isLoading: isLoadingVoted } = api.historicVoted.getAll.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
 
   const { data: ideasWithMultipleAuthors, isLoading: isLoadingIdeasWithMultipleAuthors } = api.ideas.getAutorsWithIdeas.useQuery({
     gte: rawDateStar,
@@ -33,33 +38,39 @@ const Collaboration = ({ rawDateStar, rawDateEnd }: PropsAnalytic)  => {
 
   ChartJS.register(...registerables);
 
-  const DateEnd = new Date();
-  const DateStart = new Date();
-  DateStart.setMonth(DateStart.getMonth() - 1);
+  const dateStartWithTime = `${dateStart}T00:00:00`;
+  const DateEnd = new Date(`${dateEnd}T23:59:59`);
+
+  const DateStart = new Date(dateStartWithTime);
 
   const { data: commentsData, isLoading: commentsIsLoading } = api.comment.getAllAnalytics.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd
   });
 
-  if (commentsIsLoading || !commentsData || isLoadingIdeasWithContributor) {
+  if (commentsIsLoading || !commentsData || isLoadingIdeasWithContributor || isLoadingVoted || !historicVoted) {
     return <>....</>;
   }
 
-  const OnlyComments = commentsData.filter((comm)=> !comm.isContribution)
+  const OnlyComments = commentsData.filter((comm) => !comm.isContribution);
 
-  const allOnlyContubutions = commentsData.filter((contri)=> contri.isContribution)
+  const allOnlyContubutions = commentsData.filter((contri) => contri.isContribution);
 
-  const contributionAccept = allOnlyContubutions.filter((accept) => accept.accepted)
+  const contributionAccept = allOnlyContubutions.filter((accept) => accept.accepted);
 
+  const { ObjetsItems, dataFormat, interval }: { ObjetsItems: GroupedComments; dataFormat: Comment[]; interval: string } =
+    groupObjetsByInterval(OnlyComments, DateStart, DateEnd) as { ObjetsItems: GroupedComments; dataFormat: Comment[]; interval: string };
 
-// @ts-ignore
-const {groupedComments, dataFormat}: {groupedComments: GroupedComments,dataFormat: Comment[]} = groupCommentsByInterval(OnlyComments, DateStart, DateEnd);
+  const { ObjetsItems: VotedData }: { ObjetsItems: GroupedComments } = groupObjetsByInterval(historicVoted, DateStart, DateEnd) as {
+    ObjetsItems: GroupedComments;
+  };
 
-  console.log(groupedComments);
+  const labelsVoted = Object.keys(VotedData);
 
-  const labels = Object.keys(groupedComments);
-  const dataValues = labels.map((label) => groupedComments[label]?.length || 0);
+  const labels = Object.keys(ObjetsItems);
+  const dataValues = labels.map((label) => ObjetsItems[label]?.length || 0);
+
+  const dataValuesVoted = labelsVoted.map((label) => VotedData[label]?.length || 0);
 
   const options = {
     responsive: true,
@@ -74,26 +85,25 @@ const {groupedComments, dataFormat}: {groupedComments: GroupedComments,dataForma
     labels: labels,
     datasets: [
       {
-        label: `Commentarios por `,
+        label: `${t('commentsByTime')} ${t(interval ?? 'years')}`,
         data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)'
       },
       {
-        label: "like", 
-        data: [0], 
-        fill: false, 
-        backgroundColor: "rgba(255, 99, 132, 0.2)",
-        borderColor: "rgba(255, 99, 132, 1)" 
+        label: `${t('likesByTime')} ${t(interval ?? 'years')}`,
+        data: dataValuesVoted,
+        fill: false,
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        borderColor: 'rgba(255, 99, 132, 1)'
       }
     ]
   };
 
-  if(isLoadingIdeasWithMultipleAuthors){
-    <>....</>
+  if (isLoadingIdeasWithMultipleAuthors) {
+    <>....</>;
   }
-
 
   return (
     <div className="my-9">
@@ -109,7 +119,7 @@ const {groupedComments, dataFormat}: {groupedComments: GroupedComments,dataForma
           title={t('titlecard5')}
         />
         <CardGeneral counter={ideasWithContributor?.length ?? 0} icon={false} title={t('titleCard6')} />
-        <CardGeneral counter={2} icon={false} title={t('titleCard7')} />
+        <CardGeneral counter={historicVoted.length ?? 0} icon={false} title={t('titleCard7')} />
       </div>
       <div className="mt-14">
         <Line options={options} data={data} />

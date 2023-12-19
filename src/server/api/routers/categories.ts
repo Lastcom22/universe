@@ -2,15 +2,70 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const categoryRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.category.findMany({
-      include: {
-        ideas: true,
-        users: true,
-        contests: true
-      }
-    });
-  }),
+  getAll: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.category.findMany({
+        where: {
+          active: true,
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          ideas: true,
+          users: true,
+          contests: true
+        }
+      });
+    }),
+
+  getCategoryAnalytics: protectedProcedure
+    .input(
+      z
+        .object({
+          id: z.string(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.category.findUnique({
+        where: {
+          id: input?.id
+        },
+        include: {
+          ideas: {
+            where: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            },
+            include: {
+              ideaInfo: true,
+              ideaToContest: true,
+              status:{
+                include:{
+                  LifeCycleGroup: true
+                }
+              }
+            }
+          },
+          users: true,
+          contests: true
+        }
+      });
+    }),
   create: protectedProcedure
     .input(
       z.object({
@@ -78,7 +133,7 @@ export const categoryRouter = createTRPCRouter({
           contestExclusive: input.contestExclusive,
           roomExclusive: input.roomExclusive,
           selectable: input.selectable,
-          ...(input?.image ? { image: input?.image}: {}),
+          ...(input?.image ? { image: input?.image } : {})
         },
         where: {
           id: input.id

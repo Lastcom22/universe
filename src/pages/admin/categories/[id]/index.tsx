@@ -11,7 +11,7 @@ import type { Category } from '@prisma/client';
 import AdminViewCategory from '@/components/admin/categories/view';
 
 function Page({ category }: { category: Category }) {
-  return (<AdminViewCategory category={category} />);
+  return <AdminViewCategory category={category} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -48,7 +48,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      category
+      category: {
+        ...category,
+        createdAt: category.createdAt.getTime()
+      }
     }
   };
 }

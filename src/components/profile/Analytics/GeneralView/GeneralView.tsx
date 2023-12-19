@@ -11,10 +11,10 @@ import { Line } from 'react-chartjs-2';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
-import { groupCommentsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
+import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
 import { type Idea } from '@prisma/client';
 
-interface GroupedComments {
+interface typeObjetsItems {
   [key: string]: Idea[];
 }
 
@@ -47,14 +47,13 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     return <>.....</>;
   }
 
-  // @ts-ignore
-  const { groupedComments, dataFormat }: { groupedComments: GroupedComments; dataFormat: DataFormatItemIdea[] } = groupCommentsByInterval(
+  const { ObjetsItems, dataFormat, interval }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } = groupObjetsByInterval(
     ideass,
     DateStart,
     DateEnd
-  );
-
-  const labels = Object.keys(groupedComments);
+  ) as { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string };
+  
+  const labels = Object.keys(ObjetsItems);
 
   const IdeasEvolved = dataFormat.filter((ideas) => ideas.status.LifeCycleGroup.order > 0);
 
@@ -64,7 +63,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   const ideasToContest = dataFormat.filter((ideas) => ideas.ideaToContest.length > 0);
 
-  const dataValues = labels.map((label) => groupedComments[label]?.length || 0);
+  const dataValues = labels.map((label) => ObjetsItems[label]?.length || 0);
 
   ChartJS.register(...registerables);
   const options = {
@@ -80,7 +79,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     labels: labels,
     datasets: [
       {
-        label: t('Ideas'),
+        label: `${t('Ideas')} ${t(interval ?? 'years')}`,
         data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',

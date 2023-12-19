@@ -164,10 +164,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
+
   return {
     props: {
       messages,
-      categories
+      categories: categories.map((c) => ({
+        ...c,
+        createdAt: c.createdAt.getTime()
+      }))
     }
   };
 }
