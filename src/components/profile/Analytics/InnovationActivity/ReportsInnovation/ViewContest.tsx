@@ -37,7 +37,11 @@ type PropsAnalytic = {
   id?: string;
 };
 
-const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalytic & WithLanguageProps ) => {
+interface IdeasPorCategoria {
+  [categoryId: string]: number;
+}
+
+const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalytic & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
   const LangId = getLanguageId();
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
@@ -48,23 +52,29 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     id: id ?? ''
   });
 
-  
-  const dateStartContest = rawFormat(dataContest?.startDate as unknown as string ?? '')
-  const dateEndContest = rawFormat(dataContest?.endDate as unknown as string ?? '')
+  const { data: possibleUser, isLoading: isLoadingPossibleUser } = api.users.userToContest.useQuery({
+    idContest: id,
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
 
+  const dateStartContest = rawFormat((dataContest?.startDate as unknown as string) ?? '');
+  const dateEndContest = rawFormat((dataContest?.endDate as unknown as string) ?? '');
 
-
-  const filteredObjectsContest = dataContest?.ideas.filter(obj =>
-    new Date(obj.idea.createdAt) >= new Date(rawDateStar ?? '') && new Date(obj.idea.createdAt) <= new Date(rawDateEnd ?? '')
+  const filteredObjectsContest = dataContest?.ideas.filter(
+    (obj) => new Date(obj.idea.createdAt) >= new Date(rawDateStar ?? '') && new Date(obj.idea.createdAt) <= new Date(rawDateEnd ?? '')
   );
 
   const totalInfo = filteredObjectsContest?.reduce(
     (acc, elem) => {
-      return { views: acc.views + elem.idea?.totalViews ?? 0, comments: acc.comments + elem.idea?.totalComments ?? 0, voted: acc.voted + elem.idea?.totalVotes ?? 0 };
+      return {
+        views: acc.views + elem.idea?.totalViews ?? 0,
+        comments: acc.comments + elem.idea?.totalComments ?? 0,
+        voted: acc.voted + elem.idea?.totalVotes ?? 0
+      };
     },
     { views: 0, comments: 0, voted: 0 }
   );
-
 
   const { data: usersData, isLoading } = api.users.getAll.useQuery();
 
@@ -90,18 +100,44 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     console.log(selectedRow?.id);
   };
 
-  const ideasInContest = dataContest?.ideas.map((idea)=> idea.idea)
+  const ideasInContest = dataContest?.ideas.map((idea) => idea.idea);
 
-  if(isLoadingContest || !ideasInContest) return <>...</>
+  if (isLoadingContest || !ideasInContest || isLoadingPossibleUser || !possibleUser) return <>...</>;
 
-
-  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(ideasInContest, new Date(dateStartContest), new Date(dateEndContest))
+  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(ideasInContest, new Date(dateStartContest), new Date(dateEndContest));
 
   const labels = Object.keys(ideas);
 
   const dataValues = labels.map((label) => ideas[label]?.length || 0);
 
+  const ideasPorCategoria: IdeasPorCategoria = {};
 
+  ideasInContest.forEach((idea) => {
+    const categoryId = idea.categoryId;
+    if (!ideasPorCategoria[categoryId]) {
+      ideasPorCategoria[categoryId] = 1;
+    } else {
+      ideasPorCategoria[categoryId]++;
+    }
+  });
+
+  //users index
+
+  const UserToIdeas = possibleUser?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
+
+  const userReadOnly = possibleUser
+    ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted))
+    .filter((user) => user.ideas.length === 0);
+
+  const [totalOnlyRead, subtractionUser] = [userReadOnly.length, possibleUser.length - userReadOnly.length];
+
+  const userCommentAnVote = possibleUser
+    ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted))
+    .filter((user) => user.user.ideas.length === 0);
+
+  const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVote.length, possibleUser.length - userCommentAnVote.length];
+
+  //data in ideas
   const options = {
     responsive: true,
     scales: {
@@ -115,7 +151,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     labels: labels,
     datasets: [
       {
-        label: 'Usuarios',
+        label: `${t('ideasRange')} ${t(interval ?? 'years')}`,
         data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
@@ -124,19 +160,59 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     ]
   };
 
+  //category data chart
+
+  const dataCategory = {
+    labels: dataContest?.categories.map((categoria) => categoria.name),
+    datasets: [
+      {
+        label: `Ideas`,
+        data: dataContest?.categories.map((categoria) => ideasPorCategoria[categoria.id] || 0),
+        fill: true,
+        backgroundColor: 'rgba(75,192,192,0.2)',
+        borderColor: 'rgba(75,192,192,1)'
+      }
+    ]
+  };
+
+  // data char user
+
   const optionDonnut = {
-    cutout: '92%',
+    cutout: '91%',
     plugins: {
       legend: {
         display: false
       }
     }
   };
-  const dataDonut = {
-    labels: ['users', 'none'],
+
+  const dataDonutReadOnly = {
+    labels: ['users', 'rest'],
     datasets: [
       {
-        data: [3, 9],
+        data: [totalOnlyRead, subtractionUser],
+        backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
+        borderWidth: 2
+      }
+    ]
+  };
+
+  const dataDonutCommentOrVote = {
+    labels: ['users', 'rest'],
+    datasets: [
+      {
+        data: [totalOnlyCommentAnVote, subtractionUserCommentAnVote],
+        backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
+        borderWidth: 2
+      }
+    ]
+  };
+
+  const dataDonutWithIdeas = {
+    labels: ['users', 'rest'],
+    datasets: [
+      {
+        data: [UserToIdeas.length, possibleUser.length - UserToIdeas.length],
         backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
         borderWidth: 2
       }
@@ -172,7 +248,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
-        {dataContest?.contestInfo.find((lan)=> lan.languageId === LangId)?.title ?? dataContest?.contestInfo[0]?.title ?? ''}
+          {dataContest?.contestInfo.find((lan) => lan.languageId === LangId)?.title ?? dataContest?.contestInfo[0]?.title ?? ''}
           <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
           <h5>{`${t('from')} ${formatter.format(dataContest?.startDate)} ${t('until')} ${formatter.format(dataContest?.endDate)}`}</h5>
         </h3>
@@ -180,11 +256,11 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
           <CardGeneral counter={dataContest?.ideas.length ?? 0} title={t('CardTitle3')} />
-          <CardGeneral counter={filteredObjectsContest?.length ?? 0} title={ t('CardTitle1')} />
+          <CardGeneral counter={filteredObjectsContest?.length ?? 0} title={t('CardTitle1')} />
           <CardGeneral counter={totalInfo?.views ?? 0} title={t('CardTitle2')} />
           <CardGeneral counter={totalInfo?.comments ?? 0} title={t('CardTitle4')} />
           <CardGeneral counter={totalInfo?.voted ?? 0} title={t('CardTitle5')} />
-          <CardGeneral counter={5} title={t('CardTitle6')} />
+          <CardGeneral counter={possibleUser?.length ?? 0} title={t('CardTitle6')} />
         </div>
 
         <div className="my-16">
@@ -194,24 +270,24 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
 
         <div className="my-16">
           <h4>{t('ideasCategory')}</h4>
-          <Bar options={options} data={data} />
+          <Bar options={options} data={dataCategory} />
         </div>
 
         <div className="my-16">
           <h3 className="mt-9">{t('user')}</h3>
           <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
             <div className="rounded-lg border border-gray-300 p-9">
-              <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
+              <Doughnut options={optionDonnut} data={dataDonutReadOnly} plugins={[centerTextPlugin]} />
               <h4 className="my-3 text-center text-gray-500">{t('donnut1')}</h4>
             </div>
 
             <div className="rounded-lg border border-gray-300 p-9">
-              <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
+              <Doughnut options={optionDonnut} data={dataDonutCommentOrVote} plugins={[centerTextPlugin]} />
               <h4 className="my-3 text-center text-gray-500">{t('donnut2')}</h4>
             </div>
 
             <div className="rounded-lg border border-gray-300 p-9">
-              <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
+              <Doughnut options={optionDonnut} data={dataDonutWithIdeas} plugins={[centerTextPlugin]} />
               <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
             </div>
           </div>
@@ -225,7 +301,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
                 <TableRow>
                   <TableCell>{t('user')}</TableCell>
                   <TableCell align="right">
-                    {t('karma')} {' '}
+                    {t('karma')}
                     <Tooltip title={t('tooltipTabKarma')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>

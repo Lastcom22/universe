@@ -57,6 +57,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         voteDate: contestDb.voteDate?.getTime() ?? null,
         deliberationDate: contestDb.deliberationDate?.getTime() ?? null,
         endDate: contestDb.endDate.getTime(),
+        categories: contestDb.categories.map((cat)=> ({
+          ...cat,
+          createdAt: cat.createdAt.getTime()
+        }))
       }
     }
   };

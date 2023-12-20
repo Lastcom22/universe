@@ -145,7 +145,7 @@ const Analytics = ({}: WithPermissionProps) => {
             <ActivityInnovation dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
           <TabPanel value="4">
-            <FunnelInnovation />
+            <FunnelInnovation dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
           <TabPanel value="5">
             <QualityOfIdeas />

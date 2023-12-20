@@ -7,25 +7,70 @@ export const categoryRouter = createTRPCRouter({
       z
         .object({
           gte: z.string().optional(),
-          lte: z.string().optional()
+          lte: z.string().optional(),
+          idContest: z.string().optional(),
+          idRoom: z.string().optional()
         })
         .optional()
     )
     .query(({ ctx, input }) => {
-      return ctx.prisma.category.findMany({
-        where: {
-          active: true,
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
+      if (input?.idContest){
+        return ctx.prisma.category.findMany({
+          where: {
+            active: true,
+            contests: {
+              some: {
+                id: input?.idContest
+              }
+            },
+            createdAt: {
+              gte: input?.gte,
+              lte: input?.lte
+            }
+          },
+          include: {
+            ideas: true,
+            users: true,
+            contests: true
           }
-        },
-        include: {
-          ideas: true,
-          users: true,
-          contests: true
-        }
-      });
+        });
+      }else if (input?.idRoom) {
+        return ctx.prisma.category.findMany({
+          where: {
+            active: true,
+            rooms: {
+            some: {
+              id: input?.idRoom
+            }
+            },
+            createdAt: {
+              gte: input?.gte,
+              lte: input?.lte
+            }
+          },
+          include: {
+            ideas: true,
+            users: true,
+            contests: true
+          }
+        });
+      }else {
+        return ctx.prisma.category.findMany({
+          where: {
+            active: true,
+            createdAt: {
+              gte: input?.gte,
+              lte: input?.lte
+            }
+          },
+          include: {
+            ideas: true,
+            users: true,
+            contests: true
+          }
+        });
+      }
+    
     }),
 
   getCategoryAnalytics: protectedProcedure
@@ -54,8 +99,8 @@ export const categoryRouter = createTRPCRouter({
             include: {
               ideaInfo: true,
               ideaToContest: true,
-              status:{
-                include:{
+              status: {
+                include: {
                   LifeCycleGroup: true
                 }
               }

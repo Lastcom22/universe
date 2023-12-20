@@ -275,7 +275,7 @@ export const usersRouter = createTRPCRouter({
                   status: {
                     LifeCycleGroup: {
                       order: {
-                        gt: 0 
+                        gt: 0
                       }
                     }
                   }
@@ -294,7 +294,7 @@ export const usersRouter = createTRPCRouter({
               status: {
                 LifeCycleGroup: {
                   order: {
-                    gt: 0 
+                    gt: 0
                   }
                 }
               }
@@ -421,6 +421,110 @@ export const usersRouter = createTRPCRouter({
       });
 
       return userToKarma;
+    }),
+
+  userToContest: protectedProcedure
+    .input(
+      z
+        .object({
+          idContest: z.string().optional(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const usersActives = await ctx.prisma.user.findMany({
+        where: {
+          OR: [
+            {
+              IdeaToUser: {
+                some: {
+                  idea: {
+                    active: true,
+                    state: 'PUBLISHED',
+                    ideaToContest: {
+                      some: {
+                        contestId: input?.idContest
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              ideas: {
+                some: {
+                  active: true,
+                  state: 'PUBLISHED',
+                  ideaToContest: {
+                    some: {
+                      contestId: input?.idContest
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        include: {
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED',
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              },
+              ideaToContest: {
+                some: {
+                  contestId: input?.idContest
+                }
+              }
+            }
+          },
+          IdeaToUser: {
+            where: {
+              idea: {
+                active: true,
+                state: 'PUBLISHED',
+                createdAt: {
+                  gte: input?.gte,
+                  lte: input?.lte
+                },
+                ideaToContest: {
+                  some: {
+                    contestId: input?.idContest
+                  }
+                }
+              }
+            },
+            include: {
+              user: {
+                include: {
+                  ideas: {
+                    where: {
+                      active: true,
+                      state: 'PUBLISHED',
+                      createdAt: {
+                        gte: input?.gte,
+                        lte: input?.lte
+                      },
+                      ideaToContest: {
+                        some: {
+                          contestId: input?.idContest
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      });
+
+      return usersActives;
     }),
 
   userActive: protectedProcedure

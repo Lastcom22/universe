@@ -96,7 +96,6 @@ const ParticipationAndTalent = ({dateStart,dateEnd, rawDateStar, rawDateEnd }: P
 const userCommentAnVote = userActive
 ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted)).filter((user)=> user.user.ideas.length === 0)
 
-console.log(userCommentAnVote)
 
 const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVote.length, userActive.length - userCommentAnVote.length];
 

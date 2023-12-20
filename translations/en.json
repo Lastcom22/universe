@@ -203,6 +203,8 @@
       "titleCard7": "Votes"
     },
     "InnovationActivity":{
+      "IdeasOutActivity": "Ideas outside other innovation activities",
+      "totalUserAndActive": "% of users in the room",
       "from": "From the ",
       "until": " until",
       "day": "days",

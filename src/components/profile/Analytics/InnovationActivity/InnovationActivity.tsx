@@ -41,7 +41,7 @@ const ActivityInnovation = ({  dateStart, dateEnd, rawDateStar, rawDateEnd, getL
     lte: rawDateEnd
   });
 
-  const { data: ideasOutActivity, isLoading: isLoadingIdeasOutActivity } = api.ideas.getIdeasOutOfActivity.useQuery({
+  const { data: ideasOutActivity, isLoading: isLoadingIdeasOutActivity } = api.ideas.getIdeasOutActivity.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd
   });
@@ -93,11 +93,11 @@ const ActivityInnovation = ({  dateStart, dateEnd, rawDateStar, rawDateEnd, getL
       </div>
       <div className="my-9">
         {!selectedOption && <FlashMessage open={true} severity="info" title={t('flashMessage')} />}
-        {selectedOption && selectedOption.type === 'room' && <ViewRoom />}
+        {selectedOption && selectedOption.type === 'room' && <ViewRoom dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  id={selectedOption.id} />}
         {selectedOption && selectedOption.type === 'Bags' && <ViewBags />}
         {selectedOption && selectedOption.type === 'contest' && <ViewContest dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  id={selectedOption.id} />}
         {selectedOption && selectedOption.type === 'category' && <ViewCategory dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  id={selectedOption.id} />}
-        {selectedOption && selectedOption.type === 'others' && <ViewOthers />}
+        {selectedOption && selectedOption.type === 'others' && <ViewOthers dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  />}
       </div>
     </div>
   );

@@ -375,6 +375,39 @@ export const ideasRouter = createTRPCRouter({
         })
       ]);
     }),
+    getIdeasOutActivity: protectedProcedure
+    .input(
+      z.object({
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      }).optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const IdeasOutActivity = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          ideaToContest: true,
+          status: {
+            include:{
+              LifeCycleGroup: true
+            }
+          }
+        }
+      });
+  
+      const rangeIdeasOutActivity = IdeasOutActivity.filter(
+        idea => !idea.roomId && idea.ideaToContest.length <= 0
+      );
+  
+      return rangeIdeasOutActivity;
+    }),
   get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null;
     return ctx.prisma.idea.findUniqueOrThrow({
@@ -496,37 +529,6 @@ export const ideasRouter = createTRPCRouter({
     );
 
     return ideasWithinDateRangeWithContributor;
-  }),
-
-  getIdeasOutOfActivity: protectedProcedure
-  .input(
-    z.object({
-      gte: z.string().optional(),
-      lte: z.string().optional()
-    }).optional()
-  )
-  .query(async ({ ctx, input }) => {
-    const ideasOutOfActivityRange = await ctx.prisma.idea.findMany({
-      where: {
-        active: true,
-        state: 'PUBLISHED',
-        createdAt: {
-          gte: input?.gte,
-          lte: input?.lte
-        }
-      },
-      include: {
-        Room: true,
-        ideaToContest: true,
-        ideaInfo: true
-      }
-    });
-
-    const ideasOutOfActivity = ideasOutOfActivityRange.filter(
-      idea => !idea.roomId && idea.ideaToContest.length <= 0
-    );
-
-    return ideasOutOfActivity;
   }),
 
   getAutorsWithIdeas: protectedProcedure

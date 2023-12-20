@@ -655,6 +655,8 @@
       "titleCard7": "Votos "
     },
     "InnovationActivity": {
+      "IdeasOutActivity": "Ideas fuera de otras actividades de innovación",
+      "totalUserAndActive": "% de los usuarios en la sala",
       "from": "Desde el ",
       "until": " hasta",
       "day": "dias",

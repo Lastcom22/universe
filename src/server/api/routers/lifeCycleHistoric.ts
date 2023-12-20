@@ -1,4 +1,5 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { z } from 'zod';
 
 export const lifeCycleHistoricRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -6,6 +7,32 @@ export const lifeCycleHistoricRouter = createTRPCRouter({
 		include: {
         idea: true,
         status: true
+      }});
+  }),
+
+  getAllAnalyticsRange: protectedProcedure.input(
+    z
+      .object({
+        id: z.string().optional(),
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      })
+      .optional()
+  ).query(({ ctx, input }) => {
+    return ctx.prisma.lifeCycleHistoric.findMany({
+      where: {
+      createdAt: {
+        gte: input?.gte,
+        lte: input?.lte
+      }
+      },
+		include: {
+        idea: true,
+        status: {
+          include: {
+            LifeCycleGroup: true
+          }
+        }
       }});
   }),
   
