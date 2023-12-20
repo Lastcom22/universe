@@ -21,6 +21,8 @@ const FunnelInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: Props
     lte: rawDateEnd
   });
 
+  console.log(dateStart, dateEnd)
+
   const BorderLinearProgress = styled(LinearProgress)(() => ({
     height: 20,
     borderRadius: 5,
