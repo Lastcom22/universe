@@ -91,6 +91,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       languages,
       room: {
         ...room,
+        createdAt: room.createdAt.getTime(),
         ideas: room.ideas.map((i)=> ({
             ...i,
             createdAt: i.createdAt.getTime(),

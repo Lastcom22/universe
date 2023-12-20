@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -10,7 +11,12 @@ import { Line } from 'react-chartjs-2';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
-import { groupCommentsByInterval } from '@/utils/intervalDate/analyticDate';
+import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
+import { type Idea } from '@prisma/client';
+
+interface typeObjetsItems {
+  [key: string]: Idea[];
+}
 
 export type PropsAnalytic = {
   dateStart: string;
@@ -24,7 +30,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   const { data: ideasData, isLoading, error } = api.ideas.getAll.useQuery();
 
-  const {data: userActive, isLoading: userActiveLoading} = api.users.userActive.useQuery({gte: rawDateStar, lte: rawDateEnd });
+  const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
   const [ideass, total] = isLoading ? [[], 0] : ideasData ?? [[], 0];
   const router = useRouter();
@@ -32,55 +38,32 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     router.push('/notFound').catch((err) => console.error(err));
   }
 
-
-  const DateEnd = new Date(dateEnd);
-
   const dateStartWithTime = `${dateStart}T00:00:00`;
+  const DateEnd = new Date(`${dateEnd}T23:59:59`);
+
   const DateStart = new Date(dateStartWithTime);
 
   if (isLoading || userActiveLoading) {
     return <>.....</>;
   }
 
+  const { ObjetsItems, dataFormat, interval }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } = groupObjetsByInterval(
+    ideass,
+    DateStart,
+    DateEnd
+  ) as { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string };
+  
+  const labels = Object.keys(ObjetsItems);
 
-  const {groupedComments, dataFormat} = groupCommentsByInterval(ideass, DateStart, DateEnd);
+  const IdeasEvolved = dataFormat.filter((ideas) => ideas.status.LifeCycleGroup.order > 0);
 
-  const labels = Object.keys(groupedComments);
+  const IdeasFinalOrOutputStage = IdeasEvolved.filter((ideas) => ideas.status.LifeCycleGroup.order > 1);
 
-  const dataIdeasTotal = labels.map((label) => {
-    if (groupedComments[label]) {
-      return groupedComments[label];
-    } else {
-      return null;
-    }
-  });
+  const IdeasStageFinal = IdeasFinalOrOutputStage.filter((ideas) => ideas.status.LifeCycleGroup.order === 2);
 
-  console.log(dataFormat)
+  const ideasToContest = dataFormat.filter((ideas) => ideas.ideaToContest.length > 0);
 
-  const dataValuesFiltered = dataIdeasTotal.filter((value) => value && value.length > 0);
-
-
-  const ideaEvolved = dataValuesFiltered.map((ideaEvo: any) => {
-    if (ideaEvo && ideaEvo.length > 0 && ideaEvo[0]?.status.LifeCycleGroup.order > 0) {
-      return ideaEvo[0]?.status.LifeCycleGroup;
-    }
-    return undefined;
-  }).filter((LifeCycleGroup) => LifeCycleGroup !== undefined);
-
-  const ideaFinalOrOutputStage = ideaEvolved.filter((stateGroup)=> stateGroup.order > 1)
-
-  const ideasFinalStage = ideaEvolved.filter((stateGroup)=> stateGroup.order === 2)
-
-  const ideaToContest = dataValuesFiltered
-    .filter((ideas: any) => {
-      if (ideas && ideas.length > 0 && ideas[0]?.ideaToContest && ideas[0].ideaToContest.length > 0) {
-        return ideas[0].ideaToContest[0]?.contestId;
-      }
-      return undefined;
-    })
-    .filter((contestId) => contestId !== undefined);
-
-  const dataValues = labels.map((label) => groupedComments[label]?.length || 0);
+  const dataValues = labels.map((label) => ObjetsItems[label]?.length || 0);
 
   ChartJS.register(...registerables);
   const options = {
@@ -96,7 +79,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     labels: labels,
     datasets: [
       {
-        label: t('Ideas'),
+        label: `${t('Ideas')} ${t(interval ?? 'years')}`,
         data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
@@ -107,9 +90,9 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   const totalIdeas = dataValues.reduce((acc, elem) => acc + elem);
 
-  const UserToIdeas = userActive?.filter((userToIdeas)=> userToIdeas.ideas.length > 0)
+  const UserToIdeas = userActive?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
 
-  const withIdeas = UserToIdeas && userActive && ((UserToIdeas?.length / userActive?.length) * 100);
+  const withIdeas = UserToIdeas && userActive && (UserToIdeas?.length / userActive?.length) * 100;
 
   return (
     <div>
@@ -120,28 +103,40 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
           url="/contest"
           link={totalIdeas === 0 ? t('linkContest') : undefined}
           textLink={totalIdeas === 0 ? t('newContest') : undefined}
-          info={totalIdeas === 0 ? t('infoIdea') : `${((ideaToContest.length / totalIdeas) * 100).toFixed(1)}${t('ideaToContest')}`}
+          info={totalIdeas === 0 ? t('infoIdea') : `${((ideasToContest.length / dataFormat.length) * 100).toFixed(0)}${t('ideaToContest')}`}
           title={t('PublishedIdeas')}
         />
-        <CardGeneral counter={userActive?.length ?? 0} tooltip={t('tooltipUser')} icon={true} info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas || 0}${t('infoUser')}`} title={t('userActive')} />
         <CardGeneral
-          counter={ideaEvolved.length}
-          link={ideaEvolved.length === 0 ? '/': undefined}
-          url='/ideas'
-          textLink={ideaEvolved.length === 0 ? t('Ideas'): undefined}
+          counter={userActive?.length ?? 0}
+          tooltip={t('tooltipUser')}
+          icon={true}
+          info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas || 0}${t('infoUser')}`}
+          title={t('userActive')}
+        />
+        <CardGeneral
+          counter={IdeasEvolved.length}
+          link={IdeasEvolved.length === 0 ? '/' : undefined}
+          url="/ideas"
+          textLink={IdeasEvolved.length === 0 ? t('Ideas') : undefined}
           tooltip={t('tooltipIdea')}
           icon={true}
-          info={ideaEvolved.length === 0 ? t('infoIdeaEvo'): `${((ideaFinalOrOutputStage.length / ideaEvolved.length) * 100).toFixed(1)}${t('ideaFinalOrOutputStage')}`}
+          info={
+            IdeasEvolved.length === 0
+              ? t('infoIdeaEvo')
+              : `${((IdeasFinalOrOutputStage.length / IdeasEvolved.length) * 100).toFixed(0)}${t('ideaFinalOrOutputStage')}`
+          }
           title={t('titleIdeas')}
         />
         <CardGeneral
-          counter={ideasFinalStage.length}
-          link={ideasFinalStage.length === 0 ? '/': undefined}
-          url='/ideas'
-          textLink={ideasFinalStage.length === 0 ? t('textLink'): undefined}
+          counter={IdeasStageFinal.length}
+          link={IdeasStageFinal.length === 0 ? '/' : undefined}
+          url="/ideas"
+          textLink={IdeasStageFinal.length === 0 ? t('textLink') : undefined}
           tooltip={t('tooltip')}
           icon={true}
-          info={ideasFinalStage.length === 0 ? t('infoIdeaEvo'): `${((ideasFinalStage.length / total) * 100).toFixed(1)}${t('FinalStage')}`}
+          info={
+            IdeasStageFinal.length === 0 ? t('infoIdeaEvo') : `${((IdeasStageFinal.length / total) * 100).toFixed(0)}${t('FinalStage')}`
+          }
           title={t('title4')}
         />
       </div>

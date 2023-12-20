@@ -74,7 +74,7 @@ export const contestRouter = createTRPCRouter({
                     include: {
                       contest: true
                     }
-                  },
+                  }
                 }
               }
             }
@@ -123,7 +123,7 @@ export const contestRouter = createTRPCRouter({
                   include: {
                     contest: true
                   }
-                },
+                }
               }
             }
           }
@@ -137,6 +137,75 @@ export const contestRouter = createTRPCRouter({
       }
     });
   }),
+
+  getContestAnalytics: protectedProcedure
+  .input(
+    z
+      .object({
+        id: z.string(),
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      })
+      .optional()
+  )
+  .query(({ ctx, input }) => {
+    return ctx.prisma.contest.findUnique({
+      where: {
+        id: input?.id
+      },
+      include: {
+        contestInfo: true,
+        categories: true,
+       ideas: {
+        include:{
+          idea: {
+            include: {
+              status: {
+               include: {
+                LifeCycleGroup: true
+               }
+              },
+              ideaToContest: true,
+              authors: true
+            }
+          }
+        }
+       }
+      }
+    });
+  }),
+
+  getAnalyticsActive: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.contest.findMany({
+        where: {
+          active: true,
+          startDate: {
+            lte: input?.lte
+          },
+          endDate: {
+            gte: input?.gte
+          }
+        },
+        include: {
+          ideas: true,
+          contestInfo: {
+            include: {
+              language: true
+            }
+          }
+        }
+      });
+    }),
+
   create: protectedProcedure
     .input(
       z.object({
@@ -187,13 +256,13 @@ export const contestRouter = createTRPCRouter({
       const contestWithRoom =
         roomId !== undefined && roomId !== ''
           ? {
-            ...contest,
-            room: {
-              connect: {
-                id: roomId
+              ...contest,
+              room: {
+                connect: {
+                  id: roomId
+                }
               }
             }
-          }
           : contest;
       return ctx.prisma.$transaction(async (tx) => {
         const contestCreated = await tx.contest.create({ data: contestWithRoom });
@@ -334,19 +403,19 @@ export const contestRouter = createTRPCRouter({
       const contestWithRoom =
         roomId !== undefined && roomId !== ''
           ? {
-            ...contest,
-            room: {
-              connect: {
-                id: roomId
+              ...contest,
+              room: {
+                connect: {
+                  id: roomId
+                }
               }
             }
-          }
           : contest;
       return ctx.prisma.$transaction(async (tx) => {
         const contestDb = await tx.contest.findUnique({ where: { id: id } });
         await tx.contestToLanguage.deleteMany({ where: { contestId: id } });
         const contestUpdated = await tx.contest.update({ data: contestWithRoom, where: { id: id } });
-        
+
         await createObjectLog({
           tx: tx,
           oldFields: JSON.stringify(contestDb),

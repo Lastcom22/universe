@@ -375,6 +375,39 @@ export const ideasRouter = createTRPCRouter({
         })
       ]);
     }),
+    getIdeasOutActivity: protectedProcedure
+    .input(
+      z.object({
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      }).optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const IdeasOutActivity = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          ideaToContest: true,
+          status: {
+            include:{
+              LifeCycleGroup: true
+            }
+          }
+        }
+      });
+  
+      const rangeIdeasOutActivity = IdeasOutActivity.filter(
+        idea => !idea.roomId && idea.ideaToContest.length <= 0
+      );
+  
+      return rangeIdeasOutActivity;
+    }),
   get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null;
     return ctx.prisma.idea.findUniqueOrThrow({
@@ -469,6 +502,64 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
+  getIdeasWithContributor: protectedProcedure
+  .input(
+    z.object({
+      gte: z.string().optional(),
+      lte: z.string().optional()
+    }).optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const ideasWithContributor = await ctx.prisma.idea.findMany({
+      where: {
+        active: true,
+        state: 'PUBLISHED',
+        createdAt: {
+          gte: input?.gte,
+          lte: input?.lte
+        }
+      },
+      include: {
+        contributor: true
+      }
+    });
+
+    const ideasWithinDateRangeWithContributor = ideasWithContributor.filter(
+      idea => idea.contributor.length > 0
+    );
+
+    return ideasWithinDateRangeWithContributor;
+  }),
+
+  getAutorsWithIdeas: protectedProcedure
+  .input(
+    z.object({
+      gte: z.string().optional(),
+      lte: z.string().optional()
+    }).optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const ideasWithinDateRange = await ctx.prisma.idea.findMany({
+      where: {
+        active: true,
+        state: 'PUBLISHED',
+        createdAt: {
+          gte: input?.gte,
+          lte: input?.lte
+        }
+      },
+      include: {
+        authors: true
+      }
+    });
+
+    const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter(
+      idea => idea.authors.length > 1
+    );
+
+    return ideasWithinDateRangeWithMultipleAuthors;
+  }),
+  
   create: protectedProcedure
     .input(
       z.object({

@@ -1,13 +1,23 @@
-import { type Idea } from '@prisma/client';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+import type { IdeaToContest, Idea, LifeCycle, Comment, LifeCycleGroup, HistoricVoted } from '@prisma/client';
 
-interface GroupedComments {
-  [key: string]: Idea[];
+export interface DataFormatItemIdea extends Idea {
+  ideaToContest: IdeaToContest[];
+  status: LifeCycle & {LifeCycleGroup: LifeCycleGroup}
+}
+export interface typeObjetsItems {
+  [key: string]: DataFormatItemIdea[] | Comment[];
 }
 
-export const groupCommentsByInterval = (objetc: Idea[], DateStart: Date, DateEnd: Date) => {
-  const groupedComments: GroupedComments = {};
+export const groupObjetsByInterval = <T extends DataFormatItemIdea[] | Comment[] | HistoricVoted[]>(
+  objetc: T,
+  DateStart: Date,
+  DateEnd: Date
+) => {
+  const ObjetsItems: typeObjetsItems = {};
 
-  const dataFormat: Idea[] = [];
+  const dataFormat: DataFormatItemIdea[] | Comment[] = [];
 
   const startDate = new Date(DateStart); // Fecha de inicio
   const endDate = new Date(DateEnd); // Fecha de fin
@@ -49,8 +59,8 @@ export const groupCommentsByInterval = (objetc: Idea[], DateStart: Date, DateEnd
     }
 
     if (key !== undefined) {
-      if (!groupedComments[key]) {
-        groupedComments[key] = [];
+      if (!ObjetsItems[key]) {
+        ObjetsItems[key] = [];
       }
     }
 
@@ -71,12 +81,13 @@ export const groupCommentsByInterval = (objetc: Idea[], DateStart: Date, DateEnd
     }
 
     if (key !== undefined) {
-      groupedComments[key]?.push(ObjectItm);
+   
       if (create >= startDate && create <= endDate) {
-          dataFormat.push(ObjectItm);
+        ObjetsItems[key]?.push(ObjectItm as any);
+          dataFormat.push(ObjectItm as any);
       }
     }
   });
 
-  return {groupedComments,dataFormat};
+  return { ObjetsItems,dataFormat, interval};
 };

@@ -106,6 +106,127 @@ export const roomRouter = createTRPCRouter({
         ctx.prisma.room.count()
       ]);
     }),
+
+  getRoomAnalyticsActive: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.room.findMany({
+        where: {
+          active: true,
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          ideas: true,
+          roomInfo: true
+        }
+      });
+    }),
+
+  getAnalyticsRoom: protectedProcedure
+    .input(
+      z
+        .object({
+          id: z.string().optional(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const roomData = await ctx.prisma.room.findUniqueOrThrow({
+        where: {
+          id: input?.id
+        },
+        include: {
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED',
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            },
+            include: {
+              ideaToContest: true,
+              status: {
+                include: {
+                  LifeCycleGroup: true
+                }
+              }
+            }
+          },
+          users: true,
+          contest: true,
+          categories: true,
+          roomInfo: true,
+        }
+      });
+
+      const totalUsuariosActive = await ctx.prisma.room.findUniqueOrThrow({
+        where: {
+          id: input?.id
+        },
+        include: {
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED',
+            }
+          },
+          users: {
+            where: {
+              OR: [
+                {
+                  IdeaToUser: {
+                    some: {
+                      updatedAt: {
+                        gte: input?.gte,
+                        lte: input?.lte
+                      },
+                      idea: {
+                        active: true,
+                        state: 'PUBLISHED',
+                        roomId: input?.id
+                      }
+                    }
+                  }
+                },
+                {
+                  ideas: {
+                    some: {
+                      active: true,
+                      state: 'PUBLISHED',
+                      roomId: input?.id,
+                      createdAt: {
+                        gte: input?.gte,
+                        lte: input?.lte
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      });
+      return {
+        ...roomData,
+        totalUsuariosActive: totalUsuariosActive.users.length,
+        totalIdeas: totalUsuariosActive.ideas.length
+      };
+    }),
+
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.room.findUniqueOrThrow({
       where: {
@@ -154,7 +275,7 @@ export const roomRouter = createTRPCRouter({
               }
             },
             details: {
-              include:{
+              include: {
                 cities: {
                   include: {
                     Countries: true
@@ -294,7 +415,7 @@ export const roomRouter = createTRPCRouter({
 
       const room = {
         ...data,
-        ...(image ? {image: image}: {}),
+        ...(image ? { image: image } : {}),
         categories: {
           connect: listToAddCategories.map((c) => ({ id: c })),
           disconnect: listToDeleteCategories.map((c) => ({ id: c }))
@@ -328,7 +449,7 @@ export const roomRouter = createTRPCRouter({
         return updatedRoom;
       });
     }),
-    delete: protectedProcedure
+  delete: protectedProcedure
     .input(
       z.object({
         id: z.string()
@@ -336,9 +457,8 @@ export const roomRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
-
         const oldRoom = await tx.room.findUnique({ where: { id: input.id } });
-        if (!oldRoom) return
+        if (!oldRoom) return;
 
         await tx.room.update({
           data: {

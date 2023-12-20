@@ -57,7 +57,7 @@ const CreateIdea = ({
 
   const roomId = router.query.roomId as string;
 
-  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAll.useQuery({idContest: contestId, idRoom: roomId });
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();

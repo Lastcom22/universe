@@ -80,6 +80,7 @@ model User {
   rankings         Ranking[]
   CycleHistoric    LifeCycleHistoric[]
   CategoryHistoric CategoryHistoric[]
+  HistoricVoted    HistoricVoted[]
 
   objectLogs       ObjectLog[]
 }
@@ -169,6 +170,7 @@ model Idea {
   totalVotes        Int                 @default(0)
   languageId        String
   attachments       AttachmentIdea[]
+  HistoricVoted     HistoricVoted[]
   comments          Comment[]
   category          Category            @relation(fields: [categoryId], references: [id])
   createdBy         User                @relation("createdByIdea", fields: [createdById], references: [id])
@@ -269,6 +271,15 @@ model IdeaToUser {
   user      User     @relation(fields: [userId], references: [id])
 
   @@id([userId, ideaId])
+}
+
+model HistoricVoted {
+  id        String     @id     @default(cuid())
+  createdAt DateTime   @default(now())
+  userId    String
+  ideaId    String
+  idea      Idea     @relation(fields: [ideaId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 }
 
 model Comment {
@@ -387,6 +398,7 @@ model Category {
   rooms            Room[]
   CategoryHistoric CategoryHistoric[]
   users            User[]
+  createdAt        DateTime  @default(now())
   active           Boolean             @default(true)
 }
 
@@ -412,6 +424,7 @@ model Room {
   ideas           Idea[]
   users           User[]
   roomInvitations RoomInvitation[]
+  createdAt       DateTime         @default(now())
   active            Boolean             @default(true)
 }
 

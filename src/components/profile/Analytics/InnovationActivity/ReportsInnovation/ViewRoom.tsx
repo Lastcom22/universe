@@ -10,6 +10,7 @@ import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Bar, Line } from 'react-chartjs-2';
 import Chip from '@mui/material/Chip';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import React from 'react';
 import { IconButton, Menu, MenuItem } from '@mui/material';
 import Table from '@mui/material/Table';
@@ -25,9 +26,35 @@ import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
+import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 
-const ViewRoom = () => {
+type PropsAnalytic = {
+  dateStart: string;
+  dateEnd: string;
+  rawDateStar?: string;
+  rawDateEnd?: string;
+  id?: string;
+};
+
+interface IdeasPorCategoria {
+  [categoryId: string]: number;
+}
+
+const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageId}: PropsAnalytic & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
+
+  const dateStartWithTime = `${dateStart}T00:00:00`;
+  const DateEnd = new Date(`${dateEnd}T23:59:59`);
+
+  const DateStart = new Date(dateStartWithTime);
+
+  const lanId = getLanguageId();
+
+  const {data: roomInfo, isLoading: isLoadingRoom} = api.room.getAnalyticsRoom.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd,
+    id: id ?? ''
+  })
 
   const { data: usersData, isLoading } = api.users.getAll.useQuery();
 
@@ -37,6 +64,8 @@ const ViewRoom = () => {
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+
+  if(isLoadingRoom || !roomInfo)return<>...</>
 
   ChartJS.register(...registerables);
 
@@ -53,6 +82,28 @@ const ViewRoom = () => {
     console.log(selectedRow?.id);
   };
 
+  //category ideas
+
+  const ideasPorCategoria: IdeasPorCategoria = {};
+
+  roomInfo?.ideas.forEach((idea) => {
+    const categoryId = idea.categoryId;
+    if (!ideasPorCategoria[categoryId]) {
+      ideasPorCategoria[categoryId] = 1;
+    } else {
+      ideasPorCategoria[categoryId]++;
+    }
+  });
+
+  //ideas chartjs
+
+  
+  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(roomInfo?.ideas, DateStart, DateEnd)
+
+  const labels = Object.keys(ideas);
+
+  const dataValues = labels.map((label) => ideas[label]?.length || 0);
+
   const options = {
     responsive: true,
     scales: {
@@ -63,11 +114,11 @@ const ViewRoom = () => {
     }
   };
   const data = {
-    labels: [0, 1, 3, 4],
+    labels: labels,
     datasets: [
       {
-        label: 'Usuarios',
-        data: [2, 1, 5, 4],
+        label:  `${t('ideasRange')} ${t(interval ?? 'years')}`,
+        data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)'
@@ -75,20 +126,33 @@ const ViewRoom = () => {
     ]
   };
 
+  const dataCategory = {
+    labels: roomInfo?.categories.map((categoria) => categoria.name),
+    datasets: [
+      {
+        label:  `Ideas`,
+        data: roomInfo?.categories.map((categoria) => ideasPorCategoria[categoria.id] || 0),
+        fill: true,
+        backgroundColor: 'rgba(75,192,192,0.2)',
+        borderColor: 'rgba(75,192,192,1)'
+      }
+    ]
+  };
+
+
   return (
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
-          Test Sala Demos *name*
-          <Chip label="Sala" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
-          <h5>Desde el 13/10/2021 hasta 31/10/2023</h5>
+         {roomInfo?.roomInfo.find((roo)=> roo.languageId === lanId)?.name ?? roomInfo?.roomInfo[0]?.name ?? ''}
+          <Chip label={t('room')} sx={{ backgroundColor: '#777777', color: 'white' }} />
         </h3>
       </div>
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <CardGeneral counter={5} title={t('ContestAll')} />
-          <CardGeneral counter={5} title={t('CardTitle3')} />
-          <CardGeneral counter={5} title={t('userActive')} />
+        <CardGeneral counter={roomInfo?.totalIdeas ?? 0} title={t('CardTitle3')} />
+          <CardGeneral counter={roomInfo?.contest.length ?? 0}  title={t('ContestAll')} />
+          <CardGeneral counter={roomInfo?.totalUsuariosActive} info={roomInfo?.totalUsuariosActive > 0 ? `${(roomInfo?.totalUsuariosActive / roomInfo.users.length ) * 100 }${t('totalUserAndActive')}`: undefined} title={t('userActive')} />
         </div>
 
         <div className="my-16">
@@ -98,7 +162,7 @@ const ViewRoom = () => {
 
         <div className="my-16">
           <h4>{t('ideasRCategory')}</h4>
-          <Bar options={options} data={data} />
+          <Bar options={options} data={dataCategory} />
         </div>
 
         <div className="my-16">
@@ -150,4 +214,4 @@ const ViewRoom = () => {
   );
 };
 
-export default ViewRoom;
+export default withLanguage(ViewRoom);

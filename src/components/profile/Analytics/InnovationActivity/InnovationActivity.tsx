@@ -7,65 +7,100 @@ import ViewContest from './ReportsInnovation/ViewContest';
 import ViewBags from './ReportsInnovation/ViewBags';
 import ViewCategory from './ReportsInnovation/ViewCategory';
 import ViewOthers from './ReportsInnovation/ViewOther';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import ViewRoom from './ReportsInnovation/ViewRoom';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { useTranslations } from 'next-intl';
+import { api } from '@/utils/api';
+import {type PropsAnalytic } from '../GeneralView/GeneralView';
 
 type Option = {
   category: string;
   label: string;
-  year: number;
+  id: string;
+  type: string;
 };
 
-const ActivityInnovation = () => {
+const ActivityInnovation = ({  dateStart, dateEnd, rawDateStar, rawDateEnd, getLanguageId }: PropsAnalytic & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
+  const LangId = getLanguageId();
+  const [selectedOption, setSelectedOption] = useState<Option | null>(null);
+
+  const { data: contestActive, isLoading: IsloadingContestActive } = api.contest.getAnalyticsActive.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
+
+  const { data: RoomActive, isLoading: isLoadingRoomActive } = api.room.getRoomAnalyticsActive.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
+
+  const { data: categoryActive, isLoading: isLoadinCategoryActive } = api.category.getAll.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
+
+  const { data: ideasOutActivity, isLoading: isLoadingIdeasOutActivity } = api.ideas.getIdeasOutActivity.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
+
+  if (!contestActive || !RoomActive || !categoryActive || !ideasOutActivity) return <>...</>;
 
   const OptionsSelector: Option[] = [
-    { category: 'room', label: 'Sala 1', year: 1994 },
-    { category: 'room', label: 'Sala 2', year: 1994 },
-    { category: 'Bags', label: 'Saco 1', year: 1994 },
-    { category: 'contest', label: 'concurso', year: 1994 },
-    { category: 'room', label: 'Sala 3', year: 1972 },
-    { category: 'room',label: 'Sala 4', year: 1974 },
-    { category: 'contest', label: 'contest 3', year: 2008 }
+    ...contestActive.map((item) => ({
+      category: t('contest'),
+      type: 'contest',
+      label: item.contestInfo.find((x) => x.languageId === LangId)?.title ?? item.contestInfo[0]?.title ?? '',
+      id: item.id
+    })),
+    ...RoomActive.map((item) => ({
+      category: t('room'),
+      type: 'room',
+      label: item?.roomInfo?.find((x) => x.languageId === LangId)?.name ?? item.roomInfo[0]?.name ?? '',
+      id: item.id
+    })),
+    ...categoryActive.map((item) => ({ category: t('category'), type: 'category', label: item.name ?? '', id: item.id })),
+    { category: t('others'), type: 'others', label: t('ideasOut'), id: '210' }
   ];
-
-  const [selectedOption, setSelectedOption] = useState<Option | null>(null);
 
   const handleAutocompleteChange = (event: any, newValue: Option | null) => {
     setSelectedOption(newValue);
   };
 
+  if (IsloadingContestActive || isLoadingRoomActive || isLoadinCategoryActive || isLoadingIdeasOutActivity) return <>....</>;
+
   return (
     <div>
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <CardGeneral counter={5} icon={true} tooltip={t('tooltipCard1')} title={t('titleCard2')} />
-        <CardGeneral counter={5} icon={true} tooltip={t('tooltip2')} title="Salas activas " />
-        <CardGeneral counter={5} icon={true} tooltip={t('tooltip2')} title={t('titleCard3')} />
+        <CardGeneral counter={contestActive?.length ?? 0} icon={true} tooltip={t('tooltipCard1')} title={t('titleCard2')} />
+        <CardGeneral counter={RoomActive?.length ?? 0} icon={true} tooltip={t('tooltip2')} title="Salas activas " />
+        <CardGeneral counter={categoryActive?.length ?? 0} icon={true} tooltip={t('tooltip2')} title={t('titleCard3')} />
         <CardGeneral counter={5} icon={true} tooltip={t('tooltip2')} title={t('titleCard4')} />
-        <CardGeneral counter={5} icon={true} tooltip={t('tooltip3')} title={t('titlesCard5')} />
+        <CardGeneral counter={ideasOutActivity?.length ?? 0} icon={true} tooltip={t('tooltip3')} title={t('titlesCard5')} />
       </div>
-      <div className="flex justify-end my-6">
-      <Autocomplete
-      id="grouped-demo"
-      options={OptionsSelector.sort((a, b) => -b.category.localeCompare(a.category))}
-      groupBy={(option) => option.category}
-      getOptionLabel={(option) => option.label}
-      sx={{ width: 300 }}
-      onChange={handleAutocompleteChange}
-      renderInput={(params) => <TextField {...params} label={t('autocompletlabel')} />}
-    />
+      <div className="my-6 flex justify-end">
+        <Autocomplete
+          id="grouped-demo"
+          options={OptionsSelector.sort((a, b) => -b.category.localeCompare(a.category))}
+          groupBy={(option) => option.category}
+          getOptionLabel={(option) => option.label}
+          sx={{ width: 300 }}
+          onChange={handleAutocompleteChange}
+          renderInput={(params) => <TextField {...params} label={t('autocompletlabel')} />}
+        />
       </div>
-     <div className="my-9">
-        {!selectedOption && <FlashMessage open={true} severity='info' title={t('flashMessage')}/> }
-        {selectedOption && selectedOption.category === 'room' && <ViewRoom />}
-        {selectedOption && selectedOption.category === 'Bags' && <ViewBags />}
-        {selectedOption && selectedOption.category === 'contest' && <ViewContest />}
-        {selectedOption && selectedOption.category === 'category' && <ViewCategory />}
-        {selectedOption && selectedOption.category === 'others' && <ViewOthers />}
+      <div className="my-9">
+        {!selectedOption && <FlashMessage open={true} severity="info" title={t('flashMessage')} />}
+        {selectedOption && selectedOption.type === 'room' && <ViewRoom dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  id={selectedOption.id} />}
+        {selectedOption && selectedOption.type === 'Bags' && <ViewBags />}
+        {selectedOption && selectedOption.type === 'contest' && <ViewContest dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  id={selectedOption.id} />}
+        {selectedOption && selectedOption.type === 'category' && <ViewCategory dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  id={selectedOption.id} />}
+        {selectedOption && selectedOption.type === 'others' && <ViewOthers dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  />}
       </div>
     </div>
   );
 };
 
-export default ActivityInnovation;
+export default withLanguage(ActivityInnovation);

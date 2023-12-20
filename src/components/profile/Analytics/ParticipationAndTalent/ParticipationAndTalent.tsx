@@ -17,7 +17,7 @@ import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
 
 
-const ParticipationAndTalent = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
+const ParticipationAndTalent = ({dateStart,dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
   const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
@@ -96,7 +96,6 @@ const ParticipationAndTalent = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 const userCommentAnVote = userActive
 ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted)).filter((user)=> user.user.ideas.length === 0)
 
-console.log(userCommentAnVote)
 
 const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVote.length, userActive.length - userCommentAnVote.length];
 
@@ -176,7 +175,7 @@ const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVot
       </div>
       <Divider className="my-9" />
       <div>
-        <Collaboration />
+        <Collaboration dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
       </div>
     </div>
   );

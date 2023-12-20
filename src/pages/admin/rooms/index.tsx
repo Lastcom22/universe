@@ -176,7 +176,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
           <Button className="border border-solid border-blue-500 sm:mx-5">{t('createRoom')}</Button>
         </Link>
       </div>
-      <div className="h-full min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
+      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={rooms}
@@ -229,6 +229,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       rooms: rooms.map((r) => ({
         ...r,
+        createdAt: r.createdAt.getTime(),
         ideas: r.ideas.map((i) => ({
           ...i,
           createdAt: i.createdAt.getTime(),

@@ -12,8 +12,9 @@ import Paper from '@mui/material/Paper';
 import { api } from '@/utils/api';
 import type { User } from '@prisma/client';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
-type PropsAnalytic = {
+export type PropsAnalytic = {
   rawDateStar?: string;
   rawDateEnd?: string;
 };
@@ -21,11 +22,15 @@ type PropsAnalytic = {
 const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
 
-  const { data: usersData, isLoading } = api.users.getAll.useQuery();
-
-  const [users] = isLoading ? [[], 0] : usersData ?? [[], 0];
-
   const { data: userToKarma, isLoading: isLoadingUserToKarma } = api.users.userToKarma.useQuery({ gte: rawDateStar, lte: rawDateEnd });
+  const { data: userWithIdeas, isLoading: isLoadingUserWithIdeas } = api.users.userWithIdeas.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
+  const { data: userWithIdeasEvolved, isLoading: isLoadingUserWithIdeasEvolved } = api.users.userWithIdeasEvolved.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
@@ -45,11 +50,9 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     console.log(selectedRow?.id);
   };
 
-  if (isLoadingUserToKarma || !userToKarma) {
+  if (isLoadingUserToKarma || !userToKarma || isLoadingUserWithIdeas || isLoadingUserWithIdeasEvolved) {
     <>....</>;
   }
-
-  console.log(userToKarma);
 
   return (
     <div>
@@ -58,102 +61,119 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       <div className="my-3 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <div>
           <h4 className="mb-4">{t('MoreParticipatoryUsers')}</h4>
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 230 }} aria-label="simple table">
-              <TableHead>
-                <TableRow>
-                  <TableCell>{t('tabUser')}</TableCell>
-                  <TableCell>{t('tabKarma')}</TableCell>
-                  <TableCell>{t('tabCity')}</TableCell>
-                  <TableCell></TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {userToKarma?.map((row) => {
-                 const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
-                  return (
+          {userToKarma && userToKarma?.length > 0 ? (
+            <TableContainer component={Paper}>
+              <Table sx={{ minWidth: 230 }} aria-label="simple table">
+                <TableHead>
+                  <TableRow>
+                    <TableCell>{t('tabUser')}</TableCell>
+                    <TableCell>{t('tabKarma')}</TableCell>
+                    <TableCell>{t('tabCity')}</TableCell>
+                    <TableCell></TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {userToKarma?.map((row) => {
+                    const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+                    return (
+                      <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                        <TableCell component="th" scope="row">
+                          {row.name}
+                        </TableCell>
+                        <TableCell align="right">{totalKarmas}</TableCell>
+                        <TableCell align="left">{row.details?.cities?.name ?? ''}</TableCell>
+                        <TableCell align="right">
+                          <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
+                            <MoreVertIcon />
+                          </IconButton>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                  <Menu anchorEl={anchorEl} open={openKarma} onClose={handleClose}>
+                    <MenuItem onClick={HandleClickA}>{t('Thank')}</MenuItem>
+                  </Menu>
+                </TableBody>
+              </Table>
+            </TableContainer>
+          ) : (
+            <div className="h-full w-full">
+              <Image src={'/assets/images/NoneDataAnalyticsVertical.png'} alt="error" width={300} height={600} />
+            </div>
+          )}
+        </div>
+        <div>
+          <h4 className="mb-4">{t('UserIdea')}</h4>
+          {userWithIdeas && userWithIdeas.length > 0 ? (
+            <TableContainer component={Paper}>
+              <Table sx={{ minWidth: 250 }} aria-label="simple table">
+                <TableHead>
+                  <TableRow>
+                    <TableCell>{t('tabUser')}</TableCell>
+                    <TableCell>{t('tadIdea')}</TableCell>
+                    <TableCell>{t('tabCity')}</TableCell>
+                    <TableCell align="right"></TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {userWithIdeas?.map((row) => (
                     <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                       <TableCell component="th" scope="row">
                         {row.name}
                       </TableCell>
-                      <TableCell align="right">{totalKarmas}</TableCell>
-                      <TableCell align="left">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
+                      <TableCell align="right">{row.ideas.length}</TableCell>
+                      <TableCell align="right">{row.details?.cities?.name ?? ''}</TableCell>
                       <TableCell align="right">
                         <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
                           <MoreVertIcon />
                         </IconButton>
                       </TableCell>
                     </TableRow>
-                  );
-                })}
-                <Menu anchorEl={anchorEl} open={openKarma} onClose={handleClose}>
-                  <MenuItem onClick={HandleClickA}>{t('Thank')}</MenuItem>
-                </Menu>
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </div>
-
-        <div>
-          <h4 className="mb-4">{t('UserIdea')}</h4>
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 250 }} aria-label="simple table">
-              <TableHead>
-                <TableRow>
-                  <TableCell>{t('tabUser')}</TableCell>
-                  <TableCell>{t('tadIdea')}</TableCell>
-                  <TableCell>{t('tabCity')}</TableCell>
-                  <TableCell align="right"></TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {users.map((row) => (
-                  <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                    <TableCell component="th" scope="row">
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
-                    <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          ) : (
+            <div className="h-full w-full">
+              <Image src={'/assets/images/NoneDataAnalyticsVertical.png'} alt="error" width={300} height={600} />
+            </div>
+          )}
         </div>
         <div>
           <h4 className="mb-4">{t('ideasEvolutions')}</h4>
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 250 }} aria-label="simple table">
-              <TableHead>
-                <TableRow>
-                  <TableCell>{t('tabUser')}</TableCell>
-                  <TableCell>{t('tadIdea')}</TableCell>
-                  <TableCell>{t('tabCity')}</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {users.map((row) => (
-                  <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                    <TableCell component="th" scope="row">
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
-                    <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
+          {userWithIdeasEvolved && userWithIdeasEvolved.length > 0 ? (
+            <TableContainer component={Paper}>
+              <Table sx={{ minWidth: 250 }} aria-label="simple table">
+                <TableHead>
+                  <TableRow>
+                    <TableCell>{t('tabUser')}</TableCell>
+                    <TableCell>{t('tadIdea')}</TableCell>
+                    <TableCell>{t('tabCity')}</TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+                </TableHead>
+                <TableBody>
+                  {userWithIdeasEvolved?.map((row) => (
+                    <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                      <TableCell component="th" scope="row">
+                        {row.name}
+                      </TableCell>
+                      <TableCell align="right">{row.ideas.length}</TableCell>
+                      <TableCell align="right">{row.details?.cities?.name ?? ''}</TableCell>
+                      <TableCell align="right">
+                        <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          ) : (
+            <div className="h-full w-full">
+              <Image src={'/assets/images/NoneDataAnalyticsVertical.png'} alt="error" width={300} height={600} />
+            </div>
+          )}
         </div>
       </div>
     </div>

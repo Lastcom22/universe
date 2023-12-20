@@ -234,6 +234,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
             {idea.status?.vote && (
               <div className="flex- none flex items-center border-l align-middle">
                 <Tooltip title="Votar idea">
+                  <div>
                   <ButtonCircle
                     ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                     ideaViewClass={false}
@@ -242,6 +243,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
                     active={ideaInteraction?.hasVoted}
                     onClick={!ideaToUser?.hasVoted ? doVote : undefined}
                   />
+                  </div>
                 </Tooltip>
               </div>
             )}
