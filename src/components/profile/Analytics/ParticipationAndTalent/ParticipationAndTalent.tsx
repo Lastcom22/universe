@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable prefer-const */
 import React from 'react';
-import { Divider } from '@mui/material';
+import { CircularProgress, Divider } from '@mui/material';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
@@ -16,6 +16,7 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
 import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
+import Image from 'next/image';
 
 const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
@@ -71,7 +72,11 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
   };
 
   if (userActiveLoading || userRegisterLoading || !userRegister || !userActive) {
-    return <>....</>;
+    return (
+      <div className='flex justify-center'>
+      <CircularProgress />
+    </div>
+    );
   }
 
   const UserToIdeas = userActive?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
@@ -156,7 +161,20 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
 
       <Divider />
       <h3 className="mt-9">{t('Engagement')}</h3>
-      <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {userActive?.length <= 0 ? (
+        <>
+              <Image
+                alt={'error'}
+                src="/assets/images/AnalyticsNone.png"
+                className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+                width={0}
+                height={0}
+                sizes="100vw"
+              />
+            </>
+      ): (
+        <>
+         <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
         <div className="rounded-lg border border-gray-300 p-9">
           <Doughnut options={optionDonnut} data={dataDonutReadOnly} plugins={[centerTextPlugin]} />
           <h4 className="my-3 text-center text-gray-500">{t('UserEngagement')}</h4>
@@ -172,6 +190,9 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
           <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
         </div>
       </div>
+        </>
+      )}
+     
       <Divider />
       <div className="my-9">
         <TalentIndividual rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />

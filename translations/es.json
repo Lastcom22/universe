@@ -655,6 +655,7 @@
       "titleCard7": "Votos "
     },
     "InnovationActivity": {
+      "thereAreNoUsers": "No hay usuarios en este ranking para el periodo seleccionado",
       "IdeasOutActivity": "Ideas fuera de otras actividades de innovación",
       "totalUserAndActive": "% de los usuarios en la sala",
       "from": "Desde el ",
@@ -685,7 +686,7 @@
       "tooltipTabKarma": "La suma de los puntos ganados por crear ideas, comentarios y votos.",
       "origins": "Origen",
       "tooltipTabtank": "Al agradecer la participación de un usuario, incrementas su engagement.",
-      "tanks": "Agradecimento",
+      "View": "Ver",
       "ideasInBags": "Ideas en el saco",
       "ideasInContest": "Ideas en el concurso",
       "ideasCategory": "Ideas por categorías",

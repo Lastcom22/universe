@@ -168,7 +168,7 @@ export const commentRouter = createTRPCRouter({
         }
 
         if (idea.createdById !== ctx.session.user.id) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile');
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile', ideaId);
         }
         await createObjectLog({
           tx: tx,

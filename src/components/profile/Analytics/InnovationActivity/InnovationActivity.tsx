@@ -13,6 +13,7 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import {type PropsAnalytic } from '../GeneralView/GeneralView';
+import { CircularProgress } from '@mui/material';
 
 type Option = {
   category: string;
@@ -69,16 +70,22 @@ const ActivityInnovation = ({  dateStart, dateEnd, rawDateStar, rawDateEnd, getL
     setSelectedOption(newValue);
   };
 
-  if (IsloadingContestActive || isLoadingRoomActive || isLoadinCategoryActive || isLoadingIdeasOutActivity) return <>....</>;
+  if (IsloadingContestActive || isLoadingRoomActive || isLoadinCategoryActive || isLoadingIdeasOutActivity) {
+    return (
+      <div className='flex justify-center'>
+      <CircularProgress />
+    </div>
+    )
+  }
 
   return (
     <div>
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <CardGeneral counter={contestActive?.length ?? 0} icon={true} tooltip={t('tooltipCard1')} title={t('titleCard2')} />
-        <CardGeneral counter={RoomActive?.length ?? 0} icon={true} tooltip={t('tooltip2')} title="Salas activas " />
-        <CardGeneral counter={categoryActive?.length ?? 0} icon={true} tooltip={t('tooltip2')} title={t('titleCard3')} />
+        <CardGeneral counter={contestActive?.length ?? 0} icon tooltip={t('tooltipCard1')} title={t('titleCard2')} />
+        <CardGeneral counter={RoomActive?.length ?? 0} icon tooltip={t('tooltip2')} title="Salas activas " />
+        <CardGeneral counter={categoryActive?.length ?? 0} icon tooltip={t('tooltip2')} title={t('titleCard3')} />
         <CardGeneral counter={5} icon={true} tooltip={t('tooltip2')} title={t('titleCard4')} />
-        <CardGeneral counter={ideasOutActivity?.length ?? 0} icon={true} tooltip={t('tooltip3')} title={t('titlesCard5')} />
+        <CardGeneral counter={ideasOutActivity?.length ?? 0} icon tooltip={t('tooltip3')} title={t('titlesCard5')} />
       </div>
       <div className="my-6 flex justify-end">
         <Autocomplete
@@ -92,7 +99,7 @@ const ActivityInnovation = ({  dateStart, dateEnd, rawDateStar, rawDateEnd, getL
         />
       </div>
       <div className="my-9">
-        {!selectedOption && <FlashMessage open={true} severity="info" title={t('flashMessage')} />}
+        {!selectedOption && <FlashMessage open severity="info" title={t('flashMessage')} />}
         {selectedOption && selectedOption.type === 'room' && <ViewRoom dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  id={selectedOption.id} />}
         {selectedOption && selectedOption.type === 'Bags' && <ViewBags />}
         {selectedOption && selectedOption.type === 'contest' && <ViewContest dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  id={selectedOption.id} />}

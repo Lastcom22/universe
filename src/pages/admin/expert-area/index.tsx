@@ -338,6 +338,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       ideas: ideas.map((idea) => {
         return {
           ...idea,
+          category: {
+          ...idea.category,
+          createdAt: idea.category.createdAt.getTime()
+          },
           createdAt: idea.createdAt.getTime(),
           updatedAt: idea.updatedAt.getTime(),
           revisions: idea.revisions.map((r) => ({ ...r, createdAt: r.createdAt.getTime() }))

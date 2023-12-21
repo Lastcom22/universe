@@ -13,6 +13,8 @@ import type { Comment } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
+import { CircularProgress } from '@mui/material';
+import Image from 'next/image';
 
 interface GroupedComments {
   [key: string]: Comment[];
@@ -49,7 +51,11 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
   });
 
   if (commentsIsLoading || !commentsData || isLoadingIdeasWithContributor || isLoadingVoted || !historicVoted) {
-    return <>....</>;
+    return (
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
+    );
   }
 
   const OnlyComments = commentsData.filter((comm) => !comm.isContribution);
@@ -122,7 +128,22 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
         <CardGeneral counter={historicVoted.length ?? 0} icon={false} title={t('titleCard7')} />
       </div>
       <div className="mt-14">
-        <Line options={options} data={data} />
+        {dataValues?.every((value) => value === 0) ? (
+          <>
+            <Image
+              alt={'error'}
+              src="/assets/images/AnalyticsNone.png"
+              className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+              width={0}
+              height={0}
+              sizes="100vw"
+            />
+          </>
+        ) : (
+          <>
+            <Line options={options} data={data} />
+          </>
+        )}
       </div>
     </div>
   );

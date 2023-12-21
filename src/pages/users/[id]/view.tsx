@@ -134,6 +134,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           idea: {
             ...s.idea,
             createdAt: s.idea.createdAt.getTime(),
+            category: {
+             ...s.idea.category,
+             createdAt: s.idea.category.createdAt.getTime()
+            },
             authors: s.idea.authors.map((a) => ({
             ...a,
               emailVerified: a.emailVerified?.getTime() ?? null,
@@ -187,6 +191,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         })),
         ideas: user.ideas.map((idea) => ({
           ...idea,
+          category: {
+            ...idea.category,
+            createdAt: idea.category.createdAt.getTime()
+           },
           authors: idea.authors.map((a) => ({
             ...a,
             emailVerified: a.emailVerified?.getTime() ?? null,

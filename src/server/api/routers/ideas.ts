@@ -707,7 +707,7 @@ export const ideasRouter = createTRPCRouter({
         });
 
         if (authors.length == 0) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea', ideaCreated.id);
         }
         if (contestId) {
           await tx.ideaToContest.create({
@@ -727,7 +727,7 @@ export const ideasRouter = createTRPCRouter({
           if (authors.length > 0) {
             await Promise.all(
               authors.map((author) => {
-                return addKarmaPoints(tx, author, 'k-idea-contest-contestant');
+                return addKarmaPoints(tx, author, 'k-idea-contest-contestant', ideaCreated.id);
               })
             );
           }

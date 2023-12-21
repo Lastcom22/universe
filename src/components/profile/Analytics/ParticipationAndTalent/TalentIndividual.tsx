@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 import React from 'react';
-import { IconButton, Menu, MenuItem } from '@mui/material';
+import { CircularProgress, IconButton, Menu, MenuItem } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -51,7 +51,11 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   };
 
   if (isLoadingUserToKarma || !userToKarma || isLoadingUserWithIdeas || isLoadingUserWithIdeasEvolved) {
-    <>....</>;
+    return (
+      <div className='flex justify-center'>
+      <CircularProgress />
+    </div>
+    );
   }
 
   return (

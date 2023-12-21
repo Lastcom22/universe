@@ -11,7 +11,7 @@ import { Chart as ChartJS, registerables } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import Chip from '@mui/material/Chip';
 import React from 'react';
-import { IconButton, Menu, MenuItem } from '@mui/material';
+import { CircularProgress, IconButton, Menu, MenuItem } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -26,6 +26,8 @@ import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
 import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
+import Link from 'next/link';
+import Image from 'next/image';
 
 type PropsAnalytic = {
   dateStart: string;
@@ -35,7 +37,7 @@ type PropsAnalytic = {
   id?: string;
 };
 
-const ViewCategory = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id }: PropsAnalytic ) => {
+const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: PropsAnalytic) => {
   const t = useTranslations('Analytics.InnovationActivity');
 
   const dateStartWithTime = `${dateStart}T00:00:00`;
@@ -49,11 +51,11 @@ const ViewCategory = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id }: PropsA
     id: id ?? ''
   });
 
-
-
-  const { data: usersData, isLoading } = api.users.getAll.useQuery();
-
-  const [users] = isLoading ? [[], 0] : usersData ?? [[], 0];
+  const { data: usersData, isLoading } = api.users.userToKrmaByCategory.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd,
+    idCategory: id ?? ''
+  });
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
@@ -71,15 +73,15 @@ const ViewCategory = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id }: PropsA
     setSelectedRow(row);
   };
 
-  const HandleClickA = () => {
-    console.log(selectedRow?.id);
-  };
+  if (isLoading || isLoadingIdea || !dataIdea || !dataIdea.ideas) {
+    return (
+      <div className='flex justify-center'>
+      <CircularProgress />
+    </div>
+    );
+  }
 
-
-  if (isLoading || isLoadingIdea || !dataIdea || !dataIdea.ideas) {return <>....</>}
-
-
-  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(dataIdea?.ideas, DateStart, DateEnd)
+  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(dataIdea?.ideas, DateStart, DateEnd);
 
   const labels = Object.keys(ideas);
 
@@ -110,7 +112,7 @@ const ViewCategory = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id }: PropsA
   return (
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
-        <h3 className='flex gap-4'>
+        <h3 className="flex gap-4">
           {dataIdea?.name}
           <Chip label="Category" sx={{ backgroundColor: '#777777', color: 'white' }} />
         </h3>
@@ -122,7 +124,22 @@ const ViewCategory = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id }: PropsA
 
         <div className="my-16">
           <h4>{t('ideasCategory')}</h4>
-          <Line options={options} data={data} />
+          {dataValues?.every((value) => value === 0) ? (
+            <>
+              <Image
+                alt={'error'}
+                src="/assets/images/AnalyticsNone.png"
+                className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+                width={0}
+                height={0}
+                sizes="100vw"
+              />
+            </>
+          ) : (
+            <>
+              <Line options={options} data={data} />
+            </>
+          )}
         </div>
 
         <div className="my-16">
@@ -133,7 +150,7 @@ const ViewCategory = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id }: PropsA
                 <TableRow>
                   <TableCell>{t('user')}</TableCell>
                   <TableCell align="right">
-                    {t('karma')}{' '}
+                    {t('karma')}
                     <Tooltip title={t('tooltipTabKarma')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
@@ -147,26 +164,36 @@ const ViewCategory = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id }: PropsA
                 </TableRow>
               </TableHead>
               <TableBody>
-                {users.map((row) => (
-                  <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                    <TableCell component="th" scope="row">
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
-                    <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {usersData?.map((row) => {
+                  const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+                  return (
+                    <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                      <TableCell component="th" scope="row">
+                        {row.name}
+                      </TableCell>
+                      <TableCell align="right">{totalKarmas}</TableCell>
+                      <TableCell align="right">{row.details?.cities?.name ?? ''}</TableCell>
+                      <TableCell align="right">
+                        <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
                 <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
-                  <MenuItem onClick={HandleClickA}>{t('tanks')}</MenuItem>
+                  <Link href={`/users/${selectedRow?.id ?? ''}/view`} target="_blank">
+                    <MenuItem>{t('View')}</MenuItem>
+                  </Link>
                 </Menu>
               </TableBody>
             </Table>
           </TableContainer>
+          {usersData && usersData.length <= 0 && (
+            <div className="my-4 flex justify-center">
+              <h5>{t('thereAreNoUsers')}</h5>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Divider } from '@mui/material';
+import { CircularProgress, Divider } from '@mui/material';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CircleWithNumber from '@/components/ui-component/CardAnalyticsGeneral/CircleInfo';
 import ArrowWithText from '@/components/ui-component/CardAnalyticsGeneral/ArrowInfo';
@@ -13,7 +13,7 @@ import TableExperts from './ExpertFunnel/TableExpert';
 import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
 
-const FunnelInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
+const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.FunnelInnovation');
 
   const { data: historyStatus, isLoading: isLoadingHistoryStatus } = api.lifeCycleHistoric.getAllAnalyticsRange.useQuery({
@@ -21,7 +21,21 @@ const FunnelInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: Props
     lte: rawDateEnd
   });
 
-  console.log(dateStart, dateEnd)
+  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAll.useQuery({
+    filters: { AND: [{ createdAt: { gte: rawDateStar, lte: rawDateEnd } }] }
+  });
+
+  if (isLoadingHistoryStatus || isLoadingIdeasAll || !historyStatus) {
+    return (
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
+    );
+  }
+
+  const [ideas, totalIdeas] = isLoadingIdeasAll ? [[], 0] : ideasAll ?? [[], 0];
+
+console.log(totalIdeas)
 
   const BorderLinearProgress = styled(LinearProgress)(() => ({
     height: 20,
@@ -35,9 +49,15 @@ const FunnelInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: Props
     }
   }));
 
-  if(isLoadingHistoryStatus) return <>...</>
 
-  const statusResivid = historyStatus?.filter((status)=> status.status.LifeCycleGroup.order === 0)
+
+  console.log(ideasAll);
+
+  const IdeasstatusResivid = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 0);
+
+  const IdeasstatusRefined = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 1);
+
+  const IdeasstatusFinal = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 2);
 
   return (
     <div>
@@ -45,7 +65,7 @@ const FunnelInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: Props
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-6">
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#002e30" number={statusResivid?.length ?? 0} text={t('textCircule')} />
+            <CircleWithNumber backgroundColor="#002e30" number={IdeasstatusResivid?.length ?? 0} text={t('textCircule')} />
           </div>
           <h4 className="my-3 text-gray-500">{t('infoCircule')}</h4>
         </div>
@@ -58,7 +78,7 @@ const FunnelInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: Props
 
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#00777c" number={42} text={t('textCircule')} />
+            <CircleWithNumber backgroundColor="#00777c" number={IdeasstatusRefined?.length ?? 0} text={t('textCircule')} />
           </div>
           <h4 className="my-3 text-gray-500">{t('infoCircule2')}</h4>
         </div>
@@ -71,7 +91,7 @@ const FunnelInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: Props
 
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#00777c" number={42} text={t('textCircule')} />
+            <CircleWithNumber backgroundColor="#00777c" number={IdeasstatusFinal?.length ?? 0} text={t('textCircule')} />
           </div>
           <h4 className="my-3 text-gray-500">{t('infoCircule3')}</h4>
         </div>

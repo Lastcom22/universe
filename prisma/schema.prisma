@@ -124,32 +124,37 @@ model LifeCycleGroup {
 }
 
 model LifeCycle {
-  id                String              @id @default(cuid())
-  name              String
-  order             Int                 @default(0)
-  LifeCycleGroupId  String
-  ideas             Idea[]
-  LifeCycleGroup    LifeCycleGroup      @relation(fields: [LifeCycleGroupId], references: [id])
-  lifeCycleHistoric LifeCycleHistoric[]
-  image             String?
-  vote              Boolean             @default(false)
-  comment           Boolean             @default(false)
-  contribute        Boolean             @default(false)
-  edit              Boolean             @default(false)
+  id                    String              @id @default(cuid())
+  name                  String
+  order                 Int                 @default(0)
+  LifeCycleGroupId      String
+  ideas                 Idea[]
+  LifeCycleGroup        LifeCycleGroup      @relation(fields: [LifeCycleGroupId], references: [id])
+  lifeCycleHistoric     LifeCycleHistoric[]
+  lifeCycleHistoricOld  LifeCycleHistoric[] @relation("LifeCycleHistoricOld")
+  image                 String?
+  vote                  Boolean             @default(false)
+  comment               Boolean             @default(false)
+  contribute            Boolean             @default(false)
+  edit                  Boolean             @default(false)
 
-  active            Boolean             @default(true)
+  active                Boolean             @default(true)
 }
 
 model LifeCycleHistoric {
-  id        String    @id @default(cuid())
-  statusId  String
-  ideaId    String
-  createdAt DateTime  @default(now())
-  userId    String
-  user      User      @relation(fields: [userId], references: [id])
-  idea      Idea      @relation(fields: [ideaId], references: [id])
-  status    LifeCycle @relation(fields: [statusId], references: [id])
-  comment   String?
+  id          String     @id @default(cuid())
+  statusId    String
+  oldStatusId String?
+  ideaId      String
+  createdAt   DateTime   @default(now())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id])
+  idea        Idea       @relation(fields: [ideaId], references: [id])
+  status      LifeCycle  @relation(fields: [statusId], references: [id])
+  diffTime    Int?       @default(0)
+
+  oldStatus   LifeCycle? @relation("LifeCycleHistoricOld", fields: [oldStatusId], references: [id])
+  comment     String?
 }
 
 model Idea {
@@ -196,6 +201,8 @@ model Idea {
   featured          Boolean              @default(false)
   managedSimilar    managedSimilarIdeas[]
   reportDuplicate   Boolean              @default(false)
+
+  karmaToUser       UserToKarma[]
 
   mainIdea          IdeasDuplicate[]     @relation("mainIdea")
   duplicateIdea     IdeasDuplicate[]     @relation("duplicateIdea")
@@ -550,11 +557,15 @@ model Karma {
 }
 
 model UserToKarma {
-  id      String @id @default(cuid())
-  userId  String
-  user    User   @relation(fields: [userId], references: [id])
-  karmaId String
-  karma   Karma  @relation(fields: [karmaId], references: [id])
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  karmaId   String
+  karma     Karma  @relation(fields: [karmaId], references: [id])
+
+  originId  String?
+  origin    Idea? @relation(fields: [originId], references: [id])
+
 
   createdAt DateTime @default(now())
 }

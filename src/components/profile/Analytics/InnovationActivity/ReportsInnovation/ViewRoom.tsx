@@ -12,7 +12,7 @@ import { Bar, Line } from 'react-chartjs-2';
 import Chip from '@mui/material/Chip';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import React from 'react';
-import { IconButton, Menu, MenuItem } from '@mui/material';
+import { CircularProgress, IconButton, Menu, MenuItem } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -27,6 +27,8 @@ import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
 import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
+import Link from 'next/link';
+import Image from 'next/image';
 
 type PropsAnalytic = {
   dateStart: string;
@@ -40,7 +42,7 @@ interface IdeasPorCategoria {
   [categoryId: string]: number;
 }
 
-const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageId}: PropsAnalytic & WithLanguageProps) => {
+const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalytic & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
 
   const dateStartWithTime = `${dateStart}T00:00:00`;
@@ -50,22 +52,30 @@ const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageI
 
   const lanId = getLanguageId();
 
-  const {data: roomInfo, isLoading: isLoadingRoom} = api.room.getAnalyticsRoom.useQuery({
+  const { data: roomInfo, isLoading: isLoadingRoom } = api.room.getAnalyticsRoom.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd,
     id: id ?? ''
-  })
+  });
 
-  const { data: usersData, isLoading } = api.users.getAll.useQuery();
-
-  const [users] = isLoading ? [[], 0] : usersData ?? [[], 0];
+  const { data: usersData, isLoading } = api.users.userToKrmaByRoom.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd,
+    idRoom: id ?? ''
+  });
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
-  if(isLoadingRoom || !roomInfo)return<>...</>
+  if (isLoadingRoom || !roomInfo || isLoading) {
+    return (
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
+    );
+  }
 
   ChartJS.register(...registerables);
 
@@ -76,10 +86,6 @@ const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageI
   const handleClick = (event: React.MouseEvent<HTMLElement>, row: User) => {
     setAnchorEl(event.currentTarget);
     setSelectedRow(row);
-  };
-
-  const HandleClickA = () => {
-    console.log(selectedRow?.id);
   };
 
   //category ideas
@@ -97,8 +103,7 @@ const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageI
 
   //ideas chartjs
 
-  
-  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(roomInfo?.ideas, DateStart, DateEnd)
+  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(roomInfo?.ideas, DateStart, DateEnd);
 
   const labels = Object.keys(ideas);
 
@@ -117,7 +122,7 @@ const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageI
     labels: labels,
     datasets: [
       {
-        label:  `${t('ideasRange')} ${t(interval ?? 'years')}`,
+        label: `${t('ideasRange')} ${t(interval ?? 'years')}`,
         data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
@@ -126,12 +131,14 @@ const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageI
     ]
   };
 
+  const dataRoomChart = roomInfo?.categories.map((categoria) => ideasPorCategoria[categoria.id] || 0);
+
   const dataCategory = {
     labels: roomInfo?.categories.map((categoria) => categoria.name),
     datasets: [
       {
-        label:  `Ideas`,
-        data: roomInfo?.categories.map((categoria) => ideasPorCategoria[categoria.id] || 0),
+        label: `Ideas`,
+        data: dataRoomChart,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)'
@@ -139,30 +146,67 @@ const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageI
     ]
   };
 
-
   return (
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
-         {roomInfo?.roomInfo.find((roo)=> roo.languageId === lanId)?.name ?? roomInfo?.roomInfo[0]?.name ?? ''}
+          {roomInfo?.roomInfo.find((roo) => roo.languageId === lanId)?.name ?? roomInfo?.roomInfo[0]?.name ?? ''}
           <Chip label={t('room')} sx={{ backgroundColor: '#777777', color: 'white' }} />
         </h3>
       </div>
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <CardGeneral counter={roomInfo?.totalIdeas ?? 0} title={t('CardTitle3')} />
-          <CardGeneral counter={roomInfo?.contest.length ?? 0}  title={t('ContestAll')} />
-          <CardGeneral counter={roomInfo?.totalUsuariosActive} info={roomInfo?.totalUsuariosActive > 0 ? `${(roomInfo?.totalUsuariosActive / roomInfo.users.length ) * 100 }${t('totalUserAndActive')}`: undefined} title={t('userActive')} />
+          <CardGeneral counter={roomInfo?.totalIdeas ?? 0} title={t('CardTitle3')} />
+          <CardGeneral counter={roomInfo?.contest.length ?? 0} title={t('ContestAll')} />
+          <CardGeneral
+            counter={roomInfo?.totalUsuariosActive}
+            info={
+              roomInfo?.totalUsuariosActive > 0
+                ? `${(roomInfo?.totalUsuariosActive / roomInfo.users.length) * 100}${t('totalUserAndActive')}`
+                : undefined
+            }
+            title={t('userActive')}
+          />
         </div>
 
         <div className="my-16">
           <h4>{t('roomIdeas')}</h4>
-          <Line options={options} data={data} />
+          {dataValues?.every((value) => value === 0) ? (
+            <>
+              <Image
+                alt={'error'}
+                src="/assets/images/AnalyticsNone.png"
+                className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+                width={0}
+                height={0}
+                sizes="100vw"
+              />
+            </>
+          ) : (
+            <>
+              <Line options={options} data={data} />
+            </>
+          )}
         </div>
 
         <div className="my-16">
           <h4>{t('ideasRCategory')}</h4>
-          <Bar options={options} data={dataCategory} />
+          {dataRoomChart?.every((value) => value === 0) ? (
+            <>
+              <Image
+                alt={'error'}
+                src="/assets/images/AnalyticsNone.png"
+                className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+                width={0}
+                height={0}
+                sizes="100vw"
+              />
+            </>
+          ) : (
+            <>
+              <Bar options={options} data={dataCategory} />
+            </>
+          )}
         </div>
 
         <div className="my-16">
@@ -173,14 +217,13 @@ const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageI
                 <TableRow>
                   <TableCell>{t('user')}</TableCell>
                   <TableCell align="right">
-                    {t('karma')} {' '}
+                    {t('karma')}
                     <Tooltip title={t('tooltipTabKarma')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
                   </TableCell>
                   <TableCell align="right"> {t('origins')} </TableCell>
                   <TableCell align="right">
-
                     <Tooltip title={t('tooltipTabtank')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
@@ -188,26 +231,36 @@ const ViewRoom = ({ dateStart,dateEnd, rawDateStar, rawDateEnd, id, getLanguageI
                 </TableRow>
               </TableHead>
               <TableBody>
-                {users.map((row) => (
-                  <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                    <TableCell component="th" scope="row">
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
-                    <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {usersData?.map((row) => {
+                  const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+                  return (
+                    <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                      <TableCell component="th" scope="row">
+                        {row.name}
+                      </TableCell>
+                      <TableCell align="right">{totalKarmas}</TableCell>
+                      <TableCell align="right">{row.details?.cities?.name ?? ''}</TableCell>
+                      <TableCell align="right">
+                        <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
                 <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
-                  <MenuItem onClick={HandleClickA}>{t('tanks')}</MenuItem>
+                  <Link href={`/users/${selectedRow?.id ?? ''}/view`} target="_blank">
+                    <MenuItem>{t('View')}</MenuItem>
+                  </Link>
                 </Menu>
               </TableBody>
             </Table>
           </TableContainer>
+          {usersData && usersData.length <= 0 && (
+            <div className="my-4 flex justify-center">
+              <h5>{t('thereAreNoUsers')}</h5>
+            </div>
+          )}
         </div>
       </div>
     </div>
