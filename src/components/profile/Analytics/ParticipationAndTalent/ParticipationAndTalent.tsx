@@ -15,9 +15,9 @@ import Collaboration from './Collaboration';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
+import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
 
-
-const ParticipationAndTalent = ({dateStart,dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
+const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
   const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
@@ -27,13 +27,10 @@ const ParticipationAndTalent = ({dateStart,dateEnd, rawDateStar, rawDateEnd }: P
 
   ChartJS.register(...registerables);
 
-
   const centerTextPlugin = {
     id: 'centerText',
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    beforeDraw: (chart: {
-      [x: string]: any; width: any; height: any; ctx: any 
-}) => {
+    beforeDraw: (chart: { [x: string]: any; width: any; height: any; ctx: any }) => {
       const width = chart.width;
       const height = chart.height;
       const ctx = chart.ctx;
@@ -47,7 +44,7 @@ const ParticipationAndTalent = ({dateStart,dateEnd, rawDateStar, rawDateEnd }: P
       ctx.font = fontSizeBig + 'em sans-serif';
       ctx.textBaseline = 'middle';
       // Definir el texto grande y su posición
-      const textBig = `${count}%` // El texto que quieres mostrar
+      const textBig = `${count.toFixed(0)}%`; // El texto que quieres mostrar
       const textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
       const textYBig = height / 2 - 20; // Restar un poco para dejar espacio al texto pequeño
       // Dibujar el texto grande
@@ -56,7 +53,7 @@ const ParticipationAndTalent = ({dateStart,dateEnd, rawDateStar, rawDateEnd }: P
       const fontSizeSmall = (height / 250).toFixed(2);
       ctx.font = fontSizeSmall + 'em sans-serif';
       // Definir el texto pequeño y su posición
-      const textSmall = `${data[0]} / ${(data[0] + data[1])}`; // El texto que quieres mostrar
+      const textSmall = `${data[0]} / ${data[0] + data[1]}`; // El texto que quieres mostrar
       const textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
       const textYSmall = height / 2 + 10; // Sumar un poco para dejar espacio al texto grande
       // Dibujar el texto pequeño
@@ -73,7 +70,6 @@ const ParticipationAndTalent = ({dateStart,dateEnd, rawDateStar, rawDateEnd }: P
     }
   };
 
-
   if (userActiveLoading || userRegisterLoading || !userRegister || !userActive) {
     return <>....</>;
   }
@@ -87,17 +83,24 @@ const ParticipationAndTalent = ({dateStart,dateEnd, rawDateStar, rawDateEnd }: P
   //only Read
 
   const userReadOnly = userActive
-    ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted)).filter((user)=> user.ideas.length === 0)
-   
-  const [totalOnlyRead, subtractionUser] = [userReadOnly.length, userActive.length - userReadOnly.length];
+    ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted))
+    .filter((user) => user.ideas.length === 0);
 
-//comments and vote
+  const uniqueUserRead = getUniqueUsers(userReadOnly);
 
-const userCommentAnVote = userActive
-?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted)).filter((user)=> user.user.ideas.length === 0)
+  const [totalOnlyRead, subtractionUser] = [uniqueUserRead.length, userActive.length - uniqueUserRead.length];
 
+  //comments and vote
 
-const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVote.length, userActive.length - userCommentAnVote.length];
+  const userCommentAnVote = userActive
+    ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted))
+    .filter((user) => user.user.ideas.length === 0);
+
+  //user unique
+  const user = userCommentAnVote.map((us) => us.user);
+  const uniqueUser = getUniqueUsers(user);
+
+  const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [uniqueUser.length, userActive.length - uniqueUser.length];
 
   const dataDonutReadOnly = {
     labels: ['users', 'rest'],
@@ -119,7 +122,7 @@ const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVot
         borderWidth: 2
       }
     ]
-  }
+  };
 
   const dataDonutWithIdeas = {
     labels: ['users', 'rest'],
@@ -130,7 +133,7 @@ const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVot
         borderWidth: 2
       }
     ]
-  }
+  };
   return (
     <div>
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
@@ -138,7 +141,7 @@ const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVot
           counter={userActive?.length ?? 0}
           tooltip={t('tooltiCard1')}
           icon={true}
-          info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas || 0}${t('infoCard1')}`}
+          info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas.toFixed(0) || 0}${t('infoCard1')}`}
           title={t('titleCard1')}
         />
         <CardGeneral
