@@ -110,7 +110,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
           counter={userActive?.length ?? 0}
           tooltip={t('tooltipUser')}
           icon={true}
-          info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas || 0}${t('infoUser')}`}
+          info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas?.toFixed(0) || 0}${t('infoUser')}`}
           title={t('userActive')}
         />
         <CardGeneral

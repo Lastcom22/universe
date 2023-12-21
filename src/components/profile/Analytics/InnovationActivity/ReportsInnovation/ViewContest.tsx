@@ -28,6 +28,7 @@ import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
 import { rawFormat } from '@/utils/dates/rawFormat';
 import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
+import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
 
 type PropsAnalytic = {
   dateStart: string;
@@ -129,13 +130,18 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted))
     .filter((user) => user.ideas.length === 0);
 
-  const [totalOnlyRead, subtractionUser] = [userReadOnly.length, possibleUser.length - userReadOnly.length];
+    const uniqueUserRead = getUniqueUsers(userReadOnly);
+
+  const [totalOnlyRead, subtractionUser] = [uniqueUserRead.length, possibleUser.length - uniqueUserRead.length];
 
   const userCommentAnVote = possibleUser
     ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted))
     .filter((user) => user.user.ideas.length === 0);
 
-  const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [userCommentAnVote.length, possibleUser.length - userCommentAnVote.length];
+    const userComment = userCommentAnVote.map((us) => us.user);
+    const uniqueUser = getUniqueUsers(userComment);
+
+  const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [uniqueUser.length, possibleUser.length - uniqueUser.length];
 
   //data in ideas
   const options = {
