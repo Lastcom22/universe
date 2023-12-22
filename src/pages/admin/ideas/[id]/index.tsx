@@ -71,9 +71,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       languages,
-      categories,
+      categories: categories.map((cat)=> ({
+       ...cat,
+       createdAt: cat.createdAt.getTime()
+      })),
       idea: {
         ...idea,
+        category: {
+          ...idea.category,
+          createdAt: idea.category.createdAt.getTime()
+         },
         createdAt: idea.createdAt.getTime(),
         updatedAt: idea.updatedAt.getTime(),
         attachments: idea.attachments.map((att)=> {

@@ -704,6 +704,7 @@
       "ideasOut": "Ideas fuera de otras actividades"
     },
     "FunnelInnovation": {
+      "averageTimeInplanted": "Tiempo Promedio: ",
       "ActivitySummary": "Resumen de actividad",
       "textCircule": "Ideas",
       "infoCircule": "Han entrado",
@@ -713,12 +714,8 @@
       "tooltipInfo": "Tiempo promedio de las ideas desde que se comparten hasta que son planificadas o implantadas.",
       "sectionFunnel": "Embudo de innovación",
       "init": "Etapa Inicial",
-      "Revived": "Resivida",
       "arrowTootip": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.",
       "stage2": " Etapa de refinado",
-      "NeedsImprovement": " Necesita mejorar:",
-      "Selected": "Selecionada",
-      "InStudy": " En Estudio",
       "TooltipInfoStage2": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.",
       "day": "dias",
       "FinalStage": "Etapa final",

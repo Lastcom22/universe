@@ -9,12 +9,13 @@ import ArrowCircleRightIcon from '@mui/icons-material/ArrowCircleRight';
 type props = {
   children?: ReactElement;
   height?: string;
+  number?: number;
   width: string;
   colorCircule: string;
   day?: string;
 };
 
-const TrapezoidDiv = ({ children, height, width, colorCircule, day }: props) => {
+const TrapezoidDiv = ({ children, height, width, colorCircule, day, number }: props) => {
   const divStyle: React.CSSProperties = {
     height: height,
     clipPath: 'polygon(0 0, 100% 0%, 94% 100%, 6% 100%)',
@@ -33,7 +34,7 @@ const TrapezoidDiv = ({ children, height, width, colorCircule, day }: props) => 
   return (
     <div className="flex justify-center">
       <div>
-        <CircleWithNumber backgroundColor={colorCircule} number={42} text="Ideas" />
+        <CircleWithNumber backgroundColor={colorCircule} number={number ?? 0} text="Ideas" />
       </div>
       <div style={divStyleBorder} className="md:w-1/2">
         <div style={divStyle}>{children}</div>

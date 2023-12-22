@@ -15,7 +15,6 @@ export const lifeCycleHistoricRouter = createTRPCRouter({
     .input(
       z
         .object({
-          id: z.string().optional(),
           gte: z.string().optional(),
           lte: z.string().optional()
         })
@@ -31,6 +30,11 @@ export const lifeCycleHistoricRouter = createTRPCRouter({
         },
         include: {
           idea: true,
+          oldStatus: {
+            include: {
+              LifeCycleGroup: true
+            }
+          },
           status: {
             include: {
               LifeCycleGroup: true

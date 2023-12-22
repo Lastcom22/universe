@@ -252,6 +252,7 @@
       "ideasOut": "Ideas out of Other Activities"
     },
     "FunnelInnovation": {
+      "averageTimeInplanted": "Time to market: ",
       "ActivitySummary": "Activity Summary",
       "textCircule": "Ideas",
       "infoCircule": "Have entered",
@@ -261,12 +262,8 @@
       "tooltipInfo": "Average time for ideas from being shared to being planned or implemented.",
       "sectionFunnel": "Innovation Funnel",
       "init": "Initial Stage",
-      "Revived": "Revived",
       "arrowTootip": "Average time ideas take to move to the next stage.",
       "stage2": "Refinement Stage",
-      "NeedsImprovement": "Needs Improvement:",
-      "Selected": "Selected",
-      "InStudy": "In Study",
       "TooltipInfoStage2": "Average time ideas take to move to the next stage.",
       "day": "days",
       "FinalStage": "Final Stage",

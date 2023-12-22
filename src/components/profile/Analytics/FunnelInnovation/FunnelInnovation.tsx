@@ -12,6 +12,7 @@ import ArrowCircleDownRoundedIcon from '@mui/icons-material/ArrowCircleDownRound
 import TableExperts from './ExpertFunnel/TableExpert';
 import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
+import FormatIdeasDate from '@/utils/diffDateLifeCycleGroup/diffeDateIdeas';
 
 const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.FunnelInnovation');
@@ -21,11 +22,16 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     lte: rawDateEnd
   });
 
+  const { data: StatusWithIdeas, isLoading: isLoadingStatus } = api.lifeCycle.getAllRangeAnalytics.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
+
   const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAll.useQuery({
     filters: { AND: [{ createdAt: { gte: rawDateStar, lte: rawDateEnd } }] }
   });
 
-  if (isLoadingHistoryStatus || isLoadingIdeasAll || !historyStatus) {
+  if (isLoadingHistoryStatus || isLoadingIdeasAll || !historyStatus || isLoadingStatus) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
@@ -34,8 +40,6 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   }
 
   const [ideas, totalIdeas] = isLoadingIdeasAll ? [[], 0] : ideasAll ?? [[], 0];
-
-console.log(totalIdeas)
 
   const BorderLinearProgress = styled(LinearProgress)(() => ({
     height: 20,
@@ -49,15 +53,31 @@ console.log(totalIdeas)
     }
   }));
 
-
-
-  console.log(ideasAll);
-
   const IdeasstatusResivid = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 0);
-
   const IdeasstatusRefined = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 1);
-
   const IdeasstatusFinal = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 2);
+  const IdeasstatusExit = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 3);
+
+  // EnteredToRefined
+  const fromEnteredToRefined = historyStatus.filter(
+    (hist) => hist.oldStatus?.LifeCycleGroup.order === 0 && hist.status.LifeCycleGroup.order === 1
+  );
+  const diffAverageEnteredToRefined = fromEnteredToRefined.reduce((acc, elem) => acc + (elem.diffTime || 0), 0);
+  const EnteredToImplantedAverage = fromEnteredToRefined.length > 0 ? diffAverageEnteredToRefined / fromEnteredToRefined.length : 0;
+  //RefinedToImplanted
+
+  const fromRefinedToImplanted = historyStatus.filter(
+    (hist) => hist.oldStatus?.LifeCycleGroup.order === 1 && hist.status.LifeCycleGroup.order === 2
+  );
+  const diffAverageRefinedToImplanted = fromRefinedToImplanted.reduce((acc, elem) => acc + (elem.diffTime || 0), 0);
+  const RefinedToImplantedAverage = fromRefinedToImplanted.length > 0 ? diffAverageRefinedToImplanted / fromRefinedToImplanted.length : 0;
+
+//DiffExtra
+
+
+const lol = FormatIdeasDate(ideas, 0, 1)
+
+console.log(lol)
 
   return (
     <div>
@@ -72,7 +92,7 @@ console.log(totalIdeas)
 
         <div className="mt-6">
           <div className="mb-16 flex justify-center">
-            <ArrowWithText backgroundColor="#777777" text={`67 ${t('ArrowWithText1')}`} />
+            <ArrowWithText backgroundColor="#777777" text={`${EnteredToImplantedAverage} ${t('ArrowWithText1')}`} />
           </div>
         </div>
 
@@ -85,7 +105,7 @@ console.log(totalIdeas)
 
         <div className="mt-6">
           <div className="mb-16 flex justify-center">
-            <ArrowWithText backgroundColor="#777777" text={`67 ${t('ArrowWithText1')}`} />
+            <ArrowWithText backgroundColor="#777777" text={`${RefinedToImplantedAverage} ${t('ArrowWithText1')}`} />
           </div>
         </div>
 
@@ -99,89 +119,83 @@ console.log(totalIdeas)
         <Tooltip title={t('tooltipInfo')} placement="top-end" arrow>
           <div style={{ background: '#deded6' }} className="relative flex items-center space-x-2 rounded-lg p-2 text-black">
             <AccessTimeIcon sx={{ fontSize: '15px' }} />
-            <span> Time to market: 524 días</span>
+            <span className="text-sm">
+              {`${t('averageTimeInplanted')}${IdeasstatusFinal?.length > 0 ? EnteredToImplantedAverage + RefinedToImplantedAverage : 0} ${t(
+                'day'
+              )}`}
+            </span>
           </div>
         </Tooltip>
       </div>
       <Divider />
+
       <div className="my-9">
         <h3>{t('sectionFunnel')}</h3>
-        <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
+        <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2" >
           <div className="space-y-10">
-            <TrapezoidDiv day="8" width="400px" colorCircule="#002e30">
+            <TrapezoidDiv day="8" width="400px" colorCircule="#002e30" number={IdeasstatusResivid?.length ?? 0}>
               <div>
                 {t('init')}
-                <div className="mt-0 lg:mt-6">
-                  <BorderLinearProgress variant="determinate" value={50} />
-                  {`${t('Revived')}: 1 / 1`}
-                </div>
+                {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 0).map((status) => (
+                  <div className="mt-0 lg:mt-6" key={status.id}>
+                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas)* 100} />
+                    {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                  </div>
+                ))}
               </div>
             </TrapezoidDiv>
             <div>
               <Tooltip className="flex justify-center" title={t('arrowTootip')} placement="top-end" arrow>
                 <div className="text-gray-400 ">
                   <ArrowCircleDownRoundedIcon />
-                  <h5>0 {t('day')}</h5>
+                  <h5>{EnteredToImplantedAverage} {t('day')}</h5>
                 </div>
               </Tooltip>
             </div>
-            <TrapezoidDiv day="7" width="360px" height="300px" colorCircule="#00777c">
+            <TrapezoidDiv day="7" width="360px" number={IdeasstatusRefined?.length ?? 0} colorCircule="#00777c">
               <div>
                 {t('stage2')}
-                <div className="mt-0 lg:mt-6">
-                  <BorderLinearProgress variant="determinate" value={20} />
-                  {`${t('NeedsImprovement')}: 1 / 1`}
-                </div>
-                <div className="mt-0 lg:mt-6">
-                  <BorderLinearProgress variant="determinate" value={50} />
-                  {`${t('Selected')}: 1 / 1`}
-                </div>
-                <div className="mt-0 lg:mt-6">
-                  <BorderLinearProgress variant="determinate" value={10} />
-                  {`${t('InStudy')}: 1 / 1`}
-                </div>
+                {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 1).map((status) => (
+                  <div className="mt-0 lg:mt-6" key={status.id}>
+                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas)* 100} />
+                    {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                  </div>
+                ))}
               </div>
             </TrapezoidDiv>
             <div>
               <Tooltip className="flex justify-center" title={t('TooltipInfoStage2')} placement="top-end" arrow>
                 <div className="text-gray-400 ">
                   <ArrowCircleDownRoundedIcon />
-                  <h5>0 {t('day')}</h5>
+                  <h5>{RefinedToImplantedAverage} {t('day')}</h5>
                 </div>
               </Tooltip>
             </div>
-            <TrapezoidDiv width="310px" height="300px" colorCircule="#00777c">
+            <TrapezoidDiv width="310px" number={IdeasstatusFinal?.length ?? 0} colorCircule="#00777c">
               <div>
                 {t('FinalStage')}
-                <div className="mt-0 lg:mt-6">
-                  <BorderLinearProgress variant="determinate" value={20} />
-                  {`${t('Pranified')}: 1 / 1`}
-                </div>
-                <div className="mt-0 lg:mt-6">
-                  <BorderLinearProgress variant="determinate" value={50} />
-                  {`${t('Implemented')}: 1 / 1`}
-                </div>
-                <div className="mt-0 lg:mt-6">
-                  <BorderLinearProgress variant="determinate" value={10} />
-                  {`${t('Awarded')}: 1 / 1`}
-                </div>
+                {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 2).map((status) => (
+                  <div className="mt-0 lg:mt-6" key={status.id}>
+                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas)* 100} />
+                    {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                  </div>
+                ))}
               </div>
             </TrapezoidDiv>
           </div>
 
-          <div className="ml-8 mt-16 flex space-x-4">
+          <div className="right-14 mt-16 flex space-x-4 sm:relative lg:absolute">
             <div>
-              <CircleWithNumber backgroundColor="#002e30" number={42} text="Ideas" />
+              <CircleWithNumber backgroundColor="#002e30" number={IdeasstatusExit?.length ?? 0} text="Ideas" />
             </div>
-            <div style={{ background: '#deded6', borderRadius: '8px' }} className="h-[200px] w-[400px] p-4">
+            <div style={{ background: '#deded6', borderRadius: '8px' }} className={`w-[400px] p-4`}>
               <span>{t('ExitStage')}</span>
-              <div className="mt-0 lg:mt-6">
-                <BorderLinearProgress variant="determinate" value={50} /> {`${t('future')}: 1 / 1`}
-              </div>
-              <div className="mt-0 lg:mt-6">
-                <BorderLinearProgress variant="determinate" value={50} />
-                {`${t('Archived')}: 1 / 1`}
-              </div>
+              {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 3).map((status) => (
+                  <div className="mt-0 lg:mt-6" key={status.id}>
+                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas)* 100} />
+                    {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                  </div>
+                ))}
             </div>
           </div>
         </div>
