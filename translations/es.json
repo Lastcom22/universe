@@ -704,6 +704,8 @@
       "ideasOut": "Ideas fuera de otras actividades"
     },
     "FunnelInnovation": {
+      "categories": "Categorias",
+      "descArrowTime": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.", 
       "averageTimeInplanted": "Tiempo Promedio: ",
       "ActivitySummary": "Resumen de actividad",
       "textCircule": "Ideas",
@@ -729,7 +731,7 @@
       "desExpert": "Revisa la actividad y carga de trabajo de los expertos.",
       "tabName": "Nombre",
       "tabArea": "Su área está compuesta por",
-      "tabIdeas": "ideas",
+      "tabIdeas": "ideas en su área",
       "tabEvolved": "Ideas evolucionadas",
       "tabIdeasEvaluated": "Ideas evaluadas",
       "activity": "Última actividad"

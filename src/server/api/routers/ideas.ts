@@ -180,6 +180,9 @@ export const ideasRouter = createTRPCRouter({
             comments: {
               where: {
                 active: true
+              },
+              include: {
+                user: true
               }
             },
             userInteractions: true,
@@ -204,6 +207,35 @@ export const ideasRouter = createTRPCRouter({
                     LifeCycleGroup: true
                   }
                 }
+              }
+            },
+            revisions: {
+              include: {
+                expertField: {
+                  include: {
+                    questions: {
+                      include: {
+                        form: {
+                          include: {
+                            questions: {
+                              include: {
+                                fields: true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                user: true,
+                comment: true
+              }
+            },
+            CategoryHistoric: {
+              include: {
+                user: true,
+                category: true
               }
             },
             ideaInfo: {
@@ -506,7 +538,8 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
-  getIdeasWithContributor: protectedProcedure
+
+  getAutorsWithIdeas: protectedProcedure
     .input(
       z
         .object({
@@ -516,7 +549,7 @@ export const ideasRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
-      const ideasWithContributor = await ctx.prisma.idea.findMany({
+      const ideasWithinDateRange = await ctx.prisma.idea.findMany({
         where: {
           active: true,
           state: 'PUBLISHED',
@@ -526,16 +559,16 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         include: {
-          contributor: true
+          authors: true
         }
       });
 
-      const ideasWithinDateRangeWithContributor = ideasWithContributor.filter((idea) => idea.contributor.length > 0);
+      const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter((idea) => idea.authors.length > 1);
 
-      return ideasWithinDateRangeWithContributor;
+      return ideasWithinDateRangeWithMultipleAuthors;
     }),
 
-  getAutorsWithIdeas: protectedProcedure
+  getIdeasWithRevisions: protectedProcedure
     .input(
       z
         .object({
@@ -1187,7 +1220,7 @@ export const ideasRouter = createTRPCRouter({
           const oldDateStatus = new Date(oldIdea.lifeCycleHistoric[0]?.createdAt ?? '').getTime();
           const nowDate = new Date().getTime();
           const diffTime = Math.abs(oldDateStatus - nowDate);
-          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
           if (oldIdea?.statusId === input.statusId) {
             if (DatalifeCycleHistoric) {
@@ -1216,7 +1249,7 @@ export const ideasRouter = createTRPCRouter({
                 statusId: input.statusId,
                 comment: input.Comment,
                 oldStatusId: oldIdea.statusId,
-                diffTime: (diffDays - 1) ?? 0
+                diffTime: diffDays - 1 ?? 0
               }
             });
 
@@ -1413,11 +1446,10 @@ export const ideasRouter = createTRPCRouter({
             });
 
             if (oldIdea?.statusId !== idStatus && oldIdea) {
-              
               const oldDateStatus = new Date(oldIdea.lifeCycleHistoric[0]?.createdAt ?? '').getTime();
               const nowDate = new Date().getTime();
               const diffTime = Math.abs(oldDateStatus - nowDate);
-              const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+              const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
               await tx.idea.update({
                 where: {
@@ -1439,7 +1471,7 @@ export const ideasRouter = createTRPCRouter({
               await tx.lifeCycleHistoric.create({
                 data: {
                   ideaId: idea,
-                  diffTime: (diffDays - 1) ?? 0,
+                  diffTime: diffDays - 1 ?? 0,
                   oldStatusId: oldIdea.statusId,
                   userId: ctx.session.user.id,
                   statusId: idStatus

@@ -5,6 +5,7 @@ import { type ReactElement } from 'react';
 import CircleWithNumber from './CircleInfo';
 import { Tooltip } from '@mui/material';
 import ArrowCircleRightIcon from '@mui/icons-material/ArrowCircleRight';
+import { useTranslations } from 'next-intl';
 
 type props = {
   children?: ReactElement;
@@ -12,7 +13,7 @@ type props = {
   number?: number;
   width: string;
   colorCircule: string;
-  day?: string;
+  day?: number;
 };
 
 const TrapezoidDiv = ({ children, height, width, colorCircule, day, number }: props) => {
@@ -31,6 +32,8 @@ const TrapezoidDiv = ({ children, height, width, colorCircule, day, number }: pr
     borderRadius: '10px'
   };
 
+  const t = useTranslations('Analytics.FunnelInnovation');
+
   return (
     <div className="flex justify-center">
       <div>
@@ -40,11 +43,11 @@ const TrapezoidDiv = ({ children, height, width, colorCircule, day, number }: pr
         <div style={divStyle}>{children}</div>
       </div>
 
-      {day && (
-        <Tooltip title="Tiempo promedio en el que las ideas pasan a la siguiente etapa." placement="top-end" arrow>
+      {day !== undefined && (
+        <Tooltip title={t('descArrowTime')} placement="top-end" arrow>
           <div className="hidden text-gray-400 md:block lg:mt-16 ">
             <ArrowCircleRightIcon />
-            <h5>0 dias</h5>
+            <h5>{isNaN(day) ? 0 : day} {t('day')}</h5>
           </div>
         </Tooltip>
       )}

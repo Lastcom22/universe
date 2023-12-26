@@ -72,12 +72,13 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const diffAverageRefinedToImplanted = fromRefinedToImplanted.reduce((acc, elem) => acc + (elem.diffTime || 0), 0);
   const RefinedToImplantedAverage = fromRefinedToImplanted.length > 0 ? diffAverageRefinedToImplanted / fromRefinedToImplanted.length : 0;
 
-//DiffExtra
+  //DiffExtra
 
+  const initialToOutputRange = FormatIdeasDate(ideas, 0, 3);
 
-const lol = FormatIdeasDate(ideas, 0, 1)
+  const refinedToOutputRange = FormatIdeasDate(ideas, 1, 3);
 
-console.log(lol)
+  const initialToImplantadRange = FormatIdeasDate(ideas, 0, 2);
 
   return (
     <div>
@@ -120,9 +121,7 @@ console.log(lol)
           <div style={{ background: '#deded6' }} className="relative flex items-center space-x-2 rounded-lg p-2 text-black">
             <AccessTimeIcon sx={{ fontSize: '15px' }} />
             <span className="text-sm">
-              {`${t('averageTimeInplanted')}${IdeasstatusFinal?.length > 0 ? EnteredToImplantedAverage + RefinedToImplantedAverage : 0} ${t(
-                'day'
-              )}`}
+              {`${t('averageTimeInplanted')}${isNaN(initialToImplantadRange) ? 0 : initialToImplantadRange} ${t('day')}`}
             </span>
           </div>
         </Tooltip>
@@ -131,14 +130,14 @@ console.log(lol)
 
       <div className="my-9">
         <h3>{t('sectionFunnel')}</h3>
-        <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2" >
+        <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
           <div className="space-y-10">
-            <TrapezoidDiv day="8" width="400px" colorCircule="#002e30" number={IdeasstatusResivid?.length ?? 0}>
+            <TrapezoidDiv day={initialToOutputRange} width="400px" colorCircule="#002e30" number={IdeasstatusResivid?.length ?? 0}>
               <div>
                 {t('init')}
                 {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 0).map((status) => (
                   <div className="mt-0 lg:mt-6" key={status.id}>
-                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas)* 100} />
+                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas) * 100} />
                     {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
                   </div>
                 ))}
@@ -148,16 +147,18 @@ console.log(lol)
               <Tooltip className="flex justify-center" title={t('arrowTootip')} placement="top-end" arrow>
                 <div className="text-gray-400 ">
                   <ArrowCircleDownRoundedIcon />
-                  <h5>{EnteredToImplantedAverage} {t('day')}</h5>
+                  <h5>
+                    {EnteredToImplantedAverage} {t('day')}
+                  </h5>
                 </div>
               </Tooltip>
             </div>
-            <TrapezoidDiv day="7" width="360px" number={IdeasstatusRefined?.length ?? 0} colorCircule="#00777c">
+            <TrapezoidDiv day={refinedToOutputRange} width="360px" number={IdeasstatusRefined?.length ?? 0} colorCircule="#00777c">
               <div>
                 {t('stage2')}
                 {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 1).map((status) => (
                   <div className="mt-0 lg:mt-6" key={status.id}>
-                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas)* 100} />
+                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas) * 100} />
                     {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
                   </div>
                 ))}
@@ -167,7 +168,9 @@ console.log(lol)
               <Tooltip className="flex justify-center" title={t('TooltipInfoStage2')} placement="top-end" arrow>
                 <div className="text-gray-400 ">
                   <ArrowCircleDownRoundedIcon />
-                  <h5>{RefinedToImplantedAverage} {t('day')}</h5>
+                  <h5>
+                    {RefinedToImplantedAverage} {t('day')}
+                  </h5>
                 </div>
               </Tooltip>
             </div>
@@ -176,7 +179,7 @@ console.log(lol)
                 {t('FinalStage')}
                 {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 2).map((status) => (
                   <div className="mt-0 lg:mt-6" key={status.id}>
-                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas)* 100} />
+                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas) * 100} />
                     {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
                   </div>
                 ))}
@@ -191,11 +194,11 @@ console.log(lol)
             <div style={{ background: '#deded6', borderRadius: '8px' }} className={`w-[400px] p-4`}>
               <span>{t('ExitStage')}</span>
               {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 3).map((status) => (
-                  <div className="mt-0 lg:mt-6" key={status.id}>
-                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas)* 100} />
-                    {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
-                  </div>
-                ))}
+                <div className="mt-0 lg:mt-6" key={status.id}>
+                  <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas) * 100} />
+                  {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -204,7 +207,7 @@ console.log(lol)
       <div className="my-9">
         <h3>{t('Expert')}</h3>
         <p>{t('desExpert')}</p>
-        <TableExperts />
+        <TableExperts rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
       </div>
     </div>
   );

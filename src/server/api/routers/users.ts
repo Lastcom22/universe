@@ -423,9 +423,9 @@ export const usersRouter = createTRPCRouter({
       return userToKarma;
     }),
 
-    //IdeasOutActivity
+  //IdeasOutActivity
 
-    userToKrmaByIdeasOutActivity: protectedProcedure
+  userToKrmaByIdeasOutActivity: protectedProcedure
     .input(
       z
         .object({
@@ -444,9 +444,9 @@ export const usersRouter = createTRPCRouter({
               origin: {
                 active: true,
                 state: 'PUBLISHED',
-               id: {
-                in: input?.idIdeas
-               }
+                id: {
+                  in: input?.idIdeas
+                }
               },
               createdAt: {
                 gte: input?.gte,
@@ -463,7 +463,7 @@ export const usersRouter = createTRPCRouter({
                 state: 'PUBLISHED',
                 id: {
                   in: input?.idIdeas
-                 }
+                }
               },
               createdAt: {
                 gte: input?.gte,
@@ -490,9 +490,9 @@ export const usersRouter = createTRPCRouter({
       return userToKarma;
     }),
 
-//karmaToContest
+  //karmaToContest
 
-    userToKrmaByContest: protectedProcedure
+  userToKrmaByContest: protectedProcedure
     .input(
       z
         .object({
@@ -511,11 +511,11 @@ export const usersRouter = createTRPCRouter({
               origin: {
                 active: true,
                 state: 'PUBLISHED',
-                 ideaToContest: {
+                ideaToContest: {
                   some: {
                     contestId: input?.idContest
                   }
-                 }
+                }
               },
               createdAt: {
                 gte: input?.gte,
@@ -534,7 +534,7 @@ export const usersRouter = createTRPCRouter({
                   some: {
                     contestId: input?.idContest
                   }
-                 }
+                }
               },
               createdAt: {
                 gte: input?.gte,
@@ -561,9 +561,8 @@ export const usersRouter = createTRPCRouter({
       return userToKarma;
     }),
 
-
-    //karmaToCategory
-    userToKrmaByCategory: protectedProcedure
+  //karmaToCategory
+  userToKrmaByCategory: protectedProcedure
     .input(
       z
         .object({
@@ -618,15 +617,15 @@ export const usersRouter = createTRPCRouter({
           karmaHistoric: {
             _count: 'desc'
           }
-        },
+        }
       });
 
       return userToKarma;
     }),
 
-    //KarmaToroom
+  //KarmaToroom
 
-    userToKrmaByRoom: protectedProcedure
+  userToKrmaByRoom: protectedProcedure
     .input(
       z
         .object({
@@ -681,7 +680,7 @@ export const usersRouter = createTRPCRouter({
           karmaHistoric: {
             _count: 'desc'
           }
-        },
+        }
       });
 
       return userToKarma;
@@ -789,6 +788,51 @@ export const usersRouter = createTRPCRouter({
       });
 
       return usersActives;
+    }),
+
+  userExpertAnalytics: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const usersInRawData = await ctx.prisma.user.findMany({
+        include: {
+          categories: {
+            include: {
+              ideas: {
+                where: {
+                  createdAt: {
+                    gte: input?.gte,
+                    lte: input?.lte
+                  }
+                },
+                include: {
+                  status: {
+                    include: {
+                      LifeCycleGroup: true
+                    }
+                  },
+                  revisions: true
+                }
+              }
+            }
+          },
+          ideaLogs: {
+            orderBy: {
+              date: 'desc'
+            }
+          }
+        }
+      });
+
+      const userExperts = usersInRawData.filter((user) => user.categories.length > 0);
+
+      return userExperts;
     }),
 
   userActive: protectedProcedure

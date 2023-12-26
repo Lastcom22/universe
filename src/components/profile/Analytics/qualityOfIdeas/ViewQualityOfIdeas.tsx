@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
@@ -10,19 +12,55 @@
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Bubble, Doughnut, Line } from 'react-chartjs-2';
 import TechnicalEvaluation from './TechnicalEvaluation';
-import { Divider } from '@mui/material';
+import { CircularProgress, Divider } from '@mui/material';
 import SectionTags from './SectionTags';
 import { api } from '@/utils/api';
 import type { Comment } from '@prisma/client';
 import { useTranslations } from 'next-intl';
+import { type PropsAnalytic } from '../ParticipationAndTalent/TalentIndividual';
+import { useMemo } from 'react';
+import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnalytics';
 
 interface GroupedComments {
   [key: string]: Comment[];
 }
 
+interface IdeasEvaluations {
+  [ideaId: string]: number;
+}
 
-const QualityOfIdeas = () => {
+
+const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ViewQualityOfIdeas');
+
+  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAll.useQuery({
+    filters: { AND: [{ createdAt: { gte: rawDateStar, lte: rawDateEnd } }] }
+  });
+
+  const [ideas, totalIdeas] = isLoadingIdeasAll ? [[], 0] : ideasAll ?? [[], 0];
+
+
+
+  const EvaluationsIdeas = useMemo(() => {
+    return ideas
+      .map((idea) => {
+        const { techAverage, FormatFromUser } = FormatEvaluationsTech(idea) as { techAverage: number; FormatFromUser: number[] };
+
+        if (!isNaN(techAverage)) {
+          return {
+            techAverage,
+            FormatFromUser: FormatFromUser[0]
+          };
+        }
+      })
+      .filter((ide) => ide);
+  }, [ideas]);
+
+  const evaluationAverageTotal = EvaluationsIdeas.reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
+
+
+  console.log(EvaluationsIdeas);
+
   ChartJS.register(...registerables);
 
   const optionDonnut = {
@@ -163,8 +201,12 @@ const QualityOfIdeas = () => {
 
   const { data: commentsData, isLoading: commentsIsLoading } = api.comment.getAll.useQuery();
 
-  if (commentsIsLoading) {
-    return <>.....</>;
+  if (commentsIsLoading || isLoadingIdeasAll) {
+    return (
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
+    );
   }
 
   let interval;
@@ -236,14 +278,11 @@ const QualityOfIdeas = () => {
 
     return groupedComments;
   }
-// @ts-ignore
+  // @ts-ignore
   const groupedComments = groupCommentsByInterval(commentsData, interval);
-
-  console.log(groupedComments);
 
   const labels = Object.keys(groupedComments);
   const dataValues = labels.map((label) => groupedComments[label]?.length || 0);
-
 
   const optionsRoi = {
     responsive: true,
@@ -266,13 +305,55 @@ const QualityOfIdeas = () => {
       },
       {
         label: `ROI Implementadas acumulado por ${interval}`,
-        data: [0], 
-        fill: false, 
-        backgroundColor: "rgba(255, 99, 132, 0.2)",
-        borderColor: "rgba(255, 99, 132, 1)" 
+        data: [0],
+        fill: false,
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        borderColor: 'rgba(255, 99, 132, 1)'
       }
     ]
   };
+
+
+
+
+  // dataEvaluations All ideas
+
+  const formatFromUserNumber = EvaluationsIdeas[0]?.FormatFromUser || 0; 
+
+  // Crear un rango de valores para el eje x
+  const rangeStart = 0;
+  const rangeEnd = formatFromUserNumber; // Usar el valor único de FormatFromUser como límite superior
+  const step = 10; // Definir el paso del rango (en este caso, 20)
+
+  const labelsAA = [];
+  for (let i = rangeStart; i <= rangeEnd; i += step) {
+    labelsAA.push(`${i}`);
+  }
+
+  // Agrupar los datos de techAverage por FormatFromUser
+  const dataByFormatFromUser: IdeasEvaluations = {};
+  EvaluationsIdeas.forEach(data => {
+    const { FormatFromUser, techAverage  } = data as { techAverage: number; FormatFromUser: number };
+    if (!dataByFormatFromUser[FormatFromUser]) {
+      dataByFormatFromUser[FormatFromUser] = [];
+    }
+    dataByFormatFromUser[FormatFromUser].push(Number(techAverage));
+  });
+
+  // Calcular el promedio de techAverage para cada FormatFromUser
+  const averagedData = labelsAA.map(label => {
+    const techAverageValues = dataByFormatFromUser[label] || []; // Obtener los valores de techAverage para el label actual
+    if (techAverageValues.length > 0) {
+      const average =
+        techAverageValues.reduce((acc, val) => acc + val, 0) /
+        techAverageValues.length;
+      return average.toFixed(2); // Redondear el promedio a 2 decimales
+    }
+    return 0; // Si no hay valores, devolver un valor por defecto (puede ser 0 u otro)
+  });
+
+
+
 
   return (
     <div>
@@ -288,15 +369,15 @@ const QualityOfIdeas = () => {
             <div>
               <TechnicalEvaluation
                 chartData={{
-                  labels: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-                  Tdata: [0, 2, 0, 0, 0, 0, 0, 1, 0, 1, 1]
+                  labels: labelsAA,
+                  Tdata: averagedData
                 }}
                 chartTexts={{
                   title: t('IdeasEvaluate'),
-                  current: 9,
-                  total: 'de 33',
-                  percent: 'equivale al 12%',
-                  average: 'Puntuación media: 74 / 100'
+                  current: EvaluationsIdeas.length,
+                  total: `de ${totalIdeas}`,
+                  percent: `equivale al ${((EvaluationsIdeas.length / totalIdeas) * 100).toFixed(0)}%`,
+                  average: `Puntuación media: ${(evaluationAverageTotal / EvaluationsIdeas.length).toFixed(0)} / ${EvaluationsIdeas[0]?.FormatFromUser ?? 0}`
                 }}
               />
             </div>
@@ -366,8 +447,8 @@ const QualityOfIdeas = () => {
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <SectionTags
-              title= {t('titleTagsIdeas')}
-              type='idea'
+              title={t('titleTagsIdeas')}
+              type="idea"
               TooltipTex={t('tooltipIdeasTags')}
               chipData={[
                 { label: 'RR', count: 6 },
@@ -382,7 +463,7 @@ const QualityOfIdeas = () => {
           <div>
             <SectionTags
               title={t('titleTagsVote')}
-              type='Votos'
+              type="Votos"
               TooltipTex={t('tooltipIdeasVote')}
               chipData={[
                 { label: 'RR', count: 6 },
@@ -397,7 +478,7 @@ const QualityOfIdeas = () => {
           <div>
             <SectionTags
               title={t('titleTagsCommnets')}
-              type='Comentarios'
+              type="Comentarios"
               TooltipTex={t('tooltipCommnetsTags')}
               chipData={[
                 { label: 'RR', count: 6 },
@@ -412,9 +493,9 @@ const QualityOfIdeas = () => {
         </div>
       </div>
       <Divider />
-      <div className='mt-9'>
+      <div className="mt-9">
         <h3>{t('ReturnOfInvestment')} (€)</h3>
-      <Line options={optionsRoi} data={dataRoi} />
+        <Line options={optionsRoi} data={dataRoi} />
       </div>
     </div>
   );
