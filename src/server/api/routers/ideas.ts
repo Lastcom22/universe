@@ -196,8 +196,24 @@ export const ideasRouter = createTRPCRouter({
                 contest: true
               }
             },
-            mainIdea: true,
-            duplicateIdea: true,
+            mainIdea: {
+              include: {
+                duplicateIdea: {
+                  include: {
+                    ideaInfo: true
+                  }
+                }
+              }
+            },
+            duplicateIdea: {
+              include: {
+                mainIdea: {
+                  include: {
+                    ideaInfo: true
+                  }
+                }
+              }
+            },
             similarIdeasA: true,
             similarIdeasB: true,
             createdBy: true,
