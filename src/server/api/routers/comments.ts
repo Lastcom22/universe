@@ -179,7 +179,7 @@ export const commentRouter = createTRPCRouter({
           userId: ctx.session.user.id
         }).catch((err) => console.log(err));
 
-        if (userId !== idea.createdById) {
+        if (userId !== idea.createdById && type === 'IDEA') {
           await createNotification({
             tx: tx,
             notificationCodes: [input.isContribution ? NotificationCode.ReceiveContributionOnIdea : NotificationCode.ReceiveCommentOnIdea],

@@ -196,6 +196,10 @@ export const ideasRouter = createTRPCRouter({
                 contest: true
               }
             },
+            mainIdea: true,
+            duplicateIdea: true,
+            similarIdeasA: true,
+            similarIdeasB: true,
             createdBy: true,
             authors: true,
             tags: true,
@@ -539,6 +543,34 @@ export const ideasRouter = createTRPCRouter({
     });
   }),
 
+  getIdeasWithContributor: protectedProcedure
+  .input(
+    z.object({
+      gte: z.string().optional(),
+      lte: z.string().optional()
+    }).optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const ideasWithContributor = await ctx.prisma.idea.findMany({
+      where: {
+        active: true,
+        state: 'PUBLISHED',
+        createdAt: {
+          gte: input?.gte,
+          lte: input?.lte
+        }
+      },
+      include: {
+        contributor: true
+      }
+    });
+
+    const ideasWithinDateRangeWithContributor = ideasWithContributor.filter(
+      idea => idea.contributor.length > 0
+    );
+
+    return ideasWithinDateRangeWithContributor;
+  }),
   getAutorsWithIdeas: protectedProcedure
     .input(
       z

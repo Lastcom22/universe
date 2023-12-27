@@ -1,34 +1,24 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable prefer-const */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/restrict-plus-operands */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Bubble, Doughnut, Line } from 'react-chartjs-2';
 import TechnicalEvaluation from './TechnicalEvaluation';
 import { CircularProgress, Divider } from '@mui/material';
-import SectionTags from './SectionTags';
 import { api } from '@/utils/api';
 import type { Comment } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { type PropsAnalytic } from '../ParticipationAndTalent/TalentIndividual';
 import { useMemo } from 'react';
 import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnalytics';
+import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
+import TagsToIdea from './TagsToIdea';
 
 interface GroupedComments {
   [key: string]: Comment[];
 }
-
-interface IdeasEvaluations {
-  [ideaId: string]: number;
-}
-
 
 const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ViewQualityOfIdeas');
@@ -39,8 +29,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
   const [ideas, totalIdeas] = isLoadingIdeasAll ? [[], 0] : ideasAll ?? [[], 0];
 
-
-
+  //Evaliations All ideas
   const EvaluationsIdeas = useMemo(() => {
     return ideas
       .map((idea) => {
@@ -58,10 +47,77 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
   const evaluationAverageTotal = EvaluationsIdeas.reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
 
+  //Evaluations refining stage
+  const EvaluationsIdeaStageRefining = useMemo(() => {
+    return ideas
+      .filter((ideStage) => ideStage.status.LifeCycleGroup.order === 1)
+      .map((idea) => {
+        const { techAverage, FormatFromUser } = FormatEvaluationsTech(idea) as { techAverage: number; FormatFromUser: number[] };
 
-  console.log(EvaluationsIdeas);
+        if (!isNaN(techAverage)) {
+          return {
+            techAverage,
+            FormatFromUser: FormatFromUser[0]
+          };
+        }
+      })
+      .filter((ide) => ide);
+  }, [ideas]);
+
+  const TotalIdeasStageRefining = ideas.filter((ideStage) => ideStage.status.LifeCycleGroup.order === 1).length;
+
+  const evaluationAverageTotalStageRefining = EvaluationsIdeaStageRefining.reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
+
+  //Evaluations final stage
+
+  const EvaluationsIdeaFinalStage = useMemo(() => {
+    return ideas
+      .filter((ideStage) => ideStage.status.LifeCycleGroup.order === 2)
+      .map((idea) => {
+        const { techAverage, FormatFromUser } = FormatEvaluationsTech(idea) as { techAverage: number; FormatFromUser: number[] };
+
+        if (!isNaN(techAverage)) {
+          return {
+            techAverage,
+            FormatFromUser: FormatFromUser[0]
+          };
+        }
+      })
+      .filter((ide) => ide);
+  }, [ideas]);
+
+  const TotalIdeasFinalStage = ideas.filter((ideStage) => ideStage.status.LifeCycleGroup.order === 2).length;
+
+  const evaluationAverageTotalFinalStage = EvaluationsIdeaFinalStage.reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
+
+  //Evaluations output stage
+
+  const EvaluationsIdeaOutputStage = useMemo(() => {
+    return ideas
+      .filter((ideStage) => ideStage.status.LifeCycleGroup.order === 3)
+      .map((idea) => {
+        const { techAverage, FormatFromUser } = FormatEvaluationsTech(idea) as { techAverage: number; FormatFromUser: number[] };
+
+        if (!isNaN(techAverage)) {
+          return {
+            techAverage,
+            FormatFromUser: FormatFromUser[0]
+          };
+        }
+      })
+      .filter((ide) => ide);
+  }, [ideas]);
+
+  const TotalIdeasOutputStage = ideas.filter((ideStage) => ideStage.status.LifeCycleGroup.order === 3).length;
+
+  const evaluationAverageTotalOutputStage = EvaluationsIdeaOutputStage.reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
 
   ChartJS.register(...registerables);
+
+  //DonnutData
+
+  const ideasWithAttachments = ideas.filter((idea)=> idea.attachments.length > 0)
+  const ideasWithoutAttachments = totalIdeas - ideasWithAttachments.length
 
   const optionDonnut = {
     cutout: '92%',
@@ -71,127 +127,93 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       }
     }
   };
-  const dataDonut = {
-    labels: ['users', 'none'],
+  const dataDonutAttachments = {
+    labels: ['Ideas', 'Rest'],
     datasets: [
       {
-        data: [3, 9],
+        data: [ideasWithAttachments.length, ideasWithoutAttachments],
         backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
         borderWidth: 2
       }
     ]
   };
 
-  const centerTextPlugin = {
-    id: 'centerText',
-    beforeDraw: (chart: { data: any; width: any; height: any; ctx: any }) => {
-      const totalUser = chart.data.datasets[0].data[0] + chart.data.datasets[0].data[1];
-      const percentage = (chart.data.datasets[0].data[0] / totalUser) * 100;
-      const width = chart.width;
-      const height = chart.height;
-      const ctx = chart.ctx;
-      ctx.restore();
-      const fontSizeBig = (height / 140).toFixed(2);
-      ctx.font = fontSizeBig + 'em sans-serif';
-      ctx.textBaseline = 'middle';
-      const textBig = `${percentage}%`;
-      const textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
-      const textYBig = height / 2 - 20;
-      ctx.fillText(textBig, textXBig, textYBig);
-      const fontSizeSmall = (height / 270).toFixed(2);
-      ctx.font = fontSizeSmall + 'em sans-serif';
-      const textSmall = `${chart.data.datasets[0].data[0]}/${totalUser}`;
-      const textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
-      const textYSmall = height / 2 + 30;
-      ctx.fillText(textSmall, textXSmall, textYSmall);
-      ctx.save();
-    }
-  };
+  //Ideas not repeated
 
-  const data = {
+  const IdeasNotRepeated = ideas.filter(idea =>
+    idea.mainIdea.length === 0 &&
+    idea.duplicateIdea.length === 0 &&
+    idea.similarIdeasA.length === 0 &&
+    idea.similarIdeasB.length === 0
+  );
+
+ const IdeasRepeated = totalIdeas - IdeasNotRepeated.length;
+
+  const dataDonutIdeasNotRepeated = {
+    labels: ['Ideas', 'Rest'],
     datasets: [
       {
-        label: 'Producto A',
-        data: [
-          {
-            x: 10, // costo bajo
-            y: 20, // duración media
-            r: 15 // tamaño de la burbuja
-          }
-        ],
-        backgroundColor: 'rgba(255, 99, 132, 0.2)',
-        borderColor: 'rgba(255, 99, 132, 1)'
-      },
-      {
-        label: 'Producto B',
-        data: [
-          {
-            x: 40, // costo medio
-            y: 40, // duración alta
-            r: 10 // tamaño de la burbuja
-          }
-        ],
-        backgroundColor: 'rgba(54, 162, 235, 0.2)',
-        borderColor: 'rgba(54, 162, 235, 1)'
-      },
-      {
-        label: 'Producto C',
-        data: [
-          {
-            x: 50, // costo alto
-            y: 10, // duración baja
-            r: 20 // tamaño de la burbuja
-          }
-        ],
-        backgroundColor: 'rgba(75, 192, 192, 0.2)',
-        borderColor: 'rgba(75, 192, 192, 1)'
+        data: [IdeasNotRepeated.length, IdeasRepeated],
+        backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
+        borderWidth: 2
       }
     ]
   };
 
-  // Definir las opciones del gráfico
-  //   const options = {
-  //     responsive: true,
-  //     scales: {
-  //       x: {
-  //         title: {
-  //           display: true,
-  //           text: 'Costo'
-  //         },
-  //         ticks: {
-  //           callback: function (value: number) {
-  //             // Etiquetar el eje x con bajo, medio y alto según el valor
-  //             if (value <= 20) return 'Bajo';
-  //             if (value <= 40) return 'Medio';
-  //             return 'Alto';
-  //           },
-  //           autoSkip: true, // Omitir las etiquetas que no se quieren mostrar
-  //           maxTicksLimit: 3, // Limitar el número de etiquetas a tres
-  //           min: 0, // Establecer el valor mínimo del eje x a cero
-  //           max: 60 // Establecer el valor máximo del eje x a sesenta
-  //         }
-  //       },
-  //       y: {
-  //         title: {
-  //           display: true,
-  //           text: 'Duración'
-  //         },
-  //         ticks: {
-  //           callback: function (value: number) {
-  //             // Etiquetar el eje y con bajo, medio y alto según el valor
-  //             if (value <= 20) return 'Baja';
-  //             if (value <= 40) return 'Media';
-  //             return 'Alta';
-  //           }
-  //         }
-  //       }
-  //     },
-  //     plugins: {
-  //       legend: {
-  //         position: 'left' // Posicionar la leyenda a la izquierda del gráfico
-  //       }
-  //     }
-  //   };
+  const data = [
+    { id: 1, beneficio: 'alto', coste: 'bajo' },
+    { id: 5, beneficio: 'alto', coste: 'bajo' },
+    { id: 2, beneficio: 'medio', coste: 'alto' },
+    { id: 3, beneficio: 'bajo', coste: 'medio' }
+  ];
+  
+  const labelsA = ['bajo', 'medio', 'alto'];
+  
+  const datasets = data.map(item => {
+    return {
+      label: `Producto ${item.id}`,
+      data: [
+        {
+          x: labelsA.indexOf(item.coste), // Asigna el índice correspondiente a 'coste'
+          y: labelsA.indexOf(item.beneficio), // Asigna el índice correspondiente a 'beneficio'
+          r: 10, // Tamaño de la burbuja,
+          label: `Beneficio: ${item.beneficio}, Coste: ${item.coste}` // Etiqueta personalizada para la burbuja
+        }
+      ],
+      backgroundColor: 'rgba(75, 192, 192, 0.4)', // Color de las burbujas
+      borderColor: 'rgba(75, 192, 192, 1)', // Color del borde de las burbujas
+    };
+  });
+  
+  const chartData = {
+    datasets
+  };
+  
+  const options = {
+    scales: {
+      x: {
+        ticks: {
+          callback: (value: any) => labelsA[value] // Etiquetas del eje X
+        }
+      },
+      y: {
+        ticks: {
+          callback: (value: any) => labelsA[value] // Etiquetas del eje Y
+        }
+      }
+    },
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: (context: any) => {
+            const dataLabel = context.dataset.data[context.dataIndex].label;
+            return dataLabel;
+          }
+        }
+      }
+    }
+  };
+
 
   const DateEnd = new Date();
   const DateStart = new Date();
@@ -313,54 +335,48 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     ]
   };
 
+  const FormatDataChartjs = (EvaluationsData: ({ techAverage: number; FormatFromUser?: number } | undefined)[]) => {
+    const formatFromUserNumber = EvaluationsIdeas[0]?.FormatFromUser || 0;
+    const rangeStart = 0;
+    const rangeEnd = formatFromUserNumber;
+    const step = 20; // Definir el paso del rango (en este caso, 20)
 
+    const labels = [];
+    for (let i = rangeStart; i <= rangeEnd; i += step) {
+      labels.push(i);
+    }
+    const dataByFormatFromUser: number[] = new Array(labels.length).fill(0);
 
+    EvaluationsData?.forEach((data) => {
+      const { techAverage } = data as { techAverage: number; FormatFromUser: number };
+      const index = Math.floor((techAverage - rangeStart) / step);
+
+      if (index >= 0 && index < dataByFormatFromUser.length) {
+        dataByFormatFromUser[index]++;
+      }
+    });
+
+    return { dataByFormatFromUser, labels };
+  };
 
   // dataEvaluations All ideas
+  const { dataByFormatFromUser: dataByAllIdeas, labels: labelsAllIdeas } = FormatDataChartjs(EvaluationsIdeas);
 
-  const formatFromUserNumber = EvaluationsIdeas[0]?.FormatFromUser || 0; 
+  // dataEvaluations StageRefining
+  const { dataByFormatFromUser: dataByStageRefining, labels: labelsStageRefining } = FormatDataChartjs(EvaluationsIdeaStageRefining);
 
-  // Crear un rango de valores para el eje x
-  const rangeStart = 0;
-  const rangeEnd = formatFromUserNumber; // Usar el valor único de FormatFromUser como límite superior
-  const step = 10; // Definir el paso del rango (en este caso, 20)
+  // dataEvaluations FinalStage
+  const { dataByFormatFromUser: dataByFinalStage, labels: labelsFinalStage } = FormatDataChartjs(EvaluationsIdeaFinalStage);
 
-  const labelsAA = [];
-  for (let i = rangeStart; i <= rangeEnd; i += step) {
-    labelsAA.push(`${i}`);
-  }
-
-  // Agrupar los datos de techAverage por FormatFromUser
-  const dataByFormatFromUser: IdeasEvaluations = {};
-  EvaluationsIdeas.forEach(data => {
-    const { FormatFromUser, techAverage  } = data as { techAverage: number; FormatFromUser: number };
-    if (!dataByFormatFromUser[FormatFromUser]) {
-      dataByFormatFromUser[FormatFromUser] = [];
-    }
-    dataByFormatFromUser[FormatFromUser].push(Number(techAverage));
-  });
-
-  // Calcular el promedio de techAverage para cada FormatFromUser
-  const averagedData = labelsAA.map(label => {
-    const techAverageValues = dataByFormatFromUser[label] || []; // Obtener los valores de techAverage para el label actual
-    if (techAverageValues.length > 0) {
-      const average =
-        techAverageValues.reduce((acc, val) => acc + val, 0) /
-        techAverageValues.length;
-      return average.toFixed(2); // Redondear el promedio a 2 decimales
-    }
-    return 0; // Si no hay valores, devolver un valor por defecto (puede ser 0 u otro)
-  });
-
-
-
+  // dataEvaluations OutputStage
+  const { dataByFormatFromUser: dataByOutputStage, labels: labelsOutputStage } = FormatDataChartjs(EvaluationsIdeaOutputStage);
 
   return (
     <div>
       <div className="mt-9">
         <h3>{t('FeasibilityEvaluation')}</h3>
         <div className="my-14">
-          <Bubble data={data} />
+          <Bubble data={chartData} options={options}/>
         </div>
         <div className="my-9">
           <h3>{t('TechnicalEvaluation')}</h3>
@@ -369,60 +385,60 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
             <div>
               <TechnicalEvaluation
                 chartData={{
-                  labels: labelsAA,
-                  Tdata: averagedData
+                  labels: labelsAllIdeas,
+                  Tdata: dataByAllIdeas
                 }}
                 chartTexts={{
                   title: t('IdeasEvaluate'),
                   current: EvaluationsIdeas.length,
-                  total: `de ${totalIdeas}`,
-                  percent: `equivale al ${((EvaluationsIdeas.length / totalIdeas) * 100).toFixed(0)}%`,
-                  average: `Puntuación media: ${(evaluationAverageTotal / EvaluationsIdeas.length).toFixed(0)} / ${EvaluationsIdeas[0]?.FormatFromUser ?? 0}`
+                  total: totalIdeas,
+                  average: evaluationAverageTotal,
+                  maxValue: EvaluationsIdeas[0]?.FormatFromUser ?? 0
                 }}
               />
             </div>
             <div>
               <TechnicalEvaluation
                 chartData={{
-                  labels: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-                  Tdata: [0, 2, 0, 0, 0, 0, 0, 1, 0, 1, 1]
+                  labels: labelsStageRefining,
+                  Tdata: dataByStageRefining
                 }}
                 chartTexts={{
-                  title: t('IdeasEvaluate'),
-                  current: 9,
-                  total: 'de 33',
-                  percent: 'equivale al 12%',
-                  average: 'Puntuación media: 74 / 100'
+                  title: t('EvaluateStageRefining'),
+                  current: EvaluationsIdeaStageRefining.length,
+                  total: TotalIdeasStageRefining,
+                  average: evaluationAverageTotalStageRefining,
+                  maxValue: EvaluationsIdeas[0]?.FormatFromUser ?? 0
                 }}
               />
             </div>
             <div>
               <TechnicalEvaluation
                 chartData={{
-                  labels: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-                  Tdata: [0, 2, 0, 0, 0, 0, 0, 1, 0, 1, 1]
+                  labels: labelsFinalStage,
+                  Tdata: dataByFinalStage
                 }}
                 chartTexts={{
-                  title: t('IdeasEvaluate'),
-                  current: 9,
-                  total: 'de 33',
-                  percent: 'equivale al 12%',
-                  average: 'Puntuación media: 74 / 100'
+                  title: t('EvaluateFinalStage'),
+                  current: EvaluationsIdeaFinalStage.length,
+                  total: TotalIdeasFinalStage,
+                  average: evaluationAverageTotalFinalStage,
+                  maxValue: EvaluationsIdeas[0]?.FormatFromUser ?? 0
                 }}
               />
             </div>
             <div>
               <TechnicalEvaluation
                 chartData={{
-                  labels: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-                  Tdata: [0, 2, 0, 0, 0, 0, 0, 1, 0, 1, 1]
+                  labels: labelsOutputStage,
+                  Tdata: dataByOutputStage
                 }}
                 chartTexts={{
-                  title: t('IdeasEvaluate'),
-                  current: 9,
-                  total: 'de 33',
-                  percent: 'equivale al 12%',
-                  average: 'Puntuación media: 74 / 100'
+                  title: t('EvaluateOutputStage'),
+                  current: EvaluationsIdeaOutputStage.length,
+                  total: TotalIdeasOutputStage,
+                  average: evaluationAverageTotalOutputStage,
+                  maxValue: EvaluationsIdeas[0]?.FormatFromUser ?? 0
                 }}
               />
             </div>
@@ -431,71 +447,23 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       </div>
       <Divider />
       <div className="my-9">
-        <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div className="rounded-lg border border-gray-300 p-16">
-            <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
+        <div className="mx-auto my-5 grid grid-cols-1 gap-5 sm:w-5/6 md:grid-cols-2">
+          <div className="rounded-lg border border-gray-300 p-16 sm:mx-9 ">
+            <Doughnut options={optionDonnut} data={dataDonutAttachments} plugins={[centerTextPlugin]} />
             <h4 className="my-3 text-center text-gray-500">{t('IdeasWithAttachments')}</h4>
           </div>
-          <div className="rounded-lg border border-gray-300 p-16">
-            <Doughnut options={optionDonnut} data={dataDonut} plugins={[centerTextPlugin]} />
+          <div className="rounded-lg border border-gray-300 p-16 sm:mx-9">
+            <Doughnut options={optionDonnut} data={dataDonutIdeasNotRepeated} plugins={[centerTextPlugin]} />
             <h4 className="my-3 text-center text-gray-500">{t('IdeasNotRepeated')}</h4>
           </div>
         </div>
       </div>
+      <TagsToIdea rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}/>
 
-      <div className="my-16">
-        <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <div>
-            <SectionTags
-              title={t('titleTagsIdeas')}
-              type="idea"
-              TooltipTex={t('tooltipIdeasTags')}
-              chipData={[
-                { label: 'RR', count: 6 },
-                { label: 'Saludo', count: 6 },
-                { label: 'RRHH', count: 6 },
-                { label: 'Saludo', count: 6 },
-                { label: 'RRHH', count: 6 },
-                { label: 'Saludo', count: 6 }
-              ]}
-            />
-          </div>
-          <div>
-            <SectionTags
-              title={t('titleTagsVote')}
-              type="Votos"
-              TooltipTex={t('tooltipIdeasVote')}
-              chipData={[
-                { label: 'RR', count: 6 },
-                { label: 'Saludo', count: 6 },
-                { label: 'RRHH', count: 6 },
-                { label: 'Saludo', count: 6 },
-                { label: 'RRHH', count: 6 },
-                { label: 'Saludo', count: 6 }
-              ]}
-            />
-          </div>
-          <div>
-            <SectionTags
-              title={t('titleTagsCommnets')}
-              type="Comentarios"
-              TooltipTex={t('tooltipCommnetsTags')}
-              chipData={[
-                { label: 'RR', count: 6 },
-                { label: 'Saludo', count: 6 },
-                { label: 'RRHH', count: 4 },
-                { label: 'Saludo', count: 6 },
-                { label: 'RRHH', count: 7 },
-                { label: 'Saludo', count: 6 }
-              ]}
-            />
-          </div>
-        </div>
-      </div>
       <Divider />
-      <div className="mt-9">
+      <div className="my-9">
         <h3>{t('ReturnOfInvestment')} (€)</h3>
-        <Line options={optionsRoi} data={dataRoi} />
+        <Line options={{ ...optionsRoi }} data={dataRoi} />
       </div>
     </div>
   );

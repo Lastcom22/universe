@@ -77,7 +77,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
         const percentage = TotalIdeas === 0 ? 0 : (totalIdeasEvolved / TotalIdeas) * 100;
 
-        return `${percentage}% (${isNaN(totalIdeasEvolved) ? 0 : totalIdeasEvolved})`;
+        return `${percentage.toFixed(0)}% (${isNaN(totalIdeasEvolved) ? 0 : totalIdeasEvolved})`;
       }
     },
     {
@@ -91,7 +91,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
         const percentage = TotalIdeas === 0 ? 0 : (totalIdeasEvaluated / TotalIdeas) * 100;
 
-        return `${percentage}% (${isNaN(totalIdeasEvaluated) ? 0 : totalIdeasEvaluated})`;
+        return `${percentage.toFixed(0)}% (${isNaN(totalIdeasEvaluated) ? 0 : totalIdeasEvaluated})`;
       }
     },
     { field: 'Activity', headerName: activity, width: 160, 

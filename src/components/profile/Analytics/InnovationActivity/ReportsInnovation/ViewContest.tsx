@@ -1,11 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-/* eslint-disable @typescript-eslint/restrict-plus-operands */
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable prefer-const */
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Bar, Line, Doughnut } from 'react-chartjs-2';
@@ -31,6 +23,7 @@ import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
 import Link from 'next/link';
 import Image from 'next/image';
+import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 
 type PropsAnalytic = {
   dateStart: string;
@@ -234,31 +227,6 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     ]
   };
 
-  const centerTextPlugin = {
-    id: 'centerText',
-    beforeDraw: (chart: { data: any; width: any; height: any; ctx: any }) => {
-      const totalUser = chart.data.datasets[0].data[0] + chart.data.datasets[0].data[1];
-      const percentage = (chart.data.datasets[0].data[0] / totalUser) * 100;
-      const width = chart.width;
-      const height = chart.height;
-      const ctx = chart.ctx;
-      ctx.restore();
-      const fontSizeBig = (height / 120).toFixed(2);
-      ctx.font = fontSizeBig + 'em sans-serif';
-      ctx.textBaseline = 'middle';
-      const textBig = isNaN(percentage) ? '0%' : `${percentage.toFixed(0)}%`;
-      const textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
-      const textYBig = height / 2 - 20;
-      ctx.fillText(textBig, textXBig, textYBig);
-      const fontSizeSmall = (height / 250).toFixed(2);
-      ctx.font = fontSizeSmall + 'em sans-serif';
-      const textSmall = `${chart.data.datasets[0].data[0]}/${totalUser}`;
-      const textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
-      const textYSmall = height / 2 + 10;
-      ctx.fillText(textSmall, textXSmall, textYSmall);
-      ctx.save();
-    }
-  };
   return (
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
