@@ -62,6 +62,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       idea: {
         ...ideaDb,
+        category: {
+          ...ideaDb.category,
+          createdAt: ideaDb.category.createdAt.getTime(),
+        },
         createdAt: ideaDb.createdAt.getTime(),
         updatedAt: ideaDb.createdAt.getTime(),
         createdBy: {
@@ -70,6 +74,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           updatedAt: ideaDb.createdBy.updatedAt.getTime(),
           emailVerified: ideaDb.createdBy.emailVerified?.getTime() ?? null
         },
+        ideaToContest: ideaDb.ideaToContest.map((contest)=>({
+         ...contest,
+         contest: {
+          ...contest.contest,
+          startDate: contest.contest.startDate.getTime(),
+          endDate: contest.contest.endDate.getTime(),
+          deliberationDate: contest.contest.deliberationDate?.getTime() ?? null,
+          voteDate: contest.contest.voteDate?.getTime() ?? null
+         }
+        })),
         authors: ideaDb.authors.map((x) => {
           return {
             ...x,
