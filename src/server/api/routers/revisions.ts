@@ -80,7 +80,7 @@ export const revisionRouter = createTRPCRouter({
         }
       })
     }),
-  submitReview: protectedProcedure
+    submitReview: protectedProcedure
     .input(z.array(z.object({
       formId: z.string(),
       type: z.string(),
@@ -91,14 +91,15 @@ export const revisionRouter = createTRPCRouter({
     })))
     .mutation(async ({ ctx, input }) => {
       if (input.length < 1) return;
-    
+  
       const formId = input[0]?.formId;
       const ideaId = input[0]?.ideaId;
       const userIds = input.reduce((acc, inpt) => ({ ...acc, [inpt.userId]: inpt.userId }), {} as { [key: string]: string });
-    
+  
+      // Primera transacción para eliminar los datos existentes
       await ctx.prisma.$transaction(async (tx) => {
         const deletionQueries = Object.keys(userIds).map((uid) =>
-          ctx.prisma.expertAnswer.deleteMany({
+        tx.expertAnswer.deleteMany({
             where: {
               userId: uid,
               formId: formId,
@@ -106,7 +107,12 @@ export const revisionRouter = createTRPCRouter({
             }
           })
         );
-    
+  
+        await Promise.all(deletionQueries);
+      });
+  
+      // Segunda transacción para crear los nuevos datos después de eliminar los existentes
+      await ctx.prisma.$transaction(async (tx) => {
         const creationQueries = input.map((review) =>
           ctx.prisma.expertAnswer.create({
             data: {
@@ -119,19 +125,19 @@ export const revisionRouter = createTRPCRouter({
             }
           })
         );
-    
-        // Execute deletion and creation queries inside the transaction
-        await Promise.all([...deletionQueries, ...creationQueries]);
-    
+  
+        await Promise.all(creationQueries);
+  
+        // Crear idea log después de las operaciones
         await createIdeaLog({
           tx: tx,
-          oldFields: JSON.stringify(deletionQueries),
+          oldFields: 'Deleted previous records',
           newFields: JSON.stringify(creationQueries),
           ideaId: ideaId ?? '',
           userId: ctx.session.user.id
         });
       });
-    }),    
+    }),  
     deleteField: protectedProcedure
     .input(z.string())
     .mutation(({ ctx, input }) => {
