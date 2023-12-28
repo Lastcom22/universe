@@ -1,6 +1,5 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications';
-import { NotificationCode } from '@prisma/client';
 import { z } from 'zod';
 
 export const SimilarityRelationshipRouter = createTRPCRouter({
@@ -56,7 +55,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
             await createNotification({
               tx: tx,
               usersID: [IdeaA?.createdById],
-              notificationCodes: [NotificationCode.RelatedIdea],
+              notificationCodes: ['RelatedIdea'],
               objectType: 'idea',
               objectId: id,
               secondObjectId: idB,
@@ -67,7 +66,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
             await createNotification({
               tx: tx,
               usersID: [IdeaB?.createdById],
-              notificationCodes: [NotificationCode.RelatedIdea],
+              notificationCodes: ['RelatedIdea'],
               objectType: 'idea',
               objectId: idB,
               secondObjectId: id,

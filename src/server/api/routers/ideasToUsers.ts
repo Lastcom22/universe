@@ -3,7 +3,6 @@ import {  z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications'
-import { NotificationCode } from '@prisma/client';
 
 export const ideaToUserRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -96,7 +95,7 @@ export const ideaToUserRouter = createTRPCRouter({
 
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.ReceiveVoteOnIdea],
+          notificationCodes: ['ReceiveVoteOnIdea'],
           objectId: input.id,
           usersID: [idea.updatedById],
           ofUsers: userId,

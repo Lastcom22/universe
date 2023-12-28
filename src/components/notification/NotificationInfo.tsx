@@ -19,10 +19,12 @@ export type NotificationLanguageInputInfo = {
 };
 
 const NotificationInfo = ({
+  type,
   language,
   info,
   manageValues
 }: {
+  type?: string;
   language: Language;
   info?: NotificationLanguageInputInfo;
   manageValues: ({
@@ -49,7 +51,7 @@ const NotificationInfo = ({
   return (
     <>
       <TitleRequired id={`language-${language.id}`} title={language.name} required={false} />
-      <Collapse in={true} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 px-4 py-1">
+      <Collapse in={true} timeout="auto" className="cursor-pointer rounded-lg bg-slate-100 py-1 px-3">
         <InputText
           title={t('subject.title')}
           required={true}
@@ -57,23 +59,26 @@ const NotificationInfo = ({
           onChange={(val: string) => {
             manageValues({ langId: language.id, subject: val });
           }}
-          className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+          className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
           type="search"
           placeholder={t('subject.description')}
           value={info?.info.defaultSubject}
         />
-        <InputText
-          title={t('link.title')}
-          required={true}
-          id={`create-notification-link-${language.id}`}
-          onChange={(val: string) => {
-            manageValues({ langId: language.id, link: val });
-          }}
-          className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
-          type="search"
-          placeholder={t('link.description')}
-          value={info?.info.defaultLink}
-        />
+        {!type && (
+          <InputText
+            title={t('link.title')}
+            required={true}
+            id={`create-notification-link-${language.id}`}
+            onChange={(val: string) => {
+              manageValues({ langId: language.id, link: val });
+            }}
+            className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
+            type="search"
+            placeholder={t('link.description')}
+            value={info?.info.defaultLink}
+          />
+        )}
+
         <SimpleTextInput
           title={t('text.title')}
           required={true}
@@ -98,12 +103,12 @@ const NotificationInfo = ({
             <TextareaAutosize
               style={{ fontSize: '14px' }}
               value={info?.info.defaultEmailText}
-              className={`my-2 block w-full rounded-md border-2 border-[#ccc] p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
+              className={`my-2 block w-full rounded-md border border-[#ccc] p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
               onChange={(ev) => {
                 manageValues({ langId: language.id, email: ev.target.value });
               }}
             />
-            <p className="text-right label-text-xs text-primary">{t('email.description')}</p>
+            <p className="label-text-xs text-right text-primary">{t('email.description')}</p>
           </>
         )}
         {viewing !== 'code' && parse(info?.info.defaultEmailText ?? '')}

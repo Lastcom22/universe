@@ -1906,6 +1906,8 @@
     "flashMessage": {
       "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
     },
+    "titleNotifications": "Notificación",
+    "active": "Activa",
     "edit": "Editar",
     "add": "Agregar",
     "save": "Guardar",

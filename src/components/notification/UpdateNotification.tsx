@@ -15,12 +15,11 @@ import Button from '@/components/ui-component/Button';
 import { StyledTabs, StyledTab } from '../ui-component/tabs';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import ClearIcon from '@mui/icons-material/Clear';
-import { type NotificationCode } from '@prisma/client';
 import { type SelectInput } from '../ui-component/SelectWithTitle';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
 
-const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
+const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Notification');
   const router = useRouter();
   const id = router.query.id as string;
@@ -140,7 +139,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
     setLoading(true);
     updateNotificationMutation
       .mutateAsync({
-        code: notification?.code ?? ('' as NotificationCode),
+        code: notification?.code || '',
         name: name,
         languagesInfo: languageInputs,
         active: active,
@@ -159,7 +158,9 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
 
 
   const removeLanguage = (id: string) => {
+    setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
+    setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
 
   const isAllowed = checkPermission('update_notification');
@@ -193,7 +194,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
                           <div>
                             <span>{lang.name}</span>
                             {lang.id !== languageId ? (
-                              <IconButton onClick={() => removeLanguage(lang.id)}>
+                              <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
                                 <ClearIcon sx={{ fontSize: 15 }} />
                               </IconButton>
                             ) : null}

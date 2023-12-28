@@ -1,6 +1,6 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications';
-import { NotificationCode, RoomAccess } from '@prisma/client';
+import { RoomAccess } from '@prisma/client';
 import { z } from 'zod';
 
 export const inivitationRoomRouter = createTRPCRouter({
@@ -99,7 +99,7 @@ export const inivitationRoomRouter = createTRPCRouter({
             await ctx.prisma.$transaction(async (tx) => {
                 await createNotification({
                     tx: tx,
-                    notificationCodes: [NotificationCode.RequestToEnterTheRoom],
+                    notificationCodes: ['RequestToEnterTheRoom'],
                     objectId: input.roomId,
                     usersID: adminIds,
                     ofUsers: ctx.session.user.id,
@@ -128,7 +128,7 @@ export const inivitationRoomRouter = createTRPCRouter({
                 await ctx.prisma.$transaction(async (tx) => {
                     await createNotification({
                         tx: tx,
-                        notificationCodes: [NotificationCode.RoomAccessRequestRejected],
+                        notificationCodes: ['RoomAccessRequestRejected'],
                         objectId: DeleteInvitation.roomId,
                         usersID: [DeleteInvitation.userId],
                         objectType: 'room'

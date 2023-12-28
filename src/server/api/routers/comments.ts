@@ -4,7 +4,6 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import createNotification from '@/utils/notifications/createNotifications';
-import { NotificationCode } from '@prisma/client';
 
 export const commentRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -185,7 +184,7 @@ export const commentRouter = createTRPCRouter({
         if (userId !== idea.createdById && type === 'IDEA') {
           await createNotification({
             tx: tx,
-            notificationCodes: [input.isContribution ? NotificationCode.ReceiveContributionOnIdea : NotificationCode.ReceiveCommentOnIdea],
+            notificationCodes: [input.isContribution ? 'ReceiveContributionOnIdea' : 'ReceiveCommentOnIdea'],
             objectId: ideaId,
             usersID: [idea.createdById],
             ofUsers: userId,

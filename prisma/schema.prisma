@@ -601,18 +601,18 @@ model ObjectLog {
 }
 
 model Notification {
-  id String @id @default(cuid())
+  id                  String @id          @default(cuid())
+ 
+  active              Boolean             @default(true)
 
-  active            Boolean             @default(true)
-
-  name      String
-  code      NotificationCode
+  name                String
+  code                String
 
   oneTimeNotification Boolean
   
 
-  info NotificationToLanguage[]
-  sent NotificationUser[]
+  info                NotificationToLanguage[]
+  sent                NotificationUser[]
   
 }
 
@@ -1130,7 +1130,6 @@ model ExpertFormField {
 }
 
 model ExpertAnswer {
-  id String @id @default(cuid())
 
   ideaId String
   idea   Idea   @relation(fields: [ideaId], references: [id])
@@ -1149,4 +1148,6 @@ model ExpertAnswer {
   comment      Comment   @relation(fields: [commentId], references: [id])
 
   createdAt DateTime @default(now())
+
+   @@id([ideaId, userId, expertFieldId])
 }
