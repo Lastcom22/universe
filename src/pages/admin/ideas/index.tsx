@@ -223,7 +223,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
   };
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white sm:h-[500px] h-[700px]" >
+      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]" >
         <DataGridPremium
           apiRef={apiRef}
           rows={ideas}
@@ -286,6 +286,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       ideas: ideas.map((i) => ({
         ...i,
+        category: {
+         ...i.category,
+         createdAt: i.category.createdAt.getTime(),
+        },
         createdAt: i.createdAt.getTime(),
         updatedAt: i.updatedAt.getTime(),
         createdBy: {

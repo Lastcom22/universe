@@ -1,17 +1,9 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-/* eslint-disable @typescript-eslint/restrict-plus-operands */
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable prefer-const */
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Bar, Line, Doughnut } from 'react-chartjs-2';
 import Chip from '@mui/material/Chip';
 import React from 'react';
-import { IconButton, Menu, MenuItem } from '@mui/material';
+import { CircularProgress, IconButton, Menu, MenuItem } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
@@ -29,6 +21,9 @@ import { useTranslations } from 'next-intl';
 import { rawFormat } from '@/utils/dates/rawFormat';
 import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
+import Link from 'next/link';
+import Image from 'next/image';
+import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 
 type PropsAnalytic = {
   dateStart: string;
@@ -77,9 +72,11 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     { views: 0, comments: 0, voted: 0 }
   );
 
-  const { data: usersData, isLoading } = api.users.getAll.useQuery();
-
-  const [users] = isLoading ? [[], 0] : usersData ?? [[], 0];
+  const { data: usersData, isLoading } = api.users.userToKrmaByContest.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd,
+    idContest: id ?? ''
+  });
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
@@ -97,13 +94,16 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     setSelectedRow(row);
   };
 
-  const HandleClickA = () => {
-    console.log(selectedRow?.id);
-  };
-
   const ideasInContest = dataContest?.ideas.map((idea) => idea.idea);
 
-  if (isLoadingContest || !ideasInContest || isLoadingPossibleUser || !possibleUser) return <>...</>;
+  if (isLoadingContest || isLoading || !ideasInContest || isLoadingPossibleUser || !possibleUser){
+    return (
+      <div className='flex justify-center'>
+        <CircularProgress />
+      </div>
+    );
+  }
+    
 
   const { ObjetsItems: ideas, interval } = groupObjetsByInterval(ideasInContest, new Date(dateStartContest), new Date(dateEndContest));
 
@@ -130,7 +130,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted))
     .filter((user) => user.ideas.length === 0);
 
-    const uniqueUserRead = getUniqueUsers(userReadOnly);
+  const uniqueUserRead = getUniqueUsers(userReadOnly);
 
   const [totalOnlyRead, subtractionUser] = [uniqueUserRead.length, possibleUser.length - uniqueUserRead.length];
 
@@ -138,8 +138,8 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted))
     .filter((user) => user.user.ideas.length === 0);
 
-    const userComment = userCommentAnVote.map((us) => us.user);
-    const uniqueUser = getUniqueUsers(userComment);
+  const userComment = userCommentAnVote.map((us) => us.user);
+  const uniqueUser = getUniqueUsers(userComment);
 
   const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [uniqueUser.length, possibleUser.length - uniqueUser.length];
 
@@ -168,12 +168,14 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
 
   //category data chart
 
+  const DataCategory = dataContest?.categories.map((categoria) => ideasPorCategoria[categoria.id] || 0);
+
   const dataCategory = {
     labels: dataContest?.categories.map((categoria) => categoria.name),
     datasets: [
       {
         label: `Ideas`,
-        data: dataContest?.categories.map((categoria) => ideasPorCategoria[categoria.id] || 0),
+        data: DataCategory,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)'
@@ -225,31 +227,6 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     ]
   };
 
-  const centerTextPlugin = {
-    id: 'centerText',
-    beforeDraw: (chart: { data: any; width: any; height: any; ctx: any }) => {
-      const totalUser = chart.data.datasets[0].data[0] + chart.data.datasets[0].data[1];
-      const percentage = (chart.data.datasets[0].data[0] / totalUser) * 100;
-      const width = chart.width;
-      const height = chart.height;
-      const ctx = chart.ctx;
-      ctx.restore();
-      const fontSizeBig = (height / 120).toFixed(2);
-      ctx.font = fontSizeBig + 'em sans-serif';
-      ctx.textBaseline = 'middle';
-      const textBig = `${percentage}%`;
-      const textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
-      const textYBig = height / 2 - 20;
-      ctx.fillText(textBig, textXBig, textYBig);
-      const fontSizeSmall = (height / 250).toFixed(2);
-      ctx.font = fontSizeSmall + 'em sans-serif';
-      const textSmall = `${chart.data.datasets[0].data[0]}/${totalUser}`;
-      const textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
-      const textYSmall = height / 2 + 10;
-      ctx.fillText(textSmall, textXSmall, textYSmall);
-      ctx.save();
-    }
-  };
   return (
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
@@ -271,32 +248,76 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
 
         <div className="my-16">
           <h4>{t('ideasInContest')}</h4>
-          <Line options={options} data={data} />
+          {dataValues?.every((value) => value === 0) ? (
+            <>
+              <Image
+                alt={'error'}
+                src="/assets/images/AnalyticsNone.png"
+                className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+                width={0}
+                height={0}
+                sizes="100vw"
+              />
+            </>
+          ) : (
+            <>
+              <Line options={options} data={data} />
+            </>
+          )}
         </div>
 
         <div className="my-16">
           <h4>{t('ideasCategory')}</h4>
-          <Bar options={options} data={dataCategory} />
+          {DataCategory?.every((value) => value === 0) ? (
+            <>
+              <Image
+                alt={'error'}
+                src="/assets/images/AnalyticsNone.png"
+                className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+                width={0}
+                height={0}
+                sizes="100vw"
+              />
+            </>
+          ) : (
+            <>
+              <Bar options={options} data={dataCategory} />
+            </>
+          )}
         </div>
-
         <div className="my-16">
           <h3 className="mt-9">{t('user')}</h3>
-          <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-            <div className="rounded-lg border border-gray-300 p-9">
-              <Doughnut options={optionDonnut} data={dataDonutReadOnly} plugins={[centerTextPlugin]} />
-              <h4 className="my-3 text-center text-gray-500">{t('donnut1')}</h4>
-            </div>
+          {possibleUser.length <= 0 ? (
+            <>
+              <Image
+                alt={'error'}
+                src="/assets/images/AnalyticsNone.png"
+                className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+                width={0}
+                height={0}
+                sizes="100vw"
+              />
+            </>
+          ) : (
+            <>
+              <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+                <div className="rounded-lg border border-gray-300 p-9">
+                  <Doughnut options={optionDonnut} data={dataDonutReadOnly} plugins={[centerTextPlugin]} />
+                  <h4 className="my-3 text-center text-gray-500">{t('donnut1')}</h4>
+                </div>
 
-            <div className="rounded-lg border border-gray-300 p-9">
-              <Doughnut options={optionDonnut} data={dataDonutCommentOrVote} plugins={[centerTextPlugin]} />
-              <h4 className="my-3 text-center text-gray-500">{t('donnut2')}</h4>
-            </div>
+                <div className="rounded-lg border border-gray-300 p-9">
+                  <Doughnut options={optionDonnut} data={dataDonutCommentOrVote} plugins={[centerTextPlugin]} />
+                  <h4 className="my-3 text-center text-gray-500">{t('donnut2')}</h4>
+                </div>
 
-            <div className="rounded-lg border border-gray-300 p-9">
-              <Doughnut options={optionDonnut} data={dataDonutWithIdeas} plugins={[centerTextPlugin]} />
-              <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
-            </div>
-          </div>
+                <div className="rounded-lg border border-gray-300 p-9">
+                  <Doughnut options={optionDonnut} data={dataDonutWithIdeas} plugins={[centerTextPlugin]} />
+                  <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
         <div className="my-16">
@@ -321,26 +342,36 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
                 </TableRow>
               </TableHead>
               <TableBody>
-                {users.map((row) => (
-                  <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                    <TableCell component="th" scope="row">
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
-                    <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {usersData?.map((row) => {
+                  const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+                  return (
+                    <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                      <TableCell component="th" scope="row">
+                        {row.name}
+                      </TableCell>
+                      <TableCell align="right">{totalKarmas}</TableCell>
+                      <TableCell align="right">{row.details?.cities?.name ?? ''}</TableCell>
+                      <TableCell align="right">
+                        <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
                 <Menu anchorEl={anchorEl} open={openKarma} onClose={handleClose}>
-                  <MenuItem onClick={HandleClickA}>{t('tanks')}</MenuItem>
+                  <Link href={`/users/${selectedRow?.id ?? ''}/view`} target="_blank">
+                    <MenuItem>{t('View')}</MenuItem>
+                  </Link>
                 </Menu>
               </TableBody>
             </Table>
           </TableContainer>
+          {usersData && usersData.length <= 0 && (
+            <div className="my-4 flex justify-center">
+              <h5>{t('thereAreNoUsers')}</h5>
+            </div>
+          )}
         </div>
       </div>
     </div>

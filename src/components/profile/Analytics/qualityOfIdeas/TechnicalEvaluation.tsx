@@ -1,13 +1,14 @@
 import React from 'react';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
+import { useTranslations } from 'next-intl';
 
 type ChartTexts = {
     title: string;
     current: number;
-    total: string;
-    percent: string;
-    average: string;
+    total: number;
+    maxValue: number;
+    average: number;
   };
   type ChartData = {
     labels: number[];
@@ -23,6 +24,8 @@ type ChartTexts = {
     chartData,
     chartTexts,
   }) => {
+    const t = useTranslations('Analytics.ViewQualityOfIdeas');
+
     ChartJS.register(...registerables);
     const options = {
         plugins: {
@@ -55,15 +58,19 @@ type ChartTexts = {
         ]
     };
 
+    const totalPercent = ((chartTexts.current / chartTexts.total) * 100)
+
+    const averagePercent = chartTexts.average / chartTexts.current;
+
     return (
         <div>
           <div>
             <h4>{chartTexts.title}</h4>
-            <h5><b className='text-5xl'>{chartTexts.current} </b>{chartTexts.total}</h5>
-            <p>{chartTexts.percent}</p>
+            <h5><b className={`text-5xl ${chartTexts.current === 0 ? 'text-gray-300': ''}`}>{chartTexts.current} </b>{`de ${chartTexts.total}`}</h5>
+            <p>{`${t('equivalentTo')} ${isNaN(totalPercent) ? 0: totalPercent.toFixed(0)}%`}</p>
           </div>
           <div className="mt-8">
-            <p>{chartTexts.average}</p>
+            <p>{`${t('AverageScore')} ${isNaN(averagePercent) ? 0 : (averagePercent).toFixed(0)} / ${chartTexts.maxValue}`}</p>
             <Bar options={options} data={data} />
           </div>
         </div>

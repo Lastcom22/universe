@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
-import { Divider } from '@mui/material';
+import { CircularProgress, Divider } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
@@ -44,7 +44,11 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
   const DateStart = new Date(dateStartWithTime);
 
   if (isLoading || userActiveLoading) {
-    return <>.....</>;
+    return (
+      <div className='flex justify-center'>
+      <CircularProgress />
+    </div>
+    );
   }
 
   const { ObjetsItems, dataFormat, interval }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } = groupObjetsByInterval(

@@ -1,6 +1,6 @@
 import { type Prisma } from '@prisma/client';
 
-const addKarmaPoints = async (tx: Prisma.TransactionClient, userId: string, code: string) => {
+const addKarmaPoints = async (tx: Prisma.TransactionClient, userId: string, code: string, originId?: string) => {
   const karma = await tx.karma.findFirstOrThrow({
     where: {
       code: code
@@ -15,6 +15,7 @@ const addKarmaPoints = async (tx: Prisma.TransactionClient, userId: string, code
   
   await tx.userToKarma.create({
     data: {
+      originId: originId,
       userId: userId,
       karmaId: karma.id
     }

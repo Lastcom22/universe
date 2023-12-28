@@ -1,12 +1,5 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/restrict-plus-operands */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable prefer-const */
 import React from 'react';
-import { Divider } from '@mui/material';
+import { CircularProgress, Divider } from '@mui/material';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
@@ -16,6 +9,8 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
 import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
+import Image from 'next/image';
+import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 
 const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
@@ -27,40 +22,6 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
 
   ChartJS.register(...registerables);
 
-  const centerTextPlugin = {
-    id: 'centerText',
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    beforeDraw: (chart: { [x: string]: any; width: any; height: any; ctx: any }) => {
-      const width = chart.width;
-      const height = chart.height;
-      const ctx = chart.ctx;
-
-      const data = chart.data.datasets[0].data;
-      const count = (data[0] / (data[0] + data[1])) * 100;
-
-      ctx.restore();
-      // Definir el tamaño de la fuente para el texto grande
-      const fontSizeBig = (height / 120).toFixed(2);
-      ctx.font = fontSizeBig + 'em sans-serif';
-      ctx.textBaseline = 'middle';
-      // Definir el texto grande y su posición
-      const textBig = `${count.toFixed(0)}%`; // El texto que quieres mostrar
-      const textXBig = Math.round((width - ctx.measureText(textBig).width) / 2);
-      const textYBig = height / 2 - 20; // Restar un poco para dejar espacio al texto pequeño
-      // Dibujar el texto grande
-      ctx.fillText(textBig, textXBig, textYBig);
-      // Definir el tamaño de la fuente para el texto pequeño
-      const fontSizeSmall = (height / 250).toFixed(2);
-      ctx.font = fontSizeSmall + 'em sans-serif';
-      // Definir el texto pequeño y su posición
-      const textSmall = `${data[0]} / ${data[0] + data[1]}`; // El texto que quieres mostrar
-      const textXSmall = Math.round((width - ctx.measureText(textSmall).width) / 2);
-      const textYSmall = height / 2 + 10; // Sumar un poco para dejar espacio al texto grande
-      // Dibujar el texto pequeño
-      ctx.fillText(textSmall, textXSmall, textYSmall);
-      ctx.save();
-    }
-  };
   const optionDonnut = {
     cutout: '92%',
     plugins: {
@@ -71,7 +32,11 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
   };
 
   if (userActiveLoading || userRegisterLoading || !userRegister || !userActive) {
-    return <>....</>;
+    return (
+      <div className='flex justify-center'>
+      <CircularProgress />
+    </div>
+    );
   }
 
   const UserToIdeas = userActive?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
@@ -156,7 +121,20 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
 
       <Divider />
       <h3 className="mt-9">{t('Engagement')}</h3>
-      <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+      {userActive?.length <= 0 ? (
+        <>
+              <Image
+                alt={'error'}
+                src="/assets/images/AnalyticsNone.png"
+                className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+                width={0}
+                height={0}
+                sizes="100vw"
+              />
+            </>
+      ): (
+        <>
+         <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
         <div className="rounded-lg border border-gray-300 p-9">
           <Doughnut options={optionDonnut} data={dataDonutReadOnly} plugins={[centerTextPlugin]} />
           <h4 className="my-3 text-center text-gray-500">{t('UserEngagement')}</h4>
@@ -172,6 +150,9 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
           <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
         </div>
       </div>
+        </>
+      )}
+     
       <Divider />
       <div className="my-9">
         <TalentIndividual rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />

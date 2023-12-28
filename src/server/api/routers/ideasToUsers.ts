@@ -92,7 +92,7 @@ export const ideaToUserRouter = createTRPCRouter({
 
         await Promise.all(authorPromises);
        
-        await addKarmaPoints(tx, ctx.session.user.id, 'k-vote-idea')
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-vote-idea', id)
 
         await createNotification({
           tx: tx,

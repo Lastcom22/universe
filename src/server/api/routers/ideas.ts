@@ -71,14 +71,14 @@ export const ideasRouter = createTRPCRouter({
                         in: z.array(z.string())
                       })
                       .optional(),
-                      //category
+                    //category
                     categoryId: z
                       .object({
                         in: z.array(z.string())
                       })
                       .optional(),
-                      //tagforIdea
-                      tagId: z
+                    //tagforIdea
+                    tagId: z
                       .object({
                         in: z.array(z.string())
                       })
@@ -180,6 +180,9 @@ export const ideasRouter = createTRPCRouter({
             comments: {
               where: {
                 active: true
+              },
+              include: {
+                user: true
               }
             },
             userInteractions: true,
@@ -193,13 +196,66 @@ export const ideasRouter = createTRPCRouter({
                 contest: true
               }
             },
+            mainIdea: {
+              include: {
+                duplicateIdea: {
+                  include: {
+                    ideaInfo: true
+                  }
+                }
+              }
+            },
+            duplicateIdea: {
+              include: {
+                mainIdea: {
+                  include: {
+                    ideaInfo: true
+                  }
+                }
+              }
+            },
+            similarIdeasA: true,
+            similarIdeasB: true,
             createdBy: true,
             authors: true,
             tags: true,
             lifeCycleHistoric: {
               include: {
                 user: true,
-                status: true
+                status: {
+                  include: {
+                    LifeCycleGroup: true
+                  }
+                }
+              }
+            },
+            revisions: {
+              include: {
+                expertField: {
+                  include: {
+                    questions: {
+                      include: {
+                        form: {
+                          include: {
+                            questions: {
+                              include: {
+                                fields: true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                user: true,
+                comment: true
+              }
+            },
+            CategoryHistoric: {
+              include: {
+                user: true,
+                category: true
               }
             },
             ideaInfo: {
@@ -210,7 +266,7 @@ export const ideasRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.idea.count({
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined,
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined
         })
       ]);
     }),
@@ -375,12 +431,14 @@ export const ideasRouter = createTRPCRouter({
         })
       ]);
     }),
-    getIdeasOutActivity: protectedProcedure
+  getIdeasOutActivity: protectedProcedure
     .input(
-      z.object({
-        gte: z.string().optional(),
-        lte: z.string().optional()
-      }).optional()
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
     )
     .query(async ({ ctx, input }) => {
       const IdeasOutActivity = await ctx.prisma.idea.findMany({
@@ -395,17 +453,15 @@ export const ideasRouter = createTRPCRouter({
         include: {
           ideaToContest: true,
           status: {
-            include:{
+            include: {
               LifeCycleGroup: true
             }
           }
         }
       });
-  
-      const rangeIdeasOutActivity = IdeasOutActivity.filter(
-        idea => !idea.roomId && idea.ideaToContest.length <= 0
-      );
-  
+
+      const rangeIdeasOutActivity = IdeasOutActivity.filter((idea) => !idea.roomId && idea.ideaToContest.length <= 0);
+
       return rangeIdeasOutActivity;
     }),
   get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
@@ -502,6 +558,7 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
+
   getIdeasWithContributor: protectedProcedure
   .input(
     z.object({
@@ -530,36 +587,64 @@ export const ideasRouter = createTRPCRouter({
 
     return ideasWithinDateRangeWithContributor;
   }),
-
   getAutorsWithIdeas: protectedProcedure
-  .input(
-    z.object({
-      gte: z.string().optional(),
-      lte: z.string().optional()
-    }).optional()
-  )
-  .query(async ({ ctx, input }) => {
-    const ideasWithinDateRange = await ctx.prisma.idea.findMany({
-      where: {
-        active: true,
-        state: 'PUBLISHED',
-        createdAt: {
-          gte: input?.gte,
-          lte: input?.lte
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const ideasWithinDateRange = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          authors: true
         }
-      },
-      include: {
-        authors: true
-      }
-    });
+      });
 
-    const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter(
-      idea => idea.authors.length > 1
-    );
+      const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter((idea) => idea.authors.length > 1);
 
-    return ideasWithinDateRangeWithMultipleAuthors;
-  }),
-  
+      return ideasWithinDateRangeWithMultipleAuthors;
+    }),
+
+  getIdeasWithRevisions: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const ideasWithinDateRange = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          authors: true
+        }
+      });
+
+      const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter((idea) => idea.authors.length > 1);
+
+      return ideasWithinDateRangeWithMultipleAuthors;
+    }),
+
   create: protectedProcedure
     .input(
       z.object({
@@ -707,7 +792,7 @@ export const ideasRouter = createTRPCRouter({
         });
 
         if (authors.length == 0) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea', ideaCreated.id);
         }
         if (contestId) {
           await tx.ideaToContest.create({
@@ -727,7 +812,7 @@ export const ideasRouter = createTRPCRouter({
           if (authors.length > 0) {
             await Promise.all(
               authors.map((author) => {
-                return addKarmaPoints(tx, author, 'k-idea-contest-contestant');
+                return addKarmaPoints(tx, author, 'k-idea-contest-contestant', ideaCreated.id);
               })
             );
           }
@@ -935,7 +1020,7 @@ export const ideasRouter = createTRPCRouter({
             categoryId: categoryId,
             languageId: languageId,
             state: data.state,
-            ...(data.image ? { image: data.image}: {}),
+            ...(data.image ? { image: data.image } : {}),
             tags: idea.tags,
             ...(contributionId && idUserContribution
               ? {
@@ -1113,7 +1198,10 @@ export const ideasRouter = createTRPCRouter({
           await addKarmaPoints(tx, input.createdById, 'k-featured-idea');
         }
 
-        const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
+        const oldIdea = await tx.idea.findUnique({
+          where: { id: input.id },
+          include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
+        });
         const DatalifeCycleHistoric = await tx.lifeCycleHistoric.findFirst({
           where: { ideaId: input.id, statusId: input.statusId },
           orderBy: { createdAt: 'desc' }
@@ -1151,7 +1239,7 @@ export const ideasRouter = createTRPCRouter({
         });
 
         input.listExtraFields?.map(async (data) => {
-          if (data.ideaExtraFieldId){
+          if (data.ideaExtraFieldId) {
             await tx.valueExtraField.upsert({
               where: data.id ? { id: data.id } : { id: '' },
               update: {
@@ -1177,6 +1265,11 @@ export const ideasRouter = createTRPCRouter({
         });
 
         if (input.statusId && oldIdea) {
+          const oldDateStatus = new Date(oldIdea.lifeCycleHistoric[0]?.createdAt ?? '').getTime();
+          const nowDate = new Date().getTime();
+          const diffTime = Math.abs(oldDateStatus - nowDate);
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
           if (oldIdea?.statusId === input.statusId) {
             if (DatalifeCycleHistoric) {
               await tx.lifeCycleHistoric.update({
@@ -1191,18 +1284,20 @@ export const ideasRouter = createTRPCRouter({
           } else {
             await tx.idea.update({
               where: {
-                id: oldIdea?.id,
+                id: oldIdea?.id
               },
               data: {
                 totalComments: oldIdea.totalComments + 1
               }
-            })
+            });
             await tx.lifeCycleHistoric.create({
               data: {
                 userId: ctx.session.user.id,
                 ideaId: oldIdea?.id ?? '',
                 statusId: input.statusId,
-                comment: input.Comment
+                comment: input.Comment,
+                oldStatusId: oldIdea.statusId,
+                diffTime: diffDays - 1 ?? 0
               }
             });
 
@@ -1214,7 +1309,6 @@ export const ideasRouter = createTRPCRouter({
               usersID: [oldIdea?.createdById ?? ''],
               objectType: 'idea'
             });
-
           }
         }
 
@@ -1394,9 +1488,17 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(async (tx) => {
         await Promise.all(
           idIdeas.map(async (idea) => {
-            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+            const oldIdea = await tx.idea.findUnique({
+              where: { id: idea },
+              include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
+            });
 
-            if (oldIdea?.statusId !== idStatus) {
+            if (oldIdea?.statusId !== idStatus && oldIdea) {
+              const oldDateStatus = new Date(oldIdea.lifeCycleHistoric[0]?.createdAt ?? '').getTime();
+              const nowDate = new Date().getTime();
+              const diffTime = Math.abs(oldDateStatus - nowDate);
+              const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
               await tx.idea.update({
                 where: {
                   id: idea
@@ -1417,6 +1519,8 @@ export const ideasRouter = createTRPCRouter({
               await tx.lifeCycleHistoric.create({
                 data: {
                   ideaId: idea,
+                  diffTime: diffDays - 1 ?? 0,
+                  oldStatusId: oldIdea.statusId,
                   userId: ctx.session.user.id,
                   statusId: idStatus
                 }
@@ -1460,7 +1564,7 @@ export const ideasRouter = createTRPCRouter({
                   }
                 }
               });
-    
+
               const expertsIds = UserExperts.map((experts) => experts.id);
               await createNotification({
                 tx: tx,
@@ -1598,7 +1702,7 @@ export const ideasRouter = createTRPCRouter({
             const contest = await tx.ideaToContest.findFirst({ where: { ideaId: idea } });
 
             if (deleteContest) {
-              if(contest && contest.contestId === idContest){
+              if (contest && contest.contestId === idContest) {
                 await tx.ideaToContest.delete({
                   where: {
                     ideaId_contestId: {
