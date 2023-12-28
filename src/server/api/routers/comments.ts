@@ -18,27 +18,30 @@ export const commentRouter = createTRPCRouter({
       }
     });
   }),
-  getAllAnalytics: protectedProcedure.input(
-    z.object({
-      gte: z.string().optional(),
-      lte: z.string().optional()
-    }).optional()
-  )
-  .query(({ ctx, input }) => {
-    return ctx.prisma.comment.findMany({
-      where: {
-        active: true,
-        createdAt: {
-          gte: input?.gte,
-          lte: input?.lte
+  getAllAnalytics: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.comment.findMany({
+        where: {
+          active: true,
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          idea: true,
+          user: true
         }
-      },
-      include: {
-        idea: true,
-        user: true
-      }
-    });
-  }),
+      });
+    }),
   getCommentsIdea: protectedProcedure
     .input(z.object({ ideaId: z.string(), offset: z.number().optional(), take: z.number().optional() }))
     .query(({ ctx, input }) => {
@@ -148,13 +151,13 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
-        if (!input.isContribution){
-          await tx.ideaToUser.upsert({ 
+        if (!input.isContribution) {
+          await tx.ideaToUser.upsert({
             create: {
               userId: userId,
               ideaId: ideaId,
               hasView: true,
-              hasLiked: false, 
+              hasLiked: false,
               hasVoted: false,
               comment: true
             },
@@ -162,9 +165,9 @@ export const commentRouter = createTRPCRouter({
               comment: true
             },
             where: {
-              userId_ideaId: {userId, ideaId: ideaId}
+              userId_ideaId: { userId, ideaId: ideaId }
             }
-          })
+          });
         }
 
         if (idea.createdById !== ctx.session.user.id) {
@@ -190,18 +193,18 @@ export const commentRouter = createTRPCRouter({
           });
         }
 
-        const countComment = await tx.idea.update({
-          data: {
-            totalComments: idea.totalComments + 1
-          },
-          where: {
-            id: ideaId
-          }
-        });
-
         if (input.type === 'REVISION') {
           return comment;
         } else {
+          const countComment = await tx.idea.update({
+            data: {
+              totalComments: idea.totalComments + 1
+            },
+            where: {
+              id: ideaId
+            }
+          });
+
           return countComment;
         }
       });
@@ -278,7 +281,7 @@ export const commentRouter = createTRPCRouter({
         });
       });
     }),
-    deleteMass: protectedProcedure
+  deleteMass: protectedProcedure
     .input(
       z.object({
         idComments: z.array(z.string())
