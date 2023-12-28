@@ -52,7 +52,7 @@ const TechTab = ({
       const commentBody = revision?.comment?.body ?? '';
       setComment(commentBody);
     }
-  }, [form, session]);
+  }, [form]);
 
   const CreateComment = async () => {
     try {

@@ -35,30 +35,30 @@ export const tagToIdeaRouter = createTRPCRouter({
   const top10IdeasWithTag = ideasToTags.slice(0, 10);
 
   const ideasWithSortedVoted = ideasWithTag.map((tag) => {
-    const sortedIdeas = tag.ideas.filter((idea)=> idea.HistoricVoted.length > 0).sort((ideaA, ideaB) => {
-      const votesA = ideaA.HistoricVoted.length;
-      const votesB = ideaB.HistoricVoted.length;
+    const sortedIdeas = tag.ideas.filter((idea)=> idea.totalVotes > 0).sort((ideaA, ideaB) => {
+      const votesA = ideaA.totalVotes;
+      const votesB = ideaB.totalVotes;
       return votesB - votesA;
     });
   
     return {
       ...tag,
       ideas: sortedIdeas,
-      totalVoted: sortedIdeas.reduce((acc, elem)=> acc + elem.HistoricVoted.length, 0)
+      totalVoted: sortedIdeas.reduce((acc, elem)=> acc + elem.totalVotes, 0)
     };
   });
 
   const ideasWithSortedComments = ideasWithTag.map((tag) => {
-    const sortedIdeas = tag.ideas.filter((idea)=> idea.comments.length > 0).sort((ideaA, ideaB) => {
-      const commentsA = ideaA.comments.length;
-      const commentsB = ideaB.comments.length;
+    const sortedIdeas = tag.ideas.filter((idea)=> idea.totalComments > 0).sort((ideaA, ideaB) => {
+      const commentsA = ideaA.totalComments;
+      const commentsB = ideaB.totalComments;
       return commentsB - commentsA;
     });
   
     return {
       ...tag,
       ideas: sortedIdeas,
-      totalComments: sortedIdeas.reduce((acc, elem)=> acc + elem.comments.length, 0)
+      totalComments: sortedIdeas.reduce((acc, elem)=> acc + elem.totalComments, 0)
     };
   });
 
