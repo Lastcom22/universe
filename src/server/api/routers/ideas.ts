@@ -1302,10 +1302,14 @@ export const ideasRouter = createTRPCRouter({
 
             await createNotification({
               tx: tx,
-              notificationCodes: ['ChangeLifeCycleInIdea'],
+              notificationCodes: [input.statusId],
+              icon: ideaUpdated.status.image ?? '',
               objectId: input.id,
+              secondObjectId: oldIdea.statusId,
+              secondObjectType: 'lifeCycle',
               comment: input.Comment,
               usersID: [oldIdea?.createdById ?? ''],
+              ofUsers: oldIdea?.createdById,
               objectType: 'idea'
             });
           }
@@ -1491,6 +1495,9 @@ export const ideasRouter = createTRPCRouter({
               where: { id: idea },
               include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
             });
+            const newStatus = await tx.lifeCycle.findUnique({
+              where: { id: idStatus }
+            });
 
             if (oldIdea?.statusId !== idStatus && oldIdea) {
               const oldDateStatus = new Date(oldIdea.lifeCycleHistoric[0]?.createdAt ?? '').getTime();
@@ -1509,9 +1516,13 @@ export const ideasRouter = createTRPCRouter({
 
               await createNotification({
                 tx: tx,
-                notificationCodes: ['ChangeLifeCycleInIdea'],
+                notificationCodes: [idStatus],
+                secondObjectId: oldIdea.statusId,
+                secondObjectType: 'lifeCycle',
+                icon: newStatus?.image ?? '',
                 objectId: idea,
                 usersID: [oldIdea?.createdById ?? ''],
+                ofUsers: oldIdea?.createdById,
                 objectType: 'idea'
               });
 

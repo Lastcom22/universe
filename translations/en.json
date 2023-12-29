@@ -1912,7 +1912,9 @@
     "flashMessage": {
       "title": "The action cannot be performed. Please review all required fields!"
     },
+    "notification": "Notification",
     "titleNotifications": "Notification",
+    "infoNotifications": "%title: Idea Name; %secondTitle: Previous State Name; %comment: Expert Comment; %id: Idea ID; %icon: icon url; %user: Name User",
     "active": "Active",
     "edit": "Edit",
     "add": "Add",
@@ -1931,6 +1933,7 @@
     "view": "View",
     "cancel":"Cancel",
     "createStatus": "Create Status",
+    "EditStatus": "Update Status",
     "permissions":"Permissions",
     "detailsImage": "A 60 x 60 pixel image is recommended",
     "details": "Details",

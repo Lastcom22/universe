@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { type NotificationToLanguage, type NotificationCode, type Prisma, type User, type Notification, type UserDetails } from '@prisma/client';
+import { type NotificationToLanguage, type Prisma, type User, type Notification, type UserDetails } from '@prisma/client';
 import { replace } from '@/utils/replace';
 
 
@@ -29,6 +29,7 @@ const objectTypeMap: { [key: string]: ObjectType } = {
   room: { fieldId: 'roomId', entity: 'roomToLanguage', field: 'name' },
   contest: { fieldId: 'contestId', entity: 'contestToLanguage', field: 'title' },
   category: { fieldId: 'id', entity: 'Category', field: 'name' },
+  lifeCycle: { fieldId: 'id', entity: 'LifeCycle', field: 'name' }
 };
 
 type NotificationWithUserAndInfo = Notification & {
@@ -41,6 +42,7 @@ const replaceNotificationInfo = ({
   secondObjectName,
   secondObjectId,
   comment,
+  icon,
   defaultText,
   nameServer,
   defaultEmailText,
@@ -52,7 +54,8 @@ const replaceNotificationInfo = ({
   objectName?: string;
   userName?: string;
   defaultText: string;
-  comment?: string,
+  comment?: string;
+  icon?: string;
   secondObjectName?: string,
   nameServer?: string,
   secondObjectId?: string,
@@ -68,7 +71,8 @@ const replaceNotificationInfo = ({
       { initial: '%user', final: userName },
       { initial: '%secondTitle', final: secondObjectName },
       { initial: '%server', final: nameServer},
-      { initial: '%comment', final: comment}
+      { initial: '%comment', final: comment},
+      { initial: '%icon', final: icon}
     ])
   );
 };
@@ -79,6 +83,7 @@ const createNotificationSending = async ({
   objectId,
   objectType,
   comment,
+  icon,
   secondObjectId,
   secondObjectType,
   sendDate,
@@ -90,7 +95,8 @@ const createNotificationSending = async ({
   objectId?: string;
   secondObjectId?: string;
   secondObjectType?: string;
-  comment?: string,
+  comment?: string;
+  icon?: string;
   objectType?: string;
   sendDate: Date;
   users: UserNotificatios[];
@@ -119,6 +125,7 @@ const createNotificationSending = async ({
           objectName: `<b>${objectType ?? ''}</b>`,
           nameServer: hostname,
           comment: comment,
+          icon: icon,
 
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -144,7 +151,7 @@ const createNotificationSending = async ({
           [objectToLanguage.fieldId]: IdObject,
         };
         
-        if (objectToLanguage.entity !== 'Category') {
+        if (objectToLanguage.entity !== 'Category' && objectToLanguage.entity !== 'LifeCycle') {
           where['languageId'] = languageId;
         }
         
@@ -185,6 +192,7 @@ const createNotificationSending = async ({
           defaultEmailText: notInfo?.defaultEmailText ?? '',
           nameServer: hostname,
           comment: comment,
+          icon: icon,
           defaultSubject: notInfo?.defaultSubject ?? '',
           defaultLink: notInfo?.defaultLink ?? ''
         });
@@ -213,6 +221,7 @@ const createNotificationSending = async ({
         defaultText: notInfo?.defaultText ?? '',
         nameServer: hostname,
         comment: comment,
+        icon: icon,
         defaultEmailText: notInfo?.defaultEmailText ?? '',
         defaultSubject: notInfo?.defaultSubject ?? '',
         defaultLink: notInfo?.defaultLink ?? ''
@@ -242,6 +251,7 @@ const createNotification = async ({
   notificationCodes,
   objectId,
   comment,
+  icon,
   secondObjectId,
   secondObjectType,
   objectType,
@@ -251,10 +261,11 @@ const createNotification = async ({
   usersID
 }: {
   tx: Prisma.TransactionClient;
-  notificationCodes?: NotificationCode[];
+  notificationCodes?: string[];
   objectId?: string;
   objectType?: string;
   comment?: string;
+  icon?: string;
   ofUsers?: string;
   secondObjectId?: string;
   secondObjectType?: string;
@@ -300,6 +311,7 @@ const createNotification = async ({
       secondObjectType: secondObjectType,
       secondObjectId: secondObjectId,
       comment: comment,
+      icon: icon,
 
       users: NewUsers,
       ofUser: ofUser,
@@ -335,6 +347,7 @@ const createNotification = async ({
         objectType: objectType,
         users: AllUsers,
         comment: comment,
+        icon: icon,
 
         ofUser: ofUser,
         sendDate: sendingDate ?? sendDateDefault
@@ -349,6 +362,7 @@ const createNotification = async ({
         secondObjectType: secondObjectType,
         objectType: objectType,
         comment: comment,
+        icon: icon,
 
         users: NewUsers,
         ofUser: ofUser,

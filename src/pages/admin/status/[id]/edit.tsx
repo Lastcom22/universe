@@ -6,14 +6,18 @@ import { prisma } from '@/server/db';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
 import EditStatus from '@/components/admin/status/edit/edit';
-import type { LifeCycle, LifeCycleGroup } from '@prisma/client';
+import type { LifeCycle, LifeCycleGroup, Notification, NotificationToLanguage } from '@prisma/client';
 
 export type statusAndGroup = LifeCycle & {
   LifeCycleGroup: LifeCycleGroup;
 };
 
-function Page({ status }: { status: statusAndGroup }) {
-  return <EditStatus status={status} />;
+export type NotificationStatus = Notification & {
+  info: NotificationToLanguage[]
+}
+
+function Page({ status, notification }: { status: statusAndGroup; notification:  NotificationStatus}) {
+  return <EditStatus status={status} notification={notification}/>;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -25,7 +29,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
 };
 
 export default Page;
-Page.messages = ['AdminStatus', ...Admin.messages, ...Layout.messages];
+Page.messages = ['AdminStatus', 'Notification', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
@@ -41,6 +45,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const notification = await prisma.notification.findFirst({
+    where: {
+     code: status?.id
+    },
+    include: {
+      info: true
+    }
+  });
+
   if (!status) {
     return {
       redirect: {
@@ -52,7 +65,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      status
+      status,
+      notification
     }
   };
 }

@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Button, FormControl, IconButton, Menu, MenuItem, Select } from '@mui/material';
+import { Button, FormControl, IconButton, Menu, MenuItem, Select, Tooltip } from '@mui/material';
 import { api } from '@/utils/api';
 import { Checkbox, FormControlLabel, TextField } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { CircularProgress } from '@mui/material';
+import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import { useRouter } from 'next/router';
 import AddIcon from '@mui/icons-material/Add';
 import React, { useState, useMemo, type BaseSyntheticEvent, useEffect } from 'react';
@@ -14,8 +15,8 @@ import TitleRequired from '@/components/ui-component/TitleRequired';
 import FlashMessage from '@/utils/flash-messages/messages';
 import ClearIcon from '@mui/icons-material/Clear';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import NotificationInfo, {type NotificationLanguageInputInfo } from '@/components/notification/NotificationInfo';
-import {type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import NotificationInfo, { type NotificationLanguageInputInfo } from '@/components/notification/NotificationInfo';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { StyledTab, StyledTabs } from '@/components/ui-component/tabs';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 
@@ -44,7 +45,7 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
-  const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>([])
+  const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>([]);
 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
@@ -63,9 +64,9 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
     subject?: string;
     link?: string;
   }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+    const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
-    if (!langInput) {
+    if (langInputIndex === -1) {
       const input = [
         ...languageInputs,
         { languageId: langId, info: { defaultText: text, defaultEmailText: email, defaultSubject: subject, defaultLink: link } }
@@ -73,16 +74,16 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
       setLanguageInputs(input);
     } else {
       const newLangInput = {
-        languageId: langInput.languageId,
+        languageId: langId,
         info: {
-          defaultText: text || langInput.info.defaultText,
-          defaultEmailText: email || langInput.info.defaultEmailText,
-          defaultSubject: subject || langInput.info.defaultSubject,
-          defaultLink: link || langInput.info.defaultLink
+          defaultText: text !== undefined ? text : languageInputs[langInputIndex]?.info.defaultText,
+          defaultEmailText: email !== undefined ? email : languageInputs[langInputIndex]?.info.defaultEmailText,
+          defaultSubject: subject !== undefined ? subject : languageInputs[langInputIndex]?.info.defaultSubject,
+          defaultLink: link !== undefined ? link : languageInputs[langInputIndex]?.info.defaultLink
         }
       };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
+      const input = [...languageInputs];
+      input[langInputIndex] = newLangInput;
       setLanguageInputs(input);
     }
   }
@@ -107,9 +108,7 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
     setAnchorEl(null);
   };
 
-
   //status create
-  
 
   const { data: cycleLifeGroup, isLoading } = api.lifeCycleGroup.getAll.useQuery();
 
@@ -121,12 +120,27 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
     }
   }, [openFlash]);
 
-
   const doSave = async () => {
+    console.log(languageInputs);
     if (!title || image.length <= 0 || !order || !cycleGroup) {
       setOpenFlash(true);
       return;
     }
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some(
+        (input) =>
+          input?.info.defaultText === '<p><br></p>' ||
+          !input?.info.defaultText ||
+          !input?.info.defaultEmailText ||
+          !input?.info.defaultLink ||
+          !input?.info.defaultSubject
+      )
+    ) {
+      setOpenFlash(true);
+      return;
+    }
+
     setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
@@ -172,9 +186,9 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
 
   if (isLoading) {
     return (
-      <div className='flex justify-center'>
-      <CircularProgress />
-    </div>
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
     );
   }
 
@@ -199,7 +213,7 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
     <>
       <div className="flex w-full items-center justify-center">
         <div className="flex h-full min-h-fit flex-col justify-center bg-white px-5 py-12 sm:w-2/3 sm:gap-4">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           <h2 className="my-3">{t('createStatus')}</h2>
           <TitleRequired id={'name'} title={t('name')} required noneMargin />
           <TextField
@@ -250,7 +264,7 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
               })}
             </Select>
           </FormControl>
-          <div className="my-4 flex flex-col">
+          <div className="my-4 flex flex-col w-1/6">
             <TitleRequired id={'Permisos'} title={t('permissions')} required />
             <FormControlLabel control={<Checkbox checked={vote} onChange={(_, checked) => setVote(checked)} />} label={t('vote')} />
             <FormControlLabel
@@ -264,97 +278,89 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
             <FormControlLabel control={<Checkbox checked={edit} onChange={(_, checked) => setEdit(checked)} />} label={t('edit')} />
           </div>
 
-          <div className='flex justify-center'>
-            <h3 className=''>{t('titleNotifications')}</h3>
+          <div className="flex justify-center gap-3">
+            <h3 className="">{t('titleNotifications')}</h3>
+            <Tooltip data-html="true" title={t('infoNotifications')} placement="top-end" arrow>
+              <HelpRoundedIcon className="text-lg text-gray-500" />
+            </Tooltip>
           </div>
           <div>
-            <div className='flex gap-2'>
-            <TitleRequired id={'order'} title={t('active')} noneMargin />
-            <Checkbox className='-mt-2' checked={activeNotifications} onClick={() => setActiveNotifications((prev) => !prev)} title={t('active')} />
+            <div className="flex gap-2">
+              <TitleRequired id={'order'} title={t('active')} noneMargin />
+              <Checkbox
+                className="-mt-2"
+                checked={activeNotifications}
+                onClick={() => setActiveNotifications((prev) => !prev)}
+                title={t('active')}
+              />
             </div>
 
             <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-            <div className="flex w-full">
-              <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal)}>
-                {languageData
-                  ?.filter((x) => languageIds.includes(x.id))
-                  .map((lang, i) => {
-                    return (
-                      <StyledTab
-                        label={
-                          <div>
-                            <span>{lang.name}</span>
-                            {lang.id !== languageId ? (
-                              <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
-                                <ClearIcon sx={{ fontSize: 15 }} />
-                              </IconButton>
-                            ) : null}
-                          </div>
-                        }
-                        key={`${lang.abbreviation}-tab`}
-                        {...a11yProps(i)}
+              <div className="flex w-full">
+                <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal)}>
+                  {languageData
+                    ?.filter((x) => languageIds.includes(x.id))
+                    .map((lang, i) => {
+                      return (
+                        <StyledTab
+                          label={
+                            <div>
+                              <span>{lang.name}</span>
+                              {lang.id !== languageId ? (
+                                <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
+                                  <ClearIcon sx={{ fontSize: 15 }} />
+                                </IconButton>
+                              ) : null}
+                            </div>
+                          }
+                          key={`${lang.abbreviation}-tab`}
+                          {...a11yProps(i)}
+                        />
+                      );
+                    })}
+
+                  {languageOptions.length > 0 && (
+                    <IconButton onClick={handleClick}>
+                      <AddIcon />
+                    </IconButton>
+                  )}
+                  <Menu
+                    anchorEl={anchorEl}
+                    open={open}
+                    onClose={handleClose}
+                    PaperProps={{
+                      style: {
+                        maxHeight: ITEM_HEIGHT * 4.5,
+                        width: '20ch'
+                      }
+                    }}
+                  >
+                    {languageOptions.map((lang) => (
+                      <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
+                        {lang.text}
+                      </MenuItem>
+                    ))}
+                  </Menu>
+                </StyledTabs>
+              </div>
+
+              {languageData
+                ?.filter((x) => languageIds.includes(x.id))
+                .map((lang, i) => {
+                  return (
+                    <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
+                      <NotificationInfo
+                        language={lang}
+                        manageValues={manageLanguageInputs}
+                        info={languageInputs.find((x) => x.languageId === lang.id)}
                       />
-                    );
-                  })}
-
-                {languageOptions.length > 0 && (
-                  <IconButton onClick={handleClick}>
-                    <AddIcon />
-                  </IconButton>
-                )}
-                <Menu
-                  anchorEl={anchorEl}
-                  open={open}
-                  onClose={handleClose}
-                  PaperProps={{
-                    style: {
-                      maxHeight: ITEM_HEIGHT * 4.5,
-                      width: '20ch'
-                    }
-                  }}
-                >
-                  {languageOptions.map((lang) => (
-                    <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
-                      {lang.text}
-                    </MenuItem>
-                  ))}
-                </Menu>
-              </StyledTabs>
+                    </TabPanel>
+                  );
+                })}
             </div>
-
-            {languageData
-              ?.filter((x) => languageIds.includes(x.id))
-              .map((lang, i) => {
-                return (
-                  <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
-                    <NotificationInfo
-                      language={lang}
-                      manageValues={manageLanguageInputs}
-                      info={languageInputs.find((x) => x.languageId === lang.id)}
-                    />
-                  </TabPanel>
-                );
-              })}
-        
           </div>
-          </div>
-         
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-          <div className="flex justify-end gap-4">
+          <div className="mt-6 flex justify-end gap-4">
             <Button disabled={loading} className="border border-solid border-blue-500" onClick={() => router.back()}>
               {t('cancel')}
             </Button>

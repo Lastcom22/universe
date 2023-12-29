@@ -1906,7 +1906,9 @@
     "flashMessage": {
       "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
     },
+    "notification": "Notificación",
     "titleNotifications": "Notificación",
+    "infoNotifications": " %title: Nombre de la Idea; %secondTitle: Nombre del Estado Anterior; %comment: Comentario del Experto; %id: ID de la Idea; %icon URL del icono; %user: Nombre del usuario",
     "active": "Activa",
     "edit": "Editar",
     "add": "Agregar",
@@ -1926,6 +1928,7 @@
     "view": "Ver",
     "cancel": "Cancelar",
     "createStatus": "Crear estado",
+    "EditStatus": "Editar estado",
     "permissions": "Permisos",
     "detailsImage": "Se recomienda una imagen de 60 x 60 píxeles",
     "details": "Detalles",

@@ -90,9 +90,9 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
     subject?: string;
     link?: string;
   }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+    const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
-    if (!langInput) {
+    if (langInputIndex === -1) {
       const input = [
         ...languageInputs,
         { languageId: langId, info: { defaultText: text, defaultEmailText: email, defaultSubject: subject, defaultLink: link } }
@@ -100,16 +100,16 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
       setLanguageInputs(input);
     } else {
       const newLangInput = {
-        languageId: langInput.languageId,
+        languageId: langId,
         info: {
-          defaultText: text || langInput.info.defaultText,
-          defaultEmailText: email || langInput.info.defaultEmailText,
-          defaultSubject: subject || langInput.info.defaultSubject,
-          defaultLink: link || langInput.info.defaultLink
+          defaultText: text !== undefined ? text : languageInputs[langInputIndex]?.info.defaultText,
+          defaultEmailText: email !== undefined ? email : languageInputs[langInputIndex]?.info.defaultEmailText,
+          defaultSubject: subject !== undefined ? subject : languageInputs[langInputIndex]?.info.defaultSubject,
+          defaultLink: link !== undefined ? link : languageInputs[langInputIndex]?.info.defaultLink
         }
       };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
+      const input = [...languageInputs];
+      input[langInputIndex] = newLangInput;
       setLanguageInputs(input);
     }
   }
@@ -154,7 +154,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
       })
       .finally(() => setLoading(false));
   };
-  console.log(languageId)
+
 
 
   const removeLanguage = (id: string) => {

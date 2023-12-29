@@ -19,12 +19,10 @@ export type NotificationLanguageInputInfo = {
 };
 
 const NotificationInfo = ({
-  type,
   language,
   info,
   manageValues
 }: {
-  type?: string;
   language: Language;
   info?: NotificationLanguageInputInfo;
   manageValues: ({
@@ -60,11 +58,10 @@ const NotificationInfo = ({
             manageValues({ langId: language.id, subject: val });
           }}
           className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
-          type="search"
+          type="text"
           placeholder={t('subject.description')}
           value={info?.info.defaultSubject}
         />
-        {!type && (
           <InputText
             title={t('link.title')}
             required={true}
@@ -73,12 +70,10 @@ const NotificationInfo = ({
               manageValues({ langId: language.id, link: val });
             }}
             className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
-            type="search"
+            type="text"
             placeholder={t('link.description')}
             value={info?.info.defaultLink}
           />
-        )}
-
         <SimpleTextInput
           title={t('text.title')}
           required={true}

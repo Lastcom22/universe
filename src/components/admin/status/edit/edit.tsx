@@ -1,20 +1,35 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Button, FormControl, MenuItem, Select } from '@mui/material';
+import { Button, FormControl, IconButton, Menu, MenuItem, Select, Tooltip } from '@mui/material';
 import { api } from '@/utils/api';
 import { Checkbox, FormControlLabel, TextField } from '@mui/material';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import { CircularProgress } from '@mui/material';
+import AddIcon from '@mui/icons-material/Add';
+import ClearIcon from '@mui/icons-material/Clear';
 import { useRouter } from 'next/router';
-import React, { useState, useMemo, type BaseSyntheticEvent, useRef } from 'react';
+import React, { useState, useMemo, type BaseSyntheticEvent, useRef, useEffect } from 'react';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import TitleRequired from '@/components/ui-component/TitleRequired';
-import { type statusAndGroup } from '@/pages/admin/status/[id]/edit';
+import { type NotificationStatus, type statusAndGroup } from '@/pages/admin/status/[id]/edit';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import FlashMessage from '@/utils/flash-messages/messages';
+import NotificationInfo, { type NotificationLanguageInputInfo } from '@/components/notification/NotificationInfo';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
+import { StyledTab, StyledTabs } from '@/components/ui-component/tabs';
+import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 
-const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup } & WithSnackbarProps & WithUploadFileProps) => {
+const EditStatus = ({
+  status,
+  notification,
+  toggleToast,
+  uploadFn,
+  getLanguageId
+}: { status: statusAndGroup; notification: NotificationStatus } & WithSnackbarProps & WithUploadFileProps & WithLanguageProps) => {
+  const languageId = getLanguageId();
   const t = useTranslations('AdminStatus');
   const [openFlash, setOpenFlash] = useState(false);
   const dialogRef = useRef();
@@ -37,6 +52,117 @@ const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup 
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(status.image ? [status.image] : [])]);
 
   const [cycleGroup, setCycleGroup] = useState(status.LifeCycleGroupId);
+
+  //Notification
+
+  const [languageIds, setLanguageIds] = useState<string[]>(notification?.info?.map((x) => x.languageId) ?? []);
+
+  const [activeNotifications, setActiveNotifications] = useState<boolean>(notification?.active);
+
+  const { data: languageData } = api.language.getAll.useQuery();
+  const [value, setValue] = useState(0);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const openNotifications = Boolean(anchorEl);
+
+  const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>(
+    notification?.info.map((info) => {
+      return {
+        languageId: info.languageId,
+        info: {
+          defaultText: info.defaultText,
+          defaultEmailText: info.defaultEmailText,
+          defaultLink: info.defaultLink,
+          defaultSubject: info.defaultSubject
+        }
+      };
+    }) ?? []
+  );
+
+  useEffect(() => {
+    setLanguageInputs(
+      notification?.info.map((info) => {
+        return {
+          languageId: info.languageId,
+          info: {
+            defaultText: info.defaultText,
+            defaultEmailText: info.defaultEmailText,
+            defaultLink: info.defaultLink,
+            defaultSubject: info.defaultSubject
+          }
+        };
+      }) ?? []
+    );
+    setActiveNotifications(notification?.active ?? false);
+  }, [notification]);
+
+  function manageLanguageInputs({
+    langId,
+    text,
+    email,
+    subject,
+    link
+  }: {
+    langId: string;
+    text?: string;
+    email?: string;
+    subject?: string;
+    link?: string;
+  }) {
+    const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
+
+    if (langInputIndex === -1) {
+      const input = [
+        ...languageInputs,
+        { languageId: langId, info: { defaultText: text, defaultEmailText: email, defaultSubject: subject, defaultLink: link } }
+      ];
+      setLanguageInputs(input);
+    } else {
+      const newLangInput = {
+        languageId: langId,
+        info: {
+          defaultText: text !== undefined ? text : languageInputs[langInputIndex]?.info.defaultText,
+          defaultEmailText: email !== undefined ? email : languageInputs[langInputIndex]?.info.defaultEmailText,
+          defaultSubject: subject !== undefined ? subject : languageInputs[langInputIndex]?.info.defaultSubject,
+          defaultLink: link !== undefined ? link : languageInputs[langInputIndex]?.info.defaultLink
+        }
+      };
+      const input = [...languageInputs];
+      input[langInputIndex] = newLangInput;
+      setLanguageInputs(input);
+    }
+  }
+
+  const languageOptions = useMemo(() => {
+    return (
+      languageData?.reduce((acc, elem) => {
+        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
+      }, [] as SelectInput[]) ?? []
+    );
+  }, [languageData, languageIds]);
+
+  const OnClickNewValue = (val: string) => {
+    setLanguageIds((prev) => [...prev, val]);
+    setAnchorEl(null);
+  };
+
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleCloseNotifications = () => {
+    setAnchorEl(null);
+  };
+
+  useEffect(() => {
+    setLanguageIds((prev) => [...prev, languageId]);
+  }, [languageId]);
+
+  const removeLanguage = (id: string) => {
+    setValue(value - 1);
+    setLanguageIds((prev) => prev.filter((x) => x !== id));
+    setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
+  };
+
+  const ITEM_HEIGHT = 48;
 
   useMemo(() => {
     if (openFlash) {
@@ -68,18 +194,20 @@ const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup 
     }
 
     if (withImageSuccess) {
-      Update
-        .mutateAsync({
-          id: status.id,
-          title,
-          Comment: comment,
-          contribute,
-          edit,
-          order,
-          vote,
-          LifeCycleGroupId: cycleGroup,
-          image: imageUrl
-        })
+      Update.mutateAsync({
+        id: status.id,
+        active: activeNotifications,
+        languagesInfo: languageInputs,
+        idNotification: notification.id,
+        title,
+        Comment: comment,
+        contribute,
+        edit,
+        order,
+        vote,
+        LifeCycleGroupId: cycleGroup,
+        image: imageUrl
+      })
         .then(() => {
           router.back();
         })
@@ -152,8 +280,8 @@ const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup 
           textButton={t('modalDelete.textButton')}
         />
         <div className="flex h-full min-h-fit flex-col justify-center bg-white px-5 py-12 sm:w-2/3 sm:gap-4">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
-          <h2 className="my-3">{t('createStatus')}</h2>
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+          <h2 className="my-3">{t('EditStatus')}</h2>
           <TitleRequired id={'name'} title={t('name')} required noneMargin />
           <TextField
             id="outlined-basic"
@@ -218,6 +346,89 @@ const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup 
             />
             <FormControlLabel control={<Checkbox checked={edit} onChange={(_, checked) => setEdit(checked)} />} label={t('edit')} />
           </div>
+
+          <div className="flex justify-center gap-3">
+            <h3 className="">{t('titleNotifications')}</h3>
+            <Tooltip data-html="true" title={t('infoNotifications')} placement="top-end" arrow>
+              <HelpRoundedIcon className="text-lg text-gray-500" />
+            </Tooltip>
+          </div>
+          <div>
+            <div className="flex gap-2">
+              <TitleRequired id={'order'} title={t('active')} noneMargin />
+              <Checkbox
+                className="-mt-2"
+                checked={activeNotifications}
+                onClick={() => setActiveNotifications((prev) => !prev)}
+                title={t('active')}
+              />
+            </div>
+
+            <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+              <div className="flex w-full">
+                <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal)}>
+                  {languageData
+                    ?.filter((x) => languageIds.includes(x.id))
+                    .map((lang, i) => {
+                      return (
+                        <StyledTab
+                          label={
+                            <div>
+                              <span>{lang.name}</span>
+                              {lang.id !== languageId ? (
+                                <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
+                                  <ClearIcon sx={{ fontSize: 15 }} />
+                                </IconButton>
+                              ) : null}
+                            </div>
+                          }
+                          key={`${lang.abbreviation}-tab`}
+                          {...a11yProps(i)}
+                        />
+                      );
+                    })}
+
+                  {languageOptions.length > 0 && (
+                    <IconButton onClick={handleClick}>
+                      <AddIcon />
+                    </IconButton>
+                  )}
+                  <Menu
+                    anchorEl={anchorEl}
+                    open={openNotifications}
+                    onClose={handleCloseNotifications}
+                    PaperProps={{
+                      style: {
+                        maxHeight: ITEM_HEIGHT * 4.5,
+                        width: '20ch'
+                      }
+                    }}
+                  >
+                    {languageOptions.map((lang) => (
+                      <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
+                        {lang.text}
+                      </MenuItem>
+                    ))}
+                  </Menu>
+                </StyledTabs>
+              </div>
+
+              {languageData
+                ?.filter((x) => languageIds.includes(x.id))
+                .map((lang, i) => {
+                  return (
+                    <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
+                      <NotificationInfo
+                        language={lang}
+                        manageValues={manageLanguageInputs}
+                        info={languageInputs.find((x) => x.languageId === lang.id)}
+                      />
+                    </TabPanel>
+                  );
+                })}
+            </div>
+          </div>
+
           <div className="flex justify-end gap-4">
             <Button disabled={loading} className="border border-solid border-blue-500" onClick={() => router.back()}>
               {t('cancel')}
@@ -244,4 +455,4 @@ const EditStatus = ({ status, toggleToast, uploadFn }: { status: statusAndGroup 
   );
 };
 
-export default withSnackbar(withUploadFile(EditStatus));
+export default withSnackbar(withLanguage(withUploadFile(EditStatus)));

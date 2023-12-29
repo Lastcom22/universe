@@ -88,30 +88,28 @@ export const lifeCycleRouter = createTRPCRouter({
             ...(input.image ? { image: input.image } : {})
           }
         });
-  
+
         await tx.notification.create({
           data: {
-              code: lifeCycle.id,
-              name: input.name,
-              oneTimeNotification: false,
-              active: input.active,
-              info: {
-                createMany: {
-                  data: input.languagesInfo.map((lang) => {
-                    return {
-                      languageId: lang.languageId,
-                      defaultText: lang.info.defaultText ?? '',
-                      defaultEmailText: lang.info.defaultEmailText ?? '',
-                      defaultSubject: lang.info.defaultSubject ?? '',
-                      defaultLink: lang.info.defaultLink ?? ''
-                    };
-                  })
-                }
-              },
+            code: lifeCycle.id,
+            name: input.name,
+            oneTimeNotification: false,
+            active: input.active,
+            info: {
+              createMany: {
+                data: input.languagesInfo.map((lang) => {
+                  return {
+                    languageId: lang.languageId,
+                    defaultText: lang.info.defaultText ?? '',
+                    defaultEmailText: lang.info.defaultEmailText ?? '',
+                    defaultSubject: lang.info.defaultSubject ?? '',
+                    defaultLink: lang.info.defaultLink ?? ''
+                  };
+                })
+              }
+            }
           }
         });
-  
-       
       });
     }),
 
@@ -119,6 +117,19 @@ export const lifeCycleRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
+        idNotification: z.string(),
+        languagesInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              defaultText: z.string().optional(),
+              defaultEmailText: z.string().optional(),
+              defaultSubject: z.string().optional(),
+              defaultLink: z.string().optional()
+            })
+          })
+        ),
+        active: z.boolean(),
         title: z.string(),
         order: z.number(),
         LifeCycleGroupId: z.string(),
@@ -130,20 +141,45 @@ export const lifeCycleRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      return ctx.prisma.lifeCycle.update({
-        where: {
-          id: input.id
-        },
-        data: {
-          comment: input.Comment,
-          vote: input.vote,
-          edit: input.edit,
-          order: input.order,
-          contribute: input.contribute,
-          LifeCycleGroupId: input.LifeCycleGroupId,
-          name: input.title,
-          ...(input.image ? { image: input?.image } : {})
-        }
+      return ctx.prisma.$transaction(async (tx) => {
+        await tx.notificationToLanguage.deleteMany({ where: { notificationId: input.idNotification } });
+        await tx.lifeCycle.update({
+          where: {
+            id: input.id
+          },
+          data: {
+            comment: input.Comment,
+            vote: input.vote,
+            edit: input.edit,
+            order: input.order,
+            contribute: input.contribute,
+            LifeCycleGroupId: input.LifeCycleGroupId,
+            name: input.title,
+            ...(input.image ? { image: input?.image } : {})
+          }
+        });
+        await tx.notification.update({
+          where: {
+            id: input.idNotification
+          },
+          data: {
+            oneTimeNotification: false,
+            active: input.active,
+            info: {
+              createMany: {
+                data: input.languagesInfo.map((lang) => {
+                  return {
+                    languageId: lang.languageId,
+                    defaultText: lang.info.defaultText ?? '',
+                    defaultEmailText: lang.info.defaultEmailText ?? '',
+                    defaultSubject: lang.info.defaultSubject ?? '',
+                    defaultLink: lang.info.defaultLink ?? ''
+                  };
+                })
+              }
+            }
+          }
+        });
       });
     }),
 
