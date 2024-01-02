@@ -60,6 +60,14 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
                     <b>{t('link.title')}: </b>
                     {x.defaultLink}
                   </p>
+                  {
+                    notification?.code === 'NoticePriorToStartContest' && (
+                      <p className="mb-2">
+                      <b>{t('diffTime.title')}: </b>
+                      {notification.timeDifference}
+                    </p>
+                    )
+                  }
                   <p className="mb-2">
                     <b>{t('text.title')}: </b>
                     <div className="prose">{parse(x.defaultText)}</div>

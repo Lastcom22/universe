@@ -46,6 +46,7 @@ export const notificationRouter = createTRPCRouter({
           })
         ),
         name: z.string(),
+        timeDifference: z.number(),
         code: z.string(),
         active: z.boolean()
       })

@@ -2,7 +2,7 @@ import type { IdeaView } from '@/components/ui-component/Idea';
 import IdeaLifeCycle from '@/components/ui-component/Idea/IdeaLifeCycle';
 import type { LifeCycleGroupView } from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
-import { formatRelativeDate } from '@/utils/dates/newDateFormat';
+import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 
 const IdeaLifeCyclePanel = ({ idea, groupCycles }: { idea: IdeaView, groupCycles: LifeCycleGroupView[] }) => {
 
@@ -16,7 +16,7 @@ const IdeaLifeCyclePanel = ({ idea, groupCycles }: { idea: IdeaView, groupCycles
 		<div className="text-xs bg-gray-100 p-4 text-primaryDark">
 			{idea.lifeCycleHistoric.map((his)=>(
 				<div key={his.id} className='my-2'>
-				<p className="label-text-xs text-gray-600">{formatRelativeDate(his.createdAt as unknown as string ?? '')}{t('created-at-time')}</p>
+				<p className="label-text-xs text-gray-600">{FormatRelativeDate(his.createdAt as unknown as string ?? '', t)}{t('created-at-time')}</p>
 			    <span className="label-text-xs">{his.status?.name ?? ''}</span>
 				</div>
 			))}

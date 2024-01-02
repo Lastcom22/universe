@@ -1296,7 +1296,7 @@ export const ideasRouter = createTRPCRouter({
                 statusId: input.statusId,
                 comment: input.Comment,
                 oldStatusId: oldIdea.statusId,
-                diffTime: diffDays - 1 ?? 0
+                diffTime: isNaN(diffDays - 1) ? 0 : diffDays - 1
               }
             });
 
@@ -1529,7 +1529,7 @@ export const ideasRouter = createTRPCRouter({
               await tx.lifeCycleHistoric.create({
                 data: {
                   ideaId: idea,
-                  diffTime: diffDays - 1 ?? 0,
+                  diffTime: isNaN(diffDays - 1) ? 0 : diffDays - 1,
                   oldStatusId: oldIdea.statusId,
                   userId: ctx.session.user.id,
                   statusId: idStatus

@@ -175,7 +175,21 @@ const EditStatus = ({
   const Update = api.lifeCycle.update.useMutation();
 
   const doSave = async () => {
-    if (!title || !order || !cycleGroup) {
+    if (!title || !cycleGroup) {
+      setOpenFlash(true);
+      return;
+    }
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some(
+        (input) =>
+          input?.info.defaultText === '<p><br></p>' ||
+          !input?.info.defaultText ||
+          !input?.info.defaultEmailText ||
+          !input?.info.defaultLink ||
+          !input?.info.defaultSubject
+      )
+    ) {
       setOpenFlash(true);
       return;
     }

@@ -7,7 +7,7 @@ import { api } from '@/utils/api';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import NameWithInitial from '../NameWithInitial';
-import { formatRelativeDate } from '@/utils/dates/newDateFormat';
+import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
 import ModalConfirmationDelete from '../ModalConfirmationDelete';
@@ -80,7 +80,7 @@ const ContributionView = ({ comment, userId }: Props) => {
             </Link>
             <div className='flex flex-row '>
             <span className="mx-3 sm:ml-auto rounded bg-gray-100 p-1 text-xs text-black" >
-              {formatRelativeDate(comment?.createdAt as unknown as string)}
+              {FormatRelativeDate(comment?.createdAt as unknown as string, t)}
             </span>
             {comment?.accepted && (
               <span className="flex items-center rounded bg-gray-100 p-1 ">

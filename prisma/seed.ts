@@ -661,7 +661,12 @@ async function main() {
   });
 
   await prisma.$transaction(async (tx) => {
-    const techForm = await tx.expertForm.create({ data: { type: ExpertFormType.TECH, name: 'Evaluación técnica' } });
+    // Crear expertForm "Tech"
+    const techForm = await tx.expertForm.create({
+      data: { type: ExpertFormType.TECH, name: 'Evaluación técnica' }
+    });
+  
+    // Crear expertFormQuestion para "Alineamiento estratégico" en el form "Tech"
     const strategyAlign = await tx.expertFormQuestion.create({
       data: {
         name: 'Alineamiento estratégico',
@@ -679,6 +684,8 @@ async function main() {
         }
       }
     });
+  
+    // Crear expertFormQuestion para "Satisfacción empleados" en el form "Tech"
     const employeeSatisfaction = await tx.expertFormQuestion.create({
       data: {
         name: 'Satisfacción empleados',
@@ -696,6 +703,8 @@ async function main() {
         }
       }
     });
+  
+    // Crear expertFormQuestion para "Satisfacción clientes" en el form "Tech"
     const clientSatisfaction = await tx.expertFormQuestion.create({
       data: {
         name: 'Satisfacción clientes',
@@ -713,7 +722,9 @@ async function main() {
         }
       }
     });
+  });
 
+  await prisma.$transaction(async (tx) => {
     const viabilityForm = await tx.expertForm.create({ data: { type: ExpertFormType.VIABILITY, name: 'Viability Questionnaire' } });
     const cost = await tx.expertFormQuestion.create({
       data: {
@@ -767,6 +778,7 @@ async function main() {
       }
     });
   });
+ 
 
   function generateEmailContent(title: string, body: string, textUrl: string, url: string) {
     const emailContent = `

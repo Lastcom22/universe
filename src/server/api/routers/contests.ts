@@ -139,41 +139,41 @@ export const contestRouter = createTRPCRouter({
   }),
 
   getContestAnalytics: protectedProcedure
-  .input(
-    z
-      .object({
-        id: z.string(),
-        gte: z.string().optional(),
-        lte: z.string().optional()
-      })
-      .optional()
-  )
-  .query(({ ctx, input }) => {
-    return ctx.prisma.contest.findUnique({
-      where: {
-        id: input?.id
-      },
-      include: {
-        contestInfo: true,
-        categories: true,
-       ideas: {
-        include:{
-          idea: {
+    .input(
+      z
+        .object({
+          id: z.string(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.contest.findUnique({
+        where: {
+          id: input?.id
+        },
+        include: {
+          contestInfo: true,
+          categories: true,
+          ideas: {
             include: {
-              status: {
-               include: {
-                LifeCycleGroup: true
-               }
-              },
-              ideaToContest: true,
-              authors: true
+              idea: {
+                include: {
+                  status: {
+                    include: {
+                      LifeCycleGroup: true
+                    }
+                  },
+                  ideaToContest: true,
+                  authors: true
+                }
+              }
             }
           }
         }
-       }
-      }
-    });
-  }),
+      });
+    }),
 
   getAnalyticsActive: protectedProcedure
     .input(
@@ -264,6 +264,9 @@ export const contestRouter = createTRPCRouter({
               }
             }
           : contest;
+
+      const notificationToStartContest = await ctx.prisma.notification.findFirst({ where: { code: 'NoticePriorToStartContest' } });
+
       return ctx.prisma.$transaction(async (tx) => {
         const contestCreated = await tx.contest.create({ data: contestWithRoom });
 
@@ -277,34 +280,40 @@ export const contestRouter = createTRPCRouter({
           objectType: 'contest'
         });
         //noti inicio de votacion
-        await createNotification({
-          tx: tx,
-          notificationCodes: ['InitVotingContest'],
-          objectId: contestCreated.id,
-          sendingDate: data.voteDate,
-          objectType: 'contest'
-        });
+        if (data.voteDate) {
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['InitVotingContest'],
+            objectId: contestCreated.id,
+            sendingDate: data.voteDate,
+            objectType: 'contest'
+          });
+        }
 
         //noti inicio de deliberacion
-        await createNotification({
-          tx: tx,
-          notificationCodes: ['InitDeliberationInContest'],
-          objectId: contestCreated.id,
-          sendingDate: data.deliberationDate,
-          objectType: 'contest'
-        });
+        if (data.deliberationDate) {
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['InitDeliberationInContest'],
+            objectId: contestCreated.id,
+            sendingDate: data.deliberationDate,
+            objectType: 'contest'
+          });
+        }
 
         //noti faltando 2 dias para que comienze
-        const startDate = new Date(data.startDate);
-        startDate.setDate(startDate.getDate() - 2);
-        await createNotification({
-          tx: tx,
-          notificationCodes: ['NoticePriorToStartContest'],
-          objectId: contestCreated.id,
-          usersID: [ctx.session.user.id],
-          sendingDate: startDate,
-          objectType: 'contest'
-        });
+        if (notificationToStartContest) {
+          const startDate = new Date(data.startDate);
+          startDate.setDate(startDate.getDate() - notificationToStartContest?.timeDifference || 2);
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['NoticePriorToStartContest'],
+            objectId: contestCreated.id,
+            usersID: [ctx.session.user.id],
+            sendingDate: startDate,
+            objectType: 'contest'
+          });
+        }
 
         //noti mitad del concurso
         const differenceTime = data.endDate.getTime() - data.startDate.getTime();
@@ -436,6 +445,14 @@ export const contestRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
         const deleted = tx.contest.update({ data: { active: false }, where: { id: input.id } });
+       
+        await tx.notificationUser.deleteMany({
+          where: {
+            contestId: input.id,
+            sent: false
+          }
+        })
+
         await createObjectLog({
           tx: tx,
           oldFields: { id: input.id },

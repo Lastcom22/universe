@@ -54,6 +54,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
 
   const [active, setActive] = useState<boolean>(notification?.active ?? false);
   const [name, setName] = useState<string>(notification?.name ?? '');
+  const [diffTime, setDiffTime] = useState<number>(notification?.timeDifference ?? 0);
 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, ...(notification?.info?.map((x) => x.languageId) ?? [])]);
@@ -134,6 +135,8 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
     setAnchorEl(null);
   };
 
+  console.log(diffTime)
+
   const updateNotification = () => {
     updateNotificationMutation.reset();
     setLoading(true);
@@ -143,6 +146,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
         name: name,
         languagesInfo: languageInputs,
         active: active,
+        timeDifference: diffTime,
         id: id
       })
       .then(() => {
@@ -250,10 +254,24 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
               id="create-notification-name"
               value={name}
               onChange={(val: string) => setName(val)}
-              className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+              className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
               type="search"
               placeholder={t('name.description')}
             />
+            {
+              notification?.code === 'NoticePriorToStartContest' && (
+                <InputText
+                title={t('diffTime.title')}
+                required={true}
+                id="create-notification-diffTime"
+                value={diffTime as unknown as string}
+                onChange={(val: string) => setDiffTime(parseInt(val))}
+                className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
+                type="number"
+                placeholder={t('diffTime.description')}
+              />
+              )
+            }
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
                 classButton="w-56 text-white"

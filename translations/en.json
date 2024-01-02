@@ -282,7 +282,23 @@
       "tabIdeas": "Ideas in the area",
       "tabEvolved": "Evolved Ideas",
       "tabIdeasEvaluated": "Evaluated Ideas",
-      "activity": "Last Activity"
+      "activity": "Last Activity",
+      "FormatRelativeDate": {
+        "day":"day",
+        "days":"days",
+        "month":"month",
+        "months":"months",
+        "year": "year",
+        "years":"years",
+        "hour":"hour",
+        "hours": "hours",
+        "minute": "minute",
+        "minutes": "minutes",
+        "second": "second",
+        "seconds": "seconds",
+        "tiemeFormat": "{time} {range} ago",
+        "timeFuture": "in {time} {range}"
+      }
     },
     "ViewQualityOfIdeas": {
       "voted": "Voted",
@@ -804,9 +820,25 @@
     "users": "Contributors"
   },
   "IdeaLifeCycle": {
+    "FormatRelativeDate": {
+      "day":"day",
+      "days":"days",
+      "month":"month",
+      "months":"months",
+      "year": "year",
+      "years":"years",
+      "hour":"hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "second": "second",
+      "seconds": "seconds",
+      "tiemeFormat": "{time} {range} ago",
+      "timeFuture": "in {time} {range}"
+    },
     "created-at-title": "Life cycle state",
     "created-at-since": "",
-    "created-at-time": " ago idea marked as"
+    "created-at-time": " idea marked as"
   },
   "IdeaEvaluations": {
     "button-average-score": "Average score",
@@ -823,6 +855,22 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "FormatRelativeDate": {
+      "day":"day",
+      "days":"days",
+      "month":"month",
+      "months":"months",
+      "year": "year",
+      "years":"years",
+      "hour":"hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "second": "second",
+      "seconds": "seconds",
+      "tiemeFormat": "{time} {range} ago",
+      "timeFuture": "in {time} {range}"
+    },
     "ErrorCommentState": "This idea cannot be commented on at this time due to its status.",
     "comment-delete-button": "Delete",
     "comment-delete-message": "Are you sure you want to delete the comment?",
@@ -980,6 +1028,7 @@
       "messageDialog": "Are you sure to delete the image?",
       "textButton": "Confirm"
     },
+    "notificationsSend": "Notifications Sent/To Send",
     "ideaCounter": "Ideas",
     "finished": "Finished contest",
     "next-concurso-ideas": "Soon you will be able to post your ideas",
@@ -1027,6 +1076,22 @@
         "deliberating": "Deliberation",
         "finished": "Finished"
       }
+    },
+    "FormatRelativeDate": {
+      "day":"day",
+      "days":"days",
+      "month":"month",
+      "months":"months",
+      "year": "year",
+      "years":"years",
+      "hour":"hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "second": "second",
+      "seconds": "seconds",
+      "tiemeFormat": "{time} {range} ago",
+      "timeFuture": "in {time} {range}"
     },
     "visibilityStatus": {
       "button": "Private",
@@ -1367,6 +1432,10 @@
       "title": "Name",
       "description": "Write name of the notification"
     },
+    "diffTime": {
+      "title": "Time to send",
+      "description": "Time to send, in days"
+    },
     "code": {
       "title": "Code",
       "description": "Select notification type"
@@ -1667,6 +1736,22 @@
       "save": "New comment"
     },
     "historicTab": {
+    "FormatRelativeDate": {
+      "day":"day",
+      "days":"days",
+      "month":"month",
+      "months":"months",
+      "year": "year",
+      "years":"years",
+      "hour":"hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "second": "second",
+      "seconds": "seconds",
+      "tiemeFormat": "{time} {range} ago",
+      "timeFuture": "in {time} {range}"
+    },
       "time1": "1 day ago",
       "time2": "day ago",
       "title": "History of idea management",
@@ -1944,5 +2029,22 @@
       "textButton": "Confirm"
     }
     
+  },
+
+  "FormatRelativeDate": {
+    "day":"day",
+    "days":"days",
+    "month":"month",
+    "months":"months",
+    "year": "year",
+    "years":"years",
+    "hour":"hour",
+    "hours": "hours",
+    "minute": "minute",
+    "minutes": "minutes",
+    "second": "second",
+    "seconds": "seconds",
+    "tiemeFormat": "{time} {range} ago",
+    "timeFuture": "in {time} {range}"
   }
 }
