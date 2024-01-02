@@ -1,7 +1,6 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import createNotification from '@/utils/notifications/createNotifications';
-import { NotificationCode } from '@prisma/client';
 import { z } from 'zod';
 
 export const DuplicateIdeasRouter = createTRPCRouter({
@@ -45,7 +44,7 @@ export const DuplicateIdeasRouter = createTRPCRouter({
         });
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.IdeaDuplicate],
+          notificationCodes: ['IdeaDuplicate'],
           objectId: id,
           usersID: [input.createById],
           objectType: 'idea'

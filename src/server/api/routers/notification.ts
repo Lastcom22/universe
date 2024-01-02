@@ -9,58 +9,13 @@ export const notificationRouter = createTRPCRouter({
   get: protectedProcedure
     .input(
       z.object({
-        code: z
-          .array(
-            z.enum([
-              'AcceptedContributionOnIdea',
-              'AddedAsAuthorOnIdea',
-              'CreateCommentOnIdeaForSubscriber',
-              'CreateFollower',
-              'CreateIdeaByFollowed',
-              'HalfOfTheParticipationPhaseContest',
-              'CreateIdeaInRoom',
-              'RelatedIdea',
-              'DeleteAbuseReportOnComment',
-              'InitVotingContest',
-              'DeleteAbuseReportOnIdea',
-              'AdvanceNoticeAtTheEndOfTheContest',
-              'InitDeliberationInContest',
-              'DeleteAbuseReportOnUser',
-              'NoticePriorToStartContest',
-              'DateEndContest',
-              'ContestInit',
-              'IdeaDuplicate',
-              'ChangeLifeCycleInIdea',
-              'CreateIdea',
-              'IAbandonedRoom',
-              'ReceiveCommentOnIdea',
-              'ReceiveContributionOnIdea',
-              'ReceiveVoteOnIdea',
-              'RoomAccessRequestAdded',
-              'RoomAccessRequestRejected',
-              'AddedYouToARoom',
-              'ExpelledYouFromARoom',
-              'RoomMembershipForYouAdded',
-              'UpdateIdeaByFollowed',
-              'UpdateIdeaForSubscriber',
-              'UpdateIdeaForExperts',
-              'RegistrationConfirmation',
-              'RequestToEnterTheRoom',
-              'SimilarIdea',
-              'FeaturedIdea',
-              'IdeaInContest',
-              'expertEvaluationScope',
-              'expertChangeEvaluationScope'
-            ])
-          )
-          .optional(),
-        active: z.boolean().optional()
+        code: z.string()
       })
     )
     .query(({ ctx, input }) => {
       if (!input.code) return;
-      return ctx.prisma.notification.findMany({
-        where: { code: { in: input.code }, active: input.active },
+      return ctx.prisma.notification.findFirst({
+        where: { code: input.code },
         include: { info: true }
       });
     }),
@@ -91,47 +46,7 @@ export const notificationRouter = createTRPCRouter({
           })
         ),
         name: z.string(),
-        code: z.enum([
-          'AcceptedContributionOnIdea',
-          'AddedAsAuthorOnIdea',
-          'CreateCommentOnIdeaForSubscriber',
-          'CreateFollower',
-          'CreateIdeaByFollowed',
-          'HalfOfTheParticipationPhaseContest',
-          'CreateIdeaInRoom',
-          'RelatedIdea',
-          'DeleteAbuseReportOnComment',
-          'InitVotingContest',
-          'DeleteAbuseReportOnIdea',
-          'AdvanceNoticeAtTheEndOfTheContest',
-          'InitDeliberationInContest',
-          'DeleteAbuseReportOnUser',
-          'NoticePriorToStartContest',
-          'DateEndContest',
-          'ContestInit',
-          'IdeaDuplicate',
-          'ChangeLifeCycleInIdea',
-          'CreateIdea',
-          'IAbandonedRoom',
-          'ReceiveCommentOnIdea',
-          'ReceiveContributionOnIdea',
-          'ReceiveVoteOnIdea',
-          'RoomAccessRequestAdded',
-          'RoomAccessRequestRejected',
-          'AddedYouToARoom',
-          'ExpelledYouFromARoom',
-          'RoomMembershipForYouAdded',
-          'UpdateIdeaByFollowed',
-          'UpdateIdeaForSubscriber',
-          'UpdateIdeaForExperts',
-          'RegistrationConfirmation',
-          'RequestToEnterTheRoom',
-          'SimilarIdea',
-          'FeaturedIdea', 
-          'IdeaInContest',
-          'expertEvaluationScope',
-          'expertChangeEvaluationScope'
-        ]),
+        code: z.string(),
         active: z.boolean()
       })
     )

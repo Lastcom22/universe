@@ -15,7 +15,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
 };
 
 export default Page;
-Page.messages = ['AdminStatus', ...Admin.messages, ...Layout.messages];
+Page.messages = ['AdminStatus', 'Notification', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);

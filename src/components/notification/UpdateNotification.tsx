@@ -15,12 +15,11 @@ import Button from '@/components/ui-component/Button';
 import { StyledTabs, StyledTab } from '../ui-component/tabs';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import ClearIcon from '@mui/icons-material/Clear';
-import { type NotificationCode } from '@prisma/client';
 import { type SelectInput } from '../ui-component/SelectWithTitle';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
 
-const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
+const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Notification');
   const router = useRouter();
   const id = router.query.id as string;
@@ -91,9 +90,9 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
     subject?: string;
     link?: string;
   }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+    const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
-    if (!langInput) {
+    if (langInputIndex === -1) {
       const input = [
         ...languageInputs,
         { languageId: langId, info: { defaultText: text, defaultEmailText: email, defaultSubject: subject, defaultLink: link } }
@@ -101,16 +100,16 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
       setLanguageInputs(input);
     } else {
       const newLangInput = {
-        languageId: langInput.languageId,
+        languageId: langId,
         info: {
-          defaultText: text || langInput.info.defaultText,
-          defaultEmailText: email || langInput.info.defaultEmailText,
-          defaultSubject: subject || langInput.info.defaultSubject,
-          defaultLink: link || langInput.info.defaultLink
+          defaultText: text !== undefined ? text : languageInputs[langInputIndex]?.info.defaultText,
+          defaultEmailText: email !== undefined ? email : languageInputs[langInputIndex]?.info.defaultEmailText,
+          defaultSubject: subject !== undefined ? subject : languageInputs[langInputIndex]?.info.defaultSubject,
+          defaultLink: link !== undefined ? link : languageInputs[langInputIndex]?.info.defaultLink
         }
       };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
+      const input = [...languageInputs];
+      input[langInputIndex] = newLangInput;
       setLanguageInputs(input);
     }
   }
@@ -140,7 +139,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
     setLoading(true);
     updateNotificationMutation
       .mutateAsync({
-        code: notification?.code ?? ('' as NotificationCode),
+        code: notification?.code || '',
         name: name,
         languagesInfo: languageInputs,
         active: active,
@@ -155,11 +154,13 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
       })
       .finally(() => setLoading(false));
   };
-  console.log(languageId)
+
 
 
   const removeLanguage = (id: string) => {
+    setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
+    setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
 
   const isAllowed = checkPermission('update_notification');
@@ -193,7 +194,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId, }: Wi
                           <div>
                             <span>{lang.name}</span>
                             {lang.id !== languageId ? (
-                              <IconButton onClick={() => removeLanguage(lang.id)}>
+                              <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
                                 <ClearIcon sx={{ fontSize: 15 }} />
                               </IconButton>
                             ) : null}

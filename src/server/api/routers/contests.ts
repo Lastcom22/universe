@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
-import { ContestVisibility, NotificationCode } from '@prisma/client';
+import { ContestVisibility } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 
@@ -270,7 +270,7 @@ export const contestRouter = createTRPCRouter({
         //noti inicio de concurso
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.ContestInit],
+          notificationCodes: ['ContestInit'],
           objectId: contestCreated.id,
           ofUsers: ctx.session.user.id,
           sendingDate: data.startDate,
@@ -279,7 +279,7 @@ export const contestRouter = createTRPCRouter({
         //noti inicio de votacion
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.InitVotingContest],
+          notificationCodes: ['InitVotingContest'],
           objectId: contestCreated.id,
           sendingDate: data.voteDate,
           objectType: 'contest'
@@ -288,7 +288,7 @@ export const contestRouter = createTRPCRouter({
         //noti inicio de deliberacion
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.InitDeliberationInContest],
+          notificationCodes: ['InitDeliberationInContest'],
           objectId: contestCreated.id,
           sendingDate: data.deliberationDate,
           objectType: 'contest'
@@ -299,7 +299,7 @@ export const contestRouter = createTRPCRouter({
         startDate.setDate(startDate.getDate() - 2);
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.NoticePriorToStartContest],
+          notificationCodes: ['NoticePriorToStartContest'],
           objectId: contestCreated.id,
           usersID: [ctx.session.user.id],
           sendingDate: startDate,
@@ -314,7 +314,7 @@ export const contestRouter = createTRPCRouter({
 
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.HalfOfTheParticipationPhaseContest],
+          notificationCodes: ['HalfOfTheParticipationPhaseContest'],
           objectId: contestCreated.id,
           sendingDate: HalfTime,
           objectType: 'contest'
@@ -325,7 +325,7 @@ export const contestRouter = createTRPCRouter({
         twoDayEndDate.setDate(twoDayEndDate.getDate() - 2);
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.AdvanceNoticeAtTheEndOfTheContest],
+          notificationCodes: ['AdvanceNoticeAtTheEndOfTheContest'],
           objectId: contestCreated.id,
           sendingDate: twoDayEndDate,
           objectType: 'contest'
@@ -335,7 +335,7 @@ export const contestRouter = createTRPCRouter({
 
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.DateEndContest],
+          notificationCodes: ['DateEndContest'],
           objectId: contestCreated.id,
           sendingDate: data.endDate,
           objectType: 'contest'

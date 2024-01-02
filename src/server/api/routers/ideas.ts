@@ -4,7 +4,6 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { IdeaState } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
-import { NotificationCode } from '@prisma/client';
 import createNotification from '@/utils/notifications/createNotifications';
 
 export const ideasRouter = createTRPCRouter({
@@ -831,7 +830,7 @@ export const ideasRouter = createTRPCRouter({
             await createNotification({
               tx: tx,
               usersID: [ctx.session.user.id],
-              notificationCodes: [NotificationCode.CreateIdeaInRoom],
+              notificationCodes: ['CreateIdeaInRoom'],
               objectId: ideaCreated.id,
               objectType: 'idea',
               secondObjectId: roomId,
@@ -841,7 +840,7 @@ export const ideasRouter = createTRPCRouter({
             await createNotification({
               tx: tx,
               usersID: [ctx.session.user.id],
-              notificationCodes: [NotificationCode.IdeaInContest],
+              notificationCodes: ['IdeaInContest'],
               objectId: ideaCreated.id,
               objectType: 'idea',
               secondObjectId: contestId,
@@ -851,7 +850,7 @@ export const ideasRouter = createTRPCRouter({
             await createNotification({
               tx: tx,
               usersID: [ctx.session.user.id],
-              notificationCodes: [NotificationCode.CreateIdea],
+              notificationCodes: ['CreateIdea'],
               objectType: 'idea',
               objectId: ideaCreated.id
             });
@@ -871,7 +870,7 @@ export const ideasRouter = createTRPCRouter({
           await createNotification({
             tx: tx,
             usersID: expertsIds,
-            notificationCodes: [NotificationCode.expertEvaluationScope],
+            notificationCodes: ['expertEvaluationScope'],
             objectType: 'idea',
             objectId: ideaCreated.id
           });
@@ -1081,7 +1080,7 @@ export const ideasRouter = createTRPCRouter({
             await createNotification({
               tx: tx,
               usersID: [contribution.userId],
-              notificationCodes: [NotificationCode.AcceptedContributionOnIdea],
+              notificationCodes: ['AcceptedContributionOnIdea'],
               objectId: oldIdea?.id,
               objectType: 'idea'
             });
@@ -1104,8 +1103,8 @@ export const ideasRouter = createTRPCRouter({
         await createNotification({
           tx: tx,
           notificationCodes: [
-            NotificationCode.UpdateIdeaForExperts,
-            ...(contributionId ? [NotificationCode.AcceptedContributionOnIdea] : [])
+            'UpdateIdeaForExperts',
+            ...(contributionId ? ['AcceptedContributionOnIdea'] : [])
           ],
           objectId: id,
           usersID: [''],
@@ -1303,10 +1302,14 @@ export const ideasRouter = createTRPCRouter({
 
             await createNotification({
               tx: tx,
-              notificationCodes: [NotificationCode.ChangeLifeCycleInIdea],
+              notificationCodes: [input.statusId],
+              icon: ideaUpdated.status.image ?? '',
               objectId: input.id,
+              secondObjectId: oldIdea.statusId,
+              secondObjectType: 'lifeCycle',
               comment: input.Comment,
               usersID: [oldIdea?.createdById ?? ''],
+              ofUsers: oldIdea?.createdById,
               objectType: 'idea'
             });
           }
@@ -1323,7 +1326,7 @@ export const ideasRouter = createTRPCRouter({
         if (input.featured) {
           await createNotification({
             tx: tx,
-            notificationCodes: [NotificationCode.FeaturedIdea],
+            notificationCodes: ['FeaturedIdea'],
             objectId: input.id,
             usersID: [oldIdea?.createdById ?? ''],
             objectType: 'idea'
@@ -1353,7 +1356,7 @@ export const ideasRouter = createTRPCRouter({
           await createNotification({
             tx: tx,
             usersID: expertsIds,
-            notificationCodes: [NotificationCode.expertChangeEvaluationScope],
+            notificationCodes: ['expertChangeEvaluationScope'],
             objectType: 'category',
             objectId: input.categoryId,
             secondObjectId: oldIdea?.categoryId,
@@ -1363,7 +1366,7 @@ export const ideasRouter = createTRPCRouter({
 
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.UpdateIdeaForExperts],
+          notificationCodes: ['UpdateIdeaForExperts'],
           objectId: input.id,
           usersID: [oldIdea?.createdById ?? ''],
           objectType: 'idea'
@@ -1492,6 +1495,9 @@ export const ideasRouter = createTRPCRouter({
               where: { id: idea },
               include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
             });
+            const newStatus = await tx.lifeCycle.findUnique({
+              where: { id: idStatus }
+            });
 
             if (oldIdea?.statusId !== idStatus && oldIdea) {
               const oldDateStatus = new Date(oldIdea.lifeCycleHistoric[0]?.createdAt ?? '').getTime();
@@ -1510,9 +1516,13 @@ export const ideasRouter = createTRPCRouter({
 
               await createNotification({
                 tx: tx,
-                notificationCodes: [NotificationCode.ChangeLifeCycleInIdea],
+                notificationCodes: [idStatus],
+                secondObjectId: oldIdea.statusId,
+                secondObjectType: 'lifeCycle',
+                icon: newStatus?.image ?? '',
                 objectId: idea,
                 usersID: [oldIdea?.createdById ?? ''],
+                ofUsers: oldIdea?.createdById,
                 objectType: 'idea'
               });
 
@@ -1569,7 +1579,7 @@ export const ideasRouter = createTRPCRouter({
               await createNotification({
                 tx: tx,
                 usersID: expertsIds,
-                notificationCodes: [NotificationCode.expertChangeEvaluationScope],
+                notificationCodes: ['expertChangeEvaluationScope'],
                 objectType: 'category',
                 objectId: idCategory,
                 secondObjectId: oldIdea?.categoryId,

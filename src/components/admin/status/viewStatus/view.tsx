@@ -6,6 +6,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import { type statusAndGroup } from '@/pages/admin/status/[id]/edit';
 import Image from 'next/image';
+import ViewNotifications from './viewNotifications';
 
 const ViewStatus = ({ status }: { status: statusAndGroup }) => {
   const t = useTranslations('AdminStatus');
@@ -16,6 +17,7 @@ const ViewStatus = ({ status }: { status: statusAndGroup }) => {
     <div className='h-full min-h-fit w-full rounded bg-white p-5'>
       <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
         <Tab label={t('details')} />
+        <Tab label={t('notification')} />
       </Tabs>
       <TabPanel value={tab} index={0}>
         <TableContainer component={Paper}>
@@ -67,6 +69,9 @@ const ViewStatus = ({ status }: { status: statusAndGroup }) => {
             </TableBody>
           </Table>
         </TableContainer>
+      </TabPanel>
+      <TabPanel value={tab} index={1}>
+       <ViewNotifications id={status.id} />
       </TabPanel>
     </div>
   );
