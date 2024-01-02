@@ -240,10 +240,18 @@ const createNotificationSending = async ({
       };
     })
   );
-
-  return tx.notificationUser.createMany({
-    data: data
-  });
+  
+  if (objectType === 'contest') {
+    const contestData = data.map(item => ({ ...item, contestId: objectId }));
+    return tx.notificationUser.createMany({
+      data: contestData
+    });
+  } else {
+    return tx.notificationUser.createMany({
+      data: data
+    });
+  }
+ 
 };
 
 const createNotification = async ({

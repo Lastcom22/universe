@@ -291,7 +291,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 };
 
 export default AdminExpertArea;
-AdminExpertArea.messages = ['AdminExpertArea', ...Admin.messages, ...Layout.messages];
+AdminExpertArea.messages = ['AdminExpertArea','FormatRelativeDate', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>

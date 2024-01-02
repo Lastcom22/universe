@@ -3,7 +3,7 @@ import { type FullIdea } from './RevisionModal';
 import { Chip, Avatar } from '@mui/material';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { formatRelativeDate } from '@/utils/dates/newDateFormat';
+import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 
 const Historic = ({ idea }: { idea: FullIdea }) => {
   const t = useTranslations('AdminExpertArea.historicTab');
@@ -15,7 +15,7 @@ const Historic = ({ idea }: { idea: FullIdea }) => {
         <h3 className="mb-3 text-xl font-semibold">{t('historicCategory')}</h3>
         {idea.CategoryHistoric.map((catH, index)=> (
           <div className='my-3' key={index}>
-            <Chip label={formatRelativeDate(catH.createdAt as unknown as string)} />
+            <Chip label={FormatRelativeDate(catH.createdAt as unknown as string, t)} />
             <div className="text-gray-700">
           <p>
             {index === idea.CategoryHistoric.length - 1 ? t('descripciónCategory'): t('historicategoryChange')} <b>{catH.category.name ?? ''}</b> {t('by')}
@@ -38,7 +38,7 @@ const Historic = ({ idea }: { idea: FullIdea }) => {
 
         {idea.lifeCycleHistoric.map((history, index) => (
           <div key={history.id} className='my-4'>
-            <Chip label={formatRelativeDate(history.createdAt as unknown as string)} />
+            <Chip label={FormatRelativeDate(history.createdAt as unknown as string, t)} />
             <div className="text-gray-700">
               <p>
                 {index === idea.lifeCycleHistoric.length - 1 ? t('descripCreate') : t('descripciónStatus')}{' '}

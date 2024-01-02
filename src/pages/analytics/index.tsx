@@ -13,7 +13,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.analytics} guard={GUARDS.ADMIN}>{page}</Layout>;
 };
 
-Page.messages = ['ExpertArea','Analytics','Pagination', ...Layout.messages];
+Page.messages = ['ExpertArea','Analytics','Pagination', 'FormatRelativeDate', ...Layout.messages];
 
 export default Page;
 

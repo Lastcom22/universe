@@ -4,7 +4,7 @@ import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type Gri
 import type { Category, ExpertAnswer, Idea, IdeaLog, LifeCycle, LifeCycleGroup, User } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { useTranslations } from 'next-intl';
-import { formatRelativeDate } from '@/utils/dates/newDateFormat';
+import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 
 type PropsAnalytic = {
   rawDateStar?: string;
@@ -98,7 +98,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     valueGetter(params: GridValueGetterParams<UserExper>) {
      const ideaLogs = params.row.ideaLogs.length > 0 ? params.row.ideaLogs[0]?.date : ''
      console.log(params.row)
-     const formatDate = formatRelativeDate(ideaLogs as unknown as string ?? '')
+     const formatDate = FormatRelativeDate(ideaLogs as unknown as string ?? '', t)
      return formatDate;
     }
    }

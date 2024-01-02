@@ -5,7 +5,8 @@ import parse from 'html-react-parser';
 import type { Language, PageCollectionItemAttachment, PageItemCollectionToTranslation, PagesCollectionItems } from '@prisma/client';
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import { formatRelativeDate } from '@/utils/dates/newDateFormat';
+import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
+import { useTranslations } from 'next-intl';
 //import type { PageItemToTranslation, Language } from '@prisma/client';
 
 type CollectionItemFull = PagesCollectionItems & {
@@ -17,6 +18,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { re
   const languageId = getLanguageId();
   const timestamp = CollectionItem?.createdAt ?? '';
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
+  const t = useTranslations('')
 
   const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
   return (
@@ -40,7 +42,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { re
         </div>
         <div className='flex justify-end '>
           <div className='bg-green-600 p-1 rounded-lg text-neutral-50 text-sm'>
-          {formatRelativeDate(isoString ?? '')}
+          {FormatRelativeDate(isoString ?? '', t)}
           </div>
          
           </div>

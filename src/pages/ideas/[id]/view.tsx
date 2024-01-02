@@ -23,6 +23,7 @@ Page.messages = [
   'IdeaEvaluations',
   'IdeaTags',
   'IdeaComment',
+  'FormatRelativeDate',
   ...Layout.messages
 ];
 

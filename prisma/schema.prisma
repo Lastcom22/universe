@@ -366,6 +366,8 @@ model Contest {
   room             Room?               @relation(fields: [roomId], references: [id])
   ideas            IdeaToContest[]
   categories       Category[]
+  NotificationUser NotificationUser[]
+
   active            Boolean             @default(true)
 }
 
@@ -613,7 +615,8 @@ model Notification {
 
   info                NotificationToLanguage[]
   sent                NotificationUser[]
-  
+
+  timeDifference      Int @default(0)
 }
 
 model NotificationToLanguage {
@@ -651,8 +654,11 @@ model NotificationUser {
   notificationId String
   notification   Notification @relation(fields: [notificationId], references: [id])
 
-  userId String
-  user   User   @relation(fields: [userId], references: [id])
+  userId       String
+  user         User   @relation(fields: [userId], references: [id])
+
+  contestId    String?
+  Contest      Contest?   @relation(fields: [contestId], references: [id])
 }
 
 enum ContestVisibility {

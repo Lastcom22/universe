@@ -122,7 +122,7 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
 
   const doSave = async () => {
     console.log(languageInputs);
-    if (!title || image.length <= 0 || !order || !cycleGroup) {
+    if (!title || image.length <= 0 || !cycleGroup) {
       setOpenFlash(true);
       return;
     }

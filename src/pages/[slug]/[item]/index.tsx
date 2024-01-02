@@ -56,7 +56,7 @@ const CmsViewItem = ({
 
 export default CmsViewItem;
 
-CmsViewItem.messages = ['Cms', ...Layout.messages];
+CmsViewItem.messages = ['Cms', 'FormatRelativeDate', ...Layout.messages];
 CmsViewItem.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };

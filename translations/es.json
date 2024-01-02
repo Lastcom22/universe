@@ -705,7 +705,7 @@
     },
     "FunnelInnovation": {
       "categories": "Categorias",
-      "descArrowTime": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.", 
+      "descArrowTime": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.",
       "averageTimeInplanted": "Tiempo Promedio: ",
       "ActivitySummary": "Resumen de actividad",
       "textCircule": "Ideas",
@@ -734,12 +734,28 @@
       "tabIdeas": "ideas en su área",
       "tabEvolved": "Ideas evolucionadas",
       "tabIdeasEvaluated": "Ideas evaluadas",
-      "activity": "Última actividad"
+      "activity": "Última actividad",
+      "FormatRelativeDate": {
+        "day": "día",
+        "days": "días",
+        "month": "mes",
+        "months": "meses",
+        "year": "año",
+        "years": "años",
+        "hour": "hora",
+        "hours": "horas",
+        "minute": "minuto",
+        "minutes": "minutos",
+        "second": "segundo",
+        "seconds": "segundos",
+        "tiemeFormat": "hace {time} {range}",
+        "timeFuture": "En {time} {range}"
+      }
     },
 
     "ViewQualityOfIdeas": {
       "voted": "Votos",
-      "comments":"Comentarios",
+      "comments": "Comentarios",
       "EvaluateStageRefining": "... en etapa de refinado",
       "nullIdeaTag": "No hay ideas con tags en este periodo",
       "nullTagvoted": "No hay ideas con tags y votos en este periodo",
@@ -805,7 +821,23 @@
   "Ideacontributor": {
     "users": "Contribuidores"
   },
-  "IdeaLifeCycle": {
+  "IdeaLifeCycle": { "FormatRelativeDate": {
+    "day": "día",
+    "days": "días",
+    "month": "mes",
+    "months": "meses",
+    "year": "año",
+    "years": "años",
+    "hour": "hora",
+    "hours": "horas",
+    "minute": "minuto",
+    "minutes": "minutos",
+    "second": "segundo",
+    "seconds": "segundos",
+    "tiemeFormat": "hace {time} {range}",
+    "timeFuture": "En {time} {range}"
+  },
+
     "created-at-title": "Estado del ciclo de vida",
     "created-at-since": "Hace",
     "created-at-time": " idea marcada como"
@@ -825,6 +857,22 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "FormatRelativeDate": {
+      "day": "día",
+      "days": "días",
+      "month": "mes",
+      "months": "meses",
+      "year": "año",
+      "years": "años",
+      "hour": "hora",
+      "hours": "horas",
+      "minute": "minuto",
+      "minutes": "minutos",
+      "second": "segundo",
+      "seconds": "segundos",
+      "tiemeFormat": "hace {time} {range}",
+      "timeFuture": "En {time} {range}"
+    },
     "ErrorCommentState": "Esta idea no puede ser comentada en este momento debido a su estado.",
     "comment-delete-button": "Borrar",
     "comment-delete-message": "¿Estás seguro que quieres eliminar el comentario?",
@@ -981,6 +1029,23 @@
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
       "textButton": "Confirmar"
     },
+    "FormatRelativeDate": {
+      "day": "día",
+      "days": "días",
+      "month": "mes",
+      "months": "meses",
+      "year": "año",
+      "years": "años",
+      "hour": "hora",
+      "hours": "horas",
+      "minute": "minuto",
+      "minutes": "minutos",
+      "second": "segundo",
+      "seconds": "segundos",
+      "tiemeFormat": "hace {time} {range}",
+      "timeFuture": "En {time} {range}"
+    },
+    "notificationsSend": "Notificaciones Enviadas/Por Enviar",
     "ideaCounter": "Ideas ",
     "finished": "Concurso finalizado",
     "next-concurso-ideas": "En breve podrás publicar tus ideas",
@@ -1369,6 +1434,10 @@
       "title": "Nombre",
       "description": "Escribe el nombre de la notificación"
     },
+    "diffTime": {
+      "title": "Tiempo de envío",
+      "description": "Tiempo de envío, en días"
+    },
     "code": {
       "title": "Código",
       "description": "Selecciona el tipo de notificación"
@@ -1668,7 +1737,22 @@
       "save": "Neevo comentario"
     },
     "historicTab": {
-      "time1": "Hace 1 dia",
+      "FormatRelativeDate": {
+        "day": "día",
+        "days": "días",
+        "month": "mes",
+        "months": "meses",
+        "year": "año",
+        "years": "años",
+        "hour": "hora",
+        "hours": "horas",
+        "minute": "minuto",
+        "minutes": "minutos",
+        "second": "segundo",
+        "seconds": "segundos",
+        "tiemeFormat": "hace {time} {range}",
+        "timeFuture": "En {time} {range}"
+      },
       "time2": "dia",
       "title": "Histórico de gestión de la idea",
       "historicCategory": "Histórico categorías",
@@ -1797,8 +1881,8 @@
     "karma": "Karma",
     "activation_link": "Enlace de activación",
     "titleVerified": "Verificada",
-    "actions":"Acciones",
-    "username":"Nombre de usuario",
+    "actions": "Acciones",
+    "username": "Nombre de usuario",
     "verified": "Cuenta verificada",
     "view": "Ver",
     "role": "Rol",
@@ -1919,7 +2003,7 @@
     "name": "Nombre",
     "order": "Orden",
     "vote": "Voto",
-    "update":"Actualizar",
+    "update": "Actualizar",
     "comment": "Comentario",
     "contribute": "Contribuir",
     "actions": "Acciones",
@@ -1937,6 +2021,22 @@
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
       "textButton": "Confirmar"
     }
+  },
+
+  "FormatRelativeDate": {
+    "day": "día",
+    "days": "días",
+    "month": "mes",
+    "months": "meses",
+    "year": "año",
+    "years": "años",
+    "hour": "hora",
+    "hours": "horas",
+    "minute": "minuto",
+    "minutes": "minutos",
+    "second": "segundo",
+    "seconds": "segundos",
+    "tiemeFormat": "hace {time} {range}",
+    "timeFuture": "En {time} {range}"
   }
-  
 }
