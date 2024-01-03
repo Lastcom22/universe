@@ -99,7 +99,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
           </div>
         </DialogTitle>
         <DialogContent className="w-full">
-          <h5 style={{ color: '#008489' }}>{t('subTitle')}</h5>
+          <h5 className='text-primaryDark'>{t('subTitle')}</h5>
           <div className="flex w-full gap-0">
             <InputText
               className="my-0 p-3"
@@ -115,7 +115,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
           </div>
           <Divider />
           <div>
-            <h4 style={{ color: '#008489' }}>{t('selectIdeas')} </h4>
+            <h4 className='text-primaryDark'>{t('selectIdeas')} </h4>
             <RadioGroup aria-label="ideas" name="ideas">
               {totalIdeas - 1 > 0 &&
                 ideas
@@ -127,7 +127,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
                         value={idea.id}
                         control={<Radio onChange={() => setIdeaReportId(idea.id)} checked={ideaReportId === idea.id} />}
                         label={
-                          <Typography style={{ color: '#cc5734' }}>
+                          <Typography className='text-secondary'>
                             <a href={`/ideas/${idea.id}/view`}>
                               {idea.ideaInfo[0]?.title ?? ''}
                               <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />

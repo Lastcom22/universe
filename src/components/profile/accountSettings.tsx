@@ -2,7 +2,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
 import InputText from '@/components/ui-component/InputText';
 import { api } from '@/utils/api';
 import { ExtraFieldType, type User, type UserDetails, type Cities, type Countries } from '@prisma/client';
@@ -15,6 +14,7 @@ import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import TitleRequired from '../ui-component/TitleRequired';
 import { useRouter } from 'next/router';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { fetchNewCityData } from '@/utils/geocode/apiService';
 
 interface ExtraFieldsCreate {
   userExtraFieldId: string;
@@ -107,33 +107,6 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   const [newCity, setNewCity] = useState<null | string>(null);
 
-  const NewCityApiGoogle = (newCity: string) => {
-    const city = newCity || '';
-    const country = NameCountry || '';
-    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
-    const apiUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(city + ' ' + country)}&key=${apiKey}`;
-
-    return fetch(apiUrl)
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.status === 'OK' && data.results.length > 0) {
-          const result = data.results[0];
-          const formattedAddress = result.formatted_address;
-          const location = result.geometry.location;
-          const latitude = location.lat;
-          const longitude = location.lng;
-
-          return { formattedAddress, latitude, longitude };
-        } else {
-          throw new Error('No se encontraron resultados.');
-        }
-      })
-      .catch((error) => {
-        console.error('Error al obtener datos de geocodificación:', error);
-        throw error;
-      });
-  };
-
   useEffect(() => {
     if (valuesExtraFromIdeas) {
       setExtraField(
@@ -152,7 +125,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   const doSeveNewCity = async () => {
     if (newCity && IdCountry) {
-      const NewData = await NewCityApiGoogle(newCity);
+      const NewData = await fetchNewCityData(newCity, NameCountry);
       const newCt = cities?.find((city) => city.name.toUpperCase() === NewData.formattedAddress.toUpperCase());
       if (newCt) {
         doSave();

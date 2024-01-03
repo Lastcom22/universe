@@ -126,9 +126,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       user: {
         ...user,
+        categories: user.categories.map((cat)=> ({
+         ...cat,
+         createdAt: cat.createdAt.getTime()
+        })),
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
+
         subscriptions: user.subscriptions.map((s) => ({ 
           ...s,
           idea: {

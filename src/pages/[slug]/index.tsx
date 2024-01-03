@@ -116,7 +116,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, appPage.messages);
   const { slug } = context.query;
 
-  const page = await prisma.page.findFirstOrThrow({
+  const page = await prisma.page.findFirst({
     where: {
       path: slug as string,
       active: true
@@ -146,6 +146,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
+
+  if (!page){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   return {
     props: {

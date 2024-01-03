@@ -11,20 +11,14 @@ const ChipFilter = ({ label, active, onClick, onDelete }: props) => {
   if (active) {
     return (
       <>
-        <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={label} onDelete={() => onDelete?.()} />
+        <Chip className='bg-primaryDark text-white' label={label} onDelete={() => onDelete?.()} />
       </>
     );
   } else {
     return (
       <>
         <Chip
-          sx={{
-            '& .MuiChip-label': {
-              display: 'block',
-              whiteSpace: 'normal'
-            },
-            backgroundColor: '#ffffff'
-          }}
+          className='bg-white'
           label={label}
           onClick={() => onClick?.()}
         />

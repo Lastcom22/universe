@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
@@ -7,18 +8,16 @@ import parse from 'html-react-parser';
 import type { Language, PageCollectionItemAttachment, PageItemCollectionToTranslation, PagesCollectionItems } from '@prisma/client';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
-import { useTranslations } from 'next-intl';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
 
-const ViewVideoItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repositoryItem: CollectionItemFull } & WithLanguageProps) => {
+const ViewVideoItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const timestamp = CollectionItem?.createdAt ?? '';
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
-  const t = useTranslations('')
 
   const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
 

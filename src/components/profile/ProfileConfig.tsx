@@ -49,10 +49,9 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
 
     const urlPattern = web.includes('http');
 
-    if (!urlPattern) {
+    if (!urlPattern && web) {
       webFormat = `https://${web}`;
     }
-    console.log(urlPattern, web)
 
     update
       .mutateAsync({

@@ -821,7 +821,8 @@
   "Ideacontributor": {
     "users": "Contribuidores"
   },
-  "IdeaLifeCycle": { "FormatRelativeDate": {
+  "IdeaLifeCycle": { 
+    "FormatRelativeDate": {
     "day": "día",
     "days": "días",
     "month": "mes",

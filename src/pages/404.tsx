@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { getLocaleMessages } from '@/utils/messages';
 import Link from 'next/link';
 import Layout from '@/layout';
+import { LAYOUT } from '@/constants';
 
 const NotFoundPage = () => {
   const t = useTranslations('NotFoundPage');
@@ -25,7 +26,7 @@ const NotFoundPage = () => {
 export default NotFoundPage;
 
 NotFoundPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={'minimal'}>{page}</Layout>;
+  return <Layout variant={LAYOUT.minimal}>{page}</Layout>;
 };
 
 NotFoundPage.messages = ['NotFoundPage', 'Header', ...Layout.messages];
