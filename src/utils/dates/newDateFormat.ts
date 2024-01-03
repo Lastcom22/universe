@@ -5,6 +5,8 @@
 
 export function FormatRelativeDate(dateString: string, t: any) {
 
+  if(!t) return
+
   const currentDate = new Date();
   const inputDate = new Date(dateString);
   const timeDifference = inputDate.getTime() - currentDate.getTime();

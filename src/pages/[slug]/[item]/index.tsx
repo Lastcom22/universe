@@ -21,6 +21,7 @@ import ViewLinkItem from './ViewLinkItem';
 import ViewFileItem from './ViewFileItem';
 import ViewArticleItem from './ViewArticle';
 import ViewVideoItem from './ViewVideo';
+import { useTranslations } from 'next-intl';
 
 export type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -44,12 +45,13 @@ const CmsViewItem = ({
   item: string;
   bucketName: string;
 }) => {
+  const t = useTranslations();
   return (
     <>
-      {repositoryItem.type === 'ARTICLE' && <ViewArticleItem repositoryItem={repositoryItem as CollectionItemFull} />}
+      {repositoryItem.type === 'ARTICLE' && <ViewArticleItem t={t} repositoryItem={repositoryItem as CollectionItemFull} />}
       {repositoryItem.type === 'LINK' && <ViewLinkItem repositoryItem={repositoryItem as FullRepositoryItem} />}
       {repositoryItem.type === 'ATTACHMENT' && <ViewFileItem bucketName={bucketName} repositoryItem={repositoryItem} />}
-      {repositoryItem.type === 'VIDEO' && <ViewVideoItem repositoryItem={repositoryItem as CollectionItemFull} />}
+      {repositoryItem.type === 'VIDEO' && <ViewVideoItem t={t} repositoryItem={repositoryItem as CollectionItemFull} />}
     </>
   );
 };

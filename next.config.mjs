@@ -26,10 +26,6 @@ const config = {
     ],
     minimumCacheTTL: 1500000
   },
-  experimental: {
-    legacyBrowsers: false,
-    outputFileTracingExcludes: { '*': ['**canvas**'] }
-  },
   webpack: (config) => {
     config.externals = [...config.externals, "canvas"]
     return config

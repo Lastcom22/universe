@@ -34,9 +34,9 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
 
   const layouts = {
     [LAYOUT.minimal]: (
-      <GuestGuard>
+      <AuthGuard>
         <MinimalLayout>{children}</MinimalLayout>
-      </GuestGuard>
+      </AuthGuard>
     ),
     [LAYOUT.noauth]: (
       <GuestGuard>

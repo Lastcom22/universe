@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 //import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import React from 'react';
@@ -6,7 +7,6 @@ import type { Language, PageCollectionItemAttachment, PageItemCollectionToTransl
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
-import { useTranslations } from 'next-intl';
 //import type { PageItemToTranslation, Language } from '@prisma/client';
 
 type CollectionItemFull = PagesCollectionItems & {
@@ -14,11 +14,10 @@ type CollectionItemFull = PagesCollectionItems & {
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
 
-const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repositoryItem: CollectionItemFull } & WithLanguageProps) => {
+const ViewArticleItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const timestamp = CollectionItem?.createdAt ?? '';
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
-  const t = useTranslations('')
 
   const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
   return (

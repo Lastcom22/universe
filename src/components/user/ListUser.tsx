@@ -2,7 +2,7 @@
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useRouter } from 'next/router';
-import { Collapse, Chip } from '@mui/material';
+import { Collapse } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
@@ -88,7 +88,6 @@ const ListUser = () => {
   };
 
   const onchangeInn = () => {
-    console.log(filterType);
     if (!filterType) {
       setFilter({ ...filter, createdByIdea: { some: { active: true } } });
     } else {
@@ -137,21 +136,13 @@ const ListUser = () => {
         <Collapse in={openType} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
           <div className="flex flex-wrap justify-center p-4 ">
             <div className="mb-2 mr-2">
-              {filterType ? (
-                <Chip style={{ backgroundColor: '#008489', color: 'white' }} label={t('filters.innovative')} onDelete={onchangeInn} />
-              ) : (
-                <Chip
-                  sx={{
-                    '& .MuiChip-label': {
-                      display: 'block',
-                      whiteSpace: 'normal'
-                    },
-                    backgroundColor: '#ffffff'
-                  }}
+
+            <ChipFilter
+                  active={filterType}
                   label={t('filters.innovative')}
+                  onDelete={onchangeInn}
                   onClick={onchangeInn}
                 />
-              )}
             </div>
           </div>
         </Collapse>
