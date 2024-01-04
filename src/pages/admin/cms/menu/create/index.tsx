@@ -11,6 +11,8 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
+import FlashMessage from '@/utils/flash-messages/messages';
+import Loader from '@/components/ui-component/Loader';
 
 const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cmsMenuItems: CmsMenuItem[] }) => {
   const t = useTranslations('AdminCms');
@@ -26,8 +28,15 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
   const [type, setType] = useState<string | undefined>(undefined);
   const [parent, setParent] = useState<string | undefined>(undefined);
   const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
+  const [openFlash, setOpenFlash] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleClick = () => {
+    if (Object.keys(translations).filter((cl) => translations[cl]).length === 0 || !url || !title) {
+      setOpenFlash(true);
+      return;
+    }
+    setLoading(true);
     save
       .mutateAsync({
         title,
@@ -45,75 +54,80 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
         console.log(err);
       });
   };
-  console.log(Object.keys(translations).filter((cl) => cl));
 
   return (
-    <div className="flex h-full flex-col justify-start gap-6 rounded bg-white p-10">
-      <div className="flex gap-2">
-        <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
-        <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
-        <TextField
-          value={position}
-          variant="standard"
-          type={'number'}
-          label={t('menu-item-position')}
-          onChange={(ev) => setPosition(parseInt(ev.target.value))}
-        />
+    <>
+      {loading && <Loader />}
+      <div className="flex h-full flex-col justify-start gap-6 rounded bg-white p-10">
+        {openFlash && (
+          <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
+        )}
+        <div className="flex gap-2">
+          <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
+          <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
+          <TextField
+            value={position}
+            variant="standard"
+            type={'number'}
+            label={t('menu-item-position')}
+            onChange={(ev) => setPosition(parseInt(ev.target.value))}
+          />
+        </div>
+        <div>
+          <FormControl fullWidth>
+            <InputLabel id="menu-item-type">{t('menu-item-type-select')}</InputLabel>
+            <Select
+              labelId="menu-item-type"
+              id="menu-item-type"
+              value={type}
+              label={t('menu-item-type-select')}
+              onChange={(ev) => {
+                setType(ev.target.value);
+              }}
+            >
+              <MenuItem value={0}>{t('menu-item-type-menu-item')}</MenuItem>
+              <MenuItem value={1}>{t('menu-item-type-ideation')}</MenuItem>
+            </Select>
+          </FormControl>
+        </div>
+        <div>
+          <FormControl fullWidth>
+            <InputLabel id="menu-item-parent">{t('menu-item-parent-select')}</InputLabel>
+            <Select
+              labelId="menu-item-parent"
+              id="menu-item-parent"
+              value={parent}
+              label={t('menu-item-parent-select')}
+              onChange={(ev) => {
+                setParent(ev.target.value);
+              }}
+            >
+              {cmsMenuItems.map((item) => {
+                return (
+                  <MenuItem value={item.id} key={item.id}>
+                    {item.title}
+                  </MenuItem>
+                );
+              })}
+            </Select>
+          </FormControl>
+        </div>
+        <div className="my-2 flex flex-col gap-4">
+          {languages.map((lan) => {
+            return (
+              <TextField
+                key={lan.abbreviation}
+                value={translations[lan.id]}
+                variant="standard"
+                label={lan.name}
+                onChange={(ev) => setTranslations((prev) => ({ ...prev, [lan.id]: ev.target.value }))}
+              />
+            );
+          })}
+        </div>
+        <Button label={t('add')} classButton="text-white" onClick={handleClick} />
       </div>
-      <div>
-        <FormControl fullWidth>
-          <InputLabel id="menu-item-type">{t('menu-item-type-select')}</InputLabel>
-          <Select
-            labelId="menu-item-type"
-            id="menu-item-type"
-            value={type}
-            label={t('menu-item-type-select')}
-            onChange={(ev) => {
-              setType(ev.target.value);
-            }}
-          >
-            <MenuItem value={0}>{t('menu-item-type-menu-item')}</MenuItem>
-            <MenuItem value={1}>{t('menu-item-type-ideation')}</MenuItem>
-          </Select>
-        </FormControl>
-      </div>
-      <div>
-        <FormControl fullWidth>
-          <InputLabel id="menu-item-parent">{t('menu-item-parent-select')}</InputLabel>
-          <Select
-            labelId="menu-item-parent"
-            id="menu-item-parent"
-            value={parent}
-            label={t('menu-item-parent-select')}
-            onChange={(ev) => {
-              setParent(ev.target.value);
-            }}
-          >
-            {cmsMenuItems.map((item) => {
-              return (
-                <MenuItem value={item.id} key={item.id}>
-                  {item.title}
-                </MenuItem>
-              );
-            })}
-          </Select>
-        </FormControl>
-      </div>
-      <div className="my-2 flex flex-col gap-4">
-        {languages.map((lan) => {
-          return (
-            <TextField
-              key={lan.abbreviation}
-              value={translations[lan.id]}
-              variant="standard"
-              label={lan.name}
-              onChange={(ev) => setTranslations((prev) => ({ ...prev, [lan.id]: ev.target.value }))}
-            />
-          );
-        })}
-      </div>
-      <Button label="Add" classButton="text-white" onClick={handleClick} />
-    </div>
+    </>
   );
 };
 
