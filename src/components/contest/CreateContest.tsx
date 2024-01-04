@@ -57,7 +57,7 @@ const CreateContest = ({
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
-      categoryData?.map((category) => {
+      categoryData?.filter((cat)=> !cat.roomExclusive).map((category) => {
         return { id: category.id, label: category.name };
       }) ?? []
     );

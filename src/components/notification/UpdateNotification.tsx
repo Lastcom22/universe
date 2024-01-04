@@ -259,7 +259,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
               placeholder={t('name.description')}
             />
             {
-              notification?.code === 'NoticePriorToStartContest' && (
+              notification?.code === 'NoticePriorToStartContest' || notification?.code === 'AdvanceNoticeAtTheEndOfTheContest' && (
                 <InputText
                 title={t('diffTime.title')}
                 required={true}

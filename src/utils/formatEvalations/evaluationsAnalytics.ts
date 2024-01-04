@@ -19,10 +19,10 @@ const getMaxValueOfForm = (
   }, 0);
 };
 
-export const FormatEvaluationsTech = (idea: FullIdea) => {
+export const FormatEvaluationsTech = (idea: FullIdea, viabilidad?: boolean) => {
   const calcAverage = useAverageIdeaRevisions();
 
-  const { techAverage, revisions } = calcAverage(idea);
+  const { techAverage, viabilityAverage, revisions } = calcAverage(idea);
 
   const revisionsByUserAndForm = Object.keys(revisions).reduce(
     (acc, user) => {
@@ -52,7 +52,7 @@ export const FormatEvaluationsTech = (idea: FullIdea) => {
 
   const FormatFromUser = Object.keys(revisionsByUserAndForm).reduce((acc: any, user) => {
     const forms = revisionsByUserAndForm[user]!;
-    const userInfo = forms.viability[0]?.user;
+    const userInfo = forms.tech[0]?.user;
 
     const maxValue = getMaxValueOfForm(forms.tech);
 
@@ -60,5 +60,18 @@ export const FormatEvaluationsTech = (idea: FullIdea) => {
     return [...acc, maxValue];
   }, []);
 
-  return { techAverage, FormatFromUser };
+  const FormatFromUserViabilityAverage = Object.keys(revisionsByUserAndForm).reduce((acc: any, user) => {
+    const forms = revisionsByUserAndForm[user]!;
+    const userInfo = forms.viability[0]?.user;
+
+    if (!userInfo) return [];
+    return [...acc, forms.viability];
+  }, []);
+
+
+  if (viabilidad){
+    return { viabilityAverage, FormatFromUserViabilityAverage };
+  }else {
+    return { techAverage, FormatFromUser };
+  }
 };

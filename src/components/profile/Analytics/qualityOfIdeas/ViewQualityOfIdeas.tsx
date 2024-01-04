@@ -8,13 +8,14 @@ import { Bubble, Doughnut, Line } from 'react-chartjs-2';
 import TechnicalEvaluation from './TechnicalEvaluation';
 import { CircularProgress, Divider } from '@mui/material';
 import { api } from '@/utils/api';
-import type { Comment } from '@prisma/client';
+import type { Comment, ExpertAnswer, User } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { type PropsAnalytic } from '../ParticipationAndTalent/TalentIndividual';
 import { useMemo } from 'react';
 import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnalytics';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 import TagsToIdea from './TagsToIdea';
+import type{ FullField } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 
 interface GroupedComments {
   [key: string]: Comment[];
@@ -160,6 +161,48 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     ]
   };
 
+  //Evaluations viabilidad!!
+
+  const viabilidad = useMemo(() => {
+    return ideas.map((idea) => {
+        const { viabilityAverage, FormatFromUserViabilityAverage } = FormatEvaluationsTech(idea, true) as { viabilityAverage: number; FormatFromUserViabilityAverage: (ExpertAnswer & {
+          expertField: FullField;
+          user: User;
+          comment: Comment;
+        })[] };
+
+        if (!isNaN(viabilityAverage)) {
+          return {
+            viabilityAverage,
+            FormatFromUser: FormatFromUserViabilityAverage[0]
+          };
+        }
+      })
+      .filter((ide) => ide);
+  }, [ideas]);
+
+  console.log(viabilidad)
+
+  // const categorizedData = viabilidad.reduce(
+  //   (acc, item) => {
+  //     const category = item?.FormatFromUser?.expertField?.questions?.name;
+  //     const name = item?.FormatFromUser?.expertField?.name;
+  //     if (category === 'beneficio') {
+  //       acc.beneficio.push({ id: item?.FormatFromUser?.expertField.id, beneficio: name });
+  //     } else if (category === 'coste') {
+  //       acc.coste.push({ id: item?.FormatFromUser?.expertField.id, coste: name });
+  //     }
+  //     return acc;
+  //   },
+  //   { beneficio: [], coste: [] }
+  // );
+  
+  // // Unir los datos con las mismas IDs
+
+  // console.log(categorizedData)
+
+  
+
   const data = [
     { id: 1, beneficio: 'alto', coste: 'bajo' },
     { id: 5, beneficio: 'alto', coste: 'bajo' },
@@ -171,7 +214,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   
   const datasets = data.map(item => {
     return {
-      label: `Producto ${item.id}`,
+      label: '',
       data: [
         {
           x: labelsA.indexOf(item.coste), // Asigna el índice correspondiente a 'coste'
@@ -194,15 +237,40 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       x: {
         ticks: {
           callback: (value: any) => labelsA[value] // Etiquetas del eje X
+        },
+        title: {
+          display: true,
+          text: 'Coste',
+          font: {
+            family: 'Comic Sans MS',
+            size: 20,
+            weight: 'bold',
+            lineHeight: 1.2,
+          },
+          padding: {top: 20, left: 0, right: 0, bottom: 0}
         }
       },
       y: {
         ticks: {
           callback: (value: any) => labelsA[value] // Etiquetas del eje Y
-        }
+        },
+        title: {
+          display: true,
+          text: 'Beneficio',
+          font: {
+            family: 'Comic Sans MS',
+            size: 20,
+            weight: 'bold',
+            lineHeight: 1.2,
+          },
+          padding: {top: 20, left: 0, right: 0, bottom: 0}
+        } 
       }
     },
     plugins: {
+      legend: {
+        display: false
+      },
       tooltip: {
         callbacks: {
           label: (context: any) => {

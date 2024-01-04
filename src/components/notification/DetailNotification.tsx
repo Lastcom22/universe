@@ -61,7 +61,7 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
                     {x.defaultLink}
                   </p>
                   {
-                    notification?.code === 'NoticePriorToStartContest' && (
+                    notification?.code === 'NoticePriorToStartContest' || notification?.code === 'AdvanceNoticeAtTheEndOfTheContest' && (
                       <p className="mb-2">
                       <b>{t('diffTime.title')}: </b>
                       {notification.timeDifference}

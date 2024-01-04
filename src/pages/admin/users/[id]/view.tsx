@@ -311,7 +311,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       roles,
-      categories,
+      categories: categories.map((cat)=>({
+       ...cat,
+       createdAt: cat.createdAt.getTime()
+      })),
       user: {
         ...user,
         Comment: user.Comment.map((c) => ({
