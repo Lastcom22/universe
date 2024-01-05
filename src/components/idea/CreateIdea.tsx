@@ -100,7 +100,7 @@ const CreateIdea = ({
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
     return (
-      categoryData?.reduce((acc: SelectInput[], item) => {
+      categoryData?.filter((cat)=> !cat.contestExclusive && !cat.roomExclusive).reduce((acc: SelectInput[], item) => {
         return [...acc, { value: item.id, text: item.name }];
       }, [] as SelectInput[]) ?? []
     );

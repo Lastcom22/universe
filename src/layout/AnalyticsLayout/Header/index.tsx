@@ -12,7 +12,7 @@ const Header = () => {
       {/* Logo */}
       <div className="flex items-center justify-start">
         <Link href={'/analytics'}>
-          <Typography variant='h1' className='text-lg'>{t("logo")}</Typography>
+          <Typography variant='h1' className='text-lg max-sm:text-white'>{t("logo")}</Typography>
         </Link>
       </div>
       

@@ -1,10 +1,7 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import { Chart as ChartJS, registerables } from 'chart.js';
-import { Bubble, Doughnut, Line } from 'react-chartjs-2';
+import { Doughnut, Line } from 'react-chartjs-2';
 import TechnicalEvaluation from './TechnicalEvaluation';
 import { CircularProgress, Divider } from '@mui/material';
 import { api } from '@/utils/api';
@@ -15,6 +12,7 @@ import { useMemo } from 'react';
 import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnalytics';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 import TagsToIdea from './TagsToIdea';
+import SectionEvaluationViability from './SectionEvaluationViability';
 
 interface GroupedComments {
   [key: string]: Comment[];
@@ -159,61 +157,6 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       }
     ]
   };
-
-  const data = [
-    { id: 1, beneficio: 'alto', coste: 'bajo' },
-    { id: 5, beneficio: 'alto', coste: 'bajo' },
-    { id: 2, beneficio: 'medio', coste: 'alto' },
-    { id: 3, beneficio: 'bajo', coste: 'medio' }
-  ];
-  
-  const labelsA = ['bajo', 'medio', 'alto'];
-  
-  const datasets = data.map(item => {
-    return {
-      label: `Producto ${item.id}`,
-      data: [
-        {
-          x: labelsA.indexOf(item.coste), // Asigna el índice correspondiente a 'coste'
-          y: labelsA.indexOf(item.beneficio), // Asigna el índice correspondiente a 'beneficio'
-          r: 10, // Tamaño de la burbuja,
-          label: `Beneficio: ${item.beneficio}, Coste: ${item.coste}` // Etiqueta personalizada para la burbuja
-        }
-      ],
-      backgroundColor: 'rgba(75, 192, 192, 0.4)', // Color de las burbujas
-      borderColor: 'rgba(75, 192, 192, 1)', // Color del borde de las burbujas
-    };
-  });
-  
-  const chartData = {
-    datasets
-  };
-  
-  const options = {
-    scales: {
-      x: {
-        ticks: {
-          callback: (value: any) => labelsA[value] // Etiquetas del eje X
-        }
-      },
-      y: {
-        ticks: {
-          callback: (value: any) => labelsA[value] // Etiquetas del eje Y
-        }
-      }
-    },
-    plugins: {
-      tooltip: {
-        callbacks: {
-          label: (context: any) => {
-            const dataLabel = context.dataset.data[context.dataIndex].label;
-            return dataLabel;
-          }
-        }
-      }
-    }
-  };
-
 
   const DateEnd = new Date();
   const DateStart = new Date();
@@ -374,10 +317,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   return (
     <div>
       <div className="mt-9">
-        <h3>{t('FeasibilityEvaluation')}</h3>
-        <div className="my-14">
-          <Bubble data={chartData} options={options}/>
-        </div>
+        <SectionEvaluationViability ideas={ideas} title={t('FeasibilityEvaluation')}/>
         <div className="my-9">
           <h3>{t('TechnicalEvaluation')}</h3>
           <h5>{t('infoTechnical')}</h5>

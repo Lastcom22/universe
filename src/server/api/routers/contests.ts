@@ -266,6 +266,7 @@ export const contestRouter = createTRPCRouter({
           : contest;
 
       const notificationToStartContest = await ctx.prisma.notification.findFirst({ where: { code: 'NoticePriorToStartContest' } });
+      const AdvanceNoticeAtTheEndOfTheContest =  await ctx.prisma.notification.findFirst({ where: { code: 'AdvanceNoticeAtTheEndOfTheContest' } });
 
       return ctx.prisma.$transaction(async (tx) => {
         const contestCreated = await tx.contest.create({ data: contestWithRoom });
@@ -330,15 +331,17 @@ export const contestRouter = createTRPCRouter({
         });
 
         //noti 2 dias para que finalize
-        const twoDayEndDate = new Date(data.endDate);
-        twoDayEndDate.setDate(twoDayEndDate.getDate() - 2);
-        await createNotification({
-          tx: tx,
-          notificationCodes: ['AdvanceNoticeAtTheEndOfTheContest'],
-          objectId: contestCreated.id,
-          sendingDate: twoDayEndDate,
-          objectType: 'contest'
-        });
+        if (AdvanceNoticeAtTheEndOfTheContest) {
+          const twoDayEndDate = new Date(data.endDate);
+          twoDayEndDate.setDate(twoDayEndDate.getDate() - AdvanceNoticeAtTheEndOfTheContest?.timeDifference || 2);
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['AdvanceNoticeAtTheEndOfTheContest'],
+            objectId: contestCreated.id,
+            sendingDate: twoDayEndDate,
+            objectType: 'contest'
+          });
+        }
 
         //noti fin de contests
 

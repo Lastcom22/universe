@@ -18,6 +18,7 @@ export const categoryRouter = createTRPCRouter({
         return ctx.prisma.category.findMany({
           where: {
             active: true,
+            selectable: true,
             contests: {
               some: {
                 id: input?.idContest
@@ -38,6 +39,7 @@ export const categoryRouter = createTRPCRouter({
         return ctx.prisma.category.findMany({
           where: {
             active: true,
+            selectable: true,
             rooms: {
             some: {
               id: input?.idRoom
@@ -58,6 +60,7 @@ export const categoryRouter = createTRPCRouter({
         return ctx.prisma.category.findMany({
           where: {
             active: true,
+            selectable: true,
             createdAt: {
               gte: input?.gte,
               lte: input?.lte

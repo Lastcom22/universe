@@ -152,9 +152,9 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
             <Image
               alt={'error'}
               src="/assets/images/AnalyticsNone.png"
-              className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
-              width={0}
-              height={0}
+              className="align-center m-auto mt-5 h-auto max-h-96 w-full text-center"
+              width={500}
+              height={500}
               sizes="100vw"
             />
           </div>
@@ -170,7 +170,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
             <Image
               alt={'error'}
               src="/assets/images/AnalyticsNone.png"
-              className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
+              className="align-center m-auto mt-5 h-auto max-h-96 w-full text-center"
               width={0}
               height={0}
               sizes="100vw"
