@@ -37,6 +37,7 @@ import { SimilarityRelationshipRouter } from "./routers/SimilarityRelationship";
 import { DuplicateIdeasRouter } from "./routers/duplicateIdeas";
 import { CardWidget } from "./routers/cardWidget";
 import { historicVotedRouters } from "./routers/historicVoted";
+import { expertFormQuestion } from "./routers/expertFormQuestion";
 /**
  * This is the primary router for your server.
  *
@@ -80,7 +81,8 @@ export const appRouter = createTRPCRouter({
   karma: karmaRouter,
   userToKarma: userToKarmaRouter,
   notification: notificationRouter,
-  notificationUser: notificationUserRouter
+  notificationUser: notificationUserRouter,
+  expertFormField: expertFormQuestion
 });
 
 // export type definition of API

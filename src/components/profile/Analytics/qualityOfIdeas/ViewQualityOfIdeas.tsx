@@ -1,21 +1,18 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import { Chart as ChartJS, registerables } from 'chart.js';
-import { Bubble, Doughnut, Line } from 'react-chartjs-2';
+import { Doughnut, Line } from 'react-chartjs-2';
 import TechnicalEvaluation from './TechnicalEvaluation';
 import { CircularProgress, Divider } from '@mui/material';
 import { api } from '@/utils/api';
-import type { Comment, ExpertAnswer, User } from '@prisma/client';
+import type { Comment } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { type PropsAnalytic } from '../ParticipationAndTalent/TalentIndividual';
 import { useMemo } from 'react';
 import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnalytics';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 import TagsToIdea from './TagsToIdea';
-import type{ FullField } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import SectionEvaluationViability from './SectionEvaluationViability';
 
 interface GroupedComments {
   [key: string]: Comment[];
@@ -160,128 +157,6 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       }
     ]
   };
-
-  //Evaluations viabilidad!!
-
-  const viabilidad = useMemo(() => {
-    return ideas.map((idea) => {
-        const { viabilityAverage, FormatFromUserViabilityAverage } = FormatEvaluationsTech(idea, true) as { viabilityAverage: number; FormatFromUserViabilityAverage: (ExpertAnswer & {
-          expertField: FullField;
-          user: User;
-          comment: Comment;
-        })[] };
-
-        if (!isNaN(viabilityAverage)) {
-          return {
-            viabilityAverage,
-            FormatFromUser: FormatFromUserViabilityAverage[0]
-          };
-        }
-      })
-      .filter((ide) => ide);
-  }, [ideas]);
-
-  console.log(viabilidad)
-
-  // const categorizedData = viabilidad.reduce(
-  //   (acc, item) => {
-  //     const category = item?.FormatFromUser?.expertField?.questions?.name;
-  //     const name = item?.FormatFromUser?.expertField?.name;
-  //     if (category === 'beneficio') {
-  //       acc.beneficio.push({ id: item?.FormatFromUser?.expertField.id, beneficio: name });
-  //     } else if (category === 'coste') {
-  //       acc.coste.push({ id: item?.FormatFromUser?.expertField.id, coste: name });
-  //     }
-  //     return acc;
-  //   },
-  //   { beneficio: [], coste: [] }
-  // );
-  
-  // // Unir los datos con las mismas IDs
-
-  // console.log(categorizedData)
-
-  
-
-  const data = [
-    { id: 1, beneficio: 'alto', coste: 'bajo' },
-    { id: 5, beneficio: 'alto', coste: 'bajo' },
-    { id: 2, beneficio: 'medio', coste: 'alto' },
-    { id: 3, beneficio: 'bajo', coste: 'medio' }
-  ];
-  
-  const labelsA = ['bajo', 'medio', 'alto'];
-  
-  const datasets = data.map(item => {
-    return {
-      label: '',
-      data: [
-        {
-          x: labelsA.indexOf(item.coste), // Asigna el índice correspondiente a 'coste'
-          y: labelsA.indexOf(item.beneficio), // Asigna el índice correspondiente a 'beneficio'
-          r: 10, // Tamaño de la burbuja,
-          label: `Beneficio: ${item.beneficio}, Coste: ${item.coste}` // Etiqueta personalizada para la burbuja
-        }
-      ],
-      backgroundColor: 'rgba(75, 192, 192, 0.4)', // Color de las burbujas
-      borderColor: 'rgba(75, 192, 192, 1)', // Color del borde de las burbujas
-    };
-  });
-  
-  const chartData = {
-    datasets
-  };
-  
-  const options = {
-    scales: {
-      x: {
-        ticks: {
-          callback: (value: any) => labelsA[value] // Etiquetas del eje X
-        },
-        title: {
-          display: true,
-          text: 'Coste',
-          font: {
-            family: 'Comic Sans MS',
-            size: 20,
-            weight: 'bold',
-            lineHeight: 1.2,
-          },
-          padding: {top: 20, left: 0, right: 0, bottom: 0}
-        }
-      },
-      y: {
-        ticks: {
-          callback: (value: any) => labelsA[value] // Etiquetas del eje Y
-        },
-        title: {
-          display: true,
-          text: 'Beneficio',
-          font: {
-            family: 'Comic Sans MS',
-            size: 20,
-            weight: 'bold',
-            lineHeight: 1.2,
-          },
-          padding: {top: 20, left: 0, right: 0, bottom: 0}
-        } 
-      }
-    },
-    plugins: {
-      legend: {
-        display: false
-      },
-      tooltip: {
-        callbacks: {
-          label: (context: any) => {
-            const dataLabel = context.dataset.data[context.dataIndex].label;
-            return dataLabel;
-          }
-        }
-      }
-    }
-  };
-
 
   const DateEnd = new Date();
   const DateStart = new Date();
@@ -442,10 +317,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   return (
     <div>
       <div className="mt-9">
-        <h3>{t('FeasibilityEvaluation')}</h3>
-        <div className="my-14">
-          <Bubble data={chartData} options={options}/>
-        </div>
+        <SectionEvaluationViability ideas={ideas} title={t('FeasibilityEvaluation')}/>
         <div className="my-9">
           <h3>{t('TechnicalEvaluation')}</h3>
           <h5>{t('infoTechnical')}</h5>
