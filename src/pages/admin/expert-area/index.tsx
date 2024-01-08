@@ -151,29 +151,23 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       }
     },
     {
-      field: 'votes',
+      field: 'totalVotes',
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
       renderHeader() {
         return <ThumbUpOffAltIcon fontSize="small" />;
-      },
-      renderCell(params) {
-        return params.row.totalVotes;
       }
     },
     {
-      field: 'comments',
+      field: 'totalComments',
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
       renderHeader() {
         return <ChatBubbleOutlineIcon fontSize="small" />;
-      },
-      renderCell(params) {
-        return params.row.totalComments;
       }
     },
     {
@@ -294,7 +288,7 @@ export default AdminExpertArea;
 AdminExpertArea.messages = ['AdminExpertArea','FormatRelativeDate', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
       {page}
     </Layout>
   );

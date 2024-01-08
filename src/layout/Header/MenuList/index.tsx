@@ -6,6 +6,8 @@ import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
+import { useSession } from 'next-auth/react';
+import userHasPermission from '@/menu-items/cms-menu-permissionUtils';
 
 export type FullMenuContent = CmsMenuItemTranslations & {
   lang: Language;
@@ -21,14 +23,14 @@ export const formatMenuItems = (menuList: (CmsMenuItem & { children?: CmsMenuIte
           id: item.id,
           title: item.title,
           url: item.url ?? '#',
-          type: item.children &&  item.children.length > 0 ? 'collapse': 'item',
-          children: item.children?.map((c)=> {
+          type: item.children && item.children.length > 0 ? 'collapse' : 'item',
+          children: item.children?.map((c) => {
             return {
               id: c.id,
               title: c.title,
               url: c.url ?? '#',
               type: 'item'
-            }
+            };
           })
         };
       })
@@ -39,23 +41,38 @@ export const formatMenuItems = (menuList: (CmsMenuItem & { children?: CmsMenuIte
 const MenuList = ({ variant }: { variant?: MenuListVariant }) => {
   const { data: menuList, isLoading } = api.cmsMenuItem.getAllMenuItems.useQuery();
   const translate = useLocalizeOrDefault();
+  const { data: sessionData } = useSession();
+  const userRole = sessionData?.user.role?.name;
 
   if (isLoading) return <Loader />;
 
-  const menu = variant
-    ? menuItems[variant]
-    : formatMenuItems(
-      menuList?.filter((p) => !p.parentId).map((m) => ({
-        ...m,
-        title: translate<FullMenuContent>(m).text,
-        children: m.children.map((ch) => ({
-          ...ch,
-          title: translate<FullMenuContent>(ch).text,
-        })),
-      })) ?? []
+  const filteredMenu = variant
+  ? menuItems[variant].map((menuItem) => {
+      if (menuItem.children && menuItem.children.length > 0) {
+        const filteredChildren = menuItem.children.filter((child) =>
+          userHasPermission(child.id, userRole)
+        );
+        return {
+          ...menuItem,
+          children: filteredChildren,
+        };
+      }
+      return menuItem;
+    })
+  : formatMenuItems(
+      menuList
+        ?.filter((p) => !p.parentId)
+        .map((m) => ({
+          ...m,
+          title: translate<FullMenuContent>(m).text,
+          children: m.children.map((ch) => ({
+            ...ch,
+            title: translate<FullMenuContent>(ch).text,
+          })),
+        })) ?? []
     );
 
-  const navItems = menu.map((item) => {
+  const navItems = filteredMenu.map((item) => {
     if (item.type === 'group') {
       return <NavGroup key={item.id} item={item} />;
     }

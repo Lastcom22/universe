@@ -7,18 +7,20 @@ import UserInfo from '@/components/ui-component/UserInfo';
 import UserExpertInfo from '../ui-component/UserExpertInfo';
 import UserStats from '../ui-component/UserStats';
 import UserTabs from '@/components/ui-component/UserTabs';
-import type { Idea, IdeaSubscription, Room, User, Category, UserDetails } from '@prisma/client';
+import type { Idea, IdeaSubscription, Room, User, Category, UserDetails, HistoricVoted, Comment } from '@prisma/client';
 import { type IdeaView } from '../ui-component/Idea';
 import React from 'react';
 
 export type FullUser = User & {
   subscriptions: (IdeaSubscription & { idea: Idea })[];
   ideas: IdeaView[];
+  HistoricVoted: HistoricVoted[]; 
   rooms: Room[];
   categories: Category[];
   followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
   following?: { following: User & { ideas: Idea[]; details: UserDetails | null } }[];
   details: UserDetails;
+  Comment: Comment[];
 };
 
 const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) => {

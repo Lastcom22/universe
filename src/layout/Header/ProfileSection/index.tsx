@@ -2,7 +2,19 @@
 /* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
-import { Avatar, ClickAwayListener, Badge, type BadgeProps, Collapse, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
+import {
+  Avatar,
+  ClickAwayListener,
+  Badge,
+  type BadgeProps,
+  Collapse,
+  List,
+  ListItemButton,
+  ListItemText,
+  Paper,
+  Popper,
+  Typography
+} from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -20,7 +32,7 @@ const StyledBadge = styled(Badge)<BadgeProps>(() => ({
     height: '20px',
     width: '10px',
     fontSize: '11px'
-  },
+  }
 }));
 
 const ProfileSection = () => {
@@ -60,20 +72,19 @@ const ProfileSection = () => {
   }, [open]);
 
   const { data: notificationsData, isLoading, refetch } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
-  const [notifications, notificationsCount] = (isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0]);
+  const [notifications, notificationsCount] = isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0];
 
   const OnclickNotifications = () => {
-    setOpenNotifications((prev) => !prev)
+    setOpenNotifications((prev) => !prev);
     refetch().catch((err) => {
-      console.error(err)
-    })
-  }
-
+      console.error(err);
+    });
+  };
 
   return (
     <>
       <div className="relative w-max">
-        <div className="absolute right-0 pt-4 pr-2 sm:top-0 bottom-2">
+        <div className="absolute bottom-2 right-0 pr-2 pt-4 sm:top-0">
           <StyledBadge badgeContent={notificationsCount} color="primary" overlap="circular">
             <FontAwesomeIcon
               icon={faBell as IconProp}
@@ -87,17 +98,19 @@ const ProfileSection = () => {
               orientation="vertical"
               in={openNotifications}
               timeout="auto"
-              className="absolute -left-40 sm:-right-40 my-4 right-30 -translate-x-50 sm:-translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
+              className="right-30 -translate-x-50 absolute -left-40 my-4 cursor-pointer rounded border-2 bg-white px-4 py-1 sm:-right-40 sm:-translate-x-40"
             >
-              <WidgetNotificationList notifications={notifications} callback={() => {
-                refetch().catch((err) => {
-                  console.error(err)
-                })
-                setOpenNotifications(false)
-              }} />
+              <WidgetNotificationList
+                notifications={notifications}
+                callback={() => {
+                  refetch().catch((err) => {
+                    console.error(err);
+                  });
+                  setOpenNotifications(false);
+                }}
+              />
             </Collapse>
           </>
-
         </div>
       </div>
       <Avatar
@@ -138,33 +151,38 @@ const ProfileSection = () => {
                 {open && (
                   <>
                     <List>
-                      <ListItemButton>
-                        <ListItemText
-                          primary={
-                            <Link href={`/admin`}>
-                              <Typography variant="body2">{t('ProfileSection.admin-area')}</Typography>
-                            </Link>
-                          }
-                        />
-                      </ListItemButton>
-                      <ListItemButton>
-                        <ListItemText
-                          primary={
-                            <Link href={`/analytics`}>
-                              <Typography variant="body2">{t('ProfileSection.analytics')}</Typography>
-                            </Link>
-                          }
-                        />
-                      </ListItemButton>
-                      <ListItemButton>
-                        <ListItemText
-                          primary={
-                            <Link href={`/metabo`}>
-                              <Typography variant="body2">{t('ProfileSection.metabo')}</Typography>
-                            </Link>
-                          }
-                        />
-                      </ListItemButton>
+                      {session?.user.role?.name !== 'USER' && (
+                        <>
+                          <ListItemButton>
+                            <ListItemText
+                              primary={
+                                <Link href={`/admin`}>
+                                  <Typography variant="body2">{t('ProfileSection.admin-area')}</Typography>
+                                </Link>
+                              }
+                            />
+                          </ListItemButton>
+                          <ListItemButton>
+                            <ListItemText
+                              primary={
+                                <Link href={`/analytics`}>
+                                  <Typography variant="body2">{t('ProfileSection.analytics')}</Typography>
+                                </Link>
+                              }
+                            />
+                          </ListItemButton>
+                          <ListItemButton>
+                            <ListItemText
+                              primary={
+                                <Link href={`/metabo`}>
+                                  <Typography variant="body2">{t('ProfileSection.metabo')}</Typography>
+                                </Link>
+                              }
+                            />
+                          </ListItemButton>
+                        </>
+                      )}
+
                       {(userData?.categories.length ?? 0) > 0 && (
                         <ListItemButton>
                           <Link href={`/expert-area`}>

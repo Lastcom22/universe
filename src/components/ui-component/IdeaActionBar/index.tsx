@@ -112,7 +112,7 @@ const IdeaActionBar = ({
             />
           </Link>
         </Tooltip>
-        {isAllowedToUpdate && (
+        {(isAllowedToUpdate || idea.createdById === user?.id) && (
           <Tooltip title={idea.status?.edit ? t('edit'): t('stateEdit')}>
             <Link href={`${idea.status?.edit ? `/ideas/${idea.id}/update` : '#'}`}>
               <ButtonCircle

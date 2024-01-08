@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-
 import { Button } from '@mui/material';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -11,6 +10,7 @@ import type { Category, Comment, Role } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { usePathname } from 'next/navigation';
 import { useMemo, useState, type ReactElement, useCallback } from 'react';
 import { type FullUser } from '..';
@@ -24,15 +24,17 @@ import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 const AdminViewUser = ({
   user,
   roles,
-  categories
+  categories,
+  checkPermission
 }: {
   user: FullUser & { Comment: Comment[]; categories: Category[] };
   roles: Role[];
   categories: Category[];
-}) => {
+} & WithPermissionProps) => {
   const t = useTranslations('AdminUsers');
   const [isUpdating, setIsUpdating] = useState(false);
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const isAllowed = checkPermission('update_user');
 
   const [data, setData] = useState({
     name: user.name ?? '',
@@ -53,8 +55,6 @@ const AdminViewUser = ({
 
   const addPoints = api.users.addPoints.useMutation();
 
-  console.log(deleteCategory)
-
   const addKarmas = (type: string) => {
     addPoints
       .mutateAsync({
@@ -69,11 +69,14 @@ const AdminViewUser = ({
       });
   };
 
-  const ActionDeleteCategory = useCallback((val: string) => {
-    if(!deleteCategory.includes(val)){
-      setDeleteCategory((prev) => [...prev, val]);
-    }
-  }, [deleteCategory]);
+  const ActionDeleteCategory = useCallback(
+    (val: string) => {
+      if (!deleteCategory.includes(val)) {
+        setDeleteCategory((prev) => [...prev, val]);
+      }
+    },
+    [deleteCategory]
+  );
 
   const roleOptions = useMemo(() => roles.map((role) => ({ id: role.id, label: role.name })), [roles]);
 
@@ -105,19 +108,21 @@ const AdminViewUser = ({
       });
   };
   const save = () => {
-    update
-      .mutateAsync({
-        id: user.id,
-        ...data,
-        roleId: data.roleId ?? '',
-        deleteCategory: deleteCategory
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {
-        setIsUpdating(false);
-      });
+    if (isAllowed) {
+      update
+        .mutateAsync({
+          id: user.id,
+          ...data,
+          roleId: data.roleId ?? '',
+          deleteCategory: deleteCategory
+        })
+        .catch((err) => {
+          console.error(err);
+        })
+        .finally(() => {
+          setIsUpdating(false);
+        });
+    }
   };
 
   const basePath = useMemo(() => window.location.href.replace(pathname, ''), [pathname]);
@@ -132,21 +137,23 @@ const AdminViewUser = ({
 
   return (
     <>
-      <div className="sm:flex w-full justify-end gap-2 max-sm:grid max-sm:grid-cols-2 ">
-        {!isUpdating ? (
-          <Button
-            className="border border-solid border-blue-500"
-            onClick={() => {
-              setIsUpdating(true);
-            }}
-          >
-            {t('edit')}
-          </Button>
-        ) : (
-          <Button className="border border-solid border-blue-500" onClick={save}>
-            {t('edit')}
-          </Button>
-        )}
+      <div className="w-full justify-end gap-2 max-sm:grid max-sm:grid-cols-2 sm:flex ">
+        {isAllowed &&
+          (!isUpdating ? (
+            <Button
+              className="border border-solid border-blue-500"
+              onClick={() => {
+                setIsUpdating(true);
+              }}
+            >
+              {t('edit')}
+            </Button>
+          ) : (
+            <Button className="border border-solid border-blue-500" onClick={save}>
+              {t('save')}
+            </Button>
+          ))}
+
         {!user.isBlocked ? (
           <Button className="border border-solid border-blue-500" onClick={() => doBlock()}>
             {t('block')}
@@ -190,7 +197,7 @@ const AdminViewUser = ({
           <AvatarEntry label={'avatar'} value={user.details?.image ?? user.image} />
           <hr />
           <SelectEntry
-            label={"role"}
+            label={'role'}
             options={roleOptions}
             value={data.roleId ?? null}
             editing={isUpdating}
@@ -244,7 +251,7 @@ const AdminViewUser = ({
                 setDeleteCategory((prev) => {
                   const idsToRemove = val.map((x) => x.id);
                   return prev.filter((c) => !idsToRemove.includes(c));
-                });                
+                });
               }
             }}
             options={filteredCategories.map((c) => {
@@ -254,7 +261,7 @@ const AdminViewUser = ({
             onDelete={(val) => {
               if (isUpdating) {
                 setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
-                ActionDeleteCategory(val.id)
+                ActionDeleteCategory(val.id);
               }
             }}
             renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category')} />}
@@ -266,9 +273,23 @@ const AdminViewUser = ({
   );
 };
 
-export default AdminViewUser;
+const app = ({
+  user,
+  roles,
+  categories
+}: {
+  user: FullUser & { Comment: Comment[]; categories: Category[] };
+  roles: Role[];
+  categories: Category[];
+}) => {
+  const UserAdmin = withPermission(AdminViewUser);
 
-AdminViewUser.getLayout = function getLayout(page: ReactElement) {
+  return <UserAdmin categories={categories} roles={roles} user={user} />;
+};
+
+export default app;
+
+app.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
@@ -276,10 +297,10 @@ AdminViewUser.getLayout = function getLayout(page: ReactElement) {
   );
 };
 
-AdminViewUser.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
+app.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, AdminViewUser.messages);
+  const messages = await getUserLocaleMessages(context, app.messages);
 
   const { id } = context.query;
 
@@ -311,14 +332,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       roles,
-      categories: categories.map((cat)=>({
-       ...cat,
-       createdAt: cat.createdAt.getTime()
+      categories: categories.map((cat) => ({
+        ...cat,
+        createdAt: cat.createdAt.getTime()
       })),
       user: {
         ...user,
         Comment: user.Comment.map((c) => ({
           createdAt: c.createdAt.getTime()
+        })),
+        categories: user.categories.map((cat) => ({
+          ...cat,
+          createdAt: cat.createdAt.getTime()
         })),
         emailVerified: user.emailVerified?.getTime() ?? null,
         createdAt: user.createdAt.getTime(),
