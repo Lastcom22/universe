@@ -36,11 +36,19 @@ import FormDialog from '@/components/ui-component/ModalsMassActions/ModalIdeas';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
-const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: number }) => {
+const AdminIdeas = ({ ideas }: { ideas: FullIdea[] }) => {
+
+  const router = useRouter();
+  const { state } = router.query;
+
+  const filterData = state
+  ? ideas.filter((idea) => idea.state.toLowerCase() === state)
+  : ideas;
+
   const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
   const translate = useLocalizeOrDefault();
-  const router = useRouter();
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -51,7 +59,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
   });
 
   const doDelete = (id: string) => {
-    deleteMutation.mutateAsync({ id: id }).catch((err) => console.log(err));
+    deleteMutation.mutateAsync({ id: id }).then(()=> router.reload()).catch((err) => console.log(err));
   };
 
   const redirect = (url: string) => () => {
@@ -226,12 +234,12 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]" >
         <DataGridPremium
           apiRef={apiRef}
-          rows={ideas}
+          rows={filterData}
           columns={columns}
           initialState={initialState}
           pagination
           checkboxSelection
-          rowCount={totalIdeas}
+          rowCount={filterData.length}
           onRowSelectionModelChange={handleGetSelectedIds}
           components={{ Toolbar: CustomToolbar }}
         />
@@ -254,10 +262,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminIdeas.messages);
 
   const ideas = await prisma.idea.findMany({
-    where: {
-      active: true,
-      state: 'PUBLISHED'
-    },
     include: {
       ideaInfo: {
         include: {
@@ -278,8 +282,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
-
-  const totalIdeas = await prisma.idea.count({ where: { active: true, state: 'PUBLISHED' } });
 
   return {
     props: {
@@ -302,8 +304,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...r,
           createdAt: r.createdAt.getTime()
         }))
-      })),
-      totalIdeas
+      }))
     }
   };
 }

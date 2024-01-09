@@ -39,7 +39,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
   }
 
   return (
-    <div className="my-10 w-full">
+    <div className="mb-12 w-full">
       <Swiper
         pagination={{
           type: 'progressbar'

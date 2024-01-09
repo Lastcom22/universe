@@ -45,7 +45,7 @@ const SlideVideo = ({ widget }: { widget: { type: string; content: Prisma.JsonVa
   };
 
   return (
-    <div className="overflow-hidden rounded-none bg-cover bg-no-repeat">
+    <div className="overflow-hidden rounded-none bg-cover bg-no-repeat mb-12">
       {renderMultimediaContent()}
       <div className="video-slide-header m-auto max-w-6xl pb-10">
         <div className="slide-text">

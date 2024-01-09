@@ -1381,7 +1381,8 @@ export const ideasRouter = createTRPCRouter({
 
         await tx.idea.update({
           data: {
-            active: false
+            active: false,
+            state: 'DELETED'
           },
           where: {
             id: input.id

@@ -68,7 +68,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
         const idea = params.formattedValue as IdeaView;
         const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
         return (
-          <Link href={`/ideas/${idea.id}/view`} className={'text-secondary'}>
+          <Link href={`/ideas/${idea.id}/view`} className={'hover:text-secondary'}>
             {ideaInfo?.title}
           </Link>
         );
@@ -88,7 +88,8 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
       headerName: 'Contribution',
       type: 'boolean',
       renderCell(params) {
-        return params.formattedValue ? 'Si' : 'No';
+        const Contribution = params.formattedValue as string
+        return Contribution;
       }
     },
     {
@@ -160,7 +161,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const comments = await prisma.comment.findMany({
     where: {
-      active: true
+      active: true,
+      type: 'IDEA'
     },
     include: {
       idea: {

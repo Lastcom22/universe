@@ -68,10 +68,10 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
       link: '/admin/ideas',
       icon: <FontAwesomeIcon icon={faLightbulb as IconProp} />,
       info: [
-        { label: t('ideas.published'), value: ideasInfo.published, link: '/admin/ideas?published=true' },
-        { label: t('ideas.draft'), value: ideasInfo.draft, link: '/admin/ideas?draft=true' },
-        { label: t('ideas.deleted'), value: ideasInfo.deleted, link: '/admin/ideas?deleted=true' },
-        { label: t('ideas.promising'), value: ideasInfo.promising, link: '/admin/ideas?promising=true' }
+        { label: t('ideas.published'), value: ideasInfo.published, link: '/admin/ideas?state=published' },
+        { label: t('ideas.draft'), value: ideasInfo.draft, link: '/admin/ideas?state=draft' },
+        { label: t('ideas.deleted'), value: ideasInfo.deleted, link: '/admin/ideas?state=deleted'},
+        { label: t('ideas.promising'), value: ideasInfo.promising, link: '/admin/ideas?state=promising'}
       ]
     },
     {
@@ -79,12 +79,12 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
       link: '/admin/users',
       icon: <FontAwesomeIcon icon={faUser as IconProp} />,
       info: [
-        { label: t('users.total'), value: userInfo?.total ?? 0 },
-        { label: t('users.confirmed'), value: userInfo?.confirmed ?? 0 },
-        { label: t('users.no_confirmed'), value: userInfo?.noConfirmed ?? 0 },
-        { label: t('users.anonymous'), value: userInfo?.anonymous ?? 0 },
-        { label: t('users.blocked'), value: userInfo?.blocked ?? 0 },
-        { label: t('users.special'), value: userInfo?.withSpecialRoles ?? 0 }
+        { label: t('users.total'), value: userInfo?.total ?? 0, link: '/admin/users' },
+        { label: t('users.confirmed'), value: userInfo?.confirmed ?? 0, link: '/admin/users?state=confirmed' },
+        { label: t('users.no_confirmed'), value: userInfo?.noConfirmed ?? 0, link: '/admin/users?state=noConfirmed' },
+        { label: t('users.anonymous'), value: userInfo?.anonymous ?? 0, link: '/admin/users?state=anonymous'  },
+        { label: t('users.blocked'), value: userInfo?.blocked ?? 0, link: '/admin/users?state=blocked' },
+        { label: t('users.special'), value: userInfo?.withSpecialRoles ?? 0, link: '/admin/users?state=withSpecialRoles' }
       ]
     },
     {
@@ -104,7 +104,6 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
       info: [
         { label: t('reported.pending'), value: 24 },
         { label: t('reported.reviewed'), value: 22 },
-        { label: t('reported.reviewed'), value: 2 },
         { label: t('reported.duplicated'), value: 2 }
       ]
     },
@@ -115,7 +114,7 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
       info: [
         { label: t('cms.pages'), link: "/admin/cms" },
         { label: t('cms.menu_item'), link: "/admin/cms/menu" },
-        { label: t('cms.footer_item') }
+        { label: t('cms.footer_item'), link: "/admin/cms/footerMenu" }
       ]
     }
   ];
@@ -175,33 +174,51 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     _count: {
       state: true
     },
-    where: {
-      active: true
-    }
   });
 
-  const users = await prisma.user.groupBy({
-    by: ['confirmed', 'anonymous', 'isBlocked'],
-    _count: {
-      confirmed: true,
-      anonymous: true,
+  const confirmedUsersCount = await prisma.user.count({
+    where: {
+      confirmed: true
+    }
+  });
+  
+  const unconfirmedUsersCount = await prisma.user.count({
+    where: {
+      confirmed: false
+    }
+  });
+  
+  const anonymousUsersCount = await prisma.user.count({
+    where: {
+      anonymous: true
+    }
+  });
+  
+  const blockedUsersCount = await prisma.user.count({
+    where: {
       isBlocked: true
     }
   });
 
-  const userInfo: UserInfo = users.reduce(
-    (acc, user) => {
-      return {
-        confirmed: user.confirmed ? acc.confirmed + 1 : acc.confirmed,
-        noConfirmed: !user.confirmed ? acc.noConfirmed + 1 : acc.confirmed,
-        anonymous: user.anonymous ? acc.anonymous + 1 : acc.anonymous,
-        blocked: user.isBlocked ? acc.blocked + 1 : acc.blocked,
-        total: acc.total + 1,
-        withSpecialRoles: 0
-      };
-    },
-    { confirmed: 0, noConfirmed: 0, anonymous: 0, blocked: 0, total: 0, withSpecialRoles: 0 }
-  );
+  const withSpecialRoles = await prisma.user.count({
+    where: {
+      NOT: {
+        role: {
+          name: 'USER'
+        }
+      }
+    }
+  });
+
+  const userInfo = {
+    confirmed: confirmedUsersCount,
+    noConfirmed: unconfirmedUsersCount,
+    anonymous: anonymousUsersCount,
+    blocked: blockedUsersCount,
+    total: confirmedUsersCount + unconfirmedUsersCount + anonymousUsersCount + blockedUsersCount,
+    withSpecialRoles: withSpecialRoles 
+  };
+  
 
   const ideasInfo: IdeasInfo = {
     published: ideas.find((idea) => idea.state === IdeaState.PUBLISHED)?._count.state ?? 0,

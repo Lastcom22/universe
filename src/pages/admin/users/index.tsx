@@ -34,6 +34,28 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
   const apiRef = useGridApiRef();
   const t = useTranslations('AdminUsers');
   const router = useRouter();
+  const { state } = router.query as {state: string | undefined};
+
+  const filterUser = (state: string, users: FullUser[]) => {
+    switch (state) {
+      case 'confirmed':
+        return users.filter((user) => user.confirmed);
+      case 'noConfirmed':
+        return users.filter((user) => !user.confirmed);
+      case 'anonymous':
+        return users.filter((user) => user.anonymous);
+      case 'blocked':
+        return users.filter((user) => user.isBlocked);
+      case 'withSpecialRoles':
+        return users.filter((user) => user.role.name !== 'USER');
+      default:
+        return users;
+    }
+  };
+  
+  const filteredUsers = filterUser(state || '', users);
+
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {}
@@ -117,7 +139,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
       <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
         <DataGridPremium
           apiRef={apiRef}
-          rows={users ?? []}
+          rows={filteredUsers ?? []}
           columns={columns}
           initialState={initialState}
           pagination
