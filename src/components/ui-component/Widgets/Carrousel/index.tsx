@@ -60,7 +60,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
           return (
             <SwiperSlide key={carr.id}>
               <div
-                className={`flex h-96 w-full items-center p-8 justify-${
+                className={`flex h-96 w-full items-center justify-${
                   carr.textAlign === 'TEXT_LEFT' ? 'start' : carr.textAlign === 'TEXT_RIGHT' ? 'end' : 'center'
                 }`}
                 style={{

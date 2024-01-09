@@ -5,6 +5,7 @@ import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import HomeIcon from '@mui/icons-material/Home';
+import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
 import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import { getUserLocaleMessages } from '@/utils/messages';
 import DescriptionIcon from '@mui/icons-material/Description';
@@ -86,6 +87,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
       headerName: t('type'),
       renderCell(params) {
         const type = params.row.type;
+        const path = params.row.path;
 
         if (type === 'DIRECTORY') {
           return (
@@ -95,10 +97,16 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
               </Tooltip>
             </div>
           );
-        } else if (type === 'PAGE') {
+        } else if (type === 'PAGE' && path === '/') {
           return (
             <Tooltip title={t('tooltipHome')}>
               <HomeIcon />
+            </Tooltip>
+          );
+        } else if (type === 'PAGE' && path === 'ideation') {
+          return (
+            <Tooltip title={t('tooltipIdeation')}>
+              <TipsAndUpdatesIcon />
             </Tooltip>
           );
         } else if (type === 'COLLECTION') {

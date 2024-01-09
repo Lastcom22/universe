@@ -144,9 +144,20 @@ async function main() {
     }
   });
 
+  const permissionExpertAndUser = await prisma.permission.findMany({
+    where: {
+      identifier: {
+        in: ['view_contest', 'view_room', 'create_idea']
+      }
+    }
+  });
+
   const user = await prisma.role.create({
     data: {
-      name: 'USER'
+      name: 'USER',
+      permissions: {
+        connect: permissionExpertAndUser.map(permission => ({ id: permission.id }))
+      }
     }
   });
 
@@ -177,34 +188,48 @@ async function main() {
     }
   });
 
-  const create_page = await prisma.permission.findUnique({
+  const permissionCms = await prisma.permission.findMany({
     where: {
-      identifier: 'create_page'
+      identifier: {
+        in: ['create_page', 'view_contest', 'view_room', 'create_idea']
+      }
     }
   });
 
+
+  
   const cms = await prisma.role.create({
     data: {
       name: 'CMS',
       permissions: {
-        connect: [
-          {
-            id: create_page?.id 
-          }
-        ]
+        connect: permissionCms.map(permission => ({ id: permission.id }))
       }
-    },
+    }
   });
 
   const expert = await prisma.role.create({
     data: {
-      name: 'EXPERT'
+      name: 'EXPERT',
+      permissions: {
+        connect: permissionExpertAndUser.map(permission => ({ id: permission.id }))
+      }
     }
   });
 
+  const permissionBackOffice = await prisma.permission.findMany({
+    where: {
+      NOT: {
+        identifier: 'update_user'
+      }
+    }
+  });
+  
   const backoffice = await prisma.role.create({
     data: {
-      name: 'BACKOFFICE'
+      name: 'BACKOFFICE',
+      permissions: {
+        connect: permissionBackOffice.map(permission => ({ id: permission.id }))
+      }
     }
   });
 
@@ -628,7 +653,17 @@ async function main() {
   const homePageCMS = await prisma.page.create({
     data: {
       title: 'Home',
-      type: 'PAGE'
+      type: 'PAGE',
+      path: '/'
+    }
+  });
+
+  const pageIdeation = await prisma.page.create({
+    data: {
+      title: 'Ideations',
+      type: 'PAGE',
+      path: 'ideation',
+      menu: true
     }
   });
 

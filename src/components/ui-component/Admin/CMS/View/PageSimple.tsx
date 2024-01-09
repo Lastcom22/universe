@@ -8,16 +8,10 @@ import type {
   PagesCollectionItems,
   PageCollectionItemAttachment,
   pageToLanguage,
-  Prisma,
-  PageToWidget,
-  Widget
 } from '@prisma/client';
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import { useEffect, useState } from 'react';
-import { api } from '@/utils/api';
-import Loader from '@/components/ui-component/Loader';
-import { instanciateWidget } from '@/components/widgets';
+import Widgets from '@/components/widgets';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -28,42 +22,11 @@ export type FullPage = Page & {
   pageInfo: pageToLanguage[];
   PagesCollectionItems: CollectionItemFull[];
 };
-interface WidgetType {
-  type: string;
-  content: Prisma.JsonValue;
-  position: number;
-  widgetId: string;
-  pageId: string;
-}
 
 const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage; slug: string } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
-
-  const [widgetEntries, setWidgetEntries] = useState<WidgetType[]>([]);
-
-  const { data, isLoading } = api.pages.getByPath.useQuery({
-    path: slug ?? '/'
-  });
-
-  useEffect(() => {
-    if (data) {
-      setWidgetEntries(() =>
-        data.widgets
-          .map((w: PageToWidget & { widget: Widget }) => ({
-            content: w.content,
-            type: w.widget.label ?? '',
-            position: w.position,
-            widgetId: w.widgetId,
-            pageId: w.pageId
-          }))
-          .sort((a, b) => a.position - b.position)
-      );
-    }
-  }, [data]);
-
-  if (isLoading) return <Loader />;
 
   return (
     <div className="p-2 shadow-md">
@@ -79,8 +42,8 @@ const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage; slug: s
           <div className="mx-auto px-9">{parse(info?.description ?? '')}</div>
         </div>
       </div>
-      <div className="mx-auto mt-16 w-full max-w-6xl p-9">
-        {widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}
+      <div className="mx-auto w-full max-w-6xl p-9">
+         <Widgets slug={slug} />
       </div>
     </div>
   );

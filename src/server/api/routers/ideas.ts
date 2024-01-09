@@ -373,63 +373,6 @@ export const ideasRouter = createTRPCRouter({
       }
     });
   }),
-  getFeaturedIdea: protectedProcedure
-    .input(
-      z
-        .object({
-          filters: z
-            .object({
-              featured: z.boolean()
-            })
-            .optional()
-        })
-        .optional()
-    )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.$transaction([
-        ctx.prisma.idea.findMany({
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
-          include: {
-            category: true,
-            attachments: true,
-            status: true,
-            comments: {
-              where: {
-                active: true
-              }
-            },
-            userInteractions: true,
-            valueExtraField: {
-              include: {
-                ideaExtraField: true
-              }
-            },
-            ideaToContest: {
-              include: {
-                contest: true
-              }
-            },
-            createdBy: true,
-            authors: true,
-            tags: true,
-            lifeCycleHistoric: {
-              include: {
-                user: true,
-                status: true
-              }
-            },
-            ideaInfo: {
-              include: {
-                language: true
-              }
-            }
-          }
-        }),
-        ctx.prisma.idea.count({
-          where: input?.filters ?? undefined
-        })
-      ]);
-    }),
   getIdeasOutActivity: protectedProcedure
     .input(
       z
