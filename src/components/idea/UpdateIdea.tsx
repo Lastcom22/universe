@@ -30,6 +30,7 @@ import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { useSession } from 'next-auth/react';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -60,6 +61,8 @@ const UpdateIdea = ({
   WithNotificationProps) => {
   const t = useTranslations('UpdateIdea');
   const router = useRouter();
+  const { data } = useSession();
+  const user = data?.user;
 
   const contributionId = fromContribution ? (router.query.id as string) : undefined;
 
@@ -352,9 +355,9 @@ const UpdateIdea = ({
 
   return (
     <>
-      {isAllowed === false && <NotAuthorized />}
+      {(isAllowed === false && idea.createdById !== user?.id) && <NotAuthorized />}
       {!idea.status?.edit && router.back()}
-      {isAllowed && idea.status?.edit && (
+      {(isAllowed || idea.createdById === user?.id) && idea.status?.edit && (
         <div className="flex justify-center">
           <ModalConfirmationDelete
             ref={dialogRef}

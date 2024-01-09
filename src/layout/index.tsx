@@ -12,6 +12,8 @@ import { type ReactElement } from 'react';
 import CookieConsentComponent from '@/components/ui-component/CookieConsentComponent';
 import MetaboLayout from './MetaboLayout';
 import AnalyticsLayout from './AnalyticsLayout';
+import DashboardGuard from '@/utils/route-guard/DashboardGuard';
+import ExpertGuard from '@/utils/route-guard/ExpertGuard';
 
 const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
   return <>{children}</>
@@ -22,7 +24,9 @@ const getGuard = (guard: string) => {
     [GUARDS.AUTH]: AuthGuard,
     [GUARDS.ADMIN]: AdminGuard,
     [GUARDS.BACKOFFICE]: BackofficeGuard,
-    [GUARDS.CMS]: CmsGuard
+    [GUARDS.CMS]: CmsGuard,
+    [GUARDS.DASHBOARD]: DashboardGuard,
+    [GUARDS.EXPERT]: ExpertGuard
   }
 
   return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard

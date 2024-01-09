@@ -82,6 +82,10 @@ async function main() {
       name: 'Create room'
     },
     {
+      identifier: 'update_user',
+      name: 'Update user'
+    },
+    {
       identifier: 'deleteUser_room',
       name: 'User room'
     },
@@ -173,10 +177,23 @@ async function main() {
     }
   });
 
+  const create_page = await prisma.permission.findUnique({
+    where: {
+      identifier: 'create_page'
+    }
+  });
+
   const cms = await prisma.role.create({
     data: {
-      name: 'CMS'
-    }
+      name: 'CMS',
+      permissions: {
+        connect: [
+          {
+            id: create_page?.id 
+          }
+        ]
+      }
+    },
   });
 
   const expert = await prisma.role.create({

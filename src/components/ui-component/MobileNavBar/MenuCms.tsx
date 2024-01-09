@@ -12,10 +12,20 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import pages from '@/menu-items/cms-menu';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { useSession } from 'next-auth/react';
+import {type NavItemType } from '@/types';
+import userHasPermission from '@/menu-items/cms-menu-permissionUtils';
 
 function MobileNavBarCMS() {
   const [open, setOpen] = useState(false);
   const t = useTranslations(`Header`);
+
+  const { data: sessionData } = useSession();
+  const userRole = sessionData?.user.role?.name;
+
+  const filteredLinks = pages.children?.filter((link: NavItemType) => {
+    return userHasPermission(link.id, userRole);
+  });
 
 
   return (
@@ -46,8 +56,8 @@ function MobileNavBarCMS() {
       {open && (
         <Box className={'top-18 fixed left-0 z-50 h-auto w-full bg-white '} style={{ maxHeight: '600px', overflowY: 'auto' }}>
           <List>
-            {pages &&
-              pages.children?.map((listItem, index) =>
+            {filteredLinks &&
+              filteredLinks?.map((listItem, index) =>
                 listItem.type === 'collapse' ? (
                   <Accordion className="shadow-none" key={index}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">

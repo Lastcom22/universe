@@ -14,7 +14,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['ViewUser', 'ListUser', 'UserInfo','RoomList', 'FormatRelativeDate', ...Layout.messages];
+Page.messages = ['ViewUser', 'ListUser', 'UserInfo', 'RoomList', 'FormatRelativeDate', ...Layout.messages];
 
 export default Page;
 
@@ -31,8 +31,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       categories: {
         where: {
           active: true
-        },
+        }
       },
+      Comment: {
+        where: {
+          type: 'IDEA'
+        }
+      },
+      HistoricVoted: true,
       ideas: {
         where: {
           active: true
@@ -49,7 +55,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           status: true,
           comments: true,
           tags: true,
-          userInteractions: true,
+          userInteractions: true
         }
       },
       details: true,
@@ -76,7 +82,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               status: true,
               comments: true,
               tags: true,
-              userInteractions: true,
+              userInteractions: true
             }
           }
         }
@@ -89,7 +95,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                 where: {
                   active: true
                 }
-               },
+              },
               details: true
             }
           }
@@ -103,7 +109,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                 where: {
                   active: true
                 }
-               },
+              },
               details: true
             }
           }
@@ -126,25 +132,25 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       user: {
         ...user,
-        categories: user.categories.map((cat)=> ({
-         ...cat,
-         createdAt: cat.createdAt.getTime()
+        categories: user.categories.map((cat) => ({
+          ...cat,
+          createdAt: cat.createdAt.getTime()
         })),
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
 
-        subscriptions: user.subscriptions.map((s) => ({ 
+        subscriptions: user.subscriptions.map((s) => ({
           ...s,
           idea: {
             ...s.idea,
             createdAt: s.idea.createdAt.getTime(),
             category: {
-             ...s.idea.category,
-             createdAt: s.idea.category.createdAt.getTime()
+              ...s.idea.category,
+              createdAt: s.idea.category.createdAt.getTime()
             },
             authors: s.idea.authors.map((a) => ({
-            ...a,
+              ...a,
               emailVerified: a.emailVerified?.getTime() ?? null,
               createdAt: a.createdAt.getTime(),
               updatedAt: a.updatedAt.getTime()
@@ -165,9 +171,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               updatedAt: ui.updatedAt.getTime()
             }))
           }
-         
-         })
-        ),
+        })),
         followers: user.followers.map((f) => ({
           ...f,
           follower: {
@@ -194,12 +198,20 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             updatedAt: f.following.updatedAt.getTime()
           }
         })),
+        Comment: user.Comment.map((com)=> ({
+          ...com,
+          createdAt: com.createdAt.getTime()
+        })),
+        HistoricVoted: user.HistoricVoted.map((voted) => ({
+          ...voted,
+          createdAt: voted.createdAt.getTime()
+        })),
         ideas: user.ideas.map((idea) => ({
           ...idea,
           category: {
             ...idea.category,
             createdAt: idea.category.createdAt.getTime()
-           },
+          },
           authors: idea.authors.map((a) => ({
             ...a,
             emailVerified: a.emailVerified?.getTime() ?? null,
