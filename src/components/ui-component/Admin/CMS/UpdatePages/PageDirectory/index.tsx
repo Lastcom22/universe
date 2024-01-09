@@ -157,7 +157,7 @@ const CreatePageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: {page: pro
         email: emailShow
       })
       .then(() => {
-        router.back();
+        router.push('/admin/cms').catch((err)=> console.log(err));
       })
       .catch((err) => {
         console.log(err);

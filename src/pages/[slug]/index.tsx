@@ -64,7 +64,7 @@ const CmsPage = ({
 
   const handleOpenNewWindow = () => {
     const pageId = page.id ?? '';
-    const newWindow = window.open(`/admin/cms/update/${pageId}`, '_blank', 'noopener');
+    const newWindow = window.open(`/admin/cms/${slug === 'ideation' ? 'edit' : 'update'}/${pageId}`, '_blank', 'noopener');
     if (newWindow) {
       newWindow.opener = null;
     }
@@ -147,7 +147,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  if (!page){
+  if (!page) {
     return {
       redirect: {
         permanent: false,

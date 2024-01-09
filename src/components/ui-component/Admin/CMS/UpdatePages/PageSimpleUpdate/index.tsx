@@ -156,9 +156,7 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
         menu: menuShow,
         email: emailShow
       })
-      .then(() => {
-        router.back();
-      })
+      .then(() =>  router.push('/admin/cms').catch((err)=> console.log(err)))
       .catch((err) => {
         console.log(err);
       });
@@ -206,7 +204,6 @@ const CreatePageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props}
   };
   const ITEM_HEIGHT = 48;
 
-  console.log(languageInputs)
 
   return (
     <>

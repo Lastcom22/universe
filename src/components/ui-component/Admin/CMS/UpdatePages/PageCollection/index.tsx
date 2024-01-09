@@ -164,7 +164,7 @@ const CreatePageCollectionUpdate = ({ getLanguageId, uploadFn, page }: {page: pr
         email: emailShow
       })
       .then(() => {
-        router.back();
+        router.push('/admin/cms').catch((err)=> console.log(err));
       })
       .catch((err) => {
         console.log(err);

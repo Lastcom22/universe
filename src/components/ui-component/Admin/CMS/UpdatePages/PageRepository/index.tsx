@@ -155,7 +155,7 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
         menu: menuShow
       })
       .then(() => {
-        router.back();
+        router.push('/admin/cms').catch((err)=> console.log(err));
       })
       .catch((err) => {
         console.log(err);

@@ -16,6 +16,9 @@ export const cmsMenuItemRouter = createTRPCRouter({
       orderBy: { position: 'asc' },
       include: {
         children: {
+          where: {
+            active: true
+          },
           include: {
             translations: {
               include: {
