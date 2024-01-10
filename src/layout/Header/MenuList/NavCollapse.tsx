@@ -31,7 +31,7 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
     <>
       <ListItemButton onClick={() => setOpen((prev) => !prev)}>
         <ListItemText
-          primary={<Typography>{menu.id && menu.id?.length < 20 ? t(menu.id): menu.title}</Typography>}
+          primary={<Typography className='text-md'>{parentId === 'cms' ? t(menu.id): menu.title}</Typography>}
           secondary={
             menu.caption && (
               <Typography variant="caption" display={'block'} gutterBottom>
@@ -42,7 +42,7 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
         />
         
         <Collapse in={open} timeout="auto" unmountOnExit>
-          <List className='absolute bg-white text-black top-[125%] left-0 shadow-md border-2'
+          <List className='absolute bg-white text-black top-[125%] left-0 shadow-md border-2 p-0 '
             component="div"
             sx={{
               position: 'relative',

@@ -264,10 +264,10 @@ export const ideasRouter = createTRPCRouter({
             }
           }
         }),
-        ctx.prisma.idea.count({
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined
-        })
-      ]);
+      ]).then(([ideas]) => {
+        const filteredIdeas = ideas.filter((idea) => idea.ideaToContest.length <= 0 || idea.ideaToContest.some((contest) => !contest.contest.privateIdeation));
+        return [filteredIdeas, filteredIdeas.length];
+      });
     }),
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null;

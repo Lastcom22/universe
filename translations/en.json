@@ -99,7 +99,24 @@
       "cities": "Cities",
       "tags": "Tags",
       "language": "Languages",
-      "karma": "Karma"
+      "karma": "Karma",
+      "status": "Status",
+      "portal": "Portal",
+      "page": "Pages",
+      "cms-footer-menu": "Footer Menu Items",
+      "accessrequest": "Access Requests",
+      "rooms": "Rooms",
+      "Gbags": "Groups of Bags",
+      "bags": "Bags",
+      "report_type": "Abuse Report Types",
+      "reportedContent": "Reported Content",
+      "csv": "CSV Reports",
+      "notifications": "Notifications",
+      "roles": "Roles",
+      "permissions": "Permissions",
+      "expert-area-forms": "Assessment Questionnaires",
+      "ideaExtraField": "Idea Extra Fields",
+      "userExtraField": "User Extra Fields"
     },
     "ProfileSection": {
       "admin-area": "Admin Area",
@@ -170,7 +187,6 @@
       "textCrad2": "A new contest",
       "titleCard2": "Total Records",
       "CommunityTalent": "Community Talent",
-      "Departament": "Department",
       "city": "City",
       "IndependentTimePeriod": "Independent of the time period",
       "Creativity": "Creativity",
@@ -523,22 +539,6 @@
         "MaximumNumberOfSelections": "Maximum number of selections",
         "position": "Position",
         "save": "Save Changes",
-        "cancel": "Cancel"
-      }
-    },
-    "Departments": {
-      "fieldId": "Id",
-      "fieldTranslations": "Translations",
-      "fieldName": "Name",
-      "fieldCreated": "Created",
-      "fieldLastmodification": "Last modification",
-      "fieldAction": "Actions",
-      "addDepartament": "Add Departments",
-      "createDepartament": {
-        "name": "Name",
-        "country": "Country",
-        "newDepartament": "New Department",
-        "create": "Save Department",
         "cancel": "Cancel"
       }
     },

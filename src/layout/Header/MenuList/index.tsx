@@ -16,7 +16,7 @@ export type FullMenuContent = CmsMenuItemTranslations & {
 export const formatMenuItems = (menuList: (CmsMenuItem & { children?: CmsMenuItem[] | null })[]) => {
   return [
     {
-      id: 'cms',
+      id: 'innovacion',
       type: 'group',
       children: menuList.map((item) => {
         return {
