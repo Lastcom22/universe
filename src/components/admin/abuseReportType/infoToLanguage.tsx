@@ -30,7 +30,7 @@ const AbuseInfo = ({
           manageValues({ langId: language.id, title: val });
         }}
         value={languageInfo?.info.title}
-        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         type="search"
         placeholder={t('description')}
         subtitle={t('SubTitle')}

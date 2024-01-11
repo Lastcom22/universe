@@ -13,11 +13,14 @@ import Link from 'next/link';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { Collapse } from '@mui/material';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import ChipFilter from '../ui-component/ChipFilter';
 
-const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
+const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('RoomList');
+
+  const isAllowed = checkPermission('create_room');
 
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
   const [filter, setFilter] = useState<RoomAccess>();
@@ -53,7 +56,7 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
 
   return (
     <>
-      <div className="sm:ideation-top sm:fixed inset-x-0 z-10 sm:mt-14 w-full sm:bg-neutral-200">
+      <div className="inset-x-0 z-10 w-full sm:ideation-top sm:fixed sm:mt-14 sm:bg-neutral-200">
         <div className="w-10/12 p-2">
           <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
@@ -79,9 +82,11 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
       </div>
       <div className="mt-8 w-full max-w-6xl">
         <div className="flex w-full justify-end">
-          <Link href={'/rooms/create'}>
-            <Button label={t('create_room')} classButton='text-white my-4 ' />
-          </Link>
+          {isAllowed && (
+            <Link href={'/rooms/create'}>
+              <Button label={t('create_room')} classButton="text-white my-4 " />
+            </Link>
+          )}
         </div>
         <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2">
           {rooms.map((room) => {
@@ -140,4 +145,4 @@ const ListRoom = ({ getLanguageId }: WithLanguageProps) => {
   );
 };
 
-export default withLanguage(ListRoom);
+export default withLanguage(withPermission(ListRoom));

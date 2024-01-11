@@ -461,6 +461,9 @@
       "fieldAction": "Actions",
       "addReportType": "Add Abuse Report Type",
       "CreateReportType": {
+        "flashMessage":{
+          "title": "Please review all required fields"
+        },
         "AddAbuseReportType": "Add Abuse Report Type",
         "TypeName": "Type name",
         "Name": "Name",
@@ -1281,6 +1284,7 @@
     "update_room_error": "There was an error update the room, please try again."
   },
   "ViewRoom": {
+    "lastest-ideas": "No results found",
     "room_member_added": "Member has been added",
     "room_left": "You have left the room",
     "sidebar": {
@@ -1301,6 +1305,7 @@
     "error_update_room": "No se ha podido actualizar la sala"
   },
   "RoomList": {
+    "onlyInvited": "By invitation only",
     "create_room": "Create a room",
     "Filter": "by access policies",
     "view_room": "Go to room",

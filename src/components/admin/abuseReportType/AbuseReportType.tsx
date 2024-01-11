@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
 import { useEffect, useMemo, useState } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import { useTranslations } from 'next-intl';
-import { Button, TextField } from '@mui/material';
+import { Button } from '@mui/material';
 import { api } from '@/utils/api';
-import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useRouter } from 'next/router';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
@@ -12,6 +13,7 @@ import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem } from '@mui/material
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import AbuseInfo from './infoToLanguage';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -23,6 +25,8 @@ type LanguageInputInfo = {
 const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLanguageProps) => {
   const languageId = getLanguageId();
 
+  const createAbuseReportType = api.abuseReportType.create.useMutation();
+
   const { data: languageData } = api.language.getAll.useQuery();
 
   const router = useRouter();
@@ -31,6 +35,8 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([]);
 
@@ -48,7 +54,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
     );
   }, [languageData, languageIds]);
 
-  function manageLanguageInputs({ langId, title }: { langId: string; title?: string; }) {
+  function manageLanguageInputs({ langId, title }: { langId: string; title?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
     if (langInputIndex === -1) {
@@ -68,9 +74,40 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
     }
   }
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
+  const OptionsNameType: SelectInput[] = [
+    { text: 'ADVERTISING', value: 'ADVERTISING' },
+    { text: 'COPYRIGHTED MATERIAL', value: 'COPYRIGHTED MATERIAL' },
+    { text: 'FAKE', value: 'FAKE' },
+    { text: 'INAPPROPRIATE CONTENT', value: 'INAPPROPRIATE CONTENT' },
+    { text: 'OFFENSIVE CONTENT', value: 'OFFENSIVE CONTENT' }
+  ];
+
+  const doSave = () => {
+ 
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.title) || !typeName) {
+      setOpenFlash(true);
+      return;
+    }
+
+    createAbuseReportType
+      .mutateAsync({
+        abuseReportTypeInfo: languageInputs,
+        typeName: typeName
+      })
+      .then(() => router.back())
+      .catch((err) => toggleToast(err));
+  };
+
   const removeLanguage = (id: string) => {
     setLanguageIds((prev) => prev.filter((x) => x !== id));
-    setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id))
+    setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
+    setValue(value - 1);
   };
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -89,6 +126,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('AddAbuseReportType')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -100,7 +138,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
                     <div>
                       <span>{lang.name}</span>
                       {lang.id !== languageId ? (
-                        <IconButton onClick={() => removeLanguage(lang.id)}>
+                        <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
                           <ClearIcon sx={{ fontSize: 15 }} />
                         </IconButton>
                       ) : null}
@@ -140,24 +178,28 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
             return (
               <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                 <InputLabel>{lang.name}</InputLabel>
-                <AbuseInfo language={lang} manageValues={manageLanguageInputs} languageInfo={languageInputs.find((x) => x.languageId === lang.id)} />
+                <AbuseInfo
+                  language={lang}
+                  manageValues={manageLanguageInputs}
+                  languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
+                />
               </TabPanel>
             );
           })}
-        <TextField
-          id="outlined-basic"
-          value={typeName}
-          label={t('TypeName')}
-          variant="outlined"
-          className="my-4 w-full"
-          onChange={(ev) => setTypeName(ev.target.value)}
+
+        <SelectWithTitle
+          title={t('TypeName')}
+          required={true}
+          onChange={(val) => {
+            setTypeName(val);
+          }}
+          className="rounded-md border-2 px-4 focus:outline-none "
+          id="contest-select"
+          options={OptionsNameType}
+          containerClassName="border-b"
         />
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            disabled={!typeName || !languageInputs[0]?.info.title}
-            onClick={() => toggleToast('click')}
-            className="border-solid border-blue-400 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={doSave} className="border-solid border-blue-400 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('guard')}
           </Button>
 

@@ -11,16 +11,21 @@ import SidebarIdeaDetail from '@/components/ui-component/SidebarIdeaDetail';
 import IdeaEvaluations from '@/components/ui-component/IdeaEvaluations';
 import { useSession } from 'next-auth/react';
 import useOnMountEffect from '@/hooks/useOnMountEffect';
-import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { useTranslations } from 'next-intl';
 import ViewSimilarsIdeas from '../ui-component/IdeasSimilars';
+import NotAuthorized from '../ui-component/NotAuthorized';
+import { RoleName } from '@prisma/client';
 
-const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
+const DetailIdea = () => {
   const t = useTranslations('DetailIdea');
   const router = useRouter();
   const { data } = useSession();
   const user = data?.user;
+  const userAdmin = user?.role?.name === RoleName.ADMIN;
+
+  const {data: userMe } = api.users.me.useQuery();
+
 
   const idIdea = router.query.id as string;
 
@@ -48,6 +53,14 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
     return null;
   }
 
+  const userExpert = userMe?.categories.some((cat)=> cat.id === ideaData.categoryId)
+
+  const userAutors = ideaData.authors.some((aut)=> aut.id === userMe?.id)
+
+  if(ideaData.ideaToContest && ideaData.ideaToContest.some((cont)=> cont.contest.privateIdeation) && !userExpert && !userAutors && !userAdmin){
+    return <NotAuthorized />
+  }
+
   return (
     <>
       {ideaData.reportDuplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
@@ -65,7 +78,6 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
             idea={ideaData}
             lifeCycleGroup={lifeCycleGroupData ?? []}
             ideaToUser={ideaToUserData ?? undefined}
-            checkPermission={checkPermission}
           />
         </div>
         <div className="mt-2">
@@ -82,4 +94,4 @@ const DetailIdea = ({ checkPermission }: WithPermissionProps) => {
   );
 };
 
-export default withPermission(DetailIdea);
+export default DetailIdea;

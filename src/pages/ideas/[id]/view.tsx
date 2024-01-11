@@ -22,6 +22,7 @@ Page.messages = [
   'IdeaLifeCycle',
   'IdeaEvaluations',
   'IdeaTags',
+  'Unauthorized',
   'IdeaComment',
   'FormatRelativeDate',
   ...Layout.messages

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLightbulb, faUsers, faComment } from '@fortawesome/free-solid-svg-icons';
@@ -54,6 +55,48 @@ const RoomCard = ({ room, invitations, getLanguageId, checkPermission, sendNotif
             .catch((err) => console.log(err))
     }
 
+    const canAccessRoom = () => {
+        if (!userSession) {
+          return false;
+        }
+        const userInRoom = room.users.some((roomUs)=> roomUs.id === userSession.user.id);
+      
+        if (room.access === RoomAccess.DIRECT || isAllowed || userInRoom) {
+            return true;
+        }
+      
+        if (room.access === RoomAccess.PETITION) {
+          return userInRoom;
+        }
+      
+        return false;
+      };
+
+      console.log(petitionButtton)
+      
+      const renderAccessButton = () => {
+        if (canAccessRoom()) {
+          return (
+            <Button
+              classButton="text-white"
+              onClick={() => goToRoom(room.id)}
+              label={t("view_room")}
+            />
+          );
+        } else if (room.access === RoomAccess.PETITION) {
+          return (
+            <Button
+              classButton="text-white"
+              disabled={petitionButtton}
+              onClick={() => void accessPetition(room.id, userSession!.user.id)}
+              label={petitionButtton ? t('requestAlready') : t('requestAccess')}
+            />
+          );
+        } else {
+          return <Button classButton="text-white" disabled={true} label={t('onlyInvited')} />;
+        }
+      };
+
     return (
         <div className="rounded shadow-md bg-white border relative">
             <div className="relative sm:h-48 overflow-hidden bg-cover bg-center">
@@ -82,12 +125,7 @@ const RoomCard = ({ room, invitations, getLanguageId, checkPermission, sendNotif
                         {t('users')} {room.users?.length ?? '0'}
                     </span>
                 </div>
-                {userSession && <div className="text-right">
-                    {room.access === RoomAccess.DIRECT || isAllowed || room.users.map((u) => u.id).includes(userSession.user.id) ?
-                        <Button classButton="text-white" onClick={() => goToRoom(room.id)} label={t("view_room")} />
-                        :
-                        <Button classButton="text-white" disabled={petitionButtton} onClick={() => void accessPetition(room.id, userSession?.user.id)} label={petitionButtton ? t('requestAlready') : t('requestAccess')} />}
-                </div>}
+              {userSession && <div className="text-right">{renderAccessButton()}</div>}
             </div>
         </div>
     )

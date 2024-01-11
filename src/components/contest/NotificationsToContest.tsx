@@ -5,6 +5,7 @@ import parse from 'html-react-parser';
 import { useTranslations } from 'next-intl';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import Link from 'next/link';
+import NotAuthorized from '../ui-component/NotAuthorized';
 
 const ViewNotificationsToContest = ({
   uniqueNotifications,
@@ -22,6 +23,7 @@ const ViewNotificationsToContest = ({
 
   return (
     <>
+    {isAllowed === false && <NotAuthorized />}
       {isAllowed && (
         <>
           <BreadcrumbsIdea id={contestId} name={contestName ?? 'none'} />

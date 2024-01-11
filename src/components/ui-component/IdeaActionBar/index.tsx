@@ -13,7 +13,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
-import { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 
@@ -21,9 +20,8 @@ const IdeaActionBar = ({
   idea,
   ideaToUser,
   callbackUser,
-  checkPermission,
   sendNotifications
-}: { idea: IdeaView; ideaToUser?: IdeaToUserView; callbackUser: () => void } & WithPermissionProps & WithNotificationProps) => {
+}: { idea: IdeaView; ideaToUser?: IdeaToUserView; callbackUser: () => void } & WithNotificationProps) => {
   const router = useRouter();
 
   const t = useTranslations('IdeaDetail');
@@ -98,7 +96,7 @@ const IdeaActionBar = ({
         });
     }
   };
-  const isAllowedToUpdate = checkPermission('update_idea');
+
   return (
     <>
       <div className="fixed bottom-0 right-0 z-20 my-2 -mb-1 flex w-full flex-row justify-center bg-white p-3 max-sm:gap-3 sm:static sm:z-0 sm:mb-2 sm:justify-end sm:bg-transparent sm:p-0">
@@ -112,7 +110,7 @@ const IdeaActionBar = ({
             />
           </Link>
         </Tooltip>
-        {(isAllowedToUpdate || idea.createdById === user?.id) && (
+        {(idea.authors.some((aut)=> aut.id === user?.id)) && (
           <Tooltip title={idea.status?.edit ? t('edit'): t('stateEdit')}>
             <Link href={`${idea.status?.edit ? `/ideas/${idea.id}/update` : '#'}`}>
               <ButtonCircle
