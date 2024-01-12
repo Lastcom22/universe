@@ -11,7 +11,7 @@ export type IdeaLanguageInputInfo = {
     name: string | undefined;
     description: string | undefined;
     link: string | undefined;
-    titleLink: string | undefined;
+    titleLink?: string | undefined;
   };
 };
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });

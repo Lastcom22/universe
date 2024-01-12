@@ -9,7 +9,7 @@ export const abuseReportTypeRouter = createTRPCRouter({
       },
       include: {
         abuseReportTypeInfo: {
-          include:{
+          include: {
             language: true
           }
         }
@@ -18,9 +18,16 @@ export const abuseReportTypeRouter = createTRPCRouter({
   }),
 
   getAbuseReportTypeById: protectedProcedure.input(z.string()).query(({ ctx, input }) => {
-    return ctx.prisma.abuseReportType.findMany({
+    return ctx.prisma.abuseReportType.findFirstOrThrow({
       where: {
         id: input
+      },
+      include: {
+        abuseReportTypeInfo: {
+          include: {
+            language: true
+          }
+        }
       }
     });
   }),
@@ -38,7 +45,8 @@ export const abuseReportTypeRouter = createTRPCRouter({
           })
         )
       })
-    ).mutation(({ ctx, input }) => {
+    )
+    .mutation(({ ctx, input }) => {
       const info = {
         typeName: input.typeName,
         abuseReportTypeInfo: {
@@ -61,44 +69,52 @@ export const abuseReportTypeRouter = createTRPCRouter({
       });
     }),
 
-  update: protectedProcedure
+  Update: protectedProcedure
     .input(
       z.object({
         id: z.string(),
-        typeName: z.string().optional(),
-        abuseReportTypeInfo: z
-          .array(
-            z.object({
-              languageId: z.string(),
-              info: z.object({
-                title: z.string()
-              })
+        typeName: z.string(),
+        abuseReportTypeInfo: z.array(
+          z.object({
+            languageId: z.string(),
+            info: z.object({
+              title: z.string().optional()
             })
-          )
-          .optional()
+          })
+        )
       })
     )
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.abuseReportType.update({
-        where: { id: input.id },
-        data: {
-          typeName: input.typeName
-        },
-        include: {
-          abuseReportTypeInfo: true
-        }
+    .mutation(async ({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        await tx.abuseReportTypeToLanguage.deleteMany({ where: { abuseReportTypeId: input.id } });
+
+        await tx.abuseReportType.update({
+          where: {
+            id: input.id
+          },
+          data: {
+            typeName: input.typeName,
+            abuseReportTypeInfo: {
+              createMany: {
+                data: input.abuseReportTypeInfo.map((i) => {
+                  return {
+                    title: i.info.title ?? '',
+                    languageId: i.languageId
+                  };
+                })
+              }
+            }
+          }
+        });
       });
     }),
 
-  delete: protectedProcedure
-    .input(
-      z.object({
-        id: z.string()
-      })
-    )
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.abuseReportType.delete({
-        where: { id: input.id }
-      });
-    })
+  delete: protectedProcedure.input(z.string()).mutation(({ ctx, input }) => {
+    return ctx.prisma.abuseReportType.update({
+      where: { id: input },
+      data: {
+        active: false
+      }
+    });
+  })
 });

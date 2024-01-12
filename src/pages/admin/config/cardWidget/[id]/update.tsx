@@ -4,7 +4,7 @@ import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '../../..';
-import UpdateItemCardWidget from '@/components/ui-component/Admin/CMS/CardWidget/updateItem/update';
+import UpdateItemCardWidget from '@/components/ui-component/Admin/CMS/CardWidget/create/Update';
 import { prisma } from '@/server/db';
 import type { Language, cardWidget, translationsCardWidget } from '@prisma/client';
 

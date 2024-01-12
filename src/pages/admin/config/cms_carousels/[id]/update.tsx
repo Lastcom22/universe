@@ -4,7 +4,7 @@ import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '../../..';
-import UpdateItems from '@/components/ui-component/Admin/CMS/Carrousel/updateItems/update';
+import UpdateItems from '@/components/ui-component/Admin/CMS/Carrousel/CreateItems/Update';
 import { prisma } from '@/server/db';
 import type { CarouselToTranslation, Language, cms_carousels } from '@prisma/client';
 

@@ -84,6 +84,8 @@ model User {
 
   objectLogs       ObjectLog[]
   AbuseReport      AbuseReport[]
+  ManagedAbuseRepot  AbuseReport[]   @relation("ManagedAbuseRepot")
+  userReport       AbuseReport[]   @relation("userReport")
 }
 
 model Follows {
@@ -614,11 +616,24 @@ enum TypeItemReport {
   USER
 }
 
+enum StatusItemReport {
+   DENOUNCED
+   IGNORED
+   DELETE
+}
+
+
 model AbuseReport {
   id                  String @id @default(cuid())
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @default(now()) @updatedAt
   type                TypeItemReport
+  status              StatusItemReport @default(DENOUNCED)
+
+  Managed             Boolean    @default(false)
+
+  ManagedId           String?
+  ManagedBy           User?   @relation("ManagedAbuseRepot", fields: [ManagedId], references: [id])
 
   abuseReportTypeId   String
   abuseReportType     AbuseReportType @relation(fields: [abuseReportTypeId], references: [id])
@@ -633,7 +648,10 @@ model AbuseReport {
   userId              String? 
   User                User?   @relation(fields: [userId], references: [id])
 
-  active      Boolean    @default(true)
+  active              Boolean    @default(true)
+  userReportId        String?
+  userReport          User?   @relation("userReport", fields: [userReportId], references: [id])
+         
 }
 
 model AbuseReportType {

@@ -8,25 +8,29 @@ import React, { type ReactElement } from 'react';
 import Admin from '../../';
 import { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
 import { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
-import CreatePageCollectionUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageCollection';
-import CreatePageDirectoryUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageDirectory';
-import CreatePageSimpleUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageSimpleUpdate';
-import RepositoryUpdate from '@/components/ui-component/Admin/CMS/UpdatePages/PageRepository';
-import type{ ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
-import {type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
+import PageSimpleUpdate from '@/components/admin/cms/pageSimple/UpdatePage';
+import type { ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
+import { type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
+import PageCollectionUpdate from '@/components/admin/cms/pageCollection/UpdatePage';
+import RepositoryUpdate from '@/components/admin/cms/pageRepository/UpdataPage';
+import PageDirectoryUpdate from '@/components/admin/cms/PageDirectory/UpdatePage';
 
 const UpdatePage = ({
   page
 }: {
-  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[];  directory: (Directory & {directoryPage: Page & {pageInfo: (pageToLanguage & { language: Language })[]}} )[]} & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
+  page: Page & {
+    widgets: WidgetType[];
+    pageInfo: (pageToLanguage & { language: Language })[];
+    directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
+  } & Repository &
+    ItemCollection & { categories: FullRepositoryCategory[] };
 }) => {
-
   return (
     <>
-        {page.type === 'COLLECTION' && <CreatePageCollectionUpdate page={page} />}
-        {page.type === 'DIRECTORY' && <CreatePageDirectoryUpdate page={page}  />}
-        {page.type === 'SIMPLE' && <CreatePageSimpleUpdate page={page}/>}
-        {page.type === 'REPOSITORY' && <RepositoryUpdate page={page}/>}
+      {page.type === 'COLLECTION' && <PageCollectionUpdate page={page} />}
+      {page.type === 'DIRECTORY' && <PageDirectoryUpdate page={page} />}
+      {page.type === 'SIMPLE' && <PageSimpleUpdate page={page} />}
+      {page.type === 'REPOSITORY' && <RepositoryUpdate page={page} />}
     </>
   );
 };
@@ -35,7 +39,11 @@ export default UpdatePage;
 
 UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 UpdatePage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -62,7 +70,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       PagesCollectionItems: {
-        include:{
+        include: {
           attachments: true,
           translations: true
         }
@@ -77,7 +85,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           attachments: true,
           translations: true
         }
-      },
+      }
     }
   });
 
@@ -111,16 +119,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       directoryPage: {
         ...item.directoryPage,
         createdAt: formatter.format(item.directoryPage.createdAt),
-        updatedAt: formatter.format(item.directoryPage.updatedAt),
+        updatedAt: formatter.format(item.directoryPage.updatedAt)
       }
     }))
-
   };
 
   return {
     props: {
       messages,
-      page: formattedPage,
+      page: formattedPage
     }
   };
 }

@@ -276,9 +276,9 @@ export const ideasRouter = createTRPCRouter({
       ]).then(([ideas]) => {
         const filteredIdeas = ideas.filter((idea) => idea.ideaToContest.length <= 0 || idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) || idea.authors.some((aut)=> aut.id === userData.id ) || userData.categories.some((cat)=> cat.id === idea.categoryId));
        if (userAdmin){
-        return [ideas, ideas.length]
+        return [ideas, ideas.length] as const
        }else {
-        return [filteredIdeas, filteredIdeas.length];
+        return [filteredIdeas, filteredIdeas.length] as const;
        }
       });
     }),

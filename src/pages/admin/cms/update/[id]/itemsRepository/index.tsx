@@ -14,8 +14,8 @@ import type {
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../../..';
-import UpdateItemArchiveRepository from '@/components/ui-component/Admin/CMS/UpdateItems/Repository/ArchiveItem/archive';
-import UpdateItemLinkRepository from '@/components/ui-component/Admin/CMS/UpdateItems/Repository/LinkItem/linkItem';
+import UpdateItemArchiveRepository from '@/components/admin/cms/pageRepository/AddItems/itemArchive/UpdateArchive';
+import UpdateItemLinkRepository from '@/components/admin/cms/pageRepository/AddItems/addLink/UpdateLink';
 
 const UpdatePage = ({
   items

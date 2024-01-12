@@ -459,7 +459,20 @@
       "fieldCreated": "Created",
       "fieldLastmodification": "Last modification",
       "fieldAction": "Actions",
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete",
       "addReportType": "Add Abuse Report Type",
+      "viewContent": {
+       "detailsView": "ABUSE REPORT TYPE DETAILS",
+       "TypeName": "Type Name",
+       "Translations":"Translations",
+       "details": "Details",
+       "title": "Name",
+       "createArt":"Creation date",
+       "updateArt":"Modification Date"
+
+      },
       "CreateReportType": {
         "flashMessage":{
           "title": "Please review all required fields"
@@ -627,6 +640,9 @@
     }
   },
   "AbuseReport": {
+    "flashMessage": {
+      "title": "Your idea cannot be published. Please check all required fields!"
+    },
     "title": "Report as Inappropriate",
     "description": "Select the type of misuse you have detected and briefly explain why you think it is inappropriate.",
     "type": "Type",
