@@ -66,17 +66,19 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
       />
       <div className="mt-10">
         <div className="flex flex-row">
-            <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
+          <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
             <Link href={`../../users/${comment?.user?.id}/view`}>
               <NameWithInitial onlyInitial name={comment?.user?.name ?? ''} classSize="w-16 h-16 p-4" />
-              </Link>
-            </div>
+            </Link>
+          </div>
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
             <div className="mb-2 flex flex-row">
               <Link href={`../../users/${comment?.user?.id}/view`}>
                 <div className="items-start text-secondary">{comment?.user?.name}</div>
               </Link>
-              <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">{FormatRelativeDate(comment?.createdAt as unknown as string, t)}</div>
+              <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">
+                {FormatRelativeDate(comment?.createdAt as unknown as string, t)}
+              </div>
             </div>
             <hr />
             <div className="mt-2">
@@ -95,7 +97,9 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
               </p>
               <p className="hover:cursor-pointer">
                 {comment.userId !== user?.id && (
-                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
+                  <Link href={`../../comments/${comment?.id}/abuseReport`}>
+                    <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
+                  </Link>
                 )}
               </p>
             </div>

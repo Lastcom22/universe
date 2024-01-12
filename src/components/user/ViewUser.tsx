@@ -10,11 +10,12 @@ import UserTabs from '@/components/ui-component/UserTabs';
 import type { Idea, IdeaSubscription, Room, User, Category, UserDetails, HistoricVoted, Comment } from '@prisma/client';
 import { type IdeaView } from '../ui-component/Idea';
 import React from 'react';
+import Link from 'next/link';
 
 export type FullUser = User & {
   subscriptions: (IdeaSubscription & { idea: Idea })[];
   ideas: IdeaView[];
-  HistoricVoted: HistoricVoted[]; 
+  HistoricVoted: HistoricVoted[];
   rooms: Room[];
   categories: Category[];
   followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
@@ -42,10 +43,12 @@ const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) 
         <div>{user && <UserInfo user={user} />}</div>
         {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
         <div className="mt-5">{user && <UserStats user={user} />}</div>
-        <div className="mt-2 flex justify-end text-xs hover:text-secondary">
-          {t('report')}
-          <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className="ml-1 pt-1" />
-        </div>
+        <Link href={`../../users/${user?.id}/abuseReport`}>
+          <div className="mt-2 flex justify-end text-xs hover:text-secondary">
+            {t('report')}
+            <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className="ml-1 pt-1" />
+          </div>
+        </Link>
         <div className="mt-20 rounded-t">
           {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
         </div>
