@@ -84,8 +84,11 @@ model User {
 
   objectLogs       ObjectLog[]
   AbuseReport      AbuseReport[]
+
   ManagedAbuseRepot  AbuseReport[]   @relation("ManagedAbuseRepot")
-  userReport       AbuseReport[]   @relation("userReport")
+
+
+  userReport       Complaints[]   @relation("userReport")
 }
 
 model Follows {
@@ -625,8 +628,6 @@ enum StatusItemReport {
 
 model AbuseReport {
   id                  String @id @default(cuid())
-  createdAt           DateTime  @default(now())
-  updatedAt           DateTime  @default(now()) @updatedAt
   type                TypeItemReport
   status              StatusItemReport @default(DENOUNCED)
 
@@ -634,10 +635,6 @@ model AbuseReport {
 
   ManagedId           String?
   ManagedBy           User?   @relation("ManagedAbuseRepot", fields: [ManagedId], references: [id])
-
-  abuseReportTypeId   String
-  abuseReportType     AbuseReportType @relation(fields: [abuseReportTypeId], references: [id])
-  reason              String
 
   ideaId              String?
   idea                Idea?   @relation(fields: [ideaId], references: [id])
@@ -649,16 +646,36 @@ model AbuseReport {
   User                User?   @relation(fields: [userId], references: [id])
 
   active              Boolean    @default(true)
+
+  Complaints          Complaints[]
+         
+}
+
+model Complaints {
+  id  String @id @default(cuid())
+
+  abuseReportTypeId   String
+  abuseReportType     AbuseReportType @relation(fields: [abuseReportTypeId], references: [id])
+
+  reason              String
+
   userReportId        String?
   userReport          User?   @relation("userReport", fields: [userReportId], references: [id])
-         
+
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @default(now()) @updatedAt
+
+  active              Boolean    @default(true)
+
+  abuseReportId       String
+  abuseReport         AbuseReport  @relation(fields: [abuseReportId], references: [id])
 }
 
 model AbuseReportType {
   id          String @id @default(cuid())
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @default(now()) @updatedAt
-  abuseReport AbuseReport[]
+  Complaints  Complaints[]
   typeName    String 
 
   abuseReportTypeInfo AbuseReportTypeToLanguage[]

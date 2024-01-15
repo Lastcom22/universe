@@ -94,7 +94,6 @@ const AdminIdeas = ({ ideas }: { ideas: FullIdea[] }) => {
       field: 'state',
       headerClassName: 'text-blue-500',
       headerName: tstatus,
-      filterable: false,
       pinnable: true,
       type: 'singleSelect',
       valueOptions() {

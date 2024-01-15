@@ -449,7 +449,31 @@
       "fieldManaged": "Managed by",
       "fieldReason": "Reason for removal",
       "fieldComplaints": "Complaints",
-      "fieldAction": "Actions"
+      "fieldAction": "Actions",
+      "comment":"Comment",
+      "idea": "Idea",
+      "user":"User",
+      "DELETE": "Delete",
+      "IGNORED": "Ignored",
+      "DENOUNCED": "Denounced",
+      "delete":"Remove reported content",
+      "userBlock": "Block user",
+      "view":"View",
+      "ignore": "Ignorar denuncia",
+      "confirmed": "Are you sure to perform this action?",
+      "Pending": "Pending",
+      "Reviewed": "Reviewed",
+      "viewComplaints": {
+        "title": "Content Complaint",
+        "element": "REPORTED ELEMENT",
+        "type": "Type:",
+        "status": "Status:",
+        "managedBy": "Managed by:",
+        "typeTab": "Complaint Type",
+        "reason": "Reason",
+        "userReport": "Reporting User",
+        "createdAt": "Creation Date"
+      }
     },
     "AbuseReportTypes": {
       "fieldId": "Id",
@@ -678,7 +702,8 @@
   },
   "DetailIdea": {
     "duplicate": "This idea has been marked as duplicate content. Our editors will review your content to see if it really is duplicated.",
-    "createSuccess": "Your idea has been successfully created."
+    "createSuccess": "Your idea has been successfully created.",
+    "reportAbuse": "This page has been flagged as inappropriate. Our editors will review its content to see if it should be removed. Learn more"
   },
   "CreateIdea": {
     "flashMessage": {

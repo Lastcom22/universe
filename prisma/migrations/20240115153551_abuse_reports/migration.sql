@@ -7,21 +7,30 @@ CREATE TYPE "StatusItemReport" AS ENUM ('DENOUNCED', 'IGNORED', 'DELETE');
 -- CreateTable
 CREATE TABLE "AbuseReport" (
     "id" TEXT NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "type" "TypeItemReport" NOT NULL,
     "status" "StatusItemReport" NOT NULL DEFAULT 'DENOUNCED',
     "Managed" BOOLEAN NOT NULL DEFAULT false,
     "ManagedId" TEXT,
-    "abuseReportTypeId" TEXT NOT NULL,
-    "reason" TEXT NOT NULL,
     "ideaId" TEXT,
     "commentId" TEXT,
     "userId" TEXT,
     "active" BOOLEAN NOT NULL DEFAULT true,
-    "userReportId" TEXT,
 
     CONSTRAINT "AbuseReport_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Complaints" (
+    "id" TEXT NOT NULL,
+    "abuseReportTypeId" TEXT NOT NULL,
+    "reason" TEXT NOT NULL,
+    "userReportId" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "active" BOOLEAN NOT NULL DEFAULT true,
+    "abuseReportId" TEXT NOT NULL,
+
+    CONSTRAINT "Complaints_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -49,9 +58,6 @@ CREATE TABLE "AbuseReportTypeToLanguage" (
 ALTER TABLE "AbuseReport" ADD CONSTRAINT "AbuseReport_ManagedId_fkey" FOREIGN KEY ("ManagedId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "AbuseReport" ADD CONSTRAINT "AbuseReport_abuseReportTypeId_fkey" FOREIGN KEY ("abuseReportTypeId") REFERENCES "AbuseReportType"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE "AbuseReport" ADD CONSTRAINT "AbuseReport_ideaId_fkey" FOREIGN KEY ("ideaId") REFERENCES "Idea"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -61,7 +67,13 @@ ALTER TABLE "AbuseReport" ADD CONSTRAINT "AbuseReport_commentId_fkey" FOREIGN KE
 ALTER TABLE "AbuseReport" ADD CONSTRAINT "AbuseReport_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "AbuseReport" ADD CONSTRAINT "AbuseReport_userReportId_fkey" FOREIGN KEY ("userReportId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Complaints" ADD CONSTRAINT "Complaints_abuseReportTypeId_fkey" FOREIGN KEY ("abuseReportTypeId") REFERENCES "AbuseReportType"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Complaints" ADD CONSTRAINT "Complaints_userReportId_fkey" FOREIGN KEY ("userReportId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Complaints" ADD CONSTRAINT "Complaints_abuseReportId_fkey" FOREIGN KEY ("abuseReportId") REFERENCES "AbuseReport"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "AbuseReportTypeToLanguage" ADD CONSTRAINT "AbuseReportTypeToLanguage_abuseReportTypeId_fkey" FOREIGN KEY ("abuseReportTypeId") REFERENCES "AbuseReportType"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

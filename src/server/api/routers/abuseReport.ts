@@ -1,14 +1,32 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
-import { TypeItemReport } from '@prisma/client';
+import { StatusItemReport, TypeItemReport } from '@prisma/client';
 
 export const abuseReportRouter = createTRPCRouter({
+  getAll: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.abuseReport.findMany({
+      where: {
+        active: true
+      },
+      include: {
+        ManagedBy: true,
+        Comment: true,
+        idea: {
+          include: {
+            ideaInfo: {
+              include: {
+                language: true
+              }
+            }
+          }
+        },
+        User: true,
+        Complaints: true
+      }
+    });
+  }),
 
-
-
-
-
-    create: protectedProcedure
+  create: protectedProcedure
     .input(
       z.object({
         type: z.enum([TypeItemReport.COMMENT, TypeItemReport.IDEA, TypeItemReport.USER]),
@@ -17,26 +35,61 @@ export const abuseReportRouter = createTRPCRouter({
         reason: z.string()
       })
     )
-    .mutation(({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       const objectIdField = {
         [TypeItemReport.IDEA]: 'ideaId',
         [TypeItemReport.USER]: 'userId',
-        [TypeItemReport.COMMENT]: 'commentId',
+        [TypeItemReport.COMMENT]: 'commentId'
       }[input.type];
-  
+
       if (!objectIdField) {
         throw new Error('Tipo de informe no válido');
       }
-  
-      return ctx.prisma.abuseReport.create({
-        data: {
-          type: input.type,
-          reason: input.reason,
-          abuseReportTypeId: input.idAbuseReportType,
+
+      const oldAbuseReport = await ctx.prisma.abuseReport.findFirst({
+        where: {
           [objectIdField]: input.objectId,
-          userReportId: ctx.session.user.id
+          Managed: false
         }
       });
+
+      if (oldAbuseReport) {
+        return ctx.prisma.complaints.create({
+          data: {
+            reason: input.reason,
+            abuseReportId: oldAbuseReport.id,
+            abuseReportTypeId: input.idAbuseReportType,
+            userReportId: ctx.session.user.id
+          }
+        });
+      } else {
+        return ctx.prisma.abuseReport.create({
+          data: {
+            type: input.type,
+            [objectIdField]: input.objectId,
+            Complaints: {
+              create: {
+                reason: input.reason,
+                abuseReportTypeId: input.idAbuseReportType,
+                userReportId: ctx.session.user.id
+              }
+            }
+          }
+        });
+      }
     }),
-  
+  manager: protectedProcedure
+    .input(z.object({ id: z.string(), status: z.enum([StatusItemReport.DELETE, StatusItemReport.IGNORED]) }))
+    .mutation(async ({ ctx, input }) => {
+      return ctx.prisma.abuseReport.update({
+        where: {
+          id: input.id
+        },
+        data: {
+          ManagedId: ctx.session.user.id,
+          Managed: true,
+          status: input.status
+        }
+      });
+    })
 });

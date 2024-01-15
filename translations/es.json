@@ -225,7 +225,31 @@
       "fieldManaged": "Gestionada por",
       "fieldReason": "Motivo de eliminación",
       "fieldComplaints": "Denuncias",
-      "fieldAction": "Acciones"
+      "fieldAction": "Acciones",
+      "comment":"Comentario",
+      "idea": "Idea",
+      "user":"Usuario",
+      "DELETE": "Borrado",
+      "IGNORED": "Ignorado",
+      "DENOUNCED": "Denunciado",
+      "delete": "Eliminar contenido reportado",
+      "userBlock": "Bloquear usuario",
+      "view":"Ver",
+      "ignore": "Ignore complaint",
+      "confirmed": "¿Estás seguro de realizar esta acción?",
+      "Pending": "Pendientes",
+      "Reviewed": "Revisadas",
+      "viewComplaints": {
+        "title": "Denuncia de contenido",
+        "element": "ELEMENTO DENUNCIADO",
+        "type":"Tipo:",
+        "status":"Estado:",
+        "managedBy": "Gestionada por:",
+        "typeTab": "Tipo de denuncia",
+        "reason": "Razon",
+        "userReport": "Usuario que denuncia",
+        "createdAt":"Fecha de creación"
+      }
     },
     "AbuseReportTypes": {
       "fieldId": "Id",
@@ -451,7 +475,8 @@
   },
   "DetailIdea": {
     "duplicate": "Esta idea ha sido marcada como contenido duplicado. Nuestros editores revisarán su contenido para ver si realmente está duplicado.",
-    "createSuccess": "Tu idea se ha creado correctamente."
+    "createSuccess": "Tu idea se ha creado correctamente.",
+    "reportAbuse": " Esta página ha sido marcada como inapropiada. Nuestros editores revisarán su contenido para ver si debe eliminarse. Más información"
   },
   "CreateIdea": {
     "flashMessage": {

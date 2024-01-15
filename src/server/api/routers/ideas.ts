@@ -444,6 +444,7 @@ export const ideasRouter = createTRPCRouter({
             }
           }
         },
+        AbuseReport: true,
         category: true,
         status: true,
         comments: {

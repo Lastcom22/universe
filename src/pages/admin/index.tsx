@@ -60,7 +60,7 @@ const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   );
 };
 
-const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo }) => {
+const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo; reportAbuse: AbuseReport }) => {
   const t = useTranslations("Admin")
   const items = [
     {
@@ -102,9 +102,9 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: Ideas
       link: '/admin/reported',
       icon: <FontAwesomeIcon icon={faExclamationTriangle as IconProp} />,
       info: [
-        { label: t('reported.pending'), value: 24 },
-        { label: t('reported.reviewed'), value: 22 },
-        { label: t('reported.duplicated'), value: 2 }
+        { label: t('reported.pending'), link: "/admin/config/reportedContent", value: reportAbuse.pending ?? 0 },
+        { label: t('reported.reviewed'), link: "/admin/config/reportedContent?reviewed=true", value: reportAbuse.managed ?? 0 },
+        { label: t('reported.duplicated'), link: "/admin/expert-area?search=true", value: reportAbuse.duplicate ?? 0 }
       ]
     },
     {
@@ -132,6 +132,12 @@ interface IdeasInfo {
   deleted: number;
   promising: number;
 }
+
+interface AbuseReport {
+  managed: number,
+  pending: number,
+  duplicate: number,
+}
 interface UserInfo {
   total: number;
   confirmed: number;
@@ -147,11 +153,11 @@ interface CommentInfo {
   inIdeas: number;
 }
 
-const Admin = ({ ideasInfo, userInfo, commentInfo }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo }) => {
+const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo; reportAbuse: AbuseReport }) => {
 
   return (
     <>
-      <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} />
+      <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} reportAbuse={reportAbuse} />
     </>
   );
 };
@@ -168,6 +174,25 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59');
 
   const messages = await getUserLocaleMessages(context, Admin.messages);
+
+  const abuseReportManaged =  await prisma.abuseReport.count({
+    where: {
+      Managed: true
+    }
+  })
+
+  const abuseReportPending =  await prisma.abuseReport.count({
+    where: {
+      Managed: false
+    }
+  })
+
+  const ideasReportDuplicate = await prisma.idea.count({
+    where: {
+      active: true,
+      reportDuplicate: true
+    }
+  })
 
   const ideas = await prisma.idea.groupBy({
     by: ['state'],
@@ -210,6 +235,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const reportAbuse = {
+    managed: abuseReportManaged,
+    pending: abuseReportPending,
+    duplicate: ideasReportDuplicate,
+  }
+
   const userInfo = {
     confirmed: confirmedUsersCount,
     noConfirmed: unconfirmedUsersCount,
@@ -231,7 +262,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       ideasInfo,
-      userInfo
+      userInfo,
+      reportAbuse
     }
   };
 }

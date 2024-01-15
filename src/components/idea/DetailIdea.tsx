@@ -65,6 +65,7 @@ const DetailIdea = () => {
     <>
       {ideaData.reportDuplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
       {ideaData.totalViews === 1 ? <FlashMessage open={true} severity="success" title={t('createSuccess')} /> : ''}
+      {ideaData.AbuseReport?.some((abuse)=> abuse.status !== 'IGNORED') ? <FlashMessage open={true} severity="warning" title={t('reportAbuse')} /> : ''}
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />
         <div className="mb-24 flex flex-col sm:flex-row">
