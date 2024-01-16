@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
+// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useTranslations } from 'next-intl';
@@ -19,7 +20,7 @@ import ListIdeas from '../idea/ideaExpert';
 import FlashMessage from '@/utils/flash-messages/messages';
 import CardEvaluate from '../ui-component/CardSummaryIdeas/CardEvaluate';
 
-const ExpertArea = ({ }: WithPermissionProps) => {
+const ExpertArea = ({}: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
 
   const router = useRouter();
@@ -45,7 +46,9 @@ const ExpertArea = ({ }: WithPermissionProps) => {
   const { data: ideaToUserData, isLoading: interactionsIsLoading } = api.comment.getAll.useQuery();
   const lastIdeaToUser = ideaToUserData?.filter((itu) => itu.createdAt > pastDate);
 
-  const { lifecycles, lastIdeas } = ideasData?.[0].reduce(
+  if (!ideasData) return <>....</>;
+
+  const { lifecycles, lastIdeas } = ideasData[0]?.reduce(
     (acc, idea: IdeaView) => {
       return {
         // get lifecycles ideas
@@ -64,7 +67,6 @@ const ExpertArea = ({ }: WithPermissionProps) => {
 
   const ideasWithIteractions = lastIdeas?.filter((idea: IdeaView) => lastIdeaToUser?.find((itu) => itu.idea.id === idea.id));
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call
   //const ideasUserCategory = ideasData?.[0].filter((idea: IdeaView) => userData?.categories?.find((category) => category.id === idea.categoryId));
 
   const labels = Array.from(new Set(lifecycles));
@@ -100,11 +102,11 @@ const ExpertArea = ({ }: WithPermissionProps) => {
     ]
   };
 
-  const RouterRedirect = () =>{
+  const RouterRedirect = () => {
     router.push({ pathname: '/admin/expert-area', query: { search: 'true' } }).catch((err) => console.log(err));
-  }
-  const countIdeasReport = ideasData?.[0].filter((x)=> x.reportDuplicate).length ?? 0
-  
+  };
+  const countIdeasReport = ideasData[0]?.filter((x) => x.reportDuplicate).length ?? 0;
+
   if (ideasIsLoading || lifeCycleIsLoading || lifeCycleHistoricIsLoading || commentsIsLoading || interactionsIsLoading) {
     return <Loader />;
   }
@@ -118,10 +120,10 @@ const ExpertArea = ({ }: WithPermissionProps) => {
               <div>
                 <Bar options={options} data={data} />
               </div>
-              <div className="mt-5 flex">
-                {lifeCycleData?.map((lifecycle) => {
-                  return <CardCountIdeaStatus key={lifecycle.id} numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />;
-                })}
+              <div className="grid sm:grid-cols-4 gap-3">
+                {lifeCycleData?.map((lifecycle) => (
+                  <CardCountIdeaStatus key={lifecycle.id} numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />
+                ))}
               </div>
               <div className="mt-4 flex w-full justify-end p-3">
                 <Button
@@ -140,13 +142,12 @@ const ExpertArea = ({ }: WithPermissionProps) => {
               num={countIdeasReport}
               texBtn={t('ViewIdeasRepor')}
               textDes={t('TextIdeasReport')}
-
             />
-            </div>
-          <div className="my-5 ml-2">
-            <Typography variant='h6'>{t("txtInfoIdea")}</Typography>
           </div>
-          <div className="flex w-full max-w-6xl flex-row">
+          <div className="my-5 ml-2">
+            <Typography variant="h6">{t('txtInfoIdea')}</Typography>
+          </div>
+          <div className=" w-full max-w-6xl grid sm:grid-cols-4 gap-3">
             <CardSummaryIdeas
               icon={faCertificate as IconProp}
               numElements={lastIdeas?.length}
@@ -187,11 +188,11 @@ const ExpertArea = ({ }: WithPermissionProps) => {
             />
           </div>
           <div className="my-5 ml-2">
-            <Typography variant='h6'>{t("secctionIdea")}</Typography>
+            <Typography variant="h6">{t('secctionIdea')}</Typography>
           </div>
-          <div className='my-6 border-solid rounded-lg p-4'>
-            <FlashMessage open={true} severity='info' title={t("flashMessageExpert")}/>
-            <ListIdeas expert={true}/>
+          <div className="my-6 rounded-lg border-solid p-4">
+            <FlashMessage open={true} severity="info" title={t('flashMessageExpert')} />
+            <ListIdeas expert={true} />
           </div>
         </>
       )}

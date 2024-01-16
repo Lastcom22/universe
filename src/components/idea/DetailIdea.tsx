@@ -69,7 +69,7 @@ const DetailIdea = () => {
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />
         <div className="mb-24 flex flex-col sm:flex-row">
-          <IdeaDetail idea={ideaData} />
+          <IdeaDetail idea={ideaData} userMeId={user?.id}/>
           <SidebarIdeaDetail
             callback={() => {
               refetchUser().catch((err) => {

@@ -1384,6 +1384,7 @@
     "flashMessageExpert": "En esta sección puedes ver todas las ideas pertenecientes a tu área de experto. Se muestra por fecha de creación pero puedes utilizar las opciones de ordenación para filtrarlas."
   },
   "ViewUser": {
+    "reportAbuse": " Esta página ha sido marcada como inapropiada. Nuestros editores revisarán su contenido para ver si debe eliminarse. Más información",
     "points": "Tus puntos",
     "views": "Vistas",
     "comments": "Comentarios",
@@ -1874,8 +1875,8 @@
     "comments": {
       "comments": "Comentarios",
       "total": "Comentarios totales",
-      "in_users": "Comentarios publicados en perfiles de usuarios",
-      "in_ideas": "Comentarios publicados en ideas"
+      "contribute": "Comentarios de Contribucion",
+      "commentIdea": "Comentarios en ideas"
     },
     "reported": {
       "reported": "Contenido denunciado",

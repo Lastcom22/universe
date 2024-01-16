@@ -17,8 +17,7 @@ interface Props {
   width?: boolean;
 }
 
-const IdeaLifeCycle = ({ currentCycle, groupCycles, image, detailView, size, avatarSize, statusSize, width }: Props) => {
-  console.log(statusSize);
+const IdeaLifeCycle = ({ currentCycle, groupCycles, image, detailView, size, avatarSize, width }: Props) => {
   return (
     <div className="my-3 flex items-center justify-between">
       <div className={`${width ? 'sm:w-1/4' : 'w-2/4'} ${detailView ? 'mr-3' : ''}`}>

@@ -9,7 +9,7 @@ const CardCountIdeaStatus  = ({ lifecycle, numIdeas }: { lifecycle: LifeCycle, n
   const image = lifecycle.image;
   
   return (
-    <div key={`lf-${lifecycle.id}`} className="m-1 flex w-1/4 flex-row rounded border bg-white py-3 shadow-md">
+    <div key={`lf-${lifecycle.id}`} className="m-1 flex w-full flex-row rounded border bg-white py-3 shadow-md">
       <div className="m-2">
       <div className={`w-2/4' 'mr-3`}>
         <div className={`h-8 w-8 py-2`}>

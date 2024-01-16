@@ -93,13 +93,13 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ide
       icon: <FontAwesomeIcon icon={faComment as IconProp} />,
       info: [
         { label: t('comments.total'), value: commentInfo?.total ?? 0 },
-        { label: t('comments.in_users'), value: commentInfo?.inUser ?? 0 },
-        { label: t('comments.in_ideas'), value: commentInfo?.inIdeas ?? 0 }
+        { label: t('comments.contribute'), value: commentInfo?.contribution ?? 0 },
+        { label: t('comments.commentIdea'), value: commentInfo?.comentIdea ?? 0 }
       ]
     },
     {
       title: t('reported.reported'),
-      link: '/admin/reported',
+      link: '/admin/config/reportedContent',
       icon: <FontAwesomeIcon icon={faExclamationTriangle as IconProp} />,
       info: [
         { label: t('reported.pending'), link: "/admin/config/reportedContent", value: reportAbuse.pending ?? 0 },
@@ -149,8 +149,8 @@ interface UserInfo {
 
 interface CommentInfo {
   total: number;
-  inUser: number;
-  inIdeas: number;
+  contribution: number;
+  comentIdea: number;
 }
 
 const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo; reportAbuse: AbuseReport }) => {
@@ -235,6 +235,36 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const totalComments = await prisma.comment.count({
+    where: {
+      active: true,
+      type: 'IDEA',
+    }
+  })
+
+  const contribution = await prisma.comment.count({
+    where: {
+      active: true,
+      type: 'IDEA',
+      isContribution: true
+    }
+  })
+
+  const comentIdea = await prisma.comment.count({
+    where: {
+      active: true,
+      type: 'IDEA',
+      isContribution: false
+    }
+  })
+
+  const commentInfo = {
+    contribution: contribution,
+    total: totalComments,
+    comentIdea: comentIdea
+    
+  }
+
   const reportAbuse = {
     managed: abuseReportManaged,
     pending: abuseReportPending,
@@ -263,7 +293,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       ideasInfo,
       userInfo,
-      reportAbuse
+      reportAbuse,
+      commentInfo
     }
   };
 }

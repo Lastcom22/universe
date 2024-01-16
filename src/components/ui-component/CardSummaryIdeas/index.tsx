@@ -25,7 +25,7 @@ const CardSummaryIdeas = ({
 }) => {
 
   return (
-    <div className="m-1 flex w-1/4 flex-row rounded border bg-white py-3 shadow-md">
+    <div className="m-1 flex w-full flex-row rounded border bg-white py-3 shadow-md">
       <div className="m-3">
         <p className="my-1">
           <b>

@@ -59,6 +59,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       details: true,
+      AbuseReport: {
+       include: {
+        Complaints: true
+       }
+      },
       rooms: {
         where: {
           active: true
@@ -135,6 +140,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         categories: user.categories.map((cat) => ({
           ...cat,
           createdAt: cat.createdAt.getTime()
+        })),
+        AbuseReport: user.AbuseReport.map((abu)=> ({
+        ... abu,
+        Complaints: abu.Complaints.map((comp)=> ({
+         ...comp,
+         createdAt: comp.createdAt.getTime(),
+         updatedAt:  comp.updatedAt.getTime()
+        })),
         })),
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
