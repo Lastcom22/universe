@@ -1,23 +1,28 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
-import { GridActionsCellItem, type GridRowParams, useGridApiRef } from '@mui/x-data-grid-premium';
-import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
-import { type Cities } from '@prisma/client';
+import { GridActionsCellItem, useGridApiRef } from '@mui/x-data-grid-premium';
+import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@mui/x-data-grid-premium';
+import type { AbuseReportType, AbuseReportTypeToLanguage, Language } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { Button } from '@mui/material';
+import { Button, Chip } from '@mui/material';
 
-
-const ConfigAbuseReport = () => {
+const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const t = useTranslations('AdminConfig.AbuseReportTypes');
-  const cities = api.cities.getAll.useQuery();
+  const { data: abuseReportType, isLoading } = api.abuseReportType.getAll.useQuery();
+
+  const lanId = getLanguageId();
+  console.log(lanId);
+
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -30,40 +35,81 @@ const ConfigAbuseReport = () => {
   const tfieldCreated = t('fieldCreated');
   const tfieldLastmodification = t('fieldLastmodification');
   const tfieldAction = t('fieldAction');
-  const deleteFn = api.cities.delete.useMutation();
+  const deleteFn = api.abuseReportType.delete.useMutation();
   const router = useRouter();
 
-  const columns: GridColDef[] = [
+
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  const columns: GridColDef<AbuseReportType & { abuseReportTypeInfo: (AbuseReportTypeToLanguage & { language: Language })[] }>[] = [
     { field: 'id', headerName: tId, width: 80 },
     {
-      field: 'type',
+      field: 'trasnlations',
       headerName: tfieldTranslations,
       width: 120,
-      valueGetter(params: GridValueGetterParams<Cities>) {
-        return `${params.row.name ?? ''}`;
+      renderCell(params) {
+        return params?.row.abuseReportTypeInfo.map((l, i) => <Chip className="bg-blue-500 text-white" key={i} label={l.language.name} />);
       }
     },
-    { field: 'fieldElement', headerName: tfieldTypeName, width: 130 },
-    { field: 'latitude', headerName: tfieldName, width: 150 },
-    { field: 'longitudeM', headerName: tfieldCreated, width: 200 },
-    { field: 'longitude2', headerName: tfieldLastmodification, width: 200 },
+    { field: 'typeName', headerName: tfieldTypeName, width: 130 },
     {
-      field: 'actions', headerName: tfieldAction, type: 'actions', getActions(params) {
+      field: 'abuseReportTypeInfo',
+      headerName: tfieldName,
+      width: 150,
+      renderCell(params) {
+        return params?.row.abuseReportTypeInfo.find((info) => info.languageId === lanId)?.title ?? params.row.abuseReportTypeInfo[0]?.title;
+      }
+    },
+    {
+      field: 'createdAt',
+      width: 200,
+      headerName: tfieldCreated,
+      valueGetter(params) {
+        return `${formatter.format(new Date(params.row.createdAt)) ?? ''}`;
+      }
+    },
+    {
+      field: 'updatedAt',
+      width: 200,
+      headerName: tfieldLastmodification,
+      valueGetter(params) {
+        return `${formatter.format(new Date(params.row.updatedAt)) ?? ''}`;
+      }
+    },
+    {
+      field: 'actions',
+      headerName: tfieldAction,
+      type: 'actions',
+      getActions(params) {
         return [
           <GridActionsCellItem
+          showInMenu
+          key={'view'}
+          label={t('view')}
+          onClick={() => router.push(`./abuseReportType/${params.row.id}/view`).catch((err)=> console.log(err))}
+        />,
+          <GridActionsCellItem
             showInMenu
-            key={"delete"}
+            key={'edit'}
+            label={t('edit')}
+            onClick={() => router.push(`./abuseReportType/${params.row.id}/edit`).catch((err)=> console.log(err))}
+          />,
+          <GridActionsCellItem
+            showInMenu
+            key={'delete'}
             label={t('delete')}
             onClick={() => {
-              const row = params.row as GridRowParams<Cities>
-              deleteFn.mutateAsync((row.id as string))
-                .then(() => router.reload()).catch(err => console.log(err))
-            }} />
-        ]
-      },
+              const row = params.row.id;
+              deleteFn
+                .mutateAsync(row)
+                .then(() => router.reload())
+                .catch((err) => console.log(err));
+            }}
+          />
+        ];
+      }
     }
   ];
-  const rows = cities.data;
 
   return (
     <>
@@ -75,8 +121,8 @@ const ConfigAbuseReport = () => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
-          rows={rows ?? []}
-          loading={cities.isLoading}
+          rows={abuseReportType ?? []}
+          loading={isLoading}
           columns={columns}
           initialState={initialState}
           pagination
@@ -88,14 +134,24 @@ const ConfigAbuseReport = () => {
   );
 };
 
-export default ConfigAbuseReport;
-ConfigAbuseReport.messages = ['ConfigCities', ...Admin.messages, ...Layout.messages];
-ConfigAbuseReport.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+const app = () => {
+  const ConfigLangPage = withLanguage(ConfigAbuseReport);
+
+  return <ConfigLangPage />;
+};
+
+export default app;
+app.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
+app.getLayout = function getLayout(page: ReactElement) {
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, ConfigAbuseReport.messages);
+  const messages = await getUserLocaleMessages(context, app.messages);
 
   return {
     props: {

@@ -38,6 +38,8 @@ import { DuplicateIdeasRouter } from "./routers/duplicateIdeas";
 import { CardWidget } from "./routers/cardWidget";
 import { historicVotedRouters } from "./routers/historicVoted";
 import { expertFormQuestion } from "./routers/expertFormQuestion";
+import { abuseReportTypeRouter } from "./routers/abuseReportTypes";
+import { abuseReportRouter } from "./routers/abuseReport";
 /**
  * This is the primary router for your server.
  *
@@ -82,7 +84,9 @@ export const appRouter = createTRPCRouter({
   userToKarma: userToKarmaRouter,
   notification: notificationRouter,
   notificationUser: notificationUserRouter,
-  expertFormField: expertFormQuestion
+  expertFormField: expertFormQuestion,
+  abuseReportType: abuseReportTypeRouter,
+  abuseReport: abuseReportRouter
 });
 
 // export type definition of API

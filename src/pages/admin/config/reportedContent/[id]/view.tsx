@@ -1,0 +1,91 @@
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import Layout from '@/layout';
+import { GUARDS, LAYOUT } from '@/constants';
+import type { AbuseReport, AbuseReportType, AbuseReportTypeToLanguage, Complaints, User } from '@prisma/client';
+import ViewRepots from '@/components/admin/abuseReport/ViewReports';
+import { prisma } from '@/server/db';
+
+export type complaintsFull = Complaints & { abuseReportType: (AbuseReportType & {abuseReportTypeInfo: AbuseReportTypeToLanguage[]}); userReport: User; abuseReport: (AbuseReport & {ManagedBy?: User}) };
+
+function Page({ reports }: { reports: complaintsFull[] }) {
+  return <ViewRepots Complaints={reports} />;
+}
+
+Page.getLayout = function getLayout(page: ReactElement) {
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
+};
+
+Page.messages = ['AdminConfig', ...Layout.messages];
+
+export default Page;
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+  const messages = await getUserLocaleMessages(context, Page.messages);
+
+  const { id } = context.query;
+
+  const complaintsData = await prisma.complaints.findMany({
+    where: {
+      abuseReportId: id as string
+    },
+    include: {
+      abuseReportType: {
+        include: {
+            abuseReportTypeInfo: true
+        }
+      },
+      userReport: true,
+      abuseReport: {
+        include:{
+            ManagedBy: true
+        }
+      }
+    }
+  });
+
+  if (!complaintsData) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
+
+  return {
+    props: {
+      messages,
+      reports: complaintsData.map((rep) => ({
+        ...rep,
+        createdAt: rep.createdAt.getTime() ?? null,
+        updatedAt: rep.updatedAt.getTime() ?? null,
+        abuseReportType: {
+          ...rep.abuseReportType,
+          createdAt: rep.createdAt.getTime() ?? null,
+          updatedAt: rep.updatedAt.getTime() ?? null
+        },
+        userReport: {
+          ...rep.userReport,
+          emailVerified: rep.userReport?.emailVerified?.getTime() ?? null,
+          createdAt: rep.userReport?.createdAt.getTime()  ?? null,
+          updatedAt: rep.userReport?.updatedAt.getTime() ?? null
+        },
+        abuseReport: {
+          ...rep.abuseReport,
+          ManagedBy: {
+            ...rep.abuseReport.ManagedBy,
+            emailVerified: rep.abuseReport.ManagedBy?.emailVerified?.getTime() ?? null,
+            createdAt: rep.abuseReport.ManagedBy?.createdAt.getTime() ?? null,
+            updatedAt: rep.abuseReport.ManagedBy?.updatedAt.getTime() ?? null
+          },
+        }
+      }))
+    }
+  };
+}

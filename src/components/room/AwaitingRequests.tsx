@@ -3,15 +3,18 @@ import Loader from '@/components/ui-component/Loader';
 import Pagination from '@/components/ui-component/Pagination';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import InvitationRoomCard from '../ui-component/InvitationRoomCard';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import { useTranslations } from 'next-intl';
+import NotAuthorized from '../ui-component/NotAuthorized';
 
 
-const InvitationRoomList = ({getLanguageId}: WithLanguageProps) => {
+const InvitationRoomList = ({getLanguageId, checkPermission}: WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('ListRoomInvitation');
+  const isAllowed = checkPermission('create_room');
 
   const languageId = getLanguageId();
 
@@ -30,6 +33,10 @@ const InvitationRoomList = ({getLanguageId}: WithLanguageProps) => {
     skip: currentPage * elementsPerPage,
     roomId: roomId
   });
+
+  if (!isAllowed) {
+    return <NotAuthorized />;
+  }
 
   const {data: roomInfo, isLoading: isLoadingRoom} = api.room.get.useQuery({id: roomId})
 
@@ -111,4 +118,4 @@ const InvitationRoomList = ({getLanguageId}: WithLanguageProps) => {
   );
 };
 
-export default withLanguage(InvitationRoomList);
+export default withLanguage(withPermission(InvitationRoomList));

@@ -25,7 +25,7 @@ const IdeaImplantadaWidget = () => {
   }
 
   return (
-    <>
+    <div className='mb-6'>
       <h3 className="mt-6">{t('IdeaImplantada')}</h3>
       <Divider />
       <div className="w-full grid grid-cols-1 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0 gap-x-4 gap-y-12">
@@ -37,7 +37,7 @@ const IdeaImplantadaWidget = () => {
             </div>
           ))}
       </div>
-    </>
+    </div>
   );
 };
 

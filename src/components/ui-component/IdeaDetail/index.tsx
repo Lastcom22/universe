@@ -12,13 +12,12 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
 import ExtraFieldView from '../ViewIdeaExtraField';
 
-
-const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
+const IdeaDetail = ({ idea, userMeId }: { idea: IdeaView; userMeId?: string }) => {
   const t = useTranslations('IdeaDetail');
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
-  const idContest = idea.ideaToContest[0]?.contestId as string
+  const idContest = idea.ideaToContest[0]?.contestId as string;
 
-  const { data: contestData } = api.contest.get.useQuery({ id: idContest })
+  const { data: contestData } = api.contest.get.useQuery({ id: idContest });
   const [hovered, setHovered] = useState<number | null>(null);
 
   const [openModal, setOpenModal] = useState(false);
@@ -30,33 +29,31 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
   const handleCloseModal = () => {
     setOpenModal(false);
   };
-
+  console.log(idea.AbuseReport);
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
         <h1 className="mb-5 text-xl ">{ideaInfo?.title}</h1>
         <div className="bg-white shadow-md max-sm:mt-7">
-            <div className='bg-slate-100 max-h-96 h-auto w-auto'>
-              <Image
-                alt={ideaInfo?.title ?? ''}
-                src={idea.image || idea.category.image || ''}
-                className="max-h-96 h-auto w-auto text-center align-center border m-auto bg-transparent"
-                width={0}
-                height={0}
-                sizes="150vw"
-              />
-            </div>
+          <div className="h-auto max-h-96 w-auto bg-slate-100">
+            <Image
+              alt={ideaInfo?.title ?? ''}
+              src={idea.image || idea.category.image || ''}
+              className="align-center m-auto h-auto max-h-96 w-auto border bg-transparent text-center"
+              width={0}
+              height={0}
+              sizes="150vw"
+            />
+          </div>
           <div className="rounded-b p-10">
             <div className="mb-5">{parse(ideaInfo?.description ?? '')}</div>
           </div>
         </div>
 
-        {idea.valueExtraField.length > 0 &&
-         <ExtraFieldView idea={idea} />
-        }
+        {idea.valueExtraField.length > 0 && <ExtraFieldView idea={idea} />}
 
         <div className="mt-5 flex flex-row max-sm:flex-col max-sm:gap-3">
-          <div className="w-1/2 text-xs hover:cursor-pointer">
+          <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondaryDark">
             {!idea.reportDuplicate && (
               <div onClick={handleOpenModal}>
                 {t('duplicated')}
@@ -66,45 +63,50 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
               </div>
             )}
           </div>
-          <div className="sm:w-1/2 sm:text-end text-xs hover:cursor-pointer max-sm:mb-3">
-            <Link href={`../../ideas/abuse_reports`}>
-              {t('inappropriate')}
-            </Link>
-            <span className="px-2">
-              <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
-            </span>
-          </div>
+          {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && (
+            <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondaryDark sm:w-1/2 sm:text-end">
+              <Link href={`../../ideas/${idea.id}/abuse_reports`}>
+                {t('inappropriate')}
+                <span className="px-2">
+                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
+                </span>
+              </Link>
+            </div>
+          )}
         </div>
-
         {idea.attachments?.length !== 0 && (
-          <div className="sm:mt-20 mt-10">
+          <div className="mt-10 sm:mt-20">
             <h2 className="mb-2">{t('attachments')}</h2>
-            <div className='flex sm:gap-3 max-sm:flex-col'>
+            <div className="flex max-sm:flex-col sm:gap-3">
               {idea.attachments.map((attachment, index: number) => {
                 return (
-                  <div key={index} className="rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
-                    <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
-                    <Link href={attachment.path} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
+                  <div key={index} className="mb-4 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
+                    <FontAwesomeIcon icon={hovered === index ? (faDownload as IconProp) : (faFile as IconProp)} className="pr-2" />
+                    <Link
+                      href={attachment.path}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-secondary"
+                      onMouseEnter={() => setHovered(index)}
+                      onMouseLeave={() => setHovered(-1)}
+                    >
                       {attachment.name}
                     </Link>
                   </div>
                 );
               })}
             </div>
-
           </div>
         )}
 
         {idea.ideaToContest.length > 0 && (
           <div className="mt-5 rounded border bg-white p-7 shadow-md">
-            <div className='flex flex-row justify-between'>
+            <div className="flex flex-row justify-between">
               <h4>{t('contest')}</h4>
             </div>
             <div>
               <Link href={`/contests/${contestData?.id ?? ''}/view`}>
-                {contestData && (
-                  <span className="text-secondary"> {contestData?.contestInfo[0]?.title}</span>
-                )}
+                {contestData && <span className="text-secondary"> {contestData?.contestInfo[0]?.title}</span>}
               </Link>
             </div>
           </div>

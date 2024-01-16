@@ -99,7 +99,24 @@
       "cities": "Cities",
       "tags": "Tags",
       "language": "Languages",
-      "karma": "Karma"
+      "karma": "Karma",
+      "status": "Status",
+      "portal": "Portal",
+      "page": "Pages",
+      "cms-footer-menu": "Footer Menu Items",
+      "accessrequest": "Access Requests",
+      "rooms": "Rooms",
+      "Gbags": "Groups of Bags",
+      "bags": "Bags",
+      "report_type": "Abuse Report Types",
+      "reportedContent": "Reported Content",
+      "csv": "CSV Reports",
+      "notifications": "Notifications",
+      "roles": "Roles",
+      "permissions": "Permissions",
+      "expert-area-forms": "Assessment Questionnaires",
+      "ideaExtraField": "Idea Extra Fields",
+      "userExtraField": "User Extra Fields"
     },
     "ProfileSection": {
       "admin-area": "Admin Area",
@@ -170,7 +187,6 @@
       "textCrad2": "A new contest",
       "titleCard2": "Total Records",
       "CommunityTalent": "Community Talent",
-      "Departament": "Department",
       "city": "City",
       "IndependentTimePeriod": "Independent of the time period",
       "Creativity": "Creativity",
@@ -433,7 +449,31 @@
       "fieldManaged": "Managed by",
       "fieldReason": "Reason for removal",
       "fieldComplaints": "Complaints",
-      "fieldAction": "Actions"
+      "fieldAction": "Actions",
+      "comment":"Comment",
+      "idea": "Idea",
+      "user":"User",
+      "DELETE": "Delete",
+      "IGNORED": "Ignored",
+      "DENOUNCED": "Denounced",
+      "delete":"Remove reported content",
+      "userBlock": "Block user",
+      "view":"View",
+      "ignore": "Ignorar denuncia",
+      "confirmed": "Are you sure to perform this action?",
+      "Pending": "Pending",
+      "Reviewed": "Reviewed",
+      "viewComplaints": {
+        "title": "Content Complaint",
+        "element": "REPORTED ELEMENT",
+        "type": "Type:",
+        "status": "Status:",
+        "managedBy": "Managed by:",
+        "typeTab": "Complaint Type",
+        "reason": "Reason",
+        "userReport": "Reporting User",
+        "createdAt": "Creation Date"
+      }
     },
     "AbuseReportTypes": {
       "fieldId": "Id",
@@ -443,8 +483,24 @@
       "fieldCreated": "Created",
       "fieldLastmodification": "Last modification",
       "fieldAction": "Actions",
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete",
       "addReportType": "Add Abuse Report Type",
+      "viewContent": {
+       "detailsView": "ABUSE REPORT TYPE DETAILS",
+       "TypeName": "Type Name",
+       "Translations":"Translations",
+       "details": "Details",
+       "title": "Name",
+       "createArt":"Creation date",
+       "updateArt":"Modification Date"
+
+      },
       "CreateReportType": {
+        "flashMessage":{
+          "title": "Please review all required fields"
+        },
         "AddAbuseReportType": "Add Abuse Report Type",
         "TypeName": "Type name",
         "Name": "Name",
@@ -523,22 +579,6 @@
         "MaximumNumberOfSelections": "Maximum number of selections",
         "position": "Position",
         "save": "Save Changes",
-        "cancel": "Cancel"
-      }
-    },
-    "Departments": {
-      "fieldId": "Id",
-      "fieldTranslations": "Translations",
-      "fieldName": "Name",
-      "fieldCreated": "Created",
-      "fieldLastmodification": "Last modification",
-      "fieldAction": "Actions",
-      "addDepartament": "Add Departments",
-      "createDepartament": {
-        "name": "Name",
-        "country": "Country",
-        "newDepartament": "New Department",
-        "create": "Save Department",
         "cancel": "Cancel"
       }
     },
@@ -624,6 +664,9 @@
     }
   },
   "AbuseReport": {
+    "flashMessage": {
+      "title": "Your idea cannot be published. Please check all required fields!"
+    },
     "title": "Report as Inappropriate",
     "description": "Select the type of misuse you have detected and briefly explain why you think it is inappropriate.",
     "type": "Type",
@@ -659,7 +702,8 @@
   },
   "DetailIdea": {
     "duplicate": "This idea has been marked as duplicate content. Our editors will review your content to see if it really is duplicated.",
-    "createSuccess": "Your idea has been successfully created."
+    "createSuccess": "Your idea has been successfully created.",
+    "reportAbuse": "This page has been flagged as inappropriate. Our editors will review its content to see if it should be removed. Learn more"
   },
   "CreateIdea": {
     "flashMessage": {
@@ -1281,6 +1325,7 @@
     "update_room_error": "There was an error update the room, please try again."
   },
   "ViewRoom": {
+    "lastest-ideas": "No results found",
     "room_member_added": "Member has been added",
     "room_left": "You have left the room",
     "sidebar": {
@@ -1301,6 +1346,7 @@
     "error_update_room": "No se ha podido actualizar la sala"
   },
   "RoomList": {
+    "onlyInvited": "By invitation only",
     "create_room": "Create a room",
     "Filter": "by access policies",
     "view_room": "Go to room",
@@ -1362,6 +1408,7 @@
     "vote": "Votes",
     "room": "Room partitipation",
     "report": "Report as inappropriate",
+    "reportAbuse": "This page has been flagged as inappropriate. Our editors will review its content to see if it should be removed. Learn more",
     "tab": {
       "ideas": "Ideas",
       "rooms": "Rooms",
@@ -1843,8 +1890,8 @@
     "comments": {
       "comments": "Comments",
       "total": "Total comments",
-      "in_users": "Comments published in user profiles",
-      "in_ideas": "Comments published in ideas"
+      "contribute": "Contribution comments",
+      "commentIdea": "Comments in ideas"
     },
     "reported": {
       "reported": "Reported content",

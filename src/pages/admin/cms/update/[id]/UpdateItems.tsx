@@ -6,11 +6,11 @@ import type { Language, PageCollectionItemAttachment, PageItemToTranslation, Pag
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../../';
-import UpdateItemArchive from '@/components/ui-component/Admin/CMS/UpdateItems/ArchiveItem/archive';
-import UpdateItemModal from '@/components/ui-component/Admin/CMS/UpdateItems/Modal/modal';
-import UpdateItemLink from '@/components/ui-component/Admin/CMS/UpdateItems/Link/link';
-import UpdateItemArticle from '@/components/ui-component/Admin/CMS/UpdateItems/ArticleItem/article';
-import UpdateItemVideo from '@/components/ui-component/Admin/CMS/UpdateItems/videoItem/videoItem';
+import UpdateItemArchive from '@/components/admin/cms/pageCollection/AddItems/ItemArchive/UpdateItem'
+import UpdateItemModal from '@/components/admin/cms/pageCollection/AddItems/ItemModal/UpdateItem';
+import UpdateItemLink from '@/components/admin/cms/pageCollection/AddItems/ItemLink/UpdateItem';
+import UpdateItemArticle from '@/components/admin/cms/pageCollection/AddItems/ItemArticle/UpdateItem';
+import UpdateItemVideo from '@/components/admin/cms/pageCollection/AddItems/ItemVideo/UpdateItem';
 
 const UpdatePage = ({
   items

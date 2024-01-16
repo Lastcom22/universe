@@ -7,10 +7,14 @@ import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import { useState, useEffect } from 'react';
 import CardUserRoom from '../ui-component/UserCard/CardUserRoom';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import { RoomAccess } from '@prisma/client';
+import NotAuthorized from '../ui-component/NotAuthorized';
+import { useSession } from 'next-auth/react';
 
 
 const ListUsers = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps & WithLanguageProps ) => {
   const router = useRouter();
+  const { data: userSession } = useSession();
 
   const roomId = router.query.id as string;
   const { data: roomData, isLoading, refetch } = api.room.get.useQuery({ id: roomId });
@@ -34,6 +38,28 @@ const ListUsers = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPer
     return null;
   }
 
+
+ const canAccessRoom = () => {
+   
+    if (!userSession) {
+      return false;
+    }
+    const userInRoom = roomData?.users.some((roomUs)=> roomUs.id === userSession.user.id);
+  
+    if (roomData.access === RoomAccess.DIRECT || isAllowed || userInRoom) {
+        return true;
+    }
+  
+    if (roomData.access === RoomAccess.PETITION) {
+      return userInRoom;
+    }
+  
+    return false;
+  };
+  
+  if (!canAccessRoom()) {
+    return <NotAuthorized />;
+  }
  
 
   return (

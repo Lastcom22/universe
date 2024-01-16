@@ -4,10 +4,8 @@ import type { LinkTarget, NavItemType } from '@/types';
 import { ListItemButton, ListItemText, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faExternalLink } from '@fortawesome/free-solid-svg-icons';
 import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
+import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 
 interface NavItemProps {
   item: NavItemType;
@@ -34,14 +32,17 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
 
   return (
     <>
-      <ListItemButton {...listItemProps} disabled={item.disabled}>
+      <ListItemButton {...listItemProps} disabled={item.disabled} className='py-1'>
         <ListItemText
           primary={
-            <Typography variant={isSelected ? 'h5' : 'body1'} color="inherit" sx={{
-              textTransform: 'capitalize'
-            }}>
-              {item.title}
-              {item.title === 'portal' && (<FontAwesomeIcon icon={faExternalLink as IconProp} size="xs" />)}
+            <Typography
+              noWrap
+              style={{ textTransform: 'none' }}
+              className='flex text-md'
+              variant={isSelected ? 'h5' : 'body1'}
+            >
+              {parentId === 'cms' ? t(item.id) : item.title}
+              {item.title === 'portal' && (<ArrowOutwardIcon fontSize={'inherit'}/>)}
             </Typography>
           }
           secondary={

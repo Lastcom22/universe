@@ -14,7 +14,9 @@ import type {
   IdeasDuplicate,
   LifeCycleHistoric,
   AttachmentIdea,
-  IdeaExtraField
+  IdeaExtraField,
+  AbuseReport,
+  Complaints
 } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
@@ -42,6 +44,7 @@ export type IdeaView = Idea & {
   attachments: AttachmentIdea[];
   status?: LifeCycle;
   comments: Comment[];
+  AbuseReport?: (AbuseReport & {Complaints: Complaints[]})[];
   tags: IdeaTag[];
   managedSimilar?: managedSimilarIdeas & { user: User }[];
   userInteractions: IdeaToUser[];

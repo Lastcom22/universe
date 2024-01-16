@@ -8,7 +8,7 @@ import type { RoleName } from '@prisma/client';
         ADMIN: ['users', 'ideas', 'room', 'categories', 'status', 'comments', 'expert-area', 'cms', 'config', 'portal'],
         BACKOFFICE: ['users', 'ideas', 'room', 'categories', 'status', 'comments', 'expert-area', 'cms', 'config', 'portal'],
         CMS: ['cms', 'portal'],
-        EXPERT: ['expert-area', 'categories'],
+        EXPERT: ['expert-area', 'portal'],
         USER: []
     };
 

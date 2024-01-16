@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
@@ -9,7 +7,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Idea, IdeaToLanguage, User, UserDetails } from '@prisma/client';
+import type { Comment, Idea, IdeaToLanguage, User, UserDetails } from '@prisma/client';
 import Link from 'next/link';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import { prisma } from '@/server/db';
@@ -27,6 +25,10 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   const deleteFn = api.comment.delete.useMutation();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  const id = router.query.id;
+
+  const filterdata = id ? comments.filter((comm)=> comm.id === id) : comments;
 
   const [idRows, setIdRows] = useState<string[]>([]);
    
@@ -68,7 +70,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
         const idea = params.formattedValue as IdeaView;
         const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
         return (
-          <Link href={`/ideas/${idea.id}/view`} className={'text-secondary'}>
+          <Link href={`/ideas/${idea.id}/view`} className={'hover:text-secondary'}>
             {ideaInfo?.title}
           </Link>
         );
@@ -88,7 +90,8 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
       headerName: 'Contribution',
       type: 'boolean',
       renderCell(params) {
-        return params.formattedValue ? 'Si' : 'No';
+        const Contribution = params.formattedValue as string
+        return Contribution;
       }
     },
     {
@@ -131,7 +134,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
       <div className=" min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
         <DataGridPremium
           apiRef={apiRef}
-          rows={comments}
+          rows={filterdata}
           columns={columns}
           initialState={initialState}
           pagination
@@ -160,7 +163,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const comments = await prisma.comment.findMany({
     where: {
-      active: true
+      active: true,
+      type: 'IDEA'
     },
     include: {
       idea: {

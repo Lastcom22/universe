@@ -90,7 +90,7 @@ const RoomSideBar = ({
   const doDelete = (id: string) => {
     deleteMutation
       .mutateAsync({ id: id })
-      .then(() =>{
+      .then(() => {
         void router.push({
           pathname: '/rooms',
           query: { roomId: room.id }
@@ -127,26 +127,30 @@ const RoomSideBar = ({
   return (
     <>
       <div className="flex w-1/4 flex-col rounded pb-8 pt-5 max-sm:w-full">
-        <div className="mb-7 flex justify-end">
-          <Tooltip title="Edit room">
-            <Link href={`/rooms/${room.id}/update`}>
+        <div className={`mb-7 flex justify-end  ${!isAllowed ? 'mt-6 pt-4': ''}`}>
+          {isAllowed && (
+            <>
+              <Tooltip title="Edit room">
+                <Link href={`/rooms/${room.id}/update`}>
+                  <ButtonCircle
+                    ideaCardClass="bg-white text-secondary hover:shadow-xl hover:bg-secondary hover:text-white"
+                    onlyOnceClick={false}
+                    ideaViewClass
+                    icon={faPencil as IconProp}
+                    active={false}
+                  />
+                </Link>
+              </Tooltip>
               <ButtonCircle
                 ideaCardClass="bg-white text-secondary hover:shadow-xl hover:bg-secondary hover:text-white"
                 onlyOnceClick={false}
                 ideaViewClass
-                icon={faPencil as IconProp}
+                icon={faTrash as IconProp}
                 active={false}
+                onClick={() => doDelete(room.id)}
               />
-            </Link>
-          </Tooltip>
-          <ButtonCircle
-            ideaCardClass="bg-white text-secondary hover:shadow-xl hover:bg-secondary hover:text-white"
-            onlyOnceClick={false}
-            ideaViewClass
-            icon={faTrash as IconProp}
-            active={false}
-            onClick={() => doDelete(room.id)}
-          />
+            </>
+          )}
         </div>
         <div>
           <Button

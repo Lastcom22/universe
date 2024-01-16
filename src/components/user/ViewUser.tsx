@@ -7,27 +7,45 @@ import UserInfo from '@/components/ui-component/UserInfo';
 import UserExpertInfo from '../ui-component/UserExpertInfo';
 import UserStats from '../ui-component/UserStats';
 import UserTabs from '@/components/ui-component/UserTabs';
-import type { Idea, IdeaSubscription, Room, User, Category, UserDetails, HistoricVoted, Comment } from '@prisma/client';
+import type {
+  Idea,
+  IdeaSubscription,
+  Room,
+  User,
+  Category,
+  UserDetails,
+  HistoricVoted,
+  Comment,
+  AbuseReport,
+  Complaints
+} from '@prisma/client';
 import { type IdeaView } from '../ui-component/Idea';
 import React from 'react';
+import Link from 'next/link';
+import { useSession } from 'next-auth/react';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 export type FullUser = User & {
   subscriptions: (IdeaSubscription & { idea: Idea })[];
   ideas: IdeaView[];
-  HistoricVoted: HistoricVoted[]; 
+  HistoricVoted: HistoricVoted[];
   rooms: Room[];
   categories: Category[];
   followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
   following?: { following: User & { ideas: Idea[]; details: UserDetails | null } }[];
   details: UserDetails;
   Comment: Comment[];
+  AbuseReport: (AbuseReport & { Complaints: Complaints[] })[];
 };
 
 const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) => {
   const t = useTranslations('ViewUser');
+  const { data: session } = useSession();
 
   const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea);
   const draftIdeas = user.ideas.filter((idea) => idea.state === 'DRAFT');
+
+  const userMeId = session?.user.id;
 
   if (isLoading) {
     return <Loader />;
@@ -38,14 +56,20 @@ const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) 
 
   return (
     <>
+      {user.AbuseReport?.some((abuse)=> abuse.status !== 'IGNORED') ? <FlashMessage open={true} severity="warning" title={t('reportAbuse')} /> : ''}
       <div>
         <div>{user && <UserInfo user={user} />}</div>
         {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
         <div className="mt-5">{user && <UserStats user={user} />}</div>
-        <div className="mt-2 flex justify-end text-xs hover:text-secondary">
-          {t('report')}
-          <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className="ml-1 pt-1" />
-        </div>
+        {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && (
+          <Link href={`../../users/${user?.id}/abuseReport`}>
+            <div className="mt-2 flex justify-end text-xs hover:text-secondary">
+              {t('report')}
+              <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className="ml-1 pt-1" />
+            </div>
+          </Link>
+        )}
+
         <div className="mt-20 rounded-t">
           {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
         </div>

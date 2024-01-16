@@ -4,7 +4,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../..';
-import Create from '@/components/admin/cms/pageCollection/AddItems/AddVideo/Create';
+import Create from '@/components/admin/cms/pageCollection/AddItems/ItemVideo/Create';
 
 
 const AddItemsVideo = ({id}: {id: string}) => {

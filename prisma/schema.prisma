@@ -83,6 +83,12 @@ model User {
   HistoricVoted    HistoricVoted[]
 
   objectLogs       ObjectLog[]
+  AbuseReport      AbuseReport[]
+
+  ManagedAbuseRepot  AbuseReport[]   @relation("ManagedAbuseRepot")
+
+
+  userReport       Complaints[]   @relation("userReport")
 }
 
 model Follows {
@@ -211,6 +217,7 @@ model Idea {
   similarIdeasB     SimilarityRelationship[] @relation("SimilarIdeasB")
   
   active            Boolean              @default(true)
+  AbuseReport       AbuseReport[]
 }
 
 model SimilarityRelationship {
@@ -309,6 +316,8 @@ model Comment {
 
   createdAt DateTime @default(now())
   active            Boolean             @default(true)
+
+  AbuseReport       AbuseReport[]
 }
 
 model Language {
@@ -330,6 +339,7 @@ model Language {
   PageItemCollectionToTranslation       PageItemCollectionToTranslation[]
   Carousel             CarouselToTranslation[]
   CardWidget           translationsCardWidget[]
+  AbuseReportType      AbuseReportTypeToLanguage[]
 
 }
 
@@ -600,6 +610,87 @@ model ObjectLog {
   newFields Json
 
   date DateTime @default(now())
+}
+
+
+enum TypeItemReport {
+  IDEA
+  COMMENT
+  USER
+}
+
+enum StatusItemReport {
+   DENOUNCED
+   IGNORED
+   DELETE
+}
+
+
+model AbuseReport {
+  id                  String @id @default(cuid())
+  type                TypeItemReport
+  status              StatusItemReport @default(DENOUNCED)
+
+  Managed             Boolean    @default(false)
+
+  ManagedId           String?
+  ManagedBy           User?   @relation("ManagedAbuseRepot", fields: [ManagedId], references: [id])
+
+  ideaId              String?
+  idea                Idea?   @relation(fields: [ideaId], references: [id])
+
+  commentId           String?
+  Comment             Comment?   @relation(fields: [commentId], references: [id])
+
+  userId              String? 
+  User                User?   @relation(fields: [userId], references: [id])
+
+  active              Boolean    @default(true)
+
+  Complaints          Complaints[]
+         
+}
+
+model Complaints {
+  id  String @id @default(cuid())
+
+  abuseReportTypeId   String
+  abuseReportType     AbuseReportType @relation(fields: [abuseReportTypeId], references: [id])
+
+  reason              String
+
+  userReportId        String?
+  userReport          User?   @relation("userReport", fields: [userReportId], references: [id])
+
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @default(now()) @updatedAt
+
+  active              Boolean    @default(true)
+
+  abuseReportId       String
+  abuseReport         AbuseReport  @relation(fields: [abuseReportId], references: [id])
+}
+
+model AbuseReportType {
+  id          String @id @default(cuid())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
+  Complaints  Complaints[]
+  typeName    String 
+
+  abuseReportTypeInfo AbuseReportTypeToLanguage[]
+
+  active      Boolean    @default(true)
+}
+
+model AbuseReportTypeToLanguage {
+  id          String @id @default(cuid())
+  title       String
+  abuseReportTypeId String
+  abuseReportType   AbuseReportType @relation(fields: [abuseReportTypeId], references: [id])  
+  languageId  String
+  language    Language @relation(fields: [languageId], references: [id])
+  
 }
 
 model Notification {

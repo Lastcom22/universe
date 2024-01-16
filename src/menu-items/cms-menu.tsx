@@ -72,16 +72,16 @@ const pages: NavItemType = {
           url: '/admin/cms'
         },
         {
-          id: 'cms-footer-menu',
-          title: 'CMS Footer Menu',
-          type: 'item',
-          url: '/admin/cms/footerMenu'
-        },
-        {
           id: 'cms-menu',
           title: 'CMS Menu',
           type: 'item',
           url: '/admin/cms/menu'
+        },
+        {
+          id: 'cms-footer-menu',
+          title: 'CMS Footer Menu',
+          type: 'item',
+          url: '/admin/cms/footerMenu'
         }
       ]
     },
@@ -120,12 +120,6 @@ const pages: NavItemType = {
           title: 'Reported content',
           type: 'item',
           url: '/admin/config/reportedContent'
-        },
-        {
-          id: 'Departments',
-          title: 'Departments',
-          type: 'item',
-          url: '/admin/config/departments'
         },
         {
           id: 'tags',

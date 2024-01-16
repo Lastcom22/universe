@@ -20,7 +20,7 @@ const Button = ({ label, primary, white, disabled, onClick, iconLeft, iconRight,
   return (
     <button
       className={`
-	${disabled ? 'bg-slate-300' : primary ? 'bg-primary' : white ? 'white' : 'bg-secondary'} 
+	${disabled ? 'bg-slate-300 cursor-not-allowed' : primary ? 'bg-primary' : white ? 'white' : 'bg-secondary'} 
 	${disabled ? 'hover:bg-slate-300' : primary ? 'hover:bg-accent-primary' : 'bg-accent-secondary'}
 	${classButton ?? ''}
 	${classSize ?? 'px-3 py-2'}

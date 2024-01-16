@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { IdeaState } from '@prisma/client';
+import { IdeaState, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
 
@@ -161,7 +161,16 @@ export const ideasRouter = createTRPCRouter({
         })
         .optional()
     )
-    .query(({ ctx, input }) => {
+    .query(async({ ctx, input }) => {
+      const userData = await ctx.prisma.user.findFirstOrThrow({
+        where:{
+          id: ctx.session.user.id
+        },
+        include: {
+          categories: true
+        }
+      });
+      const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
       return ctx.prisma.$transaction([
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,
@@ -261,13 +270,17 @@ export const ideasRouter = createTRPCRouter({
               include: {
                 language: true
               }
-            }
+            } 
           }
         }),
-        ctx.prisma.idea.count({
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined
-        })
-      ]);
+      ]).then(([ideas]) => {
+        const filteredIdeas = ideas.filter((idea) => idea.ideaToContest.length <= 0 || idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) || idea.authors.some((aut)=> aut.id === userData.id ) || userData.categories.some((cat)=> cat.id === idea.categoryId));
+       if (userAdmin){
+        return [ideas, ideas.length] as const
+       }else {
+        return [filteredIdeas, filteredIdeas.length] as const;
+       }
+      });
     }),
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null;
@@ -429,6 +442,11 @@ export const ideasRouter = createTRPCRouter({
                 ideaInfo: true
               }
             }
+          }
+        },
+        AbuseReport: {
+          include: {
+            Complaints: true
           }
         },
         category: true,
@@ -1381,7 +1399,8 @@ export const ideasRouter = createTRPCRouter({
 
         await tx.idea.update({
           data: {
-            active: false
+            active: false,
+            state: 'DELETED'
           },
           where: {
             id: input.id

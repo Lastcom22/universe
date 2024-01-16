@@ -62,9 +62,9 @@
     "second-lastname": "Segundo Apellido",
     "bio": "Bio",
     "web": "Web",
-    "country": "Country",
-    "city": "City",
-    "labelCountry": "Choose a country",
+    "country": "País",
+    "city": "Ciudad",
+    "labelCountry": "Seleccionar un país",
     "labelCity": "Choose a City",
     "profile_image": "Imagen de perfil"
   },
@@ -95,13 +95,30 @@
       "comments": "Comentarios",
       "expert-area": "Área de Expertos",
       "cms": "Cms",
-      "cms-menu": "Cms Menu",
+      "cms-menu": "Elementos del menú",
       "config": "Configuración",
       "home": "Home",
       "cities": "Ciudades",
       "tags": "Etiquetas",
       "language": "Idiomas",
-      "karma": "Karma"
+      "karma": "Karma",
+      "status": "Estados",
+      "portal": "Portal",
+      "page": "Páginas",
+      "cms-footer-menu": "Elementos del pie de página",
+      "accessrequest": "Peticiones de acceso",
+      "rooms":"Salas",
+      "Gbags": "Grupos de sacos",
+      "bags": "Sacos",
+      "report_type": "Tipos de informes de abuso",
+      "reportedContent": "Contenido denunciado",
+      "csv": "Reportes CSV",
+      "notifications": "Notificaciones",
+      "roles": "Roles",
+      "permissions": "Permisos",
+      "expert-area-forms": "Cuestionarios de evaluación",
+      "ideaExtraField": "Extra Fields de idea",
+      "userExtraField": "Extra Fields de usuario"
     },
     "ProfileSection": {
       "admin-area": "Área de administración",
@@ -208,7 +225,31 @@
       "fieldManaged": "Gestionada por",
       "fieldReason": "Motivo de eliminación",
       "fieldComplaints": "Denuncias",
-      "fieldAction": "Acciones"
+      "fieldAction": "Acciones",
+      "comment":"Comentario",
+      "idea": "Idea",
+      "user":"Usuario",
+      "DELETE": "Borrado",
+      "IGNORED": "Ignorado",
+      "DENOUNCED": "Denunciado",
+      "delete": "Eliminar contenido reportado",
+      "userBlock": "Bloquear usuario",
+      "view":"Ver",
+      "ignore": "Ignore complaint",
+      "confirmed": "¿Estás seguro de realizar esta acción?",
+      "Pending": "Pendientes",
+      "Reviewed": "Revisadas",
+      "viewComplaints": {
+        "title": "Denuncia de contenido",
+        "element": "ELEMENTO DENUNCIADO",
+        "type":"Tipo:",
+        "status":"Estado:",
+        "managedBy": "Gestionada por:",
+        "typeTab": "Tipo de denuncia",
+        "reason": "Razon",
+        "userReport": "Usuario que denuncia",
+        "createdAt":"Fecha de creación"
+      }
     },
     "AbuseReportTypes": {
       "fieldId": "Id",
@@ -220,6 +261,9 @@
       "fieldAction": "Acciones",
       "addReportType": "Añadir Abuse Report Type",
       "CreateReportType": {
+        "flashMessage": {
+          "title": "No puede ser actualizado. ¡Por favor revise todos los campos requeridos!"
+        },
         "AddAbuseReportType": "Añadir Abuse Report Type",
         "TypeName": "Tipo de Nombre",
         "Name": "Nombre",
@@ -298,22 +342,6 @@
         "MaximumNumberOfSelections": "Número máximo de selecciones",
         "position": "Posición",
         "save": "Guardar cambios",
-        "cancel": "Cancelar"
-      }
-    },
-    "Departments": {
-      "fieldId": "Id",
-      "fieldTranslations": "Traducciones",
-      "fieldName": "Nombre",
-      "fieldCreated": "Creada",
-      "fieldLastmodification": "Fecha de ultima modificacion",
-      "fieldAction": "Acciones",
-      "addDepartament": "Añadir Departamento",
-      "createDepartament": {
-        "name": "Nombre",
-        "country": "País",
-        "newDepartament": "Nuevo Departamento",
-        "create": "Guardar departamento",
         "cancel": "Cancelar"
       }
     },
@@ -447,7 +475,8 @@
   },
   "DetailIdea": {
     "duplicate": "Esta idea ha sido marcada como contenido duplicado. Nuestros editores revisarán su contenido para ver si realmente está duplicado.",
-    "createSuccess": "Tu idea se ha creado correctamente."
+    "createSuccess": "Tu idea se ha creado correctamente.",
+    "reportAbuse": " Esta página ha sido marcada como inapropiada. Nuestros editores revisarán su contenido para ver si debe eliminarse. Más información"
   },
   "CreateIdea": {
     "flashMessage": {
@@ -622,7 +651,6 @@
       "textCrad2": "Un nuevo concurso ",
       "titleCard2": "Total registros ",
       "CommunityTalent": "Talento de la comunidad",
-      "Departament": "Departamento",
       "city": "Ciudad",
       "IndependentTimePeriod": "Independiente al periodo temporal",
       "Creativity": "Creatividad",
@@ -1284,6 +1312,7 @@
     "update_room_error": "Ocurrió un error actualizando la sala, por favor pruebe otra vez."
   },
   "ViewRoom": {
+    "lastest-ideas": "Lo sentimos, no hay resultados para tu búsqueda",
     "room_member_added": "Se ha añadido un miembro",
     "room_left": "Has abandonado la sala",
     "sidebar": {
@@ -1304,6 +1333,7 @@
     "error_update_room": "The room cant be updated"
   },
   "RoomList": {
+    "onlyInvited": "Sólo por invitación",
     "create_room": "Crear una sala",
     "view_room": "Ir a sala",
     "users": "Usuarios",
@@ -1347,13 +1377,14 @@
     "new-comments-on": "Comentarios nuevos en",
     "new-votes-in": "Votos nuevos en",
     "changed-state": "han cambiado de estado",
-    "txtInfoIdea": "Activity of ideas in the last week",
+    "txtInfoIdea": "Actividad de ideas en la última semana.",
     "ViewIdeasRepor": "Revisar",
     "TextIdeasReport": "Sugerencias de ideas similares por revisar",
     "secctionIdea": "Dinamiza tu área",
     "flashMessageExpert": "En esta sección puedes ver todas las ideas pertenecientes a tu área de experto. Se muestra por fecha de creación pero puedes utilizar las opciones de ordenación para filtrarlas."
   },
   "ViewUser": {
+    "reportAbuse": " Esta página ha sido marcada como inapropiada. Nuestros editores revisarán su contenido para ver si debe eliminarse. Más información",
     "points": "Tus puntos",
     "views": "Vistas",
     "comments": "Comentarios",
@@ -1844,8 +1875,8 @@
     "comments": {
       "comments": "Comentarios",
       "total": "Comentarios totales",
-      "in_users": "Comentarios publicados en perfiles de usuarios",
-      "in_ideas": "Comentarios publicados en ideas"
+      "contribute": "Comentarios de Contribucion",
+      "commentIdea": "Comentarios en ideas"
     },
     "reported": {
       "reported": "Contenido denunciado",

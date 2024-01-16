@@ -44,7 +44,7 @@ type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 type IdeaProps = {
   createdBy: User;
   category: Category;
-  attachments: AttachmentIdea[],
+  attachments: AttachmentIdea[];
   status: LifeCycle;
   comments: prismaComment[];
   userInteractions: IdeaToUser[];
@@ -52,7 +52,7 @@ type IdeaProps = {
   valueExtraField: ValueExtraField[];
   authors: User[];
   tags: IdeaTag[];
-  lifeCycleHistoric: (LifeCycleHistoric & {user: User, status: LifeCycle})[];
+  lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
   ideaInfo: IdeaToLanguage[];
 } & Idea;
 
@@ -61,6 +61,7 @@ type LifeCycleProps = {
 } & LifeCycleGroup;
 
 interface Props {
+  expert?: boolean;
   loading: boolean;
   details: IdeaProps[] | undefined;
   lifeCycleGroupData: LifeCycleProps[] | undefined;
@@ -68,7 +69,6 @@ interface Props {
   handleFilterChange: (newFilters: IdeaWhereInput) => void;
   handleSortChange: (newSort: IdeaOrderByWithRelationInput) => void;
 }
-
 
 const ASC = 'asc';
 const DESC = 'desc';
@@ -97,7 +97,7 @@ function sortIdeas(order: OrderBy) {
   };
 }
 
-function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, handleSortChange, appliedFilters }: Props) {
+function SearchIdea({ loading, expert, details, lifeCycleGroupData, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
 
@@ -116,7 +116,6 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
   const [searchField, setSearchField] = useState(urlSearch);
   const [filters, setFilters] = useState<IdeaWhereInput[]>(appliedFilters);
   const [order, setOrder] = useState<OrderBy>(orderOptions[urlOrder]!);
-
 
   const [openMap, setOpenMap] = useState(false);
 
@@ -154,7 +153,19 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           }
           return [...acc, filter];
         }, [] as IdeaWhereInput[]);
-        return [...newFilters, { ideaInfo: { some: { OR: [{ title: { contains: value, mode: 'insensitive' as const } }, { description: { contains: value, mode: 'insensitive' as const } }] } } }];
+        return [
+          ...newFilters,
+          {
+            ideaInfo: {
+              some: {
+                OR: [
+                  { title: { contains: value, mode: 'insensitive' as const } },
+                  { description: { contains: value, mode: 'insensitive' as const } }
+                ]
+              }
+            }
+          }
+        ];
       });
     } else {
       const { query } = router;
@@ -185,7 +196,7 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
 
   return (
     <>
-      <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} />
+      {!expert && <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} />}
       <div>
         <div className="my-8 grid grid-cols-4 max-sm:grid-cols-1">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
@@ -198,10 +209,10 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
               label={openMap ? t('closeMap') : t('openMap')}
             />
           </div>
-          <div className="flex gap-0 items-center">
+          <div className="flex items-center gap-0">
             <InputText
               ref={textSearchInputRef}
-              className="my-0 p-3 h-10"
+              className="my-0 h-10 p-3"
               containerClassName="my-0 flex-1"
               type="search"
               placeholder="Search Idea"
@@ -213,9 +224,9 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
               <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xs" />
             </IconButton>
           </div>
-          <div className="flex gap-0 items-center">
+          <div className="flex items-center gap-0">
             <SelectWithTitle
-              className='h-10 bg-white'
+              className="h-10 bg-white"
               onChange={onSortChange}
               containerClassName="my-0 flex-1"
               id="sort-order-filter"
@@ -236,7 +247,15 @@ function SearchIdea({ loading, details, lifeCycleGroupData, handleFilterChange, 
           </div>
         </Collapse>
         {loading && <>...</>}
-        {!loading && filteredIdeas && filteredIdeas.length > 0 ? (<SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />) : (<Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5' className='flex-1' advice={t('filters.advice')} />)}
+        {!loading && filteredIdeas && filteredIdeas.length > 0 ? (
+          <SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />
+        ) : (
+          <Advice
+            parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"
+            className="flex-1"
+            advice={t('filters.advice')}
+          />
+        )}
       </div>
     </>
   );

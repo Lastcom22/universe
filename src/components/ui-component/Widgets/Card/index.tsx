@@ -9,7 +9,7 @@ const CardWidget = ({ widget }: { widget: { type: string; content: Prisma.JsonVa
   const allIds = ids?.map((item) => item.id);
 
   return (
-    <div className="my-10 w-full">
+    <div className="mb-12 w-full">
       <div className="m-2 grid w-full grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-3">
         {allIds?.map((id) => (
           <CardWidgetView key={id} id={id} />

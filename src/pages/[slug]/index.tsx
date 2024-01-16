@@ -106,7 +106,7 @@ const appPage = ({ slug, page, bucketName }: { slug: string; page: FullPage; buc
 
 export default appPage;
 
-appPage.messages = [...Layout.messages, 'Cms', 'Home', 'Contest', 'Pagination'];
+appPage.messages = [...Layout.messages, 'Cms', 'Home', 'Contest', 'Pagination', 'ListUser'];
 appPage.getLayout = function getLayout(page: ReactElement) {
   const menu = page.props.page.menu;
   return <Layout variant={menu === false ? 'withoutMenu' : 'main'}>{page}</Layout>;

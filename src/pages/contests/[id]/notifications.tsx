@@ -61,6 +61,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       uniqueNotifications: uniqueNotifications.map((noti) => ({
         ...noti,
         createdAt: noti.createdAt.getTime(),
+        sentAt: noti.sentAt?.getTime() ?? null,
         sendingDate: noti.sendingDate?.getTime() ?? null,
         Contest: {
             ...noti.Contest,

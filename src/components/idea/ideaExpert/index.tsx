@@ -51,6 +51,7 @@ const ListIdeas = ( {expert }: {expert?: boolean} ) => {
     <>
       <div className="w-full max-w-6xl">
         <SearchIdea
+          expert
           details={ideas}
           loading={isLoading || lifeCycleGroupIsLoading}
           appliedFilters={(filters?.AND as IdeaWhereInput[]) ?? []}

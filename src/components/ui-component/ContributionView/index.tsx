@@ -74,28 +74,27 @@ const ContributionView = ({ comment, userId }: Props) => {
           </Link>
         </div>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
-          <div className="mb-5 flex ms:flex-row max-sm:flex-col sm:justify-between">
+          <div className="ms:flex-row mb-5 flex max-sm:flex-col sm:justify-between">
             <Link href={`../../users/${comment?.user?.id}/view`}>
               <div className="flex-1 items-start text-secondary">{comment?.user.name}</div>
             </Link>
-            <div className='flex flex-row '>
-            <span className="mx-3 sm:ml-auto rounded bg-gray-100 p-1 text-xs text-black" >
-              {FormatRelativeDate(comment?.createdAt as unknown as string, t)}
-            </span>
-            {comment?.accepted && (
-              <span className="flex items-center rounded bg-gray-100 p-1 ">
-                <span className="text-xs text-black">{t('contribution-title-singular')}</span>
-                <FontAwesomeIcon icon={faCodePullRequest as IconProp} className="ml-1 text-xs text-secondary" />
+            <div className="flex flex-row ">
+              <span className="mx-3 rounded bg-gray-100 p-1 text-xs text-black sm:ml-auto">
+                {FormatRelativeDate(comment?.createdAt as unknown as string, t)}
               </span>
-            )}
+              {comment?.accepted && (
+                <span className="flex items-center rounded bg-gray-100 p-1 ">
+                  <span className="text-xs text-black">{t('contribution-title-singular')}</span>
+                  <FontAwesomeIcon icon={faCodePullRequest as IconProp} className="ml-1 text-xs text-secondary" />
+                </span>
+              )}
             </div>
-            
           </div>
           <hr />
           <div className="mt-2 flex flex-col">
             <p>{comment?.body}</p>
 
-            <div className="ml-auto mt-2 flex sm:flex-row max-sm:flex-col max-sm:gap-3">
+            <div className="ml-auto mt-2 flex max-sm:flex-col max-sm:gap-3 sm:flex-row">
               {!comment?.accepted && (
                 <>
                   {comment.idea.createdById === userId && (
@@ -117,11 +116,13 @@ const ContributionView = ({ comment, userId }: Props) => {
                 </>
               )}
               {comment.userId === userId ? (
-                 <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
-                <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
+                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                  <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
                 </p>
               ) : (
+                <Link href={`../../comments/${comment?.id}/abuseReport`}>
                   <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
+                </Link>
               )}
             </div>
           </div>

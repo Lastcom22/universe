@@ -4,7 +4,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../..';
-import Create from '@/components/admin/cms/pageCollection/AddItems/AddArticle/create';
+import Create from '@/components/admin/cms/pageCollection/AddItems/ItemArticle/create';
 
 
 const AddItemsArticle = ({id}: {id: string}) => {

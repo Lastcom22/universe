@@ -23,8 +23,8 @@ function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & 
 
   const { data: room, isLoading: isLoadingRoom } = api.room.getAll.useQuery({});
   const [roomId, setRoomId] = React.useState('');
-  const [rooms, totalRooms] = isLoadingRoom ? [[], 0] : room ?? [[], 0];
-  console.log(totalRooms);
+  const [rooms] = isLoadingRoom ? [[], 0] : room ?? [[], 0];
+
 
   const { data: tagData, isLoading: tagLoading } = api.tag.getAll.useQuery();
   const [tag, setTag] = React.useState('');

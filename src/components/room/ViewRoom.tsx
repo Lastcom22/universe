@@ -4,7 +4,7 @@ import RoomSideBar from '@/components/ui-component/RoomSideBar';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
-import type { Room, User, Contest, RoomToLanguage, ContestToLanguage } from '@prisma/client';
+import { type Room, type User, type Contest, type RoomToLanguage, type ContestToLanguage, RoomAccess } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
@@ -12,6 +12,8 @@ import { useTranslations } from 'next-intl';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import NotAuthorized from '../ui-component/NotAuthorized';
+import { useSession } from 'next-auth/react';
+import Advice from '../ui-component/Advice';
 
 export type RoomProps = Room & {
   ideas: IdeaView[];
@@ -23,25 +25,41 @@ export type RoomProps = Room & {
 const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('ViewRoom');
+  const { data: userSession } = useSession();
 
   const roomId = router.query.id as string;
   const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
-  const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
   const { data: roomData, isLoading, refetch } = api.room.get.useQuery({ id: roomId });
 
-  const isAllowed = checkPermission('view_room');
+  const isAllowed = checkPermission('create_room');
 
-  const isUserInRoom = roomData?.users.some((x) => x.id === user?.id);
-
-  if (isLoading || isLoadingUser) {
+  if (isLoading) {
     return <Loader />;
   }
   if (!roomData) {
     toggleToast('error_getting_room');
     return null;
   }
+
+  const canAccessRoom = () => {
+   
+    if (!userSession) {
+      return false;
+    }
+    const userInRoom = roomData?.users.some((roomUs)=> roomUs.id === userSession.user.id);
   
-  if (!isUserInRoom && !isAllowed) {
+    if (roomData.access === RoomAccess.DIRECT || isAllowed || userInRoom) {
+        return true;
+    }
+  
+    if (roomData.access === RoomAccess.PETITION) {
+      return userInRoom;
+    }
+  
+    return false;
+  };
+  
+  if (!canAccessRoom()) {
     return <NotAuthorized />;
   }
 
@@ -62,7 +80,7 @@ const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarP
         <div className="mt-14">
           <div className="my-6">
             <h2>{t('sidebar.ideas')}</h2>
-            {roomData.ideas && <SearchList filteredIdeas={roomData.ideas} lifeCycleGroupData={lifeCycleGroupData} />}
+            {roomData.ideas.length > 0 ? <SearchList filteredIdeas={roomData.ideas} lifeCycleGroupData={lifeCycleGroupData} /> : <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5' className='flex-1' advice={t('lastest-ideas')} />}
           </div>
         </div>
       </div>

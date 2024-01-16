@@ -3,7 +3,6 @@ import IdeaInfoCreatedPanel from '@/components/ui-component/IdeaInfoCreatedPanel
 import IdeaLifeCyclePanel from '@/components/ui-component/IdeaLifeCyclePanel';
 import type { IdeaProps } from '@/components/ui-component/Idea';
 import IdeaStatisticsPanel from '@/components/ui-component/IdeaStatisticsPanel';
-import { type WithPermissionProps } from '@/hof/withPermission';
 import IdeaTags from '../IdeaTags';
 import IdeaInfoContributor from '../panelSidebarContributor';
 import IdeaDuplicatePanel from '../panelDuplicateIdea';
@@ -13,12 +12,11 @@ const SidebarIdeaDetail = ({
   idea,
   callback,
   lifeCycleGroup,
-  ideaToUser,
-  checkPermission
-}: IdeaProps & { callback: () => void } & WithPermissionProps) => {
+  ideaToUser
+}: IdeaProps & { callback: () => void }) => {
   return (
     <div className="relative flex w-1/4 flex-col rounded max-sm:w-full">
-      <IdeaActionBar idea={idea} ideaToUser={ideaToUser} checkPermission={checkPermission} callbackUser={callback} />
+      <IdeaActionBar idea={idea} ideaToUser={ideaToUser} callbackUser={callback} />
       <IdeaStatisticsPanel idea={idea} />
       {idea.duplicateIdea && idea.duplicateIdea?.length > 0 && <IdeaDuplicatePanel idea={idea} />}
       <IdeaInfoCreatedPanel idea={idea} />
