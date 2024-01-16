@@ -4,6 +4,7 @@ import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 
+
 const zRelatedFilter = {
   some: z
     .object({
@@ -20,6 +21,8 @@ const zRelatedFilter = {
     })
     .optional()
 };
+
+const bcrypt = require('bcrypt');
 
 export const usersRouter = createTRPCRouter({
   getByIdeas: protectedProcedure.query(({ ctx }) => {
@@ -145,6 +148,41 @@ export const usersRouter = createTRPCRouter({
       }
     });
   }),
+
+create: protectedProcedure
+  .input(
+    z.object({
+      email: z.string(),
+      password: z.string(),
+    })
+  )
+  .query(async ({ ctx, input }) => {
+    // Check if a user with the provided email already exists
+    const existingUser = await ctx.prisma.user.findUnique({
+      where: { email: input.email },
+    });
+
+    if (existingUser) {
+      throw new Error('Email already in use');
+    }
+
+    // Hash the password before storing it in the database
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(input.password, saltRounds);
+
+    // Create the new user with the 'user' role
+    const newUser = await ctx.prisma.user.create({
+      data: {
+        email: input.email,
+        password: hashedPassword,
+        role: 'user',
+      },
+    });
+
+    return newUser;
+  }),
+
+
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.user.findUniqueOrThrow({
       where: {
