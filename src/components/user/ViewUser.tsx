@@ -17,7 +17,9 @@ import type {
   HistoricVoted,
   Comment,
   AbuseReport,
-  Complaints
+  Complaints,
+  IdeaToContest,
+  Contest
 } from '@prisma/client';
 import { type IdeaView } from '../ui-component/Idea';
 import React from 'react';
@@ -26,7 +28,7 @@ import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
 
 export type FullUser = User & {
-  subscriptions: (IdeaSubscription & { idea: Idea })[];
+  subscriptions: (IdeaSubscription & { idea: Idea & { ideaToContest: (IdeaToContest & { contest: Contest })[]; authors: User[] } })[];
   ideas: IdeaView[];
   HistoricVoted: HistoricVoted[];
   rooms: Room[];
@@ -56,7 +58,11 @@ const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) 
 
   return (
     <>
-      {user.AbuseReport?.some((abuse)=> abuse.status !== 'IGNORED') ? <FlashMessage open={true} severity="warning" title={t('reportAbuse')} /> : ''}
+      {user.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') ? (
+        <FlashMessage open={true} severity="warning" title={t('reportAbuse')} />
+      ) : (
+        ''
+      )}
       <div>
         <div>{user && <UserInfo user={user} />}</div>
         {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}

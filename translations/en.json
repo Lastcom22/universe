@@ -1936,6 +1936,7 @@
     "role": "Role",
     "category": "Category",
     "expert_of": "Expert of",
+    "Contest": "Contests",
     "ModalMass": {
       "btn": "Mass Actions",
       "addRoom": "Add selected users to a room",

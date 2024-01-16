@@ -151,7 +151,7 @@ export const contestRouter = createTRPCRouter({
         id: ctx.session.user.id
       },
       include: {
-        categories: true
+        contests: true
       }
     });
 
@@ -159,14 +159,19 @@ export const contestRouter = createTRPCRouter({
 
     const dataContestFiltered = {
       ...dataContest,
+      totalIdeasToContest: dataContest.ideas.length,
       ideas: dataContest.ideas.filter(
         (idea) =>
-          userData.categories.some((userCategory) => userCategory.id === idea.idea.categoryId) ||
-          idea.idea.authors.some((aut)=> aut.id === ctx.session.user.id)
+          userData.contests.some((contUs) => idea.contestId === contUs.id) ||
+          idea.idea.authors.some((aut) => aut.id === ctx.session.user.id)
       )
     };
+    const totalIdeasToContest = {
+      ...dataContest,
+      totalIdeasToContest: dataContest.ideas.length
+    };
 
-    return dataContest.privateIdeation || !userAdmin ? dataContestFiltered : dataContest;
+    return dataContest.privateIdeation || !userAdmin ? dataContestFiltered : totalIdeasToContest;
   }),
 
   getContestAnalytics: protectedProcedure

@@ -167,7 +167,7 @@ export const ideasRouter = createTRPCRouter({
           id: ctx.session.user.id
         },
         include: {
-          categories: true
+          contests: true
         }
       });
       const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
@@ -274,7 +274,7 @@ export const ideasRouter = createTRPCRouter({
           }
         }),
       ]).then(([ideas]) => {
-        const filteredIdeas = ideas.filter((idea) => idea.ideaToContest.length <= 0 || idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) || idea.authors.some((aut)=> aut.id === userData.id ) || userData.categories.some((cat)=> cat.id === idea.categoryId));
+        const filteredIdeas = ideas.filter((idea) => idea.ideaToContest.length <= 0 || idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) || idea.authors.some((aut)=> aut.id === userData.id ) || userData.contests.some((cat)=> idea.ideaToContest.some((ideaC)=> ideaC.contestId === cat.id)));
        if (userAdmin){
         return [ideas, ideas.length] as const
        }else {

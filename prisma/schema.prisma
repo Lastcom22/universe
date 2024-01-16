@@ -66,6 +66,7 @@ model User {
   Contributor      Idea[]             @relation("ideaContributor")
   rooms            Room[]
   categories       Category[]
+  contests         Contest[]
   languages        Language[]
   roomInvitation   RoomInvitation[]
   valueExtraFields ValueExtraField[]
@@ -377,6 +378,7 @@ model Contest {
   ideas            IdeaToContest[]
   categories       Category[]
   NotificationUser NotificationUser[]
+  users            User[]
 
   active            Boolean             @default(true)
 }

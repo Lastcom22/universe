@@ -42,7 +42,6 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const calcAverage = useAverageIdeaRevisions();
 
   const updateIdea = (idea: FullIdea) => {
-    console.log(idea, stateIdeas);
     setStateIdeas((prev) => prev.map((id) => (id.id === idea.id ? idea : id)));
   };
   const similarFilter = router.query.search;
@@ -207,7 +206,30 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerAlign: 'center',
       type: 'actions',
       getActions(params) {
-        if (!user?.categories.find((c) => c.id === params.row.categoryId)) {
+        const isExpertContest = user?.contests.find((cont)=> params.row.ideaToContest && params.row.ideaToContest?.some((ideaCont)=> ideaCont.contestId === cont.id ));
+        const isExpertCategory = user?.categories.find(
+          (c) => (c.id === params.row.categoryId) && params.row.ideaToContest && params.row.ideaToContest?.length <= 0
+        );
+        if (isExpertCategory || isExpertContest) {
+          return [
+            <GridActionsCellItem
+              showInMenu
+              key={'evaluate'}
+              label={t('grid.evaluate')}
+              onClick={() => {
+                evaluateIdea(params.row.id);
+              }}
+            />,
+            <GridActionsCellItem
+              showInMenu
+              key={'anotherAction'}
+              label={t('grid.ideasSimilares')}
+              onClick={() => {
+                ManagerIdea(params.row.id);
+              }}
+            />
+          ];
+        } else {
           return [
             <GridActionsCellItem
               showInMenu
@@ -219,24 +241,6 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
             />
           ];
         }
-        return [
-          <GridActionsCellItem
-            showInMenu
-            key={'evaluate'}
-            label={t('grid.evaluate')}
-            onClick={() => {
-              evaluateIdea(params.row.id);
-            }}
-          />,
-          <GridActionsCellItem
-            showInMenu
-            key={'anotherAction'}
-            label={t('grid.ideasSimilares')}
-            onClick={() => {
-              ManagerIdea(params.row.id);
-            }}
-          />
-        ];
       }
     }
   ];
@@ -263,7 +267,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 
   return (
     <>
-      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]" >
+      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={stateIdeas ?? []}
@@ -285,7 +289,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
 };
 
 export default AdminExpertArea;
-AdminExpertArea.messages = ['AdminExpertArea','FormatRelativeDate', ...Admin.messages, ...Layout.messages];
+AdminExpertArea.messages = ['AdminExpertArea', 'FormatRelativeDate', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
@@ -309,6 +313,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       status: true,
+      ideaToContest: {
+        include: {
+          contest: true
+        }
+      },
       category: true,
       revisions: {
         include: {
@@ -332,9 +341,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       ideas: ideas.map((idea) => {
         return {
           ...idea,
+          ideaToContest: idea.ideaToContest.map((toContest) => ({
+            ...toContest,
+            contest: {
+              ...toContest.contest,
+              deliberationDate: toContest.contest.deliberationDate?.getTime() ?? null,
+              endDate: toContest.contest.endDate.getTime(),
+              startDate: toContest.contest.startDate.getTime(),
+              voteDate: toContest.contest.voteDate?.getDate() ?? null
+            }
+          })),
           category: {
-          ...idea.category,
-          createdAt: idea.category.createdAt.getTime()
+            ...idea.category,
+            createdAt: idea.category.createdAt.getTime()
           },
           createdAt: idea.createdAt.getTime(),
           updatedAt: idea.updatedAt.getTime(),

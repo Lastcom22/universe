@@ -131,6 +131,8 @@ export const usersRouter = createTRPCRouter({
         id: ctx.session.user.id
       },
       include: {
+        contests: true,
+        role: true,
         details: true,
         ideas: {
           where: {
@@ -151,6 +153,7 @@ export const usersRouter = createTRPCRouter({
         id: input.id
       },
       include: {
+        contests: true,
         details: {
           include: {
             cities: {
@@ -802,10 +805,46 @@ export const usersRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       const usersInRawData = await ctx.prisma.user.findMany({
         include: {
+          contests: {
+            where:{
+            active: true
+            },
+            include: {
+              ideas: {
+                where: {
+                  idea: {
+                    active: true,
+                    createdAt: {
+                      gte: input?.gte,
+                      lte: input?.lte
+                    }
+                  }
+                },
+                include: {
+                  idea: {
+                    include: {
+                      status: {
+                        include: {
+                          LifeCycleGroup: true
+                        }
+                      },
+                      revisions: true
+                    }
+                  }
+                }
+              }
+            }
+          },
           categories: {
             include: {
               ideas: {
                 where: {
+                  active: true,
+                  NOT: {
+                    ideaToContest: {
+                      some: {} 
+                    }
+                  },
                   createdAt: {
                     gte: input?.gte,
                     lte: input?.lte
@@ -829,9 +868,9 @@ export const usersRouter = createTRPCRouter({
           }
         }
       });
-
+    
       const userExperts = usersInRawData.filter((user) => user.categories.length > 0);
-
+    
       return userExperts;
     }),
 
@@ -964,6 +1003,7 @@ export const usersRouter = createTRPCRouter({
         name: z.string().optional(),
         email: z.string().optional(),
         deleteCategory: z.array(z.string()).optional(),
+        deleteContest: z.array(z.string()).optional(),
         extraFields: z
           .array(
             z.object({
@@ -978,6 +1018,7 @@ export const usersRouter = createTRPCRouter({
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
         categories: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
+        contest: z.array(z.object({ id: z.string(), label: z.string() })).optional(), 
         details: z
           .object({
             firstName: z.string().optional(),
@@ -990,7 +1031,7 @@ export const usersRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, details, deleteCategory, categories, extraFields, ...data } = input;
+      const { id, details, deleteCategory, deleteContest, categories, contest, extraFields, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
         extraFields?.map(async (data) => {
@@ -1036,6 +1077,13 @@ export const usersRouter = createTRPCRouter({
                   }
                 }
               : {}),
+              ...(contest
+                ? {
+                  contests: {
+                      connect: contest.map((c) => ({ id: c.id }))
+                    }
+                  }
+                : {}),
             ...(deleteCategory && deleteCategory?.length > 0
               ? {
                   categories: {
@@ -1044,7 +1092,16 @@ export const usersRouter = createTRPCRouter({
                     })
                   }
                 }
-              : {})
+              : {}),
+              ...(deleteContest && deleteContest?.length > 0
+                ? {
+                    contests: {
+                      disconnect: deleteContest.map((c) => {
+                        return { id: c };
+                      })
+                    }
+                  }
+                : {})
           },
           where: {
             id

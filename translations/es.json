@@ -1921,6 +1921,7 @@
     "role": "Rol",
     "category": "Category",
     "expert_of": "Expert of",
+    "Contest": "Concursos",
     "ModalMass": {
       "btn": "Acciones en masa",
       "addRoom": "Añadir usuarios seleccionados a una sala",

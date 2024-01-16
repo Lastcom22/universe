@@ -53,7 +53,9 @@ const DetailIdea = () => {
     return null;
   }
 
-  const userExpert = userMe?.categories.some((cat)=> cat.id === ideaData.categoryId)
+  const userExpert = userMe?.contests?.some((userContest) =>
+  ideaData.ideaToContest.some((ideaContest) => ideaContest.contestId === userContest.id)
+);
 
   const userAutors = ideaData.authors.some((aut)=> aut.id === userMe?.id)
 

@@ -5,13 +5,12 @@ import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
-import {type FilterType} from '@/components/idea/ListIdeas'
+import { type FilterType } from '@/components/idea/ListIdeas';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
-
-const ListIdeas = ( {expert }: {expert?: boolean} ) => {
+const ListIdeas = ({ expert }: { expert?: boolean }) => {
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
@@ -29,18 +28,22 @@ const ListIdeas = ( {expert }: {expert?: boolean} ) => {
 
   const [ideas, setIdeas] = useState(!isLoading && data ? data[0] ?? [] : []);
   const [totalIdeas, setTotalIdeas] = useState(!isLoading && data ? data[1] ?? 0 : 0);
-  
+
   useEffect(() => {
     if (expert) {
       if (!isLoadingUser && user && data) {
-        const ideasFilter = data[0].filter((idea) => user.categories.some((categori) => categori.id === idea.category.id));
+        const ideasFilter = data[0].filter(
+          (idea) =>
+            (user.categories.some((categori) => categori.id === idea.category.id) && idea.ideaToContest.length <= 0) ||
+            user.contests?.some((contest) => idea.ideaToContest.some((ideaCo) => ideaCo.contestId === contest.id))
+        );
         setIdeas(ideasFilter);
         setTotalIdeas(ideasFilter.length);
       }
-    } 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [expert, data, isLoading]);
-  
+
   const viewing = elementsPerPage * (currentPage + 1);
 
   const handleSortChange = (newSort: IdeaOrderByWithRelationInput) => {

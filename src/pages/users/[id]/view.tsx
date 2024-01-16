@@ -5,16 +5,33 @@ import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import ViewUser, { type FullUser } from '@/components/user/ViewUser';
 import { prisma } from '@/server/db';
+import { api } from '@/utils/api';
+import { RoleName } from '@prisma/client';
 
 function Page({ user }: { user: FullUser }) {
-  return <ViewUser user={user} />;
+  const { data: userMe } = api.users.me.useQuery();
+  const userAdmin = userMe?.role?.name === RoleName.ADMIN;
+
+  const filterSubscriptions = user?.subscriptions.filter((subC)=> subC.idea.ideaToContest.length <= 0 || subC.idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||  subC.idea.authors.some((aut) => aut.id === userMe?.id) ||  userMe?.contests.some((cat) => subC.idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id)))
+
+  const filteredIdeas = user?.ideas.filter(
+    (idea) =>
+      idea.ideaToContest.length <= 0 ||
+      idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||
+      idea.authors.some((aut) => aut.id === userMe?.id) ||
+      userMe?.contests.some((cat) => idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id))
+  );
+
+  const userWithFilteredIdeas = { ...user, ideas: filteredIdeas, subscriptions: filterSubscriptions  };
+
+  return <ViewUser user={userAdmin ? user : userWithFilteredIdeas} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['ViewUser', 'ListUser', 'UserInfo', 'RoomList', 'FormatRelativeDate', ...Layout.messages];
+Page.messages = ['ViewUser', 'ListUser', 'IdeaComment', 'UserInfo', 'RoomList', 'FormatRelativeDate', ...Layout.messages];
 
 export default Page;
 
@@ -49,6 +66,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               language: true
             }
           },
+          ideaToContest: {
+            include: {
+              contest: true
+            }
+          },
           authors: true,
           createdBy: true,
           category: true,
@@ -60,9 +82,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       details: true,
       AbuseReport: {
-       include: {
-        Complaints: true
-       }
+        include: {
+          Complaints: true
+        }
       },
       rooms: {
         where: {
@@ -76,6 +98,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         include: {
           idea: {
             include: {
+              ideaToContest: {
+                include: {
+                  contest: true
+                }
+              },
               ideaInfo: {
                 include: {
                   language: true
@@ -141,13 +168,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...cat,
           createdAt: cat.createdAt.getTime()
         })),
-        AbuseReport: user.AbuseReport.map((abu)=> ({
-        ... abu,
-        Complaints: abu.Complaints.map((comp)=> ({
-         ...comp,
-         createdAt: comp.createdAt.getTime(),
-         updatedAt:  comp.updatedAt.getTime()
-        })),
+        AbuseReport: user.AbuseReport.map((abu) => ({
+          ...abu,
+          Complaints: abu.Complaints.map((comp) => ({
+            ...comp,
+            createdAt: comp.createdAt.getTime(),
+            updatedAt: comp.updatedAt.getTime()
+          }))
         })),
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
@@ -182,6 +209,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               ...ui,
               createdAt: ui.createdAt.getTime(),
               updatedAt: ui.updatedAt.getTime()
+            })),
+            ideaToContest: s.idea.ideaToContest.map((ideaToC) => ({
+              ...ideaToC,
+              contest: {
+                ...ideaToC.contest,
+                startDate: ideaToC.contest.startDate.getTime(),
+                endDate: ideaToC.contest.endDate.getTime(),
+                deliberationDate: ideaToC.contest.deliberationDate?.getTime() ?? null,
+                voteDate: ideaToC.contest.voteDate?.getTime() ?? null
+              }
             }))
           }
         })),
@@ -211,7 +248,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             updatedAt: f.following.updatedAt.getTime()
           }
         })),
-        Comment: user.Comment.map((com)=> ({
+        Comment: user.Comment.map((com) => ({
           ...com,
           createdAt: com.createdAt.getTime()
         })),
@@ -221,6 +258,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         })),
         ideas: user.ideas.map((idea) => ({
           ...idea,
+          ideaToContest: idea.ideaToContest.map((ideaToC) => ({
+            ...ideaToC,
+            contest: {
+              ...ideaToC.contest,
+              startDate: ideaToC.contest.startDate.getTime(),
+              endDate: ideaToC.contest.endDate.getTime(),
+              deliberationDate: ideaToC.contest.deliberationDate?.getTime() ?? null,
+              voteDate: ideaToC.contest.voteDate?.getTime() ?? null
+            }
+          })),
           category: {
             ...idea.category,
             createdAt: idea.category.createdAt.getTime()

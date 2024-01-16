@@ -11,6 +11,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
 export type ContestProps = Contest & {
   contestInfo: ContestToLanguage[];
+  totalIdeasToContest: number;
   ideas: (IdeaToContest & {
     idea: IdeaView;
   })[];
