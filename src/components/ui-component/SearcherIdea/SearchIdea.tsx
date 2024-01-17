@@ -20,7 +20,8 @@ import type {
   IdeaToContest,
   ValueExtraField,
   LifeCycleHistoric,
-  AttachmentIdea
+  AttachmentIdea,
+  Contest
 } from '@prisma/client';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -48,7 +49,7 @@ type IdeaProps = {
   status: LifeCycle;
   comments: prismaComment[];
   userInteractions: IdeaToUser[];
-  ideaToContest: IdeaToContest[];
+  ideaToContest: (IdeaToContest & {contest: Contest})[];
   valueExtraField: ValueExtraField[];
   authors: User[];
   tags: IdeaTag[];
