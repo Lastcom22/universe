@@ -112,7 +112,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
   }
   return (
     <>
-      {(userData?.categories.length ?? 0) > 0 && (
+      {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0) && (
         <>
           <div className="mr-5 flex w-full max-w-6xl flex-col p-2">
             <h1 className="mb-5 w-1/4 text-xl">{t('title')}</h1>
@@ -120,7 +120,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
               <div>
                 <Bar options={options} data={data} />
               </div>
-              <div className="grid sm:grid-cols-4 gap-3">
+              <div className="grid gap-3 sm:grid-cols-4">
                 {lifeCycleData?.map((lifecycle) => (
                   <CardCountIdeaStatus key={lifecycle.id} numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />
                 ))}
@@ -147,7 +147,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
           <div className="my-5 ml-2">
             <Typography variant="h6">{t('txtInfoIdea')}</Typography>
           </div>
-          <div className=" w-full max-w-6xl grid sm:grid-cols-4 gap-3">
+          <div className=" grid w-full max-w-6xl gap-3 sm:grid-cols-4">
             <CardSummaryIdeas
               icon={faCertificate as IconProp}
               numElements={lastIdeas?.length}

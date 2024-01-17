@@ -227,11 +227,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const withSpecialRoles = await prisma.user.count({
     where: {
-      NOT: {
-        role: {
-          name: 'USER'
-        }
-      }
+      NOT: [
+        { role: null }, 
+        { role: { name: 'USER' } }
+      ]
     }
   });
 

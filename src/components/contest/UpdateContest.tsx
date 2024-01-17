@@ -146,6 +146,7 @@ const UpdateContest = ({
   }, [languageData, languageIds]);
 
   const updateContest = async () => {
+    setLoading(true);
     let imageUrl = '';
     let legalBaseUrl = '';
     let withImageSuccess = true;
@@ -177,11 +178,10 @@ const UpdateContest = ({
 
     if (withImageSuccess && withLegalBasesSuccess) {
       updateContestMutation.reset();
-      setLoading(true);
       await updateContestMutation
         .mutateAsync({
           languagesInfo: languageInputs,
-          image: imageUrl,
+          image: imageUrl || contest.image || undefined,
           legalBases: legalBaseUrl,
           roomId: room,
           categories: autoCompleteValueCategory.map((cat) => cat.id),
@@ -316,6 +316,8 @@ const UpdateContest = ({
   };
 
   const isAllowed = checkPermission('update_contest');
+
+  console.log(startDate.current?.value)
 
   return (
     <>

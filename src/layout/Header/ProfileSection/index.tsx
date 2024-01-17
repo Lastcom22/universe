@@ -183,7 +183,7 @@ const ProfileSection = () => {
                         </>
                       )}
 
-                      {(userData?.categories.length ?? 0) > 0 && (
+                      {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0) && (
                         <ListItemButton>
                           <Link href={`/expert-area`}>
                             <ListItemText primary={<Typography variant="body2">{t('ProfileSection.expert-area')}</Typography>} />

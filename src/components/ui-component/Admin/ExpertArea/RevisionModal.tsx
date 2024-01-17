@@ -17,6 +17,7 @@ import type {
   ExpertFormQuestion,
   Idea,
   IdeaTag,
+  IdeaToContest,
   IdeaToLanguage,
   IdeaToUser,
   Language,
@@ -48,6 +49,7 @@ export type FullIdea = Idea & {
     language: Language;
   })[];
   createdBy: User;
+  ideaToContest?: IdeaToContest[];
   status: LifeCycle;
   attachments: AttachmentIdea[];
   userInteractions: IdeaToUser[];

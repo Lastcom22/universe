@@ -269,6 +269,7 @@
     },
     "FunnelInnovation": {
       "categories": "Categories",
+      "Contest":"Contests",
       "descArrowTime": "Average time in which ideas move to the next stage.", 
       "averageTimeInplanted": "Time to market: ",
       "ActivitySummary": "Activity Summary",
@@ -1936,6 +1937,7 @@
     "role": "Role",
     "category": "Category",
     "expert_of": "Expert of",
+    "Contest": "Contests",
     "ModalMass": {
       "btn": "Mass Actions",
       "addRoom": "Add selected users to a room",
