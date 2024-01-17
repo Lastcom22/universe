@@ -47,7 +47,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
       case 'blocked':
         return users.filter((user) => user.isBlocked);
       case 'withSpecialRoles':
-        return users.filter((user) => user.role.name !== 'USER');
+        return users.filter((user) => user.role?.name && user.role.name !== 'USER');
       default:
         return users;
     }

@@ -65,7 +65,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
         const contestExpert = params.row.contests.length;
         return `${
           params.row.categories.length > 0 ? `${params.row.categories.length} ${t('categories')}${contestExpert ? ',' : ''}` : ''
-        } ${contestExpert ? `${contestExpert} ${'Contest'}` : ''}`;
+        } ${contestExpert ? `${contestExpert} ${t('Contest')}` : ''}`;
       }
     },
     {

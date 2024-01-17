@@ -433,6 +433,7 @@ export const contestRouter = createTRPCRouter({
 
       const contest = {
         ...data,
+        ...(data.image ? { image: data.image } : {}),
         categories: {
           connect: categories.map((c) => ({ id: c }))
         },

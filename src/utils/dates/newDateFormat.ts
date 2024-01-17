@@ -18,7 +18,7 @@ export function FormatRelativeDate(dateString: string, t: any) {
   const months = Math.floor(days / 30);
   const years = Math.floor(months / 12);
 
-  if(isNaN(timeDifference)) return 'no data'
+  if(isNaN(timeDifference)) return '---'
 
   if (timeDifference < 0) {
     if (years > 0) {

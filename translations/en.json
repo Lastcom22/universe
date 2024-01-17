@@ -269,6 +269,7 @@
     },
     "FunnelInnovation": {
       "categories": "Categories",
+      "Contest":"Contests",
       "descArrowTime": "Average time in which ideas move to the next stage.", 
       "averageTimeInplanted": "Time to market: ",
       "ActivitySummary": "Activity Summary",
