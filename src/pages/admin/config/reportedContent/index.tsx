@@ -257,10 +257,10 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
       <GridToolbarContainer className="flex items-center justify-between">
         <GridToolbar />
         <div className="flex items-start">
-          <Button variant="text" className={` ${!activeButton ? 'bg-blue-400 text-white' : ''}`} onClick={() => filterReports(false)}>{`${t(
+          <Button variant="text" className={` ${!activeButton ? 'bg-blue-400 text-white hover:bg-blue-800' : 'hover:bg-blue-800 hover:text-white'}`} onClick={() => filterReports(false)}>{`${t(
             'Pending'
           )}(${abuseReport.filter((report) => !report.Managed).length})`}</Button>
-          <Button variant="text" className={activeButton ? 'bg-blue-400 text-white' : ''} onClick={() => filterReports(true)}>{`${t(
+          <Button variant="text" className={activeButton ? 'bg-blue-400 text-white hover:bg-blue-800' : 'hover:bg-blue-800 hover:text-white'} onClick={() => filterReports(true)}>{`${t(
             'Reviewed'
           )}(${abuseReport.filter((report) => report.Managed).length})`}</Button>
         </div>

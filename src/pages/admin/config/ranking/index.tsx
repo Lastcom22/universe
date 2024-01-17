@@ -37,12 +37,12 @@ const ConfigRanking = () => {
     {
       field: 'name',
       headerName: tname,
-      width: 420,
+      width: 220,
       valueGetter(params: GridValueGetterParams<Ranking & { user: User }>) {
-        return `${params.row.user.name ?? ''}`;
+        return params.row.user.name;
       }
     },
-    { field: 'position', headerName: tposition, width: 350, },
+    { field: 'position', headerName: tposition, width: 150, type:'number'},
     {
       field: 'actions', headerName: tactions, type: 'actions', getActions(params) {
         return [

@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -16,7 +18,7 @@ import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
-import type { IdeaToLanguage, Language } from '@prisma/client';
+import type { Category, IdeaToLanguage, Language, LifeCycle } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
@@ -30,7 +32,7 @@ import { pickColorBasedOnBackground } from '@/utils/color';
 import { useTranslations } from 'next-intl';
 import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
 
-const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
+const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; categories: Category[]; status: LifeCycle[] }) => {
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
@@ -99,9 +101,8 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerName: ttitle,
       headerClassName: 'text-blue-500',
       width: 300,
-      filterable: false,
       pinnable: true,
-      renderCell(params) {
+      valueGetter(params) {
         return localize<IdeaToLanguage & { language: Language }>(params.row)?.title ?? '';
       }
     },
@@ -109,9 +110,12 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       field: 'category',
       headerName: tcategory,
       headerClassName: 'text-blue-500',
-      filterable: false,
       width: 120,
       pinnable: true,
+      type: 'singleSelect',
+      valueOptions() {
+        return categories.map((category)=> category.name) ?? []
+      },
       renderCell(params) {
         return (
           <Chip
@@ -119,6 +123,9 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
             style={{ backgroundColor: params.row.category.color, color: pickColorBasedOnBackground(params.row.category.color) }}
           />
         );
+      },
+      valueGetter(params) {
+        return params.value.name;
       }
     },
     {
@@ -126,11 +133,12 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      type: 'number',
       width: 20,
       renderHeader() {
         return <StarHalfIcon fontSize="small" />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         const { viabilityAverage } = calcAverage(params.row);
         return !isNaN(viabilityAverage) ? viabilityAverage : 0;
       }
@@ -140,11 +148,12 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      type: 'number',
       width: 20,
       renderHeader() {
         return <ShieldIcon fontSize="small" />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         const { techAverage } = calcAverage(params.row);
         return !isNaN(techAverage) ? techAverage : 0;
       }
@@ -155,6 +164,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
+      type: 'number',
       renderHeader() {
         return <ThumbUpOffAltIcon fontSize="small" />;
       }
@@ -162,6 +172,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     {
       field: 'totalComments',
       align: 'center',
+      type: 'number',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
@@ -173,9 +184,12 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       field: 'status',
       headerClassName: 'text-blue-500',
       headerName: tstatus,
-      filterable: false,
       pinnable: true,
-      renderCell(params) {
+      type: 'singleSelect',
+      valueOptions() {
+        return status.map((status)=> status.name) ?? []
+      },
+      valueGetter(params) {
         return params.row.status.name;
       }
     },
@@ -185,7 +199,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerName: tcreatedAt,
       filterable: true,
       width: 200,
-      renderCell(params) {
+      valueGetter(params) {
         return formatter.format(params.row.createdAt);
       }
     },
@@ -195,7 +209,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerName: tupdatedAt,
       filterable: true,
       width: 200,
-      renderCell(params) {
+      valueGetter(params) {
         return formatter.format(params.row.updatedAt);
       }
     },
@@ -301,6 +315,17 @@ AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
 
+  const categories = await prisma.category.findMany({
+    where: {
+      active: true
+    }
+  });
+  const status = await prisma.lifeCycle.findMany({
+    where: {
+      active: true
+    }
+  });
+
   const ideas = await prisma.idea.findMany({
     where: {
       active: true,
@@ -359,7 +384,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           updatedAt: idea.updatedAt.getTime(),
           revisions: idea.revisions.map((r) => ({ ...r, createdAt: r.createdAt.getTime() }))
         };
-      })
-    }
+      }),
+      categories: categories.map((cat)=> ({
+        ...cat,
+        createdAt: cat.createdAt.getTime()
+      })),
+      status
+    },
   };
 }

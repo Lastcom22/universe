@@ -23,6 +23,7 @@ import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 import FormDialogUsers from '@/components/ui-component/ModalsMassActions/ModelUsers';
 import { convertRowIdsToStrings } from '../ideas';
+import { api } from '@/utils/api';
 
 export type FullUser = User & {
   role: Role;
@@ -35,6 +36,8 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
   const t = useTranslations('AdminUsers');
   const router = useRouter();
   const { state } = router.query as {state: string | undefined};
+
+  const {data: role} = api.role.getAll.useQuery();
 
   const filterUser = (state: string, users: FullUser[]) => {
     switch (state) {
@@ -80,11 +83,12 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
       }
     },
     {
-      field: 'ideasCount',
+      field: 'ideas',
+      type: 'number',
       renderHeader() {
         return <LightbulbIcon />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         return params.row.ideas.length;
       }
     },
@@ -102,7 +106,11 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
     {
       field: 'role',
       headerName: t('role'),
-      renderCell(params) {
+      type: 'singleSelect',
+      valueOptions() {
+        return role?.map((rol)=> rol.name) ?? []
+      },
+      valueGetter(params) {
         return params.row.role?.name;
       }
     },

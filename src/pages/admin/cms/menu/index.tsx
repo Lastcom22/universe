@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Button } from '@mui/material';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
@@ -61,7 +62,7 @@ const AdminCmsMenu = ({
   }
 
   const columns: GridColDef[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 200, pinnable: true },
     {
       field: 'title',
       headerName: 'Title'
@@ -83,10 +84,14 @@ const AdminCmsMenu = ({
             {params.value}
           </Link>
         );
+      },
+      valueGetter(params) {
+        return params.value
       }
     },
     {
       field: 'position',
+      type: 'number',
       headerName: 'Position'
     },
 

@@ -33,20 +33,22 @@ const RankingUsersWidget = ({
 
   const t = useTranslations('AdminCms');
 
-  const handleChange = (event: SelectChangeEvent<string>, lan: { id?: string; name?: string; abbreviation: string; active?: boolean; }) => {
-
+  const handleChange = (event: SelectChangeEvent<string>, lan: { id?: string; name?: string; abbreviation: string; active?: boolean }) => {
     setData((prev) => ({
-        ...prev,
-        [lan.abbreviation]: { ...(prev.hasOwnProperty(lan.abbreviation) ? prev[lan.abbreviation] : {}), desc: event.target.value } as unknown as {
-          desc: string;
-          title: string;
-        }
-      }))
+      ...prev,
+      [lan.abbreviation]: {
+        ...(prev.hasOwnProperty(lan.abbreviation) ? prev[lan.abbreviation] : {}),
+        desc: event.target.value
+      } as unknown as {
+        desc: string;
+        title: string;
+      }
+    }));
   };
 
   const handelClickAdd = () => {
-    void router.push(`/admin/config/ranking`)
-  }
+    void router.push(`/admin/config/ranking`);
+  };
   useEffect(() => {
     updateFn(data);
   }, [updateFn, data]);
@@ -62,12 +64,22 @@ const RankingUsersWidget = ({
         return (
           <TabPanel value={value} index={i} key={lan.abbreviation} className="mb-5">
             <InputLabel>{lan.name}</InputLabel>
-            <Button classButton='justify-end my-4' label={t('seeUser')} onClick={handelClickAdd}/>
-            <InputLabel sx={{mt: 7}} id="demo-simple-select-label">{t('chooseType')}</InputLabel>
-            <Select labelId="demo-simple-select-label" sx={{ width: 250 }} id="demo-simple-select" value={data.hasOwnProperty(lan.abbreviation) ? data[lan.abbreviation]!.desc : ''} label="Chosee ranking" onChange={(event) => handleChange(event, lan)}>
-              <MenuItem value='points'>{t('points')}</MenuItem>
-              <MenuItem value='manual'>{t('manual')}</MenuItem>
+            <InputLabel sx={{ mt: 7 }} id="demo-simple-select-label">
+              {t('chooseType')}
+            </InputLabel>
+            <Select
+              labelId="demo-simple-select-label"
+              className="w-full"
+              sx={{ width: 250 }}
+              id="demo-simple-select"
+              value={data.hasOwnProperty(lan.abbreviation) ? data[lan.abbreviation]!.desc : ''}
+              label="Chosee ranking"
+              onChange={(event) => handleChange(event, lan)}
+            >
+              <MenuItem value="points">{t('points')}</MenuItem>
+              <MenuItem value="manual">{t('manual')}</MenuItem>
             </Select>
+            {data[lan.abbreviation]?.desc && data[lan.abbreviation]?.desc === 'manual' && <Button classButton="my-4" label={t('seeUser')} onClick={handelClickAdd} />}
           </TabPanel>
         );
       })}

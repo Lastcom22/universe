@@ -19,7 +19,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Contest, RoomToLanguage, Language, Idea, User, Room } from '@prisma/client';
+import { type Contest, type RoomToLanguage, type Language, type Idea, type User, type Room, RoomAccess } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
@@ -77,15 +77,14 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
 
 
   const columns: GridColDef<roomFull>[] = [
-    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, pinnable: true },
     {
       field: 'title',
       headerName: ttitle,
       headerClassName: 'text-blue-500',
       width: 300,
-      filterable: false,
       pinnable: true,
-      renderCell(params) {
+      valueGetter(params) {
         const translated = translate<RoomToLanguage & { language: Language; }>(params.row);
         return translated.name;
       }
@@ -94,16 +93,26 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       field: 'access',
       width: 150,
       headerName: tsAccessPolicy,
+      type: 'singleSelect',
+      valueOptions() {
+        return [
+          { value: RoomAccess.DIRECT, label: t('DIRECT') },
+          { value: RoomAccess.INVITATION, label: t('INVITATION') },
+          { value: RoomAccess.PETITION, label: t('PETITION') }
+        ];
+      },
       headerClassName: 'text-blue-500',
       renderCell(params) {
         return <Chip label={t(`${params.value}`)} color={params.value !== 'INVITATION' ? 'primary' : 'default'} />
-      }
+      },
+      valueGetter: (params) => params.row.access
     },
     {
       field: 'users',
       headerName: tsmembers,
       headerClassName: 'text-blue-500',
-      valueFormatter(params: GridValueFormatterParams<User[]>) {
+      type: 'number',
+      valueGetter(params: GridValueFormatterParams<User[]>) {
         return params.value.length;
       }
     },
@@ -111,7 +120,8 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       field: 'ideas',
       headerName: tsideas,
       headerClassName: 'text-blue-500',
-      valueFormatter(params: GridValueFormatterParams<Idea[]>) {
+      type: 'number',
+      valueGetter(params: GridValueFormatterParams<Idea[]>) {
         return params.value.length;
       }
     },
@@ -120,7 +130,8 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       field: 'contest',
       headerName: tscontest,
       headerClassName: 'text-blue-500',
-      valueFormatter(params: GridValueFormatterParams<Contest[]>) {
+      type: 'number',
+      valueGetter(params: GridValueFormatterParams<Contest[]>) {
         return params.value.length;
       }
     },
@@ -128,9 +139,11 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       field: 'secret',
       headerName: tssecret,
       headerClassName: 'text-blue-500',
+      type: 'boolean',
       renderCell(params) {
         return <Chip label={params.value ? t('yes') : t('not')} color={params.value ? 'primary' : 'default'} />
-      }
+      },
+      valueGetter: (params) => params.row.secret
     },
     {
       field: 'actions',

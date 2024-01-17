@@ -66,7 +66,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     {
       field: 'name',
       headerName: 'Name',
-      renderCell(params) {
+      valueGetter(params) {
         const translated = translate<CmsFooterMenuItemTranslations & { lang: Language }>(params.row);
         return translated.name;
       }
@@ -75,13 +75,17 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
       field: 'url',
       headerName: 'Url',
       renderCell(params) {
+        return (<Link className="text-blue-600" href={params.value}>{params.value}</Link>);
+      },
+      valueGetter(params) {
         const translated = translate<CmsFooterMenuItemTranslations & { lang: Language }>(params.row);
-        return (<Link className="text-blue-600" href={translated.url}>{translated.url}</Link>);
+      return translated.url
       }
     },
     {
       field: 'position',
-      headerName: 'Position'
+      headerName: 'Position',
+      type: 'number'
     },
 
     {
