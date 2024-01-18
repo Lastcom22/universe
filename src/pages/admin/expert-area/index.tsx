@@ -13,12 +13,12 @@ import {
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { useState, type ReactElement, useEffect } from 'react';
+import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
-import type { Category, IdeaToLanguage, Language, LifeCycle } from '@prisma/client';
+import type { Category, Contest, ContestToLanguage, IdeaToLanguage, Language, LifeCycle, Room, RoomToLanguage } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
@@ -27,12 +27,25 @@ import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import { api } from '@/utils/api';
-import { Chip, Button } from '@mui/material';
+import { Chip } from '@mui/material';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import { useTranslations } from 'next-intl';
 import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
+import { getServerAuthSession } from '@/server/auth';
 
-const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; categories: Category[]; status: LifeCycle[] }) => {
+const AdminExpertArea = ({
+  ideas,
+  categories,
+  status,
+  contest,
+  room
+}: {
+  ideas: FullIdea[];
+  categories: Category[];
+  status: LifeCycle[];
+  contest: (Contest & { contestInfo: (ContestToLanguage & { language: Language })[] })[];
+  room: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] })[];
+}) => {
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
@@ -47,13 +60,6 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
     setStateIdeas((prev) => prev.map((id) => (id.id === idea.id ? idea : id)));
   };
   const similarFilter = router.query.search;
-  useEffect(() => {
-    if (similarFilter && similarFilter === 'true') {
-      setStateIdeas(ideas.filter((x) => x.reportDuplicate));
-    } else {
-      setStateIdeas(ideas);
-    }
-  }, [router.query.search, ideas]);
 
   const evaluations = {
     data: [],
@@ -65,6 +71,19 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
+      ...(similarFilter ? {
+        filter: {
+          filterModel: {
+           items: [
+             {
+               field: 'reportDuplicate',
+               operator: 'is',
+               value: 'true'
+             },
+           ]
+          }
+         },
+      }: {}),
       columns: {
         orderedFields: ['createdAt']
       },
@@ -114,7 +133,7 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
       pinnable: true,
       type: 'singleSelect',
       valueOptions() {
-        return categories.map((category)=> category.name) ?? []
+        return categories.map((category) => category.name) ?? [];
       },
       renderCell(params) {
         return (
@@ -131,6 +150,7 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
     {
       field: 'averageViability',
       align: 'center',
+      hideable: false,
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       type: 'number',
@@ -146,6 +166,7 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
     {
       field: 'averageTech',
       align: 'center',
+      hideable: false,
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       type: 'number',
@@ -187,10 +208,51 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
       pinnable: true,
       type: 'singleSelect',
       valueOptions() {
-        return status.map((status)=> status.name) ?? []
+        return status.map((status) => status.name) ?? [];
       },
       valueGetter(params) {
         return params.row.status.name;
+      }
+    },
+    {
+      field: 'revisions',
+      headerName: t('grid.evaluated'),
+      headerClassName: 'text-blue-500',
+      width: 20,
+      pinnable: true,
+      type: 'boolean',
+      valueGetter(params) {
+        return params.row.revisions.length > 0 ? true : false;
+      }
+    },
+    {
+      field: 'ideaToContest',
+      headerName: t('grid.contest'),
+      type: 'singleSelect',
+      headerClassName: 'text-blue-500',
+      valueOptions() {
+        return contest.map((cont) => localize<ContestToLanguage & { language: Language }>(cont)?.title ?? '');
+      },
+      width: 300,
+      pinnable: true,
+      valueGetter(params) {
+        return params.row.ideaToContest && params.row.ideaToContest[0]
+          ? localize<ContestToLanguage & { language: Language }>(params.row.ideaToContest[0]?.contest)?.title ?? ''
+          : '';
+      }
+    },
+    {
+      field: 'Room',
+      headerName: t('grid.Room'),
+      type: 'singleSelect',
+      headerClassName: 'text-blue-500',
+      valueOptions() {
+        return room.map((r) => localize<RoomToLanguage & { language: Language }>(r)?.name ?? '');
+      },
+      width: 300,
+      pinnable: true,
+      valueGetter(params) {
+        return params.row.Room ? localize<RoomToLanguage & { language: Language }>(params.row.Room)?.name ?? '' : '';
       }
     },
     {
@@ -202,6 +264,12 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
       valueGetter(params) {
         return formatter.format(params.row.createdAt);
       }
+    },
+    {
+      field: 'reportDuplicate',
+      type: 'boolean',
+      headerName: t('grid.btnFilter'),
+      width: 200
     },
     {
       field: 'updatedAt',
@@ -220,9 +288,11 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
       headerAlign: 'center',
       type: 'actions',
       getActions(params) {
-        const isExpertContest = user?.contests.find((cont)=> params.row.ideaToContest && params.row.ideaToContest?.some((ideaCont)=> ideaCont.contestId === cont.id ));
+        const isExpertContest = user?.contests.find(
+          (cont) => params.row.ideaToContest && params.row.ideaToContest?.some((ideaCont) => ideaCont.contestId === cont.id)
+        );
         const isExpertCategory = user?.categories.find(
-          (c) => (c.id === params.row.categoryId) && params.row.ideaToContest && params.row.ideaToContest?.length <= 0
+          (c) => c.id === params.row.categoryId && params.row.ideaToContest && params.row.ideaToContest?.length <= 0
         );
         if (isExpertCategory || isExpertContest) {
           return [
@@ -258,23 +328,11 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
       }
     }
   ];
-  const handleButtonClick = () => {
-    if (similarFilter && similarFilter === 'true') {
-      router.push({ pathname: router.pathname, query: undefined }).catch((err) => console.log(err));
-    } else {
-      router.push({ pathname: router.pathname, query: { search: 'true' } }).catch((err) => console.log(err));
-    }
-  };
 
   const CustomToolbar = () => {
     return (
       <GridToolbarContainer>
         <GridToolbar />
-        <div>
-          <Button variant="text" className={`${similarFilter ? 'text-orange-500' : ''}`} onClick={handleButtonClick}>
-            {t('grid.btnFilter')}
-          </Button>
-        </div>
       </GridToolbarContainer>
     );
   };
@@ -291,7 +349,10 @@ const AdminExpertArea = ({ ideas, categories, status }: { ideas: FullIdea[]; cat
           pagination
           checkboxSelection
           columnVisibilityModel={{
-            state: false
+            revisions: false,
+            ideaToContest: false,
+            Room: false,
+            reportDuplicate: false
           }}
           components={{ Toolbar: CustomToolbar }}
         />
@@ -314,15 +375,53 @@ AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
+  const userSession = await getServerAuthSession(context);
 
   const categories = await prisma.category.findMany({
     where: {
       active: true
     }
   });
+
   const status = await prisma.lifeCycle.findMany({
     where: {
       active: true
+    }
+  });
+
+  const contest = await prisma.contest.findMany({
+    where: {
+      active: true
+    },
+    include: {
+      contestInfo: {
+        include: {
+          language: true
+        }
+      }
+    }
+  });
+
+  const userMe = await prisma.user.findUniqueOrThrow({
+    where: {
+      id: userSession?.user.id
+    },
+    include: {
+      categories: true,
+      contests: true
+    }
+  });
+
+  const room = await prisma.room.findMany({
+    where: {
+      active: true
+    },
+    include: {
+      roomInfo: {
+        include: {
+          language: true
+        }
+      }
     }
   });
 
@@ -337,10 +436,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           language: true
         }
       },
+      Room: {
+        include: {
+          roomInfo: {
+            include: {
+              language: true
+            }
+          }
+        }
+      },
       status: true,
       ideaToContest: {
         include: {
-          contest: true
+          contest: {
+            include: {
+              contestInfo: {
+                include: {
+                  language: true
+                }
+              }
+            }
+          }
         }
       },
       category: true,
@@ -360,36 +476,59 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const formatIdeas = ideas.map((idea) => {
+    return {
+      ...idea,
+      Room: {
+        ...idea.Room,
+        createdAt: idea.Room?.createdAt.getTime() ?? null
+      },
+      ideaToContest: idea.ideaToContest.map((toContest) => ({
+        ...toContest,
+        contest: {
+          ...toContest.contest,
+          deliberationDate: toContest.contest.deliberationDate?.getTime() ?? null,
+          endDate: toContest.contest.endDate.getTime(),
+          startDate: toContest.contest.startDate.getTime(),
+          voteDate: toContest.contest.voteDate?.getDate() ?? null
+        }
+      })),
+      category: {
+        ...idea.category,
+        createdAt: idea.category.createdAt.getTime()
+      },
+      createdAt: idea.createdAt.getTime(),
+      updatedAt: idea.updatedAt.getTime(),
+      revisions: idea.revisions.map((r) => ({ ...r, createdAt: r.createdAt.getTime() }))
+    };
+  });
+
+  const filterIdeas = formatIdeas.filter(
+    (i) =>
+      (userMe?.categories.some((cat) => cat.id === i.categoryId) && i.ideaToContest.length <= 0) ||
+      userMe?.contests.some((con) => i.ideaToContest?.some((ideaC) => ideaC.contestId === con.id))
+  );
+
   return {
     props: {
       messages,
-      ideas: ideas.map((idea) => {
-        return {
-          ...idea,
-          ideaToContest: idea.ideaToContest.map((toContest) => ({
-            ...toContest,
-            contest: {
-              ...toContest.contest,
-              deliberationDate: toContest.contest.deliberationDate?.getTime() ?? null,
-              endDate: toContest.contest.endDate.getTime(),
-              startDate: toContest.contest.startDate.getTime(),
-              voteDate: toContest.contest.voteDate?.getDate() ?? null
-            }
-          })),
-          category: {
-            ...idea.category,
-            createdAt: idea.category.createdAt.getTime()
-          },
-          createdAt: idea.createdAt.getTime(),
-          updatedAt: idea.updatedAt.getTime(),
-          revisions: idea.revisions.map((r) => ({ ...r, createdAt: r.createdAt.getTime() }))
-        };
-      }),
-      categories: categories.map((cat)=> ({
+      ideas: userSession?.user.role?.name === 'EXPERT' ? filterIdeas : formatIdeas,
+      categories: categories.map((cat) => ({
         ...cat,
         createdAt: cat.createdAt.getTime()
       })),
-      status
-    },
+      status,
+      contest: contest.map((cont) => ({
+        ...cont,
+        deliberationDate: cont.deliberationDate?.getTime() ?? null,
+        endDate: cont.endDate.getTime(),
+        startDate: cont.startDate.getTime(),
+        voteDate: cont.voteDate?.getTime() ?? null
+      })),
+      room: room.map((r) => ({
+        ...r,
+        createdAt: r.createdAt.getTime()
+      }))
+    }
   };
 }

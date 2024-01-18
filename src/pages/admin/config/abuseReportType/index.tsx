@@ -38,7 +38,6 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const deleteFn = api.abuseReportType.delete.useMutation();
   const router = useRouter();
 
-
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const columns: GridColDef<AbuseReportType & { abuseReportTypeInfo: (AbuseReportTypeToLanguage & { language: Language })[] }>[] = [
@@ -46,17 +45,26 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
     {
       field: 'trasnlations',
       headerName: tfieldTranslations,
+      filterable: false,
       width: 120,
       renderCell(params) {
         return params?.row.abuseReportTypeInfo.map((l, i) => <Chip className="bg-blue-500 text-white" key={i} label={l.language.name} />);
       }
     },
-    { field: 'typeName', headerName: tfieldTypeName, width: 130 },
+    {
+      field: 'typeName',
+      headerName: tfieldTypeName,
+      width: 130,
+      type:'singleSelect',
+      valueOptions() {
+        return ['ADVERTISING', 'COPYRIGHTED MATERIAL', 'FAKE', 'INAPPROPRIATE CONTENT', 'OFFENSIVE CONTENT'];
+      }
+    },
     {
       field: 'abuseReportTypeInfo',
       headerName: tfieldName,
       width: 150,
-      renderCell(params) {
+      valueGetter(params) {
         return params?.row.abuseReportTypeInfo.find((info) => info.languageId === lanId)?.title ?? params.row.abuseReportTypeInfo[0]?.title;
       }
     },
@@ -83,16 +91,16 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
       getActions(params) {
         return [
           <GridActionsCellItem
-          showInMenu
-          key={'view'}
-          label={t('view')}
-          onClick={() => router.push(`./abuseReportType/${params.row.id}/view`).catch((err)=> console.log(err))}
-        />,
+            showInMenu
+            key={'view'}
+            label={t('view')}
+            onClick={() => router.push(`./abuseReportType/${params.row.id}/view`).catch((err) => console.log(err))}
+          />,
           <GridActionsCellItem
             showInMenu
             key={'edit'}
             label={t('edit')}
-            onClick={() => router.push(`./abuseReportType/${params.row.id}/edit`).catch((err)=> console.log(err))}
+            onClick={() => router.push(`./abuseReportType/${params.row.id}/edit`).catch((err) => console.log(err))}
           />,
           <GridActionsCellItem
             showInMenu

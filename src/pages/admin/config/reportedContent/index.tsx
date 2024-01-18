@@ -201,6 +201,7 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
       field: 'Complaints',
       headerName: tFieldComplaints,
       width: 90,
+      filterable: false,
       renderCell(params) {
         return (
           <Link href={`/admin/config/reportedContent/${params.row.id ?? ''}/view`} className="hover:text-secondary">

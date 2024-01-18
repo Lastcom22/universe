@@ -24,5 +24,5 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     })
     .then((val) => console.log({ val }))
     .catch((err)=>console.log(err));
-  res.status(200).send(`Sent ${notifications.length} notifications`);
+    res.status(200).send(`Sent ${notifications.length} notifications`);
 }

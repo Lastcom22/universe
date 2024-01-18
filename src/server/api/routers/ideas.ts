@@ -161,9 +161,9 @@ export const ideasRouter = createTRPCRouter({
         })
         .optional()
     )
-    .query(async({ ctx, input }) => {
+    .query(async ({ ctx, input }) => {
       const userData = await ctx.prisma.user.findFirstOrThrow({
-        where:{
+        where: {
           id: ctx.session.user.id
         },
         include: {
@@ -171,116 +171,132 @@ export const ideasRouter = createTRPCRouter({
         }
       });
       const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
-      return ctx.prisma.$transaction([
-        ctx.prisma.idea.findMany({
-          take: input?.take ?? 100,
-          skip: input?.skip ?? 0,
-          orderBy: input?.sort ?? undefined,
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined,
-          include: {
-            category: true,
-            attachments: true,
-            status: {
-              include: {
-                LifeCycleGroup: true
-              }
-            },
-            comments: {
-              where: {
-                active: true
+      return ctx.prisma
+        .$transaction([
+          ctx.prisma.idea.findMany({
+            take: input?.take ?? 100,
+            skip: input?.skip ?? 0,
+            orderBy: input?.sort ?? undefined,
+            where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined,
+            include: {
+              category: true,
+              attachments: true,
+              status: {
+                include: {
+                  LifeCycleGroup: true
+                }
               },
-              include: {
-                user: true
-              }
-            },
-            userInteractions: true,
-            valueExtraField: {
-              include: {
-                ideaExtraField: true
-              }
-            },
-            ideaToContest: {
-              include: {
-                contest: true
-              }
-            },
-            mainIdea: {
-              include: {
-                duplicateIdea: {
-                  include: {
-                    ideaInfo: true
+              comments: {
+                where: {
+                  active: true
+                },
+                include: {
+                  user: true
+                }
+              },
+              userInteractions: true,
+              valueExtraField: {
+                include: {
+                  ideaExtraField: true
+                }
+              },
+              ideaToContest: {
+                include: {
+                  contest: {
+                    include: {
+                      contestInfo: {
+                        include: {
+                          language: true
+                        }
+                      }
+                    }
                   }
                 }
-              }
-            },
-            duplicateIdea: {
-              include: {
-                mainIdea: {
-                  include: {
-                    ideaInfo: true
+              },
+              mainIdea: {
+                include: {
+                  duplicateIdea: {
+                    include: {
+                      ideaInfo: true
+                    }
                   }
                 }
-              }
-            },
-            similarIdeasA: true,
-            similarIdeasB: true,
-            createdBy: true,
-            authors: true,
-            tags: true,
-            lifeCycleHistoric: {
-              include: {
-                user: true,
-                status: {
-                  include: {
-                    LifeCycleGroup: true
+              },
+              duplicateIdea: {
+                include: {
+                  mainIdea: {
+                    include: {
+                      ideaInfo: true
+                    }
                   }
                 }
-              }
-            },
-            revisions: {
-              include: {
-                expertField: {
-                  include: {
-                    questions: {
-                      include: {
-                        form: {
-                          include: {
-                            questions: {
-                              include: {
-                                fields: true
+              },
+              similarIdeasA: true,
+              similarIdeasB: true,
+              createdBy: true,
+              authors: true,
+              tags: true,
+              lifeCycleHistoric: {
+                include: {
+                  user: true,
+                  status: {
+                    include: {
+                      LifeCycleGroup: true
+                    }
+                  }
+                }
+              },
+              revisions: {
+                include: {
+                  expertField: {
+                    include: {
+                      questions: {
+                        include: {
+                          form: {
+                            include: {
+                              questions: {
+                                include: {
+                                  fields: true
+                                }
                               }
                             }
                           }
                         }
                       }
                     }
-                  }
-                },
-                user: true,
-                comment: true
+                  },
+                  user: true,
+                  comment: true
+                }
+              },
+              CategoryHistoric: {
+                include: {
+                  user: true,
+                  category: true
+                }
+              },
+              ideaInfo: {
+                include: {
+                  language: true
+                }
               }
-            },
-            CategoryHistoric: {
-              include: {
-                user: true,
-                category: true
-              }
-            },
-            ideaInfo: {
-              include: {
-                language: true
-              }
-            } 
+            }
+          })
+        ])
+        .then(([ideas]) => {
+          const filteredIdeas = ideas.filter(
+            (idea) =>
+              idea.ideaToContest.length <= 0 ||
+              idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||
+              idea.authors.some((aut) => aut.id === userData.id) ||
+              userData.contests.some((cat) => idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id))
+          );
+          if (userAdmin) {
+            return [ideas, ideas.length] as const;
+          } else {
+            return [filteredIdeas, filteredIdeas.length] as const;
           }
-        }),
-      ]).then(([ideas]) => {
-        const filteredIdeas = ideas.filter((idea) => idea.ideaToContest.length <= 0 || idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) || idea.authors.some((aut)=> aut.id === userData.id ) || userData.contests.some((cat)=> idea.ideaToContest.some((ideaC)=> ideaC.contestId === cat.id)));
-       if (userAdmin){
-        return [ideas, ideas.length] as const
-       }else {
-        return [filteredIdeas, filteredIdeas.length] as const;
-       }
-      });
+        });
     }),
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null;
@@ -331,7 +347,15 @@ export const ideasRouter = createTRPCRouter({
         },
         ideaToContest: {
           include: {
-            contest: true
+            contest: {
+              include: {
+                contestInfo: {
+                  include: {
+                    language: true
+                  }
+                }
+              }
+            }
           }
         },
         lifeCycleHistoric: {
@@ -469,7 +493,15 @@ export const ideasRouter = createTRPCRouter({
         attachments: true,
         ideaToContest: {
           include: {
-            contest: true
+            contest: {
+              include: {
+                contestInfo: {
+                  include: {
+                    language: true
+                  }
+                }
+              }
+            }
           }
         },
         createdBy: true,
@@ -520,33 +552,33 @@ export const ideasRouter = createTRPCRouter({
   }),
 
   getIdeasWithContributor: protectedProcedure
-  .input(
-    z.object({
-      gte: z.string().optional(),
-      lte: z.string().optional()
-    }).optional()
-  )
-  .query(async ({ ctx, input }) => {
-    const ideasWithContributor = await ctx.prisma.idea.findMany({
-      where: {
-        active: true,
-        state: 'PUBLISHED',
-        createdAt: {
-          gte: input?.gte,
-          lte: input?.lte
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const ideasWithContributor = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          contributor: true
         }
-      },
-      include: {
-        contributor: true
-      }
-    });
+      });
 
-    const ideasWithinDateRangeWithContributor = ideasWithContributor.filter(
-      idea => idea.contributor.length > 0
-    );
+      const ideasWithinDateRangeWithContributor = ideasWithContributor.filter((idea) => idea.contributor.length > 0);
 
-    return ideasWithinDateRangeWithContributor;
-  }),
+      return ideasWithinDateRangeWithContributor;
+    }),
   getAutorsWithIdeas: protectedProcedure
     .input(
       z
@@ -1063,10 +1095,7 @@ export const ideasRouter = createTRPCRouter({
 
         await createNotification({
           tx: tx,
-          notificationCodes: [
-            'UpdateIdeaForExperts',
-            ...(contributionId ? ['AcceptedContributionOnIdea'] : [])
-          ],
+          notificationCodes: ['UpdateIdeaForExperts', ...(contributionId ? ['AcceptedContributionOnIdea'] : [])],
           objectId: id,
           usersID: [''],
           objectType: 'idea'
