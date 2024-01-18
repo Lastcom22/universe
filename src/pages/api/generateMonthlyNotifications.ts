@@ -3,7 +3,6 @@ import { prisma } from '@/server/db';
 import createNotification from '@/utils/notifications/createNotifications';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-    // Obtén la lista de usuarios
     const users = await prisma.user.findMany();
 
     await prisma.$transaction(async (tx) => {
