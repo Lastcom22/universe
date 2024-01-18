@@ -37,14 +37,14 @@ const ConfigCities = () => {
       headerName: tcity,
       width: 300,
       valueGetter(params: GridValueGetterParams<Cities>) {
-        return `${params.row.name ?? ''}`;
+        return params.row.name;
       }
     },
     { field: 'country', headerName: tcountry, width: 250, valueGetter(params: GridValueGetterParams<Cities & {Countries: Countries}>) {
-      return `${params.row.Countries.name ?? ''}`;
+      return params.row.Countries.name;
     } },
-    { field: 'latitude', headerName: tlatitude },
-    { field: 'longitude', headerName: tlongitude },
+    { field: 'latitude', headerName: tlatitude, type: 'number' },
+    { field: 'longitude', headerName: tlongitude, type: 'number'  },
     {
       field: 'actions', headerName: tactions, type: 'actions', getActions(params) {
         return [

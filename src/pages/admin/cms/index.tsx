@@ -70,9 +70,10 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
   };
 
   const columns: GridColDef<prop>[] = [
-    { field: 'id', headerName: 'ID', width: 90, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 90, pinnable: true },
     {
       field: 'pageInfo',
+      filterable: false,
       headerName: t('translations'),
       renderCell(params) {
         const infoArray = params.row.pageInfo;
@@ -84,6 +85,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
     {
       field: 'type',
       width: 80,
+      filterable: false,
       headerName: t('type'),
       renderCell(params) {
         const type = params.row.type;
@@ -157,6 +159,16 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
         } else {
           return null;
         }
+      },
+      valueGetter(params) {
+        if (params.row.directory) {
+          const pageInfo = params.row.directory[0]?.directoryPage.pageInfo;
+          const languageAbbreviation = meUser?.details?.language;
+          const name = pageInfo?.find((x) => x.language.abbreviation === languageAbbreviation)?.name || pageInfo ? pageInfo[0]?.name : '';
+          return name;
+        } else {
+          return null;
+        }
       }
     },
     {
@@ -167,13 +179,19 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
         return (
           <span>
             <Link href={`/${params.row.path ?? ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
-              {params?.row.pageInfo?.find((x) => x.language.abbreviation === meUser?.details?.language)?.name ??
-                params?.row.pageInfo?.[0]?.name ??
-                params?.row.title ??
-                ''}
+              {params.value}
             </Link>
           </span>
         );
+      },
+      valueGetter(params) {
+        const languageAbbreviation = meUser?.details?.language;
+        const name =
+          params?.row.pageInfo?.find((x) => x.language.abbreviation === languageAbbreviation)?.name ??
+          params?.row.pageInfo?.[0]?.name ??
+          params?.row.title ??
+          '';
+        return name;
       }
     },
     {
@@ -219,9 +237,9 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
 
   return (
     <>
-     <div className='w-full text-left ml-7'>
-  <BreadcrumbsIdea />
-</div>
+      <div className="ml-7 w-full text-left">
+        <BreadcrumbsIdea />
+      </div>
       <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600, position: 'relative' }}>
         <DataGridPremium
           apiRef={apiRef}

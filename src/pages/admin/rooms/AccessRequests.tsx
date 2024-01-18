@@ -10,21 +10,19 @@ import { type ReactElement } from 'react';
 import type { RoomInvitation, User } from '@prisma/client';
 import Admin from '..';
 import { prisma } from '@/server/db';
-import {type roomFull } from '.';
-import AdminRooms from '@/components/admin/room/AccessRequests'
+import { type roomFull } from '.';
+import AdminRooms from '@/components/admin/room/AccessRequests';
 
-type props = RoomInvitation & {room: roomFull; user: User} 
+type props = RoomInvitation & { room: roomFull; user: User };
 
 function Page({ roomInvitation, totalRoomsInvitation }: { roomInvitation: props[]; totalRoomsInvitation: number }) {
-    return <AdminRooms roomInvitation={roomInvitation} totalRoomsInvitation={totalRoomsInvitation} />
-  }
-  
-  export default Page;
+  return <AdminRooms roomInvitation={roomInvitation} totalRoomsInvitation={totalRoomsInvitation} />;
+}
 
+export default Page;
 
-
-  Page.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
-  Page.getLayout = function getLayout(page: ReactElement) {
+Page.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
+Page.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
@@ -37,16 +35,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const roomInvitation = await prisma.roomInvitation.findMany({
     include: {
-        room: {
-            include:{
-                roomInfo: {
-                    include: {
-                        language: true
-                    }
-                }
+      room: {
+        include: {
+          roomInfo: {
+            include: {
+              language: true
             }
-        },
-        user: true
+          }
+        }
+      },
+      user: true
     }
   });
 
@@ -55,15 +53,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      roomInvitation: roomInvitation.map((roomi)=> ({
+      roomInvitation: roomInvitation.map((roomi) => ({
         ...roomi,
+        room: {
+        ...roomi.room,
+        createdAt: roomi.room.createdAt.getTime()
+        },
         createdAt: roomi.createdAt.getTime(),
         user: {
-            ...roomi.user,
-            createdAt: roomi.user.createdAt.getTime(),
-            updatedAt: roomi.user.updatedAt.getTime(),
-            emailVerified: roomi.user.emailVerified?.getTime() ?? null
-        },
+          ...roomi.user,
+          createdAt: roomi.user.createdAt.getTime(),
+          updatedAt: roomi.user.updatedAt.getTime(),
+          emailVerified: roomi.user.emailVerified?.getTime() ?? null
+        }
       })),
       totalRoomsInvitation
     }

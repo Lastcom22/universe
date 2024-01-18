@@ -35,6 +35,8 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
     }
   });
 
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
   const deleteInvitation = (invitation: string, MangeDelete?: boolean) => {
     manageInvitation.mutateAsync({
       invitationId: invitation,
@@ -61,20 +63,19 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
   const ttitle = t('room');
   const tsuserSolict = t('userSolict');
   const tsmanaged = t('managed');
-  const tscreatedAt = t('contest');
+  const tscreatedAt = t('createdAt');
   const tsactions = t('actions');
 
 
   const columns: GridColDef<props>[] = [
-    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, pinnable: true },
     {
       field: 'title',
       headerName: ttitle,
       headerClassName: 'text-blue-500',
-      width: 300,
-      filterable: false,
+      width: 200,
       pinnable: true,
-      renderCell(params) {
+      valueGetter(params) {
         const translated = translate<RoomToLanguage & { language: Language; }>(params.row.room);
         return translated.name;
       }
@@ -84,27 +85,30 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
       headerName: tsuserSolict,
       width: 200,
       headerClassName: 'text-blue-500',
-      valueFormatter(params: GridValueFormatterParams<User>) {
+      valueGetter(params: GridValueFormatterParams<User>) {
         return params.value.name;
       }
     },
     {
       field: 'managed',
       headerName: tsmanaged,
+      type:'boolean',
       width: 200,
       headerClassName: 'text-blue-500',
       renderCell(params) {
         return <Chip label={params.value ? t('yes') : t('not')} color={params.value ? 'primary' : 'default'} />
-      }
+      },
+      valueGetter: (params) => params.row.managed,
     },
 
     {
       field: 'createdAt',
       headerName: tscreatedAt,
       headerClassName: 'text-blue-500',
+      width: 200,
       type: 'Date',
       valueGetter(params) {
-        return new Date(params.value as unknown as number);
+        return formatter.format(new Date(params.value as unknown as number));
       }
     },
     {
@@ -134,7 +138,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
+      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={roomInvitation}

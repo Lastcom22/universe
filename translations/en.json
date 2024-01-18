@@ -429,7 +429,7 @@
     "createRanking": {
       "create_ranking_error": "Error creating the ranking",
       "add_ranking": "Create Ranking",
-      "id_tag": "User ID",
+      "id_tag": "User",
       "position": "Position",
       "save_tag": "Save",
       "cancel_tag": "Cancel"
@@ -1547,7 +1547,7 @@
     "chooseType": "Select the type",
     "points": "By Points",
     "manual": "Manual",
-    "seeUser": "View Manual",
+    "seeUser": "View Users",
     "translations": "Translations",
     "createdAt": "Created At",
     "updatedAt": "Updated At",
@@ -1819,9 +1819,13 @@
       "category": "Category",
       "status": "Status",
       "createdAt": "Created date",
+      "evaluated": "Evaluated",
+      "contest": "Contest",
+      "Room": "Room",
       "updatedAt": "Last modification",
       "actions": "Actions",
       "evaluate": "Evaluate",
+      "createdBy": "Created By",
       "room": {
         "title": "Name",
         "AccessPolicy": "Access Policy",
@@ -2030,6 +2034,7 @@
     }
   },
   "AdminCategories": {
+    "name":"Name",
     "edit": "Edit",
     "add": "Add",
     "save": "Save",

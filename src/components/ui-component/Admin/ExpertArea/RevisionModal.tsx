@@ -11,6 +11,8 @@ import type {
   Category,
   CategoryHistoric,
   Comment,
+  Contest,
+  ContestToLanguage,
   ExpertAnswer,
   ExpertForm,
   ExpertFormField,
@@ -23,6 +25,8 @@ import type {
   Language,
   LifeCycle,
   LifeCycleHistoric,
+  Room,
+  RoomToLanguage,
   User
 } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
@@ -49,8 +53,9 @@ export type FullIdea = Idea & {
     language: Language;
   })[];
   createdBy: User;
-  ideaToContest?: IdeaToContest[];
+  ideaToContest?: (IdeaToContest & { contest: Contest & { contestInfo: (ContestToLanguage & {language: Language})[] } })[];
   status: LifeCycle;
+  Room?: (Room & {roomInfo: (RoomToLanguage & {language: Language})[]})
   attachments: AttachmentIdea[];
   userInteractions: IdeaToUser[];
   tags: IdeaTag[];
@@ -115,7 +120,13 @@ const RevisionModal = ({
       <Divider />
       <DialogContent>
         {data && <InfoIdea idea={data} lang={LanguageId} />}
-        <Tabs value={evaluationTab} onChange={(_, val: number) => setEvalutaionTab(val)}  scrollButtons='auto' variant="scrollable" allowScrollButtonsMobile>
+        <Tabs
+          value={evaluationTab}
+          onChange={(_, val: number) => setEvalutaionTab(val)}
+          scrollButtons="auto"
+          variant="scrollable"
+          allowScrollButtonsMobile
+        >
           <Tab label={t('general')} />
           <Tab label={t('viability_revision')} />
           <Tab label={t('tech_revision')} />

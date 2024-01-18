@@ -32,7 +32,7 @@ type statusWithCount = LifeCycle & {
   };
 };
 
-const AdminStatus = ({ status }: { status: statusWithCount[] }) => {
+const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; lifeCycleGroup: LifeCycleGroup[] }) => {
   const apiRef = useGridApiRef();
   const t = useTranslations('AdminStatus');
   const router = useRouter();
@@ -65,9 +65,9 @@ const AdminStatus = ({ status }: { status: statusWithCount[] }) => {
   };
 
   const columns: GridColDef<statusWithCount>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 200, pinnable: true },
     { field: 'name', headerName: t('name'), width: 200, pinnable: true },
-    { field: 'order', headerName: t('order'), width: 70, pinnable: true },
+    { field: 'order', headerName: t('order'), type: 'number', width: 70, pinnable: true },
     { field: 'vote', headerName: t('vote'), type: 'boolean' },
     { field: 'comment', headerName: t('comment'), type: 'boolean' },
     { field: 'contribute', headerName: t('contribute'), type: 'boolean' },
@@ -75,17 +75,22 @@ const AdminStatus = ({ status }: { status: statusWithCount[] }) => {
     {
       field: 'ideas',
       headerName: t('ideas'),
-      renderCell(params) {
+      type: 'number',
+      valueGetter(params) {
         return params.row._count.ideas;
       }
     },
     {
-      field: 'CicleGroup',
+      field: 'LifeCycleGroup',
       headerName: t('CycleGroup'),
       width: 100,
       pinnable: true,
-      renderCell: (params) => {
-        return <div>{params.row.LifeCycleGroup.name}</div>;
+      type: 'singleSelect',
+      valueOptions() {
+        return lifeCycleGroup?.map((group)=> group.name) ?? []
+      },
+      valueGetter: (params) => {
+        return params.row.LifeCycleGroup.name;
       }
     },
     {
@@ -156,6 +161,8 @@ AdminStatus.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminStatus.messages);
 
+  const lifeCycleGroup = await prisma.lifeCycleGroup.findMany();
+
   const status = await prisma.lifeCycle.findMany({
     where: {
       active: true
@@ -175,7 +182,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      status
+      status,
+      lifeCycleGroup
     }
   };
 }

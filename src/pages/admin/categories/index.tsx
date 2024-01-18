@@ -56,8 +56,8 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
   };
 
   const columns: GridColDef<CategoryWithCount>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
-    { field: 'name', headerName: 'Name', width: 200, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 200, pinnable: true },
+    { field: 'name', headerName: t('name'), width: 200, pinnable: true },
     { field: 'selectable', headerName: t('selectable'), type: 'boolean' },
     { field: 'contestExclusive', headerName: t('contest_exclusive'), type: 'boolean' },
     { field: 'roomExclusive', headerName: t('room_exclusive'), type: 'boolean' },
@@ -65,7 +65,8 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
     {
       field: 'color',
       headerName: 'Color',
-      width: 200,
+      width: 140,
+      filterable: false,
       pinnable: true,
       renderCell: (params) => {
         return (
@@ -84,7 +85,8 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
     {
       field: 'ideas',
       headerName: t('ideas'),
-      renderCell(params) {
+      type: 'number',
+      valueGetter(params) {
         return params.row._count.ideas;
       }
     },

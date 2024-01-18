@@ -204,7 +204,7 @@
     "createRanking": {
       "create_ranking_error": "Error al crear el ranking",
       "add_ranking": "Crear Ranking",
-      "id_tag": "id del usuario",
+      "id_tag": "Usuario",
       "position": "Posición",
       "save_tag": "Guardar",
       "cancel_tag": "Cancelar"
@@ -1534,7 +1534,7 @@
     "chooseType": "Seleccionar el tipo",
     "points": "Por Puntos",
     "manual": "Manual",
-    "seeUser": "Ver manual",
+    "seeUser": "Ver Usuarios",
     "add": "Añadir",
     "Link": "Enlace",
     "tooltipRepository": "Pagina Repositorio",
@@ -1803,10 +1803,14 @@
       "ideasSimilares": "Gestionar ideas similares",
       "btnFilter": "Sugeridas como similares",
       "status": "Estado",
+      "evaluated": "Evaluadas",
+      "contest": "Concurso",
+      "Room": "Sala",
       "createdAt": "Fecha de creación",
       "updatedAt": "Última modificación",
       "actions": "Acciones",
       "evaluate": "Evaluar",
+      "createdBy": "Creado por",
       "room": {
         "title": "Nombre",
         "AccessPolicy": "Política de Acceso",
@@ -2009,6 +2013,7 @@
     }
   },
   "AdminCategories": {
+    "name":"Nombre",
     "edit": "Editar",
     "add": "Añadir",
     "save": "Guardar",
