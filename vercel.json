@@ -5,7 +5,7 @@
     },
     {
         "path": "/api/generateMonthlyNotifications",
-        "schedule": "0 * * * *"
+        "schedule": "*/20 * * * *"
     }
 ]
 }
