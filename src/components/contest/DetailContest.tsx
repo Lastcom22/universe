@@ -11,6 +11,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
 export type ContestProps = Contest & {
   contestInfo: ContestToLanguage[];
+  totalIdeasToContest?: number;
   ideas: (IdeaToContest & {
     idea: IdeaView;
   })[];
@@ -37,8 +38,8 @@ const DetailContest = ({ getLanguageId }: WithLanguageProps) => {
 
   return (
     <div className="flex w-full max-w-6xl flex-col">
-      <BreadcrumbsIdea />
-      <div className="mb-5 flex flex-row max-sm:flex-col ">
+      <BreadcrumbsIdea id={idContest} name={contestData?.contestInfo[0]?.title ?? 'none'}/>
+      <div className="mb-5 flex flex-row max-sm:flex-col">
         <ContestDetail contest={contestData} getLanguageId={getLanguageId} />
         
         <SidebarContestDetail contest={contestData} getLanguageId={getLanguageId}/>

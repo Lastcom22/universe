@@ -1,0 +1,90 @@
+import { type complaintsFull } from '@/pages/admin/config/reportedContent/[id]/view';
+import {
+  DataGridPremium,
+  type GridValueFormatterParams,
+  type GridColDef,
+  useGridApiRef,
+  useKeepGroupedColumnsHidden
+} from '@mui/x-data-grid-premium';
+import type { AbuseReportType, AbuseReportTypeToLanguage, User } from '@prisma/client';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { useTranslations } from 'next-intl';
+
+const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[] } & WithLanguageProps) => {
+  const langId = getLanguageId();
+  const apiRef = useGridApiRef();
+  const initialState = useKeepGroupedColumnsHidden({
+    apiRef,
+    initialState: {}
+  });
+
+  const t = useTranslations('AdminConfig.ConfigAbuseReport.viewComplaints');
+
+  const AbuseReport = Complaints[0]?.abuseReport;
+
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
+  const columns: GridColDef<complaintsFull>[] = [
+    {
+      field: 'abuseReportType',
+      headerName: t('typeTab'),
+      width: 200,
+      valueFormatter(params: GridValueFormatterParams<AbuseReportType & { abuseReportTypeInfo: AbuseReportTypeToLanguage[] }>) {
+        return (
+          params.value.abuseReportTypeInfo.find((abuT) => abuT.languageId === langId)?.title ?? params.value.abuseReportTypeInfo[0]?.title
+        );
+      }
+    },
+    {
+      field: 'reason',
+      headerName: t('reason'),
+      width: 180
+    },
+    {
+      field: 'userReport',
+      headerName: t('userReport'),
+      width: 240,
+      valueFormatter(params: GridValueFormatterParams<User>) {
+        return params.value.email;
+      }
+    },
+    {
+      field: 'createdAt',
+      headerName: t('createdAt'),
+      width: 240,
+      valueGetter(params) {
+        return formatter.format(new Date(params.value as unknown as number));
+      }
+    }
+  ];
+
+  return (
+    <>
+    <h4 className='justify-start items-start'>{t('title')}</h4>
+      <div className="sm:flex h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+        <div className="sm:flex-1">
+          <DataGridPremium apiRef={apiRef} rows={Complaints} loading={false} columns={columns} initialState={initialState} pagination />
+        </div>
+        <div className='max-sm:my-9'>
+          <div className="justify-center">
+            <div className="items-center p-6">{t('element')}</div>
+            <hr />
+            <div className="p-5 ">
+              <div className='my-4'>
+                <b>{t('type')}</b> {AbuseReport?.type}
+              </div>
+              <div className='my-4'>
+                <b>{t('status')}</b> {AbuseReport?.status}
+              </div>
+              <div className='my-4'>
+                <b>{t('managedBy')}</b> {AbuseReport?.ManagedBy?.name}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default withLanguage(ViewRepots);

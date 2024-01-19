@@ -1,22 +1,26 @@
 /* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
+// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { useTranslations } from 'next-intl';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend } from 'chart.js';
-import { Bar, Doughnut } from 'react-chartjs-2';
+import { Bar } from 'react-chartjs-2';
 import type { IdeaView } from '@/components/ui-component/Idea';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { faMagnifyingGlass, faCertificate, faComment, faThumbsUp, faRightLeft } from '@fortawesome/free-solid-svg-icons';
+import { faCertificate, faCopy, faArrowRight, faComment, faThumbsUp, faRightLeft } from '@fortawesome/free-solid-svg-icons';
 import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
 import CardSummaryIdeas from '@/components/ui-component/CardSummaryIdeas';
 import Button from '@/components/ui-component/Button';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
+import { Typography } from '@mui/material';
+import ListIdeas from '../idea/ideaExpert';
+import FlashMessage from '@/utils/flash-messages/messages';
+import CardEvaluate from '../ui-component/CardSummaryIdeas/CardEvaluate';
 
-const ExpertArea = ({ }: WithPermissionProps) => {
+const ExpertArea = ({}: WithPermissionProps) => {
   const t = useTranslations('ExpertArea');
 
   const router = useRouter();
@@ -42,7 +46,9 @@ const ExpertArea = ({ }: WithPermissionProps) => {
   const { data: ideaToUserData, isLoading: interactionsIsLoading } = api.comment.getAll.useQuery();
   const lastIdeaToUser = ideaToUserData?.filter((itu) => itu.createdAt > pastDate);
 
-  const { lifecycles, lastIdeas } = ideasData?.[0].reduce(
+  if (!ideasData) return <>....</>;
+
+  const { lifecycles, lastIdeas } = ideasData[0]?.reduce(
     (acc, idea: IdeaView) => {
       return {
         // get lifecycles ideas
@@ -61,7 +67,6 @@ const ExpertArea = ({ }: WithPermissionProps) => {
 
   const ideasWithIteractions = lastIdeas?.filter((idea: IdeaView) => lastIdeaToUser?.find((itu) => itu.idea.id === idea.id));
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call
   //const ideasUserCategory = ideasData?.[0].filter((idea: IdeaView) => userData?.categories?.find((category) => category.id === idea.categoryId));
 
   const labels = Array.from(new Set(lifecycles));
@@ -97,35 +102,17 @@ const ExpertArea = ({ }: WithPermissionProps) => {
     ]
   };
 
-  // options doughnut
-  const optionsCircle = {
-    cutout: '90%',
-    plugins: {
-      legend: {
-        display: false
-      }
-    }
+  const RouterRedirect = () => {
+    router.push({ pathname: '/admin/expert-area', query: { search: 'true' } }).catch((err) => console.log(err));
   };
-
-  // data doughnut
-  const dataCircle = {
-    labels: ['Orange', 'Grey'],
-    datasets: [
-      {
-        label: 'Sin evaluar',
-        data: [85, 15],
-        backgroundColor: ['rgb(229, 90, 0)', 'rgb(203, 203, 203)'],
-        hoverOffset: 4
-      }
-    ]
-  };
+  const countIdeasReport = ideasData[0]?.filter((x) => x.reportDuplicate).length ?? 0;
 
   if (ideasIsLoading || lifeCycleIsLoading || lifeCycleHistoricIsLoading || commentsIsLoading || interactionsIsLoading) {
     return <Loader />;
   }
   return (
     <>
-      {(userData?.categories.length ?? 0) > 0 && (
+      {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0) && (
         <>
           <div className="mr-5 flex w-full max-w-6xl flex-col p-2">
             <h1 className="mb-5 w-1/4 text-xl">{t('title')}</h1>
@@ -133,10 +120,10 @@ const ExpertArea = ({ }: WithPermissionProps) => {
               <div>
                 <Bar options={options} data={data} />
               </div>
-              <div className="mt-5 flex">
-                {lifeCycleData?.map((lifecycle) => {
-                  return <CardCountIdeaStatus key={lifecycle.id} numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />;
-                })}
+              <div className="grid gap-3 sm:grid-cols-4">
+                {lifeCycleData?.map((lifecycle) => (
+                  <CardCountIdeaStatus key={lifecycle.id} numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />
+                ))}
               </div>
               <div className="mt-4 flex w-full justify-end p-3">
                 <Button
@@ -147,44 +134,20 @@ const ExpertArea = ({ }: WithPermissionProps) => {
               </div>
             </div>
           </div>
-
           <div className="flex w-full max-w-6xl flex-row">
-            <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
-              <div className="flex h-[80%] flex-row">
-                <div className="m-2 w-1/3">
-                  <Doughnut options={optionsCircle} data={dataCircle} />
-                </div>
-                <div className="m-2 w-2/3">
-                  <p className="text-xl">
-                    <b>0</b>
-                  </p>
-                  <p className="text-xl text-secondary">{t('untested-ideas')}</p>
-                </div>
-              </div>
-              <div className="mt-4 flex w-full flex-row justify-end p-3">
-                <Button label={t('test')} classButton="rounded bg-secondary text-white text-xs" />
-              </div>
-            </div>
-
-            <div className="m-1 flex w-1/3 flex-col rounded border bg-white py-3 shadow-md">
-              <div className="flex h-[80%] flex-row">
-                <div className="m-2">
-                  <FontAwesomeIcon icon={faMagnifyingGlass as IconProp} size="xl" className="ml-auto" />
-                </div>
-                <div className="m-2">
-                  <p className="text-xl">
-                    <b>0</b>
-                  </p>
-                  <p className="text-xl text-secondary">{t('idea-suggestions')}</p>
-                </div>
-              </div>
-              <div className="mt-4 flex w-full flex-row items-end justify-end p-3">
-                <Button label={t('review')} classButton="rounded bg-secondary text-white text-xs" />
-              </div>
-            </div>
+            <CardEvaluate
+              icon={faCopy as IconProp}
+              onClick={RouterRedirect}
+              iconBtn={faArrowRight as IconProp}
+              num={countIdeasReport}
+              texBtn={t('ViewIdeasRepor')}
+              textDes={t('TextIdeasReport')}
+            />
           </div>
-
-          <div className="flex w-full max-w-6xl flex-row">
+          <div className="my-5 ml-2">
+            <Typography variant="h6">{t('txtInfoIdea')}</Typography>
+          </div>
+          <div className=" grid w-full max-w-6xl gap-3 sm:grid-cols-4">
             <CardSummaryIdeas
               icon={faCertificate as IconProp}
               numElements={lastIdeas?.length}
@@ -223,6 +186,13 @@ const ExpertArea = ({ }: WithPermissionProps) => {
               textSecondaryLeft={true}
               hasInfoPercent={false}
             />
+          </div>
+          <div className="my-5 ml-2">
+            <Typography variant="h6">{t('secctionIdea')}</Typography>
+          </div>
+          <div className="my-6 rounded-lg border-solid p-4">
+            <FlashMessage open={true} severity="info" title={t('flashMessageExpert')} />
+            <ListIdeas expert={true} />
           </div>
         </>
       )}

@@ -5,7 +5,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { type ReactElement, lazy, useState, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
-
 import Layout from '@/layout/index';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
@@ -54,6 +53,7 @@ const Edit = () => {
 
   const { data: userData, isLoading, error } = api.users.get.useQuery({ id: session?.user.id! });
 
+
   if (error) {
     router.push('/notFound').catch((err) => console.error(err));
   }
@@ -61,25 +61,25 @@ const Edit = () => {
   if (isLoading) {
     return <Loader />;
   }
-
+  console.log(userData)
   return (
     <>
       <div className="flex justify-center">
-          <div className="w-1/2 rounded shadow-md bg-white border p-5">
-            <ul className="mb-5 flex list-none">
-              <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
-              <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
-              <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
-            </ul>
-            <div className="w-full">
-              <Suspense>
-                {section === 'account' && <AccountSettings user={userData} />}
-                {section === 'profile' && <ProfileConfig user={userData} />}
-                {section === 'language' && <LanguageSelector user={userData} />}
-              </Suspense>
-            </div>
+        <div className="w-full sm:w-1/2 rounded shadow-md bg-white border p-5">
+          <ul className="mb-5 flex list-none">
+            <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
+            <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
+            <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
+          </ul>
+          <div className="w-full">
+            <Suspense>
+              {section === 'account' && <AccountSettings user={userData} />}
+              {section === 'profile' && <ProfileConfig user={userData} />}
+              {section === 'language' && <LanguageSelector user={userData} />}
+            </Suspense>
           </div>
         </div>
+      </div>
     </>
   );
 };

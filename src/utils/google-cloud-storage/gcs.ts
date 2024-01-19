@@ -4,6 +4,7 @@ import { env } from '@/env.mjs';
 const initBucket = () => {
   let alreadyInit = false;
   let bucket: Bucket | null = null;
+  const CREDS_PRIVATE_KEY = env.GS_CREDS_PRIVATE_KEY?.replace(/\\n/g, '\n');
   return () => {
     if (!alreadyInit) {
       const storage = new Storage(
@@ -15,7 +16,7 @@ const initBucket = () => {
               projectId: env.GS_CREDS_PROJECT_ID,
               credentials: {
                 type: env.GS_CREDS_TYPE,
-                private_key: env.GS_CREDS_PRIVATE_KEY,
+                private_key: CREDS_PRIVATE_KEY,
                 client_email: env.GS_CREDS_CLIENT_EMAIL,
                 client_id: env.GS_CREDS_CLIENT_ID
               },

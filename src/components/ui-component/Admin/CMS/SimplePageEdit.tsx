@@ -1,5 +1,5 @@
-import { type FullRepositoryCategory } from '@/components/admin/cms/TagCategories';
-import Button from '@/components/ui-component/Button';
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+import { Button } from '@mui/material';
 import Loader from '@/components/ui-component/Loader';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import TabPanel from '@/components/ui-component/TabPanel';
@@ -12,6 +12,7 @@ import { useRouter } from 'next/router';
 import React, { useMemo, useState } from 'react';
 import PageDetails from './PageDetails';
 import { type Repository } from './RepositoryPageEdit';
+import type { FullRepositoryCategory } from './PageSimpleHtml';
 
 export type WidgetType = PageToWidget & { widget: Widget };
 type PageType = Page & Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] };
@@ -20,7 +21,10 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const update = api.pages.update.useMutation();
+  const deleteWidget = api.pages.deleteWidGet.useMutation();
   const updateWidget = api.pages.updateWidget.useMutation();
+  
+  const notEdit = ['Contadores', 'lastIdeas', 'ideaimplantada', 'approvedIdeas']
 
   const [tab, setTab] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -29,13 +33,10 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
 
   const removeWidget = (widgetId: string) => () => {
     if (widgetId !== '-1') {
-      update
+      deleteWidget
         .mutateAsync({
           id,
-          widgets: {
-            id: widgetId
-          },
-          action: 'DEL'
+          widgetId: widgetId
         })
         .then(() => {
           router.reload();
@@ -67,9 +68,11 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   };
 
   const redirect = (url: string) => () => {
+
     router.push(url).catch((err) => {
       console.error(err);
     });
+
   };
 
   const columns: GridColDef[] = [
@@ -84,6 +87,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
     {
       field: 'position',
       headerName: 'Order',
+      type: 'number',
       editable: true
     },
     {
@@ -97,13 +101,21 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
       field: 'actions',
       type: 'actions',
       headerName: 'Actions',
-      getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
-      ]
+      getActions: (params) => {
+        if(!notEdit.includes((params.row as { widget: Widget }).widget.label ?? '')){
+          return [
+            <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`)} />,
+            <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
+          ]
+        }else {
+          return [
+            <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
+          ]
+        }
+      } 
     }
   ];
-
+  
   const handleClose = () => {
     setWidgetId('-1');
     setOpen(false);
@@ -113,19 +125,15 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
 
   return (
     <>
-      <Button
-        classButton="text-white mb-5"
-        label={t('add_widget_btn')}
-        onClick={() => {
-          setOpen(true);
-        }}
-      />
+      <div>
+        <Button onClick={() => { setOpen(true); }} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
+      </div>
       <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
         <Tab label={t('content')} />
         <Tab label={t('details')} />
       </Tabs>
       <TabPanel value={tab} index={0} className="h-full">
-        <div className="" style={{ height: 800 }}>
+        <div>
           <DataGridPremium
             columns={columns}
             rows={formattedRows}
@@ -169,8 +177,8 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
           />
         </DialogContent>
         <DialogActions>
-          <Button classButton="text-white" onClick={handleClose} label={t('add_widget_cancel')} />
-          <Button classButton="text-white" onClick={addWidget} label={t('add_widget_btn')} />
+          <Button onClick={handleClose} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_cancel')} </Button>
+          <Button onClick={addWidget} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
         </DialogActions>
       </Dialog>
     </>

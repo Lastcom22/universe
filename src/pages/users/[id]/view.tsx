@@ -5,16 +5,33 @@ import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import ViewUser, { type FullUser } from '@/components/user/ViewUser';
 import { prisma } from '@/server/db';
+import { api } from '@/utils/api';
+import { RoleName } from '@prisma/client';
 
 function Page({ user }: { user: FullUser }) {
-  return <ViewUser user={user} />;
+  const { data: userMe } = api.users.me.useQuery();
+  const userAdmin = userMe?.role?.name === RoleName.ADMIN;
+
+  const filterSubscriptions = user?.subscriptions.filter((subC)=> subC.idea.ideaToContest.length <= 0 || subC.idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||  subC.idea.authors.some((aut) => aut.id === userMe?.id) ||  userMe?.contests.some((cat) => subC.idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id)))
+
+  const filteredIdeas = user?.ideas.filter(
+    (idea) =>
+      idea.ideaToContest.length <= 0 ||
+      idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||
+      idea.authors.some((aut) => aut.id === userMe?.id) ||
+      userMe?.contests.some((cat) => idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id))
+  );
+
+  const userWithFilteredIdeas = { ...user, ideas: filteredIdeas, subscriptions: filterSubscriptions  };
+
+  return <ViewUser user={userAdmin ? user : userWithFilteredIdeas} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['ViewUser', 'UserInfo', ...Layout.messages];
+Page.messages = ['ViewUser', 'ListUser', 'IdeaComment', 'UserInfo', 'RoomList', 'FormatRelativeDate', ...Layout.messages];
 
 export default Page;
 
@@ -31,8 +48,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       categories: {
         where: {
           active: true
-        },
+        }
       },
+      Comment: {
+        where: {
+          type: 'IDEA'
+        }
+      },
+      HistoricVoted: true,
       ideas: {
         where: {
           active: true
@@ -41,6 +64,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ideaInfo: {
             include: {
               language: true
+            }
+          },
+          ideaToContest: {
+            include: {
+              contest: true
             }
           },
           authors: true,
@@ -53,6 +81,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       details: true,
+      AbuseReport: {
+        include: {
+          Complaints: true
+        }
+      },
       rooms: {
         where: {
           active: true
@@ -63,7 +96,55 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       subscriptions: {
         include: {
-          idea: true
+          idea: {
+            include: {
+              ideaToContest: {
+                include: {
+                  contest: true
+                }
+              },
+              ideaInfo: {
+                include: {
+                  language: true
+                }
+              },
+              authors: true,
+              createdBy: true,
+              category: true,
+              status: true,
+              comments: true,
+              tags: true,
+              userInteractions: true
+            }
+          }
+        }
+      },
+      followers: {
+        include: {
+          follower: {
+            include: {
+              ideas: {
+                where: {
+                  active: true
+                }
+              },
+              details: true
+            }
+          }
+        }
+      },
+      following: {
+        include: {
+          following: {
+            include: {
+              ideas: {
+                where: {
+                  active: true
+                }
+              },
+              details: true
+            }
+          }
         }
       }
     }
@@ -77,20 +158,120 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
-  
+
   return {
     props: {
       messages,
       user: {
         ...user,
+        categories: user.categories.map((cat) => ({
+          ...cat,
+          createdAt: cat.createdAt.getTime()
+        })),
+        AbuseReport: user.AbuseReport.map((abu) => ({
+          ...abu,
+          Complaints: abu.Complaints.map((comp) => ({
+            ...comp,
+            createdAt: comp.createdAt.getTime(),
+            updatedAt: comp.updatedAt.getTime()
+          }))
+        })),
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
-        subscriptions: user.subscriptions.map((s) => 
-          ({ ...s, idea: { ...s.idea, createdAt: s.idea.createdAt.getTime(), updatedAt: s.idea.updatedAt.getTime() } })
-        ),
+
+        subscriptions: user.subscriptions.map((s) => ({
+          ...s,
+          idea: {
+            ...s.idea,
+            createdAt: s.idea.createdAt.getTime(),
+            category: {
+              ...s.idea.category,
+              createdAt: s.idea.category.createdAt.getTime()
+            },
+            authors: s.idea.authors.map((a) => ({
+              ...a,
+              emailVerified: a.emailVerified?.getTime() ?? null,
+              createdAt: a.createdAt.getTime(),
+              updatedAt: a.updatedAt.getTime()
+            })),
+            comments: s.idea.comments.map((c) => ({
+              createdAt: c.createdAt.getTime()
+            })),
+            createdBy: {
+              ...s.idea.createdBy,
+              emailVerified: s.idea.createdBy.emailVerified?.getTime() ?? null,
+              createdAt: s.idea.createdBy.createdAt.getTime(),
+              updatedAt: s.idea.createdBy.updatedAt.getTime()
+            },
+            updatedAt: s.idea.updatedAt.getTime(),
+            userInteractions: s.idea.userInteractions.map((ui) => ({
+              ...ui,
+              createdAt: ui.createdAt.getTime(),
+              updatedAt: ui.updatedAt.getTime()
+            })),
+            ideaToContest: s.idea.ideaToContest.map((ideaToC) => ({
+              ...ideaToC,
+              contest: {
+                ...ideaToC.contest,
+                startDate: ideaToC.contest.startDate.getTime(),
+                endDate: ideaToC.contest.endDate.getTime(),
+                deliberationDate: ideaToC.contest.deliberationDate?.getTime() ?? null,
+                voteDate: ideaToC.contest.voteDate?.getTime() ?? null
+              }
+            }))
+          }
+        })),
+        followers: user.followers.map((f) => ({
+          ...f,
+          follower: {
+            ...f.follower,
+            ideas: f.follower.ideas.map((idea) => ({
+              ...idea,
+              createdAt: idea.createdAt.getTime(),
+              updatedAt: idea.updatedAt.getTime()
+            })),
+            createdAt: f.follower.createdAt.getTime(),
+            updatedAt: f.follower.updatedAt.getTime()
+          }
+        })),
+        following: user.following.map((f) => ({
+          ...f,
+          following: {
+            ...f.following,
+            ideas: f.following.ideas.map((idea) => ({
+              ...idea,
+              createdAt: idea.createdAt.getTime(),
+              updatedAt: idea.updatedAt.getTime()
+            })),
+            createdAt: f.following.createdAt.getTime(),
+            updatedAt: f.following.updatedAt.getTime()
+          }
+        })),
+        Comment: user.Comment.map((com) => ({
+          ...com,
+          createdAt: com.createdAt.getTime()
+        })),
+        HistoricVoted: user.HistoricVoted.map((voted) => ({
+          ...voted,
+          createdAt: voted.createdAt.getTime()
+        })),
         ideas: user.ideas.map((idea) => ({
           ...idea,
+          ideaToContest: idea.ideaToContest.map((ideaToC) => ({
+            ...ideaToC,
+            contest: {
+              ...ideaToC.contest,
+              startDate: ideaToC.contest.startDate.getTime(),
+              endDate: ideaToC.contest.endDate.getTime(),
+              deliberationDate: ideaToC.contest.deliberationDate?.getTime() ?? null,
+              voteDate: ideaToC.contest.voteDate?.getTime() ?? null
+            }
+          })),
+          category: {
+            ...idea.category,
+            createdAt: idea.category.createdAt.getTime()
+          },
           authors: idea.authors.map((a) => ({
             ...a,
             emailVerified: a.emailVerified?.getTime() ?? null,
@@ -111,7 +292,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
           userInteractions: idea.userInteractions.map((ui) => ({
             ...ui,
-            createdAt: ui.createdAt.getTime()
+            createdAt: ui.createdAt.getTime(),
+            updatedAt: ui.updatedAt.getTime()
           }))
         }))
       }

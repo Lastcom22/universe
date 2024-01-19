@@ -26,7 +26,7 @@ const TextEntry = ({
           <TextField value={value} onChange={(ev) => setData?.(ev.target.value)} label={t(label)} />
         </>
       ) : (
-        <span>{value}</span>
+        <div style={{ wordBreak: 'break-all' }}>{value}</div>
       )}
     </div>
   );

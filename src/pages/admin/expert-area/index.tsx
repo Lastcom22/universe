@@ -1,14 +1,24 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
+/* eslint-disable react-hooks/exhaustive-deps */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem,
+  GridToolbarContainer,
+  GridToolbar
+} from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { prisma } from '@/server/db';
-import type { IdeaToLanguage, Language } from '@prisma/client';
+import { useRouter } from 'next/router';
+import type { Category, Contest, ContestToLanguage, IdeaToLanguage, Language, LifeCycle, Room, RoomToLanguage } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
@@ -20,19 +30,36 @@ import { api } from '@/utils/api';
 import { Chip } from '@mui/material';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import { useTranslations } from 'next-intl';
+import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
+import { getServerAuthSession } from '@/server/auth';
 
-const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
+const AdminExpertArea = ({
+  ideas,
+  categories,
+  status,
+  contest,
+  room
+}: {
+  ideas: FullIdea[];
+  categories: Category[];
+  status: LifeCycle[];
+  contest: (Contest & { contestInfo: (ContestToLanguage & { language: Language })[] })[];
+  room: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] })[];
+}) => {
+  const router = useRouter();
 
   const [open, setOpen] = useState(false);
-  const [stateIdeas, setStateIdeas] = useState(ideas)
+  const [openManger, setOpenManager] = useState(false);
+  const [stateIdeas, setStateIdeas] = useState(ideas);
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
   const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
+  const [managerIdea, setManagerIdea] = useState<string | null>(null);
   const calcAverage = useAverageIdeaRevisions();
 
   const updateIdea = (idea: FullIdea) => {
-    console.log(idea, stateIdeas);
-    setStateIdeas((prev) => prev.map((id) => id.id === idea.id ? idea : id))
-  }
+    setStateIdeas((prev) => prev.map((id) => (id.id === idea.id ? idea : id)));
+  };
+  const similarFilter = router.query.search;
 
   const evaluations = {
     data: [],
@@ -44,6 +71,19 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
+      ...(similarFilter ? {
+        filter: {
+          filterModel: {
+           items: [
+             {
+               field: 'reportDuplicate',
+               operator: 'is',
+               value: 'true'
+             },
+           ]
+          }
+         },
+      }: {}),
       columns: {
         orderedFields: ['createdAt']
       },
@@ -60,6 +100,11 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     setOpen(true);
   };
 
+  const ManagerIdea = (id: string) => {
+    setManagerIdea(id);
+    setOpenManager(true);
+  };
+
   const t = useTranslations('AdminExpertArea');
   const ttitle = t('grid.title');
   const tcategory = t('grid.category');
@@ -68,7 +113,6 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
   const tupdatedAt = t('grid.updatedAt');
   const tactions = t('grid.actions');
 
-
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
     {
@@ -76,19 +120,21 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerName: ttitle,
       headerClassName: 'text-blue-500',
       width: 300,
-      filterable: false,
       pinnable: true,
-      renderCell(params) {
-        return localize<IdeaToLanguage & { language: Language }>(params.row).title;
+      valueGetter(params) {
+        return localize<IdeaToLanguage & { language: Language }>(params.row)?.title ?? '';
       }
     },
     {
       field: 'category',
       headerName: tcategory,
       headerClassName: 'text-blue-500',
-      filterable: false,
       width: 120,
       pinnable: true,
+      type: 'singleSelect',
+      valueOptions() {
+        return categories.map((category) => category.name) ?? [];
+      },
       renderCell(params) {
         return (
           <Chip
@@ -96,18 +142,23 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
             style={{ backgroundColor: params.row.category.color, color: pickColorBasedOnBackground(params.row.category.color) }}
           />
         );
+      },
+      valueGetter(params) {
+        return params.value.name;
       }
     },
     {
       field: 'averageViability',
       align: 'center',
+      hideable: false,
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      type: 'number',
       width: 20,
       renderHeader() {
         return <StarHalfIcon fontSize="small" />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         const { viabilityAverage } = calcAverage(params.row);
         return !isNaN(viabilityAverage) ? viabilityAverage : 0;
       }
@@ -115,51 +166,93 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
     {
       field: 'averageTech',
       align: 'center',
+      hideable: false,
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      type: 'number',
       width: 20,
       renderHeader() {
         return <ShieldIcon fontSize="small" />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         const { techAverage } = calcAverage(params.row);
         return !isNaN(techAverage) ? techAverage : 0;
       }
     },
     {
-      field: 'votes',
+      field: 'totalVotes',
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
+      type: 'number',
       renderHeader() {
         return <ThumbUpOffAltIcon fontSize="small" />;
-      },
-      renderCell(params) {
-        return params.row.totalVotes;
       }
     },
     {
-      field: 'comments',
+      field: 'totalComments',
       align: 'center',
+      type: 'number',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
       renderHeader() {
         return <ChatBubbleOutlineIcon fontSize="small" />;
-      },
-      renderCell(params) {
-        return params.row.totalComments;
       }
     },
     {
       field: 'status',
       headerClassName: 'text-blue-500',
       headerName: tstatus,
-      filterable: false,
       pinnable: true,
-      renderCell(params) {
+      type: 'singleSelect',
+      valueOptions() {
+        return status.map((status) => status.name) ?? [];
+      },
+      valueGetter(params) {
         return params.row.status.name;
+      }
+    },
+    {
+      field: 'revisions',
+      headerName: t('grid.evaluated'),
+      headerClassName: 'text-blue-500',
+      width: 20,
+      pinnable: true,
+      type: 'boolean',
+      valueGetter(params) {
+        return params.row.revisions.length > 0 ? true : false;
+      }
+    },
+    {
+      field: 'ideaToContest',
+      headerName: t('grid.contest'),
+      type: 'singleSelect',
+      headerClassName: 'text-blue-500',
+      valueOptions() {
+        return contest.map((cont) => localize<ContestToLanguage & { language: Language }>(cont)?.title ?? '');
+      },
+      width: 300,
+      pinnable: true,
+      valueGetter(params) {
+        return params.row.ideaToContest && params.row.ideaToContest[0]
+          ? localize<ContestToLanguage & { language: Language }>(params.row.ideaToContest[0]?.contest)?.title ?? ''
+          : '';
+      }
+    },
+    {
+      field: 'Room',
+      headerName: t('grid.Room'),
+      type: 'singleSelect',
+      headerClassName: 'text-blue-500',
+      valueOptions() {
+        return room.map((r) => localize<RoomToLanguage & { language: Language }>(r)?.name ?? '');
+      },
+      width: 300,
+      pinnable: true,
+      valueGetter(params) {
+        return params.row.Room ? localize<RoomToLanguage & { language: Language }>(params.row.Room)?.name ?? '' : '';
       }
     },
     {
@@ -168,9 +261,15 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerName: tcreatedAt,
       filterable: true,
       width: 200,
-      renderCell(params) {
+      valueGetter(params) {
         return formatter.format(params.row.createdAt);
       }
+    },
+    {
+      field: 'reportDuplicate',
+      type: 'boolean',
+      headerName: t('grid.btnFilter'),
+      width: 200
     },
     {
       field: 'updatedAt',
@@ -178,7 +277,7 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       headerName: tupdatedAt,
       filterable: true,
       width: 200,
-      renderCell(params) {
+      valueGetter(params) {
         return formatter.format(params.row.updatedAt);
       }
     },
@@ -186,29 +285,61 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
       field: 'actions',
       headerClassName: 'text-blue-500',
       headerName: tactions,
-      headerAlign:'center' ,
+      headerAlign: 'center',
       type: 'actions',
       getActions(params) {
-        if (!user?.categories.find((c) => c.id === params.row.categoryId)) {
-          return [];
+        const isExpertContest = user?.contests.find(
+          (cont) => params.row.ideaToContest && params.row.ideaToContest?.some((ideaCont) => ideaCont.contestId === cont.id)
+        );
+        const isExpertCategory = user?.categories.find(
+          (c) => c.id === params.row.categoryId && params.row.ideaToContest && params.row.ideaToContest?.length <= 0
+        );
+        if (isExpertCategory || isExpertContest) {
+          return [
+            <GridActionsCellItem
+              showInMenu
+              key={'evaluate'}
+              label={t('grid.evaluate')}
+              onClick={() => {
+                evaluateIdea(params.row.id);
+              }}
+            />,
+            <GridActionsCellItem
+              showInMenu
+              key={'anotherAction'}
+              label={t('grid.ideasSimilares')}
+              onClick={() => {
+                ManagerIdea(params.row.id);
+              }}
+            />
+          ];
+        } else {
+          return [
+            <GridActionsCellItem
+              showInMenu
+              key={'anotherAction'}
+              label={t('grid.ideasSimilares')}
+              onClick={() => {
+                ManagerIdea(params.row.id);
+              }}
+            />
+          ];
         }
-        return [
-          <GridActionsCellItem
-            showInMenu
-            key={'evaluate'}
-            label={t('grid.evaluate')}
-            onClick={() => {
-              evaluateIdea(params.row.id);
-            }}
-          />
-        ];
       }
     }
   ];
 
+  const CustomToolbar = () => {
+    return (
+      <GridToolbarContainer>
+        <GridToolbar />
+      </GridToolbarContainer>
+    );
+  };
+
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={stateIdeas ?? []}
@@ -218,28 +349,86 @@ const AdminExpertArea = ({ ideas }: { ideas: FullIdea[] }) => {
           pagination
           checkboxSelection
           columnVisibilityModel={{
-            state: false
+            revisions: false,
+            ideaToContest: false,
+            Room: false,
+            reportDuplicate: false
           }}
-          components={{ Toolbar: Toolbar }}
+          components={{ Toolbar: CustomToolbar }}
         />
       </div>
-      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea}/>
+      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />
+      <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea} />
     </>
   );
 };
 
 export default AdminExpertArea;
-AdminExpertArea.messages = ['AdminExpertArea', ...Admin.messages, ...Layout.messages];
+AdminExpertArea.messages = ['AdminExpertArea', 'FormatRelativeDate', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
+  const userSession = await getServerAuthSession(context);
+
+  const categories = await prisma.category.findMany({
+    where: {
+      active: true
+    }
+  });
+
+  const status = await prisma.lifeCycle.findMany({
+    where: {
+      active: true
+    }
+  });
+
+  const contest = await prisma.contest.findMany({
+    where: {
+      active: true
+    },
+    include: {
+      contestInfo: {
+        include: {
+          language: true
+        }
+      }
+    }
+  });
+
+  const userMe = await prisma.user.findUniqueOrThrow({
+    where: {
+      id: userSession?.user.id
+    },
+    include: {
+      categories: true,
+      contests: true
+    }
+  });
+
+  const room = await prisma.room.findMany({
+    where: {
+      active: true
+    },
+    include: {
+      roomInfo: {
+        include: {
+          language: true
+        }
+      }
+    }
+  });
 
   const ideas = await prisma.idea.findMany({
     where: {
-      active: true
+      active: true,
+      state: 'PUBLISHED'
     },
     include: {
       ideaInfo: {
@@ -247,7 +436,29 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           language: true
         }
       },
+      Room: {
+        include: {
+          roomInfo: {
+            include: {
+              language: true
+            }
+          }
+        }
+      },
       status: true,
+      ideaToContest: {
+        include: {
+          contest: {
+            include: {
+              contestInfo: {
+                include: {
+                  language: true
+                }
+              }
+            }
+          }
+        }
+      },
       category: true,
       revisions: {
         include: {
@@ -265,17 +476,59 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const formatIdeas = ideas.map((idea) => {
+    return {
+      ...idea,
+      Room: {
+        ...idea.Room,
+        createdAt: idea.Room?.createdAt.getTime() ?? null
+      },
+      ideaToContest: idea.ideaToContest.map((toContest) => ({
+        ...toContest,
+        contest: {
+          ...toContest.contest,
+          deliberationDate: toContest.contest.deliberationDate?.getTime() ?? null,
+          endDate: toContest.contest.endDate.getTime(),
+          startDate: toContest.contest.startDate.getTime(),
+          voteDate: toContest.contest.voteDate?.getDate() ?? null
+        }
+      })),
+      category: {
+        ...idea.category,
+        createdAt: idea.category.createdAt.getTime()
+      },
+      createdAt: idea.createdAt.getTime(),
+      updatedAt: idea.updatedAt.getTime(),
+      revisions: idea.revisions.map((r) => ({ ...r, createdAt: r.createdAt.getTime() }))
+    };
+  });
+
+  const filterIdeas = formatIdeas.filter(
+    (i) =>
+      (userMe?.categories.some((cat) => cat.id === i.categoryId) && i.ideaToContest.length <= 0) ||
+      userMe?.contests.some((con) => i.ideaToContest?.some((ideaC) => ideaC.contestId === con.id))
+  );
+
   return {
     props: {
       messages,
-      ideas: ideas.map((idea) => {
-        return {
-          ...idea,
-          createdAt: idea.createdAt.getTime(),
-          updatedAt: idea.updatedAt.getTime(),
-          revisions: idea.revisions.map((r) => ({ ...r, createdAt: r.createdAt.getTime() }))
-        };
-      })
+      ideas: userSession?.user.role?.name === 'EXPERT' ? filterIdeas : formatIdeas,
+      categories: categories.map((cat) => ({
+        ...cat,
+        createdAt: cat.createdAt.getTime()
+      })),
+      status,
+      contest: contest.map((cont) => ({
+        ...cont,
+        deliberationDate: cont.deliberationDate?.getTime() ?? null,
+        endDate: cont.endDate.getTime(),
+        startDate: cont.startDate.getTime(),
+        voteDate: cont.voteDate?.getTime() ?? null
+      })),
+      room: room.map((r) => ({
+        ...r,
+        createdAt: r.createdAt.getTime()
+      }))
     }
   };
 }

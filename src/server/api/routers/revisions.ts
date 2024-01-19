@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { ExpertFormType } from '@prisma/client';
+import createIdeaLog from '@/utils/logs/createIdeaLog';
 
 export const revisionRouter = createTRPCRouter({
   getViabilityForm: protectedProcedure.query(({ ctx }) => {
@@ -79,40 +80,64 @@ export const revisionRouter = createTRPCRouter({
         }
       })
     }),
-  submitReview: protectedProcedure
+    submitReview: protectedProcedure
     .input(z.array(z.object({
       formId: z.string(),
       type: z.string(),
+      commentId: z.string(),
       ideaId: z.string(),
       userId: z.string(),
       expertFieldId: z.string()
     })))
-    .mutation(({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       if (input.length < 1) return;
-      const formId = input[0]?.formId
-      const userIds = input.reduce((acc, inpt) => ({...acc, [inpt.userId]: inpt.userId}),{} as {[key: string]: string})
-      return ctx.prisma.$transaction([
-        // first we remove all the previous revisions to this form from this user
-        ...Object.keys(userIds).map((uid) => ctx.prisma.expertAnswer.deleteMany({
-          where: {
-            userId: uid,
-            formId: formId
-          }
-        })),
-        // then we create the new ones
-        ...input.map((review) => {
-          return ctx.prisma.expertAnswer.create({
+  
+      const formId = input[0]?.formId;
+      const ideaId = input[0]?.ideaId;
+      const userIds = input.reduce((acc, inpt) => ({ ...acc, [inpt.userId]: inpt.userId }), {} as { [key: string]: string });
+  
+      // Primera transacción para eliminar los datos existentes
+      await ctx.prisma.$transaction(async (tx) => {
+        const deletionQueries = Object.keys(userIds).map((uid) =>
+        tx.expertAnswer.deleteMany({
+            where: {
+              userId: uid,
+              formId: formId,
+              ideaId: ideaId
+            }
+          })
+        );
+  
+        await Promise.all(deletionQueries);
+      });
+  
+      // Segunda transacción para crear los nuevos datos después de eliminar los existentes
+      await ctx.prisma.$transaction(async (tx) => {
+        const creationQueries = input.map((review) =>
+          ctx.prisma.expertAnswer.create({
             data: {
               formId: review.formId,
               type: review.type as ExpertFormType,
               ideaId: review.ideaId,
+              commentId: review.commentId,
               userId: review.userId,
-              expertFieldId: review.expertFieldId          
+              expertFieldId: review.expertFieldId
             }
           })
-        })
-      ])      
-    }),
+        );
+  
+        await Promise.all(creationQueries);
+  
+        // Crear idea log después de las operaciones
+        await createIdeaLog({
+          tx: tx,
+          oldFields: 'Deleted previous records',
+          newFields: JSON.stringify(creationQueries),
+          ideaId: ideaId ?? '',
+          userId: ctx.session.user.id
+        });
+      });
+    }),  
     deleteField: protectedProcedure
     .input(z.string())
     .mutation(({ ctx, input }) => {

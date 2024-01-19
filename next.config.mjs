@@ -25,6 +25,10 @@ const config = {
       "storage.googleapis.com"
     ],
     minimumCacheTTL: 1500000
+  },
+  webpack: (config) => {
+    config.externals = [...config.externals, "canvas"]
+    return config
   }
 };
 export default config;

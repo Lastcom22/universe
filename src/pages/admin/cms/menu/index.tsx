@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -32,13 +33,13 @@ const AdminCmsMenu = ({
 
   const [loading, setLoading] = useState(false)
 
-  const deleteFn = api.cmsMenuItem.deleteFooter.useMutation()
+  const deleteFn = api.cmsMenuItem.delete.useMutation()
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });
@@ -58,10 +59,10 @@ const AdminCmsMenu = ({
     }).finally(() => {
       setLoading(false)
     })
-    } 
+  }
 
   const columns: GridColDef[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 200, pinnable: true },
     {
       field: 'title',
       headerName: 'Title'
@@ -83,10 +84,14 @@ const AdminCmsMenu = ({
             {params.value}
           </Link>
         );
+      },
+      valueGetter(params) {
+        return params.value
       }
     },
     {
       field: 'position',
+      type: 'number',
       headerName: 'Position'
     },
 
@@ -95,7 +100,7 @@ const AdminCmsMenu = ({
       type: 'actions',
       getActions: (params) => [
         <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => {doDelete(params.id as string)}} />
+        <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => { doDelete(params.id as string) }} />
       ]
     }
   ];
@@ -109,23 +114,23 @@ const AdminCmsMenu = ({
   return (
     <>
       <div className='w-full text-right p-2'>
-          <Button  onClick={createPage} label={t('add_menu_item_btn')} classButton='w-36 text-white' />
-        </div>
-        <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
-          <DataGridPremium
-            apiRef={apiRef}
-            rows={cmsMenuItems ?? []}
-            columns={columns}
-            initialState={initialState}
-            pagination
-            loading={loading}
-            checkboxSelection
-            rowCount={cmsMenuItems.length}
-            columnVisibilityModel={{
-              state: false
-            }}
-            components={{ Toolbar: Toolbar }}
-          />
+        <Button onClick={createPage} className='border border-solid border-blue-500'>{t('add_menu_item_btn')}</Button>
+      </div>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
+        <DataGridPremium
+          apiRef={apiRef}
+          rows={cmsMenuItems ?? []}
+          columns={columns}
+          initialState={initialState}
+          pagination
+          loading={loading}
+          checkboxSelection
+          rowCount={cmsMenuItems.length}
+          columnVisibilityModel={{
+            state: false
+          }}
+          components={{ Toolbar: Toolbar }}
+        />
       </div>
     </>
   );
@@ -141,6 +146,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCmsMenu.messages);
 
   const cmsMenuItems = await prisma.cmsMenuItem.findMany({
+    where:{
+     active: true
+    },
     include: {
       translations: {
         include: {

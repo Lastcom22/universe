@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import type { FormQuestion, FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
-import type { ExpertAnswer, ExpertFormField, User } from '@prisma/client';
+import type { Comment, ExpertAnswer, ExpertFormField, User } from '@prisma/client';
 
 export const calculateAverage = (
   totalUsers: number,
@@ -29,6 +29,7 @@ const useAverageIdeaRevisions = () => {
             questions: FormQuestion;
           };
           user: User;
+          comment: Comment;
         })[];
       }
     );

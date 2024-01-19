@@ -1,18 +1,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { api } from '@/utils/api';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Category, Comment, Role } from '@prisma/client';
+import type { Category, Comment, Contest, ContestToLanguage, Role } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { usePathname } from 'next/navigation';
-import { useMemo, useState, type ReactElement } from 'react';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { useMemo, useState, type ReactElement, useCallback } from 'react';
 import { type FullUser } from '..';
 import Admin from '../..';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
@@ -24,29 +25,79 @@ import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 const AdminViewUser = ({
   user,
   roles,
-  categories
+  categories,
+  contest,
+  getLanguageId,
+  checkPermission
 }: {
-  user: FullUser & { Comment: Comment[]; categories: Category[] };
+  user: FullUser & { Comment: Comment[]; categories: Category[]; contests: (Contest & { contestInfo: ContestToLanguage[] })[] };
   roles: Role[];
   categories: Category[];
-}) => {
+  contest: (Contest & { contestInfo: ContestToLanguage[] })[];
+} & WithLanguageProps &
+  WithPermissionProps) => {
   const t = useTranslations('AdminUsers');
+  const LangId = getLanguageId();
   const [isUpdating, setIsUpdating] = useState(false);
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const isAllowed = checkPermission('update_user');
 
   const [data, setData] = useState({
     name: user.name ?? '',
+    contest: user.contests.map((c) => ({
+      id: c.id,
+      label: c.contestInfo.find((info) => info.languageId === LangId)?.title ?? c.contestInfo[0]?.title ?? ''
+    })),
     roleId: user.roleId ?? undefined,
     categories: user.categories.map((c) => ({ id: c.id, label: c.name })),
     details: {
       firstLastName: user.details?.firstLastName ?? '',
-      secondLastName: user.details?.secondLastName ?? ''
+      secondLastName: user.details?.secondLastName ?? '',
+      cityId: user.details?.cityId ?? undefined
     }
   });
+
+  const [deleteCategory, setDeleteCategory] = useState<string[]>([]);
+
+  const [deleteContest, setDeleteContest] = useState<string[]>([]);
 
   const router = useRouter();
   const pathname = usePathname();
   const update = api.users.update.useMutation();
+
+  const addPoints = api.users.addPoints.useMutation();
+
+  const addKarmas = (type: string) => {
+    addPoints
+      .mutateAsync({
+        id: user.id,
+        type: type
+      })
+      .then(() => {
+        router.reload();
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+  };
+
+  const ActionDeleteCategory = useCallback(
+    (val: string) => {
+      if (!deleteCategory.includes(val)) {
+        setDeleteCategory((prev) => [...prev, val]);
+      }
+    },
+    [deleteCategory]
+  );
+
+  const ActionDeleteContest = useCallback(
+    (val: string) => {
+      if (!deleteContest.includes(val)) {
+        setDeleteContest((prev) => [...prev, val]);
+      }
+    },
+    [deleteContest]
+  );
 
   const roleOptions = useMemo(() => roles.map((role) => ({ id: role.id, label: role.name })), [roles]);
 
@@ -63,6 +114,7 @@ const AdminViewUser = ({
         console.error(err);
       });
   };
+
   const doAnonymize = (anonymous = true) => {
     update
       .mutateAsync({
@@ -77,65 +129,102 @@ const AdminViewUser = ({
       });
   };
   const save = () => {
-    update
-      .mutateAsync({
-        id: user.id,
-        ...data,
-        roleId: data.roleId ?? ''
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {
-        setIsUpdating(false);
-      });
+    if (isAllowed) {
+      update
+        .mutateAsync({
+          id: user.id,
+          ...data,
+          roleId: data.roleId ?? '',
+          deleteCategory: deleteCategory,
+          deleteContest: deleteContest,
+        })
+        .catch((err) => {
+          console.error(err);
+        })
+        .finally(() => {
+          setIsUpdating(false);
+        });
+    }
   };
+
+  const roleExpert = roleOptions.find((role) => role.id === data.roleId)?.label;
 
   const basePath = useMemo(() => window.location.href.replace(pathname, ''), [pathname]);
 
   const activationLink = `${basePath}/activate/${user.id}`;
 
   const selectedCategoriesIds = useMemo(() => data.categories.map((c) => c.id), [data.categories]);
+
   const filteredCategories = useMemo(
-    () => categories.filter((c) => !selectedCategoriesIds.includes(c.id)).map((c) => ({id: c.id, label: c.name})),
+    () => categories.filter((c) => !selectedCategoriesIds.includes(c.id)).map((c) => ({ id: c.id, label: c.name })),
     [selectedCategoriesIds, categories]
+  );
+  //contest filter
+  const selectedContestIds = useMemo(() => data.contest.map((c) => c.id), [data.contest]);
+  const filteredContest = useMemo(
+    () =>
+      contest
+        .filter((c) => !selectedContestIds.includes(c.id))
+        .map((c) => ({
+          id: c.id,
+          label: c.contestInfo.find((info) => info.languageId === LangId)?.title ?? c.contestInfo[0]?.title ?? ''
+        })),
+    [selectedContestIds, contest, LangId]
   );
 
   return (
     <>
-      <div className="flex w-full justify-end gap-2">
-        {!isUpdating ? (
-          <Button
-            label={t('edit')}
-            onClick={() => {
-              setIsUpdating(true);
-            }}
-          />
-        ) : (
-          <Button label={t('save')} onClick={save} />
-        )}
+      <div className="w-full justify-end gap-2 max-sm:grid max-sm:grid-cols-2 sm:flex ">
+        {isAllowed &&
+          (!isUpdating ? (
+            <Button
+              className="border border-solid border-blue-500"
+              onClick={() => {
+                setIsUpdating(true);
+              }}
+            >
+              {t('edit')}
+            </Button>
+          ) : (
+            <Button className="border border-solid border-blue-500" onClick={save}>
+              {t('save')}
+            </Button>
+          ))}
+
         {!user.isBlocked ? (
-          <Button label={t('block')} onClick={() => doBlock()} />
+          <Button className="border border-solid border-blue-500" onClick={() => doBlock()}>
+            {t('block')}
+          </Button>
         ) : (
-          <Button label={t('unblock')} onClick={() => doBlock(false)} />
+          <Button className="border border-solid border-blue-500" onClick={() => doBlock(false)}>
+            {t('unblock')}
+          </Button>
         )}
         {!user.anonymous ? (
-          <Button label={t('anonymize')} onClick={() => doAnonymize()} />
+          <Button className="border border-solid border-blue-500" onClick={() => doAnonymize()}>
+            {t('anonymize')}
+          </Button>
         ) : (
-          <Button label={t('unanonymize')} onClick={() => doAnonymize(false)} />
+          <Button className="border border-solid border-blue-500" onClick={() => doAnonymize(false)}>
+            {t('unanonymize')}
+          </Button>
         )}
         <Button
-          label={t('reward')}
+          className="border border-solid border-blue-500"
           onClick={() => {
-            console.log('reward');
+            addKarmas('k-reward');
           }}
-        />
+        >
+          {t('reward')}
+        </Button>
         <Button
-          label={t('penalize')}
+          className="border border-solid border-blue-500"
           onClick={() => {
-            console.log('penalize');
+            addKarmas('k-penalty');
           }}
-        />
+        >
+          {t('penalize')}
+        </Button>
       </div>
       <div className="w-full rounded bg-white p-5 shadow-md">
         <h2 className="mb-6">{t('details')}</h2>
@@ -145,7 +234,7 @@ const AdminViewUser = ({
           <AvatarEntry label={'avatar'} value={user.details?.image ?? user.image} />
           <hr />
           <SelectEntry
-            label="role"
+            label={'role'}
             options={roleOptions}
             value={data.roleId ?? null}
             editing={isUpdating}
@@ -180,6 +269,8 @@ const AdminViewUser = ({
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'email'} value={user.email} />
           <hr className=" " />
+          <TextEntry namespace={'AdminUsers'} label={'karma'} value={user.totalKarma} />
+          <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'ideas'} value={user.ideas.length} />
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'comments'} value={user.Comment.length} />
@@ -187,36 +278,88 @@ const AdminViewUser = ({
           <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={formatter.format(new Date(user.createdAt as unknown as number))} />
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
-          <AutocompleteWithTitle
-            id=""
-            disabled={!isUpdating}
-            multiple
-            onChange={(_, val) => {            
-              if (val && Array.isArray(val)) {
-                setData((prev) => ({ ...prev, categories: val }));
-              }  
-            }}
-            options={filteredCategories.map((c) => {
-              return { id: c.id, label: c.label };
-            })}
-            title={t('expert_of')}
-            onDelete={(val) => {
-              if (isUpdating){
-                setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
-              }
-            }}
-            renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category')} />}
-            value={data.categories}
-          />
+          {(roleExpert === 'ADMIN' || roleExpert === 'EXPERT' || roleExpert === 'BACKOFFICE') && (
+            <>
+              <AutocompleteWithTitle
+                id=""
+                disabled={!isUpdating}
+                multiple
+                onChange={(_, val) => {
+                  if (val && Array.isArray(val)) {
+                    setData((prev) => ({ ...prev, categories: val }));
+                    setDeleteCategory((prev) => {
+                      const idsToRemove = val.map((x) => x.id);
+                      return prev.filter((c) => !idsToRemove.includes(c));
+                    });
+                  }
+                }}
+                options={filteredCategories.map((c) => {
+                  return { id: c.id, label: c.label };
+                })}
+                title={t('expert_of')}
+                onDelete={(val) => {
+                  if (isUpdating) {
+                    setData((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== val.id) }));
+                    ActionDeleteCategory(val.id);
+                  }
+                }}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category')} />}
+                value={data.categories}
+              />
+
+              <AutocompleteWithTitle
+                id="contest"
+                disabled={!isUpdating}
+                multiple
+                containerClassName="mt-0"
+                onChange={(_, val) => {
+                  if (val && Array.isArray(val)) {
+                    setData((prev) => ({ ...prev, contest: val }));
+                    setDeleteContest((prev) => {
+                      const idsToRemove = val.map((x) => x.id);
+                      return prev.filter((c) => !idsToRemove.includes(c));
+                    });
+                  }
+                }}
+                options={filteredContest.map((c) => {
+                  return { id: c.id, label: c.label };
+                })}
+                onDelete={(val) => {
+                  if (isUpdating) {
+                    setData((prev) => ({ ...prev, contest: prev.contest.filter((c) => c.id !== val.id) }));
+                    ActionDeleteContest(val.id);
+                  }
+                }}
+                renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('Contest')} />}
+                value={data.contest}
+              />
+            </>
+          )}
         </div>
       </div>
     </>
   );
 };
 
-export default AdminViewUser;
+const app = ({
+  user,
+  roles,
+  categories,
+  contest
+}: {
+  user: FullUser & { Comment: Comment[]; categories: Category[]; contests: (Contest & { contestInfo: ContestToLanguage[] })[] };
+  roles: Role[];
+  categories: Category[];
+  contest: (Contest & { contestInfo: ContestToLanguage[] })[];
+}) => {
+  const UserAdmin = withLanguage(withPermission(AdminViewUser));
 
-AdminViewUser.getLayout = function getLayout(page: ReactElement) {
+  return <UserAdmin categories={categories} roles={roles} user={user} contest={contest} />;
+};
+
+export default app;
+
+app.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
@@ -224,10 +367,10 @@ AdminViewUser.getLayout = function getLayout(page: ReactElement) {
   );
 };
 
-AdminViewUser.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
+app.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-  const messages = await getUserLocaleMessages(context, AdminViewUser.messages);
+  const messages = await getUserLocaleMessages(context, app.messages);
 
   const { id } = context.query;
 
@@ -240,7 +383,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       ideas: true,
       details: true,
       Comment: true,
-      categories: true
+      categories: true,
+      contests: {
+        include: {
+          contestInfo: true
+        }
+      }
     }
   });
 
@@ -253,17 +401,40 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
   const roles = await prisma.role.findMany();
-  const categories = await prisma.category.findMany({where: {active: true}});
+  const categories = await prisma.category.findMany({ where: { active: true } });
+
+  const contest = await prisma.contest.findMany({ where: { active: true }, include: { contestInfo: true } });
 
   return {
     props: {
       messages,
       roles,
-      categories,
+      contest: contest.map((contest) => ({
+        ...contest,
+        endDate: contest.endDate.getTime(),
+        deliberationDate: contest.deliberationDate?.getTime() ?? null,
+        voteDate: contest.voteDate?.getTime() ?? null,
+        startDate: contest.startDate.getTime()
+      })),
+      categories: categories.map((cat) => ({
+        ...cat,
+        createdAt: cat.createdAt.getTime()
+      })),
       user: {
         ...user,
         Comment: user.Comment.map((c) => ({
           createdAt: c.createdAt.getTime()
+        })),
+        contests: user.contests.map((contest) => ({
+          ...contest,
+          endDate: contest.endDate.getTime(),
+          deliberationDate: contest.deliberationDate?.getTime() ?? null,
+          voteDate: contest.voteDate?.getTime() ?? null,
+          startDate: contest.startDate.getTime()
+        })),
+        categories: user.categories.map((cat) => ({
+          ...cat,
+          createdAt: cat.createdAt.getTime()
         })),
         emailVerified: user.emailVerified?.getTime() ?? null,
         createdAt: user.createdAt.getTime(),
@@ -271,8 +442,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ideas: user.ideas.map((i) => ({
           ...i,
           createdAt: i.createdAt.getTime(),
-          updatedAt: i.updatedAt.getTime()   
-        })),
+          updatedAt: i.updatedAt.getTime()
+        }))
       }
     }
   };

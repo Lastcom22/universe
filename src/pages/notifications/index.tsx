@@ -4,27 +4,25 @@ import { type ReactElement } from "react";
 import AllNotifications from "../../components/notification/AllNofications";
 import Layout from "@/layout";
 
-
-function PageNotifications() {
-    return (
-        <AllNotifications />
-    );
+function Page() {
+  return (
+    <AllNotifications />
+  );
 }
 
-PageNotifications.getLayout = function getLayout(PageNotifications: ReactElement) {
-    return <Layout>{PageNotifications}</Layout>;
+Page.getLayout = function getLayout(page: ReactElement) {
+  return <Layout>{page}</Layout>;
 };
-PageNotifications.messages = ['Notifications', ...Layout.messages];
+Page.messages = ['WidgetNotificationList', 'AllNotifications', 'Pagination', ...Layout.messages];
 
-export default PageNotifications;
+export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-    const messages = await getUserLocaleMessages(context, PageNotifications.messages);
-  
-    return {
-      props: {
-        messages
-      }
-    };
-  }
-  
+  const messages = await getUserLocaleMessages(context, Page.messages);
+
+  return {
+    props: {
+      messages
+    }
+  };
+}

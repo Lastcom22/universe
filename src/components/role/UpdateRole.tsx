@@ -2,7 +2,7 @@
 import { useState, type SyntheticEvent, useMemo, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { useRouter } from 'next/router';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
@@ -132,9 +132,9 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <div className="h-full w-4/6 rounded-xl bg-white p-10 drop-shadow-lg">
-          {isAllowedToView && <ButtonCircle active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToView(roleId)} />}
-          <p className="mb-10 text-center text-4xl text-teal-600">{dataRole?.name}</p>
+        <div className="w-4/6 bg-white px-5 py-5 pb-10 shadow shadow-gray-400">
+          {isAllowedToView && <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500" active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToView(roleId)} />}
+          <h1 className="my-10 text-blue-500">{dataRole?.name}</h1>
           <div className="mb-2 border-b">
             <AutocompleteWithTitle
               title={t('permissions.title')}
@@ -170,12 +170,10 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
           </div>
           <div className="flex flex-1 flex-row items-end">
             <Button
-              classButton="w-56 text-white"
-              label={t('save')}
+              className="btn-bo"
               onClick={() => {
                 updateRole().catch((err) => console.log(err));
-              }}
-            />
+              }}>{t('save')}</Button>
           </div>
           {loading && <LoadingCircle />}
         </div>

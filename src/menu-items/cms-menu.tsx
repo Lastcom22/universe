@@ -17,10 +17,36 @@ const pages: NavItemType = {
       url: '/admin/ideas'
     },
     {
+      id: 'room',
+      title: 'Rooms',
+      type: 'collapse',
+      children: [
+        {
+          id: 'accessrequest',
+          title: 'Access Request',
+          type: 'item',
+          url: '/admin/rooms/AccessRequests'
+        },
+        {
+          id: 'rooms',
+          title: 'Rooms',
+          type: 'item',
+          url: '/admin/rooms'
+        }
+      ]
+
+    },
+    {
       id: 'categories',
       title: 'Categorías',
       type: 'item',
       url: '/admin/categories'
+    },
+    {
+      id: 'status',
+      title: 'Status',
+      type: 'item',
+      url: '/admin/status'
     },
     {
       id: 'comments',
@@ -30,7 +56,7 @@ const pages: NavItemType = {
     },
     {
       id: 'expert-area',
-      title: 'Área de expertos',
+      title: 'Área Expertos',
       type: 'item',
       url: '/admin/expert-area'
     },
@@ -46,25 +72,37 @@ const pages: NavItemType = {
           url: '/admin/cms'
         },
         {
-          id: 'cms-footer-menu',
-          title: 'CMS Footer Menu',
-          type: 'item',
-          url: '/admin/cms/footerMenu'
-        },
-        {
           id: 'cms-menu',
           title: 'CMS Menu',
           type: 'item',
           url: '/admin/cms/menu'
+        },
+        {
+          id: 'cms-footer-menu',
+          title: 'CMS Footer Menu',
+          type: 'item',
+          url: '/admin/cms/footerMenu'
         }
       ]
     },
 
     {
       id: 'config',
-      title: 'Configuraaaación',
+      title: 'config',
       type: 'collapse',
       children: [
+        {
+          id: 'Gbags',
+          title: 'Group of bags',
+          type: 'item',
+          url: '/admin/config/groupOfBags'
+        },
+        {
+          id: 'bags',
+          title: 'Bags',
+          type: 'item',
+          url: '/admin/config/bags'
+        },
         {
           id: 'cities',
           title: 'Cities',
@@ -72,10 +110,28 @@ const pages: NavItemType = {
           url: '/admin/config/cities'
         },
         {
+          id: 'report_type',
+          title: 'Abuse report type',
+          type: 'item',
+          url: '/admin/config/abuseReportType'
+        },
+        {
+          id: 'reportedContent',
+          title: 'Reported content',
+          type: 'item',
+          url: '/admin/config/reportedContent'
+        },
+        {
           id: 'tags',
           title: 'Tags',
           type: 'item',
           url: '/admin/config/tags'
+        },
+        {
+          id: 'csv',
+          title: 'CSV Reports',
+          type: 'item',
+          url: '/admin/config/CSV_Reports'
         },
         {
           id: 'language',
@@ -113,19 +169,26 @@ const pages: NavItemType = {
           type: 'item',
           url: '/admin/config/karma'
         },
-				{
-					id: 'ideaExtraField',
-					title: 'Idea Extra Field',
-					type: 'item',
-					url: '/admin/config/ideaExtraFields'
-				},
-				{
-					id: 'userExtraField',
-					title: 'User Extra Field',
-					type: 'item',
-					url: '/admin/config/userExtraFields'
-				}
+        {
+          id: 'ideaExtraField',
+          title: 'Idea Extra Field',
+          type: 'item',
+          url: '/admin/config/ideaExtraFields'
+        },
+        {
+          id: 'userExtraField',
+          title: 'User Extra Field',
+          type: 'item',
+          url: '/admin/config/userExtraFields'
+        }
       ]
+    },
+    {
+      id: 'portal',
+      title: 'portal',
+      target: true,
+      type: 'item',
+      url: '/ideation'
     }
   ]
 };

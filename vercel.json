@@ -2,5 +2,10 @@
     "crons": [{
         "path": "/api/notificationCron",
         "schedule": "* * * * *"
-    }]
+    },
+    {
+        "path": "/api/generateMonthlyNotifications",
+        "schedule": "*/20 * * * *"
+    }
+]
 }

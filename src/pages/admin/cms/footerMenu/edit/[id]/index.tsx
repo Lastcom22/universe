@@ -1,4 +1,4 @@
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { GUARDS, LAYOUT } from '@/constants';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import Layout from '@/layout';
@@ -37,7 +37,7 @@ const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuI
       .mutateAsync({
         id,
         position,
-        translations: Object.keys(translations).map((tr) => ({ langId: tr, name: translations[tr], url, itemId: id }))
+        translations: Object.keys(translations).filter((cl) => translations[cl]).map((tr) => ({ langId: tr, name: translations[tr], url, itemId: id }))
       })
       .then(() => {
         router.back();
@@ -72,7 +72,7 @@ const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuI
           );
         })}
       </div>
-      <Button label="Update" classButton="text-white" onClick={handleClick} />
+      <Button className="border border-solid border-blue-500" onClick={handleClick}>{t('update_btn')}</Button>
     </div>
   );
 };

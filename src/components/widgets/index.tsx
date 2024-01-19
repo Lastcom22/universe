@@ -6,9 +6,15 @@ import withLanguage from '@/hof/withLanguage';
 import type { PageToWidget, Prisma, Widget } from '@prisma/client';
 import { type ContestContent } from '@/components/ui-component/Widgets/Contests';
 import { type FeaturedContent } from '@/components/ui-component/Widgets/FeaturedIdeas';
+import HtmlFullWidthWidget from '../ui-component/Widgets/HtmlFullWidth';
 
 const SlideVideo = lazy(() => import('@/components/ui-component/Widgets/SlideVideo'));
 const HTMLWidget = lazy(() => import('@/components/ui-component/Widgets/HTMLWidget'));
+const Counter = lazy(() => import('@/components/ui-component/Widgets/Counters'));
+const IdeaImplantadaWidget = lazy(() => import('@/components/ui-component/Widgets/IdeaImplantada'));
+const RankingWidget = lazy(() => import('@/components/ui-component/Widgets/Ranking'));
+const Carrousel = lazy(() => import('@/components/ui-component/Widgets/Carrousel'));
+const CardWidget = lazy(() => import('@/components/ui-component/Widgets/Card'));
 const LastIdeas = lazy(() => import('@/components/ui-component/Widgets/LastIdeas'));
 const Contest = lazy(() => import('@/components/ui-component/Widgets/Contests'));
 const FeaturedIdeas = lazy(() => import('@/components/ui-component/Widgets/FeaturedIdeas'));
@@ -21,15 +27,21 @@ export interface WidgetType {
   pageId: string;
 }
 
-const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => string }) => {
+ const instanciateWidget = (widget: WidgetType, config: { getLanguageId: () => string }) => {
   const widgets = new Map<string, ReactElement>([
     ['lastIdeas', <LastIdeas key={`lastIdeas-${widget.widgetId}`} widget={widget} />],
     ['slideVideo', <SlideVideo key={`slideVideo-${widget.widgetId}`} widget={widget} />],
     ['HTML', <HTMLWidget key={`HTMLWidget-${widget.widgetId}`} widget={widget} />],
+    ['htmlfullwidth', <HtmlFullWidthWidget key={`HTMLWidgetFullWidth-${widget.widgetId}`} widget={widget} />],
+    ['Contadores', <Counter key={`ContadoresWidget-${widget.widgetId}`} />],
+    ['Ranking', <RankingWidget key={`RankingWidget-${widget.widgetId}`} widget={widget} />],
+    ['Carrousel', <Carrousel key={`RankingWidget-${widget.widgetId}`} widget={widget}/>],
+    ['ideaimplantada', <IdeaImplantadaWidget key={`IdeaImplantadaWidget-${widget.widgetId}`} />],
     [
       'contests',
       <Contest key={`contests-${widget.widgetId}`} widget={widget as WidgetType & { content: ContestContent }} config={config} />
     ],
+    ['cards', <CardWidget key={`RankingWidget-${widget.widgetId}`} widget={widget}/>],
     ['spotlight', <FeaturedIdeas key={`featured-${widget.widgetId}`} widget={widget as WidgetType & { content: FeaturedContent }} />]
   ]);
 
@@ -60,7 +72,7 @@ function Widgets({ getLanguageId, slug }: { getLanguageId: () => string; slug?: 
   }, [data]);
 
   if (isLoading) return <Loader />;
-  return <div className="mx-auto w-full max-w-6xl">{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>;
+  return <div className={`${slug === undefined ? 'my-36': ''} mx-auto w-full max-w-6xl`}>{widgetEntries.map((widget) => instanciateWidget(widget, { getLanguageId }))}</div>;
 }
 
 export default withLanguage(Widgets);

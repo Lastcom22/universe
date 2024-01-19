@@ -13,7 +13,7 @@ import { useSession } from "next-auth/react";
 import { RoomAccess, type RoomInvitation } from "@prisma/client";
 
 
-const RoomCardChoose = ({ room, getLanguageId }: { room: RoomProps, invitations?: RoomInvitation[] } & WithLanguageProps) => {
+const RoomCardChoose = ({ room, getLanguageId, cardChoose }: { cardChoose: boolean; room: RoomProps, invitations?: RoomInvitation[] } & WithLanguageProps) => {
     const router = useRouter();
     const t = useTranslations('ChooseActivity');
     const { data: userSession } = useSession();
@@ -30,16 +30,16 @@ const RoomCardChoose = ({ room, getLanguageId }: { room: RoomProps, invitations?
 
     return (
         <div className="rounded shadow-md bg-white border relative">
-            <div className="relative h-64 overflow-hidden bg-cover bg-center">
+            <div className={cardChoose ? "h-38" : "relative h-48 overflow-hidden bg-cover bg-center"}>
                 <Link href={room.access === RoomAccess.DIRECT ? `/rooms/${room.id ?? ''}/view` : '/rooms'}>
-                    <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/pollo-lolo.jpg'} width={600} height={0} className="w-full" />
+                    <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/room.png'} width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
                         <FontAwesomeIcon icon={faComment as IconProp} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />
                     </div>
                 </Link>
             </div>
-            <div className="py-8 pl-3 mb-14">
-                <h3 className="text-secondary mb-5">{roomInfo?.name}</h3>
+            <div className={cardChoose ? "pt-8 pl-3" : "py-8 pl-3 mb-14"}>
+                <h3 className={cardChoose ? "mb-0" : "mb-5"}>{roomInfo?.name}</h3>
             </div>
             <div className="text-sm grid border-t-slate-400 items-center bg-slate-100 py-4 px-4 absolute w-full bottom-0">
                 {userSession && (

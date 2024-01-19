@@ -11,13 +11,29 @@ export const cmsMenuItemRouter = createTRPCRouter({
     return ctx.prisma.cmsMenuItem.findMany({ where: { active: true } });
   }),
   getAllMenuItems: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.cmsMenuItem.findMany({ where: { type: CmsMenuItemType.MENU_ITEM, active: true }, orderBy: { position: 'asc' }, include: {
-      translations: {
-        include: {
-          lang: true
+    return ctx.prisma.cmsMenuItem.findMany({
+      where: { type: CmsMenuItemType.MENU_ITEM, active: true },
+      orderBy: { position: 'asc' },
+      include: {
+        children: {
+          where: {
+            active: true
+          },
+          include: {
+            translations: {
+              include: {
+                lang: true
+              }
+            }
+           }
+        },
+        translations: {
+          include: {
+            lang: true
+          }
         }
       }
-    } });
+    });
   }),
   getAllIdeation: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.cmsMenuItem.findMany({ where: { type: CmsMenuItemType.IDEATION_ITEM, active: true } });
@@ -178,10 +194,13 @@ export const cmsMenuItemRouter = createTRPCRouter({
     return ctx.prisma.cmsMenuItem.update({ data: { active: false }, where: { id: input } });
   }),
   deleteFooter: protectedProcedure.input(z.string()).mutation(({ ctx, input }) => {
-    return ctx.prisma.cmsFooterMenuItem.delete({ where: { id: input } });
+    return ctx.prisma.cmsFooterMenuItem.update({ where: { id: input }, data: { active: false } });
   }),
   getFooter: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.cmsFooterMenuItem.findMany({
+      where: {
+        active: true
+      },
       include: {
         translations: {
           include: {

@@ -2,6 +2,7 @@
 import { type GetServerSidePropsContext } from 'next';
 import { getServerSession, type NextAuthOptions, type DefaultSession } from 'next-auth';
 import GoogleProvider from 'next-auth/providers/google';
+import EmailProvider from "next-auth/providers/email";
 import AzureProvider from 'next-auth/providers/azure-ad';
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
@@ -64,11 +65,11 @@ export const authOptions: NextAuthOptions = {
       clientId: env.AZURE_CLIENT_ID,
       clientSecret: env.AZURE_CLIENT_SECRET,
       tenantId: env.AZURE_TENANT_ID
-    })
-    /*EmailProvider({
+    }),
+    EmailProvider({
       server: env.EMAIL_SERVER,
       from: env.EMAIL_FROM
-    })*/
+    })
     /**
      * ...add more providers here.
      *

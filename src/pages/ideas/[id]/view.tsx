@@ -1,18 +1,32 @@
-import DetailIdea from "@/components/idea/DetailIdea";
-import { getUserLocaleMessages } from "@/utils/messages";
-import { type GetServerSidePropsContext } from "next";
-import { type ReactElement } from "react";
-import Layout from "@/layout";
+import DetailIdea from '@/components/idea/DetailIdea';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import Layout from '@/layout';
 
 function Page() {
-  return <DetailIdea/>
+  return <DetailIdea />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['Idea','DetailIdea','IdeaDetail', 'IdeaInfoAuthor', 'IdeaLifeCycle', 'IdeaEvaluations', 'IdeaComment', ...Layout.messages];
+Page.messages = [
+  'Idea',
+  'DetailIdea',
+  'ModalReportDuplicateIdea',
+  'Ideacontributor',
+  'IdeaDetail',
+  'IdeaInfoAuthor',
+  'IdeaLifeCycle',
+  'IdeaEvaluations',
+  'IdeaTags',
+  'Unauthorized',
+  'IdeaComment',
+  'FormatRelativeDate',
+  ...Layout.messages
+];
 
 export default Page;
 

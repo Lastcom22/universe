@@ -9,17 +9,23 @@ import type { Language, PageToWidget, Prisma, Widget } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useRouter } from 'next/router';
 import React, { type ReactNode, type ReactElement, useState } from 'react';
-
 import Admin from '../../../';
 import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import type { HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import type { SlideVideoContent } from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
+import type { RankingContent } from '@/components/ui-component/Admin/Widgets/RankingUsers';
+import RankingUsersWidget from '@/components/ui-component/Admin/Widgets/RankingUsers';
 import { useTranslations } from 'next-intl';
 import HTMLWidget from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import SlideVideoWidget from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
-import ContestsWidget from '@/components/ui-component/Admin/Widgets/ContestsWidget';
+import ContestsWidget, { type dataContestWidget } from '@/components/ui-component/Admin/Widgets/ContestsWidget';
 import SpotlightWidget from '@/components/ui-component/Admin/Widgets/SpotlightWidget';
+import HtmlFullWidthWidget from '@/components/ui-component/Admin/Widgets/HtmlFullWidth';
+import CarrouselViewItems, { type contentCarrousel } from '@/components/ui-component/Admin/CMS/Carrousel/View';
+import { type contentTypeCardWidget } from '@/components/ui-component/Admin/CMS/CardWidget/view';
+import CardWidgetViewItem from '@/components/ui-component/Admin/CMS/CardWidget/view';
+
 
 const EditPage = ({
   id,
@@ -44,8 +50,12 @@ const EditPage = ({
     const options: { [key: string]: ReactNode } = {
       slideVideo: <SlideVideoWidget content={widget.content as SlideVideoContent} langs={langs} updateFn={updateFn} />,
       spotlight: <SpotlightWidget content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
-      contests: <ContestsWidget content={widget.content} updateFn={updateFn} />,
-      HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />
+      contests: <ContestsWidget content={widget.content as dataContestWidget} updateFn={updateFn} />,
+      HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
+      htmlfullwidth: <HtmlFullWidthWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
+      Ranking: <RankingUsersWidget content={widget.content as RankingContent} langs={langs} updateFn={updateFn} />,
+      Carrousel: <CarrouselViewItems widget={widget as PageToWidget} content={widget.content as { ids: contentCarrousel[] }} />,
+      cards: <CardWidgetViewItem widget={widget as PageToWidget} content={widget.content as { ids: contentTypeCardWidget[] }} />
     };
     return options.hasOwnProperty(widget.widget.label ?? '') ? (options[widget.widget.label ?? '']! as ReactNode) : null;
   };
@@ -54,6 +64,7 @@ const EditPage = ({
     setData(content);
   };
   const doUpdate = () => {
+    console.log(data);
     update
       .mutateAsync({
         id: id,
@@ -69,25 +80,31 @@ const EditPage = ({
   };
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white  p-6" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white p-6">
         {getWidgetEditor(widget, { updateFn })}
-
-        <Button
-          classButton='text-white'
-          label={t('update_btn')}
-          onClick={() => {
-            doUpdate();
-          }}
-        />
+        {widget.widget.label !== 'Carrousel' && widget.widget.label !== 'cards' && (
+          <Button
+            className="border border-solid border-blue-500"
+            onClick={() => {
+              doUpdate();
+            }}
+          >
+            {t('update_btn')}
+          </Button>
+        )}
       </div>
     </>
   );
 };
 
 export default EditPage;
-EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+EditPage.messages = ['AdminCms', 'AdminConfig', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -99,6 +116,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
+      pageInfo: {
+        include: {
+          language: true
+        }
+      },
       widgets: {
         include: {
           widget: true
@@ -112,14 +134,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       active: true
     }
   });
-
+  
   return {
     props: {
       messages,
       id,
       widgetId,
       langs,
-      widget: page.widgets.find((w) => w.widgetId === widgetId) ?? {content: ''}
+      widget: page.widgets.find((w) => w.widgetId === widgetId) ?? { content: '' }
     }
   };
 }

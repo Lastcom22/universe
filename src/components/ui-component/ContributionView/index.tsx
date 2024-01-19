@@ -1,59 +1,130 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { faTrash, faCodePullRequest } from '@fortawesome/free-solid-svg-icons';
+import { faTrash, faCodePullRequest, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { type CommentIdeaView } from '@/components/ui-component/CommentView';
 import Button from '@/components/ui-component/Button';
 import { api } from '@/utils/api';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import NameWithInitial from '../NameWithInitial';
+import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
+import { useRouter } from 'next/router';
+import { useRef, useState } from 'react';
+import ModalConfirmationDelete from '../ModalConfirmationDelete';
 
 interface Props {
-  comment: CommentIdeaView
+  comment: CommentIdeaView;
+  userId?: string;
 }
 
-const ContributionView = ({ comment }: Props) => {
-
-  const t = useTranslations("IdeaComment");
+const ContributionView = ({ comment, userId }: Props) => {
+  const t = useTranslations('IdeaComment');
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
 
   const ignoreContribution = api.comment.ignoreContribution.useMutation();
 
   const doIgnoreContribution = () => {
+    ignoreContribution
+      .mutateAsync({
+        commentId: comment.id,
+        commentUserId: comment.userId,
+        ideaUserId: comment.idea.createdById
+      })
+      .then(() => router.reload())
+      .catch((err) => console.log(err));
+  };
+  const dialogRef = useRef();
+  const deleteCommentMutate = api.comment.delete.useMutation();
 
-    ignoreContribution.mutate({
-      commentId: comment.id,
-      commentUserId: comment.userId,
-      ideaUserId: comment.idea.createdById
-    });
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const doDelete = () => {
+    handleClose();
+    const commentId = comment.id;
+    const ideaId = comment.ideaId;
+
+    deleteComment({ commentId, ideaId })
+      .catch(() => console.error('refetch error'))
+      .finally(() => {
+        router.reload();
+      });
+  };
+
+  const deleteComment = async ({ commentId, ideaId }: { commentId: string; ideaId: string }) => {
+    await deleteCommentMutate.mutateAsync({ commentId: commentId, ideaId: ideaId });
   };
 
   return (
     <div className="mt-10">
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={doDelete}
+        messageDialog={t('comment-delete-message')}
+        textButton={t('comment-delete-button')}
+      />
       <div className="flex flex-row">
-        <div><NameWithInitial onlyInitial={true} name={comment?.user.name ?? ''} className='flex justify-center p-1 place-self-center' /></div>
+        <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
+          <Link href={`../../users/${comment?.user?.id}/view`}>
+            <NameWithInitial onlyInitial={true} name={comment?.user.name ?? ''} classSize="w-16 h-16 p-4" />
+          </Link>
+        </div>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
-          <div className="mb-5 flex flex-row">
-            <div className="items-start text-secondary flex-1">{comment?.user.name}</div>
-            <div>
-              {comment?.accepted &&
-                <span className="rounded bg-gray-100 p-1 px-2 text-xs text-black mr-1">{t("contribution-title-singular")} <FontAwesomeIcon icon={faCodePullRequest as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
+          <div className="ms:flex-row mb-5 flex max-sm:flex-col sm:justify-between">
+            <Link href={`../../users/${comment?.user?.id}/view`}>
+              <div className="flex-1 items-start text-secondary">{comment?.user.name}</div>
+            </Link>
+            <div className="flex flex-row ">
+              <span className="mx-3 rounded bg-gray-100 p-1 text-xs text-black sm:ml-auto">
+                {FormatRelativeDate(comment?.createdAt as unknown as string, t)}
+              </span>
+              {comment?.accepted && (
+                <span className="flex items-center rounded bg-gray-100 p-1 ">
+                  <span className="text-xs text-black">{t('contribution-title-singular')}</span>
+                  <FontAwesomeIcon icon={faCodePullRequest as IconProp} className="ml-1 text-xs text-secondary" />
                 </span>
-              }
-              <span className="ml-auto rounded bg-gray-100 p-1 text-xs text-black">{comment?.createdAt.toLocaleDateString('es-ES')}</span>
+              )}
             </div>
           </div>
           <hr />
           <div className="mt-2 flex flex-col">
             <p>{comment?.body}</p>
-            {!comment?.accepted &&
-              <div className="mt-2 flex flex-row ml-auto">
-                <Button label={t('reject_contribution')} classButton="ml-auto mx-2 text-primary" disabled onClick={doIgnoreContribution} />
-                <Link href={`/comments/${comment?.id}/acceptContribution`}>
-                  <Button label={t("accept_contributtion")} classButton="ml-auto rounded bg-secondary text-white p-1 text-xs text-black mx-2" />
+
+            <div className="ml-auto mt-2 flex max-sm:flex-col max-sm:gap-3 sm:flex-row">
+              {!comment?.accepted && (
+                <>
+                  {comment.idea.createdById === userId && (
+                    <>
+                      <Button
+                        label={t('reject_contribution')}
+                        classButton="ml-auto mx-2 text-primary max-sm:w-full"
+                        onClick={doIgnoreContribution}
+                        white
+                      />
+                      <Link href={`/comments/${comment?.id}/acceptContribution`}>
+                        <Button
+                          label={t('accept_contributtion')}
+                          classButton="ml-auto rounded max-sm:w-full bg-secondary text-white p-1 text-xs text-black mx-2"
+                        />
+                      </Link>
+                    </>
+                  )}
+                </>
+              )}
+              {comment.userId === userId ? (
+                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                  <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
+                </p>
+              ) : (
+                <Link href={`../../comments/${comment?.id}/abuseReport`}>
+                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
                 </Link>
-                <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
-              </div>
-            }
+              )}
+            </div>
           </div>
         </div>
       </div>

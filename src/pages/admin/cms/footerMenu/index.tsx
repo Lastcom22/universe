@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { GUARDS, LAYOUT } from '@/constants';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -36,7 +36,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     apiRef,
     initialState: {
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });
@@ -62,11 +62,11 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
   };
 
   const columns: GridColDef<MenuItem>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 200 },
     {
       field: 'name',
       headerName: 'Name',
-      renderCell(params) {
+      valueGetter(params) {
         const translated = translate<CmsFooterMenuItemTranslations & { lang: Language }>(params.row);
         return translated.name;
       }
@@ -75,13 +75,17 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
       field: 'url',
       headerName: 'Url',
       renderCell(params) {
+        return (<Link className="text-blue-600" href={params.value}>{params.value}</Link>);
+      },
+      valueGetter(params) {
         const translated = translate<CmsFooterMenuItemTranslations & { lang: Language }>(params.row);
-        return (<Link className="text-blue-600" href={translated.url}>{translated.url}</Link>);
+      return translated.url
       }
     },
     {
       field: 'position',
-      headerName: 'Position'
+      headerName: 'Position',
+      type: 'number'
     },
 
     {
@@ -109,10 +113,10 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
 
   return (
     <>
-        <div className="w-full text-right p-2">
-          <Button onClick={createPage} label={t('add_menu_item_btn')} classButton="w-36 text-white" />
-        </div>
-        <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
+      <div className="w-full text-right p-2">
+        <Button onClick={createPage} className="border border-solid border-blue-500">{t('add_menu_item_btn')}</Button>
+      </div>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={cmsMenuItems ?? []}
@@ -146,6 +150,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCmsFooterMenu.messages);
 
   const cmsMenuItems = await prisma.cmsFooterMenuItem.findMany({
+    where: {
+      active: true
+    },
     include: {
       translations: {
         include: {

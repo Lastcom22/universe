@@ -5,6 +5,7 @@ import { ListItemButton, ListItemText, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
+import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 
 interface NavItemProps {
   item: NavItemType;
@@ -13,7 +14,7 @@ interface NavItemProps {
 }
 const NavItem = ({ item, parentId }: NavItemProps) => {
   const t = useTranslations(`Header.${parentId}`);
-  
+
   const isSelected = false;
   let itemTarget: LinkTarget = '_self';
   if (item.target) {
@@ -31,13 +32,17 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
 
   return (
     <>
-      <ListItemButton {...listItemProps} disabled={item.disabled}>
-        <ListItemText          
+      <ListItemButton {...listItemProps} disabled={item.disabled} className='py-1'>
+        <ListItemText
           primary={
-            <Typography variant={isSelected ? 'h5' : 'body1'} color="inherit" sx={{
-				textTransform: 'uppercase'
-			}}>
-             {item.title}
+            <Typography
+              noWrap
+              style={{ textTransform: 'none' }}
+              className='flex text-md'
+              variant={isSelected ? 'h5' : 'body1'}
+            >
+              {parentId === 'cms' ? t(item.id) : item.title}
+              {item.title === 'portal' && (<ArrowOutwardIcon fontSize={'inherit'}/>)}
             </Typography>
           }
           secondary={

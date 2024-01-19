@@ -1,87 +1,61 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import parse from 'html-react-parser';
 import { faCopy, faTriangleExclamation, faFile, faDownload } from '@fortawesome/free-solid-svg-icons';
 import type { IdeaView } from '@/components/ui-component/Idea';
+import ModalComponent from '@/components/ui-component/ModalSimilarIdeas';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { api } from '@/utils/api';
 import { useState } from 'react';
-import { useRouter } from 'next/router';
-import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
+import ExtraFieldView from '../ViewIdeaExtraField';
 
-const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
+const IdeaDetail = ({ idea, userMeId }: { idea: IdeaView; userMeId?: string }) => {
   const t = useTranslations('IdeaDetail');
-  const router = useRouter();
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
+  const idContest = idea.ideaToContest[0]?.contestId as string;
+
+  const { data: contestData } = api.contest.get.useQuery({ id: idContest });
   const [hovered, setHovered] = useState<number | null>(null);
 
-  const [loading, setLoading] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
 
-  const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
-
-  const setDuplicate = () => {
-    setLoading(true);
-    markAsDuplicate
-      .mutateAsync({
-        id: idea.id,
-        duplicate: true,
-        createById: idea.createdById
-      })
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.log(err);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+  const handleOpenModal = () => {
+    setOpenModal(true);
   };
 
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
+  console.log(idea.AbuseReport);
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
-        <h2 className="mb-5 text-xl ">{ideaInfo?.title}</h2>
+        <h1 className="mb-5 text-xl ">{ideaInfo?.title}</h1>
         <div className="bg-white shadow-md max-sm:mt-7">
-          {idea.image ? (
-            <Image alt={ideaInfo?.title ?? ''} src={idea.image} className="max-h-96 w-full rounded-t border" width={1980} height={1980} />
-          ) : idea.category.image ? (
+          <div className="h-auto max-h-96 w-auto bg-slate-100">
             <Image
               alt={ideaInfo?.title ?? ''}
-              src={idea.category.image}
-              className="max-h-96 w-full rounded-t border"
-              width={1980}
-              height={1980}
+              src={idea.image || idea.category.image || ''}
+              className="align-center m-auto h-auto max-h-96 w-auto border bg-transparent text-center"
+              width={0}
+              height={0}
+              sizes="150vw"
             />
-          ) : (
-            ''
-          )}
-          <div className="rounded-b border p-10">
+          </div>
+          <div className="rounded-b p-10">
             <div className="mb-5">{parse(ideaInfo?.description ?? '')}</div>
           </div>
         </div>
 
-        <div className="mt-5 rounded border bg-white p-10 shadow-md">
-          <div className="mb-5">
-            <p>{t('title')} </p>
-            <p>{ideaInfo?.title}</p>
-          </div>
-          <div className="mb-5">
-            <p>{t('type')} </p>
-            <p>{idea.category.name}</p>
-          </div>
-          <div className="mb-5">
-            <p>{t('description')} </p>
-            {parse(ideaInfo?.description ?? '')}
-          </div>
-        </div>
+        {idea.valueExtraField.length > 0 && <ExtraFieldView idea={idea} />}
 
-        <div className="mt-5 flex flex-row">
-          <div className="w-1/2 text-xs hover:cursor-pointer">
-            {!idea.duplicate && (
-              <div onClick={setDuplicate}>
+        <div className="mt-5 flex flex-row max-sm:flex-col max-sm:gap-3">
+          <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondaryDark">
+            {!idea.reportDuplicate && (
+              <div onClick={handleOpenModal}>
                 {t('duplicated')}
                 <span className="px-2">
                   <FontAwesomeIcon icon={faCopy as IconProp} />
@@ -89,30 +63,56 @@ const IdeaDetail = ({ idea }: { idea: IdeaView }) => {
               </div>
             )}
           </div>
-          <div className="w-1/2 text-end text-xs hover:cursor-pointer">
-            {t('inappropriate')}
-            <span className="px-2">
-              <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
-            </span>
-          </div>
+          {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && (
+            <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondaryDark sm:w-1/2 sm:text-end">
+              <Link href={`../../ideas/${idea.id}/abuse_reports`}>
+                {t('inappropriate')}
+                <span className="px-2">
+                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
+                </span>
+              </Link>
+            </div>
+          )}
         </div>
-        {idea.attachments.length !== 0 && (
-          <div className="mt-7 w-1/3">
+        {idea.attachments?.length !== 0 && (
+          <div className="mt-10 sm:mt-20">
             <h2 className="mb-2">{t('attachments')}</h2>
-            {idea.attachments.map((attachment: string, index: number) => {
-              return (
-                <div key={index} className="w-60 rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
-                  <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
-                  <Link href={attachment} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
-                    {t("name-attachments")} {index + 1}
-                  </Link>
-                </div>
-              );
-            })}
+            <div className="flex max-sm:flex-col sm:gap-3">
+              {idea.attachments.map((attachment, index: number) => {
+                return (
+                  <div key={index} className="mb-4 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
+                    <FontAwesomeIcon icon={hovered === index ? (faDownload as IconProp) : (faFile as IconProp)} className="pr-2" />
+                    <Link
+                      href={attachment.path}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-secondary"
+                      onMouseEnter={() => setHovered(index)}
+                      onMouseLeave={() => setHovered(-1)}
+                    >
+                      {attachment.name}
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {idea.ideaToContest.length > 0 && (
+          <div className="mt-5 rounded border bg-white p-7 shadow-md">
+            <div className="flex flex-row justify-between">
+              <h4>{t('contest')}</h4>
+            </div>
+            <div>
+              <Link href={`/contests/${contestData?.id ?? ''}/view`}>
+                {contestData && <span className="text-secondary"> {contestData?.contestInfo[0]?.title}</span>}
+              </Link>
+            </div>
           </div>
         )}
       </div>
-      {loading && <LoadingCircle />}
+      <ModalComponent idea={idea} open={openModal} onClose={handleCloseModal} />
     </>
   );
 };

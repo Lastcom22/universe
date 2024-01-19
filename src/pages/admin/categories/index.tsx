@@ -1,18 +1,29 @@
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
+import { useState } from 'react';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem,
+  GridToolbarContainer,
+  type GridRowSelectionModel,
+  GridToolbar,
+  GridToolbarQuickFilter
+} from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import { prisma } from '@/server/db';
 import type { Category } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
+import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
+import { convertRowIdsToStrings } from '../ideas';
 
 type CategoryWithCount = Category & {
   _count: {
@@ -24,6 +35,8 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
   const apiRef = useGridApiRef();
   const t = useTranslations('AdminCategories');
   const router = useRouter();
+  const [idRows, setIdRows] = useState<string[]>([]);
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -43,15 +56,17 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
   };
 
   const columns: GridColDef<CategoryWithCount>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
-    { field: 'name', headerName: 'Name', width: 200, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 200, pinnable: true },
+    { field: 'name', headerName: t('name'), width: 200, pinnable: true },
     { field: 'selectable', headerName: t('selectable'), type: 'boolean' },
     { field: 'contestExclusive', headerName: t('contest_exclusive'), type: 'boolean' },
     { field: 'roomExclusive', headerName: t('room_exclusive'), type: 'boolean' },
+    { field: 'image', headerName: t('image'), type: 'string' },
     {
       field: 'color',
       headerName: 'Color',
-      width: 200,
+      width: 140,
+      filterable: false,
       pinnable: true,
       renderCell: (params) => {
         return (
@@ -70,7 +85,8 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
     {
       field: 'ideas',
       headerName: t('ideas'),
-      renderCell(params) {
+      type: 'number',
+      valueGetter(params) {
         return params.row._count.ideas;
       }
     },
@@ -79,39 +95,54 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
       type: 'actions',
       headerName: 'Actions',
       getActions(params) {
-        return [
-          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/categories/${params.id}`)} />
-        ];
+        return [<GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/categories/${params.id}`)} />];
       }
     }
   ];
 
+  const CustomToolbar = () => {
+    return (
+      <div className="flex justify-between">
+        <GridToolbarContainer>
+          <GridToolbar />
+          <div>
+            <FormDialogDelete idsSelect={idRows} type="CAT" />
+          </div>
+        </GridToolbarContainer>
+        <GridToolbarQuickFilter />
+      </div>
+    );
+  };
+
+  const handleGetSelectedIds = (selectionModel: GridRowSelectionModel) => {
+    setIdRows(convertRowIdsToStrings(selectionModel));
+  };
+
   return (
     <>
-      <div className="w-full text-right p-2">
-          <Button label={t('add')} onClick={redirect('/admin/categories/create')} classButton="w-36 text-white"/>
-        </div>
-          <div className="h-full min-h-fit w-full bg-white rounded" style={{ height: 600 }}>
-            <DataGridPremium
-              apiRef={apiRef}
-              rows={categories}
-              columns={columns}
-              initialState={initialState}
-              pagination
-              checkboxSelection
-              columnVisibilityModel={{
-                state: false
-              }}
-              components={{ Toolbar: Toolbar }}
-            />
-        </div>
-
+      <div className="w-full p-2 text-right">
+        <Button onClick={redirect('/admin/categories/create')} className="border border-solid border-blue-500">
+          {t('add')}
+        </Button>
+      </div>
+      <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600 }}>
+        <DataGridPremium
+          apiRef={apiRef}
+          rows={categories}
+          columns={columns}
+          initialState={initialState}
+          pagination
+          checkboxSelection
+          onRowSelectionModelChange={handleGetSelectedIds}
+          slots={{ toolbar: CustomToolbar }}
+        />
+      </div>
     </>
   );
 };
 
 export default AdminCategories;
-AdminCategories.messages = ['AdminCategories', ...Admin.messages, ...Layout.messages];
+AdminCategories.messages = ['AdminCategories', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminCategories.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
@@ -125,7 +156,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const categories = await prisma.category.findMany({
     where: {
-      active: true,
+      active: true
     },
     include: {
       _count: {
@@ -135,10 +166,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
+
   return {
     props: {
       messages,
-      categories
+      categories: categories.map((c) => ({
+        ...c,
+        createdAt: c.createdAt.getTime()
+      }))
     }
   };
 }

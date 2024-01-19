@@ -18,10 +18,10 @@ const IdeasList = ({
   ideas: IdeaView[];
   isWinner?: boolean;
   lifeCycleGroupData:
-    | (LifeCycleGroup & {
-        lifeCycle: LifeCycle[];
-      })[]
-    | undefined;
+  | (LifeCycleGroup & {
+    lifeCycle: LifeCycle[];
+  })[]
+  | undefined;
 }) => {
   return (
     <>
@@ -42,10 +42,10 @@ export const ContestLastestIdeas = ({
 }: {
   contest: ContestProps;
   lifeCycleGroupData:
-    | (LifeCycleGroup & {
-        lifeCycle: LifeCycle[];
-      })[]
-    | undefined;
+  | (LifeCycleGroup & {
+    lifeCycle: LifeCycle[];
+  })[]
+  | undefined;
 }) => {
   const t = useTranslations('Contest');
   const now = new Date();
@@ -75,7 +75,7 @@ export const ContestLastestIdeas = ({
       )}
 
       <ArticleWithTitle title={t('lastest-ideas-title')} />
-      {!contest.ideas.length && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 py-4' className='flex-1' advice={t('lastest-ideas')} />}
+      {!contest.ideas.length && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5' className='flex-1' advice={t('lastest-ideas')} />}
 
       <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
         <IdeasList ideas={classifiedIdeas.losser} lifeCycleGroupData={lifeCycleGroupData} />

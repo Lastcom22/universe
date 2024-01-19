@@ -10,6 +10,10 @@ import BackofficeGuard from '@/utils/route-guard/BackofficeGuard';
 import CmsGuard from '@/utils/route-guard/CmsGuard';
 import { type ReactElement } from 'react';
 import CookieConsentComponent from '@/components/ui-component/CookieConsentComponent';
+import MetaboLayout from './MetaboLayout';
+import AnalyticsLayout from './AnalyticsLayout';
+import DashboardGuard from '@/utils/route-guard/DashboardGuard';
+import ExpertGuard from '@/utils/route-guard/ExpertGuard';
 
 const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
   return <>{children}</>
@@ -21,6 +25,8 @@ const getGuard = (guard: string) => {
     [GUARDS.ADMIN]: AdminGuard,
     [GUARDS.BACKOFFICE]: BackofficeGuard,
     [GUARDS.CMS]: CmsGuard,
+    [GUARDS.DASHBOARD]: DashboardGuard,
+    [GUARDS.EXPERT]: ExpertGuard
   }
 
   return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard
@@ -31,7 +37,11 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
   const GuardComponent = getGuard(guard)
 
   const layouts = {
-    [LAYOUT.minimal]: <MinimalLayout>{children}</MinimalLayout>,
+    [LAYOUT.minimal]: (
+      <AuthGuard>
+        <MinimalLayout>{children}</MinimalLayout>
+      </AuthGuard>
+    ),
     [LAYOUT.noauth]: (
       <GuestGuard>
         <MinimalLayout unauthorized>{children}<CookieConsentComponent/></MinimalLayout>
@@ -40,6 +50,11 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
     [LAYOUT.main]: (
       <AuthGuard>
         <MainLayout withMenu withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
+      </AuthGuard>
+    ),
+    [LAYOUT.withoutMenu]: (
+      <AuthGuard>
+        <MainLayout withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.widgets]: (
@@ -51,10 +66,20 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
       <GuardComponent>
         <CmsLayout>{children}<CookieConsentComponent/></CmsLayout>
       </GuardComponent>
-    )
+    ),
+    [LAYOUT.metabo]: (
+      <GuardComponent>
+        <MetaboLayout>{children}<CookieConsentComponent/></MetaboLayout>
+       </GuardComponent>
+        ),
+    [LAYOUT.analytics]: (
+      <GuardComponent>
+        <AnalyticsLayout>{children}<CookieConsentComponent/></AnalyticsLayout>
+      </GuardComponent>
+       )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;
   return layouts[variant]!;
 }
 
-Layout.messages = ['Header', 'Layout', 'Cookie', ...MainLayout.messages];
+Layout.messages = ['Header', 'Layout', 'Cookie','Analytics', ...MainLayout.messages];

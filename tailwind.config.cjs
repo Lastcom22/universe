@@ -4,6 +4,7 @@ const plugin = require('tailwindcss/plugin');
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
+  important: "#__next",
   theme: {
     extend: {
       colors: {
@@ -11,14 +12,19 @@ const config = {
         primary: '#1CAFB5',
         primaryDark: '#14777b',
         primaryDarker: '#0f585b',
+        ColorHeaderMetabo: '#222222',
         secondaryLight: '#ff4c17',
         secondary: '#ce3e13',
         secondaryDark: '#aa3411',
         secondaryDarker: '#76250d',
-        background: '#f5f5f5'
+        headerAnalytics: '#252e3d',
+        body: '#f5f5f5'
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']
+      },
+      margin: {
+        '22': '6.5rem', 
       }
 
     }
@@ -34,6 +40,17 @@ const config = {
         p: { fontSize: theme('fontSize.sm') }
       });
       addComponents({
+        '.header-height': {
+          minHeight: '60px'
+        },
+        '.form-height': {
+          minHeight: '35px'
+        },
+        '.btn-bo':  {
+          backgroundColor: 'white', 
+          border: '1px solid #3b82f6',
+          fontColor: '#3b82f6'
+        },
         '.btn': {
           fontWeight: '600'
         },
@@ -57,7 +74,7 @@ const config = {
           fontSize: '0.87rem',
         },
         '.ideation-top': {
-          top: '76px',
+          top: '92px',
         },
       });
     })

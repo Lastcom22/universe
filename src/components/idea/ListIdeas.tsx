@@ -9,17 +9,60 @@ import React from 'react';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
-type FilterType = {
+export type FilterType = {
   AND: {
-    ideaInfo: {
+    ideaInfo?: {
       some: {
         OR?: {
-          title?: { contains?: string };
-          description?: { contains?: string };
+          title?: { contains?: string; mode: 'insensitive' };
+          description?: { contains?: string; mode: 'insensitive' };
         }[];
-      }
-    },
-    statusId?: string;
+      };
+    };
+    statusId?: {
+      in: string[];
+    };
+    languageId?: {
+      in: string[];
+    };
+    createdAt?: {
+      gte?: string;
+      lte?: string;
+    };
+    tagId?:{
+      in: string[];
+    };
+    categoryId?: {
+      in: string[];
+    };
+    featured?: boolean;
+    tags?: {
+      some?: {
+        id?: {
+          in: string[];
+        };
+      };
+    };
+    createdBy?: {
+      details: {
+        cities: {
+          id?: {
+            in: string[];
+          };
+          countryId: {
+            in: string[];
+          };
+        };
+      };
+    };
+    ideaToContest?: {
+      some: {
+        isWinner?: boolean;
+        contestId?: {
+          in: string[];
+        };
+      };
+    };
   }[];
 };
 const ListIdeas = () => {
@@ -35,6 +78,7 @@ const ListIdeas = () => {
     filters: filters as FilterType,
     sort
   });
+
   const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
@@ -99,7 +143,6 @@ const ListIdeas = () => {
           }}
         />
       </div>
-
     </>
   );
 };

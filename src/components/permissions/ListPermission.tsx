@@ -78,7 +78,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
             messageDialog={t('permission-delete-message')}
             textButton={t('permission-delete-button')}
           />
-          <div className="justify-first flex w-2/3">
+          <div className="justify-first flex sm:w-2/3">
             <h1 className="mt-7 w-2/3">{t('permissions')}</h1>
             <div className="w-1/3">
               <InputText
@@ -92,7 +92,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
               />
             </div>
           </div>
-          <div className="flex w-4/6 flex-row bg-white px-5 pb-10 shadow shadow-gray-400">
+          <div className="flex sm:w-4/6 flex-row bg-white px-5 pb-10 shadow shadow-gray-400">
             {!isLoading && (
               <List className="w-full">
                 {permissions.map((p) => {
@@ -100,7 +100,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                     <ListItem
                       key={p.id}
                       secondaryAction={
-                        <>
+                        <div className='max-sm:-mr-4'>
                           {isAllowedToUpdate && <FontAwesomeIcon
                             icon={faPencil as IconProp}
                             size="xs"
@@ -127,11 +127,11 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                               setOpen(true);
                             }}
                           />}
-                        </>
+                        </div>
                       }
                     >
-                      <ListItemText>
-                        {p.name} ({p.identifier})
+                      <ListItemText className=''>
+                      <div style={{ wordBreak: 'break-all' }} className='max-sm:w-3/4'> {p.name} ({p.identifier})</div>
                       </ListItemText>
                     </ListItem>
                   );
@@ -139,7 +139,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
               </List>
             )}
           </div>
-          <div className="flex w-4/6 justify-end">
+          <div className="flex sm:w-4/6 justify-end">
             <Pagination
               viewing={viewing > totalPermissions ? totalPermissions : viewing}
               total={totalPermissions}

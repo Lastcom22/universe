@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import {
@@ -8,16 +7,20 @@ import {
   type GridColDef,
   useKeepGroupedColumnsHidden,
   type GridValueFormatterParams,
-  GridActionsCellItem
+  GridActionsCellItem,
+  GridToolbar,
+  GridToolbarContainer,
+  type GridRowSelectionModel,
+  type GridRowId,
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { type ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import Admin from '..';
+import React from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import type { Category, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
@@ -29,15 +32,36 @@ import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import FormDialog from '@/components/ui-component/ModalsMassActions/ModalIdeas';
 
-const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: number }) => {
+export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
+
+const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categories: Category[]; status: LifeCycle[] }) => {
+
+  const router = useRouter();
+  const { state } = router.query as {state?: string};
+
   const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
   const translate = useLocalizeOrDefault();
-  const router = useRouter();
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
+      ...(state ? {
+        filter: {
+          filterModel: {
+           items: [
+             {
+               field: 'state',
+               operator: 'is',
+               value: state.toLocaleUpperCase(),
+             },
+           ]
+          }
+         },
+      }: {}),
+     
       pinnedColumns: {
         left: ['__check__']
       }
@@ -45,7 +69,7 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
   });
 
   const doDelete = (id: string) => {
-    deleteMutation.mutateAsync({ id: id }).catch((err) => console.log(err));
+    deleteMutation.mutateAsync({ id: id }).then(()=> router.reload()).catch((err) => console.log(err));
   };
 
   const redirect = (url: string) => () => {
@@ -57,20 +81,23 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
   const t = useTranslations('AdminExpertArea');
   const ttitle = t('grid.title');
   const tstatus = t('grid.status');
-  
+
+  const [idRows, setIdRows] = useState<string[]>([]);
+
   const calcAverage = useAverageIdeaRevisions();
 
+  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
   const columns: GridColDef<FullIdea>[] = [
-    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, pinnable: true },
     {
       field: 'title',
       headerName: ttitle,
       headerClassName: 'text-blue-500',
       width: 300,
-      filterable: false,
       pinnable: true,
-      renderCell(params) {
-        const translated = translate<IdeaToLanguage & {language: Language;}>(params.row);
+      valueGetter(params) {
+        const translated = translate<IdeaToLanguage & { language: Language }>(params.row);
         return translated.title;
       }
     },
@@ -78,7 +105,6 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       field: 'state',
       headerClassName: 'text-blue-500',
       headerName: tstatus,
-      filterable: false,
       pinnable: true,
       type: 'singleSelect',
       valueOptions() {
@@ -91,17 +117,21 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     },
     {
       field: 'createdBy',
-      headerName: 'Creada por',
+      headerName: t('grid.createdBy'),
       headerClassName: 'text-blue-500',
-      valueFormatter(params: GridValueFormatterParams<User>) {
+      valueGetter(params: GridValueFormatterParams<User>) {
         return params.value.name;
       }
     },
     {
       field: 'category',
-      headerName: 'Categoría',
+      headerName: t('grid.category'),
       headerClassName: 'text-blue-500',
-      valueFormatter(params: GridValueFormatterParams<Category>) {
+      type: 'singleSelect',
+      valueOptions() {
+        return categories.map((category)=> category.name) ?? []
+      },
+      valueGetter(params: GridValueFormatterParams<Category>) {
         return params.value.name;
       }
     },
@@ -110,11 +140,12 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      type: 'number',
       width: 20,
       renderHeader() {
         return <StarHalfIcon fontSize="small" />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         const { viabilityAverage } = calcAverage(params.row);
         return !isNaN(viabilityAverage) ? viabilityAverage : 0;
       }
@@ -124,11 +155,12 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      type: 'number',
       width: 20,
       renderHeader() {
         return <ShieldIcon fontSize="small" />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         const { techAverage } = calcAverage(params.row);
         return !isNaN(techAverage) ? techAverage : 0;
       }
@@ -139,10 +171,11 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
+      type: 'number',
       renderHeader() {
         return <ThumbUpOffAltIcon fontSize="small" />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         return params.row.totalVotes;
       }
     },
@@ -151,37 +184,42 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      type: 'number',
       width: 20,
       renderHeader() {
         return <ChatBubbleOutlineIcon fontSize="small" />;
       },
-      renderCell(params) {
+      valueGetter(params) {
         return params.row.totalComments;
       }
     },
     {
       field: 'status',
-      headerName: 'Estado',
+      headerName: tstatus,
       headerClassName: 'text-blue-500',
-      valueFormatter(params: GridValueFormatterParams<LifeCycle>) {
+      type: 'singleSelect',
+      valueOptions() {
+        return status.map((status)=> status.name) ?? []
+      },
+      valueGetter(params: GridValueFormatterParams<LifeCycle>) {
         return params.value.name;
       }
     },
     {
       field: 'createdAt',
       width: 250,
-      headerName: 'Fecha de creación',
+      headerName: t('grid.createdAt'),
       headerClassName: 'text-blue-500',
       type: 'Date',
       valueGetter(params) {
-        return new Date(params.value as unknown as number);
+        return formatter.format(new Date(params.value as unknown as number));
       }
     },
     {
       field: 'actions',
       type: 'actions',
       headerClassName: 'text-blue-500',
-      headerName: 'Actions',
+      headerName: t('grid.actions'),
       getActions: (params) => {
         return [
           <GridActionsCellItem showInMenu key={'view'} label="View" onClick={redirect(`/admin/ideas/${params.id}`)} />,
@@ -199,9 +237,23 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
     }
   ];
 
+  const handleGetSelectedIds = (selectionModel: GridRowSelectionModel) => {
+    setIdRows(convertRowIdsToStrings(selectionModel));
+  };
+
+  const CustomToolbar = () => {
+    return (
+      <GridToolbarContainer>
+        <GridToolbar />
+        <div>
+          <FormDialog idsSelect={idRows} />
+        </div>
+      </GridToolbarContainer>
+    );
+  };
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white " style={{ height: 800 }}>
+      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]" >
         <DataGridPremium
           apiRef={apiRef}
           rows={ideas}
@@ -209,11 +261,9 @@ const AdminIdeas = ({ ideas, totalIdeas }: { ideas: FullIdea[]; totalIdeas: numb
           initialState={initialState}
           pagination
           checkboxSelection
-          rowCount={totalIdeas}
-          columnVisibilityModel={{
-            state: false
-          }}
-          components={{ Toolbar: Toolbar }}
+          rowCount={ideas.length}
+          onRowSelectionModelChange={handleGetSelectedIds}
+          components={{ Toolbar: CustomToolbar }}
         />
       </div>
     </>
@@ -233,10 +283,20 @@ AdminIdeas.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminIdeas.messages);
 
-  const ideas = await prisma.idea.findMany({
+  const categories = await prisma.category.findMany({
     where: {
       active: true
-    },
+    }
+  });
+
+  const status = await prisma.lifeCycle.findMany({
+    where: {
+      active: true
+    }
+  });
+
+
+  const ideas = await prisma.idea.findMany({
     include: {
       ideaInfo: {
         include: {
@@ -246,17 +306,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       createdBy: true,
       category: true,
       status: true,
-      revisions: true
+      revisions: {
+        include: {
+          expertField: {
+            include:{
+              questions: true
+            }
+          }
+        }
+      }
     }
   });
-
-  const totalIdeas = await prisma.idea.count({ where: { active: true } });
 
   return {
     props: {
       messages,
       ideas: ideas.map((i) => ({
         ...i,
+        category: {
+         ...i.category,
+         createdAt: i.category.createdAt.getTime(),
+        },
         createdAt: i.createdAt.getTime(),
         updatedAt: i.updatedAt.getTime(),
         createdBy: {
@@ -264,9 +334,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: i.createdAt.getTime(),
           updatedAt: i.updatedAt.getTime(),
           emailVerified: i.createdBy.emailVerified?.getTime() ?? null
-        }
+        },
+        revisions: i.revisions.map((r)=> ({
+          ...r,
+          createdAt: r.createdAt.getTime()
+        }))
       })),
-      totalIdeas
+      categories: categories.map((cat)=> ({
+        ...cat,
+        createdAt: cat.createdAt.getTime()
+      })),
+      status
     }
   };
 }

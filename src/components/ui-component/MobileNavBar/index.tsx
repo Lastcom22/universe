@@ -5,59 +5,127 @@ import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars } from '@fortawesome/free-solid-svg-icons';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import { useState } from 'react';
-import ProfileSection from '@/layout/Header/ProfileSection';
+import { ListItem, Typography, ListItemText, List, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { api } from '@/utils/api';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import type { CmsMenuItemTranslations, Language } from '@prisma/client';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import Logo from '../Logo';
+import { useRouter } from 'next/router';
+import pages from '@/menu-items/idea-menu';
+import ProfileSection from '@/layout/Header/ProfileSection';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { type FullMenuContent, formatMenuItems } from '@/layout/Header/MenuList';
+import { useTranslations } from 'next-intl';
 
-function MobileNavBar() {
+function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
+  const t = useTranslations('Header.menu');
+
   const [open, setOpen] = useState(false);
   const translate = useLocalizeOrDefault();
   const { data: menuList, isLoading } = api.cmsMenuItem.getAllMenuItems.useQuery();
+  const router = useRouter();
+  const [menuIdeation, setMenuideation] = useState<boolean>(false);
+
+  useEffect(() => {
+    const isTrue = pages.children?.find((x) => x.url === router.pathname || router.pathname === '/ideation');
+    setMenuideation(isTrue ? true : false);
+  }, [router]);
 
   if (isLoading) {
     return null;
   }
+
+  const menu = formatMenuItems(
+    menuList
+      ?.filter((p) => !p.parentId)
+      .map((m) => ({
+        ...m,
+        title: translate<FullMenuContent>(m).text,
+        children: m.children.map((ch) => ({
+          ...ch,
+          title: translate<FullMenuContent>(ch).text
+        }))
+      })) ?? []
+  );
+
   return (
-    <Box className={'p-l-0 w-full flex-1'}>
+    <div className="p-l-0 w-full flex-1">
       <AppBar position="static" color="transparent" elevation={0}>
         <Toolbar className="flex justify-between">
-          <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ mr: 2 }} onClick={() => setOpen(!open)}>
-            <FontAwesomeIcon icon={faBars as IconProp} />
-          </IconButton>
-          <Box className={'flex drop-shadow-none'}>
-            <ProfileSection />
+          <Box component={'span'} alignItems={'center'} sx={{ display: { xs: 'flex' }, flexGrow: 1 }}>
+            <Link href={'/'} className="w-2/4">
+              <Logo />
+            </Link>
+          </Box>
+          <Box sx={{ display: { xs: 'flex' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection />}</Box>
+          <Box>
+            <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ ml: 2 }} onClick={() => setOpen(!open)}>
+              <FontAwesomeIcon icon={faBars as IconProp} />
+            </IconButton>
           </Box>
         </Toolbar>
       </AppBar>
       {open && (
-        <Box className={'top-18 fixed left-0 z-50 h-screen w-full bg-white'}>
+        <Box className={'top-18 fixed left-0 z-50 h-auto w-full bg-white'}>
           <List>
-            {menuList && menuList.map((listItem) => {
-              return (
-                <Link key={'href'} href={listItem.url ?? ""}>
-                  <ListItem key={listItem.id}>
-                    <ListItemText
-                      primary={translate<
-                        CmsMenuItemTranslations & {
-                          lang: Language;
-                        }
-                      >(listItem).text}
-                    />
-                  </ListItem>
-                </Link>
-              );
-            })}
+            {menu[0] && (
+              <>
+                {menu[0]?.children.map((listItem) => {
+                  if (listItem.url === '/ideation' && menuIdeation) {
+                    return (
+                      <React.Fragment key={listItem.id}>
+                        <div className="h-1 w-full bg-red-500"></div>
+                        <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
+                          <ListItem>
+                            <ListItemText primary={listItem.title} />
+                          </ListItem>
+                        </Link>
+                        {pages.children?.map((x) => (
+                          <Link key={x.id ?? 'k'} href={x.url ?? ''} onClick={() => setOpen(false)}>
+                            <ListItem>
+                              <ListItemText primary={t(x.id)} />
+                            </ListItem>
+                          </Link>
+                        ))}
+                      </React.Fragment>
+                    );
+                  } else {
+                    return (
+                      <React.Fragment key={listItem.id}>
+                        {listItem.type === 'collapse' ? (
+                          <Accordion className="shadow-none">
+                            <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
+                              <Typography>{listItem.title}</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                              {listItem.children?.map((col, colIndex) => (
+                                <Link key={colIndex} href={col.url ?? ''} onClick={() => setOpen(false)}>
+                                  <ListItem>
+                                    <ListItemText primary={col.title} />
+                                  </ListItem>
+                                </Link>
+                              ))}
+                            </AccordionDetails>
+                          </Accordion>
+                        ) : (
+                          <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
+                            <ListItem>
+                              <ListItemText primary={listItem.title} />
+                            </ListItem>
+                          </Link>
+                        )}
+                      </React.Fragment>
+                    );
+                  }
+                })}
+              </>
+            )}
           </List>
         </Box>
       )}
-    </Box>
+    </div>
   );
 }
 

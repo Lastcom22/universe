@@ -3,7 +3,6 @@ import {  z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications'
-import { NotificationCode } from '@prisma/client';
 
 export const ideaToUserRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -32,7 +31,8 @@ export const ideaToUserRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        userId: z.string()
+        userId: z.string(),
+        
       })
     )
     .mutation(({ ctx, input }) => {
@@ -42,6 +42,9 @@ export const ideaToUserRouter = createTRPCRouter({
         const idea = await tx.idea.findUniqueOrThrow({
           where: {
             id
+          },
+          include: {
+            authors: true
           }
         });
         await tx.ideaToUser.upsert({ 
@@ -50,6 +53,7 @@ export const ideaToUserRouter = createTRPCRouter({
             ideaId: id,
             hasView: true,
             hasLiked: false, 
+            comment: false,
             hasVoted: true,
           },
           update: {
@@ -57,6 +61,13 @@ export const ideaToUserRouter = createTRPCRouter({
           },
           where: {
             userId_ideaId: {userId, ideaId: id}
+          }
+        })
+
+        await tx.historicVoted.createMany({
+          data: {
+            ideaId: id,
+            userId: userId
           }
         })
 
@@ -74,13 +85,20 @@ export const ideaToUserRouter = createTRPCRouter({
           }
         })
 
-        await addKarmaPoints(tx, idea.createdById, 'k-receive-upvote')
-        await addKarmaPoints(tx, ctx.session.user.id, 'k-vote-idea')
+        const authorPromises = idea.authors.map((author) =>
+          addKarmaPoints(tx, author.id, 'k-receive-upvote')
+        );
+
+        await Promise.all(authorPromises);
+       
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-vote-idea', id)
 
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.ReceiveVoteOnIdea],
+          notificationCodes: ['ReceiveVoteOnIdea'],
           objectId: input.id,
+          usersID: [idea.updatedById],
+          ofUsers: userId,
           objectType: "idea"
         })
 
@@ -116,6 +134,7 @@ export const ideaToUserRouter = createTRPCRouter({
             userId: userId,
             ideaId: id,
             hasView: true,
+            comment: false,
             hasLiked: true, 
             hasVoted: false,
           },

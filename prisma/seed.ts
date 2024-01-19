@@ -1,19 +1,17 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { ExpertFormType, PrismaClient } from '@prisma/client';
-import karmaPoints from './data/karmaPoints.json'
+import karmaPoints from './data/karmaPoints.json';
 const prisma = new PrismaClient();
 
 const createKarma = async () => {
-  const formattedKarma = karmaPoints.map(({id, ...k}) => k)
+  const formattedKarma = karmaPoints.map(({ id, ...k }) => k);
   await prisma.karma.createMany({
     data: formattedKarma,
     skipDuplicates: true
-  })
-}
+  });
+};
 
 async function main() {
-
-
   const adminPermissions = [
     {
       identifier: 'view_notification',
@@ -84,6 +82,14 @@ async function main() {
       name: 'Create room'
     },
     {
+      identifier: 'update_user',
+      name: 'Update user'
+    },
+    {
+      identifier: 'deleteUser_room',
+      name: 'User room'
+    },
+    {
       identifier: 'update_room',
       name: 'Update room'
     },
@@ -100,6 +106,10 @@ async function main() {
       name: 'View user extra fields'
     },
     {
+      identifier: 'create_page',
+      name: 'Create page'
+    },
+    {
       identifier: 'create_update_user_extra_field',
       name: 'Create & update user extra fields'
     },
@@ -108,6 +118,22 @@ async function main() {
       name: 'View idea extra field'
     }
   ];
+
+  const languageTest = await prisma.language.create({
+    data: {
+      name: 'English',
+      abbreviation: 'EN',
+      active: true
+    }
+  });
+
+  const languageTestEs = await prisma.language.create({
+    data: {
+      name: 'Español',
+      abbreviation: 'ES',
+      active: true
+    }
+  });
 
   const admin = await prisma.role.create({
     data: {
@@ -118,9 +144,20 @@ async function main() {
     }
   });
 
+  const permissionExpertAndUser = await prisma.permission.findMany({
+    where: {
+      identifier: {
+        in: ['view_contest', 'view_room', 'create_idea']
+      }
+    }
+  });
+
   const user = await prisma.role.create({
     data: {
-      name: 'USER'
+      name: 'USER',
+      permissions: {
+        connect: permissionExpertAndUser.map(permission => ({ id: permission.id }))
+      }
     }
   });
 
@@ -151,21 +188,48 @@ async function main() {
     }
   });
 
+  const permissionCms = await prisma.permission.findMany({
+    where: {
+      identifier: {
+        in: ['create_page', 'view_contest', 'view_room', 'create_idea']
+      }
+    }
+  });
+
+
+  
   const cms = await prisma.role.create({
     data: {
-      name: 'CMS'
+      name: 'CMS',
+      permissions: {
+        connect: permissionCms.map(permission => ({ id: permission.id }))
+      }
     }
   });
 
   const expert = await prisma.role.create({
     data: {
-      name: 'EXPERT'
+      name: 'EXPERT',
+      permissions: {
+        connect: permissionExpertAndUser.map(permission => ({ id: permission.id }))
+      }
     }
   });
 
+  const permissionBackOffice = await prisma.permission.findMany({
+    where: {
+      NOT: {
+        identifier: 'update_user'
+      }
+    }
+  });
+  
   const backoffice = await prisma.role.create({
     data: {
-      name: 'BACKOFFICE'
+      name: 'BACKOFFICE',
+      permissions: {
+        connect: permissionBackOffice.map(permission => ({ id: permission.id }))
+      }
     }
   });
 
@@ -176,13 +240,35 @@ async function main() {
       roomExclusive: false,
       selectable: true,
       color: '#000',
-      image: '/assets/images/pollo-lolo.jpg'
+      image: '/assets/images/goals.png'
     }
   });
 
-  const lifeCycleGroup = await prisma.lifeCycleGroup.create({
+  const lifeCycleGroupInitial = await prisma.lifeCycleGroup.create({
     data: {
-      name: 'initials'
+      name: 'Initial stage',
+      order: 0
+    }
+  });
+
+  const lifeCycleGroupRefined = await prisma.lifeCycleGroup.create({
+    data: {
+      name: 'Refined stage',
+      order: 1
+    }
+  });
+
+  const lifeCycleGroupFinal = await prisma.lifeCycleGroup.create({
+    data: {
+      name: 'Final stage',
+      order: 2
+    }
+  });
+
+  const lifeCycleGroupOutput = await prisma.lifeCycleGroup.create({
+    data: {
+      name: 'Output stage',
+      order: 3
     }
   });
 
@@ -190,32 +276,238 @@ async function main() {
     data: {
       name: 'received',
       order: 0,
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
       LifeCycleGroup: {
         connect: {
-          id: lifeCycleGroup.id
+          id: lifeCycleGroupInitial.id
         }
       }
     }
   });
 
-  const lifeCycledDelivered = await prisma.lifeCycle.create({
+  const notificationLifeCycleInitial = await prisma.notification.create({
     data: {
-      name: 'delivered',
+      code: lifeCycleInitial.id,
+      name: 'Notificación del estado Initial',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/update',
+          defaultSubject: 'Cambio de estado',
+          defaultText: 'Tu idea %title cambio al estado: "received"',
+          defaultEmailText: notificationsLifeCycle('received')
+        }
+      }
+    }
+
+  });
+
+  const lifeCycledSelected = await prisma.lifeCycle.create({
+    data: {
+      name: 'selected',
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
       order: 1,
       LifeCycleGroup: {
         connect: {
-          id: lifeCycleGroup.id
+          id: lifeCycleGroupRefined.id
         }
       }
     }
   });
 
-  const languageTest = await prisma.language.create({
+  const notificationLifeCycleSelected = await prisma.notification.create({
     data: {
-      name: 'English',
-      abbreviation: 'EN',
-      active: true
+      code: lifeCycledSelected.id,
+      name: 'Notificación del estado selected',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/update',
+          defaultSubject: 'Cambio de estado',
+          defaultText: 'Tu idea %title cambio al estado: "selected"',
+          defaultEmailText: notificationsLifeCycle('selected')
+        }
+      }
     }
+
+  });
+
+  const lifeCycledImprove = await prisma.lifeCycle.create({
+    data: {
+      name: 'to improve',
+      order: 2,
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupRefined.id
+        }
+      }
+    }
+  });
+
+  const notificationLifeCycleImprove = await prisma.notification.create({
+    data: {
+      code: lifeCycledImprove.id,
+      name: 'Notificación del estado to improve',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/update',
+          defaultSubject: 'Cambio de estado',
+          defaultText: 'Tu idea %title cambio al estado: "to improve"',
+          defaultEmailText: notificationsLifeCycle('to improve')
+        }
+      }
+    }
+
+  });
+
+  const lifeCycledPlanned = await prisma.lifeCycle.create({
+    data: {
+      name: 'planned',
+      order: 3,
+      edit: false,
+      comment: true,
+      contribute: true,
+      vote: true,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupFinal.id
+        }
+      }
+    }
+  });
+
+  const notificationLifeCyclePlanned = await prisma.notification.create({
+    data: {
+      code: lifeCycledPlanned.id,
+      name: 'Notificación del estado planned',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/update',
+          defaultSubject: 'Cambio de estado',
+          defaultText: 'Tu idea %title cambio al estado: "planned"',
+          defaultEmailText: notificationsLifeCycle('planned')
+        }
+      }
+    }
+
+  });
+
+  const lifeCycledImplanted = await prisma.lifeCycle.create({
+    data: {
+      name: 'implanted',
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
+      order: 4,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupFinal.id
+        }
+      }
+    }
+  });
+
+  const notificationLifeCycleImplanted = await prisma.notification.create({
+    data: {
+      code: lifeCycledImplanted.id,
+      name: 'Notificación del estado implanted',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/update',
+          defaultSubject: 'Cambio de estado',
+          defaultText: 'Tu idea %title cambio al estado: "implanted"',
+          defaultEmailText: notificationsLifeCycle('implanted')
+        }
+      }
+    }
+
+  });
+
+  const lifeCycledArchived = await prisma.lifeCycle.create({
+    data: {
+      name: 'archived',
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
+      order: 5,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupFinal.id
+        }
+      }
+    }
+  });
+
+  const notificationLifeCycleArchived = await prisma.notification.create({
+    data: {
+      code: lifeCycledArchived.id,
+      name: 'Notificación del estado archived',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/update',
+          defaultSubject: 'Cambio de estado',
+          defaultText: 'Tu idea %title cambio al estado: "archived"',
+          defaultEmailText: notificationsLifeCycle('archived')
+        }
+      }
+    }
+
+  });
+
+  const lifeCycledFuture = await prisma.lifeCycle.create({
+    data: {
+      name: 'to future',
+      edit: true,
+      comment: true,
+      contribute: true,
+      vote: true,
+      order: 6,
+      LifeCycleGroup: {
+        connect: {
+          id: lifeCycleGroupOutput.id
+        }
+      }
+    }
+  });
+
+  const notificationLifeCycleFuture = await prisma.notification.create({
+    data: {
+      code: lifeCycledFuture.id,
+      name: 'Notificación del estado Future',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/update',
+          defaultSubject: 'Cambio de estado',
+          defaultText: 'Tu idea %title cambio al estado: "Future"',
+          defaultEmailText: notificationsLifeCycle('Future')
+        }
+      }
+    }
+
   });
 
   const contest = await prisma.contest.create({
@@ -254,7 +546,7 @@ async function main() {
       updatedById: userUser.id,
       categoryId: categoryTest.id,
       languageId: languageTest.id,
-      statusId: lifeCycleInitial.id,
+      statusId: lifeCycledSelected.id,
       authors: {
         connect: [
           {
@@ -281,7 +573,7 @@ async function main() {
       updatedById: adminUser.id,
       categoryId: categoryTest.id,
       languageId: languageTest.id,
-      statusId: lifeCycledDelivered.id,
+      statusId: lifeCycleInitial.id,
       authors: {
         connect: [
           {
@@ -297,11 +589,10 @@ async function main() {
       ideaId: ideaConcurso.id,
       contestId: contest.id
     }
-  })
+  });
 
+  await createKarma();
 
-  await createKarma()
-  
   const widgets = await prisma.widget.createMany({
     data: [
       {
@@ -321,6 +612,26 @@ async function main() {
         label: 'lastIdeas'
       },
       {
+        name: 'Carrousel',
+        label: 'Carrousel'
+      },
+      {
+        name: 'Contadores',
+        label: 'Contadores'
+      },
+      {
+        name: 'Ranking',
+        label: 'Ranking'
+      },
+      {
+        name: 'Idea Implantada',
+        label: 'ideaimplantada'
+      },
+      {
+        name: 'Html full width',
+        label: 'htmlfullwidth'
+      },
+      {
         name: 'Featured Ideas',
         label: 'spotlight'
       },
@@ -337,17 +648,77 @@ async function main() {
         label: 'approvedIdeas'
       }
     ]
-  }) 
+  });
 
   const homePageCMS = await prisma.page.create({
     data: {
       title: 'Home',
-      type: 'PAGE'
+      type: 'PAGE',
+      path: '/'
     }
   });
 
+  const pageIdeation = await prisma.page.create({
+    data: {
+      title: 'Ideations',
+      type: 'PAGE',
+      path: 'ideation',
+      menu: true
+    }
+  });
+
+  const coutriesAll = await prisma.countries.createMany({
+    data: [
+      {
+        name: 'Afghanistan',
+        code: 'AF'
+      },
+      {
+        name: 'Albania',
+        code: 'AL'
+      },
+      {
+        name: 'Algeria',
+        code: 'DZ'
+      },
+      {
+        name: 'Andorra',
+        code: 'AD'
+      },
+      {
+        name: 'Angola',
+        code: 'AO'
+      },
+      {
+        name: 'Antigua and Barbuda',
+        code: 'AG'
+      },
+      {
+        name: 'Argentina',
+        code: 'AR'
+      },
+      {
+        name: 'El Salvador',
+        code: 'SV'
+      },
+      {
+        name: 'España',
+        code: 'ES'
+      },
+      {
+        name: 'Portugal',
+        code: 'PO'
+      }
+    ]
+  });
+
   await prisma.$transaction(async (tx) => {
-    const techForm = await tx.expertForm.create({ data: { type: ExpertFormType.TECH, name: "Evaluación técnica" } });
+    // Crear expertForm "Tech"
+    const techForm = await tx.expertForm.create({
+      data: { type: ExpertFormType.TECH, name: 'Evaluación técnica' }
+    });
+  
+    // Crear expertFormQuestion para "Alineamiento estratégico" en el form "Tech"
     const strategyAlign = await tx.expertFormQuestion.create({
       data: {
         name: 'Alineamiento estratégico',
@@ -365,6 +736,8 @@ async function main() {
         }
       }
     });
+  
+    // Crear expertFormQuestion para "Satisfacción empleados" en el form "Tech"
     const employeeSatisfaction = await tx.expertFormQuestion.create({
       data: {
         name: 'Satisfacción empleados',
@@ -382,6 +755,8 @@ async function main() {
         }
       }
     });
+  
+    // Crear expertFormQuestion para "Satisfacción clientes" en el form "Tech"
     const clientSatisfaction = await tx.expertFormQuestion.create({
       data: {
         name: 'Satisfacción clientes',
@@ -399,8 +774,10 @@ async function main() {
         }
       }
     });
+  });
 
-    const viabilityForm = await tx.expertForm.create({ data: { type: ExpertFormType.VIABILITY, name: "Viability Questionnaire" } });
+  await prisma.$transaction(async (tx) => {
+    const viabilityForm = await tx.expertForm.create({ data: { type: ExpertFormType.VIABILITY, name: 'Viability Questionnaire' } });
     const cost = await tx.expertFormQuestion.create({
       data: {
         name: 'Coste',
@@ -452,6 +829,687 @@ async function main() {
         }
       }
     });
+  });
+ 
+
+  function generateEmailContent(title: string, body: string, textUrl: string, url: string) {
+    const emailContent = `
+  <table style="max-width: 600px; margin: 0 auto; background-color: #e5e5e5; padding: 28px;">         <tr> 
+  <td style="text-align: center;"> 
+  <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;"> 
+  </td> 
+  </tr> 
+  <h1 style="font-weight: bold;">${title}</h1>
+  <tr>
+  <td style="padding: 20px;">
+  <p>${body}</p>
+  </td> 
+  </tr>         
+  <tr>
+  <td style="text-align: center; padding: 20px;">
+  <a href="%server${url}" style="display: inline-block; background-color: #e7572c; color: #fff; padding: 10px 20px; text-decoration: none;">${textUrl}</a>
+  </td>         
+  </tr>   
+  </table>      
+  <table style="max-width: 600px; margin: 0 auto; background-color: #fff; padding: 20px; margin-top: 20px;">
+  <tr> 
+  <td>             
+  <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;">            
+  </td>         
+  </tr>     
+  </table>
+  `;
+    return emailContent;
+  }
+
+  function notificationsLifeCycle(name: string) {
+    const email = `
+  <table style="max-width: 600px; margin: 0 auto; background-color: #e5e5e5; padding: 28px;">
+  <tr> 
+    <td style="text-align: center; padding: 20px;"> 
+      <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;">
+    </td> 
+  </tr> 
+  <tr>
+    <td style="padding: 20px;">
+      <h2 style="font-weight: bold; margin-bottom: 0.5em;">¡Hola %user!</h2>
+      <h3>Tu idea "%title" ha pasado de "%secondTitle" a "${name}"</h3>
+    </td>
+  </tr>    
+  <tr>
+    <td style="padding: 20px;">
+      <div style="display: flex;">
+        <div style="margin-right: 20px;">
+          <img src="%icon" alt="logo del estado" style="max-width: 150px;">
+        </div>
+        <div style="flex: 1;">
+          <p>
+            ¡Enhorabuena! Los expertos de la categoría consideran que tu
+            idea "%title" es prometedora y por tanto, ideas4all ya se está
+            fijando en ella de manera especial. Sin embargo, para que
+            pueda seguir avanzando hasta su implantación es necesario
+            que la refines un poco más. Cualquier minuto que dediques a
+            mejorarla merece la pena y por eso te animamos a que lo
+            hagas. Mientras tanto, podrá seguir recibiendo nuevos votos y
+            comentarios.
+          </p>
+        </div>
+      </div>
+    </td>
+  </tr>     
+  <tr>
+    <td style="padding: 20px;">
+      <b>Comentario de experto:</b>
+      <p>
+        %comment
+      </p>
+    </td>
+  </tr>   
+  <tr>
+    <td style="text-align: center; padding: 20px;">
+      <a href="%server/ideas/%id/update" style="display: inline-block; background-color: #e7572c; color: #fff; padding: 10px 20px; text-decoration: none;">Quiero editar mi idea</a>
+    </td>       
+  </tr>
+</table>
+
+<table style="max-width: 600px; margin: 0 auto; background-color: #fff; padding: 20px; margin-top: 20px;">
+  <tr> 
+    <td>             
+      <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;">            
+    </td>         
+  </tr>     
+</table>
+  `;
+  return email;
+  }
+
+  const notificationNoticePriorToStartContest = await prisma.notification.create({
+    data: {
+      name: 'Reto programado: %title faltan dos días para que comience',
+      oneTimeNotification: false,
+      code: 'NoticePriorToStartContest',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/contests/%id/view',
+          defaultSubject: 'contest',
+          defaultText: 'El nuevo reto %title comenzará en dos días',
+          defaultEmailText: generateEmailContent(
+            'El nuevo reto %title comenzará en dos días',
+            'Te recordamos que el nuevo desafío %title de comenzará dentro de dos días. A partir de ese momento estará visible en la Comunidad y los usuarios podrán participar con sus ideas. Puedes modificar el contenido del desafío o ajustar sus condiciones antes de que comience.',
+            'Ver reto',
+            '/contests/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const notificationInitContest = await prisma.notification.create({
+    data: {
+      name: 'Nuevo reto en….',
+      oneTimeNotification: false,
+      code: 'ContestInit',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/contests/%id/view',
+          defaultSubject: 'contest',
+          defaultText: 'Participa en el nuevo reto %title',
+          defaultEmailText: generateEmailContent(
+            'Participa en el nuevo reto %title',
+            'Ya puedes participar en el reto %title de %user . Descubre en qué consiste este nuevo reto y participa compartiendo tus ideas.',
+            'Participar en el reto',
+            '/contests/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const NotificationHalfOfTheParticipationPhaseContest = await prisma.notification.create({
+    data: {
+      name: '¿Participas ya en el reto: %title?',
+      oneTimeNotification: false,
+      code: 'HalfOfTheParticipationPhaseContest',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/contests/%id/view',
+          defaultSubject: 'contest',
+          defaultText: 'Recuerda que aún puedes participar en el reto %title',
+          defaultEmailText: generateEmailContent(
+            'Recuerda que aún puedes participar en el reto %title',
+            'El reto %title sigue en marcha, por eso queremos recordarte que si aún no has participado todavía estás a tiempo de hacerlo. Pero si ya estás participando, recuerda que además puedes interactuar con las propuestas compartidas por otros usuarios.',
+            'Acceder al reto',
+            '/contests/%id/view'
+          )
+        }
+      }
+    }
+  });
+  const NotificationInitVotingContest = await prisma.notification.create({
+    data: {
+      name: 'Vota por tus ideas favoritas del reto de %title',
+      oneTimeNotification: false,
+      code: 'InitVotingContest',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/contests/%id/view',
+          defaultSubject: 'contest',
+          defaultText: 'Comienza la fase de votación del reto %title',
+          defaultEmailText: generateEmailContent(
+            'Comienza la fase de votación del reto %title',
+            'El reto %title ha entrado en la fase de votación de ideas. Durante ésta fase del reto ya no se pueden aportar ideas nuevas, es una fase únicamente de votación. Todas las ideas que participan en el reto pueden ser votadas.',
+            'Entrar y votar',
+            '/contests/%id/view'
+          )
+        }
+      }
+    }
+  });
+  const NotificationInitDeliberationInContest = await prisma.notification.create({
+    data: {
+      name: 'Comienza la fase de deliberación del reto %title',
+      oneTimeNotification: false,
+      code: 'InitDeliberationInContest',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/contests/%id/view',
+          defaultSubject: 'contest',
+          defaultText: 'El Jurado está deliberando sobre el reto de %title',
+          defaultEmailText: generateEmailContent(
+            'El Jurado está deliberando sobre el reto de %title',
+            'Te informamos que el Jurado ha comenzado a deliberar sobre las ideas finalistas del reto %title. En breve anunciaremos su decisión.',
+            'Ver ideas finalista',
+            '/contests/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const AdvanceNoticeAtTheEndOfTheContest = await prisma.notification.create({
+    data: {
+      name: 'Está a punto de terminar el reto %title',
+      oneTimeNotification: false,
+      code: 'AdvanceNoticeAtTheEndOfTheContest',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/contests/%id/view',
+          defaultSubject: 'contest',
+          defaultText: 'El reto está a punto de finalizar',
+          defaultEmailText: generateEmailContent(
+            'El reto está a punto de finalizar',
+            'Ya no queda nada para que el reto %title finalice, así que entra y participa. Cuando finalice permanece muy atento para conocer al ganador o ganadores',
+            'Acceder al reto',
+            '/contests/%id/view'
+          )
+        }
+      }
+    }
+  });
+  const DateEndContest = await prisma.notification.create({
+    data: {
+      name: 'Reto finalizado en',
+      oneTimeNotification: false,
+      code: 'DateEndContest',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/contests/%id/view',
+          defaultSubject: 'contest',
+          defaultText: 'El reto %title ha terminado',
+          defaultEmailText: generateEmailContent(
+            'El reto %title ha terminado',
+            'El reto de %title ha terminado. Queremos agradecerte tu participación y te invitamos a conocer todas las ideas que han participado.',
+            'Ver ideas que han participado',
+            '/contests/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const ChangeLifeCycleInIdea = await prisma.notification.create({
+    data: {
+      name: 'Un experto ha cambiado el estado de tu idea %title',
+      oneTimeNotification: false,
+      code: 'ChangeLifeCycleInIdea',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'Un experto ha cambiado el estado de tu idea %title',
+          defaultEmailText: generateEmailContent(
+            'Un experto ha cambiado el estado de tu idea %title',
+            'texto personalizado',
+            'texto pendiente',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const RelatedIdea = await prisma.notification.create({
+    data: {
+      name: 'Un experto marca tu idea %title como similar',
+      oneTimeNotification: false,
+      code: 'RelatedIdea',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'Hay una idea muy similar a la tuya ¡Descúbrela!',
+          defaultEmailText: generateEmailContent(
+            'Un experto marca tu idea %title como similar',
+            'Un experto de la comunidad ha considerado que tu idea %title tiene una temática muy similar a la %secondTitle y por tanto las ha marcado como ideas relacionadas. Esto significa que a partir de ahora al visitar cualquiera de las dos ideas, la otra se mostrará como relacionada.mEntra y descubre esta idea similar a la tuya, puedes votarla, comentarla o contribuir a ella.',
+            'Ver mi idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const ReceiveCommentOnIdea = await prisma.notification.create({
+    data: {
+      name: 'Alguien ha comentado tu idea',
+      oneTimeNotification: false,
+      code: 'ReceiveCommentOnIdea',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'El usuario %user ha comentado tu idea %title',
+          defaultEmailText: generateEmailContent(
+            'El usuario %user ha comentado tu idea %title',
+            'El usuario %user ha comentado tu idea %title',
+            'Ver comentario',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const IdeaDuplicate = await prisma.notification.create({
+    data: {
+      name: 'Un experto ha marcado tu idea como duplicada',
+      oneTimeNotification: false,
+      code: 'IdeaDuplicate',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'Un experto ha marcado tu idea %title como duplicada',
+          defaultEmailText: generateEmailContent(
+            'Un experto ha marcado tu idea %title como duplicada',
+            'Un experto de la comunidad ha marcado tu idea %title como duplicada de otra idea compartida por otro usuario. La idea principal es esta: X. Muchas veces varias personas tienen la misma idea, se llama creatividad paralela. En este caso tu idea no será borrada, simplemente será mostrada al resto de la comunidad como idea duplicada de la idea principal.',
+            'Visita tu idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+  const CreateIdea = await prisma.notification.create({
+    data: {
+      name: 'Gracias por tu idea',
+      oneTimeNotification: false,
+      code: 'CreateIdea',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'Gracias por tu idea %title',
+          defaultEmailText: generateEmailContent(
+            'Gracias por tu idea %title',
+            'Tu idea %title ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.',
+            'Quiero ver mi idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const CreateIdeaInRoom = await prisma.notification.create({
+    data: {
+      name: 'Gracias por tu idea en sala',
+      oneTimeNotification: false,
+      code: 'CreateIdeaInRoom',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'Gracias por tu idea %title se ha guardado dentro de la sala',
+          defaultEmailText: generateEmailContent(
+            'Gracias por tu idea %title se ha guardado dentro de la sala',
+            'Tu idea %title ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.',
+            'Quiero ver mi idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const ReceiveVoteOnIdea = await prisma.notification.create({
+    data: {
+      name: 'Voto en idea',
+      oneTimeNotification: false,
+      code: 'ReceiveVoteOnIdea',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'Has recibido un voto de %user en tu idea %title',
+          defaultEmailText: generateEmailContent(
+            'Has recibido un voto de %user en tu idea %title',
+            'Has recibido un voto de %user en tu idea %title',
+            'Quiero ver mi idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const RoomMembershipForYouAdded = await prisma.notification.create({
+    data: {
+      name: 'Solicitud para entrar a sala',
+      oneTimeNotification: false,
+      code: 'RequestToEnterTheRoom',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/rooms/%id/awaitingRequests',
+          defaultSubject: 'room',
+          defaultText: 'El usuario %user ha solicitado entrar a la sala %title',
+          defaultEmailText: generateEmailContent(
+            'El usuario %user ha solicitado entrar a la sala %title',
+            'El usuario %user ha solicitado entrar a la sala %title',
+            'Gestionar solicitudes',
+            '/rooms/%id/awaitingRequests'
+          )
+        }
+      }
+    }
+  });
+
+  const RoomAccessRequestAdded = await prisma.notification.create({
+    data: {
+      name: 'Solicitud aceptada',
+      oneTimeNotification: false,
+      code: 'RoomAccessRequestAdded',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/rooms/%id/view',
+          defaultSubject: 'room',
+          defaultText: '¡Puedes participar en la sala %title!',
+          defaultEmailText: generateEmailContent(
+            '¡Puedes participar en la sala %title!',
+            'Tu solicitud para entrar a la sala %title ha sido aceptada por el admin %user ya puedes paraticipar',
+            'Ver sala',
+            '/rooms/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const RoomAccessRequestRejected = await prisma.notification.create({
+    data: {
+      name: 'Solicitud Rechazada',
+      oneTimeNotification: false,
+      code: 'RoomAccessRequestRejected',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/rooms',
+          defaultSubject: 'room',
+          defaultText: 'Tu solicitud para entrar a la sala %title ha sido rechazada por el admin ',
+          defaultEmailText: generateEmailContent(
+            'Tu solicitud para entrar a la sala %title ha sido rechazada por el admin ',
+            'Tu solicitud para entrar a la sala %title ha sido rechazada por el admin',
+            'Ver mas salas',
+            '/rooms'
+          )
+        }
+      }
+    }
+  });
+
+  const AddedYouToARoom = await prisma.notification.create({
+    data: {
+      name: 'Añadido a una sala',
+      oneTimeNotification: false,
+      code: 'AddedYouToARoom',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/rooms/%id/view',
+          defaultSubject: 'room',
+          defaultText: 'EL usuario %user te ha añadido a la sala %title',
+          defaultEmailText: generateEmailContent(
+            'EL usuario %user te ha añadido a la sala %title',
+            'EL usuario %user te ha añadido a la sala %title',
+            'Ver sala',
+            '/rooms/%id/view'
+          )
+        }
+      }
+    }
+  });
+  const ExpelledYouFromARoom = await prisma.notification.create({
+    data: {
+      name: 'Expulsado de una sala',
+      oneTimeNotification: false,
+      code: 'ExpelledYouFromARoom',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/rooms',
+          defaultSubject: 'room',
+          defaultText: 'has sido expuldado de la sala %title ',
+          defaultEmailText: generateEmailContent(
+            'has sido expuldado de la sala %title ',
+            'has sido expuldado de la sala %title',
+            'Ver mas salas',
+            '/rooms'
+          )
+        }
+      }
+    }
+  });
+  const IAbandonedRoom = await prisma.notification.create({
+    data: {
+      name: 'han abandonado la sala',
+      oneTimeNotification: false,
+      code: 'IAbandonedRoom',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/rooms/%id/listUsers',
+          defaultSubject: 'room',
+          defaultText: 'El usuario %user ha abanadonado la sala %title ',
+          defaultEmailText: generateEmailContent(
+            'El usuario %user ha abanadonado la sala %title ',
+            'El usuario %user ha abanadonado la sala %title',
+            'Ver usuarios de la sala',
+            '/rooms/%id/listUsers'
+          )
+        }
+      }
+    }
+  });
+
+  const RegistrationConfirmation = await prisma.notification.create({
+    data: {
+      name: 'Bienvenido',
+      oneTimeNotification: false,
+      code: 'RegistrationConfirmation',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/rooms/%id/listUsers',
+          defaultSubject: 'user',
+          defaultText: 'Tu email hacido confirmado',
+          defaultEmailText: generateEmailContent(
+            'Tu email hacido confirmado',
+            'Puedes confirmar tu cuenta pinchando en el siguiente link, es imprescindible para finalizar el proceso de registro.',
+            'Confirmar Email',
+            '#'
+          )
+        }
+      }
+    }
+  });
+  const IdeaInContest = await prisma.notification.create({
+    data: {
+      name: 'idea en concurso',
+      oneTimeNotification: false,
+      code: 'IdeaInContest',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'Tu idea %title participa en el reto %secondTitle',
+          defaultEmailText: generateEmailContent(
+            'Tu idea %title participa en el reto %secondTitle',
+            'Tu idea %title participa en el reto %secondTitle',
+            'Ver idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const FeaturedIdea = await prisma.notification.create({
+    data: {
+      name: 'idea destacada',
+      oneTimeNotification: false,
+      code: 'FeaturedIdea',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText:
+            '¡Enhorabuena! Tu idea %title ha llamado la atención de la comunidad, y por eso ha sido destacada en su página principal.',
+          defaultEmailText: generateEmailContent(
+            '¡Enhorabuena! Tu idea %title ha llamado la atención de la comunidad, y por eso ha sido destacada en su página principal.',
+            '¡Enhorabuena! Tu idea %title ha llamado la atención de la comunidad, y por eso ha sido destacada en su página principal.',
+            'Ver idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const ReceiveContributionOnIdea = await prisma.notification.create({
+    data: {
+      name: 'contribucion resivida',
+      oneTimeNotification: false,
+      code: 'ReceiveContributionOnIdea',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText:
+            'El usuario %user ha sugerido una contribución a tu idea %title. Puedes aceptarla e incorporarla a tu idea o ignorarla.',
+          defaultEmailText: generateEmailContent(
+            'El usuario %user ha sugerido una contribución a tu idea %title. Puedes aceptarla e incorporarla a tu idea o ignorarla.',
+            'El usuario %user ha sugerido una contribución a tu idea %title. Puedes aceptarla e incorporarla a tu idea o ignorarla.',
+            'Aceptar o ignorar contribución',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const AcceptedContributionOnIdea = await prisma.notification.create({
+    data: {
+      name: 'contribucion Aceptada',
+      oneTimeNotification: false,
+      code: 'AcceptedContributionOnIdea',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'idea',
+          defaultText: 'Tu contribución a la idea %title ha sido aceptada por el autor.',
+          defaultEmailText: generateEmailContent(
+            'Tu contribución a la idea %title ha sido aceptada por el autor.',
+            'Tu contribución a la idea %title ha sido aceptada por el autor.',
+            'Ver idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
+  const expertEvaluationScopeV = await prisma.notification.create({
+    data: {
+      name: 'Idea en tu area de experto',
+      oneTimeNotification: false,
+      code: 'expertEvaluationScope',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/admin/expert-area',
+          defaultSubject: 'category',
+          defaultText: 'Nueva idea %title en tu ámbito de evaluación',
+          defaultEmailText: generateEmailContent(
+            'Nueva idea %title en tu ámbito de evaluación',
+            'Nueva idea %title en tu ámbito de evaluación',
+            'Ir a mi Área de Experto',
+            '/admin/expert-area'
+          )
+        }
+      }
+    }
+  });
+
+  const expertChangeEvaluationScope = await prisma.notification.create({
+    data: {
+      name: 'Cambio de categoria',
+      oneTimeNotification: false,
+      code: 'expertChangeEvaluationScope',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/admin/expert-area',
+          defaultSubject: 'category',
+          defaultText: 'Tienes una aportación que ha sido reasignada desde %secondTitle a tu área de experto %title',
+          defaultEmailText: generateEmailContent(
+            'Tienes una aportación que ha sido reasignada desde %secondTitle a tu área de experto %title',
+            'Tienes una aportación que ha sido reasignada desde %secondTitle a tu área de experto %title',
+            'Ir a mi Área de Experto',
+            '/admin/expert-area'
+          )
+        }
+      }
+    }
   });
 }
 

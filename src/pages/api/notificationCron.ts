@@ -4,7 +4,7 @@ import { doSendEmail } from './sendMail';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const now = new Date();
-
+  
   const notifications = await prisma.notificationUser.findMany({
     where: { AND: [{ sent: false }, { sendingDate: { lte: now } }] },
     include: { user: true }
@@ -24,5 +24,5 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     })
     .then((val) => console.log({ val }))
     .catch((err)=>console.log(err));
-  res.status(200).send(`Sent ${notifications.length} notifications`);
+    res.status(200).send(`Sent ${notifications.length} notifications`);
 }

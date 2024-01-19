@@ -33,7 +33,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       status: true,
       comments: true,
       tags: true,
-      userInteractions: true
+      attachments: true,
+      userInteractions: true,
+      valueExtraField: {
+        include: {
+          ideaExtraField: true
+        }
+      },
+      ideaToContest: {
+        include: {
+          contest: true
+        }
+      }
     }
   });
 
@@ -51,6 +62,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       idea: {
         ...ideaDb,
+        category: {
+          ...ideaDb.category,
+          createdAt: ideaDb.category.createdAt.getTime(),
+        },
         createdAt: ideaDb.createdAt.getTime(),
         updatedAt: ideaDb.createdAt.getTime(),
         createdBy: {
@@ -59,19 +74,48 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           updatedAt: ideaDb.createdBy.updatedAt.getTime(),
           emailVerified: ideaDb.createdBy.emailVerified?.getTime() ?? null
         },
+        ideaToContest: ideaDb.ideaToContest.map((contest)=>({
+         ...contest,
+         contest: {
+          ...contest.contest,
+          startDate: contest.contest.startDate.getTime(),
+          endDate: contest.contest.endDate.getTime(),
+          deliberationDate: contest.contest.deliberationDate?.getTime() ?? null,
+          voteDate: contest.contest.voteDate?.getTime() ?? null
+         }
+        })),
         authors: ideaDb.authors.map((x) => {
-          return { 
-            ...x, 
-            createdAt: x.createdAt.getTime(), 
-            updatedAt: x.updatedAt.getTime(), 
+          return {
+            ...x,
+            createdAt: x.createdAt.getTime(),
+            updatedAt: x.updatedAt.getTime(),
             emailVerified: x.emailVerified?.getTime() ?? null
           };
         }),
         userInteractions: ideaDb.userInteractions.map((x) => {
-          return { ...x, createdAt: x.createdAt.getTime() };
+          return { ...x, createdAt: x.createdAt.getTime(), updatedAt: x.updatedAt.getTime()};
         }),
         comments: ideaDb.comments.map((x) => {
           return { ...x, createdAt: x.createdAt.getTime() };
+        }),
+        valueExtraField: ideaDb.valueExtraField.map((extra) => {
+          return {
+            ...extra,
+            createdAt: extra.createdAt.getTime(),
+            updatedAt: extra.updatedAt.getTime(),
+            ideaExtraField: {
+              ...extra.ideaExtraField,
+              createdAt: extra.ideaExtraField?.createdAt.getTime(),
+              updatedAt: extra.ideaExtraField?.updatedAt.getTime()
+            }
+          };
+        }),
+        attachments: ideaDb.attachments.map((att) => {
+          return {
+            ...att,
+            createdAt: att.createdAt.getTime(),
+            updatedAt: att.updatedAt.getTime()
+          };
         })
       }
     }

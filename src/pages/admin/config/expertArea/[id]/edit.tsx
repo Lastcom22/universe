@@ -57,9 +57,9 @@ const Question = ({ question, total, elems, id }: { question: FullQuestion; tota
     <div className="h-fit bg-white p-8 shadow-lg">
       <h2 className="text-lg font-semibold">
         {question.name} | {t('weight')}: {question.weight} ({getPercentage(question.weight, total, elems)})
-        <div>
+        <div className='grid justify-items-end '>
           <IconButton onClick={() => doDeleteQuestion(question.id)}>
-            <DeleteIcon />
+            <DeleteIcon className='text-red-500' />
           </IconButton>
         </div>
       </h2>
@@ -95,7 +95,7 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
 
   return (
     <>
-      <BreadcrumbsIdea />
+      <BreadcrumbsIdea id={id} name={form.name ?? ''} />
       <h1>{form.name}</h1>
       <Button
         classButton="text-white"
@@ -104,7 +104,7 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
           router.push(`/admin/config/expertArea/${id}/create`).catch((err) => console.error(err));
         }}
       />
-      <div className="grid grid-cols-3 gap-4 w-full" style={{ height: 800 }}>
+      <div className="grid sm:grid-cols-3 max-sm:grid-cols-1 gap-4 w-full">
         {form.questions.map((question) => (
           <Question key={question.id} question={question} total={total} elems={form.questions.length} id={id} />
         ))}

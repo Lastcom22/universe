@@ -3,8 +3,7 @@ import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import createNotification from '@/utils/notifications/createNotifications'
-import { NotificationCode } from '@prisma/client';
+import createNotification from '@/utils/notifications/createNotifications';
 
 export const commentRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -18,6 +17,30 @@ export const commentRouter = createTRPCRouter({
       }
     });
   }),
+  getAllAnalytics: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.comment.findMany({
+        where: {
+          active: true,
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          idea: true,
+          user: true
+        }
+      });
+    }),
   getCommentsIdea: protectedProcedure
     .input(z.object({ ideaId: z.string(), offset: z.number().optional(), take: z.number().optional() }))
     .query(({ ctx, input }) => {
@@ -39,7 +62,10 @@ export const commentRouter = createTRPCRouter({
         }),
         ctx.prisma.comment.count({
           where: {
-            ideaId: input.ideaId
+            active: true,
+            ideaId: input.ideaId,
+            type: 'IDEA',
+            isContribution: false
           }
         })
       ]);
@@ -52,6 +78,8 @@ export const commentRouter = createTRPCRouter({
       include: {
         idea: {
           include: {
+            attachments: true,
+            status: true,
             category: true,
             authors: true,
             tags: true,
@@ -62,17 +90,42 @@ export const commentRouter = createTRPCRouter({
       }
     });
   }),
+
+  getCommentsByType: protectedProcedure
+    .input(z.object({ type: z.enum(['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION']) }))
+    .query(async ({ ctx, input }) => {
+      const { type } = input;
+
+      const comments = await ctx.prisma.comment.findMany({
+        where: {
+          type: type
+        },
+        include: {
+          idea: true,
+          user: true
+        }
+      });
+
+      return comments;
+    }),
+
   create: protectedProcedure
     .input(
       z.object({
         body: z.string(),
         isContribution: z.boolean(),
         userId: z.string(),
-        ideaId: z.string() // idea id
+        ideaId: z.string(),
+        type: z.enum(['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION'])
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { userId, ideaId, ...data } = input;
+      const { userId, ideaId, type, ...data } = input;
+
+      if (!['IDEA', 'GENERAL', 'VIABILITY', 'TECH', 'REVISION'].includes(type)) {
+        throw new Error('Invalid type value');
+      }
+
       return ctx.prisma.$transaction(async (tx) => {
         const idea = await tx.idea.findUniqueOrThrow({
           where: {
@@ -83,6 +136,7 @@ export const commentRouter = createTRPCRouter({
         const comment = await tx.comment.create({
           data: {
             ...data,
+            type: type,
             user: {
               connect: {
                 id: userId
@@ -96,8 +150,27 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
+        if (!input.isContribution) {
+          await tx.ideaToUser.upsert({
+            create: {
+              userId: userId,
+              ideaId: ideaId,
+              hasView: true,
+              hasLiked: false,
+              hasVoted: false,
+              comment: true
+            },
+            update: {
+              comment: true
+            },
+            where: {
+              userId_ideaId: { userId, ideaId: ideaId }
+            }
+          });
+        }
+
         if (idea.createdById !== ctx.session.user.id) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile')
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile', ideaId);
         }
         await createObjectLog({
           tx: tx,
@@ -106,23 +179,33 @@ export const commentRouter = createTRPCRouter({
           objectId: comment.id,
           objectType: 'Comment',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
 
-        await createNotification({
-          tx: tx,
-          notificationCodes: [input.isContribution? NotificationCode.ReceiveContributionOnIdea : NotificationCode.ReceiveCommentOnIdea],
-          objectId: ideaId,
-          objectType: "idea"
-        })
+        if (userId !== idea.createdById && type === 'IDEA') {
+          await createNotification({
+            tx: tx,
+            notificationCodes: [input.isContribution ? 'ReceiveContributionOnIdea' : 'ReceiveCommentOnIdea'],
+            objectId: ideaId,
+            usersID: [idea.createdById],
+            ofUsers: userId,
+            objectType: 'idea'
+          });
+        }
 
-        return tx.idea.update({
-          data: {
-            totalComments: idea.totalComments + 1
-          },
-          where: {
-            id: ideaId
-          }
-        });
+        if (input.type === 'REVISION') {
+          return comment;
+        } else {
+          const countComment = await tx.idea.update({
+            data: {
+              totalComments: idea.totalComments + 1
+            },
+            where: {
+              id: ideaId
+            }
+          });
+
+          return countComment;
+        }
       });
     }),
   delete: protectedProcedure
@@ -144,7 +227,7 @@ export const commentRouter = createTRPCRouter({
 
         await tx.comment.update({
           data: {
-            active: true
+            active: false
           },
           where: {
             id: commentId
@@ -158,7 +241,7 @@ export const commentRouter = createTRPCRouter({
           objectId: commentId,
           objectType: 'Comment',
           userId: ctx.session.user.id
-        }).catch((err)=>console.log(err));
+        }).catch((err) => console.log(err));
 
         return tx.idea.update({
           data: {
@@ -182,10 +265,9 @@ export const commentRouter = createTRPCRouter({
       const { commentId, commentUserId, ideaUserId } = input;
 
       return ctx.prisma.$transaction(async (tx) => {
-
         // if the contribution is written by s/else and is my idea
         if (commentUserId !== ideaUserId && ideaUserId === ctx.session.user.id) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-ignore-other-contribution')
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-ignore-other-contribution');
         }
 
         return ctx.prisma.comment.update({
@@ -196,6 +278,29 @@ export const commentRouter = createTRPCRouter({
             id: commentId
           }
         });
+      });
+    }),
+  deleteMass: protectedProcedure
+    .input(
+      z.object({
+        idComments: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idComments } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idComments.map(async (comm) => {
+            await tx.comment.update({
+              where: {
+                id: comm
+              },
+              data: {
+                active: false
+              }
+            });
+          })
+        );
       });
     }),
   getCommentsUser: protectedProcedure

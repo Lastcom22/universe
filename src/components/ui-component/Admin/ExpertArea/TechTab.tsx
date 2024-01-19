@@ -1,6 +1,17 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { type AlertColor, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
+import {
+  type AlertColor,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup,
+  Typography,
+  TextareaAutosize,
+  CircularProgress
+} from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
@@ -21,8 +32,10 @@ const TechTab = ({
   const { data: form, isLoading } = api.revision.getTechForm.useQuery();
   const t = useTranslations('AdminExpertArea');
   const [saving, setSaving] = useState(false);
+  const [comment, setComment] = useState('');
   const [techOptions, setTechOptions] = useState<{ [key: string]: string | null }>({});
   const addRevision = api.revision.submitReview.useMutation();
+  const commentCreate = api.comment.create.useMutation();
   const { data: session } = useSession();
 
   useEffect(() => {
@@ -34,36 +47,60 @@ const TechTab = ({
         };
       }, techOptions as { [key: string]: string | null });
       setTechOptions(newOpts);
+
+      const revision = idea.revisions.find((c) => c.userId === session.user.id && c.formId === form.id);
+      const commentBody = revision?.comment?.body ?? '';
+      setComment(commentBody);
     }
   }, [form, session]);
 
-  const doAddRevision = () => {
-    if (!session?.user || !form) {
-      return;
+  const CreateComment = async () => {
+    try {
+      if (!session?.user || !form) {
+        return;
+      }
+
+      setSaving(true);
+      const commentObject = await commentCreate.mutateAsync({
+        body: comment,
+        ideaId: idea.id,
+        isContribution: false,
+        type: 'REVISION',
+        userId: session.user.id
+      });
+
+      await doAddRevision(commentObject.id);
+    } catch (error) {
+      console.error(error);
+      toggleToast(t('comment_error'), 'error');
+    } finally {
+      setSaving(false);
     }
-    setSaving(true);
-    addRevision
-      .mutateAsync(
+  };
+
+  const doAddRevision = async (idComment: string) => {
+    try {
+      if (!session?.user || !form) {
+        return;
+      }
+      await addRevision.mutateAsync(
         Object.keys(techOptions).map((opt) => {
           return {
             userId: session.user.id,
             type: form.type,
             ideaId: idea.id,
+            commentId: idComment,
             formId: form.id,
             expertFieldId: techOptions[opt]!
           };
         })
-      )
-      .then(() => {
-        return refetchIdea();
-      })
-      .catch((err) => {
-        console.error(err);
-        toggleToast(t('revision_error'), 'error');
-      })
-      .finally(() => {
-        setSaving(false);
-      });
+      );
+      toggleToast(t('revision_added'), 'success');
+      await refetchIdea();
+    } catch (error) {
+      console.error(error);
+      toggleToast(t('revision_error'), 'error');
+    }
   };
 
   if (!form && isLoading) {
@@ -76,7 +113,7 @@ const TechTab = ({
   return (
     <div>
       <h2>{form!.name}</h2>
-      <div className="my-5 flex w-full justify-center gap-10">
+      <div className="my-5 flex w-full justify-center gap-10 max-sm:flex-col">
         {form!.questions.map((q) => {
           return (
             <div key={q.id} className={'flex-1'}>
@@ -99,8 +136,24 @@ const TechTab = ({
           );
         })}
       </div>
-      {saving && <Loader />}
-      <Button disabled={saving} label={t('save')} onClick={doAddRevision} />
+      <div className="my-5">
+        <Typography variant="subtitle1">{t('techTab.Comments')}</Typography>
+        <TextareaAutosize
+          placeholder={t('techTab.placeholderComment')}
+          value={comment}
+          className="min-h-66 w-full border border-solid border-gray-300 p-4"
+          onChange={(e) => setComment(e.target.value)}
+        />
+        <Typography variant="caption" display="block" gutterBottom>
+          {t('techTab.descriptionComment')}
+        </Typography>
+      </div>
+      {saving && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
+      <Button disabled={saving} label={t('save')} onClick={CreateComment} />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import Button from '@/components/ui-component/Button';
+import { Button } from '@mui/material';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
@@ -10,9 +10,18 @@ import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
 
+type LanguageInputInfo = {
+  languageId: string;
+  info: {
+    title: string | undefined;
+    description: string | undefined;
+  };
+};
+
 const CreatePage = () => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
+  const languageInputs: LanguageInputInfo[] = []
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
 
@@ -22,7 +31,9 @@ const CreatePage = () => {
     save
       .mutateAsync({
         title,
-        path: slug
+        path: slug,
+        type: 'PAGE',
+        pageInfo: languageInputs
       })
       .then(() => {
         router.back();
@@ -37,7 +48,7 @@ const CreatePage = () => {
       <div className="h-full min-h-fit w-full flex gap-4 bg-white py-12 px-5">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={slug} variant="standard" label={t('menu-item-slug')} onChange={(ev) => setSlug(ev.target.value)} />
-        <Button label="Add" classButton='text-white' onClick={handleClick} />
+        <Button className='border border-solid border-blue-500' onClick={handleClick}>{t('add')}</Button>
       </div>
     </>
   );

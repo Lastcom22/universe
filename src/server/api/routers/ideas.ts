@@ -2,12 +2,32 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { IdeaState } from '@prisma/client';
+import { IdeaState, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
-import { NotificationCode } from '@prisma/client';
 import createNotification from '@/utils/notifications/createNotifications';
 
 export const ideasRouter = createTRPCRouter({
+  getAllMap: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.idea.findMany({
+      where: {
+        active: true,
+        state: 'PUBLISHED'
+      },
+      include: {
+        createdBy: {
+          include: {
+            details: {
+              include: {
+                cities: true
+              }
+            }
+          }
+        },
+        ideaInfo: true
+      }
+    });
+  }),
+
   getAll: protectedProcedure
     .input(
       z
@@ -28,12 +48,14 @@ export const ideasRouter = createTRPCRouter({
                               z.object({
                                 title: z
                                   .object({
-                                    contains: z.string().optional()
+                                    contains: z.string().optional(),
+                                    mode: z.literal('insensitive')
                                   })
                                   .optional(),
                                 description: z
                                   .object({
-                                    contains: z.string().optional()
+                                    contains: z.string().optional(),
+                                    mode: z.literal('insensitive')
                                   })
                                   .optional()
                               })
@@ -42,12 +64,93 @@ export const ideasRouter = createTRPCRouter({
                         })
                       })
                       .optional(),
-                    statusId: z.string().optional()
+                    //language
+                    languageId: z
+                      .object({
+                        in: z.array(z.string())
+                      })
+                      .optional(),
+                    //category
+                    categoryId: z
+                      .object({
+                        in: z.array(z.string())
+                      })
+                      .optional(),
+                    //tagforIdea
+                    tagId: z
+                      .object({
+                        in: z.array(z.string())
+                      })
+                      .optional(),
+                    //status
+                    statusId: z
+                      .object({
+                        in: z.array(z.string())
+                      })
+                      .optional(),
+                    //Country
+                    createdBy: z
+                      .object({
+                        details: z
+                          .object({
+                            cities: z
+                              .object({
+                                id: z.object({ in: z.array(z.string()) }).optional(),
+                                countryId: z
+                                  .object({
+                                    in: z.array(z.string())
+                                  })
+                                  .optional()
+                              })
+                              .optional()
+                          })
+                          .optional()
+                      })
+                      .optional(),
+                    //Contest
+                    ideaToContest: z
+                      .object({
+                        some: z
+                          .object({
+                            isWinner: z.boolean().optional(),
+                            contestId: z
+                              .object({
+                                in: z.array(z.string())
+                              })
+                              .optional()
+                          })
+                          .optional()
+                      })
+                      .optional(),
+                    //tags
+                    tags: z
+                      .object({
+                        some: z
+                          .object({
+                            id: z
+                              .object({
+                                in: z.array(z.string())
+                              })
+                              .optional()
+                          })
+                          .optional()
+                      })
+                      .optional(),
+                    //Date
+                    createdAt: z
+                      .object({
+                        gte: z.string().optional(),
+                        lte: z.string().optional()
+                      })
+                      .optional(),
+                    //featured
+                    featured: z.boolean().optional()
                   })
                 )
                 .optional()
             })
             .optional(),
+
           sort: z
             .object({
               totalComments: z.enum(['asc', 'desc']).optional(),
@@ -58,36 +161,142 @@ export const ideasRouter = createTRPCRouter({
         })
         .optional()
     )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.$transaction([
-        ctx.prisma.idea.findMany({
-          take: input?.take ?? 100,
-          skip: input?.skip ?? 0,
-          orderBy: input?.sort ?? undefined,
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
-          include: {
-            category: true,
-            status: true,
-            comments: {
-              where: {
-                active: true
-              }
-            },
-            userInteractions: true,
-            createdBy: true,
-            authors: true,
-            tags: true,
-            ideaInfo: {
-              include: {
-                language: true
+    .query(async ({ ctx, input }) => {
+      const userData = await ctx.prisma.user.findFirstOrThrow({
+        where: {
+          id: ctx.session.user.id
+        },
+        include: {
+          contests: true
+        }
+      });
+      const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
+      return ctx.prisma
+        .$transaction([
+          ctx.prisma.idea.findMany({
+            take: input?.take ?? 100,
+            skip: input?.skip ?? 0,
+            orderBy: input?.sort ?? undefined,
+            where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined,
+            include: {
+              category: true,
+              attachments: true,
+              status: {
+                include: {
+                  LifeCycleGroup: true
+                }
+              },
+              comments: {
+                where: {
+                  active: true
+                },
+                include: {
+                  user: true
+                }
+              },
+              userInteractions: true,
+              valueExtraField: {
+                include: {
+                  ideaExtraField: true
+                }
+              },
+              ideaToContest: {
+                include: {
+                  contest: {
+                    include: {
+                      contestInfo: {
+                        include: {
+                          language: true
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              mainIdea: {
+                include: {
+                  duplicateIdea: {
+                    include: {
+                      ideaInfo: true
+                    }
+                  }
+                }
+              },
+              duplicateIdea: {
+                include: {
+                  mainIdea: {
+                    include: {
+                      ideaInfo: true
+                    }
+                  }
+                }
+              },
+              similarIdeasA: true,
+              similarIdeasB: true,
+              createdBy: true,
+              authors: true,
+              tags: true,
+              lifeCycleHistoric: {
+                include: {
+                  user: true,
+                  status: {
+                    include: {
+                      LifeCycleGroup: true
+                    }
+                  }
+                }
+              },
+              revisions: {
+                include: {
+                  expertField: {
+                    include: {
+                      questions: {
+                        include: {
+                          form: {
+                            include: {
+                              questions: {
+                                include: {
+                                  fields: true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  user: true,
+                  comment: true
+                }
+              },
+              CategoryHistoric: {
+                include: {
+                  user: true,
+                  category: true
+                }
+              },
+              ideaInfo: {
+                include: {
+                  language: true
+                }
               }
             }
+          })
+        ])
+        .then(([ideas]) => {
+          const filteredIdeas = ideas.filter(
+            (idea) =>
+              idea.ideaToContest.length <= 0 ||
+              idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||
+              idea.authors.some((aut) => aut.id === userData.id) ||
+              userData.contests.some((cat) => idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id))
+          );
+          if (userAdmin) {
+            return [ideas, ideas.length] as const;
+          } else {
+            return [filteredIdeas, filteredIdeas.length] as const;
           }
-        }),
-        ctx.prisma.idea.count({
-          where: input?.filters ?? undefined
-        })
-      ]);
+        });
     }),
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null;
@@ -98,15 +307,78 @@ export const ideasRouter = createTRPCRouter({
       include: {
         category: true,
         status: true,
+        attachments: true,
         comments: {
           where: {
             active: true
+          },
+          include: {
+            user: true
           }
         },
         userInteractions: true,
+        valueExtraField: {
+          include: {
+            ideaExtraField: true
+          }
+        },
+        mainIdea: {
+          include: {
+            duplicateIdea: {
+              include: {
+                ideaInfo: true
+              }
+            }
+          }
+        },
+        duplicateIdea: {
+          include: {
+            mainIdea: {
+              include: {
+                ideaInfo: true
+              }
+            }
+          }
+        },
+        managedSimilar: {
+          include: {
+            User: true
+          }
+        },
+        ideaToContest: {
+          include: {
+            contest: {
+              include: {
+                contestInfo: {
+                  include: {
+                    language: true
+                  }
+                }
+              }
+            }
+          }
+        },
+        lifeCycleHistoric: {
+          orderBy: {
+            createdAt: 'desc'
+          },
+          include: {
+            status: true,
+            user: true
+          }
+        },
         createdBy: true,
         authors: true,
         tags: true,
+        CategoryHistoric: {
+          orderBy: {
+            createdAt: 'desc'
+          },
+          include: {
+            user: true,
+            category: true
+          }
+        },
         ideaInfo: {
           include: {
             language: true
@@ -131,51 +403,45 @@ export const ideasRouter = createTRPCRouter({
                 }
               }
             },
-            user: true
+            user: true,
+            comment: true
           }
         }
       }
     });
   }),
-  getFeaturedIdea: protectedProcedure
+  getIdeasOutActivity: protectedProcedure
     .input(
       z
         .object({
-          filters: z
-            .object({
-              featured: z.boolean()
-            })
-            .optional()
+          gte: z.string().optional(),
+          lte: z.string().optional()
         })
         .optional()
     )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.$transaction([
-        ctx.prisma.idea.findMany({
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] } ?? undefined,
-          include: {
-            category: true,
-            status: true,
-            comments: {
-              where: {
-                active: true
-              }
-            },
-            userInteractions: true,
-            createdBy: true,
-            authors: true,
-            tags: true,
-            ideaInfo: {
-              include: {
-                language: true
-              }
+    .query(async ({ ctx, input }) => {
+      const IdeasOutActivity = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          ideaToContest: true,
+          status: {
+            include: {
+              LifeCycleGroup: true
             }
           }
-        }),
-        ctx.prisma.idea.count({
-          where: input?.filters ?? undefined
-        })
-      ]);
+        }
+      });
+
+      const rangeIdeasOutActivity = IdeasOutActivity.filter((idea) => !idea.roomId && idea.ideaToContest.length <= 0);
+
+      return rangeIdeasOutActivity;
     }),
   get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null;
@@ -184,21 +450,193 @@ export const ideasRouter = createTRPCRouter({
         id: input.id
       },
       include: {
+        mainIdea: {
+          include: {
+            duplicateIdea: {
+              include: {
+                ideaInfo: true
+              }
+            }
+          }
+        },
+        duplicateIdea: {
+          include: {
+            mainIdea: {
+              include: {
+                ideaInfo: true
+              }
+            }
+          }
+        },
+        AbuseReport: {
+          include: {
+            Complaints: true
+          }
+        },
         category: true,
         status: true,
         comments: {
           where: {
             active: true
+          },
+          include: {
+            user: true
           }
         },
         userInteractions: true,
+        valueExtraField: {
+          include: {
+            ideaExtraField: true
+          }
+        },
+        contributor: true,
+        attachments: true,
+        ideaToContest: {
+          include: {
+            contest: {
+              include: {
+                contestInfo: {
+                  include: {
+                    language: true
+                  }
+                }
+              }
+            }
+          }
+        },
         createdBy: true,
         authors: true,
         tags: true,
-        ideaInfo: true
+        CategoryHistoric: {
+          include: {
+            user: true,
+            category: true
+          }
+        },
+        revisions: {
+          include: {
+            expertField: {
+              include: {
+                questions: {
+                  include: {
+                    form: {
+                      include: {
+                        questions: {
+                          include: {
+                            fields: true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            user: true,
+            comment: true
+          }
+        },
+        ideaInfo: {
+          include: {
+            language: true
+          }
+        },
+        lifeCycleHistoric: {
+          include: {
+            user: true,
+            status: true
+          }
+        }
       }
     });
   }),
+
+  getIdeasWithContributor: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const ideasWithContributor = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          contributor: true
+        }
+      });
+
+      const ideasWithinDateRangeWithContributor = ideasWithContributor.filter((idea) => idea.contributor.length > 0);
+
+      return ideasWithinDateRangeWithContributor;
+    }),
+  getAutorsWithIdeas: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const ideasWithinDateRange = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          authors: true
+        }
+      });
+
+      const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter((idea) => idea.authors.length > 1);
+
+      return ideasWithinDateRangeWithMultipleAuthors;
+    }),
+
+  getIdeasWithRevisions: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const ideasWithinDateRange = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        include: {
+          authors: true
+        }
+      });
+
+      const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter((idea) => idea.authors.length > 1);
+
+      return ideasWithinDateRangeWithMultipleAuthors;
+    }),
+
   create: protectedProcedure
     .input(
       z.object({
@@ -210,7 +648,14 @@ export const ideasRouter = createTRPCRouter({
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
         roomId: z.string().optional(),
-        attachments: z.array(z.string()).optional(),
+        attachments: z.array(
+          z.object({
+            name: z.string(),
+            size: z.string(),
+            type: z.string(),
+            path: z.string()
+          })
+        ),
         listExtraFields: z.array(
           z.object({
             ideaExtraFieldId: z.string(),
@@ -284,6 +729,18 @@ export const ideasRouter = createTRPCRouter({
             { id: ctx.session.user.id }
           ]
         },
+        attachments: {
+          createMany: {
+            data: input.attachments?.map((att) => {
+              return {
+                name: att.name,
+                size: att.size,
+                type: att.type,
+                path: att.path
+              };
+            })
+          }
+        },
         ideaInfo: {
           createMany: {
             data: languagesInfo.map((lang) => {
@@ -295,24 +752,41 @@ export const ideasRouter = createTRPCRouter({
 
       const ideaWithRoom = roomId
         ? {
-          ...idea,
-          Room: {
-            connect: {
-              id: roomId
+            ...idea,
+            Room: {
+              connect: {
+                id: roomId
+              }
             }
           }
-        }
         : idea;
       return ctx.prisma.$transaction(async (tx) => {
         const ideaCreated = await tx.idea.create({
           data: { ...ideaWithRoom }
         });
 
+        if (initialStatus) {
+          await tx.lifeCycleHistoric.create({
+            data: {
+              userId: ctx.session.user.id,
+              ideaId: ideaCreated.id ?? '',
+              statusId: initialStatus.id
+            }
+          });
+        }
+
+        await tx.categoryHistoric.create({
+          data: {
+            categoryId: categoryId,
+            ideaId: ideaCreated.id ?? '',
+            userId: ctx.session.user.id
+          }
+        });
+
         if (authors.length == 0) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea');
+          await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea', ideaCreated.id);
         }
         if (contestId) {
-
           await tx.ideaToContest.create({
             data: {
               idea: {
@@ -326,41 +800,84 @@ export const ideasRouter = createTRPCRouter({
                 }
               }
             }
-          })
+          });
           if (authors.length > 0) {
-            
-            await Promise.all(authors.map((author) => {
-             return addKarmaPoints(tx, author, 'k-idea-contest-contestant');    
-            }))
+            await Promise.all(
+              authors.map((author) => {
+                return addKarmaPoints(tx, author, 'k-idea-contest-contestant', ideaCreated.id);
+              })
+            );
           }
-          
         }
-       
-        await createIdeaLog({
-          tx: tx,
-          oldFields: '',
-          newFields: JSON.stringify(ideaCreated),
-          ideaId: ideaCreated.id,
-          userId: ctx.session.user.id
-        });
 
-        if (roomId) {
+        if (input.state === 'PUBLISHED') {
+          await createIdeaLog({
+            tx: tx,
+            oldFields: '',
+            newFields: JSON.stringify(ideaCreated),
+            ideaId: ideaCreated.id,
+            userId: ctx.session.user.id
+          });
+
+          if (roomId) {
+            await createNotification({
+              tx: tx,
+              usersID: [ctx.session.user.id],
+              notificationCodes: ['CreateIdeaInRoom'],
+              objectId: ideaCreated.id,
+              objectType: 'idea',
+              secondObjectId: roomId,
+              secondObjectType: 'room'
+            });
+          } else if (contestId) {
+            await createNotification({
+              tx: tx,
+              usersID: [ctx.session.user.id],
+              notificationCodes: ['IdeaInContest'],
+              objectId: ideaCreated.id,
+              objectType: 'idea',
+              secondObjectId: contestId,
+              secondObjectType: 'contest'
+            });
+          } else {
+            await createNotification({
+              tx: tx,
+              usersID: [ctx.session.user.id],
+              notificationCodes: ['CreateIdea'],
+              objectType: 'idea',
+              objectId: ideaCreated.id
+            });
+          }
+          //notificacion a expertos
+          const UserExperts = await ctx.prisma.user.findMany({
+            where: {
+              categories: {
+                some: {
+                  id: ideaCreated.categoryId
+                }
+              }
+            }
+          });
+
+          const expertsIds = UserExperts.map((experts) => experts.id);
           await createNotification({
             tx: tx,
-            notificationCodes: [NotificationCode.CreateIdeaInRoom],
-            objectId: roomId,
-            objectType: 'room'
+            usersID: expertsIds,
+            notificationCodes: ['expertEvaluationScope'],
+            objectType: 'idea',
+            objectId: ideaCreated.id
+          });
+
+          await tx.valueExtraField.createMany({
+            data: listExtraFields.map((data) => {
+              return {
+                ideaExtraFieldId: data.ideaExtraFieldId,
+                ideaId: ideaCreated.id,
+                value: data.value
+              };
+            })
           });
         }
-        await tx.valueExtraField.createMany({
-          data: listExtraFields.map((data) => {
-            return {
-              ideaExtraFieldId: data.ideaExtraFieldId,
-              ideaId: ideaCreated.id,
-              value: data.value
-            };
-          })
-        });
 
         return ideaCreated;
       });
@@ -375,8 +892,16 @@ export const ideasRouter = createTRPCRouter({
         authors: z.array(z.string()),
         state: z.enum([IdeaState.DRAFT, IdeaState.PUBLISHED, IdeaState.DELETED]),
         image: z.string().optional(),
-        attachments: z.array(z.string()).optional(),
+        attachments: z.array(
+          z.object({
+            name: z.string(),
+            size: z.string(),
+            type: z.string(),
+            path: z.string()
+          })
+        ),
         contributionId: z.string().optional(),
+        idUserContribution: z.string().optional(),
         listToDeleteTags: z.array(z.string()),
         listToAddTags: z.array(z.string()),
         listToDeleteAuthors: z.array(z.string()),
@@ -403,7 +928,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, listExtraFields, contributionId, languagesInfo, ...data } = input;
+      const { id, categoryId, languageId, idUserContribution, listExtraFields, contributionId, languagesInfo, ...data } = input;
 
       const idea = {
         ...data,
@@ -456,6 +981,8 @@ export const ideasRouter = createTRPCRouter({
 
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
+        await tx.attachmentIdea.deleteMany({ where: { ideaId: id } });
+
         listExtraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
             where: data.id ? { id: data.id } : { id: '' },
@@ -485,10 +1012,30 @@ export const ideasRouter = createTRPCRouter({
             categoryId: categoryId,
             languageId: languageId,
             state: data.state,
-            image: data.image,
-            attachments: data.attachments,
+            ...(data.image ? { image: data.image } : {}),
             tags: idea.tags,
+            ...(contributionId && idUserContribution
+              ? {
+                  contributor: {
+                    connect: {
+                      id: idUserContribution
+                    }
+                  }
+                }
+              : {}),
             authors: idea.authors,
+            attachments: {
+              createMany: {
+                data: input.attachments?.map((att) => {
+                  return {
+                    name: att.name,
+                    size: att.size,
+                    type: att.type,
+                    path: att.path
+                  };
+                })
+              }
+            },
             ideaInfo: {
               createMany: {
                 data: languagesInfo.map((lang) => {
@@ -511,7 +1058,6 @@ export const ideasRouter = createTRPCRouter({
               id: contributionId
             }
           });
-
           await tx.comment.update({
             data: {
               accepted: true
@@ -524,6 +1070,13 @@ export const ideasRouter = createTRPCRouter({
           // if the contribution is written by s/else and is my idea
           if (contribution.userId !== oldIdea?.createdById && oldIdea?.createdById === ctx.session.user.id) {
             await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-accept-other-contribution');
+            await createNotification({
+              tx: tx,
+              usersID: [contribution.userId],
+              notificationCodes: ['AcceptedContributionOnIdea'],
+              objectId: oldIdea?.id,
+              objectType: 'idea'
+            });
           }
 
           // add points to contribution creator when it is accepted
@@ -538,10 +1091,13 @@ export const ideasRouter = createTRPCRouter({
           userId: ctx.session.user.id
         });
 
+        await addKarmaPoints(tx, ctx.session.user.id, 'k-edit-idea');
+
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.UpdateIdeaForExperts, ...(contributionId ? [NotificationCode.AcceptedContributionOnIdea] : [])],
+          notificationCodes: ['UpdateIdeaForExperts', ...(contributionId ? ['AcceptedContributionOnIdea'] : [])],
           objectId: id,
+          usersID: [''],
           objectType: 'idea'
         });
 
@@ -569,6 +1125,7 @@ export const ideasRouter = createTRPCRouter({
             userId: userId,
             ideaId: id,
             hasView: true,
+            comment: false,
             hasLiked: false
           },
           update: {
@@ -593,11 +1150,26 @@ export const ideasRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
+        tagId: z.string().optional(),
+        Comment: z.string().optional(),
+        ROI: z.string().optional(),
         statusId: z.string().optional(),
+        listToDeleteTags: z.array(z.string()).optional(),
+        listToAddTags: z.array(z.string()).optional(),
         categoryId: z.string().optional(),
         featured: z.boolean().optional(),
         info: z.array(z.object({ langId: z.string(), title: z.string(), infoId: z.string().optional() })).optional(),
-        createdById: z.string()
+        createdById: z.string(),
+        listExtraFields: z
+          .array(
+            z.object({
+              ideaId: z.string(),
+              ideaExtraFieldId: z.string().nullable(),
+              value: z.string(),
+              id: z.string().optional()
+            })
+          )
+          .optional()
       })
     )
     .mutation(({ ctx, input }) => {
@@ -614,18 +1186,124 @@ export const ideasRouter = createTRPCRouter({
 
           await addKarmaPoints(tx, input.createdById, 'k-featured-idea');
         }
-        const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
+
+        const oldIdea = await tx.idea.findUnique({
+          where: { id: input.id },
+          include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
+        });
+        const DatalifeCycleHistoric = await tx.lifeCycleHistoric.findFirst({
+          where: { ideaId: input.id, statusId: input.statusId },
+          orderBy: { createdAt: 'desc' }
+        });
 
         const ideaUpdated = await tx.idea.update({
           data: {
+            ...(input.ROI ? { ROI: input.ROI } : {}),
             ...(input.statusId ? { statusId: input.statusId } : {}),
             ...(input.featured ? { featured: input.featured } : {}),
-            ...(input.categoryId ? { categoryId: input.categoryId } : {})
+            ...(input.categoryId ? { categoryId: input.categoryId } : {}),
+            ...(input.tagId ? { tagId: input.tagId } : {}),
+            ...(input.listToDeleteTags && input.listToAddTags
+              ? {
+                  tags: {
+                    connectOrCreate: input.listToAddTags.map((t) => {
+                      return {
+                        where: { name: t },
+                        create: { name: t }
+                      };
+                    }),
+                    disconnect: input.listToDeleteTags?.map((t) => {
+                      return { name: t };
+                    })
+                  }
+                }
+              : {})
           },
           where: {
             id: input.id
+          },
+          include: {
+            status: true
           }
         });
+
+        input.listExtraFields?.map(async (data) => {
+          if (data.ideaExtraFieldId) {
+            await tx.valueExtraField.upsert({
+              where: data.id ? { id: data.id } : { id: '' },
+              update: {
+                ideaExtraField: {
+                  connect: { id: data.ideaExtraFieldId }
+                },
+                idea: {
+                  connect: { id: data.ideaId }
+                },
+                value: data.value
+              },
+              create: {
+                ideaExtraField: {
+                  connect: { id: data.ideaExtraFieldId }
+                },
+                idea: {
+                  connect: { id: data.ideaId }
+                },
+                value: data.value
+              }
+            });
+          }
+        });
+
+        if (input.statusId && oldIdea) {
+          const oldDateStatus = new Date(oldIdea.lifeCycleHistoric[0]?.createdAt ?? '').getTime();
+          const nowDate = new Date().getTime();
+          const diffTime = Math.abs(oldDateStatus - nowDate);
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+          if (oldIdea?.statusId === input.statusId) {
+            if (DatalifeCycleHistoric) {
+              await tx.lifeCycleHistoric.update({
+                where: {
+                  id: DatalifeCycleHistoric.id
+                },
+                data: {
+                  comment: input.Comment
+                }
+              });
+            }
+          } else {
+            await tx.idea.update({
+              where: {
+                id: oldIdea?.id
+              },
+              data: {
+                totalComments: oldIdea.totalComments + 1
+              }
+            });
+            await tx.lifeCycleHistoric.create({
+              data: {
+                userId: ctx.session.user.id,
+                ideaId: oldIdea?.id ?? '',
+                statusId: input.statusId,
+                comment: input.Comment,
+                oldStatusId: oldIdea.statusId,
+                diffTime: isNaN(diffDays - 1) ? 0 : diffDays - 1
+              }
+            });
+
+            await createNotification({
+              tx: tx,
+              notificationCodes: [input.statusId],
+              icon: ideaUpdated.status.image ?? '',
+              objectId: input.id,
+              secondObjectId: oldIdea.statusId,
+              secondObjectType: 'lifeCycle',
+              comment: input.Comment,
+              usersID: [oldIdea?.createdById ?? ''],
+              ofUsers: oldIdea?.createdById,
+              objectType: 'idea'
+            });
+          }
+        }
 
         await createIdeaLog({
           tx: tx,
@@ -635,10 +1313,52 @@ export const ideasRouter = createTRPCRouter({
           userId: ctx.session.user.id
         });
 
+        if (input.featured) {
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['FeaturedIdea'],
+            objectId: input.id,
+            usersID: [oldIdea?.createdById ?? ''],
+            objectType: 'idea'
+          });
+        }
+
+        if (input.categoryId && input.categoryId !== oldIdea?.categoryId) {
+          await tx.categoryHistoric.create({
+            data: {
+              userId: ctx.session.user.id,
+              ideaId: oldIdea?.id ?? '',
+              categoryId: input.categoryId
+            }
+          });
+          //notificacion a expertos
+          const UserExperts = await ctx.prisma.user.findMany({
+            where: {
+              categories: {
+                some: {
+                  id: input.categoryId
+                }
+              }
+            }
+          });
+
+          const expertsIds = UserExperts.map((experts) => experts.id);
+          await createNotification({
+            tx: tx,
+            usersID: expertsIds,
+            notificationCodes: ['expertChangeEvaluationScope'],
+            objectType: 'category',
+            objectId: input.categoryId,
+            secondObjectId: oldIdea?.categoryId,
+            secondObjectType: 'category'
+          });
+        }
+
         await createNotification({
           tx: tx,
-          notificationCodes: [NotificationCode.UpdateIdeaForExperts],
+          notificationCodes: ['UpdateIdeaForExperts'],
           objectId: input.id,
+          usersID: [oldIdea?.createdById ?? ''],
           objectType: 'idea'
         });
 
@@ -664,7 +1384,8 @@ export const ideasRouter = createTRPCRouter({
         );
       });
     }),
-    delete: protectedProcedure
+
+  expelIdeaFromRoom: protectedProcedure
     .input(
       z.object({
         id: z.string()
@@ -672,13 +1393,12 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
-        
         const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
-        if (!oldIdea) return
+        if (!oldIdea) return;
 
         await tx.idea.update({
           data: {
-            active: false
+            roomId: null
           },
           where: {
             id: input.id
@@ -688,35 +1408,365 @@ export const ideasRouter = createTRPCRouter({
         await createIdeaLog({
           tx: tx,
           oldFields: JSON.stringify(oldIdea),
-          newFields: JSON.stringify("{deleted: true}"),
+          newFields: JSON.stringify('{deleted: true}'),
           ideaId: oldIdea.id,
           userId: ctx.session.user.id
         });
       });
     }),
+
+  delete: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
+        if (!oldIdea) return;
+
+        await tx.idea.update({
+          data: {
+            active: false,
+            state: 'DELETED'
+          },
+          where: {
+            id: input.id
+          }
+        });
+
+        await createIdeaLog({
+          tx: tx,
+          oldFields: JSON.stringify(oldIdea),
+          newFields: JSON.stringify('{deleted: true}'),
+          ideaId: oldIdea.id,
+          userId: ctx.session.user.id
+        });
+      });
+    }),
+  deleteManegerDuplicate: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        idIdea: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        await tx.managedSimilarIdeas.delete({
+          where: {
+            id: input.id
+          }
+        });
+        await tx.idea.update({
+          data: {
+            reportDuplicate: false
+          },
+          where: {
+            id: input.idIdea
+          }
+        });
+      });
+    }),
+
+  updateStateMass: protectedProcedure
+    .input(
+      z.object({
+        idStatus: z.string(),
+        idIdeas: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idStatus, idIdeas } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const oldIdea = await tx.idea.findUnique({
+              where: { id: idea },
+              include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
+            });
+            const newStatus = await tx.lifeCycle.findUnique({
+              where: { id: idStatus }
+            });
+
+            if (oldIdea?.statusId !== idStatus && oldIdea) {
+              const oldDateStatus = new Date(oldIdea.lifeCycleHistoric[0]?.createdAt ?? '').getTime();
+              const nowDate = new Date().getTime();
+              const diffTime = Math.abs(oldDateStatus - nowDate);
+              const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+              await tx.idea.update({
+                where: {
+                  id: idea
+                },
+                data: {
+                  statusId: idStatus
+                }
+              });
+
+              await createNotification({
+                tx: tx,
+                notificationCodes: [idStatus],
+                secondObjectId: oldIdea.statusId,
+                secondObjectType: 'lifeCycle',
+                icon: newStatus?.image ?? '',
+                objectId: idea,
+                usersID: [oldIdea?.createdById ?? ''],
+                ofUsers: oldIdea?.createdById,
+                objectType: 'idea'
+              });
+
+              await tx.lifeCycleHistoric.create({
+                data: {
+                  ideaId: idea,
+                  diffTime: isNaN(diffDays - 1) ? 0 : diffDays - 1,
+                  oldStatusId: oldIdea.statusId,
+                  userId: ctx.session.user.id,
+                  statusId: idStatus
+                }
+              });
+            }
+          })
+        );
+      });
+    }),
+
+  updateCategoryMass: protectedProcedure
+    .input(
+      z.object({
+        idCategory: z.string(),
+        idIdeas: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idCategory, idIdeas } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+
+            if (oldIdea?.categoryId !== idCategory) {
+              await tx.idea.update({
+                where: {
+                  id: idea
+                },
+                data: {
+                  categoryId: idCategory
+                }
+              });
+
+              const UserExperts = await ctx.prisma.user.findMany({
+                where: {
+                  categories: {
+                    some: {
+                      id: idCategory
+                    }
+                  }
+                }
+              });
+
+              const expertsIds = UserExperts.map((experts) => experts.id);
+              await createNotification({
+                tx: tx,
+                usersID: expertsIds,
+                notificationCodes: ['expertChangeEvaluationScope'],
+                objectType: 'category',
+                objectId: idCategory,
+                secondObjectId: oldIdea?.categoryId,
+                secondObjectType: 'category'
+              });
+
+              await tx.categoryHistoric.create({
+                data: {
+                  ideaId: idea,
+                  userId: ctx.session.user.id,
+                  categoryId: idCategory
+                }
+              });
+            }
+          })
+        );
+      });
+    }),
+
+  updateRoomMass: protectedProcedure
+    .input(
+      z.object({
+        idRoom: z.string(),
+        idIdeas: z.array(z.string()),
+        deleteRoom: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idRoom, idIdeas, deleteRoom } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+
+            if (oldIdea?.roomId !== idRoom) {
+              await tx.idea.update({
+                where: {
+                  id: idea
+                },
+                data: {
+                  roomId: deleteRoom ? null : idRoom
+                }
+              });
+            }
+          })
+        );
+      });
+    }),
+
+  updateTagMass: protectedProcedure
+    .input(
+      z.object({
+        idTags: z.string(),
+        idIdeas: z.array(z.string()),
+        deleteTag: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idTags, idIdeas, deleteTag } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+
+            if (deleteTag) {
+              if (oldIdea?.tagId === idTags) {
+                await tx.idea.update({
+                  where: {
+                    id: idea
+                  },
+                  data: {
+                    tagId: null
+                  }
+                });
+              }
+            } else {
+              if (oldIdea?.tagId !== idTags) {
+                await tx.idea.update({
+                  where: {
+                    id: idea
+                  },
+                  data: {
+                    tagId: idTags
+                  }
+                });
+              }
+            }
+          })
+        );
+      });
+    }),
+
+  DeleteIdeaMass: protectedProcedure
+    .input(
+      z.object({
+        idIdeas: z.array(z.string())
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idIdeas } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            await tx.idea.update({
+              where: {
+                id: idea
+              },
+              data: {
+                active: false
+              }
+            });
+          })
+        );
+      });
+    }),
+
+  updateContestMass: protectedProcedure
+    .input(
+      z.object({
+        idContest: z.string(),
+        idIdeas: z.array(z.string()),
+        deleteContest: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idContest, idIdeas, deleteContest } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idIdeas.map(async (idea) => {
+            const contest = await tx.ideaToContest.findFirst({ where: { ideaId: idea } });
+
+            if (deleteContest) {
+              if (contest && contest.contestId === idContest) {
+                await tx.ideaToContest.delete({
+                  where: {
+                    ideaId_contestId: {
+                      contestId: contest?.contestId,
+                      ideaId: idea
+                    }
+                  }
+                });
+              }
+            } else {
+              if (contest) {
+                await tx.ideaToContest.update({
+                  where: {
+                    ideaId_contestId: {
+                      contestId: contest.contestId,
+                      ideaId: idea
+                    }
+                  },
+                  data: {
+                    contestId: idContest
+                  }
+                });
+              } else {
+                await tx.ideaToContest.create({
+                  data: {
+                    contestId: idContest,
+                    ideaId: idea
+                  }
+                });
+              }
+            }
+          })
+        );
+      });
+    }),
+
   markAsDuplicate: protectedProcedure
     .input(
       z.object({
         id: z.string(),
         duplicate: z.boolean(),
-        createById: z.string()
+        createById: z.string(),
+        mainIdeaId: z.string()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, duplicate, createById } = input;
+      const { id, duplicate, mainIdeaId } = input;
       return ctx.prisma.$transaction(async (tx) => {
-        await tx.idea.update({
+        await tx.managedSimilarIdeas.create({
           data: {
-            duplicate: duplicate
-          },
-          where: {
-            id: id
+            ideaId: mainIdeaId,
+            mainIdeaId: id,
+            userId: ctx.session.user.id
           }
         });
-        // add points to the person who marks the duplicate idea
-        await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-mark-duplicate');
-        // add points (negative points) to the person who posted the duplicate idea
-        await addKarmaPoints(tx, createById, 'k-idea-duplicate');
+        await tx.idea.update({
+          data: {
+            reportDuplicate: duplicate
+          },
+          where: {
+            id: mainIdeaId
+          }
+        });
       });
     })
 });

@@ -1,25 +1,31 @@
-import { type ReactElement } from "react";
+import { type ReactElement } from 'react';
 
-export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms'
+export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu' | 'analytics' | 'metabo';
 
 export const LAYOUT = {
-	widgets: 'widgets',
-	main: 'main',
-	noauth: 'noauth',
-	minimal: 'minimal',
-	cms: 'cms'
-}
+  widgets: 'widgets',
+  main: 'main',
+  noauth: 'noauth',
+
+  minimal: 'minimal',
+  cms: 'cms',
+  metabo: 'metabo',
+  withoutMenu: 'withoutMenu',
+  analytics: 'analytics'
+};
 
 export interface Props {
-	children: ReactElement;
-	variant?: string,
-	guard?: string
+  children: ReactElement;
+  variant?: string;
+  guard?: string;
 }
 
 export const GUARDS = {
-	CMS: "cms",
-	BACKOFFICE: "backoffice",
-	ADMIN: "admin",
-	AUTH: "auth"
-
-} 
+  CMS: 'cms',
+  BACKOFFICE: 'backoffice',
+  ADMIN: 'admin',
+  AUTH: 'auth',
+  Analytics: 'analytics',
+  DASHBOARD: 'dashboard',
+  EXPERT: 'expert'
+};

@@ -21,6 +21,9 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
 
   const doSave = async () => {
     setLoading(true);
+
+    let webFormat = web;
+
     const processedFile = {
       path: '',
       name: '',
@@ -44,11 +47,17 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
 
     if(!user?.id) return
 
+    const urlPattern = web.includes('http');
+
+    if (!urlPattern && web) {
+      webFormat = `https://${web}`;
+    }
+
     update
       .mutateAsync({
         id: user.id,
         bio,
-        web,
+        web: webFormat,
         image: withImage ? processedFile.path : undefined
       })
       .then(() => {

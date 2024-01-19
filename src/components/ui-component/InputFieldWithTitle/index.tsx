@@ -33,24 +33,24 @@ export const InputFieldWithTitle = ({
 
   return (
     <>
-    <div className={`my-5 w-full ${containerClassName ?? ''}`}>
-      <TitleRequired id={id} title={title} required={required} />
+      <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+        <TitleRequired id={id} title={title} required={required} />
 
-      <div className="my-3 flex w-full items-center rounded-lg bg-slate-100 shadow shadow-slate-400">
-        <TextField required={required} onChange={onChange} type={type} className="w-full" inputProps={inputProps} />
-      </div>
-      <p className="border-b text-right text-[10px] text-primary">{subtitle}</p>
-      {images && (
-        <div className="mt-5 flex justify-center gap-2">
-          {images.map((img: string) => (
-            <div key={img}>
-				{removeImgCallback && <button className={"rounded-full bg-red-500 hover:cursor-pointer px-2 font-bold text-white"} onClick={() => removeImgCallback(img)}>x</button>}
-				<Image src={img} width={200} height={150} alt="" />
-			</div>
-          ))}
+        <div className="my-3 flex w-full items-center rounded-lg shadow shadow-slate-400">
+          <TextField required={required} onChange={onChange} type={type} className="w-full" inputProps={inputProps} />
         </div>
-      )}
-    </div>
+        <p className="border-b text-right label-text-xs">{subtitle}</p>
+        {images && (
+          <div className="mt-5 flex justify-center gap-2">
+            {images.map((img: string) => (
+              <div key={img}>
+                {removeImgCallback && <button className={"rounded-full bg-red-500 hover:cursor-pointer px-2 font-bold text-white"} onClick={() => removeImgCallback(img)}>x</button>}
+                <Image src={img} width={200} height={150} alt="" />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </>
   );
 };

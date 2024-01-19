@@ -2,7 +2,19 @@
 /* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
-import { Avatar, ClickAwayListener, Collapse, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
+import {
+  Avatar,
+  ClickAwayListener,
+  Badge,
+  type BadgeProps,
+  Collapse,
+  List,
+  ListItemButton,
+  ListItemText,
+  Paper,
+  Popper,
+  Typography
+} from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -12,6 +24,16 @@ import WidgetNotificationList from '@/components/notification/WidgetListNotifica
 import { useTranslations } from 'next-intl';
 //import { type NotificationUser } from '@prisma/client';// delete
 import { api } from '@/utils/api';
+import styled from '@emotion/styled';
+
+const StyledBadge = styled(Badge)<BadgeProps>(() => ({
+  '& .MuiBadge-badge': {
+    backgroundColor: '#ce3e13',
+    height: '20px',
+    width: '10px',
+    fontSize: '11px'
+  }
+}));
 
 const ProfileSection = () => {
   const t = useTranslations('Header');
@@ -50,36 +72,45 @@ const ProfileSection = () => {
   }, [open]);
 
   const { data: notificationsData, isLoading, refetch } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
-  const [notifications, notificationsCount] = (isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0]);
+  const [notifications, notificationsCount] = isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0];
+
+  const OnclickNotifications = () => {
+    setOpenNotifications((prev) => !prev);
+    refetch().catch((err) => {
+      console.error(err);
+    });
+  };
 
   return (
     <>
       <div className="relative w-max">
-        <div className="absolute right-0 pt-4 pr-2 -top-2">
-          <FontAwesomeIcon
-            icon={faBell as IconProp}
-            className="flex h-6 w-6 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
-            onClick={() => setOpenNotifications((prev) => !prev)}
-            size="lg"
-          />
-          {notificationsCount > 0 && (
-            <>
-            <div className="absolute top-10 left-6 h-4 w-4 rounded-lg bg-secondary pl-1 text-xs text-white">{notificationsCount}</div>
+        <div className="absolute bottom-2 right-0 pr-2 pt-4 sm:top-0">
+          <StyledBadge badgeContent={notificationsCount} color="primary" overlap="circular">
+            <FontAwesomeIcon
+              icon={faBell as IconProp}
+              className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
+              onClick={OnclickNotifications}
+              size="lg"
+            />
+          </StyledBadge>
+          <>
             <Collapse
               orientation="vertical"
               in={openNotifications}
               timeout="auto"
-              className="absolute -left-40 -right-40 my-4  -translate-x-40 cursor-pointer rounded border-2 bg-white py-1 px-4"
+              className="right-30 -translate-x-50 absolute -left-40 my-4 cursor-pointer rounded border-2 bg-white px-4 py-1 sm:-right-40 sm:-translate-x-40"
             >
-              <WidgetNotificationList notifications={notifications} callback={() => {
-                refetch().catch((err) => {
-                  console.error(err)
-                })
-                setOpenNotifications(false)
-              }} />
+              <WidgetNotificationList
+                notifications={notifications}
+                callback={() => {
+                  refetch().catch((err) => {
+                    console.error(err);
+                  });
+                  setOpenNotifications(false);
+                }}
+              />
             </Collapse>
-            </>
-          )}
+          </>
         </div>
       </div>
       <Avatar
@@ -120,16 +151,39 @@ const ProfileSection = () => {
                 {open && (
                   <>
                     <List>
-                      <ListItemButton>
-                        <ListItemText
-                          primary={
-                            <Link href={`/admin`}>
-                              <Typography variant="body2">{t('ProfileSection.admin-area')}</Typography>
-                            </Link>
-                          }
-                        />
-                      </ListItemButton>
-                      {(userData?.categories.length ?? 0) > 0 && (
+                      {session?.user.role?.name !== 'USER' && (
+                        <>
+                          <ListItemButton>
+                            <ListItemText
+                              primary={
+                                <Link href={`/admin`}>
+                                  <Typography variant="body2">{t('ProfileSection.admin-area')}</Typography>
+                                </Link>
+                              }
+                            />
+                          </ListItemButton>
+                          <ListItemButton>
+                            <ListItemText
+                              primary={
+                                <Link href={`/analytics`}>
+                                  <Typography variant="body2">{t('ProfileSection.analytics')}</Typography>
+                                </Link>
+                              }
+                            />
+                          </ListItemButton>
+                          <ListItemButton>
+                            <ListItemText
+                              primary={
+                                <Link href={`/metabo`}>
+                                  <Typography variant="body2">{t('ProfileSection.metabo')}</Typography>
+                                </Link>
+                              }
+                            />
+                          </ListItemButton>
+                        </>
+                      )}
+
+                      {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0) && (
                         <ListItemButton>
                           <Link href={`/expert-area`}>
                             <ListItemText primary={<Typography variant="body2">{t('ProfileSection.expert-area')}</Typography>} />
@@ -173,4 +227,4 @@ const ProfileSection = () => {
 };
 
 export default ProfileSection;
-ProfileSection.messages = ['Header'];
+ProfileSection.messages = ['Header', ...WidgetNotificationList.messages];

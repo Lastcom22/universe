@@ -66,15 +66,15 @@ const AutocompleteWithTitle = React.forwardRef(
                 color={'secondary'}
                 onDelete={() => { onDelete?.(value); }}
               />
-              }
-              )}
+            }
+            )}
         />
-        <p className="text-right text-[10px] text-primary ">{subtitle}</p>
+        <p className="text-right label-text-xs text-primary ">{subtitle}</p>
 
-        {advice && value.length > 0 && <Advice 
-        parentClassName="w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border"
-        className="flex flex-1"
-        advice={advice} />}
+        {advice && value.length > 0 && <Advice
+          parentClassName="w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border"
+          className="flex flex-1"
+          advice={advice} />}
       </div>
     );
   }

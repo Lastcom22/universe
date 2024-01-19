@@ -120,7 +120,7 @@ const UpdatePermission = ({ id, toggleToast, checkPermission }: { id: string } &
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          <div className="w-4/6 bg-white px-5 pb-10 shadow shadow-gray-400">
+          <div className="sm:w-4/6 w-full bg-white px-5 pb-10 shadow shadow-gray-400">
             <InputText
               title={t('title.title')}
               type="text"

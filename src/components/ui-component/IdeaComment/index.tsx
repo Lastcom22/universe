@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { Box, Tab } from '@mui/material';
 import { TabPanel, TabContext, TabList } from '@mui/lab';
@@ -5,6 +6,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
+import { useRouter } from 'next/router';
 import CommentView, { type CommentIdeaView } from '@/components/ui-component/CommentView';
 import ContributionView from '@/components/ui-component/ContributionView';
 import { useSession } from 'next-auth/react';
@@ -13,37 +15,41 @@ import CircularProgress from '@mui/material/CircularProgress';
 
 import * as React from 'react';
 import FormCommentContribution from '@/components/ui-component/IdeaComment/formCommentContribution';
-import withNotification, { type WithNotificationProps} from '@/hof/withNotification';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import ViewCommentExpert from '../CommentView/commentExpert';
 
 const TAKE = 3;
 
-const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotificationProps) => {
+const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
   const [value, setValue] = useState('1');
   const [isPosting, setIsPosting] = useState(false);
   const [offset, setOffset] = useState(0);
-  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[]; contributions: CommentIdeaView[] }>({comments: [], contributions: []});
-  const [count, setCount] = useState(0)
+  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[]; contributions: CommentIdeaView[] }>({
+    comments: [],
+    contributions: []
+  });
+  const [count, setCount] = useState(0);
   const { ref, inView } = useInView({
     threshold: 0.7
   });
-
+  const router = useRouter();
   const { data } = useSession();
   const user = data?.user;
   const contributionFormRef = useRef<HTMLFormElement>(null);
   const commentFormRef = useRef<HTMLFormElement>(null);
 
-  const { data: commentsData, isLoading, refetch } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
-
+  const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
+  
   const createComment = api.comment.create.useMutation();
 
   useEffect(() => {
     if (!commentsData || !commentsData[0]) {
-        return
+      return;
     }
-    const [comments, count] = commentsData
-    setCount(count)
-    
+    const [comments, count] = commentsData;
+    setCount(count);
+
     const newParsed = comments.reduce(
       (acc, comment: CommentIdeaView) => {
         return {
@@ -52,7 +58,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
         };
       },
       { comments: [] as CommentIdeaView[], contributions: [] as CommentIdeaView[] }
-    )
+    );
     setParsedComments((oldParsed) => ({
       comments: [...oldParsed.comments, ...newParsed.comments],
       contributions: [...oldParsed.contributions, ...newParsed.contributions]
@@ -70,7 +76,14 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
   };
 
   const postComment = async ({ comment, isContribution }: { comment: string; isContribution: boolean }) => {
-    await createComment.mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id }).then((val)=>{sendNotifications(); return val}).then(()=>refetch())
+    await createComment
+      .mutateAsync({ body: comment, isContribution: isContribution, ideaId: idea.id, userId: user!.id, type: 'IDEA' })
+      .then((val) => {
+        sendNotifications();
+        router.reload();
+        return val;
+      })
+      .catch((err) => console.log(err));
   };
 
   const handleSubmit = (e: React.SyntheticEvent) => {
@@ -81,20 +94,26 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
     };
     const isContribution = !!target.isContribution.value;
     const comment = target.comment.value;
-    setIsPosting(true);
-    postComment({ comment, isContribution })
-      .catch(() => console.error('refetch error'))
-      .finally(() => {
-        setIsPosting(false);
-        contributionFormRef.current?.reset();
-        commentFormRef.current?.reset();
-      });
+    if (comment) {
+      setIsPosting(true);
+      postComment({ comment, isContribution })
+        .catch(() => console.error('refetch error'))
+        .finally(() => {
+          setIsPosting(false);
+          contributionFormRef.current?.reset();
+          commentFormRef.current?.reset();
+        });
+    }
   };
+
+  const countComments = idea.lifeCycleHistoric.filter((item) => item.comment).length;
+
+
 
   return (
     <>
       {parsedComments?.contributions?.map((contribution, i) => {
-        return <ContributionView key={`contribution-${i}`} comment={contribution} />;
+        return <ContributionView key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
       })}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
@@ -104,11 +123,13 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
               <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleChange} aria-label="lab API tabs example">
                   <Tab label="Comments" value="1" />
-                  {!(idea.status?.order === 0) && <Tab label="Contributions" value="2" />}
+                  {idea.status?.contribute && <Tab label="Contributions" value="2" />}
                 </TabList>
               </Box>
               <TabPanel value="1">
                 <FormCommentContribution
+                  commentposibility={idea.status?.comment}
+                  TooltipErrorComment={t('ErrorCommentState')}
                   ref={commentFormRef}
                   isContribution={false}
                   isPosting={isPosting}
@@ -135,18 +156,46 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView} & WithNotifi
           </div>
         </div>
       </div>
+      {idea.lifeCycleHistoric.length > 0 && (
+        <>
+          {countComments > 0 && (
+            <div>
+              <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
+                {countComments} {t('comment-Expert')}
+              </h2>
+            </div>
+          )}
+          <div>
+            {idea.lifeCycleHistoric.map((comment, i) => {
+              console.log(comment);
+              if (comment.comment) {
+                return (
+                  <ViewCommentExpert
+                    key={`comment-${i}`}
+                    body={comment.comment ?? ''}
+                    userName={comment.user.name ?? ''}
+                    idUser={comment.user.id ?? ''}
+                  />
+                );
+              }
+            })}
+            <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
+            <div ref={ref} />
+          </div>
+        </>
+      )}
       <div>
         <h2 className="border-black-200 mb-5 mt-7 border-b-2 pb-2 text-xl">
           {count} {t('comment-title')}
         </h2>
       </div>
       <div>
-        {parsedComments?.comments?.map((comment, i) => {
-          return <CommentView key={`comment-${i}`} comment={comment} />;
-        })}
-        <div className='flex justify-center mb-7 mt-7'>
-            {isLoading && <CircularProgress size={20} />}
-        </div>
+        {parsedComments?.comments
+          ?.filter((idea) => idea.type === 'IDEA')
+          .map((comment, i) => {
+            return <CommentView key={`comment-${i}`} comment={comment} />;
+          })}
+        <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
         <div ref={ref} />
       </div>
     </>

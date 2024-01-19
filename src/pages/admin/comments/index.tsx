@@ -1,24 +1,32 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { api } from '@/utils/api';
-import { DataGridPremium, type GridColDef, useKeepGroupedColumnsHidden, GridActionsCellItem } from '@mui/x-data-grid-premium';
+import {
+  DataGridPremium,
+  type GridColDef,
+  useKeepGroupedColumnsHidden,
+  GridActionsCellItem,
+  GridToolbarContainer,
+  GridToolbar,
+  type GridRowSelectionModel
+} from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import Toolbar from '@/components/ui-component/Table/Toolbar';
-import type { Idea, IdeaToLanguage, User, UserDetails } from '@prisma/client';
+import type { Comment, Idea, IdeaToLanguage, User, UserDetails } from '@prisma/client';
 import Link from 'next/link';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
+import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
+import { convertRowIdsToStrings } from '../ideas';
 
 type FullComment = Comment & {
   user: User & { details: UserDetails; createdAt: number; updatedAt: number };
-  idea: Idea & { ideaInfo: IdeaToLanguage[], createdAt: number, updatedAt: number };
+  idea: Idea & { ideaInfo: IdeaToLanguage[]; createdAt: number; updatedAt: number };
 };
 
 const AdminComments = ({ comments }: { comments: FullComment[] }) => {
@@ -26,6 +34,13 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   const deleteFn = api.comment.delete.useMutation();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  const id = router.query.id;
+
+  const filterdata = id ? comments.filter((comm) => comm.id === id) : comments;
+
+  const [idRows, setIdRows] = useState<string[]>([]);
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -54,37 +69,43 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   };
 
   const columns: GridColDef<FullComment>[] = [
-    { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
+    { field: 'id', headerName: 'ID', width: 200, pinnable: true },
     { field: 'body', headerName: 'Comment', width: 200 },
     {
       field: 'idea',
       headerName: 'Idea',
       width: 200,
       renderCell(params) {
-        const idea = params.formattedValue as IdeaView;
-        const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
+        const idea = params.row;
         return (
-          <Link href={`/ideas/${idea.id}/view`} className={'text-secondary'}>
-            {ideaInfo?.title}
+          <Link href={`/ideas/${idea.id}/view`} className={'hover:text-secondary'}>
+            {params.value}
           </Link>
         );
+      },
+      valueGetter(params) {
+        const idea = params.value as IdeaView;
+        const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
+        return ideaInfo?.title;
+        
       }
     },
     {
       field: 'user',
       headerName: 'Creador del comentario',
       width: 200,
-      renderCell(params) {
-        const user = params.formattedValue as User;
-        return <>{user.email}</>;
+      valueGetter(params) {
+        const user = params.value as User;
+        return user.email;
       }
     },
     {
       field: 'isContribution',
       headerName: 'Contribution',
       type: 'boolean',
-      renderCell(params) {
-        return params.formattedValue ? 'Si' : 'No';
+      valueGetter(params) {
+        const Contribution = params.value as string;
+        return Contribution;
       }
     },
     {
@@ -106,21 +127,34 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
     }
   ];
 
+  const CustomToolbar = () => {
+    return (
+      <GridToolbarContainer>
+        <GridToolbar />
+        <div>
+          <FormDialogDelete idsSelect={idRows} type="COMM" />
+        </div>
+      </GridToolbarContainer>
+    );
+  };
+
+  const handleGetSelectedIds = (selectionModel: GridRowSelectionModel) => {
+    setIdRows(convertRowIdsToStrings(selectionModel));
+  };
+
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className=" h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
-          rows={comments}
+          rows={filterdata}
           columns={columns}
           initialState={initialState}
           pagination
           loading={loading}
           checkboxSelection
-          columnVisibilityModel={{
-            state: false
-          }}
-          components={{ Toolbar: Toolbar }}
+          onRowSelectionModelChange={handleGetSelectedIds}
+          components={{ Toolbar: CustomToolbar }}
         />
       </div>
     </>
@@ -128,7 +162,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
 };
 
 export default AdminComments;
-AdminComments.messages = ['AdminComments', ...Admin.messages, ...Layout.messages];
+AdminComments.messages = ['AdminComments', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminComments.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
@@ -142,7 +176,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const comments = await prisma.comment.findMany({
     where: {
-      active: true
+      active: true,
+      type: 'IDEA'
     },
     include: {
       idea: {

@@ -1,46 +1,90 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import InputText from '@/components/ui-component/InputText';
-import 'react-quill/dist/quill.snow.css';
-import { InputLabel, Tab, Tabs } from '@mui/material';
+import CodeIcon from '@mui/icons-material/Code';
+import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
+import { InputLabel, Tab, Tabs, CircularProgress, ToggleButtonGroup, ToggleButton, TextareaAutosize } from '@mui/material';
 import type { Language } from '@prisma/client';
-import React, { useEffect, useState } from 'react';
-
-import dynamic from 'next/dynamic';
+import parse from 'html-react-parser';
+import React, { type BaseSyntheticEvent, useEffect, useState } from 'react';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
-
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+import TextFieldWithTitle from '../../TextFieldWithTitle';
 
 export type SlideVideoContent = {
   [key: string]: {
     desc: string;
     title: string;
+    url?: string;
+    type?: string;
   };
 };
 
 const SlideVideoWidget = ({
   content,
   langs,
-  updateFn
+  updateFn,
+  uploadFn
 }: {
   content: SlideVideoContent;
   langs: Language[];
   updateFn: (content: SlideVideoContent) => void;
-}) => {
+} & WithUploadFileProps) => {
   const [value, setValue] = useState(0);
   const [data, setData] = useState<SlideVideoContent>(content);
+  const [isLoadingMultimedia, setLoadingMultimedia] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [viewing, setViewing] = useState<string | null>('code');
 
-  const modules: Record<string, string[][]> = {
-    toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],
-      ['link', 'clean'],
-      ['code-block']
-    ]
+  const handleViewing = (event: React.MouseEvent<HTMLElement>, newViewing: string | null) => {
+    setViewing(newViewing);
   };
 
+  const HandelClickSave = async (lan: Language, file: File[]) => {
+    let imageUrl = '';
+    const type = file[0]?.type;
+    let withImageSuccess = true;
+
+    if (file && file.length > 0) {
+      setLoading(true);
+      imageUrl =
+        (
+          await uploadFn(file, () => {
+            withImageSuccess = false;
+            console.log('error');
+            setLoading(false);
+          })
+        )[0] ?? '';
+    }
+
+    if (withImageSuccess) {
+      setData((prev) => ({
+        ...prev,
+        [lan.abbreviation]: { ...(prev.hasOwnProperty(lan.abbreviation) ? prev[lan.abbreviation] : {}), url: imageUrl, type: type } as {
+          desc: string;
+          url: string;
+          type: string;
+          title: string;
+        }
+      }));
+      setLoadingMultimedia(true);
+    }
+
+    setLoading(false);
+  };
+
+  const onImageUpload = (e: BaseSyntheticEvent, lan: Language) => {
+    const value = e.target.files as FileList;
+
+    if (!value) return;
+
+    const fileList = Array.from(value);
+    HandelClickSave(lan, fileList).catch((err) => console.log(err));
+  };
 
   useEffect(() => {
     updateFn(data);
-  }, [updateFn, data])
+  }, [updateFn, data]);
 
   return (
     <>
@@ -64,31 +108,64 @@ const SlideVideoWidget = ({
                     title: val as string
                   } as {
                     desc: string;
+                    url: string;
+                    type: string;
                     title: string;
                   }
                 }));
               }}
               value={data.hasOwnProperty(lan.abbreviation) ? data[lan.abbreviation]!.title : ''}
             />
-            <ReactQuill
-              theme={'snow'}
-              modules={modules}
-              value={data.hasOwnProperty(lan.abbreviation) ? data[lan.abbreviation]!.desc : ''}
-              onChange={(text) => {
-                setData((prev) => ({
-                  ...prev,
-                  [lan.abbreviation]: { ...(prev.hasOwnProperty(lan.abbreviation) ? prev[lan.abbreviation] : {}), desc: text } as {
-                    desc: string;
-                    title: string;
-                  }
-                }));
-              }}
+
+            <div>
+              <ToggleButtonGroup value={viewing} exclusive onChange={handleViewing} aria-label="text alignment">
+                <ToggleButton value="code" aria-label="view code" className={`${viewing === 'code' ? 'bg-slate-500' : ''}`}>
+                  <CodeIcon />
+                </ToggleButton>
+              </ToggleButtonGroup>
+              {viewing === 'code' && (
+                <TextareaAutosize
+                  value={data.hasOwnProperty(lan.abbreviation) ? data[lan.abbreviation]!.desc : ''}
+                  className={`my-2 block w-full rounded-md border border-[#ccc] bg-inherit p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
+                  onChange={(ev) => {
+                    setData((prev) => ({
+                      ...prev,
+                      [lan.abbreviation]: {
+                        ...(prev.hasOwnProperty(lan.abbreviation) ? prev[lan.abbreviation] : {}),
+                        desc: ev.target.value
+                      } as {
+                        desc: string;
+                        url: string;
+                        type: string;
+                        title: string;
+                      }
+                    }));
+                  }}
+                />
+              )}
+              {viewing !== 'code' && parse(data.hasOwnProperty(lan.abbreviation) ? data[lan.abbreviation]!.desc : '')}
+            </div>
+
+            <TextFieldWithTitle
+              title={'Imagen o video'}
+              required={false}
+              succes={isLoadingMultimedia}
+              id="input-file-image-video"
+              subtitle={'Imagen o Video'}
+              type={'file'}
+              onChange={(e) => onImageUpload(e, lan)}
+              inputProps={{ multiple: false, accept: ['image/*', 'video/*'] }}
             />
           </TabPanel>
         );
-      })}      
+      })}
+      {loading && (
+        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+          <CircularProgress className="text-secondary" />
+        </div>
+      )}
     </>
   );
 };
 
-export default SlideVideoWidget;
+export default withUploadFile(SlideVideoWidget);

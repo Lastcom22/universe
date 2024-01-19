@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
-
+import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 
@@ -22,6 +22,31 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
+  getByIdeas: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.$transaction([
+      ctx.prisma.user.findMany({
+        where: {
+          createdByIdea: {
+            some: {
+              active: true
+            }
+          }
+        },
+        include: {
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        }
+      })
+    ]);
+  }),
+
   getAll: protectedProcedure
     .input(
       z
@@ -45,16 +70,30 @@ export const usersRouter = createTRPCRouter({
               // End filter by experts
 
               // Begin filter by being part of the object
-              OR: z
-                .array(
-                  z.object({
-                    ideas: z.object(zRelatedFilter).optional(),
-                    createdByIdea: z.object(zRelatedFilter).optional()
-                  })
-                )
+
+              ideas: z.object(zRelatedFilter).optional(),
+              createdAt: z
+                .object({
+                  gte: z.string().optional(), // Greater than or equal to
+                  lte: z.string().optional() // Less than or equal to
+                })
                 .optional(),
+              createdByIdea: z
+                .object({
+                  some: z
+                    .object({
+                      active: z.boolean().optional()
+                    })
+                    .optional()
+                })
+                .optional(),
+
               rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
               // End filter by being part of the object
+
+              // Begin filter by date range
+
+              // End filter by date range
             })
             .optional()
         })
@@ -67,7 +106,15 @@ export const usersRouter = createTRPCRouter({
           skip: input?.skip ?? 0,
           where: input?.where,
           include: {
-            details: true,
+            details: {
+              include: {
+                cities: {
+                  include: {
+                    Countries: true
+                  }
+                }
+              }
+            },
             ideas: {
               where: {
                 active: true
@@ -84,6 +131,8 @@ export const usersRouter = createTRPCRouter({
         id: ctx.session.user.id
       },
       include: {
+        contests: true,
+        role: true,
         details: true,
         ideas: {
           where: {
@@ -104,7 +153,16 @@ export const usersRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        details: true,
+        contests: true,
+        details: {
+          include: {
+            cities: {
+              include: {
+                Countries: true
+              }
+            }
+          }
+        },
         categories: {
           where: {
             active: true
@@ -129,7 +187,17 @@ export const usersRouter = createTRPCRouter({
                 },
                 category: true,
                 tags: true,
-                userInteractions: true
+                userInteractions: true,
+                valueExtraField: {
+                  include: {
+                    ideaExtraField: true
+                  }
+                },
+                ideaToContest: {
+                  include: {
+                    contest: true
+                  }
+                }
               }
             }
           }
@@ -144,46 +212,831 @@ export const usersRouter = createTRPCRouter({
             comments: true,
             category: true,
             tags: true,
-            userInteractions: true
+            userInteractions: true,
+            valueExtraField: {
+              include: {
+                ideaExtraField: true
+              }
+            },
+            ideaToContest: {
+              include: {
+                contest: true
+              }
+            }
           }
         }
       }
     });
   }),
+  getUsersWithIdeas: protectedProcedure.query(async ({ ctx }) => {
+    const usersWithIdeas = await ctx.prisma.user.findMany({
+      where: {
+        ideas: {
+          some: {
+            active: true
+          }
+        }
+      },
+      orderBy: {
+        totalKarma: 'desc'
+      },
+      include: {
+        details: true,
+        ideas: {
+          where: {
+            active: true
+          }
+        }
+      }
+    });
+
+    return usersWithIdeas;
+  }),
+
+  userWithIdeasEvolved: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const userWithIdea = await ctx.prisma.user.findMany({
+        where: {
+          ideas: {
+            some: {
+              AND: [
+                {
+                  createdAt: {
+                    gte: input?.gte,
+                    lte: input?.lte
+                  }
+                },
+                {
+                  status: {
+                    LifeCycleGroup: {
+                      order: {
+                        gt: 0
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        include: {
+          ideas: {
+            where: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              },
+              status: {
+                LifeCycleGroup: {
+                  order: {
+                    gt: 0
+                  }
+                }
+              }
+            }
+          },
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        },
+        orderBy: {
+          ideas: {
+            _count: 'desc'
+          }
+        }
+      });
+
+      return userWithIdea;
+    }),
+
+  userWithIdeas: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const userWithIdea = await ctx.prisma.user.findMany({
+        where: {
+          ideas: {
+            some: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          }
+        },
+        include: {
+          ideas: {
+            where: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          },
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        },
+        orderBy: {
+          ideas: {
+            _count: 'desc'
+          }
+        }
+      });
+
+      return userWithIdea;
+    }),
+
+  userToKarma: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const userToKarma = await ctx.prisma.user.findMany({
+        where: {
+          karmaHistoric: {
+            some: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          }
+        },
+        include: {
+          karmaHistoric: {
+            where: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            },
+            include: {
+              karma: true
+            }
+          },
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        },
+        orderBy: {
+          karmaHistoric: {
+            _count: 'desc'
+          }
+        }
+      });
+
+      return userToKarma;
+    }),
+
+  //IdeasOutActivity
+
+  userToKrmaByIdeasOutActivity: protectedProcedure
+    .input(
+      z
+        .object({
+          idIdeas: z.array(z.string()),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const userToKarma = await ctx.prisma.user.findMany({
+        take: 10,
+        where: {
+          karmaHistoric: {
+            some: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                id: {
+                  in: input?.idIdeas
+                }
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          }
+        },
+        include: {
+          karmaHistoric: {
+            where: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                id: {
+                  in: input?.idIdeas
+                }
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            },
+            include: {
+              karma: true
+            }
+          },
+          details: {
+            include: {
+              cities: true
+            }
+          }
+        },
+        orderBy: {
+          karmaHistoric: {
+            _count: 'desc'
+          }
+        }
+      });
+
+      return userToKarma;
+    }),
+
+  //karmaToContest
+
+  userToKrmaByContest: protectedProcedure
+    .input(
+      z
+        .object({
+          idContest: z.string().optional(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const userToKarma = await ctx.prisma.user.findMany({
+        take: 10,
+        where: {
+          karmaHistoric: {
+            some: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                ideaToContest: {
+                  some: {
+                    contestId: input?.idContest
+                  }
+                }
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          }
+        },
+        include: {
+          karmaHistoric: {
+            where: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                ideaToContest: {
+                  some: {
+                    contestId: input?.idContest
+                  }
+                }
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            },
+            include: {
+              karma: true
+            }
+          },
+          details: {
+            include: {
+              cities: true
+            }
+          }
+        },
+        orderBy: {
+          karmaHistoric: {
+            _count: 'desc'
+          }
+        }
+      });
+
+      return userToKarma;
+    }),
+
+  //karmaToCategory
+  userToKrmaByCategory: protectedProcedure
+    .input(
+      z
+        .object({
+          idCategory: z.string().optional(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const userToKarma = await ctx.prisma.user.findMany({
+        take: 10,
+        where: {
+          karmaHistoric: {
+            some: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                categoryId: input?.idCategory
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          }
+        },
+        include: {
+          karmaHistoric: {
+            where: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                categoryId: input?.idCategory
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            },
+            include: {
+              karma: true
+            }
+          },
+          details: {
+            include: {
+              cities: true
+            }
+          }
+        },
+        orderBy: {
+          karmaHistoric: {
+            _count: 'desc'
+          }
+        }
+      });
+
+      return userToKarma;
+    }),
+
+  //KarmaToroom
+
+  userToKrmaByRoom: protectedProcedure
+    .input(
+      z
+        .object({
+          idRoom: z.string().optional(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const userToKarma = await ctx.prisma.user.findMany({
+        take: 10,
+        where: {
+          karmaHistoric: {
+            some: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                roomId: input?.idRoom
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          }
+        },
+        include: {
+          karmaHistoric: {
+            where: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                roomId: input?.idRoom
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            },
+            include: {
+              karma: true
+            }
+          },
+          details: {
+            include: {
+              cities: true
+            }
+          }
+        },
+        orderBy: {
+          karmaHistoric: {
+            _count: 'desc'
+          }
+        }
+      });
+
+      return userToKarma;
+    }),
+
+  userToContest: protectedProcedure
+    .input(
+      z
+        .object({
+          idContest: z.string().optional(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const usersActives = await ctx.prisma.user.findMany({
+        where: {
+          OR: [
+            {
+              IdeaToUser: {
+                some: {
+                  idea: {
+                    active: true,
+                    state: 'PUBLISHED',
+                    ideaToContest: {
+                      some: {
+                        contestId: input?.idContest
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              ideas: {
+                some: {
+                  active: true,
+                  state: 'PUBLISHED',
+                  ideaToContest: {
+                    some: {
+                      contestId: input?.idContest
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        include: {
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED',
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              },
+              ideaToContest: {
+                some: {
+                  contestId: input?.idContest
+                }
+              }
+            }
+          },
+          IdeaToUser: {
+            where: {
+              idea: {
+                active: true,
+                state: 'PUBLISHED',
+                createdAt: {
+                  gte: input?.gte,
+                  lte: input?.lte
+                },
+                ideaToContest: {
+                  some: {
+                    contestId: input?.idContest
+                  }
+                }
+              }
+            },
+            include: {
+              user: {
+                include: {
+                  ideas: {
+                    where: {
+                      active: true,
+                      state: 'PUBLISHED',
+                      createdAt: {
+                        gte: input?.gte,
+                        lte: input?.lte
+                      },
+                      ideaToContest: {
+                        some: {
+                          contestId: input?.idContest
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      });
+
+      return usersActives;
+    }),
+
+  userExpertAnalytics: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const usersInRawData = await ctx.prisma.user.findMany({
+        include: {
+          contests: {
+            where:{
+            active: true
+            },
+            include: {
+              ideas: {
+                where: {
+                  idea: {
+                    active: true,
+                    createdAt: {
+                      gte: input?.gte,
+                      lte: input?.lte
+                    }
+                  }
+                },
+                include: {
+                  idea: {
+                    include: {
+                      status: {
+                        include: {
+                          LifeCycleGroup: true
+                        }
+                      },
+                      revisions: true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          categories: {
+            include: {
+              ideas: {
+                where: {
+                  active: true,
+                  NOT: {
+                    ideaToContest: {
+                      some: {} 
+                    }
+                  },
+                  createdAt: {
+                    gte: input?.gte,
+                    lte: input?.lte
+                  }
+                },
+                include: {
+                  status: {
+                    include: {
+                      LifeCycleGroup: true
+                    }
+                  },
+                  revisions: true
+                }
+              }
+            }
+          },
+          ideaLogs: {
+            orderBy: {
+              date: 'desc'
+            }
+          }
+        }
+      });
+    
+      const userExperts = usersInRawData.filter((user) => user.categories.length > 0);
+    
+      return userExperts;
+    }),
+
+  userActive: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const usersActives = await ctx.prisma.user.findMany({
+        where: {
+          OR: [
+            {
+              IdeaToUser: {
+                some: {
+                  AND: [
+                    {
+                      OR: [{ hasVoted: true }, { hasView: true }, { comment: true }]
+                    },
+                    {
+                      updatedAt: {
+                        gte: input?.gte,
+                        lte: input?.lte
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              AND: [
+                {
+                  ideas: {
+                    some: {
+                      AND: [
+                        { active: true },
+                        {
+                          createdAt: {
+                            gte: input?.gte,
+                            lte: input?.lte
+                          }
+                        },
+                        { state: 'PUBLISHED' }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+
+        include: {
+          ideas: true,
+          IdeaToUser: {
+            include: {
+              user: {
+                include: {
+                  ideas: true
+                }
+              }
+            }
+          }
+        }
+      });
+
+      return usersActives;
+    }),
+
+  addPoints: protectedProcedure.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
+    const { id, type } = input;
+    return ctx.prisma.$transaction(async (tx) => {
+      await addKarmaPoints(tx, id, type);
+    });
+  }),
+
+  updateMass: protectedProcedure
+    .input(
+      z.object({
+        idRoom: z.string(),
+        idUsers: z.array(z.string()),
+        deleteInRoom: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idRoom, idUsers, deleteInRoom } = input;
+      return ctx.prisma.$transaction(async (tx) => {
+        await Promise.all(
+          idUsers.map(async (user) => {
+            if (deleteInRoom) {
+              await tx.user.update({
+                where: {
+                  id: user
+                },
+                data: {
+                  rooms: {
+                    disconnect: {
+                      id: idRoom
+                    }
+                  }
+                }
+              });
+            } else {
+              await tx.user.update({
+                where: {
+                  id: user
+                },
+                data: {
+                  rooms: {
+                    connect: {
+                      id: idRoom
+                    }
+                  }
+                }
+              });
+            }
+          })
+        );
+      });
+    }),
+
   update: protectedProcedure
     .input(
       z.object({
         id: z.string(),
         name: z.string().optional(),
         email: z.string().optional(),
-        extraFields: z.array(
-          z.object({
-            userId: z.string(),
-            userExtraFieldId: z.string(),
-            value: z.string(),
-            id: z.string().optional(),
-          })).optional(),
+        deleteCategory: z.array(z.string()).optional(),
+        deleteContest: z.array(z.string()).optional(),
+        extraFields: z
+          .array(
+            z.object({
+              userId: z.string(),
+              userExtraFieldId: z.string(),
+              value: z.string(),
+              id: z.string().optional()
+            })
+          )
+          .optional(),
         isBlocked: z.boolean().optional(),
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
         categories: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
+        contest: z.array(z.object({ id: z.string(), label: z.string() })).optional(), 
         details: z
           .object({
             firstName: z.string().optional(),
             firstLastName: z.string().optional(),
             secondLastName: z.string().optional(),
+            cityId: z.string().optional(),
             language: z.string().optional()
           })
           .optional()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, details, categories, extraFields, ...data } = input;
+      const { id, details, deleteCategory, deleteContest, categories, contest, extraFields, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
         extraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
-            where: (data.id ? { id: data.id } : { id: '' }),
+            where: data.id ? { id: data.id } : { id: '' },
             update: {
               userExtraField: {
                 connect: { id: data.userExtraFieldId }
@@ -202,28 +1055,53 @@ export const usersRouter = createTRPCRouter({
               },
               value: data.value
             }
-          })
-        })
+          });
+        });
         const userUpdated = await tx.user.update({
           data: {
             ...data,
             ...(details
               ? {
-                details: {
-                  upsert: {
-                    create: details,
-                    update: details
+                  details: {
+                    upsert: {
+                      create: details,
+                      update: details
+                    }
                   }
                 }
-              }
               : {}),
             ...(categories
               ? {
-                categories: {
-                  connect: categories.map((c) => ({ id: c.id }))
+                  categories: {
+                    connect: categories.map((c) => ({ id: c.id }))
+                  }
                 }
-              }
-              : {})
+              : {}),
+              ...(contest
+                ? {
+                  contests: {
+                      connect: contest.map((c) => ({ id: c.id }))
+                    }
+                  }
+                : {}),
+            ...(deleteCategory && deleteCategory?.length > 0
+              ? {
+                  categories: {
+                    disconnect: deleteCategory.map((c) => {
+                      return { id: c };
+                    })
+                  }
+                }
+              : {}),
+              ...(deleteContest && deleteContest?.length > 0
+                ? {
+                    contests: {
+                      disconnect: deleteContest.map((c) => {
+                        return { id: c };
+                      })
+                    }
+                  }
+                : {})
           },
           where: {
             id

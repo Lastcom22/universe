@@ -29,10 +29,10 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
     apiRef,
     initialState: {
       columns: {
-        orderedFields: ['__check__', 'id']
+        orderedFields: ['__check__']
       },
       pinnedColumns: {
-        left: ['__check__', 'id']
+        left: ['__check__']
       }
     }
   });
@@ -81,7 +81,7 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 800 }}>
+      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={forms ?? []}
