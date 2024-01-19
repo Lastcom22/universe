@@ -1,18 +1,19 @@
-import { type NextApiRequest, type NextApiResponse } from 'next';
+import type { NextApiRequest, NextApiResponse } from 'next';
 import { prisma } from '@/server/db';
-import createNotification from '@/utils/notifications/createNotifications';
+import CreateNotificationMonth from '@/utils/notifications/createNotificarionsMonthUsers';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-    const users = await prisma.user.findMany();
+  const users = await prisma.user.findMany();
 
-    await prisma.$transaction(async (tx) => {
-         await createNotification({
-            tx: tx,
-            usersID: users.map((u)=> u.id),
-            notificationCodes: ['FeaturedIdea'],
-            objectId: 'clr6ku8dv0005id08l6u6zvk0',
-            objectType: 'idea',
-          });
-    })
-    res.status(200).json({ success: true, message: 'Notificaiones enviadas' });
+  await prisma.$transaction(async (tx) => {
+    await Promise.all(users.map(async (user) => {
+      await CreateNotificationMonth({
+        tx: tx,
+        codeNotification: 'NotificationMonth',
+        usersId: user.id
+      });
+    }));
+  });
+
+  res.status(200).json({ success: true, message: 'Notificaciones enviadas' });
 }
