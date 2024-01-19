@@ -39,7 +39,8 @@ const replaceNotificationInfo = ({
   defaultSubject,
   defaultText,
   commentsReceived,
-  votesReceived
+  votesReceived,
+  userName
 }: {
   communitySummary: communitySummary;
   commentsReceived: number;
@@ -53,20 +54,25 @@ const replaceNotificationInfo = ({
   defaultSubject: string;
   defaultLink: string;
   nameServer: string;
+  userName: string;
 }) => {
+  const currentMonth = new Date().toLocaleString('default', { month: 'long' });
+
   return [defaultText ?? '', defaultEmailText ?? '', defaultSubject ?? '', defaultLink ?? ''].map((text) =>
     replace(text, [
       { initial: '%ideas', final: `<b>${communitySummary.ideas}</b>` },
-      { initial: '%voted', final: `<b>${communitySummary.voted}</b>` },
-      { initial: '%comment', final: `<b>${communitySummary.comments}</b>` },
+      { initial: '%votes', final: `<b>${communitySummary.voted}</b>` },
+      { initial: '%comments', final: `<b>${communitySummary.comments}</b>` },
       { initial: '%evaluations', final: `<b>${communitySummary.evaluations}</b>` },
       { initial: '%ideaToUser', final: `<b>${ideaToUser}</b>` },
       { initial: '%server', final: nameServer },
+      { initial: '%user', final: userName },
+      { initial: '%month ', final: currentMonth },
       { initial: '%karmaToUser', final: `<b>${karmaToUser}</b>` },
       { initial: '%commentToUser', final: `<b>${commentToUser}</b>` },
       { initial: '%votedToUser', final: `<b>${votedToUser}</b>` },
-      { initial: '%votesReceived', final: `<b>${votesReceived}</b>` },
-      { initial: '%commentsReceived', final: `<b>${commentsReceived}</b>` }
+      { initial: '%voteReceived', final: `<b>${votesReceived}</b>` },
+      { initial: '%commentReceived', final: `<b>${commentsReceived}</b>` }
     ])
   );
 };
@@ -104,6 +110,7 @@ const sendNotificationsMonth = async ({
       votedToUser: us.HistoricVoted.length,
       votesReceived: us.ideas.reduce((acc, elem) => acc + elem.HistoricVoted.length, 0),
       commentsReceived:  us.ideas.reduce((acc, elem) => acc + elem.comments.length, 0),
+      userName: us.name ?? '',
 
       defaultText: notInfo?.defaultText ?? '',
       defaultEmailText: notInfo?.defaultEmailText ?? '',
