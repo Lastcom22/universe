@@ -6,6 +6,10 @@
     {
         "path": "/api/generateMonthlyNotifications",
         "schedule": "0 7 1 * *"
+    },
+    {
+        "path": "/api/generateWeeklyNotifications",
+        "schedule": "0 7 * * 1"
     }
 ]
 }

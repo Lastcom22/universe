@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { prisma } from '@/server/db';
-import CreateNotificationMonth from '@/utils/notifications/createNotificarionsMonthUsers';
+import CreateNotificationMonth from '@/utils/notifications/createNotificarionsMonthUsersAndExpertWleeky';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const users = await prisma.user.findMany();
