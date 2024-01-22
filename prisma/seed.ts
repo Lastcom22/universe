@@ -839,9 +839,9 @@ async function main() {
   <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;"> 
   </td> 
   </tr> 
-  <h1 style="font-weight: bold;">${title}</h1>
   <tr>
   <td style="padding: 20px;">
+  <h3 style="font-weight: bold; margin-bottom: 23px">${title}</h3>
   <p>${body}</p>
   </td> 
   </tr>         
@@ -1511,6 +1511,29 @@ async function main() {
       }
     }
   });
+
+  const InvitationToCoCreate = await prisma.notification.create({
+    data: {
+      name: 'Invitación a cocrear una idea',
+      oneTimeNotification: false,
+      code: 'InvitationToCo-create',
+      info: {
+        create: {
+          languageId: languageTestEs.id,
+          defaultLink: '/ideas/%id/view',
+          defaultSubject: 'Invitación a cocrear una idea',
+          defaultText: 'El usuario %user te ha invitado a co-editar la idea %title',
+          defaultEmailText: generateEmailContent(
+            'El usuario %user te ha invitado a co-editar la idea %title',
+            'El usuario %user  te ha invitado a co-editar la idea %title. Ahora podrás trabajar en esta iniciativa como un autor más de la misma. Aporta valor y colabora en la construcción de esta idea junto a tus compañeros..',
+            'Co-editar la idea',
+            '/ideas/%id/view'
+          )
+        }
+      }
+    }
+  });
+
 }
 
 main()
