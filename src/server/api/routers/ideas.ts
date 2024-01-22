@@ -783,9 +783,19 @@ export const ideasRouter = createTRPCRouter({
           }
         });
 
-        if (authors.length == 0) {
+        if (authors.length === 0) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea', ideaCreated.id);
+        }else {
+          await createNotification({
+            tx: tx,
+            usersID: authors,
+            notificationCodes: ['InvitationToCo-create'],
+            objectType: 'idea',
+            objectId: ideaCreated.id,
+            ofUsers: ctx.session.user.id
+          });
         }
+
         if (contestId) {
           await tx.ideaToContest.create({
             data: {
@@ -859,14 +869,28 @@ export const ideasRouter = createTRPCRouter({
             }
           });
 
+          const userExpertContest = await ctx.prisma.user.findMany({
+            where: {
+              contests: {
+                some: {
+                  id: contestId
+                }
+              }
+            }
+          });
+
           const expertsIds = UserExperts.map((experts) => experts.id);
+          const expertsIdsContest = userExpertContest.map((experts) => experts.id);
+
           await createNotification({
             tx: tx,
-            usersID: expertsIds,
+            usersID: contestId ? expertsIdsContest : expertsIds,
             notificationCodes: ['expertEvaluationScope'],
             objectType: 'idea',
             objectId: ideaCreated.id
           });
+
+          //extrafield
 
           await tx.valueExtraField.createMany({
             data: listExtraFields.map((data) => {
@@ -1067,6 +1091,17 @@ export const ideasRouter = createTRPCRouter({
             }
           });
 
+          //ideas co-editar
+
+          await createNotification({
+            tx: tx,
+            usersID: input.listToAddAuthors,
+            notificationCodes: ['InvitationToCo-create'],
+            objectType: 'idea',
+            objectId: id,
+            ofUsers: ctx.session.user.id
+          });
+
           // if the contribution is written by s/else and is my idea
           if (contribution.userId !== oldIdea?.createdById && oldIdea?.createdById === ctx.session.user.id) {
             await addKarmaPoints(tx, ctx.session.user.id, 'k-idea-accept-other-contribution');
@@ -1189,7 +1224,7 @@ export const ideasRouter = createTRPCRouter({
 
         const oldIdea = await tx.idea.findUnique({
           where: { id: input.id },
-          include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
+          include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 }, ideaToContest: true }
         });
         const DatalifeCycleHistoric = await tx.lifeCycleHistoric.findFirst({
           where: { ideaId: input.id, statusId: input.statusId },
@@ -1356,7 +1391,8 @@ export const ideasRouter = createTRPCRouter({
 
         await createNotification({
           tx: tx,
-          notificationCodes: ['UpdateIdeaForExperts'],
+          notificationCodes:
+            oldIdea?.ideaToContest && oldIdea?.ideaToContest.length > 0 ? ['UpdateIdeaForExpertsContest'] : ['UpdateIdeaForExperts'],
           objectId: input.id,
           usersID: [oldIdea?.createdById ?? ''],
           objectType: 'idea'

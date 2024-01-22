@@ -63,6 +63,7 @@ const PopoverSocialMedia = ({ idea, anchorEl, open, closePopover }: PopoverSocia
                 </div>
                 <div className='p-1'>
                     <TwitterShareButton
+                    hashtags={['ideas4All', 'ideas']}
                         url={window.location.href}
                         title={ideaInfo?.title}>
                         <TwitterIcon size={24} round />

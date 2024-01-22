@@ -57,9 +57,11 @@ const CreateContest = ({
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
-      categoryData?.filter((cat)=> !cat.roomExclusive).map((category) => {
-        return { id: category.id, label: category.name };
-      }) ?? []
+      categoryData
+        ?.filter((cat) => !cat.roomExclusive)
+        .map((category) => {
+          return { id: category.id, label: category.name };
+        }) ?? []
     );
   }, [categoryData]);
 
@@ -196,11 +198,13 @@ const CreateContest = ({
           visibility: visibility === 'PUBLIC' ? ContestVisibility.PUBLIC : ContestVisibility.PRIVATE,
           privateIdeation: privateIdeation === 'true'
         })
-        .then((contest) => router.push(`/contests/${contest.id}/view`))
+        .then((contest) => {
+          router.push(`/contests/${contest.id}/view`).catch((err) => console.log(err));
+          sendNotifications();
+        })
         .catch((err) => console.log(err))
         .finally(() => {
           setLoading(false);
-          sendNotifications();
         });
     } else {
       toggleToast(t('create_contest_error'));
