@@ -51,6 +51,7 @@ const replaceNotificationInfo = ({
   defaultText,
   commentsReceived,
   votesReceived,
+  languageAbbr,
   userName
 }: {
   communitySummary?: communitySummary;
@@ -60,6 +61,7 @@ const replaceNotificationInfo = ({
   ideaToUser: number;
   karmaToUser: number;
   commentToUser: number;
+  languageAbbr: string;
   votedToUser: number;
   defaultText: string;
   defaultEmailText: string;
@@ -71,7 +73,7 @@ const replaceNotificationInfo = ({
   const lastMonthDate = new Date();
   lastMonthDate.setMonth(lastMonthDate.getMonth() - 1);
 
-  const lastMonth = lastMonthDate.toLocaleString('default', { month: 'long' });
+  const lastMonth = lastMonthDate.toLocaleString(languageAbbr.toLowerCase(), { month: 'long' });
 
   return [defaultText ?? '', defaultEmailText ?? '', defaultSubject ?? '', defaultLink ?? ''].map((text) =>
     replace(text, [
@@ -136,6 +138,7 @@ const sendNotificationsMonth = async ({
     commentsReceived: us.ideas?.reduce((acc, elem) => acc + elem.comments.length, 0) ?? 0,
     userName: us.name ?? '',
     ExpertUser: ExpertUser,
+    languageAbbr: languageAbbr,
 
     defaultText: notInfo?.defaultText ?? '',
     defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -215,6 +218,8 @@ const CreateNotificationMonth = async ({
                       gte: oneWeekAgo,
                       lte: now
                     },
+                    type: 'IDEA',
+                    active: true,
                     isContribution: false
                   }
                 },
@@ -374,7 +379,10 @@ const CreateNotificationMonth = async ({
                 createdAt: {
                   gte: lastMonthStartDate,
                   lte: now
-                }
+                },
+                isContribution: false,
+                type: 'IDEA',
+                active: true,
               }
             }
           }
