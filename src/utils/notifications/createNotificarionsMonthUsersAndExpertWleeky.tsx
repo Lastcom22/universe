@@ -82,7 +82,7 @@ const replaceNotificationInfo = ({
       { initial: '%ideaToUser', final: `<b>${ideaToUser}</b>` },
       { initial: '%server', final: nameServer },
       { initial: '%user', final: userName },
-      { initial: '%month ', final: lastMonth },
+      { initial: '%month', final: lastMonth },
       { initial: '%karmaToUser', final: `<b>${karmaToUser}</b>` },
       { initial: '%commentToUser', final: `<b>${commentToUser}</b>` },
       { initial: '%votedToUser', final: `<b>${votedToUser}</b>` },
@@ -174,6 +174,8 @@ const CreateNotificationMonth = async ({
   const now = new Date();
   const lastMonthStartDate = new Date(now);
   lastMonthStartDate.setMonth(now.getMonth() - 1);
+  const oneWeekAgo = new Date(now);
+  oneWeekAgo.setDate(now.getDate() - 7);
 
   now.setMinutes(now.getMinutes() - 10);
 
@@ -196,8 +198,13 @@ const CreateNotificationMonth = async ({
           include: {
             ideas: {
               where: {
+                NOT: {
+                  ideaToContest: {
+                    some: {}
+                  }
+                },
                 createdAt: {
-                  gte: lastMonthStartDate,
+                  gte: oneWeekAgo,
                   lte: now
                 }
               },
@@ -205,7 +212,7 @@ const CreateNotificationMonth = async ({
                 comments: {
                   where: {
                     createdAt: {
-                      gte: lastMonthStartDate,
+                      gte: oneWeekAgo,
                       lte: now
                     },
                     isContribution: false
@@ -214,7 +221,7 @@ const CreateNotificationMonth = async ({
                 HistoricVoted: {
                   where: {
                     createdAt: {
-                      gte: lastMonthStartDate,
+                      gte: oneWeekAgo,
                       lte: now
                     }
                   }
@@ -229,7 +236,7 @@ const CreateNotificationMonth = async ({
               where: {
                 idea: {
                   createdAt: {
-                    gte: lastMonthStartDate,
+                    gte: oneWeekAgo,
                     lte: now
                   }
                 }
@@ -240,7 +247,7 @@ const CreateNotificationMonth = async ({
                     comments: {
                       where: {
                         createdAt: {
-                          gte: lastMonthStartDate,
+                          gte: oneWeekAgo,
                           lte: now
                         },
                         isContribution: false
@@ -249,7 +256,7 @@ const CreateNotificationMonth = async ({
                     HistoricVoted: {
                       where: {
                         createdAt: {
-                          gte: lastMonthStartDate,
+                          gte: oneWeekAgo,
                           lte: now
                         }
                       }
