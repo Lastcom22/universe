@@ -87,7 +87,10 @@ const Analytics = ({}: WithPermissionProps) => {
   }, []);
 
   const OnchangeStartDate = (val: string) => {
-    setStartDateProps(val)
+    setStartDateProps(val);
+    const startDate = new Date(val);
+    const DateStartISO = startDate.toISOString();
+    setRawDateStar(DateStartISO)
   }
 
   const OnchangeEndDate = (val: string) => {

@@ -29,7 +29,7 @@ const IdeaDetail = ({ idea, userMeId }: { idea: IdeaView; userMeId?: string }) =
   const handleCloseModal = () => {
     setOpenModal(false);
   };
-  console.log(idea.AbuseReport);
+  
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">

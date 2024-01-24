@@ -47,7 +47,14 @@ const ActivityInnovation = ({  dateStart, dateEnd, rawDateStar, rawDateEnd, getL
     lte: rawDateEnd
   });
 
-  if (!contestActive || !RoomActive || !categoryActive || !ideasOutActivity) return <>...</>;
+  if (!contestActive || !RoomActive || !categoryActive || !ideasOutActivity)  {
+    return (
+      <div className='flex justify-center'>
+      <CircularProgress />
+    </div>
+    );
+  }
+ 
 
   const OptionsSelector: Option[] = [
     ...contestActive.map((item) => ({

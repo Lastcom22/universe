@@ -785,7 +785,7 @@ export const ideasRouter = createTRPCRouter({
 
         if (authors.length === 0) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea', ideaCreated.id);
-        }else {
+        } else {
           await createNotification({
             tx: tx,
             usersID: authors,
@@ -812,15 +812,15 @@ export const ideasRouter = createTRPCRouter({
             }
           });
           if (authors.length > 0) {
-            await Promise.all(
-              authors.map((author) => {
-                return addKarmaPoints(tx, author, 'k-idea-contest-contestant', ideaCreated.id);
-              })
-            );
+            addKarmaPoints(tx, ctx.session.user.id, 'k-idea-group-name', ideaCreated.id);
           }
         }
 
         if (input.state === 'PUBLISHED') {
+          if (input.attachments.length > 0) {
+            addKarmaPoints(tx, ctx.session.user.id, 'k-attach-file', ideaCreated.id);
+          }
+
           await createIdeaLog({
             tx: tx,
             oldFields: '',
@@ -1139,6 +1139,26 @@ export const ideasRouter = createTRPCRouter({
         return returnValue;
       });
     }),
+  seenIdeaFirtTime: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        const idea = await tx.idea.update({
+          where: {
+            id: input.id
+          },
+          data: {
+            seenFirst: true
+          }
+        });
+        return idea;
+      });
+    }),
+
   increaseViews: protectedProcedure
     .input(
       z.object({

@@ -171,7 +171,7 @@ export const contestRouter = createTRPCRouter({
       totalIdeasToContest: dataContest.ideas.length
     };
 
-    return dataContest.privateIdeation || !userAdmin ? dataContestFiltered : totalIdeasToContest;
+    return (dataContest.privateIdeation && !userAdmin) ? dataContestFiltered : totalIdeasToContest;
   }),
 
   getContestAnalytics: protectedProcedure

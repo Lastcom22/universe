@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { api } from '@/utils/api';
 import { FormControl, MenuItem, Select } from '@mui/material';
@@ -7,27 +8,56 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Loader from '../Loader';
 import FooterLogo from '../FooterLogo';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 
 const Footer = () => {
   const t = useTranslations('Footer');
   const localize = useLocalizeOrDefault();
+  const router = useRouter();
 
   const { data: languages, isLoading: loadingLanguages } = api.language.getAll.useQuery();
   const { data: user, isLoading: loadingUser } = api.users.me.useQuery();
   const { data: footer, isLoading: loadingFooter } = api.cmsMenuItem.getFooter.useQuery();
 
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? 'EN');
+
+  useEffect(() => {
+    if (!loadingUser && user) {
+      setSelectedLanguage(user.details?.language ?? 'EN');
+    }
+  }, [loadingUser, user]);
+
+  const updateUser = api.users.update.useMutation();
+
+  const doSave = (lang: string) => {
+    setSelectedLanguage(lang);
+    updateUser.mutate({
+      id: user!.id,
+      details: {
+        language: lang
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (updateUser.isSuccess) {
+      router.reload();
+    }
+  }, [updateUser.isSuccess, router]);
+
   return (
     <footer className="w-full">
       <div className="h-auto bg-primaryDark pt-2">
-        <div className="mx-auto w-4/5 mt-7 align-baseline ">
-          <div className='flex items-center justify-between p-6 max-sm:flex-col max-sm:gap-5'>
-            <div className='w-1/5 max-sm:hidden'>
+        <div className="mx-auto mt-7 w-4/5 align-baseline ">
+          <div className="flex items-center justify-between p-6 max-sm:flex-col max-sm:gap-5">
+            <div className="w-1/5 max-sm:hidden">
               <Link href={'/'}>
                 <FooterLogo />
               </Link>
             </div>
-           
-            <div className="w-3/6 border-t mt-2 gap-4 text-sm max-sm:text-lg pt-2 pl-2 border-t-white font-thin text-white flex justify-start max-sm:flex-col max-sm:w-full max-sm:text-center">
+
+            <div className="mt-2 flex w-3/6 justify-start gap-4 border-t border-t-white pl-2 pt-2 text-sm font-thin text-white max-sm:w-full max-sm:flex-col max-sm:text-center max-sm:text-lg">
               {!loadingFooter &&
                 footer &&
                 footer.map((menu) => {
@@ -37,20 +67,17 @@ const Footer = () => {
                     <Link
                       href={localizedItem?.url}
                       key={localizedItem?.name}
-                      className="sm:border-r border-solid border-white pr-3 last:border-r-0"
+                      className="border-solid border-white pr-3 last:border-r-0 sm:border-r"
                     >
                       {localizedItem?.name}
                     </Link>
                   );
                 })}
             </div>
-            <div className='w-1/6 max-sm:w-full flex sm:justify-end'>
+            <div className="flex w-1/6 max-sm:w-full sm:justify-end">
               <FormControl fullWidth>
                 {loadingLanguages && <Loader />}
-                <Select
-                  value={!loadingUser && user ? user.details?.language : languages?.length ? languages[0] : null}
-                  className={'bg-white h-10'}
-                >
+                <Select value={selectedLanguage} className={'h-10 bg-white'} title="lang" onChange={(ev) => doSave(ev.target.value)}>
                   {!loadingLanguages &&
                     languages &&
                     languages.map((l) => {
@@ -78,7 +105,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </footer >
+    </footer>
   );
 };
 

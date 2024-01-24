@@ -38,12 +38,15 @@ const DetailIdea = () => {
   } = api.ideaToUser.get.useQuery({ userId: user!.id, ideaId: idIdea });
 
   const increaseViews = api.ideas.increaseViews.useMutation();
+  const seenIdeaFirtTime = api.ideas.seenIdeaFirtTime.useMutation();
 
   useOnMountEffect(() => {
     increaseViews.mutate({ id: idIdea, userId: user!.id });
     refetch().catch((err) => {
       console.log(err);
     });
+
+    seenIdeaFirtTime.mutate({ id: idIdea });
   }, []);
 
   if (isLoading || lifeCycleGroupIsLoading || ideaToUserIsLoading) {
@@ -52,6 +55,8 @@ const DetailIdea = () => {
   if (!ideaData) {
     return null;
   }
+
+  console.log(ideaData)
 
   const userExpert = userMe?.contests?.some((userContest) =>
   ideaData.ideaToContest.some((ideaContest) => ideaContest.contestId === userContest.id)
@@ -66,7 +71,7 @@ const DetailIdea = () => {
   return (
     <>
       {ideaData.reportDuplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
-      {ideaData.totalViews === 1 ? <FlashMessage open={true} severity="success" title={t('createSuccess')} /> : ''}
+      {(!ideaData.seenFirst && user?.id === ideaData.createdById) ? <FlashMessage open={true} severity="success" title={t('createSuccess')} /> : ''}
       {ideaData.AbuseReport?.some((abuse)=> abuse.status !== 'IGNORED') ? <FlashMessage open={true} severity="warning" title={t('reportAbuse')} /> : ''}
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />

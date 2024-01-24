@@ -92,7 +92,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     ]
   };
 
-  const totalIdeas = dataValues.reduce((acc, elem) => acc + elem);
+  const totalIdeas = dataValues.reduce((acc, elem) => acc + elem, 0);
 
   const UserToIdeas = userActive?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
 

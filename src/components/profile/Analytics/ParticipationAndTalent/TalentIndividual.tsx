@@ -13,6 +13,7 @@ import { api } from '@/utils/api';
 import type { User } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export type PropsAnalytic = {
   rawDateStar?: string;
@@ -44,10 +45,6 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const handleClick = (event: React.MouseEvent<HTMLElement>, row: User) => {
     setAnchorEl(event.currentTarget);
     setSelectedRow(row);
-  };
-
-  const HandleClickA = () => {
-    console.log(selectedRow?.id);
   };
 
   if (isLoadingUserToKarma || !userToKarma || isLoadingUserWithIdeas || isLoadingUserWithIdeasEvolved) {
@@ -95,7 +92,10 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                     );
                   })}
                   <Menu anchorEl={anchorEl} open={openKarma} onClose={handleClose}>
-                    <MenuItem onClick={HandleClickA}>{t('Thank')}</MenuItem>
+                    <Link href={`/users/${selectedRow?.id ?? ''}/view`}>
+                    <MenuItem>{t('view')}</MenuItem>
+                    </Link>
+                   
                   </Menu>
                 </TableBody>
               </Table>

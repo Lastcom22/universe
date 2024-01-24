@@ -94,7 +94,7 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
           <>
             {separatedContests?.active && separatedContests?.active.length > 0 && (
               <div>
-                <h1 className="mb-6">{t('active-contest')}</h1>
+                <h1 className="my-6">{t('active-contest')}</h1>
                 <div
                   className={`grid w-full gap-x-4 gap-y-12 max-sm:grid-cols-1 ${separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'
                     }`}
