@@ -33,6 +33,7 @@ import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import FormDialog from '@/components/ui-component/ModalsMassActions/ModalIdeas';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
@@ -44,6 +45,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
   const translate = useLocalizeOrDefault();
+  const localeText = LangDataGrid();
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -257,6 +259,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
         <DataGridPremium
           apiRef={apiRef}
           rows={ideas}
+          localeText={localeText}
           columns={columns}
           initialState={initialState}
           pagination

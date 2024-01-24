@@ -7,11 +7,13 @@ import { useTranslations } from "next-intl";
 import type { UserExtraField } from "@prisma/client";
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridValueGetterParams, useGridApiRef } from "@mui/x-data-grid-premium";
 import Toolbar from "../ui-component/Table/Toolbar";
+import LangDataGrid from "@/utils/lang-datagrid/langDataGrid";
 
 const ListUserExtraField = ({ userExtraFields, checkPermission }: { userExtraFields: UserExtraField[] } & WithPermissionProps) => {
     const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
     const apiRef = useGridApiRef();
+    const localeText = LangDataGrid();
 
     const createUserExtraField = () => {
         router.push(`/admin/config/userExtraFields/create`).catch((err) => console.log(err))
@@ -86,6 +88,7 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: { userExtraFie
                     <div className="rounded bg-white p-5" style={{ height: 500 }}>
                         <DataGridPremium
                             apiRef={apiRef}
+                            localeText={localeText}
                             rows={userExtraFields ?? []}
                             columns={columns}
                             pagination

@@ -15,6 +15,7 @@ import CheckboxEntry from '@/components/ui-component/Admin/CheckboxEntry';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { DataGridPremium, type GridColDef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 
 
@@ -34,6 +35,7 @@ const AdminViewIdea = ({
     const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
     const translate = useLocalizeOrDefault();
     const [tab, setTab] = useState(0);
+    const localeText = LangDataGrid();
 
     const [loading, setLoading] = useState(false);
 
@@ -205,6 +207,7 @@ const AdminViewIdea = ({
                 rows={idea?.attachments}
                 columns={columns}
                 pagination
+                localeText={localeText}
                 checkboxSelection
                 rowCount={idea?.attachments.length ?? 0}
                 columnVisibilityModel={{

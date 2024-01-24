@@ -24,6 +24,7 @@ import { useRouter } from 'next/router';
 import { Button } from '@mui/material';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 type CategoryWithCount = Category & {
   _count: {
@@ -36,6 +37,7 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
   const t = useTranslations('AdminCategories');
   const router = useRouter();
   const [idRows, setIdRows] = useState<string[]>([]);
+  const localeText = LangDataGrid();
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -129,6 +131,7 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
         <DataGridPremium
           apiRef={apiRef}
           rows={categories}
+          localeText={localeText}
           columns={columns}
           initialState={initialState}
           pagination

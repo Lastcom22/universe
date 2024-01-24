@@ -24,6 +24,7 @@ import { Button } from '@mui/material';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
 import { api } from '@/utils/api';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 type statusWithCount = LifeCycle & {
   LifeCycleGroup: LifeCycleGroup;
@@ -37,6 +38,8 @@ const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; li
   const t = useTranslations('AdminStatus');
   const router = useRouter();
   const [idRows, setIdRows] = useState<string[]>([]);
+
+  const localeText = LangDataGrid();
 
   const DeleteStatus = api.lifeCycle.delete.useMutation();
 
@@ -135,6 +138,7 @@ const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; li
       <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={status}
           columns={columns}
           initialState={initialState}

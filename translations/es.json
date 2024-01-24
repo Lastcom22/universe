@@ -1358,7 +1358,7 @@
     "room": "Salas",
     "choose": "Dónde quieres compartir tu idea?",
     "contest": "Concurso",
-    "FreeIdeation": "Ideacion Libre",
+    "freeIdeation": "Ideacion Libre",
     "titleFreeIdeation": "Comparta sus ideas en una de las categorías de la comunidad.",
     "CardChoose": {
       "CreateIdea": "Participar"
@@ -1435,8 +1435,8 @@
     "TooltipUnRead": "Mark as unread"
   },
   "AllNotifications": {
-    "no-notifications": "No Notifications to show",
-    "notifications-title": "Your Notifications"
+    "no-notifications": "No hay notificaciones para mostrar",
+    "notifications-title": "Tus Notificaciones"
   },
   "Notification": {
     "active": "Activa",
@@ -1991,6 +1991,7 @@
       "members": "Miembros",
       "ideas": "Ideas",
       "contest": "Concurso",
+      "categories": "Categorias",
       "secret": "Secreto",
       "INVITATION": "SOLO POR INVITACIÓN",
       "DIRECT": "ACCESO DIRECTO",

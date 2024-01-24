@@ -12,6 +12,7 @@ import { Button, Chip, Link } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { type Tags } from '@prisma/client';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 
 const ConfigTags = () => {
@@ -20,6 +21,7 @@ const ConfigTags = () => {
   const deleteFn = api.tag.delete.useMutation();
   const tags = api.tag.getAll.useQuery();
   const apiRef = useGridApiRef();
+  const localeText = LangDataGrid();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {}
@@ -62,6 +64,7 @@ const ConfigTags = () => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={rows ?? []}
           loading={tags.isLoading}
           columns={columns}

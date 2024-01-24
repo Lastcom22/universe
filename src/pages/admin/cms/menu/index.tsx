@@ -21,6 +21,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const AdminCmsMenu = ({
   cmsMenuItems
@@ -30,7 +31,7 @@ const AdminCmsMenu = ({
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const apiRef = useGridApiRef();
-
+  const localeText = LangDataGrid();
   const [loading, setLoading] = useState(false)
 
   const deleteFn = api.cmsMenuItem.delete.useMutation()
@@ -119,6 +120,7 @@ const AdminCmsMenu = ({
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={cmsMenuItems ?? []}
           columns={columns}
           initialState={initialState}

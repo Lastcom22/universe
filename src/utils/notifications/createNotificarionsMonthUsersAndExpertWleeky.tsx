@@ -122,7 +122,7 @@ const sendNotificationsMonth = async ({
 
   const us = user;
 
-  const languageAbbr = us.details?.language.toUpperCase() ?? 'EN';
+  const languageAbbr = us.details?.language.toUpperCase() ?? 'ES';
   const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
   const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
   const hostname = process.env.NEXTAUTH_URL;

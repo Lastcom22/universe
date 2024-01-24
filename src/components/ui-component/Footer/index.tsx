@@ -20,11 +20,11 @@ const Footer = () => {
   const { data: user, isLoading: loadingUser } = api.users.me.useQuery();
   const { data: footer, isLoading: loadingFooter } = api.cmsMenuItem.getFooter.useQuery();
 
-  const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? 'EN');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? 'ES');
 
   useEffect(() => {
     if (!loadingUser && user) {
-      setSelectedLanguage(user.details?.language ?? 'EN');
+      setSelectedLanguage(user.details?.language ?? 'ES');
     }
   }, [loadingUser, user]);
 

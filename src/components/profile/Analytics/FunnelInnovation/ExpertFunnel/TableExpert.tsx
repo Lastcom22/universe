@@ -5,6 +5,7 @@ import type { Category, Contest, ExpertAnswer, Idea, IdeaLog, IdeaToContest, Lif
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { useTranslations } from 'next-intl';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 type PropsAnalytic = {
   rawDateStar?: string;
@@ -31,6 +32,7 @@ type UserExper = User & {
 
 const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.FunnelInnovation');
+  const localeText = LangDataGrid();
 
   const { data, isLoading } = api.users.userExpertAnalytics.useQuery({
     gte: rawDateStar,
@@ -149,6 +151,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
           columns={columns}
           initialState={initialState}
           pagination
+          localeText={localeText}
           components={{ Toolbar: Toolbar }}
         />
       </div>

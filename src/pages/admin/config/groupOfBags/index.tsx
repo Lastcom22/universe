@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { Button } from '@mui/material';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 
 const ConfigGroupBags = () => {
@@ -23,6 +24,7 @@ const ConfigGroupBags = () => {
     apiRef,
     initialState: {}
   });
+  const localeText = LangDataGrid();
   const tId = t('fieldId');
   const tfieldTranslations = t('fieldTranslations');
   const tfieldName = t('fieldName');
@@ -79,6 +81,7 @@ const ConfigGroupBags = () => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={rows ?? []}
           loading={cities.isLoading}
           columns={columns}

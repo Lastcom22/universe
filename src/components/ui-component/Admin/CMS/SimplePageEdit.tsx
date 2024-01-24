@@ -13,6 +13,7 @@ import React, { useMemo, useState } from 'react';
 import PageDetails from './PageDetails';
 import { type Repository } from './RepositoryPageEdit';
 import type { FullRepositoryCategory } from './PageSimpleHtml';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export type WidgetType = PageToWidget & { widget: Widget };
 type PageType = Page & Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] };
@@ -23,6 +24,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   const update = api.pages.update.useMutation();
   const deleteWidget = api.pages.deleteWidGet.useMutation();
   const updateWidget = api.pages.updateWidget.useMutation();
+  const localeText = LangDataGrid();
   
   const notEdit = ['Contadores', 'lastIdeas', 'ideaimplantada', 'approvedIdeas']
 
@@ -137,6 +139,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
           <DataGridPremium
             columns={columns}
             rows={formattedRows}
+            localeText={localeText}
             processRowUpdate={(newRow) => {
               const castedRow = newRow as WidgetType & { id: string };
               if (isNaN(castedRow.position)) {

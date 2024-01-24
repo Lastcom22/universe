@@ -24,6 +24,7 @@ import { useTranslations } from 'next-intl';
 import FormDialogUsers from '@/components/ui-component/ModalsMassActions/ModelUsers';
 import { convertRowIdsToStrings } from '../ideas';
 import { api } from '@/utils/api';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export type FullUser = User & {
   role: Role;
@@ -35,6 +36,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
   const apiRef = useGridApiRef();
   const t = useTranslations('AdminUsers');
   const router = useRouter();
+  const localeText = LangDataGrid();
   const { state } = router.query as {state: string | undefined};
 
   const {data: role} = api.role.getAll.useQuery();
@@ -148,6 +150,7 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
         <DataGridPremium
           apiRef={apiRef}
           rows={filteredUsers ?? []}
+          localeText={localeText}
           columns={columns}
           initialState={initialState}
           pagination

@@ -32,6 +32,7 @@ import { pickColorBasedOnBackground } from '@/utils/color';
 import { useTranslations } from 'next-intl';
 import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
 import { getServerAuthSession } from '@/server/auth';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const AdminExpertArea = ({
   ideas,
@@ -49,6 +50,7 @@ const AdminExpertArea = ({
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
+  const localeText = LangDataGrid();
   const [openManger, setOpenManager] = useState(false);
   const [stateIdeas, setStateIdeas] = useState(ideas);
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
@@ -342,6 +344,7 @@ const AdminExpertArea = ({
       <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={stateIdeas ?? []}
           loading={evaluations.isLoading || isLoadingUser}
           columns={columns}

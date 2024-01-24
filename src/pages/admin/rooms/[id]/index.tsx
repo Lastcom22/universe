@@ -3,7 +3,7 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import type { Contest, Language, Room, RoomToLanguage, User } from '@prisma/client';
+import type { Category, Contest, Language, Room, RoomToLanguage, User } from '@prisma/client';
 import Admin from '../..';
 import { type ReactElement } from 'react';
 import AdminViewRoom from '@/components/admin/room/ViewRoom'
@@ -16,6 +16,7 @@ import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/Revisi
     users: User[];
     contest: Contest[];
     ideas: FullIdea[];
+    categories: Category[];
 }
 
 function Page({ room,
@@ -70,6 +71,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               comments: true
             }
           },
+          categories: true,
           contest: true
       }
     });
@@ -92,10 +94,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       room: {
         ...room,
         createdAt: room.createdAt.getTime(),
+        categories: room.categories.map((c)=> ({
+         ...c,
+         createdAt: c.createdAt.getTime()
+        })),
         ideas: room.ideas.map((i)=> ({
             ...i,
             createdAt: i.createdAt.getTime(),
             updatedAt: i.updatedAt.getTime(),
+            category: {
+              ...i.category,
+              createdAt: i.category.createdAt.getTime()
+            },
             createdBy: {
               ...i.createdBy,
               createdAt: i.createdAt.getTime(),
@@ -117,7 +127,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         users: room.users.map((u)=>({
             ...u,
             createdAt: u.createdAt.getTime(),
-            updatedAt: u.updatedAt.getTime()
+            updatedAt: u.updatedAt.getTime(),
+            emailVerified: u.emailVerified?.getTime() ?? null
         }))
       },
 

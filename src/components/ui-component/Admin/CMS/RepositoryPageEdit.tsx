@@ -44,12 +44,14 @@ import type { WidgetType } from './SimplePageEdit';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { FullRepositoryCategory } from './PageSimpleHtml';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export type Repository = Page & { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
 
 const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Repository; setLoading: (it: boolean) => void }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
+  const localeText = LangDataGrid();
 
   const deleteMutation = api.pages.removeItemRepository.useMutation();
 
@@ -170,7 +172,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
           {t('see')}{' '}
         </Button>
       </div>
-      <DataGridPremium columns={columns} rows={page.repositoryItems} />
+      <DataGridPremium columns={columns} localeText={localeText} pagination rows={page.repositoryItems} />
     </div>
   );
 };
@@ -192,6 +194,7 @@ const RepositoryCategories = ({
   const [selected, setSelected] = useState({ name: '', id: '' });
   const [action, setAction] = useState<'DEL' | null>(null);
   const deleteMutation = api.pages.removeRepositoryCategory.useMutation();
+  const localeText = LangDataGrid();
 
   const doRemove = () => {
     setOpen(false);
@@ -251,7 +254,7 @@ const RepositoryCategories = ({
   return (
     <>
       <div>
-        <DataGridPremium columns={columns} rows={page.categories} />
+        <DataGridPremium columns={columns} localeText={localeText} pagination rows={page.categories} />
       </div>
       {action === 'DEL' && (
         <Dialog open={open} onClose={() => setOpen(false)}>

@@ -54,7 +54,7 @@ const CreateLanguage = ({ toggleToast }: WithSnackbarProps) => {
         />
         <FormControlLabel control={<Switch value={active} onChange={(ev, val) => setActive(val)} />} label={t('active')} />
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button disabled={!name || !abbreviation} onClick={doSave} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500">
+          <Button disabled={!name || !abbreviation} onClick={doSave} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-800">
             {t('save_tag')}
           </Button>
 
