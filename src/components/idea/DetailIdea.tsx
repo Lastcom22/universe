@@ -56,8 +56,6 @@ const DetailIdea = () => {
     return null;
   }
 
-  console.log(ideaData)
-
   const userExpert = userMe?.contests?.some((userContest) =>
   ideaData.ideaToContest.some((ideaContest) => ideaContest.contestId === userContest.id)
 );
