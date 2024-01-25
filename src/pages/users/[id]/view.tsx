@@ -91,7 +91,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           active: true
         },
         include: {
-          roomInfo: true
+          roomInfo: true,
+          users: true,
+          ideas: true
         }
       },
       subscriptions: {
@@ -179,7 +181,21 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
-
+        rooms: user.rooms.map((r)=> ({
+         ...r,
+         createdAt: r.createdAt.getTime(),
+         users: r.users.map((u)=> ({
+          ...u,
+          emailVerified: u.emailVerified?.getTime() ?? null,
+          createdAt: u.createdAt.getTime(),
+          updatedAt: u.updatedAt.getTime()
+         })),
+         ideas: r.ideas.map((i)=> ({
+          ...i,
+          createdAt: i.createdAt.getTime(),
+          updatedAt: i.updatedAt.getTime()
+         }))
+        })),
         subscriptions: user.subscriptions.map((s) => ({
           ...s,
           idea: {

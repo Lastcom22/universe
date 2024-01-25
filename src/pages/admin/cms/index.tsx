@@ -32,6 +32,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import SpeedDialIcon from '@mui/material/SpeedDialIcon';
 import SpeedDialAction from '@mui/material/SpeedDialAction';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 type prop = Page & {
   pageInfo?: (pageToLanguage & { language: Language })[];
@@ -43,6 +44,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
   const router = useRouter();
   const apiRef = useGridApiRef();
   const deleteMutation = api.pages.deletePage.useMutation();
+  const localeText = LangDataGrid();
 
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
@@ -243,6 +245,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
       <div className="h-full min-h-fit w-full rounded bg-white" style={{ height: 600, position: 'relative' }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={pages ?? []}
           columns={columns}
           initialState={initialState}

@@ -27,6 +27,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { Button } from '@mui/material';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 type abuseReport = AbuseReport & {
   User: User | null;
@@ -39,6 +40,7 @@ type abuseReport = AbuseReport & {
 const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
   const t = useTranslations('AdminConfig.ConfigAbuseReport');
   const router = useRouter();
+  const localeText = LangDataGrid();
 
   const reviewed = router.query.reviewed;
 
@@ -274,6 +276,7 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={fiterData ?? []}
           columns={columns}
           initialState={initialState}

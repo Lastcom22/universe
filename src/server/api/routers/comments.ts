@@ -30,6 +30,7 @@ export const commentRouter = createTRPCRouter({
       return ctx.prisma.comment.findMany({
         where: {
           active: true,
+          type: 'IDEA',
           createdAt: {
             gte: input?.gte,
             lte: input?.lte
@@ -150,7 +151,7 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
-        if (!input.isContribution) {
+        if (!input.isContribution || type === 'IDEA') {
           await tx.ideaToUser.upsert({
             create: {
               userId: userId,
@@ -169,7 +170,7 @@ export const commentRouter = createTRPCRouter({
           });
         }
 
-        if (idea.createdById !== ctx.session.user.id) {
+        if (idea.createdById !== ctx.session.user.id && type === 'IDEA') {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-comment-idea-user-profile', ideaId);
         }
         await createObjectLog({
@@ -192,7 +193,7 @@ export const commentRouter = createTRPCRouter({
           });
         }
 
-        if (input.type === 'REVISION') {
+        if (type === 'REVISION') {
           return comment;
         } else {
           const countComment = await tx.idea.update({

@@ -11,6 +11,7 @@ import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@
 import { type Karma } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { useRouter } from 'next/router';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const ConfigKarma = () => {
   const router = useRouter();
@@ -20,6 +21,7 @@ const ConfigKarma = () => {
   const initialState = useKeepGroupedColumnsHidden({
     apiRef
   });
+  const localeText = LangDataGrid();
   const redirect = (url: string) => () => {
     router.push(url).catch((err) => {
       console.error(err);
@@ -72,6 +74,7 @@ const ConfigKarma = () => {
       <div className="min-h-fit w-full bg-white sm:h-[500px] h-[600px]" >
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={rows ?? []}
           loading={karma.isLoading}
           columns={columns}

@@ -6,7 +6,7 @@ import { useState } from 'react';
 import parse from 'html-react-parser';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
-import type { RoomToLanguage, Language, IdeaToLanguage, Room, User, Contest } from '@prisma/client';
+import type { RoomToLanguage, Language, IdeaToLanguage, Room, User, Contest, Category } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useRouter } from 'next/router';
@@ -32,6 +32,7 @@ type roomFull = Room & {
   users: User[];
   contest: Contest[];
   ideas: FullIdea[];
+  categories: Category[];
 };
 
 const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages: Language[] } & WithNotificationProps) => {
@@ -170,6 +171,14 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                   <TableCell align="left">{t('secret')}</TableCell>
                   <TableCell align="left">
                     <Chip label={room.secret ? t('yes') : t('not')} color={room.secret ? 'primary' : 'default'} />{' '}
+                  </TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell align="left">{t('categories')}</TableCell>
+                  <TableCell align="left">
+                    {room.categories.map((c, i) => (
+                      <Chip className='mr-2' key={i} label={c.name} />
+                    ))}
                   </TableCell>
                 </TableRow>
                 <TableRow>

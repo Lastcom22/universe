@@ -28,7 +28,7 @@ const LanguageSelector = ({ user }: Props) => {
     }
   }, [languages, selectedLanguage])
 
-  console.log(user);
+
   const canSave = selectedLanguage !== user?.details?.language;
 
   const doSave = () => {

@@ -7,10 +7,8 @@ import { prisma } from '@/server/db';
 import { useTranslations } from 'next-intl';
 
 function Page({ success }: { success: boolean }) {
-	const t = useTranslations("ActivateUser")
-  return <>
-	{success ? t("successfully_activated") : t("error_activating")} 
-  </>;
+  const t = useTranslations('ActivateUser');
+  return <>{success ? t('successfully_activated') : t('error_activating')}</>;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -40,20 +38,21 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
-  let success = false
+  let success = false;
 
   if (!user.emailVerified) {
-	  const updatedUser = await prisma.user.update({
-		where: {
-			id: user.id
-		},
-		data: {
-			emailVerified: new Date()
-		}
-	  })
-	  if (updatedUser.emailVerified) {
-		success = true
-	  }
+    const updatedUser = await prisma.user.update({
+      where: {
+        id: user.id
+      },
+      data: {
+        emailVerified: new Date(),
+        confirmed: true
+      }
+    });
+    if (updatedUser.emailVerified) {
+      success = true;
+    }
   }
 
   return {

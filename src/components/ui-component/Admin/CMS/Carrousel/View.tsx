@@ -8,6 +8,7 @@ import React, { useState } from 'react';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import SlideshowIcon from '@mui/icons-material/Slideshow';
 import AddItem from './CreateItems/Create';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export type contentCarrousel = {
   id: string;
@@ -16,6 +17,7 @@ export type contentCarrousel = {
 const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content: { ids: contentCarrousel[] } }) => {
   const t = useTranslations('AdminConfig');
   const router = useRouter();
+  const localeText = LangDataGrid();
 
   const [create, setCreate] = useState<'SLIDE' | 'VIDEO' | undefined>();
   const ids = content.ids?.map((id) => id)
@@ -132,7 +134,7 @@ const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content
           {t('addVideo')}
         </Button>
       </div>
-      <DataGridPremium columns={columns} rows={data} />
+      <DataGridPremium columns={columns} localeText={localeText} pagination rows={data} />
     </div>
   );
 };

@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import React, { useState } from 'react';
 import AddItemCardWidget from './create/create';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export type contentTypeCardWidget = {
   id: string;
@@ -16,6 +17,7 @@ const CardWidgetViewItem = ({ widget, content, getLanguageId }: { widget: PageTo
   const t = useTranslations('AdminConfig');
   const router = useRouter();
   const langId = getLanguageId();
+  const localeText = LangDataGrid();
 
   const [create, setCreate] = useState<boolean>(false);
   const ids = content.ids?.map((id) => id)
@@ -111,7 +113,7 @@ const CardWidgetViewItem = ({ widget, content, getLanguageId }: { widget: PageTo
           {t('addCard')}
         </Button>
       </div>
-      <DataGridPremium columns={columns} rows={data} />
+      <DataGridPremium columns={columns} localeText={localeText} pagination rows={data} />
     </div>
     </>
    

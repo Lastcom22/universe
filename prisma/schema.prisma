@@ -206,6 +206,7 @@ model Idea {
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
   featured          Boolean              @default(false)
+  seenFirst         Boolean              @default(false)
   managedSimilar    managedSimilarIdeas[]
   reportDuplicate   Boolean              @default(false)
 

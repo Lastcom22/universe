@@ -8,11 +8,13 @@ import { DataGridPremium, type GridColDef, type GridValueGetterParams, GridActio
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import type { IdeaExtraField } from "@prisma/client";
 import Toolbar from '@/components/ui-component/Table/Toolbar';
+import LangDataGrid from "@/utils/lang-datagrid/langDataGrid";
 
 const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraFields: IdeaExtraField[] } & WithPermissionProps) => {
     const t = useTranslations("CreateEditExtraFields");
     const router = useRouter();
     const apiRef = useGridApiRef();
+    const localeText = LangDataGrid();
 
     const goToCreateIdeaExtraField = () => {
         router.push(`/admin/config/ideaExtraFields/create`).catch((err) => console.log(err))
@@ -87,6 +89,7 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
                     <div className="rounded bg-white p-5" style={{ height: 500 }}>
                         <DataGridPremium
                             apiRef={apiRef}
+                            localeText={localeText}
                             rows={ideasExtraFields ?? []}
                             columns={columns}
                             pagination
