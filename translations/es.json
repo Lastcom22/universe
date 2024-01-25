@@ -1860,7 +1860,7 @@
   },
   "Admin": {
     "role": "Rol",
-    "category": "Category",
+    "category": "Categoria",
     "ideas": {
       "ideas": "ideas",
       "published": "Publicadas",
@@ -1950,6 +1950,9 @@
     "id": "Id",
     "title": "Titulo",
     "createdBy": "Creado por",
+    "name":"Nombre",
+    "size": "Tamaño",
+    "type":"Tipo",
     "state": "Estado del ciclo de vida",
     "category": "Categoria",
     "createdAt": "Fecha de creación",

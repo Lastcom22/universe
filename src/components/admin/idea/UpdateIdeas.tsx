@@ -59,13 +59,13 @@ const AdminViewIdea = ({
       { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, filterable: false, pinnable: true },
       {
         field: 'name',
-        headerName: 'name',
+        headerName: t('name'),
         headerClassName: 'text-blue-500',
         width: 400,
       },
       {
         field: 'size',
-        headerName: 'Size',
+        headerName: t('size'),
         headerClassName: 'text-blue-500',
         width: 90,
         renderCell(params) {
@@ -75,7 +75,7 @@ const AdminViewIdea = ({
       },
       {
         field: 'type',
-        headerName: 'Type',
+        headerName: t('type'),
         headerClassName: 'text-blue-500',
         width: 100,
   
@@ -185,13 +185,14 @@ const AdminViewIdea = ({
               <CheckboxEntry namespace={'AdminIdeas'} label={'feature'} value={featured} editing={isUpdating} setData={(val) => setFeatured(val)} />
               <hr className=" " />
               <SelectEntry
+                namespace='AdminIdeas'
                 label={'category'}
                 options={categories.map((c) => ({ label: c.name, id: c.id }))}
                 value={category}
                 setData={(val) => setCategory(val)}
                 editing={isUpdating}
               />
-              <hr className=" " />
+              <hr className="AdminIdeas" />
               <TextEntry namespace={'AdminIdeas'} label={'createdAt'} value={formatter.format(new Date(idea.createdAt as unknown as number))} />
               <hr className=" " />
               <TextEntry namespace={'AdminIdeas'} label={'updatedAt'} value={formatter.format(new Date(idea.updatedAt as unknown as number))} />

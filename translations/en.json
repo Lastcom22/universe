@@ -1970,6 +1970,9 @@
   "AdminIdeas": {
     "id": "Id",
     "title": "Title",
+    "name":"Name",
+    "size": "Size",
+    "type":"Type",
     "createdBy": "Created By",
     "state": "Life cycle state",
     "category": "Category",
