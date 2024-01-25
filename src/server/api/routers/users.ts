@@ -3,7 +3,8 @@ import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
-
+import bcrypt from "bcrypt";
+import { RoleName } from '@prisma/client';
 
 const zRelatedFilter = {
   some: z
@@ -21,8 +22,6 @@ const zRelatedFilter = {
     })
     .optional()
 };
-
-const bcrypt = require('bcrypt');
 
 export const usersRouter = createTRPCRouter({
   getByIdeas: protectedProcedure.query(({ ctx }) => {
@@ -154,10 +153,17 @@ create: protectedProcedure
     z.object({
       email: z.string(),
       password: z.string(),
+      firstName: z.string().optional(),
+      firstLastName: z.string().optional(),
+      language: z.string(),
+      countryId: z.string(),
+      cityName: z.string(),
+      latitude: z.string(),
+      longitude: z.string()
     })
   )
   .query(async ({ ctx, input }) => {
-    // Check if a user with the provided email already exists
+    // Check if a user email already exists
     const existingUser = await ctx.prisma.user.findUnique({
       where: { email: input.email },
     });
@@ -166,16 +172,33 @@ create: protectedProcedure
       throw new Error('Email already in use');
     }
 
-    // Hash the password before storing it in the database
+    // Hash the password 
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(input.password, saltRounds);
+    const roleUser = await ctx.prisma.role.findFirst({ where: {name: RoleName.USER } })
+    const createCity = await ctx.prisma.cities.create({ 
+      data:{
+        name: input.cityName,
+        countryId: input.countryId,
+        latitude: input.latitude,
+        longitude: input.longitude
+      }
+     })
 
     // Create the new user with the 'user' role
     const newUser = await ctx.prisma.user.create({
       data: {
+
         email: input.email,
         password: hashedPassword,
-        role: 'user',
+        roleId: roleUser?.id,
+        details: { create: {
+          firstName: input.firstName || '',
+          firstLastName: input.firstLastName || '' ,
+          language: input.language,
+          cityId: createCity.id,
+        } }  
+
       },
     });
 
