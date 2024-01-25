@@ -1,4 +1,4 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const citiesRouter = createTRPCRouter({
@@ -19,6 +19,16 @@ export const citiesRouter = createTRPCRouter({
       },
     });
     }),
+
+  getCityByCountryIdPublic: publicProcedure.input(z.string()).query(({ ctx, input }) => {
+      return ctx.prisma.cities.findMany({
+        where: {
+          Countries: {
+            id: input,
+          },
+        },
+      });
+  }),
 
     getCityById: protectedProcedure.input(z.string()).query(({ ctx, input }) => {
       return ctx.prisma.cities.findFirst({

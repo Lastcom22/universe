@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import bcrypt from "bcrypt";
 import { RoleName } from '@prisma/client';
@@ -148,7 +148,7 @@ export const usersRouter = createTRPCRouter({
     });
   }),
 
-create: protectedProcedure
+create: publicProcedure
   .input(
     z.object({
       email: z.string(),
@@ -156,13 +156,15 @@ create: protectedProcedure
       firstName: z.string().optional(),
       firstLastName: z.string().optional(),
       language: z.string(),
-      countryId: z.string(),
-      cityName: z.string(),
-      latitude: z.string(),
-      longitude: z.string()
+      countryId: z.string().optional(),
+      cityName: z.string().optional(),
+      latitude: z.string().optional(),
+      longitude: z.string().optional(),
+      isCityNew: z.boolean().optional(),
+      cityId: z.string().optional()
     })
   )
-  .query(async ({ ctx, input }) => {
+  .mutation(async ({ ctx, input }) => {
     // Check if a user email already exists
     const existingUser = await ctx.prisma.user.findUnique({
       where: { email: input.email },
@@ -176,33 +178,53 @@ create: protectedProcedure
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(input.password, saltRounds);
     const roleUser = await ctx.prisma.role.findFirst({ where: {name: RoleName.USER } })
-    const createCity = await ctx.prisma.cities.create({ 
-      data:{
-        name: input.cityName,
-        countryId: input.countryId,
-        latitude: input.latitude,
-        longitude: input.longitude
-      }
-     })
+    
+    
+    if (input.isCityNew) {
+      const createCity = await ctx.prisma.cities.create({ 
+        data:{
+          name: input.cityName ?? '',
+          countryId: input.countryId,
+          latitude: input.latitude ?? '',
+          longitude: input.longitude ?? ''
+        }
+      })
 
-    // Create the new user with the 'user' role
-    const newUser = await ctx.prisma.user.create({
-      data: {
+      const newUser = await ctx.prisma.user.create({
+        data: {
+          email: input.email,
+          password: hashedPassword,
+          name: input.firstName,
+          roleId: roleUser?.id,
+          details: { create: {
+            firstName: input.firstName || '',
+            firstLastName: input.firstLastName || '' ,
+            language: input.language,
+            cityId: createCity.id
+          } }  
+        },
+      });
 
-        email: input.email,
-        password: hashedPassword,
-        roleId: roleUser?.id,
-        details: { create: {
-          firstName: input.firstName || '',
-          firstLastName: input.firstLastName || '' ,
-          language: input.language,
-          cityId: createCity.id,
-        } }  
+      return newUser;
+    } else {
+      const newUser = await ctx.prisma.user.create({
+        data: {
+          email: input.email,
+          password: hashedPassword,
+          name: input.firstName,
+          roleId: roleUser?.id,
+          details: { create: {
+            firstName: input.firstName || '',
+            firstLastName: input.firstLastName || '',
+            language: input.language,
+            cityId: input.cityId
+          } }  
+        },
+      });
 
-      },
-    });
+      return newUser
+    }
 
-    return newUser;
   }),
 
 
