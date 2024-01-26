@@ -11,6 +11,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   });
 
   notifications.map((not) => {
+    if(not.user.anonymous || not.user.isBlocked) return;
     doSendEmail({ subject: not.emailSubject, text: not.emailText, users: [not.user.email ?? ''] }).catch((err)=>console.log(err));
   });
 

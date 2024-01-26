@@ -806,8 +806,8 @@ export const usersRouter = createTRPCRouter({
       const usersInRawData = await ctx.prisma.user.findMany({
         include: {
           contests: {
-            where:{
-            active: true
+            where: {
+              active: true
             },
             include: {
               ideas: {
@@ -842,7 +842,7 @@ export const usersRouter = createTRPCRouter({
                   active: true,
                   NOT: {
                     ideaToContest: {
-                      some: {} 
+                      some: {}
                     }
                   },
                   createdAt: {
@@ -868,9 +868,9 @@ export const usersRouter = createTRPCRouter({
           }
         }
       });
-    
+
       const userExperts = usersInRawData.filter((user) => user.categories.length > 0);
-    
+
       return userExperts;
     }),
 
@@ -996,6 +996,49 @@ export const usersRouter = createTRPCRouter({
       });
     }),
 
+  anonymous: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        lasName: z.string(),
+        userName: z.string(),
+        name: z.string(),
+        email: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        const user = await tx.user.update({
+          where: {
+            id: input.id
+          },
+          data: {
+            email: input.email,
+            name: input.userName,
+            anonymous: true,
+            image: null
+          },
+          include: {
+            details: true
+          }
+        });
+
+        if (user?.details) {
+          await tx.userDetails.update({
+            where: {
+              userId: user?.id
+            },
+            data: {
+              firstLastName: input.lasName,
+              firstName: input.name,
+
+              secondLastName: null
+            }
+          });
+        }
+      });
+    }),
+
   update: protectedProcedure
     .input(
       z.object({
@@ -1018,7 +1061,7 @@ export const usersRouter = createTRPCRouter({
         anonymous: z.boolean().optional(),
         roleId: z.string().optional(),
         categories: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
-        contest: z.array(z.object({ id: z.string(), label: z.string() })).optional(), 
+        contest: z.array(z.object({ id: z.string(), label: z.string() })).optional(),
         details: z
           .object({
             firstName: z.string().optional(),
@@ -1077,13 +1120,13 @@ export const usersRouter = createTRPCRouter({
                   }
                 }
               : {}),
-              ...(contest
-                ? {
+            ...(contest
+              ? {
                   contests: {
-                      connect: contest.map((c) => ({ id: c.id }))
-                    }
+                    connect: contest.map((c) => ({ id: c.id }))
                   }
-                : {}),
+                }
+              : {}),
             ...(deleteCategory && deleteCategory?.length > 0
               ? {
                   categories: {
@@ -1093,15 +1136,15 @@ export const usersRouter = createTRPCRouter({
                   }
                 }
               : {}),
-              ...(deleteContest && deleteContest?.length > 0
-                ? {
-                    contests: {
-                      disconnect: deleteContest.map((c) => {
-                        return { id: c };
-                      })
-                    }
+            ...(deleteContest && deleteContest?.length > 0
+              ? {
+                  contests: {
+                    disconnect: deleteContest.map((c) => {
+                      return { id: c };
+                    })
                   }
-                : {})
+                }
+              : {})
           },
           where: {
             id

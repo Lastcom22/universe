@@ -64,21 +64,25 @@ const AdminViewUser = ({
   const router = useRouter();
   const pathname = usePathname();
   const update = api.users.update.useMutation();
+  const anonymous = api.users.anonymous.useMutation();
 
   const addPoints = api.users.addPoints.useMutation();
 
   const addKarmas = (type: string) => {
-    addPoints
-      .mutateAsync({
-        id: user.id,
-        type: type
-      })
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+    const confirm = window.confirm(t('dialogTitle'));
+    if (confirm) {
+      addPoints
+        .mutateAsync({
+          id: user.id,
+          type: type
+        })
+        .then(() => {
+          router.reload();
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   };
 
   const ActionDeleteCategory = useCallback(
@@ -102,31 +106,50 @@ const AdminViewUser = ({
   const roleOptions = useMemo(() => roles.map((role) => ({ id: role.id, label: role.name })), [roles]);
 
   const doBlock = (block = true) => {
-    update
-      .mutateAsync({
-        id: user.id,
-        isBlocked: block
-      })
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+    const confirm = window.confirm(t('dialogTitle'));
+    if (confirm) {
+      update
+        .mutateAsync({
+          id: user.id,
+          isBlocked: block
+        })
+        .then(() => {
+          router.reload();
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
+  };
+  const generateUniqueUsername = () => {
+    let uniqueId = '';
+    while (uniqueId.length < 20) {
+      uniqueId += Math.random().toString(36).substring(2);
+    }
+    return uniqueId;
   };
 
-  const doAnonymize = (anonymous = true) => {
-    update
-      .mutateAsync({
-        id: user.id,
-        anonymous
-      })
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.error(err);
-      });
+  const doAnonymize = () => {
+    const confirm = window.confirm(t('dialogTitle'));
+    if (confirm) {
+      const userUnique = generateUniqueUsername();
+      const userName = `user-${userUnique}`;
+      const email = `${userName}@ideas4all.com`;
+      anonymous
+        .mutateAsync({
+          id: user.id,
+          userName: userName,
+          email: email,
+          lasName: userUnique,
+          name: 'user'
+        })
+        .then(() => {
+          router.reload();
+        })
+        .catch((err) => {
+          console.error(err);
+        });
+    }
   };
   const save = () => {
     if (isAllowed) {
@@ -136,7 +159,7 @@ const AdminViewUser = ({
           ...data,
           roleId: data.roleId ?? '',
           deleteCategory: deleteCategory,
-          deleteContest: deleteContest,
+          deleteContest: deleteContest
         })
         .catch((err) => {
           console.error(err);
@@ -200,15 +223,9 @@ const AdminViewUser = ({
             {t('unblock')}
           </Button>
         )}
-        {!user.anonymous ? (
-          <Button className="border border-solid border-blue-500" onClick={() => doAnonymize()}>
-            {t('anonymize')}
-          </Button>
-        ) : (
-          <Button className="border border-solid border-blue-500" onClick={() => doAnonymize(false)}>
-            {t('unanonymize')}
-          </Button>
-        )}
+        <Button className="border border-solid border-blue-500" onClick={() => doAnonymize()}>
+          {t('anonymize')}
+        </Button>
         <Button
           className="border border-solid border-blue-500"
           onClick={() => {

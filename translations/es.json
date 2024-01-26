@@ -1900,6 +1900,7 @@
     "updatedAt": "Última modificación",
     "createdAt": "Fecha de creación",
     "edit": "Editar",
+    "dialogTitle": "¿Estás seguro de realizar esta acción?",
     "save": "Guardar cambios",
     "block": "Bloquear",
     "unblock": "Desbloquear",
