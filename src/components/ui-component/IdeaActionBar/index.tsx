@@ -15,6 +15,7 @@ import { faVolumeXmark } from '@fortawesome/free-solid-svg-icons';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
 
 const IdeaActionBar = ({
   idea,
@@ -100,8 +101,9 @@ const IdeaActionBar = ({
   return (
     <>
       <div className="fixed bottom-0 right-0 z-20 my-2 -mb-1 flex w-full flex-row justify-center bg-white p-3 max-sm:gap-3 sm:static sm:z-0 sm:mb-2 sm:justify-end sm:bg-transparent sm:p-0">
+       {IsAuthorizedEvaluate(idea) && (
         <Tooltip title={t('manage')}>
-          <Link href={'#'}>
+          <Link href={`/admin/expert-area?evaluate=${idea.id}`}>
             <ButtonCircle
               ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
               ideaViewClass={true}
@@ -110,6 +112,7 @@ const IdeaActionBar = ({
             />
           </Link>
         </Tooltip>
+       )}
         {(idea.authors.some((aut)=> aut.id === user?.id)) && (
           <Tooltip title={idea.status?.edit ? t('edit'): t('stateEdit')}>
             <Link href={`${idea.status?.edit ? `/ideas/${idea.id}/update` : '#'}`}>

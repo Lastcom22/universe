@@ -1916,6 +1916,7 @@
     "createdAt": "Created date",
     "edit": "Edit",
     "save": "Save changes",
+    "dialogTitle": "Are you sure you want to perform this action?",
     "block": "Block",
     "unblock": "Unblock",
     "anonymize": "Anonymize",
