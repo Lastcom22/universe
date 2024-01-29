@@ -33,6 +33,7 @@ import type {
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import AddItemLinkInfoRepository from './InfoLink';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -72,6 +73,7 @@ const UpdateItemLinkRepository = ({
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const openMenu = Boolean(anchorEl);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -103,7 +105,7 @@ const UpdateItemLinkRepository = ({
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -112,6 +114,12 @@ const UpdateItemLinkRepository = ({
       }, [] as SelectInput[]) ?? []
     );
   }, [languageData, languageIds]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const categories: SelectInput[] = useMemo(() => {
     return (
@@ -193,9 +201,13 @@ const UpdateItemLinkRepository = ({
     setAnchorEl(null);
   };
 
-  const create = api.pages.updateItemRepository.useMutation();
+  const update = api.pages.updateItemRepository.useMutation();
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>')) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
     let withImageSuccess = true;
     let imageUrl = '';
@@ -214,7 +226,7 @@ const UpdateItemLinkRepository = ({
         toDelete: deletedTags,
         toAdd: toAddTags.filter((tag) => !deletedTags.includes(tag))
       };
-      create
+      update
         .mutateAsync({
           id: item.id,
           listToDeleteTags: operationsTags.toDelete,
@@ -275,7 +287,7 @@ const UpdateItemLinkRepository = ({
   };
 
   const ITEM_HEIGHT = 48;
-  console.log(languageInputs);
+
   return (
     <>
       <ModalConfirmationDelete
@@ -287,6 +299,7 @@ const UpdateItemLinkRepository = ({
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('TitleLinkUpdate')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData

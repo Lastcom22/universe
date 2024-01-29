@@ -26,7 +26,7 @@ const DashboardGuard = ({ children }: GuardProps) => {
   if (status === 'loading' || typeof roles === 'undefined') {
     return <Loader />;
   }
-  if (status === 'unauthenticated') {
+  if (status === 'unauthenticated' || data?.user.isBlocked) {
     router.push('/login').catch((err) => {
 		console.error(err)
 	});

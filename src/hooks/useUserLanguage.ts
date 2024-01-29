@@ -4,7 +4,7 @@ import { useSession } from "next-auth/react";
 const useUserLanguage = () => {
 	const { data: session } = useSession();
     const { data: details } = api.userDetails.get.useQuery({ userId: session?.user.id ?? '' });
-    const { data: language } = api.language.getId.useQuery({ abbreviation: details?.language ?? 'EN'});
+    const { data: language } = api.language.getId.useQuery({ abbreviation: details?.language ?? 'ES'});
 
 	return [language, details?.language]
 }

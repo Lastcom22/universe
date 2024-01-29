@@ -33,6 +33,7 @@ import { type ContestLanguageInputInfo } from './ContestInfo';
 import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const UpdateContest = ({
   contest,
@@ -110,6 +111,7 @@ const UpdateContest = ({
   const [room, setRoom] = useState<string>(contest.roomId ?? '');
   const [visibility, setVisibility] = useState<string>(contest.visibility);
   const [privateIdeation, setPrivateIdeation] = useState<string>(contest.privateIdeation.toString());
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>(
@@ -137,6 +139,12 @@ const UpdateContest = ({
     setLanguageIds((prev) => [...prev, ...(contest?.contestInfo?.map((x) => x.languageId) ?? [])]);
   }, [contest]);
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   const languageOptions = useMemo(() => {
     return (
       languageData?.reduce((acc, elem) => {
@@ -151,6 +159,21 @@ const UpdateContest = ({
     let legalBaseUrl = '';
     let withImageSuccess = true;
     let withLegalBasesSuccess = true;
+
+    if (
+      visibility === '' ||
+      !startDate.current?.value ||
+      !endDate.current?.value ||
+      !languageInputs.every(
+        (langInput) =>
+          langInput.info.title !== undefined &&
+          (langInput.info.description !== undefined && langInput.info.description !== '<p><br></p>')
+      )
+    ) {
+      setOpenFlash(true);
+      setLoading(false);
+      return;
+    }
 
     if (image && image.length > 0) {
       imageUrl =
@@ -317,13 +340,12 @@ const UpdateContest = ({
 
   const isAllowed = checkPermission('update_contest');
 
-  console.log(startDate.current?.value)
-
   return (
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
+         {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           <ModalConfirmationDelete
             ref={dialogRef}
             open={open}

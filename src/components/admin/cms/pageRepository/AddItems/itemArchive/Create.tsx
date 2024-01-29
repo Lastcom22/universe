@@ -140,7 +140,7 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || file.length === 0) {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') || file.length === 0) {
       setOpenFlash(true);
       return;
     }

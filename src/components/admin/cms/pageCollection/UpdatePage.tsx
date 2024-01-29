@@ -26,6 +26,7 @@ import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import type { FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 import PageCollectionInfo from './InfoPageCollection';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -50,6 +51,7 @@ const PageCollectionUpdate = ({ getLanguageId, uploadFn, page }: { page: props }
   const [open, setOpen] = useState(false);
   const [imagen, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(page?.image ? [page.image] : [])]);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -79,7 +81,7 @@ const PageCollectionUpdate = ({ getLanguageId, uploadFn, page }: { page: props }
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...page?.pageInfo?.map((x) => x.languageId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -92,6 +94,12 @@ const PageCollectionUpdate = ({ getLanguageId, uploadFn, page }: { page: props }
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
@@ -135,6 +143,10 @@ const PageCollectionUpdate = ({ getLanguageId, uploadFn, page }: { page: props }
   const Update = api.pages.UpdatePage.useMutation();
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') || !slug) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
 
     let imageUrl = '';
@@ -230,6 +242,7 @@ const PageCollectionUpdate = ({ getLanguageId, uploadFn, page }: { page: props }
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updatePageCollection')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData

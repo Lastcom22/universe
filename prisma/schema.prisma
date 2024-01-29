@@ -106,7 +106,7 @@ model UserDetails {
   firstLastName  String?
   secondLastName String?
   userId         String  @unique
-  language       String  @default("en")
+  language       String  @default("es")
   user           User    @relation(fields: [userId], references: [id])
   bio            String?
   web            String?

@@ -44,7 +44,7 @@ const AddItemVideoInfo = ({
           manageValues({ langId: language.id, name: val });
         }}
         value={languageInfo?.info.name}
-        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         type="search"
       />
       <TitleRequired required title={t('menu-item-body')} />
@@ -54,19 +54,19 @@ const AddItemVideoInfo = ({
           manageValues({ langId: language.id, description: val });
         }}
         value={languageInfo?.info.description}
-        className="cursor-pointer border-2 bg-inherit "
+        className="cursor-pointer border bg-inherit "
       />
       <p className="text-right label-text-xs text-primary">{t('charactersMax')}</p>
 
       <InputText
-        title={'URL del enlace'}
+        title={'URL del Video'}
         required={true}
         id={`create-bag-title-${language.id}`}
         onChange={(val: string) => {
           manageValues({ langId: language.id, link: val });
         }}
         value={languageInfo?.info.link}
-        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         type="search"
       />
       <p className="text-right label-text-xs text-primary">{'La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ).'}</p>

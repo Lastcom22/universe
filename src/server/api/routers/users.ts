@@ -1016,7 +1016,8 @@ export const usersRouter = createTRPCRouter({
             email: input.email,
             name: input.userName,
             anonymous: true,
-            image: null
+            image: null,
+            isBlocked: true
           },
           include: {
             details: true

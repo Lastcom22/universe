@@ -21,6 +21,7 @@ declare module 'next-auth' {
       id: string;
       // ...other properties
       role: Role | null;
+      isBlocked: boolean;
     } & DefaultSession['user'];
   }
 
@@ -37,6 +38,13 @@ declare module 'next-auth' {
  */
 export const authOptions: NextAuthOptions = {
   callbacks: {
+    async signIn(user) {
+      const userInDB = await prisma.user.findUnique({ where: { id: user.user.id } });
+      if (userInDB && userInDB.isBlocked) {
+        return false;
+      }
+      return true;
+    },
     jwt({ token, user }) {
       if (user) {
         token.role = user.role;
@@ -48,6 +56,7 @@ export const authOptions: NextAuthOptions = {
         const dbUser = await prisma.user.findUniqueOrThrow({where: {id: user.id}, include: {role: true}})
         session.user.id = user.id;
         session.user.role =  dbUser.role;
+        session.user.isBlocked = dbUser.isBlocked ?? false;
       }
       return session;
     }

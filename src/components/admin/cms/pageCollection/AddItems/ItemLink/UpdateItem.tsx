@@ -21,6 +21,7 @@ import type{ Language, PageCollectionItemAttachment, PageItemToTranslation, Page
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import AddItemLinkInfo from './infoLink';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -47,6 +48,7 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(item?.image ? [item.image] : [])]);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const openMenu = Boolean(anchorEl);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const languageId = getLanguageId();
 
@@ -61,7 +63,7 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -70,6 +72,13 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
       }, [] as SelectInput[]) ?? []
     );
   }, [languageData, languageIds]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
@@ -118,6 +127,10 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
   const update = api.pages.updateItemCollection.useMutation();
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>')) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true)
     let imageUrl = '';
     let withImageSuccess = true;
@@ -203,6 +216,7 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
             textButton={t('modalDelete.textButton')}
           />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('update_link')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -295,7 +309,6 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
 
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name || !languageInputs[0]?.info.description}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

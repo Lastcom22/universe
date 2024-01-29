@@ -22,6 +22,7 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PageRepositoryCategory, PageRepositoryItem, PageRepositoryItemCategory, tagsItems } from '@prisma/client';
 import AddItemArchiveRepoitoryInfo from './infoArchiveItem';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -44,6 +45,7 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const [loading, setLoading] = useState(false);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [showInScialNetwoks, setShowInScialNetwoks] = useState(item.socialNetworks)
 
@@ -67,7 +69,7 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
       }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
 
   const categories: SelectInput[] = useMemo(() => {
     return (
@@ -79,6 +81,12 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
       }, [] as SelectInput[]) ?? []
     );
   }, [categoryData]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const optionsTags = useMemo(() => {
     return tagData?.map((option) => option.name) ?? [];
@@ -150,6 +158,10 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>')) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true)
     let withAttachments = true;
 
@@ -211,6 +223,7 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('editItemRepositoryArchive')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
