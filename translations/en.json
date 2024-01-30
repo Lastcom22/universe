@@ -369,7 +369,7 @@
     "addCard": "Add Card",
     "cardWidget": {
       "flashMessage": {
-        "title": "Your idea cannot be published. Please check all required fields!"
+        "title": "Your card cannot be published. Please check all required fields!"
       },
       "create": "Create Card",
       "position": "Position",
@@ -388,6 +388,9 @@
       "textButton": "Confirm"
     },
     "UpdateCarrousel": {
+      "flashMessage": {
+        "title": "Your element cannot be modified. Please check all required fields!"
+      },
       "updateSlide": "Update Slide",
       "updateVideo": "Update Video",
       "position": "Position",
@@ -404,7 +407,7 @@
     },
     "CreateCarrousel": {
       "flashMessage": {
-        "title": "Your idea cannot be published. Please check all required fields!"
+        "title": "Your element cannot be published. Please check all required fields!"
       },
       "createVideo": "Create Video",
       "createSlide": "Create Slide",

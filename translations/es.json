@@ -148,6 +148,9 @@
     "edit": "Editar",
     "addCard": "Añadir Tarjeta",
     "cardWidget": {
+      "flashMessage": {
+        "title": "No puede ser publicado. ¡Por favor revise todos los campos requeridos!"
+      },
       "create": "Crear Tarjeta",
       "position": "Posición",
       "imagen": "Imagen",
@@ -164,8 +167,10 @@
       "messageDialog": "¿Estás seguro de que quieres eliminar la imagen?",
       "textButton": "Confirmar"
     },
-
     "UpdateCarrousel": {
+      "flashMessage": {
+        "title": "No puede ser modificado. ¡Por favor revise todos los campos requeridos!"
+      },
       "updateSlide": "Actualizar Diapositiva",
       "updateVideo": "Actualizar Video",
       "position": "Posición",
@@ -181,6 +186,9 @@
       "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
     },
     "CreateCarrousel": {
+      "flashMessage": {
+        "title": "No puede ser creado. ¡Por favor revise todos los campos requeridos!"
+      },
       "createVideo": "Crear Video",
       "createSlide": "Crear Diapositiva",
       "position": "Posición",
