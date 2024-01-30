@@ -1,13 +1,8 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable prefer-const */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { type AutocompleteRenderInputParams } from '@mui/material';
 import {
   InputLabel,
   Tab,
@@ -22,8 +17,6 @@ import {
   Checkbox
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-import FormControl from '@mui/material/FormControl';
-import Select, { type SelectChangeEvent } from '@mui/material/Select';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
 import { TextField } from '@mui/material';
@@ -37,6 +30,7 @@ import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import { type dataWidgetCard } from '@/pages/admin/config/cardWidget/[id]/update';
 import AddItemInfo from './info';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -50,6 +44,7 @@ type LanguageInputInfo = {
 
 const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWidgetCard } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.cardWidget');
+  const [openFlash, setOpenFlash] = useState(false);
 
   const router = useRouter();
   const dialogRef = useRef();
@@ -81,7 +76,13 @@ const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWid
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
+  const [languageIds, setLanguageIds] = useState<string[]>([...data.translations.map((x)=> x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -154,6 +155,10 @@ const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWid
   const Update = api.cardWidget.Update.useMutation();
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.titleLink || !input?.info.link || input?.info.description === '<p><br></p>')) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
     let withImageSuccess = true;
     let imageUrl = '';
@@ -236,6 +241,7 @@ const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWid
         textButton={t('textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updateTitle')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -327,7 +333,6 @@ const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWid
 
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

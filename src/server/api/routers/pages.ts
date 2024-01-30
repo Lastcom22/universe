@@ -852,7 +852,7 @@ export const pageRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const updatedItem = {
-        image: input.image,
+        ...(input.image ? { image: input.image } : {}),
         position: input.position,
         type: input.type,
         openNewPage: input.openNewPage,
@@ -946,7 +946,7 @@ export const pageRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const updatedItem = {
-        image: input.image,
+        ...(input.image ? { image: input.image } : {}),
         position: input.position,
         type: input.type,
         tags: {

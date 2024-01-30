@@ -25,6 +25,7 @@ import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmation
 import PageDirectoryInfo from './InfoPageDirectory';
 import type { ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import type { FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -59,6 +60,7 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
 
   const [menuShow, setMenuShow] = useState<boolean>(page.menu ?? false);
   const [emailShow, setEmailShow] = useState<boolean>(page.email ?? false);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const languageId = getLanguageId();
 
@@ -73,7 +75,7 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...page?.pageInfo?.map((x) => x.languageId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -86,6 +88,12 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
@@ -129,6 +137,11 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
   const Update = api.pages.UpdatePage.useMutation();
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || !slug) {
+      setOpenFlash(true);
+      return;
+    }
+
     setLoading(true);
 
     let imageUrl = '';
@@ -215,6 +228,7 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updatePageDirectory')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData

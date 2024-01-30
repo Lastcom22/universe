@@ -25,6 +25,7 @@ import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmation
 import PageRepositoryInfo from './infoPageRepository';
 import type { ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import type { FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -49,6 +50,7 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
   const [open, setOpen] = useState(false);
   const [imagen, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(page?.image ? [page.image] : [])]);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [value, setValue] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -71,7 +73,13 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
+  const [languageIds, setLanguageIds] = useState<string[]>([...page?.pageInfo?.map((x) => x.languageId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -127,6 +135,10 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
   const Update = api.pages.UpdatePage.useMutation();
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') || !slug) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
 
     let imageUrl = '';
@@ -214,6 +226,7 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updateRepository')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -304,7 +317,6 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
 
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name || !languageInputs[0]?.info.description}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

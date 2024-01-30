@@ -52,7 +52,7 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
             <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green iguana" className="object-cover" />
           </div>
           <CardContent className="z-10">
-            <Typography gutterBottom variant="h6" component="div">
+            <Typography gutterBottom variant="h6" component="div" className='line-clamp-3 overflow-hidden'>
               {parse(info?.title ?? '')}
             </Typography>
           </CardContent>
@@ -82,7 +82,7 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
         </DialogContent>
 
         <DialogActions>
-          <Button autoFocus onClick={handleClose}>
+          <Button className='text-secondary' autoFocus onClick={handleClose}>
             close
           </Button>
         </DialogActions>

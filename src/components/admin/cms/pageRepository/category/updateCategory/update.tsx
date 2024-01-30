@@ -9,8 +9,9 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import type { SelectInput } from '@/components/ui-component/SelectWithTitle';
-import CategoryInfoUpdate from './infoCategoryUpdate';
 import type { categoryRepositoryTranslation } from '@/pages/admin/cms/edit/[id]/categories/[idCategory]/update';
+import CategoryInfo from '../infoCategory';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -24,6 +25,7 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
   const [loading, setLoading] = useState(false);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [value, setValue] = useState(0);
 
@@ -43,6 +45,12 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
         };
       }) ?? ([] as LanguageInputInfo[])
   );
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
 
@@ -97,6 +105,10 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
   };
 
   const doCreate = () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name)) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true)
     Update
       .mutateAsync({
@@ -116,6 +128,7 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('titleCategory')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -167,7 +180,7 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
             return (
               <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                 <InputLabel>{lang.name}</InputLabel>
-                <CategoryInfoUpdate
+                <CategoryInfo
                   language={lang}
                   manageValues={manageLanguageInputs}
                   languageInfo={languageInputs.find((x) => x.languageId === lang.id)}

@@ -148,6 +148,9 @@
     "edit": "Editar",
     "addCard": "Añadir Tarjeta",
     "cardWidget": {
+      "flashMessage": {
+        "title": "No puede ser publicado. ¡Por favor revise todos los campos requeridos!"
+      },
       "create": "Crear Tarjeta",
       "position": "Posición",
       "imagen": "Imagen",
@@ -164,8 +167,10 @@
       "messageDialog": "¿Estás seguro de que quieres eliminar la imagen?",
       "textButton": "Confirmar"
     },
-
     "UpdateCarrousel": {
+      "flashMessage": {
+        "title": "No puede ser modificado. ¡Por favor revise todos los campos requeridos!"
+      },
       "updateSlide": "Actualizar Diapositiva",
       "updateVideo": "Actualizar Video",
       "position": "Posición",
@@ -181,6 +186,9 @@
       "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
     },
     "CreateCarrousel": {
+      "flashMessage": {
+        "title": "No puede ser creado. ¡Por favor revise todos los campos requeridos!"
+      },
       "createVideo": "Crear Video",
       "createSlide": "Crear Diapositiva",
       "position": "Posición",
@@ -540,6 +548,9 @@
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido a la idea"
+    },
+    "flashMessage": {
+      "title": "Por favor revise todos los campos requeridos!"
     },
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
@@ -1052,7 +1063,7 @@
       "description": "El idioma seleccionado será añadido al concurso"
     },
     "flashMessage": {
-      "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
+      "title": "Tu concurso no puede ser publicado. ¡Por favor revise todos los campos requeridos!"
     },
     "create_contest": "Crear un concurso",
     "modalDelete": {
@@ -1111,7 +1122,7 @@
       }
     },
     "visibilityStatus": {
-      "Button": "Privado",
+      "button": "Privado",
       "title": "Privacidad",
       "rooms": "Explorar salas"
     },
@@ -1270,6 +1281,9 @@
     "title": "Roles"
   },
   "Room": {
+    "flashMessage": {
+      "title": "Por favor revise todos los campos requeridos!!"
+    },
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido a la sala"
@@ -1620,7 +1634,7 @@
     "remove_repository_item_remove": "Borrar",
     "page_directoryAndCollection": {
       "flashMessage": {
-        "title": "Porfavor revise todos los campos requeridos"
+        "title": "Por favor revise todos los campos requeridos"
       },
       "updateRepository": "Editar pagina repositorio",
       "addFile": "Agregar Archivo",
@@ -2018,6 +2032,9 @@
     }
   },
   "AdminCategories": {
+    "flashMessage": {
+      "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
+    },
     "name":"Nombre",
     "edit": "Editar",
     "add": "Añadir",

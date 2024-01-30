@@ -5,10 +5,11 @@ import { Checkbox, FormControlLabel, InputAdornment, TextField } from '@mui/mate
 import { useTranslations } from 'next-intl';
 import { CircularProgress} from '@mui/material';
 import { useRouter } from 'next/router';
-import React, { useState, type BaseSyntheticEvent } from 'react';
+import React, { useState, type BaseSyntheticEvent, useMemo } from 'react';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCategories');
@@ -20,10 +21,21 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
   const [image, setImage] = useState<File[]>([]);
   const [title, setTitle] = useState('');
   const [color, setColor] = useState('');
+  const [openFlash, setOpenFlash] = useState(false);
 
   const saveFn = api.category.create.useMutation();
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   const doSave = async () => {
+    if(!title || !color || image.length === 0){
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
@@ -75,6 +87,7 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
     <>
       <div className="flex justify-center items-center w-full">
         <div className="flex h-full flex-col min-h-fit sm:gap-4 bg-white py-12 px-5 sm:w-1/3 justify-center">
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           <TextField
             id="outlined-basic"
             value={title}

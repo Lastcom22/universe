@@ -369,7 +369,7 @@
     "addCard": "Add Card",
     "cardWidget": {
       "flashMessage": {
-        "title": "Your idea cannot be published. Please check all required fields!"
+        "title": "Your card cannot be published. Please check all required fields!"
       },
       "create": "Create Card",
       "position": "Position",
@@ -388,6 +388,9 @@
       "textButton": "Confirm"
     },
     "UpdateCarrousel": {
+      "flashMessage": {
+        "title": "Your element cannot be modified. Please check all required fields!"
+      },
       "updateSlide": "Update Slide",
       "updateVideo": "Update Video",
       "position": "Position",
@@ -404,7 +407,7 @@
     },
     "CreateCarrousel": {
       "flashMessage": {
-        "title": "Your idea cannot be published. Please check all required fields!"
+        "title": "Your element cannot be published. Please check all required fields!"
       },
       "createVideo": "Create Video",
       "createSlide": "Create Slide",
@@ -770,6 +773,9 @@
       "title": "Select language to be added",
       "description": "Selected language will be added to the idea"
     },
+    "flashMessage": {
+      "title": "The action cannot be performed. Please review all required fields!"
+    },
     "select_category": "Select category",
     "send_idea": "Update an idea",
     "save_draft": "Save Draft",
@@ -1066,7 +1072,7 @@
       "description": "Selected language will be added to the contest"
     },
     "flashMessage": {
-      "title": "Your idea cannot be published. Please check all required fields!"
+      "title": "Your constest cannot be published. Please check all required fields!"
     },
     "create_contest": "Create a contest",
     "modalDelete": {
@@ -1279,9 +1285,10 @@
   "IndexRole": {
     "title": "Roles"
   },
+
   "Room": {
     "flashMessage": {
-      "title": "Your idea cannot be published. Please check all required fields!"
+      "title": "Your room cannot be published. Please check all required fields!"
     },
     "newLanguage": {
       "title": "Select language to be added",
@@ -2039,6 +2046,9 @@
     }
   },
   "AdminCategories": {
+    "flashMessage": {
+      "title": "The action cannot be performed. Please review all required fields!"
+    },
     "name":"Name",
     "edit": "Edit",
     "add": "Add",

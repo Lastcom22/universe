@@ -15,13 +15,13 @@ export type GuardProps = {
  * @param {PropTypes.node} children children element/node
  */
 const AuthGuard = ({ children }: GuardProps) => {
-  const { status } = useSession();
+  const { status, data } = useSession();
   const router = useRouter();
 
   if (status === 'loading') {
     return <Loader />;
   }
-  if (status === 'unauthenticated') {
+  if (status === 'unauthenticated' || data?.user.isBlocked) {
     router.push('/login').catch((err) => {
       console.error(err);
     });

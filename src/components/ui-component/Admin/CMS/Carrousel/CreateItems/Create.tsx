@@ -5,10 +5,9 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { type AutocompleteRenderInputParams } from '@mui/material';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import FormControl from '@mui/material/FormControl';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
@@ -19,10 +18,9 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
-import React, { useState, useEffect, useMemo, useCallback, type BaseSyntheticEvent, type SyntheticEvent } from 'react';
+import React, { useState, useEffect, useMemo, type BaseSyntheticEvent } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import AddItemInfo from './info';
 import type { PageToWidget } from '@prisma/client';
 import { type contentCarrousel } from '../View';
@@ -308,7 +306,7 @@ const AddItem = ({
           >
             {type === 'VIDEO' ? t('addVideo') : t('addSlide')}
           </Button>
-          <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
+          <Button className="border border-solid border-blue-500" onClick={() => router.reload()}>
             {t('cancel')}
           </Button>
         </div>

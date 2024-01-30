@@ -25,6 +25,7 @@ import type{ dataCarrousel } from '@/pages/admin/config/cms_carousels/[id]/updat
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import AddItemInfo from './info';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -45,6 +46,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
   const [open, setOpen] = useState(false);
 
   const [loading, setLoading] = useState(false);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(data?.image ? [data.image] : [])]);
   const [imagen, setImage] = useState<File[]>([]);
@@ -69,7 +71,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...data.translations.map((x)=> x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -82,6 +84,12 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   function manageLanguageInputs({
     langId,
@@ -136,6 +144,10 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
   const Update = api.carrousel.Update.useMutation();
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || (!input?.info.description && !input?.info.link))) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true)
     let withImageSuccess = true;
     let imageUrl = '';
@@ -220,6 +232,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
             textButton={t('textButton')}
           />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={data.type === 'VIDEO' ? t('updateVideo') : t('updateSlide')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -318,7 +331,6 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
         </FormControl>
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

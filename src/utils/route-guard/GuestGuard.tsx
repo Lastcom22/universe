@@ -12,10 +12,10 @@ export type GuardProps = {
  * @param {ReactPropTypes.node} children children element/node
  */
 const GuestGuard = ({children}: GuardProps) => {
-	const { status } = useSession();
+	const { status,data } = useSession();
 	const router = useRouter();
 
-	if (status === 'authenticated') {
+	if (status === 'authenticated' && !data.user.isBlocked) {
 		router.push("/").catch((err) => {
 			console.error(err)
 		});
