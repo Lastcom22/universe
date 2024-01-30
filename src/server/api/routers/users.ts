@@ -227,6 +227,48 @@ create: publicProcedure
 
   }),
 
+changePassword: publicProcedure
+  .input(
+    z.object({
+      userId: z.string(),
+      currentPassword: z.string(),
+      newPassword: z.string(),
+    })
+  )
+  .mutation(async ({ ctx, input }) => {
+    // Check if the user exists
+    const user = await ctx.prisma.user.findUnique({
+      where: { id: input.userId },
+    });
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    // Verify current password
+    const isCurrentPasswordValid = await bcrypt.compare(
+      input.currentPassword,
+      user.password
+    );
+
+    if (!isCurrentPasswordValid) {
+      throw new Error('Current password is incorrect');
+    }
+
+    // Hash the new password
+    const saltRounds = 10;
+    const hashedNewPassword = await bcrypt.hash(input.newPassword, saltRounds);
+
+    // Update the user's password
+    const updatedUser = await ctx.prisma.user.update({
+      where: { id: input.userId },
+      data: {
+        password: hashedNewPassword,
+      },
+    });
+
+    return updatedUser;
+  }),
 
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.user.findUniqueOrThrow({
