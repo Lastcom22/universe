@@ -69,6 +69,7 @@
     "profile_image": "Imagen de perfil"
   },
   "Header": {
+    "innovacion": "innovacion",
     "menu": {
       "explore": "Explorar Ideas",
       "concursos": "Concursos",

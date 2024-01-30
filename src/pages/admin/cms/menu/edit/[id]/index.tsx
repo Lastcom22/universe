@@ -10,8 +10,9 @@ import { CmsMenuItemType } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React, { useState, type ReactElement } from 'react';
+import React, { useState, type ReactElement, useMemo } from 'react';
 import Admin from '../../..';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const EditMenuItem = ({
   id,
@@ -39,8 +40,19 @@ const EditMenuItem = ({
   const [type, setType] = useState<string | undefined>(menuItem.type === CmsMenuItemType.MENU_ITEM ? "0" : "1");
   const [parent, setParent] = useState<string | undefined>(menuItem.parentId ?? undefined);
   const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
+  const [openFlash, setOpenFlash] = useState(false);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const handleClick = () => {
+    if (Object.keys(translations).filter((cl) => translations[cl]).length === 0 || !url || !title) {
+      setOpenFlash(true);
+      return;
+    }
     update
       .mutateAsync({
         id,
@@ -60,6 +72,9 @@ const EditMenuItem = ({
 
   return (
     <div className="flex h-full flex-col justify-start gap-6  bg-white p-10 rounded">
+      {openFlash && (
+          <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
+        )}
       <div className="flex gap-2">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />

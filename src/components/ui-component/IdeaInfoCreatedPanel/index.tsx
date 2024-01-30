@@ -15,7 +15,7 @@ const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
       <div className="flex flex-col p-2">
         {idea.authors.map((user) => {
           return (
-            <>
+            <div key={user.id}>
             <Link href={`../../users/${user.id}/view`}>
             <div key={user.id} className="flex flex-row max-sm:flex-wrap hover:shadow-md">
                 <div className="m-1
@@ -26,7 +26,7 @@ const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
               </div>
             </Link>
               
-            </>
+            </div>
           );
         })}
       </div>

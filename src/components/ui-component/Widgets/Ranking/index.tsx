@@ -39,7 +39,7 @@ const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.Jso
 
   return (
     <>
-      <h3 className="mt-6">{t('SeccionRanking')}</h3>
+      <h3 className="mt-6 max-sm:mx-5">{t('SeccionRanking')}</h3>
       <Divider />
       <div className="my-10 flex flex-wrap max-sm:flex-col pr-3">
         {content.desc === 'manual'
@@ -54,7 +54,7 @@ const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.Jso
               </div>
             ))}
       </div>
-      {user?.length && user?.length > 1 && <div className='flex justify-end'><Button iconRight={faArrowRight as IconProp} classButton='justify-end' label={t('seeUser')} onClick={handelClick} /> </div> }
+      {user?.length && user?.length > 1 && <div className='flex justify-end max-sm:mx-5'><Button iconRight={faArrowRight as IconProp} classButton='justify-end' label={t('seeUser')} onClick={handelClick} /> </div> }
     </>
   );
 };

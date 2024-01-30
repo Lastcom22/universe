@@ -74,7 +74,11 @@ export const contestRouter = createTRPCRouter({
                     },
                     ideaToContest: {
                       include: {
-                        contest: true
+                        contest: {
+                          include: {
+                            contestInfo: true
+                          }
+                        }
                       }
                     }
                   }
@@ -130,7 +134,11 @@ export const contestRouter = createTRPCRouter({
                 },
                 ideaToContest: {
                   include: {
-                    contest: true
+                    contest: {
+                      include: {
+                        contestInfo: true
+                      }
+                    }
                   }
                 }
               }

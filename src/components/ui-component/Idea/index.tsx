@@ -17,7 +17,8 @@ import type {
   IdeaExtraField,
   AbuseReport,
   Complaints,
-  Contest
+  Contest,
+  ContestToLanguage
 } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
@@ -49,7 +50,7 @@ export type IdeaView = Idea & {
   tags: IdeaTag[];
   managedSimilar?: managedSimilarIdeas & { user: User }[];
   userInteractions: IdeaToUser[];
-  ideaToContest: (IdeaToContest & {contest: Contest})[];
+  ideaToContest: (IdeaToContest & {contest: Contest & {contestInfo: ContestToLanguage[]}})[];
   valueExtraField: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
   lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
   mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea & { ideaInfo: IdeaToLanguage[] } })[];

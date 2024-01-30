@@ -47,7 +47,11 @@ export const roomRouter = createTRPCRouter({
                 },
                 ideaToContest: {
                   include: {
-                    contest: true
+                    contest: {
+                      include: {
+                        contestInfo: true
+                      }
+                    }
                   }
                 },
                 ideaInfo: true
@@ -261,7 +265,11 @@ export const roomRouter = createTRPCRouter({
             },
             ideaToContest: {
               include: {
-                contest: true
+                contest: {
+                  include: {
+                    contestInfo: true
+                  }
+                }
               }
             },
             ideaInfo: true

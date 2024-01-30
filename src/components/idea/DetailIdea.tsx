@@ -26,7 +26,6 @@ const DetailIdea = () => {
 
   const {data: userMe } = api.users.me.useQuery();
 
-
   const idIdea = router.query.id as string;
 
   const { data: ideaData, isLoading, refetch } = api.ideas.get.useQuery({ id: idIdea });
