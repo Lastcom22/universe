@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
+import bcrypt from "bcrypt";
+import { RoleName } from '@prisma/client';
 
 const zRelatedFilter = {
   some: z
@@ -147,6 +149,133 @@ export const usersRouter = createTRPCRouter({
       }
     });
   }),
+
+create: publicProcedure
+  .input(
+    z.object({
+      email: z.string(),
+      password: z.string(),
+      firstName: z.string().optional(),
+      firstLastName: z.string().optional(),
+      language: z.string(),
+      countryId: z.string().optional(),
+      cityName: z.string().optional(),
+      latitude: z.string().optional(),
+      longitude: z.string().optional(),
+      isCityNew: z.boolean().optional(),
+      cityId: z.string().optional()
+    })
+  )
+  .mutation(async ({ ctx, input }) => {
+    // Check if a user email already exists
+    const existingUser = await ctx.prisma.user.findUnique({
+      where: { email: input.email },
+    });
+
+    if (existingUser) {
+      throw new Error('Email already in use');
+    }
+
+    // Hash the password 
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(input.password, saltRounds);
+    const roleUser = await ctx.prisma.role.findFirst({ where: {name: RoleName.USER } })
+    
+    
+    if (input.isCityNew) {
+      const createCity = await ctx.prisma.cities.create({ 
+        data:{
+          name: input.cityName ?? '',
+          countryId: input.countryId,
+          latitude: input.latitude ?? '',
+          longitude: input.longitude ?? ''
+        }
+      })
+
+      const newUser = await ctx.prisma.user.create({
+        data: {
+          email: input.email,
+          password: hashedPassword,
+          name: input.firstName,
+          roleId: roleUser?.id,
+          details: { create: {
+            firstName: input.firstName || '',
+            firstLastName: input.firstLastName || '' ,
+            language: input.language,
+            cityId: createCity.id
+          } }  
+        },
+      });
+
+      return newUser;
+    } else {
+      const newUser = await ctx.prisma.user.create({
+        data: {
+          email: input.email,
+          password: hashedPassword,
+          name: input.firstName,
+          roleId: roleUser?.id,
+          details: { create: {
+            firstName: input.firstName || '',
+            firstLastName: input.firstLastName || '',
+            language: input.language,
+            cityId: input.cityId
+          } }  
+        },
+      });
+
+      return newUser
+    }
+
+  }),
+
+changePassword: publicProcedure
+  .input(
+    z.object({
+      userId: z.string(),
+      currentPassword: z.string(),
+      newPassword: z.string(),
+    })
+  )
+  .mutation(async ({ ctx, input }) => {
+    // Check if the user exists
+    const user = await ctx.prisma.user.findUnique({
+      where: { id: input.userId },
+    });
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    // Verify current password only if user is not null
+    if (user.password !== null) {
+      const isCurrentPasswordValid = await bcrypt.compare(
+        input.currentPassword,
+        user.password
+      );
+
+      if (!isCurrentPasswordValid) {
+        throw new Error('Current password is incorrect');
+      }
+    } else {
+      throw new Error('User password is null'); // Handle this case appropriately
+    }
+
+    // Hash the new password
+    const saltRounds = 10;
+    const hashedNewPassword = await bcrypt.hash(input.newPassword, saltRounds);
+
+    // Update the user's password
+    const updatedUser = await ctx.prisma.user.update({
+      where: { id: input.userId },
+      data: {
+        password: hashedNewPassword,
+      },
+    });
+
+    return updatedUser;
+  }),
+
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.user.findUniqueOrThrow({
       where: {

@@ -44,6 +44,10 @@ model User {
   id               String             @id @default(cuid())
   name             String?
   email            String?            @unique
+  password         String?
+
+  passwordUpdatedAt DateTime?
+  
   emailVerified    DateTime?
   image            String?
   roleId           String?

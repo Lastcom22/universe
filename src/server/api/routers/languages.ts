@@ -1,14 +1,23 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const languageRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
+  getAll: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.language.findMany({
       where: {
         active: true
       }
     });
   }),
+
+  getAllPublic: publicProcedure.query(({ ctx }) => {
+    return ctx.prisma.language.findMany({
+      where: {
+        active: true
+      }
+    });
+  }),
+
   getAllFromTable: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.language.findMany({
       orderBy: [
@@ -21,9 +30,10 @@ export const languageRouter = createTRPCRouter({
       ],
     });
   }),
-  getId: protectedProcedure.input(z.object({ abbreviation: z.string() })).query(({ ctx, input }) => {
+  getId: publicProcedure.input(z.object({ abbreviation: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.language.findUniqueOrThrow({ where: { abbreviation: input.abbreviation.toUpperCase() } }).then((val) => val.id);
   }),
+  
   create: protectedProcedure
     .input(
       z.object({

@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import InputText from '@/components/ui-component/InputText';
 import { useState, useEffect } from 'react';
@@ -8,16 +10,28 @@ import type { Countries } from '@prisma/client';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
+import { fetchNewCityData } from '@/utils/geocode/apiService';
+import { useRouter } from 'next/router';
+
+type dataCity = {
+  formattedAddress: string,
+  latitude: number,
+  longitude: number
+}
+
 
 const Register = () => {
   const t = useTranslations('Login.sign_up');
 
-  const { data: dataCountries } = api.countries.getAll.useQuery() as {
+  const router = useRouter();
+
+  const createUser = api.users.create.useMutation()
+
+  const { data: dataCountries } = api.countries.getAllPublic.useQuery() as {
     data: Countries[] | null;
   };
 
   const [NameCountry, setNameCountry] = useState<string | null>('');
-  const [cityValue, setCityValue] = useState<string | null>('');
   const [nameCity, setNameCity] = useState<null | string>(null);
 
   const [formValues, setFormValues] = useState({
@@ -31,6 +45,8 @@ const Register = () => {
     lang: ''
   });
 
+  console.log(formValues)
+
   const [errors, setErrors] = useState({
     email: '',
     password: '',
@@ -42,9 +58,39 @@ const Register = () => {
     lang: ''
   });
   const [selectedLanguage, setSelectedLanguage] = useState<string>('');
-  const { data: languages } = api.language.getAll.useQuery();
+  const { data: languages } = api.language.getAllPublic.useQuery();
 
-  const { data: cities } = api.cities.getCityByCountryId.useQuery(formValues.country ?? '');
+  const { data: cities } = api.cities.getCityByCountryIdPublic.useQuery(formValues.country ?? '');
+
+  const [newCity, setNewCity] = useState<null | string>(null);
+
+  const toSaveUser = async () => { 
+    if (newCity) {
+      const newData = await fetchNewCityData(newCity, NameCountry) as dataCity;
+
+      createUser.mutateAsync({
+        email: formValues.email,
+        password: formValues.password, 
+        firstName: formValues.name,
+        firstLastName: formValues.lastName,
+        language: selectedLanguage        ,
+        countryId: formValues.country,
+        cityName: newData.formattedAddress,
+        latitude: newData.latitude.toString(),
+        longitude: newData.longitude.toString(),
+        isCityNew: true
+      }).then(() => router.reload()).catch((e) => console.log(e) )
+    } else {
+      createUser.mutateAsync({
+        email: formValues.email,
+        password: formValues.password, 
+        firstName: formValues.name,
+        firstLastName: formValues.lastName,
+        language: selectedLanguage,
+        cityId: formValues.city
+      }).then(() => router.reload()).catch((e) => console.log(e) )
+    }
+   };
 
   useEffect(() => {
     if (selectedLanguage === '' && languages) {
@@ -58,8 +104,7 @@ const Register = () => {
 
   const updateCountry = (event: React.SyntheticEvent, newValue: Countries | null) => {
     setFormValues({ ...formValues, country: newValue?.id ?? '' });
-    setNameCountry(newValue?.name ?? '');
-    setCityValue('');
+    setNameCountry(newValue?.name ?? '')
   };
 
   const updateCity = (event: React.SyntheticEvent, value: string) => {
@@ -67,10 +112,12 @@ const Register = () => {
     if (selectedCity) {
       setFormValues({ ...formValues, city: selectedCity.id ?? '' });
       setNameCity(null);
+    } else {
+      setNewCity(value);
     }
   };
 
-  console.log(dataCountries, errors, setErrors, NameCountry, nameCity);
+    console.log(dataCountries, errors, setErrors, NameCountry, nameCity); 
 
   return (
     <div className="mt-10 flex w-1/2 items-center justify-center">
@@ -112,6 +159,7 @@ const Register = () => {
             id={'user-name-inpt'}
             title={t('name')}
             type={'text'}
+            name='name'
             onChange={onChangeValue}
             defaultValue={formValues.name}
           />
@@ -120,6 +168,8 @@ const Register = () => {
             id={'user-lastName-inpt'}
             title={t('lastname')}
             type={'text'}
+            onChange={onChangeValue}
+            name='lastName'
             defaultValue={formValues.lastName}
           />
           <TitleRequired id="user-country-inpt" title={t('country')} required />
@@ -135,18 +185,17 @@ const Register = () => {
                 {option.name} ({option.code})
               </Box>
             )}
-            renderInput={(params) => <TextField {...params} InputProps={{ style: { height: '35px' } }} />}
+            renderInput={(params) => <TextField {...params} label={t('labelCountry')} />}
           />
           <TitleRequired id="user-country-inpt" title={t('city')} required />
           <Autocomplete
-            id="country-select-demo"
-            value={cityValue}
+            id="city-select-demo"
             options={cities?.map((options) => options.name) ?? []}
             freeSolo
-            sx={{ mb: 2 }}
+            sx={{ mb: 5 }}
             onInputChange={updateCity}
             autoHighlight
-            renderInput={(params) => <TextField {...params} InputProps={{ style: { height: '35px' } }} />}
+            renderInput={(params) => <TextField {...params} />}
           />
           <TitleRequired id="user-language-inpt" title={t('lang')} required />
           <TextField
@@ -188,7 +237,7 @@ const Register = () => {
             {t('consentPart4')}
           </p>
 
-          <Button classButton="text-white w-full my-3" label={t('register')} onClick={() => console.log('save')} />
+          <Button classButton="text-white w-full my-3" label={t('register')} onClick={toSaveUser} />
           <Divider className="mt-3" />
           <div className="flex justify-between p-3 bg-gray-100">
             <p className='font-bold'>{t('login')}</p>
