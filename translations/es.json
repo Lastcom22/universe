@@ -795,6 +795,12 @@
     },
 
     "ViewQualityOfIdeas": {
+      "day":"dia",
+      "month":"mes",
+      "year":"año",
+      "ROILatent": "ROI Latente acumulado por",
+      "ROIImplantado": "ROI implantado acumulado por",
+      "titleRoi":"Retorno de la inversión",
       "voted": "Votos",
       "comments": "Comentarios",
       "EvaluateStageRefining": "... en etapa de refinado",

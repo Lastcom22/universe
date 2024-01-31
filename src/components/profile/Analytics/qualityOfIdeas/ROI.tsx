@@ -1,18 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { Line } from 'react-chartjs-2';
 import { Chart as ChartJS, registerables } from 'chart.js';
-import type { Idea, LifeCycle } from "@prisma/client";
+import { api } from '@/utils/api';
+import { useTranslations } from 'next-intl';
 
 ChartJS.register(...registerables);
 
-interface ReturnOfInvestmentProps {
-  ideas: (Idea & {status: LifeCycle})[];
-}
-
-const ReturnOfInvestment: React.FC<ReturnOfInvestmentProps> = ({ ideas }) => {
+const ReturnOfInvestment = () => {
+  const t = useTranslations('Analytics.ViewQualityOfIdeas');
   const [dataImplanted, setDataImplanted] = useState<number[]>([]);
   const [dataLatente, setDataLatente] = useState<number[]>([]);
   const [labels, setLabels] = useState<string[]>([]);
+  const [interval, setInterval] = useState<string>('day');
+
+  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAll.useQuery();
+
+  const [ideas] = isLoadingIdeasAll ? [[], 0] : ideasAll ?? [[], 0];
 
   useEffect(() => {
     const dataImplanted: number[] = [];
@@ -20,39 +23,61 @@ const ReturnOfInvestment: React.FC<ReturnOfInvestmentProps> = ({ ideas }) => {
     let acumuladoImplanted = 0;
     let acumuladoLatente = 0;
   
-    ideas.forEach((idea) => {
-      const fecha = new Date(idea.createdAt);
-  
-      // Convertir ROI a tipo numérico
-      const roiNumeric = parseFloat(idea.ROI);
-  
-      if (!isNaN(roiNumeric)) {
-        const mes = fecha.getMonth() + 1; // Ajusta para obtener el rango de 1 a 12
-  
-        if (idea.status.name.includes('implanted')) {
-          acumuladoImplanted += roiNumeric;
-          dataImplanted[mes] = (dataImplanted[mes] || 0) + acumuladoImplanted;
-        } else {
-          acumuladoLatente += roiNumeric;
-          dataLatente[mes] = (dataLatente[mes] || 0) + acumuladoLatente;
+    const startDate = new Date('2024-01-01');
+    const currentDate = new Date();
+    currentDate.setDate(currentDate.getDate() + 1);
+
+    const timeDiff = currentDate.getTime() - startDate.getTime();
+
+    let interval: 'day' | 'month' | 'year';
+    if (timeDiff < 33 * 24 * 60 * 60 * 1000) {
+      interval = 'day';
+    } else if (timeDiff < 3000 * 24 * 60 * 60 * 1000) {
+      interval = 'month';
+    } else {
+      interval = 'year';
+    }
+    setInterval(interval)
+    
+    const labels: string[] = [];
+    
+    let date = startDate;
+    while (date <= currentDate) {
+      labels.push(getFormattedDate(date));
+    
+      const ideasOnDate = ideas.filter((idea) => {
+        const ideaDate = new Date(idea.createdAt);
+        if (interval === 'month') {
+          return isSameMonth(ideaDate, date) && idea.ROI;
+        } else if (interval === 'year') {
+          return isSameYear(ideaDate, date) && idea.ROI;
+        }else {
+          return isSameDay(ideaDate, date) && idea.ROI;
         }
-      }
-    });
+      });
+    
+      ideasOnDate.forEach((idea) => {
+        const roiNumeric = parseFloat(idea.ROI ?? '');
+    
+        if (!isNaN(roiNumeric)) {
+          if (idea.status.name.toLowerCase().includes('implantado') || idea.status.name.toLowerCase().includes('implantato') || idea.status.name.toLowerCase().includes('implanted')) {
+            acumuladoImplanted += roiNumeric;
+          } else {
+            acumuladoLatente += roiNumeric;
+          }
+        }
+      });
+    
+      dataImplanted.push(acumuladoImplanted);
+      dataLatente.push(acumuladoLatente);
+    
+      date = getNextDate(date, interval);
+    }
   
+    setLabels(labels);
     setDataImplanted(dataImplanted);
     setDataLatente(dataLatente);
-  
-    // Genera un rango de fechas entre startDate y endDate
-    const startDate = new Date('2023-01-01');
-    const endDate = new Date();
-    const dateRange = getDateRange(startDate, endDate);
-  
-    // Formatea las fechas para mostrar solo los meses
-    setLabels(dateRange.map(date => getFormattedMonth(date)));
-  
   }, [ideas]);
-
-  console.log(dataImplanted)
   
 
   const optionsRoi = {
@@ -69,16 +94,16 @@ const ReturnOfInvestment: React.FC<ReturnOfInvestmentProps> = ({ ideas }) => {
     labels: labels,
     datasets: [
       {
-        label: `ROI Latente acumulado por mes`,
+        label: `${t('ROILatent')} ${t(interval)}`,
         data: dataLatente,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)',
       },
       {
-        label: `ROI Estado 1 acumulado por mes`,
+        label: `${t('ROIImplantado')} ${t(interval)}`,
         data: dataImplanted,
-        fill: false,
+        fill: true,
         backgroundColor: 'rgba(255, 99, 132, 0.2)',
         borderColor: 'rgba(255, 99, 132, 1)',
       },
@@ -93,23 +118,57 @@ const ReturnOfInvestment: React.FC<ReturnOfInvestmentProps> = ({ ideas }) => {
   );
 };
 
+
+
 export default ReturnOfInvestment;
 
-// Función para obtener un rango de fechas entre startDate y endDate
-function getDateRange(startDate: Date, endDate: Date): Date[] {
-  const dateRange: Date[] = [];
-  let currentDate = startDate;
-
-  while (currentDate <= endDate) {
-    dateRange.push(new Date(currentDate));
-    currentDate.setMonth(currentDate.getMonth() + 1);
-  }
-
-  return dateRange;
-}
-
-// Función para formatear una fecha a 'Mes Año'
-function getFormattedMonth(date: Date): string {
-  const options = { month: 'long', year: 'numeric' };
+// Función para formatear una fecha a 'YYYY-MM-DD'
+function getFormattedDate(date: Date): string {
+  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
   return date.toLocaleDateString(undefined, options);
 }
+
+function isSameDay(date1: Date, date2: Date): boolean {
+  return (
+    date1.getFullYear() === date2.getFullYear() &&
+    date1.getMonth() === date2.getMonth() &&
+    date1.getDate() === date2.getDate()
+  );
+}
+function isSameMonth(date1: Date, date2: Date): boolean {
+  return (
+    date1.getFullYear() === date2.getFullYear() &&
+    date1.getMonth() === date2.getMonth()
+  );
+}
+
+function isSameYear(date1: Date, date2: Date): boolean {
+  return (
+    date1.getFullYear() === date2.getFullYear()
+  );
+}
+
+function getNextDate(date: Date, interval: 'day' | 'week' | 'month' | 'year'): Date {
+  const newDate = new Date(date);
+
+  switch (interval) {
+    case 'day':
+      newDate.setDate(newDate.getDate() + 1);
+      break;
+    case 'week':
+      newDate.setDate(newDate.getDate() + 7);
+      break;
+    case 'month':
+      newDate.setMonth(newDate.getMonth() + 1);
+      break;
+    case 'year':
+      newDate.setFullYear(newDate.getFullYear() + 1);
+      break;
+    default:
+      break;
+  }
+
+  return newDate;
+}
+
+

@@ -9,6 +9,7 @@ import Loader from '@/components/ui-component/Loader';
 import Button from '@/components/ui-component/Button';
 import { useSession } from 'next-auth/react';
 import { type FullIdea } from './RevisionModal';
+import { getPercentage } from '@/pages/admin/config/expertArea/[id]/edit';
 
 const ViabilityTab = ({
   idea,
@@ -100,7 +101,8 @@ const ViabilityTab = ({
     return <>{t('no_active_form')}</>;
   }
 
-  console.log(comment);
+  const total = form!.questions.reduce((acc, item) => acc + item.weight, 0);
+  const elems = form!.questions.length;
 
   return (
     <div>
@@ -110,7 +112,7 @@ const ViabilityTab = ({
           return (
             <div key={q.id} className={'flex-1'}>
               <FormControl>
-                <FormLabel>{q.name}</FormLabel>
+              <FormLabel>{q.name}: {q.weight} ({getPercentage(q.weight, total, elems)})</FormLabel>
                 <RadioGroup
                   className="text-xs"
                   value={viabilityOptions[q.id] ?? ''}

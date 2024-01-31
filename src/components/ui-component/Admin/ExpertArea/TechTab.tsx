@@ -19,6 +19,7 @@ import Loader from '@/components/ui-component/Loader';
 import Button from '@/components/ui-component/Button';
 import { useSession } from 'next-auth/react';
 import { type FullIdea } from './RevisionModal';
+import { getPercentage } from '@/pages/admin/config/expertArea/[id]/edit';
 
 const TechTab = ({
   idea,
@@ -110,6 +111,9 @@ const TechTab = ({
     return <>{t('no_active_form')}</>;
   }
 
+  const total = form!.questions.reduce((acc, item) => acc + item.weight, 0);
+  const elems = form!.questions.length;
+
   return (
     <div>
       <h2>{form!.name}</h2>
@@ -118,7 +122,7 @@ const TechTab = ({
           return (
             <div key={q.id} className={'flex-1'}>
               <FormControl>
-                <FormLabel>{q.name}</FormLabel>
+                <FormLabel>{q.name}: {q.weight} ({getPercentage(q.weight, total, elems)})</FormLabel>
                 <RadioGroup
                   value={techOptions[q.id] ?? ''}
                   onChange={(ev, val) => {

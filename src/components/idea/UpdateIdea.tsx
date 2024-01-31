@@ -428,7 +428,6 @@ const UpdateIdea = ({
               />
               <SelectWithTitle
                 title={t('category.title')}
-                label={t('category.description')}
                 required={true}
                 ref={categoryName}
                 className="rounded-md border-2 px-4 focus:outline-none"

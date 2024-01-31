@@ -287,7 +287,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       <TagsToIdea rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}/>
 
       <Divider />
-      <ReturnOfInvestment ideas={ideas} />
+      <ReturnOfInvestment />
     </div>
   );
 };
