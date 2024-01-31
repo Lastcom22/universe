@@ -245,14 +245,18 @@ changePassword: publicProcedure
       throw new Error('User not found');
     }
 
-    // Verify current password
-    const isCurrentPasswordValid = await bcrypt.compare(
-      input.currentPassword,
-      user.password
-    );
+    // Verify current password only if user is not null
+    if (user.password !== null) {
+      const isCurrentPasswordValid = await bcrypt.compare(
+        input.currentPassword,
+        user.password
+      );
 
-    if (!isCurrentPasswordValid) {
-      throw new Error('Current password is incorrect');
+      if (!isCurrentPasswordValid) {
+        throw new Error('Current password is incorrect');
+      }
+    } else {
+      throw new Error('User password is null'); // Handle this case appropriately
     }
 
     // Hash the new password
