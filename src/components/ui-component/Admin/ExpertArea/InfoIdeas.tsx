@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import { Typography, Button } from '@mui/material';
 import { type FullIdea } from './RevisionModal';
 import { useTranslations } from 'next-intl';
@@ -6,7 +6,7 @@ import parse from 'html-react-parser';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faDownload, faFile } from '@fortawesome/free-solid-svg-icons';
 
 const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
@@ -41,7 +41,10 @@ const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
           <Typography className="p-2 text-sm" variant="subtitle1">
             <b>{t('Authors')}: </b>
             {idea?.authors?.map((author, index) => (
-              <span key={index}>{author.name}</span>
+              <span key={index}>
+                {author.name}
+                {index < idea.authors.length - 1 && ' - '}
+              </span>
             ))}
           </Typography>
         </div>
@@ -58,22 +61,28 @@ const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
         </div>
       </div>
       {idea.attachments?.length !== 0 && (
-          <div className="mt-20">
-            <div className='flex gap-3 max-sm:flex-col'>
+        <div className="mt-20">
+          <div className="flex gap-3 max-sm:flex-col">
             {idea.attachments.map((attachment, index: number) => {
               return (
-                <div key={index} className="rounded border bg-white p-3 text-sm text-gray-500 shadow-md mb-4">
-                  <FontAwesomeIcon icon={hovered === index ? faDownload as IconProp : faFile as IconProp} className="pr-2" />
-                  <Link href={attachment.path} target="_blank" rel="noopener noreferrer" className="hover:text-secondary" onMouseEnter={() => setHovered(index)} onMouseLeave={() => setHovered(-1)}>
-                   {attachment.name}
+                <div key={index} className="mb-4 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
+                  <FontAwesomeIcon icon={hovered === index ? (faDownload as IconProp) : (faFile as IconProp)} className="pr-2" />
+                  <Link
+                    href={attachment.path}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-secondary"
+                    onMouseEnter={() => setHovered(index)}
+                    onMouseLeave={() => setHovered(-1)}
+                  >
+                    {attachment.name}
                   </Link>
                 </div>
               );
             })}
-            </div>
-           
           </div>
-        )}
+        </div>
+      )}
       <div className="mb-3 flex justify-end">
         <Link href={`/ideas/${idea.id}/view`} target="_blank">
           <Button className="text-sm capitalize" variant="outlined">
