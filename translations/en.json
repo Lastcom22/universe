@@ -69,6 +69,7 @@
     "profile_image": "Profile image"
   },
   "Header": {
+    "innovacion": "innovacion",
     "menu": {
       "explore": "Explore Ideas",
       "concursos": "Contests",
@@ -318,6 +319,12 @@
       }
     },
     "ViewQualityOfIdeas": {
+      "day":"day",
+      "month":"month",
+      "year":"year",
+      "ROILatent": "Cumulative Latent ROI by",
+      "ROIImplantado": "Implemented ROI accumulated by",
+      "titleRoi":"Return of investment",
       "voted": "Voted",
       "comments":"Comments",
       "nullIdeaTag": "There are no ideas with tags in this period",

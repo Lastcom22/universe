@@ -6,25 +6,28 @@ import { useState, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
-import { useRouter } from 'next/router';
 import CommentView, { type CommentIdeaView } from '@/components/ui-component/CommentView';
 import ContributionView from '@/components/ui-component/ContributionView';
 import { useSession } from 'next-auth/react';
 import { useInView } from 'react-intersection-observer';
 import CircularProgress from '@mui/material/CircularProgress';
-
 import * as React from 'react';
 import FormCommentContribution from '@/components/ui-component/IdeaComment/formCommentContribution';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import ViewCommentExpert from '../CommentView/commentExpert';
+import { useRouter } from 'next/router';
 
 const TAKE = 3;
 
 const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
   const [value, setValue] = useState('1');
+  const router = useRouter();
   const [isPosting, setIsPosting] = useState(false);
   const [offset, setOffset] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMoreComments, setHasMoreComments] = useState(true);
+
   const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[]; contributions: CommentIdeaView[] }>({
     comments: [],
     contributions: []
@@ -33,14 +36,13 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const { ref, inView } = useInView({
     threshold: 0.7
   });
-  const router = useRouter();
   const { data } = useSession();
   const user = data?.user;
   const contributionFormRef = useRef<HTMLFormElement>(null);
   const commentFormRef = useRef<HTMLFormElement>(null);
 
   const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
-  
+
   const createComment = api.comment.create.useMutation();
 
   useEffect(() => {
@@ -49,7 +51,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
     }
     const [comments, count] = commentsData;
     setCount(count);
-
+  
     const newParsed = comments.reduce(
       (acc, comment: CommentIdeaView) => {
         return {
@@ -66,10 +68,21 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   }, [commentsData]);
 
   useEffect(() => {
-    if (inView) {
+    if (!isLoading && inView && hasMoreComments) {
+      setLoadingMore(true);
       setOffset((oft) => oft + TAKE);
     }
-  }, [inView]);
+  }, [inView, isLoading, hasMoreComments]);
+  
+  useEffect(() => {
+    if (!isLoading && loadingMore) {
+      setLoadingMore(false);
+
+      if (commentsData && commentsData[0].length < TAKE) {
+        setHasMoreComments(false);
+      }
+    }
+  }, [isLoading, loadingMore, commentsData]);
 
   const handleChange = (event: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
@@ -107,8 +120,6 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   };
 
   const countComments = idea.lifeCycleHistoric.filter((item) => item.comment).length;
-
-
 
   return (
     <>
@@ -165,23 +176,18 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
               </h2>
             </div>
           )}
-          <div>
-            {idea.lifeCycleHistoric.map((comment, i) => {
-              console.log(comment);
-              if (comment.comment) {
-                return (
-                  <ViewCommentExpert
-                    key={`comment-${i}`}
-                    body={comment.comment ?? ''}
-                    userName={comment.user.name ?? ''}
-                    idUser={comment.user.id ?? ''}
-                  />
-                );
-              }
-            })}
-            <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
-            <div ref={ref} />
-          </div>
+          {idea.lifeCycleHistoric.map((comment, i) => {
+            if (comment.comment) {
+              return (
+                <ViewCommentExpert
+                  key={`comment-${i}`}
+                  body={comment.comment ?? ''}
+                  userName={comment.user.name ?? ''}
+                  idUser={comment.user.id ?? ''}
+                />
+              );
+            }
+          })}
         </>
       )}
       <div>

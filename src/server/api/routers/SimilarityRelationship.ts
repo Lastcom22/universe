@@ -115,7 +115,11 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
               },
               ideaToContest: {
                 include: {
-                  contest: true
+                  contest: {
+                    include:{
+                      contestInfo: true
+                    }
+                  }
                 }
               },
               createdBy: true,
@@ -152,7 +156,11 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
               },
               ideaToContest: {
                 include: {
-                  contest: true
+                  contest: {
+                    include:{
+                      contestInfo: true
+                    }
+                  }
                 }
               },
               createdBy: true,

@@ -1,11 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import { Chart as ChartJS, registerables } from 'chart.js';
-import { Doughnut, Line } from 'react-chartjs-2';
+import { Doughnut } from 'react-chartjs-2';
 import TechnicalEvaluation from './TechnicalEvaluation';
 import { CircularProgress, Divider } from '@mui/material';
 import { api } from '@/utils/api';
-import type { Comment } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { type PropsAnalytic } from '../ParticipationAndTalent/TalentIndividual';
 import { useMemo } from 'react';
@@ -13,10 +12,7 @@ import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnaly
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 import TagsToIdea from './TagsToIdea';
 import SectionEvaluationViability from './SectionEvaluationViability';
-
-interface GroupedComments {
-  [key: string]: Comment[];
-}
+import ReturnOfInvestment from './ROI';
 
 const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ViewQualityOfIdeas');
@@ -158,125 +154,15 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     ]
   };
 
-  const DateEnd = new Date();
-  const DateStart = new Date();
-  DateStart.setMonth(DateStart.getMonth() - 1);
 
-  const timeDiff = DateEnd.getTime() - DateStart.getTime();
-
-  const { data: commentsData, isLoading: commentsIsLoading } = api.comment.getAll.useQuery();
-
-  if (commentsIsLoading || isLoadingIdeasAll) {
+  if (isLoadingIdeasAll) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
       </div>
     );
   }
-
-  let interval;
-  if (timeDiff < 33 * 24 * 60 * 60 * 1000) {
-    interval = 'day';
-  } else if (timeDiff < 365 * 24 * 60 * 60 * 1000) {
-    interval = 'week';
-  } else {
-    interval = 'month';
-  }
-
-  function groupCommentsByInterval(comments: Comment[], interval: string) {
-    const groupedComments: GroupedComments = {};
-
-    const startDate = new Date(DateStart); // Fecha de inicio
-    const endDate = new Date(DateEnd); // Fecha de fin
-    const currentDate = new Date(startDate);
-
-    let key: string | undefined; // Especificamos que key puede ser una cadena o undefined
-
-    // ...
-
-    while (currentDate <= endDate) {
-      if (interval === 'day') {
-        const isoString = currentDate.toISOString();
-        if (isoString) {
-          key = isoString.split('T')[0];
-        }
-      } else if (interval === 'week') {
-        const weekStart = new Date(currentDate);
-        weekStart.setDate(currentDate.getDate() - currentDate.getDay()); // Inicio de la semana
-        const isoString = weekStart.toISOString();
-        if (isoString) {
-          key = isoString.split('T')[0];
-        }
-      } else {
-        const isoString = currentDate.toISOString();
-        if (isoString) {
-          key = isoString.split('-').slice(0, 2).join('-');
-        }
-      }
-
-      if (key !== undefined) {
-        if (!groupedComments[key]) {
-          groupedComments[key] = [];
-        }
-      }
-
-      currentDate.setDate(currentDate.getDate() + 1); // Avanzar al siguiente día
-    }
-    comments.forEach((comment) => {
-      const create = new Date(comment.createdAt);
-
-      let key: string | undefined;
-      if (interval === 'day') {
-        key = create.toISOString().split('T')[0];
-      } else if (interval === 'week') {
-        const weekStart = new Date(create);
-        weekStart.setDate(create.getDate() - create.getDay());
-        key = weekStart.toISOString().split('T')[0];
-      } else {
-        key = create.toISOString().split('-').slice(0, 2).join('-');
-      }
-
-      if (key !== undefined) {
-        groupedComments[key]?.push(comment);
-      }
-    });
-
-    return groupedComments;
-  }
-  // @ts-ignore
-  const groupedComments = groupCommentsByInterval(commentsData, interval);
-
-  const labels = Object.keys(groupedComments);
-  const dataValues = labels.map((label) => groupedComments[label]?.length || 0);
-
-  const optionsRoi = {
-    responsive: true,
-    scales: {
-      y: {
-        beginAtZero: true,
-        precision: 0
-      }
-    }
-  };
-  const dataRoi = {
-    labels: labels,
-    datasets: [
-      {
-        label: `ROI Latente acumulado por ${interval}`,
-        data: dataValues,
-        fill: true,
-        backgroundColor: 'rgba(75,192,192,0.2)',
-        borderColor: 'rgba(75,192,192,1)'
-      },
-      {
-        label: `ROI Implementadas acumulado por ${interval}`,
-        data: [0],
-        fill: false,
-        backgroundColor: 'rgba(255, 99, 132, 0.2)',
-        borderColor: 'rgba(255, 99, 132, 1)'
-      }
-    ]
-  };
+ 
 
   const FormatDataChartjs = (EvaluationsData: ({ techAverage: number; FormatFromUser?: number } | undefined)[]) => {
     const formatFromUserNumber = EvaluationsIdeas[0]?.FormatFromUser || 0;
@@ -401,10 +287,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       <TagsToIdea rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}/>
 
       <Divider />
-      <div className="my-9">
-        <h3>{t('ReturnOfInvestment')} (€)</h3>
-        <Line options={{ ...optionsRoi }} data={dataRoi} />
-      </div>
+      <ReturnOfInvestment />
     </div>
   );
 };

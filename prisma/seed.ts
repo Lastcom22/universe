@@ -604,10 +604,6 @@ async function main() {
         label: 'slideVideo'
       },
       {
-        name: 'Jumbotron',
-        label: 'Jumbotron'
-      },
-      {
         name: 'Last Ideas',
         label: 'lastIdeas'
       },
@@ -642,10 +638,6 @@ async function main() {
       {
         name: 'Cards',
         label: 'cards'
-      },
-      {
-        name: 'Approved Ideas',
-        label: 'approvedIdeas'
       }
     ]
   });

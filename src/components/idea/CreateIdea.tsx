@@ -335,10 +335,8 @@ const CreateIdea = ({
                 onChange={onImageUpload}
                 inputProps={{ multiple: false, accept: ['image/*'] }}
               />
-
               <SelectWithTitle
                 title={t('category.title')}
-                label={t('category.description')}
                 required={true}
                 onChange={(val) => setCategory(val)}
                 className="rounded-md border-2 px-4 focus:outline-none"

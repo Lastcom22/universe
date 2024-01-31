@@ -111,6 +111,9 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
     <>....</>;
   }
 
+  const commentsEmpty = dataValues?.every((value) => value === 0);
+  const votedEmpty = dataValuesVoted?.every((value) => value === 0);
+
   return (
     <div className="my-9">
       <h3>{t('titleCollaboration')}</h3>
@@ -128,7 +131,7 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
         <CardGeneral counter={historicVoted.length ?? 0} icon={false} title={t('titleCard7')} />
       </div>
       <div className="mt-14">
-        {dataValues?.every((value) => value === 0) ? (
+        {commentsEmpty && votedEmpty ? (
           <>
             <Image
               alt={'error'}

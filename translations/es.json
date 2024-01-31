@@ -69,6 +69,7 @@
     "profile_image": "Imagen de perfil"
   },
   "Header": {
+    "innovacion": "innovacion",
     "menu": {
       "explore": "Explorar Ideas",
       "concursos": "Concursos",
@@ -794,6 +795,12 @@
     },
 
     "ViewQualityOfIdeas": {
+      "day":"dia",
+      "month":"mes",
+      "year":"año",
+      "ROILatent": "ROI Latente acumulado por",
+      "ROIImplantado": "ROI implantado acumulado por",
+      "titleRoi":"Retorno de la inversión",
       "voted": "Votos",
       "comments": "Comentarios",
       "EvaluateStageRefining": "... en etapa de refinado",

@@ -26,11 +26,11 @@ const IdeaImplantadaWidget = () => {
 
   return (
     <div className='mb-6'>
-      <h3 className="mt-6">{t('IdeaImplantada')}</h3>
+      <h3 className="mt-6 max-sm:mx-2">{t('IdeaImplantada')}</h3>
       <Divider />
-      <div className="w-full grid grid-cols-1 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0 gap-x-4 gap-y-12">
+      <div className="w-full grid grid-cols-1 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0 gap-y-12">
         {ideas
-          ?.filter((idea) => idea.status.name === 'Implantada')
+          ?.filter((idea) => idea.status.name.toLowerCase().includes('implantado') || idea.status.name.toLowerCase().includes('implantato') || idea.status.name.toLowerCase().includes('implanted'))
           .map((idea) => (
             <div key={idea.id} className="m-3">
               <IdeaComponent idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />
