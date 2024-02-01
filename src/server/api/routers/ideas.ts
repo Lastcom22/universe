@@ -298,7 +298,7 @@ export const ideasRouter = createTRPCRouter({
           }
         });
     }),
-  getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(async({ ctx, input }) => {
+  getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
 
     const userMe = await ctx.prisma.user.findUniqueOrThrow({
@@ -309,7 +309,7 @@ export const ideasRouter = createTRPCRouter({
         categories: true,
         contests: true,
         role: true
-      },
+      }
     });
 
     const ideaEvaluate = await ctx.prisma.idea.findUniqueOrThrow({
@@ -430,11 +430,10 @@ export const ideasRouter = createTRPCRouter({
     );
 
     if (isExpertCategory || isExpertContest || userMe.role?.name === RoleName.ADMIN) {
-      return ideaEvaluate
-    }else {
-      return null
+      return ideaEvaluate;
+    } else {
+      return null;
     }
-
   }),
   getIdeasOutActivity: protectedProcedure
     .input(
@@ -787,156 +786,157 @@ export const ideasRouter = createTRPCRouter({
           }
         : idea;
 
-//users experts
-        const UserExperts = await ctx.prisma.user.findMany({
-          where: {
-            categories: {
-              some: {
-                id: categoryId
-              }
+      //users experts
+      const UserExperts = await ctx.prisma.user.findMany({
+        where: {
+          categories: {
+            some: {
+              id: categoryId
             }
           }
-        });
+        }
+      });
 
-        const userExpertContest = await ctx.prisma.user.findMany({
-          where: {
-            contests: {
-              some: {
-                id: contestId
-              }
+      const userExpertContest = await ctx.prisma.user.findMany({
+        where: {
+          contests: {
+            some: {
+              id: contestId
             }
           }
-        });
+        }
+      });
 
-        const expertsIds = UserExperts.map((experts) => experts.id);
-        const expertsIdsContest = userExpertContest.map((experts) => experts.id);
+      const expertsIds = UserExperts.map((experts) => experts.id);
+      const expertsIdsContest = userExpertContest.map((experts) => experts.id);
 
+      return ctx.prisma.$transaction(
+        async (tx) => {
+          const ideaCreated = await tx.idea.create({
+            data: { ...ideaWithRoom }
+          });
 
-      return ctx.prisma.$transaction(async (tx) => {
-        const ideaCreated = await tx.idea.create({
-          data: { ...ideaWithRoom }
-        });
+          if (initialStatus) {
+            await tx.lifeCycleHistoric.create({
+              data: {
+                userId: ctx.session.user.id,
+                ideaId: ideaCreated.id ?? '',
+                statusId: initialStatus.id
+              }
+            });
+          }
 
-        if (initialStatus) {
-          await tx.lifeCycleHistoric.create({
+          await tx.categoryHistoric.create({
             data: {
-              userId: ctx.session.user.id,
+              categoryId: categoryId,
               ideaId: ideaCreated.id ?? '',
-              statusId: initialStatus.id
+              userId: ctx.session.user.id
             }
           });
-        }
 
-        await tx.categoryHistoric.create({
-          data: {
-            categoryId: categoryId,
-            ideaId: ideaCreated.id ?? '',
-            userId: ctx.session.user.id
-          }
-        });
-
-        if (authors.length === 0) {
-          await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea', ideaCreated.id);
-        } else {
-          await createNotification({
-            tx: tx,
-            usersID: authors,
-            notificationCodes: ['InvitationToCo-create'],
-            objectType: 'idea',
-            objectId: ideaCreated.id,
-            ofUsers: ctx.session.user.id
-          });
-        }
-
-        if (contestId) {
-          await tx.ideaToContest.create({
-            data: {
-              idea: {
-                connect: {
-                  id: ideaCreated.id
-                }
-              },
-              contest: {
-                connect: {
-                  id: contestId
-                }
-              }
-            }
-          });
-          if (authors.length > 0) {
-            addKarmaPoints(tx, ctx.session.user.id, 'k-idea-group-name', ideaCreated.id);
-          }
-        }
-
-        if (input.state === 'PUBLISHED') {
-          if (input.attachments.length > 0) {
-            addKarmaPoints(tx, ctx.session.user.id, 'k-attach-file', ideaCreated.id);
-          }
-
-          await createIdeaLog({
-            tx: tx,
-            oldFields: '',
-            newFields: JSON.stringify(ideaCreated),
-            ideaId: ideaCreated.id,
-            userId: ctx.session.user.id
-          });
-
-          if (roomId) {
-            await createNotification({
-              tx: tx,
-              usersID: [ctx.session.user.id],
-              notificationCodes: ['CreateIdeaInRoom'],
-              objectId: ideaCreated.id,
-              objectType: 'idea',
-              secondObjectId: roomId,
-              secondObjectType: 'room'
-            });
-          } else if (contestId) {
-            await createNotification({
-              tx: tx,
-              usersID: [ctx.session.user.id],
-              notificationCodes: ['IdeaInContest'],
-              objectId: ideaCreated.id,
-              objectType: 'idea',
-              secondObjectId: contestId,
-              secondObjectType: 'contest'
-            });
+          if (authors.length === 0) {
+            await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea', ideaCreated.id);
           } else {
             await createNotification({
               tx: tx,
-              usersID: [ctx.session.user.id],
-              notificationCodes: ['CreateIdea'],
+              usersID: authors,
+              notificationCodes: ['InvitationToCo-create'],
               objectType: 'idea',
-              objectId: ideaCreated.id
+              objectId: ideaCreated.id,
+              ofUsers: ctx.session.user.id
             });
           }
 
+          if (contestId) {
+            await tx.ideaToContest.create({
+              data: {
+                idea: {
+                  connect: {
+                    id: ideaCreated.id
+                  }
+                },
+                contest: {
+                  connect: {
+                    id: contestId
+                  }
+                }
+              }
+            });
+            if (authors.length > 0) {
+              addKarmaPoints(tx, ctx.session.user.id, 'k-idea-group-name', ideaCreated.id);
+            }
+          }
 
-          //notificacion a expertos
+          if (input.state === 'PUBLISHED') {
+            if (input.attachments.length > 0) {
+              addKarmaPoints(tx, ctx.session.user.id, 'k-attach-file', ideaCreated.id);
+            }
 
-          await createNotification({
-            tx: tx,
-            usersID: contestId ? expertsIdsContest : expertsIds,
-            notificationCodes: ['expertEvaluationScope'],
-            objectType: 'idea',
-            objectId: ideaCreated.id
-          });
+            await createIdeaLog({
+              tx: tx,
+              oldFields: '',
+              newFields: JSON.stringify(ideaCreated),
+              ideaId: ideaCreated.id,
+              userId: ctx.session.user.id
+            });
 
-          //extrafield
+            if (roomId) {
+              await createNotification({
+                tx: tx,
+                usersID: [ctx.session.user.id],
+                notificationCodes: ['CreateIdeaInRoom'],
+                objectId: ideaCreated.id,
+                objectType: 'idea',
+                secondObjectId: roomId,
+                secondObjectType: 'room'
+              });
+            } else if (contestId) {
+              await createNotification({
+                tx: tx,
+                usersID: [ctx.session.user.id],
+                notificationCodes: ['IdeaInContest'],
+                objectId: ideaCreated.id,
+                objectType: 'idea',
+                secondObjectId: contestId,
+                secondObjectType: 'contest'
+              });
+            } else {
+              await createNotification({
+                tx: tx,
+                usersID: [ctx.session.user.id],
+                notificationCodes: ['CreateIdea'],
+                objectType: 'idea',
+                objectId: ideaCreated.id
+              });
+            }
 
-          await tx.valueExtraField.createMany({
-            data: listExtraFields.map((data) => {
-              return {
-                ideaExtraFieldId: data.ideaExtraFieldId,
-                ideaId: ideaCreated.id,
-                value: data.value
-              };
-            })
-          });
-        }
+            //notificacion a expertos
 
-        return ideaCreated;
-      });
+            await createNotification({
+              tx: tx,
+              usersID: contestId ? expertsIdsContest : expertsIds,
+              notificationCodes: ['expertEvaluationScope'],
+              objectType: 'idea',
+              objectId: ideaCreated.id
+            });
+
+            //extrafield
+
+            await tx.valueExtraField.createMany({
+              data: listExtraFields.map((data) => {
+                return {
+                  ideaExtraFieldId: data.ideaExtraFieldId,
+                  ideaId: ideaCreated.id,
+                  value: data.value
+                };
+              })
+            });
+          }
+
+          return ideaCreated;
+        },
+        { maxWait: 20000, timeout: 60000 }
+      );
     }),
   updateWithContribution: protectedProcedure
     .input(
