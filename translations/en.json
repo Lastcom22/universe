@@ -17,6 +17,26 @@
     "register": "Register",
     "sign_up": {
       "email": "Email",
+      "errors": {
+        "email": {
+          "required": "Email is required",
+          "invalid": "Enter a valid email address"
+        },
+        "password": {
+          "required": "Password is required",
+          "invalid": "The password must be greater than 5 characters"
+        },
+        "passwordConfirm": {
+          "required": "Password confirmation is required",
+          "mismatch": "Passwords do not match"
+        },
+        "country": "Country is required",
+        "city": "City is required",
+        "lang": "Language is required"
+      },
+      "flashMessage": {
+        "title": "Please check the errors below:"
+      },    
       "createAccount": "Create an account",
       "password": "Password",
       "labelCountry": "Choose a country",
@@ -31,13 +51,13 @@
       "login": "Do you already have an account?",
       "linklogin": "Login",
       "register": "Sign In",
-      "consentPart1": "Pulsando ",
+      "consentPart1": "Clicking ",
       "consentPart": "Sign In ",
-      "consentPart2": "acepto la ",
-      "privacyPolicy": "Política de privacidad ",
-      "consentPart3": "y los ",
-      "termsOfUse": "Términos de Uso ",
-      "consentPart4": "que he leído y comprendo"
+      "consentPart2": "I accept the ",
+      "privacyPolicy": "Privacy Policy ",
+      "consentPart3": "and the ",
+      "termsOfUse": "Terms of use ",
+      "consentPart4": "that I have read and understand"
     }
   },
   "Footer": {
@@ -69,6 +89,7 @@
     "profile_image": "Profile image"
   },
   "Header": {
+    "innovacion": "innovacion",
     "menu": {
       "explore": "Explore Ideas",
       "concursos": "Contests",
@@ -204,7 +225,7 @@
       "tabUser": "User",
       "tabKarma": "Points",
       "tabCity": "Origin",
-      "Thank": "Gratitude",
+      "view": "View",
       "UserIdea": "Users with the Most Ideas",
       "ideasEvolutions": "evolved ideas",
       "tadIdea": "Ideas",
@@ -318,6 +339,12 @@
       }
     },
     "ViewQualityOfIdeas": {
+      "day":"day",
+      "month":"month",
+      "year":"year",
+      "ROILatent": "Cumulative Latent ROI by",
+      "ROIImplantado": "Implemented ROI accumulated by",
+      "titleRoi":"Return of investment",
       "voted": "Voted",
       "comments":"Comments",
       "nullIdeaTag": "There are no ideas with tags in this period",
@@ -369,7 +396,7 @@
     "addCard": "Add Card",
     "cardWidget": {
       "flashMessage": {
-        "title": "Your idea cannot be published. Please check all required fields!"
+        "title": "Your card cannot be published. Please check all required fields!"
       },
       "create": "Create Card",
       "position": "Position",
@@ -388,6 +415,9 @@
       "textButton": "Confirm"
     },
     "UpdateCarrousel": {
+      "flashMessage": {
+        "title": "Your element cannot be modified. Please check all required fields!"
+      },
       "updateSlide": "Update Slide",
       "updateVideo": "Update Video",
       "position": "Position",
@@ -404,7 +434,7 @@
     },
     "CreateCarrousel": {
       "flashMessage": {
-        "title": "Your idea cannot be published. Please check all required fields!"
+        "title": "Your element cannot be published. Please check all required fields!"
       },
       "createVideo": "Create Video",
       "createSlide": "Create Slide",
@@ -770,6 +800,9 @@
       "title": "Select language to be added",
       "description": "Selected language will be added to the idea"
     },
+    "flashMessage": {
+      "title": "The action cannot be performed. Please review all required fields!"
+    },
     "select_category": "Select category",
     "send_idea": "Update an idea",
     "save_draft": "Save Draft",
@@ -1066,7 +1099,7 @@
       "description": "Selected language will be added to the contest"
     },
     "flashMessage": {
-      "title": "Your idea cannot be published. Please check all required fields!"
+      "title": "Your constest cannot be published. Please check all required fields!"
     },
     "create_contest": "Create a contest",
     "modalDelete": {
@@ -1279,9 +1312,10 @@
   "IndexRole": {
     "title": "Roles"
   },
+
   "Room": {
     "flashMessage": {
-      "title": "Your idea cannot be published. Please check all required fields!"
+      "title": "Your room cannot be published. Please check all required fields!"
     },
     "newLanguage": {
       "title": "Select language to be added",
@@ -1916,6 +1950,7 @@
     "createdAt": "Created date",
     "edit": "Edit",
     "save": "Save changes",
+    "dialogTitle": "Are you sure you want to perform this action?",
     "block": "Block",
     "unblock": "Unblock",
     "anonymize": "Anonymize",
@@ -1970,6 +2005,9 @@
   "AdminIdeas": {
     "id": "Id",
     "title": "Title",
+    "name":"Name",
+    "size": "Size",
+    "type":"Type",
     "createdBy": "Created By",
     "state": "Life cycle state",
     "category": "Category",
@@ -2011,6 +2049,7 @@
       "AccessPolicy": "Access Policy",
       "members": "Members",
       "ideas": "Ideas ",
+      "categories":"Categories",
       "contest": "Contest",
       "secret": "Secret",
       "INVITATION": "BY INVITATION ONLY",
@@ -2034,6 +2073,9 @@
     }
   },
   "AdminCategories": {
+    "flashMessage": {
+      "title": "The action cannot be performed. Please review all required fields!"
+    },
     "name":"Name",
     "edit": "Edit",
     "add": "Add",

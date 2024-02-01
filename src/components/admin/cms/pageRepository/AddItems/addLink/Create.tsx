@@ -144,7 +144,7 @@ const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: st
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link)) {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>')) {
       setOpenFlash(true);
       return;
     }

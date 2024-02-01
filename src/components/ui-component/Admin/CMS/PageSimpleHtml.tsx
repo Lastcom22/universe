@@ -13,6 +13,7 @@ import { DataGridPremium, GridActionsCellItem, type GridColDef } from '@mui/x-da
 import { api } from '@/utils/api';
 import SelectWithTitle from '../../SelectWithTitle';
 import type { PageRepositoryCategory, RepositoryCategoryToTranslation } from '@prisma/client';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
 export type FullRepositoryCategory = PageRepositoryCategory & { translations: TranslatedCategory[] };
@@ -25,6 +26,7 @@ type PageType = Page &
 const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, page: PageType, widgets: Widget[]; } & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
+  const localeText = LangDataGrid();
   const router = useRouter();
   const [tab, setTab] = useState(0);
   const [open, setOpen] = useState(false);
@@ -131,6 +133,7 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
           <div className="" style={{ height: 500 }}>
             <DataGridPremium
               columns={columns}
+              localeText={localeText}
               rows={formattedRows}
               processRowUpdate={(newRow) => {
                 const castedRow = newRow as WidgetType & { id: string };

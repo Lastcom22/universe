@@ -31,6 +31,7 @@ import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useSession } from 'next-auth/react';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -82,6 +83,8 @@ const UpdateIdea = ({
 
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
+
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [toAddAuthors, setToAddAuthors] = useState<AutocompleteInput[]>([]);
   const [deletedAuthors, setDeletedAuthors] = useState<AutocompleteInput[]>([]);
@@ -140,6 +143,12 @@ const UpdateIdea = ({
     setLanguageIds((prev) => [...prev, ...(idea?.ideaInfo?.map((x) => x.languageId) ?? [])]);
   }, [idea]);
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
     const langInput = languageInputs.find((lang) => lang.languageId === langId);
 
@@ -161,8 +170,30 @@ const UpdateIdea = ({
     let imageUrl = '';
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
-
     setLoading(true);
+
+    if (!categoryId || !languageInputs[0]?.info.title || !languageInputs[0]?.info.description || languageInputs[0]?.info.description === '<p><br></p>') {
+      setOpenFlash(true);
+      setLoading(false);
+      return;
+    }
+    let hasEmptyRequiredField = false;
+    if (ideaExtraFields && extraField) {
+      ideaExtraFields.forEach((extra) => {
+        if (extra.required) {
+          const requiredExtraField = extraField.find((value) => value.ideaExtraFieldId === extra.id);
+
+          if (!requiredExtraField || !requiredExtraField.value) {
+            console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
+            setOpenFlash(true);
+            setLoading(false);
+            hasEmptyRequiredField = true;
+            return;
+          }
+        }
+      });
+    }
+    if (hasEmptyRequiredField) return;
 
     if (image && image.length > 0) {
       imageUrl =
@@ -369,6 +400,7 @@ const UpdateIdea = ({
           />
           <div className="flex justify-center">
             <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400`}>
+            {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
               {languageData
                 ?.filter((x) => languageIds.includes(x.id))
                 .map((lang) => {
@@ -396,7 +428,6 @@ const UpdateIdea = ({
               />
               <SelectWithTitle
                 title={t('category.title')}
-                label={t('category.description')}
                 required={true}
                 ref={categoryName}
                 className="rounded-md border-2 px-4 focus:outline-none"

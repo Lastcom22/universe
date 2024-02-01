@@ -15,10 +15,12 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { Button, Chip } from '@mui/material';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const t = useTranslations('AdminConfig.AbuseReportTypes');
   const { data: abuseReportType, isLoading } = api.abuseReportType.getAll.useQuery();
+  const localeText = LangDataGrid();
 
   const lanId = getLanguageId();
   console.log(lanId);
@@ -129,6 +131,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={abuseReportType ?? []}
           loading={isLoading}
           columns={columns}

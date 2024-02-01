@@ -20,6 +20,7 @@ import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import type{ Language, PageCollectionItemAttachment, PageItemToTranslation, PagesCollectionItems } from '@prisma/client';
 import AddItemArchiveInfo from './infoArchive';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -34,6 +35,7 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
 
   const router = useRouter();
   const [position, setPosition] = useState(item.position);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -53,7 +55,7 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -66,6 +68,13 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
 
   function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
@@ -110,6 +119,10 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>')) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true)
     let withAttachments = true;
 
@@ -163,6 +176,7 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updateFile')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -244,7 +258,6 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
 
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name || !languageInputs[0]?.info.description}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

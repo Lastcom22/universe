@@ -11,6 +11,7 @@ import { type Cities } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 
 const ConfigSacks = () => {
@@ -21,6 +22,7 @@ const ConfigSacks = () => {
     apiRef,
     initialState: {}
   });
+  const localeText = LangDataGrid();
   const tfieldName = t('name');
   const tDescription = t('description')
   const NewMechanism = t('NewMechanism');
@@ -55,6 +57,7 @@ const ConfigSacks = () => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={rows ?? []}
           loading={cities.isLoading}
           columns={columns}

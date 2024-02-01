@@ -37,12 +37,14 @@ import VideoFileIcon from '@mui/icons-material/VideoFile';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { FullRepositoryCategory } from './PageSimpleHtml';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export type ItemCollection = Page & { PagesCollectionItems: (PagesCollectionItems & { attachments: PageCollectionItemAttachment[] })[] };
 
 const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCollection; setLoading: (it: boolean) => void }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
+  const localeText = LangDataGrid();
 
 
   const deleteMutation = api.pages.removeItemCollection.useMutation();
@@ -201,7 +203,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
           {t('see')}{' '}
         </Button>
       </div>
-      <DataGridPremium columns={columns} rows={page.PagesCollectionItems} />
+      <DataGridPremium columns={columns} localeText={localeText} pagination rows={page.PagesCollectionItems} />
     </div>
   );
 };

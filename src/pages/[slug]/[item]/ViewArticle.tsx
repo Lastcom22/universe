@@ -30,13 +30,15 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: {
         <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">
           <div className="mt-5">
-            <Image
+            {CollectionItem?.image && (
+              <Image
               src={CollectionItem?.image ?? ''}
               width={500}
               height={500}
               alt="Descripción de la imagen"
               className="max-h-[402px] w-full "
             />
+            )}
           </div>
         </div>
         <div className='flex justify-end '>

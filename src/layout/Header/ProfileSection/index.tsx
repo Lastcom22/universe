@@ -25,6 +25,7 @@ import { useTranslations } from 'next-intl';
 //import { type NotificationUser } from '@prisma/client';// delete
 import { api } from '@/utils/api';
 import styled from '@emotion/styled';
+import { RoleName } from '@prisma/client';
 
 const StyledBadge = styled(Badge)<BadgeProps>(() => ({
   '& .MuiBadge-badge': {
@@ -151,7 +152,7 @@ const ProfileSection = () => {
                 {open && (
                   <>
                     <List>
-                      {session?.user.role?.name !== 'USER' && (
+                      {session?.user.role?.name !== RoleName.USER && (
                         <>
                           <ListItemButton>
                             <ListItemText
@@ -165,17 +166,22 @@ const ProfileSection = () => {
                           <ListItemButton>
                             <ListItemText
                               primary={
-                                <Link href={`/analytics`}>
-                                  <Typography variant="body2">{t('ProfileSection.analytics')}</Typography>
+                                <Link href={`/metabo`}>
+                                  <Typography variant="body2">{t('ProfileSection.metabo')}</Typography>
                                 </Link>
                               }
                             />
                           </ListItemButton>
+                        </>
+                      )}
+
+                      {session?.user.role?.name === RoleName.ADMIN && (
+                        <>
                           <ListItemButton>
                             <ListItemText
                               primary={
-                                <Link href={`/metabo`}>
-                                  <Typography variant="body2">{t('ProfileSection.metabo')}</Typography>
+                                <Link href={`/analytics`}>
+                                  <Typography variant="body2">{t('ProfileSection.analytics')}</Typography>
                                 </Link>
                               }
                             />

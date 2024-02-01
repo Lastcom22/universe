@@ -9,7 +9,7 @@ import type { CmsMenuItem, Language } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
-import React, { useState, type ReactElement } from 'react';
+import React, { useState, type ReactElement, useMemo } from 'react';
 import Admin from '..';
 import FlashMessage from '@/utils/flash-messages/messages';
 import Loader from '@/components/ui-component/Loader';
@@ -30,6 +30,12 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
   const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
   const [openFlash, setOpenFlash] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const handleClick = () => {
     if (Object.keys(translations).filter((cl) => translations[cl]).length === 0 || !url || !title) {

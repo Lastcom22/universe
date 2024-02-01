@@ -13,10 +13,12 @@ import Link from 'next/link';
 import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const ConfigCities = () => {
   const t = useTranslations('AdminConfig');
   const cities = api.cities.getAll.useQuery();
+  const localeText = LangDataGrid();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -73,6 +75,7 @@ const ConfigCities = () => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={rows ?? []}
           loading={cities.isLoading}
           columns={columns}

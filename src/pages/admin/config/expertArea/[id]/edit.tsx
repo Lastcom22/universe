@@ -17,7 +17,7 @@ import { api } from '@/utils/api';
 
 type FullQuestion = ExpertFormQuestion & { fields: ExpertFormField[] };
 
-const getPercentage = (weight: number, total: number, totalElems: number) => {
+export const getPercentage = (weight: number, total: number, totalElems: number) => {
   if (total === totalElems) {
     return `${weight}/${total}`;
   }

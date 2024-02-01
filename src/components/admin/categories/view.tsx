@@ -4,7 +4,7 @@ import Button from '@/components/ui-component/Button';
 import { CircularProgress} from '@mui/material';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Category } from '@prisma/client';
 import { useRouter } from 'next/router';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
@@ -13,6 +13,7 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import type { BaseSyntheticEvent } from 'react';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Category } & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCategories');
@@ -26,10 +27,21 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
   const [roomExclusive, setRoomExclusive] = useState(category.roomExclusive);
   const [selectable, setSelectable] = useState(category.selectable);
   const [image, setImage] = useState<File[]>([]);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const update = api.category.update.useMutation();
 
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
   const save = async () => {
+    if(!name || !color){
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
@@ -94,6 +106,7 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
         )}
       </div>
       <div className="w-full rounded bg-white p-5 shadow-md">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
       <div className='my-2'>
         <TextEntry label="title" value={name} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setName(val)} />
         </div>

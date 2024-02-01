@@ -6,18 +6,19 @@ import type { IdeaView } from '@/components/ui-component/Idea';
 import ModalComponent from '@/components/ui-component/ModalSimilarIdeas';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { api } from '@/utils/api';
 import { useState } from 'react';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
 import ExtraFieldView from '../ViewIdeaExtraField';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 
-const IdeaDetail = ({ idea, userMeId }: { idea: IdeaView; userMeId?: string }) => {
+const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeId?: string } & WithLanguageProps) => {
   const t = useTranslations('IdeaDetail');
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
-  const idContest = idea.ideaToContest[0]?.contestId as string;
+  const constet = idea.ideaToContest[0]?.contest;
+  const langId = getLanguageId();
 
-  const { data: contestData } = api.contest.get.useQuery({ id: idContest });
+
   const [hovered, setHovered] = useState<number | null>(null);
 
   const [openModal, setOpenModal] = useState(false);
@@ -29,7 +30,7 @@ const IdeaDetail = ({ idea, userMeId }: { idea: IdeaView; userMeId?: string }) =
   const handleCloseModal = () => {
     setOpenModal(false);
   };
-  console.log(idea.AbuseReport);
+  
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
@@ -105,8 +106,8 @@ const IdeaDetail = ({ idea, userMeId }: { idea: IdeaView; userMeId?: string }) =
               <h4>{t('contest')}</h4>
             </div>
             <div>
-              <Link href={`/contests/${contestData?.id ?? ''}/view`}>
-                {contestData && <span className="text-secondary"> {contestData?.contestInfo[0]?.title}</span>}
+              <Link href={`/contests/${constet?.id ?? ''}/view`}>
+                {constet && <span className="text-secondary"> {constet?.contestInfo.find((x)=> x.languageId === langId)?.title ?? constet?.contestInfo[0]?.title ?? ''}</span>}
               </Link>
             </div>
           </div>
@@ -117,4 +118,4 @@ const IdeaDetail = ({ idea, userMeId }: { idea: IdeaView; userMeId?: string }) =
   );
 };
 
-export default IdeaDetail;
+export default withLanguage(IdeaDetail);

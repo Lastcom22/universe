@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const ConfigRanking = () => {
   const t = useTranslations('AdminConfig.rankin');
@@ -22,6 +23,7 @@ const ConfigRanking = () => {
     apiRef,
     initialState: {}
   });
+  const localeText = LangDataGrid();
   const tname = t('name');
   const tid = t('id')
   const tposition = t('position');
@@ -71,6 +73,7 @@ const ConfigRanking = () => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={rows ?? []}
           loading={ranking.isLoading}
           columns={columns}

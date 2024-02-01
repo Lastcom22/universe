@@ -28,6 +28,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -43,6 +44,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
   const apiRef = useGridApiRef();
   const translate = useLocalizeOrDefault();
   const router = useRouter();
+  const localeText = LangDataGrid();
 
   const [idRows, setIdRows] = useState<string[]>([]);
 
@@ -192,6 +194,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={rooms}
           columns={columns}
           initialState={initialState}
@@ -258,7 +261,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         users: r.users.map((u) => ({
           ...u,
           createdAt: u.createdAt.getTime(),
-          updatedAt: u.updatedAt.getTime()
+          updatedAt: u.updatedAt.getTime(),
+          emailVerified: u.emailVerified?.getTime() ?? null
         }))
       })),
       totalRooms

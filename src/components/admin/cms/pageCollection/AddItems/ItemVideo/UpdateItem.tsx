@@ -18,6 +18,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PagesCollectionItems } from '@prisma/client';
 import AddItemVideoInfo from './infoVideo';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -40,10 +41,12 @@ const UpdateItemVideo = ({
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const router = useRouter();
   const [position, setPosition] = useState(item.position);
-
+  const [openFlash, setOpenFlash] = useState(false);
+  
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const openMenu = Boolean(anchorEl);
+
 
   const [loading, setLoading] = useState(false);
 
@@ -60,7 +63,7 @@ const UpdateItemVideo = ({
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -73,6 +76,13 @@ const UpdateItemVideo = ({
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
 
   function manageLanguageInputs({
     langId,
@@ -127,6 +137,10 @@ const UpdateItemVideo = ({
   const update = api.pages.updateItemCollection.useMutation();
 
   const handleClick = () => {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>')) {
+      setOpenFlash(true);
+      return;
+    }
     setLoading(true);
     update
       .mutateAsync({
@@ -145,6 +159,7 @@ const UpdateItemVideo = ({
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('update_video')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -214,7 +229,6 @@ const UpdateItemVideo = ({
         />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button
-            disabled={!languageInputs[0]?.info.name || !languageInputs[0]?.info.description}
             onClick={handleClick}
             className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
           >

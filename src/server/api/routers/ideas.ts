@@ -298,9 +298,21 @@ export const ideasRouter = createTRPCRouter({
           }
         });
     }),
-  getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+  getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(async({ ctx, input }) => {
     if (!input.id) return null;
-    return ctx.prisma.idea.findUniqueOrThrow({
+
+    const userMe = await ctx.prisma.user.findUniqueOrThrow({
+      where: {
+        id: ctx.session.user.id
+      },
+      include: {
+        categories: true,
+        contests: true,
+        role: true
+      },
+    });
+
+    const ideaEvaluate = await ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
       },
@@ -409,6 +421,20 @@ export const ideasRouter = createTRPCRouter({
         }
       }
     });
+
+    const isExpertContest = userMe?.contests.find(
+      (cont) => ideaEvaluate.ideaToContest && ideaEvaluate.ideaToContest?.some((ideaCont) => ideaCont.contestId === cont.id)
+    );
+    const isExpertCategory = userMe?.categories.find(
+      (c) => c.id === ideaEvaluate.categoryId && ideaEvaluate.ideaToContest && ideaEvaluate.ideaToContest?.length <= 0
+    );
+
+    if (isExpertCategory || isExpertContest || userMe.role?.name === RoleName.ADMIN) {
+      return ideaEvaluate
+    }else {
+      return null
+    }
+
   }),
   getIdeasOutActivity: protectedProcedure
     .input(
@@ -785,7 +811,7 @@ export const ideasRouter = createTRPCRouter({
 
         if (authors.length === 0) {
           await addKarmaPoints(tx, ctx.session.user.id, 'k-post-single-idea', ideaCreated.id);
-        }else {
+        } else {
           await createNotification({
             tx: tx,
             usersID: authors,
@@ -812,15 +838,15 @@ export const ideasRouter = createTRPCRouter({
             }
           });
           if (authors.length > 0) {
-            await Promise.all(
-              authors.map((author) => {
-                return addKarmaPoints(tx, author, 'k-idea-contest-contestant', ideaCreated.id);
-              })
-            );
+            addKarmaPoints(tx, ctx.session.user.id, 'k-idea-group-name', ideaCreated.id);
           }
         }
 
         if (input.state === 'PUBLISHED') {
+          if (input.attachments.length > 0) {
+            addKarmaPoints(tx, ctx.session.user.id, 'k-attach-file', ideaCreated.id);
+          }
+
           await createIdeaLog({
             tx: tx,
             oldFields: '',
@@ -1139,6 +1165,26 @@ export const ideasRouter = createTRPCRouter({
         return returnValue;
       });
     }),
+  seenIdeaFirtTime: protectedProcedure
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.$transaction(async (tx) => {
+        const idea = await tx.idea.update({
+          where: {
+            id: input.id
+          },
+          data: {
+            seenFirst: true
+          }
+        });
+        return idea;
+      });
+    }),
+
   increaseViews: protectedProcedure
     .input(
       z.object({

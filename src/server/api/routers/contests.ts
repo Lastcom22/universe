@@ -74,7 +74,11 @@ export const contestRouter = createTRPCRouter({
                     },
                     ideaToContest: {
                       include: {
-                        contest: true
+                        contest: {
+                          include: {
+                            contestInfo: true
+                          }
+                        }
                       }
                     }
                   }
@@ -130,7 +134,11 @@ export const contestRouter = createTRPCRouter({
                 },
                 ideaToContest: {
                   include: {
-                    contest: true
+                    contest: {
+                      include: {
+                        contestInfo: true
+                      }
+                    }
                   }
                 }
               }
@@ -171,7 +179,7 @@ export const contestRouter = createTRPCRouter({
       totalIdeasToContest: dataContest.ideas.length
     };
 
-    return dataContest.privateIdeation || !userAdmin ? dataContestFiltered : totalIdeasToContest;
+    return (dataContest.privateIdeation && !userAdmin) ? dataContestFiltered : totalIdeasToContest;
   }),
 
   getContestAnalytics: protectedProcedure

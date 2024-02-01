@@ -150,7 +150,11 @@ const CreateContest = ({
       visibility === '' ||
       !startDate.current?.value ||
       !endDate.current?.value ||
-      !languageInputs.every((langInput) => langInput.info.title !== undefined && langInput.info.description !== undefined)
+      !languageInputs.every(
+        (langInput) =>
+          langInput.info.title !== undefined &&
+          (langInput.info.description !== undefined && langInput.info.description !== '<p><br></p>')
+      )
     ) {
       setOpenFlash(true);
       return;

@@ -26,6 +26,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import { StyledTab, StyledTabs } from '../ui-component/tabs';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Room');
@@ -44,6 +45,7 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
 
   const dialogRef = useRef();
   const [open, setOpen] = useState(false);
+  const [openFlash, setOpenFlash] = useState(false);
   const [imagePath, setImagePath] = useState<string>('');
   const [image, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(room?.image ? [room.image] : [])]);
@@ -74,6 +76,12 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
   useEffect(() => {
     setLanguageIds((prev) => [...prev, ...(room?.roomInfo?.map((x) => x.languageId) ?? [])]);
   }, [room]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -142,6 +150,15 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
   }, [t]);
 
   const updateRoom = async () => {
+    if (
+      accessType === null ||
+      secretRoom === '' ||
+      languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.publicDescription || input?.info.description === '<p><br></p>' || input?.info.publicDescription === '<p><br></p>')
+    ) {
+      setOpenFlash(true);
+      return;
+    }
+
     setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
@@ -278,6 +295,7 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
         <ModalConfirmationDelete
             ref={dialogRef}
             open={open}

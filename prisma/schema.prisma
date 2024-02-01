@@ -44,6 +44,10 @@ model User {
   id               String             @id @default(cuid())
   name             String?
   email            String?            @unique
+  password         String?
+
+  passwordUpdatedAt DateTime?
+  
   emailVerified    DateTime?
   image            String?
   roleId           String?
@@ -106,7 +110,7 @@ model UserDetails {
   firstLastName  String?
   secondLastName String?
   userId         String  @unique
-  language       String  @default("en")
+  language       String  @default("es")
   user           User    @relation(fields: [userId], references: [id])
   bio            String?
   web            String?
@@ -206,6 +210,7 @@ model Idea {
   revisions         ExpertAnswer[]
   ideaLogs          IdeaLog[]
   featured          Boolean              @default(false)
+  seenFirst         Boolean              @default(false)
   managedSimilar    managedSimilarIdeas[]
   reportDuplicate   Boolean              @default(false)
 

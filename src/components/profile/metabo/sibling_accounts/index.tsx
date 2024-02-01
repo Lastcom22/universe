@@ -1,5 +1,6 @@
 import { DataGridPremium, useGridApiRef, type GridColDef, useKeepGroupedColumnsHidden } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const Sibling_accounts = () => {
   const apiRef = useGridApiRef();
@@ -11,6 +12,7 @@ const Sibling_accounts = () => {
       }
     }
   });
+  const localeText = LangDataGrid();
 
   const columns: GridColDef[] = [
     {
@@ -62,6 +64,7 @@ const Sibling_accounts = () => {
           initialState={initialState}
           pagination
           rowCount={0}
+          localeText={localeText}
           columnVisibilityModel={{
             state: false
           }}

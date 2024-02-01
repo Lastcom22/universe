@@ -9,6 +9,7 @@ import {
 import type { AbuseReportType, AbuseReportTypeToLanguage, User } from '@prisma/client';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[] } & WithLanguageProps) => {
   const langId = getLanguageId();
@@ -17,6 +18,8 @@ const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[
     apiRef,
     initialState: {}
   });
+
+  const localeText = LangDataGrid();
 
   const t = useTranslations('AdminConfig.ConfigAbuseReport.viewComplaints');
 
@@ -63,7 +66,7 @@ const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[
     <h4 className='justify-start items-start'>{t('title')}</h4>
       <div className="sm:flex h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <div className="sm:flex-1">
-          <DataGridPremium apiRef={apiRef} rows={Complaints} loading={false} columns={columns} initialState={initialState} pagination />
+          <DataGridPremium apiRef={apiRef} localeText={localeText} rows={Complaints} loading={false} columns={columns} initialState={initialState} pagination />
         </div>
         <div className='max-sm:my-9'>
           <div className="justify-center">

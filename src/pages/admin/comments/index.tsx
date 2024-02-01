@@ -23,6 +23,7 @@ import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 type FullComment = Comment & {
   user: User & { details: UserDetails; createdAt: number; updatedAt: number };
@@ -34,6 +35,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   const deleteFn = api.comment.delete.useMutation();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const localeText = LangDataGrid();
 
   const id = router.query.id;
 
@@ -147,6 +149,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
       <div className=" h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={filterdata}
           columns={columns}
           initialState={initialState}
@@ -202,7 +205,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         user: {
           ...c.user,
           createdAt: c.user.createdAt.getTime(),
-          updatedAt: c.user.updatedAt.getTime()
+          updatedAt: c.user.updatedAt.getTime(),
+          emailVerified: c.user.emailVerified?.getTime() ?? null
         },
         idea: {
           ...c.idea,

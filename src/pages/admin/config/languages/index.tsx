@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { type Language } from '@prisma/client';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const ConfigLanguages = () => {
   const router = useRouter();
@@ -24,6 +25,7 @@ const ConfigLanguages = () => {
     apiRef,
     initialState: {}
   });
+  const localeText = LangDataGrid();
   const tname = t('name')
   const tactions = t('actions')
   const tactive = t('active')
@@ -66,6 +68,7 @@ const ConfigLanguages = () => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={rows ?? []}
           loading={Language.isLoading}
           columns={columns}

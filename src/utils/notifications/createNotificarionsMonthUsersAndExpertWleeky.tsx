@@ -51,6 +51,7 @@ const replaceNotificationInfo = ({
   defaultText,
   commentsReceived,
   votesReceived,
+  languageAbbr,
   userName
 }: {
   communitySummary?: communitySummary;
@@ -60,6 +61,7 @@ const replaceNotificationInfo = ({
   ideaToUser: number;
   karmaToUser: number;
   commentToUser: number;
+  languageAbbr: string;
   votedToUser: number;
   defaultText: string;
   defaultEmailText: string;
@@ -71,7 +73,7 @@ const replaceNotificationInfo = ({
   const lastMonthDate = new Date();
   lastMonthDate.setMonth(lastMonthDate.getMonth() - 1);
 
-  const lastMonth = lastMonthDate.toLocaleString('default', { month: 'long' });
+  const lastMonth = lastMonthDate.toLocaleString(languageAbbr.toLowerCase(), { month: 'long' });
 
   return [defaultText ?? '', defaultEmailText ?? '', defaultSubject ?? '', defaultLink ?? ''].map((text) =>
     replace(text, [
@@ -82,7 +84,7 @@ const replaceNotificationInfo = ({
       { initial: '%ideaToUser', final: `<b>${ideaToUser}</b>` },
       { initial: '%server', final: nameServer },
       { initial: '%user', final: userName },
-      { initial: '%month ', final: lastMonth },
+      { initial: '%month', final: lastMonth },
       { initial: '%karmaToUser', final: `<b>${karmaToUser}</b>` },
       { initial: '%commentToUser', final: `<b>${commentToUser}</b>` },
       { initial: '%votedToUser', final: `<b>${votedToUser}</b>` },
@@ -120,7 +122,7 @@ const sendNotificationsMonth = async ({
 
   const us = user;
 
-  const languageAbbr = us.details?.language.toUpperCase() ?? 'EN';
+  const languageAbbr = us.details?.language.toUpperCase() ?? 'ES';
   const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
   const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
   const hostname = process.env.NEXTAUTH_URL;
@@ -136,6 +138,7 @@ const sendNotificationsMonth = async ({
     commentsReceived: us.ideas?.reduce((acc, elem) => acc + elem.comments.length, 0) ?? 0,
     userName: us.name ?? '',
     ExpertUser: ExpertUser,
+    languageAbbr: languageAbbr,
 
     defaultText: notInfo?.defaultText ?? '',
     defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -174,6 +177,8 @@ const CreateNotificationMonth = async ({
   const now = new Date();
   const lastMonthStartDate = new Date(now);
   lastMonthStartDate.setMonth(now.getMonth() - 1);
+  const oneWeekAgo = new Date(now);
+  oneWeekAgo.setDate(now.getDate() - 7);
 
   now.setMinutes(now.getMinutes() - 10);
 
@@ -196,8 +201,13 @@ const CreateNotificationMonth = async ({
           include: {
             ideas: {
               where: {
+                NOT: {
+                  ideaToContest: {
+                    some: {}
+                  }
+                },
                 createdAt: {
-                  gte: lastMonthStartDate,
+                  gte: oneWeekAgo,
                   lte: now
                 }
               },
@@ -205,16 +215,18 @@ const CreateNotificationMonth = async ({
                 comments: {
                   where: {
                     createdAt: {
-                      gte: lastMonthStartDate,
+                      gte: oneWeekAgo,
                       lte: now
                     },
+                    type: 'IDEA',
+                    active: true,
                     isContribution: false
                   }
                 },
                 HistoricVoted: {
                   where: {
                     createdAt: {
-                      gte: lastMonthStartDate,
+                      gte: oneWeekAgo,
                       lte: now
                     }
                   }
@@ -229,7 +241,7 @@ const CreateNotificationMonth = async ({
               where: {
                 idea: {
                   createdAt: {
-                    gte: lastMonthStartDate,
+                    gte: oneWeekAgo,
                     lte: now
                   }
                 }
@@ -240,7 +252,7 @@ const CreateNotificationMonth = async ({
                     comments: {
                       where: {
                         createdAt: {
-                          gte: lastMonthStartDate,
+                          gte: oneWeekAgo,
                           lte: now
                         },
                         isContribution: false
@@ -249,7 +261,7 @@ const CreateNotificationMonth = async ({
                     HistoricVoted: {
                       where: {
                         createdAt: {
-                          gte: lastMonthStartDate,
+                          gte: oneWeekAgo,
                           lte: now
                         }
                       }
@@ -367,7 +379,10 @@ const CreateNotificationMonth = async ({
                 createdAt: {
                   gte: lastMonthStartDate,
                   lte: now
-                }
+                },
+                isContribution: false,
+                type: 'IDEA',
+                active: true,
               }
             }
           }

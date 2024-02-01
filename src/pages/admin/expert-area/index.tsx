@@ -13,12 +13,12 @@ import {
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { useState, type ReactElement } from 'react';
+import { useState, type ReactElement, useEffect } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
-import type { Category, Contest, ContestToLanguage, IdeaToLanguage, Language, LifeCycle, Room, RoomToLanguage } from '@prisma/client';
+import { RoleName, type Category, type Contest, type ContestToLanguage, type IdeaToLanguage, type Language, type LifeCycle, type Room, type RoomToLanguage } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
@@ -32,6 +32,7 @@ import { pickColorBasedOnBackground } from '@/utils/color';
 import { useTranslations } from 'next-intl';
 import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
 import { getServerAuthSession } from '@/server/auth';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const AdminExpertArea = ({
   ideas,
@@ -49,6 +50,7 @@ const AdminExpertArea = ({
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
+  const localeText = LangDataGrid();
   const [openManger, setOpenManager] = useState(false);
   const [stateIdeas, setStateIdeas] = useState(ideas);
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
@@ -60,6 +62,7 @@ const AdminExpertArea = ({
     setStateIdeas((prev) => prev.map((id) => (id.id === idea.id ? idea : id)));
   };
   const similarFilter = router.query.search;
+  const evaluateIdeaQuery = router.query.evaluate as string;
 
   const evaluations = {
     data: [],
@@ -71,19 +74,21 @@ const AdminExpertArea = ({
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
-      ...(similarFilter ? {
-        filter: {
-          filterModel: {
-           items: [
-             {
-               field: 'reportDuplicate',
-               operator: 'is',
-               value: 'true'
-             },
-           ]
+      ...(similarFilter
+        ? {
+            filter: {
+              filterModel: {
+                items: [
+                  {
+                    field: 'reportDuplicate',
+                    operator: 'is',
+                    value: 'true'
+                  }
+                ]
+              }
+            }
           }
-         },
-      }: {}),
+        : {}),
       columns: {
         orderedFields: ['createdAt']
       },
@@ -92,6 +97,14 @@ const AdminExpertArea = ({
       }
     }
   });
+
+  useEffect(() => {
+    if (evaluateIdeaQuery) {
+      setEvaluatingIdea(evaluateIdeaQuery);
+      setOpen(true);
+    }
+  }, []);
+
 
   const localize = useLocalizeOrDefault();
 
@@ -294,7 +307,7 @@ const AdminExpertArea = ({
         const isExpertCategory = user?.categories.find(
           (c) => c.id === params.row.categoryId && params.row.ideaToContest && params.row.ideaToContest?.length <= 0
         );
-        if (isExpertCategory || isExpertContest) {
+        if (isExpertCategory || isExpertContest || user?.role?.name === RoleName.ADMIN) {
           return [
             <GridActionsCellItem
               showInMenu
@@ -342,6 +355,7 @@ const AdminExpertArea = ({
       <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={stateIdeas ?? []}
           loading={evaluations.isLoading || isLoadingUser}
           columns={columns}
@@ -364,7 +378,7 @@ const AdminExpertArea = ({
 };
 
 export default AdminExpertArea;
-AdminExpertArea.messages = ['AdminExpertArea', 'FormatRelativeDate', ...Admin.messages, ...Layout.messages];
+AdminExpertArea.messages = ['AdminExpertArea', 'FormatRelativeDate', 'Unauthorized', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
@@ -512,7 +526,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      ideas: userSession?.user.role?.name === 'EXPERT' ? filterIdeas : formatIdeas,
+      ideas: userSession?.user.role?.name === RoleName.EXPERT ? filterIdeas : formatIdeas,
       categories: categories.map((cat) => ({
         ...cat,
         createdAt: cat.createdAt.getTime()

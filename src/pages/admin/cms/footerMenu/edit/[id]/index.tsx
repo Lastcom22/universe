@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '../../..';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 type MenuItem = CmsFooterMenuItem & { translations: (CmsFooterMenuItemTranslations & { lang: Language })[] };
 
@@ -31,8 +32,13 @@ const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuI
   const [url, setUrl] = useState<string | undefined>(translation?.url ?? undefined);
   const [position, setPosition] = useState<number>(menuItem.position);
   const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
+  const [openFlash, setOpenFlash] = useState(false);
 
   const handleClick = () => {
+    if (Object.keys(translations).filter((cl) => translations[cl]).length === 0 || !url) {
+      setOpenFlash(true);
+      return;
+    }
     update
       .mutateAsync({
         id,
@@ -49,6 +55,9 @@ const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuI
 
   return (
     <div className="flex h-full flex-col justify-start gap-6  rounded bg-white p-10">
+      {openFlash && (
+        <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
+      )}
       <div className="flex gap-2">
         <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
         <TextField

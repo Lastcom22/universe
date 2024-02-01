@@ -18,11 +18,13 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { type ReactElement } from 'react';
 import Admin from '..';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
   const apiRef = useGridApiRef();
   const t = useTranslations('AdminConfig');
   const router = useRouter();
+  const localeText = LangDataGrid();
   const activate = api.revision.activateForm.useMutation();
 
   const initialState = useKeepGroupedColumnsHidden({
@@ -84,6 +86,7 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
+          localeText={localeText}
           rows={forms ?? []}
           columns={columns}
           initialState={initialState}

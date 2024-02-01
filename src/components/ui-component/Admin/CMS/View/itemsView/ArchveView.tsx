@@ -10,11 +10,13 @@ import { api } from '@/utils/api';
 import Link from 'next/link';
 import { DataGridPremium, type GridColDef } from '@mui/x-data-grid-premium';
 import type { PageCollectionItemAttachment } from '@prisma/client';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 
 const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
 
   const { data, isLoading } = api.pages.getAllItem.useQuery({ id })
+  const localeText = LangDataGrid();
 
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
@@ -158,6 +160,7 @@ const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguagePro
                 rows={data?.attachments}
                 columns={columns}
                 pagination
+                localeText={localeText}
                 checkboxSelection
                 rowCount={data?.attachments.length ?? 0}
                 columnVisibilityModel={{

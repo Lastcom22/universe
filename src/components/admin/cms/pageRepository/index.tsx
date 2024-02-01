@@ -115,7 +115,7 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   const save = api.pages.create.useMutation();
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || !slug) {
+    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') || !slug) {
       setOpenFlash(true);
       return;
     }

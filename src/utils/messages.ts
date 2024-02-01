@@ -9,16 +9,23 @@ import { type GetServerSidePropsContext } from 'next';
 export const getUserLocale = async (context: GetServerSidePropsContext) => {
   const {getServerAuthSession} = await import('@/server/auth')
   const {prisma} = await import('@/server/db')
+
+  const availableLanguages = ['ES', 'EN', 'IT'];
   
   const session = await getServerAuthSession(context);
-  let userLocale = 'en';
+  let userLocale = 'ES';
   if (session?.user) {
     const details = await prisma.userDetails.findUnique({
       where: {
         userId: session.user.id
       }
     });
-    userLocale = details?.language ?? 'en';
+
+    if (details && details.language && availableLanguages.includes(details.language)) {
+      userLocale = details.language;
+    } else {
+      userLocale = 'ES'; 
+    }
   }
   return userLocale;
 };
@@ -29,6 +36,6 @@ export const getUserLocaleMessages = async (context: GetServerSidePropsContext, 
 };
 
 export const getLocaleMessages = async (locale?: string, messageList?: string[]) => {
-  const messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? 'en'}.json`);
+  const messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? 'ES'}.json`);
   return pick(messages, messageList ?? []);
 };

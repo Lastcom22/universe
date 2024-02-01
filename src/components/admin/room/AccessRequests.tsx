@@ -16,6 +16,7 @@ import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
 import { type roomFull } from '@/pages/admin/rooms';
+import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 type props = RoomInvitation & { room: roomFull; user: User }
 
@@ -34,6 +35,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
       }
     }
   });
+  const localeText = LangDataGrid();
 
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
@@ -143,6 +145,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
           apiRef={apiRef}
           rows={roomInvitation}
           columns={columns}
+          localeText={localeText}
           initialState={initialState}
           pagination
           checkboxSelection

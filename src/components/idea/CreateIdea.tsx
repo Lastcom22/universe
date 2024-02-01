@@ -100,11 +100,16 @@ const CreateIdea = ({
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
     return (
-      categoryData?.filter((cat)=> !cat.contestExclusive && !cat.roomExclusive).reduce((acc: SelectInput[], item) => {
+      categoryData?.filter((cat) => {
+        if (contestId === undefined && roomId === undefined) {
+          return !cat.contestExclusive && !cat.roomExclusive;
+        }
+        return true;
+      }).reduce((acc: SelectInput[], item) => {
         return [...acc, { value: item.id, text: item.name }];
       }, [] as SelectInput[]) ?? []
     );
-  }, [categoryData]);
+  }, [categoryData, contestId, roomId]);
 
   const optionsTags = useMemo(() => {
     return tagData?.map((option) => option.name) ?? [];
@@ -146,7 +151,7 @@ const CreateIdea = ({
     let imageUrl = '';
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
-    if (category === '' || languageId === '' || languageInputs[0]?.info.title === undefined) {
+    if (category === '' || !languageInputs[0]?.info.title || !languageInputs[0]?.info.description || languageInputs[0]?.info.description === '<p><br></p>') {
       setOpenFlash(true);
       setLoading(false);
       return;
@@ -292,7 +297,7 @@ const CreateIdea = ({
       {isAllowed === false && <NotAuthorized />}
       {isAllowed && (
         <>
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           {errorImg && <FlashMessage setOpenFlash={setErrorImg} open severity="error" title={t('flashMessage.errorImg')} />}
 
           <div className="flex justify-center">
@@ -330,10 +335,8 @@ const CreateIdea = ({
                 onChange={onImageUpload}
                 inputProps={{ multiple: false, accept: ['image/*'] }}
               />
-
               <SelectWithTitle
                 title={t('category.title')}
-                label={t('category.description')}
                 required={true}
                 onChange={(val) => setCategory(val)}
                 className="rounded-md border-2 px-4 focus:outline-none"
