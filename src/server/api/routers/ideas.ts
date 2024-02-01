@@ -786,6 +786,32 @@ export const ideasRouter = createTRPCRouter({
             }
           }
         : idea;
+
+//users experts
+        const UserExperts = await ctx.prisma.user.findMany({
+          where: {
+            categories: {
+              some: {
+                id: categoryId
+              }
+            }
+          }
+        });
+
+        const userExpertContest = await ctx.prisma.user.findMany({
+          where: {
+            contests: {
+              some: {
+                id: contestId
+              }
+            }
+          }
+        });
+
+        const expertsIds = UserExperts.map((experts) => experts.id);
+        const expertsIdsContest = userExpertContest.map((experts) => experts.id);
+
+
       return ctx.prisma.$transaction(async (tx) => {
         const ideaCreated = await tx.idea.create({
           data: { ...ideaWithRoom }
@@ -884,29 +910,9 @@ export const ideasRouter = createTRPCRouter({
               objectId: ideaCreated.id
             });
           }
+
+
           //notificacion a expertos
-          const UserExperts = await ctx.prisma.user.findMany({
-            where: {
-              categories: {
-                some: {
-                  id: ideaCreated.categoryId
-                }
-              }
-            }
-          });
-
-          const userExpertContest = await ctx.prisma.user.findMany({
-            where: {
-              contests: {
-                some: {
-                  id: contestId
-                }
-              }
-            }
-          });
-
-          const expertsIds = UserExperts.map((experts) => experts.id);
-          const expertsIdsContest = userExpertContest.map((experts) => experts.id);
 
           await createNotification({
             tx: tx,
