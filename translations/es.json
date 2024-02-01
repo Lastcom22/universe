@@ -16,6 +16,28 @@
     "createAccount": "¿Todavía no tienes una cuenta?",
     "register": "Registrarse",
     "sign_up": {
+      "errors": {
+        "email": {
+          "required": "El correo electrónico es obligatorio",
+          "invalid": "Ingrese un correo electrónico válido"
+        },
+        "password": {
+          "required": "La contraseña es obligatoria",
+          "invalid": "La contraseña tiene que ser mayor a 5 caracteres"
+        },
+        "passwordConfirm": {
+          "required": "Se requiere la confirmación de la contraseña",
+          "mismatch": "Las contraseñas no coinciden"
+        },
+        "country": "Se requiere el país",
+        "city": "Se requiere la ciudad",
+        "lang": "Se requiere el idioma"
+      },
+
+      "flashMessage": {
+        "title": "Por favor, revisa los errores a continuación:"
+      },
+
       "email": "Correo electrónico",
       "createAccount": "Crear una cuenta",
       "password": "Contraseña",
@@ -32,11 +54,11 @@
       "linklogin": "Iniciar sesión",
       "register": "Registrarse",
       "consentPart1": "Al hacer clic en ",
-      "consentPart": "Registrarse",
+      "consentPart": "Registrarse ",
       "consentPart2": "acepto la ",
-      "privacyPolicy": "Política de privacidad",
+      "privacyPolicy": "Política de privacidad ",
       "consentPart3": "y los ",
-      "termsOfUse": "Términos de Uso",
+      "termsOfUse": "Términos de Uso ",
       "consentPart4": "que he leído y comprendo"
     }
   },

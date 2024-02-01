@@ -10,14 +10,6 @@ export const languageRouter = createTRPCRouter({
     });
   }),
 
-  getAllPublic: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.language.findMany({
-      where: {
-        active: true
-      }
-    });
-  }),
-
   getAllFromTable: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.language.findMany({
       orderBy: [

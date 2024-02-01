@@ -66,12 +66,11 @@ const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
   const googleProvider: Provider | undefined = providersList.find((provider) => provider.id === 'google');
   const azureProvider: Provider | undefined = providersList.find((provider) => provider.id === 'azure-ad');
   const emailProvider: Provider | undefined = providersList.find((provider) => provider.id === 'email');
-  console.log(providersList);
 
   if (!googleProvider || !azureProvider || !emailProvider) return null;
 
   return (
-    <div className="flex w-1/3 items-center justify-center">
+    <div className="flex sm:w-1/3 items-center justify-center mt-9">
       <div className="w-full rounded-lg bg-white p-8 shadow-md">
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
         <Divider className="mb-5" />
