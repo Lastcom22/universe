@@ -3,6 +3,7 @@ import { Line } from 'react-chartjs-2';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 ChartJS.register(...registerables);
 
@@ -22,7 +23,7 @@ const ReturnOfInvestment = () => {
     const dataLatente: number[] = [];
     let acumuladoImplanted = 0;
     let acumuladoLatente = 0;
-  
+
     const startDate = new Date('2024-01-01');
     const currentDate = new Date();
     currentDate.setDate(currentDate.getDate() + 1);
@@ -37,58 +38,64 @@ const ReturnOfInvestment = () => {
     } else {
       interval = 'year';
     }
-    setInterval(interval)
-    
+    setInterval(interval);
+
     const labels: string[] = [];
-    
+
     let date = startDate;
     while (date <= currentDate) {
       labels.push(getFormattedDate(date));
-    
+
       const ideasOnDate = ideas.filter((idea) => {
         const ideaDate = new Date(idea.createdAt);
         if (interval === 'month') {
           return isSameMonth(ideaDate, date) && idea.ROI;
         } else if (interval === 'year') {
           return isSameYear(ideaDate, date) && idea.ROI;
-        }else {
+        } else {
           return isSameDay(ideaDate, date) && idea.ROI;
         }
       });
-    
+
       ideasOnDate.forEach((idea) => {
         const roiNumeric = parseFloat(idea.ROI ?? '');
-    
+
         if (!isNaN(roiNumeric)) {
-          if (idea.status.name.toLowerCase().includes('implantado') || idea.status.name.toLowerCase().includes('implantato') || idea.status.name.toLowerCase().includes('implanted')) {
+          if (
+            idea.status.name.toLowerCase().includes('implantado') ||
+            idea.status.name.toLowerCase().includes('implantato') ||
+            idea.status.name.toLowerCase().includes('implanted')
+          ) {
             acumuladoImplanted += roiNumeric;
           } else {
             acumuladoLatente += roiNumeric;
           }
         }
       });
-    
+
       dataImplanted.push(acumuladoImplanted);
       dataLatente.push(acumuladoLatente);
-    
+
       date = getNextDate(date, interval);
     }
-  
+
     setLabels(labels);
     setDataImplanted(dataImplanted);
     setDataLatente(dataLatente);
   }, [ideas]);
-  
 
   const optionsRoi = {
     responsive: true,
     scales: {
       y: {
         beginAtZero: true,
-        precision: 0,
-      },
-    },
+        precision: 0
+      }
+    }
   };
+
+  const clearDataLatente = dataLatente.every((numero) => numero === 0);
+  const clearDataImplanted = dataImplanted.every((numero) => numero === 0);
 
   const dataRoi = {
     labels: labels,
@@ -98,27 +105,41 @@ const ReturnOfInvestment = () => {
         data: dataLatente,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
-        borderColor: 'rgba(75,192,192,1)',
+        borderColor: 'rgba(75,192,192,1)'
       },
       {
         label: `${t('ROIImplantado')} ${t(interval)}`,
         data: dataImplanted,
         fill: true,
         backgroundColor: 'rgba(255, 99, 132, 0.2)',
-        borderColor: 'rgba(255, 99, 132, 1)',
-      },
-    ],
+        borderColor: 'rgba(255, 99, 132, 1)'
+      }
+    ]
   };
 
   return (
     <div className="my-9">
       <h3>Return of Investment (€)</h3>
-      <Line options={{ ...optionsRoi }} data={dataRoi} />
+      {clearDataLatente && clearDataImplanted ? (
+        <>
+          <div className="h-full w-full">
+            <Image
+              alt="Image Default.."
+              src={'/assets/images/AnalyticsNone.png'}
+              width={500}
+              height={500}
+              className="align-center m-auto mt-5 h-auto max-h-96 w-full text-center"
+            />
+          </div>
+        </>
+      ) : (
+        <>
+          <Line options={{ ...optionsRoi }} data={dataRoi} />
+        </>
+      )}
     </div>
   );
 };
-
-
 
 export default ReturnOfInvestment;
 
@@ -129,23 +150,14 @@ function getFormattedDate(date: Date): string {
 }
 
 function isSameDay(date1: Date, date2: Date): boolean {
-  return (
-    date1.getFullYear() === date2.getFullYear() &&
-    date1.getMonth() === date2.getMonth() &&
-    date1.getDate() === date2.getDate()
-  );
+  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth() && date1.getDate() === date2.getDate();
 }
 function isSameMonth(date1: Date, date2: Date): boolean {
-  return (
-    date1.getFullYear() === date2.getFullYear() &&
-    date1.getMonth() === date2.getMonth()
-  );
+  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth();
 }
 
 function isSameYear(date1: Date, date2: Date): boolean {
-  return (
-    date1.getFullYear() === date2.getFullYear()
-  );
+  return date1.getFullYear() === date2.getFullYear();
 }
 
 function getNextDate(date: Date, interval: 'day' | 'week' | 'month' | 'year'): Date {
@@ -170,5 +182,3 @@ function getNextDate(date: Date, interval: 'day' | 'week' | 'month' | 'year'): D
 
   return newDate;
 }
-
-

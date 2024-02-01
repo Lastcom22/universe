@@ -408,7 +408,7 @@ export const contestRouter = createTRPCRouter({
           userId: ctx.session.user.id
         }).catch((err) => console.log(err));
         return contestCreated;
-      });
+      }, { maxWait: 20000, timeout: 60000 });
     }),
   update: protectedProcedure
     .input(
