@@ -29,6 +29,7 @@ const Register = () => {
 
   const createUser = api.users.create.useMutation();
 
+
   const { data: dataCountries } = api.countries.getAll.useQuery() as {
     data: Countries[] | null;
   };
@@ -46,6 +47,10 @@ const Register = () => {
     lang: ''
   });
 
+  const { data: emailAvailability } = api.users.checkEmailAvailability.useQuery({
+    email: formValues.email,
+  });
+
   const [errors, setErrors] = useState({
     email: '',
     password: '',
@@ -56,6 +61,7 @@ const Register = () => {
     city: '',
     lang: ''
   });
+
 
   const validateForm = () => {
     const newErrors: typeof errors = {
@@ -74,6 +80,8 @@ const Register = () => {
       newErrors.email = t('errors.email.required');
     } else if (!/^\S+@\S+\.\S+$/.test(formValues.email)) {
       newErrors.email = t('errors.email.invalid');
+    } else if (!emailAvailability?.available) {
+      newErrors.email = 'erorr';
     }
 
     if (!formValues.password) {
@@ -184,7 +192,7 @@ const Register = () => {
   };
 
   return (
-    <div className="mt-10 flex w-1/2 items-center justify-center">
+    <div className="mt-10 flex sm:w-1/2 items-center justify-center">
       <div className="w-full rounded-lg bg-white p-8 shadow-md">
       {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('createAccount')}</h2>

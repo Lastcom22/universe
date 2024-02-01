@@ -150,6 +150,31 @@ export const usersRouter = createTRPCRouter({
     });
   }),
 
+  checkEmailAvailability: publicProcedure
+  .input(
+    z.object({
+      email: z.string(),
+    })
+  )
+  .query(async ({ ctx, input }) => {
+    try {
+      const user = await ctx.prisma.user.findUnique({
+        where: {
+          email: input.email,
+        },
+      });
+      if (user) {
+        return { available: false };
+      } else {
+        return { available: true };
+      }
+    } catch (error) {
+      console.error(error);
+      throw new Error('Error al verificar la disponibilidad del correo electrónico');
+    }
+  }),
+
+
 create: publicProcedure
   .input(
     z.object({
