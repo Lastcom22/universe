@@ -56,8 +56,8 @@ const CreateIdea = ({
   const languageId = getLanguageId();
 
   const roomId = router.query.roomId as string;
-
-  const { data: categoryData } = api.category.getAll.useQuery({idContest: contestId, idRoom: roomId });
+  const { data: room } = api.room.get.useQuery({ id: roomId });
+  const { data: categoryData } = api.category.getAll.useQuery({ idContest: contestId, idRoom: roomId });
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
@@ -100,14 +100,16 @@ const CreateIdea = ({
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
     return (
-      categoryData?.filter((cat) => {
-        if (contestId === undefined && roomId === undefined) {
-          return !cat.contestExclusive && !cat.roomExclusive;
-        }
-        return true;
-      }).reduce((acc: SelectInput[], item) => {
-        return [...acc, { value: item.id, text: item.name }];
-      }, [] as SelectInput[]) ?? []
+      categoryData
+        ?.filter((cat) => {
+          if (contestId === undefined && roomId === undefined) {
+            return !cat.contestExclusive && !cat.roomExclusive;
+          }
+          return true;
+        })
+        .reduce((acc: SelectInput[], item) => {
+          return [...acc, { value: item.id, text: item.name }];
+        }, [] as SelectInput[]) ?? []
     );
   }, [categoryData, contestId, roomId]);
 
@@ -151,13 +153,18 @@ const CreateIdea = ({
     let imageUrl = '';
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
-    if (category === '' || !languageInputs[0]?.info.title || !languageInputs[0]?.info.description || languageInputs[0]?.info.description === '<p><br></p>') {
+    if (
+      category === '' ||
+      !languageInputs[0]?.info.title ||
+      !languageInputs[0]?.info.description ||
+      languageInputs[0]?.info.description === '<p><br></p>'
+    ) {
       setOpenFlash(true);
       setLoading(false);
       return;
     }
     let hasEmptyRequiredField = false;
-    if (ideaExtraFields && extraField) {
+    if (ideaExtraFields && extraField && !room?.withoutExtrafields) {
       ideaExtraFields.forEach((extra) => {
         if (extra.required) {
           const requiredExtraField = extraField.find((value) => value.ideaExtraFieldId === extra.id);
@@ -189,7 +196,7 @@ const CreateIdea = ({
       setLoading(false);
       return;
     }
-    
+
     if (image && image.length > 0) {
       imageUrl =
         (
@@ -291,6 +298,7 @@ const CreateIdea = ({
   };
 
   const isAllowed = checkPermission('create_idea');
+  if (room && !room.freeIdeation) return <NotAuthorized />;
 
   return (
     <>
@@ -370,9 +378,9 @@ const CreateIdea = ({
                   accept: FILETYPES_DOC
                 }}
               />
-              <div className="mb-2 border-b">
-                {ideaExtraFields?.map((extra) => {
-                  return (
+              {(!room || (room && !room.withoutExtrafields)) && (
+                <div className="mb-2 border-b">
+                  {ideaExtraFields?.map((extra) => (
                     <ExtraFieldDisplay
                       options={extra.options ?? ''}
                       id={extra.id}
@@ -389,9 +397,9 @@ const CreateIdea = ({
                       placeholder={extra.placeholder ?? ''}
                       value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
                     />
-                  );
-                })}
-              </div>
+                  ))}
+                </div>
+              )}
 
               <div className="mb-2 border-b">
                 <AutocompleteWithTitle

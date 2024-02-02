@@ -1310,6 +1310,12 @@
     "title": "Roles"
   },
   "Room": {
+    "withoutExtrafields": {
+      "title": "Sin extracampos"
+     },
+     "freeIdeation": {
+       "title": "Ideas fuera de concursos"
+     },
     "flashMessage": {
       "title": "Por favor revise todos los campos requeridos!!"
     },
@@ -1380,8 +1386,9 @@
     "onlyInvited": "Sólo por invitación",
     "create_room": "Crear una sala",
     "view_room": "Ir a sala",
-    "users": "Usuarios",
-    "ideas": "Ideas",
+    "users": " Usuarios",
+    "ideas": " Ideas",
+    "contest": " Concursos",
     "filterOfPolicyAccess": "Access Policy",
     "requestAccess": "Solicitar acceso",
     "requestAlready": "Ya has solicitado acceso",

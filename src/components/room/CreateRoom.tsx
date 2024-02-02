@@ -4,7 +4,7 @@ import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
-import { IconButton, Menu, MenuItem } from '@mui/material';
+import { Checkbox, Divider, FormControlLabel, IconButton, Menu, MenuItem } from '@mui/material';
 import ClearIcon from '@mui/icons-material/Clear';
 import AddIcon from '@mui/icons-material/Add';
 import { useRouter } from 'next/router';
@@ -52,6 +52,9 @@ const CreateRoom = ({
   const [secretRoom, setSecretRoom] = useState<string>('false');
   const [image, setImage] = useState<File[]>([]);
 
+  const [withoutExtrafields, setWithoutExtrafields] = useState(false);
+  const [freeIdeation, setFreeIdeation] = useState(true);
+
   const createRoomMutation = api.room.create.useMutation();
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
@@ -91,9 +94,11 @@ const CreateRoom = ({
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
-      categoryData?.filter((cat)=> !cat.contestExclusive).map((category) => {
-        return { id: category.id, label: category.name };
-      }) ?? []
+      categoryData
+        ?.filter((cat) => !cat.contestExclusive)
+        .map((category) => {
+          return { id: category.id, label: category.name };
+        }) ?? []
     );
   }, [categoryData]);
 
@@ -125,7 +130,15 @@ const CreateRoom = ({
     if (
       accessType === null ||
       secretRoom === '' ||
-      languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.publicDescription || input?.info.description === '<p><br></p>' || input?.info.publicDescription === '<p><br></p>')
+      languageInputs.length === 0 ||
+      languageInputs.some(
+        (input) =>
+          !input?.info.name ||
+          !input?.info.description ||
+          !input?.info.publicDescription ||
+          input?.info.description === '<p><br></p>' ||
+          input?.info.publicDescription === '<p><br></p>'
+      )
     ) {
       setOpenFlash(true);
       return;
@@ -147,6 +160,8 @@ const CreateRoom = ({
         .mutateAsync({
           languagesInfo: languageInputs,
           image: imageUrl,
+          freeIdeation,
+          withoutExtrafields,
           access: accessType,
           secret: secretRoom === 'true',
           categories: autoCompleteValueCategory.map((cat) => cat.id)
@@ -203,8 +218,7 @@ const CreateRoom = ({
         info: {
           name: name !== undefined ? name : languageInputs[langInputIndex]?.info.name,
           description: description !== undefined ? description : languageInputs[langInputIndex]?.info.description,
-          publicDescription:
-            publicDescription !== undefined ? publicDescription : languageInputs[langInputIndex]?.info.publicDescription
+          publicDescription: publicDescription !== undefined ? publicDescription : languageInputs[langInputIndex]?.info.publicDescription
         }
       };
 
@@ -224,7 +238,7 @@ const CreateRoom = ({
   };
 
   const removeLanguage = (id: string) => {
-    setValue(value - 1)
+    setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
@@ -294,7 +308,11 @@ const CreateRoom = ({
                   return (
                     <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <div key={`${lang.id}`}>
-                        <RoomInfo language={lang} manageValues={manageLanguageInputs} info={languageInputs.find((x) => x.languageId === lang.id)} />
+                        <RoomInfo
+                          language={lang}
+                          manageValues={manageLanguageInputs}
+                          info={languageInputs.find((x) => x.languageId === lang.id)}
+                        />
                       </div>
                     </TabPanel>
                   );
@@ -342,6 +360,17 @@ const CreateRoom = ({
                 id={'title-secret-room'}
                 value={secretRoom}
                 onChange={(ev, val) => setSecretRoom(val)}
+              />
+              <div className="mt-4">
+                <Divider />
+                <FormControlLabel
+                  control={<Checkbox checked={freeIdeation} onChange={(_, checked) => setFreeIdeation(checked)} />}
+                  label={t('freeIdeation.title')}
+                />
+              </div>
+              <FormControlLabel
+                control={<Checkbox checked={withoutExtrafields} onChange={(_, checked) => setWithoutExtrafields(checked)} />}
+                label={t('withoutExtrafields.title')}
               />
 
               <div className="flex flex-1 flex-row justify-end">

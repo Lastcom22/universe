@@ -1314,6 +1314,12 @@
   },
 
   "Room": {
+    "withoutExtrafields": {
+     "title": "Without extrafields"
+    },
+    "freeIdeation": {
+      "title": "Ideas outside of contest"
+    },
     "flashMessage": {
       "title": "Your room cannot be published. Please check all required fields!"
     },
@@ -1385,8 +1391,9 @@
     "create_room": "Create a room",
     "Filter": "by access policies",
     "view_room": "Go to room",
-    "users": "Users",
-    "ideas": "Ideas",
+    "users": " Users",
+    "ideas": " Ideas",
+    "contest": " Contest",
     "filterOfPolicyAccess": "Por politica de acceso",
     "requestAccess": "Request Access",
     "requestAlready": "You have already requested access",
