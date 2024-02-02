@@ -137,7 +137,7 @@ const ManageSimilarIdeasModal = ({
         console.log(err);
       })
       .finally(() => {
-        console.log('');
+        console.log('finally');
       });
   };
 

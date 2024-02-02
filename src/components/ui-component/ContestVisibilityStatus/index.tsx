@@ -31,7 +31,7 @@ export const ContestVisibilityStatus = ({ contest, getLanguageId }: { contest: C
               )}
 
               {contest.room && (
-                <Link href={`/rooms/${contest.room.id}/view`}>
+                <Link href={`/rooms/${contest.room.id}/view`} target='_blank'>
                   <div className="flex w-fit items-center justify-start gap-1 rounded bg-primary px-2 py-1 text-xs text-white hover:bg-secondary duration-300">
                     <FontAwesomeIcon icon={faComments as IconProp} size="xs" />
                     {roomInfo?.name}

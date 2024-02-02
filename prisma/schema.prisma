@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = env("POSTGRES_PRISMA_URL")
   directUrl = env("POSTGRES_URL_NON_POOLING")
 }
 
@@ -441,18 +441,20 @@ model CategoryHistoric {
 }
 
 model Room {
-  id              String           @id @default(cuid())
-  roomInfo        RoomToLanguage[]
-  contest         Contest[]
-  categories      Category[]
-  image           String?
-  access          RoomAccess
-  secret          Boolean          @default(false)
-  ideas           Idea[]
-  users           User[]
-  roomInvitations RoomInvitation[]
-  createdAt       DateTime         @default(now())
-  active            Boolean             @default(true)
+  id                  String           @id @default(cuid())
+  roomInfo            RoomToLanguage[]
+  contest             Contest[]
+  categories          Category[]
+  image               String?
+  access              RoomAccess
+  secret              Boolean          @default(false)
+  freeIdeation        Boolean          @default(true)
+  withoutExtrafields  Boolean          @default(false)
+  ideas               Idea[]
+  users               User[]
+  roomInvitations     RoomInvitation[]
+  createdAt           DateTime         @default(now())
+  active              Boolean             @default(true)
 }
 
 model RoomInvitation {

@@ -34,7 +34,7 @@ const SidebarContestDetail = ({ contest, getLanguageId, checkPermission }: { con
           <ContestStatisticsBar contest={contest} size="lg" textBlack />
         </div>
         <ContestStage contest={contest} />
-        {(contest.visibility === ContestVisibility.PRIVATE || !!contest.roomId) && <ContestVisibilityStatus contest={contest} getLanguageId={getLanguageId} />}
+        {(contest.visibility === ContestVisibility.PRIVATE || contest.roomId) && <ContestVisibilityStatus contest={contest} getLanguageId={getLanguageId} />}
       </div>
     </>
   );

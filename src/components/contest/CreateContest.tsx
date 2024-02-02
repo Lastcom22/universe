@@ -68,7 +68,7 @@ const CreateContest = ({
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
-        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === languageId)?.name ?? '' }];
+        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === languageId)?.name ?? item.roomInfo[0]?.name ?? '' }];
       }, [] as SelectInput[]) ?? []
     );
   }, [roomsList, languageId]);

@@ -127,7 +127,7 @@ const RoomSideBar = ({
   return (
     <>
       <div className="flex w-1/4 flex-col rounded pb-8 pt-5 max-sm:w-full">
-        <div className={`mb-7 flex justify-end  ${!isAllowed ? 'mt-6 pt-4': ''}`}>
+        <div className={`mb-7 flex justify-end  ${!isAllowed ? 'mt-6 pt-4' : ''}`}>
           {isAllowed && (
             <>
               <Tooltip title="Edit room">
@@ -152,16 +152,18 @@ const RoomSideBar = ({
             </>
           )}
         </div>
-        <div>
-          <Button
-            classButton="w-full text-white"
-            onClick={() => {
-              goToCreateIdea();
-            }}
-            label={t('button')}
-          />
-        </div>
-        <div className="mt-3 flex flex-row rounded bg-white px-3 py-3 shadow-md">
+        {room.freeIdeation && (
+          <div className='mb-3'>
+            <Button
+              classButton="w-full text-white"
+              onClick={() => {
+                goToCreateIdea();
+              }}
+              label={t('button')}
+            />
+          </div>
+        )}
+        <div className="flex flex-row rounded bg-white px-3 py-3 shadow-md">
           <h4>
             <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" className="mr-1" />
             {t('sidebar.ideas')} <span className="text-primary"> {room.ideas.length} </span>
@@ -245,10 +247,19 @@ const RoomSideBar = ({
             {room.contest.map((contest) => {
               const contestInfo = contest.contestInfo.find((x) => x.languageId === language) || contest.contestInfo[0];
               return (
-                <div key={`contest-${contest.id}`}>
-                  <Image alt={contestInfo?.title ?? ''} src={contest?.image ?? ''} width={100} height={100} />
-                  <h4> {contestInfo?.title} </h4>
-                </div>
+                <Link key={`contest-${contest.id}`} href={`/contests/${contest.id}/view`}>
+                  <div className="mb-4 flex items-center rounded border bg-white p-4 shadow-md hover:shadow-xl">
+                    <Image
+                      alt={contestInfo?.title ?? ''}
+                      src={contest?.image || '/assets/images/contest-r1280x448.png'}
+                      width={100}
+                      height={100}
+                    />
+                    <div className="ml-4">
+                      <h4 className="text-sm font-bold">{contestInfo?.title}</h4>
+                    </div>
+                  </div>
+                </Link>
               );
             })}
           </div>

@@ -41,8 +41,16 @@ export const contestRouter = createTRPCRouter({
         })
         .optional()
     )
-    .query(({ ctx, input }) => {
+    .query(async({ ctx, input }) => {
       const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
+      const userMe = await ctx.prisma.user.findUnique({
+        where: {
+          id: ctx.session.user.id
+        }, 
+        include: {
+          rooms: true
+        }
+      })
       return ctx.prisma.contest
         .findMany({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
@@ -94,10 +102,11 @@ export const contestRouter = createTRPCRouter({
           }
         })
         .then((contest) => {
+          const contestFilters = contest.filter((c)=> !c.room || userMe?.rooms.some((r)=> r.id === c.room?.id))
           if (userAdmin) {
             return contest;
           } else {
-            return contest.filter((cont) => cont.visibility === 'PUBLIC');
+            return contestFilters.filter((cont) => cont.visibility === 'PUBLIC');
           }
         });
     }),
@@ -408,7 +417,7 @@ export const contestRouter = createTRPCRouter({
           userId: ctx.session.user.id
         }).catch((err) => console.log(err));
         return contestCreated;
-      });
+      }, { maxWait: 20000, timeout: 60000 });
     }),
   update: protectedProcedure
     .input(

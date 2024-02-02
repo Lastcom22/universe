@@ -73,7 +73,7 @@ const UpdateContest = ({
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
-        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? '' }];
+        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? item.roomInfo[0]?.name ?? '' }];
       }, [] as SelectInput[]) ?? []
     );
   }, [roomsList, language]);

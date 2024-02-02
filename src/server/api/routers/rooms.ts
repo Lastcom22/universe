@@ -354,6 +354,8 @@ export const roomRouter = createTRPCRouter({
           })
         ),
         image: z.string().optional(),
+        freeIdeation: z.boolean().optional(),
+        withoutExtrafields: z.boolean().optional(),
         secret: z.boolean(),
         contestId: z.string().optional(),
         categories: z.array(z.string()),
@@ -411,6 +413,8 @@ export const roomRouter = createTRPCRouter({
         ),
         image: z.string().optional(),
         secret: z.boolean(),
+        freeIdeation: z.boolean().optional(),
+        withoutExtrafields: z.boolean().optional(),
         contestId: z.string().optional(),
         listToDeleteCategories: z.array(z.string()),
         listToAddCategories: z.array(z.string()),
