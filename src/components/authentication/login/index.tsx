@@ -5,7 +5,7 @@ import { Box, Button, Grid } from '@mui/material';
 import React from 'react';
 import { Divider } from '@mui/material';
 import Image from 'next/image';
-import EmailLogin from '@/components/authentication/login/EmailLogin';
+import CredentialsLogin from '@/components/authentication/login/CredentialsLogin';
 import { useTranslations } from 'next-intl';
 
 const Google = '/assets/images/icons/social-google.svg';
@@ -47,8 +47,8 @@ function getProviderButton(provider: Provider) {
     case 'azure-ad': {
       return <AzureButton key={provider.id} provider={provider} />;
     }
-    case 'email': {
-      return <EmailLogin provider={provider} />;
+    case 'credentials': {
+      return <CredentialsLogin provider={provider} />;
     }
     default:
       return <></>;
@@ -63,21 +63,26 @@ const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
 
   if (!providersList.length) return null;
 
+  console.log(providersList)
+
   const googleProvider: Provider | undefined = providersList.find((provider) => provider.id === 'google');
   const azureProvider: Provider | undefined = providersList.find((provider) => provider.id === 'azure-ad');
-  const emailProvider: Provider | undefined = providersList.find((provider) => provider.id === 'email');
+  const credentialsProvider: Provider | undefined = providersList.find((provider) => provider.id === 'credentials');
 
-  if (!googleProvider || !azureProvider || !emailProvider) return null;
+  if (!googleProvider || !azureProvider || !credentialsProvider) return null;
 
   return (
     <div className="flex sm:w-1/3 items-center justify-center mt-9">
       <div className="w-full rounded-lg bg-white p-8 shadow-md">
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
         <Divider className="mb-5" />
-        {getProviderButton(emailProvider)}
+        {getProviderButton(credentialsProvider)}
         <div className="mt-4">
           <p className="text-sm text-gray-600">{t('InitSSO')}</p>
           {getProviderButton(googleProvider)}
+          {
+            getProviderButton(azureProvider)
+          }
         </div>
       </div>
     </div>

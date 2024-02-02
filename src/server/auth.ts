@@ -1,13 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { type GetServerSidePropsContext } from 'next';
 import { getServerSession, type NextAuthOptions, type DefaultSession } from 'next-auth';
+import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
-import EmailProvider from "next-auth/providers/email";
+import EmailProvider from 'next-auth/providers/email';
 import AzureProvider from 'next-auth/providers/azure-ad';
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
+import bcrypt from 'bcrypt';
 import { prisma } from '@/server/db';
-import type { Role } from '@prisma/client';
+import { type Role } from '@prisma/client';
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -53,9 +55,9 @@ export const authOptions: NextAuthOptions = {
     },
     async session({ session, user }) {
       if (session.user) {
-        const dbUser = await prisma.user.findUniqueOrThrow({where: {id: user.id}, include: {role: true}})
+        const dbUser = await prisma.user.findUniqueOrThrow({ where: { id: user.id }, include: { role: true } });
         session.user.id = user.id;
-        session.user.role =  dbUser.role;
+        session.user.role = dbUser.role;
         session.user.isBlocked = dbUser.isBlocked ?? false;
       }
       return session;
@@ -78,7 +80,34 @@ export const authOptions: NextAuthOptions = {
     EmailProvider({
       server: env.EMAIL_SERVER,
       from: env.EMAIL_FROM
+    }),
+    CredentialsProvider({
+      name: 'Credentials',
+      credentials: {
+        email: { label: 'Email', placeholder: 'Email', type: 'text' },
+        password: { label: 'Password', type: 'password' }
+      },
+      async authorize(credentials, req) {
+        const userFound = await prisma.user.findUnique({
+          where: {
+            email: credentials?.email
+          },
+          include: {
+            role: true
+          }
+        });
+        console.log(req)
+
+        if (!userFound || !credentials) throw new Error('Usuario no encontrado');
+
+        const matchPassword = await bcrypt.compare(credentials?.password, userFound.password ?? '');
+
+        if (!matchPassword) throw new Error('la contaseña no coincide');
+
+        return userFound;
+      }
     })
+
     /**
      * ...add more providers here.
      *
@@ -89,6 +118,9 @@ export const authOptions: NextAuthOptions = {
      * @see https://next-auth.js.org/providers/github
      */
   ],
+  session: {
+    strategy: "jwt"
+  },
   secret: env.NEXTAUTH_SECRET
 };
 

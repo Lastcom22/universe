@@ -81,7 +81,7 @@ const Register = () => {
     } else if (!/^\S+@\S+\.\S+$/.test(formValues.email)) {
       newErrors.email = t('errors.email.invalid');
     } else if (!emailAvailability?.available) {
-      newErrors.email = 'erorr';
+      newErrors.email = 'err';
     }
 
     if (!formValues.password) {
@@ -110,7 +110,7 @@ const Register = () => {
 
     setErrors(newErrors);
 
-    return Object.keys(newErrors).length === 0;
+    return Object.values(newErrors).every((e)=> e === '');
   };
 
   const [selectedLanguage, setSelectedLanguage] = useState<string>('');
