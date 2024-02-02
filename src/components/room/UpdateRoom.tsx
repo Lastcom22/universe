@@ -8,7 +8,7 @@ import { useRouter } from 'next/router';
 import { useState, useMemo, type SyntheticEvent, type BaseSyntheticEvent, useCallback, useEffect, useRef } from 'react';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
-import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField, FormControlLabel, Checkbox, Divider } from '@mui/material';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
 import { RoomAccess } from '@prisma/client';
@@ -49,6 +49,9 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
   const [imagePath, setImagePath] = useState<string>('');
   const [image, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(room?.image ? [room.image] : [])]);
+
+  const [withoutExtrafields, setWithoutExtrafields] = useState(room?.withoutExtrafields);
+  const [freeIdeation, setFreeIdeation] = useState(room?.freeIdeation);
 
   const [toAddCategories, setToAddCategories] = useState<AutocompleteInput[]>([]);
   const [deletedCategories, setDeletedCategories] = useState<AutocompleteInput[]>([]);
@@ -177,6 +180,8 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
         .mutateAsync({
           languagesInfo: languageInputs,
           image: imageUrl,
+          withoutExtrafields,
+          freeIdeation,
           access: accessType,
           secret: secretRoom === 'true',
           listToDeleteCategories: deletedCategories.map((cat) => cat.id),
@@ -405,6 +410,17 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
                 id={'title-secret-room'}
                 value={secretRoom}
                 onChange={(ev, val) => setSecretRoom(val)}
+              />
+              <div className='mt-4'>
+                <Divider />
+              <FormControlLabel
+                control={<Checkbox checked={freeIdeation} onChange={(_, checked) => setFreeIdeation(checked)} />}
+                label={t('freeIdeation.title')}
+              />
+              </div>
+              <FormControlLabel
+                control={<Checkbox checked={withoutExtrafields} onChange={(_, checked) => setWithoutExtrafields(checked)} />}
+                label={t('withoutExtrafields.title')}
               />
               <div className="flex justify-end">
                 <Button
