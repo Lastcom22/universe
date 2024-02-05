@@ -24,6 +24,7 @@ declare module 'next-auth' {
       // ...other properties
       role: Role | null;
       isBlocked: boolean;
+      confirmed: boolean;
     } & DefaultSession['user'];
   }
 
@@ -42,23 +43,48 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async signIn(user) {
       const userInDB = await prisma.user.findUnique({ where: { id: user.user.id } });
-      if (userInDB && userInDB.isBlocked) {
+      if (userInDB && (userInDB.isBlocked || !userInDB.confirmed)) {
         return false;
       }
       return true;
     },
-    jwt({ token, user }) {
+    async jwt({ token, user }) {
       if (user) {
         token.role = user.role;
+        token.userid = user.id;
       }
+      const userInDB = await prisma.user.findUnique({ where: { id: user?.id || token.userid as string } });
+    
+      if (userInDB && !userInDB?.roleId) {
+        await prisma.user.update({
+          where: { id: userInDB.id },
+          data: {
+            role: { connect: { name: 'USER' } },
+          },
+        });
+      }
+    
+      if (userInDB && !userInDB?.confirmed && userInDB.isSSO) {
+        await prisma.user.update({
+          where: { id: userInDB.id },
+          data: {
+            confirmed: true,
+            emailVerified: new Date(),
+          },
+        });
+      }
+    
       return token;
     },
-    async session({ session, user }) {
+    async session({ session, user, token}) {
+      console.log(user)
       if (session.user) {
-        const dbUser = await prisma.user.findUniqueOrThrow({ where: { id: user.id }, include: { role: true } });
-        session.user.id = user.id;
+        const userId = user?.id || token?.userid as string;
+        const dbUser = await prisma.user.findUniqueOrThrow({ where: { id: userId }, include: { role: true } });
+        session.user.id = dbUser.id;
         session.user.role = dbUser.role;
         session.user.isBlocked = dbUser.isBlocked ?? false;
+        session.user.confirmed = dbUser.confirmed ?? false; 
       }
       return session;
     }
@@ -87,7 +113,7 @@ export const authOptions: NextAuthOptions = {
         email: { label: 'Email', placeholder: 'Email', type: 'text' },
         password: { label: 'Password', type: 'password' }
       },
-      async authorize(credentials, req) {
+      async authorize(credentials) {
         const userFound = await prisma.user.findUnique({
           where: {
             email: credentials?.email
@@ -96,13 +122,14 @@ export const authOptions: NextAuthOptions = {
             role: true
           }
         });
-        console.log(req)
 
-        if (!userFound || !credentials) throw new Error('Usuario no encontrado');
+        if (!userFound?.confirmed) throw new Error('userConfirmad');
+
+        if (!userFound || !credentials) throw new Error('userNotFound');
 
         const matchPassword = await bcrypt.compare(credentials?.password, userFound.password ?? '');
 
-        if (!matchPassword) throw new Error('la contaseña no coincide');
+        if (!matchPassword) throw new Error('notmatchPassword');
 
         return userFound;
       }

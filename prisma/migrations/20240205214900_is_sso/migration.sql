@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "User" ADD COLUMN     "isSSO" BOOLEAN NOT NULL DEFAULT true;

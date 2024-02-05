@@ -1,13 +1,13 @@
-import { useState, type ChangeEvent } from 'react';
-import { Checkbox, FormControlLabel, TextField } from '@mui/material';
+import { useState, type ChangeEvent, useMemo } from 'react';
+import { TextField } from '@mui/material';
 import { signIn } from 'next-auth/react';
 import { type Provider } from 'next-auth/providers';
 import { Divider } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
-import { Typography } from '@mui/material';
 import { useRouter } from 'next/router';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 interface Props {
   provider: Provider;
@@ -15,15 +15,28 @@ interface Props {
 
 const CredentialsLogin = ({ provider }: Props) => {
   const t = useTranslations('Login');
+  const [errors, setErrors] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
   const router = useRouter();
+  const [openFlash, setOpenFlash] = useState(false);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const doLogin = () => {
     const isValid = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
     if (!isValid) {
-      setEmailError('Invalid email');
+      setEmailError(t('InvalidEmail'));
+      return;
+    }
+    if(password.length <= 0){
+      setPasswordError(t('requiredPassword'));
       return;
     }
     signIn(provider.id, {
@@ -32,9 +45,9 @@ const CredentialsLogin = ({ provider }: Props) => {
       redirect: false
     })
     .then((response) => {
-      console.log(response);
       if (response?.error) {
-        console.error(response.error);
+        setErrors(t(response.error));
+        setOpenFlash(true);
       } else {
         router.push('/').catch((err) => console.log(err));
       }
@@ -45,13 +58,20 @@ const CredentialsLogin = ({ provider }: Props) => {
   const handleEmailChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { value } = event.currentTarget;
     setEmail(value);
+    setEmailError('')
   };
+  const handlePasswordChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+     setPassword(value);
+     setPasswordError('')
+  }
 
   return (
     <>
       <div>
         <div className="pb-1">
           <div className="flex w-full flex-col gap-3">
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
             <div>
               <label htmlFor={t('Email')} className="mb-2 block text-sm font-bold text-gray-700">
                 <abbr title={t('necessary')} className="required cursor-help">
@@ -62,15 +82,11 @@ const CredentialsLogin = ({ provider }: Props) => {
               <TextField
                 value={email}
                 onChange={handleEmailChange}
-                className="w-full"
+                className="w-full hover:bg-inherit"
+                type='text'
                 error={!!emailError}
                 helperText={emailError}
-                required={true}
-                InputProps={{
-                  style: {
-                    height: '35px'
-                  }
-                }}
+                size="small"
               />
             </div>
             <div>
@@ -83,29 +99,20 @@ const CredentialsLogin = ({ provider }: Props) => {
               <TextField
                 value={password}
                 className="w-full"
-                onChange={(e) => setPassword(e.target.value)}
+                type='password'
+                onChange={handlePasswordChange}
                 required={true}
-                InputProps={{
-                  style: {
-                    height: '35px'
-                  }
-                }}
+                error={!!passwordError}
+                helperText={passwordError}
+                size="small"
               />
             </div>
           </div>
-          <FormControlLabel
-            control={<Checkbox size="small" />}
-            label={
-              <Typography variant="body2" style={{ fontSize: '12px' }}>
-                {t('remember')}
-              </Typography>
-            }
-          />
         </div>
         <Link href={'x'} className="flex justify-end p-1 text-xs text-secondary">
           {t('forgottenPass')}
         </Link>
-        <Button classButton="text-white w-full mt-2 h-10" label="Sign in" onClick={doLogin} />
+        <Button classButton="text-white w-full mt-4 h-10" label="Sign in" onClick={doLogin} />
         <Divider className="mt-3" />
         <div className="flex justify-between bg-gray-100 p-3">
           <p className="font-bold">{t('createAccount')}</p>

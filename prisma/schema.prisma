@@ -50,6 +50,8 @@ model User {
   passwordUpdatedAt DateTime?
   
   emailVerified    DateTime?
+  isSSO            Boolean            @default(true)
+
   image            String?
   roleId           String?
   role             Role?              @relation(fields: [roleId], references: [id])

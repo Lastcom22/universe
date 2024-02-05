@@ -3,7 +3,18 @@
     "buttonAccept": "Aceptar",
     "cookieText": "Este sitio web utiliza cookies para mejorar la experiencia del usuario."
   },
+  "ConfirmEmail": {
+    "info": "Se ha enviado un mensaje con un enlace de confirmación a tu correo electrónico. Abre el enlace para activar tu cuenta.",
+    "title": "Debes confirmar tu cuenta para continuar.",
+    "btnSent": "Reenviar el correo electrónico",
+    "btnCounter": "Reenviar en {counter} segundos"
+  },
   "Login": {
+    "userConfirmad": "Confirma tu correo electrónico",
+    "InvalidEmail": "Correo electrónico inválido",
+    "requiredPassword": "Contraseña requerida",
+    "userNotFound": "Usuario no encontrado",
+    "notmatchPassword": "La contraseña o el correo electrónico no coinciden",
     "title": "Iniciar sesion",
     "google": "Iniciar sesión con Google",
     "azure": "Iniciar sesión con Azure",
@@ -1989,6 +2000,9 @@
     }
   },
   "ActivateUser": {
+    "error_message": "Por favor revisa si tu correo ya ha sido verificado o vuelve a intentar más tarde",
+    "account_verified_message": "¡Tu correo electrónico ha sido verificado y validado exitosamente!",
+    "go_to_login": "Ir al inicio de sesión",
     "successfully_activated": "Dirección de correo verificada",
     "error_activating": "Ha ocurrido un error verificando la dirección de correo"
   },

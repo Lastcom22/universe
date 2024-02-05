@@ -5,14 +5,36 @@ import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { prisma } from '@/server/db';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { LAYOUT } from '@/constants';
 
 function Page({ success }: { success: boolean }) {
   const t = useTranslations('ActivateUser');
-  return <>{success ? t('successfully_activated') : t('error_activating')}</>;
+
+  return (
+    <div className="flex h-screen flex-col items-center justify-center">
+      <div className={`w-96 rounded bg-white p-8 shadow-md ${success ? 'bg-green-100' : 'bg-red-100'}`}>
+        {success ? (
+          <>
+            <h2 className="mb-4 text-2xl font-semibold">{t('successfully_activated')}</h2>
+            <p className="text-green-600 my-5">{t('account_verified_message')}</p>
+            <Link href="/login">
+              <span className="mt-4 text-blue-500 hover:underline">{t('go_to_login')}</span>
+            </Link>
+          </>
+        ) : (
+          <>
+            <h2 className="mb-4 text-2xl font-semibold">{t('error_activating')}</h2>
+            <p className="text-red-600">{t('error_message')}</p>
+          </>
+        )}
+      </div>
+    </div>
+  );
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout variant={LAYOUT.noauth}>{page}</Layout>;
 };
 
 Page.messages = ['ActivateUser', ...Layout.messages];

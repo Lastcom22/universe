@@ -196,7 +196,7 @@ export const cmsMenuItemRouter = createTRPCRouter({
   deleteFooter: protectedProcedure.input(z.string()).mutation(({ ctx, input }) => {
     return ctx.prisma.cmsFooterMenuItem.update({ where: { id: input }, data: { active: false } });
   }),
-  getFooter: protectedProcedure.query(({ ctx }) => {
+  getFooter: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.cmsFooterMenuItem.findMany({
       where: {
         active: true
