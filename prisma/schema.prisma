@@ -45,11 +45,15 @@ model User {
   id               String             @id @default(cuid())
   name             String?
   email            String?            @unique
+
   password         String?
+  salt             String?
 
   passwordUpdatedAt DateTime?
   
   emailVerified    DateTime?
+  isSSO            Boolean            @default(true)
+
   image            String?
   roleId           String?
   role             Role?              @relation(fields: [roleId], references: [id])
@@ -95,6 +99,17 @@ model User {
 
 
   userReport       Complaints[]   @relation("userReport")
+
+  resetTokens PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id         String  @id @default(cuid())
+  token      String  @unique
+  expiresAt  DateTime
+  used       Boolean
+  userId     String
+  user       User    @relation(fields: [userId], references: [id])
 }
 
 model Follows {

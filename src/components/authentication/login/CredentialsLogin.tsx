@@ -1,0 +1,130 @@
+import { useState, type ChangeEvent, useMemo } from 'react';
+import { TextField } from '@mui/material';
+import { signIn } from 'next-auth/react';
+import { type Provider } from 'next-auth/providers';
+import { Divider } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import Button from '@/components/ui-component/Button';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import FlashMessage from '@/utils/flash-messages/messages';
+
+interface Props {
+  provider: Provider;
+}
+
+const CredentialsLogin = ({ provider }: Props) => {
+  const t = useTranslations('Login');
+  const [errors, setErrors] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+  const router = useRouter();
+  const [openFlash, setOpenFlash] = useState(false);
+  const { emailChangePassword } = router.query;
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+
+  const doLogin = () => {
+    const isValid = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
+    if (!isValid) {
+      setEmailError(t('InvalidEmail'));
+      return;
+    }
+    if(password.length <= 0){
+      setPasswordError(t('requiredPassword'));
+      return;
+    }
+    signIn(provider.id, {
+      email,
+      password,
+      redirect: false
+    })
+    .then((response) => {
+      if (response?.error) {
+        setErrors(t(response.error));
+        setOpenFlash(true);
+      } else {
+        router.push('/').catch((err) => console.log(err));
+      }
+    })
+    .catch((err) => console.error(err));
+  };
+
+  const handleEmailChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.currentTarget;
+    setEmail(value);
+    setEmailError('')
+  };
+  const handlePasswordChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.target;
+     setPassword(value);
+     setPasswordError('')
+  }
+
+  return (
+    <>
+      <div>
+        <div className="pb-1">
+          {emailChangePassword && <FlashMessage setOpenFlash={setOpenFlash} open severity="info" title={t('sendEmailChangePassword')} />}
+          <div className="flex w-full flex-col gap-3">
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
+            <div>
+              <label htmlFor={t('Email')} className="mb-2 block text-sm font-bold text-gray-700">
+                <abbr title={t('necessary')} className="required cursor-help">
+                  *
+                </abbr>
+                {t('Email')}
+              </label>
+              <TextField
+                value={email}
+                onChange={handleEmailChange}
+                className="w-full hover:bg-inherit"
+                type='text'
+                error={!!emailError}
+                helperText={emailError}
+                size="small"
+              />
+            </div>
+            <div>
+              <label htmlFor={t('password')} className="mb-1 block text-sm font-bold text-gray-700">
+                <abbr title="necesario" className="cursor-help">
+                  *
+                </abbr>
+                {t('password')}
+              </label>
+              <TextField
+                value={password}
+                className="w-full"
+                type='password'
+                onChange={handlePasswordChange}
+                required={true}
+                error={!!passwordError}
+                helperText={passwordError}
+                size="small"
+              />
+            </div>
+          </div>
+        </div>
+        <Link href={'/users/password/new'} className="flex justify-end p-1 text-xs text-secondary">
+          {t('forgottenPass')}
+        </Link>
+        <Button classButton="text-white w-full mt-4 h-10" label="Sign in" onClick={doLogin} />
+        <Divider className="mt-3" />
+        <div className="flex justify-between bg-gray-100 p-3">
+          <p className="font-bold">{t('createAccount')}</p>
+          <Link href={'/users/sign_up'} className="text-sm text-secondary">
+            {t('register')}
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default CredentialsLogin;

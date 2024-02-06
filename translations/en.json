@@ -3,7 +3,19 @@
     "buttonAccept": "Accept",
     "cookieText": "This website uses cookies to enhance the user experience."
   },
+  "ConfirmEmail": {
+    "info": "A message with a confirmation link has been sent to your email. Open the link to activate your account.",
+    "title": "You have to confirm your account to continue.",
+    "btnSent": "Resend the email",
+    "btnCounter": "Forward in {counter} seconds"
+  },
   "Login": {
+    "sendEmailChangePassword": "You will receive an email with instructions on how to reset your password in a few minutes.",
+    "userConfirmad": "Confirm your email",
+    "InvalidEmail": "Invalid Email",
+    "requiredPassword": "Required Password",
+    "userNotFound": "User not found",
+    "notmatchPassword": "password or email does not match",
     "title": "Sign in",
     "google": "Sign in with Google",
     "azure": "Sign in with Azure",
@@ -24,7 +36,7 @@
         },
         "password": {
           "required": "Password is required",
-          "invalid": "The password must be greater than 5 characters"
+          "invalid": "The password must be greater than 8 characters"
         },
         "passwordConfirm": {
           "required": "Password confirmation is required",
@@ -36,7 +48,7 @@
       },
       "flashMessage": {
         "title": "Please check the errors below:"
-      },    
+      },
       "createAccount": "Create an account",
       "password": "Password",
       "labelCountry": "Choose a country",
@@ -58,6 +70,36 @@
       "consentPart3": "and the ",
       "termsOfUse": "Terms of use ",
       "consentPart4": "that I have read and understand"
+    }
+  },
+  "changePassword": {
+    "tokenInvalid": "This token is invalid, please check or try again later.",
+    "successChangePass": "The password has been successfully changed!",
+    "tokenExpired": "The link has expired. Please request a new one.",
+    "tokenUsed": "The link has already been used. Please request a new one.",
+    "errorToken": "An error occurred while processing the link. Please try again or request a new one.",
+    "changePassword": "Change your password",
+    "confirmPassword": "Confirm the new password",
+    "title": "New password",
+    "Email": "Email",
+    "createAccount": "Don't have an account yet?",
+    "send": "Send instructions",
+    "register": "Register",
+    "necessary": "Necessary",
+    "isSso": "Sorry, you cannot change the password for this account. This email is associated with a user registered through a Single Sign-On (SSO) process.",
+    "userNotFound": "User not found",
+    "InvalidEmail": "Invalid email",
+    "activeAcount": "I haven't received the confirmation instructions",
+    "desc": "Enter the email associated with your account, and we'll send you instructions to change your password. You have only 1 hour to make the change.",
+    "errors": {
+      "password": {
+        "required": "Password is required",
+        "invalid": "The password must be at least 8 characters"
+      },
+      "passwordConfirm": {
+        "required": "Password confirmation is required",
+        "mismatch": "Passwords do not match"
+      }
     }
   },
   "Footer": {
@@ -239,7 +281,7 @@
       "titleCard6": "Ideas with Contributions",
       "titleCard7": "Votes"
     },
-    "InnovationActivity":{
+    "InnovationActivity": {
       "thereAreNoUsers": " There are no users in this ranking for the selected period",
       "IdeasOutActivity": "Ideas outside other innovation activities",
       "totalUserAndActive": "% of users in the room",
@@ -253,7 +295,7 @@
       "contest": "Contests",
       "room": "Rooms",
       "category": "Category",
-      "others":"others",
+      "others": "others",
       "tooltipCard1": "In the selected period",
       "titleCard2": "Active Contests",
       "tooltip2": "With ideas in the selected period",
@@ -290,8 +332,8 @@
     },
     "FunnelInnovation": {
       "categories": "Categories",
-      "Contest":"Contests",
-      "descArrowTime": "Average time in which ideas move to the next stage.", 
+      "Contest": "Contests",
+      "descArrowTime": "Average time in which ideas move to the next stage.",
       "averageTimeInplanted": "Time to market: ",
       "ActivitySummary": "Activity Summary",
       "textCircule": "Ideas",
@@ -322,13 +364,13 @@
       "tabIdeasEvaluated": "Evaluated Ideas",
       "activity": "Last Activity",
       "FormatRelativeDate": {
-        "day":"day",
-        "days":"days",
-        "month":"month",
-        "months":"months",
+        "day": "day",
+        "days": "days",
+        "month": "month",
+        "months": "months",
         "year": "year",
-        "years":"years",
-        "hour":"hour",
+        "years": "years",
+        "hour": "hour",
         "hours": "hours",
         "minute": "minute",
         "minutes": "minutes",
@@ -339,14 +381,14 @@
       }
     },
     "ViewQualityOfIdeas": {
-      "day":"day",
-      "month":"month",
-      "year":"year",
+      "day": "day",
+      "month": "month",
+      "year": "year",
       "ROILatent": "Cumulative Latent ROI by",
       "ROIImplantado": "Implemented ROI accumulated by",
-      "titleRoi":"Return of investment",
+      "titleRoi": "Return of investment",
       "voted": "Voted",
-      "comments":"Comments",
+      "comments": "Comments",
       "nullIdeaTag": "There are no ideas with tags in this period",
       "nullTagvoted": "There are no ideas with tags and votes in this period",
       "nullTagComments": "There are no ideas commented with tags in this period",
@@ -402,12 +444,12 @@
       "position": "Position",
       "imagen": "Image",
       "newWindows": "Open in a new window?",
-      "save":"Save changes",
-      "cancel":"Cancel",
-      "subtitleimagen":"Recommended dimensions: 1280x720 (width x height)",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
       "title": "Title",
       "body": "Body",
-      "charactersMax":"It must be a brief explanation (maximum 400 characters) of the content that will be on that page.",
+      "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page.",
       "Url": "Url",
       "textUrl": "Url text",
       "updateTitle": "Update card",
@@ -481,15 +523,15 @@
       "fieldReason": "Reason for removal",
       "fieldComplaints": "Complaints",
       "fieldAction": "Actions",
-      "comment":"Comment",
+      "comment": "Comment",
       "idea": "Idea",
-      "user":"User",
+      "user": "User",
       "DELETE": "Delete",
       "IGNORED": "Ignored",
       "DENOUNCED": "Denounced",
-      "delete":"Remove reported content",
+      "delete": "Remove reported content",
       "userBlock": "Block user",
-      "view":"View",
+      "view": "View",
       "ignore": "Ignorar denuncia",
       "confirmed": "Are you sure to perform this action?",
       "Pending": "Pending",
@@ -519,17 +561,16 @@
       "delete": "Delete",
       "addReportType": "Add Abuse Report Type",
       "viewContent": {
-       "detailsView": "ABUSE REPORT TYPE DETAILS",
-       "TypeName": "Type Name",
-       "Translations":"Translations",
-       "details": "Details",
-       "title": "Name",
-       "createArt":"Creation date",
-       "updateArt":"Modification Date"
-
+        "detailsView": "ABUSE REPORT TYPE DETAILS",
+        "TypeName": "Type Name",
+        "Translations": "Translations",
+        "details": "Details",
+        "title": "Name",
+        "createArt": "Creation date",
+        "updateArt": "Modification Date"
       },
       "CreateReportType": {
-        "flashMessage":{
+        "flashMessage": {
           "title": "Please review all required fields"
         },
         "AddAbuseReportType": "Add Abuse Report Type",
@@ -871,11 +912,11 @@
   },
   "IdeaDetail": {
     "manage": "Manage",
-    "share":"Share",
+    "share": "Share",
     "vote": "Vote Idea",
     "favorite": "Mark as favorite",
     "UnMarkFavorite": "Unmark as favorite",
-    "edit":"Edit",
+    "edit": "Edit",
     "stateEdit": "This idea cannot be edited at this time due to its status.",
     "stateVote": "This idea cannot be voted on at this time due to its status.",
     "titleViewSimilarIdea": "Related ideas",
@@ -899,13 +940,13 @@
   },
   "IdeaLifeCycle": {
     "FormatRelativeDate": {
-      "day":"day",
-      "days":"days",
-      "month":"month",
-      "months":"months",
+      "day": "day",
+      "days": "days",
+      "month": "month",
+      "months": "months",
       "year": "year",
-      "years":"years",
-      "hour":"hour",
+      "years": "years",
+      "hour": "hour",
       "hours": "hours",
       "minute": "minute",
       "minutes": "minutes",
@@ -921,12 +962,12 @@
   "IdeaEvaluations": {
     "button-average-score": "Average score",
     "title-evaluation-viability": "Viability evaluation",
-    "average_tech_revision":"Average tech score: ",
+    "average_tech_revision": "Average tech score: ",
     "average_viability_revision": "Average viability score: ",
     "title-evaluation-technical": "Technical evaluation",
-    "total_score":"Total Score",
-    "invalid_idea":"Invalid idea",
-    "comment":"Comment: ",
+    "total_score": "Total Score",
+    "invalid_idea": "Invalid idea",
+    "comment": "Comment: ",
     "no-evaluations": "No evaluations yet"
   },
   "IdeaTags": {
@@ -934,13 +975,13 @@
   },
   "IdeaComment": {
     "FormatRelativeDate": {
-      "day":"day",
-      "days":"days",
-      "month":"month",
-      "months":"months",
+      "day": "day",
+      "days": "days",
+      "month": "month",
+      "months": "months",
       "year": "year",
-      "years":"years",
-      "hour":"hour",
+      "years": "years",
+      "hour": "hour",
       "hours": "hours",
       "minute": "minute",
       "minutes": "minutes",
@@ -1156,13 +1197,13 @@
       }
     },
     "FormatRelativeDate": {
-      "day":"day",
-      "days":"days",
-      "month":"month",
-      "months":"months",
+      "day": "day",
+      "days": "days",
+      "month": "month",
+      "months": "months",
       "year": "year",
-      "years":"years",
-      "hour":"hour",
+      "years": "years",
+      "hour": "hour",
       "hours": "hours",
       "minute": "minute",
       "minutes": "minutes",
@@ -1315,7 +1356,7 @@
 
   "Room": {
     "withoutExtrafields": {
-     "title": "Without extrafields"
+      "title": "Without extrafields"
     },
     "freeIdeation": {
       "title": "Ideas outside of contest"
@@ -1676,7 +1717,7 @@
     "details": "Details",
     "featuredIdea": "Featured Idea",
     "page_directoryAndCollection": {
-      "flashMessage":{
+      "flashMessage": {
         "title": "Please review all required fields"
       },
       "updateRepository": "Update page Repository",
@@ -1685,8 +1726,8 @@
       "add_article": "Add Article",
       "add_Modal": "Add Modal",
       "add_video": "Add Video",
-      "addFile":"Add File",
-      "updateFile":"Update File",
+      "addFile": "Add File",
+      "updateFile": "Update File",
       "update_link": "Update Link",
       "update_article": "Update Article",
       "update_Modal": "Update Modal",
@@ -1742,7 +1783,7 @@
     "similarIdeas": {
       "btncancel": "Cancel",
       "ideasRelated": "Related ideas",
-      "viewIdea":"See idea",
+      "viewIdea": "See idea",
       "ideaMain": "Main idea of: ",
       "reportBy": "Reported by ",
       "ideaDuplicate": "Duplicate idea of: ",
@@ -1762,7 +1803,7 @@
       "MarkAsPrimary": "Mark as Principal",
       "descPrimary": " indicates that the idea being evaluated is a duplicate of the suggested idea and will be marked as such. The suggested idea will be displayed as the principal idea.",
       "btnConfrim": "Confirm and close the window"
-    },  
+    },
     "user": "Users",
     "Votes": "Votes",
     "Comments": "Comments",
@@ -1826,27 +1867,27 @@
       "save": "New comment"
     },
     "historicTab": {
-    "FormatRelativeDate": {
-      "day":"day",
-      "days":"days",
-      "month":"month",
-      "months":"months",
-      "year": "year",
-      "years":"years",
-      "hour":"hour",
-      "hours": "hours",
-      "minute": "minute",
-      "minutes": "minutes",
-      "second": "second",
-      "seconds": "seconds",
-      "tiemeFormat": "{time} {range} ago",
-      "timeFuture": "in {time} {range}"
-    },
+      "FormatRelativeDate": {
+        "day": "day",
+        "days": "days",
+        "month": "month",
+        "months": "months",
+        "year": "year",
+        "years": "years",
+        "hour": "hour",
+        "hours": "hours",
+        "minute": "minute",
+        "minutes": "minutes",
+        "second": "second",
+        "seconds": "seconds",
+        "tiemeFormat": "{time} {range} ago",
+        "timeFuture": "in {time} {range}"
+      },
       "time1": "1 day ago",
       "time2": "day ago",
       "title": "History of idea management",
       "historicCategory": "Historical categories",
-      "historicategoryChange": "The idea was changed to the category", 
+      "historicategoryChange": "The idea was changed to the category",
       "descripciónCategory": "The idea was created by the author within the category",
       "by": "by ",
       "titleStatus": "Historical lifecycle state changes",
@@ -1971,8 +2012,8 @@
     "firstLastName": "First lastname",
     "secondLastName": "Second lastname",
     "ideas": "Ideas",
-    "username":"Username",
-    "actions":"Actions",
+    "username": "Username",
+    "actions": "Actions",
     "comments": "Comments",
     "details": "Details",
     "karma": "Karma",
@@ -1995,6 +2036,9 @@
     }
   },
   "ActivateUser": {
+    "error_message": "Please check if your email has already been verified or try again later",
+    "account_verified_message": "Your email has been successfully verified and validated!",
+    "go_to_login": "Go to login",
     "successfully_activated": "Email address verified",
     "error_activating": "Something has happened while verifying your email address"
   },
@@ -2012,9 +2056,9 @@
   "AdminIdeas": {
     "id": "Id",
     "title": "Title",
-    "name":"Name",
+    "name": "Name",
     "size": "Size",
-    "type":"Type",
+    "type": "Type",
     "createdBy": "Created By",
     "state": "Life cycle state",
     "category": "Category",
@@ -2026,25 +2070,25 @@
     "edit": "Edit",
     "save": "Save changes",
     "feature": "Featured",
-      "modalMass": {
-        "btn": "Mass Actions",
-        "menuStatus": "Change Status",
-        "menuCategory": "Change Category",
-        "menuRoom": "Add to Room",
-        "menuExpRoom": "Extract from Room",
-        "menuTag": "Add Tag",
-        "menuExpTag": "Remove Tag",
-        "menuContest": "Add to Contest",
-        "menuExpContest": "Remove from Contest",
-        "delete": "Delete",
-        "dialogTitle": "Are you sure you want to perform this action?",
-        "status": "Status",
-        "cancel": "Cancel",
-        "Save": "Save",
-        "category": "Category",
-        "room": "Rooms",
-        "tags": "Tags",
-        "contest": "Contest"
+    "modalMass": {
+      "btn": "Mass Actions",
+      "menuStatus": "Change Status",
+      "menuCategory": "Change Category",
+      "menuRoom": "Add to Room",
+      "menuExpRoom": "Extract from Room",
+      "menuTag": "Add Tag",
+      "menuExpTag": "Remove Tag",
+      "menuContest": "Add to Contest",
+      "menuExpContest": "Remove from Contest",
+      "delete": "Delete",
+      "dialogTitle": "Are you sure you want to perform this action?",
+      "status": "Status",
+      "cancel": "Cancel",
+      "Save": "Save",
+      "category": "Category",
+      "room": "Rooms",
+      "tags": "Tags",
+      "contest": "Contest"
     },
     "viewRoom": {
       "details": "Details",
@@ -2056,7 +2100,7 @@
       "AccessPolicy": "Access Policy",
       "members": "Members",
       "ideas": "Ideas ",
-      "categories":"Categories",
+      "categories": "Categories",
       "contest": "Contest",
       "secret": "Secret",
       "INVITATION": "BY INVITATION ONLY",
@@ -2083,7 +2127,7 @@
     "flashMessage": {
       "title": "The action cannot be performed. Please review all required fields!"
     },
-    "name":"Name",
+    "name": "Name",
     "edit": "Edit",
     "add": "Add",
     "save": "Save",
@@ -2114,35 +2158,34 @@
     "name": "Name",
     "order": "Order",
     "vote": "Vote",
-    "comment":"Comment",
+    "comment": "Comment",
     "contribute": "Contribute",
     "actions": "Actions",
     "CycleGroup": "Life cycle group",
     "delete": "Delete",
     "view": "View",
-    "cancel":"Cancel",
+    "cancel": "Cancel",
     "createStatus": "Create Status",
     "EditStatus": "Update Status",
-    "permissions":"Permissions",
+    "permissions": "Permissions",
     "detailsImage": "A 60 x 60 pixel image is recommended",
     "details": "Details",
     "detailsStatus": "Details Status",
-    "update":"Update",
+    "update": "Update",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
       "textButton": "Confirm"
     }
-    
   },
 
   "FormatRelativeDate": {
-    "day":"day",
-    "days":"days",
-    "month":"month",
-    "months":"months",
+    "day": "day",
+    "days": "days",
+    "month": "month",
+    "months": "months",
     "year": "year",
-    "years":"years",
-    "hour":"hour",
+    "years": "years",
+    "hour": "hour",
     "hours": "hours",
     "minute": "minute",
     "minutes": "minutes",

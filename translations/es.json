@@ -3,7 +3,19 @@
     "buttonAccept": "Aceptar",
     "cookieText": "Este sitio web utiliza cookies para mejorar la experiencia del usuario."
   },
+  "ConfirmEmail": {
+    "info": "Se ha enviado un mensaje con un enlace de confirmación a tu correo electrónico. Abre el enlace para activar tu cuenta.",
+    "title": "Debes confirmar tu cuenta para continuar.",
+    "btnSent": "Reenviar el correo electrónico",
+    "btnCounter": "Reenviar en {counter} segundos"
+  },
   "Login": {
+    "sendEmailChangePassword": "Recibirás un correo con instrucciones sobre cómo resetear tu contraseña en unos pocos minutos.",
+    "userConfirmad": "Confirma tu correo electrónico",
+    "InvalidEmail": "Correo electrónico inválido",
+    "requiredPassword": "Contraseña requerida",
+    "userNotFound": "Usuario no encontrado",
+    "notmatchPassword": "La contraseña o el correo electrónico no coinciden",
     "title": "Iniciar sesion",
     "google": "Iniciar sesión con Google",
     "azure": "Iniciar sesión con Azure",
@@ -23,7 +35,7 @@
         },
         "password": {
           "required": "La contraseña es obligatoria",
-          "invalid": "La contraseña tiene que ser mayor a 5 caracteres"
+          "invalid": "La contraseña tiene que ser mayor a 8 caracteres"
         },
         "passwordConfirm": {
           "required": "Se requiere la confirmación de la contraseña",
@@ -62,6 +74,37 @@
       "consentPart4": "que he leído y comprendo"
     }
   },
+  "changePassword": {
+    "tokenInvalid": "Este token es inválido, por favor revisa o intenta más tarde.",
+    "successChangePass": "¡La contraseña se ha modificado correctamente!",
+    "tokenExpired": "El enlace ha expirado. Por favor, solícita uno nuevo.",
+    "tokenUsed": "El enlace ya ha sido utilizado. Por favor, solicita uno nuevo.",
+    "errorToken": "Ha ocurrido un error al procesar el enlace. Por favor, intenta nuevamente o solicita uno nuevo.",
+    "changePassword": "Cambia tu contraseña",
+    "confirmPassword": "Confirme la nueva contraseña",
+    "title": "Nueva contraseña",
+    "Email":"Correo electrónico",
+    "createAccount": "¿Todavía no tienes cuenta?",
+    "send":"Enviar instrucciones",
+    "register":"Registrarse",
+    "necessary":"Necesario",
+    "isSso": "Lo siento, no puedes cambiar la contraseña para esta cuenta. Este correo electrónico está asociado a un usuario registrado mediante un proceso de inicio de sesión único (SSO)",
+    "userNotFound": "Usuario no encontrado",
+    "InvalidEmail":"Correo electrónico inválido",
+    "activeAcount": "No he recibido las instrucciones de confirmación",
+    "desc": "Ingresa el correo electrónico asociado a tu cuenta y te enviaremos las instrucciones para que puedas cambiar la contraseña, solo tienes 1 hora para realizar el cambio.",
+    "errors": {
+      "password": {
+        "required": "La contraseña es obligatoria",
+        "invalid": "La contraseña tiene que ser mayor a 8 caracteres"
+      },
+      "passwordConfirm": {
+        "required": "Se requiere la confirmación de la contraseña",
+        "mismatch": "Las contraseñas no coinciden"
+      }
+    }
+  },
+
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",
     "rate_our_software": "Evalúa nuestro software en"
@@ -1989,6 +2032,9 @@
     }
   },
   "ActivateUser": {
+    "error_message": "Por favor revisa si tu correo ya ha sido verificado o vuelve a intentar más tarde",
+    "account_verified_message": "¡Tu correo electrónico ha sido verificado y validado exitosamente!",
+    "go_to_login": "Ir al inicio de sesión",
     "successfully_activated": "Dirección de correo verificada",
     "error_activating": "Ha ocurrido un error verificando la dirección de correo"
   },

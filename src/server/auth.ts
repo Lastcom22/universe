@@ -1,13 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { type GetServerSidePropsContext } from 'next';
 import { getServerSession, type NextAuthOptions, type DefaultSession } from 'next-auth';
+import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
-import EmailProvider from "next-auth/providers/email";
+import EmailProvider from 'next-auth/providers/email';
 import AzureProvider from 'next-auth/providers/azure-ad';
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
-import type { Role } from '@prisma/client';
+import { type Role } from '@prisma/client';
+import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -22,6 +24,7 @@ declare module 'next-auth' {
       // ...other properties
       role: Role | null;
       isBlocked: boolean;
+      confirmed: boolean;
     } & DefaultSession['user'];
   }
 
@@ -40,23 +43,48 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async signIn(user) {
       const userInDB = await prisma.user.findUnique({ where: { id: user.user.id } });
-      if (userInDB && userInDB.isBlocked) {
+      if (userInDB && (userInDB.isBlocked || !userInDB.confirmed)) {
         return false;
       }
       return true;
     },
-    jwt({ token, user }) {
+    async jwt({ token, user }) {
       if (user) {
         token.role = user.role;
+        token.userid = user.id;
       }
+      const userInDB = await prisma.user.findUnique({ where: { id: user?.id || token.userid as string } });
+    
+      if (userInDB && !userInDB?.roleId) {
+        await prisma.user.update({
+          where: { id: userInDB.id },
+          data: {
+            role: { connect: { name: 'USER' } },
+          },
+        });
+      }
+    
+      if (userInDB && !userInDB?.confirmed && userInDB.isSSO) {
+        await prisma.user.update({
+          where: { id: userInDB.id },
+          data: {
+            confirmed: true,
+            emailVerified: new Date(),
+          },
+        });
+      }
+    
       return token;
     },
-    async session({ session, user }) {
+    async session({ session, user, token}) {
+      console.log(user)
       if (session.user) {
-        const dbUser = await prisma.user.findUniqueOrThrow({where: {id: user.id}, include: {role: true}})
-        session.user.id = user.id;
-        session.user.role =  dbUser.role;
+        const userId = user?.id || token?.userid as string;
+        const dbUser = await prisma.user.findUniqueOrThrow({ where: { id: userId }, include: { role: true } });
+        session.user.id = dbUser.id;
+        session.user.role = dbUser.role;
         session.user.isBlocked = dbUser.isBlocked ?? false;
+        session.user.confirmed = dbUser.confirmed ?? false; 
       }
       return session;
     }
@@ -78,7 +106,36 @@ export const authOptions: NextAuthOptions = {
     EmailProvider({
       server: env.EMAIL_SERVER,
       from: env.EMAIL_FROM
+    }),
+    CredentialsProvider({
+      name: 'Credentials',
+      credentials: {
+        email: { label: 'Email', placeholder: 'Email', type: 'text' },
+        password: { label: 'Password', type: 'password' }
+      },
+      async authorize(credentials) {
+        const userFound = await prisma.user.findUnique({
+          where: {
+            email: credentials?.email
+          },
+          include: {
+            role: true
+          }
+        });
+
+        if (!userFound || !credentials || !userFound.salt) throw new Error('userNotFound');
+        const salt = userFound.salt;
+
+        const matchPassword = comparePasswords(credentials?.password, userFound.password ?? '', salt);
+
+        if (!matchPassword) throw new Error('notmatchPassword');
+
+        if (!userFound?.confirmed) throw new Error('userConfirmad');
+
+        return userFound;
+      }
     })
+
     /**
      * ...add more providers here.
      *
@@ -89,6 +146,9 @@ export const authOptions: NextAuthOptions = {
      * @see https://next-auth.js.org/providers/github
      */
   ],
+  session: {
+    strategy: "jwt"
+  },
   secret: env.NEXTAUTH_SECRET
 };
 

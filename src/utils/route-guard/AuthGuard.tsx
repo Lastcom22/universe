@@ -21,7 +21,7 @@ const AuthGuard = ({ children }: GuardProps) => {
   if (status === 'loading') {
     return <Loader />;
   }
-  if (status === 'unauthenticated' || data?.user.isBlocked) {
+  if (status === 'unauthenticated' || data?.user.isBlocked || !data?.user.confirmed) {
     router.push('/login').catch((err) => {
       console.error(err);
     });
