@@ -42,6 +42,7 @@ const replaceNotificationInfo = ({
   secondObjectName,
   secondObjectId,
   comment,
+  token,
   icon,
   defaultText,
   nameServer,
@@ -55,6 +56,7 @@ const replaceNotificationInfo = ({
   userName?: string;
   defaultText: string;
   comment?: string;
+  token?: string;
   icon?: string;
   secondObjectName?: string,
   nameServer?: string,
@@ -72,6 +74,7 @@ const replaceNotificationInfo = ({
       { initial: '%secondTitle', final: secondObjectName },
       { initial: '%server', final: nameServer},
       { initial: '%comment', final: comment},
+      { initial: '%token', final: token},
       { initial: '%icon', final: icon}
     ])
   );
@@ -83,6 +86,7 @@ const createNotificationSending = async ({
   objectId,
   objectType,
   comment,
+  token,
   icon,
   secondObjectId,
   secondObjectType,
@@ -96,6 +100,7 @@ const createNotificationSending = async ({
   secondObjectId?: string;
   secondObjectType?: string;
   comment?: string;
+  token?: string;
   icon?: string;
   objectType?: string;
   sendDate: Date;
@@ -125,6 +130,7 @@ const createNotificationSending = async ({
           objectName: `<b>${objectType ?? ''}</b>`,
           nameServer: hostname,
           comment: comment,
+          token: token,
           icon: icon,
 
           defaultText: notInfo?.defaultText ?? '',
@@ -192,6 +198,7 @@ const createNotificationSending = async ({
           defaultEmailText: notInfo?.defaultEmailText ?? '',
           nameServer: hostname,
           comment: comment,
+          token: token,
           icon: icon,
           defaultSubject: notInfo?.defaultSubject ?? '',
           defaultLink: notInfo?.defaultLink ?? ''
@@ -221,6 +228,7 @@ const createNotificationSending = async ({
         defaultText: notInfo?.defaultText ?? '',
         nameServer: hostname,
         comment: comment,
+        token: token,
         icon: icon,
         defaultEmailText: notInfo?.defaultEmailText ?? '',
         defaultSubject: notInfo?.defaultSubject ?? '',
@@ -259,6 +267,7 @@ const createNotification = async ({
   notificationCodes,
   objectId,
   comment,
+  token,
   icon,
   secondObjectId,
   secondObjectType,
@@ -273,6 +282,7 @@ const createNotification = async ({
   objectId?: string;
   objectType?: string;
   comment?: string;
+  token?: string;
   icon?: string;
   ofUsers?: string;
   secondObjectId?: string;
@@ -319,6 +329,7 @@ const createNotification = async ({
       secondObjectType: secondObjectType,
       secondObjectId: secondObjectId,
       comment: comment,
+      token: token,
       icon: icon,
 
       users: NewUsers,
@@ -355,6 +366,7 @@ const createNotification = async ({
         objectType: objectType,
         users: AllUsers,
         comment: comment,
+        token: token,
         icon: icon,
 
         ofUser: ofUser,
@@ -370,6 +382,7 @@ const createNotification = async ({
         secondObjectType: secondObjectType,
         objectType: objectType,
         comment: comment,
+        token: token,
         icon: icon,
 
         users: NewUsers,

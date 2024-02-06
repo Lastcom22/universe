@@ -3,9 +3,10 @@ import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
-import bcrypt from 'bcrypt';
 import { RoleName } from '@prisma/client';
 import createNotification from '@/utils/notifications/createNotifications';
+import { comparePasswords, generateSalt, hashPassword } from '@/utils/passwordHash/passwordUtils';
+import { generateUniqueToken } from '@/utils/tokens/generateUniqueToken';
 
 const zRelatedFilter = {
   some: z
@@ -107,7 +108,7 @@ export const usersRouter = createTRPCRouter({
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
-          where: input?.where,
+          where: { ...input?.where, confirmed: true },
           include: {
             details: {
               include: {
@@ -175,6 +176,21 @@ export const usersRouter = createTRPCRouter({
       }
     }),
 
+    userFound: publicProcedure
+    .input(
+      z.object({
+        email: z.string()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const user = await ctx.prisma.user.findUnique({
+        where: {
+          email: input.email
+        }
+      })
+      return user;
+    }),
+
   create: publicProcedure
     .input(
       z.object({
@@ -202,8 +218,9 @@ export const usersRouter = createTRPCRouter({
       }
 
       // Hash the password
-      const saltRounds = 10;
-      const hashedPassword = await bcrypt.hash(input.password, saltRounds);
+      const salt = generateSalt();
+
+      const hashedPassword = hashPassword(input.password, salt);
       const roleUser = await ctx.prisma.role.findFirst({ where: { name: RoleName.USER } });
 
       if (input.isCityNew) {
@@ -220,6 +237,7 @@ export const usersRouter = createTRPCRouter({
           data: {
             email: input.email,
             password: hashedPassword,
+            salt: salt,
             name: input.firstName,
             roleId: roleUser?.id,
             isSSO: false,
@@ -251,6 +269,7 @@ export const usersRouter = createTRPCRouter({
           data: {
             email: input.email,
             password: hashedPassword,
+            salt: salt,
             name: input.firstName,
             isSSO: false,
             roleId: roleUser?.id,
@@ -311,7 +330,93 @@ export const usersRouter = createTRPCRouter({
       return false;
     }),
 
-  changePassword: publicProcedure
+    createTokenChangePassword: publicProcedure
+    .input(
+      z.object({
+        email: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        const token = generateUniqueToken();
+        const expiresAt = new Date();
+        expiresAt.setHours(expiresAt.getHours() + 1);
+  
+        await ctx.prisma.$transaction(async (tx) => {
+          const user = await ctx.prisma.user.findUnique({
+            where: {
+              email: input.email
+            }
+          });
+
+          if(!user) throw new Error('User not Found');
+
+          await tx.passwordResetToken.create({
+            data: {
+              token,
+              expiresAt,
+              used: false,
+              userId: user.id
+            }
+          });
+  
+          await createNotification({
+            tx,
+            notificationCodes: ['ChangePasswordToken'],
+            usersID: [user.id],
+            token: token,
+            objectId: user.id,
+            objectType: 'user',
+            ofUsers: user.id
+          });
+        });
+  
+        return true;
+      } catch (error) {
+        console.error(error);
+        return false;
+      }
+    }),
+
+   changePasswordWithToken: publicProcedure
+   .input(
+     z.object({
+       userId: z.string(),
+       password: z.string(),
+       token: z.string()
+     })
+   )
+   .mutation(async ({ ctx, input }) => {
+    const now = new Date();
+
+    await ctx.prisma.$transaction(async (tx) => {
+      const newSalt = generateSalt();
+      const hashedNewPassword = hashPassword(input.password, newSalt);
+
+      await tx.user.update({
+        where: {
+          id: input.userId
+        },
+        data: {
+          salt: newSalt,
+          password: hashedNewPassword,
+          passwordUpdatedAt: now 
+        }
+      })
+      await tx.passwordResetToken.update({
+        where: {
+          token: input.token
+        },
+        data: {
+          used: true
+        }
+      })
+    })
+
+
+   }),
+  
+  changePasswordInProfile: publicProcedure
     .input(
       z.object({
         userId: z.string(),
@@ -325,13 +430,14 @@ export const usersRouter = createTRPCRouter({
         where: { id: input.userId }
       });
 
-      if (!user) {
+      if (!user || !user.salt) {
         throw new Error('User not found');
       }
 
       // Verify current password only if user is not null
+      const salt = user.salt;
       if (user.password !== null) {
-        const isCurrentPasswordValid = await bcrypt.compare(input.currentPassword, user.password);
+        const isCurrentPasswordValid = comparePasswords(input.currentPassword, user.password, salt);
 
         if (!isCurrentPasswordValid) {
           throw new Error('Current password is incorrect');
@@ -340,15 +446,16 @@ export const usersRouter = createTRPCRouter({
         throw new Error('User password is null'); // Handle this case appropriately
       }
 
+      const newSalt = generateSalt();
       // Hash the new password
-      const saltRounds = 10;
-      const hashedNewPassword = await bcrypt.hash(input.newPassword, saltRounds);
+      const hashedNewPassword = hashPassword(input.newPassword, newSalt);
 
       // Update the user's password
       const updatedUser = await ctx.prisma.user.update({
         where: { id: input.userId },
         data: {
-          password: hashedNewPassword
+          password: hashedNewPassword,
+          salt: newSalt
         }
       });
 

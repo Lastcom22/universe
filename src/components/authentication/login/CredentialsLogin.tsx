@@ -22,6 +22,7 @@ const CredentialsLogin = ({ provider }: Props) => {
   const [passwordError, setPasswordError] = useState('');
   const router = useRouter();
   const [openFlash, setOpenFlash] = useState(false);
+  const { emailChangePassword } = router.query;
 
   useMemo(() => {
     if (openFlash) {
@@ -70,6 +71,7 @@ const CredentialsLogin = ({ provider }: Props) => {
     <>
       <div>
         <div className="pb-1">
+          {emailChangePassword && <FlashMessage setOpenFlash={setOpenFlash} open severity="info" title={t('sendEmailChangePassword')} />}
           <div className="flex w-full flex-col gap-3">
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
             <div>
@@ -109,7 +111,7 @@ const CredentialsLogin = ({ provider }: Props) => {
             </div>
           </div>
         </div>
-        <Link href={'x'} className="flex justify-end p-1 text-xs text-secondary">
+        <Link href={'/users/password/new'} className="flex justify-end p-1 text-xs text-secondary">
           {t('forgottenPass')}
         </Link>
         <Button classButton="text-white w-full mt-4 h-10" label="Sign in" onClick={doLogin} />

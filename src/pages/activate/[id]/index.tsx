@@ -17,9 +17,9 @@ function Page({ success }: { success: boolean }) {
         {success ? (
           <>
             <h2 className="mb-4 text-2xl font-semibold">{t('successfully_activated')}</h2>
-            <p className="text-green-600 my-5">{t('account_verified_message')}</p>
+            <p className="text-secondary my-5">{t('account_verified_message')}</p>
             <Link href="/login">
-              <span className="mt-4 text-blue-500 hover:underline">{t('go_to_login')}</span>
+              <span className="mt-4 text-primary hover:underline">{t('go_to_login')}</span>
             </Link>
           </>
         ) : (

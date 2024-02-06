@@ -7,9 +7,9 @@ import EmailProvider from 'next-auth/providers/email';
 import AzureProvider from 'next-auth/providers/azure-ad';
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
-import bcrypt from 'bcrypt';
 import { prisma } from '@/server/db';
 import { type Role } from '@prisma/client';
+import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -123,13 +123,14 @@ export const authOptions: NextAuthOptions = {
           }
         });
 
-        if (!userFound?.confirmed) throw new Error('userConfirmad');
+        if (!userFound || !credentials || !userFound.salt) throw new Error('userNotFound');
+        const salt = userFound.salt;
 
-        if (!userFound || !credentials) throw new Error('userNotFound');
-
-        const matchPassword = await bcrypt.compare(credentials?.password, userFound.password ?? '');
+        const matchPassword = comparePasswords(credentials?.password, userFound.password ?? '', salt);
 
         if (!matchPassword) throw new Error('notmatchPassword');
+
+        if (!userFound?.confirmed) throw new Error('userConfirmad');
 
         return userFound;
       }

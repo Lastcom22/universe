@@ -10,6 +10,7 @@
     "btnCounter": "Forward in {counter} seconds"
   },
   "Login": {
+    "sendEmailChangePassword": "You will receive an email with instructions on how to reset your password in a few minutes.",
     "userConfirmad": "Confirm your email",
     "InvalidEmail": "Invalid Email",
     "requiredPassword": "Required Password",
@@ -35,7 +36,7 @@
         },
         "password": {
           "required": "Password is required",
-          "invalid": "The password must be greater than 5 characters"
+          "invalid": "The password must be greater than 8 characters"
         },
         "passwordConfirm": {
           "required": "Password confirmation is required",
@@ -69,6 +70,36 @@
       "consentPart3": "and the ",
       "termsOfUse": "Terms of use ",
       "consentPart4": "that I have read and understand"
+    }
+  },
+  "changePassword": {
+    "tokenInvalid": "This token is invalid, please check or try again later.",
+    "successChangePass": "The password has been successfully changed!",
+    "tokenExpired": "The link has expired. Please request a new one.",
+    "tokenUsed": "The link has already been used. Please request a new one.",
+    "errorToken": "An error occurred while processing the link. Please try again or request a new one.",
+    "changePassword": "Change your password",
+    "confirmPassword": "Confirm the new password",
+    "title": "New password",
+    "Email": "Email",
+    "createAccount": "Don't have an account yet?",
+    "send": "Send instructions",
+    "register": "Register",
+    "necessary": "Necessary",
+    "isSso": "Sorry, you cannot change the password for this account. This email is associated with a user registered through a Single Sign-On (SSO) process.",
+    "userNotFound": "User not found",
+    "InvalidEmail": "Invalid email",
+    "activeAcount": "I haven't received the confirmation instructions",
+    "desc": "Enter the email associated with your account, and we'll send you instructions to change your password. You have only 1 hour to make the change.",
+    "errors": {
+      "password": {
+        "required": "Password is required",
+        "invalid": "The password must be at least 8 characters"
+      },
+      "passwordConfirm": {
+        "required": "Password confirmation is required",
+        "mismatch": "Passwords do not match"
+      }
     }
   },
   "Footer": {
