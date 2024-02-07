@@ -1,8 +1,8 @@
 import { pbkdf2Sync, randomBytes } from 'crypto';
 
 export function hashPassword(password: string, salt: string): string {
-  const iterations = 100000; 
-  const keylen = 64;
+  const iterations = 2000; 
+  const keylen = 32;
 
   const hash = pbkdf2Sync(password, salt, iterations, keylen, 'sha512').toString('hex');
   return hash;

@@ -46,6 +46,7 @@
         "city": "City is required",
         "lang": "Language is required"
       },
+      "emailAvailable": "The email is already registered",
       "flashMessage": {
         "title": "Please check the errors below:"
       },
@@ -112,6 +113,21 @@
     },
     "create_city_error": "There was an error creating the city, please try again.",
     "account": "Account",
+    "password": "Password",
+    "newPassword": "New Password",
+    "confirmPassword": "Confirm New Password",
+    "successChangePass": "The password has been changed successfully!",
+    "errors": {
+      "password": {
+        "incorrect": "Incorrect password",
+        "required": "Password is required",
+        "invalid": "The new password must be at least 8 characters"
+      },
+      "passwordConfirm": {
+        "required": "Confirmation of the password is required",
+        "mismatch": "Passwords do not match"
+      }
+    },
     "profile": "Profile",
     "language": "Language",
     "ui-language": "Interface language",
@@ -1407,6 +1423,7 @@
     "update_room_error": "There was an error update the room, please try again."
   },
   "ViewRoom": {
+    "successJoin": "You are now a member of this room!",
     "lastest-ideas": "No results found",
     "room_member_added": "Member has been added",
     "room_left": "You have left the room",
@@ -1428,6 +1445,7 @@
     "error_update_room": "No se ha podido actualizar la sala"
   },
   "RoomList": {
+    "join_room": "Join",
     "onlyInvited": "By invitation only",
     "create_room": "Create a room",
     "Filter": "by access policies",

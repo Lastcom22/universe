@@ -32,8 +32,8 @@ const NameWithInitialAuthors = ({ authors }: Props) => {
       ))}
       {hiddenAuthors.length > 0 && (
         <div
-          className="align-middle text-center h-8 w-8 rounded-full bg-gray-300 text-gray-600 px-1 text-lg" 
-          style={{ marginLeft: '-0.7rem' }}
+          className="align-middle text-center mt-3 h-8 w-8 rounded-full text-gray-600 px-1 text-lg" 
+          style={{ marginLeft: '-0.5rem' }}
         >
           ...
         </div>

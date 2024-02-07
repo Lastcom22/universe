@@ -6,10 +6,11 @@ import { type ReactElement } from 'react';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import SendEmail from '@/components/authentication/sendEmailRegister/sendEmail';
+import { prisma } from '@/server/db';
 
 const App = ({ email }: { email: string }) => {
-  const decodedEmail = email ? decodeURIComponent(email) : '';
-  return <SendEmail email={decodedEmail} />;
+  
+  return <SendEmail email={email} />;
 };
 
 App.getLayout = function getLayout(page: ReactElement) {
@@ -25,10 +26,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const { email } = context.query;
 
+  const decodedEmail = email ? decodeURIComponent(email as string) : '';
+
+  const user = await prisma.user.findUnique({
+    where: {
+      email: decodedEmail
+    }
+  })
+
+  if(!email || !user || user.confirmed){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/login'
+      }
+    };
+  }
+
   return {
     props: {
       messages,
-      email
+      email: decodedEmail
     }
   };
 }

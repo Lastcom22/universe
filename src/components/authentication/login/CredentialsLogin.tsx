@@ -36,7 +36,7 @@ const CredentialsLogin = ({ provider }: Props) => {
       setEmailError(t('InvalidEmail'));
       return;
     }
-    if(password.length <= 0){
+    if (password.length <= 0) {
       setPasswordError(t('requiredPassword'));
       return;
     }
@@ -45,27 +45,27 @@ const CredentialsLogin = ({ provider }: Props) => {
       password,
       redirect: false
     })
-    .then((response) => {
-      if (response?.error) {
-        setErrors(t(response.error));
-        setOpenFlash(true);
-      } else {
-        router.push('/').catch((err) => console.log(err));
-      }
-    })
-    .catch((err) => console.error(err));
+      .then((response) => {
+        if (response?.error) {
+          setErrors(t(response.error));
+          setOpenFlash(true);
+        } else {
+          router.push('/').catch((err) => console.log(err));
+        }
+      })
+      .catch((err) => console.error(err));
   };
 
   const handleEmailChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { value } = event.currentTarget;
     setEmail(value);
-    setEmailError('')
+    setEmailError('');
   };
   const handlePasswordChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
-     setPassword(value);
-     setPasswordError('')
-  }
+    setPassword(value);
+    setPasswordError('');
+  };
 
   return (
     <>
@@ -73,7 +73,7 @@ const CredentialsLogin = ({ provider }: Props) => {
         <div className="pb-1">
           {emailChangePassword && <FlashMessage setOpenFlash={setOpenFlash} open severity="info" title={t('sendEmailChangePassword')} />}
           <div className="flex w-full flex-col gap-3">
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
+            {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
             <div>
               <label htmlFor={t('Email')} className="mb-2 block text-sm font-bold text-gray-700">
                 <abbr title={t('necessary')} className="required cursor-help">
@@ -85,7 +85,7 @@ const CredentialsLogin = ({ provider }: Props) => {
                 value={email}
                 onChange={handleEmailChange}
                 className="w-full hover:bg-inherit"
-                type='text'
+                type="text"
                 error={!!emailError}
                 helperText={emailError}
                 size="small"
@@ -101,7 +101,7 @@ const CredentialsLogin = ({ provider }: Props) => {
               <TextField
                 value={password}
                 className="w-full"
-                type='password'
+                type="password"
                 onChange={handlePasswordChange}
                 required={true}
                 error={!!passwordError}
@@ -111,9 +111,11 @@ const CredentialsLogin = ({ provider }: Props) => {
             </div>
           </div>
         </div>
-        <Link href={'/users/password/new'} className="flex justify-end p-1 text-xs text-secondary">
-          {t('forgottenPass')}
-        </Link>
+        <div className="flex justify-end">
+          <Link href={'/users/password/new'} className="p-1 text-xs text-secondary">
+            {t('forgottenPass')}
+          </Link>
+        </div>
         <Button classButton="text-white w-full mt-4 h-10" label="Sign in" onClick={doLogin} />
         <Divider className="mt-3" />
         <div className="flex justify-between bg-gray-100 p-3">

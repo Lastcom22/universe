@@ -16,8 +16,9 @@ import { getUserLocaleMessages } from '@/utils/messages';
 const LanguageSelector = lazy(() => import('@/components/profile/languageSelector'));
 const ProfileConfig = lazy(() => import('@/components/profile/ProfileConfig'));
 const AccountSettings = lazy(() => import('@/components/profile/accountSettings'));
+const ChangePassword = lazy(() => import('@/components/profile/changePassword'))
 
-type sections = 'account' | 'profile' | 'language';
+type sections = 'account' | 'profile' | 'language' | 'password';
 
 const Tab = ({
   label,
@@ -33,7 +34,7 @@ const Tab = ({
   return (
     <li
       className={`
-        flex-1 cursor-pointer px-5 py-2 text-center rounded-t
+        flex-1 cursor-pointer sm:px-5 max-sm:px-3 py-2 text-center rounded-t
         hover:bg-slate-100 hover:text-secondary
         ${section === sectionTarget ? 'bg-slate-100 ' : 'bg-slate-200'}
       `}
@@ -61,13 +62,14 @@ const Edit = () => {
   if (isLoading) {
     return <Loader />;
   }
-  console.log(userData)
+
   return (
     <>
       <div className="flex justify-center">
         <div className="w-full sm:w-1/2 rounded shadow-md bg-white border p-5">
           <ul className="mb-5 flex list-none">
             <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
+            {!userData?.isSSO && <Tab label={t("password")} onClick={setSection} section={section} sectionTarget={'password'} />}
             <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
             <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
           </ul>
@@ -76,6 +78,7 @@ const Edit = () => {
               {section === 'account' && <AccountSettings user={userData} />}
               {section === 'profile' && <ProfileConfig user={userData} />}
               {section === 'language' && <LanguageSelector user={userData} />}
+              {section === 'password' && <ChangePassword user={userData} /> }
             </Suspense>
           </div>
         </div>

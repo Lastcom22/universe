@@ -32,10 +32,24 @@ const RoomCard = ({
   const t = useTranslations('RoomList');
   const { data: userSession } = useSession();
 
+  const roomPublicJoin = api.invitationRooms.roomPublicJoin.useMutation();
+
   const [petitionButtton, setPetitionButton] = useState(invitations?.find((inv) => inv.userId === userSession?.user.id) !== undefined);
 
+  const userInRoom = room.users.some((roomUs) => roomUs.id === userSession?.user.id);
+  const roomPublic = room.access === RoomAccess.DIRECT;
+  const [btnIsLoading, setBtnIsLoading] = useState(false)
+
   const goToRoom = (id: string) => {
-    router.push(`/rooms/${id}/view`).catch((err) => console.log(err));
+    if(!userInRoom && roomPublic){
+      setBtnIsLoading(true)
+      roomPublicJoin.mutateAsync({
+        idRoom: room.id
+      }).then(()=> router.push(`/rooms/${id}/view?success=true`)).catch((err) => console.log(err));
+    }else {
+      router.push(`/rooms/${id}/view`).catch((err) => console.log(err));
+    }
+    setBtnIsLoading(false)
   };
 
   const roomAccessTypeText = {
@@ -85,7 +99,7 @@ const RoomCard = ({
 
   const renderAccessButton = () => {
     if (canAccessRoom()) {
-      return <Button classButton="text-white" onClick={() => goToRoom(room.id)} label={t('view_room')} />;
+      return <Button classButton="text-white" disabled={btnIsLoading} onClick={() => goToRoom(room.id)} label={!userInRoom && roomPublic ? t('join_room') : t('view_room')} />;
     } else if (room.access === RoomAccess.PETITION) {
       return (
         <Button

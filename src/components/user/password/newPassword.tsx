@@ -18,6 +18,7 @@ const NewPassword = ({ tokenValidate }: { tokenValidate: passwordResetTokenWithU
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmPasswordError, setConfirmPasswordError] = useState('');
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
 
   const changePasswordApi = api.users.changePasswordWithToken.useMutation();
 
@@ -38,6 +39,8 @@ const NewPassword = ({ tokenValidate }: { tokenValidate: passwordResetTokenWithU
       setConfirmPasswordError(t('errors.passwordConfirm.mismatch'));
       return;
     }
+
+    setIsLoading(true);
 
     changePasswordApi
       .mutateAsync({
@@ -63,6 +66,8 @@ const NewPassword = ({ tokenValidate }: { tokenValidate: passwordResetTokenWithU
           .catch((err) => console.error(err));
       })
       .catch((err) => console.log(err));
+
+      setIsLoading(true);
   };
 
   const changePassword = (val: string) => {
@@ -120,7 +125,7 @@ const NewPassword = ({ tokenValidate }: { tokenValidate: passwordResetTokenWithU
             </div>
           </div>
         </div>
-        <Button classButton="text-white w-full mt-4 h-10" label={t('changePassword')} onClick={doSave} />
+        <Button classButton="text-white w-full mt-4 h-10" disabled={isLoading} label={t('changePassword')} onClick={doSave} />
       </div>
     </>
   );

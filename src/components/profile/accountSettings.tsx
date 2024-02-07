@@ -79,7 +79,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   const router = useRouter();
   const [openFlash, setOpenFlash] = useState(false);
 
-  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromUser.useQuery({ userId: user?.id ?? '' });
+  const { data: valuesExtraFromUser } = api.valueExtraField.getFromUser.useQuery({ userId: user?.id ?? '' });
 
   const [extraField, setExtraField] = useState<ExtraFieldsCreate[]>([]);
 
@@ -108,9 +108,9 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   const [newCity, setNewCity] = useState<null | string>(null);
 
   useEffect(() => {
-    if (valuesExtraFromIdeas) {
+    if (valuesExtraFromUser) {
       setExtraField(
-        valuesExtraFromIdeas?.map((val) => {
+        valuesExtraFromUser?.map((val) => {
           return {
             userExtraFieldId: val.userExtraFieldId,
             id: val.id,
@@ -121,14 +121,14 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         })
       );
     }
-  }, [valuesExtraFromIdeas, userExtraFields]);
+  }, [valuesExtraFromUser, userExtraFields]);
 
   const doSeveNewCity = async () => {
     if (newCity && IdCountry) {
       const NewData = await fetchNewCityData(newCity, NameCountry);
       const newCt = cities?.find((city) => city.name.toUpperCase() === NewData.formattedAddress.toUpperCase());
       if (newCt) {
-        doSave();
+        doSave(newCt.id);
         return null;
       }
       try {
@@ -326,7 +326,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
                   {
                     userExtraFieldId: extra.id,
                     userId: user.id,
-                    id: valuesExtraFromIdeas?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '',
+                    id: valuesExtraFromUser?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '',
                     value: value as string,
                     type: extra.type
                   }

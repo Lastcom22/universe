@@ -45,6 +45,7 @@
         "city": "Se requiere la ciudad",
         "lang": "Se requiere el idioma"
       },
+      "emailaVailable": "El correo electrónico ya esta registrado",
 
       "flashMessage": {
         "title": "Por favor, revisa los errores a continuación:"
@@ -115,6 +116,21 @@
     },
     "create_city_error": "There was an error creating the city, please try again.",
     "account": "Cuenta",
+    "password": "Contraseña",
+    "newPassword": "Nueva Contraseña",
+    "confirmPassword": "Confirme la nueva contraseña",
+    "successChangePass":"¡La contraseña se ha modificado correctamente!",
+    "errors": {
+      "password": {
+        "incorrect": "La contraseña es incorrecta",
+        "required": "La contraseña es obligatoria",
+        "invalid": "La nueva contraseña tiene que ser mayor a 8 caracteres"
+      },
+      "passwordConfirm": {
+        "required": "Se requiere la confirmación de la contraseña",
+        "mismatch": "Las contraseñas no coinciden"
+      }
+    },
     "profile": "Perfil",
     "language": "Idiomas",
     "ui-language": "Idioma de la interfaz",
@@ -1405,6 +1421,7 @@
     "update_room_error": "Ocurrió un error actualizando la sala, por favor pruebe otra vez."
   },
   "ViewRoom": {
+    "successJoin": "¡Ya perteneces a esta sala!",
     "lastest-ideas": "Lo sentimos, no hay resultados para tu búsqueda",
     "room_member_added": "Se ha añadido un miembro",
     "room_left": "Has abandonado la sala",
@@ -1429,6 +1446,7 @@
     "onlyInvited": "Sólo por invitación",
     "create_room": "Crear una sala",
     "view_room": "Ir a sala",
+    "join_room": "Unirme",
     "users": " Usuarios",
     "ideas": " Ideas",
     "contest": " Concursos",

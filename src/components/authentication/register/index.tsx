@@ -6,7 +6,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Divider, Autocomplete, TextField, Box, MenuItem, FormControlLabel, Checkbox } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import type { Countries } from '@prisma/client';
+import {type Countries, ExtraFieldType } from '@prisma/client';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
@@ -15,12 +15,19 @@ import { useRouter } from 'next/router';
 import FlashMessage from '@/utils/flash-messages/messages';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import ExtraFieldDisplay from '@/components/ui-component/ExtraFieldDisplay';
 
 type dataCity = {
   formattedAddress: string;
   latitude: number;
   longitude: number;
 };
+
+interface ExtraFieldsCreate {
+  userExtraFieldId: string;
+  value: string;
+  type: ExtraFieldType;
+}
 
 const Register = ({ sendNotifications }: WithNotificationProps) => {
   const t = useTranslations('Login.sign_up');
@@ -61,7 +68,8 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
     lastName: '',
     country: '',
     city: '',
-    lang: ''
+    lang: '',
+    extraField: ''
   });
 
   const validateForm = () => {
@@ -73,7 +81,8 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
       lastName: '',
       country: '',
       city: '',
-      lang: ''
+      lang: '',
+      extraField: ''
     };
 
     // Validaciones
@@ -82,7 +91,7 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
     } else if (!/^\S+@\S+\.\S+$/.test(formValues.email)) {
       newErrors.email = t('errors.email.invalid');
     } else if (!emailAvailability?.available) {
-      newErrors.email = 'err';
+      newErrors.email = t('emailaVailable');
     }
 
     if (!formValues.password) {
@@ -109,6 +118,18 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
       newErrors.lang = t('errors.lang');
     }
 
+    if (userExtraFields && extraField) {
+      userExtraFields.forEach((extra) => {
+        if (extra.required) {
+          const requiredExtraField = extraField.find((value) => value.userExtraFieldId === extra.id);
+          if (!requiredExtraField || !requiredExtraField.value) {
+            newErrors.extraField = `El campo extra requerido con ID ${extra.id} no tiene un valor.`;
+            return;
+          }
+        }
+      });
+    }
+
     setErrors(newErrors);
 
     return Object.values(newErrors).every((e) => e === '');
@@ -116,6 +137,10 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
 
   const [selectedLanguage, setSelectedLanguage] = useState<string>('');
   const { data: languages } = api.language.getAll.useQuery();
+
+  //extrafeild
+  const { data: userExtraFields } = api.userExtraField.getAll.useQuery();
+  const [extraField, setExtraField] = useState<ExtraFieldsCreate[]>([]);
 
   const { data: cities } = api.cities.getCityByCountryId.useQuery(formValues.country ?? '');
 
@@ -130,42 +155,46 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
   const toSaveUser = async () => {
     if (validateForm()) {
       setLoading(true);
-      if (newCity) {
-        const newData = (await fetchNewCityData(newCity, NameCountry)) as dataCity;
-        createUser
-          .mutateAsync({
+
+      const createUserMutation = async (cityId?: string, dataNewCity?: dataCity) => {
+        try {
+          await createUser.mutateAsync({
             email: formValues.email,
             password: formValues.password,
             firstName: formValues.name,
             firstLastName: formValues.lastName,
             language: selectedLanguage,
             countryId: formValues.country,
-            cityName: newData.formattedAddress,
-            latitude: newData.latitude.toString(),
-            longitude: newData.longitude.toString(),
-            isCityNew: true
-          })
-          .then(() => {
-            router.push(`/users/sendConfirmationEmail/${encodeURIComponent(formValues.email)}`).catch((err) => console.log(err));
-            sendNotifications();
-          })
-          .catch((e) => console.log(e));
+            cityName: dataNewCity?.formattedAddress || undefined,
+            latitude: dataNewCity?.latitude?.toString() || undefined,
+            longitude: dataNewCity?.longitude?.toString() || undefined,
+            isCityNew: !!dataNewCity,
+            cityId: cityId,
+            extraFields: extraField.map((extra) => ({
+              userExtraFieldId: extra.userExtraFieldId,
+              value: extra.type === ExtraFieldType.STRING ? extra.value : extra.value.toString()
+            }))
+          });
+
+          router.push(`/users/sendConfirmationEmail/${encodeURIComponent(formValues.email)}`).catch((err) => console.log(err));
+          sendNotifications();
+        } catch (e) {
+          console.log(e);
+        }
+      };
+
+      if (newCity) {
+        const newData = (await fetchNewCityData(newCity, NameCountry)) as dataCity;
+        const newCt = cities?.find((city) => city.name.toUpperCase() === newData.formattedAddress.toUpperCase());
+        if (newCt) {
+          createUserMutation(newCt?.id).catch((err) => console.log(err));
+        } else {
+          createUserMutation(undefined, newData).catch((err) => console.log(err));
+        }
       } else {
-        createUser
-          .mutateAsync({
-            email: formValues.email,
-            password: formValues.password,
-            firstName: formValues.name,
-            firstLastName: formValues.lastName,
-            language: selectedLanguage,
-            cityId: formValues.city
-          })
-          .then(() => {
-            router.push(`/users/sendConfirmationEmail/${encodeURIComponent(formValues.email)}`).catch((err) => console.log(err));
-            sendNotifications();
-          })
-          .catch((e) => console.log(e));
+        createUserMutation(formValues.city).catch((err) => console.log(err));
       }
+      setLoading(false);
     } else {
       setOpenFlash(true);
     }
@@ -308,6 +337,31 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
                 })}
             </TextField>
             <p className="-mt-4 text-red-500">{errors.lang}</p>
+            {userExtraFields?.map((extra) => {
+              return (
+                <div key={`extraField-${extra.id}`} className="my-3">
+                  <ExtraFieldDisplay
+                    options={extra.options ?? ''}
+                    id={extra.id}
+                    type={extra.type}
+                    title={extra.title}
+                    require={extra.required}
+                    onChange={(value) =>
+                      setExtraField((prev) => [
+                        ...prev.filter((it) => it.userExtraFieldId !== extra.id),
+                        {
+                          userExtraFieldId: extra.id,
+                          value: value as string,
+                          type: extra.type
+                        }
+                      ])
+                    }
+                    placeholder={extra.placeholder ?? ''}
+                    value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value ?? ''}
+                  />
+                </div>
+              );
+            })}
             <div className="my-6">
               <FormControlLabel control={<Checkbox size="small" />} label={<p className="text-sm">{t('checkboxDesc')}</p>} />
             </div>

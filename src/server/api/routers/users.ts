@@ -176,7 +176,7 @@ export const usersRouter = createTRPCRouter({
       }
     }),
 
-    userFound: publicProcedure
+  userFound: publicProcedure
     .input(
       z.object({
         email: z.string()
@@ -187,7 +187,7 @@ export const usersRouter = createTRPCRouter({
         where: {
           email: input.email
         }
-      })
+      });
       return user;
     }),
 
@@ -204,11 +204,21 @@ export const usersRouter = createTRPCRouter({
         latitude: z.string().optional(),
         longitude: z.string().optional(),
         isCityNew: z.boolean().optional(),
-        cityId: z.string().optional()
+        cityId: z.string().optional(),
+        extraFields: z
+          .array(
+            z.object({
+              userExtraFieldId: z.string(),
+              value: z.string(),
+              id: z.string().optional()
+            })
+          )
+          .optional()
       })
     )
     .mutation(async ({ ctx, input }) => {
       // Check if a user email already exists
+      const { extraFields } = input;
       const existingUser = await ctx.prisma.user.findUnique({
         where: { email: input.email }
       });
@@ -223,6 +233,65 @@ export const usersRouter = createTRPCRouter({
       const hashedPassword = hashPassword(input.password, salt);
       const roleUser = await ctx.prisma.role.findFirst({ where: { name: RoleName.USER } });
 
+      const createUser = async (cityId: string) => {
+        const newUser = await ctx.prisma.user.create({
+          data: {
+            email: input.email,
+            password: hashedPassword,
+            salt: salt,
+            name: input.firstName,
+            roleId: roleUser?.id,
+            isSSO: false,
+            details: {
+              create: {
+                firstName: input.firstName || '',
+                firstLastName: input.firstLastName || '',
+                language: input.language,
+                cityId: cityId || ''
+              }
+            }
+          }
+        });
+
+        await ctx.prisma.$transaction(async (tx) => {
+
+          extraFields?.map(async (data) => {
+            await tx.valueExtraField.upsert({
+              where: data.id ? { id: data.id } : { id: '' },
+              update: {
+                userExtraField: {
+                  connect: { id: data.userExtraFieldId }
+                },
+                user: {
+                  connect: { id: newUser.id }
+                },
+                value: data.value
+              },
+              create: {
+                userExtraField: {
+                  connect: { id: data.userExtraFieldId }
+                },
+                user: {
+                  connect: { id: newUser.id }
+                },
+                value: data.value
+              }
+            });
+          });
+
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['RegistrationConfirmation'],
+            usersID: [newUser.id],
+            objectType: 'user',
+            objectId: newUser.id,
+            ofUsers: newUser?.id
+          });
+        });
+
+        return true;
+      };
+
       if (input.isCityNew) {
         const createCity = await ctx.prisma.cities.create({
           data: {
@@ -233,69 +302,9 @@ export const usersRouter = createTRPCRouter({
           }
         });
 
-        const newUser = await ctx.prisma.user.create({
-          data: {
-            email: input.email,
-            password: hashedPassword,
-            salt: salt,
-            name: input.firstName,
-            roleId: roleUser?.id,
-            isSSO: false,
-            details: {
-              create: {
-                firstName: input.firstName || '',
-                firstLastName: input.firstLastName || '',
-                language: input.language,
-                cityId: createCity.id
-              }
-            }
-          }
-        });
-
-        await ctx.prisma.$transaction(async (tx) => {
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['RegistrationConfirmation'],
-            usersID: [newUser.id],
-            objectType: 'user',
-            objectId: newUser.id,
-            ofUsers: newUser?.id
-          });
-        });
-
-        return true;
+        return createUser(createCity.id);
       } else {
-        const newUser = await ctx.prisma.user.create({
-          data: {
-            email: input.email,
-            password: hashedPassword,
-            salt: salt,
-            name: input.firstName,
-            isSSO: false,
-            roleId: roleUser?.id,
-            details: {
-              create: {
-                firstName: input.firstName || '',
-                firstLastName: input.firstLastName || '',
-                language: input.language,
-                cityId: input.cityId
-              }
-            }
-          }
-        });
-
-        await ctx.prisma.$transaction(async (tx) => {
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['RegistrationConfirmation'],
-            usersID: [newUser.id],
-            objectType: 'user',
-            objectId: newUser.id,
-            ofUsers: newUser?.id
-          });
-        });
-
-        return true;
+        return createUser(input.cityId ?? '');
       }
     }),
 
@@ -330,7 +339,7 @@ export const usersRouter = createTRPCRouter({
       return false;
     }),
 
-    createTokenChangePassword: publicProcedure
+  createTokenChangePassword: publicProcedure
     .input(
       z.object({
         email: z.string()
@@ -341,7 +350,7 @@ export const usersRouter = createTRPCRouter({
         const token = generateUniqueToken();
         const expiresAt = new Date();
         expiresAt.setHours(expiresAt.getHours() + 1);
-  
+
         await ctx.prisma.$transaction(async (tx) => {
           const user = await ctx.prisma.user.findUnique({
             where: {
@@ -349,7 +358,7 @@ export const usersRouter = createTRPCRouter({
             }
           });
 
-          if(!user) throw new Error('User not Found');
+          if (!user) throw new Error('User not Found');
 
           await tx.passwordResetToken.create({
             data: {
@@ -359,7 +368,7 @@ export const usersRouter = createTRPCRouter({
               userId: user.id
             }
           });
-  
+
           await createNotification({
             tx,
             notificationCodes: ['ChangePasswordToken'],
@@ -370,7 +379,7 @@ export const usersRouter = createTRPCRouter({
             ofUsers: user.id
           });
         });
-  
+
         return true;
       } catch (error) {
         console.error(error);
@@ -378,44 +387,42 @@ export const usersRouter = createTRPCRouter({
       }
     }),
 
-   changePasswordWithToken: publicProcedure
-   .input(
-     z.object({
-       userId: z.string(),
-       password: z.string(),
-       token: z.string()
-     })
-   )
-   .mutation(async ({ ctx, input }) => {
-    const now = new Date();
-
-    await ctx.prisma.$transaction(async (tx) => {
-      const newSalt = generateSalt();
-      const hashedNewPassword = hashPassword(input.password, newSalt);
-
-      await tx.user.update({
-        where: {
-          id: input.userId
-        },
-        data: {
-          salt: newSalt,
-          password: hashedNewPassword,
-          passwordUpdatedAt: now 
-        }
+  changePasswordWithToken: publicProcedure
+    .input(
+      z.object({
+        userId: z.string(),
+        password: z.string(),
+        token: z.string()
       })
-      await tx.passwordResetToken.update({
-        where: {
-          token: input.token
-        },
-        data: {
-          used: true
-        }
-      })
-    })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const now = new Date();
 
+      await ctx.prisma.$transaction(async (tx) => {
+        const newSalt = generateSalt();
+        const hashedNewPassword = hashPassword(input.password, newSalt);
 
-   }),
-  
+        await tx.user.update({
+          where: {
+            id: input.userId
+          },
+          data: {
+            salt: newSalt,
+            password: hashedNewPassword,
+            passwordUpdatedAt: now
+          }
+        });
+        await tx.passwordResetToken.update({
+          where: {
+            token: input.token
+          },
+          data: {
+            used: true
+          }
+        });
+      });
+    }),
+
   changePasswordInProfile: publicProcedure
     .input(
       z.object({
@@ -426,6 +433,7 @@ export const usersRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       // Check if the user exists
+      const now = new Date();
       const user = await ctx.prisma.user.findUnique({
         where: { id: input.userId }
       });
@@ -455,7 +463,8 @@ export const usersRouter = createTRPCRouter({
         where: { id: input.userId },
         data: {
           password: hashedNewPassword,
-          salt: newSalt
+          salt: newSalt,
+          passwordUpdatedAt: now
         }
       });
 
