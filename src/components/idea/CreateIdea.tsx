@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
+import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
@@ -88,6 +88,14 @@ const CreateIdea = ({
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  const deleteAuthor = useCallback((val: AutocompleteInput) => {
+    setAutoCompleteValueAuthor((autoCompleteValue) => autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id));
+  }, []);
+
+  const deleteTag = useCallback((val: string) => {
+    setAutoCompleteValueTag((autoCompleteValue) => autoCompleteValue.filter((filterTag) => val !== filterTag));
+  }, []);
 
   const languageOptions = useMemo(() => {
     return (
@@ -361,6 +369,7 @@ const CreateIdea = ({
                   setAutoCompleteValueTag(value as string[]);
                 }}
                 multiple={true}
+                onDelete={deleteTag}
                 options={optionsTags}
                 renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} title={t('tags.description')} />}
                 subtitle={t('tags.subtitle')}
@@ -410,6 +419,7 @@ const CreateIdea = ({
                     setAutoCompleteValueAuthor(value as AutocompleteInput[]);
                   }}
                   multiple={true}
+                  onDelete={deleteAuthor}
                   options={optionsAuthors}
                   renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
                   containerClassName=""

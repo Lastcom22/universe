@@ -58,22 +58,22 @@ const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) 
 
   return (
     <>
-      {user.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') ? (
-        <FlashMessage open={true} severity="warning" title={t('reportAbuse')} />
-      ) : (
-        ''
+      {user.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') && (
+        <FlashMessage open severity="warning" title={t('reportAbuse')} />
       )}
       <div>
         <div>{user && <UserInfo user={user} />}</div>
         {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
         <div className="mt-5">{user && <UserStats user={user} />}</div>
         {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && (
-          <Link href={`../../users/${user?.id}/abuseReport`}>
-            <div className="mt-2 flex justify-end text-xs hover:text-secondary">
-              {t('report')}
-              <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className="ml-1 pt-1" />
-            </div>
-          </Link>
+          <div className="mt-2 flex justify-end text-xs ">
+            <Link href={`../../users/${user?.id}/abuseReport`} className='hover:text-secondary'>
+              <div>
+                {t('report')}
+                <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className="ml-1 pt-1" />
+              </div>
+            </Link>
+          </div>
         )}
 
         <div className="mt-20 rounded-t">

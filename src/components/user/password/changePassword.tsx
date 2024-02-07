@@ -17,6 +17,7 @@ const ChangePassword = ({sendNotifications}: WithNotificationProps) => {
   const [emailError, setEmailError] = useState('');
   const router = useRouter();
   const [openFlash, setOpenFlash] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   useMemo(() => {
     if (openFlash) {
@@ -32,6 +33,7 @@ const ChangePassword = ({sendNotifications}: WithNotificationProps) => {
     const isValid = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
     if (!isValid) {
       setEmailError(t('InvalidEmail'));
+      setErrors(t('InvalidEmail'))
       setOpenFlash(true);
       return false;
     } else if (!userFound) {
@@ -50,6 +52,7 @@ const ChangePassword = ({sendNotifications}: WithNotificationProps) => {
   const sendEmail = api.users.createTokenChangePassword.useMutation();
 
   const doSend = () => {
+    setIsLoading(true)
     if (validations()) {
       sendEmail
         .mutateAsync({
@@ -61,6 +64,7 @@ const ChangePassword = ({sendNotifications}: WithNotificationProps) => {
         })
         .catch((err) => console.log(err));
     }
+    setIsLoading(false)
   };
 
   const handleEmailChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -97,7 +101,7 @@ const ChangePassword = ({sendNotifications}: WithNotificationProps) => {
             </div>
           </div>
         </div>
-        <Button classButton="text-white w-full mt-4 h-10" label={t('send')} onClick={doSend} />
+        <Button classButton="text-white w-full mt-4 h-10" disabled={isLoading} label={t('send')} onClick={doSend} />
         <Divider className="mt-3" />
         <div className="flex justify-between bg-gray-100 p-3">
           <p className="font-bold">{t('createAccount')}</p>
