@@ -336,7 +336,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...i.createdBy,
           createdAt: i.createdAt.getTime(),
           updatedAt: i.updatedAt.getTime(),
-          emailVerified: i.createdBy.emailVerified?.getTime() ?? null
+          emailVerified: i.createdBy.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: i.createdBy.passwordUpdatedAt?.getTime() ?? null
         },
         revisions: i.revisions.map((r)=> ({
           ...r,

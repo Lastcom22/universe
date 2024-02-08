@@ -15,6 +15,7 @@ import TitleRequired from '../ui-component/TitleRequired';
 import { useRouter } from 'next/router';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { fetchNewCityData } from '@/utils/geocode/apiService';
+import LoadingCircle from '../ui-component/LoadingCircle';
 
 interface ExtraFieldsCreate {
   userExtraFieldId: string;
@@ -83,6 +84,8 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   const [extraField, setExtraField] = useState<ExtraFieldsCreate[]>([]);
 
+  const [isLoading, setIsLoading] = useState(false)
+
   //values
   const [IdCountry, setIdCountry] = useState<string | null>(user?.details?.cities?.Countries?.id ?? null);
   const [NameCountry, setNameCountry] = useState<string | null>(user?.details?.cities?.Countries?.name ?? null);
@@ -125,7 +128,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   const doSeveNewCity = async () => {
     if (newCity && IdCountry) {
-      const NewData = await fetchNewCityData(newCity, NameCountry);
+      const NewData = await fetchNewCityData(newCity, NameCountry ?? '');
       const newCt = cities?.find((city) => city.name.toUpperCase() === NewData.formattedAddress.toUpperCase());
       if (newCt) {
         doSave(newCt.id);
@@ -239,9 +242,12 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
     setOpenFlash(true);
     return;
   }
+   setIsLoading(true);
+
     doSeveNewCity().catch((error) => {
       toggleToast(t('create_city_error'));
       console.error(error);
+      setIsLoading(false);
     });
   };
 
@@ -341,6 +347,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
       <div className="flex w-full justify-end">
         <Button classButton="text-white" label={t('save')} onClick={handleSaveClick} />
       </div>
+      {isLoading && <LoadingCircle />}
     </>
   );
 };

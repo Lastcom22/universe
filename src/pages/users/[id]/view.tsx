@@ -181,12 +181,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
+        passwordUpdatedAt: user.passwordUpdatedAt?.getTime() ?? null,
         rooms: user.rooms.map((r)=> ({
          ...r,
          createdAt: r.createdAt.getTime(),
          users: r.users.map((u)=> ({
           ...u,
           emailVerified: u.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null,
           createdAt: u.createdAt.getTime(),
           updatedAt: u.updatedAt.getTime()
          })),
@@ -217,6 +219,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             createdBy: {
               ...s.idea.createdBy,
               emailVerified: s.idea.createdBy.emailVerified?.getTime() ?? null,
+              passwordUpdatedAt: s.idea.createdBy.passwordUpdatedAt?.getTime() ?? null,
+              passwordUpdatedAt: s.idea.createdBy.passwordUpdatedAt?.getTime() ?? null,
               createdAt: s.idea.createdBy.createdAt.getTime(),
               updatedAt: s.idea.createdBy.updatedAt.getTime()
             },
@@ -291,6 +295,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           authors: idea.authors.map((a) => ({
             ...a,
             emailVerified: a.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: a.passwordUpdatedAt?.getTime() ?? null,
             createdAt: a.createdAt.getTime(),
             updatedAt: a.updatedAt.getTime()
           })),
@@ -301,6 +306,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdBy: {
             ...idea.createdBy,
             emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null,
             createdAt: idea.createdBy.createdAt.getTime(),
             updatedAt: idea.createdBy.updatedAt.getTime()
           },

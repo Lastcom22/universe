@@ -22,14 +22,14 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
-//import { type NotificationUser } from '@prisma/client';// delete
+import { env } from '@/env.mjs';
 import { api } from '@/utils/api';
 import styled from '@emotion/styled';
 import { RoleName } from '@prisma/client';
 
 const StyledBadge = styled(Badge)<BadgeProps>(() => ({
   '& .MuiBadge-badge': {
-    backgroundColor: '#ce3e13',
+    backgroundColor: env.NEXT_PUBLIC_SECONDARY,
     height: '20px',
     width: '10px',
     fontSize: '11px'

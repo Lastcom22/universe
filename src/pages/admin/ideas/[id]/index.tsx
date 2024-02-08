@@ -94,7 +94,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...idea.createdBy,
           createdAt: idea.createdAt.getTime(),
           updatedAt: idea.updatedAt.getTime(),
-          emailVerified: idea.createdBy.emailVerified?.getTime() ?? null
+          emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null
         }
       }
     }

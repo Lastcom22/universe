@@ -46,11 +46,11 @@ export type IdeaView = Idea & {
   attachments: AttachmentIdea[];
   status?: LifeCycle;
   comments: Comment[];
-  AbuseReport?: (AbuseReport & {Complaints: Complaints[]})[];
+  AbuseReport?: (AbuseReport & { Complaints: Complaints[] })[];
   tags: IdeaTag[];
   managedSimilar?: managedSimilarIdeas & { user: User }[];
   userInteractions: IdeaToUser[];
-  ideaToContest: (IdeaToContest & {contest: Contest & {contestInfo: ContestToLanguage[]}})[];
+  ideaToContest: (IdeaToContest & { contest: Contest & { contestInfo: ContestToLanguage[] } })[];
   valueExtraField: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
   lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
   mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea & { ideaInfo: IdeaToLanguage[] } })[];
@@ -103,6 +103,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
         });
     }
   };
+  const colorCard = idea.category.color;
 
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
 
@@ -114,7 +115,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
             <div className="grid grid-cols-2 gap-4 ">
               <div className="relative h-60 overflow-hidden">
                 <div>
-                  <div className="justify-items-end bg-red-700 px-2 py-2 text-white">
+                  <div className="justify-items-end px-2 py-2 text-white" style={{ background: colorCard }}>
                     <div className="flex justify-between">
                       <FontAwesomeIcon icon={faStar as IconProp} className="pl-2" size="lg" />
                       <IdeaStatisticsBar idea={idea} size="xs" />
@@ -148,7 +149,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
                   <NameWithInitialAuthors authors={idea.authors} />
                 )}
               </div>
-              <div className="sm:w-4/5 border-l-2 sm:pr-5">
+              <div className="border-l-2 sm:w-4/5 sm:pr-5">
                 {idea.status && (
                   <IdeaLifeCycle
                     currentCycle={idea.status.name}
@@ -183,8 +184,9 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
         <div className="rounded-lg border hover:shadow-md">
           <Link href={`/ideas/${idea?.id ?? ''}/view`}>
             <div
+              style={{ background: !winner ? colorCard: '' }}
               className={`${
-                winner ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end bg-red-700 px-1 py-1'
+                winner ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
               } rounded-t  text-white`}
             >
               {winner && (
@@ -240,14 +242,14 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
               <div className="flex- none flex items-center border-l align-middle">
                 <Tooltip title="Votar idea">
                   <div>
-                  <ButtonCircle
-                    ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
-                    ideaViewClass={false}
-                    onlyOnceClick={false}
-                    icon={faThumbsUp as IconProp}
-                    active={ideaInteraction?.hasVoted}
-                    onClick={!ideaToUser?.hasVoted ? doVote : undefined}
-                  />
+                    <ButtonCircle
+                      ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+                      ideaViewClass={false}
+                      onlyOnceClick={false}
+                      icon={faThumbsUp as IconProp}
+                      active={ideaInteraction?.hasVoted}
+                      onClick={!ideaToUser?.hasVoted ? doVote : undefined}
+                    />
                   </div>
                 </Tooltip>
               </div>

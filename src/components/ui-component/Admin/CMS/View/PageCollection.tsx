@@ -56,16 +56,16 @@ const ViewPageCollection = ({ page, bucketName, getLanguageId }: { page: FullPag
 
   const elementsPerPage = 15;
 
-  const { data: itemsData } = api.pages.getItemsCollections.useQuery({
+  const { data: itemsData, isLoading } = api.pages.getItemsCollections.useQuery({
     idPage: page.id,
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
     filters: filters as Filter
   });
 
-  const viewing = elementsPerPage * (currentPage + 1);
+  const [items, totalItems] = isLoading ? [[], 0] : itemsData ?? [[], 0];
 
-  const totalItems = itemsData?.length ?? 0;
+  const viewing = elementsPerPage * (currentPage + 1);
 
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
 
@@ -115,7 +115,7 @@ const ViewPageCollection = ({ page, bucketName, getLanguageId }: { page: FullPag
       </div>
       <div className="m-0">
         <div className="flex flex-1 flex-wrap">
-          {itemsData?.map((item) => (
+          {items.map((item) => (
             <div key={item.id} className="w-full p-2 sm:w-1/4">
               {item.type === 'ARCHIVE' ? (
                 <ViewItemArchive page={item} languageId={languageId} bucketName={bucketName}/>

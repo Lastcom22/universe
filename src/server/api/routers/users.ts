@@ -126,7 +126,7 @@ export const usersRouter = createTRPCRouter({
             }
           }
         }),
-        ctx.prisma.user.count({ where: input?.where })
+        ctx.prisma.user.count({ where: { ...input?.where, confirmed: true }, })
       ]);
     }),
   me: protectedProcedure.query(({ ctx }) => {

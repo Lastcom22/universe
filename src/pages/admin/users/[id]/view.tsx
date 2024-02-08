@@ -454,6 +454,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: cat.createdAt.getTime()
         })),
         emailVerified: user.emailVerified?.getTime() ?? null,
+        passwordUpdatedAt: user.passwordUpdatedAt?.getTime() ?? null,
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         ideas: user.ideas.map((i) => ({

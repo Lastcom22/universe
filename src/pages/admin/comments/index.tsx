@@ -206,7 +206,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...c.user,
           createdAt: c.user.createdAt.getTime(),
           updatedAt: c.user.updatedAt.getTime(),
-          emailVerified: c.user.emailVerified?.getTime() ?? null
+          emailVerified: c.user.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: c.user.passwordUpdatedAt?.getTime() ?? null
         },
         idea: {
           ...c.idea,

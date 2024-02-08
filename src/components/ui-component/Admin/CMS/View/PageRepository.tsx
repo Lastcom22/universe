@@ -130,9 +130,9 @@ const RepositoryView = ({
     sort
   });
 
-  const viewing = elementsPerPage * (currentPage + 1);
+  const [items, totalItems] = isLoading ? [[], 0] : itemsData ?? [[], 0];
 
-  const totalItems = itemsData?.length ?? 0;
+  const viewing = elementsPerPage * (currentPage + 1);
 
   const filterByCategory = (catId: string, action: 'ADD' | 'DEL' = 'ADD') => {
     let newFilters = Categoryfilters;
@@ -222,7 +222,7 @@ const RepositoryView = ({
         ) : (
           <div className="w-full">
             <div className="m-2 grid w-full grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-3">
-              {itemsData?.map((item) => (
+              {items.map((item) => (
                 <RepositoryItemView item={item} slug={slug} key={item.id} bucketName={bucketName} />
               ))}
             </div>

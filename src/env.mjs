@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 /**
  * Specify your server-side environment variables schema here. This way you can ensure the app isn't
@@ -7,17 +7,14 @@ import { z } from "zod";
 const server = z.object({
   POSTGRES_PRISMA_URL: z.string().url(),
   POSTGRES_URL_NON_POOLING: z.string().url(),
-  NODE_ENV: z.enum(["development", "test", "production"]),
-  NEXTAUTH_SECRET:
-    process.env.NODE_ENV === "production"
-      ? z.string().min(1)
-      : z.string().min(1).optional(),
+  NODE_ENV: z.enum(['development', 'test', 'production']),
+  NEXTAUTH_SECRET: process.env.NODE_ENV === 'production' ? z.string().min(1) : z.string().min(1).optional(),
   NEXTAUTH_URL: z.preprocess(
     // This makes Vercel deployments not fail if you don't set NEXTAUTH_URL
     // Since NextAuth.js automatically uses the VERCEL_URL if present.
     (str) => process.env.VERCEL_URL ?? str,
     // VERCEL_URL doesn't include `https` so it cant be validated as a URL
-    process.env.VERCEL ? z.string().min(1) : z.string().url(),
+    process.env.VERCEL ? z.string().min(1) : z.string().url()
   ),
   // Add `.min(1) on ID and SECRET if you want to make sure they're not empty
   GOOGLE_CLIENT_ID: z.string(),
@@ -29,12 +26,14 @@ const server = z.object({
   EMAIL_FROM: z.string(),
   GCS_BUCKET_NAME: z.string(),
 
+  GOOGLE_MAPS_API_KEY: z.string(),
+
   GCS_CREDENTIALS: z.string().optional(),
   GS_CREDS_TYPE: z.string().optional(),
-  GS_CREDS_PROJECT_ID: z.string().optional(), 
-  GS_CREDS_PRIVATE_KEY: z.string().optional(), 
-  GS_CREDS_CLIENT_EMAIL: z.string().optional(), 
-  GS_CREDS_CLIENT_ID: z.string().optional(), 
+  GS_CREDS_PROJECT_ID: z.string().optional(),
+  GS_CREDS_PRIVATE_KEY: z.string().optional(),
+  GS_CREDS_CLIENT_EMAIL: z.string().optional(),
+  GS_CREDS_CLIENT_ID: z.string().optional(),
   GS_CREDS_FROM_FILE: z.string(),
 
   SMTP_HOST: z.string(),
@@ -42,7 +41,6 @@ const server = z.object({
   SMTP_SECURE: z.string(),
   SMTP_USER: z.string(),
   SMTP_PASSWORD: z.string()
-
 });
 
 /**
@@ -52,7 +50,21 @@ const server = z.object({
 const client = z.object({
   // NEXT_PUBLIC_CLIENTVAR: z.string().min(1),
 
-  NEXT_PUBLIC_MUI_LICENCE: z.string()
+  NEXT_PUBLIC_MUI_LICENCE: z.string(),
+  NEXT_PUBLIC_PRIMARY_LIGHT: z.string(),
+  NEXT_PUBLIC_PRIMARY: z.string(),
+  NEXT_PUBLIC_PRIMARY_DARK: z.string(),
+  NEXT_PUBLIC_PRIMARY_DARKER: z.string(),
+  NEXT_PUBLIC_SECONDARY_LIGHT: z.string(),
+  NEXT_PUBLIC_SECONDARY: z.string(),
+  NEXT_PUBLIC_SECONDARY_DARK: z.string(),
+  NEXT_PUBLIC_SECONDARY_DARKER: z.string(),
+
+  NEXT_PUBLIC_TERTIARY_LIGHT: z.string(),
+  NEXT_PUBLIC_TERTIARY: z.string(),
+  NEXT_PUBLIC_TERTIARY_DARK: z.string(),
+  NEXT_PUBLIC_TERTIARY_DARKER: z.string(),
+
 });
 
 /**
@@ -63,7 +75,7 @@ const client = z.object({
  */
 const processEnv = {
   POSTGRES_PRISMA_URL: process.env.POSTGRES_PRISMA_URL,
-  POSTGRES_URL_NON_POOLING: process.env.POSTGRES_URL_NON_POOLING ,
+  POSTGRES_URL_NON_POOLING: process.env.POSTGRES_URL_NON_POOLING,
   NODE_ENV: process.env.NODE_ENV,
   NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
   NEXTAUTH_URL: process.env.NEXTAUTH_URL,
@@ -75,6 +87,7 @@ const processEnv = {
   EMAIL_SERVER: process.env.EMAIL_SERVER,
   EMAIL_FROM: process.env.EMAIL_FROM,
   NEXT_PUBLIC_MUI_LICENCE: process.env.NEXT_PUBLIC_MUI_LICENCE,
+  GOOGLE_MAPS_API_KEY: process.env.GOOGLE_MAPS_API_KEY,
   GCS_BUCKET_NAME: process.env.GCS_BUCKET_NAME,
   GCS_CREDENTIALS: process.env.GCS_CREDENTIALS,
   GS_CREDS_TYPE: process.env.GS_CREDS_TYPE,
@@ -89,6 +102,20 @@ const processEnv = {
   SMTP_USER: process.env.SMTP_USER,
   SMTP_PASSWORD: process.env.SMTP_PASSWORD,
   // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
+
+  //public
+  NEXT_PUBLIC_PRIMARY_LIGHT: process.env.NEXT_PUBLIC_PRIMARY_LIGHT,
+  NEXT_PUBLIC_PRIMARY: process.env.NEXT_PUBLIC_PRIMARY,
+  NEXT_PUBLIC_PRIMARY_DARK: process.env.NEXT_PUBLIC_PRIMARY_DARK,
+  NEXT_PUBLIC_PRIMARY_DARKER: process.env.NEXT_PUBLIC_PRIMARY_DARKER,
+  NEXT_PUBLIC_SECONDARY_LIGHT: process.env.NEXT_PUBLIC_SECONDARY_LIGHT,
+  NEXT_PUBLIC_SECONDARY: process.env.NEXT_PUBLIC_SECONDARY,
+  NEXT_PUBLIC_SECONDARY_DARK: process.env.NEXT_PUBLIC_SECONDARY_DARK,
+  NEXT_PUBLIC_SECONDARY_DARKER: process.env.NEXT_PUBLIC_SECONDARY_DARKER,
+  NEXT_PUBLIC_TERTIARY_LIGHT: process.env.NEXT_PUBLIC_TERTIARY_LIGHT,
+  NEXT_PUBLIC_TERTIARY: process.env.NEXT_PUBLIC_TERTIARY,
+  NEXT_PUBLIC_TERTIARY_DARK: process.env.NEXT_PUBLIC_TERTIARY_DARK,
+  NEXT_PUBLIC_TERTIARY_DARKER: process.env.NEXT_PUBLIC_TERTIARY_DARKER
 };
 
 // Don't touch the part below
@@ -103,7 +130,7 @@ const merged = server.merge(client);
 let env = /** @type {MergedOutput} */ (process.env);
 
 if (!!process.env.SKIP_ENV_VALIDATION == false) {
-  const isServer = typeof window === "undefined";
+  const isServer = typeof window === 'undefined';
 
   const parsed = /** @type {MergedSafeParseReturn} */ (
     isServer
@@ -112,26 +139,23 @@ if (!!process.env.SKIP_ENV_VALIDATION == false) {
   );
 
   if (parsed.success === false) {
-    console.error(
-      "❌ Invalid environment variables:",
-      parsed.error.flatten().fieldErrors,
-    );
-    throw new Error("Invalid environment variables");
+    console.error('❌ Invalid environment variables:', parsed.error.flatten().fieldErrors);
+    throw new Error('Invalid environment variables');
   }
 
   env = new Proxy(parsed.data, {
     get(target, prop) {
-      if (typeof prop !== "string") return undefined;
+      if (typeof prop !== 'string') return undefined;
       // Throw a descriptive error if a server-side env var is accessed on the client
       // Otherwise it would just be returning `undefined` and be annoying to debug
-      if (!isServer && !prop.startsWith("NEXT_PUBLIC_"))
+      if (!isServer && !prop.startsWith('NEXT_PUBLIC_'))
         throw new Error(
-          process.env.NODE_ENV === "production"
-            ? "❌ Attempted to access a server-side environment variable on the client"
-            : `❌ Attempted to access server-side environment variable '${prop}' on the client`,
+          process.env.NODE_ENV === 'production'
+            ? '❌ Attempted to access a server-side environment variable on the client'
+            : `❌ Attempted to access server-side environment variable '${prop}' on the client`
         );
       return target[/** @type {keyof typeof target} */ (prop)];
-    },
+    }
   });
 }
 

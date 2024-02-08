@@ -262,7 +262,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...u,
           createdAt: u.createdAt.getTime(),
           updatedAt: u.updatedAt.getTime(),
-          emailVerified: u.emailVerified?.getTime() ?? null
+          emailVerified: u.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null
         }))
       })),
       totalRooms

@@ -107,7 +107,9 @@ export const roomRouter = createTRPCRouter({
             }
           }
         }),
-        ctx.prisma.room.count()
+        ctx.prisma.room.count({
+          where: { access: input.filter, active: true }
+        })
       ]);
     }),
 

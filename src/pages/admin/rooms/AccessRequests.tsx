@@ -64,7 +64,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...roomi.user,
           createdAt: roomi.user.createdAt.getTime(),
           updatedAt: roomi.user.updatedAt.getTime(),
-          emailVerified: roomi.user.emailVerified?.getTime() ?? null
+          emailVerified: roomi.user.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: roomi.user.passwordUpdatedAt?.getTime() ?? null
         }
       })),
       totalRoomsInvitation
