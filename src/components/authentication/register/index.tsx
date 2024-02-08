@@ -184,7 +184,7 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
       };
 
       if (newCity) {
-        const newData = (await fetchNewCityData(newCity, NameCountry)) as dataCity;
+        const newData = (await fetchNewCityData(newCity, NameCountry ?? '')) as dataCity;
         const newCt = cities?.find((city) => city.name.toUpperCase() === newData.formattedAddress.toUpperCase());
         if (newCt) {
           createUserMutation(newCt?.id).catch((err) => console.log(err));
