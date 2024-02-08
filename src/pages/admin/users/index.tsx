@@ -192,6 +192,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       users: users.map((u) => ({
         ...u,
         emailVerified: u.emailVerified?.getTime() ?? null,
+        passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null,
         createdAt: u.createdAt.getTime(),
         updatedAt: u.updatedAt.getTime(),
         ideas: u.ideas.map((i) => ({

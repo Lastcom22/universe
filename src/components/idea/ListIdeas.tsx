@@ -29,7 +29,7 @@ export type FilterType = {
       gte?: string;
       lte?: string;
     };
-    tagId?:{
+    tagId?: {
       in: string[];
     };
     categoryId?: {
@@ -68,7 +68,9 @@ export type FilterType = {
 const ListIdeas = () => {
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
-  const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
+  const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({
+    createdAt: 'desc'
+  });
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
   const elementsPerPage = 8;
@@ -88,7 +90,7 @@ const ListIdeas = () => {
   const handleSortChange = (newSort: IdeaOrderByWithRelationInput) => {
     setSort(newSort);
   };
-
+  console.log(sort);
   return (
     <>
       <div className="w-full max-w-6xl">
@@ -100,6 +102,7 @@ const ListIdeas = () => {
           handleFilterChange={setFilters}
           handleSortChange={handleSortChange}
         />
+        <div className='my-10'>
         <Pagination
           viewing={viewing > totalIdeas ? totalIdeas : viewing}
           total={totalIdeas}
@@ -142,6 +145,8 @@ const ListIdeas = () => {
             setCurrentPage(page);
           }}
         />
+        </div>
+       
       </div>
     </>
   );

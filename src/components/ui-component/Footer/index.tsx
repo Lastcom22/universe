@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { api } from '@/utils/api';
+import {env} from '@/env.mjs'
 import { FormControl, MenuItem, Select } from '@mui/material';
 import type { CmsFooterMenuItemTranslations, Language } from '@prisma/client';
 import { useTranslations } from 'next-intl';
@@ -10,6 +11,7 @@ import Loader from '../Loader';
 import FooterLogo from '../FooterLogo';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
+import { pickColorBasedOnBackground } from '@/utils/color';
 
 const Footer = () => {
   const t = useTranslations('Footer');
@@ -46,18 +48,19 @@ const Footer = () => {
     }
   }, [updateUser.isSuccess, router]);
 
+  const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_TERTIARY, '#000', '#fff');
+
   return (
     <footer className="w-full">
-      <div className="h-auto bg-primaryDark pt-2">
-        <div className="mx-auto mt-7 w-4/5 align-baseline ">
-          <div className="flex items-center justify-between p-6 max-sm:flex-col max-sm:gap-5">
-            <div className="w-1/5 max-sm:hidden">
+      <div className="h-auto bg-tertiary pt-2">
+        <div className="mx-auto mt-7 w-4/5 align-baseline">
+        <div className="sm:w-1/5">
               <Link href={'/'}>
                 <FooterLogo />
               </Link>
             </div>
-
-            <div className="mt-2 flex w-3/6 justify-start gap-4 border-t border-t-white pl-2 pt-2 text-sm font-thin text-white max-sm:w-full max-sm:flex-col max-sm:text-center max-sm:text-lg">
+          <div className="flex items-center justify-between p-6 max-sm:flex-col max-sm:gap-5">
+            <div className="mt-2 flex w-full justify-start font-medium gap-4 border-t  pl-2 pt-2 text-sm max-sm:w-full max-sm:flex-col max-sm:text-center max-sm:text-lg sm:mr-2" style={{ color: colorText, borderTopColor: colorText}}>
               {!loadingFooter &&
                 footer &&
                 footer.map((menu) => {
@@ -67,14 +70,15 @@ const Footer = () => {
                     <Link
                       href={localizedItem?.url}
                       key={localizedItem?.name}
-                      className="border-solid border-white pr-3 last:border-r-0 sm:border-r"
+                      className="border-solid pr-3 last:border-r-0 sm:border-r"
+                      style={{borderColor: colorText}}
                     >
                       {localizedItem?.name}
                     </Link>
                   );
                 })}
             </div>
-            <div className="flex w-1/6 max-sm:w-full sm:justify-end">
+            <div className="flex w-1/6 max-sm:w-full -mr-28">
               <FormControl fullWidth>
                 {loadingLanguages && <Loader />}
                 <Select value={selectedLanguage} className={'h-10 bg-white'} title="lang" onChange={(ev) => doSave(ev.target.value)}>

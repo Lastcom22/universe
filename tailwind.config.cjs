@@ -8,15 +8,22 @@ const config = {
   theme: {
     extend: {
       colors: {
-        primaryLight: '#1ed1d8',
-        primary: '#1CAFB5',
-        primaryDark: '#14777b',
-        primaryDarker: '#0f585b',
+        primaryLight: process.env.NEXT_PUBLIC_PRIMARY_LIGHT ?? '',
+        primary: process.env.NEXT_PUBLIC_PRIMARY ?? '',
+        primaryDark: process.env.NEXT_PUBLIC_PRIMARY_DARK ?? '',
+        primaryDarker: process.env.NEXT_PUBLIC_PRIMARY_DARKER ?? '',
+
+        secondaryLight: process.env.NEXT_PUBLIC_SECONDARY_LIGHT ?? '',
+        secondary: process.env.NEXT_PUBLIC_SECONDARY ?? '',
+        secondaryDark: process.env.NEXT_PUBLIC_SECONDARY_DARK ?? '',
+        secondaryDarker: process.env.NEXT_PUBLIC_SECONDARY_DARKER ?? '',
+
+        tertiaryLight: process.env.NEXT_PUBLIC_TERTIARY_LIGHT ?? '',
+        tertiary: process.env.NEXT_PUBLIC_TERTIARY ?? '',
+        tertiaryDark: process.env.NEXT_PUBLIC_TERTIARY_DARK ?? '',
+        tertiaryDarker: process.env.NEXT_PUBLIC_TERTIARY_DARKER ?? '',
+
         ColorHeaderMetabo: '#222222',
-        secondaryLight: '#ff4c17',
-        secondary: '#ce3e13',
-        secondaryDark: '#aa3411',
-        secondaryDarker: '#76250d',
         headerAnalytics: '#252e3d',
         body: '#f5f5f5'
       },

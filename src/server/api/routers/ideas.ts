@@ -171,132 +171,154 @@ export const ideasRouter = createTRPCRouter({
         }
       });
       const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
-      return ctx.prisma
-        .$transaction([
-          ctx.prisma.idea.findMany({
-            take: input?.take ?? 100,
-            skip: input?.skip ?? 0,
-            orderBy: input?.sort ?? undefined,
-            where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, state: 'PUBLISHED' }] } ?? undefined,
-            include: {
-              category: true,
-              attachments: true,
-              status: {
-                include: {
-                  LifeCycleGroup: true
-                }
+      return ctx.prisma.$transaction([
+        ctx.prisma.idea.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          orderBy: input?.sort ?? undefined,
+          where:
+            {
+              AND: [
+                ...(input?.filters ? [input?.filters] : []),
+                { active: true, state: 'PUBLISHED' },
+                ...(!userAdmin
+                  ? [
+                      {
+                        OR: [
+                          { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+                          { authors: { some: { id: userData.id } } },
+                          { ideaToContest: { some: { contestId: { in: userData.contests.map((contest) => contest.id) } } } }
+                        ]
+                      }
+                    ]
+                  : [])
+              ]
+            } ?? undefined,
+          include: {
+            category: true,
+            attachments: true,
+            status: {
+              include: {
+                LifeCycleGroup: true
+              }
+            },
+            comments: {
+              where: {
+                active: true
               },
-              comments: {
-                where: {
-                  active: true
-                },
-                include: {
-                  user: true
-                }
-              },
-              userInteractions: true,
-              valueExtraField: {
-                include: {
-                  ideaExtraField: true
-                }
-              },
-              ideaToContest: {
-                include: {
-                  contest: {
-                    include: {
-                      contestInfo: {
-                        include: {
-                          language: true
-                        }
+              include: {
+                user: true
+              }
+            },
+            userInteractions: true,
+            valueExtraField: {
+              include: {
+                ideaExtraField: true
+              }
+            },
+            ideaToContest: {
+              include: {
+                contest: {
+                  include: {
+                    contestInfo: {
+                      include: {
+                        language: true
                       }
                     }
                   }
                 }
-              },
-              mainIdea: {
-                include: {
-                  duplicateIdea: {
-                    include: {
-                      ideaInfo: true
-                    }
+              }
+            },
+            mainIdea: {
+              include: {
+                duplicateIdea: {
+                  include: {
+                    ideaInfo: true
                   }
                 }
-              },
-              duplicateIdea: {
-                include: {
-                  mainIdea: {
-                    include: {
-                      ideaInfo: true
-                    }
+              }
+            },
+            duplicateIdea: {
+              include: {
+                mainIdea: {
+                  include: {
+                    ideaInfo: true
                   }
                 }
-              },
-              similarIdeasA: true,
-              similarIdeasB: true,
-              createdBy: true,
-              authors: true,
-              tags: true,
-              lifeCycleHistoric: {
-                include: {
-                  user: true,
-                  status: {
-                    include: {
-                      LifeCycleGroup: true
-                    }
+              }
+            },
+            similarIdeasA: true,
+            similarIdeasB: true,
+            createdBy: true,
+            authors: true,
+            tags: true,
+            lifeCycleHistoric: {
+              include: {
+                user: true,
+                status: {
+                  include: {
+                    LifeCycleGroup: true
                   }
                 }
-              },
-              revisions: {
-                include: {
-                  expertField: {
-                    include: {
-                      questions: {
-                        include: {
-                          form: {
-                            include: {
-                              questions: {
-                                include: {
-                                  fields: true
-                                }
+              }
+            },
+            revisions: {
+              include: {
+                expertField: {
+                  include: {
+                    questions: {
+                      include: {
+                        form: {
+                          include: {
+                            questions: {
+                              include: {
+                                fields: true
                               }
                             }
                           }
                         }
                       }
                     }
-                  },
-                  user: true,
-                  comment: true
-                }
-              },
-              CategoryHistoric: {
-                include: {
-                  user: true,
-                  category: true
-                }
-              },
-              ideaInfo: {
-                include: {
-                  language: true
-                }
+                  }
+                },
+                user: true,
+                comment: true
+              }
+            },
+            CategoryHistoric: {
+              include: {
+                user: true,
+                category: true
+              }
+            },
+            ideaInfo: {
+              include: {
+                language: true
               }
             }
-          })
-        ])
-        .then(([ideas]) => {
-          const filteredIdeas = ideas.filter(
-            (idea) =>
-              idea.ideaToContest.length <= 0 ||
-              idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||
-              idea.authors.some((aut) => aut.id === userData.id) ||
-              userData.contests.some((cat) => idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id))
-          );
-          if (userAdmin) {
-            return [ideas, ideas.length] as const;
-          } else {
-            return [filteredIdeas, filteredIdeas.length] as const;
           }
-        });
+        }),
+        ctx.prisma.idea.count({
+          where:
+            {
+              AND: [
+                ...(input?.filters ? [input?.filters] : []),
+                { active: true, state: 'PUBLISHED' },
+                ...(!userAdmin
+                  ? [
+                      {
+                        OR: [
+                          { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+                          { authors: { some: { id: userData.id } } },
+                          { ideaToContest: { some: { contestId: { in: userData.contests.map((contest) => contest.id) } } } }
+                        ]
+                      }
+                    ]
+                  : [])
+              ]
+            } ?? undefined
+        })
+      ]);
     }),
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
