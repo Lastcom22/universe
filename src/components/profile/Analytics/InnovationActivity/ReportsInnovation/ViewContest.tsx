@@ -232,7 +232,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
           {dataContest?.contestInfo.find((lan) => lan.languageId === LangId)?.title ?? dataContest?.contestInfo[0]?.title ?? ''}
-          <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
+          <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }}  />
           <h5>{`${t('from')} ${formatter.format(dataContest?.startDate)} ${t('until')} ${formatter.format(dataContest?.endDate)}`}</h5>
         </h3>
       </div>
