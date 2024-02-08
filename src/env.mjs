@@ -63,7 +63,7 @@ const client = z.object({
   NEXT_PUBLIC_TERTIARY_LIGHT: z.string(),
   NEXT_PUBLIC_TERTIARY: z.string(),
   NEXT_PUBLIC_TERTIARY_DARK: z.string(),
-  NEXT_PUBLIC_TERTIARY_DARKER: z.string(),
+  NEXT_PUBLIC_TERTIARY_DARKER: z.string()
 
 });
 
