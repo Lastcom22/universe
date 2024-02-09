@@ -80,7 +80,6 @@ const ConfigKarma = () => {
           columns={columns}
           processRowUpdate={(newRow) => {
             const nRow = newRow as Karma
-            console.log(nRow)
             UpdateKarma.mutateAsync({
               id: nRow.id,
               name: nRow.name,
