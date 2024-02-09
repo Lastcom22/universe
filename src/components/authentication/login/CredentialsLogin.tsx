@@ -8,6 +8,7 @@ import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { env } from '@/env.mjs';
 
 interface Props {
   provider: Provider;
@@ -17,12 +18,16 @@ const CredentialsLogin = ({ provider }: Props) => {
   const t = useTranslations('Login');
   const [errors, setErrors] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
+  const [userName, setUserName] = useState('');
+  const [userNameError, setUserNameError] = useState('');
+  const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const router = useRouter();
   const [openFlash, setOpenFlash] = useState(false);
   const { emailChangePassword } = router.query;
+
+  const userTypeLogin = env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE === 'username';
 
   useMemo(() => {
     if (openFlash) {
@@ -31,17 +36,26 @@ const CredentialsLogin = ({ provider }: Props) => {
   }, [openFlash]);
 
   const doLogin = () => {
-    const isValid = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
-    if (!isValid) {
-      setEmailError(t('InvalidEmail'));
-      return;
+    if (userTypeLogin) {
+      const isValidUsername = /^[A-Za-z0-9_-]+$/.test(userName) && !userName.includes('@');
+      if (!isValidUsername) {
+        setUserNameError(t('InvalidUserName'));
+        return;
+      }
+    } else {
+      const isValid = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
+      if (!isValid) {
+        setEmailError(t('InvalidEmail'));
+        return;
+      }
     }
+
     if (password.length <= 0) {
       setPasswordError(t('requiredPassword'));
       return;
     }
     signIn(provider.id, {
-      email,
+      email: userTypeLogin ? userName : email,
       password,
       redirect: false
     })
@@ -61,6 +75,13 @@ const CredentialsLogin = ({ provider }: Props) => {
     setEmail(value);
     setEmailError('');
   };
+
+  const handleUserNameChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const { value } = event.currentTarget;
+    setUserName(value);
+    setUserNameError('');
+  };
+
   const handlePasswordChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
     setPassword(value);
@@ -74,23 +95,44 @@ const CredentialsLogin = ({ provider }: Props) => {
           {emailChangePassword && <FlashMessage setOpenFlash={setOpenFlash} open severity="info" title={t('sendEmailChangePassword')} />}
           <div className="flex w-full flex-col gap-3">
             {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
-            <div>
-              <label htmlFor={t('Email')} className="mb-2 block text-sm font-bold text-gray-700">
-                <abbr title={t('necessary')} className="required cursor-help">
-                  *
-                </abbr>
-                {t('Email')}
-              </label>
-              <TextField
-                value={email}
-                onChange={handleEmailChange}
-                className="w-full hover:bg-inherit"
-                type="text"
-                error={!!emailError}
-                helperText={emailError}
-                size="small"
-              />
-            </div>
+
+            {userTypeLogin ? (
+              <div>
+                <label htmlFor={t('userName')} className="mb-2 block text-sm font-bold text-gray-700">
+                  <abbr title={t('necessary')} className="required cursor-help">
+                    *
+                  </abbr>
+                  {t('userName')}
+                </label>
+                <TextField
+                  value={userName}
+                  onChange={handleUserNameChange}
+                  className="w-full hover:bg-inherit"
+                  type="text"
+                  error={!!userNameError}
+                  helperText={userNameError}
+                  size="small"
+                />
+              </div>
+            ) : (
+              <div>
+                <label htmlFor={t('Email')} className="mb-2 block text-sm font-bold text-gray-700">
+                  <abbr title={t('necessary')} className="required cursor-help">
+                    *
+                  </abbr>
+                  {t('Email')}
+                </label>
+                <TextField
+                  value={email}
+                  onChange={handleEmailChange}
+                  className="w-full hover:bg-inherit"
+                  type="text"
+                  error={!!emailError}
+                  helperText={emailError}
+                  size="small"
+                />
+              </div>
+            )}
             <div>
               <label htmlFor={t('password')} className="mb-1 block text-sm font-bold text-gray-700">
                 <abbr title="necesario" className="cursor-help">

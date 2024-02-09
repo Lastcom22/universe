@@ -1,8 +1,10 @@
-import React from "react";
-import type { User } from '@prisma/client';
+/* eslint-disable @next/next/no-img-element */
+import React from 'react';
+import type { User, UserDetails } from '@prisma/client';
+import Link from 'next/link';
 
 interface Props {
-  authors?: User[];
+  authors?: (User & {details?: UserDetails | null})[];
 }
 
 const NameWithInitialAuthors = ({ authors }: Props) => {
@@ -17,24 +19,36 @@ const NameWithInitialAuthors = ({ authors }: Props) => {
 
   return (
     <div className="flex items-center">
-      {visibleAuthors.map((author, index) => (
-        <div
-          key={author.id}
-          style={{
-            zIndex: MAX_AUTHORS - index,
-            marginLeft: index > 0 ? '-0.7rem' : 0, 
-            position: 'relative'
-          }}
-          className="align-middle text-center h-8 w-8 rounded-full bg-teal-600 text-white px-1 text-lg"
-        >
-          {author?.name?.charAt(0)}
-        </div>
-      ))}
+      {visibleAuthors.map((author, index) => {
+        const imageAuthor = author?.details?.image ?? author?.image ?? '';
+        return (
+          <div
+            key={author.id}
+            style={{
+              zIndex: MAX_AUTHORS - index,
+              marginLeft: index > 0 ? '-0.7rem' : 0,
+              position: 'relative'
+            }}
+            className={`text-center align-middle ${!author.image ? 'bg-primary' : ''} h-8 w-8 hover:h-10 hover:w-10 rounded-full text-lg  text-white`}
+          >
+            <Link href={`/users/${author.id}/view`}>
+            {imageAuthor ? (
+              <img
+                src={imageAuthor}
+                alt={author.name ?? 'image autor'}
+                className="h-full w-full rounded-full object-cover"
+                style={{ borderRadius: '50%' }}
+              />
+            ) : (
+              author.name?.charAt(0)
+            )}
+            </Link>
+           
+          </div>
+        );
+      })}
       {hiddenAuthors.length > 0 && (
-        <div
-          className="align-middle text-center mt-3 h-8 w-8 rounded-full text-gray-600 px-1 text-lg" 
-          style={{ marginLeft: '-0.5rem' }}
-        >
+        <div className="mt-3 h-8 w-8 rounded-full px-1 text-center align-middle text-lg text-gray-600" style={{ marginLeft: '-0.5rem' }}>
           ...
         </div>
       )}

@@ -4,7 +4,7 @@ import RoomSideBar from '@/components/ui-component/RoomSideBar';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
-import { type Room, type User, type Contest, type RoomToLanguage, type ContestToLanguage, RoomAccess } from '@prisma/client';
+import { type Room, type User, type Contest, type RoomToLanguage, type ContestToLanguage, RoomAccess, type UserDetails } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
@@ -19,7 +19,7 @@ import FlashMessage from '@/utils/flash-messages/messages';
 
 export type RoomProps = Room & {
   ideas: IdeaView[];
-  users: User[];
+  users: (User & {details?: UserDetails | null})[];
   contest: (Contest & { contestInfo: ContestToLanguage[] })[];
   roomInfo: RoomToLanguage[];
 };

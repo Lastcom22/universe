@@ -90,7 +90,7 @@ const ListIdeas = () => {
   const handleSortChange = (newSort: IdeaOrderByWithRelationInput) => {
     setSort(newSort);
   };
-  console.log(sort);
+
   return (
     <>
       <div className="w-full max-w-6xl">

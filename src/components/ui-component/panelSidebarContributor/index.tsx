@@ -17,7 +17,7 @@ const IdeaInfoContributor = ({ idea }: { idea: IdeaView }) => {
                 <Link href={`../../users/${user.id}/view`}>
                   <div
                     className="m-1
-                rounded-full bg-teal-600 text-center text-white "
+                rounded-full bg-primary text-center text-white "
                   >
                     <NameWithInitial onlyInitial={true} name={user.name || ''} classSize="px-3 py-2 h-10 w-10 " />
                   </div>

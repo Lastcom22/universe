@@ -57,6 +57,8 @@ const ContributionView = ({ comment, userId }: Props) => {
     await deleteCommentMutate.mutateAsync({ commentId: commentId, ideaId: ideaId });
   };
 
+  const imageUser = comment.user.details?.image ?? comment.user.image;
+
   return (
     <div className="mt-10">
       <ModalConfirmationDelete
@@ -70,7 +72,7 @@ const ContributionView = ({ comment, userId }: Props) => {
       <div className="flex flex-row">
         <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
           <Link href={`../../users/${comment?.user?.id}/view`}>
-            <NameWithInitial onlyInitial={true} name={comment?.user.name ?? ''} classSize="w-16 h-16 p-4" />
+            <NameWithInitial image={imageUser} onlyInitial={true} name={comment?.user.name ?? ''} classSize={`w-16 h-16 ${!imageUser ? 'p-4': ''}`} />
           </Link>
         </div>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">

@@ -14,6 +14,7 @@
     "userConfirmad": "Confirma tu correo electrónico",
     "InvalidEmail": "Correo electrónico inválido",
     "requiredPassword": "Contraseña requerida",
+    "InvalidUserName": "Nombre de usuario invalido",
     "userNotFound": "Usuario no encontrado",
     "notmatchPassword": "La contraseña o el correo electrónico no coinciden",
     "title": "Iniciar sesion",
@@ -21,6 +22,7 @@
     "azure": "Iniciar sesión con Azure",
     "InitSSO": "O iniciar sesión con:",
     "Email": "Correo electrónico",
+    "userName": "Nombre de usuario",
     "password": "Contraseña",
     "necessary": "Necesario",
     "forgottenPass": "¿Has olvidado tu contraseña?",
@@ -32,6 +34,10 @@
         "email": {
           "required": "El correo electrónico es obligatorio",
           "invalid": "Ingrese un correo electrónico válido"
+        },
+        "userName": {
+          "required": "El Nombre de usuario es obligatorio",
+          "notAvailable": "Debe ser un valor único. Este valor ya está en uso"
         },
         "password": {
           "required": "La contraseña es obligatoria",
@@ -45,13 +51,13 @@
         "city": "Se requiere la ciudad",
         "lang": "Se requiere el idioma"
       },
-      "emailaVailable": "El correo electrónico ya esta registrado",
+      "emailNotAVailable": "El correo electrónico ya esta registrado",
 
       "flashMessage": {
         "title": "Por favor, revisa los errores a continuación:"
       },
-
       "email": "Correo electrónico",
+      "userName": "Nombre de usuario",
       "createAccount": "Crear una cuenta",
       "password": "Contraseña",
       "labelCountry": "Seleccionar un país",

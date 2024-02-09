@@ -152,6 +152,33 @@ export const usersRouter = createTRPCRouter({
     });
   }),
 
+  checkUserNameAvailability: publicProcedure
+  .input(
+    z.object({
+      userName: z.string()
+    })
+  )
+  .query(async ({ ctx, input }) => {
+    try {
+      const user = await ctx.prisma.user.findFirst({
+        where: {
+          name: {
+            equals: input.userName,
+            mode: 'insensitive'
+          }
+        }
+      });
+      if (user) {
+        return { available: false };
+      } else {
+        return { available: true };
+      }
+    } catch (error) {
+      console.error(error);
+      throw new Error('Error al verificar la disponibilidad del correo electrónico');
+    }
+  }),
+
   checkEmailAvailability: publicProcedure
     .input(
       z.object({
@@ -160,9 +187,12 @@ export const usersRouter = createTRPCRouter({
     )
     .query(async ({ ctx, input }) => {
       try {
-        const user = await ctx.prisma.user.findUnique({
+        const user = await ctx.prisma.user.findFirst({
           where: {
-            email: input.email
+            email: {
+              equals: input.email,
+              mode: 'insensitive'
+            }
           }
         });
         if (user) {
@@ -197,6 +227,7 @@ export const usersRouter = createTRPCRouter({
         email: z.string(),
         password: z.string(),
         firstName: z.string().optional(),
+        userName: z.string(),
         firstLastName: z.string().optional(),
         language: z.string(),
         countryId: z.string().optional(),
@@ -239,7 +270,7 @@ export const usersRouter = createTRPCRouter({
             email: input.email,
             password: hashedPassword,
             salt: salt,
-            name: input.firstName,
+            name: input.userName,
             roleId: roleUser?.id,
             isSSO: false,
             details: {

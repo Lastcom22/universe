@@ -6,7 +6,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Divider, Autocomplete, TextField, Box, MenuItem, FormControlLabel, Checkbox } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import {type Countries, ExtraFieldType } from '@prisma/client';
+import { type Countries, ExtraFieldType } from '@prisma/client';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
@@ -16,6 +16,7 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import ExtraFieldDisplay from '@/components/ui-component/ExtraFieldDisplay';
+import { env } from '@/env.mjs';
 
 type dataCity = {
   formattedAddress: string;
@@ -53,11 +54,16 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
     lastName: '',
     country: '',
     city: '',
-    lang: ''
+    lang: '',
+    userName: ''
   });
 
   const { data: emailAvailability } = api.users.checkEmailAvailability.useQuery({
     email: formValues.email
+  });
+
+  const { data: userNameAvailability } = api.users.checkUserNameAvailability.useQuery({
+    userName: formValues.userName
   });
 
   const [errors, setErrors] = useState({
@@ -69,10 +75,13 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
     country: '',
     city: '',
     lang: '',
-    extraField: ''
+    extraField: '',
+    userName: ''
   });
 
   const validateForm = () => {
+    setLoading(true);
+
     const newErrors: typeof errors = {
       email: '',
       password: '',
@@ -82,7 +91,8 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
       country: '',
       city: '',
       lang: '',
-      extraField: ''
+      extraField: '',
+      userName: ''
     };
 
     // Validaciones
@@ -91,7 +101,18 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
     } else if (!/^\S+@\S+\.\S+$/.test(formValues.email)) {
       newErrors.email = t('errors.email.invalid');
     } else if (!emailAvailability?.available) {
-      newErrors.email = t('emailaVailable');
+      newErrors.email = t('emailNotAVailable');
+    }
+
+    //usernameType
+
+    if (env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE === 'username') {
+      if (!formValues.userName) {
+        newErrors.userName = t('errors.userName.required');
+      } else if (!userNameAvailability?.available) newErrors.userName = t('errors.userName.notAvailable');
+    } else {
+      const username = formValues.email.split('@')[0];
+      formValues.userName == username;
     }
 
     if (!formValues.password) {
@@ -154,14 +175,13 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
 
   const toSaveUser = async () => {
     if (validateForm()) {
-      setLoading(true);
-
       const createUserMutation = async (cityId?: string, dataNewCity?: dataCity) => {
         try {
           await createUser.mutateAsync({
             email: formValues.email,
             password: formValues.password,
             firstName: formValues.name,
+            userName: formValues.userName,
             firstLastName: formValues.lastName,
             language: selectedLanguage,
             countryId: formValues.country,
@@ -197,6 +217,7 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
       setLoading(false);
     } else {
       setOpenFlash(true);
+      setLoading(false);
     }
   };
 
@@ -246,6 +267,23 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
               onChange={onChangeValue}
             />
             <p className="-mt-4 text-red-500">{errors.email}</p>
+
+            {env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE === 'username' && (
+              <>
+                <InputText
+                  className="max-sm: form-height justify-center"
+                  id={'user-userName-inpt'}
+                  name="userName"
+                  title={t('userName')}
+                  type={'text'}
+                  required
+                  value={formValues.userName}
+                  onChange={onChangeValue}
+                />
+                <p className="-mt-4 text-red-500">{errors.userName}</p>
+              </>
+            )}
+
             <InputText
               className="form-height"
               id={'user-username-inpt'}

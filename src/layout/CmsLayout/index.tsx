@@ -2,13 +2,14 @@ import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
 import { type ReactNode } from 'react';
 import Header from './Header';
+import { env } from '@/env.mjs';
 
 const CmsLayout = ({ children }: { children: ReactNode }) => {
   return (
     <>
       <Head>
         <title>Admin Area</title>
-        <link rel="icon" href="/favicon.png" />
+        <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
       </Head>
       <div className="m-auto w-full bg-body">
         <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-blue-500 text-white" elevation={0}>

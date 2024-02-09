@@ -14,6 +14,7 @@
     "userConfirmad": "Confirm your email",
     "InvalidEmail": "Invalid Email",
     "requiredPassword": "Required Password",
+    "InvalidUserName": "Invalid username",
     "userNotFound": "User not found",
     "notmatchPassword": "password or email does not match",
     "title": "Sign in",
@@ -34,6 +35,10 @@
           "required": "Email is required",
           "invalid": "Enter a valid email address"
         },
+        "userName": {
+          "required": "Username is required",
+          "notAvailable": "Username is already registered"
+        },
         "password": {
           "required": "Password is required",
           "invalid": "The password must be greater than 8 characters"
@@ -46,10 +51,11 @@
         "city": "City is required",
         "lang": "Language is required"
       },
-      "emailAvailable": "The email is already registered",
+      "emailNotAVailable": "The email is already registered",
       "flashMessage": {
         "title": "Please check the errors below:"
       },
+      "userName": "UserName",
       "createAccount": "Create an account",
       "password": "Password",
       "labelCountry": "Choose a country",
