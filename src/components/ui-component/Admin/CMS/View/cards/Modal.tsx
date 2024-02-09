@@ -84,7 +84,7 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
 
         <DialogActions>
           <Button sx={{color: env.NEXT_PUBLIC_SECONDARY}} autoFocus onClick={handleClose}>
-            close
+            Cerrar
           </Button>
         </DialogActions>
       </BootstrapDialog>
