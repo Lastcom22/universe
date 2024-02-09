@@ -58,7 +58,11 @@ export const commentRouter = createTRPCRouter({
           skip: input.offset ?? 0,
           include: {
             idea: true,
-            user: true
+            user: {
+              include: {
+                details: true
+              }
+            }
           }
         }),
         ctx.prisma.comment.count({

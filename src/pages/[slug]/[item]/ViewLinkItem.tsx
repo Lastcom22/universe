@@ -8,9 +8,13 @@ import PopoverSocialMediaRepository from '@/components/ui-component/PopoverSocia
 import { faLink } from '@fortawesome/free-solid-svg-icons';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import type { FullRepositoryItem } from '.';
+import { env } from '@/env.mjs';
+import { pickColorBasedOnBackground } from '@/utils/color';
 
 const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullRepositoryItem } & WithLanguageProps) => {
   const languageId = getLanguageId();
+  const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000', '#fff');
+
 
   const info = repositoryItem?.translations?.find((x) => x.langId === languageId) || repositoryItem?.translations[0];
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
@@ -30,7 +34,7 @@ const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullR
             <div className="flex gap-7">
               <PopoverSocialMediaRepository item={repositoryItem} />
               <Link href={info?.url ?? '#'} target={'_blank'}>
-                <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
+                <div className="inline-block rounded bg-primary p-2 text-xs hover:bg-primaryDark" style={{color: colorText}}>
                   Open Link
                 </div>
               </Link>

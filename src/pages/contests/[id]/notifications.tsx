@@ -62,6 +62,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ...noti,
         createdAt: noti.createdAt.getTime(),
         sentAt: noti.sentAt?.getTime() ?? null,
+        seenAt: noti.seenAt?.getTime() ?? null,
         sendingDate: noti.sendingDate?.getTime() ?? null,
         Contest: {
             ...noti.Contest,

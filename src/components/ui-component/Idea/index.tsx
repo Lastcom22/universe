@@ -18,7 +18,8 @@ import type {
   AbuseReport,
   Complaints,
   Contest,
-  ContestToLanguage
+  ContestToLanguage,
+  UserDetails
 } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
@@ -39,8 +40,8 @@ import NameWithInitialAuthors from '../ImageTextComp/AuthorsMax';
 
 export type IdeaView = Idea & {
   ideaInfo: IdeaToLanguage[];
-  authors: User[];
-  createdBy: User;
+  authors: (User & { details?: UserDetails | null })[];
+  createdBy: User & { details?: UserDetails | null };
   contributor?: User[];
   category: Category;
   attachments: AttachmentIdea[];
@@ -52,7 +53,7 @@ export type IdeaView = Idea & {
   userInteractions: IdeaToUser[];
   ideaToContest: (IdeaToContest & { contest: Contest & { contestInfo: ContestToLanguage[] } })[];
   valueExtraField: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
-  lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
+  lifeCycleHistoric: (LifeCycleHistoric & { user: User & {details?: UserDetails | null}; status: LifeCycle })[];
   mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea & { ideaInfo: IdeaToLanguage[] } })[];
   duplicateIdea?: (IdeasDuplicate & { mainIdea: Idea & { ideaInfo: IdeaToLanguage[] } })[];
 };
@@ -140,6 +141,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
               <div className="w-4/5 p-2">
                 {idea.authors.length === 1 ? (
                   <NameWithInitial
+                    image={idea.createdBy?.details?.image ?? idea.createdBy?.image}
                     name={idea.createdBy?.name || ''}
                     withInitialSize="w-auto"
                     classSize="w-8 h-8 pt-1"
@@ -196,7 +198,6 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
               )}
               <IdeaStatisticsBar idea={idea} size="xs" />
             </div>
-
             <div>
               <Image
                 alt={idea.category.name}
@@ -217,6 +218,7 @@ const IdeaComponent = ({ idea, lifeCycleGroup, winner, fullWidth, ideaToUser, se
             <div className="flex w-2/5 flex-none flex-row items-center p-2">
               {idea.authors.length === 1 ? (
                 <NameWithInitial
+                  image={idea.createdBy?.details?.image ?? idea.createdBy?.image}
                   name={idea.createdBy?.name || ''}
                   withInitialSize="w-auto"
                   classSize="w-8 h-8 pt-1"

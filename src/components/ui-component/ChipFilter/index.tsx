@@ -1,3 +1,5 @@
+import { env } from '@/env.mjs';
+import { pickColorBasedOnBackground } from '@/utils/color';
 import { Chip } from '@mui/material';
 
 type props = {
@@ -8,20 +10,28 @@ type props = {
 };
 
 const ChipFilter = ({ label, active, onClick, onDelete }: props) => {
+  const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY, '#000', '#fff');
+
   if (active) {
     return (
       <>
-        <Chip className='bg-primaryDark text-white' label={label} onDelete={() => onDelete?.()} />
+        <Chip
+          className="bg-primary"
+          sx={{
+            '& .MuiChip-deleteIcon': {
+              color: colorText
+            },
+            color: colorText
+          }}
+          label={label}
+          onDelete={() => onDelete?.()}
+        />
       </>
     );
   } else {
     return (
       <>
-        <Chip
-          className='bg-white'
-          label={label}
-          onClick={() => onClick?.()}
-        />
+        <Chip className="bg-white" label={label} onClick={() => onClick?.()} />
       </>
     );
   }

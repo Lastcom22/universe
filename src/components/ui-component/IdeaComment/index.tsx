@@ -177,10 +177,12 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
             </div>
           )}
           {idea.lifeCycleHistoric.map((comment, i) => {
+            const imageUser = comment.user.details?.image ?? comment.user.image;
             if (comment.comment) {
               return (
                 <ViewCommentExpert
                   key={`comment-${i}`}
+                  image={imageUser}
                   body={comment.comment ?? ''}
                   userName={comment.user.name ?? ''}
                   idUser={comment.user.id ?? ''}

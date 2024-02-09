@@ -114,24 +114,44 @@ export const authOptions: NextAuthOptions = {
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials) {
-        const userFound = await prisma.user.findUnique({
-          where: {
-            email: credentials?.email
-          },
-          include: {
-            role: true
-          }
-        });
-
+        const loginType = process.env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE || 'email';
+      
+        let userFound;
+      
+        if (loginType === 'email') {
+          userFound = await prisma.user.findUnique({
+            where: {
+              email: credentials?.email
+            },
+            include: {
+              role: true
+            }
+          });
+        } else if (loginType === 'username') {
+          userFound = await prisma.user.findFirst({
+            where: {
+              name: {
+                equals: credentials?.email,
+                mode: 'insensitive'
+              }
+            },
+            include: {
+              role: true
+            }
+          });
+        } else {
+          throw new Error('Invalid login type configuration');
+        }
+        
         if (!userFound || !credentials || !userFound.salt) throw new Error('userNotFound');
         const salt = userFound.salt;
-
+      
         const matchPassword = comparePasswords(credentials?.password, userFound.password ?? '', salt);
-
+      
         if (!matchPassword) throw new Error('notmatchPassword');
-
+      
         if (!userFound?.confirmed) throw new Error('userConfirmad');
-
+      
         return userFound;
       }
     })

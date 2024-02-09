@@ -249,8 +249,16 @@ export const ideasRouter = createTRPCRouter({
             },
             similarIdeasA: true,
             similarIdeasB: true,
-            createdBy: true,
-            authors: true,
+            createdBy: {
+              include: {
+                details: true
+              }
+            },
+            authors: {
+              include: {
+                details: true
+              }
+            },
             tags: true,
             lifeCycleHistoric: {
               include: {
@@ -551,8 +559,16 @@ export const ideasRouter = createTRPCRouter({
             }
           }
         },
-        createdBy: true,
-        authors: true,
+        createdBy: {
+          include: {
+            details: true
+          }
+        },
+        authors: {
+          include: {
+            details: true
+          }
+        },
         tags: true,
         CategoryHistoric: {
           include: {
@@ -590,7 +606,11 @@ export const ideasRouter = createTRPCRouter({
         },
         lifeCycleHistoric: {
           include: {
-            user: true,
+            user: {
+              include: {
+                details: true
+              }
+            },
             status: true
           }
         }

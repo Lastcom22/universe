@@ -12,6 +12,8 @@ import PopoverSocialMediaRepository from '@/components/ui-component/PopoverSocia
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import dynamic from 'next/dynamic';
+import { pickColorBasedOnBackground } from '@/utils/color';
+import { env } from '@/env.mjs';
 
 const PdfViewer = dynamic(() => import('../../../components/ui-component/PdfViewer/ViewItem'));
 
@@ -44,6 +46,9 @@ const ViewFileItem = ({
     });
   }, [repositoryItem]);
 
+  const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000', '#fff');
+
+
   return (
     <>
       <div className="flex w-full">
@@ -61,7 +66,7 @@ const ViewFileItem = ({
               {repositoryItem?.attachments.map((att) => {
                   return (
                     <Link key={att.id} href={att.path} target={'_blank'}>
-                      <div className="inline-block rounded bg-primary p-2 text-xs text-white hover:bg-primaryDark active:bg-primaryDarker">
+                      <div className="inline-block rounded bg-primary p-2 text-xs hover:bg-primaryDark" style={{color: colorText}}>
                         Download
                       </div>
                     </Link>

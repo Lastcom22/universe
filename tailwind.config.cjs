@@ -8,21 +8,10 @@ const config = {
   theme: {
     extend: {
       colors: {
-        primaryLight: process.env.NEXT_PUBLIC_PRIMARY_LIGHT ?? '',
         primary: process.env.NEXT_PUBLIC_PRIMARY ?? '',
         primaryDark: process.env.NEXT_PUBLIC_PRIMARY_DARK ?? '',
-        primaryDarker: process.env.NEXT_PUBLIC_PRIMARY_DARKER ?? '',
-
-        secondaryLight: process.env.NEXT_PUBLIC_SECONDARY_LIGHT ?? '',
         secondary: process.env.NEXT_PUBLIC_SECONDARY ?? '',
-        secondaryDark: process.env.NEXT_PUBLIC_SECONDARY_DARK ?? '',
-        secondaryDarker: process.env.NEXT_PUBLIC_SECONDARY_DARKER ?? '',
-
-        tertiaryLight: process.env.NEXT_PUBLIC_TERTIARY_LIGHT ?? '',
         tertiary: process.env.NEXT_PUBLIC_TERTIARY ?? '',
-        tertiaryDark: process.env.NEXT_PUBLIC_TERTIARY_DARK ?? '',
-        tertiaryDarker: process.env.NEXT_PUBLIC_TERTIARY_DARKER ?? '',
-
         ColorHeaderMetabo: '#222222',
         headerAnalytics: '#252e3d',
         body: '#f5f5f5'

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Player from 'react-player';
+import { env } from '@/env.mjs';
 import { Navigation, Pagination, A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -64,7 +65,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
                   carr.textAlign === 'TEXT_LEFT' ? 'start' : carr.textAlign === 'TEXT_RIGHT' ? 'end' : 'center'
                 }`}
                 style={{
-                  background: carr.image ? `url(${carr.image}) center/cover no-repeat` : 'rgb(0,127,132)'
+                  background: carr.image ? `url(${carr.image}) center/cover no-repeat` : env.NEXT_PUBLIC_TERTIARY
                 }}
               >
                 <div>

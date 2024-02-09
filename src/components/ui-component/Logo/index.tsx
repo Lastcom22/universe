@@ -1,6 +1,7 @@
+import { env } from "@/env.mjs";
 import Image from "next/image"
 
-const logo = '/assets/images/logo.png';
+const logo = env.NEXT_PUBLIC_LOGO_HEADER;
 
 const Logo = () => (
 	<Image src={logo} alt="ideas4all" width={150} height={102} priority />

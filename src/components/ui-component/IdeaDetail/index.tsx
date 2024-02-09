@@ -54,7 +54,7 @@ const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeI
         {idea.valueExtraField.length > 0 && <ExtraFieldView idea={idea} />}
 
         <div className="mt-5 flex flex-row max-sm:flex-col max-sm:gap-3">
-          <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondaryDark">
+          <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondary">
             {!idea.reportDuplicate && (
               <div onClick={handleOpenModal}>
                 {t('duplicated')}
@@ -65,7 +65,7 @@ const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeI
             )}
           </div>
           {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && (
-            <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondaryDark sm:w-1/2 sm:text-end">
+            <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondary sm:w-1/2 sm:text-end">
               <Link href={`../../ideas/${idea.id}/abuse_reports`}>
                 {t('inappropriate')}
                 <span className="px-2">

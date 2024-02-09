@@ -1,4 +1,4 @@
-import type { User, Idea, Comment } from '@prisma/client';
+import type { User, Idea, Comment, UserDetails } from '@prisma/client';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
@@ -14,7 +14,7 @@ import * as React from 'react';
 import NameWithInitial from '../NameWithInitial';
 import Link from 'next/link';
 export type CommentIdeaView = Comment & {
-  user: User;
+  user: User & {details?: UserDetails | null};
   idea: Idea;
 };
 
@@ -54,6 +54,8 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
     await deleteCommentMutate.mutateAsync({ commentId: commentId, ideaId: ideaId });
   };
 
+  const imageUser = comment?.user?.details?.image ?? comment?.user?.image;
+
   return (
     <>
       <ModalConfirmationDelete
@@ -68,7 +70,7 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
         <div className="flex flex-row">
           <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
             <Link href={`../../users/${comment?.user?.id}/view`}>
-              <NameWithInitial onlyInitial name={comment?.user?.name ?? ''} classSize="w-16 h-16 p-4" />
+              <NameWithInitial image={imageUser} onlyInitial name={comment?.user?.name ?? ''} classSize={`w-16 h-16 ${!imageUser ? 'p-4': ''}`} />
             </Link>
           </div>
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">

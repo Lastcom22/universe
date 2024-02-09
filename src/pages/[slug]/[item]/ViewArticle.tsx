@@ -42,7 +42,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: {
           </div>
         </div>
         <div className='flex justify-end '>
-          <div className='bg-green-600 p-1 rounded-lg text-neutral-50 text-sm'>
+          <div className='bg-primary p-1 rounded-lg text-neutral-50 text-sm'>
           {FormatRelativeDate(isoString ?? '', t)}
           </div>
          

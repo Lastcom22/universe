@@ -122,8 +122,16 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                   }
                 }
               },
-              createdBy: true,
-              authors: true,
+              createdBy: {
+                include: {
+                  details: true
+                }
+              },
+              authors: {
+                include: {
+                  details: true
+                }
+              },
               tags: true,
               lifeCycleHistoric: {
                 include: {

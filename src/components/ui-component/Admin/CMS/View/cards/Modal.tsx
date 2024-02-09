@@ -14,6 +14,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faNewspaper } from '@fortawesome/free-solid-svg-icons';
 import parse from 'html-react-parser';
 import Image from 'next/image';
+import { env } from '@/env.mjs';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
@@ -58,7 +59,7 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
           </CardContent>
         </CardActionArea>
       </Card>
-      <BootstrapDialog onClose={handleClose} open={open}>
+      <BootstrapDialog onClose={handleClose} open={open} >
         <DialogTitle sx={{ m: 0, p: 2 }}>{parse(info?.title ?? '')}</DialogTitle>
         <IconButton
           onClick={handleClose}
@@ -82,8 +83,8 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
         </DialogContent>
 
         <DialogActions>
-          <Button className='text-secondary' autoFocus onClick={handleClose}>
-            close
+          <Button sx={{color: env.NEXT_PUBLIC_SECONDARY}} autoFocus onClick={handleClose}>
+            Cerrar
           </Button>
         </DialogActions>
       </BootstrapDialog>
