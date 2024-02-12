@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { IdeaState, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
 
 export const ideasRouter = createTRPCRouter({
-  getAllMap: protectedProcedure.query(({ ctx }) => {
+  getAllMap: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.idea.findMany({
       where: {
         active: true,
@@ -28,7 +28,7 @@ export const ideasRouter = createTRPCRouter({
     });
   }),
 
-  getAll: protectedProcedure
+  getAll: publicProcedure
     .input(
       z
         .object({
@@ -164,13 +164,13 @@ export const ideasRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       const userData = await ctx.prisma.user.findFirstOrThrow({
         where: {
-          id: ctx.session.user.id
+          id: ctx.session?.user.id
         },
         include: {
           contests: true
         }
       });
-      const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
+      const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
       return ctx.prisma.$transaction([
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,

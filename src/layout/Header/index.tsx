@@ -1,11 +1,21 @@
 import { Box } from '@mui/material';
 import Link from 'next/link';
 import Logo from '@/components/ui-component/Logo';
-import ProfileSection from '@/layout/Header/ProfileSection';
 import MobileNavBar from '@/components/ui-component/MobileNavBar';
 import MenuList from './MenuList';
+import { useSession } from 'next-auth/react';
+import dynamic from 'next/dynamic';
+import ProfileSection from '@/layout/Header/ProfileSection';
 
 const Header = ({ empty, unauthorized }: { empty?: boolean; unauthorized?: boolean }) => {
+  const { data: session } = useSession();
+
+  const user = session?.user;
+
+  const ProfileSection = user
+    ? dynamic(() => import('@/layout/Header/ProfileSection'))
+    : dynamic(() => import('@/layout/Header/ProfileSection/publicprofile'));
+
   return (
     <div className="flex w-full justify-items-center">
       <div className="header-height m-auto flex w-full max-w-6xl flex-row max-sm:hidden">

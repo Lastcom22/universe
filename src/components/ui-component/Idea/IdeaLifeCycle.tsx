@@ -1,14 +1,13 @@
-import { type LifeCycleGroupView } from '.';
 import React from 'react';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type SizeProp } from '@fortawesome/fontawesome-svg-core';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Image from 'next/image';
+import { api } from '@/utils/api';
 
 interface Props {
   currentCycle: string;
-  groupCycles: LifeCycleGroupView[];
   detailView?: boolean;
   size?: SizeProp | undefined;
   avatarSize?: string;
@@ -17,7 +16,12 @@ interface Props {
   width?: boolean;
 }
 
-const IdeaLifeCycle = ({ currentCycle, groupCycles, image, detailView, size, avatarSize, width }: Props) => {
+const IdeaLifeCycle = ({ currentCycle, image, detailView, size, avatarSize, width }: Props) => {
+  
+  const { data: groupCycles, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
+ 
+  if (lifeCycleGroupIsLoading || !groupCycles) return <>...</>;
+
   return (
     <div className="my-3 flex items-center justify-between">
       <div className={`${width ? 'sm:w-1/4' : 'w-2/4'} ${detailView ? 'mr-3' : ''}`}>

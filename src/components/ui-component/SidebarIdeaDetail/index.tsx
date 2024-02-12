@@ -11,7 +11,6 @@ import IdeaMainPanel from '../panelDuplicateIdea/MainIdea';
 const SidebarIdeaDetail = ({
   idea,
   callback,
-  lifeCycleGroup,
   ideaToUser
 }: IdeaProps & { callback: () => void }) => {
   return (
@@ -21,7 +20,7 @@ const SidebarIdeaDetail = ({
       {idea.duplicateIdea && idea.duplicateIdea?.length > 0 && <IdeaDuplicatePanel idea={idea} />}
       <IdeaInfoCreatedPanel idea={idea} />
       {idea.contributor && idea.contributor.length > 0 && <IdeaInfoContributor idea={idea} />}
-      <IdeaLifeCyclePanel idea={idea} groupCycles={lifeCycleGroup} />
+      <IdeaLifeCyclePanel idea={idea} />
       {idea.tags?.length > 0 && (
         <div className="my-5">
           <IdeaTags idea={idea} />

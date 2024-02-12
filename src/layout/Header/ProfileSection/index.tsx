@@ -5,9 +5,6 @@ import { useSession, signOut } from 'next-auth/react';
 import {
   Avatar,
   ClickAwayListener,
-  Badge,
-  type BadgeProps,
-  Collapse,
   List,
   ListItemButton,
   ListItemText,
@@ -17,29 +14,16 @@ import {
 } from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { faBell } from '@fortawesome/free-regular-svg-icons';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
-import { env } from '@/env.mjs';
 import { api } from '@/utils/api';
-import styled from '@emotion/styled';
 import { RoleName } from '@prisma/client';
+import UserNotification from './UserNotifications';
 
-const StyledBadge = styled(Badge)<BadgeProps>(() => ({
-  '& .MuiBadge-badge': {
-    backgroundColor: env.NEXT_PUBLIC_SECONDARY,
-    height: '20px',
-    width: '10px',
-    fontSize: '11px'
-  }
-}));
 
 const ProfileSection = () => {
   const t = useTranslations('Header');
   const [open, setOpen] = useState(false);
-  const [openNotifications, setOpenNotifications] = useState(false);
   const { data: session } = useSession();
 
   const user = session?.user;
@@ -72,47 +56,12 @@ const ProfileSection = () => {
     prevOpen.current = open;
   }, [open]);
 
-  const { data: notificationsData, isLoading, refetch } = api.notificationUser.getByUser.useQuery({ userId: session?.user.id });
-  const [notifications, notificationsCount] = isLoading ? [[], 0] : notificationsData?.length ? notificationsData : [[], 0];
-
-  const OnclickNotifications = () => {
-    setOpenNotifications((prev) => !prev);
-    refetch().catch((err) => {
-      console.error(err);
-    });
-  };
-
   return (
     <>
       <div className="relative w-max">
-        <div className="absolute bottom-2 right-0 pr-2 pt-4 sm:top-0">
-          <StyledBadge badgeContent={notificationsCount} color="primary" overlap="circular">
-            <FontAwesomeIcon
-              icon={faBell as IconProp}
-              className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
-              onClick={OnclickNotifications}
-              size="lg"
-            />
-          </StyledBadge>
-          <>
-            <Collapse
-              orientation="vertical"
-              in={openNotifications}
-              timeout="auto"
-              className="right-30 -translate-x-50 absolute -left-40 my-4 cursor-pointer rounded border-2 bg-white px-4 py-1 sm:-right-40 sm:-translate-x-40"
-            >
-              <WidgetNotificationList
-                notifications={notifications}
-                callback={() => {
-                  refetch().catch((err) => {
-                    console.error(err);
-                  });
-                  setOpenNotifications(false);
-                }}
-              />
-            </Collapse>
-          </>
-        </div>
+        {user && (
+          <UserNotification id={user.id} />
+        )}
       </div>
       <Avatar
         src={userData?.details?.image ?? user?.image ?? ''}

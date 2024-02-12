@@ -67,7 +67,7 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
               </div>
             </div>
           </div>
-          <Collapse in={open} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
+          <Collapse in={open} timeout="auto" className="rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
             <div className="flex flex-wrap justify-center p-4 ">
               {filterStatus.map((st) => (
                 <div key={st.value} className="mb-2 mr-2">

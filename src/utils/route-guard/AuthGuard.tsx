@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
 import { type ReactElement } from 'react';
+import { env } from '@/env.mjs';
 
 export type GuardProps = {
   children: ReactElement | null;
@@ -18,14 +19,17 @@ const AuthGuard = ({ children }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
 
+  const publicAccessValue = env.NEXT_PUBLIC_CONFIG_INNOVATION_PORTAL_PUBLIC_ACCESS === 'true';
+
   if (status === 'loading') {
     return <Loader />;
   }
-  if (status === 'unauthenticated' || data?.user.isBlocked || !data?.user.confirmed) {
+
+  if ((status === 'unauthenticated' || data?.user.isBlocked || !data?.user.confirmed) && !publicAccessValue) {
     router.push('/login').catch((err) => {
       console.error(err);
     });
-    return null
+    return null;
   }
 
   return children;

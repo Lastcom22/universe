@@ -1,8 +1,8 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const CardWidget = createTRPCRouter({
-  getAll: protectedProcedure
+  getAll: publicProcedure
   .input(
     z.object({
       id: z.array(z.string())
@@ -27,12 +27,12 @@ export const CardWidget = createTRPCRouter({
       }
     });
   }),
-  getById: protectedProcedure
+  getById: publicProcedure
   .input(
     z.object({
       id: z.string()
     })).query(({input, ctx }) => {
-    return ctx.prisma.cardWidget.findFirst({
+    return ctx.prisma.cardWidget.findUnique({
       where: {
         id: input.id
       },

@@ -26,7 +26,7 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
-  getByIdeas: protectedProcedure.query(({ ctx }) => {
+  getByIdeas: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.$transaction([
       ctx.prisma.user.findMany({
         where: {
@@ -51,7 +51,7 @@ export const usersRouter = createTRPCRouter({
     ]);
   }),
 
-  getAll: protectedProcedure
+  getAll: publicProcedure
     .input(
       z
         .object({
@@ -502,7 +502,7 @@ export const usersRouter = createTRPCRouter({
       return updatedUser;
     }),
 
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+  get: publicProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.user.findUniqueOrThrow({
       where: {
         id: input.id
@@ -583,7 +583,7 @@ export const usersRouter = createTRPCRouter({
       }
     });
   }),
-  getUsersWithIdeas: protectedProcedure.query(async ({ ctx }) => {
+  getUsersWithIdeas: publicProcedure.query(async ({ ctx }) => {
     const usersWithIdeas = await ctx.prisma.user.findMany({
       where: {
         ideas: {

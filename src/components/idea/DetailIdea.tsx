@@ -29,7 +29,7 @@ const DetailIdea = () => {
   const idIdea = router.query.id as string;
 
   const { data: ideaData, isLoading, refetch } = api.ideas.get.useQuery({ id: idIdea });
-  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
+
   const {
     data: ideaToUserData,
     isLoading: ideaToUserIsLoading,
@@ -48,7 +48,7 @@ const DetailIdea = () => {
     seenIdeaFirtTime.mutate({ id: idIdea });
   }, []);
 
-  if (isLoading || lifeCycleGroupIsLoading || ideaToUserIsLoading) {
+  if (isLoading || ideaToUserIsLoading) {
     return <Loader />;
   }
   if (!ideaData) {
@@ -81,7 +81,6 @@ const DetailIdea = () => {
               });
             }}
             idea={ideaData}
-            lifeCycleGroup={lifeCycleGroupData ?? []}
             ideaToUser={ideaToUserData ?? undefined}
           />
         </div>

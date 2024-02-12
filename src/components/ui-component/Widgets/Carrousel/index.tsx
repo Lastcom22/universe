@@ -75,7 +75,6 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
                     <div>
                       <Player
                         url={info?.url ?? ''}
-                        initialWidth={400}
                         width={playerWidth}
                         height={350}
                         controls={true}

@@ -204,6 +204,8 @@
       "userExtraField": "User Extra Fields"
     },
     "ProfileSection": {
+      "login": "Login",
+      "register":"Sign up",
       "admin-area": "Admin Area",
       "expert-area": "Expert Area",
       "analytics": "Analytics",

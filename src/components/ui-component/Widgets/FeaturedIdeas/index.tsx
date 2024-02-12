@@ -18,7 +18,6 @@ const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedCon
       id: { in: widget?.content?.ids?.map((idea) => idea.id) }
     }
   });
-  const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
 
   if (!data) {
     return <></>;
@@ -31,7 +30,7 @@ const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedCon
       <h2 className="mb-5 border-b pb-5">{t('featured_ideas_header')}</h2>
       <div className={`${total === 1 ? 'grid w-full grid-cols-1 gap-x-4 gap-y-12': 'grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0' }`}>
         {ideas.map((idea) => {
-          return <IdeaComponent fullWidth={total === 1} key={`idea-${idea.id}`} idea={idea} lifeCycleGroup={lifeCycleGroupData ?? []} />;
+          return <IdeaComponent fullWidth={total === 1} key={`idea-${idea.id}`} idea={idea} />;
         })}
       </div>
     </div>

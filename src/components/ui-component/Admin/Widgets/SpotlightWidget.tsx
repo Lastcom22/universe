@@ -10,17 +10,20 @@ import IdeaComponent from '@/components/ui-component/Idea';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { Language, IdeaToLanguage } from '@prisma/client';
 
-
-const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInput[]}; updateFn: (content: {ids: AutocompleteInput[]}) => void }) => {
+const SpotlightWidget = ({
+  content,
+  updateFn
+}: {
+  content: { ids: AutocompleteInput[] };
+  updateFn: (content: { ids: AutocompleteInput[] }) => void;
+}) => {
   const { data, isLoading } = api.ideas.getAll.useQuery();
   const translate = useLocalizeOrDefault();
-
-  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
 
   const [selected, setSelected] = useState(content?.ids ?? []);
   const t = useTranslations('AdminCms');
 
-  const [format, setFormat] = useState({ ids: selected })
+  const [format, setFormat] = useState({ ids: selected });
 
   useEffect(() => {
     setFormat({ ids: selected });
@@ -28,12 +31,12 @@ const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInp
 
   useEffect(() => {
     if (selected.length) updateFn(format);
-  }, [updateFn, format, selected])
+  }, [updateFn, format, selected]);
 
-  if (isLoading || lifeCycleGroupIsLoading) {
+  if (isLoading) {
     return <Loader />;
   }
-  if (!data || !lifeCycleGroupData) {
+  if (!data) {
     return null;
   }
   const [ideas, _] = data;
@@ -45,25 +48,25 @@ const SpotlightWidget = ({ content, updateFn }: { content: {ids: AutocompleteInp
         options={
           selected.length < 4
             ? ideas
-                .map((idea) => ({ id: idea.id, label: translate<IdeaToLanguage & {language: Language}>(idea).title }))
+                .map((idea) => ({ id: idea.id, label: translate<IdeaToLanguage & { language: Language }>(idea).title }))
                 .filter((idea) => !selected.find((s) => s.id === idea.id))
             : []
         }
         title={t('select_spotlight_label')}
         onChange={(e, val) => setSelected(val as AutocompleteInput[])}
         onDelete={(value) => {
-          setSelected((oldVal) => oldVal.filter((it) => it.id !== value.id))
+          setSelected((oldVal) => oldVal.filter((it) => it.id !== value.id));
         }}
         value={selected}
         renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('select_spotlight_max_label')} />}
         id="contest-select-widget"
       />
       <>
-        <div className="grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0 my-9">
+        <div className="my-9 grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0">
           {selected.map((item) => {
             const idea = ideas.find((i) => i.id === item.id);
             if (!idea) return null;
-            return <IdeaComponent key={idea.id} idea={idea} lifeCycleGroup={lifeCycleGroupData} />;
+            return <IdeaComponent key={idea.id} idea={idea} />;
           })}
         </div>
       </>

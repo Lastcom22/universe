@@ -209,6 +209,8 @@
       "userExtraField": "Extra Fields de usuario"
     },
     "ProfileSection": {
+      "login": "Iniciar sesión",
+      "register":"Registrarse",
       "admin-area": "Área de administración",
       "expert-area": "Tu área de experto",
       "analytics": "Analytics",

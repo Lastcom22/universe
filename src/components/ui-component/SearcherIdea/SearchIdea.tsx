@@ -58,15 +58,10 @@ type IdeaProps = {
   ideaInfo: IdeaToLanguage[];
 } & Idea;
 
-type LifeCycleProps = {
-  lifeCycle: LifeCycle[];
-} & LifeCycleGroup;
-
 interface Props {
   expert?: boolean;
   loading: boolean;
   details: IdeaProps[] | undefined;
-  lifeCycleGroupData: LifeCycleProps[] | undefined;
   appliedFilters: IdeaWhereInput[];
   handleFilterChange: (newFilters: IdeaWhereInput) => void;
   handleSortChange: (newSort: IdeaOrderByWithRelationInput) => void;
@@ -99,7 +94,7 @@ function sortIdeas(order: OrderBy) {
   };
 }
 
-function SearchIdea({ loading, expert, details, lifeCycleGroupData, handleFilterChange, handleSortChange, appliedFilters }: Props) {
+function SearchIdea({ loading, expert, details, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
 
@@ -250,7 +245,7 @@ function SearchIdea({ loading, expert, details, lifeCycleGroupData, handleFilter
         </Collapse>
         {loading && <>...</>}
         {!loading && filteredIdeas && filteredIdeas.length > 0 ? (
-          <SearchList filteredIdeas={filteredIdeas} lifeCycleGroupData={lifeCycleGroupData} />
+          <SearchList filteredIdeas={filteredIdeas} />
         ) : (
           <Advice
             parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"

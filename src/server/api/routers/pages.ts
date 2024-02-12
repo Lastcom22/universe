@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { PageTypes, ItemPageCollectionTypes, PageRepositoryItemType } from '@prisma/client';
 import { z } from 'zod';
 
@@ -180,7 +180,7 @@ export const pageRouter = createTRPCRouter({
       });
     }),
 
-  getByPath: protectedProcedure
+  getByPath: publicProcedure
     .input(
       z.object({
         id: z.string().optional(),
