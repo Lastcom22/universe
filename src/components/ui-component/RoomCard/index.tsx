@@ -141,7 +141,7 @@ const RoomCard = ({
             <FontAwesomeIcon icon={faUsers as IconProp} size="xs" />
             {t('users')} {room.users?.length ?? '0'}
           </span>
-          {room.contest.length > 0 && (
+          {room.contest?.length > 0 && (
             <span className='max-sm:block'>
               <FontAwesomeIcon icon={faComments as IconProp} size="xs" />
               {t('contest')} {room.contest?.length ?? '0'}
