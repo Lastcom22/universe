@@ -72,13 +72,16 @@ const UserInfo = ({ user }: UserInfoProps) => {
     void router.push(`/users/${id}/edit`);
   };
 
+  const imageUser = user.details.image ?? user.image;
+
   return (
     <div className="flex flex-row rounded border bg-white p-5 shadow-md">
       <div className="flex w-full flex-col">
         <div className="flex w-full sm:mb-0 sm:mr-2">
           <NameWithInitial
             withInitialSize="w-auto"
-            classSize="w-20 h-20 py-5 px-8 text-3xl"
+            classSize={`w-20 h-20 text-3xl ${imageUser ? '': 'py-5 px-8'}`}
+            image={imageUser}
             classNameForName="w-full text-2xl px-1 ml-3 sm:ml-3"
             name={user.name ?? ' '}
             onlyInitial={false}
@@ -113,7 +116,7 @@ const UserInfo = ({ user }: UserInfoProps) => {
             )}
           </div>
         </div>
-        <div className="absolute left-32 top-52 mx-auto flex flex-col justify-center pb-3 sm:left-auto sm:top-64 sm:ml-24 sm:w-1/4 sm:justify-normal">
+        <div className="mx-auto sm:-mt-9 flex flex-col justify-center pb-3 sm:left-auto sm:top-64 sm:ml-24 sm:w-1/4 sm:justify-normal">
           <p className="label-text-xs max-sm:my-1 text-primary">{`${t('member-date')}: ${formatter.format(
             new Date(user.createdAt as unknown as number)
           )}`}</p>

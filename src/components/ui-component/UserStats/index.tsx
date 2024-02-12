@@ -18,10 +18,12 @@ interface UserStatsProps {
 const UserStats = ({ user }: UserStatsProps) => {
     const t = useTranslations('ViewUser');
 
-    const listTags = user.ideas.reduce((acc, elem) => {
-        return [...acc, ...elem.tags]
-    }, [] as IdeaTag[])
+    const listTagsSet = user.ideas.reduce((acc, elem) => {
+        return new Set([...acc, ...elem.tags.map(tag => JSON.stringify(tag))]);
+    }, new Set<string>());
 
+    const listTags: IdeaTag[] = Array.from(listTagsSet).map(tagString => JSON.parse(tagString) as IdeaTag);
+    
     const totalViews = user.ideas.reduce((acc, elem)=> elem.totalViews + acc, 0)
 
     const totalIdeasFeatured = user.ideas.filter((idea)=> idea.featured)

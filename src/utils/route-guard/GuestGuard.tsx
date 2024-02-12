@@ -15,7 +15,7 @@ const GuestGuard = ({children}: GuardProps) => {
 	const { status,data } = useSession();
 	const router = useRouter();
 
-	if (status === 'authenticated' && !data.user.isBlocked || data?.user.confirmed) {
+	if (status === 'authenticated' && !data.user.isBlocked && data?.user.confirmed) {
 		router.push("/").catch((err) => {
 			console.error(err)
 		});

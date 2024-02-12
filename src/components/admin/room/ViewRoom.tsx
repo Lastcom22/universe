@@ -191,7 +191,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('contest')}</TableCell>
-                  <TableCell align="left">{room.contest.length}</TableCell>
+                  <TableCell align="left">{room.contest?.length}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('imagen')}</TableCell>
