@@ -14,7 +14,6 @@ import type {
   IdeaToUser,
   LifeCycle,
   Comment as prismaComment,
-  LifeCycleGroup,
   Prisma,
   IdeaToLanguage,
   IdeaToContest,
@@ -50,7 +49,7 @@ type IdeaProps = {
   status: LifeCycle;
   comments: prismaComment[];
   userInteractions: IdeaToUser[];
-  ideaToContest: (IdeaToContest & {contest: Contest & {contestInfo: ContestToLanguage[]}})[];
+  ideaToContest: (IdeaToContest & { contest: Contest & { contestInfo: ContestToLanguage[] } })[];
   valueExtraField: ValueExtraField[];
   authors: User[];
   tags: IdeaTag[];
@@ -133,57 +132,27 @@ function SearchIdea({ loading, expert, details, handleFilterChange, handleSortCh
     if (!textSearchInputRef.current) {
       return;
     }
+
     const value = textSearchInputRef.current.value;
 
-    if (value.length > 0) {
-      router.query.search = value;
-      void router.push(router);
+    router.query.search = value;
+    void router.push(router);
 
-      setSearchField(value);
-      setFilters((old) => {
-        const newFilters = old.reduce((acc, filter) => {
-          if (filter.hasOwnProperty('OR')) {
-            const OR = filter.ideaInfo?.some?.OR as IdeaWhereInput[];
-            if (OR.length === 2 && OR[0]!.hasOwnProperty('title') && OR[1]!.hasOwnProperty('description')) {
-              return acc;
+    setSearchField(value);
+    setFilters(() => {
+      return [
+        {
+          ideaInfo: {
+            some: {
+              OR: [
+                { title: { contains: value, mode: 'insensitive' as const } },
+                { description: { contains: value, mode: 'insensitive' as const } }
+              ]
             }
           }
-          return [...acc, filter];
-        }, [] as IdeaWhereInput[]);
-        return [
-          ...newFilters,
-          {
-            ideaInfo: {
-              some: {
-                OR: [
-                  { title: { contains: value, mode: 'insensitive' as const } },
-                  { description: { contains: value, mode: 'insensitive' as const } }
-                ]
-              }
-            }
-          }
-        ];
-      });
-    } else {
-      const { query } = router;
-      const params = { ...query };
-      delete router.query.search;
-      void router.push(params);
-
-      setSearchField(value);
-      setFilters((old) => {
-        const newFilters = old.reduce((acc, filter) => {
-          if (filter.hasOwnProperty('OR')) {
-            const OR = filter.OR as IdeaWhereInput[];
-            if (OR.length === 2 && OR[0]!.hasOwnProperty('title') && OR[1]!.hasOwnProperty('description')) {
-              return acc;
-            }
-          }
-          return [...acc, filter];
-        }, [] as IdeaWhereInput[]);
-        return newFilters;
-      });
-    }
+        }
+      ];
+    });
   };
 
   const filterChangeCallback = useCallback(handleFilterChange, [handleFilterChange]);

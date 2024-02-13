@@ -162,7 +162,7 @@ export const ideasRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
-      const userData = await ctx.prisma.user.findFirstOrThrow({
+      const userData = await ctx.prisma.user.findFirst({
         where: {
           id: ctx.session?.user.id
         },
@@ -186,8 +186,8 @@ export const ideasRouter = createTRPCRouter({
                       {
                         OR: [
                           { ideaToContest: { every: { contest: { privateIdeation: false } } } },
-                          { authors: { some: { id: userData.id } } },
-                          { ideaToContest: { some: { contestId: { in: userData.contests.map((contest) => contest.id) } } } }
+                          ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
+                          { ideaToContest: { some: { contestId: { in: userData?.contests.map((contest) => contest.id) } } } }
                         ]
                       }
                     ]
@@ -317,8 +317,8 @@ export const ideasRouter = createTRPCRouter({
                       {
                         OR: [
                           { ideaToContest: { every: { contest: { privateIdeation: false } } } },
-                          { authors: { some: { id: userData.id } } },
-                          { ideaToContest: { some: { contestId: { in: userData.contests.map((contest) => contest.id) } } } }
+                          ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
+                          { ideaToContest: { some: { contestId: { in: userData?.contests.map((contest) => contest.id) } } } }
                         ]
                       }
                     ]
@@ -498,7 +498,7 @@ export const ideasRouter = createTRPCRouter({
 
       return rangeIdeasOutActivity;
     }),
-  get: protectedProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+  get: publicProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
     if (!input.id) return null;
     return ctx.prisma.idea.findUniqueOrThrow({
       where: {

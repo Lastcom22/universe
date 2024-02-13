@@ -18,6 +18,7 @@ export interface Props {
   children: ReactElement;
   variant?: string;
   guard?: string;
+  requiredUser?: boolean;
 }
 
 export const GUARDS = {

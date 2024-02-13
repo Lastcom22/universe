@@ -1,13 +1,13 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { RoleName } from '@prisma/client';
 
 export const roleRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
+  getAll: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.role.findMany();
   }),
 
-  get: protectedProcedure
+  get: publicProcedure
     .input(
       z.object({
         id: z.string().optional(),

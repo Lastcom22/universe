@@ -7,6 +7,7 @@ import { env } from '@/env.mjs';
 
 export type GuardProps = {
   children: ReactElement | null;
+  requiredUser?: boolean;
 };
 
 // ==============================|| AUTH GUARD ||============================== //
@@ -15,11 +16,18 @@ export type GuardProps = {
  * Authentication guard for routes
  * @param {PropTypes.node} children children element/node
  */
-const AuthGuard = ({ children }: GuardProps) => {
+const AuthGuard = ({ children, requiredUser }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
 
   const publicAccessValue = env.NEXT_PUBLIC_CONFIG_INNOVATION_PORTAL_PUBLIC_ACCESS === 'true';
+
+  if (requiredUser && !data) {
+    router.replace('/login').catch((err) => {
+      console.error(err);
+    });
+    return null;
+  }
 
   if (status === 'loading') {
     return <Loader />;

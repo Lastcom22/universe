@@ -88,8 +88,11 @@ const RevisionModal = ({
   const [evaluationTab, setEvalutaionTab] = useState(0);
   const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
   const t = useTranslations('AdminExpertArea');
+  const { data: userMe } = api.users.me.useQuery();
 
   const LanguageId = getLanguageId();
+
+  if(!userMe)return <>...</>
 
   return (
     <Dialog
@@ -102,8 +105,8 @@ const RevisionModal = ({
         setOpen(false);
       }}
     >
-      {IsAuthorizedEvaluate(data) === false && <div className='p-16'><NotAuthorized /></div>}
-      {IsAuthorizedEvaluate(data) && (
+      {IsAuthorizedEvaluate(data, userMe) === false && <div className='p-16'><NotAuthorized /></div>}
+      {IsAuthorizedEvaluate(data, userMe) && (
         <>
           <DialogTitle sx={{ m: 0, p: 2 }}>
             {data?.ideaInfo.find((info) => info.languageId === LanguageId)?.title ?? data?.ideaInfo[0]?.title ?? ''}

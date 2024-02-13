@@ -9,7 +9,7 @@ function Page({ id }: { id: string }) {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout requiredUser>{page}</Layout>;
 };
 Page.messages = ['AbuseReport', ...Layout.messages];
 

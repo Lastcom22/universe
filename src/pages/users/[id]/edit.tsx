@@ -88,7 +88,7 @@ const Edit = () => {
 };
 
 Edit.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout requiredUser>{page}</Layout>;
 };
 
 Edit.messages = ['Edit', ...Layout.messages];

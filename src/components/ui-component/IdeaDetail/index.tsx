@@ -55,7 +55,7 @@ const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeI
 
         <div className="mt-5 flex flex-row max-sm:flex-col max-sm:gap-3">
           <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondary">
-            {!idea.reportDuplicate && (
+            {!idea.reportDuplicate && userMeId && (
               <div onClick={handleOpenModal}>
                 {t('duplicated')}
                 <span className="px-2">

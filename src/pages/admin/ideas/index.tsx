@@ -34,6 +34,7 @@ import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import FormDialog from '@/components/ui-component/ModalsMassActions/ModalIdeas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { getServerAuthSession } from '@/server/auth';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
@@ -285,6 +286,16 @@ AdminIdeas.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminIdeas.messages);
+  const userSession = await getServerAuthSession(context);
+
+  if(!userSession){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   const categories = await prisma.category.findMany({
     where: {

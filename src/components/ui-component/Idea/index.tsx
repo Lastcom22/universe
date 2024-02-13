@@ -242,8 +242,8 @@ const IdeaComponent = ({ idea, winner, fullWidth, ideaToUser, sendNotifications 
                 )}
               </div>
             )}
-
-            {idea.status?.vote && (
+            
+            {idea.status?.vote && user && (
               <div className="flex- none flex items-center border-l align-middle">
                 <Tooltip title="Votar idea">
                   <div>

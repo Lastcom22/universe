@@ -129,10 +129,10 @@ export const usersRouter = createTRPCRouter({
         ctx.prisma.user.count({ where: { ...input?.where, confirmed: true }, })
       ]);
     }),
-  me: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.user.findUniqueOrThrow({
+  me: publicProcedure.query(({ ctx }) => {
+    return ctx.prisma.user.findFirst({
       where: {
-        id: ctx.session.user.id
+        id: ctx.session?.user.id
       },
       include: {
         contests: true,

@@ -994,6 +994,8 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "publicCommentsTitle": "Para mantener la alta calidad de los contenidos, debes acceder para dejar un comentario",
+    "singIn": "Iniciar sección",
     "FormatRelativeDate": {
       "day": "día",
       "days": "días",

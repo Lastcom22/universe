@@ -11,7 +11,7 @@ function Page({ idea }: { idea: IdeaView }) {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout requiredUser>{page}</Layout>;
 };
 
 Page.messages = ['UpdateIdea', 'IdeaInfo', 'Unauthorized', ...Layout.messages];

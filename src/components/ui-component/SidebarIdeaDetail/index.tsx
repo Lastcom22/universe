@@ -7,26 +7,27 @@ import IdeaTags from '../IdeaTags';
 import IdeaInfoContributor from '../panelSidebarContributor';
 import IdeaDuplicatePanel from '../panelDuplicateIdea';
 import IdeaMainPanel from '../panelDuplicateIdea/MainIdea';
+import { useSession } from 'next-auth/react';
+import IdeaActionBarPublic from '../IdeaActionBar/publicActionBar';
 
-const SidebarIdeaDetail = ({
-  idea,
-  callback,
-  ideaToUser
-}: IdeaProps & { callback: () => void }) => {
+const SidebarIdeaDetail = ({ idea }: IdeaProps) => {
+  const { data } = useSession();
+  const user = data?.user;
+
   return (
     <div className="relative flex w-1/4 flex-col rounded max-sm:w-full">
-      <IdeaActionBar idea={idea} ideaToUser={ideaToUser} callbackUser={callback} />
+      {data ? <IdeaActionBar idea={idea} session={data} /> : <IdeaActionBarPublic idea={idea} />}
       <IdeaStatisticsPanel idea={idea} />
       {idea.duplicateIdea && idea.duplicateIdea?.length > 0 && <IdeaDuplicatePanel idea={idea} />}
       <IdeaInfoCreatedPanel idea={idea} />
       {idea.contributor && idea.contributor.length > 0 && <IdeaInfoContributor idea={idea} />}
-      <IdeaLifeCyclePanel idea={idea} />
+      {user && <IdeaLifeCyclePanel idea={idea} />}
       {idea.tags?.length > 0 && (
         <div className="my-5">
           <IdeaTags idea={idea} />
         </div>
       )}
-	    {idea.mainIdea && idea.mainIdea?.length > 0 && <IdeaMainPanel idea={idea} />}
+      {idea.mainIdea && idea.mainIdea?.length > 0 && <IdeaMainPanel idea={idea} />}
     </div>
   );
 };

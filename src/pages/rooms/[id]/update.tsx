@@ -10,7 +10,7 @@ function Page() {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout requiredUser>{page}</Layout>;
 };
 
 Page.messages = ['Room', 'Unauthorized', ...Layout.messages];
