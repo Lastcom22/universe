@@ -14,7 +14,7 @@ const Header = ({ empty, unauthorized }: { empty?: boolean; unauthorized?: boole
 
   const ProfileSection = user
     ? dynamic(() => import('@/layout/Header/ProfileSection'))
-    : dynamic(() => import('@/layout/Header/ProfileSection/publicprofile'));
+    : dynamic(() => import('@/layout/Header/ProfileSection/PublicProfile'));
 
   return (
     <div className="flex w-full justify-items-center">

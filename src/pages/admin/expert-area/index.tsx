@@ -368,6 +368,9 @@ const AdminExpertArea = ({
             Room: false,
             reportDuplicate: false
           }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>

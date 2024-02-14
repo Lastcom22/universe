@@ -32,7 +32,6 @@ const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarP
   const { success } = router.query;
 
   const roomId = router.query.id as string;
-  const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
   const { data: roomData, isLoading, refetch } = api.room.get.useQuery({ id: roomId });
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -92,7 +91,7 @@ const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarP
           <div className="my-6">
             <h2>{t('sidebar.ideas')}</h2>
             {roomData.ideas.length > 0 ? (
-              <SearchList filteredIdeas={roomData.ideas} lifeCycleGroupData={lifeCycleGroupData} />
+              <SearchList filteredIdeas={roomData.ideas} />
             ) : (
               <Advice
                 parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5"

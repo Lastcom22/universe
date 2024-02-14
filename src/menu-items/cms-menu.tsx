@@ -1,4 +1,7 @@
+import { env } from '@/env.mjs';
 import { type NavItemType } from '@/types';
+
+const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
 
 const pages: NavItemType = {
   id: 'cms',
@@ -16,26 +19,30 @@ const pages: NavItemType = {
       type: 'item',
       url: '/admin/ideas'
     },
-    {
-      id: 'room',
-      title: 'Rooms',
-      type: 'collapse',
-      children: [
-        {
-          id: 'accessrequest',
-          title: 'Access Request',
-          type: 'item',
-          url: '/admin/rooms/AccessRequests'
-        },
-        {
-          id: 'rooms',
-          title: 'Rooms',
-          type: 'item',
-          url: '/admin/rooms'
-        }
-      ]
+    ...(disabledRoom
+      ? []
+      : [
+          {
+            id: 'room',
+            title: 'Rooms',
+            type: 'collapse',
+            children: [
+              {
+                id: 'accessrequest',
+                title: 'Access Request',
+                type: 'item',
+                url: '/admin/rooms/AccessRequests'
+              },
+              {
+                id: 'rooms',
+                title: 'Rooms',
+                type: 'item',
+                url: '/admin/rooms'
+              }
+            ]
+          }
+        ]),
 
-    },
     {
       id: 'categories',
       title: 'Categorías',

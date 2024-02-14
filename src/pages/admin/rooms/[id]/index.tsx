@@ -8,6 +8,7 @@ import Admin from '../..';
 import { type ReactElement } from 'react';
 import AdminViewRoom from '@/components/admin/room/ViewRoom'
 import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import { env } from '@/env.mjs';
 
  type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -42,6 +43,17 @@ Page.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+
+  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+
+  if(disabledRoom) {
+    return {
+        redirect: {
+          permanent: false,
+          destination: '/404'
+        }
+      };
+}
 
   const { id } = context.query;
 

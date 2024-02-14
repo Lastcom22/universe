@@ -24,8 +24,6 @@ const ListIdeas = ({ expert }: { expert?: boolean }) => {
     sort
   });
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
-  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
-
   const [ideas, setIdeas] = useState(!isLoading && data ? data[0] ?? [] : []);
   const [totalIdeas, setTotalIdeas] = useState(!isLoading && data ? data[1] ?? 0 : 0);
 
@@ -56,9 +54,8 @@ const ListIdeas = ({ expert }: { expert?: boolean }) => {
         <SearchIdea
           expert
           details={ideas}
-          loading={isLoading || lifeCycleGroupIsLoading}
+          loading={isLoading}
           appliedFilters={(filters?.AND as IdeaWhereInput[]) ?? []}
-          lifeCycleGroupData={lifeCycleGroupData}
           handleFilterChange={setFilters}
           handleSortChange={handleSortChange}
         />

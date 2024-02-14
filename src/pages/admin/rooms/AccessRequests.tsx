@@ -12,6 +12,7 @@ import Admin from '..';
 import { prisma } from '@/server/db';
 import { type roomFull } from '.';
 import AdminRooms from '@/components/admin/room/AccessRequests';
+import { env } from '@/env.mjs';
 
 type props = RoomInvitation & { room: roomFull; user: User };
 
@@ -32,6 +33,17 @@ Page.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+
+  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+
+  if(disabledRoom) {
+    return {
+        redirect: {
+          permanent: false,
+          destination: '/404'
+        }
+      };
+}
 
   const roomInvitation = await prisma.roomInvitation.findMany({
     include: {

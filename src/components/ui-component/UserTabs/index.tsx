@@ -11,6 +11,7 @@ import SearchList from '../SearcherIdea/SearchList';
 import React from 'react';
 import UserCard from '../UserCard';
 import { useSession } from 'next-auth/react';
+import { env } from '@/env.mjs';
 
 enum Sections {
   'ideas',
@@ -69,6 +70,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
   const t = useTranslations('ViewUser');
   const [section, setSection] = useState<Sections>(Sections.ideas);
   const { data: session } = useSession();
+  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
 
   const isUser = session?.user.id;
 
@@ -84,7 +86,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
         <StyledBadge className="flex-1 basis-1/6 border-r-2" badgeContent={user.ideas.filter((x) => x.state === 'PUBLISHED').length}>
           <Tab label={t('tab.ideas')} onClick={setSection} section={section} sectionTarget={Sections.ideas} />
         </StyledBadge>
-        {session && (
+        {session && !disabledRoom && (
           <StyledBadge className="flex-1 basis-1/6" badgeContent={user.rooms.length}>
             <Tab label={t('tab.rooms')} onClick={setSection} section={section} sectionTarget={Sections.rooms} />
           </StyledBadge>

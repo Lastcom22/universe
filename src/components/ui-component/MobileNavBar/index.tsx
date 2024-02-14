@@ -27,7 +27,7 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
 
   const user = session?.user;
 
-  const ProfileSection = user ? dynamic(() => import('@/layout/Header/ProfileSection')): dynamic(() => import('@/layout/Header/ProfileSection/publicprofile'));
+  const ProfileSection = user ? dynamic(() => import('@/layout/Header/ProfileSection')): dynamic(() => import('@/layout/Header/ProfileSection/PublicProfile'));
 
   const [open, setOpen] = useState(false);
   const translate = useLocalizeOrDefault();

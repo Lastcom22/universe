@@ -181,6 +181,12 @@ export const ideasRouter = createTRPCRouter({
               AND: [
                 ...(input?.filters ? [input?.filters] : []),
                 { active: true, state: 'PUBLISHED' },
+                {
+                  OR: [
+                    { roomId: null },
+                    { Room: { secret: false } }
+                  ]
+                },
                 ...(!userAdmin
                   ? [
                       {
@@ -312,6 +318,12 @@ export const ideasRouter = createTRPCRouter({
               AND: [
                 ...(input?.filters ? [input?.filters] : []),
                 { active: true, state: 'PUBLISHED' },
+                {
+                  OR: [
+                    { roomId: null },
+                    { Room: { secret: false } }
+                  ]
+                },
                 ...(!userAdmin
                   ? [
                       {

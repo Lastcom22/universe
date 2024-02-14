@@ -72,7 +72,7 @@ export interface IdeaProps {
   fullWidth?: boolean;
 }
 
-const IdeaComponent = ({ idea, winner, fullWidth, ideaToUser, sendNotifications }: IdeaProps & WithNotificationProps) => {
+const IdeaComponent = ({ idea, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
   const router = useRouter();
 
   const { data } = useSession();
@@ -103,6 +103,7 @@ const IdeaComponent = ({ idea, winner, fullWidth, ideaToUser, sendNotifications 
         });
     }
   };
+
   const colorCard = idea.category.color;
 
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
@@ -174,7 +175,7 @@ const IdeaComponent = ({ idea, winner, fullWidth, ideaToUser, sendNotifications 
                       onlyOnceClick={false}
                       icon={faThumbsUp as IconProp}
                       active={ideaInteraction?.hasVoted}
-                      onClick={!ideaToUser?.hasVoted ? doVote : undefined}
+                      onClick={!ideaInteraction?.hasVoted ? doVote : undefined}
                     />
                   </Tooltip>
                 </div>
@@ -210,8 +211,15 @@ const IdeaComponent = ({ idea, winner, fullWidth, ideaToUser, sendNotifications 
             </div>
             <div className="h-72 bg-white px-4 pt-3">
               <p className="h-7 text-xs">{idea.category.name}</p>
-              <h3 className="h-28 max-h-28 text-xl">{ideaInfo?.title}</h3>
-              <HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis="..." basedOn="letters" className="text-sm" />
+         
+              <HTMLEllipsis
+            unsafeHTML={ideaInfo?.title}
+            maxLine={3}
+            ellipsis="..."
+            basedOn="letters"
+            className="h-28 max-h-28 text-xl"
+          />
+              <HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={5} ellipsis="..." basedOn="letters" className="text-sm" />
             </div>
           </Link>
 
@@ -245,15 +253,16 @@ const IdeaComponent = ({ idea, winner, fullWidth, ideaToUser, sendNotifications 
             
             {idea.status?.vote && user && (
               <div className="flex- none flex items-center border-l align-middle">
-                <Tooltip title="Votar idea">
+                <Tooltip title={ideaInteraction?.hasVoted ? '' : 'Votar idea'}>
                   <div>
                     <ButtonCircle
                       ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                       ideaViewClass={false}
+                      classActive={`${ideaInteraction?.hasVoted ? 'hover:cursor-no-drop' : ''}`}
                       onlyOnceClick={false}
                       icon={faThumbsUp as IconProp}
                       active={ideaInteraction?.hasVoted}
-                      onClick={!ideaToUser?.hasVoted ? doVote : undefined}
+                      onClick={!ideaInteraction?.hasVoted ? doVote : undefined}
                     />
                   </div>
                 </Tooltip>

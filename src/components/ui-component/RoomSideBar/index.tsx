@@ -18,6 +18,7 @@ import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import { type WithLanguageProps } from '@/hof/withLanguage';
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 
 const RoomSideBar = ({
   room,
@@ -153,7 +154,7 @@ const RoomSideBar = ({
           )}
         </div>
         {room.freeIdeation && (
-          <div className='mb-3'>
+          <div className="mb-3">
             <Button
               classButton="w-full text-white"
               onClick={() => {
@@ -182,7 +183,12 @@ const RoomSideBar = ({
                   <>
                     <div key={user.id} className="flex flex-row max-sm:flex-wrap">
                       <div className="m-1 rounded-full bg-primary text-center text-white ">
-                        <NameWithInitial image={imageUser} onlyInitial={true} name={user.name || ''} classSize={`${!imageUser ? 'px-3 py-2': ''} h-10 w-10`} />
+                        <NameWithInitial
+                          image={imageUser}
+                          onlyInitial={true}
+                          name={user.name || ''}
+                          classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`}
+                        />
                       </div>
                       <div className="ml-2 flex items-center text-sm">{user.name}</div>
                     </div>
@@ -249,15 +255,22 @@ const RoomSideBar = ({
               const contestInfo = contest.contestInfo.find((x) => x.languageId === language) || contest.contestInfo[0];
               return (
                 <Link key={`contest-${contest.id}`} href={`/contests/${contest.id}/view`}>
-                  <div className="mb-4 flex items-center rounded border bg-white p-4 shadow-md hover:shadow-xl">
+                  <div className="mb-4 items-center rounded border bg-white p-4 shadow-md hover:shadow-xl">
                     <Image
                       alt={contestInfo?.title ?? ''}
                       src={contest?.image || '/assets/images/contest-r1280x448.png'}
                       width={100}
+                      className="mx-auto mb-3"
                       height={100}
                     />
-                    <div className="ml-4">
-                      <h4 className="text-sm font-bold">{contestInfo?.title}</h4>
+                    <div className="flex justify-center">
+                      <HTMLEllipsis
+                        unsafeHTML={contestInfo?.title}
+                        maxLine={3}
+                        ellipsis="..."
+                        basedOn="letters"
+                        className="text-xs font-bold"
+                      />
                     </div>
                   </div>
                 </Link>

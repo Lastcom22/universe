@@ -17,6 +17,7 @@ import ViewSimilarsIdeas from '../ui-component/IdeasSimilars';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { RoleName } from '@prisma/client';
 import CommentsPublicSeccion from '../ui-component/IdeaComment/publicComments';
+import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
 
 const DetailIdea = () => {
   const t = useTranslations('DetailIdea');
@@ -51,6 +52,8 @@ const DetailIdea = () => {
   if (!ideaData) {
     return null;
   }
+
+  const experCatgory = userMe?.categories.some((c)=> c.id === ideaData.id);
 
   const userExpert = userMe?.contests?.some((userContest) =>
     ideaData.ideaToContest.some((ideaContest) => ideaContest.contestId === userContest.id)
@@ -87,9 +90,13 @@ const DetailIdea = () => {
           <IdeaDetail idea={ideaData} userMeId={user?.id} />
           <SidebarIdeaDetail idea={ideaData} />
         </div>
-        <div className="mt-2">
-          <IdeaEvaluations idea={ideaData} />
-        </div>
+        {
+          user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors) && (
+            <div className="mt-2">
+            <IdeaEvaluations idea={ideaData} />
+          </div>
+          )
+        }
         {user ? (
           <div>
             <IdeaComment idea={ideaData} />

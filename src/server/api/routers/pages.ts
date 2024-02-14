@@ -697,6 +697,25 @@ export const pageRouter = createTRPCRouter({
       return ctx.prisma.pageRepositoryItem.create({ data: Item, include: { translations: true, attachments: true } });
     }),
 
+    getCountersWitgets: publicProcedure.query(({ctx})=> {
+      return ctx.prisma.$transaction([
+        ctx.prisma.idea.count({
+          where: {
+            state: 'PUBLISHED'
+          }
+        }),
+        ctx.prisma.contest.count(),
+        ctx.prisma.user.count({
+          where: {
+            ideas: {
+              some: {}
+            }
+          }
+        })
+      ])
+    }),
+
+
   getAllItem: protectedProcedure
     .input(
       z.object({

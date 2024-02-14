@@ -72,7 +72,7 @@ const UserInfo = ({ user }: UserInfoProps) => {
     void router.push(`/users/${id}/edit`);
   };
 
-  const imageUser = user.details.image ?? user.image;
+  const imageUser = user.details?.image ?? user.image;
 
   return (
     <div className="flex flex-row rounded border bg-white p-5 shadow-md">

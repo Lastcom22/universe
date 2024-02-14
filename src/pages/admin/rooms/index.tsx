@@ -29,6 +29,7 @@ import Link from 'next/link';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
 
 export type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -202,6 +203,9 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
           checkboxSelection
           rowCount={totalRooms}
           onRowSelectionModelChange={handleGetSelectedIds}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>
@@ -221,6 +225,17 @@ AdminRooms.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminRooms.messages);
+
+  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+
+  if(disabledRoom) {
+    return {
+        redirect: {
+          permanent: false,
+          destination: '/404'
+        }
+      };
+}
 
   const rooms = await prisma.room.findMany({
     where: {

@@ -63,23 +63,34 @@ const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[
 
   return (
     <>
-    <h4 className='justify-start items-start'>{t('title')}</h4>
-      <div className="sm:flex h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+      <h4 className="items-start justify-start">{t('title')}</h4>
+      <div className="h-full min-h-fit w-full bg-white sm:flex" style={{ height: 500 }}>
         <div className="sm:flex-1">
-          <DataGridPremium apiRef={apiRef} localeText={localeText} rows={Complaints} loading={false} columns={columns} initialState={initialState} pagination />
+          <DataGridPremium
+            componentsProps={{
+              filterPanel: { sx: { maxWidth: '90vw' } }
+            }}
+            apiRef={apiRef}
+            localeText={localeText}
+            rows={Complaints}
+            loading={false}
+            columns={columns}
+            initialState={initialState}
+            pagination
+          />
         </div>
-        <div className='max-sm:my-9'>
+        <div className="max-sm:my-9">
           <div className="justify-center">
             <div className="items-center p-6">{t('element')}</div>
             <hr />
             <div className="p-5 ">
-              <div className='my-4'>
+              <div className="my-4">
                 <b>{t('type')}</b> {AbuseReport?.type}
               </div>
-              <div className='my-4'>
+              <div className="my-4">
                 <b>{t('status')}</b> {AbuseReport?.status}
               </div>
-              <div className='my-4'>
+              <div className="my-4">
                 <b>{t('managedBy')}</b> {AbuseReport?.ManagedBy?.name}
               </div>
             </div>

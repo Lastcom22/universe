@@ -12,7 +12,6 @@ import type { RoleName } from '@prisma/client';
         USER: []
     };
 
-   
 
     const allowedItems = allowedMenuItems[userRole] || [];
 

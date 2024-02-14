@@ -34,6 +34,7 @@ import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { env } from '@/env.mjs';
 
 const UpdateContest = ({
   contest,
@@ -43,6 +44,7 @@ const UpdateContest = ({
   getLanguageId
 }: { contest: ContestUpdateType } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Contest');
+  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
 
   const router = useRouter();
   const language = getLanguageId();
@@ -345,7 +347,7 @@ const UpdateContest = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-         {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           <ModalConfirmationDelete
             ref={dialogRef}
             open={open}
@@ -355,7 +357,7 @@ const UpdateContest = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className="flex justify-center">
-            <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
               <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
                 {languageData
                   ?.filter((x) => languageIds.includes(x.id))
@@ -429,20 +431,22 @@ const UpdateContest = ({
                   containerClassName=""
                 />
               </div>
-              <SelectWithTitle
-                title={t('room.title')}
-                label={t('room.description')}
-                required={false}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="room-select"
-                options={rooms}
-                containerClassName="border-b"
-                subtitle={t('room.subtitle')}
-                value={room}
-                onChange={(val) => {
-                  setRoom(val);
-                }}
-              />
+              {!disabledRoom && (
+                <SelectWithTitle
+                  title={t('room.title')}
+                  label={t('room.description')}
+                  required={false}
+                  className="rounded-md border-2 px-4 focus:outline-none "
+                  id="room-select"
+                  options={rooms}
+                  containerClassName="border-b"
+                  subtitle={t('room.subtitle')}
+                  value={room}
+                  onChange={(val) => {
+                    setRoom(val);
+                  }}
+                />
+              )}
               <RadioButtons
                 options={visibilities}
                 title={t('visibility.title')}

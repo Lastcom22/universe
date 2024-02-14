@@ -267,6 +267,9 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
           checkboxSelection
           rowCount={ideas.length}
           onRowSelectionModelChange={handleGetSelectedIds}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>

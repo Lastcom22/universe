@@ -128,10 +128,16 @@ const RoomCard = ({
         {t(roomAccessTypeText[room.access])}
       </div>
       <div className="w-full p-4">
-        <h3 className="mb-5 text-secondary">{roomInfo?.name}</h3>
-        <HTMLEllipsis unsafeHTML={roomInfo?.description ?? ''} maxLine={2} ellipsis="..." basedOn="letters" className="mb-10" />
+        <HTMLEllipsis
+            unsafeHTML={roomInfo?.name}
+            maxLine={1}
+            ellipsis="..."
+            basedOn="letters"
+            className="text-secondary text-lg"
+          />
+        <HTMLEllipsis unsafeHTML={roomInfo?.description ?? ''} maxLine={2} ellipsis="..." basedOn="letters" className="mb-20 mt-3" />
       </div>
-      <div className="bottom-0 grid w-full grid-cols-2 border-t-black bg-neutral-100 px-3 py-4 text-sm">
+      <div className="absolute  bottom-0 grid w-full grid-cols-2 border-t-black bg-neutral-100 px-3 py-4 text-sm">
         <div className="pt-2">
           <span className="mr-2 max-sm:block">
             <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" />

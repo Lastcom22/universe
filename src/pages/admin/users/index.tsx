@@ -156,6 +156,9 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
           pagination
           checkboxSelection
           components={{ Toolbar: CustomToolbar }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           onRowSelectionModelChange={handleGetSelectedIds}
         />
       </div>
