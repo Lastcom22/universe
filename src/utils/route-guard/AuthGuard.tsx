@@ -6,6 +6,7 @@ import { type ReactElement } from 'react';
 
 export type GuardProps = {
   children: ReactElement | null;
+  requiredUser?: boolean;
 };
 
 // ==============================|| AUTH GUARD ||============================== //
