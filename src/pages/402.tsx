@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { getUserLocaleMessages } from '@/utils/messages';
 import Link from 'next/link';
 import Layout from '@/layout';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 
 
 const Unauthorized = () => {
@@ -27,7 +27,7 @@ const Unauthorized = () => {
 export default Unauthorized;
 
 Unauthorized.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.minimal}>{page}</Layout>;
+  return <Layout variant={LAYOUT.minimal} guard={GUARDS.AUTH}>{page}</Layout>;
 };
 
 Unauthorized.messages = ['Unauthorized', ...Layout.messages];
