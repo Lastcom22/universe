@@ -20,11 +20,11 @@ const AuthGuard = ({ children, requiredUser }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
 
-  const publicAccessValue = env.NEXT_PUBLIC_CONFIG_INNOVATION_PORTAL_PUBLIC_ACCESS === 'true';
-
   if (status === 'loading') {
     return <Loader />;
   }
+
+  const publicAccessValue = env.NEXT_PUBLIC_CONFIG_INNOVATION_PORTAL_PUBLIC_ACCESS === 'true';
 
   if (requiredUser && !data?.user) {
     router.replace('/login').catch((err) => {
