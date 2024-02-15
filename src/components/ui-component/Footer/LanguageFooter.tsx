@@ -4,6 +4,9 @@ import { useRouter } from "next/router";
 import { FormControl, MenuItem, Select } from '@mui/material';
 import { useEffect, useState } from "react";
 import Loader from "../Loader";
+import { env } from "@/env.mjs";
+
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
 const SelectedLanguageFooter = ()=>{
     const router = useRouter();
@@ -12,11 +15,11 @@ const SelectedLanguageFooter = ()=>{
 
     const { data: user, isLoading: loadingUser } = api.users.me.useQuery();
 
-    const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? 'ES');
+    const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? langDefault);
 
     useEffect(() => {
       if (!loadingUser && user) {
-        setSelectedLanguage(user.details?.language ?? 'ES');
+        setSelectedLanguage(user.details?.language ?? langDefault);
       }
     }, [loadingUser, user]);
   

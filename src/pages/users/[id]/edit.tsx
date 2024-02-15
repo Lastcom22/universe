@@ -12,6 +12,7 @@ import { useRouter } from 'next/router';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getUserLocaleMessages } from '@/utils/messages';
+import { env } from '@/env.mjs';
 
 const LanguageSelector = lazy(() => import('@/components/profile/languageSelector'));
 const ProfileConfig = lazy(() => import('@/components/profile/ProfileConfig'));
@@ -19,6 +20,8 @@ const AccountSettings = lazy(() => import('@/components/profile/accountSettings'
 const ChangePassword = lazy(() => import('@/components/profile/changePassword'))
 
 type sections = 'account' | 'profile' | 'language' | 'password';
+
+const multilanguage = env.NEXT_PUBLIC_CONFIG_MULTILANGUAGE === 'true';
 
 const Tab = ({
   label,
@@ -71,7 +74,11 @@ const Edit = () => {
             <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
             {!userData?.isSSO && <Tab label={t("password")} onClick={setSection} section={section} sectionTarget={'password'} />}
             <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
+          {
+           multilanguage && (
             <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
+           )
+          }
           </ul>
           <div className="w-full">
             <Suspense>

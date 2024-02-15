@@ -21,6 +21,9 @@ const Footer = () => {
 
   const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_TERTIARY, '#000', '#fff');
 
+
+  const multilanguage = env.NEXT_PUBLIC_CONFIG_MULTILANGUAGE === 'true';
+
   return (
     <footer className="w-full">
       <div className="h-auto bg-tertiary pt-2">
@@ -52,7 +55,7 @@ const Footer = () => {
                   );
                 })}
             </div>
-            {user && <SelectedLanguageFooter />}
+            {(user && multilanguage) && <SelectedLanguageFooter />}
           </div>
         </div>
       </div>

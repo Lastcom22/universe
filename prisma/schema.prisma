@@ -126,7 +126,7 @@ model UserDetails {
   firstLastName  String?
   secondLastName String?
   userId         String  @unique
-  language       String  @default("es")
+  language       String  @default(env("NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE"))
   user           User    @relation(fields: [userId], references: [id])
   bio            String?
   web            String?

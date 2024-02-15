@@ -3,6 +3,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type NotificationToLanguage, type Prisma, type User, type Notification, type UserDetails } from '@prisma/client';
 import { replace } from '@/utils/replace';
+import { env } from '@/env.mjs';
 
 
 export type FilterUsers = {
@@ -35,6 +36,9 @@ const objectTypeMap: { [key: string]: ObjectType } = {
 type NotificationWithUserAndInfo = Notification & {
   info: NotificationToLanguage[];
 };
+
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+
 
 const replaceNotificationInfo = ({
   objectId,
@@ -118,7 +122,7 @@ const createNotificationSending = async ({
 
   const data = await Promise.all(
     users.map(async (us) => {
-      const languageAbbr = us.details?.language.toUpperCase() ?? 'ES';
+      const languageAbbr = us.details?.language.toUpperCase() ?? langDefault;
 
       const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];

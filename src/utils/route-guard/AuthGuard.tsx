@@ -22,15 +22,15 @@ const AuthGuard = ({ children, requiredUser }: GuardProps) => {
 
   const publicAccessValue = env.NEXT_PUBLIC_CONFIG_INNOVATION_PORTAL_PUBLIC_ACCESS === 'true';
 
-  if (requiredUser && !data) {
+  if (status === 'loading') {
+    return <Loader />;
+  }
+
+  if (requiredUser && !data?.user) {
     router.replace('/login').catch((err) => {
       console.error(err);
     });
     return null;
-  }
-
-  if (status === 'loading') {
-    return <Loader />;
   }
 
   if ((status === 'unauthenticated' || data?.user.isBlocked || !data?.user.confirmed) && !publicAccessValue) {

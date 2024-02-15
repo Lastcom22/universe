@@ -17,6 +17,7 @@ import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ChipFilter from '../ChipFilter';
 import FilterStatus from './filters/status';
 import { useSession } from 'next-auth/react';
+import { env } from '@/env.mjs';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
@@ -28,12 +29,14 @@ type FilterState = {
   [languageName: string]: string[];
 };
 
+const multilanguage = env.NEXT_PUBLIC_CONFIG_MULTILANGUAGE === 'true';
+
 function FilterComponent({ setFilter }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
   const { data: session } = useSession();
 
-  const { data: language, isLoading: loadingLanguage } = api.language.getAll.useQuery();
+  const { data: language, isLoading: loadingLanguage } = multilanguage ? api.language.getAll.useQuery() : { data: null, isLoading: false };
 
   const { data: categorys, isLoading: loadingCategory } = api.category.getAll.useQuery();
 
@@ -217,10 +220,13 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
       <div className="mt-[-55px] w-full">
         <div className="inset-x-0 z-10 sm:fixed">
           <div className="relative flex flex-wrap p-2 py-4 text-xs sm:mt-8 sm:justify-center sm:bg-neutral-200 lg:mt-0 lg:gap-3">
-            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
-              {t('filters.language')}
-              {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
+            {multilanguage && (
+              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
+                {t('filters.language')}
+                {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+              </div>
+            )}
+
             <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
               {t('filters.Category')}
               {openCategory ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
