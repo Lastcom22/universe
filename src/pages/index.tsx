@@ -14,7 +14,7 @@ const Home = () => {
 Home.getLayout = function getLayout(page: ReactElement) {
   return (
     <>
-      <Layout variant={LAYOUT.widgets} requiredUser={false}>{page}</Layout>
+      <Layout variant={LAYOUT.widgets}>{page}</Layout>
     </>
   );
 };
