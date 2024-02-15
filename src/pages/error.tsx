@@ -1,5 +1,6 @@
 import Layout from '@/layout';
 import { type ReactElement } from 'react';
+import { LAYOUT } from '@/constants';
 
 const ErrorPage = () => {
   return <>Error</>;
@@ -8,7 +9,7 @@ const ErrorPage = () => {
 export default ErrorPage;
 
 ErrorPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={'minimal'}>{page}</Layout>;
+  return <Layout variant={LAYOUT.minimal}>{page}</Layout>;
 };
 
 ErrorPage.messages = ['ErrorPage', ...Layout.messages];
