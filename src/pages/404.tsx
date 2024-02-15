@@ -1,10 +1,12 @@
 import type { ReactElement } from 'react';
-import { type GetStaticPropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getLocaleMessages } from '@/utils/messages';
 import Link from 'next/link';
 import Layout from '@/layout';
 import { LAYOUT } from '@/constants';
+import { env } from '@/env.mjs';
+
+const locale = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
 const NotFoundPage = () => {
   const t = useTranslations('NotFoundPage');
@@ -31,7 +33,7 @@ NotFoundPage.getLayout = function getLayout(page: ReactElement) {
 
 NotFoundPage.messages = ['NotFoundPage', 'Header', ...Layout.messages];
 
-export async function getStaticProps({ locale }: GetStaticPropsContext) {
+export async function getStaticProps() {
   const messages = await getLocaleMessages(locale, NotFoundPage.messages);
   return {
     props: {
