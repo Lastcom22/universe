@@ -5,16 +5,16 @@ import type { ReactElement } from 'react';
 import Layout from '@/layout';
 import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { LAYOUT } from '@/constants';
+//import { LAYOUT } from '@/constants';
 
 const Home = () => {
-  return <></>;
+  return <>fff</>;
 };
 
 Home.getLayout = function getLayout(page: ReactElement) {
   return (
     <>
-      <Layout variant={LAYOUT.widgets}>{page}</Layout>
+      <Layout>{page}</Layout>
     </>
   );
 };

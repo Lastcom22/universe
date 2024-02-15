@@ -1,9 +1,8 @@
 import Header from '@/layout/Header';
 import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
-import { type ReactNode } from 'react';
-//lazy, Suspense,
-//import Loader from '@/components/ui-component/Loader';
+import { lazy, Suspense, type ReactNode } from 'react';
+import Loader from '@/components/ui-component/Loader';
 import pageMenu from '@/menu-items/idea-menu';
 import { useTranslations } from 'next-intl';
 import { Button } from '@mui/material';
@@ -16,7 +15,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import React from 'react';
 import { env } from '@/env.mjs';
 
-//const Widgets = lazy(() => import('@/components/widgets'));
+const Widgets = lazy(() => import('@/components/widgets'));
 
 const MenuPage = ({}: { withCmsMenu?: boolean }) => {
   const t = useTranslations('Header.menu');
@@ -61,7 +60,7 @@ const MainLayout = ({
   withMenu?: boolean;
   withCmsMenu?: boolean;
 }) => {
-  //const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
+  const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
   return (
     <>
       <Head>
@@ -75,10 +74,9 @@ const MainLayout = ({
           position="fixed"
           color="inherit"
           elevation={0}
-          className='bg-white'
-         // className={header_wrapper ? 'bg-body' : ''}
+          className={header_wrapper ? 'bg-body' : ''}
           classes={{ root: 'z-40' }}
-         // sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
+          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
         >
           <Toolbar sx={{ p: '10px' }}>
             <Header />
@@ -87,11 +85,11 @@ const MainLayout = ({
         <div className="fixed z-20 w-full sm:ideation-top max-sm:bottom-0 sm:mb-10">
           {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
         </div>
-        {/* {widgets && (
+        {widgets && (
           <Suspense fallback={<Loader />}>
             <Widgets />
           </Suspense>
-        )} */}
+        )}
         {!widgets && (
           <main className="bg-background flex min-h-screen flex-col items-center">
             <div className="container flex max-w-6xl flex-col items-center justify-center gap-12 py-16 sm:mt-20">
