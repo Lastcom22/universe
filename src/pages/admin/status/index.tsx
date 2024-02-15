@@ -145,6 +145,9 @@ const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; li
           pagination
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           slots={{ toolbar: CustomToolbar }}
         />
       </div>

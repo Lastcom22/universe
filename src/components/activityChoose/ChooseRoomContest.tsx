@@ -69,7 +69,7 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
   }
 
   if (nullData) {
-    router.push("/ideas/create").catch((err) => console.log(err))
+    router.replace("/ideas/create").catch((err) => console.log(err))
     return null;
   }
 

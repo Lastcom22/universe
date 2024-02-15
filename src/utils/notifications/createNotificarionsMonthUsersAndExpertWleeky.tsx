@@ -11,6 +11,7 @@ import type {
   Karma
 } from '@prisma/client';
 import { replace } from '@/utils/replace';
+import { env } from '@/env.mjs';
 
 type communitySummary = {
   comments: number;
@@ -36,6 +37,9 @@ type UserProps = User & {
   ideas?: (Idea & { HistoricVoted: HistoricVoted[]; comments: Comment[] })[];
   details?: UserDetails | null;
 };
+
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+
 
 const replaceNotificationInfo = ({
   ideaToUser,
@@ -122,7 +126,7 @@ const sendNotificationsMonth = async ({
 
   const us = user;
 
-  const languageAbbr = us.details?.language.toUpperCase() ?? 'ES';
+  const languageAbbr = us.details?.language.toUpperCase() ?? langDefault;
   const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
   const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
   const hostname = process.env.NEXTAUTH_URL;

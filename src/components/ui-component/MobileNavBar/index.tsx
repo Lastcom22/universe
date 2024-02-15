@@ -14,13 +14,20 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Logo from '../Logo';
 import { useRouter } from 'next/router';
 import pages from '@/menu-items/idea-menu';
-import ProfileSection from '@/layout/Header/ProfileSection';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { type FullMenuContent, formatMenuItems } from '@/layout/Header/MenuList';
 import { useTranslations } from 'next-intl';
+import dynamic from 'next/dynamic';
+import { useSession } from 'next-auth/react';
 
 function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
   const t = useTranslations('Header.menu');
+
+  const { data: session } = useSession();
+
+  const user = session?.user;
+
+  const ProfileSection = user ? dynamic(() => import('@/layout/Header/ProfileSection')): dynamic(() => import('@/layout/Header/ProfileSection/PublicProfile'));
 
   const [open, setOpen] = useState(false);
   const translate = useLocalizeOrDefault();

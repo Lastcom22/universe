@@ -157,6 +157,9 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
           loading={loading}
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>

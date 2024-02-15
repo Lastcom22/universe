@@ -3,8 +3,12 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
 
+import { env } from '@/env.mjs';
 import pick from 'lodash/pick';
 import { type GetServerSidePropsContext } from 'next';
+
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+
 
 export const getUserLocale = async (context: GetServerSidePropsContext) => {
   const {getServerAuthSession} = await import('@/server/auth')
@@ -13,7 +17,7 @@ export const getUserLocale = async (context: GetServerSidePropsContext) => {
   const availableLanguages = ['ES', 'EN', 'IT'];
   
   const session = await getServerAuthSession(context);
-  let userLocale = 'ES';
+  let userLocale = langDefault;
   if (session?.user) {
     const details = await prisma.userDetails.findUnique({
       where: {
@@ -24,7 +28,7 @@ export const getUserLocale = async (context: GetServerSidePropsContext) => {
     if (details && details.language && availableLanguages.includes(details.language)) {
       userLocale = details.language;
     } else {
-      userLocale = 'ES'; 
+      userLocale = langDefault; 
     }
   }
   return userLocale;
@@ -36,6 +40,6 @@ export const getUserLocaleMessages = async (context: GetServerSidePropsContext, 
 };
 
 export const getLocaleMessages = async (locale?: string, messageList?: string[]) => {
-  const messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? 'ES'}.json`);
+  const messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
   return pick(messages, messageList ?? []);
 };

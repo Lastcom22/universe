@@ -2,6 +2,7 @@
 import { type RoomToLanguage, type Language } from '@prisma/client';
 import { useCallback } from 'react';
 import useUserLanguage from './useUserLanguage';
+import { env } from '@/env.mjs';
 
 export interface WithTranslations {
   translations: { lang: Language }[];
@@ -19,10 +20,12 @@ export interface WithPageInfo {
   pageInfo: { language: Language }[];
 }
 
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+
 const useLocalizeOrDefault = () => {
   const [_, abbreviation] = useUserLanguage();
   const getLanguage = useCallback(() => {
-    return abbreviation ?? 'ES';
+    return abbreviation ?? langDefault;
   }, [abbreviation]);
 
   return <T extends { lang?: Language; language?: Language }>(data: WithTranslations | WithIdeaInfo | WithRoomInfo | WithPageInfo | WithContestInfo) => {

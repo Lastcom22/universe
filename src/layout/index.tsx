@@ -32,13 +32,13 @@ const getGuard = (guard: string) => {
   return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard
 }
 
-export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS.AUTH }: Props) {
+export default function Layout({ variant = LAYOUT.main, requiredUser = false, children, guard = GUARDS.AUTH }: Props) {
 
   const GuardComponent = getGuard(guard)
 
   const layouts = {
     [LAYOUT.minimal]: (
-      <AuthGuard>
+      <AuthGuard requiredUser={requiredUser}>
         <MinimalLayout>{children}</MinimalLayout>
       </AuthGuard>
     ),
@@ -48,17 +48,17 @@ export default function Layout({ variant = LAYOUT.main, children, guard = GUARDS
       </GuestGuard>
     ),
     [LAYOUT.main]: (
-      <AuthGuard>
+      <AuthGuard requiredUser={requiredUser}>
         <MainLayout withMenu withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.withoutMenu]: (
-      <AuthGuard>
+      <AuthGuard requiredUser={requiredUser}>
         <MainLayout withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.widgets]: (
-      <AuthGuard>
+      <AuthGuard requiredUser={requiredUser}>
         <MainLayout widgets>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { ContestVisibility, RoleName } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
@@ -20,7 +20,7 @@ const zDatesFilter = {
 };
 
 export const contestRouter = createTRPCRouter({
-  getAll: protectedProcedure
+  getAll: publicProcedure
     .input(
       z
         .object({
@@ -42,10 +42,10 @@ export const contestRouter = createTRPCRouter({
         .optional()
     )
     .query(async({ ctx, input }) => {
-      const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
-      const userMe = await ctx.prisma.user.findUnique({
+      const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
+      const userMe = await ctx.prisma.user.findFirst({
         where: {
-          id: ctx.session.user.id
+          id: ctx.session?.user.id
         }, 
         include: {
           rooms: true
@@ -110,86 +110,96 @@ export const contestRouter = createTRPCRouter({
           }
         });
     }),
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
-    const dataContest = await ctx.prisma.contest.findUniqueOrThrow({
-      where: {
-        id: input.id
-      },
-      include: {
-        contestInfo: true,
-        ideas: {
-          include: {
-            idea: {
-              include: {
-                ideaInfo: true,
-                attachments: true,
-                authors: true,
-                createdBy: true,
-                comments: true,
-                category: true,
-                status: true,
-                tags: true,
-                lifeCycleHistoric: {
-                  include: {
-                    user: true,
-                    status: true
-                  }
-                },
-                userInteractions: true,
-                valueExtraField: {
-                  include: {
-                    ideaExtraField: true
-                  }
-                },
-                ideaToContest: {
-                  include: {
-                    contest: {
-                      include: {
-                        contestInfo: true
+    get: publicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
+      const dataContest = await ctx.prisma.contest.findUniqueOrThrow({
+        where: {
+          id: input.id
+        },
+        include: {
+          contestInfo: true,
+          ideas: {
+            include: {
+              idea: {
+                include: {
+                  ideaInfo: true,
+                  attachments: true,
+                  authors: true,
+                  createdBy: true,
+                  comments: true,
+                  category: true,
+                  status: true,
+                  tags: true,
+                  lifeCycleHistoric: {
+                    include: {
+                      user: true,
+                      status: true
+                    }
+                  },
+                  userInteractions: true,
+                  valueExtraField: {
+                    include: {
+                      ideaExtraField: true
+                    }
+                  },
+                  ideaToContest: {
+                    include: {
+                      contest: {
+                        include: {
+                          contestInfo: true
+                        }
                       }
                     }
                   }
                 }
               }
             }
+          },
+          room: {
+            include: {
+              roomInfo: true
+            }
+          },
+          categories: true
+        }
+      });
+  
+      if (!ctx.session) {
+          if (dataContest.privateIdeation) {
+            return {
+              ...dataContest,
+              totalIdeasToContest: dataContest.ideas.length,
+              ideas: []
+            };
           }
-        },
-        room: {
-          include: {
-            roomInfo: true
-          }
-        },
-        categories: true
       }
-    });
-
-    const userData = await ctx.prisma.user.findFirstOrThrow({
-      where: {
-        id: ctx.session.user.id
-      },
-      include: {
-        contests: true
-      }
-    });
-
-    const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
-
-    const dataContestFiltered = {
-      ...dataContest,
-      totalIdeasToContest: dataContest.ideas.length,
-      ideas: dataContest.ideas.filter(
-        (idea) =>
-          userData.contests.some((contUs) => idea.contestId === contUs.id) ||
-          idea.idea.authors.some((aut) => aut.id === ctx.session.user.id)
-      )
-    };
-    const totalIdeasToContest = {
-      ...dataContest,
-      totalIdeasToContest: dataContest.ideas.length
-    };
-
-    return (dataContest.privateIdeation && !userAdmin) ? dataContestFiltered : totalIdeasToContest;
-  }),
+  
+      const userData = await ctx.prisma.user.findFirstOrThrow({
+        where: {
+          id: ctx.session?.user.id
+        },
+        include: {
+          contests: true
+        }
+      });
+  
+      const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
+  
+      const dataContestFiltered = {
+        ...dataContest,
+        totalIdeasToContest: dataContest.ideas.length,
+        ideas: dataContest.ideas.filter(
+          (idea) =>
+            userData.contests.some((contUs) => idea.contestId === contUs.id) ||
+            idea.idea.authors.some((aut) => aut.id === ctx.session?.user.id)
+        )
+      };
+      const totalIdeasToContest = {
+        ...dataContest,
+        totalIdeasToContest: dataContest.ideas.length
+      };
+  
+      return (dataContest.privateIdeation && !userAdmin) ? dataContestFiltered : totalIdeasToContest;
+  }),  
 
   getContestAnalytics: protectedProcedure
     .input(

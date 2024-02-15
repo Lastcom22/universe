@@ -75,7 +75,7 @@ const AcceptContribution = ({ }) => {
 };
 
 AcceptContribution.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout requiredUser>{page}</Layout>;
 };
 
 AcceptContribution.messages = ['Idea', 'IdeaDetail','IdeaInfo', 'IdeaComments', 'IdeaComment', 'UpdateIdea', 'AcceptContribution', ...Layout.messages];

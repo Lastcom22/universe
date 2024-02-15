@@ -73,11 +73,9 @@ export const authOptions: NextAuthOptions = {
           },
         });
       }
-    
       return token;
     },
     async session({ session, user, token}) {
-      console.log(user)
       if (session.user) {
         const userId = user?.id || token?.userid as string;
         const dbUser = await prisma.user.findUniqueOrThrow({ where: { id: userId }, include: { role: true } });
@@ -88,9 +86,6 @@ export const authOptions: NextAuthOptions = {
       }
       return session;
     }
-  },
-  pages: {
-    signIn: '/login'
   },
   adapter: PrismaAdapter(prisma),
   providers: [

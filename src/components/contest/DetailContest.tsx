@@ -27,8 +27,6 @@ const DetailContest = ({ getLanguageId }: WithLanguageProps) => {
 
   const { data: contestData, isLoading } = api.contest.get.useQuery({ id: idContest });
 
-  const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
-
   if (isLoading) {
     return <Loader />;
   }
@@ -44,7 +42,7 @@ const DetailContest = ({ getLanguageId }: WithLanguageProps) => {
         
         <SidebarContestDetail contest={contestData} getLanguageId={getLanguageId}/>
       </div>
-      {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} lifeCycleGroupData={lifeCycleGroupData} />}
+      {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} />}
     </div>
   );
 };

@@ -368,6 +368,9 @@ const AdminExpertArea = ({
             Room: false,
             reportDuplicate: false
           }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>
@@ -390,6 +393,15 @@ AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
   const userSession = await getServerAuthSession(context);
+
+  if(!userSession){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   const categories = await prisma.category.findMany({
     where: {

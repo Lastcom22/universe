@@ -18,7 +18,7 @@ const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
               <span>: {formatter.format(new Date(extraFieldV.value))}</span>
             </div>
           ) : extraFieldV?.ideaExtraField?.type === 'CHECK' ? (
-            <div className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-5`}>
+            <div key={extraFieldV.id} className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-5`}>
               <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
               <span>
                 :
@@ -34,7 +34,7 @@ const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
               </span>
             </div>
           ) : (
-            <div className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-5`}>
+            <div key={extraFieldV.id} className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-5`}>
               <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
               <span>: {extraFieldV.value}</span>
             </div>

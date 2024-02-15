@@ -155,6 +155,9 @@ const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguag
                 columnVisibilityModel={{
                   state: false
                 }}
+                componentsProps={{
+                  filterPanel: { sx: { maxWidth: "90vw" } }
+                }}
                 components={{ Toolbar: Toolbar }}
               />
             </div>

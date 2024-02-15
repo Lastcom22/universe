@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, useMemo } from 'react';
+import { useState, type ChangeEvent, useMemo, useEffect } from 'react';
 import { TextField } from '@mui/material';
 import { signIn } from 'next-auth/react';
 import { type Provider } from 'next-auth/providers';
@@ -25,9 +25,16 @@ const CredentialsLogin = ({ provider }: Props) => {
   const [passwordError, setPasswordError] = useState('');
   const router = useRouter();
   const [openFlash, setOpenFlash] = useState(false);
+  const [redirect, setRedirect] = useState('/');
+
   const { emailChangePassword } = router.query;
 
   const userTypeLogin = env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE === 'username';
+
+  useEffect(() => {
+    const { redirect_to } = router.query;
+    setRedirect(redirect_to as string);
+  }, [router.query]);
 
   useMemo(() => {
     if (openFlash) {
@@ -64,7 +71,7 @@ const CredentialsLogin = ({ provider }: Props) => {
           setErrors(t(response.error));
           setOpenFlash(true);
         } else {
-          router.push('/').catch((err) => console.log(err));
+          router.push(redirect).catch((err) => console.log(err));
         }
       })
       .catch((err) => console.error(err));

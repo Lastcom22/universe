@@ -9,7 +9,7 @@ function Page() {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout requiredUser>{page}</Layout>;
 };
 
 Page.messages = ['ExpertArea','Ideas','Pagination', ...Layout.messages];

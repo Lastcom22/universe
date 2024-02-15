@@ -34,6 +34,7 @@ import ContestInfo from './ContestInfo';
 import { type ContestLanguageInputInfo } from './ContestInfo';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { StyledTabs, StyledTab } from '../ui-component/tabs';
+import { env } from '@/env.mjs';
 
 const CreateContest = ({
   toggleToast,
@@ -43,6 +44,8 @@ const CreateContest = ({
   sendNotifications
 }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('Contest');
+  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  
 
   const router = useRouter();
   const languageId = getLanguageId();
@@ -380,19 +383,21 @@ const CreateContest = ({
                   containerClassName=""
                 />
               </div>
-              <SelectWithTitle
-                title={t('room.title')}
-                label={t('room.description')}
-                required={false}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="room-select"
-                options={rooms}
-                containerClassName="border-b"
-                subtitle={t('room.subtitle')}
-                onChange={(val) => {
-                  setRoom(val);
-                }}
-              />
+              {!disabledRoom && (
+                <SelectWithTitle
+                  title={t('room.title')}
+                  label={t('room.description')}
+                  required={false}
+                  className="rounded-md border-2 px-4 focus:outline-none "
+                  id="room-select"
+                  options={rooms}
+                  containerClassName="border-b"
+                  subtitle={t('room.subtitle')}
+                  onChange={(val) => {
+                    setRoom(val);
+                  }}
+                />
+              )}
               <RadioButtons
                 options={visibilities}
                 title={t('visibility.title')}

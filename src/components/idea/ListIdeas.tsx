@@ -81,8 +81,6 @@ const ListIdeas = () => {
     sort
   });
 
-  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
-
   const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
 
   const viewing = elementsPerPage * (currentPage + 1);
@@ -96,9 +94,8 @@ const ListIdeas = () => {
       <div className="w-full max-w-6xl">
         <SearchIdea
           details={ideas}
-          loading={isLoading || lifeCycleGroupIsLoading}
+          loading={isLoading}
           appliedFilters={(filters?.AND as IdeaWhereInput[]) ?? []}
-          lifeCycleGroupData={lifeCycleGroupData}
           handleFilterChange={setFilters}
           handleSortChange={handleSortChange}
         />

@@ -12,6 +12,7 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { ContestVisibility } from '@prisma/client';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import { useMemo } from 'react';
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 
 const PresentContestComponent = ({
   contest,
@@ -111,15 +112,20 @@ const PresentContestComponent = ({
             </div>
           </div>
           <div className="bg-white pb-8 pl-6">
-            <h2 className={oneColumn ? 'mt-3 h-16 text-xl ' : 'ml-5 mt-3 text-xl'}>{contestInfo?.title}</h2>
-            <div className={oneColumn ? 'mr-5 text-primary' : 'mx-auto mt-8 w-11/12 text-primary'}>
+            <HTMLEllipsis
+              unsafeHTML={contestInfo?.title}
+              maxLine={oneColumn ? 2 : 5}
+              ellipsis="..."
+              basedOn="letters"
+              className={oneColumn ? 'mt-3 h-16 text-xl ' : 'mt-3 text-xl'}
+            />
+            <div className={oneColumn ? 'mr-5 mt-5 text-primary' : ' mt-8 w-11/12 text-primary'}>
               <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
             </div>
             <div className="mt-3 flex flex-row	justify-between pl-6 pr-8">
               <div className="ml-2 text-primary max-sm:pr-4">
                 <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto" />
                 <span className="text-xs ">
-                  {' '}
                   {daysLeft} {t('days_to_share_ideas')}
                 </span>
               </div>
@@ -135,7 +141,6 @@ const PresentContestComponent = ({
             <div>
               <FontAwesomeIcon icon={faLightbulb as IconProp} size="sm" className="m-auto" />
               <span className="pr-5 font-bold">
-                {' '}
                 {t('ideas')} {contest.ideas.length}{' '}
               </span>
             </div>

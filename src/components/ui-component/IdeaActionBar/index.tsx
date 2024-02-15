@@ -1,12 +1,11 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { faCertificate, faPencil, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 import type { IdeaView } from '@/components/ui-component/Idea';
-import type { IdeaToUserView } from '@/components/ui-component/Idea';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import { Tooltip } from '@mui/material';
 import { api } from '@/utils/api';
-import { useSession } from 'next-auth/react';
 import PopoverSocialMedia from '@/components/ui-component/PopoverSocialMedia';
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -16,18 +15,25 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
+import type { Session } from 'next-auth';
 
 const IdeaActionBar = ({
   idea,
-  ideaToUser,
-  callbackUser,
+  session,
   sendNotifications
-}: { idea: IdeaView; ideaToUser?: IdeaToUserView; callbackUser: () => void } & WithNotificationProps) => {
+}: { idea: IdeaView; session: Session  } & WithNotificationProps) => {
   const router = useRouter();
+  const user = session.user;
+
+  const { data: userMe } = api.users.me.useQuery();
+
+  const {
+    data: ideaToUser,
+    isLoading: ideaToUserIsLoading,
+    refetch: refetchUser
+  } = api.ideaToUser.get.useQuery({ userId: user.id, ideaId: idea.id });
 
   const t = useTranslations('IdeaDetail');
-  const { data } = useSession();
-  const user = data?.user;
   const voteIdea = api.ideaToUser.addVote.useMutation();
   const likeIdea = api.ideaToUser.addLike.useMutation();
   const silenceIdea = api.ideaSubscription.doSilence.useMutation();
@@ -58,7 +64,7 @@ const IdeaActionBar = ({
           return val;
         })
         .then(() => {
-          callbackUser();
+          refetchUser();
         })
         .catch((err) => {
           console.log(err);
@@ -74,7 +80,7 @@ const IdeaActionBar = ({
           likeActivated: ideaToUser?.hasLiked as boolean
         })
         .then(() => {
-          callbackUser();
+          refetchUser();
         })
         .catch((err) => {
           console.log(err);
@@ -98,10 +104,12 @@ const IdeaActionBar = ({
     }
   };
 
+  if(ideaToUserIsLoading || !userMe)return <>...</>
+
   return (
     <>
       <div className="fixed bottom-0 right-0 z-20 my-2 -mb-1 flex w-full flex-row justify-center bg-white p-3 max-sm:gap-3 sm:static sm:z-0 sm:mb-2 sm:justify-end sm:bg-transparent sm:p-0">
-       {IsAuthorizedEvaluate(idea) && (
+       {IsAuthorizedEvaluate(idea, userMe) && (
         <Tooltip title={t('manage')}>
           <Link href={`/admin/expert-area?evaluate=${idea.id}`}>
             <ButtonCircle

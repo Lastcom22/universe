@@ -9,6 +9,7 @@ import { type ContestProps } from '@/components/contest/DetailContest';
 import { ContestVisibility } from '@prisma/client';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import { useMemo } from 'react';
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 
 const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProps } & WithLanguageProps) => {
   const t = useTranslations('Contest');
@@ -37,14 +38,27 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
               </div>
             )}
             {contest.room && (
-              <div className="absolute top-5  right-20 rounded">
-                <FontAwesomeIcon icon={faComment as IconProp} size="sm" className="ml-4 bg-primary p-3 text-white" title={roomInfo?.name} />
+              <Link href={`/rooms/${contest.room.id}/view`}>
+              <div className="absolute right-20 top-5 rounded ">
+                <FontAwesomeIcon
+                  icon={faComment as IconProp}
+                  size="sm"
+                  className="hover:bg-primary-dark cursor-pointer rounded-full bg-primary p-2 text-white"
+                  title={roomInfo?.name}
+                />
               </div>
+            </Link>
             )}
             <div className='w-full'>
               <Image alt={contestInfo?.title ?? ''} src={contest.image || '/assets/images/contest.png'} width={600} height={0} className="w-full bg-cover" />
             </div>          </div>
-          <h3 className="h-20 px-5 py-5 text-secondary">{contestInfo?.title}</h3>
+            <HTMLEllipsis
+              unsafeHTML={contestInfo?.title}
+              maxLine={2}
+              ellipsis="..."
+              basedOn="letters"
+              className="h-20 px-5 py-5 text-secondary"
+            />
         </Link>
         <div className="pl-5 pb-5 text-xs text-primary">
           <FontAwesomeIcon icon={faCalendar as IconProp} size="sm" className="m-auto" />

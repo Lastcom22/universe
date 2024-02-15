@@ -5,26 +5,11 @@ import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import ViewUser, { type FullUser } from '@/components/user/ViewUser';
 import { prisma } from '@/server/db';
-import { api } from '@/utils/api';
 import { RoleName } from '@prisma/client';
+import { getServerAuthSession } from '@/server/auth';
 
 function Page({ user }: { user: FullUser }) {
-  const { data: userMe } = api.users.me.useQuery();
-  const userAdmin = userMe?.role?.name === RoleName.ADMIN;
-
-  const filterSubscriptions = user?.subscriptions.filter((subC)=> subC.idea.ideaToContest.length <= 0 || subC.idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||  subC.idea.authors.some((aut) => aut.id === userMe?.id) ||  userMe?.contests.some((cat) => subC.idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id)))
-
-  const filteredIdeas = user?.ideas.filter(
-    (idea) =>
-      idea.ideaToContest.length <= 0 ||
-      idea.ideaToContest.some((contest) => !contest.contest.privateIdeation) ||
-      idea.authors.some((aut) => aut.id === userMe?.id) ||
-      userMe?.contests.some((cat) => idea.ideaToContest.some((ideaC) => ideaC.contestId === cat.id))
-  );
-
-  const userWithFilteredIdeas = { ...user, ideas: filteredIdeas, subscriptions: filterSubscriptions  };
-
-  return <ViewUser user={userAdmin ? user : userWithFilteredIdeas} />;
+  return <ViewUser user={user} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -38,7 +23,21 @@ export default Page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
 
+  const userSession = await getServerAuthSession(context);
+
   const { id } = context.query;
+
+  const userData = await prisma.user.findFirst({
+    where: {
+      id: userSession?.user.id ?? ''
+    },
+    include: {
+      contests: true,
+      role: true
+    }
+  });
+
+  const userAdmin = (userData?.role?.name === RoleName.ADMIN);
 
   const user = await prisma.user.findFirst({
     where: {
@@ -58,7 +57,31 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       HistoricVoted: true,
       ideas: {
         where: {
-          active: true
+          active: true,
+          ...(userAdmin
+            ? {}
+            : {
+                AND: [
+                  {
+                    OR: [
+                      { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+                      ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : []),
+                      {
+                        ideaToContest: {
+                          some: { contestId: { in: userData?.contests?.map((contest) => contest.id) || [] } }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    OR: [
+                      { roomId: null },
+                      { Room: { secret: false } }
+                    ]
+                  }
+                ]
+              }
+          )
         },
         include: {
           ideaInfo: {
@@ -97,6 +120,30 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       subscriptions: {
+        where: {
+          idea: {
+            ...(userAdmin
+              ? {}
+              : {
+                  AND: [
+                    {
+                      OR: [
+                        { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+                        ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : []),
+                        { ideaToContest: { some: { contestId: { in: userData?.contests.map((contest) => contest.id) || [] } } } }
+                      ]
+                    },
+                    {
+                      OR: [
+                        { roomId: null },
+                        { Room: { secret: false } }
+                      ]
+                    }
+                  ]
+                }
+            )
+          }
+        },
         include: {
           idea: {
             include: {

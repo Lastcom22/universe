@@ -204,6 +204,8 @@
       "userExtraField": "User Extra Fields"
     },
     "ProfileSection": {
+      "login": "Login",
+      "register":"Sign up",
       "admin-area": "Admin Area",
       "expert-area": "Expert Area",
       "analytics": "Analytics",
@@ -996,6 +998,8 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "publicCommentsTitle": "To maintain the high quality of the content, you must log in to leave a comment",
+    "singIn": "Sing In",
     "FormatRelativeDate": {
       "day": "day",
       "days": "days",

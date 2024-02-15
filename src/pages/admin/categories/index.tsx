@@ -136,6 +136,9 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
           initialState={initialState}
           pagination
           checkboxSelection
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           onRowSelectionModelChange={handleGetSelectedIds}
           slots={{ toolbar: CustomToolbar }}
         />
