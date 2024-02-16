@@ -8,7 +8,7 @@ import { Open_Sans } from 'next/font/google';
 import { type AbstractIntlMessages, NextIntlProvider } from 'next-intl';
 
 import { api } from '@/utils/api';
-
+import '@fortawesome/fontawesome-svg-core/styles.css'
 import '@/styles/globals.css';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { getLogger } from '@/utils/logging/logUtils';
