@@ -26,7 +26,7 @@ const server = z.object({
   EMAIL_FROM: z.string(),
   GCS_BUCKET_NAME: z.string(),
 
-  GOOGLE_MAPS_API_KEY: z.string(),
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string(),
 
   GCS_CREDENTIALS: z.string().optional(),
   GS_CREDS_TYPE: z.string().optional(),
@@ -97,7 +97,7 @@ const processEnv = {
   EMAIL_SERVER: process.env.EMAIL_SERVER,
   EMAIL_FROM: process.env.EMAIL_FROM,
   NEXT_PUBLIC_MUI_LICENCE: process.env.NEXT_PUBLIC_MUI_LICENCE,
-  GOOGLE_MAPS_API_KEY: process.env.GOOGLE_MAPS_API_KEY,
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
   GCS_BUCKET_NAME: process.env.GCS_BUCKET_NAME,
   GCS_CREDENTIALS: process.env.GCS_CREDENTIALS,
   GS_CREDS_TYPE: process.env.GS_CREDS_TYPE,

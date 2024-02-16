@@ -12,7 +12,7 @@ interface LocationData {
 const fetchNewCityData = async (newCity: string, NameCountry: string): Promise<LocationData> => {
   try {
   
-    const apiKey = env.GOOGLE_MAPS_API_KEY;
+    const apiKey = env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
      const apiUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(newCity + ' ' + NameCountry)}&key=${apiKey}&language=es`;
      const response = await fetch(apiUrl);
      
