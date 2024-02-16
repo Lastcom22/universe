@@ -6,6 +6,7 @@ import Loader from '@/components/ui-component/Loader';
 import pageMenu from '@/menu-items/idea-menu';
 import { useTranslations } from 'next-intl';
 import { Button } from '@mui/material';
+import '@fortawesome/fontawesome-svg-core/styles.css'
 import Link from 'next/link';
 import Footer from '@/components/ui-component/Footer';
 import { useRouter } from 'next/router';
