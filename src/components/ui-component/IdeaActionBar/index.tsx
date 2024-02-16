@@ -16,12 +16,11 @@ import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
 import type { Session } from 'next-auth';
+import { env } from '@/env.mjs';
 
-const IdeaActionBar = ({
-  idea,
-  session,
-  sendNotifications
-}: { idea: IdeaView; session: Session  } & WithNotificationProps) => {
+const SendToUser = env.NEXT_PUBLIC_CONFIG_SEND_TO_FRIEND;
+
+const IdeaActionBar = ({ idea, session, sendNotifications }: { idea: IdeaView; session: Session } & WithNotificationProps) => {
   const router = useRouter();
   const user = session.user;
 
@@ -40,7 +39,6 @@ const IdeaActionBar = ({
 
   const [openPopover, setOpenPopover] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
-
 
   const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(e.currentTarget);
@@ -104,25 +102,25 @@ const IdeaActionBar = ({
     }
   };
 
-  if(ideaToUserIsLoading || !userMe)return <>...</>
+  if (ideaToUserIsLoading || !userMe) return <>...</>;
 
   return (
     <>
       <div className="fixed bottom-0 right-0 z-20 my-2 -mb-1 flex w-full flex-row justify-center bg-white p-3 max-sm:gap-3 sm:static sm:z-0 sm:mb-2 sm:justify-end sm:bg-transparent sm:p-0">
-       {IsAuthorizedEvaluate(idea, userMe) && (
-        <Tooltip title={t('manage')}>
-          <Link href={`/admin/expert-area?evaluate=${idea.id}`}>
-            <ButtonCircle
-              ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
-              ideaViewClass={true}
-              onlyOnceClick={false}
-              icon={faCertificate as IconProp}
-            />
-          </Link>
-        </Tooltip>
-       )}
-        {(idea.authors.some((aut)=> aut.id === user?.id)) && (
-          <Tooltip title={idea.status?.edit ? t('edit'): t('stateEdit')}>
+        {IsAuthorizedEvaluate(idea, userMe) && (
+          <Tooltip title={t('manage')}>
+            <Link href={`/admin/expert-area?evaluate=${idea.id}`}>
+              <ButtonCircle
+                ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
+                ideaViewClass={true}
+                onlyOnceClick={false}
+                icon={faCertificate as IconProp}
+              />
+            </Link>
+          </Tooltip>
+        )}
+        {idea.authors.some((aut) => aut.id === user?.id) && (
+          <Tooltip title={idea.status?.edit ? t('edit') : t('stateEdit')}>
             <Link href={`${idea.status?.edit ? `/ideas/${idea.id}/update` : '#'}`}>
               <ButtonCircle
                 ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
@@ -134,19 +132,24 @@ const IdeaActionBar = ({
             </Link>
           </Tooltip>
         )}
-        <PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
-        <Tooltip title={t('share')}>
-          <div>
-            <ButtonCircle
-              ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
-              ideaViewClass={true}
-              onlyOnceClick={false}
-              icon={faShareAlt as IconProp}
-              active={false}
-              onClick={handleClickPopover}
-            />
-          </div>
-        </Tooltip>
+        {SendToUser && (
+          <>
+            <PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+            <Tooltip title={t('share')}>
+              <div>
+                <ButtonCircle
+                  ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
+                  ideaViewClass={true}
+                  onlyOnceClick={false}
+                  icon={faShareAlt as IconProp}
+                  active={false}
+                  onClick={handleClickPopover}
+                />
+              </div>
+            </Tooltip>
+          </>
+        )}
+
         <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? '' : t('vote')}`}>
           <div>
             <ButtonCircle

@@ -2,8 +2,7 @@ import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
 import 'react-quill/dist/quill.snow.css';
 import InputText from '@/components/ui-component/InputText';
-import dynamic from 'next/dynamic';
-import TitleRequired from '@/components/ui-component/TitleRequired';
+import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 
 export type IdeaLanguageInputInfo = {
   languageId: string;
@@ -12,8 +11,6 @@ export type IdeaLanguageInputInfo = {
     description: string | undefined;
   };
 };
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-
 const PageCollectionInfo = ({
   language,
   languageInfo,
@@ -24,13 +21,6 @@ const PageCollectionInfo = ({
   manageValues: ({ langId, name, description }: { langId: string; name?: string; description?: string }) => void;
 }) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
-  const modules: Record<string, string[][]> = {
-    toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],
-      ['link', 'clean'],
-      ['code-block']
-    ]
-  };
 
 
   return (
@@ -46,17 +36,21 @@ const PageCollectionInfo = ({
         className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         type="search"
       />
-      <TitleRequired required title={t('menu-item-body')} />
-      <ReactQuill
-        modules={modules}
-        onChange={(val: string) => {
+
+      <SimpleTextInput
+        title={t('menu-item-body')}
+        changeText={(val: string) => {
           manageValues({ langId: language.id, description: val });
         }}
-        value={languageInfo?.info.description}
         className="cursor-pointer rounded-md bg-inherit "
+        theme="snow"
+        required
+        removeHeight
+        textValue={languageInfo?.info.description}
+        placeholder='...'
+        subtitle={t('charactersMax')}
+        id='pagecollection'
       />
-      <p className="text-right label-text-xs text-primary">{t('charactersMax')}</p>
-
     </div>
   );
 };

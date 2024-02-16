@@ -11,6 +11,9 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
 import ExtraFieldView from '../ViewIdeaExtraField';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { env } from '@/env.mjs';
+
+const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
 
 const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeId?: string } & WithLanguageProps) => {
   const t = useTranslations('IdeaDetail');
@@ -64,7 +67,7 @@ const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeI
               </div>
             )}
           </div>
-          {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && (
+          {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && ComplaintsForUser && (
             <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondary sm:w-1/2 sm:text-end">
               <Link href={`../../ideas/${idea.id}/abuse_reports`}>
                 {t('inappropriate')}

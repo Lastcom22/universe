@@ -13,10 +13,12 @@ import { CircularProgress } from '@mui/material';
 import * as React from 'react';
 import NameWithInitial from '../NameWithInitial';
 import Link from 'next/link';
+import { env } from '@/env.mjs';
 export type CommentIdeaView = Comment & {
   user: User & {details?: UserDetails | null};
   idea: Idea;
 };
+const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
 
 const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
   const t = useTranslations('IdeaComment');
@@ -98,7 +100,7 @@ const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
                 )}
               </p>
               <p className="hover:cursor-pointer">
-                {comment.userId !== user?.id && (
+                {comment.userId !== user?.id && ComplaintsForUser && (
                   <Link href={`../../comments/${comment?.id}/abuseReport`}>
                     <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
                   </Link>

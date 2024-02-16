@@ -22,7 +22,9 @@ const config = {
   },
   images: {
     domains: [
-      "storage.googleapis.com"
+      "storage.googleapis.com",
+      "lh3.googleusercontent.com",
+      "imagenes.diariodenavarra.es"
     ],
     minimumCacheTTL: 1500000
   },

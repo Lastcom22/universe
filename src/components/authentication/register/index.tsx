@@ -30,6 +30,9 @@ interface ExtraFieldsCreate {
   type: ExtraFieldType;
 }
 
+const passwordValidationChars = env.NEXT_PUBLIC_CONFIG_PASSWORD_VALIDATION_CHAR || ''; 
+
+
 const Register = ({ sendNotifications }: WithNotificationProps) => {
   const t = useTranslations('Login.sign_up');
 
@@ -119,6 +122,8 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
       newErrors.password = t('errors.password.required');
     } else if (formValues.password.length < 7) {
       newErrors.password = t('errors.password.invalid');
+    } else if (passwordValidationChars && !new RegExp(`[${passwordValidationChars}]`).test(formValues.password)) {
+      newErrors.password = t('errors.password.invalidChars', { chars: passwordValidationChars });
     }
 
     if (!formValues.passwordConfirm) {

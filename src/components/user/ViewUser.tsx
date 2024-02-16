@@ -26,6 +26,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { env } from '@/env.mjs';
 
 export type FullUser = User & {
   subscriptions: (IdeaSubscription & { idea: Idea & { ideaToContest: (IdeaToContest & { contest: Contest })[]; authors: User[] } })[];
@@ -39,6 +40,9 @@ export type FullUser = User & {
   Comment: Comment[];
   AbuseReport: (AbuseReport & { Complaints: Complaints[] })[];
 };
+
+const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
+
 
 const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) => {
   const t = useTranslations('ViewUser');
@@ -65,7 +69,7 @@ const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) 
         <div>{user && <UserInfo user={user} />}</div>
         {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
         <div className="mt-5">{user && <UserStats user={user} />}</div>
-        {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && (
+        {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && ComplaintsForUser && (
           <div className="mt-2 flex justify-end text-xs ">
             <Link href={`../../users/${user?.id}/abuseReport`} className='hover:text-secondary'>
               <div>
