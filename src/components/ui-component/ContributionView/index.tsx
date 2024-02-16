@@ -11,11 +11,14 @@ import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
 import ModalConfirmationDelete from '../ModalConfirmationDelete';
+import { env } from '@/env.mjs';
 
 interface Props {
   comment: CommentIdeaView;
   userId?: string;
 }
+
+const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
 
 const ContributionView = ({ comment, userId }: Props) => {
   const t = useTranslations('IdeaComment');
@@ -72,7 +75,12 @@ const ContributionView = ({ comment, userId }: Props) => {
       <div className="flex flex-row">
         <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
           <Link href={`../../users/${comment?.user?.id}/view`}>
-            <NameWithInitial image={imageUser} onlyInitial={true} name={comment?.user.name ?? ''} classSize={`w-16 h-16 ${!imageUser ? 'p-4': ''}`} />
+            <NameWithInitial
+              image={imageUser}
+              onlyInitial={true}
+              name={comment?.user.name ?? ''}
+              classSize={`w-16 h-16 ${!imageUser ? 'p-4' : ''}`}
+            />
           </Link>
         </div>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
@@ -122,9 +130,11 @@ const ContributionView = ({ comment, userId }: Props) => {
                   <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
                 </p>
               ) : (
-                <Link href={`../../comments/${comment?.id}/abuseReport`}>
-                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
-                </Link>
+                ComplaintsForUser && (
+                  <Link href={`../../comments/${comment?.id}/abuseReport`}>
+                    <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
+                  </Link>
+                )
               )}
             </div>
           </div>

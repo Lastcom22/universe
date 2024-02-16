@@ -4,6 +4,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
 import { api } from '@/utils/api';
 import Link from 'next/link';
+import { env } from 'process';
 
 type MarkerType = {
   key?: string,
@@ -31,7 +32,7 @@ const Mapa = () => {
   const [mapCenter, setMapCenter] = useState(center); 
 
   const { isLoaded, loadError } = useLoadScript({
-    googleMapsApiKey: ''
+    googleMapsApiKey: env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? ''
   });
 
   if (loadError) return <div>Error al cargar el mapa</div>;

@@ -41,7 +41,8 @@
         },
         "password": {
           "required": "La contraseña es obligatoria",
-          "invalid": "La contraseña tiene que ser mayor a 8 caracteres"
+          "invalid": "La contraseña tiene que ser mayor a 8 caracteres",
+          "invalidChars": "Es obligatorio al menos uno de estos caracteres {chars}"
         },
         "passwordConfirm": {
           "required": "Se requiere la confirmación de la contraseña",

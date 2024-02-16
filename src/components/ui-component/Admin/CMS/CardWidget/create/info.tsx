@@ -2,8 +2,7 @@ import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
 import 'react-quill/dist/quill.snow.css';
 import InputText from '@/components/ui-component/InputText';
-import dynamic from 'next/dynamic';
-import TitleRequired from '@/components/ui-component/TitleRequired';
+import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 
 export type IdeaLanguageInputInfo = {
   languageId: string;
@@ -14,7 +13,6 @@ export type IdeaLanguageInputInfo = {
     titleLink?: string | undefined;
   };
 };
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const AddItemInfo = ({
   language,
@@ -38,9 +36,6 @@ const AddItemInfo = ({
   }) => void;
 }) => {
   const t = useTranslations('AdminConfig.cardWidget');
-  const modules: Record<string, string[][]> = {
-    toolbar: [['bold', 'italic', 'underline', 'strike'], ['link', 'clean'], ['code-block']]
-  };
 
   return (
     <div className="cursor-pointer rounded-lg bg-slate-100 py-1 px-3">
@@ -55,16 +50,21 @@ const AddItemInfo = ({
         className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         type="search"
       />
-      <TitleRequired required title={t('body')} />
-      <ReactQuill
-        modules={modules}
-        onChange={(val: string) => {
+
+      <SimpleTextInput
+        title={t('body')}
+        changeText={(val: string) => {
           manageValues({ langId: language.id, description: val });
         }}
-        value={languageInfo?.info.description}
-        className="cursor-pointer rounded-md bg-inherit  focus:outline-none "
+        className="cursor-pointer rounded-md bg-inherit "
+        theme="snow"
+        required
+        removeHeight
+        textValue={languageInfo?.info.description}
+        placeholder='...'
+        subtitle={t('charactersMax')}
+        id='pagecollection'
       />
-      <p className="label-text-xs text-right text-primary">{t('charactersMax')}</p>
 
       <InputText
         title={t('Url')}

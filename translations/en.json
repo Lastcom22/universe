@@ -45,7 +45,8 @@
         },
         "passwordConfirm": {
           "required": "Password confirmation is required",
-          "mismatch": "Passwords do not match"
+          "mismatch": "Passwords do not match",
+          "invalidChars": "At least one of these characters {chars} is required"
         },
         "country": "Country is required",
         "city": "City is required",

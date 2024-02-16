@@ -10,6 +10,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { Divider } from '@mui/material';
 import { useRouter } from 'next/router';
 import Button from '../../Button';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 export interface UserCardProps {
   user: User & {
@@ -20,8 +21,9 @@ export interface UserCardProps {
 
 const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.JsonValue } }) => {
   const locale = useLocale().toUpperCase();
+  const langUser = useUserLanguage();
   const widgetContent = widget.content as { [key: string]: { title: string; desc: string } };
-  const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : { title: '', desc: '' };
+  const content = widgetContent.hasOwnProperty(langUser[1] ?? locale) ? widgetContent[langUser[1] ?? locale]! : { title: '', desc: '' };
   const router = useRouter();
 
   const t = useTranslations('Home.ranking');
@@ -41,16 +43,20 @@ const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.Jso
     <>
       <h3 className="mt-6 max-sm:mx-5">{t('SeccionRanking')}</h3>
       <Divider />
-      <div className="my-10 flex flex-wrap max-sm:flex-col pr-3">
+      <div className="my-10 flex flex-wrap max-sm:flex-col pr-3 mx-2">
         {content.desc === 'manual'
           ? ranking?.map((users) => (
-              <div key={users.id} className="mx-2 sm:w-1/4 w-full ">
+              <div key={users.user.id} className="mx-2 sm:w-1/4 w-full ">
+                <div className='fex w-11/12'>
                 <UserCard key={`user-${users.id}`} user={users.user} />
+                </div>
               </div>
             ))
           : user?.slice(0, 10).map((users) => (
-              <div key={users.id} className="mx-2 sm:w-1/4 w-full">
+              <div key={users.id} className="my-2 sm:w-1/4 w-full">
+                <div className='w-11/12'>
                 <UserCard key={`user-${users.id}`} user={users} />
+                </div>
               </div>
             ))}
       </div>
