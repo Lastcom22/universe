@@ -15,6 +15,8 @@ const GuestGuard = ({children}: GuardProps) => {
 	const { status,data } = useSession();
 	const router = useRouter();
 
+	if (status === 'loading') return <Loader/>
+
 	if (status === 'authenticated' && !data.user.isBlocked && data?.user.confirmed) {
 		router.push("/").catch((err) => {
 			console.error(err)
@@ -22,7 +24,6 @@ const GuestGuard = ({children}: GuardProps) => {
 		return null;
 	}
 
-	if (status === 'loading') return <Loader/>
 	return children;
 }
 
