@@ -59,7 +59,7 @@ export default function Layout({ variant = LAYOUT.main, requiredUser = false, ch
     ),
     [LAYOUT.widgets]: (
       <AuthGuard>
-        <MainLayout withMenu widgets>{children}<CookieConsentComponent/></MainLayout>
+        <MainLayout withCmsMenu widgets>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.cms]: (
