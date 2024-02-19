@@ -26,8 +26,6 @@ const server = z.object({
   EMAIL_FROM: z.string(),
   GCS_BUCKET_NAME: z.string(),
 
-  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string(),
-
   GCS_CREDENTIALS: z.string().optional(),
   GS_CREDS_TYPE: z.string().optional(),
   GS_CREDS_PROJECT_ID: z.string().optional(),
@@ -49,6 +47,7 @@ const server = z.object({
  */
 const client = z.object({
   // NEXT_PUBLIC_CLIENTVAR: z.string().min(1),
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string(),
 
   NEXT_PUBLIC_MUI_LICENCE: z.string(),
   NEXT_PUBLIC_PRIMARY: z.string(),

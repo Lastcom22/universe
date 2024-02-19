@@ -8,7 +8,7 @@ import SelectWithTitle, { type SelectInput } from '@/components/ui-component/Sel
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
-import { TextField } from '@mui/material';
+import { Table, Paper, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
@@ -23,15 +23,17 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import { ExtraFieldType, IdeaState } from '@prisma/client';
+import {type AttachmentIdea, ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -82,6 +84,7 @@ const UpdateIdea = ({
   const [categoryId, setCategoryId] = useState<string>(idea.category.id);
 
   const [toAddTags, setToAddTags] = useState<string[]>([]);
+  const [deletedAttachmentIds, setDeletedAttachmentIds] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
 
   const [openFlash, setOpenFlash] = useState(false);
@@ -131,6 +134,7 @@ const UpdateIdea = ({
   const [image, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(idea.image ? [idea.image] : [])]);
   const [attachment, setAttachment] = useState<File[]>([]);
+  const [oldAttachments, setOldAttachment] = useState<AttachmentIdea[] | null>(idea.attachments);
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(idea.tags.map((x) => x.name) ?? []);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>(
@@ -148,6 +152,11 @@ const UpdateIdea = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [openFlash]);
+
+  const deleteAttchments = (id: string) => {
+    setDeletedAttachmentIds((prevIds) => [...prevIds, id]);
+    setOldAttachment(oldAttachments?.filter((a) => a.id !== id) ?? []);
+  };
 
   function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
     const langInput = languageInputs.find((lang) => lang.languageId === langId);
@@ -172,7 +181,12 @@ const UpdateIdea = ({
     let withAttachmentSuccess = true;
     setLoading(true);
 
-    if (!categoryId || !languageInputs[0]?.info.title || !languageInputs[0]?.info.description || languageInputs[0]?.info.description === '<p><br></p>') {
+    if (
+      !categoryId ||
+      !languageInputs[0]?.info.title ||
+      !languageInputs[0]?.info.description ||
+      languageInputs[0]?.info.description === '<p><br></p>'
+    ) {
       setOpenFlash(true);
       setLoading(false);
       return;
@@ -386,9 +400,9 @@ const UpdateIdea = ({
 
   return (
     <>
-      {(isAllowed === false && idea.authors.some((aut)=> aut.id !== user?.id )) && <NotAuthorized />}
+      {isAllowed === false && idea.authors.some((aut) => aut.id !== user?.id) && <NotAuthorized />}
       {!idea.status?.edit && router.back()}
-      {(isAllowed || idea.authors.some((aut)=> aut.id === user?.id )) && idea.status?.edit && (
+      {(isAllowed || idea.authors.some((aut) => aut.id === user?.id)) && idea.status?.edit && (
         <div className="flex justify-center">
           <ModalConfirmationDelete
             ref={dialogRef}
@@ -399,8 +413,8 @@ const UpdateIdea = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className="flex justify-center">
-            <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400`}>
-            {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+            <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 ${contributionId ? '' : 'sm:w-4/6'} `}>
+              {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
               {languageData
                 ?.filter((x) => languageIds.includes(x.id))
                 .map((lang) => {
@@ -461,6 +475,37 @@ const UpdateIdea = ({
                 defaultValue=""
                 inputProps={{ multiple: true, accept: FILETYPES_DOC }}
               />
+              {oldAttachments && oldAttachments.length > 0 && (
+                <div>
+                  <TableContainer component={Paper}>
+                    <Table size="small" aria-label="a dense table">
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>Nombre del Archivo</TableCell>
+                          <TableCell align="right">Acciones</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {oldAttachments?.map((row) => (
+                          <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                            <TableCell component="th" scope="row">
+                              {row.name}
+                            </TableCell>
+                            <TableCell align="right">
+                              <FontAwesomeIcon
+                                icon={faTrash as IconProp}
+                                size="xs"
+                                onClick={() => deleteAttchments(row.id)}
+                                className="ml-auto mt-2 text-secondary hover:cursor-pointer"
+                              />
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </div>
+              )}
 
               <div className="mb-2 border-b">
                 {ideaExtraFields?.map((extra) => {
