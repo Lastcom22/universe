@@ -75,7 +75,7 @@ const MainLayout = ({
           position="fixed"
           color="inherit"
           elevation={0}
-          className={header_wrapper ? 'bg-body' : ''}
+          className={header_wrapper ? 'bg-body border-b-2 border-gray-500' : ''}
           classes={{ root: 'z-40' }}
           sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
         >

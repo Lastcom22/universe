@@ -636,6 +636,10 @@
     "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez."
   },
   "UpdateIdea": {
+    "attachments": {
+      "title": "Nombre de adjuntos",
+      "delete": "¿Borrar?"
+    },
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido a la idea"
@@ -995,6 +999,7 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "viewTranslations": "Ver Traducción",
     "publicCommentsTitle": "Para mantener la alta calidad de los contenidos, debes acceder para dejar un comentario",
     "singIn": "Iniciar sección",
     "FormatRelativeDate": {
@@ -1542,6 +1547,7 @@
       "forDate": "Por Fechas",
       "forTypeUser": "Por tipo de usuario"
     },
+    "karma": "Puntos",
     "ideas": "Ideas publicadas: ",
     "users": "Usuarios",
     "buttonDeleteRoom": "Expulsar de la sala",
@@ -1806,6 +1812,9 @@
   },
   "AdminExpertArea": {
     "comment": "Comentario: ",
+    "flashMessage": {
+      "title": "Debe completar toda la evaluación."
+     },
     "similarIdeas": {
       "btncancel": "Descartar",
       "ideasRelated": "Ideas relacionadas: ",

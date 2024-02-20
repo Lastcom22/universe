@@ -5,6 +5,7 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import UpdateIdea from '@/components/idea/UpdateIdea';
 import { type IdeaView } from '@/components/ui-component/Idea';
+import { getServerAuthSession } from '@/server/auth';
 
 function Page({ idea }: { idea: IdeaView }) {
   return <UpdateIdea idea={idea} fromContribution={false} />;
@@ -20,6 +21,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const userSession = await getServerAuthSession(context);
 
   const { id } = context.query;
 
@@ -53,6 +55,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       redirect: {
         permanent: false,
         destination: '/404'
+      }
+    };
+  }
+
+  const accessAllowed = ideaDb.authors.some((aut) => aut.id === userSession?.user.id);
+  if(!accessAllowed){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/402'
       }
     };
   }

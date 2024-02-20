@@ -23,7 +23,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import {type AttachmentIdea, ExtraFieldType, IdeaState } from '@prisma/client';
+import { type AttachmentIdea, ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
@@ -219,12 +219,14 @@ const UpdateIdea = ({
         )[0] ?? '';
     }
 
-    let processedFiles: attachment[] = idea.attachments.map((att) => ({
-      path: att.path,
-      name: att.name,
-      size: att.size,
-      type: att.type
-    }));
+    let processedFiles: attachment[] = idea.attachments
+      .filter((att) => !deletedAttachmentIds.includes(att.id))
+      .map((att) => ({
+        path: att.path,
+        name: att.name,
+        size: att.size,
+        type: att.type
+      }));
 
     if (attachment && attachment.length > 0) {
       const processedFilesPromises = attachment.map(async (file, index) => {
@@ -481,8 +483,8 @@ const UpdateIdea = ({
                     <Table size="small" aria-label="a dense table">
                       <TableHead>
                         <TableRow>
-                          <TableCell>Nombre del Archivo</TableCell>
-                          <TableCell align="right">Acciones</TableCell>
+                          <TableCell>{t('attachments.title')}</TableCell>
+                          <TableCell align="right">{t('attachments.delete')}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>

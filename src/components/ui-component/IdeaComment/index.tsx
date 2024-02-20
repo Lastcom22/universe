@@ -28,9 +28,8 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMoreComments, setHasMoreComments] = useState(true);
 
-  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[]; contributions: CommentIdeaView[] }>({
-    comments: [],
-    contributions: []
+  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[] }>({
+    comments: []
   });
   const [count, setCount] = useState(0);
   const { ref, inView } = useInView({
@@ -42,7 +41,8 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const commentFormRef = useRef<HTMLFormElement>(null);
 
   const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
-
+  const {data: contributions, isLoading: isLoadingContribitions} = api.comment.getContributions.useQuery({ ideaId: idea.id });
+ 
   const createComment = api.comment.create.useMutation();
 
   useEffect(() => {
@@ -56,14 +56,12 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
       (acc, comment: CommentIdeaView) => {
         return {
           comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])],
-          contributions: [...acc.contributions, ...(comment.isContribution ? [comment] : [])]
         };
       },
-      { comments: [] as CommentIdeaView[], contributions: [] as CommentIdeaView[] }
+      { comments: [] as CommentIdeaView[] }
     );
     setParsedComments((oldParsed) => ({
-      comments: [...oldParsed.comments, ...newParsed.comments],
-      contributions: [...oldParsed.contributions, ...newParsed.contributions]
+      comments: [...oldParsed.comments, ...newParsed.comments]
     }));
   }, [commentsData]);
 
@@ -123,9 +121,12 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
 
   return (
     <>
-      {parsedComments?.contributions?.map((contribution, i) => {
+      {contributions?.map((contribution, i) => {
         return <ContributionView key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
       })}
+      {isLoadingContribitions && (
+        <CircularProgress size={20} />
+      )}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
         <div className="rounded border bg-white p-5 shadow-md">

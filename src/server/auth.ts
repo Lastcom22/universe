@@ -33,6 +33,7 @@ declare module 'next-auth' {
     role: Role | null;
   }
 }
+const sessionCookies = env.NEXT_PUBLIC_CONFIG_SESSION_COOKIES_EXPIRES ? parseInt(env.NEXT_PUBLIC_CONFIG_SESSION_COOKIES_EXPIRES) : 30 * 24 * 60 * 60;
 
 /**
  * Options for NextAuth.js used to configure adapters, providers, callbacks, etc.
@@ -162,7 +163,8 @@ export const authOptions: NextAuthOptions = {
      */
   ],
   session: {
-    strategy: "jwt"
+    strategy: 'jwt',
+    maxAge: sessionCookies
   },
   secret: env.NEXTAUTH_SECRET
 };

@@ -42,7 +42,9 @@ const DetailIdea = () => {
         console.log(err);
       });
 
-      seenIdeaFirtTime.mutate({ id: idIdea });
+      if(ideaData?.seenFirst === false){
+        seenIdeaFirtTime.mutate({ id: idIdea });
+      }
     }
   }, []);
 

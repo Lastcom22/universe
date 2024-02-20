@@ -9,9 +9,13 @@ import { useTranslations } from 'next-intl';
 import NameWithInitial from '../NameWithInitial';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 import { useRouter } from 'next/router';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import ModalConfirmationDelete from '../ModalConfirmationDelete';
 import { env } from '@/env.mjs';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import { googleTranslations } from '@/services/googleTranslateService';
+import Image from 'next/image';
+import { CircularProgress } from '@mui/material';
 
 interface Props {
   comment: CommentIdeaView;
@@ -19,11 +23,20 @@ interface Props {
 }
 
 const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+const configTranslations = env.NEXT_PUBLIC_CONFIG_GOOGLE_TRANSLATIONS === 'true';
 
 const ContributionView = ({ comment, userId }: Props) => {
+  const langUser = useUserLanguage();
   const t = useTranslations('IdeaComment');
   const router = useRouter();
   const [open, setOpen] = useState(false);
+
+  const [possibleTranslation, setPossibleTranslation] = useState(false);
+  const [translations, setTranslations] = useState<string | null>('');
+  const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
+
+  const LangUser = langUser[1] || langDefault;
 
   const ignoreContribution = api.comment.ignoreContribution.useMutation();
 
@@ -61,6 +74,37 @@ const ContributionView = ({ comment, userId }: Props) => {
   };
 
   const imageUser = comment.user.details?.image ?? comment.user.image;
+
+  useMemo(() => {
+    if(configTranslations){
+      const dataTranslations = googleTranslations(comment.body);
+      dataTranslations
+        .then((r) => {
+          if (r.detectedLanguage !== LangUser.toLocaleLowerCase()) {
+            setPossibleTranslation(true);
+          }
+        })
+        .catch((err) => console.log(err));
+    }
+   
+  }, [LangUser, comment.body]);
+
+  const asynTranslations = () => {
+    setIsLoadingTranslations(true);
+    if (!translations) {
+      const dataTranslations = googleTranslations(comment.body, LangUser.toLocaleLowerCase());
+
+      dataTranslations
+        .then((r) => {
+          setTranslations(r.translatedText);
+          setIsLoadingTranslations(false);
+        })
+        .catch((err) => console.log(err));
+    } else {
+      setTranslations('');
+      setIsLoadingTranslations(false);
+    }
+  };
 
   return (
     <div className="mt-10">
@@ -103,6 +147,28 @@ const ContributionView = ({ comment, userId }: Props) => {
           <hr />
           <div className="mt-2 flex flex-col">
             <p>{comment?.body}</p>
+            {possibleTranslation && (
+              <div className="mb-1 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
+                <p className="text-xs underline">{t('viewTranslations')}</p>
+              </div>
+            )}
+            {translations && (
+              <>
+                <p className="font-thin italic">{translations}</p>
+                <Image
+                  src={'/assets/images/powered-by-google-translations.png'}
+                  alt="error img google"
+                  width={200}
+                  height={200}
+                  className="w-1/12"
+                />
+              </>
+            )}
+            {isLoadingTranslations && (
+              <span className="m-2">
+                <CircularProgress size={15} />
+              </span>
+            )}
 
             <div className="ml-auto mt-2 flex max-sm:flex-col max-sm:gap-3 sm:flex-row">
               {!comment?.accepted && (

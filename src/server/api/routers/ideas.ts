@@ -1010,7 +1010,6 @@ export const ideasRouter = createTRPCRouter({
             path: z.string()
           })
         ),
-        deletedAttachmentIds: z.array(z.string()).optional(),
         contributionId: z.string().optional(),
         idUserContribution: z.string().optional(),
         listToDeleteTags: z.array(z.string()),
@@ -1039,7 +1038,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, deletedAttachmentIds, idUserContribution, listExtraFields, contributionId, languagesInfo, ...data } = input;
+      const { id, categoryId, languageId, idUserContribution, listExtraFields, contributionId, languagesInfo, ...data } = input;
 
       const idea = {
         ...data,
@@ -1089,16 +1088,6 @@ export const ideasRouter = createTRPCRouter({
 
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({ where: { id: id } });
-
-        if (deletedAttachmentIds && deletedAttachmentIds.length > 0) {
-          await tx.attachmentIdea.deleteMany({
-            where: {
-              id: {
-                in: deletedAttachmentIds
-              }
-            }
-          });
-        }
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
         await tx.attachmentIdea.deleteMany({ where: { ideaId: id } });

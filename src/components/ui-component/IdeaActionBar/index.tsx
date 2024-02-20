@@ -19,10 +19,15 @@ import type { Session } from 'next-auth';
 import { env } from '@/env.mjs';
 
 const SendToUser = env.NEXT_PUBLIC_CONFIG_SEND_TO_FRIEND;
+const ALLOW_AUTOVOTES = env.NEXT_PUBLIC_CONFIG_ALLOW_AUTOVOTES === 'true';
 
 const IdeaActionBar = ({ idea, session, sendNotifications }: { idea: IdeaView; session: Session } & WithNotificationProps) => {
   const router = useRouter();
   const user = session.user;
+
+  const ideaCreatedByCurrentUser = idea.createdById === user.id;
+
+  const voteAllow = ideaCreatedByCurrentUser ? ALLOW_AUTOVOTES : true;
 
   const { data: userMe } = api.users.me.useQuery();
 
@@ -149,20 +154,23 @@ const IdeaActionBar = ({ idea, session, sendNotifications }: { idea: IdeaView; s
             </Tooltip>
           </>
         )}
-
-        <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? '' : t('vote')}`}>
-          <div>
-            <ButtonCircle
-              ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}
-              ideaViewClass={true}
-              classActive={`${ideaToUser?.hasVoted ? 'hover:cursor-no-drop' : ''}`}
-              onlyOnceClick={false}
-              icon={faThumbsUp as IconProp}
-              active={ideaToUser?.hasVoted || !idea.status?.vote}
-              onClick={idea.status?.vote && !ideaToUser?.hasVoted ? doVote : undefined}
-            />
-          </div>
-        </Tooltip>
+        {
+          voteAllow && (
+            <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? '' : t('vote')}`}>
+            <div>
+              <ButtonCircle
+                ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}
+                ideaViewClass={true}
+                classActive={`${ideaToUser?.hasVoted ? 'hover:cursor-no-drop' : ''}`}
+                onlyOnceClick={false}
+                icon={faThumbsUp as IconProp}
+                active={ideaToUser?.hasVoted || !idea.status?.vote}
+                onClick={idea.status?.vote && !ideaToUser?.hasVoted ? doVote : undefined}
+              />
+            </div>
+          </Tooltip>
+          )
+        }
         <Tooltip title={`${ideaToUser?.hasLiked ? t('UnMarkFavorite') : t('favorite')}`}>
           <div>
             <ButtonCircle
