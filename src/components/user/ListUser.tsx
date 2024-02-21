@@ -11,6 +11,7 @@ import Pagination from '@/components/ui-component/Pagination';
 import { useState } from 'react';
 import React from 'react';
 import ChipFilter from '../ui-component/ChipFilter';
+import { env } from '@/env.mjs';
 
 type filterDate = {
   createdByIdea?: {
@@ -24,6 +25,8 @@ type filterDate = {
   };
 };
 
+const userPerPage = env.NEXT_PUBLIC_CONFIG_USER_PER_PAGE;
+
 const ListUser = () => {
   const t = useTranslations('ListUser');
   const router = useRouter();
@@ -33,7 +36,7 @@ const ListUser = () => {
   const [openType, setOpenType] = useState(false);
   const [filterType, setFilterType] = useState(false);
 
-  const elementsPerPage = 8;
+  const elementsPerPage = parseInt(userPerPage);
 
   const [filter, setFilter] = useState<filterDate>({
     createdByIdea: {},

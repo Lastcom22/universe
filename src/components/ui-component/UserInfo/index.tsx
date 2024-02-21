@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
+import { env } from '@/env.mjs';
 
 interface UserInfoProps {
   user: User & {
@@ -18,8 +19,10 @@ interface UserInfoProps {
   };
 }
 
+const showLocation = env.NEXT_PUBLIC_CONFIG_SHOW_LOCATIONS === 'true';
+
 const UserInfo = ({ user }: UserInfoProps) => {
-  const { data: cities } = api.cities.getCityById.useQuery(user?.details?.id ?? '');
+  const { data: cities } = showLocation ? api.cities.getCityById.useQuery(user?.details?.id ?? '') : {data: null};
 
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
   const t = useTranslations('UserInfo');
@@ -122,7 +125,9 @@ const UserInfo = ({ user }: UserInfoProps) => {
           <p className="label-text-xs text-primary max-sm:my-1">{`${t('member-date')}: ${formatter.format(
             new Date(user.createdAt as unknown as number)
           )}`}</p>
-          <p className="label-text-xs">{cities?.name ?? ''}</p>
+          {
+            showLocation && <p className="label-text-xs">{cities?.name ?? ''}</p>
+          }
           <Link href={user?.details?.web ?? ''} target="_blank">
             <p className="label-text-xs text-secondary max-sm:my-2">{user?.details?.web ?? ''}</p>
           </Link>

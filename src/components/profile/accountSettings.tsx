@@ -16,6 +16,7 @@ import { useRouter } from 'next/router';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { fetchNewCityData } from '@/utils/geocode/apiService';
 import LoadingCircle from '../ui-component/LoadingCircle';
+import { env } from '@/env.mjs';
 
 interface ExtraFieldsCreate {
   userExtraFieldId: string;
@@ -66,6 +67,9 @@ function reducer(state: UserState, action: StateAction) {
     }
   }
 }
+
+const readonlyLogin = env.NEXT_PUBLIC_CONFIG_READONLY_LOGIN_FIELD_IN_PROFILE === 'true';
+const typeLogin = env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE;
 
 interface Props {
   user?: User & { details?: (UserDetails & { cities?: (Cities & { Countries?: Countries | null }) | null }) | null };
@@ -254,13 +258,14 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   return (
     <>
      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
-      <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={user?.name ?? ''} disabled />
+      <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={user?.name ?? ''} disabled={readonlyLogin && typeLogin === 'username'} />
       <InputText
         className="max-sm: justify-center"
         id={'user-email-inpt'}
         title={t('email')}
         type={'email'}
         required
+        disabled={readonlyLogin && typeLogin === 'email'}
         defaultValue={user?.email ?? ''}
         onChange={updateEmail}
       />

@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { api } from '@/utils/api';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
+import { env } from '@/env.mjs';
 
 export interface UserCardProps {
   user: User & {
@@ -15,10 +16,12 @@ export interface UserCardProps {
   };
 }
 
+const showCity = env.NEXT_PUBLIC_CONFIG_SHOW_LOCATIONS === 'true';
+
 const UserCard = ({ user }: UserCardProps) => {
   const t = useTranslations('ListUser');
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
-  const { data: cities } = api.cities.getCityById.useQuery(user.details?.id ?? '');
+  const { data: cities } = showCity ? api.cities.getCityById.useQuery(user.details?.id ?? '') : {data: null};
   const imageUser = user.details?.image ?? user.image;
   const [isHovered, setIsHovered] = useState(false);
 
@@ -44,7 +47,7 @@ const UserCard = ({ user }: UserCardProps) => {
           </div>
           <hr className="absolute left-24 top-16 mt-2 w-1/2" />
           <div className="">
-            <p className="label-text-xs absolute bottom-8 left-24">{cities?.name ?? ''}</p>
+            {showCity && <p className="label-text-xs absolute bottom-8 left-24">{cities?.name ?? ''}</p>}
             <p className="absolute bottom-3 left-24">
               {t('ideas')}
               {user.ideas?.length ?? '0'}
@@ -53,8 +56,10 @@ const UserCard = ({ user }: UserCardProps) => {
           {isHovered && (
             <div className="absolute left-0 right-0 top-0 z-10 h-5 bg-secondary pl-3 transition-opacity">
               <div className="flex justify-between">
-                <p className="text-white">{user.totalKarma ?? '0'} {t('karma')}</p>
-                <FontAwesomeIcon icon={faArrowAltCircleRight as IconProp} className="mt-0.5 mr-2 text-white hover:cursor-pointer" />
+                <p className="text-white">
+                  {user.totalKarma ?? '0'} {t('karma')}
+                </p>
+                <FontAwesomeIcon icon={faArrowAltCircleRight as IconProp} className="mr-2 mt-0.5 text-white hover:cursor-pointer" />
               </div>
             </div>
           )}

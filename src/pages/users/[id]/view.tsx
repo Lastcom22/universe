@@ -8,7 +8,7 @@ import { prisma } from '@/server/db';
 import { RoleName } from '@prisma/client';
 import { getServerAuthSession } from '@/server/auth';
 
-function Page({ user }: { user: FullUser }) {
+ function Page({ user }: { user: FullUser }) {
   return <ViewUser user={user} />;
 }
 
@@ -51,7 +51,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       Comment: {
         where: {
-          type: 'IDEA'
+          type: 'IDEA',
+          active: true
+        },
+        include: {
+          user: {
+            include: {
+              details: true
+            }
+          }
         }
       },
       HistoricVoted: true,
@@ -316,7 +324,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         })),
         Comment: user.Comment.map((com) => ({
           ...com,
-          createdAt: com.createdAt.getTime()
+          createdAt: com.createdAt.getTime(),
+          user: {
+            ...com.user,
+            emailVerified: com.user.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: com.user.passwordUpdatedAt?.getTime() ?? null,
+            createdAt: com.user.createdAt.getTime(),
+            updatedAt: com.user.updatedAt.getTime()
+          }
         })),
         HistoricVoted: user.HistoricVoted.map((voted) => ({
           ...voted,

@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
+import { env } from '@/env.mjs';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -65,6 +66,8 @@ export type FilterType = {
     };
   }[];
 };
+const ideasPerPage = env.NEXT_PUBLIC_CONFIG_IDEAS_PER_PAGE;
+
 const ListIdeas = () => {
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
@@ -73,7 +76,7 @@ const ListIdeas = () => {
   });
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
-  const elementsPerPage = 8;
+  const elementsPerPage = parseInt(ideasPerPage);
   const { data, isLoading } = api.ideas.getAll.useQuery({
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,

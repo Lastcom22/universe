@@ -1,17 +1,19 @@
 import Badge, { type BadgeProps } from '@mui/material/Badge';
 import { styled } from '@mui/material/styles';
 import { useTranslations } from 'next-intl';
-import { api } from '@/utils/api';
 import { useState, Suspense } from 'react';
 import { type IdeaView } from '../Idea';
 import CommentView, { type CommentIdeaView } from '../CommentView';
 import RoomListOfCards from '../RoomList';
-import type { Idea, Room, User, UserDetails } from '@prisma/client';
+import type { Comment, Idea, Room, User, UserDetails } from '@prisma/client';
 import SearchList from '../SearcherIdea/SearchList';
 import React from 'react';
 import UserCard from '../UserCard';
 import { useSession } from 'next-auth/react';
 import { env } from '@/env.mjs';
+import ConfigsEdge from '@/utils/config/configs';
+import Loader from '../Loader';
+
 
 enum Sections {
   'ideas',
@@ -34,6 +36,14 @@ const Tab = ({
   sectionTarget: Sections;
   onClick: (section: Sections) => void;
 }) => {
+
+
+  const data = ConfigsEdge();
+
+  if(!data)return <Loader />
+
+  console.log(data)
+
   return (
     <li
       className={`
@@ -58,6 +68,7 @@ const StyledBadge = styled(Badge)<BadgeProps>(() => ({
 interface UserProps {
   user: User & {
     ideas: Idea[];
+    Comment: Comment[]
     rooms: Room[];
     followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
     following?: { following: User & { ideas: Idea[]; details: UserDetails | null } }[];
@@ -73,8 +84,6 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
   const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
 
   const isUser = session?.user.id;
-
-  const { data: commentsOfUser } = session ? api.comment.getCommentsUser.useQuery({ userId: user?.id ?? '' }) : { data: null };
 
   const followers = user.followers?.map((followerData) => followerData.follower);
 
@@ -101,7 +110,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
           </StyledBadge>
         )}
         {session && (
-          <StyledBadge className="flex-1 basis-1/6" badgeContent={commentsOfUser?.length}>
+          <StyledBadge className="flex-1 basis-1/6" badgeContent={user?.Comment.length}>
             <Tab label={t('tab.comments')} onClick={setSection} section={section} sectionTarget={Sections.comments} />
           </StyledBadge>
         )}
@@ -117,7 +126,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
           {section === Sections.fav && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} />}
           {section === Sections.draft && <SearchList filteredIdeas={draftIdeas as IdeaView[]} />}
           {section === Sections.comments &&
-            commentsOfUser?.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />)}
+            user?.Comment.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />)}
           {section === Sections.follow && (
             <>
               <div>

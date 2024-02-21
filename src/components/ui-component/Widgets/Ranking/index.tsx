@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { useLocale } from 'next-intl';
 import type { Prisma, User, Idea, UserDetails } from '@prisma/client';
 import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
@@ -11,6 +10,7 @@ import { Divider } from '@mui/material';
 import { useRouter } from 'next/router';
 import Button from '../../Button';
 import useUserLanguage from '@/hooks/useUserLanguage';
+import { env } from '@/env.mjs';
 
 export interface UserCardProps {
   user: User & {
@@ -20,7 +20,7 @@ export interface UserCardProps {
 }
 
 const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.JsonValue } }) => {
-  const locale = useLocale().toUpperCase();
+  const locale = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
   const langUser = useUserLanguage();
   const widgetContent = widget.content as { [key: string]: { title: string; desc: string } };
   const content = widgetContent.hasOwnProperty(langUser[1] ?? locale) ? widgetContent[langUser[1] ?? locale]! : { title: '', desc: '' };
@@ -46,8 +46,8 @@ const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.Jso
       <div className="my-10 flex flex-wrap max-sm:flex-col pr-3 mx-2">
         {content.desc === 'manual'
           ? ranking?.map((users) => (
-              <div key={users.user.id} className="mx-2 sm:w-1/4 w-full ">
-                <div className='fex w-11/12'>
+              <div key={users.user.id} className="my-2 sm:w-1/4 w-full">
+                <div className='w-11/12'>
                 <UserCard key={`user-${users.id}`} user={users.user} />
                 </div>
               </div>
