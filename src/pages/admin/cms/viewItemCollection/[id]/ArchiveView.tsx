@@ -8,6 +8,8 @@ import ViewArchiveItem from '@/components/ui-component/Admin/CMS/View/itemsView/
 import ItemsInfo from '@/components/ui-component/Admin/CMS/View/itemsView/ItemsInfo';
 import { prisma } from '@/server/db';
 import type{ PagesCollectionItems } from '@prisma/client';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 
 const ViewItem = ({id, item}: {id: string, item: PagesCollectionItems}) => {
@@ -29,6 +31,7 @@ ViewItem.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ViewItem.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const item = await prisma.pagesCollectionItems.findUniqueOrThrow({
@@ -47,6 +50,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       item: formattedPage,
       id
     }

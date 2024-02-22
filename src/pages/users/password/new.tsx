@@ -8,6 +8,8 @@ import { type GetServerSidePropsContext } from 'next';
 import ChangePassword from '@/components/user/password/changePassword';
 import { Divider } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 const App = () => {
 
@@ -34,10 +36,11 @@ export default App;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, App.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

@@ -4,6 +4,7 @@ import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
 import { type ReactElement } from 'react';
 import { env } from '@/env.mjs';
+import { SettingsEdge } from '../config/configs';
 
 export type GuardProps = {
   children: ReactElement | null;
@@ -20,11 +21,13 @@ const AuthGuard = ({ children, requiredUser }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
 
-  if (status === 'loading') {
+  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
+  if (status === 'loading' || !settings) {
     return <Loader />;
   }
 
-  const publicAccessValue = env.NEXT_PUBLIC_CONFIG_INNOVATION_PORTAL_PUBLIC_ACCESS === 'true';
+  const publicAccessValue = settings.login.portal_public_access === 'true';
 
   if (requiredUser && !data?.user) {
     router.replace('/login').catch((err) => {

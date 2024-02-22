@@ -8,13 +8,14 @@ import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import FlashMessage from '@/utils/flash-messages/messages';
-import { env } from '@/env.mjs';
+import type { EdgeConfig } from '@/types/edge_config';
 
 interface Props {
   provider: Provider;
+  settings: EdgeConfig['login']
 }
 
-const CredentialsLogin = ({ provider }: Props) => {
+const CredentialsLogin = ({ provider, settings }: Props) => {
   const t = useTranslations('Login');
   const [errors, setErrors] = useState('');
   const [email, setEmail] = useState('');
@@ -29,7 +30,7 @@ const CredentialsLogin = ({ provider }: Props) => {
 
   const { emailChangePassword } = router.query;
 
-  const userTypeLogin = env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE === 'username';
+  const userTypeLogin = settings.type === 'username';
 
   useEffect(() => {
     const { redirect_to } = router.query;

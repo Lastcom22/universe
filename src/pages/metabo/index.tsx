@@ -4,6 +4,8 @@ import { type ReactElement } from "react";
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from "@/layout";
 import SelectAccount from "@/components/profile/metabo/Metabo";
+import { env } from "@/env.mjs";
+import { get } from "@vercel/edge-config";
 
 function Page() {
   return <SelectAccount />
@@ -19,10 +21,11 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

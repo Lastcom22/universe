@@ -25,6 +25,8 @@ import HtmlFullWidthWidget from '@/components/ui-component/Admin/Widgets/HtmlFul
 import CarrouselViewItems, { type contentCarrousel } from '@/components/ui-component/Admin/CMS/Carrousel/View';
 import { type contentTypeCardWidget } from '@/components/ui-component/Admin/CMS/CardWidget/view';
 import CardWidgetViewItem from '@/components/ui-component/Admin/CMS/CardWidget/view';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 
 const EditPage = ({
@@ -109,6 +111,8 @@ EditPage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditPage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
   const { id, widgetId } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -138,6 +142,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       id,
       widgetId,
       langs,

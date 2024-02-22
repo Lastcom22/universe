@@ -27,6 +27,7 @@ import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { env } from '@/env.mjs';
+import {type EdgeConfig } from '@/types/edge_config';
 
 export type FullUser = User & {
   subscriptions: (IdeaSubscription & { idea: Idea & { ideaToContest: (IdeaToContest & { contest: Contest })[]; authors: User[] } })[];
@@ -44,7 +45,7 @@ export type FullUser = User & {
 const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
 
 
-const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) => {
+const ViewUser = ({ user, isLoading, setting }: { user: FullUser; isLoading?: boolean; setting: EdgeConfig }) => {
   const t = useTranslations('ViewUser');
   const { data: session } = useSession();
 
@@ -81,7 +82,7 @@ const ViewUser = ({ user, isLoading }: { user: FullUser; isLoading?: boolean }) 
         )}
 
         <div className="mt-20 rounded-t">
-          {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} draftIdeas={draftIdeas} />}
+          {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} setting={setting} draftIdeas={draftIdeas} />}
         </div>
       </div>
     </>

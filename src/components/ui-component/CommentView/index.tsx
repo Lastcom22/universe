@@ -17,18 +17,21 @@ import { env } from '@/env.mjs';
 import { googleTranslations } from '@/services/googleTranslateService';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import Image from 'next/image';
+import {type EdgeConfig } from '@/types/edge_config';
 export type CommentIdeaView = Comment & {
   user: User & { details?: UserDetails | null };
   idea: Idea;
 };
 const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
-const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 const configTranslations = env.NEXT_PUBLIC_CONFIG_GOOGLE_TRANSLATIONS === 'true';
 
-const CommentView = ({ comment }: { comment: CommentIdeaView }) => {
+const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings: EdgeConfig }) => {
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComment');
   const router = useRouter();
+
+  const langDefault = settings.features_activation.language_default;
+
   const [possibleTranslation, setPossibleTranslation] = useState(false);
   const [translations, setTranslations] = useState<string | null>('');
   const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);

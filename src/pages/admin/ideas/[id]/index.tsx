@@ -8,6 +8,8 @@ import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/Revisi
 import Admin from '../..';
 import { type ReactElement } from 'react';
 import AdminViewIdea from '@/components/admin/idea/UpdateIdeas'
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 
 function Page({ idea,
@@ -35,7 +37,7 @@ Page.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const idea = await prisma.idea.findUnique({
@@ -70,6 +72,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       languages,
       categories: categories.map((cat)=> ({
        ...cat,

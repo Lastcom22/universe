@@ -16,17 +16,20 @@ import useUserLanguage from '@/hooks/useUserLanguage';
 import { googleTranslations } from '@/services/googleTranslateService';
 import Image from 'next/image';
 import { CircularProgress } from '@mui/material';
+import {type EdgeConfig } from '@/types/edge_config';
 
 interface Props {
   comment: CommentIdeaView;
   userId?: string;
+  settings: EdgeConfig;
 }
 
 const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
-const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 const configTranslations = env.NEXT_PUBLIC_CONFIG_GOOGLE_TRANSLATIONS === 'true';
 
-const ContributionView = ({ comment, userId }: Props) => {
+const ContributionView = ({ comment, userId, settings }: Props) => {
+  const langDefault = settings.features_activation.language_default;
+
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComment');
   const router = useRouter();

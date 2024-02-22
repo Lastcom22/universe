@@ -5,6 +5,8 @@ import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../..';
 import ItemsInfoRepository from '@/components/ui-component/Admin/CMS/View/itemsRepository/itemInfo';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const ViewItemRepository = ({ id }: { id: string }) => {
   return (
@@ -26,11 +28,13 @@ ViewItemRepository.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ViewItemRepository.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   return {
     props: {
       messages,
+      setting,
       id
     }
   };

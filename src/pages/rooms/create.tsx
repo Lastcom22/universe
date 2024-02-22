@@ -5,6 +5,8 @@ import { type ReactElement } from "react";
 import Layout from "@/layout";
 import React from "react";
 import { env } from "@/env.mjs";
+import { get } from "@vercel/edge-config";
+import {type EdgeConfig } from "@/types/edge_config";
 
 function Page() {
   return <CreateRoom />
@@ -20,7 +22,9 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+  const disabledRoom = setting.rooms.disabled === 'true';
 
   if(disabledRoom) {
     return {
@@ -33,7 +37,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

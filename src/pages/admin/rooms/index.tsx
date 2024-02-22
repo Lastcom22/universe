@@ -30,6 +30,8 @@ import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalD
 import { convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import {type EdgeConfig } from '@/types/edge_config';
 
 export type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -226,7 +228,9 @@ AdminRooms.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminRooms.messages);
 
-  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+  const disabledRoom = setting.rooms.disabled === 'true';
 
   if(disabledRoom) {
     return {
@@ -258,6 +262,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       rooms: rooms.map((r) => ({
         ...r,
         createdAt: r.createdAt.getTime(),

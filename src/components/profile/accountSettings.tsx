@@ -17,6 +17,7 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import { fetchNewCityData } from '@/utils/geocode/apiService';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import { env } from '@/env.mjs';
+import {type EdgeConfig } from '@/types/edge_config';
 
 interface ExtraFieldsCreate {
   userExtraFieldId: string;
@@ -69,13 +70,16 @@ function reducer(state: UserState, action: StateAction) {
 }
 
 const readonlyLogin = env.NEXT_PUBLIC_CONFIG_READONLY_LOGIN_FIELD_IN_PROFILE === 'true';
-const typeLogin = env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE;
 
 interface Props {
   user?: User & { details?: (UserDetails & { cities?: (Cities & { Countries?: Countries | null }) | null }) | null };
+  settings: EdgeConfig
 }
 
-const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
+const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarProps) => {
+ 
+  const typeLogin = settings.login.type;
+
   const t = useTranslations('Edit');
   const [state, dispatch] = useReducer(reducer, {
     email: '',

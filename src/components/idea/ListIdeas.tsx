@@ -6,6 +6,7 @@ import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
 import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -68,7 +69,7 @@ export type FilterType = {
 };
 const ideasPerPage = env.NEXT_PUBLIC_CONFIG_IDEAS_PER_PAGE;
 
-const ListIdeas = () => {
+const ListIdeas = ({settings}: {settings: EdgeConfig}) => {
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({
@@ -96,6 +97,7 @@ const ListIdeas = () => {
     <>
       <div className="w-full max-w-6xl">
         <SearchIdea
+          settings={settings}
           details={ideas}
           loading={isLoading}
           appliedFilters={(filters?.AND as IdeaWhereInput[]) ?? []}

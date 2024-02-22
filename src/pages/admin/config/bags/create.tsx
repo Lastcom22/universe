@@ -6,6 +6,8 @@ import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
 import CreateSacks from '@/components/admin/bags/CreateSacks';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 function Page() {
   return <CreateSacks />;
@@ -24,10 +26,12 @@ Page.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

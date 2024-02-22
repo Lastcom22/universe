@@ -13,6 +13,8 @@ import React, { useState, type ReactElement, useMemo } from 'react';
 import Admin from '..';
 import FlashMessage from '@/utils/flash-messages/messages';
 import Loader from '@/components/ui-component/Loader';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cmsMenuItems: CmsMenuItem[] }) => {
   const t = useTranslations('AdminCms');
@@ -149,6 +151,8 @@ CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreateMenuItem.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const cmsMenuItems = await prisma.cmsMenuItem.findMany();
@@ -162,6 +166,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       languages,
       cmsMenuItems: formattedItems
     }

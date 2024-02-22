@@ -9,20 +9,24 @@ import FooterLogo from '../FooterLogo';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import SelectedLanguageFooter from './LanguageFooter';
 import { useSession } from 'next-auth/react';
+import { SettingsEdge } from '@/utils/config/configs';
+import Loader from '../Loader';
 
 const Footer = () => {
   const t = useTranslations('Footer');
   const localize = useLocalizeOrDefault();
   const { data: session } = useSession();
-
   const user = session?.user;
 
   const { data: footer, isLoading: loadingFooter } = api.cmsMenuItem.getFooter.useQuery();
 
   const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_TERTIARY, '#000', '#fff');
 
+  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-  const multilanguage = env.NEXT_PUBLIC_CONFIG_MULTILANGUAGE === 'true';
+  if (!settings) return <Loader />;
+
+  const multilanguage = settings.features_activation.multilanguage === 'true';
 
   return (
     <footer className="w-full">
@@ -55,7 +59,7 @@ const Footer = () => {
                   );
                 })}
             </div>
-            {(user && multilanguage) && <SelectedLanguageFooter />}
+            {user && multilanguage && <SelectedLanguageFooter settings={settings} />}
           </div>
         </div>
       </div>

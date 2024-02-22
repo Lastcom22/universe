@@ -16,6 +16,9 @@ import FormCommentContribution from '@/components/ui-component/IdeaComment/formC
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import ViewCommentExpert from '../CommentView/commentExpert';
 import { useRouter } from 'next/router';
+import { SettingsEdge } from '@/utils/config/configs';
+import { env } from '@/env.mjs';
+import Loader from '../Loader';
 
 const TAKE = 3;
 
@@ -39,6 +42,8 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const user = data?.user;
   const contributionFormRef = useRef<HTMLFormElement>(null);
   const commentFormRef = useRef<HTMLFormElement>(null);
+
+  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
   const {data: contributions, isLoading: isLoadingContribitions} = api.comment.getContributions.useQuery({ ideaId: idea.id });
@@ -119,10 +124,12 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
 
   const countComments = idea.lifeCycleHistoric.filter((item) => item.comment).length;
 
+  if(!settings) return <Loader />
+
   return (
     <>
       {contributions?.map((contribution, i) => {
-        return <ContributionView key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
+        return <ContributionView settings={settings} key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
       })}
       {isLoadingContribitions && (
         <CircularProgress size={20} />
@@ -202,7 +209,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
         {parsedComments?.comments
           ?.filter((idea) => idea.type === 'IDEA')
           .map((comment, i) => {
-            return <CommentView key={`comment-${i}`} comment={comment} />;
+            return <CommentView key={`comment-${i}`} comment={comment} settings={settings}/>;
           })}
         <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
         <div ref={ref} />

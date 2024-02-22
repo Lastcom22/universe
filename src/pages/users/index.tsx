@@ -8,6 +8,8 @@ import Layout from '@/layout/index';
 import { type GetServerSidePropsContext } from 'next';
 import { getUserLocaleMessages } from '@/utils/messages';
 import ListUser from '@/components/user/ListUser';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 function Page() {
     return <ListUser />
@@ -24,10 +26,11 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

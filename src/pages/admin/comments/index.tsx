@@ -24,6 +24,8 @@ import { useRouter } from 'next/router';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type FullComment = Comment & {
   user: User & { details: UserDetails; createdAt: number; updatedAt: number };
@@ -179,6 +181,7 @@ AdminComments.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminComments.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const comments = await prisma.comment.findMany({
     where: {
@@ -202,6 +205,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       comments: comments.map((c) => ({
         ...c,
         createdAt: c.createdAt.getTime(),

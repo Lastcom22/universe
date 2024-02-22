@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Layout from '@/layout';
 import { LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import {type EdgeConfig } from '@/types/edge_config';
 
 const locale = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
@@ -35,9 +37,11 @@ NotFoundPage.messages = ['NotFoundPage', 'Header', ...Layout.messages];
 
 export async function getStaticProps() {
   const messages = await getLocaleMessages(locale, NotFoundPage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

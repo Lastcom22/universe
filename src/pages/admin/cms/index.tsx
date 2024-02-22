@@ -33,6 +33,9 @@ import SpeedDialIcon from '@mui/material/SpeedDialIcon';
 import SpeedDialAction from '@mui/material/SpeedDialAction';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import {type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type prop = Page & {
   pageInfo?: (pageToLanguage & { language: Language })[];
@@ -299,6 +302,7 @@ AdminCms.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCms.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   const pages = await prisma.page.findMany({
     where: {
@@ -348,6 +352,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       pages: formattedPages
     }
   };

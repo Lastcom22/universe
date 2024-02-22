@@ -6,6 +6,8 @@ import DetailUserExtraField from "@/components/userExtraField/DetailUserExtraFie
 import type { UserExtraField } from "@prisma/client";
 import { prisma } from "@/server/db";
 import { LAYOUT } from "@/constants";
+import { get } from "@vercel/edge-config";
+import { env } from "@/env.mjs";
 
 function Page({userExtraField}: {userExtraField: UserExtraField}) {
 
@@ -22,6 +24,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query
 
   const userExtraField = await prisma.userExtraField.findUniqueOrThrow({
@@ -40,6 +43,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
       props: {
           messages,
+          setting,
           userExtraField: {
             ...userExtraField,
             createdAt: userExtraField.createdAt.getTime(),

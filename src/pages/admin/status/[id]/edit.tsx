@@ -7,6 +7,8 @@ import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
 import EditStatus from '@/components/admin/status/edit/edit';
 import type { LifeCycle, LifeCycleGroup, Notification, NotificationToLanguage } from '@prisma/client';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 export type statusAndGroup = LifeCycle & {
   LifeCycleGroup: LifeCycleGroup;
@@ -33,6 +35,7 @@ Page.messages = ['AdminStatus', 'Notification', ...Admin.messages, ...Layout.mes
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { id } = context.query;
 
@@ -65,6 +68,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       status,
       notification
     }

@@ -13,6 +13,8 @@ import { useRouter } from 'next/router';
 import React, { useState, type ReactElement, useMemo } from 'react';
 import Admin from '../../..';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 const EditMenuItem = ({
   id,
@@ -152,6 +154,7 @@ EditMenuItem.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditMenuItem.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const menuItem = await prisma.cmsMenuItem.findUniqueOrThrow({
@@ -191,6 +194,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       id,
       menuItem: formattedMenuItem,
       languages,

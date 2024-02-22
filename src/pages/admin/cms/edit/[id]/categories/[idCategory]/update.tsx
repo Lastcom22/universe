@@ -7,6 +7,8 @@ import UpdateCategory from '@/components/admin/cms/pageRepository/category/updat
 import React, { type ReactElement } from 'react';
 import { prisma } from '@/server/db';
 import type{ Language, PageRepositoryCategory, RepositoryCategoryToTranslation } from '@prisma/client';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
 export type categoryRepositoryTranslation = PageRepositoryCategory & {
@@ -28,6 +30,7 @@ CategoryUpdate.getLayout = function getLayout(page: ReactElement) {
 };
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CategoryUpdate.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { idCategory } = context.query;
 
@@ -48,6 +51,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       IdCategory: idCategory,
       category: {
         ...category,

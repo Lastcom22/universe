@@ -34,17 +34,18 @@ import ContestInfo from './ContestInfo';
 import { type ContestLanguageInputInfo } from './ContestInfo';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { StyledTabs, StyledTab } from '../ui-component/tabs';
-import { env } from '@/env.mjs';
+import {type EdgeConfig } from '@/types/edge_config';
 
 const CreateContest = ({
+  setting,
   toggleToast,
   uploadFn,
   checkPermission,
   getLanguageId,
   sendNotifications
-}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
+}: {setting: EdgeConfig } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('Contest');
-  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  const disabledRoom = setting.rooms.disabled === 'true';
   
 
   const router = useRouter();

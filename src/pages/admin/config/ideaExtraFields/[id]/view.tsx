@@ -6,6 +6,8 @@ import DetailIdeaExtraField from "@/components/ideaExtraField/DetailIdeaExtraFie
 import { prisma } from "@/server/db";
 import type { IdeaExtraField } from "@prisma/client";
 import { LAYOUT } from "@/constants";
+import { env } from "@/env.mjs";
+import { get } from "@vercel/edge-config";
 
 function Page({ideaExtraField}: {ideaExtraField: IdeaExtraField}) {
   return <DetailIdeaExtraField ideaExtrafield={ideaExtraField} />
@@ -21,7 +23,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query
 
   const ideaExtraField = await prisma.ideaExtraField.findUniqueOrThrow({
@@ -40,6 +42,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       ideaExtraField: {
         ...ideaExtraField,
         createdAt: ideaExtraField.createdAt.getTime(),

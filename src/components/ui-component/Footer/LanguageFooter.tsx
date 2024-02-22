@@ -4,12 +4,12 @@ import { useRouter } from "next/router";
 import { FormControl, MenuItem, Select } from '@mui/material';
 import { useEffect, useState } from "react";
 import Loader from "../Loader";
-import { env } from "@/env.mjs";
+import { type EdgeConfig } from "@/types/edge_config";
 
-const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
-
-const SelectedLanguageFooter = ()=>{
+const SelectedLanguageFooter = ({settings}: {settings: EdgeConfig})=>{
     const router = useRouter();
+    const langDefault = settings.features_activation.language_default;
+
     const { data: languages, isLoading: loadingLanguages } = api.language.getAll.useQuery();
 
 
@@ -21,7 +21,7 @@ const SelectedLanguageFooter = ()=>{
       if (!loadingUser && user) {
         setSelectedLanguage(user.details?.language ?? langDefault);
       }
-    }, [loadingUser, user]);
+    }, [loadingUser, user, langDefault]);
   
     const updateUser = api.users.update.useMutation();
   

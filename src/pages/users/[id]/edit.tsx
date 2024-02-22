@@ -13,6 +13,8 @@ import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
 
 const LanguageSelector = lazy(() => import('@/components/profile/languageSelector'));
 const ProfileConfig = lazy(() => import('@/components/profile/ProfileConfig'));
@@ -20,8 +22,6 @@ const AccountSettings = lazy(() => import('@/components/profile/accountSettings'
 const ChangePassword = lazy(() => import('@/components/profile/changePassword'))
 
 type sections = 'account' | 'profile' | 'language' | 'password';
-
-const multilanguage = env.NEXT_PUBLIC_CONFIG_MULTILANGUAGE === 'true';
 
 const Tab = ({
   label,
@@ -48,7 +48,10 @@ const Tab = ({
   );
 };
 
-const Edit = () => {
+const Edit = ({settings}: {settings: EdgeConfig}) => {
+
+  const multilanguage = settings.features_activation.multilanguage === 'true';
+
   const t = useTranslations('Edit');
   const [section, setSection] = useState<sections>('account');
   const router = useRouter();
@@ -82,7 +85,7 @@ const Edit = () => {
           </ul>
           <div className="w-full">
             <Suspense>
-              {section === 'account' && <AccountSettings user={userData} />}
+              {section === 'account' && <AccountSettings user={userData} settings={settings}/>}
               {section === 'profile' && <ProfileConfig user={userData} />}
               {section === 'language' && <LanguageSelector user={userData} />}
               {section === 'password' && <ChangePassword user={userData} /> }
@@ -104,10 +107,12 @@ export default Edit;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Edit.messages);
+  const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   return {
     props: {
-      messages
+      messages,
+      settings
     }
   };
 }

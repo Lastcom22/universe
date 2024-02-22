@@ -10,10 +10,7 @@ import SearchList from '../SearcherIdea/SearchList';
 import React from 'react';
 import UserCard from '../UserCard';
 import { useSession } from 'next-auth/react';
-import { env } from '@/env.mjs';
-import ConfigsEdge from '@/utils/config/configs';
-import Loader from '../Loader';
-
+import {type EdgeConfig } from '@/types/edge_config';
 
 enum Sections {
   'ideas',
@@ -36,13 +33,6 @@ const Tab = ({
   sectionTarget: Sections;
   onClick: (section: Sections) => void;
 }) => {
-
-
-  const data = ConfigsEdge();
-
-  if(!data)return <Loader />
-
-  console.log(data)
 
   return (
     <li
@@ -77,11 +67,11 @@ interface UserProps {
   draftIdeas: Idea[] | undefined;
 }
 
-const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
+const UserTabs = ({setting, user, subscriptionIdeas, draftIdeas }: {setting: EdgeConfig} & UserProps) => {
   const t = useTranslations('ViewUser');
   const [section, setSection] = useState<Sections>(Sections.ideas);
   const { data: session } = useSession();
-  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  const disabledRoom = setting.rooms.disabled === 'true';
 
   const isUser = session?.user.id;
 
@@ -126,7 +116,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
           {section === Sections.fav && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} />}
           {section === Sections.draft && <SearchList filteredIdeas={draftIdeas as IdeaView[]} />}
           {section === Sections.comments &&
-            user?.Comment.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />)}
+            user?.Comment.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} settings={setting} />)}
           {section === Sections.follow && (
             <>
               <div>

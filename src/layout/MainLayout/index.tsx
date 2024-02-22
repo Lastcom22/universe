@@ -15,18 +15,29 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import React from 'react';
 import { env } from '@/env.mjs';
+import { SettingsEdge } from '@/utils/config/configs';
 
 const Widgets = lazy(() => import('@/components/widgets'));
 
 const MenuPage = ({}: { withCmsMenu?: boolean }) => {
   const t = useTranslations('Header.menu');
-
   const router = useRouter();
+
+  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const roomDisabled = settings?.rooms.disabled === 'true';
+
+  if(!roomDisabled) return <Loader />
+
+
+const filteredLinks = pageMenu.children?.filter((link) => {
+  return !(link.id === 'room' && roomDisabled);
+});
+
   return (
     <>
       <div className="flex w-full justify-center gap-4 bg-neutral-200 p-3 text-sm ">
         <div className="flex gap-4 text-sm sm:w-2/3 sm:items-center sm:justify-center">
-          {pageMenu.children?.map((item) => {
+          {filteredLinks?.map((item) => {
             return (
               <Link className="max-sm:hidden" href={item.url ?? ''} key={item.id}>
                 {t(item.id)}

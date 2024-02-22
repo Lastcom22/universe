@@ -1,6 +1,8 @@
 import ChooseRoomContest from "@/components/activityChoose/ChooseRoomContest";
+import { env } from "@/env.mjs";
 import Layout from "@/layout";
 import { getUserLocaleMessages } from "@/utils/messages";
+import { get } from "@vercel/edge-config";
 import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 
@@ -18,10 +20,11 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
     const messages = await getUserLocaleMessages(context, Page.messages);
-
+    const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
     return {
         props: {
-            messages
+            messages,
+            setting
         }
     };
 }

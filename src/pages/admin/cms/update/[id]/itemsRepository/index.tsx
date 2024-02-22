@@ -16,6 +16,8 @@ import React, { type ReactElement } from 'react';
 import Admin from '../../..';
 import UpdateItemArchiveRepository from '@/components/admin/cms/pageRepository/AddItems/itemArchive/UpdateArchive';
 import UpdateItemLinkRepository from '@/components/admin/cms/pageRepository/AddItems/addLink/UpdateLink';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const UpdatePage = ({
   items
@@ -47,6 +49,7 @@ UpdatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const items = await prisma.pageRepositoryItem.findUniqueOrThrow({
@@ -99,6 +102,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       id,
       items: formattedItems
     }

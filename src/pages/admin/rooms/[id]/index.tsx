@@ -9,6 +9,8 @@ import { type ReactElement } from 'react';
 import AdminViewRoom from '@/components/admin/room/ViewRoom'
 import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import {type EdgeConfig } from '@/types/edge_config';
 
  type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -44,7 +46,9 @@ Page.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
 
-  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+  const disabledRoom = setting.rooms.disabled === 'true';
 
   if(disabledRoom) {
     return {
@@ -102,6 +106,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       languages,
       room: {
         ...room,

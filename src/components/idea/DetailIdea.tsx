@@ -18,6 +18,8 @@ import NotAuthorized from '../ui-component/NotAuthorized';
 import { RoleName } from '@prisma/client';
 import CommentsPublicSeccion from '../ui-component/IdeaComment/publicComments';
 import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
+import { SettingsEdge } from '@/utils/config/configs';
+import { env } from '@/env.mjs';
 
 const DetailIdea = () => {
   const t = useTranslations('DetailIdea');
@@ -25,6 +27,8 @@ const DetailIdea = () => {
   const { data } = useSession();
   const user = data?.user;
   const userAdmin = user?.role?.name === RoleName.ADMIN;
+  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
 
   const { data: userMe } = api.users.me.useQuery();
 
@@ -48,7 +52,7 @@ const DetailIdea = () => {
     }
   }, []);
 
-  if (isLoading) {
+  if (isLoading || !settings) {
     return <Loader />;
   }
   if (!ideaData) {
@@ -93,7 +97,7 @@ const DetailIdea = () => {
           <SidebarIdeaDetail idea={ideaData} />
         </div>
         {
-          user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors) && (
+          user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors, settings.evaluation_idea) && (
             <div className="mt-2">
             <IdeaEvaluations idea={ideaData} />
           </div>

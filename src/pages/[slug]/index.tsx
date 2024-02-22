@@ -33,6 +33,8 @@ import EditIcon from '@mui/icons-material/Edit';
 import { IconButton } from '@mui/material';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import RepositoryView from '@/components/ui-component/Admin/CMS/View/PageRepository';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
 
 export type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -116,6 +118,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, appPage.messages);
   const { slug } = context.query;
 
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
   const page = await prisma.page.findFirst({
     where: {
       path: slug as string,
@@ -159,6 +163,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       slug,
       bucketName: env.GCS_BUCKET_NAME,
       page: {

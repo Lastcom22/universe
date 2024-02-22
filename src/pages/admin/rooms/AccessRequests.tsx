@@ -13,6 +13,8 @@ import { prisma } from '@/server/db';
 import { type roomFull } from '.';
 import AdminRooms from '@/components/admin/room/AccessRequests';
 import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import {type EdgeConfig } from '@/types/edge_config';
 
 type props = RoomInvitation & { room: roomFull; user: User };
 
@@ -34,7 +36,9 @@ Page.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
 
-  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+  const disabledRoom = setting.rooms.disabled === 'true';
 
   if(disabledRoom) {
     return {
@@ -65,6 +69,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       roomInvitation: roomInvitation.map((roomi) => ({
         ...roomi,
         room: {

@@ -33,6 +33,8 @@ import { useTranslations } from 'next-intl';
 import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
 import { getServerAuthSession } from '@/server/auth';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const AdminExpertArea = ({
   ideas,
@@ -393,6 +395,7 @@ AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
   const userSession = await getServerAuthSession(context);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   if(!userSession){
     return {
@@ -538,6 +541,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       ideas: userSession?.user.role?.name === RoleName.EXPERT ? filterIdeas : formatIdeas,
       categories: categories.map((cat) => ({
         ...cat,

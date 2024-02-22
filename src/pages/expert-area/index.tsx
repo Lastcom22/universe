@@ -3,6 +3,8 @@ import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
 import ExpertArea from "@/components/profile/expertArea";
+import { env } from "@/env.mjs";
+import { get } from "@vercel/edge-config";
 
 function Page() {
   return <ExpertArea />
@@ -18,10 +20,11 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

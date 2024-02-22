@@ -1,7 +1,4 @@
-import { env } from '@/env.mjs';
 import { type NavItemType } from '@/types';
-
-const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
 
 const pages: NavItemType = {
   id: 'ideas',
@@ -20,16 +17,12 @@ const pages: NavItemType = {
       url: '/contests'
     },
 
-    ...(disabledRoom
-      ? []
-      : [
-          {
-            id: 'room',
-            title: 'Salas',
-            type: 'item',
-            url: '/rooms'
-          }
-        ]),
+    {
+      id: 'room',
+      title: 'Salas',
+      type: 'item',
+      url: '/rooms'
+    },
     {
       id: 'users',
       title: 'Usuarios',

@@ -15,15 +15,23 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useSession } from 'next-auth/react';
 import {type NavItemType } from '@/types';
 import userHasPermission from '@/menu-items/cms-menu-permissionUtils';
+import { SettingsEdge } from '@/utils/config/configs';
+import { env } from '@/env.mjs';
 
 function MobileNavBarCMS() {
   const [open, setOpen] = useState(false);
   const t = useTranslations(`Header`);
-
+  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { data: sessionData } = useSession();
+
+  const roomDisabled = settings?.rooms.disabled === 'true';
+
   const userRole = sessionData?.user.role?.name;
 
   const filteredLinks = pages.children?.filter((link: NavItemType) => {
+    if (link.id === 'room' && roomDisabled) {
+      return false;
+    }
     return userHasPermission(link.id, userRole);
   });
 
