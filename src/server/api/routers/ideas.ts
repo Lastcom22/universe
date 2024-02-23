@@ -1088,7 +1088,6 @@ export const ideasRouter = createTRPCRouter({
 
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({ where: { id: id } });
-
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
         await tx.attachmentIdea.deleteMany({ where: { ideaId: id } });

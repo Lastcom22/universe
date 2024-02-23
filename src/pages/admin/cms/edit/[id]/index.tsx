@@ -13,6 +13,8 @@ import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import CollectionPageEdit, { type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
 import SimpleHtmlPageEdit, {type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 const EditPage = ({
   id,
@@ -52,6 +54,7 @@ EditPage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditPage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -161,6 +164,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       id,
       page: formattedPage,
       widgets,

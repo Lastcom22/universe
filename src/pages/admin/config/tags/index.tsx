@@ -13,6 +13,8 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { type Tags } from '@prisma/client';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 
 const ConfigTags = () => {
@@ -86,10 +88,11 @@ ConfigTags.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigTags.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

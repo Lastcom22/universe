@@ -22,6 +22,8 @@ import ViewFileItem from './ViewFileItem';
 import ViewArticleItem from './ViewArticle';
 import ViewVideoItem from './ViewVideo';
 import { useTranslations } from 'next-intl';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
 
 export type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -66,6 +68,7 @@ CmsViewItem.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CmsViewItem.messages);
   const { slug, item } = context.query;
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   const repositoryItem = await prisma.pageRepositoryItem.findUnique({
     where: {
@@ -139,6 +142,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       slug,
       item,
       bucketName: env.GCS_BUCKET_NAME,

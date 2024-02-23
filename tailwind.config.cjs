@@ -12,7 +12,6 @@ const config = {
         primaryDark: process.env.NEXT_PUBLIC_PRIMARY_DARK ?? '',
         secondary: process.env.NEXT_PUBLIC_SECONDARY ?? '',
         tertiary: process.env.NEXT_PUBLIC_TERTIARY ?? '',
-        ColorHeaderMetabo: '#222222',
         headerAnalytics: '#252e3d',
         body: '#f5f5f5'
       },

@@ -5,6 +5,8 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import type { Contest, ContestToLanguage, Notification, NotificationUser } from '@prisma/client';
 import ViewNotificationsToContest from '@/components/contest/NotificationsToContest';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 export type NotificationToContest = NotificationUser & { notification: Notification };
 
 function Page({ contestId, contestName, uniqueNotifications }: { uniqueNotifications: NotificationToContest[]; contestId: string; contestName?: string  }) {
@@ -21,6 +23,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { id } = context.query;
 
@@ -56,6 +59,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       contestId: id,
       contestName: uniqueNotifications[0]?.Contest?.contestInfo[0]?.title,
       uniqueNotifications: uniqueNotifications.map((noti) => ({

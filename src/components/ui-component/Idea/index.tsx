@@ -37,6 +37,7 @@ import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import NameWithInitialAuthors from '../ImageTextComp/AuthorsMax';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type IdeaView = Idea & {
   ideaInfo: IdeaToLanguage[];
@@ -70,10 +71,14 @@ export interface IdeaProps {
   numComments?: number;
   winner?: boolean;
   fullWidth?: boolean;
+  settings?: EdgeConfig;
 }
 
-const IdeaComponent = ({ idea, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
+const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
   const router = useRouter();
+
+  const ALLOW_AUTOVOTES = settings?.votes.allow_autovotes === 'true';
+
 
   const { data } = useSession();
   const user = data?.user;
@@ -107,6 +112,11 @@ const IdeaComponent = ({ idea, winner, fullWidth, sendNotifications }: IdeaProps
   const colorCard = idea.category.color;
 
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
+
+
+  const ideaCreatedByCurrentUser = idea.createdById === user?.id;
+
+  const voteAllow = ideaCreatedByCurrentUser ? ALLOW_AUTOVOTES : true;
 
   return (
     <>
@@ -166,7 +176,7 @@ const IdeaComponent = ({ idea, winner, fullWidth, sendNotifications }: IdeaProps
                 </div>
               )}
 
-              {idea.status?.vote && (
+              {idea.status?.vote && user && voteAllow && (
                 <div className="flex- none flex items-center border-l align-middle">
                   <Tooltip title="Votar idea">
                     <ButtonCircle
@@ -251,7 +261,7 @@ const IdeaComponent = ({ idea, winner, fullWidth, sendNotifications }: IdeaProps
               </div>
             )}
             
-            {idea.status?.vote && user && (
+            {idea.status?.vote && user && voteAllow && (
               <div className="flex- none flex items-center border-l align-middle">
                 <Tooltip title={ideaInteraction?.hasVoted ? '' : 'Votar idea'}>
                   <div>

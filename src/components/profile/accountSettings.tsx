@@ -16,6 +16,7 @@ import { useRouter } from 'next/router';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { fetchNewCityData } from '@/utils/geocode/apiService';
 import LoadingCircle from '../ui-component/LoadingCircle';
+import { type EdgeConfig } from '@/types/edge_config';
 
 interface ExtraFieldsCreate {
   userExtraFieldId: string;
@@ -26,10 +27,11 @@ interface ExtraFieldsCreate {
 }
 interface UserState {
   email?: string;
+  name?: string;
   details?: Partial<UserDetails>;
 }
 interface StateAction extends UserState {
-  type: 'change_email' | 'change_name' | 'init' | 'change_firstLastName' | 'change_secondLastName';
+  type: 'change_email' | 'change_name' | 'init' | 'change_firstLastName' | 'change_secondLastName' | 'change_userName';
 }
 function reducer(state: UserState, action: StateAction) {
   switch (action.type) {
@@ -37,6 +39,12 @@ function reducer(state: UserState, action: StateAction) {
       return {
         ...state,
         email: action.email
+      };
+    }
+    case 'change_userName': {
+      return {
+        ...state,
+        name: action.name
       };
     }
     case 'change_name': {
@@ -61,6 +69,7 @@ function reducer(state: UserState, action: StateAction) {
       return {
         ...state,
         email: action.email,
+        name: action.name,
         details: action.details
       };
     }
@@ -69,12 +78,22 @@ function reducer(state: UserState, action: StateAction) {
 
 interface Props {
   user?: User & { details?: (UserDetails & { cities?: (Cities & { Countries?: Countries | null }) | null }) | null };
+  settings: EdgeConfig;
 }
 
-const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
+const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarProps) => {
+  const readonlyLogin = settings.profile.readonly_login_field_on_profile === 'true';
+
+  const readonlyNameAndLastName = settings.profile.readonly_name_and_last_name_profile === 'true';
+
+  const readonlyLocation = settings.profile.readonly_location_on_profile === 'true'; 
+
+  const typeLogin = settings.login.type;
+
   const t = useTranslations('Edit');
   const [state, dispatch] = useReducer(reducer, {
     email: '',
+    name: '',
     details: {}
   });
   const router = useRouter();
@@ -84,7 +103,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   const [extraField, setExtraField] = useState<ExtraFieldsCreate[]>([]);
 
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
 
   //values
   const [IdCountry, setIdCountry] = useState<string | null>(user?.details?.cities?.Countries?.id ?? null);
@@ -157,6 +176,7 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
       .mutateAsync({
         id: user!.id,
         email: state.email,
+        name: state.name,
         details: {
           firstName: state.details?.firstName ?? '',
           firstLastName: state.details?.firstLastName ?? '',
@@ -176,12 +196,12 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
       .catch((err) => toggleToast(err as string))
       .finally(() => router.reload());
   };
-
   useEffect(() => {
     if (user) {
       dispatch({
         type: 'init',
         email: user.email ?? '',
+        name: user.name ?? '',
         details: user.details ?? {}
       });
     }
@@ -206,6 +226,10 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
     dispatch({ type: 'change_email', email: val });
   };
 
+  const updateUserName = (val: string) => {
+    dispatch({ type: 'change_userName', name: val });
+  };
+
   const updateCountry = (event: React.SyntheticEvent, newValue: Countries | null) => {
     setIdCountry(newValue?.id ?? '');
     setNameCountry(newValue?.name ?? '');
@@ -226,23 +250,23 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
   const handleSaveClick = () => {
     let hasEmptyRequiredField = false;
 
-  if (userExtraFields && extraField) {
-    userExtraFields.forEach((extra) => {
-      if (extra.required) {
-        const requiredExtraField = extraField.find((value) => value.userExtraFieldId === extra.id);
-        if (!requiredExtraField || !requiredExtraField.value) {
-          console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
-          hasEmptyRequiredField = true;
+    if (userExtraFields && extraField) {
+      userExtraFields.forEach((extra) => {
+        if (extra.required) {
+          const requiredExtraField = extraField.find((value) => value.userExtraFieldId === extra.id);
+          if (!requiredExtraField || !requiredExtraField.value) {
+            console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
+            hasEmptyRequiredField = true;
+          }
         }
-      }
-    });
-  }
+      });
+    }
 
-  if (hasEmptyRequiredField || !IdCountry || (!selectedCityId && !newCity)) {
-    setOpenFlash(true);
-    return;
-  }
-   setIsLoading(true);
+    if (hasEmptyRequiredField || !IdCountry || (!selectedCityId && !newCity)) {
+      setOpenFlash(true);
+      return;
+    }
+    setIsLoading(true);
 
     doSeveNewCity().catch((error) => {
       toggleToast(t('create_city_error'));
@@ -253,32 +277,43 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
 
   return (
     <>
-     {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
-      <InputText id={'user-username-inpt'} title={t('username')} type={'text'} required defaultValue={user?.name ?? ''} disabled />
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+      <InputText
+        id={'user-username-inpt'}
+        title={t('username')}
+        onChange={readonlyLogin && typeLogin === 'username' ? undefined : updateUserName}
+        type={'text'}
+        required
+        defaultValue={user?.name ?? ''}
+        disabled={readonlyLogin && typeLogin === 'username'}
+      />
       <InputText
         className="max-sm: justify-center"
         id={'user-email-inpt'}
         title={t('email')}
         type={'email'}
         required
+        disabled={readonlyLogin && typeLogin === 'email'}
         defaultValue={user?.email ?? ''}
-        onChange={updateEmail}
+        onChange={readonlyLogin && typeLogin === 'email' ? undefined : updateEmail}
       />
       <InputText
         className="max-sm: justify-center"
         id={'user-firstName-inpt'}
         title={t('name')}
+        disabled={readonlyNameAndLastName}
         type={'text'}
         defaultValue={user?.details?.firstName ?? ''}
-        onChange={updateName}
+        onChange={readonlyNameAndLastName ? undefined : updateName}
       />
       <InputText
         className="max-sm: justify-center"
         id={'user-firstLastName-inpt'}
         title={t('lastname')}
+        disabled={readonlyNameAndLastName}
         type={'text'}
         defaultValue={user?.details?.firstLastName ?? ''}
-        onChange={updateFirstLastName}
+        onChange={readonlyNameAndLastName ? undefined : updateFirstLastName}
       />
       <InputText
         className="max-sm: justify-center"
@@ -296,8 +331,9 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         options={dataCountries ?? []}
         sx={{ mb: 2 }}
         autoHighlight
+        disabled={readonlyLocation}
         getOptionLabel={(option) => option.name}
-        onChange={updateCountry}
+        onChange={readonlyLocation ? undefined : updateCountry}
         renderOption={(props, option) => (
           <Box component="li" {...props}>
             {option.name} ({option.code})
@@ -311,36 +347,37 @@ const AccountSettings = ({ user, toggleToast }: Props & WithSnackbarProps) => {
         value={cityValue}
         options={cities?.map((options) => options.name) ?? []}
         freeSolo
+        disabled={readonlyLocation}
         sx={{ mb: 5 }}
-        onInputChange={updateCity}
+        onInputChange={readonlyLocation ? undefined : updateCity}
         autoHighlight
         renderInput={(params) => <TextField {...params} />}
       />
       {user &&
         userExtraFields?.map((extra) => {
           return (
-            <div  key={`extraField-${extra.id}`} className='my-3'>
-            <ExtraFieldDisplay
-              options={extra.options ?? ''}
-              id={extra.id}
-              type={extra.type}
-              title={extra.title}
-              require={extra.required}
-              onChange={(value) =>
-                setExtraField((prev) => [
-                  ...prev.filter((it) => it.userExtraFieldId !== extra.id),
-                  {
-                    userExtraFieldId: extra.id,
-                    userId: user.id,
-                    id: valuesExtraFromUser?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '',
-                    value: value as string,
-                    type: extra.type
-                  }
-                ])
-              }
-              placeholder={extra.placeholder ?? ''}
-              value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value ?? ''}
-            />
+            <div key={`extraField-${extra.id}`} className="my-3">
+              <ExtraFieldDisplay
+                options={extra.options ?? ''}
+                id={extra.id}
+                type={extra.type}
+                title={extra.title}
+                require={extra.required}
+                onChange={(value) =>
+                  setExtraField((prev) => [
+                    ...prev.filter((it) => it.userExtraFieldId !== extra.id),
+                    {
+                      userExtraFieldId: extra.id,
+                      userId: user.id,
+                      id: valuesExtraFromUser?.find((item) => item.userExtraFieldId === extra.id)?.id ?? '',
+                      value: value as string,
+                      type: extra.type
+                    }
+                  ])
+                }
+                placeholder={extra.placeholder ?? ''}
+                value={extraField.find((it) => it.userExtraFieldId === extra.id)?.value ?? ''}
+              />
             </div>
           );
         })}

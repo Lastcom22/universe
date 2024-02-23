@@ -7,9 +7,12 @@ import ViewUser, { type FullUser } from '@/components/user/ViewUser';
 import { prisma } from '@/server/db';
 import { RoleName } from '@prisma/client';
 import { getServerAuthSession } from '@/server/auth';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
-function Page({ user }: { user: FullUser }) {
-  return <ViewUser user={user} />;
+ function Page({setting, user }: {setting: EdgeConfig, user: FullUser }) {
+  return <ViewUser user={user} setting={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -22,6 +25,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   const userSession = await getServerAuthSession(context);
 
@@ -51,7 +55,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       Comment: {
         where: {
-          type: 'IDEA'
+          type: 'IDEA',
+          active: true
+        },
+        include: {
+          user: {
+            include: {
+              details: true
+            }
+          }
         }
       },
       HistoricVoted: true,
@@ -211,6 +223,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       user: {
         ...user,
         categories: user.categories.map((cat) => ({
@@ -316,7 +329,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         })),
         Comment: user.Comment.map((com) => ({
           ...com,
-          createdAt: com.createdAt.getTime()
+          createdAt: com.createdAt.getTime(),
+          user: {
+            ...com.user,
+            emailVerified: com.user.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: com.user.passwordUpdatedAt?.getTime() ?? null,
+            createdAt: com.user.createdAt.getTime(),
+            updatedAt: com.user.updatedAt.getTime()
+          }
         })),
         HistoricVoted: user.HistoricVoted.map((voted) => ({
           ...voted,

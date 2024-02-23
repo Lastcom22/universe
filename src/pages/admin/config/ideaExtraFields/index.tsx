@@ -7,6 +7,8 @@ import Layout from '@/layout';
 import ListIdeaExtraField from '@/components/ideaExtraField/ListIdeaExtraField';
 import { prisma } from '@/server/db';
 import { LAYOUT } from '@/constants';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 function Page({ ideasExtraFields }: { ideasExtraFields: IdeaExtraField[] }) {
   return <ListIdeaExtraField ideasExtraFields={ideasExtraFields} />;
@@ -22,12 +24,14 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const ideasExtraFields = await prisma.ideaExtraField.findMany({})
 
   return {
     props: {
       messages,
+      setting,
       ideasExtraFields: ideasExtraFields.map((i) => ({
         ...i,
         createdAt: i.createdAt.getTime(),

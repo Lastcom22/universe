@@ -21,6 +21,8 @@ import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
 import AvatarEntry from '@/components/ui-component/Admin/AvatarEntry';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const AdminViewUser = ({
   user,
@@ -388,7 +390,7 @@ app.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, app.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const user = await prisma.user.findUnique({
@@ -425,6 +427,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       roles,
       contest: contest.map((contest) => ({
         ...contest,

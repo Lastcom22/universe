@@ -9,14 +9,15 @@ import IdeaDuplicatePanel from '../panelDuplicateIdea';
 import IdeaMainPanel from '../panelDuplicateIdea/MainIdea';
 import { useSession } from 'next-auth/react';
 import IdeaActionBarPublic from '../IdeaActionBar/publicActionBar';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const SidebarIdeaDetail = ({ idea }: IdeaProps) => {
+const SidebarIdeaDetail = ({ settings, idea }: {settings: EdgeConfig} & IdeaProps) => {
   const { data } = useSession();
   const user = data?.user;
 
   return (
     <div className="relative flex w-1/4 flex-col rounded max-sm:w-full">
-      {data ? <IdeaActionBar idea={idea} session={data} /> : <IdeaActionBarPublic idea={idea} />}
+      {data ? <IdeaActionBar settings={settings} idea={idea} session={data} /> : <IdeaActionBarPublic idea={idea} />}
       <IdeaStatisticsPanel idea={idea} />
       {idea.duplicateIdea && idea.duplicateIdea?.length > 0 && <IdeaDuplicatePanel idea={idea} />}
       <IdeaInfoCreatedPanel idea={idea} />

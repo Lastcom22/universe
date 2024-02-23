@@ -9,11 +9,14 @@ import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWi
 import IdeaComponent from '@/components/ui-component/Idea';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import type { Language, IdeaToLanguage } from '@prisma/client';
+import {type EdgeConfig } from '@/types/edge_config';
 
 const SpotlightWidget = ({
   content,
+  setting,
   updateFn
 }: {
+  setting: EdgeConfig;
   content: { ids: AutocompleteInput[] };
   updateFn: (content: { ids: AutocompleteInput[] }) => void;
 }) => {
@@ -66,7 +69,7 @@ const SpotlightWidget = ({
           {selected.map((item) => {
             const idea = ideas.find((i) => i.id === item.id);
             if (!idea) return null;
-            return <IdeaComponent key={idea.id} idea={idea} />;
+            return <IdeaComponent key={idea.id} idea={idea} settings={setting} />;
           })}
         </div>
       </>

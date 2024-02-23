@@ -4,6 +4,8 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Admin from '..';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const AdminConfig = () => {
 
@@ -24,10 +26,12 @@ AdminConfig.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminConfig.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

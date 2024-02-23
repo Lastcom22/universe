@@ -8,12 +8,17 @@ import IdeaComponent from '@/components/ui-component/Idea';
 import { useMemo } from 'react';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import Advice from '@/components/ui-component/Advice';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const IdeasList = ({
   ideas,
+  setting,
   isWinner
 }: {
   ideas: IdeaView[];
+  setting: EdgeConfig;
   isWinner?: boolean;
 }) => {
   return (
@@ -21,7 +26,7 @@ const IdeasList = ({
       {ideas.map((idea) => {
         return (
           <>
-            <IdeaComponent key={`idea-${idea.id}`} winner={isWinner} idea={idea} />
+            <IdeaComponent key={`idea-${idea.id}`} winner={isWinner} idea={idea} settings={setting}/>
           </>
         );
       })}
@@ -30,9 +35,11 @@ const IdeasList = ({
 };
 
 export const ContestLastestIdeas = ({
-  contest
+  contest,
+  setting
 }: {
   contest: ContestProps;
+  setting: EdgeConfig;
 }) => {
   const t = useTranslations('Contest');
   const now = new Date();
@@ -56,7 +63,7 @@ export const ContestLastestIdeas = ({
         <div className='pb-5 mb-5'>
           <ArticleWithTitle title={t('winner-idea-title')} />
           <div className="grid w-full grid-cols-1 gap-y-12">
-            <IdeasList ideas={classifiedIdeas.winner} isWinner />
+            <IdeasList ideas={classifiedIdeas.winner} isWinner setting={setting}/>
           </div>
         </div>
       )}
@@ -65,7 +72,7 @@ export const ContestLastestIdeas = ({
       {!contest.ideas.length && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5' className='flex-1' advice={t('lastest-ideas')} />}
 
       <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
-        <IdeasList ideas={classifiedIdeas.losser} />
+        <IdeasList ideas={classifiedIdeas.losser} setting={setting} />
       </div>
     </>
   );
@@ -77,10 +84,12 @@ export default ContestLastestIdeas;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ContestLastestIdeas.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

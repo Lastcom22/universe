@@ -5,11 +5,12 @@ import { MENULIST } from '@/menu-items';
 import { type MenuListVariant } from '@/menu-items/index';
 import { useTranslations } from 'next-intl';
 import MobileNavBarCMS from '@/components/ui-component/MobileNavBar/MenuCms';
+import { type EdgeConfig } from '@/types/edge_config';
 
 
 const MenuList = lazy(() => import('@/layout/Header/MenuList'));
 
-const Header = ({ empty }: { empty?: boolean }) => {
+const Header = ({ empty, settings }: { empty?: boolean; settings: EdgeConfig }) => {
   const t = useTranslations(`Header`);
 
   return (
@@ -17,7 +18,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
       <div className="m-auto flex w-full">
 
         <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '10000vw', padding: 0 }}>
-          <MobileNavBarCMS />
+          <MobileNavBarCMS settings={settings}/>
         </Box>
         {/* logo */}
         <Box
@@ -34,7 +35,7 @@ const Header = ({ empty }: { empty?: boolean }) => {
         </Box>
 
         <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: '30px', textTransform: 'capitalize' }}>
-          {!empty && <MenuList variant={MENULIST.cms as MenuListVariant} />}
+          {!empty && <MenuList variant={MENULIST.cms as MenuListVariant} settings={settings} />}
         </Box>
       </div>
     </div>

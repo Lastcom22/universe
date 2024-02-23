@@ -13,6 +13,9 @@ import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { IdeaState } from '@prisma/client';
 import { useTranslations } from 'next-intl';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 interface DashboardItemInfo {
   label: string;
@@ -173,6 +176,8 @@ Admin.messages = ['Admin', ...Layout.messages];
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59');
 
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
   const messages = await getUserLocaleMessages(context, Admin.messages);
 
   const abuseReportManaged =  await prisma.abuseReport.count({
@@ -290,6 +295,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       ideasInfo,
       userInfo,
       reportAbuse,

@@ -16,7 +16,7 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import ExtraFieldDisplay from '@/components/ui-component/ExtraFieldDisplay';
-import { env } from '@/env.mjs';
+import type { EdgeConfig } from '@/types/edge_config';
 
 type dataCity = {
   formattedAddress: string;
@@ -30,11 +30,10 @@ interface ExtraFieldsCreate {
   type: ExtraFieldType;
 }
 
-const passwordValidationChars = env.NEXT_PUBLIC_CONFIG_PASSWORD_VALIDATION_CHAR || ''; 
-
-
-const Register = ({ sendNotifications }: WithNotificationProps) => {
+const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login']} & WithNotificationProps) => {
   const t = useTranslations('Login.sign_up');
+
+  const passwordValidationChars = settings.password_validation_char || ''; 
 
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -109,7 +108,7 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
 
     //usernameType
 
-    if (env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE === 'username') {
+    if (settings.type === 'username') {
       if (!formValues.userName) {
         newErrors.userName = t('errors.userName.required');
       } else if (!userNameAvailability?.available) newErrors.userName = t('errors.userName.notAvailable');
@@ -273,7 +272,7 @@ const Register = ({ sendNotifications }: WithNotificationProps) => {
             />
             <p className="-mt-4 text-red-500">{errors.email}</p>
 
-            {env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE === 'username' && (
+            {settings.type === 'username' && (
               <>
                 <InputText
                   className="max-sm: form-height justify-center"

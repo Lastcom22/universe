@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { type AlertColor, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Typography, TextareaAutosize, CircularProgress } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
@@ -10,6 +10,7 @@ import Button from '@/components/ui-component/Button';
 import { useSession } from 'next-auth/react';
 import { type FullIdea } from './RevisionModal';
 import { getPercentage } from '@/pages/admin/config/expertArea/[id]/edit';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const ViabilityTab = ({
   idea,
@@ -23,11 +24,18 @@ const ViabilityTab = ({
   const { data: session } = useSession();
   const { data: form, isLoading } = api.revision.getViabilityForm.useQuery();
   const [saving, setSaving] = useState(false);
+  const [openFlash, setOpenFlash] = useState(false);
   const [comment, setComment] = useState('');
   const t = useTranslations('AdminExpertArea');
   const [viabilityOptions, setViabilityOptions] = useState<{ [key: string]: string | null }>({});
   const addRevision = api.revision.submitReview.useMutation();
   const commentCreate = api.comment.create.useMutation();
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
   
 
   useEffect(() => {
@@ -47,26 +55,32 @@ const ViabilityTab = ({
   }, [form, session]);
 
   const CreateComment = async () => {
-    try {
-      if (!session?.user || !form) {
-        return;
+    if(Object.values(viabilityOptions).every((value) => value !== null)){
+      setOpenFlash(false)
+      try {
+        if (!session?.user || !form) {
+          return;
+        }
+        setSaving(true);
+        const commentObject = await commentCreate.mutateAsync({
+          body: comment,
+          ideaId: idea.id,
+          isContribution: false,
+          type: 'REVISION',
+          userId: session.user.id
+        });
+  
+        await doAddRevision(commentObject.id);
+      } catch (error) {
+        console.error(error);
+        toggleToast(t('comment_error'), 'error');
+      } finally {
+        setSaving(false);
       }
-      setSaving(true);
-      const commentObject = await commentCreate.mutateAsync({
-        body: comment,
-        ideaId: idea.id,
-        isContribution: false,
-        type: 'REVISION',
-        userId: session.user.id
-      });
-
-      await doAddRevision(commentObject.id);
-    } catch (error) {
-      console.error(error);
-      toggleToast(t('comment_error'), 'error');
-    } finally {
-      setSaving(false);
+    }else {
+      setOpenFlash(true)
     }
+    
   };
 
   const doAddRevision = async (idComment: string) => {
@@ -107,6 +121,7 @@ const ViabilityTab = ({
   return (
     <div>
       <h2>{form!.name}</h2>
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
       <div className="my-5 flex w-full justify-center gap-10 max-sm:flex-col">
         {form!.questions.map((q) => {
           return (

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import Loader from '@/components/ui-component/Loader';
 import { Divider } from '@mui/material';
 import IdeaComponent from '../../Idea';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export interface UserCardProps {
   user: User & {
@@ -13,7 +14,7 @@ export interface UserCardProps {
   };
 }
 
-const IdeaImplantadaWidget = () => {
+const IdeaImplantadaWidget = ({settings}: {settings: EdgeConfig}) => {
   const t = useTranslations('Home');
   const { data, isLoading } = api.ideas.getAll.useQuery();
   
@@ -32,7 +33,7 @@ const IdeaImplantadaWidget = () => {
           ?.filter((idea) => idea.status.name.toLowerCase().includes('implantado') || idea.status.name.toLowerCase().includes('implantato') || idea.status.name.toLowerCase().includes('implanted'))
           .map((idea) => (
             <div key={idea.id} className="m-3">
-              <IdeaComponent idea={idea} />
+              <IdeaComponent idea={idea} settings={settings} />
             </div>
           ))}
       </div>

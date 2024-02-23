@@ -5,6 +5,9 @@ import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import UpdateIdea from '@/components/idea/UpdateIdea';
 import { type IdeaView } from '@/components/ui-component/Idea';
+import { getServerAuthSession } from '@/server/auth';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 function Page({ idea }: { idea: IdeaView }) {
   return <UpdateIdea idea={idea} fromContribution={false} />;
@@ -20,7 +23,8 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const userSession = await getServerAuthSession(context);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const ideaDb = await prisma.idea.findUnique({
@@ -57,9 +61,20 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+  const accessAllowed = ideaDb.authors.some((aut) => aut.id === userSession?.user.id);
+  if(!accessAllowed){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/402'
+      }
+    };
+  }
+
   return {
     props: {
       messages,
+      setting,
       idea: {
         ...ideaDb,
         category: {

@@ -16,6 +16,8 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { Button, Chip } from '@mui/material';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const t = useTranslations('AdminConfig.AbuseReportTypes');
@@ -166,10 +168,12 @@ app.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, app.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

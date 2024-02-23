@@ -14,6 +14,8 @@ import { type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS
 import PageCollectionUpdate from '@/components/admin/cms/pageCollection/UpdatePage';
 import RepositoryUpdate from '@/components/admin/cms/pageRepository/UpdataPage';
 import PageDirectoryUpdate from '@/components/admin/cms/PageDirectory/UpdatePage';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const UpdatePage = ({
   page
@@ -48,6 +50,7 @@ UpdatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -127,6 +130,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       page: formattedPage
     }
   };

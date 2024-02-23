@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import type { Provider } from 'next-auth/providers';
 import { signIn } from 'next-auth/react';
@@ -7,6 +8,7 @@ import { Divider } from '@mui/material';
 import Image from 'next/image';
 import CredentialsLogin from '@/components/authentication/login/CredentialsLogin';
 import { useTranslations } from 'next-intl';
+import type { EdgeConfig } from '@/types/edge_config';
 
 const Google = '/assets/images/icons/social-google.svg';
 const Azure = '/assets/images/icons/social-azure.svg';
@@ -39,7 +41,7 @@ const AzureButton = ({ provider }: { provider: Provider }) => {
   );
 };
 
-function getProviderButton(provider: Provider) {
+function getProviderButton(provider: Provider, settings?: EdgeConfig['login']) {
   switch (provider.id) {
     case 'google': {
       return <GoogleButton key={provider.id} provider={provider} />;
@@ -48,14 +50,14 @@ function getProviderButton(provider: Provider) {
       return <AzureButton key={provider.id} provider={provider} />;
     }
     case 'credentials': {
-      return <CredentialsLogin provider={provider} />;
+      return <CredentialsLogin provider={provider} settings={settings!}/>;
     }
     default:
       return <></>;
   }
 }
 
-const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
+const Login: React.FC<{ providers: Provider[], settings: EdgeConfig['login'] }> = ({ providers, settings }) => {
   const t = useTranslations('Login');
 
   if (!providers) return null;
@@ -74,7 +76,7 @@ const Login: React.FC<{ providers: Provider[] }> = ({ providers }) => {
       <div className="w-full rounded-lg bg-white p-8 shadow-md">
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
         <Divider className="mb-5" />
-        {getProviderButton(credentialsProvider)}
+        {getProviderButton(credentialsProvider, settings)}
         <div className="mt-4">
           <p className="text-sm text-gray-600">{t('InitSSO')}</p>
           {getProviderButton(googleProvider)}

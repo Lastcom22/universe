@@ -11,6 +11,8 @@ import { useRouter } from 'next/router';
 import { useState, type ReactElement } from 'react';
 import Admin from '../..';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const CreateQuestionField = ({ id }: { id: string }) => {
   const t = useTranslations('AdminConfig');
@@ -62,10 +64,12 @@ CreateQuestionField.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreateQuestionField.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { questionId } = context.query;
   return {
     props: {
       messages,
+      setting,
       id: questionId as string
     }
   };

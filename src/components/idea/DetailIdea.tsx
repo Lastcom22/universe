@@ -18,8 +18,9 @@ import NotAuthorized from '../ui-component/NotAuthorized';
 import { RoleName } from '@prisma/client';
 import CommentsPublicSeccion from '../ui-component/IdeaComment/publicComments';
 import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const DetailIdea = () => {
+const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
   const t = useTranslations('DetailIdea');
   const router = useRouter();
   const { data } = useSession();
@@ -42,7 +43,9 @@ const DetailIdea = () => {
         console.log(err);
       });
 
-      seenIdeaFirtTime.mutate({ id: idIdea });
+      if(ideaData?.seenFirst === false){
+        seenIdeaFirtTime.mutate({ id: idIdea });
+      }
     }
   }, []);
 
@@ -87,11 +90,11 @@ const DetailIdea = () => {
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />
         <div className="mb-24 flex flex-col sm:flex-row">
-          <IdeaDetail idea={ideaData} userMeId={user?.id} />
-          <SidebarIdeaDetail idea={ideaData} />
+          <IdeaDetail idea={ideaData} userMeId={user?.id} settings={setting}/>
+          <SidebarIdeaDetail idea={ideaData}  settings={setting}/>
         </div>
         {
-          user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors) && (
+          user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors, setting.evaluation_idea) && (
             <div className="mt-2">
             <IdeaEvaluations idea={ideaData} />
           </div>
@@ -99,14 +102,14 @@ const DetailIdea = () => {
         }
         {user ? (
           <div>
-            <IdeaComment idea={ideaData} />
+            <IdeaComment idea={ideaData} settings={setting}/>
           </div>
         ) : (
           <CommentsPublicSeccion ideaId={ideaData.id} />
         )}
 
         <div>
-          <ViewSimilarsIdeas id={ideaData.id} />
+          <ViewSimilarsIdeas id={ideaData.id} settings={setting} />
         </div>
       </div>
     </>

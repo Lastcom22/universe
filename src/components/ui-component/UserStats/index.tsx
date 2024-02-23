@@ -105,11 +105,11 @@ const UserStats = ({ user }: UserStatsProps) => {
             <p>{t('tags')}</p>
             <div className="flex flex-wrap space-x-1 p-1">
               {listTags.slice(0, showTags).map((tag) => (
-                <>
+                <div key={tag.id}>
                   <span className="label-text-xs mr-2 rounded border border-slate-500 p-1 text-gray-800" key={tag.id}>
                     {tag.name}
                   </span>
-                </>
+                </div>
               ))}
               {listTags.length > 30 && showTags !== listTags.length && (
                 <div className="text-lg hover:cursor-pointer" onClick={() => setShowTags(listTags.length)}>

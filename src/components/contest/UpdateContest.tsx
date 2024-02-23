@@ -34,17 +34,18 @@ import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
-import { env } from '@/env.mjs';
+import {type EdgeConfig } from '@/types/edge_config';
 
 const UpdateContest = ({
+  setting,
   contest,
   toggleToast,
   uploadFn,
   checkPermission,
   getLanguageId
-}: { contest: ContestUpdateType } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+}: { contest: ContestUpdateType, setting: EdgeConfig } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Contest');
-  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  const disabledRoom = setting.rooms.disabled === 'true';
 
   const router = useRouter();
   const language = getLanguageId();

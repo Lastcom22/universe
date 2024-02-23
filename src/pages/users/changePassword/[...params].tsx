@@ -12,6 +12,8 @@ import { prisma } from '@/server/db';
 import type { User, PasswordResetToken } from '@prisma/client';
 import NewPassword from '@/components/user/password/newPassword';
 import { useRouter } from 'next/router';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 export type passwordResetTokenWithUser = PasswordResetToken & { user: User };
 
@@ -72,6 +74,7 @@ export default App;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, App.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { params } = context.query;
 
   const [token, id] = params as string[];
@@ -107,7 +110,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

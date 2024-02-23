@@ -25,15 +25,20 @@ import HtmlFullWidthWidget from '@/components/ui-component/Admin/Widgets/HtmlFul
 import CarrouselViewItems, { type contentCarrousel } from '@/components/ui-component/Admin/CMS/Carrousel/View';
 import { type contentTypeCardWidget } from '@/components/ui-component/Admin/CMS/CardWidget/view';
 import CardWidgetViewItem from '@/components/ui-component/Admin/CMS/CardWidget/view';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 
 const EditPage = ({
   id,
+  setting,
   widgetId,
   widget,
   langs
 }: {
   id: string;
+  setting: EdgeConfig;
   widgetId: string;
   widget: PageToWidget & { widget: Widget };
   langs: Language[];
@@ -49,7 +54,7 @@ const EditPage = ({
   ): ReactNode => {
     const options: { [key: string]: ReactNode } = {
       slideVideo: <SlideVideoWidget content={widget.content as SlideVideoContent} langs={langs} updateFn={updateFn} />,
-      spotlight: <SpotlightWidget content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
+      spotlight: <SpotlightWidget setting={setting} content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
       contests: <ContestsWidget content={widget.content as dataContestWidget} updateFn={updateFn} />,
       HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
       htmlfullwidth: <HtmlFullWidthWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
@@ -109,6 +114,8 @@ EditPage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditPage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
   const { id, widgetId } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -138,6 +145,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       id,
       widgetId,
       langs,

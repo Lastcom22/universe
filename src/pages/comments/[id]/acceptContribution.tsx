@@ -12,6 +12,8 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { type IdeaView } from '@/components/ui-component/Idea';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const AcceptContribution = ({ }) => {
   const router = useRouter();
@@ -84,10 +86,12 @@ export default AcceptContribution;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AcceptContribution.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

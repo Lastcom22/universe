@@ -1,17 +1,16 @@
 import Badge, { type BadgeProps } from '@mui/material/Badge';
 import { styled } from '@mui/material/styles';
 import { useTranslations } from 'next-intl';
-import { api } from '@/utils/api';
 import { useState, Suspense } from 'react';
 import { type IdeaView } from '../Idea';
 import CommentView, { type CommentIdeaView } from '../CommentView';
 import RoomListOfCards from '../RoomList';
-import type { Idea, Room, User, UserDetails } from '@prisma/client';
+import type { Comment, Idea, Room, User, UserDetails } from '@prisma/client';
 import SearchList from '../SearcherIdea/SearchList';
 import React from 'react';
 import UserCard from '../UserCard';
 import { useSession } from 'next-auth/react';
-import { env } from '@/env.mjs';
+import {type EdgeConfig } from '@/types/edge_config';
 
 enum Sections {
   'ideas',
@@ -34,6 +33,7 @@ const Tab = ({
   sectionTarget: Sections;
   onClick: (section: Sections) => void;
 }) => {
+
   return (
     <li
       className={`
@@ -58,6 +58,7 @@ const StyledBadge = styled(Badge)<BadgeProps>(() => ({
 interface UserProps {
   user: User & {
     ideas: Idea[];
+    Comment: Comment[]
     rooms: Room[];
     followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
     following?: { following: User & { ideas: Idea[]; details: UserDetails | null } }[];
@@ -66,15 +67,13 @@ interface UserProps {
   draftIdeas: Idea[] | undefined;
 }
 
-const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
+const UserTabs = ({setting, user, subscriptionIdeas, draftIdeas }: {setting: EdgeConfig} & UserProps) => {
   const t = useTranslations('ViewUser');
   const [section, setSection] = useState<Sections>(Sections.ideas);
   const { data: session } = useSession();
-  const disabledRoom = env.NEXT_PUBLIC_CONFIG_DISABLED_ROOMS === 'true';
+  const disabledRoom = setting.rooms.disabled === 'true';
 
   const isUser = session?.user.id;
-
-  const { data: commentsOfUser } = session ? api.comment.getCommentsUser.useQuery({ userId: user?.id ?? '' }) : { data: null };
 
   const followers = user.followers?.map((followerData) => followerData.follower);
 
@@ -101,7 +100,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
           </StyledBadge>
         )}
         {session && (
-          <StyledBadge className="flex-1 basis-1/6" badgeContent={commentsOfUser?.length}>
+          <StyledBadge className="flex-1 basis-1/6" badgeContent={user?.Comment.length}>
             <Tab label={t('tab.comments')} onClick={setSection} section={section} sectionTarget={Sections.comments} />
           </StyledBadge>
         )}
@@ -112,12 +111,12 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
 
       <div className="w-full">
         <Suspense>
-          {section === Sections.ideas && <SearchList filteredIdeas={user.ideas.filter((x) => x.state === 'PUBLISHED') as IdeaView[]} />}
+          {section === Sections.ideas && <SearchList settings={setting} filteredIdeas={user.ideas.filter((x) => x.state === 'PUBLISHED') as IdeaView[]} />}
           {section === Sections.rooms && <RoomListOfCards rooms={user.rooms} />}
-          {section === Sections.fav && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} />}
-          {section === Sections.draft && <SearchList filteredIdeas={draftIdeas as IdeaView[]} />}
+          {section === Sections.fav && <SearchList settings={setting} filteredIdeas={subscriptionIdeas as IdeaView[]} />}
+          {section === Sections.draft && <SearchList settings={setting} filteredIdeas={draftIdeas as IdeaView[]} />}
           {section === Sections.comments &&
-            commentsOfUser?.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} />)}
+            user?.Comment.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} settings={setting} />)}
           {section === Sections.follow && (
             <>
               <div>
@@ -129,7 +128,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
                 <div className="flex flex-wrap max-sm:flex-col">
                   {followers?.map((follower) => (
                     <div key={follower.id} className="w-1/4 max-sm:w-full">
-                      <UserCard key={`user-${follower.id}`} user={follower} />
+                      <UserCard key={`user-${follower.id}`} user={follower} setting={setting} />
                     </div>
                   ))}
                 </div>
@@ -144,7 +143,7 @@ const UserTabs = ({ user, subscriptionIdeas, draftIdeas }: UserProps) => {
                 <div className="flex flex-wrap max-sm:flex-col">
                   {following?.map((follow) => (
                     <div key={follow.id} className="w-1/4 max-sm:w-full">
-                      <UserCard key={`user-${follow.id}`} user={follow} />
+                      <UserCard key={`user-${follow.id}`} user={follow} setting={setting} />
                     </div>
                   ))}
                 </div>

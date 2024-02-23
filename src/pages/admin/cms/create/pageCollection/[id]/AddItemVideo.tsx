@@ -5,6 +5,8 @@ import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../..';
 import Create from '@/components/admin/cms/pageCollection/AddItems/ItemVideo/Create';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 
 const AddItemsVideo = ({id}: {id: string}) => {
@@ -19,12 +21,14 @@ AddItemsVideo.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AddItemsVideo.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   return {
     props: {
       messages,
-      id
+      id,
+      setting
     }
   };
 }

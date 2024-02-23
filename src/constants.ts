@@ -1,6 +1,6 @@
 import { type ReactElement } from 'react';
 
-export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu' | 'analytics' | 'metabo';
+export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu' | 'analytics';
 
 export const LAYOUT = {
   widgets: 'widgets',
@@ -9,7 +9,6 @@ export const LAYOUT = {
 
   minimal: 'minimal',
   cms: 'cms',
-  metabo: 'metabo',
   withoutMenu: 'withoutMenu',
   analytics: 'analytics'
 };

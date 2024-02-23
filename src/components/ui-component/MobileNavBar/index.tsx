@@ -19,13 +19,16 @@ import { type FullMenuContent, formatMenuItems } from '@/layout/Header/MenuList'
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useSession } from 'next-auth/react';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
+function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; settings: EdgeConfig }) {
   const t = useTranslations('Header.menu');
 
   const { data: session } = useSession();
 
   const user = session?.user;
+
+  const roomDisabled = settings?.rooms.disabled === 'true';
 
   const ProfileSection = user ? dynamic(() => import('@/layout/Header/ProfileSection')): dynamic(() => import('@/layout/Header/ProfileSection/PublicProfile'));
 
@@ -56,6 +59,11 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
         }))
       })) ?? []
   );
+
+  const filteredLinks = pages.children?.filter((link) => {
+    return !(link.id === 'room' && roomDisabled);
+  });
+  
 
   return (
     <div className="p-l-0 w-full flex-1">
@@ -89,7 +97,7 @@ function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
                             <ListItemText primary={listItem.title} />
                           </ListItem>
                         </Link>
-                        {pages.children?.map((x) => (
+                        {filteredLinks?.map((x) => (
                           <Link key={x.id ?? 'k'} href={x.url ?? ''} onClick={() => setOpen(false)}>
                             <ListItem>
                               <ListItemText primary={t(x.id)} />

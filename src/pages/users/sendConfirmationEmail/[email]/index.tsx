@@ -7,6 +7,8 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import SendEmail from '@/components/authentication/sendEmailRegister/sendEmail';
 import { prisma } from '@/server/db';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const App = ({ email }: { email: string }) => {
   
@@ -23,6 +25,7 @@ export default App;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, App.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { email } = context.query;
 
@@ -46,6 +49,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       email: decodedEmail
     }
   };

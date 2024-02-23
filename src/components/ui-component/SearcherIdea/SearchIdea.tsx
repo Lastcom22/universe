@@ -38,6 +38,7 @@ import Mapa from './IdeasMap';
 import Button from '../Button';
 import FilterComponent from './FilterIdeas';
 import Advice from '../Advice';
+import {type EdgeConfig } from '@/types/edge_config';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -59,6 +60,7 @@ type IdeaProps = {
 
 interface Props {
   expert?: boolean;
+  settings: EdgeConfig;
   loading: boolean;
   details: IdeaProps[] | undefined;
   appliedFilters: IdeaWhereInput[];
@@ -93,7 +95,7 @@ function sortIdeas(order: OrderBy) {
   };
 }
 
-function SearchIdea({ loading, expert, details, handleFilterChange, handleSortChange, appliedFilters }: Props) {
+function SearchIdea({ loading, expert, settings, details, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
 
@@ -162,7 +164,7 @@ function SearchIdea({ loading, expert, details, handleFilterChange, handleSortCh
 
   return (
     <>
-      {!expert && <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} />}
+      {!expert && <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} settings={settings} />}
       <div>
         <div className="my-8 grid grid-cols-4 max-sm:grid-cols-1">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
@@ -214,7 +216,7 @@ function SearchIdea({ loading, expert, details, handleFilterChange, handleSortCh
         </Collapse>
         {loading && <>...</>}
         {!loading && filteredIdeas && filteredIdeas.length > 0 ? (
-          <SearchList filteredIdeas={filteredIdeas} />
+          <SearchList filteredIdeas={filteredIdeas} settings={settings}/>
         ) : (
           <Advice
             parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"

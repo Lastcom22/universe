@@ -10,6 +10,8 @@ import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
 import { type Role } from '@prisma/client';
 import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
+import { get } from '@vercel/edge-config';
+import type { EdgeConfig } from '@/types/edge_config';
 
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
@@ -33,6 +35,9 @@ declare module 'next-auth' {
     role: Role | null;
   }
 }
+const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+const sessionCookies = settings.login.session_cookies_expires ? parseInt(settings.login.session_cookies_expires) : 30 * 24 * 60 * 60;
 
 /**
  * Options for NextAuth.js used to configure adapters, providers, callbacks, etc.
@@ -109,7 +114,9 @@ export const authOptions: NextAuthOptions = {
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials) {
-        const loginType = process.env.NEXT_PUBLIC_CONFIG_LOGIN_TYPE || 'email';
+        const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  
+        const loginType = settings.login.type || 'email';
       
         let userFound;
       
@@ -162,7 +169,8 @@ export const authOptions: NextAuthOptions = {
      */
   ],
   session: {
-    strategy: "jwt"
+    strategy: 'jwt',
+    maxAge: sessionCookies
   },
   secret: env.NEXTAUTH_SECRET
 };

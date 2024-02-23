@@ -28,6 +28,8 @@ import Link from 'next/link';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { Button } from '@mui/material';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type abuseReport = AbuseReport & {
   User: User | null;
@@ -300,7 +302,7 @@ ConfigAbuseReport.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigAbuseReport.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const data = await prisma.abuseReport.findMany({
     where: {
       active: true
@@ -334,6 +336,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       abuseReport: data.map((report) => ({
         ...report,
         ManagedBy: {

@@ -862,6 +862,11 @@
     "upload_attachments_error": "There was an error uploading the attachments, please try again."
   },
   "UpdateIdea": {
+    "attachments": {
+      "title": "Attachment Name",
+      "delete": "¿Delete?"
+
+    },
     "newLanguage": {
       "title": "Select language to be added",
       "description": "Selected language will be added to the idea"
@@ -999,6 +1004,7 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "viewTranslations": "See translation",
     "publicCommentsTitle": "To maintain the high quality of the content, you must log in to leave a comment",
     "singIn": "Sing In",
     "FormatRelativeDate": {
@@ -1544,6 +1550,7 @@
       "forDate": "By Dates",
       "forTypeUser": "By User Type"
     },
+    "karma": "Points",
     "ideas": "Published ideas: ",
     "users": "Users",
     "buttonDeleteRoom": "Expel from the room",
@@ -1809,6 +1816,9 @@
   },
   "AdminExpertArea": {
     "comment": "Comment: ",
+    "flashMessage": {
+     "title": "You must complete the entire assessment."
+    },
     "similarIdeas": {
       "btncancel": "Cancel",
       "ideasRelated": "Related ideas",

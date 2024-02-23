@@ -19,6 +19,8 @@ import { useRouter } from 'next/router';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
   const apiRef = useGridApiRef();
@@ -110,12 +112,14 @@ ExpertAreaConfig.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ExpertAreaConfig.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const forms = await prisma.expertForm.findMany();
 
   return {
     props: {
       messages,
+      setting,
       forms
     }
   };

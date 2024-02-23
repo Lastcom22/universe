@@ -16,10 +16,11 @@ import FormCommentContribution from '@/components/ui-component/IdeaComment/formC
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import ViewCommentExpert from '../CommentView/commentExpert';
 import { useRouter } from 'next/router';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const TAKE = 3;
 
-const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotificationProps) => {
+const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; settings: EdgeConfig } & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
   const [value, setValue] = useState('1');
   const router = useRouter();
@@ -28,9 +29,8 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMoreComments, setHasMoreComments] = useState(true);
 
-  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[]; contributions: CommentIdeaView[] }>({
-    comments: [],
-    contributions: []
+  const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[] }>({
+    comments: []
   });
   const [count, setCount] = useState(0);
   const { ref, inView } = useInView({
@@ -42,7 +42,8 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const commentFormRef = useRef<HTMLFormElement>(null);
 
   const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
-
+  const {data: contributions, isLoading: isLoadingContribitions} = api.comment.getContributions.useQuery({ ideaId: idea.id });
+ 
   const createComment = api.comment.create.useMutation();
 
   useEffect(() => {
@@ -56,14 +57,12 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
       (acc, comment: CommentIdeaView) => {
         return {
           comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])],
-          contributions: [...acc.contributions, ...(comment.isContribution ? [comment] : [])]
         };
       },
-      { comments: [] as CommentIdeaView[], contributions: [] as CommentIdeaView[] }
+      { comments: [] as CommentIdeaView[] }
     );
     setParsedComments((oldParsed) => ({
-      comments: [...oldParsed.comments, ...newParsed.comments],
-      contributions: [...oldParsed.contributions, ...newParsed.contributions]
+      comments: [...oldParsed.comments, ...newParsed.comments]
     }));
   }, [commentsData]);
 
@@ -123,9 +122,12 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
 
   return (
     <>
-      {parsedComments?.contributions?.map((contribution, i) => {
-        return <ContributionView key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
+      {contributions?.map((contribution, i) => {
+        return <ContributionView settings={settings} key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
       })}
+      {isLoadingContribitions && (
+        <CircularProgress size={20} />
+      )}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
         <div className="rounded border bg-white p-5 shadow-md">
@@ -201,7 +203,7 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
         {parsedComments?.comments
           ?.filter((idea) => idea.type === 'IDEA')
           .map((comment, i) => {
-            return <CommentView key={`comment-${i}`} comment={comment} />;
+            return <CommentView key={`comment-${i}`} comment={comment} settings={settings}/>;
           })}
         <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
         <div ref={ref} />

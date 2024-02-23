@@ -7,6 +7,9 @@ import { prisma } from '@/server/db';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { LAYOUT } from '@/constants';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 function Page({ success }: { success: boolean }) {
   const t = useTranslations('ActivateUser');
@@ -43,6 +46,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   const { id } = context.query;
 
@@ -80,6 +84,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       success
     }
   };

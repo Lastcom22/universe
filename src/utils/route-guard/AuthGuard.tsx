@@ -3,11 +3,12 @@ import { useRouter } from 'next/router';
 import Loader from '@/components/ui-component/Loader';
 import { useSession } from 'next-auth/react';
 import { type ReactElement } from 'react';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type GuardProps = {
   children: ReactElement | null;
   requiredUser?: boolean;
+  settings?: EdgeConfig;
 };
 
 // ==============================|| AUTH GUARD ||============================== //
@@ -16,15 +17,16 @@ export type GuardProps = {
  * Authentication guard for routes
  * @param {PropTypes.node} children children element/node
  */
-const AuthGuard = ({ children, requiredUser }: GuardProps) => {
+const AuthGuard = ({ children, requiredUser, settings }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
+
 
   if (status === 'loading') {
     return <Loader />;
   }
 
-  const publicAccessValue = env.NEXT_PUBLIC_CONFIG_INNOVATION_PORTAL_PUBLIC_ACCESS === 'true';
+  const publicAccessValue = settings?.login.portal_public_access === 'true';
 
   if (requiredUser && !data?.user) {
     router.replace('/login').catch((err) => {

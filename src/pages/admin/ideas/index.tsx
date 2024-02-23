@@ -35,6 +35,8 @@ import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/Revisi
 import FormDialog from '@/components/ui-component/ModalsMassActions/ModalIdeas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { getServerAuthSession } from '@/server/auth';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
@@ -290,6 +292,7 @@ AdminIdeas.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminIdeas.messages);
   const userSession = await getServerAuthSession(context);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   if(!userSession){
     return {
@@ -338,6 +341,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       ideas: ideas.map((i) => ({
         ...i,
         category: {

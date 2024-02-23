@@ -1,8 +1,9 @@
 import { api } from '@/utils/api';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { useTranslations } from 'next-intl';
+import {type EdgeConfig } from '@/types/edge_config';
 
-const ViewSimilarsIdeas = ({ id }: { id: string }) => {
+const ViewSimilarsIdeas = ({ id, settings }: { id: string; settings: EdgeConfig }) => {
 
   const t = useTranslations('IdeaDetail');
 
@@ -27,7 +28,7 @@ const ViewSimilarsIdeas = ({ id }: { id: string }) => {
     <div className="w-full grid grid-cols-1 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0 gap-x-4 gap-y-12">
       {relationshipsForIdea.map((idea) => (
         <div key={idea.id}>
-          <IdeaComponent key={`idea-${idea.id}`} idea={idea} />
+          <IdeaComponent key={`idea-${idea.id}`} idea={idea} settings={settings}/>
         </div>
       ))}
     </div>

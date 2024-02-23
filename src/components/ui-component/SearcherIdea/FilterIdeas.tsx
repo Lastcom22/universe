@@ -17,11 +17,12 @@ import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ChipFilter from '../ChipFilter';
 import FilterStatus from './filters/status';
 import { useSession } from 'next-auth/react';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
   filter: IdeaWhereInput[];
+  settings: EdgeConfig;
   setFilter: (newFilters: IdeaWhereInput) => void;
 };
 
@@ -29,10 +30,10 @@ type FilterState = {
   [languageName: string]: string[];
 };
 
-const multilanguage = env.NEXT_PUBLIC_CONFIG_MULTILANGUAGE === 'true';
-
-function FilterComponent({ setFilter }: ChildComponentProps) {
+function FilterComponent({ setFilter, settings }: ChildComponentProps) {
   const t = useTranslations('Ideas');
+
+  const multilanguage = settings?.features_activation.multilanguage === 'true';
 
   const { data: session } = useSession();
 
@@ -211,7 +212,7 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
     }
   };
 
-  if (loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
+  if (!settings || loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
     return <div>Cargando...</div>;
   }
 

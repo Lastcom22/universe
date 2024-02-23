@@ -33,6 +33,8 @@ import EditIcon from '@mui/icons-material/Edit';
 import { IconButton } from '@mui/material';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import RepositoryView from '@/components/ui-component/Admin/CMS/View/PageRepository';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
 
 export type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -57,9 +59,10 @@ export type FullPage = Page & {
 const CmsPage = ({
   slug,
   page,
+  setting,
   bucketName,
   checkPermission
-}: { slug: string; page: FullPage; bucketName: string } & WithPermissionProps) => {
+}: { slug: string; page: FullPage; setting: EdgeConfig; bucketName: string } & WithPermissionProps) => {
   const isAllowed = checkPermission('create_page');
 
   const handleOpenNewWindow = () => {
@@ -89,19 +92,19 @@ const CmsPage = ({
       )}
       <div className="pb-1">
         {page.type === 'REPOSITORY' && <RepositoryView slug={slug} bucketName={bucketName} categories={page.categories} page={page} />}
-        {page.type === 'PAGE' && <Widgets slug={slug} />}
+        {page.type === 'PAGE' && <Widgets slug={slug} settings={setting}/>}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName} />}
-        <div className="bg-white">{page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}</div>
+        <div className="bg-white">{page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} settings={setting} />}</div>
       </div>
     </div>
   );
 };
 
-const appPage = ({ slug, page, bucketName }: { slug: string; page: FullPage; bucketName: string }) => {
+const appPage = ({ slug, page, setting, bucketName }: { slug: string; page: FullPage; setting: EdgeConfig; bucketName: string }) => {
   const CmspagePermission = withPermission(CmsPage);
 
-  return <CmspagePermission page={page} slug={slug} bucketName={bucketName} />;
+  return <CmspagePermission page={page} slug={slug} bucketName={bucketName} setting={setting} />;
 };
 
 export default appPage;
@@ -115,6 +118,8 @@ appPage.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, appPage.messages);
   const { slug } = context.query;
+
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   const page = await prisma.page.findFirst({
     where: {
@@ -159,6 +164,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       slug,
       bucketName: env.GCS_BUCKET_NAME,
       page: {

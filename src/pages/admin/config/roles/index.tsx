@@ -4,6 +4,8 @@ import { type ReactElement } from "react";
 import Layout from "@/layout";
 import ListRole from "@/components/role/ListRole";
 import { GUARDS, LAYOUT } from "@/constants";
+import { env } from "@/env.mjs";
+import { get } from "@vercel/edge-config";
 
 function Page() {
   return <ListRole/>
@@ -19,10 +21,11 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

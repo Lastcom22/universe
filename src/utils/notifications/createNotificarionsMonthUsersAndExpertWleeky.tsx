@@ -188,7 +188,8 @@ const CreateNotificationMonth = async ({
 
   const notification = await tx.notification.findFirst({
     where: {
-      code: codeNotification
+      code: codeNotification,
+      active: true
     },
     include: { info: true }
   });
