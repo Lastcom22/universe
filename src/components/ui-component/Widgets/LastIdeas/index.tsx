@@ -5,8 +5,9 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Button from '../../Button';
 import { useRouter } from 'next/router';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const LastIdeas = ({}: { widget: { type: string; content: unknown } }) => {
+const LastIdeas = ({settings}: {settings: EdgeConfig; widget: { type: string; content: unknown } }) => {
   const t = useTranslations('Home');
   const router = useRouter();
   const { data } = api.ideas.getAll.useQuery({
@@ -27,7 +28,7 @@ const LastIdeas = ({}: { widget: { type: string; content: unknown } }) => {
       <h2 className="mb-9 border-b pb-5">{t('last_ideas_header')}</h2>
       <div className="grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0">
         {data[0].map((idea) => {
-          return <IdeaComponent key={`idea-${idea.id}`} idea={idea} />;
+          return <IdeaComponent key={`idea-${idea.id}`} idea={idea} settings={settings}/>;
         })}
       </div>
       {data && (

@@ -27,15 +27,18 @@ import { type contentTypeCardWidget } from '@/components/ui-component/Admin/CMS/
 import CardWidgetViewItem from '@/components/ui-component/Admin/CMS/CardWidget/view';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 
 const EditPage = ({
   id,
+  setting,
   widgetId,
   widget,
   langs
 }: {
   id: string;
+  setting: EdgeConfig;
   widgetId: string;
   widget: PageToWidget & { widget: Widget };
   langs: Language[];
@@ -51,7 +54,7 @@ const EditPage = ({
   ): ReactNode => {
     const options: { [key: string]: ReactNode } = {
       slideVideo: <SlideVideoWidget content={widget.content as SlideVideoContent} langs={langs} updateFn={updateFn} />,
-      spotlight: <SpotlightWidget content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
+      spotlight: <SpotlightWidget setting={setting} content={widget.content as { ids: AutocompleteInput[] }} updateFn={updateFn} />,
       contests: <ContestsWidget content={widget.content as dataContestWidget} updateFn={updateFn} />,
       HTML: <HTMLWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,
       htmlfullwidth: <HtmlFullWidthWidget content={widget.content as HTMLContent} langs={langs} updateFn={updateFn} />,

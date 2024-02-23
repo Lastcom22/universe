@@ -59,9 +59,10 @@ export type FullPage = Page & {
 const CmsPage = ({
   slug,
   page,
+  setting,
   bucketName,
   checkPermission
-}: { slug: string; page: FullPage; bucketName: string } & WithPermissionProps) => {
+}: { slug: string; page: FullPage; setting: EdgeConfig; bucketName: string } & WithPermissionProps) => {
   const isAllowed = checkPermission('create_page');
 
   const handleOpenNewWindow = () => {
@@ -91,19 +92,19 @@ const CmsPage = ({
       )}
       <div className="pb-1">
         {page.type === 'REPOSITORY' && <RepositoryView slug={slug} bucketName={bucketName} categories={page.categories} page={page} />}
-        {page.type === 'PAGE' && <Widgets slug={slug} />}
+        {page.type === 'PAGE' && <Widgets slug={slug} settings={setting}/>}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName} />}
-        <div className="bg-white">{page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} />}</div>
+        <div className="bg-white">{page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} settings={setting} />}</div>
       </div>
     </div>
   );
 };
 
-const appPage = ({ slug, page, bucketName }: { slug: string; page: FullPage; bucketName: string }) => {
+const appPage = ({ slug, page, setting, bucketName }: { slug: string; page: FullPage; setting: EdgeConfig; bucketName: string }) => {
   const CmspagePermission = withPermission(CmsPage);
 
-  return <CmspagePermission page={page} slug={slug} bucketName={bucketName} />;
+  return <CmspagePermission page={page} slug={slug} bucketName={bucketName} setting={setting} />;
 };
 
 export default appPage;

@@ -8,8 +8,7 @@ import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/cli
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useSession } from 'next-auth/react';
 import userHasPermission from '@/menu-items/cms-menu-permissionUtils';
-import { SettingsEdge } from '@/utils/config/configs';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type FullMenuContent = CmsMenuItemTranslations & {
   lang: Language;
@@ -39,15 +38,14 @@ export const formatMenuItems = (menuList: (CmsMenuItem & { children?: CmsMenuIte
     }
   ];
 };
-const MenuList = ({ variant }: { variant?: MenuListVariant }) => {
+const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: EdgeConfig }) => {
   const { data: menuList, isLoading } = api.cmsMenuItem.getAllMenuItems.useQuery();
-  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const translate = useLocalizeOrDefault();
   const { data: sessionData } = useSession();
   const userRole = sessionData?.user.role?.name;
 
   const roomDisabled = settings?.rooms.disabled === 'true';
-  if (isLoading || !roomDisabled) return <Loader />;
+  if (isLoading) return <Loader />;
 
   const filteredMenu = variant
     ? menuItems[variant].map((menuItem) => {

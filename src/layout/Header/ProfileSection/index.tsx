@@ -112,15 +112,6 @@ const ProfileSection = () => {
                               }
                             />
                           </ListItemButton>
-                          <ListItemButton>
-                            <ListItemText
-                              primary={
-                                <Link href={`/metabo`}>
-                                  <Typography variant="body2">{t('ProfileSection.metabo')}</Typography>
-                                </Link>
-                              }
-                            />
-                          </ListItemButton>
                         </>
                       )}
 

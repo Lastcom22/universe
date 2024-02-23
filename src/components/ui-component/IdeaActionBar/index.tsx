@@ -16,14 +16,16 @@ import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
 import type { Session } from 'next-auth';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const SendToUser = env.NEXT_PUBLIC_CONFIG_SEND_TO_FRIEND;
-const ALLOW_AUTOVOTES = env.NEXT_PUBLIC_CONFIG_ALLOW_AUTOVOTES === 'true';
 
-const IdeaActionBar = ({ idea, session, sendNotifications }: { idea: IdeaView; session: Session } & WithNotificationProps) => {
+const IdeaActionBar = ({ idea, settings, session, sendNotifications }: { idea: IdeaView; settings: EdgeConfig; session: Session } & WithNotificationProps) => {
   const router = useRouter();
   const user = session.user;
+
+  const ALLOW_AUTOVOTES = settings.votes.allow_autovotes === 'true';
+
+  const SendToUser = settings.features_activation.send_to_friend === 'true';
 
   const ideaCreatedByCurrentUser = idea.createdById === user.id;
 

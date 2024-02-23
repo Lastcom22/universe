@@ -10,6 +10,7 @@ import { Divider } from '@mui/material';
 import { useRouter } from 'next/router';
 import Button from '../../Button';
 import useUserLanguage from '@/hooks/useUserLanguage';
+import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 
 export interface UserCardProps {
@@ -19,7 +20,7 @@ export interface UserCardProps {
   };
 }
 
-const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.JsonValue } }) => {
+const RankingWidget = ({ widget, settings }: { widget: { type: string; content: Prisma.JsonValue }; settings: EdgeConfig }) => {
   const locale = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
   const langUser = useUserLanguage();
   const widgetContent = widget.content as { [key: string]: { title: string; desc: string } };
@@ -48,14 +49,14 @@ const RankingWidget = ({ widget }: { widget: { type: string; content: Prisma.Jso
           ? ranking?.map((users) => (
               <div key={users.user.id} className="my-2 sm:w-1/4 w-full">
                 <div className='w-11/12'>
-                <UserCard key={`user-${users.id}`} user={users.user} />
+                <UserCard key={`user-${users.id}`} user={users.user} setting={settings} />
                 </div>
               </div>
             ))
           : user?.slice(0, 10).map((users) => (
               <div key={users.id} className="my-2 sm:w-1/4 w-full">
                 <div className='w-11/12'>
-                <UserCard key={`user-${users.id}`} user={users} />
+                <UserCard key={`user-${users.id}`} user={users} setting={settings}/>
                 </div>
               </div>
             ))}

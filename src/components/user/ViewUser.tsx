@@ -26,7 +26,6 @@ import React from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
-import { env } from '@/env.mjs';
 import {type EdgeConfig } from '@/types/edge_config';
 
 export type FullUser = User & {
@@ -42,12 +41,11 @@ export type FullUser = User & {
   AbuseReport: (AbuseReport & { Complaints: Complaints[] })[];
 };
 
-const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
-
 
 const ViewUser = ({ user, isLoading, setting }: { user: FullUser; isLoading?: boolean; setting: EdgeConfig }) => {
   const t = useTranslations('ViewUser');
   const { data: session } = useSession();
+  const ComplaintsForUser = setting.features_activation.abuse_reports === 'true';
 
   const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea);
   const draftIdeas = user.ideas.filter((idea) => idea.state === 'DRAFT');
@@ -67,7 +65,7 @@ const ViewUser = ({ user, isLoading, setting }: { user: FullUser; isLoading?: bo
         <FlashMessage open severity="warning" title={t('reportAbuse')} />
       )}
       <div>
-        <div>{user && <UserInfo user={user} />}</div>
+        <div>{user && <UserInfo user={user} settings={setting} />}</div>
         {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
         <div className="mt-5">{user && <UserStats user={user} />}</div>
         {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && ComplaintsForUser && (

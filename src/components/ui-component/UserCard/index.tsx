@@ -7,18 +7,21 @@ import React, { useState } from 'react';
 import { api } from '@/utils/api';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export interface UserCardProps {
   user: User & {
     ideas: Idea[];
     details: UserDetails | null;
   };
+  setting: EdgeConfig;
 }
 
-const showCity = env.NEXT_PUBLIC_CONFIG_SHOW_LOCATIONS === 'true';
 
-const UserCard = ({ user }: UserCardProps) => {
+const UserCard = ({ user, setting }: UserCardProps) => {
+
+  const showCity = setting.listings.show_locations === 'true';
+
   const t = useTranslations('ListUser');
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
   const { data: cities } = showCity ? api.cities.getCityById.useQuery(user.details?.id ?? '') : {data: null};

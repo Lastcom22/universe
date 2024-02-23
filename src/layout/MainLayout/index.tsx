@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import Header from '@/layout/Header';
 import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
@@ -15,15 +16,14 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import React from 'react';
 import { env } from '@/env.mjs';
-import { SettingsEdge } from '@/utils/config/configs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const Widgets = lazy(() => import('@/components/widgets'));
 
-const MenuPage = ({}: { withCmsMenu?: boolean }) => {
+const MenuPage = ({settings}: { settings: EdgeConfig; withCmsMenu?: boolean }) => {
   const t = useTranslations('Header.menu');
   const router = useRouter();
 
-  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const roomDisabled = settings?.rooms.disabled === 'true';
 
   if(!roomDisabled) return <Loader />
@@ -65,14 +65,17 @@ const MainLayout = ({
   children,
   widgets,
   withMenu,
+  settings,
   withCmsMenu
 }: {
   children: ReactNode;
+  settings: EdgeConfig;
   widgets?: boolean;
   withMenu?: boolean;
   withCmsMenu?: boolean;
 }) => {
   const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
+
   return (
     <>
       <Head>
@@ -91,15 +94,15 @@ const MainLayout = ({
           sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
         >
           <Toolbar sx={{ p: '10px' }}>
-            <Header />
+            <Header settings={settings} />
           </Toolbar>
         </AppBar>
         <div className="fixed z-20 w-full sm:ideation-top max-sm:bottom-0 sm:mb-10">
-          {withMenu && <MenuPage withCmsMenu={withCmsMenu} />}
+          {withMenu && <MenuPage withCmsMenu={withCmsMenu} settings={settings} />}
         </div>
         {widgets && (
           <Suspense fallback={<Loader />}>
-            <Widgets />
+            <Widgets settings={settings} />
           </Suspense>
         )}
         {!widgets && (
@@ -113,7 +116,7 @@ const MainLayout = ({
         )}
       </div>
       <div>
-        <Footer />
+        <Footer settings={settings}/>
       </div>
     </>
   );

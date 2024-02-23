@@ -12,15 +12,16 @@ import { faCertificate, faCopy, faArrowRight, faComment, faThumbsUp, faRightLeft
 import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
 import CardSummaryIdeas from '@/components/ui-component/CardSummaryIdeas';
 import Button from '@/components/ui-component/Button';
-import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
+import withPermission from '@/hof/withPermission';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import { Typography } from '@mui/material';
 import ListIdeas from '../idea/ideaExpert';
 import FlashMessage from '@/utils/flash-messages/messages';
 import CardEvaluate from '../ui-component/CardSummaryIdeas/CardEvaluate';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ExpertArea = ({}: WithPermissionProps) => {
+const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
   const t = useTranslations('ExpertArea');
 
   const router = useRouter();
@@ -192,7 +193,7 @@ const ExpertArea = ({}: WithPermissionProps) => {
           </div>
           <div className="my-6 rounded-lg border-solid p-4">
             <FlashMessage open={true} severity="info" title={t('flashMessageExpert')} />
-            <ListIdeas expert={true} />
+            <ListIdeas expert={true} setting={setting}/>
           </div>
         </>
       )}

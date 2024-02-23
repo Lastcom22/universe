@@ -5,9 +5,10 @@ import Layout from "@/layout";
 import ExpertArea from "@/components/profile/expertArea";
 import { env } from "@/env.mjs";
 import { get } from "@vercel/edge-config";
+import { type EdgeConfig } from "@/types/edge_config";
 
-function Page() {
-  return <ExpertArea />
+function Page({ setting }: { setting: EdgeConfig }) {
+  return <ExpertArea setting={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

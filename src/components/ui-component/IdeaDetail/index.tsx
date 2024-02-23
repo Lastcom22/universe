@@ -11,15 +11,16 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
 import ExtraFieldView from '../ViewIdeaExtraField';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
 
-const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeId?: string } & WithLanguageProps) => {
+const IdeaDetail = ({ idea, userMeId, settings, getLanguageId }: { idea: IdeaView; userMeId?: string; settings: EdgeConfig } & WithLanguageProps) => {
   const t = useTranslations('IdeaDetail');
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
   const constet = idea.ideaToContest[0]?.contest;
   const langId = getLanguageId();
+
+  const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
 
 
   const [hovered, setHovered] = useState<number | null>(null);

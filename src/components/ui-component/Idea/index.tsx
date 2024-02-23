@@ -37,7 +37,7 @@ import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import NameWithInitialAuthors from '../ImageTextComp/AuthorsMax';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type IdeaView = Idea & {
   ideaInfo: IdeaToLanguage[];
@@ -71,12 +71,14 @@ export interface IdeaProps {
   numComments?: number;
   winner?: boolean;
   fullWidth?: boolean;
+  settings?: EdgeConfig;
 }
 
-const ALLOW_AUTOVOTES = env.NEXT_PUBLIC_CONFIG_ALLOW_AUTOVOTES === 'true';
-
-const IdeaComponent = ({ idea, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
+const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
   const router = useRouter();
+
+  const ALLOW_AUTOVOTES = settings?.votes.allow_autovotes === 'true';
+
 
   const { data } = useSession();
   const user = data?.user;

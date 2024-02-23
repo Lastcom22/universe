@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import IdeaComponent from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
 import { type WidgetType } from '@/components/widgets';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export interface FeaturedContent {
   ids: {
@@ -10,7 +11,7 @@ export interface FeaturedContent {
   }[]
 }
 
-const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedContent } }) => {
+const FeaturedIdeas = ({ widget, setting }: { widget: WidgetType & { content: FeaturedContent }; setting: EdgeConfig }) => {
   const t = useTranslations('Home');
 
   const { data } = api.ideas.getAll.useQuery({
@@ -30,7 +31,7 @@ const FeaturedIdeas = ({ widget }: { widget: WidgetType & { content: FeaturedCon
       <h2 className="mb-5 border-b pb-5">{t('featured_ideas_header')}</h2>
       <div className={`${total === 1 ? 'grid w-full grid-cols-1 gap-x-4 gap-y-12': 'grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0' }`}>
         {ideas.map((idea) => {
-          return <IdeaComponent fullWidth={total === 1} key={`idea-${idea.id}`} idea={idea} />;
+          return <IdeaComponent fullWidth={total === 1} key={`idea-${idea.id}`} idea={idea} settings={setting}/>;
         })}
       </div>
     </div>

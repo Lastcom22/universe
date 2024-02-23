@@ -16,6 +16,7 @@ import { useSession } from 'next-auth/react';
 import Advice from '../ui-component/Advice';
 import { useMemo, useState } from 'react';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type RoomProps = Room & {
   ideas: IdeaView[];
@@ -24,7 +25,7 @@ export type RoomProps = Room & {
   roomInfo: RoomToLanguage[];
 };
 
-const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
+const ViewRoom = ({ settings, toggleToast, getLanguageId, checkPermission }: {settings: EdgeConfig } & WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('ViewRoom');
   const { data: userSession } = useSession();
@@ -91,7 +92,7 @@ const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarP
           <div className="my-6">
             <h2>{t('sidebar.ideas')}</h2>
             {roomData.ideas.length > 0 ? (
-              <SearchList filteredIdeas={roomData.ideas} />
+              <SearchList filteredIdeas={roomData.ideas} settings={settings}/>
             ) : (
               <Advice
                 parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5"

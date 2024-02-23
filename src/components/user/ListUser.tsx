@@ -11,7 +11,7 @@ import Pagination from '@/components/ui-component/Pagination';
 import { useState } from 'react';
 import React from 'react';
 import ChipFilter from '../ui-component/ChipFilter';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type filterDate = {
   createdByIdea?: {
@@ -25,9 +25,11 @@ type filterDate = {
   };
 };
 
-const userPerPage = env.NEXT_PUBLIC_CONFIG_USER_PER_PAGE;
 
-const ListUser = () => {
+
+const ListUser = ({ settings }: { settings: EdgeConfig }) => {
+  const userPerPage = settings.listings.users_per_page;
+
   const t = useTranslations('ListUser');
   const router = useRouter();
 
@@ -109,7 +111,7 @@ const ListUser = () => {
 
   return (
     <>
-      <div className="sm:ideation-top sm:fixed inset-x-0 z-10 sm:mt-14 w-full sm:bg-neutral-200">
+      <div className="inset-x-0 z-10 w-full sm:ideation-top sm:fixed sm:mt-14 sm:bg-neutral-200">
         <div className="w-10/12 p-2">
           <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
@@ -139,13 +141,7 @@ const ListUser = () => {
         <Collapse in={openType} timeout="auto" className="rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-5px]">
           <div className="flex flex-wrap justify-center p-4 ">
             <div className="mb-2 mr-2">
-
-            <ChipFilter
-                  active={filterType}
-                  label={t('filters.innovative')}
-                  onDelete={onchangeInn}
-                  onClick={onchangeInn}
-                />
+              <ChipFilter active={filterType} label={t('filters.innovative')} onDelete={onchangeInn} onClick={onchangeInn} />
             </div>
           </div>
         </Collapse>
@@ -154,7 +150,7 @@ const ListUser = () => {
         <h3 className="mb-4 sm:mt-16">{t('users')}</h3>
         <div className="grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
           {users?.map((user) => {
-            return <UserCard key={`user-${user.id}`} user={user} />;
+            return <UserCard key={`user-${user.id}`} user={user} setting={settings} />;
           })}
         </div>
         <div className="mt-5 flex justify-end">

@@ -8,8 +8,8 @@ import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 
-const sign_up = ({ settings }: {settings: EdgeConfig}) => {
-  return <Register settings={settings.login} />;
+const sign_up = ({ setting }: {setting: EdgeConfig}) => {
+  return <Register settings={setting.login} />;
 };
 
 sign_up.getLayout = function getLayout(page: ReactElement) {
@@ -22,12 +22,12 @@ export default sign_up;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, sign_up.messages);
-  const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   return {
     props: {
       messages,
-      settings: settings
+      setting
     }
   };
 }

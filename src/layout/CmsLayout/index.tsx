@@ -3,8 +3,9 @@ import Head from 'next/head';
 import { type ReactNode } from 'react';
 import Header from './Header';
 import { env } from '@/env.mjs';
+import {type EdgeConfig } from '@/types/edge_config';
 
-const CmsLayout = ({ children }: { children: ReactNode }) => {
+const CmsLayout = ({ children, settings }: { children: ReactNode; settings: EdgeConfig }) => {
   return (
     <>
       <Head>
@@ -14,7 +15,7 @@ const CmsLayout = ({ children }: { children: ReactNode }) => {
       <div className="m-auto w-full bg-body">
         <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-blue-500 text-white" elevation={0}>
           <Toolbar>
-            <Header />
+            <Header settings={settings}/>
           </Toolbar>
         </AppBar>
         <main className="flex min-h-screen flex-col items-center bg-background mt-10">

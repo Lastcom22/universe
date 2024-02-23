@@ -16,13 +16,11 @@ import FormCommentContribution from '@/components/ui-component/IdeaComment/formC
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import ViewCommentExpert from '../CommentView/commentExpert';
 import { useRouter } from 'next/router';
-import { SettingsEdge } from '@/utils/config/configs';
-import { env } from '@/env.mjs';
-import Loader from '../Loader';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const TAKE = 3;
 
-const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotificationProps) => {
+const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; settings: EdgeConfig } & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
   const [value, setValue] = useState('1');
   const router = useRouter();
@@ -42,8 +40,6 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   const user = data?.user;
   const contributionFormRef = useRef<HTMLFormElement>(null);
   const commentFormRef = useRef<HTMLFormElement>(null);
-
-  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
   const {data: contributions, isLoading: isLoadingContribitions} = api.comment.getContributions.useQuery({ ideaId: idea.id });
@@ -123,8 +119,6 @@ const IdeaComment = ({ idea, sendNotifications }: { idea: IdeaView } & WithNotif
   };
 
   const countComments = idea.lifeCycleHistoric.filter((item) => item.comment).length;
-
-  if(!settings) return <Loader />
 
   return (
     <>

@@ -60,7 +60,7 @@ type IdeaProps = {
 
 interface Props {
   expert?: boolean;
-  settings?: EdgeConfig;
+  settings: EdgeConfig;
   loading: boolean;
   details: IdeaProps[] | undefined;
   appliedFilters: IdeaWhereInput[];
@@ -164,7 +164,7 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
 
   return (
     <>
-      {!expert && <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} settings={settings!} />}
+      {!expert && <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} settings={settings} />}
       <div>
         <div className="my-8 grid grid-cols-4 max-sm:grid-cols-1">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
@@ -216,7 +216,7 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
         </Collapse>
         {loading && <>...</>}
         {!loading && filteredIdeas && filteredIdeas.length > 0 ? (
-          <SearchList filteredIdeas={filteredIdeas} />
+          <SearchList filteredIdeas={filteredIdeas} settings={settings}/>
         ) : (
           <Advice
             parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"

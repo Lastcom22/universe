@@ -10,18 +10,21 @@ import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 interface UserInfoProps {
   user: User & {
     details: UserDetails;
     followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
   };
+  settings: EdgeConfig
 }
 
-const showLocation = env.NEXT_PUBLIC_CONFIG_SHOW_LOCATIONS === 'true';
 
-const UserInfo = ({ user }: UserInfoProps) => {
+const UserInfo = ({ user, settings }: UserInfoProps) => {
+
+  const showLocation = settings.listings.show_locations === 'true';
+
   const { data: cities } = showLocation ? api.cities.getCityById.useQuery(user?.details?.id ?? '') : {data: null};
 
   const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });

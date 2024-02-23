@@ -12,11 +12,11 @@ import {type EdgeConfig } from "@/types/edge_config";
 
 type LoginProps = {
   providers: Provider[];
-  settings: EdgeConfig;
+  setting: EdgeConfig;
 };
 
-const Login = ({ providers, settings }: LoginProps) => {
-  return <LoginComponent providers={providers} settings={settings.login} />;
+const Login = ({ providers, setting }: LoginProps) => {
+  return <LoginComponent providers={providers} settings={setting.login} />;
 };
 
 
@@ -32,13 +32,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Login.messages);
   const providers = await getProviders()
 
-  const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   
   return {
     props: {
       messages,
       providers,
-      settings: settings
+      setting
     }
   };
 }

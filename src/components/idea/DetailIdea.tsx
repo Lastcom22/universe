@@ -18,17 +18,14 @@ import NotAuthorized from '../ui-component/NotAuthorized';
 import { RoleName } from '@prisma/client';
 import CommentsPublicSeccion from '../ui-component/IdeaComment/publicComments';
 import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
-import { SettingsEdge } from '@/utils/config/configs';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const DetailIdea = () => {
+const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
   const t = useTranslations('DetailIdea');
   const router = useRouter();
   const { data } = useSession();
   const user = data?.user;
   const userAdmin = user?.role?.name === RoleName.ADMIN;
-  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
-
 
   const { data: userMe } = api.users.me.useQuery();
 
@@ -52,7 +49,7 @@ const DetailIdea = () => {
     }
   }, []);
 
-  if (isLoading || !settings) {
+  if (isLoading) {
     return <Loader />;
   }
   if (!ideaData) {
@@ -93,11 +90,11 @@ const DetailIdea = () => {
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />
         <div className="mb-24 flex flex-col sm:flex-row">
-          <IdeaDetail idea={ideaData} userMeId={user?.id} />
-          <SidebarIdeaDetail idea={ideaData} />
+          <IdeaDetail idea={ideaData} userMeId={user?.id} settings={setting}/>
+          <SidebarIdeaDetail idea={ideaData}  settings={setting}/>
         </div>
         {
-          user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors, settings.evaluation_idea) && (
+          user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors, setting.evaluation_idea) && (
             <div className="mt-2">
             <IdeaEvaluations idea={ideaData} />
           </div>
@@ -105,14 +102,14 @@ const DetailIdea = () => {
         }
         {user ? (
           <div>
-            <IdeaComment idea={ideaData} />
+            <IdeaComment idea={ideaData} settings={setting}/>
           </div>
         ) : (
           <CommentsPublicSeccion ideaId={ideaData.id} />
         )}
 
         <div>
-          <ViewSimilarsIdeas id={ideaData.id} />
+          <ViewSimilarsIdeas id={ideaData.id} settings={setting} />
         </div>
       </div>
     </>

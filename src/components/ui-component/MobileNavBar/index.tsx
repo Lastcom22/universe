@@ -19,15 +19,12 @@ import { type FullMenuContent, formatMenuItems } from '@/layout/Header/MenuList'
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useSession } from 'next-auth/react';
-import { SettingsEdge } from '@/utils/config/configs';
-import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function MobileNavBar({ unauthorized }: { unauthorized?: boolean }) {
+function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; settings: EdgeConfig }) {
   const t = useTranslations('Header.menu');
 
   const { data: session } = useSession();
-
-  const settings = SettingsEdge(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const user = session?.user;
 

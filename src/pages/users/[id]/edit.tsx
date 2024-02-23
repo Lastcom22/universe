@@ -48,9 +48,9 @@ const Tab = ({
   );
 };
 
-const Edit = ({settings}: {settings: EdgeConfig}) => {
+const Edit = ({ setting }: { setting: EdgeConfig }) => {
 
-  const multilanguage = settings.features_activation.multilanguage === 'true';
+  const multilanguage = setting.features_activation.multilanguage === 'true';
 
   const t = useTranslations('Edit');
   const [section, setSection] = useState<sections>('account');
@@ -59,7 +59,6 @@ const Edit = ({settings}: {settings: EdgeConfig}) => {
   const { data: session } = useSession();
 
   const { data: userData, isLoading, error } = api.users.get.useQuery({ id: session?.user.id! });
-
 
   if (error) {
     router.push('/notFound').catch((err) => console.error(err));
@@ -72,23 +71,19 @@ const Edit = ({settings}: {settings: EdgeConfig}) => {
   return (
     <>
       <div className="flex justify-center">
-        <div className="w-full sm:w-1/2 rounded shadow-md bg-white border p-5">
+        <div className="w-full rounded border bg-white p-5 shadow-md sm:w-1/2">
           <ul className="mb-5 flex list-none">
             <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
-            {!userData?.isSSO && <Tab label={t("password")} onClick={setSection} section={section} sectionTarget={'password'} />}
-            <Tab label={t("profile")} onClick={setSection} section={section} sectionTarget={'profile'} />
-          {
-           multilanguage && (
-            <Tab label={t("language")} onClick={setSection} section={section} sectionTarget={'language'} />
-           )
-          }
+            {!userData?.isSSO && <Tab label={t('password')} onClick={setSection} section={section} sectionTarget={'password'} />}
+            <Tab label={t('profile')} onClick={setSection} section={section} sectionTarget={'profile'} />
+            {multilanguage && <Tab label={t('language')} onClick={setSection} section={section} sectionTarget={'language'} />}
           </ul>
           <div className="w-full">
             <Suspense>
-              {section === 'account' && <AccountSettings user={userData} settings={settings}/>}
+              {section === 'account' && <AccountSettings user={userData} settings={setting} />}
               {section === 'profile' && <ProfileConfig user={userData} />}
               {section === 'language' && <LanguageSelector user={userData} />}
-              {section === 'password' && <ChangePassword user={userData} /> }
+              {section === 'password' && <ChangePassword user={userData} />}
             </Suspense>
           </div>
         </div>
@@ -107,12 +102,12 @@ export default Edit;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Edit.messages);
-  const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   return {
     props: {
       messages,
-      settings
+      setting
     }
   };
 }

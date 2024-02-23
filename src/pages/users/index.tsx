@@ -10,9 +10,10 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import ListUser from '@/components/user/ListUser';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function Page() {
-    return <ListUser />
+function Page({ setting }: {setting: EdgeConfig}) {
+  return <ListUser settings={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

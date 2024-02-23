@@ -23,13 +23,14 @@ interface Props {
   userId?: string;
   settings: EdgeConfig;
 }
-
-const ComplaintsForUser = env.NEXT_PUBLIC_CONFIG_CONPLAINTS_ENABLED_FOR_USERS === 'true';
-const configTranslations = env.NEXT_PUBLIC_CONFIG_GOOGLE_TRANSLATIONS === 'true';
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
 const ContributionView = ({ comment, userId, settings }: Props) => {
-  const langDefault = settings.features_activation.language_default;
 
+  const configTranslations = settings.features_activation.google_translations === 'true';
+
+  const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
+  
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComment');
   const router = useRouter();
@@ -90,7 +91,7 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
         .catch((err) => console.log(err));
     }
    
-  }, [LangUser, comment.body]);
+  }, [LangUser, comment.body, configTranslations]);
 
   const asynTranslations = () => {
     setIsLoadingTranslations(true);

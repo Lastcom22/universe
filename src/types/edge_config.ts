@@ -14,17 +14,21 @@ export type EdgeConfig = {
   };
   features_activation: {
     multilanguage: string;
-    language_default: string;
     abuse_reports: string;
     send_to_friend: string;
     google_translations: string;
   };
   votes: {
-    allow_votes: string;
+    allow_autovotes: string;
   };
   listings: {
     ideas_per_page: string;
     users_per_page: string;
     show_locations: string;
   };
+  profile: {
+    readonly_login_field_on_profile: string,
+    readonly_name_and_last_name_profile: string,
+    readonly_location_on_profile: string
+  }
 };

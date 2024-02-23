@@ -111,10 +111,10 @@ const UserTabs = ({setting, user, subscriptionIdeas, draftIdeas }: {setting: Edg
 
       <div className="w-full">
         <Suspense>
-          {section === Sections.ideas && <SearchList filteredIdeas={user.ideas.filter((x) => x.state === 'PUBLISHED') as IdeaView[]} />}
+          {section === Sections.ideas && <SearchList settings={setting} filteredIdeas={user.ideas.filter((x) => x.state === 'PUBLISHED') as IdeaView[]} />}
           {section === Sections.rooms && <RoomListOfCards rooms={user.rooms} />}
-          {section === Sections.fav && <SearchList filteredIdeas={subscriptionIdeas as IdeaView[]} />}
-          {section === Sections.draft && <SearchList filteredIdeas={draftIdeas as IdeaView[]} />}
+          {section === Sections.fav && <SearchList settings={setting} filteredIdeas={subscriptionIdeas as IdeaView[]} />}
+          {section === Sections.draft && <SearchList settings={setting} filteredIdeas={draftIdeas as IdeaView[]} />}
           {section === Sections.comments &&
             user?.Comment.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} settings={setting} />)}
           {section === Sections.follow && (
@@ -128,7 +128,7 @@ const UserTabs = ({setting, user, subscriptionIdeas, draftIdeas }: {setting: Edg
                 <div className="flex flex-wrap max-sm:flex-col">
                   {followers?.map((follower) => (
                     <div key={follower.id} className="w-1/4 max-sm:w-full">
-                      <UserCard key={`user-${follower.id}`} user={follower} />
+                      <UserCard key={`user-${follower.id}`} user={follower} setting={setting} />
                     </div>
                   ))}
                 </div>
@@ -143,7 +143,7 @@ const UserTabs = ({setting, user, subscriptionIdeas, draftIdeas }: {setting: Edg
                 <div className="flex flex-wrap max-sm:flex-col">
                   {following?.map((follow) => (
                     <div key={follow.id} className="w-1/4 max-sm:w-full">
-                      <UserCard key={`user-${follow.id}`} user={follow} />
+                      <UserCard key={`user-${follow.id}`} user={follow} setting={setting} />
                     </div>
                   ))}
                 </div>

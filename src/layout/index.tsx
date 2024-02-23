@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { GUARDS, LAYOUT, type Props } from '@/constants';
 import AdminGuard from '@/utils/route-guard/AdminGuard';
@@ -10,10 +11,10 @@ import BackofficeGuard from '@/utils/route-guard/BackofficeGuard';
 import CmsGuard from '@/utils/route-guard/CmsGuard';
 import { type ReactElement } from 'react';
 import CookieConsentComponent from '@/components/ui-component/CookieConsentComponent';
-import MetaboLayout from './MetaboLayout';
 import AnalyticsLayout from './AnalyticsLayout';
 import DashboardGuard from '@/utils/route-guard/DashboardGuard';
 import ExpertGuard from '@/utils/route-guard/ExpertGuard';
+import {type EdgeConfig } from '@/types/edge_config';
 
 const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
   return <>{children}</>
@@ -35,43 +36,39 @@ const getGuard = (guard: string) => {
 export default function Layout({ variant = LAYOUT.main, requiredUser = false, children, guard = GUARDS.AUTH }: Props) {
 
   const GuardComponent = getGuard(guard)
+  const settings = children.props.setting as EdgeConfig;
 
   const layouts = {
     [LAYOUT.minimal]: (
       <AuthGuard>
-        <MinimalLayout>{children}</MinimalLayout>
+        <MinimalLayout settings={settings}>{children}</MinimalLayout>
       </AuthGuard>
     ),
     [LAYOUT.noauth]: (
       <GuestGuard>
-        <MinimalLayout unauthorized>{children}<CookieConsentComponent/></MinimalLayout>
+        <MinimalLayout settings={settings} unauthorized>{children}<CookieConsentComponent/></MinimalLayout>
       </GuestGuard>
     ),
     [LAYOUT.main]: (
-      <AuthGuard requiredUser={requiredUser}>
-        <MainLayout withMenu withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
+      <AuthGuard requiredUser={requiredUser} settings={settings}>
+        <MainLayout settings={settings} withMenu withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.withoutMenu]: (
       <AuthGuard>
-        <MainLayout withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
+        <MainLayout settings={settings} withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.widgets]: (
       <AuthGuard>
-        <MainLayout widgets>{children}<CookieConsentComponent/></MainLayout>
+        <MainLayout settings={settings} widgets>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.cms]: (
       <GuardComponent>
-        <CmsLayout>{children}<CookieConsentComponent/></CmsLayout>
+        <CmsLayout settings={settings}>{children}<CookieConsentComponent/></CmsLayout>
       </GuardComponent>
     ),
-    [LAYOUT.metabo]: (
-      <GuardComponent>
-        <MetaboLayout>{children}<CookieConsentComponent/></MetaboLayout>
-       </GuardComponent>
-        ),
     [LAYOUT.analytics]: (
       <GuardComponent>
         <AnalyticsLayout>{children}<CookieConsentComponent/></AnalyticsLayout>

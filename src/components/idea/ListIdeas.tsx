@@ -5,7 +5,6 @@ import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
-import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
@@ -67,9 +66,10 @@ export type FilterType = {
     };
   }[];
 };
-const ideasPerPage = env.NEXT_PUBLIC_CONFIG_IDEAS_PER_PAGE;
 
-const ListIdeas = ({settings}: {settings: EdgeConfig}) => {
+const ListIdeas = ({ settings }: { settings: EdgeConfig }) => {
+  const ideasPerPage = settings.listings.ideas_per_page;
+
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({
@@ -104,51 +104,50 @@ const ListIdeas = ({settings}: {settings: EdgeConfig}) => {
           handleFilterChange={setFilters}
           handleSortChange={handleSortChange}
         />
-        <div className='my-10'>
-        <Pagination
-          viewing={viewing > totalIdeas ? totalIdeas : viewing}
-          total={totalIdeas}
-          elementsPerPage={elementsPerPage}
-          currentPage={currentPage}
-          isFirst={currentPage === 0}
-          isLast={(currentPage + 1) * elementsPerPage >= totalIdeas}
-          goToPage={(pageNum: number) => () => {
-            router.query.page = pageNum.toString();
-            void router.push(router);
-            setCurrentPage(pageNum);
-          }}
-          prevPage={() =>
-            setCurrentPage((prev) => {
-              const tmp = prev - 1;
-              const page = tmp < 0 ? 0 : tmp;
+        <div className="my-10">
+          <Pagination
+            viewing={viewing > totalIdeas ? totalIdeas : viewing}
+            total={totalIdeas}
+            elementsPerPage={elementsPerPage}
+            currentPage={currentPage}
+            isFirst={currentPage === 0}
+            isLast={(currentPage + 1) * elementsPerPage >= totalIdeas}
+            goToPage={(pageNum: number) => () => {
+              router.query.page = pageNum.toString();
+              void router.push(router);
+              setCurrentPage(pageNum);
+            }}
+            prevPage={() =>
+              setCurrentPage((prev) => {
+                const tmp = prev - 1;
+                const page = tmp < 0 ? 0 : tmp;
+                router.query.page = page.toString();
+                void router.push(router);
+                return page;
+              })
+            }
+            nextPage={() =>
+              setCurrentPage((prev) => {
+                const tmp = prev + 1;
+                const page = tmp * elementsPerPage > totalIdeas ? totalIdeas / elementsPerPage - 1 : tmp;
+                router.query.page = page.toString();
+                void router.push(router);
+                return page;
+              })
+            }
+            firstPage={() => {
+              router.query.page = '0';
+              void router.push(router);
+              setCurrentPage(0);
+            }}
+            lastPage={() => {
+              const page = Math.ceil(totalIdeas / elementsPerPage) - 1;
               router.query.page = page.toString();
               void router.push(router);
-              return page;
-            })
-          }
-          nextPage={() =>
-            setCurrentPage((prev) => {
-              const tmp = prev + 1;
-              const page = tmp * elementsPerPage > totalIdeas ? totalIdeas / elementsPerPage - 1 : tmp;
-              router.query.page = page.toString();
-              void router.push(router);
-              return page;
-            })
-          }
-          firstPage={() => {
-            router.query.page = '0';
-            void router.push(router);
-            setCurrentPage(0);
-          }}
-          lastPage={() => {
-            const page = Math.ceil(totalIdeas / elementsPerPage) - 1;
-            router.query.page = page.toString();
-            void router.push(router);
-            setCurrentPage(page);
-          }}
-        />
+              setCurrentPage(page);
+            }}
+          />
         </div>
-       
       </div>
     </>
   );
