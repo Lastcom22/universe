@@ -40,6 +40,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import InputBase from '@mui/material/InputBase';
 import React, { useEffect, useState } from 'react';
 import { api } from '@/utils/api';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -97,8 +98,9 @@ const RepositoryView = ({
   slug,
   page,
   bucketName,
+  settings,
   getLanguageId
-}: { slug: string; categories: PageCategory[]; page: FullPage; bucketName: string } & WithLanguageProps) => {
+}: { slug: string; categories: PageCategory[]; page: FullPage; bucketName: string; settings: EdgeConfig } & WithLanguageProps) => {
   const t = useTranslations('Cms');
   const languageId = getLanguageId();
   const router = useRouter();
@@ -121,7 +123,7 @@ const RepositoryView = ({
 
   const { data: tagData, isLoading } = api.pages.getByPageTags.useQuery({ PageId: page.id });
 
-  const elementsPerPage = 15;
+  const elementsPerPage = parseInt(settings.listings.contents_per_cms_page) ?? 15;
   const { data: itemsData } = api.pages.getItemsRepository.useQuery({
     idPage: page.id,
     take: elementsPerPage,

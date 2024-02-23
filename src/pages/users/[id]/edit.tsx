@@ -51,6 +51,7 @@ const Tab = ({
 const Edit = ({ setting }: { setting: EdgeConfig }) => {
 
   const multilanguage = setting.features_activation.multilanguage === 'true';
+  const changePassword = setting.profile.change_password_in_settings === 'true';
 
   const t = useTranslations('Edit');
   const [section, setSection] = useState<sections>('account');
@@ -74,7 +75,7 @@ const Edit = ({ setting }: { setting: EdgeConfig }) => {
         <div className="w-full rounded border bg-white p-5 shadow-md sm:w-1/2">
           <ul className="mb-5 flex list-none">
             <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
-            {!userData?.isSSO && <Tab label={t('password')} onClick={setSection} section={section} sectionTarget={'password'} />}
+            {(!userData?.isSSO && changePassword) && <Tab label={t('password')} onClick={setSection} section={section} sectionTarget={'password'} />}
             <Tab label={t('profile')} onClick={setSection} section={section} sectionTarget={'profile'} />
             {multilanguage && <Tab label={t('language')} onClick={setSection} section={section} sectionTarget={'language'} />}
           </ul>
@@ -83,7 +84,7 @@ const Edit = ({ setting }: { setting: EdgeConfig }) => {
               {section === 'account' && <AccountSettings user={userData} settings={setting} />}
               {section === 'profile' && <ProfileConfig user={userData} />}
               {section === 'language' && <LanguageSelector user={userData} />}
-              {section === 'password' && <ChangePassword user={userData} />}
+              {(section === 'password' && changePassword) && <ChangePassword user={userData} />}
             </Suspense>
           </div>
         </div>

@@ -50,6 +50,8 @@ const UpdateContest = ({
   const router = useRouter();
   const language = getLanguageId();
 
+  const roomDescriptions = setting.contest.contest_description === 'true';
+
   const updateContestMutation = api.contest.update.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
   const { data: categoryData } = api.category.getAll.useQuery();
@@ -164,13 +166,10 @@ const UpdateContest = ({
     let withLegalBasesSuccess = true;
 
     if (
-      visibility === '' ||
-      !startDate.current?.value ||
-      !endDate.current?.value ||
-      !languageInputs.every(
-        (langInput) =>
-          langInput.info.title !== undefined &&
-          (langInput.info.description !== undefined && langInput.info.description !== '<p><br></p>')
+      [visibility, startDate.current?.value, endDate.current?.value].some(value => !value) ||
+      languageInputs.some(langInput =>
+        langInput.info.title === undefined || 
+        (roomDescriptions && (langInput.info.description === undefined || langInput.info.description === '<p><br></p>'))
       )
     ) {
       setOpenFlash(true);
@@ -409,6 +408,7 @@ const UpdateContest = ({
                   return (
                     <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <ContestInfo
+                       setting={setting}
                         language={lang}
                         manageValues={manageLanguageInputs}
                         removeLanguage={removeLanguage}

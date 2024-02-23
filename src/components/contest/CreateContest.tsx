@@ -47,6 +47,7 @@ const CreateContest = ({
   const t = useTranslations('Contest');
   const disabledRoom = setting.rooms.disabled === 'true';
   
+  const roomDescriptions = setting.contest.contest_description === 'true';
 
   const router = useRouter();
   const languageId = getLanguageId();
@@ -151,13 +152,10 @@ const CreateContest = ({
     let withLegalBasesSuccess = true;
 
     if (
-      visibility === '' ||
-      !startDate.current?.value ||
-      !endDate.current?.value ||
-      !languageInputs.every(
-        (langInput) =>
-          langInput.info.title !== undefined &&
-          (langInput.info.description !== undefined && langInput.info.description !== '<p><br></p>')
+      [visibility, startDate.current?.value, endDate.current?.value].some(value => !value) ||
+      languageInputs.some(langInput =>
+        langInput.info.title === undefined || 
+        (roomDescriptions && (langInput.info.description === undefined || langInput.info.description === '<p><br></p>'))
       )
     ) {
       setOpenFlash(true);
@@ -365,6 +363,7 @@ const CreateContest = ({
                         manageValues={manageLanguageInputs}
                         removeLanguage={removeLanguage}
                         info={languageInputs.find((x) => x.languageId === lang.id)}
+                        setting={setting}
                       />
                     </TabPanel>
                   );
