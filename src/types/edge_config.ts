@@ -5,6 +5,9 @@ export type EdgeConfig = {
     password_validation_char: string;
     session_cookies_expires: string;
     authenticate_with_clean_layout: string;
+    geoname: string;
+    require_register: string;
+    domain_regexp_of_email_in_registration: string;
   };
   rooms: {
     disabled: string;

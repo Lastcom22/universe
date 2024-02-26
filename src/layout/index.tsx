@@ -40,7 +40,7 @@ export default function Layout({ variant = LAYOUT.main, requiredUser = false, ch
 
   const layouts = {
     [LAYOUT.minimal]: (
-      <AuthGuard>
+      <AuthGuard settings={settings}>
         <MinimalLayout settings={settings}>{children}</MinimalLayout>
       </AuthGuard>
     ),
@@ -55,12 +55,12 @@ export default function Layout({ variant = LAYOUT.main, requiredUser = false, ch
       </AuthGuard>
     ),
     [LAYOUT.withoutMenu]: (
-      <AuthGuard>
+      <AuthGuard settings={settings}>
         <MainLayout settings={settings} withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.widgets]: (
-      <AuthGuard>
+      <AuthGuard settings={settings}>
         <MainLayout settings={settings} widgets>{children}<CookieConsentComponent/></MainLayout>
       </AuthGuard>
     ),

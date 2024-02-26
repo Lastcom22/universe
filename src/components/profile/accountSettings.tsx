@@ -82,13 +82,14 @@ interface Props {
 }
 
 const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarProps) => {
+  //setings
   const readonlyLogin = settings.profile.readonly_login_field_on_profile === 'true';
-
   const readonlyNameAndLastName = settings.profile.readonly_name_and_last_name_profile === 'true';
-
   const readonlyLocation = settings.profile.readonly_location_on_profile === 'true'; 
-
   const typeLogin = settings.login.type;
+  const geoname = settings.login.geoname === 'true';
+
+  console.log(geoname)
 
   const t = useTranslations('Edit');
   const [state, dispatch] = useReducer(reducer, {
@@ -147,7 +148,7 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
 
   const doSeveNewCity = async () => {
     if (newCity && IdCountry) {
-      const NewData = await fetchNewCityData(newCity, NameCountry ?? '');
+      const NewData = await fetchNewCityData(newCity, NameCountry ?? '', geoname);
       const newCt = cities?.find((city) => city.name.toUpperCase() === NewData.formattedAddress.toUpperCase());
       if (newCt) {
         doSave(newCt.id);

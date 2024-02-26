@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 import type {
   IdeaToLanguage,
   Idea,
@@ -30,7 +31,7 @@ import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faStar, faTrophy, faThumbsUp } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import { Tooltip } from '@mui/material';
+import { CircularProgress, Tooltip } from '@mui/material';
 import ButtonCircle from '../ButtonCircle';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
@@ -38,6 +39,10 @@ import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import NameWithInitialAuthors from '../ImageTextComp/AuthorsMax';
 import { type EdgeConfig } from '@/types/edge_config';
+import { useMemo, useState } from 'react';
+import { googleTranslations } from '@/services/googleTranslateService';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import { env } from '@/env.mjs';
 
 export type IdeaView = Idea & {
   ideaInfo: IdeaToLanguage[];
@@ -74,11 +79,37 @@ export interface IdeaProps {
   settings?: EdgeConfig;
 }
 
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+
 const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
   const router = useRouter();
+  const langUser = useUserLanguage();
+  const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
 
+  const [possibleTranslation, setPossibleTranslation] = useState(false);
+  const [translations, setTranslations] = useState<string>(ideaInfo?.title ?? '');
+  const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
+  const [isTranslations, setIsTranslations] = useState(false);
+  const [descTranslations, setDescTranslations] = useState<string>(ideaInfo?.description ?? '');
+
+  const LangUser = langUser[1] || langDefault;
+
+  //config
+  const configTranslations = settings?.features_activation.google_translations === 'true';
   const ALLOW_AUTOVOTES = settings?.votes.allow_autovotes === 'true';
 
+  useMemo(() => {
+    if (configTranslations) {
+      const dataTranslations = googleTranslations(ideaInfo?.title ?? '');
+      dataTranslations
+        .then((r) => {
+          if (r.detectedLanguage !== LangUser.toLocaleLowerCase()) {
+            setPossibleTranslation(true);
+          }
+        })
+        .catch((err) => console.log(err));
+    }
+  }, [LangUser, ideaInfo?.title, configTranslations]);
 
   const { data } = useSession();
   const user = data?.user;
@@ -111,12 +142,32 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
 
   const colorCard = idea.category.color;
 
-  const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
-
-
   const ideaCreatedByCurrentUser = idea.createdById === user?.id;
 
   const voteAllow = ideaCreatedByCurrentUser ? ALLOW_AUTOVOTES : true;
+
+  const asynTranslations = async () => {
+    try {
+      setIsLoadingTranslations(true);
+
+      const translate = async (text: string) => {
+        const result = await googleTranslations(text, LangUser.toLocaleLowerCase());
+        return result.translatedText;
+      };
+
+      const titleTranslations = await translate(ideaInfo?.title ?? '');
+      const descriptionTranslations = await translate(ideaInfo?.description ?? '');
+
+      setTranslations(titleTranslations);
+      setDescTranslations(descriptionTranslations);
+
+      setIsTranslations(true);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsLoadingTranslations(false);
+    }
+  };
 
   return (
     <>
@@ -143,9 +194,33 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               </div>
               <div className="pr-3">
                 <p className="pt-3 text-xs">{idea.category.name}</p>
-                <h3 className="pt-4">{ideaInfo?.title}</h3>
-                <HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={2} ellipsis="..." basedOn="letters" className="pt-10 text-sm" />
+                <h3 className="pt-4">{translations}</h3>
+                <HTMLEllipsis unsafeHTML={descTranslations} maxLine={2} ellipsis="..." basedOn="letters" className="pt-10 text-sm" />
               </div>
+            </div>
+            </Link>
+            <div className='absolute -m-9 ml-4'>
+            {possibleTranslation &&
+              (isTranslations ? (
+                <div className="ml-16">
+                  <Image
+                    src={'/assets/images/powered-by-google-translations.png'}
+                    alt="error img google"
+                    width={500}
+                    height={500}
+                    className="w-full"
+                  />
+                </div>
+              ) : (
+                <div className="m-6 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
+                  {isLoadingTranslations && (
+                    <span>
+                      <CircularProgress size={15} />
+                    </span>
+                  )}
+                  <p className="ml-3 text-xs underline">{'Ver Traducción'}</p>
+                </div>
+              ))}
             </div>
             <div className="grid grid-cols-3 border-t-2 bg-slate-50">
               <div className="w-4/5 p-2">
@@ -191,7 +266,6 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 </div>
               )}
             </div>
-          </Link>
         </div>
       )}
       {!fullWidth && (
@@ -221,17 +295,45 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
             </div>
             <div className="h-72 bg-white px-4 pt-3">
               <p className="h-7 text-xs">{idea.category.name}</p>
-         
               <HTMLEllipsis
-            unsafeHTML={ideaInfo?.title}
-            maxLine={3}
-            ellipsis="..."
-            basedOn="letters"
-            className="h-28 max-h-28 text-xl"
-          />
-              <HTMLEllipsis unsafeHTML={ideaInfo?.description} maxLine={5} ellipsis="..." basedOn="letters" className="text-sm" />
+                unsafeHTML={translations}
+                maxLine={3}
+                ellipsis="..."
+                basedOn="letters"
+                className={`h-28 max-h-28 text-xl ${isTranslations ? 'font-thin italic' : ''}`}
+              />
+              <HTMLEllipsis
+                unsafeHTML={descTranslations}
+                maxLine={5}
+                ellipsis="..."
+                basedOn="letters"
+                className={`${isTranslations ? 'font-thin italic' : ''} text-sm`}
+              />
             </div>
           </Link>
+          <div className="absolute -mt-10 sm:ml-32">
+            {possibleTranslation &&
+              (isTranslations ? (
+                <div className="ml-16">
+                  <Image
+                    src={'/assets/images/powered-by-google-translations.png'}
+                    alt="error img google"
+                    width={500}
+                    height={500}
+                    className="w-full"
+                  />
+                </div>
+              ) : (
+                <div className="m-6 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
+                  {isLoadingTranslations && (
+                    <span>
+                      <CircularProgress size={15} />
+                    </span>
+                  )}
+                  <p className="ml-3 text-xs underline">{'Ver Traducción'}</p>
+                </div>
+              ))}
+          </div>
 
           <div className="bg-background h-18 flex flex-row rounded-b border-t">
             <div className="flex w-2/5 flex-none flex-row items-center p-2">
@@ -260,7 +362,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 )}
               </div>
             )}
-            
+
             {idea.status?.vote && user && voteAllow && (
               <div className="flex- none flex items-center border-l align-middle">
                 <Tooltip title={ideaInteraction?.hasVoted ? '' : 'Votar idea'}>

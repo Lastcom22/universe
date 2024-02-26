@@ -33,7 +33,8 @@
       "errors": {
         "email": {
           "required": "Email is required",
-          "invalid": "Enter a valid email address"
+          "invalid": "Enter a valid email address",
+          "invalidDomain": "the email domain has to be {domain}"
         },
         "userName": {
           "required": "Username is required",
@@ -941,6 +942,7 @@
     "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "IdeaDetail": {
+    "viewTranslations":"See translation",
     "manage": "Manage",
     "share": "Share",
     "vote": "Vote Idea",

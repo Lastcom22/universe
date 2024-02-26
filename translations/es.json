@@ -33,7 +33,8 @@
       "errors": {
         "email": {
           "required": "El correo electrónico es obligatorio",
-          "invalid": "Ingrese un correo electrónico válido"
+          "invalid": "Ingrese un correo electrónico válido",
+          "invalidDomain": "El dominio de correo electrónico tiene que ser {domain}"
         },
         "userName": {
           "required": "El Nombre de usuario es obligatorio",
@@ -935,6 +936,7 @@
     "message": "Lo sentimos, no estás autorizado para ver la página que estás buscando."
   },
   "IdeaDetail": {
+    "viewTranslations":"Ver Traducción",
     "manage": "Gestionar",
     "share": "Compartir",
     "vote": "Votar idea",
