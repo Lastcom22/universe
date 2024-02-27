@@ -35,15 +35,18 @@ import { getServerAuthSession } from '@/server/auth';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const AdminExpertArea = ({
   ideas,
+  setting,
   categories,
   status,
   contest,
   room
 }: {
   ideas: FullIdea[];
+  setting: EdgeConfig;
   categories: Category[];
   status: LifeCycle[];
   contest: (Contest & { contestInfo: (ContestToLanguage & { language: Language })[] })[];
@@ -376,7 +379,7 @@ const AdminExpertArea = ({
           components={{ Toolbar: CustomToolbar }}
         />
       </div>
-      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />
+      <RevisionModal open={open} setting={setting} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />
       <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea} />
     </>
   );

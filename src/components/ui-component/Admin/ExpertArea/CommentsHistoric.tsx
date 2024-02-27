@@ -16,10 +16,22 @@ import { useSession } from 'next-auth/react';
 import Button from '@/components/ui-component/Button';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const CommentHistoric = ({ idea, refetchIdea }: { idea: FullIdea | null | undefined; refetchIdea: () => Promise<void>; }) => {
+const CommentHistoric = ({
+  idea,
+  setting,
+  refetchIdea
+}: {
+  idea: FullIdea | null | undefined;
+  setting: EdgeConfig;
+  refetchIdea: () => Promise<void>;
+}) => {
   const t = useTranslations('AdminExpertArea');
   const { data: session } = useSession();
+
+  //configs
+  const commentsInBackOffice = setting.backoffice.comments_in_backoffice === 'true';
 
   const [comment, setComment] = useState('');
   const [loading, setLoading] = useState(false);
@@ -36,30 +48,34 @@ const CommentHistoric = ({ idea, refetchIdea }: { idea: FullIdea | null | undefi
         userId: session?.user.id ?? ''
       })
       .then(() => {
-        refetchIdea()
-        setComment('')
-        setLoading(false)})
+        refetchIdea();
+        setComment('');
+        setLoading(false);
+      })
       .catch((err) => console.log(err));
   };
 
   return (
     <>
-      <div className="mb-5">
-        <Typography variant="subtitle1">{t('commentHistoric.Comments')}</Typography>
-        <TextareaAutosize
-          placeholder={t('commentHistoric.placeholderComment')}
-          className="min-h-60 min-h-[6rem] w-full border border-solid border-gray-300 p-4"
-          value={comment}
-          onChange={(e) => setComment(e.target.value)}
-        />
-        <Typography variant="caption" display="block" gutterBottom>
-          {t('commentHistoric.descriptionComment')}
-        </Typography>
-      </div>
-      <div className="mb-3 flex justify-end">
-        <Button disabled={false} label={t('commentHistoric.save')} onClick={newComment} />
-      </div>
-
+      {commentsInBackOffice && (
+        <>
+          <div className="mb-5">
+            <Typography variant="subtitle1">{t('commentHistoric.Comments')}</Typography>
+            <TextareaAutosize
+              placeholder={t('commentHistoric.placeholderComment')}
+              className="min-h-60 min-h-[6rem] w-full border border-solid border-gray-300 p-4"
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+            />
+            <Typography variant="caption" display="block" gutterBottom>
+              {t('commentHistoric.descriptionComment')}
+            </Typography>
+          </div>
+          <div className="mb-3 flex justify-end">
+            <Button disabled={false} label={t('commentHistoric.save')} onClick={newComment} />
+          </div>
+        </>
+      )}
       <List>
         {idea?.lifeCycleHistoric && idea?.lifeCycleHistoric?.length > 0 && (
           <Typography variant="h6">{t('commentHistoric.commentsExpert')}</Typography>
@@ -120,7 +136,7 @@ const CommentHistoric = ({ idea, refetchIdea }: { idea: FullIdea | null | undefi
       </List>
       {loading && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className='text-secondary' />
+          <CircularProgress className="text-secondary" />
         </div>
       )}
     </>

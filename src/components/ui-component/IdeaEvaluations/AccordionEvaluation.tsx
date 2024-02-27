@@ -7,6 +7,8 @@ import { calculateAverage } from '@/hooks/useAverageIdeaRevisions';
 import type { ExpertAnswer, ExpertFormField, User } from '@prisma/client';
 import type { FormQuestion, FullField } from '../Admin/ExpertArea/RevisionModal';
 import NameWithInitial from '../NameWithInitial';
+import { type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
 
 const getMaxValueOfForm = (
   formAnswers: (ExpertAnswer & {
@@ -24,7 +26,8 @@ const getMaxValueOfForm = (
 const AccordionEvaluate = ({
   user,
   comment,
-  form
+  form,
+  settings
 }: {
   user: User;
   comment?: string;
@@ -32,12 +35,18 @@ const AccordionEvaluate = ({
     expertField: FullField;
     user: User;
   })[];
+  settings: EdgeConfig;
 }) => {
   const t = useTranslations('IdeaEvaluations');
+  //setings
+  const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
+
 
   const hasAnyInvalid = useMemo(() => {
     return form.reduce((acc, item) => (item.expertField.weight === -1 ? true : acc), false);
   }, [form]);
+
+
 
   return (
     <>
@@ -50,12 +59,12 @@ const AccordionEvaluate = ({
                   onlyInitial
                   classSize="w-16 h-16 py-3 px-5 text-2xl text-3xl"
                   classNameForName="text-base absolute top-3 left-24 w-40 pt-1 truncate ..."
-                  name={user.name ?? ' '}
+                  name={NameUser(user, show_complete_name)}
                   key={`user-${user.id}`}
                 />
               </div>
               <div>
-                <Typography className="max-w-xs whitespace-nowrap">{user.name}</Typography>
+                <Typography className="max-w-xs whitespace-nowrap">{NameUser(user, show_complete_name)}</Typography>
               </div>
             </div>
             <div className="my-5">

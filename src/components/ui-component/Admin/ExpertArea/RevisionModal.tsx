@@ -41,6 +41,7 @@ import CommentHistoric from './CommentsHistoric';
 import Historic from './Historic';
 import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
 import NotAuthorized from '../../NotAuthorized';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type FormQuestion = ExpertFormQuestion & {
   form: ExpertForm & { questions: (ExpertFormQuestion & { fields: ExpertFormField[] })[] };
@@ -74,12 +75,14 @@ export type FullIdea = Idea & {
 const RevisionModal = ({
   open,
   evaluatingIdea,
+  setting,
   setOpen,
   toggleToast,
   updateIdea,
   getLanguageId
 }: {
   open: boolean;
+  setting: EdgeConfig;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   toggleToast: (msg: string, sev?: AlertColor) => void;
@@ -187,6 +190,7 @@ const RevisionModal = ({
               {data && (
                 <CommentHistoric
                   idea={data}
+                  setting={setting}
                   refetchIdea={async () => {
                     await refetch();
                   }}

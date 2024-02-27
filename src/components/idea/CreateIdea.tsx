@@ -29,6 +29,8 @@ import withNotification, { type WithNotificationProps } from '@/hof/withNotifica
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import FlashMessage from '@/utils/flash-messages/messages';
+import InputCategory from '../ui-component/CategoryIdea/InputCategory';
+import { type EdgeConfig } from '@/types/edge_config';
 
 interface ExtraFieldsCreate {
   ideaExtraFieldId: string;
@@ -45,12 +47,13 @@ type attachment = {
 
 const CreateIdea = ({
   contestId,
+  setting,
   toggleToast,
   uploadFn,
   checkPermission,
   sendNotifications,
   getLanguageId
-}: { contestId?: string } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
+}: { contestId?: string; setting: EdgeConfig; } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
   const languageId = getLanguageId();
@@ -62,6 +65,9 @@ const CreateIdea = ({
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
+
+  //settings 
+  const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
@@ -351,15 +357,7 @@ const CreateIdea = ({
                 onChange={onImageUpload}
                 inputProps={{ multiple: false, accept: ['image/*'] }}
               />
-              <SelectWithTitle
-                title={t('category.title')}
-                required={true}
-                onChange={(val) => setCategory(val)}
-                className="rounded-md border-2 px-4 focus:outline-none"
-                id="Category-select"
-                options={categories}
-                subtitle={t('category.subtitle')}
-              />
+              <InputCategory categories={categories} setCategory={setCategory} select={!readioButtons}/>
               <AutocompleteWithTitleFreesolo
                 title={t('tags.title')}
                 required={false}

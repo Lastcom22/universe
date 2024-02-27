@@ -9,9 +9,10 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import { useTranslations } from 'next-intl';
 import NotAuthorized from '../ui-component/NotAuthorized';
+import { type EdgeConfig } from '@/types/edge_config';
 
 
-const InvitationRoomList = ({getLanguageId, checkPermission}: WithLanguageProps & WithPermissionProps) => {
+const InvitationRoomList = ({setting, getLanguageId, checkPermission}: {setting: EdgeConfig} & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('ListRoomInvitation');
   const isAllowed = checkPermission('create_room');
@@ -34,11 +35,11 @@ const InvitationRoomList = ({getLanguageId, checkPermission}: WithLanguageProps 
     roomId: roomId
   });
 
+  const {data: roomInfo, isLoading: isLoadingRoom} = api.room.get.useQuery({id: roomId})
+
   if (!isAllowed) {
     return <NotAuthorized />;
   }
-
-  const {data: roomInfo, isLoading: isLoadingRoom} = api.room.get.useQuery({id: roomId})
 
   const [invitationsRooms, totalInvitationsRooms] = isLoading ? [[], 0] : invitationsRoomsData ?? [[], 0];
 
@@ -61,6 +62,7 @@ const InvitationRoomList = ({getLanguageId, checkPermission}: WithLanguageProps 
         {invitationsRooms.map((invitation) => {
           return (
             <InvitationRoomCard
+              settings={setting}
               key={`invitation-${invitation.id}`}
               invitation={invitation}
               refetch={async () => {

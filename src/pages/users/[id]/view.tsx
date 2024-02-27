@@ -107,7 +107,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             }
           },
           authors: true,
-          createdBy: true,
+          createdBy: {
+            include: {
+              details: true
+            }
+          },
           category: true,
           status: true,
           comments: true,
@@ -170,7 +174,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                 }
               },
               authors: true,
-              createdBy: true,
+              createdBy: {
+                include: {
+                  details: true
+                }
+              },
               category: true,
               status: true,
               comments: true,
@@ -308,10 +316,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             ideas: f.follower.ideas.map((idea) => ({
               ...idea,
               createdAt: idea.createdAt.getTime(),
-              updatedAt: idea.updatedAt.getTime()
+              updatedAt: idea.updatedAt.getTime(),
             })),
             createdAt: f.follower.createdAt.getTime(),
-            updatedAt: f.follower.updatedAt.getTime()
+            updatedAt: f.follower.updatedAt.getTime(),
+            emailVerified: f.follower.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: f.follower.passwordUpdatedAt?.getTime() ?? null,
           }
         })),
         following: user.following.map((f) => ({
@@ -324,7 +334,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               updatedAt: idea.updatedAt.getTime()
             })),
             createdAt: f.following.createdAt.getTime(),
-            updatedAt: f.following.updatedAt.getTime()
+            updatedAt: f.following.updatedAt.getTime(),
+            emailVerified: f.following.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: f.following.passwordUpdatedAt?.getTime() ?? null,
           }
         })),
         Comment: user.Comment.map((com) => ({

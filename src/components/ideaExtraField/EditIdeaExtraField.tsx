@@ -28,6 +28,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
             placeholder: placeholderIdeaExtraField ?? '',
             title: titleIdeaExtraField ?? '',
             options: optionsValue ?? '',
+            class: classIdeaExtraField ?? '',
             required: requireIdeaExtraField ?? false,
             type: typeIdeaExtraField ?? ExtraFieldType.STRING
         })

@@ -1635,8 +1635,22 @@
     "reject": "Rechazar",
     "publishedIdeas": "Ideas publicadas: ",
     "roomRequests": "Solicitudes pendientes en ",
-    "sinceInvitation": "Hace ",
-    "timeInvitation": " días"
+    "FormatRelativeDate": {
+      "day": "día",
+      "days": "días",
+      "month": "mes",
+      "months": "meses",
+      "year": "año",
+      "years": "años",
+      "hour": "hora",
+      "hours": "horas",
+      "minute": "minuto",
+      "minutes": "minutos",
+      "second": "segundo",
+      "seconds": "segundos",
+      "tiemeFormat": "hace {time} {range}",
+      "timeFuture": "En {time} {range}"
+    }
   },
   "CreateEditExtraFields": {
     "title": "Titulo",

@@ -43,12 +43,13 @@ import { useMemo, useState } from 'react';
 import { googleTranslations } from '@/services/googleTranslateService';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import { env } from '@/env.mjs';
+import NameUser from '@/utils/formatUserName/nameFormat';
 
 export type IdeaView = Idea & {
   ideaInfo: IdeaToLanguage[];
   authors: (User & { details?: UserDetails | null })[];
   createdBy: User & { details?: UserDetails | null };
-  contributor?: User[];
+  contributor?: (User & {details?: UserDetails | null})[];
   category: Category;
   attachments: AttachmentIdea[];
   status?: LifeCycle;
@@ -97,6 +98,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   //config
   const configTranslations = settings?.features_activation.google_translations === 'true';
   const ALLOW_AUTOVOTES = settings?.votes.allow_autovotes === 'true';
+  const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
+
 
   useMemo(() => {
     if (configTranslations) {
@@ -227,7 +230,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 {idea.authors.length === 1 ? (
                   <NameWithInitial
                     image={idea.createdBy?.details?.image ?? idea.createdBy?.image}
-                    name={idea.createdBy?.name || ''}
+                    name={NameUser(idea.createdBy, show_complete_name)}
                     withInitialSize="w-auto"
                     classSize="w-8 h-8 pt-1"
                     classNameForName="label-text-xs pl-1 w-24 truncate ..."
@@ -340,7 +343,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               {idea.authors.length === 1 ? (
                 <NameWithInitial
                   image={idea.createdBy?.details?.image ?? idea.createdBy?.image}
-                  name={idea.createdBy?.name || ''}
+                  name={NameUser(idea.createdBy, show_complete_name)}
                   withInitialSize="w-auto"
                   classSize="w-8 h-8 pt-1"
                   classNameForName="label-text-xs pl-1 w-24 truncate ..."

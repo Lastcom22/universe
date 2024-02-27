@@ -248,7 +248,11 @@ export const roomRouter = createTRPCRouter({
           include: {
             attachments: true,
             authors: true,
-            createdBy: true,
+            createdBy: {
+              include: {
+                details: true
+              }
+            },
             comments: true,
             category: true,
             status: true,

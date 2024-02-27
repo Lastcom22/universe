@@ -18,6 +18,7 @@ import { googleTranslations } from '@/services/googleTranslateService';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import Image from 'next/image';
 import {type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
 export type CommentIdeaView = Comment & {
   user: User & { details?: UserDetails | null };
   idea: Idea;
@@ -27,14 +28,20 @@ const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
 
 const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings: EdgeConfig }) => {
+  
+  //settings
   const configTranslations = settings.features_activation.google_translations === 'true';
   const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
+  const show_complete_name = settings.login.show_complete_name_instead_of_login === 'true';
+
+
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComment');
   const router = useRouter();
   const [possibleTranslation, setPossibleTranslation] = useState(false);
   const [translations, setTranslations] = useState<string | null>('');
   const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
+
 
   const LangUser = langUser[1] || langDefault;
 
@@ -119,7 +126,7 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
               <NameWithInitial
                 image={imageUser}
                 onlyInitial
-                name={comment?.user?.name ?? ''}
+                name={NameUser(comment.user, show_complete_name)}
                 classSize={`w-16 h-16 ${!imageUser ? 'p-4' : ''}`}
               />
             </Link>
@@ -127,7 +134,7 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
             <div className="mb-2 flex flex-row">
               <Link href={`../../users/${comment?.user?.id}/view`}>
-                <div className="items-start text-secondary">{comment?.user?.name}</div>
+                <div className="items-start text-secondary">{NameUser(comment.user, show_complete_name)}</div>
               </Link>
               <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">
                 {FormatRelativeDate(comment?.createdAt as unknown as string, t)}

@@ -1,4 +1,8 @@
 export type EdgeConfig = {
+  home: {
+    power_by: string,
+    footer_account_link: string
+  },
   login: {
     type: string;
     portal_public_access: string;
@@ -8,6 +12,7 @@ export type EdgeConfig = {
     geoname: string;
     require_register: string;
     domain_regexp_of_email_in_registration: string;
+    show_complete_name_instead_of_login: string;
   };
   rooms: {
     disabled: string;
@@ -43,5 +48,11 @@ export type EdgeConfig = {
   misc: {
     idea_label_filter: string;
     other_filter: string;
+  }
+  backoffice: {
+    comments_in_backoffice: string;
+  }
+  settings: {
+    categories_as_radio_buttons: string;
   }
 };

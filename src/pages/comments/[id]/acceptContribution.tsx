@@ -14,8 +14,9 @@ import { useTranslations } from 'next-intl';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const AcceptContribution = ({ }) => {
+const AcceptContribution = ({setting}: {setting: EdgeConfig}) => {
   const router = useRouter();
   const t = useTranslations("AcceptContribution");
   const [showAlert, setShowAlert] = useState(true);
@@ -66,7 +67,7 @@ const AcceptContribution = ({ }) => {
             {
               commentData.idea &&
               <div className='w-3/5 max-sm:w-full'>
-                <UpdateIdea idea={commentData.idea as IdeaView} fromContribution={true} idUserContribution={commentData.userId}/>
+                <UpdateIdea idea={commentData.idea as IdeaView} setting={setting} fromContribution={true} idUserContribution={commentData.userId}/>
               </div>
             }
           </div>

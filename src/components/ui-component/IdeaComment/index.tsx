@@ -17,6 +17,7 @@ import withNotification, { type WithNotificationProps } from '@/hof/withNotifica
 import ViewCommentExpert from '../CommentView/commentExpert';
 import { useRouter } from 'next/router';
 import { type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
 
 const TAKE = 3;
 
@@ -28,6 +29,9 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
   const [offset, setOffset] = useState(0);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMoreComments, setHasMoreComments] = useState(true);
+
+  //setting
+  const show_complete_name = settings.login.show_complete_name_instead_of_login === 'true';
 
   const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[] }>({
     comments: []
@@ -42,8 +46,8 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
   const commentFormRef = useRef<HTMLFormElement>(null);
 
   const { data: commentsData, isLoading } = api.comment.getCommentsIdea.useQuery({ ideaId: idea.id, offset, take: TAKE });
-  const {data: contributions, isLoading: isLoadingContribitions} = api.comment.getContributions.useQuery({ ideaId: idea.id });
- 
+  const { data: contributions, isLoading: isLoadingContribitions } = api.comment.getContributions.useQuery({ ideaId: idea.id });
+
   const createComment = api.comment.create.useMutation();
 
   useEffect(() => {
@@ -52,11 +56,11 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
     }
     const [comments, count] = commentsData;
     setCount(count);
-  
+
     const newParsed = comments.reduce(
       (acc, comment: CommentIdeaView) => {
         return {
-          comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])],
+          comments: [...acc.comments, ...(comment.isContribution ? [] : [comment])]
         };
       },
       { comments: [] as CommentIdeaView[] }
@@ -72,7 +76,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
       setOffset((oft) => oft + TAKE);
     }
   }, [inView, isLoading, hasMoreComments]);
-  
+
   useEffect(() => {
     if (!isLoading && loadingMore) {
       setLoadingMore(false);
@@ -125,9 +129,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
       {contributions?.map((contribution, i) => {
         return <ContributionView settings={settings} key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
       })}
-      {isLoadingContribitions && (
-        <CircularProgress size={20} />
-      )}
+      {isLoadingContribitions && <CircularProgress size={20} />}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
         <div className="rounded border bg-white p-5 shadow-md">
@@ -186,7 +188,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
                   key={`comment-${i}`}
                   image={imageUser}
                   body={comment.comment ?? ''}
-                  userName={comment.user.name ?? ''}
+                  userName={NameUser(comment.user, show_complete_name)}
                   idUser={comment.user.id ?? ''}
                 />
               );
@@ -203,7 +205,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
         {parsedComments?.comments
           ?.filter((idea) => idea.type === 'IDEA')
           .map((comment, i) => {
-            return <CommentView key={`comment-${i}`} comment={comment} settings={settings}/>;
+            return <CommentView key={`comment-${i}`} comment={comment} settings={settings} />;
           })}
         <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
         <div ref={ref} />
