@@ -1675,7 +1675,8 @@
     "id": "id",
     "createdAt": "Created At ",
     "updatedAt": "Updated At ",
-    "default": "Options"
+    "default": "Options",
+    "hide": "Hide In View"
   },
   "AdminCms": {
     "chooseType": "Select the type",

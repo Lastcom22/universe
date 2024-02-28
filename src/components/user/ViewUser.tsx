@@ -19,14 +19,17 @@ import type {
   AbuseReport,
   Complaints,
   IdeaToContest,
-  Contest
+  Contest,
+  ValueExtraField,
+  UserExtraField
 } from '@prisma/client';
 import { type IdeaView } from '../ui-component/Idea';
 import React from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
+import ExtraFieldViewUser from '../ui-component/ViewExtraFieldUser/ExtraFieldUser';
 
 export type FullUser = User & {
   subscriptions: (IdeaSubscription & { idea: Idea & { ideaToContest: (IdeaToContest & { contest: Contest })[]; authors: User[] } })[];
@@ -39,8 +42,8 @@ export type FullUser = User & {
   details: UserDetails;
   Comment: Comment[];
   AbuseReport: (AbuseReport & { Complaints: Complaints[] })[];
+  valueExtraFields: (ValueExtraField & { userExtraField?: UserExtraField | null })[];
 };
-
 
 const ViewUser = ({ user, isLoading, setting }: { user: FullUser; isLoading?: boolean; setting: EdgeConfig }) => {
   const t = useTranslations('ViewUser');
@@ -61,23 +64,27 @@ const ViewUser = ({ user, isLoading, setting }: { user: FullUser; isLoading?: bo
 
   return (
     <>
-      {user.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') && (
-        <FlashMessage open severity="warning" title={t('reportAbuse')} />
-      )}
+      {user.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') && <FlashMessage open severity="warning" title={t('reportAbuse')} />}
       <div>
         <div>{user && <UserInfo user={user} settings={setting} />}</div>
-        {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
-        <div className="mt-5">{user && <UserStats user={user} />}</div>
-        {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && ComplaintsForUser && (
-          <div className="mt-2 flex justify-end text-xs ">
-            <Link href={`../../users/${user?.id}/abuseReport`} className='hover:text-secondary'>
-              <div>
-                {t('report')}
-                <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className="ml-1 pt-1" />
-              </div>
-            </Link>
+        {user.valueExtraFields.length > 0 && (
+          <div className="mt-5">
+            <ExtraFieldViewUser user={user} />
           </div>
         )}
+        {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
+        <div className="mt-5">{user && <UserStats user={user} />}</div>
+        {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) &&
+          ComplaintsForUser && (
+            <div className="mt-2 flex justify-end text-xs ">
+              <Link href={`../../users/${user?.id}/abuseReport`} className="hover:text-secondary">
+                <div>
+                  {t('report')}
+                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="sm" className="ml-1 pt-1" />
+                </div>
+              </Link>
+            </div>
+          )}
 
         <div className="mt-20 rounded-t">
           {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} setting={setting} draftIdeas={draftIdeas} />}

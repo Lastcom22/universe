@@ -48,6 +48,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       id: id as string
     },
     include: {
+      valueExtraFields: {
+        include: {
+          userExtraField: true
+        }
+      },
       categories: {
         where: {
           active: true
@@ -234,6 +239,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       setting,
       user: {
         ...user,
+        valueExtraFields: user.valueExtraFields.map((ex)=> ({
+          ...ex,
+          createdAt: ex.createdAt.getTime(),
+          updatedAt: ex.updatedAt.getTime(),
+          userExtraField: {
+            ...ex.userExtraField,
+            createdAt: ex.userExtraField?.createdAt.getTime() ?? null,
+            updatedAt: ex.userExtraField?.updatedAt.getTime() ?? null
+          }
+        })),
         categories: user.categories.map((cat) => ({
           ...cat,
           createdAt: cat.createdAt.getTime()

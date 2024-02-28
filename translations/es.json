@@ -1672,7 +1672,8 @@
     "id": "id",
     "createdAt": "Creado ",
     "updatedAt": "Última modificación",
-    "default": "Opciones"
+    "default": "Opciones",
+    "hide": "Ocultar en la vista"
   },
   "AdminCms": {
     "chooseType": "Seleccionar el tipo",
@@ -1798,6 +1799,7 @@
       "cancel": "Cancelar",
       "menu-item-body": "Cuerpo",
       "menu-item-position": "Posición",
+      "AddItemsArchiveRepository": "Añadir Archivo",
       "menu-item-image": "Imagen",
       "tagsTitle": "Tags",
       "categoryTitle": "Categorias",

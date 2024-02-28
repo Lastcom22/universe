@@ -65,6 +65,9 @@ const client = z.object({
   //lang
   NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE: z.string(),
 
+  //zoneTime
+  NEXT_PUBLIC_CONFIG_ZONETIME: z.string(),
+
   //client
   NEXT_PUBLIC_CONFIG_CLIENT: z.string()
 });
@@ -118,6 +121,9 @@ const processEnv = {
 
   //lang
   NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE: process.env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE,
+
+  //zonetime
+  NEXT_PUBLIC_CONFIG_ZONETIME: process.env.NEXT_PUBLIC_CONFIG_ZONETIME,
 
   //client
   NEXT_PUBLIC_CONFIG_CLIENT: process.env.NEXT_PUBLIC_CONFIG_CLIENT

@@ -65,6 +65,8 @@ interface Props {
   require: boolean;
   user: boolean;
   setRequire: () => void;
+  hide: boolean;
+  setHide: () => void;
   mutation: () => void;
 }
 
@@ -86,12 +88,14 @@ const ExtraFieldsInput = ({
   setType,
   require,
   setRequire,
+  hide,
+  setHide,
   mutation
 }: Props) => {
   const t = useTranslations('CreateEditExtraFields');
 
   return (
-    <div className="h-full sm:w-4/6 w-full rounded-xl bg-white p-10 drop-shadow-lg">
+    <div className="h-full w-full rounded-xl bg-white p-10 drop-shadow-lg sm:w-4/6">
       <InputText
         type="search"
         title={t('title')}
@@ -135,17 +139,17 @@ const ExtraFieldsInput = ({
           textValue={description}
         />
       )}
-      <div className='mt-9'>
-      <SelectWithTitle
-        options={typeOptions()}
-        id="ideasExtraField-type"
-        label={t('type')}
-        required
-        onChange={(val) => setType(val)}
-        value={type}
-      />
+      <div className="mt-9">
+        <SelectWithTitle
+          options={typeOptions()}
+          id="ideasExtraField-type"
+          label={t('type')}
+          required
+          onChange={(val) => setType(val)}
+          value={type}
+        />
       </div>
-      
+
       <InputText
         type="search"
         title={t('class')}
@@ -154,13 +158,18 @@ const ExtraFieldsInput = ({
         placeholder={t('class')}
         value={className}
       />
-      <FormControlLabel control={<Checkbox onChange={setRequire} value={require} checked={require} />} label={t('required')} />
-      <Button
-        className="border-solid border-blue-400 bg-blue-500 text-white hover:border-solid hover:border-blue-500 hover:bg-white hover:text-sky-500"
-        onClick={mutation}
-      >
-        {t('send')}
-      </Button>
+      <div>
+        <FormControlLabel control={<Checkbox onChange={setRequire} value={require} checked={require} />} label={t('required')} />
+        <FormControlLabel control={<Checkbox onChange={setHide} value={hide} checked={hide} />} label={t('hide')} />
+      </div>
+      <div className="flex justify-end">
+        <Button
+          className="border-solid border-blue-400 bg-blue-500 text-white hover:border-solid hover:border-blue-500 hover:bg-white hover:text-sky-500"
+          onClick={mutation}
+        >
+          {t('send')}
+        </Button>
+      </div>
     </div>
   );
 };

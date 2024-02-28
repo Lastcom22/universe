@@ -8,6 +8,8 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import React, { useState } from 'react';
 import AddItemCardWidget from './create/create';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export type contentTypeCardWidget = {
   id: string;
@@ -17,6 +19,7 @@ const CardWidgetViewItem = ({ widget, content, getLanguageId }: { widget: PageTo
   const t = useTranslations('AdminConfig');
   const router = useRouter();
   const langId = getLanguageId();
+  const langUser = useUserLanguage();
   const localeText = LangDataGrid();
 
   const [create, setCreate] = useState<boolean>(false);
@@ -25,7 +28,6 @@ const CardWidgetViewItem = ({ widget, content, getLanguageId }: { widget: PageTo
 
   const { data, isLoading, refetch } = api.cardWidget.getAll.useQuery({ id: allIds ?? [] });
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const deleteMutation = api.cardWidget.delete.useMutation();
 
@@ -67,7 +69,7 @@ const CardWidgetViewItem = ({ widget, content, getLanguageId }: { widget: PageTo
       width: 220,
       headerName: t('createdAt'),
       valueGetter(params: GridValueGetterParams<cardWidget>) {
-        return `${formatter.format(new Date(params.row.createdAt)) ?? ''}`;
+        return `${DateTimeFormat(new Date(params.row.createdAt), langUser[1]) ?? ''}`;
     }
     },
     {
@@ -75,7 +77,7 @@ const CardWidgetViewItem = ({ widget, content, getLanguageId }: { widget: PageTo
       width: 220,
       headerName: t('updatedAt'),
       valueGetter(params: GridValueGetterParams<cardWidget>) {
-        return `${formatter.format(new Date(params.row.updatedAt)) ?? ''}`
+        return `${DateTimeFormat(new Date(params.row.updatedAt), langUser[1]) ?? ''}`
       }
     },
     {

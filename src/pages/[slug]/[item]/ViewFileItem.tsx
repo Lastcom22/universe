@@ -14,6 +14,8 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import dynamic from 'next/dynamic';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import { env } from '@/env.mjs';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const PdfViewer = dynamic(() => import('../../../components/ui-component/PdfViewer/ViewItem'));
 
@@ -23,12 +25,12 @@ const ViewFileItem = ({
   getLanguageId
 }: { repositoryItem: FullRepositoryItem; bucketName: string } & WithLanguageProps) => {
   const languageId = getLanguageId();
+  const langUser = useUserLanguage();
 
   const [pdf, setPdf] = useState<string | null>(null);
 
   const info = repositoryItem?.translations?.find((x) => x.langId === languageId) || repositoryItem?.translations[0];
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   useEffect(() => {
     pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
@@ -79,7 +81,7 @@ const ViewFileItem = ({
         <div className="px-10 py-10">
           <div>{parse(info?.body ?? '')}</div>
           <div className="mt-5 text-xs">
-            Published at: {repositoryItem?.createdAt ? formatter.format(new Date(repositoryItem.createdAt)) : 'Fecha no disponible'}
+            Published at: {repositoryItem?.createdAt ? DateTimeFormat(new Date(repositoryItem.createdAt), langUser[1]) : 'Fecha no disponible'}
           </div>
         </div>
         {pdf &&

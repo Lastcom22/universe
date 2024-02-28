@@ -14,6 +14,8 @@ import { api } from '@/utils/api';
 import SelectWithTitle from '../../SelectWithTitle';
 import type { PageRepositoryCategory, RepositoryCategoryToTranslation } from '@prisma/client';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
 export type FullRepositoryCategory = PageRepositoryCategory & { translations: TranslatedCategory[] };
@@ -26,6 +28,7 @@ type PageType = Page &
 const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, page: PageType, widgets: Widget[]; } & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
+  const langUser = useUserLanguage();
   const localeText = LangDataGrid();
   const router = useRouter();
   const [tab, setTab] = useState(0);
@@ -97,7 +100,7 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
       field: 'createdAt',
       headerName: 'Created At',
       renderCell(params) {
-        return new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' }).format(params.value as Date);
+        return DateTimeFormat(params.value as Date, langUser[1]);
       }
     },
     {

@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import type { UserExtraField } from "@prisma/client";
 import { TextField } from "@mui/material"
 import parse from 'html-react-parser';
+import useUserLanguage from "@/hooks/useUserLanguage";
+import DateTimeFormat from "@/utils/dates/DateTimeFormat";
 
 const TextEntry = ({
   label,
@@ -36,6 +38,7 @@ const TextEntry = ({
 const DetailUserExtraField = ({ userExtraField }: { userExtraField: UserExtraField }) => {
   const t = useTranslations("CreateEditExtraFields");
   const router = useRouter();
+  const langUser = useUserLanguage();
 
   const editUserExtraField = (id: string) => {
     router.push(`/admin/config/userExtraFields/${id}/edit`).catch((err) => console.log(err))
@@ -47,7 +50,6 @@ const DetailUserExtraField = ({ userExtraField }: { userExtraField: UserExtraFie
 
   const removeExtra = api.userExtraField.delete.useMutation()
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
 
   const removeExtraField = (id: string) => {
     removeExtra.mutateAsync({
@@ -79,9 +81,9 @@ const DetailUserExtraField = ({ userExtraField }: { userExtraField: UserExtraFie
         <hr className="my-3" />
         <TextEntry label={'require'} value={userExtraField.required ? "true" : "false"} />
         <hr className="my-3" />
-        <TextEntry label={'createdAt'} value={formatter.format(new Date(userExtraField.createdAt))} />
+        <TextEntry label={'createdAt'} value={DateTimeFormat(new Date(userExtraField.createdAt), langUser[1], 'medium')} />
         <hr className="my-3" />
-        <TextEntry label={'updatedAt'} value={formatter.format(new Date(userExtraField.updatedAt))} />
+        <TextEntry label={'updatedAt'} value={DateTimeFormat(new Date(userExtraField.updatedAt), langUser[1], 'medium')} />
         <hr className="my-3" />
       </div>
     </>

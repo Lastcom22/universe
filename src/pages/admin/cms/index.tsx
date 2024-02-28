@@ -36,6 +36,7 @@ import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import {type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type prop = Page & {
   pageInfo?: (pageToLanguage & { language: Language })[];
@@ -333,18 +334,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const formattedPages = pages.map((page) => ({
     ...page,
-    createdAt: formatter.format(page.createdAt),
-    updatedAt: formatter.format(page.updatedAt),
+    createdAt: DateTimeFormat(page.createdAt),
+    updatedAt: DateTimeFormat(page.updatedAt),
     directory: page.directory.map((di) => ({
       ...di,
       directoryPage: {
         ...di.directoryPage,
-        createdAt: formatter.format(di.directoryPage.createdAt),
-        updatedAt: formatter.format(di.directoryPage.updatedAt)
+        createdAt: DateTimeFormat(di.directoryPage.createdAt),
+        updatedAt: DateTimeFormat(di.directoryPage.updatedAt)
       }
     }))
   }));

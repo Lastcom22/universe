@@ -9,6 +9,8 @@ import Link from 'next/link';
 import React from 'react';
 import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export interface UserCardProps {
   user: User & {
@@ -24,7 +26,7 @@ export interface UserCardProps {
 
 const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, settings, refetch, sendNotifications }: UserCardProps & WithNotificationProps) => {
   const t = useTranslations('ListUser');
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
+  const langUser = useUserLanguage();
   const leaveRoom = api.room.leaveRoom.useMutation();
 
   //settings 
@@ -64,7 +66,7 @@ const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, setting
               key={`user-${user.id}`}
             />
             <div className="label-text-xs absolute top-12 left-24 text-primary">
-              {`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}
+              {`${t('member-date')}: ${DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1], 'medium', true )}`}
               <p className="label-text-xs text-black">{user.details?.cities?.Countries?.name}</p>
             </div>
           </div>

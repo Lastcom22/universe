@@ -9,6 +9,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export interface UserCardProps {
   user: User & {
@@ -21,12 +23,13 @@ export interface UserCardProps {
 
 const UserCard = ({ user, setting }: UserCardProps) => {
  //settings
+ const langUser = useUserLanguage();
   const showCity = setting.listings.show_locations === 'true';
   const show_complete_name = setting?.login.show_complete_name_instead_of_login === 'true';
 
 
   const t = useTranslations('ListUser');
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
+
   const { data: cities } = showCity ? api.cities.getCityById.useQuery(user.details?.id ?? '') : {data: null};
   const imageUser = user.details?.image ?? user.image;
   const [isHovered, setIsHovered] = useState(false);
@@ -48,7 +51,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
               key={`user-${user.id}`}
             />
             <div className="label-text-xs absolute left-24 top-12 text-primary">
-              {`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}
+              {`${t('member-date')}: ${DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1], 'medium', true)}`}
             </div>
           </div>
           <hr className="absolute left-24 top-16 mt-2 w-1/2" />

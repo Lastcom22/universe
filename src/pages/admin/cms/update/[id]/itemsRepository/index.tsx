@@ -18,6 +18,7 @@ import UpdateItemArchiveRepository from '@/components/admin/cms/pageRepository/A
 import UpdateItemLinkRepository from '@/components/admin/cms/pageRepository/AddItems/addLink/UpdateLink';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const UpdatePage = ({
   items
@@ -79,22 +80,22 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
   const formattedItems = {
     ...items,
-    createdAt: formatter.format(items?.createdAt),
-    updatedAt: formatter.format(items.updatedAt),
+    createdAt: DateTimeFormat(items?.createdAt),
+    updatedAt: DateTimeFormat(items.updatedAt),
     attachments: items.attachments.map((att) => ({
       ...att,
-      createdAt: formatter.format(att?.createdAt),
-      updatedAt: formatter.format(att?.updatedAt)
+      createdAt: DateTimeFormat(att?.createdAt),
+      updatedAt: DateTimeFormat(att?.updatedAt)
     })),
     categories: items.categories.map((cat) => ({
       ...cat,
       category: {
         ...cat.category,
-        createdAt: formatter.format(cat.category.createdAt),
-        updatedAt: formatter.format(cat.category.updatedAt)
+        createdAt: DateTimeFormat(cat.category.createdAt),
+        updatedAt: DateTimeFormat(cat.category.updatedAt)
       }
     }))
   };

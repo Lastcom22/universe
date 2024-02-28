@@ -10,6 +10,7 @@ import { prisma } from '@/server/db';
 import type{ PagesCollectionItems } from '@prisma/client';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 
 const ViewItem = ({id, item}: {id: string, item: PagesCollectionItems}) => {
@@ -40,11 +41,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
   })
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const formattedPage = {
     ...item,
-    createdAt: formatter.format(item?.createdAt),
-    updatedAt: formatter.format(item?.updatedAt)
+    createdAt: DateTimeFormat(item?.createdAt),
+    updatedAt: DateTimeFormat(item?.updatedAt)
   }
 
   return {

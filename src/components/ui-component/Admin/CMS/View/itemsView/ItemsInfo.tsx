@@ -6,6 +6,8 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
 import Link from 'next/link';
 import Image from 'next/image';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 //Video and link
 const ItemsInfo = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
@@ -14,11 +16,10 @@ const {data, isLoading} = api.pages.getAllItem.useQuery({id})
 
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
+  const langUser = useUserLanguage();
  
 
   if(isLoading) return <>....</>
-
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const infoItem = data?.translations.find((x) => x.langId === LanguageId) ?? data?.translations[0];
   const infoPage = data?.page.pageInfo.find((x) => x.languageId === LanguageId) ?? data?.page.pageInfo[0];
@@ -95,11 +96,11 @@ const {data, isLoading} = api.pages.getAllItem.useQuery({id})
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('createArt')}</TableCell>
-                <TableCell align="left">{formatter.format(new Date(data?.createdAt as unknown as string))}</TableCell>
+                <TableCell align="left">{DateTimeFormat(new Date(data?.createdAt as unknown as string), langUser[1])}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('updateArt')}</TableCell>
-                <TableCell align="left">{formatter.format(new Date(data?.updatedAt as unknown as string))}</TableCell>
+                <TableCell align="left">{DateTimeFormat(new Date(data?.updatedAt as unknown as string), langUser[1])}</TableCell>
               </TableRow>
             </TableBody>
           </Table>

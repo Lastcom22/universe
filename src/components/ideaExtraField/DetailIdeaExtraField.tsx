@@ -4,6 +4,8 @@ import { Button } from "@mui/material";
 import { useTranslations } from "next-intl";
 import type { IdeaExtraField } from "@prisma/client";
 import { TextField } from '@mui/material';
+import useUserLanguage from "@/hooks/useUserLanguage";
+import DateTimeFormat from "@/utils/dates/DateTimeFormat";
 
 const TextEntry = ({
   label,
@@ -35,14 +37,13 @@ const TextEntry = ({
 const DetailIdeaExtraField = ({ ideaExtrafield }: { ideaExtrafield: IdeaExtraField }) => {
   const t = useTranslations("CreateEditExtraFields");
   const router = useRouter();
+  const langUser = useUserLanguage();
 
   const editIdeaExtraField = (id: string) => {
     router.push(`/admin/config/ideaExtraFields/${id}/edit`).catch((err) => console.log(err))
   }
 
   const removeExtra = api.ideaExtraField.delete.useMutation()
-
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
 
   const removeExtraField = (id: string) => {
     removeExtra.mutateAsync({
@@ -70,9 +71,9 @@ const DetailIdeaExtraField = ({ ideaExtrafield }: { ideaExtrafield: IdeaExtraFie
         <hr className="my-3" />
         <TextEntry label={'type'} value={ideaExtrafield.type} />
         <hr className="my-3" />
-        <TextEntry label={'createdAt'} value={formatter.format(new Date(ideaExtrafield.createdAt))} />
+        <TextEntry label={'createdAt'} value={DateTimeFormat(new Date(ideaExtrafield.createdAt), langUser[1])} />
         <hr className="my-3" />
-        <TextEntry label={'updatedAt'} value={formatter.format(new Date(ideaExtrafield.updatedAt))} />
+        <TextEntry label={'updatedAt'} value={DateTimeFormat(new Date(ideaExtrafield.updatedAt), langUser[1])} />
         <hr className="my-3" />
         <TextEntry label={'options'} value={ideaExtrafield.options} />
       </div>

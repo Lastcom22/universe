@@ -24,6 +24,8 @@ import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
 import Link from 'next/link';
 import Image from 'next/image';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type PropsAnalytic = {
   dateStart: string;
@@ -40,7 +42,7 @@ interface IdeasPorCategoria {
 const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalytic & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
   const LangId = getLanguageId();
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const langUser = useUserLanguage();
 
   const { data: dataContest, isLoading: isLoadingContest } = api.contest.getContestAnalytics.useQuery({
     gte: rawDateStar,
@@ -233,7 +235,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
         <h3>
           {dataContest?.contestInfo.find((lan) => lan.languageId === LangId)?.title ?? dataContest?.contestInfo[0]?.title ?? ''}
           <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }}  />
-          <h5>{`${t('from')} ${formatter.format(dataContest?.startDate)} ${t('until')} ${formatter.format(dataContest?.endDate)}`}</h5>
+          <h5>{`${t('from')} ${DateTimeFormat(dataContest?.startDate, langUser[1])} ${t('until')} ${DateTimeFormat(dataContest?.endDate, langUser[1])}`}</h5>
         </h3>
       </div>
       <div className="border border-black p-4">

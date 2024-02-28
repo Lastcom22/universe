@@ -36,6 +36,8 @@ import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const AdminExpertArea = ({
   ideas,
@@ -53,6 +55,7 @@ const AdminExpertArea = ({
   room: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] })[];
 }) => {
   const router = useRouter();
+  const langUser = useUserLanguage();
 
   const [open, setOpen] = useState(false);
   const localeText = LangDataGrid();
@@ -74,7 +77,6 @@ const AdminExpertArea = ({
     isLoading: false
   };
   const apiRef = useGridApiRef();
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -280,7 +282,7 @@ const AdminExpertArea = ({
       filterable: true,
       width: 200,
       valueGetter(params) {
-        return formatter.format(params.row.createdAt);
+        return DateTimeFormat(params.row.createdAt, langUser[1]);
       }
     },
     {
@@ -296,7 +298,7 @@ const AdminExpertArea = ({
       filterable: true,
       width: 200,
       valueGetter(params) {
-        return formatter.format(params.row.updatedAt);
+        return DateTimeFormat(params.row.updatedAt, langUser[1]);
       }
     },
     {

@@ -33,6 +33,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
   const [optionsValue, setOptionsValue] = useState<string>();
   const [requireIdeaExtraField, setRequireIdeaExtraField] = useState<boolean>();
   const [typeIdeaExtraField, setTypeIdeaExtraField] = useState<ExtraFieldType>();
+  const [hidenInView, setHidenInView] = useState<boolean>();
 
   const ideaExtraFieldMutation = api.ideaExtraField.create.useMutation();
 
@@ -46,6 +47,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
         class: classIdeaExtraField,
         required: requireIdeaExtraField ?? false,
         options: optionsValue,
+        hide: hidenInView ?? false,
         type: typeIdeaExtraField ?? ExtraFieldType.STRING
       })
       .then((val) => router.push(`/admin/config/ideaExtraFields/${val.id}/view`))
@@ -78,6 +80,8 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
           require={requireIdeaExtraField as boolean}
           setRequire={() => setRequireIdeaExtraField((prev) => !prev)}
           mutation={() => createIdeaExtraField()}
+          hide={hidenInView as boolean} 
+          setHide={() => setHidenInView((prev) => !prev)}
         />
       )}
     </>
