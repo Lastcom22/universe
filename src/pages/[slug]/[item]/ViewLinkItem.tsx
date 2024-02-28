@@ -10,14 +10,16 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import type { FullRepositoryItem } from '.';
 import { env } from '@/env.mjs';
 import { pickColorBasedOnBackground } from '@/utils/color';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullRepositoryItem } & WithLanguageProps) => {
   const languageId = getLanguageId();
+  const langUser = useUserLanguage();
   const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000', '#fff');
 
 
   const info = repositoryItem?.translations?.find((x) => x.langId === languageId) || repositoryItem?.translations[0];
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   return (
     <>
@@ -46,7 +48,7 @@ const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullR
         <div className="px-10 py-10">
           <div>{parse(info?.body ?? '')}</div>
           <div className="mt-5 text-xs">
-            Published at: {repositoryItem?.createdAt ? formatter.format(new Date(repositoryItem.createdAt)) : 'Fecha no disponible'}
+            Published at: {repositoryItem?.createdAt ? DateTimeFormat(new Date(repositoryItem.createdAt), langUser[1]) : 'Fecha no disponible'}
           </div>
         </div>
       </div>

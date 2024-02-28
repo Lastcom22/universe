@@ -38,7 +38,7 @@ import Mapa from './IdeasMap';
 import Button from '../Button';
 import FilterComponent from './FilterIdeas';
 import Advice from '../Advice';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -214,15 +214,17 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
             <Mapa />
           </div>
         </Collapse>
-        {loading && <>...</>}
+        {loading && <>Cargando...</>}
         {!loading && filteredIdeas && filteredIdeas.length > 0 ? (
-          <SearchList filteredIdeas={filteredIdeas} settings={settings}/>
+          <SearchList filteredIdeas={filteredIdeas} settings={settings} />
         ) : (
-          <Advice
-            parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"
-            className="flex-1"
-            advice={t('filters.advice')}
-          />
+          !loading && (
+            <Advice
+              parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"
+              className="flex-1"
+              advice={t('filters.advice')}
+            />
+          )
         )}
       </div>
     </>

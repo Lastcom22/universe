@@ -9,6 +9,7 @@ import { prisma } from '@/server/db';
 import type{ Language, PageRepositoryCategory, RepositoryCategoryToTranslation } from '@prisma/client';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
 export type categoryRepositoryTranslation = PageRepositoryCategory & {
@@ -46,7 +47,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   return {
     props: {
@@ -55,8 +55,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       IdCategory: idCategory,
       category: {
         ...category,
-        createdAt: formatter.format(category.createdAt),
-        updatedAt: formatter.format(category.updatedAt)
+        createdAt: DateTimeFormat(category.createdAt),
+        updatedAt: DateTimeFormat(category.updatedAt)
       }
     }
   };

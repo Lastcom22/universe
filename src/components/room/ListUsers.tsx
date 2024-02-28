@@ -10,9 +10,10 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { RoomAccess } from '@prisma/client';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { useSession } from 'next-auth/react';
+import { type EdgeConfig } from '@/types/edge_config';
 
 
-const ListUsers = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPermissionProps & WithLanguageProps ) => {
+const ListUsers = ({setting, toggleToast, checkPermission }: {setting: EdgeConfig} & WithSnackbarProps & WithPermissionProps & WithLanguageProps ) => {
   const router = useRouter();
   const { data: userSession } = useSession();
 
@@ -69,6 +70,7 @@ const ListUsers = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPer
         <div className='grid grid-cols-4 gap-x-4 my-5 gap-y-12 max-sm:grid-cols-1'>
           {users?.map((user) => {
             return <CardUserRoom 
+            settings={setting}
             key={`user-${user.id}`} 
             user={user} 
             meUser={user.id === meUser?.id} 

@@ -11,6 +11,9 @@ import React, { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 interface UserInfoProps {
   user: User & {
@@ -23,11 +26,12 @@ interface UserInfoProps {
 
 const UserInfo = ({ user, settings }: UserInfoProps) => {
 
+  //settings
+  const show_complete_name = settings.login.show_complete_name_instead_of_login === 'true';
   const showLocation = settings.listings.show_locations === 'true';
 
   const { data: cities } = showLocation ? api.cities.getCityById.useQuery(user?.details?.id ?? '') : {data: null};
-
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
+  const langUser = useUserLanguage();
   const t = useTranslations('UserInfo');
 
   const { data: session } = useSession();
@@ -89,7 +93,7 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
             classSize={`w-20 h-20 text-3xl ${imageUser ? '' : 'py-5 px-8'}`}
             image={imageUser}
             classNameForName="w-full text-2xl px-1 ml-3 sm:ml-3"
-            name={user.name ?? ' '}
+            name={NameUser(user, show_complete_name)}
             onlyInitial={false}
             key={`user-${user.id}`}
           />
@@ -125,8 +129,8 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
           )}
         </div>
         <div className="mx-auto flex flex-col justify-center pb-3 sm:left-auto sm:top-64 sm:-mt-9 sm:ml-24 sm:w-1/4 sm:justify-normal">
-          <p className="label-text-xs text-primary max-sm:my-1">{`${t('member-date')}: ${formatter.format(
-            new Date(user.createdAt as unknown as number)
+          <p className="label-text-xs text-primary max-sm:my-1">{`${t('member-date')}: ${DateTimeFormat(
+            new Date(user.createdAt as unknown as number), langUser[1], 'medium'
           )}`}</p>
           {
             showLocation && <p className="label-text-xs">{cities?.name ?? ''}</p>

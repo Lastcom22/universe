@@ -4,7 +4,7 @@
 import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
@@ -34,6 +34,8 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import InputCategory from '../ui-component/CategoryIdea/InputCategory';
+import { type EdgeConfig } from '@/types/edge_config';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -52,13 +54,14 @@ type attachment = {
 
 const UpdateIdea = ({
   idea,
+  setting,
   fromContribution,
   idUserContribution,
   toggleToast,
   uploadFn,
   checkPermission,
   sendNotifications
-}: { idea: IdeaView; fromContribution: boolean; idUserContribution?: string } & WithSnackbarProps &
+}: { idea: IdeaView; fromContribution: boolean; setting: EdgeConfig; idUserContribution?: string } & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
   WithNotificationProps) => {
@@ -68,6 +71,9 @@ const UpdateIdea = ({
   const user = data?.user;
 
   const contributionId = fromContribution ? (router.query.id as string) : undefined;
+
+  //settings
+  const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
 
   const { data: categoryData } = api.category.getAll.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
@@ -442,15 +448,12 @@ const UpdateIdea = ({
                 images={uploadedImages}
                 removeImgCallback={removeImgCallback}
               />
-              <SelectWithTitle
-                title={t('category.title')}
-                required={true}
+              <InputCategory
+                categories={categories}
+                update
                 ref={categoryName}
-                className="rounded-md border-2 px-4 focus:outline-none"
-                id="Category-select"
-                options={categories}
-                onChange={onChangeCategory}
-                subtitle={t('category.subtitle')}
+                setCategory={onChangeCategory}
+                select={!readioButtons}
                 value={categoryId}
               />
               <AutocompleteWithTitleFreesolo

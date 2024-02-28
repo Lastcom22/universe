@@ -16,6 +16,8 @@ import withNotification, { type WithNotificationProps } from '@/hof/withNotifica
 import { DataGridPremium, type GridColDef } from '@mui/x-data-grid-premium';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 
 
@@ -32,10 +34,10 @@ const AdminViewIdea = ({
     const router = useRouter();
     const t = useTranslations('AdminIdeas');
     const [isUpdating, setIsUpdating] = useState( router.query.hasOwnProperty('edit'));
-    const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
     const translate = useLocalizeOrDefault();
     const [tab, setTab] = useState(0);
     const localeText = LangDataGrid();
+    const langUser = useUserLanguage();
 
     const [loading, setLoading] = useState(false);
 
@@ -91,7 +93,7 @@ const AdminViewIdea = ({
         type: 'Date',
         width: 150,
         valueGetter(params) {
-          return formatter.format(new Date(params.value as unknown as number));
+          return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
         }
       },
       {
@@ -101,7 +103,7 @@ const AdminViewIdea = ({
         type: 'Date',
         width: 150,
         valueGetter(params) {
-          return formatter.format(new Date(params.value as unknown as number));
+          return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
         }
       }
     ];
@@ -193,9 +195,9 @@ const AdminViewIdea = ({
                 editing={isUpdating}
               />
               <hr className="AdminIdeas" />
-              <TextEntry namespace={'AdminIdeas'} label={'createdAt'} value={formatter.format(new Date(idea.createdAt as unknown as number))} />
+              <TextEntry namespace={'AdminIdeas'} label={'createdAt'} value={DateTimeFormat(new Date(idea.createdAt as unknown as number), langUser[1])} />
               <hr className=" " />
-              <TextEntry namespace={'AdminIdeas'} label={'updatedAt'} value={formatter.format(new Date(idea.updatedAt as unknown as number))} />
+              <TextEntry namespace={'AdminIdeas'} label={'updatedAt'} value={DateTimeFormat(new Date(idea.updatedAt as unknown as number), langUser[1])} />
             </div>
           </TabPanel>
           <TabPanel value={tab} index={1}>

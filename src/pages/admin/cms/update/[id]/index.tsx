@@ -16,6 +16,7 @@ import RepositoryUpdate from '@/components/admin/cms/pageRepository/UpdataPage';
 import PageDirectoryUpdate from '@/components/admin/cms/PageDirectory/UpdatePage';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const UpdatePage = ({
   page
@@ -92,37 +93,36 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const formattedPage = {
     ...page,
-    createdAt: formatter.format(page.createdAt),
-    updatedAt: formatter.format(page.updatedAt),
+    createdAt: DateTimeFormat(page.createdAt),
+    updatedAt: DateTimeFormat(page.updatedAt),
     repositoryItems: page.repositoryItems.map((item) => ({
       ...item,
-      createdAt: formatter.format(item.createdAt),
-      updatedAt: formatter.format(item.updatedAt),
+      createdAt: DateTimeFormat(item.createdAt),
+      updatedAt: DateTimeFormat(item.updatedAt),
       attachments: item.attachments.map((at) => ({
         ...at,
-        createdAt: formatter.format(at.createdAt),
-        updatedAt: formatter.format(at.updatedAt)
+        createdAt: DateTimeFormat(at.createdAt),
+        updatedAt: DateTimeFormat(at.updatedAt)
       }))
     })),
     PagesCollectionItems: page.PagesCollectionItems.map((item) => ({
       ...item,
-      createdAt: formatter.format(item.createdAt),
-      updatedAt: formatter.format(item.updatedAt),
+      createdAt: DateTimeFormat(item.createdAt),
+      updatedAt: DateTimeFormat(item.updatedAt),
       attachments: item.attachments.map((at) => ({
         ...at,
-        createdAt: formatter.format(at.createdAt),
-        updatedAt: formatter.format(at.updatedAt)
+        createdAt: DateTimeFormat(at.createdAt),
+        updatedAt: DateTimeFormat(at.updatedAt)
       }))
     })),
     directory: page.directory.map((item) => ({
       ...item,
       directoryPage: {
         ...item.directoryPage,
-        createdAt: formatter.format(item.directoryPage.createdAt),
-        updatedAt: formatter.format(item.directoryPage.updatedAt)
+        createdAt: DateTimeFormat(item.directoryPage.createdAt),
+        updatedAt: DateTimeFormat(item.directoryPage.updatedAt)
       }
     }))
   };

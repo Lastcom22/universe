@@ -48,14 +48,14 @@ const RankingWidget = ({ widget, settings }: { widget: { type: string; content: 
         {content.desc === 'manual'
           ? ranking?.map((users) => (
               <div key={users.user.id} className="my-2 sm:w-1/4 w-full">
-                <div className='w-11/12'>
+                <div className='sm:w-11/12 w-full'>
                 <UserCard key={`user-${users.id}`} user={users.user} setting={settings} />
                 </div>
               </div>
             ))
           : user?.slice(0, 10).map((users) => (
               <div key={users.id} className="my-2 sm:w-1/4 w-full">
-                <div className='w-11/12'>
+                <div className='sm:w-11/12 w-full'>
                 <UserCard key={`user-${users.id}`} user={users} setting={settings}/>
                 </div>
               </div>

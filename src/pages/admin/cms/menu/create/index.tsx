@@ -15,6 +15,7 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import Loader from '@/components/ui-component/Loader';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cmsMenuItems: CmsMenuItem[] }) => {
   const t = useTranslations('AdminCms');
@@ -153,15 +154,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreateMenuItem.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
-
   const cmsMenuItems = await prisma.cmsMenuItem.findMany();
   const languages = await prisma.language.findMany();
 
   const formattedItems = cmsMenuItems.map((menu) => ({
     ...menu,
-    createdAt: formatter.format(menu.createdAt),
-    updatedAt: formatter.format(menu.updatedAt)
+    createdAt: DateTimeFormat(menu.createdAt),
+    updatedAt: DateTimeFormat(menu.updatedAt)
   }));
   return {
     props: {

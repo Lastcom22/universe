@@ -81,6 +81,7 @@ const ViewRoom = ({ settings, toggleToast, getLanguageId, checkPermission }: {se
         <div className="mb-5 flex flex-row max-sm:flex-col ">
           <RoomDetail room={roomData} getLanguageId={getLanguageId} />
           <RoomSideBar
+            setting={settings}
             room={roomData}
             refetchDataRoom={async () => {
               await refetch();

@@ -17,18 +17,22 @@ const Footer = ({ settings }: { settings: EdgeConfig }) => {
   const { data: session } = useSession();
   const user = session?.user;
 
+  //settings
+  const multilanguage = settings.features_activation.multilanguage === 'true';
+  const powerBy = settings.home.power_by === 'true';
+  const url = settings.home.footer_account_link;
+  const urlLogo = (!url.startsWith('http://') && !url.startsWith('https://')) ? 'http://' + url : url;
+
   const { data: footer, isLoading: loadingFooter } = api.cmsMenuItem.getFooter.useQuery();
 
   const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_TERTIARY, '#000', '#fff');
-
-  const multilanguage = settings.features_activation.multilanguage === 'true';
 
   return (
     <footer className="w-full">
       <div className="h-auto bg-tertiary pt-2">
         <div className="mx-auto mt-7 w-4/5 align-baseline">
           <div className="sm:w-1/5">
-            <Link href={'/'}>
+            <Link href={urlLogo} target='_blank'>
               <FooterLogo />
             </Link>
           </div>
@@ -66,7 +70,7 @@ const Footer = ({ settings }: { settings: EdgeConfig }) => {
             <Image src={'/assets/images/capterra-logo.png'} alt={'capterra'} width={200} height={200} />{' '}
           </div>
           <div className="flex flex-1 justify-end max-sm:justify-center">
-            <Image src={'/assets/images/powered_by_ideas4all.png'} alt={'powered by ideas4all'} width={200} height={200} />
+            {powerBy && <Image src={'/assets/images/powered_by_ideas4all.png'} alt={'powered by ideas4all'} width={200} height={200} />}
           </div>
         </div>
       </div>

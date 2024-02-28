@@ -7,6 +7,10 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Link from 'next/link';
 import React from 'react';
+import { type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export interface UserCardProps {
   user: User & {
@@ -17,12 +21,16 @@ export interface UserCardProps {
   idRoom?: string;
   checkPermissionAd?: boolean;
   refetch: () => Promise<void>
+  settings: EdgeConfig;
 }
 
-const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, refetch, sendNotifications }: UserCardProps & WithNotificationProps) => {
+const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, settings, refetch, sendNotifications }: UserCardProps & WithNotificationProps) => {
   const t = useTranslations('ListUser');
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
+  const langUser = useUserLanguage();
   const leaveRoom = api.room.leaveRoom.useMutation();
+
+  //settings 
+  const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
 
   const updateLeaveRoom = (expelled?: boolean) => {
     const confirmed = window.confirm(t('confirm'));
@@ -43,19 +51,22 @@ const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, refetch
     }
   };
 
+  const imageUser = user.details?.image ?? user.image;
+
   return (
     <>
       <div className="relative rounded border-2 bg-white py-8 px-3 hover:shadow-md">
         <Link href={`../../users/${user.id}/view`}>
           <div>
             <NameWithInitial
-              classSize="w-16 h-16 py-3 px-5 text-2xl text-3xl"
+              image={imageUser}
+              classSize={`${!imageUser ? 'py-3 px-5': ''} w-16 h-16 text-2xl text-3xl`}
               classNameForName=" text-base absolute top-3 left-24 w-40 pt-1 truncate ..."
-              name={user.name ?? ''}
+              name={NameUser(user, show_complete_name)}
               key={`user-${user.id}`}
             />
             <div className="label-text-xs absolute top-12 left-24 text-primary">
-              {`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}
+              {`${t('member-date')}: ${DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1], 'medium', true )}`}
               <p className="label-text-xs text-black">{user.details?.cities?.Countries?.name}</p>
             </div>
           </div>

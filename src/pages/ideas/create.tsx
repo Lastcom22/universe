@@ -6,10 +6,11 @@ import { type ReactElement } from "react";
 import Layout from "@/layout";
 import { env } from "@/env.mjs";
 import { get } from "@vercel/edge-config";
-function Page() {
+import { type EdgeConfig } from "@/types/edge_config";
+function Page({setting}: {setting: EdgeConfig}) {
   const router = useRouter();
   const contestId = (router.query.contestId ?? "") as string
-  return <CreateIdea contestId={contestId.length ? contestId : undefined}/>
+  return <CreateIdea contestId={contestId.length ? contestId : undefined} setting={setting}/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

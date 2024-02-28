@@ -33,7 +33,8 @@
       "errors": {
         "email": {
           "required": "El correo electrónico es obligatorio",
-          "invalid": "Ingrese un correo electrónico válido"
+          "invalid": "Ingrese un correo electrónico válido",
+          "invalidDomain": "El dominio de correo electrónico tiene que ser {domain}"
         },
         "userName": {
           "required": "El Nombre de usuario es obligatorio",
@@ -935,6 +936,7 @@
     "message": "Lo sentimos, no estás autorizado para ver la página que estás buscando."
   },
   "IdeaDetail": {
+    "viewTranslations":"Ver Traducción",
     "manage": "Gestionar",
     "share": "Compartir",
     "vote": "Votar idea",
@@ -1633,8 +1635,22 @@
     "reject": "Rechazar",
     "publishedIdeas": "Ideas publicadas: ",
     "roomRequests": "Solicitudes pendientes en ",
-    "sinceInvitation": "Hace ",
-    "timeInvitation": " días"
+    "FormatRelativeDate": {
+      "day": "día",
+      "days": "días",
+      "month": "mes",
+      "months": "meses",
+      "year": "año",
+      "years": "años",
+      "hour": "hora",
+      "hours": "horas",
+      "minute": "minuto",
+      "minutes": "minutos",
+      "second": "segundo",
+      "seconds": "segundos",
+      "tiemeFormat": "hace {time} {range}",
+      "timeFuture": "En {time} {range}"
+    }
   },
   "CreateEditExtraFields": {
     "title": "Titulo",
@@ -1656,7 +1672,8 @@
     "id": "id",
     "createdAt": "Creado ",
     "updatedAt": "Última modificación",
-    "default": "Opciones"
+    "default": "Opciones",
+    "hide": "Ocultar en la vista"
   },
   "AdminCms": {
     "chooseType": "Seleccionar el tipo",
@@ -1782,6 +1799,7 @@
       "cancel": "Cancelar",
       "menu-item-body": "Cuerpo",
       "menu-item-position": "Posición",
+      "AddItemsArchiveRepository": "Añadir Archivo",
       "menu-item-image": "Imagen",
       "tagsTitle": "Tags",
       "categoryTitle": "Categorias",

@@ -24,6 +24,7 @@ import Admin from '..';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const AdminCmsMenu = ({
   cmsMenuItems
@@ -166,12 +167,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
-
   const formattedItems = cmsMenuItems.map((menu) => ({
     ...menu,
-    createdAt: formatter.format(menu.createdAt),
-    updatedAt: formatter.format(menu.updatedAt)
+    createdAt: DateTimeFormat(menu.createdAt),
+    updatedAt: DateTimeFormat(menu.updatedAt)
   }));
 
   return {

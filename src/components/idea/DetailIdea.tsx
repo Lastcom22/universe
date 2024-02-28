@@ -96,7 +96,7 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
         {
           user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors, setting.evaluation_idea) && (
             <div className="mt-2">
-            <IdeaEvaluations idea={ideaData} />
+            <IdeaEvaluations idea={ideaData} settings={setting} />
           </div>
           )
         }

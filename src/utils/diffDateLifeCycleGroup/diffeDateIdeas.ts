@@ -51,8 +51,6 @@ const FormatIdeasDate = (ideas: ExtendedIdea[], orderA: number, orderB: number) 
   const sumOfTime = diffTime.reduce((acc, elem) => acc + elem, 0);
   const averageTiime = sumOfTime / ideasWithFilteredHistory.length;
 
-  console.log(ideasWithFilteredHistory);
-
   return averageTiime;
 };
 

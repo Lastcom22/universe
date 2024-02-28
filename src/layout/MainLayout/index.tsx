@@ -20,18 +20,15 @@ import { type EdgeConfig } from '@/types/edge_config';
 
 const Widgets = lazy(() => import('@/components/widgets'));
 
-const MenuPage = ({settings}: { settings: EdgeConfig; withCmsMenu?: boolean }) => {
+const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean }) => {
   const t = useTranslations('Header.menu');
   const router = useRouter();
 
   const roomDisabled = settings?.rooms.disabled === 'true';
 
-  if(!roomDisabled) return <Loader />
-
-
-const filteredLinks = pageMenu.children?.filter((link) => {
-  return !(link.id === 'room' && roomDisabled);
-});
+  const filteredLinks = pageMenu.children?.filter((link) => {
+    return !(link.id === 'room' && roomDisabled);
+  });
 
   return (
     <>

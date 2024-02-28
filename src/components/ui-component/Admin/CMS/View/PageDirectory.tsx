@@ -3,8 +3,9 @@ import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
 import ViewPageCollection from './PageCollection';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ViewPageDirectory = ({ id, bucketName, getLanguageId }: { id: string, bucketName: string } & WithLanguageProps) => {
+const ViewPageDirectory = ({ id, bucketName, settings, getLanguageId }: { id: string, bucketName: string; settings: EdgeConfig } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   const { data: PageData, isLoading } = api.pages.getById.useQuery({ id });
@@ -25,7 +26,7 @@ const ViewPageDirectory = ({ id, bucketName, getLanguageId }: { id: string, buck
           .filter((page) => page.collectionPage.active === true)
           .map((x, index) => (
             <div className="mb-8" key={index}>
-              <ViewPageCollection page={x.collectionPage} bucketName={bucketName}/>
+              <ViewPageCollection page={x.collectionPage} bucketName={bucketName} settings={settings} />
             </div>
           ))}
       </div>

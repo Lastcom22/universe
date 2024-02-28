@@ -8,17 +8,18 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
 import Image from 'next/image';
 import Link from 'next/link';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const CarrouselItemView = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
   const { data, isLoading } = api.carrousel.getById.useQuery({ id });
 
   const t = useTranslations('AdminConfig');
+  const langUser = useUserLanguage();
   const LanguageId = getLanguageId();
   const [tab, setTab] = useState(0);
 
   if (isLoading) return <>....</>;
-
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const infoItem = data?.translations.find((x) => x.langId === LanguageId) ?? data?.translations[0];
 
@@ -67,11 +68,11 @@ const CarrouselItemView = ({ id, getLanguageId }: { id: string } & WithLanguageP
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('createArt')}</TableCell>
-                  <TableCell align="left">{formatter.format(new Date(data?.createdAt as unknown as string))}</TableCell>
+                  <TableCell align="left">{DateTimeFormat(new Date(data?.createdAt as unknown as string), langUser[1])}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('updateArt')}</TableCell>
-                  <TableCell align="left">{formatter.format(new Date(data?.updatedAt as unknown as string))}</TableCell>
+                  <TableCell align="left">{DateTimeFormat(new Date(data?.updatedAt as unknown as string), langUser[1])}</TableCell>
                 </TableRow>
                 {data?.type === 'VIDEO' ? (
                   <TableRow>

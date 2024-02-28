@@ -10,8 +10,9 @@ import AccordionEvaluate from './AccordionEvaluation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const IdeaEvaluations = ({ idea }: { idea: FullIdea }) => {
+const IdeaEvaluations = ({ idea, settings }: { idea: FullIdea; settings: EdgeConfig }) => {
   const calcAverage = useAverageIdeaRevisions();
   const { techAverage, viabilityAverage, revisions } = useMemo(() => calcAverage(idea), [idea]);
 
@@ -72,7 +73,7 @@ const IdeaEvaluations = ({ idea }: { idea: FullIdea }) => {
               if (!userInfo) return [];
               return [
                 ...acc,
-                <AccordionEvaluate key={`${user}_viability`} comment={commentViability} user={userInfo} form={forms.viability} />
+                <AccordionEvaluate key={`${user}_viability`} settings={settings} comment={commentViability} user={userInfo} form={forms.viability} />
               ];
             }, [] as ReactNode[])}
           </AccordionDetails>
@@ -103,7 +104,7 @@ const IdeaEvaluations = ({ idea }: { idea: FullIdea }) => {
               const commentTechy = forms.tech[0]?.comment.body as string;
 
               if (!userInfo) return [];
-              return [...acc, <AccordionEvaluate key={`${user}_tech`} comment={commentTechy} user={userInfo} form={forms.tech} />];
+              return [...acc, <AccordionEvaluate key={`${user}_tech`} settings={settings} comment={commentTechy} user={userInfo} form={forms.tech} />];
             }, [] as ReactNode[])}
           </AccordionDetails>
         </Accordion>

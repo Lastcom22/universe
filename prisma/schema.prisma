@@ -523,6 +523,7 @@ model UserExtraField {
   identification String
   description    String
   class          String?
+  hide           Boolean           @default(false) 
   required       Boolean
   options        String?
   createdAt      DateTime          @default(now())
@@ -540,6 +541,7 @@ model IdeaExtraField {
   options        String?
   required       Boolean
   class          String?
+  hide           Boolean           @default(false) 
   createdAt      DateTime          @default(now())
   updatedAt      DateTime          @default(now()) @updatedAt
 }

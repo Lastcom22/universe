@@ -10,9 +10,13 @@ import type { AbuseReportType, AbuseReportTypeToLanguage, User } from '@prisma/c
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import useUserLanguage from "@/hooks/useUserLanguage";
 
 const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[] } & WithLanguageProps) => {
   const langId = getLanguageId();
+  const langUser = useUserLanguage();
+
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -24,8 +28,6 @@ const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[
   const t = useTranslations('AdminConfig.ConfigAbuseReport.viewComplaints');
 
   const AbuseReport = Complaints[0]?.abuseReport;
-
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const columns: GridColDef<complaintsFull>[] = [
     {
@@ -56,7 +58,7 @@ const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[
       headerName: t('createdAt'),
       width: 240,
       valueGetter(params) {
-        return formatter.format(new Date(params.value as unknown as number));
+        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
       }
     }
   ];

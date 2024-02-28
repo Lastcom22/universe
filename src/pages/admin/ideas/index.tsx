@@ -37,11 +37,13 @@ import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { getServerAuthSession } from '@/server/auth';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
 const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categories: Category[]; status: LifeCycle[] }) => {
-
+  const langUser = useUserLanguage();
   const router = useRouter();
   const { state } = router.query as {state?: string};
 
@@ -90,8 +92,6 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   const [idRows, setIdRows] = useState<string[]>([]);
 
   const calcAverage = useAverageIdeaRevisions();
-
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, pinnable: true },
@@ -217,7 +217,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       headerClassName: 'text-blue-500',
       type: 'Date',
       valueGetter(params) {
-        return formatter.format(new Date(params.value as unknown as number));
+        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
       }
     },
     {

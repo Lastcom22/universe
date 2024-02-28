@@ -8,8 +8,8 @@ import { env } from "@/env.mjs";
 import { get } from "@vercel/edge-config";
 import {type EdgeConfig } from "@/types/edge_config";
 
-function Page() {
-  return <UpdateRoom />
+function Page({setting}: {setting: EdgeConfig}) {
+  return <UpdateRoom settings={setting}/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

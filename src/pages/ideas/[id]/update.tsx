@@ -8,9 +8,10 @@ import { type IdeaView } from '@/components/ui-component/Idea';
 import { getServerAuthSession } from '@/server/auth';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function Page({ idea }: { idea: IdeaView }) {
-  return <UpdateIdea idea={idea} fromContribution={false} />;
+function Page({ idea, setting }: { idea: IdeaView; setting: EdgeConfig }) {
+  return <UpdateIdea idea={idea} fromContribution={false} setting={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

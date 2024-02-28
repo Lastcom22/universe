@@ -556,7 +556,11 @@ export const ideasRouter = createTRPCRouter({
             ideaExtraField: true
           }
         },
-        contributor: true,
+        contributor: {
+          include: {
+            details: true
+          }
+        },
         attachments: true,
         ideaToContest: {
           include: {

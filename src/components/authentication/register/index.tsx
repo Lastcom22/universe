@@ -32,8 +32,10 @@ interface ExtraFieldsCreate {
 
 const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login']} & WithNotificationProps) => {
   const t = useTranslations('Login.sign_up');
-
+  //settins
   const passwordValidationChars = settings.password_validation_char || ''; 
+  const geoname = settings.geoname === 'true';
+  const emailDomainRegExp = settings.domain_regexp_of_email_in_registration;
 
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -104,6 +106,8 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
       newErrors.email = t('errors.email.invalid');
     } else if (!emailAvailability?.available) {
       newErrors.email = t('emailNotAVailable');
+    } else if (!new RegExp(emailDomainRegExp).test(formValues.email)) {
+      newErrors.email = t('errors.email.invalidDomain', {domain: emailDomainRegExp });
     }
 
     //usernameType
@@ -208,7 +212,7 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
       };
 
       if (newCity) {
-        const newData = (await fetchNewCityData(newCity, NameCountry ?? '')) as dataCity;
+        const newData = (await fetchNewCityData(newCity, NameCountry ?? '', geoname)) as dataCity;
         const newCt = cities?.find((city) => city.name.toUpperCase() === newData.formattedAddress.toUpperCase());
         if (newCt) {
           createUserMutation(newCt?.id).catch((err) => console.log(err));

@@ -21,6 +21,7 @@ import { Divider, IconButton, InputBase, Paper } from '@mui/material';
 import Pagination from '@/components/ui-component/Pagination';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -47,14 +48,14 @@ type Filter = {
   }[];
 };
 
-const ViewPageCollection = ({ page, bucketName, getLanguageId }: { page: FullPage; bucketName:string } & WithLanguageProps) => {
+const ViewPageCollection = ({ page, bucketName, settings, getLanguageId }: { page: FullPage; bucketName:string; settings: EdgeConfig } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const router = useRouter();
 
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
   const [filters, setFilters] = useState<ItemsWhereInput>({ AND: [] });
 
-  const elementsPerPage = 15;
+  const elementsPerPage = parseInt(settings.listings.contents_per_cms_page) ?? 15;
 
   const { data: itemsData, isLoading } = api.pages.getItemsCollections.useQuery({
     idPage: page.id,

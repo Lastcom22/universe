@@ -18,6 +18,8 @@ import { Button, Chip } from '@mui/material';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const t = useTranslations('AdminConfig.AbuseReportTypes');
@@ -25,7 +27,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const localeText = LangDataGrid();
 
   const lanId = getLanguageId();
-  console.log(lanId);
+  const langUser = useUserLanguage();
 
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
@@ -42,7 +44,6 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const deleteFn = api.abuseReportType.delete.useMutation();
   const router = useRouter();
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const columns: GridColDef<AbuseReportType & { abuseReportTypeInfo: (AbuseReportTypeToLanguage & { language: Language })[] }>[] = [
     { field: 'id', headerName: tId, width: 80 },
@@ -77,7 +78,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
       width: 200,
       headerName: tfieldCreated,
       valueGetter(params) {
-        return `${formatter.format(new Date(params.row.createdAt)) ?? ''}`;
+        return `${DateTimeFormat(new Date(params.row.createdAt), langUser[1]) ?? ''}`;
       }
     },
     {
@@ -85,7 +86,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
       width: 200,
       headerName: tfieldLastmodification,
       valueGetter(params) {
-        return `${formatter.format(new Date(params.row.updatedAt)) ?? ''}`;
+        return `${DateTimeFormat(new Date(params.row.updatedAt), langUser[1]) ?? ''}`;
       }
     },
     {

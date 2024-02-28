@@ -8,20 +8,31 @@ interface LocationData {
   longitude: number;
 }
 
-export const fetchNewCityData = async (newCity: string, NameCountry: string): Promise<LocationData> => {
-  try {
-    const apiUrl = `/api/fetchNewCityData?newCity=${encodeURIComponent(newCity)}&NameCountry=${encodeURIComponent(NameCountry)}`;
-    const response = await fetch(apiUrl);
-
-    if (response.ok) {
-      const result = await response.json();
-      return result;
-    } else {
-      const errorData = await response.json();
-      throw new Error(errorData.message || 'Error en la solicitud de la API.');
+export const fetchNewCityData = async (newCity: string, NameCountry: string, geoname: boolean): Promise<LocationData> => {
+  if(geoname) {
+    try {
+      const apiUrl = `/api/fetchNewCityData?newCity=${encodeURIComponent(newCity)}&NameCountry=${encodeURIComponent(NameCountry)}`;
+      const response = await fetch(apiUrl);
+  
+      if (response.ok) {
+        const result = await response.json();
+        return result;
+      } else {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Error en la solicitud de la API.');
+      }
+    } catch (error) {
+      console.error('Error al obtener datos de geocodificación:', error);
+      throw error;
     }
-  } catch (error) {
-    console.error('Error al obtener datos de geocodificación:', error);
-    throw error;
+  }else {
+    const data = {
+      formattedAddress: `${newCity}, ${NameCountry}`,
+      latitude: 0,
+      longitude: 0
+    } as LocationData
+
+    return data
   }
+  
 };

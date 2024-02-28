@@ -5,9 +5,13 @@ import { useTranslations } from 'next-intl';
 import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
+import { type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
 
-const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
+const IdeaInfoCreatedPanel = ({ idea, settings }: { idea: IdeaView; settings: EdgeConfig }) => {
   const t = useTranslations('IdeaInfoAuthor');
+
+  const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
 
   return (
     <div className="mb-5 rounded border bg-white shadow-md">
@@ -21,9 +25,9 @@ const IdeaInfoCreatedPanel = ({ idea }: { idea: IdeaView }) => {
             <div key={user.id} className="flex flex-row max-sm:flex-wrap hover:shadow-md">
                 <div className="m-1
                 rounded-full bg-primary text-center text-white ">
-                  <NameWithInitial onlyInitial={true} image={imageUser} name={user.name || ''} classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`} />
+                  <NameWithInitial onlyInitial={true} image={imageUser} name={NameUser(user, show_complete_name)} classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`} />
                 </div>
-                <div className="ml-2 flex items-center text-sm">{user.name}</div>
+                <div className="ml-2 flex items-center text-sm">{NameUser(user, show_complete_name)}</div>
               </div>
             </Link>
               

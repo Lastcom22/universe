@@ -17,6 +17,7 @@ const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraFiel
     const [requireUserExtraField, setRequireUserExtraField] = useState<boolean>(userExtraField?.required ?? false);
     const [typeUserExtraField, setTypeUserExtraField] = useState<ExtraFieldType>(userExtraField?.type ?? ExtraFieldType.STRING);
     const [classIdeaExtraField, setClassIdeaExtraField] = useState<string>(userExtraField?.class ?? '');
+    const [hidenInView, setHidenInView] = useState<boolean>(userExtraField?.hide);
 
     const userExtraFieldMutation = api.userExtraField.edit.useMutation();
 
@@ -28,7 +29,8 @@ const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraFiel
             title: titleUserExtraField ?? '',
             class: classIdeaExtraField ?? '',
             required: requireUserExtraField ?? false,
-            type: typeUserExtraField ?? ExtraFieldType.STRING
+            type: typeUserExtraField ?? ExtraFieldType.STRING,
+            hide: hidenInView ?? false,
         })
         .then((val) => router.push(`/admin/config/userExtraFields/${val.id}/view`))
         .catch((err) => console.log(err))
@@ -47,6 +49,7 @@ const EditUserExtraField = ({ userExtraField, checkPermission } : {userExtraFiel
             description={descriptionUserExtraField} setDescription={(val) => setDescriptionUserExtraField(val)}
             type={typeUserExtraField} setType={(val) => setTypeUserExtraField(val as ExtraFieldType)}
             require={requireUserExtraField} setRequire={() => setRequireUserExtraField((prev) => !prev)}
+            hide={hidenInView} setHide={() => setHidenInView((prev) => !prev)}
             mutation={() => editUserExtraEdit()} />}
         </>
     )

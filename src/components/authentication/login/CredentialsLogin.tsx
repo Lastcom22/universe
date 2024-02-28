@@ -12,7 +12,7 @@ import type { EdgeConfig } from '@/types/edge_config';
 
 interface Props {
   provider: Provider;
-  settings: EdgeConfig['login']
+  settings: EdgeConfig['login'];
 }
 
 const CredentialsLogin = ({ provider, settings }: Props) => {
@@ -29,7 +29,8 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
   const [redirect, setRedirect] = useState('/');
 
   const { emailChangePassword } = router.query;
-
+  //settings
+  const register_required = settings.require_register === 'true';
   const userTypeLogin = settings.type === 'username';
 
   useEffect(() => {
@@ -168,12 +169,14 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
         </div>
         <Button classButton="text-white w-full mt-4 h-10" label="Sign in" onClick={doLogin} />
         <Divider className="mt-3" />
-        <div className="flex justify-between bg-gray-100 p-3">
-          <p className="font-bold">{t('createAccount')}</p>
-          <Link href={'/users/sign_up'} className="text-sm text-secondary">
-            {t('register')}
-          </Link>
-        </div>
+        {register_required && (
+          <div className="flex justify-between bg-gray-100 p-3">
+            <p className="font-bold">{t('createAccount')}</p>
+            <Link href={'/users/sign_up'} className="text-sm text-secondary">
+              {t('register')}
+            </Link>
+          </div>
+        )}
       </div>
     </>
   );

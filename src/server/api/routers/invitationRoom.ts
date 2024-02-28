@@ -39,7 +39,8 @@ export const inivitationRoomRouter = createTRPCRouter({
             room: true,
             user: {
               include: {
-                ideas: true
+                ideas: true,
+                details: true
               }
             }
           },

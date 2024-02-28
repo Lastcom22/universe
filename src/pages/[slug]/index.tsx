@@ -91,10 +91,10 @@ const CmsPage = ({
         </div>
       )}
       <div className="pb-1">
-        {page.type === 'REPOSITORY' && <RepositoryView slug={slug} bucketName={bucketName} categories={page.categories} page={page} />}
+        {page.type === 'REPOSITORY' && <RepositoryView slug={slug} bucketName={bucketName} categories={page.categories} page={page} settings={setting} />}
         {page.type === 'PAGE' && <Widgets slug={slug} settings={setting}/>}
-        {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} />}
-        {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName} />}
+        {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} settings={setting}  />}
+        {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName}  settings={setting}/>}
         <div className="bg-white">{page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} settings={setting} />}</div>
       </div>
     </div>

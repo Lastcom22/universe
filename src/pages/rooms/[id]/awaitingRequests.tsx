@@ -7,8 +7,8 @@ import { env } from "@/env.mjs";
 import { get } from "@vercel/edge-config";
 import {type EdgeConfig } from "@/types/edge_config";
 
-function Page() {
-    return <AwaitingRequests />
+function Page({setting}: {setting: EdgeConfig}) {
+    return <AwaitingRequests setting={setting}/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

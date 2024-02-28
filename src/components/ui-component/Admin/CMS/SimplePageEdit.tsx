@@ -14,6 +14,8 @@ import PageDetails from './PageDetails';
 import { type Repository } from './RepositoryPageEdit';
 import type { FullRepositoryCategory } from './PageSimpleHtml';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export type WidgetType = PageToWidget & { widget: Widget };
 type PageType = Page & Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] };
@@ -21,6 +23,7 @@ type PageType = Page & Repository & { categories: FullRepositoryCategory[] } & {
 const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: PageType; widgets: Widget[]; languages: Language[] }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
+  const langUser = useUserLanguage();
   const update = api.pages.update.useMutation();
   const deleteWidget = api.pages.deleteWidGet.useMutation();
   const updateWidget = api.pages.updateWidget.useMutation();
@@ -96,7 +99,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
       field: 'createdAt',
       headerName: 'Created At',
       renderCell(params) {
-        return new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' }).format(params.value as Date);
+        return DateTimeFormat(params.value as Date, langUser[1]);
       }
     },
     {

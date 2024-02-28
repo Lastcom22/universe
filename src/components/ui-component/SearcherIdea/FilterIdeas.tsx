@@ -34,6 +34,8 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
   const multilanguage = settings?.features_activation.multilanguage === 'true';
+  const showFilterTags = settings.misc.idea_label_filter === 'true';
+  const showFilterOthers = settings.misc.other_filter === 'true'; 
 
   const { data: session } = useSession();
 
@@ -246,14 +248,18 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
               {t('filters.contest')}
               {openContest ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenTags(!openTags)}>
-              {t('filters.tags')}
-              {openTags ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
-            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
-              {t('filters.others')}
-              {openOthers ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
+            {showFilterTags && (
+              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenTags(!openTags)}>
+                {t('filters.tags')}
+                {openTags ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+              </div>
+            )}
+            {showFilterOthers && (
+              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
+                {t('filters.others')}
+                {openOthers ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+              </div>
+            )}
           </div>
         </div>
         <div className="p-0.5">

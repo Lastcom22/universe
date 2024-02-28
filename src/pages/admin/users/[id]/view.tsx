@@ -23,6 +23,8 @@ import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTit
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const AdminViewUser = ({
   user,
@@ -40,8 +42,8 @@ const AdminViewUser = ({
   WithPermissionProps) => {
   const t = useTranslations('AdminUsers');
   const LangId = getLanguageId();
+  const langUser = useUserLanguage();
   const [isUpdating, setIsUpdating] = useState(false);
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const isAllowed = checkPermission('update_user');
 
   const [data, setData] = useState({
@@ -294,9 +296,9 @@ const AdminViewUser = ({
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'comments'} value={user.Comment.length} />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={formatter.format(new Date(user.createdAt as unknown as number))} />
+          <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1])} />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
+          <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={DateTimeFormat(new Date(user.updatedAt as unknown as number), langUser[1])} />
           {(roleExpert === 'ADMIN' || roleExpert === 'EXPERT' || roleExpert === 'BACKOFFICE') && (
             <>
               <AutocompleteWithTitle

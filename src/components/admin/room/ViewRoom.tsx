@@ -24,6 +24,8 @@ import Image from 'next/image';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import Link from 'next/link';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -38,7 +40,7 @@ type roomFull = Room & {
 const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages: Language[] } & WithNotificationProps) => {
   const router = useRouter();
   const t = useTranslations('AdminIdeas.viewRoom');
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const langUser = useUserLanguage();
   const translate = useLocalizeOrDefault();
   const [tab, setTab] = useState(0);
   const leaveRoom = api.room.leaveRoom.useMutation();
@@ -246,8 +248,8 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                           <a>{u.name}</a>
                         </div>
                       </TableCell>
-                      <TableCell align="left">{formatter.format(new Date(u.createdAt))}</TableCell>
-                      <TableCell align="left">{formatter.format(new Date(u.updatedAt))}</TableCell>
+                      <TableCell align="left">{DateTimeFormat(new Date(u.createdAt), langUser[1])}</TableCell>
+                      <TableCell align="left">{DateTimeFormat(new Date(u.updatedAt), langUser[1])}</TableCell>
                       <TableCell align="left">
                       <Tooltip title={t('deleteuser')}>
                         <IconButton onClick={() => updateLeaveRoom(true, u.id)}>
@@ -295,7 +297,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                         <TableCell align="left"><Link href={`/admin/categories/${i.category.id}`} className="text-blue-700 hover:text-orange-500">{i.category.name}</Link></TableCell>
                         <TableCell align="left">{i.totalLikes}</TableCell>
                         <TableCell align="left"><Link href={`/admin/comments/`} className="text-blue-700 hover:text-orange-500">{i.totalComments}</Link></TableCell>
-                        <TableCell align="left">{formatter.format(new Date(i.updatedAt))}</TableCell>
+                        <TableCell align="left">{DateTimeFormat(new Date(i.updatedAt), langUser[1])}</TableCell>
                         <TableCell align="left">
                           <IconButton aria-label="Example" onClick={(event) => handleClick(event, i)}>
                             <MoreVertIcon />

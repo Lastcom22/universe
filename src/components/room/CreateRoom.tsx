@@ -25,6 +25,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type SelectInput } from '../ui-component/SelectWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { StyledTab, StyledTabs } from '../ui-component/tabs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type RoomLanguageInputInfo = {
   languageId: string;
@@ -36,13 +37,16 @@ export type RoomLanguageInputInfo = {
 };
 
 const CreateRoom = ({
+  settings,
   toggleToast,
   uploadFn,
   checkPermission,
   getLanguageId
-}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+}: {settings: EdgeConfig } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Room');
   const router = useRouter();
+
+  const descriptionRoom = settings.rooms.rooms_description === 'true';
 
   const languageId = getLanguageId();
 
@@ -131,14 +135,15 @@ const CreateRoom = ({
       accessType === null ||
       secretRoom === '' ||
       languageInputs.length === 0 ||
-      languageInputs.some(
-        (input) =>
+      languageInputs.some((input) => {
+        const isDescriptionInvalid = descriptionRoom && (!input?.info.description || input?.info.description === '<p><br></p>');
+        return (
           !input?.info.name ||
-          !input?.info.description ||
+          isDescriptionInvalid ||
           !input?.info.publicDescription ||
-          input?.info.description === '<p><br></p>' ||
           input?.info.publicDescription === '<p><br></p>'
-      )
+        );
+      })
     ) {
       setOpenFlash(true);
       return;
@@ -309,6 +314,7 @@ const CreateRoom = ({
                     <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <div key={`${lang.id}`}>
                         <RoomInfo
+                          settings={settings}
                           language={lang}
                           manageValues={manageLanguageInputs}
                           info={languageInputs.find((x) => x.languageId === lang.id)}

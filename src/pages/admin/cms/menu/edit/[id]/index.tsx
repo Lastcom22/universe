@@ -15,6 +15,7 @@ import Admin from '../../..';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const EditMenuItem = ({
   id,
@@ -174,20 +175,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const cmsMenuItems = await prisma.cmsMenuItem.findMany();
   const languages = await prisma.language.findMany();
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const formattedItems = cmsMenuItems.map((menu) => ({
     ...menu,
-    createdAt: formatter.format(menu.createdAt),
-    updatedAt: formatter.format(menu.updatedAt),
+    createdAt: DateTimeFormat(menu.createdAt),
+    updatedAt: DateTimeFormat(menu.updatedAt),
   }));
 
   const formattedMenuItem = {...menuItem, 
-    createdAt: formatter.format(menuItem.createdAt),
-    updatedAt: formatter.format(menuItem.updatedAt),
+    createdAt: DateTimeFormat(menuItem.createdAt),
+    updatedAt: DateTimeFormat(menuItem.updatedAt),
     parent: {
     ...menuItem.parent,
-    createdAt: formatter.format(menuItem.parent?.createdAt),
-    updatedAt: formatter.format(menuItem.parent?.updatedAt),
+    createdAt: DateTimeFormat(menuItem.parent?.createdAt),
+    updatedAt: DateTimeFormat(menuItem.parent?.updatedAt),
     }
    
   }

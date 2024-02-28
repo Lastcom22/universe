@@ -33,7 +33,8 @@
       "errors": {
         "email": {
           "required": "Email is required",
-          "invalid": "Enter a valid email address"
+          "invalid": "Enter a valid email address",
+          "invalidDomain": "the email domain has to be {domain}"
         },
         "userName": {
           "required": "Username is required",
@@ -941,6 +942,7 @@
     "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "IdeaDetail": {
+    "viewTranslations":"See translation",
     "manage": "Manage",
     "share": "Share",
     "vote": "Vote Idea",
@@ -1636,8 +1638,22 @@
     "reject": "Reject",
     "publishedIdeas": "Published ideas: ",
     "roomRequests": "Pending requests in ",
-    "sinceInvitation": " ",
-    "timeInvitation": " days ago"
+    "FormatRelativeDate": {
+      "day": "day",
+      "days": "days",
+      "month": "month",
+      "months": "months",
+      "year": "year",
+      "years": "years",
+      "hour": "hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "second": "second",
+      "seconds": "seconds",
+      "tiemeFormat": "{time} {range} ago",
+      "timeFuture": "in {time} {range}"
+    }
   },
   "CreateEditExtraFields": {
     "title": "Title",
@@ -1659,7 +1675,8 @@
     "id": "id",
     "createdAt": "Created At ",
     "updatedAt": "Updated At ",
-    "default": "Options"
+    "default": "Options",
+    "hide": "Hide In View"
   },
   "AdminCms": {
     "chooseType": "Select the type",
