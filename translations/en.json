@@ -31,6 +31,7 @@
     "sign_up": {
       "email": "Email",
       "errors": {
+        "required": "This field is required",
         "email": {
           "required": "Email is required",
           "invalid": "Enter a valid email address",
@@ -38,16 +39,17 @@
         },
         "userName": {
           "required": "Username is required",
-          "notAvailable": "Username is already registered"
+          "notAvailable": "Username is already registered",
+          "noSpaces": "Please check that there are no blank spaces."
         },
         "password": {
           "required": "Password is required",
-          "invalid": "The password must be greater than 8 characters"
+          "invalid": "The password must be greater than 8 characters",
+          "invalidChars": "At least one of these characters {chars} is required"
         },
         "passwordConfirm": {
           "required": "Password confirmation is required",
-          "mismatch": "Passwords do not match",
-          "invalidChars": "At least one of these characters {chars} is required"
+          "mismatch": "Passwords do not match"
         },
         "country": "Country is required",
         "city": "City is required",
@@ -82,6 +84,7 @@
     }
   },
   "changePassword": {
+    "infoChangePass": "To complete the account activation process, please change your password.",
     "tokenInvalid": "This token is invalid, please check or try again later.",
     "successChangePass": "The password has been successfully changed!",
     "tokenExpired": "The link has expired. Please request a new one.",
@@ -103,7 +106,8 @@
     "errors": {
       "password": {
         "required": "Password is required",
-        "invalid": "The password must be at least 8 characters"
+        "invalid": "The password must be at least 8 characters",
+        "invalidChars": "At least one of these characters {chars} is required"
       },
       "passwordConfirm": {
         "required": "Password confirmation is required",
@@ -129,7 +133,8 @@
       "password": {
         "incorrect": "Incorrect password",
         "required": "Password is required",
-        "invalid": "The new password must be at least 8 characters"
+        "invalid": "The new password must be at least 8 characters",
+        "invalidChars": "At least one of these characters {chars} is required"
       },
       "passwordConfirm": {
         "required": "Confirmation of the password is required",

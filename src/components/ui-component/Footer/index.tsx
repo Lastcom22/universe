@@ -20,8 +20,9 @@ const Footer = ({ settings }: { settings: EdgeConfig }) => {
   //settings
   const multilanguage = settings.features_activation.multilanguage === 'true';
   const powerBy = settings.home.power_by === 'true';
+  const logoCapterra = settings.home.footer_capterra === 'true';
   const url = settings.home.footer_account_link;
-  const urlLogo = (!url.startsWith('http://') && !url.startsWith('https://')) ? 'http://' + url : url;
+  const urlLogo = !url.startsWith('http://') && !url.startsWith('https://') ? 'http://' + url : url;
 
   const { data: footer, isLoading: loadingFooter } = api.cmsMenuItem.getFooter.useQuery();
 
@@ -32,7 +33,7 @@ const Footer = ({ settings }: { settings: EdgeConfig }) => {
       <div className="h-auto bg-tertiary pt-2">
         <div className="mx-auto mt-7 w-4/5 align-baseline">
           <div className="sm:w-1/5">
-            <Link href={urlLogo} target='_blank'>
+            <Link href={urlLogo} target="_blank">
               <FooterLogo />
             </Link>
           </div>
@@ -66,8 +67,12 @@ const Footer = ({ settings }: { settings: EdgeConfig }) => {
         <div className="flex w-full justify-center text-xs max-sm:flex-col max-sm:gap-12">
           <div className="flex-1 max-sm:text-center">{t('copyright')}</div>
           <div className="flex flex-1 flex-col items-center gap-4 ">
-            <p>{t('rate_our_software')}</p>
-            <Image src={'/assets/images/capterra-logo.png'} alt={'capterra'} width={200} height={200} />{' '}
+            {logoCapterra && (
+              <>
+                <p>{t('rate_our_software')}</p>
+                <Image src={'/assets/images/capterra-logo.png'} alt={'capterra'} width={200} height={200} />
+              </>
+            )}
           </div>
           <div className="flex flex-1 justify-end max-sm:justify-center">
             {powerBy && <Image src={'/assets/images/powered_by_ideas4all.png'} alt={'powered by ideas4all'} width={200} height={200} />}

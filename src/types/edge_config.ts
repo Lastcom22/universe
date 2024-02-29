@@ -1,58 +1,61 @@
 export type EdgeConfig = {
   home: {
-    power_by: string,
-    footer_account_link: string
+    power_by: string;  // true o false
+    footer_account_link: string; //link
+    footer_capterra: string;  // true o false
   },
   login: {
-    type: string;
-    portal_public_access: string;
-    password_validation_char: string;
-    session_cookies_expires: string;
-    authenticate_with_clean_layout: string;
-    geoname: string;
-    require_register: string;
-    domain_regexp_of_email_in_registration: string;
-    show_complete_name_instead_of_login: string;
+    type: 'username' | 'email';
+    portal_public_access: string;  // true o false
+    password_validation_char: string; //%$#=
+    session_cookies_expires: string; //8000
+    authenticate_with_clean_layout: string;  // true o false
+    geoname: string;  // true o false
+    require_register: string;  // true o false
+    domain_regexp_of_email_in_registration: string; //@ideas4all.com
+    show_complete_name_instead_of_login: string;  // true o false
+    force_user_to_change_password: string;  // true o false
+    make_all_fillable_fields_mandatory: string;  // true o false
   };
   rooms: {
-    disabled: string;
-    rooms_description: string;
+    disabled: string;  // true o false
+    rooms_description: string;  // true o false
   };
   evaluation_idea: {
-    show_evaluations_in_ideas: string;
+    show_evaluations_in_ideas: 'only_expert' | 'all_user' | 'only_authors';
   };
   features_activation: {
-    multilanguage: string;
-    abuse_reports: string;
-    send_to_friend: string;
-    google_translations: string;
+    multilanguage: string;  // true o false
+    abuse_reports: string;  // true o false
+    send_to_friend: string;  // true o false
+    google_translations: string;  // true o false
   };
   votes: {
-    allow_autovotes: string;
+    allow_autovotes: string;  // true o false
   };
   listings: {
-    ideas_per_page: string;
-    users_per_page: string;
-    contents_per_cms_page: string;
-    show_locations: string;
+    ideas_per_page: string; //8
+    users_per_page: string; //8
+    contents_per_cms_page: string; //8
+    show_locations: string;  // true o false
   };
   profile: {
-    readonly_login_field_on_profile: string;
-    readonly_name_and_last_name_profile: string;
-    change_password_in_settings: string;
-    readonly_location_on_profile: string;
+    readonly_login_field_on_profile: string;  // true o false
+    readonly_name_and_last_name_profile: string;  // true o false
+    change_password_in_settings: string;  // true o false
+    readonly_location_on_profile: string;  // true o false
   }
   contest: {
-    contest_description: string;
+    contest_description: string;  // true o false
   }
   misc: {
-    idea_label_filter: string;
-    other_filter: string;
+    idea_label_filter: string;  // true o false
+    other_filter: string;  // true o false
   }
   backoffice: {
-    comments_in_backoffice: string;
+    comments_in_backoffice: string;  // true o false
   }
   settings: {
-    categories_as_radio_buttons: string;
+    categories_as_radio_buttons: string;  // true o false
   }
 };

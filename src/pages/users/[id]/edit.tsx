@@ -84,7 +84,7 @@ const Edit = ({ setting }: { setting: EdgeConfig }) => {
               {section === 'account' && <AccountSettings user={userData} settings={setting} />}
               {section === 'profile' && <ProfileConfig user={userData} />}
               {section === 'language' && <LanguageSelector user={userData} />}
-              {(section === 'password' && changePassword) && <ChangePassword user={userData} />}
+              {(section === 'password' && changePassword) && <ChangePassword user={userData} setting={setting} />}
             </Suspense>
           </div>
         </div>

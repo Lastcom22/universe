@@ -26,7 +26,7 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
   const iconMappings: { [key: string]: IconProp } = {
     'application/pdf': faFilePdf,
     'aplicatition/word': faFileWord,
-    'application/vnd.openxmlformats-officedocument.presentationml.presentation' : faFilePowerpoint,
+    'application/vnd.openxmlformats-officedocument.presentationml.presentation': faFilePowerpoint,
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': faFileExcel
   };
 
@@ -40,14 +40,19 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
 
   useEffect(() => {
     page.attachments.map((att) => {
-      const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/${bucketName}/`, '')}`;
-      setTypeFile(att.type);
-      return fetch(path, {})
-        .then((val) => val.arrayBuffer())
-        .then((val) => {
-          const blob = new Blob([val], { type: att.type });
-          setPdf(URL.createObjectURL(blob));
-        });
+      if (att.type === 'application/pdf') {
+        const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(
+          `https://storage.googleapis.com/${bucketName}/`,
+          ''
+        )}`;
+        setTypeFile(att.type);
+        return fetch(path, {})
+          .then((val) => val.arrayBuffer())
+          .then((val) => {
+            const blob = new Blob([val], { type: att.type });
+            setPdf(URL.createObjectURL(blob));
+          });
+      }
     });
   }, [page, bucketName]);
 
@@ -67,11 +72,11 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
                 <PdfViewer maxHeight={170} pdf={pdf ?? ''} />
               ) : (
                 <div>
-                  <CardMedia component="img" image="/assets/images/cms_file.png" alt="green" className='object-cover h-auto' />
+                  <CardMedia component="img" image="/assets/images/cms_file.png" alt="green" className="h-auto object-cover" />
                 </div>
               )}
               <CardContent className="z-10 hover:bg-white">
-                <Typography gutterBottom variant="h6" component="div" className='line-clamp-1 overflow-hidden'>
+                <Typography gutterBottom variant="h6" component="div" className="line-clamp-1 overflow-hidden">
                   {parse(info?.title ?? '')}
                 </Typography>
                 <div>

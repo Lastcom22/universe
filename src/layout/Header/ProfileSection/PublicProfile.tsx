@@ -4,8 +4,12 @@ import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
 import { useTranslations } from 'next-intl';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ProfileSectionPublic = () => {
+const ProfileSectionPublic = ({ settings }: { settings: EdgeConfig }) => {
+  //settings
+  const optionRegister = settings.login.require_register === 'true';
+
   const t = useTranslations('Header');
   const [open, setOpen] = useState(false);
 
@@ -77,15 +81,17 @@ const ProfileSectionPublic = () => {
                           }
                         />
                       </ListItemButton>
-                      <ListItemButton>
-                        <ListItemText
-                          primary={
-                            <Link href={`/users/sign_up`}>
-                              <Typography variant="body2">{t('ProfileSection.register')}</Typography>
-                            </Link>
-                          }
-                        />
-                      </ListItemButton>
+                      {optionRegister && (
+                        <ListItemButton>
+                          <ListItemText
+                            primary={
+                              <Link href={`/users/sign_up`}>
+                                <Typography variant="body2">{t('ProfileSection.register')}</Typography>
+                              </Link>
+                            }
+                          />
+                        </ListItemButton>
+                      )}
                       <ListItemButton>
                         <ListItemText
                           primary={

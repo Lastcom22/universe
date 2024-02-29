@@ -17,7 +17,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import ViewItemArticle from './cards/Article';
 import ViewItemModal from './cards/Modal';
 import ViewItemVideo from './cards/Video';
-import { Divider, IconButton, InputBase, Paper } from '@mui/material';
+import { Box, CircularProgress, Divider, IconButton, InputBase, Paper } from '@mui/material';
 import Pagination from '@/components/ui-component/Pagination';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
@@ -48,7 +48,12 @@ type Filter = {
   }[];
 };
 
-const ViewPageCollection = ({ page, bucketName, settings, getLanguageId }: { page: FullPage; bucketName:string; settings: EdgeConfig } & WithLanguageProps) => {
+const ViewPageCollection = ({
+  page,
+  bucketName,
+  settings,
+  getLanguageId
+}: { page: FullPage; bucketName: string; settings: EdgeConfig } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const router = useRouter();
 
@@ -114,25 +119,33 @@ const ViewPageCollection = ({ page, bucketName, settings, getLanguageId }: { pag
           </IconButton>
         </Paper>
       </div>
-      <div className="m-0">
-        <div className="flex flex-1 flex-wrap">
-          {items.map((item) => (
-            <div key={item.id} className="w-full p-2 sm:w-1/4">
-              {item.type === 'ARCHIVE' ? (
-                <ViewItemArchive page={item} languageId={languageId} bucketName={bucketName}/>
-              ) : item.type === 'LINK' ? (
-                <ViewItemLink page={item} languageId={languageId} />
-              ) : item.type === 'ARTICLE' ? (
-                <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
-              ) : item.type === 'MODAL' ? (
-                <ViewItemModal page={item} languageId={languageId} />
-              ) : item.type === 'VIDEO' ? (
-                <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
-              ) : null}
-            </div>
-          ))}
+      {isLoading ? (
+        <div className="w-full">
+          <Box sx={{ display: 'flex', justifyContent: 'center', justifyItems: 'center' }}>
+            <CircularProgress />
+          </Box>
         </div>
-      </div>
+      ) : (
+        <div className="m-0">
+          <div className="flex flex-1 flex-wrap">
+            {items.map((item) => (
+              <div key={item.id} className="w-full p-2 sm:w-1/4">
+                {item.type === 'ARCHIVE' ? (
+                  <ViewItemArchive page={item} languageId={languageId} bucketName={bucketName} />
+                ) : item.type === 'LINK' ? (
+                  <ViewItemLink page={item} languageId={languageId} />
+                ) : item.type === 'ARTICLE' ? (
+                  <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
+                ) : item.type === 'MODAL' ? (
+                  <ViewItemModal page={item} languageId={languageId} />
+                ) : item.type === 'VIDEO' ? (
+                  <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <Pagination
         viewing={viewing > totalItems ? totalItems : viewing}
         total={totalItems}

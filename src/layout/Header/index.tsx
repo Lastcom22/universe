@@ -36,7 +36,7 @@ const Header = ({ empty, unauthorized, settings }: { empty?: boolean; unauthoriz
 
         <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' }, justifyContent: 'space-around' }}>{!empty && <MenuList settings={settings}/>}</Box>
 
-        <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection />}</Box>
+        <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection settings={settings}/>}</Box>
       </div>
       {!unauthorized && (
         <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '100%' }}>

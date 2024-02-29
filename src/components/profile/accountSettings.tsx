@@ -88,6 +88,7 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
   const readonlyLocation = settings.profile.readonly_location_on_profile === 'true'; 
   const typeLogin = settings.login.type;
   const geoname = settings.login.geoname === 'true';
+  const allMandatoryfield = settings.login.make_all_fillable_fields_mandatory === 'true';
 
   console.log(geoname)
 
@@ -263,9 +264,15 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
       });
     }
 
-    if (hasEmptyRequiredField || !IdCountry || (!selectedCityId && !newCity)) {
+    if (hasEmptyRequiredField || !IdCountry || (!selectedCityId && !newCity) || !state.email || !state.name) {
       setOpenFlash(true);
       return;
+    }
+    if (allMandatoryfield) {
+        if(!state.details?.firstLastName || !state.details?.firstName || !state.details?.secondLastName) {
+          setOpenFlash(true);
+          return;
+        }
     }
     setIsLoading(true);
 
@@ -301,6 +308,7 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
       <InputText
         className="max-sm: justify-center"
         id={'user-firstName-inpt'}
+        required={allMandatoryfield}
         title={t('name')}
         disabled={readonlyNameAndLastName}
         type={'text'}
@@ -309,6 +317,7 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
       />
       <InputText
         className="max-sm: justify-center"
+        required={allMandatoryfield}
         id={'user-firstLastName-inpt'}
         title={t('lastname')}
         disabled={readonlyNameAndLastName}
@@ -319,6 +328,7 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
       <InputText
         className="max-sm: justify-center"
         id={'user-secondLastName-inpt'}
+        required={allMandatoryfield}
         title={t('second-lastname')}
         type={'text'}
         defaultValue={user?.details?.secondLastName ?? ''}

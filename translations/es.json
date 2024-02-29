@@ -31,6 +31,7 @@
     "register": "Registrarse",
     "sign_up": {
       "errors": {
+        "required": "Este campo es requerido",
         "email": {
           "required": "El correo electrónico es obligatorio",
           "invalid": "Ingrese un correo electrónico válido",
@@ -38,7 +39,8 @@
         },
         "userName": {
           "required": "El Nombre de usuario es obligatorio",
-          "notAvailable": "Debe ser un valor único. Este valor ya está en uso"
+          "notAvailable": "Debe ser un valor único. Este valor ya está en uso",
+          "noSpaces": "Por favor revisa que no existan espacios en blanco."
         },
         "password": {
           "required": "La contraseña es obligatoria",
@@ -84,6 +86,7 @@
     }
   },
   "changePassword": {
+    "infoChangePass": "Para terminar el proceso de activación de la cuenta, por favor cambié su contraseña.",
     "tokenInvalid": "Este token es inválido, por favor revisa o intenta más tarde.",
     "successChangePass": "¡La contraseña se ha modificado correctamente!",
     "tokenExpired": "El enlace ha expirado. Por favor, solícita uno nuevo.",
@@ -105,7 +108,8 @@
     "errors": {
       "password": {
         "required": "La contraseña es obligatoria",
-        "invalid": "La contraseña tiene que ser mayor a 8 caracteres"
+        "invalid": "La contraseña tiene que ser mayor a 8 caracteres",
+        "invalidChars": "Se requiere al menos uno de estos caracteres {chars}"
       },
       "passwordConfirm": {
         "required": "Se requiere la confirmación de la contraseña",
@@ -132,7 +136,8 @@
       "password": {
         "incorrect": "La contraseña es incorrecta",
         "required": "La contraseña es obligatoria",
-        "invalid": "La nueva contraseña tiene que ser mayor a 8 caracteres"
+        "invalid": "La nueva contraseña tiene que ser mayor a 8 caracteres",
+        "invalidChars": "Se requiere al menos uno de estos caracteres {chars}"
       },
       "passwordConfirm": {
         "required": "Se requiere la confirmación de la contraseña",
