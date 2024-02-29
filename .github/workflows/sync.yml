@@ -13,8 +13,8 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v3
 
-    - name: Merge changes into universe-hotusa-2024
+    - name: Merge changes into 'universe-hotusa-2024'
       run: |
-        git checkout universe-hotusa-2024
+        git checkout 'universe-hotusa-2024'
         git merge dev
-        git push origin universe-hotusa-2024
+        git push origin 'universe-hotusa-2024'
