@@ -8,11 +8,26 @@ import { api } from '@/utils/api';
 import { signIn } from 'next-auth/react';
 import type { passwordResetTokenWithUser } from '@/pages/users/changePassword/[...params]';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const NewPassword = ({ tokenValidate }: { tokenValidate: passwordResetTokenWithUser }) => {
+const NewPassword = ({
+  tokenValidate,
+  setting,
+  activationChangePassword
+}: {
+  tokenValidate: passwordResetTokenWithUser;
+  setting?: EdgeConfig;
+  activationChangePassword?: boolean;
+}) => {
   const t = useTranslations('changePassword');
+
+  // settings
+  const loginType = setting?.login.type === 'username';
+  const passwordValidationChars = setting?.login.password_validation_char || ''; 
+
   const [errors, setErrors] = useState('');
   const [openFlash, setOpenFlash] = useState(false);
+  const [openFlashInfo, setOpenFlashInfo] = useState(true);
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -27,8 +42,12 @@ const NewPassword = ({ tokenValidate }: { tokenValidate: passwordResetTokenWithU
       setPasswordError(t('errors.password.required'));
       return;
     }
-    if (password.length < 8) {
+    if (password.length < 7) {
       setPasswordError(t('errors.password.invalid'));
+      return;
+    }
+    if (passwordValidationChars && !new RegExp(`[${passwordValidationChars}]`).test(password)){
+      setPasswordError(t('errors.password.invalidChars', { chars: passwordValidationChars }));
       return;
     }
     if (!confirmPassword) {
@@ -46,28 +65,33 @@ const NewPassword = ({ tokenValidate }: { tokenValidate: passwordResetTokenWithU
       .mutateAsync({
         password: password,
         token: tokenValidate.token,
+        activationAccount: activationChangePassword ? activationChangePassword : false,
         userId: tokenValidate.userId
       })
       .then(() => {
-        signIn('credentials', {
-            email: tokenValidate.user.email,
+        if (activationChangePassword) {
+          router.reload();
+        } else {
+          signIn('credentials', {
+            email: loginType ? tokenValidate.user.name : tokenValidate.user.email,
             password,
             redirect: false
           })
-          .then((response) => {
-            if (response?.error) {
-              setErrors(t(response.error));
-              setOpenFlash(true)
-            } else {
-                alert(t('successChangePass'))
-              router.push('/').catch((err) => console.log(err));
-            }
-          })
-          .catch((err) => console.error(err));
+            .then((response) => {
+              if (response?.error) {
+                setErrors(t(response.error));
+                setOpenFlash(true);
+              } else {
+                alert(t('successChangePass'));
+                router.push('/').catch((err) => console.log(err));
+              }
+            })
+            .catch((err) => console.error(err));
+        }
       })
       .catch((err) => console.log(err));
 
-      setIsLoading(true);
+    setIsLoading(true);
   };
 
   const changePassword = (val: string) => {
@@ -82,6 +106,9 @@ const NewPassword = ({ tokenValidate }: { tokenValidate: passwordResetTokenWithU
   return (
     <>
       <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('changePassword')}</h2>
+      {activationChangePassword && openFlashInfo && (
+        <FlashMessage setOpenFlash={setOpenFlashInfo} open severity="info" title={t('infoChangePass')} />
+      )}
       {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
       <Divider className="mb-5" />
       <div>

@@ -19,9 +19,10 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { RoleName } from '@prisma/client';
 import UserNotification from './UserNotifications';
+import { type EdgeConfig } from '@/types/edge_config';
 
 
-const ProfileSection = () => {
+const ProfileSection = ({}: {settings: EdgeConfig}) => {
   const t = useTranslations('Header');
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();

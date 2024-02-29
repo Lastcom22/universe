@@ -36,6 +36,7 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
   const passwordValidationChars = settings.password_validation_char || ''; 
   const geoname = settings.geoname === 'true';
   const emailDomainRegExp = settings.domain_regexp_of_email_in_registration;
+  const allMandatoryfield = settings.make_all_fillable_fields_mandatory === 'true';
 
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -115,10 +116,14 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
     if (settings.type === 'username') {
       if (!formValues.userName) {
         newErrors.userName = t('errors.userName.required');
-      } else if (!userNameAvailability?.available) newErrors.userName = t('errors.userName.notAvailable');
+      } else if (!/^\S+$/.test(formValues.userName)) {
+        newErrors.userName = t('errors.userName.noSpaces');
+      } else if (!userNameAvailability?.available) {
+        newErrors.userName = t('errors.userName.notAvailable');
+      }
     } else {
       const username = formValues.email.split('@')[0];
-      formValues.userName == username;
+      formValues.userName = username ?? '';
     }
 
     if (!formValues.password) {
@@ -145,6 +150,16 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
 
     if (!selectedLanguage) {
       newErrors.lang = t('errors.lang');
+    }
+
+    if (allMandatoryfield) {
+      if(!formValues.name){
+        newErrors.name = t('errors.required')
+      }
+      if(!formValues.lastName){
+        newErrors.lastName = t('errors.required')
+      }
+
     }
 
     if (userExtraFields && extraField) {
@@ -314,6 +329,7 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
             />
             <p className="-mt-4 text-red-500">{errors.passwordConfirm}</p>
             <InputText
+              required={allMandatoryfield}
               className="max-sm: form-height justify-center"
               id={'user-name-inpt'}
               title={t('name')}
@@ -322,7 +338,9 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
               onChange={onChangeValue}
               defaultValue={formValues.name}
             />
+            <p className="-mt-4 text-red-500">{errors.name}</p>
             <InputText
+              required={allMandatoryfield}
               className="max-sm: form-height justify-center"
               id={'user-lastName-inpt'}
               title={t('lastname')}
@@ -331,6 +349,7 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
               name="lastName"
               defaultValue={formValues.lastName}
             />
+            <p className="-mt-4 text-red-500">{errors.lastName}</p>
             <TitleRequired id="user-country-inpt" title={t('country')} required />
             <Autocomplete
               id="country-select-demo"

@@ -74,7 +74,7 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
               <Logo />
             </Link>
           </Box>
-          <Box sx={{ display: { xs: 'flex' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection />}</Box>
+          <Box sx={{ display: { xs: 'flex' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection settings={settings}/>}</Box>
           <Box>
             <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ ml: 2 }} onClick={() => setOpen(!open)}>
               <FontAwesomeIcon icon={faBars as IconProp} />

@@ -392,7 +392,7 @@ export const pageRouter = createTRPCRouter({
     return ctx.prisma.tagsItems.findMany();
   }),
 
-  getByPageTags: protectedProcedure
+  getByPageTags: publicProcedure
     .input(
       z.object({
         PageId: z.string()
@@ -413,7 +413,7 @@ export const pageRouter = createTRPCRouter({
       });
     }),
 
-  getItemsCollections: protectedProcedure
+  getItemsCollections: publicProcedure
     .input(
       z
         .object({
@@ -480,7 +480,7 @@ export const pageRouter = createTRPCRouter({
       ]);
     }),
 
-  getItemsRepository: protectedProcedure
+  getItemsRepository: publicProcedure
     .input(
       z
         .object({

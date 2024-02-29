@@ -7,8 +7,13 @@ import Button from '../ui-component/Button';
 import Loader from '../ui-component/Loader';
 import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ChangePassword = ({ user }: { user?: User & { details: UserDetails | null } }) => {
+const ChangePassword = ({ user, setting }: { user?: User & { details: UserDetails | null }; setting: EdgeConfig }) => {
+ 
+  //settings
+  const passwordValidationChars = setting?.login.password_validation_char || ''; 
+ 
   const t = useTranslations('Edit');
   const [password, setPassword] = useState<string>('');
   const [passwordError, setPasswordError] = useState<string>('');
@@ -41,8 +46,12 @@ const ChangePassword = ({ user }: { user?: User & { details: UserDetails | null 
       return;
     }
 
-    if (newPassword.length < 8) {
+    if (newPassword.length < 7) {
       setNewPasswordError(t('errors.password.invalid'));
+      return;
+    }
+    if (passwordValidationChars && !new RegExp(`[${passwordValidationChars}]`).test(password)){
+      setNewPasswordError(t('errors.password.invalidChars', { chars: passwordValidationChars }));
       return;
     }
     if (!confirmPassword) {

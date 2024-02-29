@@ -421,6 +421,7 @@ export const usersRouter = createTRPCRouter({
   changePasswordWithToken: publicProcedure
     .input(
       z.object({
+        activationAccount: z.boolean(),
         userId: z.string(),
         password: z.string(),
         token: z.string()
@@ -443,14 +444,18 @@ export const usersRouter = createTRPCRouter({
             passwordUpdatedAt: now
           }
         });
-        await tx.passwordResetToken.update({
-          where: {
-            token: input.token
-          },
-          data: {
-            used: true
-          }
-        });
+
+        if(!input.activationAccount){
+          await tx.passwordResetToken.update({
+            where: {
+              token: input.token
+            },
+            data: {
+              used: true
+            }
+          });
+        }
+       
       });
     }),
 

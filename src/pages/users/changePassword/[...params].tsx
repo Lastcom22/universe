@@ -14,10 +14,11 @@ import NewPassword from '@/components/user/password/newPassword';
 import { useRouter } from 'next/router';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type passwordResetTokenWithUser = PasswordResetToken & { user: User };
 
-const App = ({ validateToken }: { validateToken?: passwordResetTokenWithUser }) => {
+const App = ({ validateToken, setting }: { validateToken?: passwordResetTokenWithUser; setting: EdgeConfig }) => {
   const [message, setMessage] = useState<string | null>(null);
   const [newPassword, setNewPassword] = useState<boolean>(false);
 
@@ -58,7 +59,7 @@ const App = ({ validateToken }: { validateToken?: passwordResetTokenWithUser }) 
   return (
     <div className="mt-9 flex items-center justify-center sm:w-1/3">
       <div className="w-full rounded-lg bg-white p-8 shadow-md">
-        {message ? <p className="text-red-500">{message}</p> : <>{newPassword && <NewPassword tokenValidate={validateToken!} />}</>}
+        {message ? <p className="text-red-500">{message}</p> : <>{newPassword && <NewPassword tokenValidate={validateToken!} setting={setting} />}</>}
       </div>
     </div>
   );
@@ -93,6 +94,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
       props: {
         messages,
+        setting,
         validateToken: {
           ...validateToken,
           expiresAt: validateToken?.expiresAt.getTime(),

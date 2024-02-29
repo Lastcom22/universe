@@ -121,10 +121,10 @@ const RepositoryView = ({
 
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
-  const { data: tagData, isLoading } = api.pages.getByPageTags.useQuery({ PageId: page.id });
+  const { data: tagData, isLoading: loadingTags } = api.pages.getByPageTags.useQuery({ PageId: page.id });
 
   const elementsPerPage = parseInt(settings.listings.contents_per_cms_page) ?? 15;
-  const { data: itemsData } = api.pages.getItemsRepository.useQuery({
+  const { data: itemsData, isLoading } = api.pages.getItemsRepository.useQuery({
     idPage: page.id,
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
@@ -215,7 +215,7 @@ const RepositoryView = ({
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
       <div className="flex flex-col lg:flex-row">
-        {isLoading ? (
+        {(isLoading || loadingTags) ? (
           <div className="w-full">
             <Box sx={{ display: 'flex', justifyContent: 'center', justifyItems: 'center' }}>
               <CircularProgress />
