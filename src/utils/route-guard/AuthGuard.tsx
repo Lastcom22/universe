@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useRouter } from 'next/router';
 // project imports
 import Loader from '@/components/ui-component/Loader';
@@ -8,7 +9,6 @@ import { type EdgeConfig } from '@/types/edge_config';
 export type GuardProps = {
   children: ReactElement | null;
   requiredUser?: boolean;
-  settings?: EdgeConfig;
 };
 
 // ==============================|| AUTH GUARD ||============================== //
@@ -17,10 +17,10 @@ export type GuardProps = {
  * Authentication guard for routes
  * @param {PropTypes.node} children children element/node
  */
-const AuthGuard = ({ children, requiredUser, settings }: GuardProps) => {
+const AuthGuard = ({ children, requiredUser }: GuardProps) => {
   const { status, data } = useSession();
   const router = useRouter();
-
+  const settings = children?.props.settings as EdgeConfig;
 
   if (status === 'loading') {
     return <Loader />;
@@ -35,7 +35,7 @@ const AuthGuard = ({ children, requiredUser, settings }: GuardProps) => {
     return null;
   }
 
-  if ((status === 'unauthenticated' || data?.user.isBlocked || !data?.user.confirmed) && !publicAccessValue) {
+  if ((status === 'unauthenticated' && !publicAccessValue) || (data && (data?.user.isBlocked || !data?.user.confirmed))) {
     router.push('/login').catch((err) => {
       console.error(err);
     });

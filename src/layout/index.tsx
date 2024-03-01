@@ -14,11 +14,13 @@ import CookieConsentComponent from '@/components/ui-component/CookieConsentCompo
 import AnalyticsLayout from './AnalyticsLayout';
 import DashboardGuard from '@/utils/route-guard/DashboardGuard';
 import ExpertGuard from '@/utils/route-guard/ExpertGuard';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
+import RepositoryGuard from '@/utils/route-guard/RepositoryGuard';
+import PagesGuard from '@/utils/route-guard/PageGuard';
 
-const BaseGuard = ({ children }: {children: ReactElement | null;}) : JSX.Element => {
-  return <>{children}</>
-}
+const BaseGuard = ({ children }: { children: ReactElement | null }): JSX.Element => {
+  return <>{children}</>;
+};
 
 const getGuard = (guard: string) => {
   const guardComponents = {
@@ -27,56 +29,93 @@ const getGuard = (guard: string) => {
     [GUARDS.BACKOFFICE]: BackofficeGuard,
     [GUARDS.CMS]: CmsGuard,
     [GUARDS.DASHBOARD]: DashboardGuard,
-    [GUARDS.EXPERT]: ExpertGuard
-  }
+    [GUARDS.EXPERT]: ExpertGuard,
+    [GUARDS.GUEST]: GuestGuard,
+    [GUARDS.REPOSITORIES]: RepositoryGuard,
+    [GUARDS.PAGES]: PagesGuard
+  };
 
-  return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard
-}
+  return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard;
+};
 
 export default function Layout({ variant = LAYOUT.main, requiredUser = false, children, guard = GUARDS.AUTH }: Props) {
-
-  const GuardComponent = getGuard(guard)
+  const GuardComponent = getGuard(guard);
   const settings = children.props.setting as EdgeConfig;
+  const clearHeaderInPage = settings?.cms?.pages_have_a_clean_layout === 'true';
 
   const layouts = {
     [LAYOUT.minimal]: (
-      <AuthGuard settings={settings}>
+      <AuthGuard>
         <MinimalLayout settings={settings}>{children}</MinimalLayout>
       </AuthGuard>
     ),
     [LAYOUT.noauth]: (
       <GuestGuard>
-        <MinimalLayout settings={settings} unauthorized>{children}<CookieConsentComponent/></MinimalLayout>
+        <MinimalLayout settings={settings} unauthorized>
+          {children}
+          <CookieConsentComponent />
+        </MinimalLayout>
       </GuestGuard>
     ),
     [LAYOUT.main]: (
-      <AuthGuard requiredUser={requiredUser} settings={settings}>
-        <MainLayout settings={settings} withMenu withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
+      <AuthGuard requiredUser={requiredUser}>
+        <MainLayout settings={settings} withMenu withCmsMenu>
+          {children}
+          <CookieConsentComponent />
+        </MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.withoutMenu]: (
-      <AuthGuard settings={settings}>
-        <MainLayout settings={settings} withCmsMenu>{children}<CookieConsentComponent/></MainLayout>
+      <AuthGuard>
+        <MainLayout settings={settings} withCmsMenu>
+          {children}
+          <CookieConsentComponent />
+        </MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.widgets]: (
-      <AuthGuard settings={settings}>
-        <MainLayout settings={settings} widgets>{children}<CookieConsentComponent/></MainLayout>
+      <AuthGuard>
+        <MainLayout settings={settings} widgets>
+          {children}
+          <CookieConsentComponent />
+        </MainLayout>
       </AuthGuard>
     ),
     [LAYOUT.cms]: (
       <GuardComponent>
-        <CmsLayout settings={settings}>{children}<CookieConsentComponent/></CmsLayout>
+        <CmsLayout settings={settings}>
+          {children}
+          <CookieConsentComponent />
+        </CmsLayout>
       </GuardComponent>
     ),
     [LAYOUT.analytics]: (
       <GuardComponent>
-        <AnalyticsLayout>{children}<CookieConsentComponent/></AnalyticsLayout>
+        <AnalyticsLayout>
+          {children}
+          <CookieConsentComponent />
+        </AnalyticsLayout>
       </GuardComponent>
-       )
+    ),
+    [LAYOUT.pages]: (
+      <GuardComponent>
+        <MainLayout empty={clearHeaderInPage} settings={settings}>
+          {children}
+          <CookieConsentComponent />
+        </MainLayout>
+      </GuardComponent>
+    ),
+    [LAYOUT.pageWithMenu]: (
+      <GuardComponent>
+        <MainLayout settings={settings} withMenu>
+          {children}
+          <CookieConsentComponent />
+        </MainLayout>
+      </GuardComponent>
+    )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;
   return layouts[variant]!;
 }
 
-Layout.messages = ['Header', 'Layout', 'Cookie','Analytics', ...MainLayout.messages];
+Layout.messages = ['Header', 'Layout', 'Cookie', 'Analytics', ...MainLayout.messages];

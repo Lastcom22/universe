@@ -22,7 +22,8 @@ import type {
   PageToWidget,
   RepositoryCategoryToTranslation,
   Widget,
-  tagsItems
+  tagsItems,
+  PageTypes
 } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
@@ -35,6 +36,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import RepositoryView from '@/components/ui-component/Admin/CMS/View/PageRepository';
 import {type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
+import { GUARDS, LAYOUT } from '@/constants';
 
 export type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -111,8 +113,22 @@ export default appPage;
 
 appPage.messages = [...Layout.messages, 'Cms', 'Home', 'Contest', 'Pagination', 'ListUser'];
 appPage.getLayout = function getLayout(page: ReactElement) {
-  const menu = page.props.page.menu;
-  return <Layout variant={menu === false ? 'withoutMenu' : 'main'}>{page}</Layout>;
+   // Determine the layout variant based on the presence of a menu
+  const variant = page.props.page.menu === false ? LAYOUT.pages : LAYOUT.pageWithMenu;
+  const pageType = page.props.page.type as PageTypes;
+
+  // Determine the guard based on the page type
+  const guardMapping: Record<PageTypes, string> = {
+    COLLECTION: GUARDS.PAGES,
+    DIRECTORY: GUARDS.PAGES,
+    SIMPLE: GUARDS.GUEST,
+    REPOSITORY: GUARDS.REPOSITORIES,
+    PAGE: ''
+  };
+
+  const guard = guardMapping[pageType] || GUARDS.AUTH;
+
+  return <Layout variant={variant} guard={guard}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
