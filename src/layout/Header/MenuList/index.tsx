@@ -44,6 +44,8 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
   const { data: sessionData } = useSession();
   const userRole = sessionData?.user.role?.name;
 
+  //settings
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
   const roomDisabled = settings?.rooms.disabled === 'true';
   if (isLoading) return <Loader />;
 
@@ -51,7 +53,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
     ? menuItems[variant].map((menuItem) => {
         if (menuItem.children && menuItem.children.length > 0) {
           const filteredChildren = menuItem.children.filter((child) => {
-            if (child.id === 'room' && roomDisabled) {
+            if ((child.id === 'room' && roomDisabled || (child.id === 'cms' && cmsDisabled))) {
               return false;
             }
             return userHasPermission(child.id, userRole);

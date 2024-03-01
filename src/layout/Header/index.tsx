@@ -8,7 +8,7 @@ import dynamic from 'next/dynamic';
 import ProfileSection from '@/layout/Header/ProfileSection';
 import { type EdgeConfig } from '@/types/edge_config';
 
-const Header = ({ empty, unauthorized, settings }: { empty?: boolean; unauthorized?: boolean; settings: EdgeConfig  }) => {
+const Header = ({ empty, unauthorized, settings }: { empty?: boolean; unauthorized?: boolean; settings: EdgeConfig }) => {
   const { data: session } = useSession();
 
   const user = session?.user;
@@ -34,13 +34,17 @@ const Header = ({ empty, unauthorized, settings }: { empty?: boolean; unauthoriz
           </Box>
         </Box>
 
-        <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' }, justifyContent: 'space-around' }}>{!empty && <MenuList settings={settings}/>}</Box>
+        <Box sx={{ flexGrow: 1, display: { xs: 'none', lg: 'flex' }, justifyContent: 'space-around' }}>
+          {(!empty || user) && <MenuList settings={settings} />}
+        </Box>
 
-        <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection settings={settings}/>}</Box>
+        <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: 19, xs: 0 } }}>
+          {!unauthorized && <ProfileSection settings={settings} />}
+        </Box>
       </div>
-      {!unauthorized && (
+      {(!empty || (user && !unauthorized)) && (
         <Box sx={{ display: { xs: 'flex', lg: 'none' }, width: '100%' }}>
-          <MobileNavBar settings={settings}/>
+          <MobileNavBar settings={settings} />
         </Box>
       )}
     </div>

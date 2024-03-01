@@ -43,12 +43,15 @@ type prop = Page & {
   directory?: (Directory & { directoryPage: Page & { pageInfo?: (pageToLanguage & { language: Language })[] } })[];
 };
 
-const AdminCms = ({ pages }: { pages: prop[] }) => {
+const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const apiRef = useGridApiRef();
   const deleteMutation = api.pages.deletePage.useMutation();
   const localeText = LangDataGrid();
+
+  //settings 
+  const pageRepository = setting.cms.repositorios === 'true';
 
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
@@ -238,7 +241,9 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
     { icon: <FolderOpenIcon />, name: t('add_page_directory'), onclickB: () => createPage('create/pageDirectory') },
     { icon: <GridOnIcon />, name: t('add_page_collection'), onclickB: () => createPage('create/pageCollection') },
     { icon: <DescriptionIcon />, name: t('add_page_simple'), onclickB: () => createPage('create/pageSimple') },
-    { icon: <PhotoAlbumIcon />, name: t('add_page_Repository'), onclickB: () => createPage('create/pageRepository') }
+    ...(pageRepository
+      ? [{ icon: <PhotoAlbumIcon />, name: t('add_page_Repository'), onclickB: () => createPage('create/pageRepository') }]
+      : [])
   ];
 
   return (

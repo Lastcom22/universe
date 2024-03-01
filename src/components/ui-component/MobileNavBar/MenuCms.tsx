@@ -22,12 +22,14 @@ function MobileNavBarCMS({ settings }: { settings: EdgeConfig }) {
   const t = useTranslations(`Header`);
   const { data: sessionData } = useSession();
 
+  //settings
   const roomDisabled = settings?.rooms.disabled === 'true';
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
   const userRole = sessionData?.user.role?.name;
 
   const filteredLinks = pages.children?.filter((link: NavItemType) => {
-    if (link.id === 'room' && roomDisabled) {
+    if ((link.id === 'room' && roomDisabled || (link.id === 'cms' && cmsDisabled))) {
       return false;
     }
     return userHasPermission(link.id, userRole);

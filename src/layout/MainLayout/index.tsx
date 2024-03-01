@@ -63,6 +63,7 @@ const MainLayout = ({
   widgets,
   withMenu,
   settings,
+  empty,
   withCmsMenu
 }: {
   children: ReactNode;
@@ -70,6 +71,7 @@ const MainLayout = ({
   widgets?: boolean;
   withMenu?: boolean;
   withCmsMenu?: boolean;
+  empty?: boolean;
 }) => {
   const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
 
@@ -91,7 +93,7 @@ const MainLayout = ({
           sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
         >
           <Toolbar sx={{ p: '10px' }}>
-            <Header settings={settings} />
+            <Header empty={empty} settings={settings} />
           </Toolbar>
         </AppBar>
         <div className="fixed z-20 w-full sm:ideation-top max-sm:bottom-0 sm:mb-10">

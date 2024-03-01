@@ -69,6 +69,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CmsViewItem.messages);
   const { slug, item } = context.query;
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const repositoriesWithoutAPageInBetween = setting.cms.repository_intermediate_page === 'false';
+
 
   const repositoryItem = await prisma.pageRepositoryItem.findUnique({
     where: {
@@ -124,6 +126,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
       props: {
         messages,
+        setting,
         slug,
         item,
         bucketName: env.GCS_BUCKET_NAME,
@@ -138,6 +141,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
+
+if(repositoriesWithoutAPageInBetween){
+  return {
+    redirect: {
+      permanent: false,
+      destination: repositoryItem.attachments[0]?.path
+    }
+  }
+}
 
   return {
     props: {
