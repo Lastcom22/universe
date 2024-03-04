@@ -9,9 +9,10 @@ import ViewStatus from '@/components/admin/status/viewStatus/view';
 import {type statusAndGroup } from './edit';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function Page({ status }: { status: statusAndGroup }) {
-  return <ViewStatus status={status} />;
+function Page({ status, setting }: { status: statusAndGroup; setting: EdgeConfig }) {
+  return <ViewStatus status={status} settings={setting}/>;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

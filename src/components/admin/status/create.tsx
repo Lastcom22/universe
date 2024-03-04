@@ -19,14 +19,21 @@ import NotificationInfo, { type NotificationLanguageInputInfo } from '@/componen
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { StyledTab, StyledTabs } from '@/components/ui-component/tabs';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProps & WithUploadFileProps & WithLanguageProps) => {
+const CreateStatus = ({
+  settings,
+  toggleToast,
+  uploadFn,
+  getLanguageId
+}: { settings: EdgeConfig } & WithSnackbarProps & WithUploadFileProps & WithLanguageProps) => {
   const languageId = getLanguageId();
   const t = useTranslations('AdminStatus');
   const [openFlash, setOpenFlash] = useState(false);
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [vote, setVote] = useState(false);
+  const [hideIdeas, setHideIdeas] = useState(false);
   const [comment, setComment] = useState(false);
   const [contribute, setContribute] = useState(false);
   const [edit, setEdit] = useState(false);
@@ -34,6 +41,9 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
   const [title, setTitle] = useState('');
   const [order, setOrder] = useState(0);
   const [cycleGroup, setCycleGroup] = useState('');
+
+  //settings
+  const contributionsActive = settings.abstract.allow_construct_on_ideas === 'true';
 
   //notifications
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
@@ -161,6 +171,7 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
           name: `${title} status notification`,
           active: activeNotifications,
           title,
+          hideIdeas,
           Comment: comment,
           contribute,
           edit,
@@ -218,7 +229,6 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
           <TextField
             id="outlined-basic"
             value={title}
-            label={t('name')}
             variant="outlined"
             className="w-full"
             onChange={(ev) => setTitle(ev.target.value)}
@@ -263,17 +273,25 @@ const CreateStatus = ({ toggleToast, uploadFn, getLanguageId }: WithSnackbarProp
               })}
             </Select>
           </FormControl>
-          <div className="my-4 flex flex-col w-1/6">
+          <div className="my-4">
+            <FormControlLabel
+              control={<Checkbox checked={hideIdeas} onChange={(_, checked) => setHideIdeas(checked)} />}
+              label={t('hideIdeas')}
+            />
+          </div>
+          <div className="my-4 flex w-1/6 flex-col">
             <TitleRequired id={'Permisos'} title={t('permissions')} required />
             <FormControlLabel control={<Checkbox checked={vote} onChange={(_, checked) => setVote(checked)} />} label={t('vote')} />
             <FormControlLabel
               control={<Checkbox checked={comment} onChange={(_, checked) => setComment(checked)} />}
               label={t('comment')}
             />
-            <FormControlLabel
-              control={<Checkbox checked={contribute} onChange={(_, checked) => setContribute(checked)} />}
-              label={t('contribute')}
-            />
+            {contributionsActive && (
+              <FormControlLabel
+                control={<Checkbox checked={contribute} onChange={(_, checked) => setContribute(checked)} />}
+                label={t('contribute')}
+              />
+            )}
             <FormControlLabel control={<Checkbox checked={edit} onChange={(_, checked) => setEdit(checked)} />} label={t('edit')} />
           </div>
 

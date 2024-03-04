@@ -2196,6 +2196,7 @@
     "flashMessage": {
       "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
     },
+    "hideIdeas": "Ocultar ideas",
     "notification": "Notificación",
     "titleNotifications": "Notificación",
     "infoNotifications": " %title: Nombre de la Idea; %secondTitle: Nombre del Estado Anterior; %comment: Comentario del Experto; %id: ID de la Idea; %icon URL del icono; %user: Nombre del usuario",

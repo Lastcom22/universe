@@ -243,7 +243,11 @@ export const roomRouter = createTRPCRouter({
         roomInfo: true,
         ideas: {
           where: {
-            active: true
+            active: true,
+            OR: [
+              { status: { hideIdeas: false } }, 
+              ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])
+            ]
           },
           include: {
             attachments: true,

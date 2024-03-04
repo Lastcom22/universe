@@ -66,4 +66,13 @@ export type EdgeConfig = {
     repositories_public_access: string; // true o false
     repository_intermediate_page: string; // true o false
   };
+
+  ceo: {
+    release_date: string; //date
+  };
+
+  abstract: {
+    allow_construct_on_ideas: string; // true o false
+    reception_of_ideas: 'allow_open_ideas_reception' | 'allow_ideas_only_inside_concurso'
+  }
 };

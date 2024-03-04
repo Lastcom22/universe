@@ -165,6 +165,8 @@ model LifeCycle {
   contribute            Boolean             @default(false)
   edit                  Boolean             @default(false)
 
+  hideIdeas             Boolean             @default(false)
+
   active                Boolean             @default(true)
 }
 

@@ -1,16 +1,13 @@
-import CreateIdea from "@/components/idea/CreateIdea";
-import { getUserLocaleMessages } from "@/utils/messages";
-import { type GetServerSidePropsContext } from "next";
-import { useRouter } from "next/router";
-import { type ReactElement } from "react";
-import Layout from "@/layout";
-import { env } from "@/env.mjs";
-import { get } from "@vercel/edge-config";
-import { type EdgeConfig } from "@/types/edge_config";
-function Page({setting}: {setting: EdgeConfig}) {
-  const router = useRouter();
-  const contestId = (router.query.contestId ?? "") as string
-  return <CreateIdea contestId={contestId.length ? contestId : undefined} setting={setting}/>
+import CreateIdea from '@/components/idea/CreateIdea';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import Layout from '@/layout';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
+function Page({ setting, contestId }: { setting: EdgeConfig; contestId?: string }) {
+  return <CreateIdea contestId={contestId?.length ? contestId : undefined} setting={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -23,10 +20,23 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
+
+  const contestId = context.query.contestId as string;
+
+  if (!contestId && setting.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso') {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
+
   return {
     props: {
       messages,
+      contestId,
       setting
     }
   };
