@@ -9,6 +9,7 @@ import EditStatus from '@/components/admin/status/edit/edit';
 import type { LifeCycle, LifeCycleGroup, Notification, NotificationToLanguage } from '@prisma/client';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type statusAndGroup = LifeCycle & {
   LifeCycleGroup: LifeCycleGroup;
@@ -18,8 +19,8 @@ export type NotificationStatus = Notification & {
   info: NotificationToLanguage[]
 }
 
-function Page({ status, notification }: { status: statusAndGroup; notification:  NotificationStatus}) {
-  return <EditStatus status={status} notification={notification}/>;
+function Page({ status, notification, setting }: { status: statusAndGroup; notification:  NotificationStatus; setting: EdgeConfig}) {
+  return <EditStatus status={status} notification={notification} settings={setting}/>;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

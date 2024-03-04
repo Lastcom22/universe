@@ -7,14 +7,18 @@ import CloseIcon from '@mui/icons-material/Close';
 import { type statusAndGroup } from '@/pages/admin/status/[id]/edit';
 import Image from 'next/image';
 import ViewNotifications from './viewNotifications';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ViewStatus = ({ status }: { status: statusAndGroup }) => {
+const ViewStatus = ({ status, settings }: { status: statusAndGroup; settings: EdgeConfig }) => {
   const t = useTranslations('AdminStatus');
+
+  //settings
+  const contributionsActive = settings.abstract.allow_construct_on_ideas === 'true';
 
   const [tab, setTab] = useState(0);
 
   return (
-    <div className='h-full min-h-fit w-full rounded bg-white p-5'>
+    <div className="h-full min-h-fit w-full rounded bg-white p-5">
       <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
         <Tab label={t('details')} />
         <Tab label={t('notification')} />
@@ -46,19 +50,21 @@ const ViewStatus = ({ status }: { status: statusAndGroup }) => {
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('comment')}</TableCell>
-                <TableCell align="left">{status.comment ? <CheckIcon /> : <CloseIcon/>}</TableCell>
+                <TableCell align="left">{status.comment ? <CheckIcon /> : <CloseIcon />}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('edit')}</TableCell>
-                <TableCell align="left">{status.edit ? <CheckIcon /> : <CloseIcon/>}</TableCell>
+                <TableCell align="left">{status.edit ? <CheckIcon /> : <CloseIcon />}</TableCell>
               </TableRow>
-              <TableRow>
-                <TableCell align="left">{t('contribute')}</TableCell>
-                <TableCell align="left">{status.contribute ? <CheckIcon /> : <CloseIcon/>}</TableCell>
-              </TableRow>
+              {contributionsActive && (
+                <TableRow>
+                  <TableCell align="left">{t('contribute')}</TableCell>
+                  <TableCell align="left">{status.contribute ? <CheckIcon /> : <CloseIcon />}</TableCell>
+                </TableRow>
+              )}
               <TableRow>
                 <TableCell align="left">{t('vote')}</TableCell>
-                <TableCell align="left">{status.vote ? <CheckIcon /> : <CloseIcon/>}</TableCell>
+                <TableCell align="left">{status.vote ? <CheckIcon /> : <CloseIcon />}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('image')}</TableCell>
@@ -71,7 +77,7 @@ const ViewStatus = ({ status }: { status: statusAndGroup }) => {
         </TableContainer>
       </TabPanel>
       <TabPanel value={tab} index={1}>
-       <ViewNotifications id={status.id} />
+        <ViewNotifications id={status.id} />
       </TabPanel>
     </div>
   );

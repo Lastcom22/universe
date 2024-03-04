@@ -195,7 +195,13 @@ export const ideasRouter = createTRPCRouter({
                           ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
                           { ideaToContest: { some: { contestId: { in: userData?.contests.map((contest) => contest.id) } } } }
                         ]
-                      }
+                      },
+                      {
+                        OR: [
+                          { status: { hideIdeas: false } }, 
+                          ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])
+                        ]
+                      },
                     ]
                   : [])
               ]
@@ -332,7 +338,13 @@ export const ideasRouter = createTRPCRouter({
                           ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
                           { ideaToContest: { some: { contestId: { in: userData?.contests.map((contest) => contest.id) } } } }
                         ]
-                      }
+                      },
+                      {
+                        OR: [
+                          { status: { hideIdeas: false } }, 
+                          ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])
+                        ]
+                      },
                     ]
                   : [])
               ]

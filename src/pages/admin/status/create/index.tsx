@@ -7,9 +7,10 @@ import Admin from '..';
 import CreateStatus from '@/components/admin/status/create';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import {type EdgeConfig } from '@/types/edge_config';
 
-function Page() {
-  return <CreateStatus />
+function Page({setting}: {setting: EdgeConfig}) {
+  return <CreateStatus settings={setting} />
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

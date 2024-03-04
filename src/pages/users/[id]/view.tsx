@@ -95,6 +95,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                       { roomId: null },
                       { Room: { secret: false } }
                     ]
+                  },
+                  {
+                    OR: [
+                      { status: { hideIdeas: false } }, 
+                      ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])
+                    ]
                   }
                 ]
               }
@@ -158,6 +164,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                       OR: [
                         { roomId: null },
                         { Room: { secret: false } }
+                      ]
+                    },
+                    {
+                      OR: [
+                        { status: { hideIdeas: false } }, 
+                        ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])
                       ]
                     }
                   ]

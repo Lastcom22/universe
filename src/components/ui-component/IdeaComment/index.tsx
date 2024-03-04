@@ -32,6 +32,8 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
 
   //setting
   const show_complete_name = settings.login.show_complete_name_instead_of_login === 'true';
+  const contributionsActive = settings.abstract.allow_construct_on_ideas === 'true';
+
 
   const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[] }>({
     comments: []
@@ -138,7 +140,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
               <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleChange} aria-label="lab API tabs example">
                   <Tab label="Comments" value="1" />
-                  {idea.status?.contribute && <Tab label="Contributions" value="2" />}
+                  {(idea.status?.contribute && contributionsActive) && <Tab label="Contributions" value="2" />}
                 </TabList>
               </Box>
               <TabPanel value="1">

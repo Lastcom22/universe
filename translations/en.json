@@ -2206,6 +2206,7 @@
     "flashMessage": {
       "title": "The action cannot be performed. Please review all required fields!"
     },
+    "hideIdeas": "Hide ideas",
     "notification": "Notification",
     "titleNotifications": "Notification",
     "infoNotifications": "%title: Idea Name; %secondTitle: Previous State Name; %comment: Expert Comment; %id: Idea ID; %icon: icon url; %user: Name User",
