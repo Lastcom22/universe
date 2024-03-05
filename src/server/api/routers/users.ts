@@ -1246,6 +1246,10 @@ export const usersRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       const usersActives = await ctx.prisma.user.findMany({
         where: {
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          },
           OR: [
             {
               IdeaToUser: {
@@ -1253,12 +1257,6 @@ export const usersRouter = createTRPCRouter({
                   AND: [
                     {
                       OR: [{ hasVoted: true }, { hasView: true }, { comment: true }]
-                    },
-                    {
-                      updatedAt: {
-                        gte: input?.gte,
-                        lte: input?.lte
-                      }
                     }
                   ]
                 }
@@ -1271,12 +1269,6 @@ export const usersRouter = createTRPCRouter({
                     some: {
                       AND: [
                         { active: true },
-                        {
-                          createdAt: {
-                            gte: input?.gte,
-                            lte: input?.lte
-                          }
-                        },
                         { state: 'PUBLISHED' }
                       ]
                     }

@@ -11,6 +11,7 @@ import { type PropsAnalytic } from '../GeneralView/GeneralView';
 import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
 import Image from 'next/image';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
+import { generateCSV } from './BtnCSV';
 
 const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
@@ -55,8 +56,21 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
 
   const [totalOnlyRead, subtractionUser] = [uniqueUserRead.length, userActive.length - uniqueUserRead.length];
 
-  //comments and vote
+  console.log(UserToIdeas)
+    // Llamada a la función con un array de usuarios y un rango de fechas
+    generateCSV(UserToIdeas,  new Date(rawDateStar), new Date(rawDateEnd));
 
+
+
+
+
+
+
+
+
+
+
+//comments and vote
   const userCommentAnVote = userActive
     ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted))
     .filter((user) => user.user.ideas.length === 0);
