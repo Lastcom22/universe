@@ -1,0 +1,151 @@
+import { env } from '@/env.mjs';
+import { type User } from '@prisma/client';
+import {
+  isWithinInterval,
+  differenceInMonths,
+  startOfDay,
+  endOfDay,
+  startOfWeek,
+  endOfWeek,
+  startOfMonth,
+  endOfMonth,
+  startOfYear,
+  endOfYear,
+  format 
+} from 'date-fns';
+import * as XLSX from 'xlsx';
+
+type DateRangeType = 'day' | 'week' | 'month' | 'year';
+
+export const generateCSV = (
+  usersActive: User[],
+  userRegister: User[],
+  userConfirmad: User[],
+  userWithIdeas: User[],
+  userWithVotedAndComm: User[],
+  userReadOnly: User[],
+  startDate: Date,
+  endDate: Date
+) => {
+  let dateRangeType: DateRangeType = 'day';
+  const monthsDifference = differenceInMonths(endDate, startDate);
+
+  if (monthsDifference >= 2 && monthsDifference < 12) {
+    dateRangeType = 'week';
+  } else if (monthsDifference >= 12 && monthsDifference <= 48) {
+    dateRangeType = 'month';
+  } else if (monthsDifference > 48) {
+    dateRangeType = 'year';
+  }
+
+  const usersOnDate = (user: User[], date: Date) => {
+    const startDateOfWeek = startOfWeek(date);
+    const endDateOfWeek = endOfWeek(date);
+    const startDateOfMonth = startOfMonth(date);
+    const endDateOfMonth = endOfMonth(date);
+    const startDateOfYear = startOfYear(date);
+    const endDateOfYear = endOfYear(date);
+
+    const usersOnDate = user.filter((user) => {
+      switch (dateRangeType) {
+        case 'week':
+          return isWithinInterval(user.createdAt, { start: startDateOfWeek, end: endDateOfWeek });
+        case 'month':
+          return isWithinInterval(user.createdAt, { start: startDateOfMonth, end: endDateOfMonth });
+        case 'year':
+          return isWithinInterval(user.createdAt, { start: startDateOfYear, end: endDateOfYear });
+        default:
+          return isWithinInterval(user.createdAt, { start: startOfDay(date), end: endOfDay(date) });
+      }
+    });
+
+    return usersOnDate.length.toString();
+  };
+
+  // Función para obtener el siguiente intervalo basado en el tipo de rango de fechas
+  const getNextInterval = (currentDate: Date): Date => {
+    switch (dateRangeType) {
+      case 'week':
+        return new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + 7);
+      case 'month':
+        return new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, currentDate.getDate());
+      case 'year':
+        return new Date(currentDate.getFullYear() + 1, currentDate.getMonth(), currentDate.getDate());
+      default:
+        return new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + 1);
+    }
+  };
+
+  // Crear un array de fechas dentro del rango seleccionado
+  const dateRange = [];
+  let currentDate = startDate;
+
+  while (currentDate <= endDate) {
+    dateRange.push(currentDate);
+    currentDate = getNextInterval(currentDate);
+  }
+
+  // Crear la matriz para el informe CSV
+  const csvData = [
+    [
+      '',
+      ...dateRange.map((date) => {
+        switch (dateRangeType) {
+          case 'week':
+            return `Semana ${startOfWeek(date).toLocaleDateString()}`;
+          case 'month':
+            return startOfMonth(date).toLocaleDateString('default', { month: 'long', year: 'numeric', timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME });
+          case 'year':
+            return startOfYear(date).toLocaleDateString('default', { year: 'numeric', timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME });
+          default:
+            return date.toLocaleDateString();
+        }
+      })
+    ],
+    ['Usuarios activos'],
+    ['Total registros'],
+    ['Usuarios confirmados'],
+    ['Usuarios con Ideas'],
+    ['Usuarios con solo votos o comentarios'],
+    ['Usuarios solo lectores']
+  ];
+
+  dateRange.forEach((date) => {
+    const activeUser = usersOnDate(usersActive, date);
+    const registerUser = usersOnDate(userRegister, date);
+    const confirmedUser = usersOnDate(userConfirmad, date);
+    const userWithIdea = usersOnDate(userWithIdeas, date);
+    const userWithCommAndVoted = usersOnDate(userWithVotedAndComm, date);
+    const usersReadOnly = usersOnDate(userReadOnly, date);
+
+    csvData[1]?.push(activeUser);
+    csvData[2]?.push(registerUser);
+    csvData[3]?.push(confirmedUser);
+    csvData[4]?.push(userWithIdea);
+    csvData[5]?.push(userWithCommAndVoted);
+    csvData[6]?.push(usersReadOnly);
+  });
+
+  csvData[0]?.push('Total');
+  // Iterar sobre cada columna de csvData
+  for (let columnIndex = 1; columnIndex < csvData.length; columnIndex++) {
+    // Calcular la suma de la columna
+    const columnSum = csvData[columnIndex]?.reduce((acc, value) => {
+      const numericValue = parseInt(value, 10) || 0; // Convertir a número, considerando valores no numéricos como 0
+      return acc + numericValue;
+    }, 0);
+
+    // Agregar la suma al final de la columna
+    csvData[columnIndex]?.push(columnSum?.toString() ?? '0');
+  }
+
+  const ws = XLSX.utils.aoa_to_sheet(csvData);
+  // Ajustar el estilo de las celdas
+  ws['!cols'] = [
+    { width: 30 } // Ancho de la columna para 'Fecha'
+  ];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'participation_and_talent');
+
+  XLSX.writeFile(wb, `participation_and_talent_${format(new Date(startDate), "yyyy-MM-dd")}_${format(new Date(endDate), "yyyy-MM-dd")}.xlsx`, { compression: true });
+};

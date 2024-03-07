@@ -6,6 +6,7 @@ export type EdgeConfig = {
   };
   login: {
     type: 'username' | 'email';
+    sign_in_message: string;
     portal_public_access: string; // true o false
     password_validation_char: string; //%$#=
     session_cookies_expires: string; //8000

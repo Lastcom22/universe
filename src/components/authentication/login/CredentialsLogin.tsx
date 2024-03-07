@@ -32,6 +32,7 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
   //settings
   const register_required = settings.require_register === 'true';
   const userTypeLogin = settings.type === 'username';
+  const textInLogin = settings.sign_in_message;
 
   useEffect(() => {
     const { redirect_to } = router.query;
@@ -104,7 +105,6 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
           {emailChangePassword && <FlashMessage setOpenFlash={setOpenFlash} open severity="info" title={t('sendEmailChangePassword')} />}
           <div className="flex w-full flex-col gap-3">
             {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
-
             {userTypeLogin ? (
               <div>
                 <label htmlFor={t('userName')} className="mb-2 block text-sm font-bold text-gray-700">
@@ -169,6 +169,9 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
         </div>
         <Button classButton="text-white w-full mt-4 h-10" label="Sign in" onClick={doLogin} />
         <Divider className="mt-3" />
+        {
+          textInLogin && <p className='my-2'>{textInLogin}</p>
+        }
         {register_required && (
           <div className="flex justify-between bg-gray-100 p-3">
             <p className="font-bold">{t('createAccount')}</p>

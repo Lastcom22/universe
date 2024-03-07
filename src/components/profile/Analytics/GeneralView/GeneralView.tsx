@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
-import { CircularProgress, Divider } from '@mui/material';
+import { Button, CircularProgress, Divider } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
@@ -13,6 +14,8 @@ import { useRouter } from 'next/router';
 import Image from 'next/image';
 import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
 import { type Idea } from '@prisma/client';
+import { generalViewCSV } from './BtnCSV';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 interface typeObjetsItems {
   [key: string]: Idea[];
@@ -43,20 +46,21 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   const DateStart = new Date(dateStartWithTime);
 
-  if (isLoading || userActiveLoading) {
+  if (isLoading || userActiveLoading || !userActive) {
     return (
-      <div className='flex justify-center'>
-      <CircularProgress />
-    </div>
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
     );
   }
 
-  const { ObjetsItems, dataFormat, interval }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } = groupObjetsByInterval(
-    ideass,
-    DateStart,
-    DateEnd
-  ) as { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string };
-  
+  const { ObjetsItems, dataFormat, interval }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } =
+    groupObjetsByInterval(ideass, DateStart, DateEnd) as {
+      ObjetsItems: typeObjetsItems;
+      dataFormat: DataFormatItemIdea[];
+      interval: string;
+    };
+
   const labels = Object.keys(ObjetsItems);
 
   const IdeasEvolved = dataFormat.filter((ideas) => ideas.status.LifeCycleGroup.order > 0);
@@ -100,6 +104,26 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   return (
     <div>
+      <div className="flex justify-end">
+        <Button
+          variant="outlined"
+          startIcon={<CloudDownloadIcon />}
+          onClick={() =>
+            generalViewCSV(
+              ideass,
+              userActive,
+              IdeasEvolved,
+              IdeasStageFinal,
+              UserToIdeas,
+              ideasToContest,
+              new Date(rawDateStar!),
+              new Date(rawDateEnd!)
+            )
+          }
+        >
+          {t('download')}
+        </Button>
+      </div>
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <CardGeneral
           counter={totalIdeas}
