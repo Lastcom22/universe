@@ -1,3 +1,4 @@
+import { env } from '@/env.mjs';
 import { type User } from '@prisma/client';
 import {
   isWithinInterval,
@@ -9,7 +10,8 @@ import {
   startOfMonth,
   endOfMonth,
   startOfYear,
-  endOfYear
+  endOfYear,
+  format 
 } from 'date-fns';
 import * as XLSX from 'xlsx';
 
@@ -92,9 +94,9 @@ export const generateCSV = (
           case 'week':
             return `Semana ${startOfWeek(date).toLocaleDateString()}`;
           case 'month':
-            return startOfMonth(date).toLocaleDateString('default', { month: 'long', year: 'numeric' });
+            return startOfMonth(date).toLocaleDateString('default', { month: 'long', year: 'numeric', timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME });
           case 'year':
-            return startOfYear(date).toLocaleDateString('default', { year: 'numeric' });
+            return startOfYear(date).toLocaleDateString('default', { year: 'numeric', timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME });
           default:
             return date.toLocaleDateString();
         }
@@ -143,7 +145,7 @@ export const generateCSV = (
     { width: 30 } // Ancho de la columna para 'Fecha'
   ];
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Usuarios Activos');
+  XLSX.utils.book_append_sheet(wb, ws, 'participation_and_talent');
 
-  XLSX.writeFile(wb, `usuarios_activos_${dateRangeType}.xlsx`, { compression: true });
+  XLSX.writeFile(wb, `participation_and_talent_${format(new Date(startDate), "yyyy-MM-dd")}_${format(new Date(endDate), "yyyy-MM-dd")}.xlsx`, { compression: true });
 };

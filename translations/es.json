@@ -722,6 +722,7 @@
     "funnelInnovation": "Embudo de innovacion",
     "QualityIdeas": "Calidad de las ideas",
     "generalView": {
+      "download": "Descargar CSV",
       "ideaToContest": "% dentro de concurso",
       "FinalStage": "% del total de ideas",
       "ideaFinalOrOutputStage": "% están en la etapa final o de salida",

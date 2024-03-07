@@ -240,6 +240,7 @@
     "funnelInnovation": "Innovation Funnel",
     "QualityIdeas": "Quality of Ideas",
     "generalView": {
+      "download": "Download CSV",
       "ideaToContest": "% within contest",
       "FinalStage": "% of the total ideas",
       "ideaFinalOrOutputStage": "% are in the final or Output stage",
