@@ -9,10 +9,6 @@ jobs:
   sync:
     runs-on: ubuntu-latest
 
-     strategy:
-      matrix:
-        node-version: [18.x]
-
     steps:
     - name: Checkout code
       uses: actions/checkout@v3
