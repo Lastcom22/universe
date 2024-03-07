@@ -1,4 +1,4 @@
-name: Sync branches
+name: Automerge dev to universe-hotusa-2024
 
 on:
   push:
@@ -6,16 +6,16 @@ on:
       - dev
 
 jobs:
-  sync:
+  merge-to-universe-hotusa-2024:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v2
 
-    - name: Merge changes into universe-hotusa-2024
-      run: |
-        git branch -a
-        git checkout universe-hotusa-2024
-        git merge dev
-        git push origin universe-hotusa-2024
+      - name: Merge dev to universe-hotusa-2024
+        uses: devmasx/merge-branch@1.4.0
+        with:
+          type: now
+          from_branch: dev
+          target_branch: universe-hotusa-2024
+          github_token: ${{ secrets.GITHUB_TOKEN }}
