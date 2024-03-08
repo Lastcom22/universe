@@ -15,7 +15,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout requiredUser>{page}</Layout>;
 };
 
-Page.messages = ['ViewRoom', 'Unauthorized', ...Layout.messages];
+Page.messages = ['ViewRoom', 'Unauthorized', 'IdeaComponent', ...Layout.messages];
 
 export default Page;
 

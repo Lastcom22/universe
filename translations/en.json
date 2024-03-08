@@ -223,6 +223,10 @@
       "metabo": "Metabo"
     }
   },
+  "IdeaComponent": {
+    "translations": "See translation",
+    "voted": "Voted idea"
+  },
   "Analytics": {
     "Header": {
       "logo": "Innovation Community",
@@ -240,11 +244,20 @@
     "funnelInnovation": "Innovation Funnel",
     "QualityIdeas": "Quality of Ideas",
     "generalView": {
-      "download": "Download CSV",
+      "csv": {
+        "download": "Download CSV",
+        "publishedIdeas": "Published Ideas",
+        "usersActive": "Active Users",
+        "ideasEvolved": "Evolved Ideas",
+        "ideasInFinalStage": "Ideas in Final Stage",
+        "userWithIdeas": "Users with Published Ideas",
+        "ideasInContest": "Ideas in Contests"
+      },      
       "ideaToContest": "% within contest",
       "FinalStage": "% of the total ideas",
       "ideaFinalOrOutputStage": "% are in the final or Output stage",
       "user": "Users",
+      "userBy": "Users by",
       "PublishedIdeas": "Published Ideas",
       "infoIdea": "You can encourage users to participate by publishing ",
       "newContest": "a new contest",
@@ -265,7 +278,17 @@
       "title4": "Ideas in Final Stage"
     },
     "ParticipationAndTalentConten": {
-      "download": "Download CSV",
+      "csv":{
+        "download": "Download CSV",
+        "usersActive": "Active Users",
+        "totalRecords": "Total Records",
+        "confirmedUsers": "Confirmed Users",
+        "usersWithIdeas": "Users with Ideas",
+        "usersWithOnlyVotesOrComments": "Users with Only Votes or Comments",
+        "readersOnly": "Readers Only"
+      },
+      "users":"Users",
+      "rest": "Rest",
       "commentsByTime": "Comentarios by",
       "likesByTime": "Vote by",
       "day": "days",
@@ -315,6 +338,8 @@
       "titleCard7": "Votes"
     },
     "InnovationActivity": {
+      "users":"Users",
+      "rest": "Rest",
       "thereAreNoUsers": " There are no users in this ranking for the selected period",
       "IdeasOutActivity": "Ideas outside other innovation activities",
       "totalUserAndActive": "% of users in the room",
@@ -417,6 +442,8 @@
       "day": "day",
       "month": "month",
       "year": "year",
+      "ideas":" Ideas",
+      "rest": "Rest",
       "ROILatent": "Cumulative Latent ROI by",
       "ROIImplantado": "Implemented ROI accumulated by",
       "titleRoi": "Return of investment",

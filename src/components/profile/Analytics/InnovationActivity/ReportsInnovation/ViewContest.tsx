@@ -197,7 +197,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
   };
 
   const dataDonutReadOnly = {
-    labels: ['users', 'rest'],
+    labels: [t('users'), t('rest')],
     datasets: [
       {
         data: [totalOnlyRead, subtractionUser],
@@ -208,7 +208,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
   };
 
   const dataDonutCommentOrVote = {
-    labels: ['users', 'rest'],
+    labels: [t('users'), t('rest')],
     datasets: [
       {
         data: [totalOnlyCommentAnVote, subtractionUserCommentAnVote],
@@ -219,7 +219,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
   };
 
   const dataDonutWithIdeas = {
-    labels: ['users', 'rest'],
+    labels: [t('users'), t('rest')],
     datasets: [
       {
         data: [UserToIdeas.length, possibleUser.length - UserToIdeas.length],

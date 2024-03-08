@@ -19,7 +19,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['ViewUser', 'ListUser', 'IdeaComment', 'UserInfo', 'RoomList', 'FormatRelativeDate', ...Layout.messages];
+Page.messages = ['ViewUser', 'ListUser', 'IdeaComment', 'IdeaComponent', 'UserInfo', 'RoomList', 'FormatRelativeDate', ...Layout.messages];
 
 export default Page;
 

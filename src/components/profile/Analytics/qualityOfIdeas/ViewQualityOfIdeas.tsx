@@ -122,7 +122,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     }
   };
   const dataDonutAttachments = {
-    labels: ['Ideas', 'Rest'],
+    labels: [t('ideas'), t('rest')],
     datasets: [
       {
         data: [ideasWithAttachments.length, ideasWithoutAttachments],
@@ -144,7 +144,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
  const IdeasRepeated = totalIdeas - IdeasNotRepeated.length;
 
   const dataDonutIdeasNotRepeated = {
-    labels: ['Ideas', 'Rest'],
+    labels: [t('ideas'), t('rest')],
     datasets: [
       {
         data: [IdeasNotRepeated.length, IdeasRepeated],

@@ -1,4 +1,5 @@
 import { env } from '@/env.mjs';
+import { Button } from '@mui/material';
 import { type Idea, type User } from '@prisma/client';
 import {
   isWithinInterval,
@@ -13,21 +14,35 @@ import {
   endOfYear,
   format
 } from 'date-fns';
+import { useTranslations } from 'next-intl';
 import * as XLSX from 'xlsx';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 type DateRangeType = 'day' | 'week' | 'month' | 'year';
 
-export const generalViewCSV = (
-  publishedIdeas: Idea[],
-  usersActive: User[],
-  ideasEvolved: Idea[],
-  ideasInFinalStage: Idea[],
-  userWithIdeas: User[],
-  ideasInContest: Idea[],
-  startDate: Date,
-  endDate: Date
-) => {
+interface GeneralViewCSVProps {
+  publishedIdeas: Idea[];
+  usersActive: User[];
+  ideasEvolved: Idea[];
+  ideasInFinalStage: Idea[];
+  userWithIdeas: User[];
+  ideasInContest: Idea[];
+  startDate: Date;
+  endDate: Date;
+}
+
+const GeneralViewCSV: React.FC<GeneralViewCSVProps> = ({
+  publishedIdeas,
+  usersActive,
+  ideasEvolved,
+  ideasInFinalStage,
+  userWithIdeas,
+  ideasInContest,
+  startDate,
+  endDate
+}) => {
   let dateRangeType: DateRangeType = 'day';
+  const t = useTranslations('Analytics.generalView.csv');
   const monthsDifference = differenceInMonths(endDate, startDate);
 
   if (monthsDifference >= 2 && monthsDifference < 12) {
@@ -77,7 +92,7 @@ export const generalViewCSV = (
   };
 
   // Crear un array de fechas dentro del rango seleccionado
-  const dateRange = [];
+  const dateRange: Date[] = [];
   let currentDate = startDate;
 
   while (currentDate <= endDate) {
@@ -106,52 +121,66 @@ export const generalViewCSV = (
         }
       })
     ],
-    ['Ideas publicadas'],
-    ['Usuarios activos'],
-    ['Aportaciones evolucionadas'],
-    ['Aportaciones en etapa final'],
-    ['Usuarios con ideas publicadas'],
-    ['ideas en retos']
+    [t('publishedIdeas')],
+    [t('usersActive')],
+    [t('ideasEvolved')],
+    [t('ideasInFinalStage')],
+    [t('userWithIdeas')],
+    [t('ideasInContest')]
   ];
 
-  dateRange.forEach((date) => {
-    const activeUser = ItemOnDate(publishedIdeas, date);
-    const registerUser = ItemOnDate(usersActive, date);
-    const confirmedUser = ItemOnDate(ideasEvolved, date);
-    const userWithIdea = ItemOnDate(ideasInFinalStage, date);
-    const userWithCommAndVoted = ItemOnDate(userWithIdeas, date);
-    const usersReadOnly = ItemOnDate(ideasInContest, date);
+  const downloadCsv = () => {
+    dateRange.forEach((date) => {
+      const activeUser = ItemOnDate(publishedIdeas, date);
+      const registerUser = ItemOnDate(usersActive, date);
+      const confirmedUser = ItemOnDate(ideasEvolved, date);
+      const userWithIdea = ItemOnDate(ideasInFinalStage, date);
+      const userWithCommAndVoted = ItemOnDate(userWithIdeas, date);
+      const usersReadOnly = ItemOnDate(ideasInContest, date);
 
-    csvData[1]?.push(activeUser);
-    csvData[2]?.push(registerUser);
-    csvData[3]?.push(confirmedUser);
-    csvData[4]?.push(userWithIdea);
-    csvData[5]?.push(userWithCommAndVoted);
-    csvData[6]?.push(usersReadOnly);
-  });
+      csvData[1]?.push(activeUser);
+      csvData[2]?.push(registerUser);
+      csvData[3]?.push(confirmedUser);
+      csvData[4]?.push(userWithIdea);
+      csvData[5]?.push(userWithCommAndVoted);
+      csvData[6]?.push(usersReadOnly);
+    });
 
-  csvData[0]?.push('Total');
-  // Iterar sobre cada columna de csvData
-  for (let columnIndex = 1; columnIndex < csvData.length; columnIndex++) {
-    // Calcular la suma de la columna
-    const columnSum = csvData[columnIndex]?.reduce((acc, value) => {
-      const numericValue = parseInt(value, 10) || 0; // Convertir a número, considerando valores no numéricos como 0
-      return acc + numericValue;
-    }, 0);
+    csvData[0]?.push('Total');
+    // Iterar sobre cada columna de csvData
+    for (let columnIndex = 1; columnIndex < csvData.length; columnIndex++) {
+      // Calcular la suma de la columna
+      const columnSum = csvData[columnIndex]?.reduce((acc, value) => {
+        const numericValue = parseInt(value, 10) || 0; // Convertir a número, considerando valores no numéricos como 0
+        return acc + numericValue;
+      }, 0);
 
-    // Agregar la suma al final de la columna
-    csvData[columnIndex]?.push(columnSum?.toString() ?? '0');
-  }
+      // Agregar la suma al final de la columna
+      csvData[columnIndex]?.push(columnSum?.toString() ?? '0');
+    }
 
-  const ws = XLSX.utils.aoa_to_sheet(csvData);
-  // Ajustar el estilo de las celdas
-  ws['!cols'] = [
-    { width: 30 } // Ancho de la columna para 'Fecha'
-  ];
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'general_view');
+    const ws = XLSX.utils.aoa_to_sheet(csvData);
+    // Ajustar el estilo de las celdas
+    ws['!cols'] = [
+      { width: 30 } // Ancho de la columna para 'Fecha'
+    ];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'general_view');
 
-  XLSX.writeFile(wb, `general_view_${format(new Date(startDate), 'yyyy-MM-dd')}_${format(new Date(endDate), 'yyyy-MM-dd')}.xlsx`, {
-    compression: true
-  });
+    XLSX.writeFile(wb, `general_view_${format(new Date(startDate), 'yyyy-MM-dd')}_${format(new Date(endDate), 'yyyy-MM-dd')}.xlsx`, {
+      compression: true
+    });
+  };
+
+  return (
+    <>
+      <div className="flex justify-end">
+        <Button variant="outlined" startIcon={<CloudDownloadIcon />} onClick={downloadCsv}>
+          {t('download')}
+        </Button>
+      </div>
+    </>
+  );
 };
+
+export default GeneralViewCSV;

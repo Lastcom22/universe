@@ -2,7 +2,7 @@ import type { User, Idea, UserDetails } from '@prisma/client';
 import NameWithInitial from '../NameWithInitial';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { faArrowAltCircleRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import React, { useState } from 'react';
 import { api } from '@/utils/api';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -68,7 +68,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
                 <p className="text-white">
                   {user.totalKarma ?? '0'} {t('karma')}
                 </p>
-                <FontAwesomeIcon icon={faArrowAltCircleRight as IconProp} className="mr-2 mt-0.5 text-white hover:cursor-pointer" />
+                <FontAwesomeIcon icon={faArrowRight as IconProp} className="mr-2 mt-0.5 text-white hover:cursor-pointer" />
               </div>
             </div>
           )}
