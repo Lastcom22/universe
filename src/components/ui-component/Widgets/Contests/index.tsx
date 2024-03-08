@@ -17,7 +17,7 @@ const Contests = ({ widget, config }: { widget: WidgetType & { content: Prisma.J
   }
 
   return (
-    <div className="container mx-auto max-w-6xl items-center justify-center gap-12 py-16">
+    <div className="container mx-auto max-w-6xl items-center justify-center gap-12 py-16 max-sm:px-4">
       {data && (
         <PresentContestComponent key={`contest-${data?.id ?? 0}`} contest={data} oneColumn={true} getLanguageId={config.getLanguageId} />
       )}

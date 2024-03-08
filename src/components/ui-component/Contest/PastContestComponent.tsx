@@ -54,7 +54,7 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
             </div>          </div>
             <HTMLEllipsis
               unsafeHTML={contestInfo?.title}
-              maxLine={2}
+              maxLine={1}
               ellipsis="..."
               basedOn="letters"
               className="h-20 px-5 py-5 text-secondary"

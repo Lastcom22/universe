@@ -136,6 +136,7 @@ const PresentContestComponent = ({
             </div>
           </div>
         </div>
+        </Link>
         <div className="grid-row-2 grid border-t border-t-sky-500 bg-neutral-100 px-4 py-4">
           <div className="flex justify-between">
             <div>
@@ -145,7 +146,9 @@ const PresentContestComponent = ({
               </span>
             </div>
             <span>
-              <Button classButton="text-white" label={t('view_contest')} />
+            <Link href={`/contests/${contest?.id ?? ''}/view`}>
+              <Button classButton="text-white"  label={t('view_contest')} />
+              </Link>
             </span>
           </div>
           <div>
@@ -160,7 +163,6 @@ const PresentContestComponent = ({
             </span>
           </div>
         </div>
-      </Link>
     </div>
   );
 };

@@ -1203,6 +1203,7 @@
     }
   },
   "Contest": {
+    "contest": "Contests",
     "Filter": "by contest type",
     "newLanguage": {
       "title": "Select language to be added",
