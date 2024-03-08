@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
-import type { IdeaToContest, Idea, LifeCycle, Comment, LifeCycleGroup, HistoricVoted } from '@prisma/client';
+import type { IdeaToContest, Idea, LifeCycle, Comment, LifeCycleGroup, HistoricVoted, User } from '@prisma/client';
 
 export interface DataFormatItemIdea extends Idea {
   ideaToContest: IdeaToContest[];
@@ -10,7 +10,7 @@ export interface typeObjetsItems {
   [key: string]: DataFormatItemIdea[] | Comment[];
 }
 
-export const groupObjetsByInterval = <T extends DataFormatItemIdea[] | Comment[] | HistoricVoted[]>(
+export const groupObjetsByInterval = <T extends DataFormatItemIdea[] | Comment[] | HistoricVoted[] | User[]>(
   objetc: T,
   DateStart: Date,
   DateEnd: Date

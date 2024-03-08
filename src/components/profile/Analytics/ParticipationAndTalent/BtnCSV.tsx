@@ -13,20 +13,37 @@ import {
   endOfYear,
   format 
 } from 'date-fns';
+import Button from '@mui/material/Button';
+import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import * as XLSX from 'xlsx';
+import { useTranslations } from 'next-intl';
 
 type DateRangeType = 'day' | 'week' | 'month' | 'year';
 
-export const generateCSV = (
-  usersActive: User[],
-  userRegister: User[],
-  userConfirmad: User[],
-  userWithIdeas: User[],
-  userWithVotedAndComm: User[],
-  userReadOnly: User[],
-  startDate: Date,
-  endDate: Date
-) => {
+interface ParticipationAndTalentPropsCSV {
+  usersActive: User[];
+  userRegister: User[];
+  userConfirmad: User[];
+  userWithIdeas: User[];
+  userWithVotedAndComm: User[];
+  userReadOnly: User[];
+  startDate: Date;
+  endDate: Date;
+}
+
+const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
+  endDate,
+  startDate,
+  userConfirmad,
+  userReadOnly,
+  userRegister,
+  userWithIdeas,
+  userWithVotedAndComm,
+  usersActive
+}) => {
+
+  const t = useTranslations('Analytics.ParticipationAndTalentConten.csv')
+
   let dateRangeType: DateRangeType = 'day';
   const monthsDifference = differenceInMonths(endDate, startDate);
 
@@ -77,7 +94,7 @@ export const generateCSV = (
   };
 
   // Crear un array de fechas dentro del rango seleccionado
-  const dateRange = [];
+  const dateRange: Date[] = [];
   let currentDate = startDate;
 
   while (currentDate <= endDate) {
@@ -102,50 +119,75 @@ export const generateCSV = (
         }
       })
     ],
-    ['Usuarios activos'],
-    ['Total registros'],
-    ['Usuarios confirmados'],
-    ['Usuarios con Ideas'],
-    ['Usuarios con solo votos o comentarios'],
-    ['Usuarios solo lectores']
+    [t('usersActive')],
+    [t('totalRecords')],
+    [t('confirmedUsers')],
+    [t('usersWithIdeas')],
+    [t('usersWithOnlyVotesOrComments')],
+    [t('readersOnly')],
   ];
 
-  dateRange.forEach((date) => {
-    const activeUser = usersOnDate(usersActive, date);
-    const registerUser = usersOnDate(userRegister, date);
-    const confirmedUser = usersOnDate(userConfirmad, date);
-    const userWithIdea = usersOnDate(userWithIdeas, date);
-    const userWithCommAndVoted = usersOnDate(userWithVotedAndComm, date);
-    const usersReadOnly = usersOnDate(userReadOnly, date);
+ 
 
-    csvData[1]?.push(activeUser);
-    csvData[2]?.push(registerUser);
-    csvData[3]?.push(confirmedUser);
-    csvData[4]?.push(userWithIdea);
-    csvData[5]?.push(userWithCommAndVoted);
-    csvData[6]?.push(usersReadOnly);
-  });
+  const downloadCSV = () => {
+    dateRange.forEach((date) => {
+      const activeUser = usersOnDate(usersActive, date);
+      const registerUser = usersOnDate(userRegister, date);
+      const confirmedUser = usersOnDate(userConfirmad, date);
+      const userWithIdea = usersOnDate(userWithIdeas, date);
+      const userWithCommAndVoted = usersOnDate(userWithVotedAndComm, date);
+      const usersReadOnly = usersOnDate(userReadOnly, date);
+  
+      csvData[1]?.push(activeUser);
+      csvData[2]?.push(registerUser);
+      csvData[3]?.push(confirmedUser);
+      csvData[4]?.push(userWithIdea);
+      csvData[5]?.push(userWithCommAndVoted);
+      csvData[6]?.push(usersReadOnly);
+    });
+  
+    csvData[0]?.push('Total');
+    // Iterar sobre cada columna de csvData
+    for (let columnIndex = 1; columnIndex < csvData.length; columnIndex++) {
+      // Calcular la suma de la columna
+      const columnSum = csvData[columnIndex]?.reduce((acc, value) => {
+        const numericValue = parseInt(value, 10) || 0; // Convertir a número, considerando valores no numéricos como 0
+        return acc + numericValue;
+      }, 0);
+  
+      // Agregar la suma al final de la columna
+      csvData[columnIndex]?.push(columnSum?.toString() ?? '0');
+    }
 
-  csvData[0]?.push('Total');
-  // Iterar sobre cada columna de csvData
-  for (let columnIndex = 1; columnIndex < csvData.length; columnIndex++) {
-    // Calcular la suma de la columna
-    const columnSum = csvData[columnIndex]?.reduce((acc, value) => {
-      const numericValue = parseInt(value, 10) || 0; // Convertir a número, considerando valores no numéricos como 0
-      return acc + numericValue;
-    }, 0);
-
-    // Agregar la suma al final de la columna
-    csvData[columnIndex]?.push(columnSum?.toString() ?? '0');
+    const ws = XLSX.utils.aoa_to_sheet(csvData);
+    // Ajustar el estilo de las celdas
+    ws['!cols'] = [
+      { width: 30 } // Ancho de la columna para 'Fecha'
+    ];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'participation_and_talent');
+  
+    XLSX.writeFile(wb, `participation_and_talent_${format(new Date(startDate), "yyyy-MM-dd")}_${format(new Date(endDate), "yyyy-MM-dd")}.xlsx`, { compression: true });
+  
   }
 
-  const ws = XLSX.utils.aoa_to_sheet(csvData);
-  // Ajustar el estilo de las celdas
-  ws['!cols'] = [
-    { width: 30 } // Ancho de la columna para 'Fecha'
-  ];
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'participation_and_talent');
+ 
 
-  XLSX.writeFile(wb, `participation_and_talent_${format(new Date(startDate), "yyyy-MM-dd")}_${format(new Date(endDate), "yyyy-MM-dd")}.xlsx`, { compression: true });
+return (
+  <>
+  <div className='flex justify-end'>
+      <Button
+      variant='outlined'
+      startIcon={<CloudDownloadIcon />}
+        onClick={downloadCSV}
+      >
+        {t('download')}
+      </Button>
+      </div>
+  </>
+)
+
+
 };
+
+export default ParticipationAndTalentCSV

@@ -44,6 +44,7 @@ import { googleTranslations } from '@/services/googleTranslateService';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import { env } from '@/env.mjs';
 import NameUser from '@/utils/formatUserName/nameFormat';
+import { useTranslations } from 'next-intl';
 
 export type IdeaView = Idea & {
   ideaInfo: IdeaToLanguage[];
@@ -85,6 +86,7 @@ const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
   const router = useRouter();
   const langUser = useUserLanguage();
+  const t = useTranslations('IdeaComponent');
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
 
   const [possibleTranslation, setPossibleTranslation] = useState(false);
@@ -221,7 +223,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                       <CircularProgress size={15} />
                     </span>
                   )}
-                  <p className="ml-3 text-xs underline">{'Ver Traducción'}</p>
+                  <p className="ml-3 text-xs underline">{t('translations')}</p>
                 </div>
               ))}
             </div>
@@ -256,7 +258,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
 
               {idea.status?.vote && user && voteAllow && (
                 <div className="flex- none flex items-center border-l align-middle">
-                  <Tooltip title="Votar idea">
+                  <Tooltip title={t('voted')}>
                     <ButtonCircle
                       ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                       ideaViewClass={false}
@@ -333,7 +335,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                       <CircularProgress size={15} />
                     </span>
                   )}
-                  <p className="ml-3 text-xs underline">{'Ver Traducción'}</p>
+                  <p className="ml-3 text-xs underline">{t('translations')}</p>
                 </div>
               ))}
           </div>
@@ -368,7 +370,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
 
             {idea.status?.vote && user && voteAllow && (
               <div className="flex- none flex items-center border-l align-middle">
-                <Tooltip title={ideaInteraction?.hasVoted ? '' : 'Votar idea'}>
+                <Tooltip title={ideaInteraction?.hasVoted ? '' : t('voted')}>
                   <div>
                     <ButtonCircle
                       ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"

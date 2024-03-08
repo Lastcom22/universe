@@ -4,7 +4,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
-import { Button, CircularProgress, Divider } from '@mui/material';
+import { CircularProgress, Divider } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
 import { Chart as ChartJS, registerables } from 'chart.js';
@@ -14,9 +14,7 @@ import { useRouter } from 'next/router';
 import Image from 'next/image';
 import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
 import { type Idea } from '@prisma/client';
-import { generalViewCSV } from './BtnCSV';
-import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
-
+import GeneralViewCSV from './BtnCSV';
 interface typeObjetsItems {
   [key: string]: Idea[];
 }
@@ -33,6 +31,8 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   const { data: ideasData, isLoading, error } = api.ideas.getAll.useQuery();
 
+  const { data: users } = api.users.allUser.useQuery({ gte: rawDateStar, lte: rawDateEnd });
+
   const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
   const [ideass, total] = isLoading ? [[], 0] : ideasData ?? [[], 0];
@@ -46,13 +46,15 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   const DateStart = new Date(dateStartWithTime);
 
-  if (isLoading || userActiveLoading || !userActive) {
+  if (isLoading || userActiveLoading || !userActive || !users) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
       </div>
     );
   }
+
+  //ideas
 
   const { ObjetsItems, dataFormat, interval }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } =
     groupObjetsByInterval(ideass, DateStart, DateEnd) as {
@@ -73,16 +75,31 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   const dataValues = labels.map((label) => ObjetsItems[label]?.length || 0);
 
-  ChartJS.register(...registerables);
-  const options = {
-    responsive: true,
-    scales: {
-      y: {
-        beginAtZero: true,
-        precision: 0
+  //user
+
+  const { ObjetsItems: ObjetUser }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } =
+    groupObjetsByInterval(users, DateStart, DateEnd) as {
+      ObjetsItems: typeObjetsItems;
+      dataFormat: DataFormatItemIdea[];
+      interval: string;
+    };
+
+  const labelUser = Object.keys(ObjetUser);
+  const dataValuesUser = labelUser.map((label) => ObjetUser[label]?.length || 0);
+
+  const userData = {
+    labels: labelUser,
+    datasets: [
+      {
+        label: `${t('userBy')} ${t(interval ?? 'years')}`,
+        data: dataValuesUser,
+        fill: true,
+        backgroundColor: 'rgba(75,192,192,0.2)',
+        borderColor: 'rgba(75,192,192,1)'
       }
-    }
+    ]
   };
+
   const data = {
     labels: labels,
     datasets: [
@@ -96,6 +113,17 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     ]
   };
 
+  ChartJS.register(...registerables);
+  const options = {
+    responsive: true,
+    scales: {
+      y: {
+        beginAtZero: true,
+        precision: 0
+      }
+    }
+  };
+
   const totalIdeas = dataValues.reduce((acc, elem) => acc + elem, 0);
 
   const UserToIdeas = userActive?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
@@ -104,26 +132,16 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   return (
     <div>
-      <div className="flex justify-end">
-        <Button
-          variant="outlined"
-          startIcon={<CloudDownloadIcon />}
-          onClick={() =>
-            generalViewCSV(
-              ideass,
-              userActive,
-              IdeasEvolved,
-              IdeasStageFinal,
-              UserToIdeas,
-              ideasToContest,
-              new Date(rawDateStar!),
-              new Date(rawDateEnd!)
-            )
-          }
-        >
-          {t('download')}
-        </Button>
-      </div>
+      <GeneralViewCSV
+        startDate={new Date(rawDateStar!)}
+        endDate={new Date(rawDateEnd!)}
+        publishedIdeas={ideass}
+        usersActive={userActive}
+        userWithIdeas={UserToIdeas}
+        ideasEvolved={IdeasEvolved}
+        ideasInContest={ideasToContest}
+        ideasInFinalStage={IdeasStageFinal}
+      />
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <CardGeneral
           counter={totalIdeas}
@@ -171,7 +189,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
       <Divider />
       <div className="my-16">
         <h4>{t('user')}</h4>
-        {true ? (
+        {users.length <= 0 ? (
           <div className="w-full">
             <Image
               alt={'error'}
@@ -183,7 +201,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
             />
           </div>
         ) : (
-          <Line options={options} data={data} />
+          <Line options={options} data={userData} />
         )}
       </div>
       <Divider />

@@ -12,9 +12,7 @@ import { type PropsAnalytic } from '../GeneralView/GeneralView';
 import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
 import Image from 'next/image';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
-import { generateCSV } from './BtnCSV';
-import Button from '@mui/material/Button';
-import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import ParticipationAndTalentCSV from './BtnCSV';
 
 const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
@@ -71,7 +69,7 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
   const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [uniqueUser.length, userActive.length - uniqueUser.length];
 
   const dataDonutReadOnly = {
-    labels: ['users', 'rest'],
+    labels: [t('users'), t('rest')],
     datasets: [
       {
         data: [totalOnlyRead, subtractionUser],
@@ -82,7 +80,7 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
   };
 
   const dataDonutCommentOrVote = {
-    labels: ['users', 'rest'],
+    labels: [t('users'), t('rest')],
     datasets: [
       {
         data: [totalOnlyCommentAnVote, subtractionUserCommentAnVote],
@@ -93,7 +91,7 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
   };
 
   const dataDonutWithIdeas = {
-    labels: ['users', 'rest'],
+    labels: [t('users'), t('rest')],
     datasets: [
       {
         data: [UserToIdeas.length, userActive.length - UserToIdeas.length],
@@ -102,28 +100,19 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
       }
     ]
   };
+
   return (
     <div>
-      <div className='flex justify-end'>
-      <Button
-      variant='outlined'
-      startIcon={<CloudDownloadIcon />}
-        onClick={() =>
-          generateCSV(
-            userActive,
-            userRegister[0],
-            confirmedUser,
-            UserToIdeas,
-            uniqueUser,
-            uniqueUserRead,
-            new Date(rawDateStar!),
-            new Date(rawDateEnd!)
-          )
-        }
-      >
-        {t('download')}
-      </Button>
-      </div>
+      <ParticipationAndTalentCSV
+        startDate={new Date(rawDateStar!)}
+        endDate={new Date(rawDateEnd!)}
+        userConfirmad={confirmedUser}
+        userReadOnly={uniqueUserRead}
+        userRegister={userRegister[0]}
+        userWithIdeas={UserToIdeas}
+        usersActive={userActive}
+        userWithVotedAndComm={uniqueUser}
+      />
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
         <CardGeneral
           counter={userActive?.length ?? 0}

@@ -126,7 +126,7 @@ export const usersRouter = createTRPCRouter({
             }
           }
         }),
-        ctx.prisma.user.count({ where: { ...input?.where, confirmed: true }, })
+        ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } })
       ]);
     }),
   me: publicProcedure.query(({ ctx }) => {
@@ -153,31 +153,31 @@ export const usersRouter = createTRPCRouter({
   }),
 
   checkUserNameAvailability: publicProcedure
-  .input(
-    z.object({
-      userName: z.string()
-    })
-  )
-  .query(async ({ ctx, input }) => {
-    try {
-      const user = await ctx.prisma.user.findFirst({
-        where: {
-          name: {
-            equals: input.userName,
-            mode: 'insensitive'
+    .input(
+      z.object({
+        userName: z.string()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      try {
+        const user = await ctx.prisma.user.findFirst({
+          where: {
+            name: {
+              equals: input.userName,
+              mode: 'insensitive'
+            }
           }
+        });
+        if (user) {
+          return { available: false };
+        } else {
+          return { available: true };
         }
-      });
-      if (user) {
-        return { available: false };
-      } else {
-        return { available: true };
+      } catch (error) {
+        console.error(error);
+        throw new Error('Error al verificar la disponibilidad del correo electrónico');
       }
-    } catch (error) {
-      console.error(error);
-      throw new Error('Error al verificar la disponibilidad del correo electrónico');
-    }
-  }),
+    }),
 
   checkEmailAvailability: publicProcedure
     .input(
@@ -285,7 +285,6 @@ export const usersRouter = createTRPCRouter({
         });
 
         await ctx.prisma.$transaction(async (tx) => {
-
           extraFields?.map(async (data) => {
             await tx.valueExtraField.upsert({
               where: data.id ? { id: data.id } : { id: '' },
@@ -445,7 +444,7 @@ export const usersRouter = createTRPCRouter({
           }
         });
 
-        if(!input.activationAccount){
+        if (!input.activationAccount) {
           await tx.passwordResetToken.update({
             where: {
               token: input.token
@@ -455,7 +454,6 @@ export const usersRouter = createTRPCRouter({
             }
           });
         }
-       
       });
     }),
 
@@ -1153,6 +1151,26 @@ export const usersRouter = createTRPCRouter({
       return usersActives;
     }),
 
+  allUser: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      return ctx.prisma.user.findMany({
+        where: {
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        }
+      });
+    }),
+
   userExpertAnalytics: protectedProcedure
     .input(
       z
@@ -1267,10 +1285,7 @@ export const usersRouter = createTRPCRouter({
                 {
                   ideas: {
                     some: {
-                      AND: [
-                        { active: true },
-                        { state: 'PUBLISHED' }
-                      ]
+                      AND: [{ active: true }, { state: 'PUBLISHED' }]
                     }
                   }
                 }
