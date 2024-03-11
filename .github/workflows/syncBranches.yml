@@ -1,4 +1,4 @@
-name: Automerge dev to universe-hotusa-2024
+name: Automerge dev to multiple branches
 
 on:
   push:
@@ -11,7 +11,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
-
       - name: Merge dev to universe-hotusa-2024
         uses: devmasx/merge-branch@1.4.0
         with:
@@ -19,3 +18,19 @@ jobs:
           from_branch: dev
           target_branch: universe-hotusa-2024
           github_token: ${{ secrets.GITHUB_TOKEN }}
+
+  merge-to-Universe-rtve-2024:
+    runs-on: ubuntu-latest
+    needs: merge-to-universe-hotusa-2024
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Merge dev to Universe-rtve-2024
+        uses: devmasx/merge-branch@1.4.0
+        with:
+          type: now
+          from_branch: dev
+          target_branch: Universe-rtve-2024
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+
