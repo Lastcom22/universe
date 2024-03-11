@@ -11,9 +11,12 @@ const config = {
         primary: process.env.NEXT_PUBLIC_PRIMARY ?? '',
         primaryDark: process.env.NEXT_PUBLIC_PRIMARY_DARK ?? '',
         secondary: process.env.NEXT_PUBLIC_SECONDARY ?? '',
+        secondaryDark: process.env.NEXT_PUBLIC_SECONDARY_DARK ?? '',
         tertiary: process.env.NEXT_PUBLIC_TERTIARY ?? '',
         headerAnalytics: '#252e3d',
-        body: '#f5f5f5'
+        body: process.env.NEXT_PUBLIC_BODY ?? '#f5f5f5',
+        headerLine: process.env.NEXT_PUBLIC_LINE_HEADER_COLOR ?? '',
+        cicleLife: process.env.NEXT_PUBLIC_CICLE_LIFE_COLOR ?? ''
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']

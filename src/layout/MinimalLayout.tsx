@@ -11,6 +11,7 @@ interface Props {
   settings: EdgeConfig;
 }
 const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
+const lineHeader = env.NEXT_PUBLIC_LINE_HEADER_COLOR;
 
 // ==============================|| MINIMAL LAYOUT ||============================== //
 
@@ -27,7 +28,7 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
         enableColorOnDark
         position="fixed"
         color="inherit"
-        className={header_wrapper ? 'border-b-2 border-gray-500 bg-body' : ''}
+        className={lineHeader ? 'border-b-2 border-headerLine bg-body' : ''}
         elevation={0}
         sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
       >

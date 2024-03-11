@@ -40,7 +40,7 @@ const IdeaLifeCycle = ({ currentCycle, image, detailView, size, avatarSize, widt
                 <div key={group?.id} className="align-center flex flex-row items-center">
                   {group.lifeCycle.filter((life) => life.name === currentCycle).length > 0 && (
                     <>
-                      <div className={`rounded-full bg-primary ${detailView ? 'h-4 w-4' : 'h-2 w-2'}`} title={`${group.name}`}></div>
+                      <div className={`rounded-full bg-cicleLife ${detailView ? 'h-4 w-4' : 'h-2 w-2'}`} title={`${group.name}`}></div>
                       <div className="m-1 self-center text-xs text-slate-400">
                         {index !== groupCycles.length - 2 ? <FontAwesomeIcon icon={faChevronRight as IconProp} size={size} /> : ''}
                       </div>

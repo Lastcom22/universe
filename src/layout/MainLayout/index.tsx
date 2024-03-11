@@ -74,6 +74,7 @@ const MainLayout = ({
   empty?: boolean;
 }) => {
   const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
+  const lineHeader = env.NEXT_PUBLIC_LINE_HEADER_COLOR;
 
   return (
     <>
@@ -88,7 +89,7 @@ const MainLayout = ({
           position="fixed"
           color="inherit"
           elevation={0}
-          className={header_wrapper ? 'bg-body border-b-2 border-primary' : ''}
+          className={lineHeader ? 'bg-body border-b-2 border-headerLine' : ''}
           classes={{ root: 'z-40' }}
           sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
         >
