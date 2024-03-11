@@ -111,7 +111,7 @@ const appPage = ({ slug, page, setting, bucketName }: { slug: string; page: Full
 
 export default appPage;
 
-appPage.messages = [...Layout.messages, 'Cms', 'Home', 'Contest', 'Pagination', 'ListUser'];
+appPage.messages = [...Layout.messages, 'Cms', 'Home', 'Contest', 'IdeaComponent', 'Pagination', 'ListUser'];
 appPage.getLayout = function getLayout(page: ReactElement) {
    // Determine the layout variant based on the presence of a menu
   const variant = page.props.page.menu === false ? LAYOUT.pages : LAYOUT.pageWithMenu;

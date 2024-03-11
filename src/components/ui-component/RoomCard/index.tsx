@@ -117,7 +117,7 @@ const RoomCard = ({
   return (
     <div className="relative rounded border bg-white shadow-md">
       <div className="relative overflow-hidden bg-cover bg-center sm:h-48">
-        <Link href={room.access === RoomAccess.DIRECT ? `/rooms/${room.id ?? ''}/view` : '/rooms'}>
+        <Link href={userInRoom ? `/rooms/${room.id ?? ''}/view` : '/rooms'}>
           <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/room.png'} width={600} height={0} className="w-full" />
           <div className="absolute top-2 rounded">
             <FontAwesomeIcon icon={faComment as IconProp} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />

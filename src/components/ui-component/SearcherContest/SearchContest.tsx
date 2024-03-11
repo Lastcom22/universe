@@ -15,6 +15,7 @@ import Link from 'next/link';
 import { Collapse } from '@mui/material';
 import ChipFilter from '../ChipFilter';
 import CircularButton from '../ButtonCircle/CircularButtonBig';
+import Loader from '../Loader';
 
 interface Props {
   loading: boolean;
@@ -102,7 +103,7 @@ function SearchContest({
           </div>
         </div>
 
-        {loading && <>...</>}
+        {loading && <Loader />}
         {!loading && (
           <>
             {separatedContests?.active && separatedContests?.active.length > 0 && (
