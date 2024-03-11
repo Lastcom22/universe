@@ -1502,6 +1502,7 @@
     "join_room": "Join",
     "onlyInvited": "By invitation only",
     "create_room": "Create a room",
+    "room": "Rooms",
     "Filter": "by access policies",
     "view_room": "Go to room",
     "users": " Users",

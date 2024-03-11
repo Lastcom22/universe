@@ -8,13 +8,13 @@ import { useRouter } from 'next/router';
 import { RoomAccess } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { Collapse } from '@mui/material';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import ChipFilter from '../ui-component/ChipFilter';
+import CircularButton from '../ui-component/ButtonCircle/CircularButtonBig';
 
 const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
@@ -81,12 +81,17 @@ const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPe
         </Collapse>
       </div>
       <div className="mt-8 w-full max-w-6xl">
-        <div className="flex w-full justify-end">
+      <div className="my-9 flex w-full justify-between">
+          <div>
+            <h2 className='font-medium'>{t('room')}</h2>
+          </div>
+          <div>
           {isAllowed && (
             <Link href={'/rooms/create'}>
-              <Button label={t('create_room')} classButton="text-white my-4 " />
+              <CircularButton tooltip={t('create_room')} />
             </Link>
           )}
+          </div>
         </div>
         <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2">
           {rooms.map((room) => {
