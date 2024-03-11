@@ -6,7 +6,6 @@ import { useTranslations } from 'next-intl';
 import PresentContestComponent from '@/components/ui-component/Contest/PresentContestComponent';
 import PastContestComponent from '@/components/ui-component/Contest/PastContestComponent';
 import NextContestComponent from '@/components/ui-component/Contest/NextContestComponent';
-import Button from '@/components/ui-component/Button';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { type ContestProps } from '@/components/contest/DetailContest';
@@ -15,6 +14,7 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import Link from 'next/link';
 import { Collapse } from '@mui/material';
 import ChipFilter from '../ChipFilter';
+import CircularButton from '../ButtonCircle/CircularButtonBig';
 
 interface Props {
   loading: boolean;
@@ -23,7 +23,14 @@ interface Props {
   status: string[];
 }
 
-function SearchContest({ checkPermission, loading, details, filterStatusChange, status, getLanguageId }: Props & WithLanguageProps & WithPermissionProps) {
+function SearchContest({
+  checkPermission,
+  loading,
+  details,
+  filterStatusChange,
+  status,
+  getLanguageId
+}: Props & WithLanguageProps & WithPermissionProps) {
   const t = useTranslations('Contest');
   const [open, setOpen] = useState(false);
   const separatedContests = useMemo(() => {
@@ -58,7 +65,7 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
   return (
     <>
       <div>
-        <div className="sm:ideation-top sm:fixed inset-x-0 z-10 sm:mt-14 w-full sm:bg-neutral-200">
+        <div className="inset-x-0 z-10 w-full sm:ideation-top sm:fixed sm:mt-14 sm:bg-neutral-200">
           <div className="w-10/12 p-2">
             <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
               <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
@@ -82,13 +89,19 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
             </div>
           </Collapse>
         </div>
-        {isAllowedToCreateaContest && (
-          <div className='w-full flex justify-end'>
-            <Link href={'/contests/create'}>
-              <Button label={t('create_contest')} classButton='text-white my-4 ' />
-            </Link>
+        <div className="mt-9 flex w-full justify-between">
+          <div>
+            <h2 className='font-medium'>{t('contest')}</h2>
           </div>
-        )}
+          <div>
+            {isAllowedToCreateaContest && (
+              <Link href={'/contests/create'}>
+                <CircularButton tooltip={t('create_contest')} />
+              </Link>
+            )}
+          </div>
+        </div>
+
         {loading && <>...</>}
         {!loading && (
           <>
@@ -96,8 +109,9 @@ function SearchContest({ checkPermission, loading, details, filterStatusChange, 
               <div>
                 <h1 className="my-6">{t('active-contest')}</h1>
                 <div
-                  className={`grid w-full gap-x-4 gap-y-12 max-sm:grid-cols-1 ${separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'
-                    }`}
+                  className={`grid w-full gap-x-4 gap-y-12 max-sm:grid-cols-1 ${
+                    separatedContests?.active.length == 1 ? 'grid-cols-1' : 'grid-cols-2'
+                  }`}
                 >
                   {separatedContests?.active.map((contest) => {
                     return (

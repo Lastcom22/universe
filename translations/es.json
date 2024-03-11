@@ -1198,6 +1198,7 @@
     }
   },
   "Contest": {
+    "contest": "Concursos",
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido al concurso"
@@ -1497,6 +1498,7 @@
   "RoomList": {
     "onlyInvited": "Sólo por invitación",
     "create_room": "Crear una sala",
+    "room": "Salas",
     "view_room": "Ir a sala",
     "join_room": "Unirme",
     "users": " Usuarios",
