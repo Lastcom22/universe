@@ -43,7 +43,9 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
     <div className="mb-12 w-full">
       <Swiper
         pagination={{
-          type: 'progressbar'
+          type: 'bullets',
+          clickable: true,
+          clickableClass: 'text-black'
         }}
         autoplay={{
           delay: 4500,
@@ -53,7 +55,11 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
         navigation={true}
         className="mySwiper"
         modules={[Pagination, Navigation, A11y, Autoplay]}
-        style={{ height: '400px' }}
+        style={{
+          height: '400px',
+          '--swiper-navigation-color': env.NEXT_PUBLIC_SECONDARY,
+          '--swiper-pagination-color': env.NEXT_PUBLIC_SECONDARY
+        } as React.CSSProperties}
       >
         {data?.map((carr) => {
           const info = carr.translations.find((x) => x.langId === languageId) ?? carr.translations[0];
@@ -73,14 +79,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
                     <div>{parse(info?.body ?? '')}</div>
                   ) : (
                     <div>
-                      <Player
-                        url={info?.url ?? ''}
-                        width={playerWidth}
-                        height={350}
-                        controls={true}
-                        loop={true}
-                        light={true}
-                      ></Player>
+                      <Player url={info?.url ?? ''} width={playerWidth} height={350} controls={true} loop={true} light={true}></Player>
                     </div>
                   )}
                 </div>

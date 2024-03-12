@@ -1203,6 +1203,7 @@
     }
   },
   "Contest": {
+    "withoutContestActive": "Currently, there are no active contests.",
     "contest": "Contests",
     "Filter": "by contest type",
     "newLanguage": {
@@ -1712,7 +1713,8 @@
     "createdAt": "Created At ",
     "updatedAt": "Updated At ",
     "default": "Options",
-    "hide": "Hide In View"
+    "hide": "Hide In View",
+    "actions": "Actions"
   },
   "AdminCms": {
     "chooseType": "Select the type",

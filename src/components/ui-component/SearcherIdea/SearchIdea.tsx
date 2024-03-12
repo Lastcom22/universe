@@ -164,7 +164,7 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
 
   return (
     <>
-      {!expert && <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} settings={settings} />}
+      {!expert && <div><FilterComponent filter={appliedFilters} setFilter={handleFilterChange} settings={settings} /></div>}
       <div>
         <div className="my-8 grid grid-cols-4 max-sm:grid-cols-1">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
