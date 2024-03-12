@@ -69,19 +69,19 @@ const AdminCmsMenu = ({
     { field: 'id', headerName: 'ID', width: 200, pinnable: true },
     {
       field: 'title',
-      headerName: 'Title'
+      headerName: t('title')
     },
     {
       field: 'type',
-      headerName: 'Type'
+      headerName: t('type')
     },
     {
       field: 'createdAt',
-      headerName: 'Created At'
+      headerName: t('createdAt')
     },
     {
       field: 'url',
-      headerName: 'Url',
+      headerName: t('url'),
       renderCell(params) {
         return (
           <Link className="text-blue-600" href={params.value}>
@@ -96,15 +96,15 @@ const AdminCmsMenu = ({
     {
       field: 'position',
       type: 'number',
-      headerName: 'Position'
+      headerName: t('menu-item-position')
     },
 
     {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => { doDelete(params.id as string) }} />
+        <GridActionsCellItem showInMenu key={'edit'} label={t("edit")} onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'delete'} label={t("delete")} onClick={() => { doDelete(params.id as string) }} />
       ]
     }
   ];

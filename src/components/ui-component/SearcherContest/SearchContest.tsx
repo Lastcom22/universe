@@ -16,6 +16,7 @@ import { Collapse } from '@mui/material';
 import ChipFilter from '../ChipFilter';
 import CircularButton from '../ButtonCircle/CircularButtonBig';
 import Loader from '../Loader';
+import Advice from '../Advice';
 
 interface Props {
   loading: boolean;
@@ -106,7 +107,7 @@ function SearchContest({
         {loading && <Loader />}
         {!loading && (
           <>
-            {separatedContests?.active && separatedContests?.active.length > 0 && (
+            {separatedContests?.active && separatedContests?.active.length > 0 ? (
               <div>
                 <h1 className="my-6">{t('active-contest')}</h1>
                 <div
@@ -119,13 +120,19 @@ function SearchContest({
                       <PresentContestComponent
                         key={`contest-${contest.id}`}
                         contest={contest}
-                        oneColumn={separatedContests?.active.length == 1}
+                        oneColumn={separatedContests?.active.length === 1}
                         getLanguageId={getLanguageId}
                       />
                     );
                   })}
                 </div>
               </div>
+            ): (
+              <Advice
+              parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"
+              className="flex-1"
+              advice={t('withoutContestActive')}
+            />
             )}
             {separatedContests?.next && separatedContests?.next.length > 0 && (
               <div className="sm:my-14">

@@ -44,21 +44,21 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
         { field: 'id', headerName: 'ID', width: 240 },
         {
             field: 'title',
-            headerName: 'Title',
+            headerName: t('title'),
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
                 return `${params.row.title ?? ''}`;
             }
         },
         {
             field: 'createdAt',
-            headerName: 'Created At',
+            headerName: t('createdAt'),
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
                 return `${DateTimeFormat(new Date(params.row.createdAt), langUser[1]) ?? ''}`;
             }
         },
         {
             field: 'updatedAt',
-            headerName: 'Updated At',
+            headerName: t('updatedAt'),
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
                 return `${DateTimeFormat(new Date(params.row.updatedAt), langUser[1]) ?? ''}`;
             }
@@ -66,7 +66,7 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
         {
             field: 'actions',
             type: 'actions',
-            headerName: 'Actions',
+            headerName: t('actions'),
             getActions(params) {
                 return [
                     <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/config/ideaExtraFields/${params.id}/view`)} />,

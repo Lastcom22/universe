@@ -227,7 +227,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 </div>
               ))}
             </div>
-            <div className="grid grid-cols-3 border-t-2 bg-slate-50">
+            <div className="grid grid-cols-3 border-t-2 bg-neutral-100">
               <div className="w-4/5 p-2">
                 {idea.authors.length === 1 ? (
                   <NameWithInitial
@@ -274,7 +274,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
         </div>
       )}
       {!fullWidth && (
-        <div className="rounded-lg border hover:shadow-md">
+        <div className="rounded-lg border hover:shadow-xl">
           <Link href={`/ideas/${idea?.id ?? ''}/view`}>
             <div
               style={{ background: !winner ? colorCard : '' }}
@@ -340,7 +340,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               ))}
           </div>
 
-          <div className="bg-background h-18 flex flex-row rounded-b border-t">
+          <div className="bg-neutral-100 h-18 flex flex-row rounded-b border-t border-t-neutral-300">
             <div className="flex w-2/5 flex-none flex-row items-center p-2">
               {idea.authors.length === 1 ? (
                 <NameWithInitial
@@ -355,7 +355,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               )}
             </div>
             {user && (
-              <div className="flex w-2/4 flex-col border-l">
+              <div className="flex w-2/4 flex-col border-l border-l-neutral-300">
                 {idea?.status && (
                   <IdeaLifeCycle
                     currentCycle={idea.status.name}
@@ -369,7 +369,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
             )}
 
             {idea.status?.vote && user && voteAllow && (
-              <div className="flex- none flex items-center border-l align-middle">
+              <div className="flex- none flex items-center border-l border-l-neutral-300 align-middle">
                 <Tooltip title={ideaInteraction?.hasVoted ? '' : t('voted')}>
                   <div>
                     <ButtonCircle

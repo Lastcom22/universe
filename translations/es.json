@@ -1198,6 +1198,7 @@
     }
   },
   "Contest": {
+    "withoutContestActive": "Actualmente, no hay concursos activos.",
     "contest": "Concursos",
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
@@ -1709,7 +1710,8 @@
     "createdAt": "Creado ",
     "updatedAt": "Última modificación",
     "default": "Opciones",
-    "hide": "Ocultar en la vista"
+    "hide": "Ocultar en la vista",
+    "actions": "Acciones"
   },
   "AdminCms": {
     "chooseType": "Seleccionar el tipo",

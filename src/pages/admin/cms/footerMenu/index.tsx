@@ -69,7 +69,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     { field: 'id', headerName: 'ID', width: 200 },
     {
       field: 'name',
-      headerName: 'Name',
+      headerName: t('title'),
       valueGetter(params) {
         const translated = translate<CmsFooterMenuItemTranslations & { lang: Language }>(params.row);
         return translated.name;
@@ -77,7 +77,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     },
     {
       field: 'url',
-      headerName: 'Url',
+      headerName: t('url'),
       renderCell(params) {
         return (<Link className="text-blue-600" href={params.value}>{params.value}</Link>);
       },
@@ -88,7 +88,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     },
     {
       field: 'position',
-      headerName: 'Position',
+      headerName: t('menu-item-position'),
       type: 'number'
     },
 
@@ -96,11 +96,11 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/footerMenu/edit/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'edit'} label={t("edit")} onClick={redirect(`/admin/cms/footerMenu/edit/${params.id}`)} />,
         <GridActionsCellItem
           showInMenu
           key={'delete'}
-          label="Delete"
+          label={t("delete")}
           onClick={() => {
             doDelete(params.id as string);
           }}
