@@ -7,7 +7,6 @@ import { useSession } from 'next-auth/react';
 import { type ReactElement } from 'react';
 import { RoleName } from '@prisma/client';
 import { api } from '@/utils/api';
-import { type EdgeConfig } from '@/types/edge_config';
 
 export type GuardProps = {
   children: ReactElement | null;
@@ -24,17 +23,8 @@ const CmsGuard = ({ children }: GuardProps) => {
   const router = useRouter();
   const { data: roles } = api.role.getAll.useQuery();
 
-  const settings = children?.props.settings as EdgeConfig;
-
   if (status === 'loading' || typeof roles === 'undefined') {
     return <Loader />;
-  }
-
-  if (settings.cms.innovation_portal_level === 'false') {
-    router.push('/404').catch((err) => {
-      console.error(err);
-    });
-    return null;
   }
 
   if (status === 'unauthenticated' || (data && (data?.user.isBlocked || !data?.user.confirmed))) {

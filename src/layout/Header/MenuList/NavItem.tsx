@@ -41,7 +41,7 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
               className='flex text-md'
               variant={isSelected ? 'h5' : 'body1'}
             >
-              {parentId === 'cms' ? t(item.id) : item.title}
+              {(parentId === 'cms' || parentId === 'menu') ? t(item.id) : item.title}
               {item.title === 'portal' && (<ArrowOutwardIcon fontSize={'inherit'}/>)}
             </Typography>
           }

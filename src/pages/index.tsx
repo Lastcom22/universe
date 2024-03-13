@@ -22,7 +22,7 @@ Home.getLayout = function getLayout(page: ReactElement) {
   );
 };
 
-Home.messages = ['Home', 'Contest', 'ListUser', ...Layout.messages];
+Home.messages = ['Home', 'Contest', 'ListUser', 'IdeaComponent', ...Layout.messages];
 
 export default Home;
 

@@ -2,12 +2,12 @@
 import Header from '@/layout/Header';
 import { AppBar, Toolbar } from '@mui/material';
 import Head from 'next/head';
-import { lazy, Suspense, type ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode, useEffect, useState } from 'react';
 import Loader from '@/components/ui-component/Loader';
 import pageMenu from '@/menu-items/idea-menu';
 import { useTranslations } from 'next-intl';
 import { Button } from '@mui/material';
-import '@fortawesome/fontawesome-svg-core/styles.css'
+import '@fortawesome/fontawesome-svg-core/styles.css';
 import Link from 'next/link';
 import Footer from '@/components/ui-component/Footer';
 import { useRouter } from 'next/router';
@@ -23,6 +23,24 @@ const Widgets = lazy(() => import('@/components/widgets'));
 const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean }) => {
   const t = useTranslations('Header.menu');
   const router = useRouter();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+
+  //settings
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+
+  if (cmsDisabled && !isMobile) return <></>;
 
   const roomDisabled = settings?.rooms.disabled === 'true';
 
@@ -44,7 +62,7 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
         </div>
         <div className="flex max-sm:w-full sm:justify-end">
           <Button
-            className="bg-secondary p-2 text-xs capitalize text-white max-sm:w-full"
+            className="bg-secondary p-2 text-xs capitalize text-white hover:bg-secondaryDark max-sm:w-full"
             onClick={() => {
               router.push('/ideas/activity-choose').catch((err) => console.log(err));
             }}
@@ -89,7 +107,7 @@ const MainLayout = ({
           position="fixed"
           color="inherit"
           elevation={0}
-          className={lineHeader ? 'bg-body border-b-2 border-headerLine' : ''}
+          className={lineHeader ? 'border-b-2 border-headerLine bg-body' : ''}
           classes={{ root: 'z-40' }}
           sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
         >
@@ -116,7 +134,7 @@ const MainLayout = ({
         )}
       </div>
       <div>
-        <Footer settings={settings}/>
+        <Footer settings={settings} />
       </div>
     </>
   );

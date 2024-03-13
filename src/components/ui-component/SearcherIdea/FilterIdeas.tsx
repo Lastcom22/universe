@@ -33,9 +33,11 @@ type FilterState = {
 function FilterComponent({ setFilter, settings }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
+  //settings
   const multilanguage = settings?.features_activation.multilanguage === 'true';
   const showFilterTags = settings.misc.idea_label_filter === 'true';
   const showFilterOthers = settings.misc.other_filter === 'true'; 
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
   const { data: session } = useSession();
 
@@ -220,9 +222,9 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
 
   return (
     <div>
-      <div className="mt-[-55px] w-full">
-        <div className="inset-x-0 z-10 sm:fixed">
-          <div className="relative flex flex-wrap p-2 py-4 text-xs sm:mt-8 sm:justify-center sm:bg-neutral-200 lg:mt-0 lg:gap-3">
+      <div className={`${cmsDisabled ? 'sm:mt-[-145px] max-sm:mt-[-55px]': 'mt-[-55px]'} w-full`}>
+        <div className="inset-x-0 z-50 sm:fixed">
+          <div className={`relative flex flex-wrap p-2 py-4 text-xs sm:mt-8 sm:justify-center ${cmsDisabled ? '' : 'sm:bg-neutral-200'}  lg:mt-0 lg:gap-3  `}>
             {multilanguage && (
               <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
                 {t('filters.language')}
@@ -263,7 +265,7 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
           </div>
         </div>
         <div className="p-0.5">
-          <Collapse in={openLanguage} timeout="auto" className="w- bg-neutral-200 sm:mt-12">
+          <Collapse in={openLanguage} timeout="auto" className={`bg-neutral-200 ${cmsDisabled ? 'sm:mt-11' : 'sm:mt-12'}`}>
             <div className="flex flex-wrap justify-center p-2">
               {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">

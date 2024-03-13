@@ -96,7 +96,11 @@ CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreateMenuItem.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
-  const languages = await prisma.language.findMany();
+  const languages = await prisma.language.findMany({
+    where: {
+      active: true
+    }
+  });
 
   return {
     props: {

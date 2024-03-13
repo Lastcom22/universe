@@ -2,16 +2,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
-import {
-  Avatar,
-  ClickAwayListener,
-  List,
-  ListItemButton,
-  ListItemText,
-  Paper,
-  Popper,
-  Typography
-} from '@mui/material';
+import { Avatar, Box, Button, ClickAwayListener, List, ListItemButton, ListItemText, Paper, Popper, Typography } from '@mui/material';
 import Link from 'next/link';
 import Transitions from '@/components/ui-component/extended/Transitions';
 import WidgetNotificationList from '@/components/notification/WidgetListNotification';
@@ -20,14 +11,21 @@ import { api } from '@/utils/api';
 import { RoleName } from '@prisma/client';
 import UserNotification from './UserNotifications';
 import { type EdgeConfig } from '@/types/edge_config';
+import { faLightbulb } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { useRouter } from 'next/router';
 
-
-const ProfileSection = ({}: {settings: EdgeConfig}) => {
+const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   const t = useTranslations('Header');
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();
+  const router = useRouter();
 
   const user = session?.user;
+
+  //settings
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
   const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
 
@@ -59,11 +57,22 @@ const ProfileSection = ({}: {settings: EdgeConfig}) => {
 
   return (
     <>
-      <div className="relative w-max">
-        {user && (
-          <UserNotification id={user.id} />
-        )}
-      </div>
+      {cmsDisabled && (
+        <Box sx={{ marginTop: '16px', display: { lg: 'flex', xs: 'none' } }}>
+          <div className="mr-14">
+            <Button
+              className="bg-secondary p-2 text-xs capitalize text-white hover:bg-secondaryDark"
+              onClick={() => {
+                router.push('/ideas/activity-choose').catch((err) => console.log(err));
+              }}
+            >
+              {t('menu.share_idea')}
+              <FontAwesomeIcon icon={faLightbulb as IconProp} size="sm" className="ml-1" />
+            </Button>
+          </div>
+        </Box>
+      )}
+      <div className="relative w-max">{user && <UserNotification id={user.id} />}</div>
       <Avatar
         src={userData?.details?.image ?? user?.image ?? ''}
         sx={{
