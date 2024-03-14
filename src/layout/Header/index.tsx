@@ -11,6 +11,9 @@ import { type EdgeConfig } from '@/types/edge_config';
 const Header = ({ empty, unauthorized, settings }: { empty?: boolean; unauthorized?: boolean; settings: EdgeConfig }) => {
   const { data: session } = useSession();
 
+  //settings
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+
   const user = session?.user;
 
   const ProfileSection = user
@@ -38,7 +41,7 @@ const Header = ({ empty, unauthorized, settings }: { empty?: boolean; unauthoriz
           {(!empty || user) && <MenuList settings={settings} />}
         </Box>
 
-        <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: 19, xs: 0 } }}>
+        <Box sx={{ display: { lg: 'flex', xs: 'none' }, marginLeft: { lg: cmsDisabled ? 0 : 19, xs: 0 } }}>
           {!unauthorized && <ProfileSection settings={settings} />}
         </Box>
       </div>

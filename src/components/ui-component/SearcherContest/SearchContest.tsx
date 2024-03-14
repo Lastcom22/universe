@@ -17,12 +17,14 @@ import ChipFilter from '../ChipFilter';
 import CircularButton from '../ButtonCircle/CircularButtonBig';
 import Loader from '../Loader';
 import Advice from '../Advice';
+import { type EdgeConfig } from '@/types/edge_config';
 
 interface Props {
   loading: boolean;
   details: ContestProps[] | undefined;
   filterStatusChange: (value: string) => void;
   status: string[];
+  settings: EdgeConfig;
 }
 
 function SearchContest({
@@ -31,8 +33,13 @@ function SearchContest({
   details,
   filterStatusChange,
   status,
+  settings,
   getLanguageId
 }: Props & WithLanguageProps & WithPermissionProps) {
+  //settings 
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+
+
   const t = useTranslations('Contest');
   const [open, setOpen] = useState(false);
   const separatedContests = useMemo(() => {
@@ -67,9 +74,9 @@ function SearchContest({
   return (
     <>
       <div>
-        <div className="inset-x-0 z-10 w-full sm:ideation-top sm:fixed sm:mt-14 sm:bg-neutral-200">
+        <div className={`inset-x-0 z-50 w-full sm:ideation-top ${cmsDisabled ? '-mt-10' : 'sm:mt-14 sm:bg-neutral-200'} sm:fixed `}>
           <div className="w-10/12 p-2">
-            <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
+            <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
               <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
                 {t('Filter')}
                 {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
@@ -91,7 +98,7 @@ function SearchContest({
             </div>
           </Collapse>
         </div>
-        <div className="mt-9 flex w-full justify-between">
+        <div className={`${cmsDisabled ? 'sm:-mt-9' : 'mt-9'} flex w-full justify-between`}>
           <div>
             <h2 className='font-medium'>{t('contest')}</h2>
           </div>

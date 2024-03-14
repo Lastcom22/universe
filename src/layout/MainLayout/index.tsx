@@ -91,8 +91,10 @@ const MainLayout = ({
   withCmsMenu?: boolean;
   empty?: boolean;
 }) => {
+  //settings
   const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
   const lineHeader = env.NEXT_PUBLIC_LINE_HEADER_COLOR;
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
   return (
     <>
@@ -115,7 +117,7 @@ const MainLayout = ({
             <Header empty={empty} settings={settings} />
           </Toolbar>
         </AppBar>
-        <div className="fixed z-20 w-full sm:ideation-top max-sm:bottom-0 sm:mb-10">
+        <div className={`${cmsDisabled ? 'bottom-0': 'max-sm:bottom-0 sm:ideation-top'} fixed z-20 w-full sm:mb-10 `}>
           {withMenu && <MenuPage withCmsMenu={withCmsMenu} settings={settings} />}
         </div>
         {widgets && (
