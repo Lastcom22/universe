@@ -28,15 +28,28 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
 
   const user = session?.user;
 
+  //settings
   const roomDisabled = settings?.rooms.disabled === 'true';
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
-  const ProfileSection = user ? dynamic(() => import('@/layout/Header/ProfileSection')): dynamic(() => import('@/layout/Header/ProfileSection/PublicProfile'));
+  const ProfileSection = user
+    ? dynamic(() => import('@/layout/Header/ProfileSection'))
+    : dynamic(() => import('@/layout/Header/ProfileSection/PublicProfile'));
 
   const [open, setOpen] = useState(false);
   const translate = useLocalizeOrDefault();
   const { data: menuList, isLoading } = api.cmsMenuItem.getAllMenuItems.useQuery();
   const router = useRouter();
   const [menuIdeation, setMenuideation] = useState<boolean>(false);
+
+  const filteredLinks = [
+    {
+      ...pages,
+      children: pages.children?.filter((link) => {
+        return !(link.id === 'room' && roomDisabled);
+      })
+    }
+  ];
 
   useEffect(() => {
     const isTrue = pages.children?.find((x) => x.url === router.pathname || router.pathname === '/ideation');
@@ -47,23 +60,20 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
     return null;
   }
 
-  const menu = formatMenuItems(
-    menuList
-      ?.filter((p) => !p.parentId)
-      .map((m) => ({
-        ...m,
-        title: translate<FullMenuContent>(m).text,
-        children: m.children.map((ch) => ({
-          ...ch,
-          title: translate<FullMenuContent>(ch).text
-        }))
-      })) ?? []
-  );
-
-  const filteredLinks = pages.children?.filter((link) => {
-    return !(link.id === 'room' && roomDisabled);
-  });
-  
+  const menu = cmsDisabled
+    ? filteredLinks
+    : formatMenuItems(
+        menuList
+          ?.filter((p) => !p.parentId)
+          .map((m) => ({
+            ...m,
+            title: translate<FullMenuContent>(m).text,
+            children: m.children.map((ch) => ({
+              ...ch,
+              title: translate<FullMenuContent>(ch).text
+            }))
+          })) ?? []
+      );
 
   return (
     <div className="p-l-0 w-full flex-1">
@@ -74,7 +84,9 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
               <Logo />
             </Link>
           </Box>
-          <Box sx={{ display: { xs: 'flex' }, marginLeft: { lg: 19, xs: 0 } }}>{!unauthorized && <ProfileSection settings={settings}/>}</Box>
+          <Box sx={{ display: { xs: 'flex' }, marginLeft: { lg: 19, xs: 0 } }}>
+            {!unauthorized && <ProfileSection settings={settings} />}
+          </Box>
           <Box>
             <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ ml: 2 }} onClick={() => setOpen(!open)}>
               <FontAwesomeIcon icon={faBars as IconProp} />
@@ -87,53 +99,49 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
           <List>
             {menu[0] && (
               <>
-                {menu[0]?.children.map((listItem) => {
-                  if (listItem.url === '/ideation' && menuIdeation) {
-                    return (
-                      <React.Fragment key={listItem.id}>
-                        <div className="h-1 w-full bg-red-500"></div>
-                        <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
-                          <ListItem>
-                            <ListItemText primary={listItem.title} />
-                          </ListItem>
-                        </Link>
-                        {filteredLinks?.map((x) => (
-                          <Link key={x.id ?? 'k'} href={x.url ?? ''} onClick={() => setOpen(false)}>
-                            <ListItem>
-                              <ListItemText primary={t(x.id)} />
-                            </ListItem>
-                          </Link>
-                        ))}
-                      </React.Fragment>
-                    );
-                  } else {
-                    return (
-                      <React.Fragment key={listItem.id}>
-                        {listItem.type === 'collapse' ? (
-                          <Accordion className="shadow-none">
-                            <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
-                              <Typography>{listItem.title}</Typography>
-                            </AccordionSummary>
-                            <AccordionDetails>
-                              {listItem.children?.map((col, colIndex) => (
-                                <Link key={colIndex} href={col.url ?? ''} onClick={() => setOpen(false)}>
-                                  <ListItem>
-                                    <ListItemText primary={col.title} />
-                                  </ListItem>
-                                </Link>
-                              ))}
-                            </AccordionDetails>
-                          </Accordion>
-                        ) : (
+                {menu[0]?.children?.map((listItem) => {
+                  return (
+                    <React.Fragment key={listItem.id}>
+                      {listItem.type === 'collapse' ? (
+                        <Accordion className="shadow-none">
+                          <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
+                            <Typography>{listItem.title}</Typography>
+                          </AccordionSummary>
+                          <AccordionDetails>
+                            {listItem.children?.map((col, colIndex) => (
+                              <Link key={colIndex} href={col.url ?? ''} onClick={() => setOpen(false)}>
+                                <ListItem>
+                                  <ListItemText primary={col.title} />
+                                </ListItem>
+                              </Link>
+                            ))}
+                          </AccordionDetails>
+                        </Accordion>
+                      ) : listItem.url === '/ideation' && menuIdeation && !cmsDisabled ? (
+                        <>
+                          <div className="h-1 w-full bg-red-500"></div>
                           <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
                             <ListItem>
                               <ListItemText primary={listItem.title} />
                             </ListItem>
                           </Link>
-                        )}
-                      </React.Fragment>
-                    );
-                  }
+                          {filteredLinks[0]?.children?.map((x) => (
+                            <Link key={x.id ?? 'k'} href={x.url ?? ''} onClick={() => setOpen(false)}>
+                              <ListItem>
+                                <ListItemText primary={t(x.id)} />
+                              </ListItem>
+                            </Link>
+                          ))}
+                        </>
+                      ) : (
+                        <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
+                          <ListItem>
+                            <ListItemText primary={listItem.title} />
+                          </ListItem>
+                        </Link>
+                      )}
+                    </React.Fragment>
+                  );
                 })}
               </>
             )}

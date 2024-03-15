@@ -7,6 +7,7 @@ import Admin from '../..';
 import Create from '@/components/admin/cms/pageCollection/AddItems/ItemArchive/Create';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 
 const AddItemsArchive = ({id}: {id: string}) => {
@@ -21,8 +22,19 @@ AddItemsArchive.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AddItemsArchive.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   const { id } = context.query;
+
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
+
+  if (cmsDisabled){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    }
+  }
 
   return {
     props: {

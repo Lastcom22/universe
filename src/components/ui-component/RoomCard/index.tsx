@@ -38,18 +38,21 @@ const RoomCard = ({
 
   const userInRoom = room.users.some((roomUs) => roomUs.id === userSession?.user.id);
   const roomPublic = room.access === RoomAccess.DIRECT;
-  const [btnIsLoading, setBtnIsLoading] = useState(false)
+  const [btnIsLoading, setBtnIsLoading] = useState(false);
 
   const goToRoom = (id: string) => {
-    if(!userInRoom && roomPublic){
-      setBtnIsLoading(true)
-      roomPublicJoin.mutateAsync({
-        idRoom: room.id
-      }).then(()=> router.push(`/rooms/${id}/view?success=true`)).catch((err) => console.log(err));
-    }else {
+    if (!userInRoom && roomPublic) {
+      setBtnIsLoading(true);
+      roomPublicJoin
+        .mutateAsync({
+          idRoom: room.id
+        })
+        .then(() => router.push(`/rooms/${id}/view?success=true`))
+        .catch((err) => console.log(err));
+    } else {
       router.push(`/rooms/${id}/view`).catch((err) => console.log(err));
     }
-    setBtnIsLoading(false)
+    setBtnIsLoading(false);
   };
 
   const roomAccessTypeText = {
@@ -96,10 +99,16 @@ const RoomCard = ({
     return false;
   };
 
-
   const renderAccessButton = () => {
     if (canAccessRoom()) {
-      return <Button classButton="text-white" disabled={btnIsLoading} onClick={() => goToRoom(room.id)} label={!userInRoom && roomPublic ? t('join_room') : t('view_room')} />;
+      return (
+        <Button
+          classButton="text-white"
+          disabled={btnIsLoading}
+          onClick={() => goToRoom(room.id)}
+          label={!userInRoom && roomPublic ? t('join_room') : t('view_room')}
+        />
+      );
     } else if (room.access === RoomAccess.PETITION) {
       return (
         <Button
@@ -122,22 +131,16 @@ const RoomCard = ({
           <div className="absolute top-2 rounded">
             <FontAwesomeIcon icon={faComment as IconProp} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />
           </div>
+          <div className="label-text-xs absolute bottom-0 right-1 rounded bg-primary p-1 text-center text-white">
+            {t(roomAccessTypeText[room.access])}
+          </div>
         </Link>
       </div>
-      <div className="label-text-xs absolute right-1 top-28 rounded bg-primary p-1 text-white sm:top-44">
-        {t(roomAccessTypeText[room.access])}
-      </div>
       <div className="w-full p-4">
-        <HTMLEllipsis
-            unsafeHTML={roomInfo?.name}
-            maxLine={1}
-            ellipsis="..."
-            basedOn="letters"
-            className="text-secondary text-lg"
-          />
+        <HTMLEllipsis unsafeHTML={roomInfo?.name} maxLine={1} ellipsis="..." basedOn="letters" className="text-lg text-secondary" />
         <HTMLEllipsis unsafeHTML={roomInfo?.description ?? ''} maxLine={2} ellipsis="..." basedOn="letters" className="mb-20 mt-3" />
       </div>
-      <div className="absolute  bottom-0 grid w-full grid-cols-2 border-t-black bg-neutral-100 px-3 py-4 text-sm">
+      <div className="absolute bottom-0 grid w-full grid-cols-2 border-t-black bg-neutral-100 px-3 py-4 text-sm">
         <div className="pt-2">
           <span className="mr-2 max-sm:block">
             <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" />
@@ -148,7 +151,7 @@ const RoomCard = ({
             {t('users')} {room.users?.length ?? '0'}
           </span>
           {room.contest?.length > 0 && (
-            <span className='max-sm:block'>
+            <span className="max-sm:block">
               <FontAwesomeIcon icon={faComments as IconProp} size="xs" />
               {t('contest')} {room.contest?.length ?? '0'}
             </span>

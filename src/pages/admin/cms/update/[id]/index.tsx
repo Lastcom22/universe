@@ -17,6 +17,7 @@ import PageDirectoryUpdate from '@/components/admin/cms/PageDirectory/UpdatePage
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const UpdatePage = ({
   page
@@ -51,7 +52,8 @@ UpdatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
   const { id } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -92,6 +94,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
+
+  if ((cmsDisabled && (page.type === 'COLLECTION' || page.type === 'DIRECTORY'))){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    }
+  }
 
   const formattedPage = {
     ...page,

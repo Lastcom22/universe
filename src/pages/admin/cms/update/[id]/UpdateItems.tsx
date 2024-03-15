@@ -14,6 +14,7 @@ import UpdateItemVideo from '@/components/admin/cms/pageCollection/AddItems/Item
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const UpdatePage = ({
   items
@@ -42,8 +43,20 @@ UpdatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   const { id } = context.query;
+
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
+
+  if (cmsDisabled){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    }
+  }
+
 
   const items = await prisma.pagesCollectionItems.findUniqueOrThrow({
     where: {

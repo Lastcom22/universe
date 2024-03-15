@@ -15,10 +15,14 @@ import { Collapse } from '@mui/material';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import ChipFilter from '../ui-component/ChipFilter';
 import CircularButton from '../ui-component/ButtonCircle/CircularButtonBig';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPermissionProps) => {
+const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeConfig} & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('RoomList');
+
+  //settings 
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
   const isAllowed = checkPermission('create_room');
 
@@ -56,9 +60,9 @@ const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPe
 
   return (
     <>
-      <div className="inset-x-0 z-10 w-full sm:ideation-top sm:fixed sm:mt-14 sm:bg-neutral-200">
+      <div className={`inset-x-0 z-50 w-full sm:ideation-top ${cmsDisabled ? '-mt-10': 'sm:mt-14 sm:bg-neutral-200'} sm:fixed`}>
         <div className="w-10/12 p-2">
-          <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
+          <div className={`mx-auto flex w-64 ${cmsDisabled ? '': 'border-t border-white pt-3'} text-center text-sm`}>
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
               {t('Filter')}
               {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
@@ -80,7 +84,7 @@ const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPe
           </div>
         </Collapse>
       </div>
-      <div className="mt-8 w-full max-w-6xl">
+      <div className={`${cmsDisabled ? 'sm:-mt-14': 'mt-8'} w-full max-w-6xl`}>
       <div className="my-9 flex w-full justify-between">
           <div>
             <h2 className='font-medium'>{t('room')}</h2>

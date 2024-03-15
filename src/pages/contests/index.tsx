@@ -1,13 +1,14 @@
-import ListContest from "@/components/contest/ListContest";
-import { getUserLocaleMessages } from "@/utils/messages";
-import { type GetServerSidePropsContext } from "next";
-import { type ReactElement } from "react";
-import Layout from "@/layout";
-import { env } from "@/env.mjs";
-import { get } from "@vercel/edge-config";
+import ListContest from '@/components/contest/ListContest';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import Layout from '@/layout';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function Page() {
-  return <ListContest/>
+function Page({ setting }: { setting: EdgeConfig }) {
+  return <ListContest settings={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

@@ -9,6 +9,7 @@ import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useSession } from 'next-auth/react';
 import userHasPermission from '@/menu-items/cms-menu-permissionUtils';
 import { type EdgeConfig } from '@/types/edge_config';
+import pageMenu from '@/menu-items/idea-menu';
 
 export type FullMenuContent = CmsMenuItemTranslations & {
   lang: Language;
@@ -45,7 +46,8 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
   const userRole = sessionData?.user.role?.name;
 
   //settings
-  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false' && !variant;
+
   const roomDisabled = settings?.rooms.disabled === 'true';
   if (isLoading) return <Loader />;
 
@@ -53,7 +55,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
     ? menuItems[variant].map((menuItem) => {
         if (menuItem.children && menuItem.children.length > 0) {
           const filteredChildren = menuItem.children.filter((child) => {
-            if ((child.id === 'room' && roomDisabled || (child.id === 'cms' && cmsDisabled))) {
+            if (child.id === 'room' && roomDisabled) {
               return false;
             }
             return userHasPermission(child.id, userRole);
@@ -65,6 +67,15 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
         }
         return menuItem;
       })
+    : cmsDisabled
+    ? [
+        {
+          ...pageMenu,
+          children: pageMenu.children?.filter((link) => {
+            return !(link.id === 'room' && roomDisabled);
+          })
+        }
+      ]
     : formatMenuItems(
         menuList
           ?.filter((p) => !p.parentId)
@@ -78,7 +89,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
           })) ?? []
       );
 
-  const navItems = filteredMenu.map((item) => {
+  const navItems = filteredMenu?.map((item) => {
     if (item.type === 'group') {
       return <NavGroup key={item.id} item={item} />;
     }

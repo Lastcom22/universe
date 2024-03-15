@@ -25,10 +25,10 @@ type filterDate = {
   };
 };
 
-
-
 const ListUser = ({ settings }: { settings: EdgeConfig }) => {
+  //settings
   const userPerPage = settings.listings.users_per_page;
+  const cmsDisabled = settings.cms.innovation_portal_level === 'false';
 
   const t = useTranslations('ListUser');
   const router = useRouter();
@@ -111,9 +111,11 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
 
   return (
     <>
-      <div className="inset-x-0 z-10 w-full sm:ideation-top sm:fixed sm:mt-14 sm:bg-neutral-200">
+      <div
+        className={`inset-x-0 z-50 w-full sm:ideation-top sm:fixed ${cmsDisabled ? '-mt-10' : 'max-sm:-mt-10 sm:mt-14 sm:bg-neutral-200'}`}
+      >
         <div className="w-10/12 p-2">
-          <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
+          <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
               {t('filters.forDate')}
               {openDate ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
@@ -147,7 +149,7 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
         </Collapse>
       </div>
       <div className="w-full">
-        <h3 className="mb-4 sm:mt-16">{t('users')}</h3>
+        <h3 className={`${cmsDisabled ? 'sm:-mt-14' : 'sm:mt-16'} mb-4`}>{t('users')}</h3>
         <div className="grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
           {users?.map((user) => {
             return <UserCard key={`user-${user.id}`} user={user} setting={settings} />;
