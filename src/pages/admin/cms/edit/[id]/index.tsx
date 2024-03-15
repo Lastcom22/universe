@@ -16,6 +16,7 @@ import SimpleHtmlPageEdit, {type FullRepositoryCategory } from '@/components/ui-
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const EditPage = ({
   id,
@@ -55,7 +56,7 @@ EditPage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditPage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   const { id } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -114,6 +115,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
+
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
+
+  if ((cmsDisabled && (page.type === 'DIRECTORY' || page.type === 'COLLECTION'))){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    }
+  }
+  
 
 
   const widgets = await prisma.widget.findMany();

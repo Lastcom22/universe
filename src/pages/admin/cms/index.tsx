@@ -52,6 +52,7 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
 
   //settings 
   const pageRepository = setting.cms.repositorios === 'true';
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
 
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
@@ -245,7 +246,11 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
       ? [{ icon: <PhotoAlbumIcon />, name: t('add_page_Repository'), onclickB: () => createPage('create/pageRepository') }]
       : [])
   ];
-
+  
+  const action = cmsDisabled
+  ? actions.filter(action => action.name === t('add_page_simple') || action.name === t('add_page_Repository'))
+  : actions;
+  
   return (
     <>
       <div className="ml-7 w-full text-left">
@@ -279,7 +284,7 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
           onOpen={handleOpen}
           open={open}
         >
-          {actions.map((action) => (
+          {action.map((action) => (
             <SpeedDialAction
               sx={{ zIndex: 12 }}
               key={action.name}
@@ -310,6 +315,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCms.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
+
   const pages = await prisma.page.findMany({
     where: {
       active: true
@@ -339,8 +346,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const FiltersPages = cmsDisabled ? pages.filter((p) => p.type !== 'COLLECTION' && p.type !== 'DIRECTORY' ) : pages;
 
-  const formattedPages = pages.map((page) => ({
+
+  const formattedPages = FiltersPages.map((page) => ({
     ...page,
     createdAt: DateTimeFormat(page.createdAt),
     updatedAt: DateTimeFormat(page.updatedAt),

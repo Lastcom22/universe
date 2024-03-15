@@ -7,6 +7,7 @@ import Admin from '../..';
 import ItemsInfoRepository from '@/components/ui-component/Admin/CMS/View/itemsRepository/itemInfo';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const ViewItemRepository = ({ id }: { id: string }) => {
   return (
@@ -28,8 +29,19 @@ ViewItemRepository.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ViewItemRepository.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   const { id } = context.query;
+
+  const repositoryActive = setting.cms.repositorios === 'true';
+
+  if(!repositoryActive) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   return {
     props: {

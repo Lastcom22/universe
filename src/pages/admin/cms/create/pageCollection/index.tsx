@@ -7,6 +7,7 @@ import Admin from '../..';
 import PageCollection from '@/components/admin/cms/pageCollection';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const CreatePage = () => {
   return <PageCollection />
@@ -20,7 +21,17 @@ CreatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreatePage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
+
+  if (cmsDisabled){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    }
+  }
   
   return {
     props: {

@@ -56,19 +56,6 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   }, [open]);
 
 
- function decodeToken(encodedToken: string): string {
-    // Decodifica el token desde Base64
-    const decodedBase64 = Buffer.from(encodedToken, 'base64').toString('binary');
-    // Convierte el texto decodificado de ISO-8859-1 a UTF-8
-    const decodedUTF8 = Buffer.from(decodedBase64, 'latin1').toString('utf8');
-    return decodedUTF8;
-}
-
-// Ejemplo de uso
-const token = 'AF3ybHUcoA8VnZ4Fvee0ww==';
-const decodedToken = decodeToken(token);
-console.log(decodedToken);
-
 
   return (
     <>
