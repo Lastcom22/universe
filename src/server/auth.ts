@@ -144,6 +144,10 @@ export const authOptions: NextAuthOptions = {
         } else {
           throw new Error('Invalid login type configuration');
         }
+
+        if (userFound && userFound.isSSO) {
+          return userFound;
+        }
         
         if (!userFound || !credentials || !userFound.salt) throw new Error('userNotFound');
         const salt = userFound.salt;

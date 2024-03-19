@@ -10,6 +10,8 @@
     "btnCounter": "Forward in {counter} seconds"
   },
   "Login": {
+    "expired": "Login token has already expired",
+    "decryptionError": "Invalid Token. The token is not well formed or does not contain the required information.",
     "sendEmailChangePassword": "You will receive an email with instructions on how to reset your password in a few minutes.",
     "userConfirmad": "Confirm your email",
     "InvalidEmail": "Invalid Email",

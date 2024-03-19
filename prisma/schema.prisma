@@ -85,7 +85,7 @@ model User {
   revisions        ExpertAnswer[]
   totalKarma       Int                @default(0)
   karmaHistoric    UserToKarma[]
-  managedSimilar    managedSimilarIdeas[]
+  managedSimilar   managedSimilarIdeas[]
   ideaLogs         IdeaLog[]
   rankings         Ranking[]
   CycleHistoric    LifeCycleHistoric[]
@@ -430,20 +430,21 @@ model IdeaToContest {
 }
 
 model Category {
-  id               String    @id @default(cuid())
-  image            String?
-  contestExclusive Boolean
-  roomExclusive    Boolean
-  selectable       Boolean
-  color            String
-  name             String
-  ideas            Idea[]
-  contests         Contest[]
-  rooms            Room[]
-  CategoryHistoric CategoryHistoric[]
-  users            User[]
-  createdAt        DateTime  @default(now())
-  active           Boolean             @default(true)
+  id                       String    @id @default(cuid())
+  image                    String?
+  contestExclusive         Boolean
+  roomExclusive            Boolean
+  selectable               Boolean
+  color                    String
+  name                     String
+  ideas                    Idea[]
+  contests                 Contest[]
+  rooms                    Room[]
+  CategoryHistoric         CategoryHistoric[]
+  users                    User[]
+  createdAt                DateTime  @default(now())
+  active                   Boolean             @default(true)
+  excluded_notification    Notification[]
 }
 
 model CategoryHistoric {
@@ -735,6 +736,8 @@ model Notification {
 
   info                NotificationToLanguage[]
   sent                NotificationUser[]
+
+  excluded_categories Category[]
 
   timeDifference      Int @default(0)
 }

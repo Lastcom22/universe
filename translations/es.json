@@ -10,6 +10,8 @@
     "btnCounter": "Reenviar en {counter} segundos"
   },
   "Login": {
+    "expired": "El token de inicio de sesión ya ha expirado",
+    "decryptionError": "Token inválido. El token no está bien formado o no contiene la información requerida.",
     "sendEmailChangePassword": "Recibirás un correo con instrucciones sobre cómo resetear tu contraseña en unos pocos minutos.",
     "userConfirmad": "Confirma tu correo electrónico",
     "InvalidEmail": "Correo electrónico inválido",

@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import type { ReactElement } from 'react';
 import Layout from '@/layout';
 import { type GetServerSidePropsContext } from 'next';
