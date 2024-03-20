@@ -1581,6 +1581,7 @@
   },
   "ListUser": {
     "filters": {
+      "advice": "Lo siento, no hay resultados para tu búsqueda",
       "24h": "24 horas",
       "7day": "7 dias",
       "30day": "30 dias",
@@ -1588,9 +1589,17 @@
       "forDate": "Por Fechas",
       "forTypeUser": "Por tipo de usuario"
     },
+    "SearchUsers": {
+      "users": "Usuarios",
+      "sort": {
+      "createdAt": "Ordenar por fecha de creación",
+      "withIdeas": "Ordenar por más ideas",
+      "moreKarma": "Ordenar por más puntos",
+      "byName": "Ordenar por nombre de usuario"
+      }
+    },
     "karma": "Puntos",
     "ideas": "Ideas publicadas: ",
-    "users": "Usuarios",
     "buttonDeleteRoom": "Expulsar de la sala",
     "buttonMeUserRoom": "Salir de la sala",
     "confirm": "Estás a punto de sacar a un usuario de esta sala",

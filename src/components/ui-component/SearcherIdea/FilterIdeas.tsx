@@ -265,7 +265,7 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
           </div>
         </div>
         <div className="p-0.5">
-          <Collapse in={openLanguage} timeout="auto" className={`bg-neutral-200 ${cmsDisabled ? 'sm:mt-4' : 'sm:mt-12'}`}>
+          <Collapse in={openLanguage} timeout="auto" className={`bg-neutral-200 ${cmsDisabled ? 'sm:mt-6' : 'sm:mt-12'}`}>
             <div className="flex flex-wrap justify-center p-2">
               {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">

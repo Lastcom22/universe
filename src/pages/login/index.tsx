@@ -23,13 +23,14 @@ type LoginProps = {
 };
 
 const LoginComponent = lazy(() => import('@/components/authentication/login'));
+const clientRTVE = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe-rtve'; 
 
 const Login = ({ providers, setting, user, error }: LoginProps) => {
   const router = useRouter();
   const t = useTranslations('Login');
   const LoginError = router.query.error as string;
 
-  if (env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe-rtve') {
+  if (clientRTVE) {
     const loginType = setting?.login.type === 'username';
     if (user) {
       signIn('credentials', {
@@ -73,7 +74,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const tokenHash = context.query.token as string;
 
-  if (tokenHash) {
+  if (tokenHash && clientRTVE) {
     try {
       const { user, error } = await getTokenProps(tokenHash);
       return {

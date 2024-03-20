@@ -2,6 +2,8 @@ import crypto from 'crypto';
 import fs from 'fs';
 import { prisma } from '@/server/db';
 import { env } from '@/env.mjs';
+import { fetchNewCityData } from '../geocode/apiService';
+import { type dataCity } from '@/components/authentication/register';
 
 type user = {
   email: string | undefined;
@@ -48,6 +50,32 @@ export async function getTokenProps(tokenHash: string) {
       });
 
       if (!user && formattedData?.email) {
+        const newData = (await fetchNewCityData(formattedData.city ?? 'madrid', 'Spain' ?? '', true, true)) as dataCity;
+      
+        let cities = await prisma.cities.findFirst({
+          where: {
+            name: {
+              contains: newData.formattedAddress,
+              mode: 'insensitive'
+            }
+          }
+        });
+
+        if (!cities) {
+          cities = await prisma.cities.create({
+            data: {
+              latitude: newData.latitude.toString(),
+              longitude: newData.longitude.toString(),
+              name: newData.formattedAddress,
+              Countries: {
+                connect: {
+                  name: 'Spain'
+                }
+              }
+            }
+          });
+        }
+
         const userName = formattedData?.email.split('@')[0];
         user = await prisma.user.create({
           data: {
@@ -59,7 +87,8 @@ export async function getTokenProps(tokenHash: string) {
             details: {
               create: {
                 firstName: formattedData.name,
-                firstLastName: formattedData.lastname
+                firstLastName: formattedData.lastname,
+                cityId: cities.id
               }
             }
           }
