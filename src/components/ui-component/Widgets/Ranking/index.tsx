@@ -44,24 +44,26 @@ const RankingWidget = ({ widget, settings }: { widget: { type: string; content: 
     <>
       <h3 className="mt-6 max-sm:mx-5">{t('SeccionRanking')}</h3>
       <Divider />
-      <div className="my-10 flex flex-wrap max-sm:flex-col pr-3 mx-2">
-        {content.desc === 'manual'
-          ? ranking?.map((users) => (
-              <div key={users.user.id} className="my-2 sm:w-1/4 w-full">
-                <div className='sm:w-11/12 w-full'>
-                <UserCard key={`user-${users.id}`} user={users.user} setting={settings} />
-                </div>
-              </div>
-            ))
-          : user?.slice(0, 10).map((users) => (
-              <div key={users.id} className="my-2 sm:w-1/4 w-full">
-                <div className='sm:w-11/12 w-full'>
-                <UserCard key={`user-${users.id}`} user={users} setting={settings}/>
-                </div>
-              </div>
+      <div className="my-10">
+        {content.desc === 'manual' ? (
+          <div className="grid gap-x-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-5 p-1">
+            {ranking?.map((user) => (
+              <UserCard key={user.user.id} user={user.user} setting={settings} />
             ))}
+          </div>
+        ) : (
+          <div className="grid gap-x-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-5 p-1">
+            {user?.slice(0, 10).map((user) => (
+              <UserCard key={user.id} user={user} setting={settings} />
+            ))}
+          </div>
+        )}
       </div>
-      {user?.length && user?.length > 1 && <div className='flex justify-end max-sm:mx-5'><Button iconRight={faArrowRight as IconProp} classButton='justify-end' label={t('seeUser')} onClick={handelClick} /> </div> }
+      {user?.length && user?.length > 1 && (
+        <div className="flex justify-end max-sm:mx-5">
+          <Button iconRight={faArrowRight as IconProp} classButton="justify-end" label={t('seeUser')} onClick={handelClick} />{' '}
+        </div>
+      )}
     </>
   );
 };

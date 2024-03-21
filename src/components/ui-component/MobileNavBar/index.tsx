@@ -45,9 +45,21 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
   const filteredLinks = [
     {
       ...pages,
-      children: pages.children?.filter((link) => {
-        return !(link.id === 'room' && roomDisabled);
-      })
+      children: [
+        ...(pages.children?.filter((link) => !((link.id === 'room' && roomDisabled) || link.id === 'how-it-works')) || []),
+        ...(formatMenuItems(
+          menuList
+            ?.filter((p) => !p.parentId)
+            .map((m) => ({
+              ...m,
+              title: translate<FullMenuContent>(m).text,
+              children: m.children.map((ch) => ({
+                ...ch,
+                title: translate<FullMenuContent>(ch).text,
+              }))
+            })) ?? []
+        )?.flatMap(item => item.children || []) || [])
+      ]
     }
   ];
 

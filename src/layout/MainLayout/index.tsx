@@ -54,14 +54,14 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
         <div className="flex gap-4 text-sm sm:w-2/3 sm:items-center sm:justify-center">
           {filteredLinks?.map((item) => {
             return (
-              <Link className="max-sm:hidden" href={item.url ?? ''} key={item.id}>
+              <Link className="max-sm:hidden max-md:hidden" href={item.url ?? ''} key={item.id}>
                 {t(item.id)}
               </Link>
             );
           })}
         </div>
         <div className="flex max-sm:w-full sm:justify-end">
-          <Button
+          <Button 
             className="bg-secondary p-2 text-xs capitalize text-white hover:bg-secondaryDark max-sm:w-full"
             onClick={() => {
               router.push('/ideas/activity-choose').catch((err) => console.log(err));
@@ -117,7 +117,7 @@ const MainLayout = ({
             <Header empty={empty} settings={settings} />
           </Toolbar>
         </AppBar>
-        <div className={`${cmsDisabled ? 'bottom-0': 'max-sm:bottom-0 sm:ideation-top'} fixed z-20 w-full sm:mb-10 `}>
+        <div className={`${cmsDisabled ? 'bottom-0': 'max-sm:bottom-0 sm:ideation-top'} fixed z-20 w-full `}>
           {withMenu && <MenuPage withCmsMenu={withCmsMenu} settings={settings} />}
         </div>
         {widgets && (
@@ -128,7 +128,7 @@ const MainLayout = ({
         {!widgets && (
           <main className="bg-background flex min-h-screen flex-col items-center">
             <div className="container flex max-w-6xl flex-col items-center justify-center gap-12 py-16 sm:mt-20">
-              <div className="mt-6 w-full p-4 sm:p-0">
+              <div className="mt-6 w-full p-4">
                 <div>{children}</div>
               </div>
             </div>

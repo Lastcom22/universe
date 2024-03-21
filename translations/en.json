@@ -2098,6 +2098,14 @@
       "footer_item": "Footer items"
     }
   },
+  "AdminComments": {
+    "idea": "Idea",
+    "user": "Comment Creator",
+    "isContribution": "Contribution",
+    "actions": "Actions",
+    "Delete": "Delete",
+    "Comment": "Comment"
+  },
   "AdminUsers": {
     "updatedAt": "Last modification",
     "createdAt": "Created date",
