@@ -214,7 +214,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                   active: true
                 }
               },
-              details: true
+              details: {
+                include: {
+                  cities: true
+                }
+              }
             }
           }
         }
@@ -228,7 +232,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                   active: true
                 }
               },
-              details: true
+              details: {
+                include: {
+                  cities: true
+                }
+              }
             }
           }
         }

@@ -8,7 +8,11 @@ export const rankingRouter = createTRPCRouter({
         user: {
           include: {
             ideas: true,
-            details: true
+            details: {
+              include: {
+                cities: true
+              }
+            }
           }
         }
       },

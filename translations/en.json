@@ -10,6 +10,8 @@
     "btnCounter": "Forward in {counter} seconds"
   },
   "Login": {
+    "expired": "Login token has already expired",
+    "decryptionError": "Invalid Token. The token is not well formed or does not contain the required information.",
     "sendEmailChangePassword": "You will receive an email with instructions on how to reset your password in a few minutes.",
     "userConfirmad": "Confirm your email",
     "InvalidEmail": "Invalid Email",
@@ -1582,6 +1584,7 @@
   },
   "ListUser": {
     "filters": {
+      "advice": "Sorry, there are no results for your search",
       "24h": "24 hours",
       "7day": "7 days",
       "30day": "30 days",
@@ -1589,9 +1592,17 @@
       "forDate": "By Dates",
       "forTypeUser": "By User Type"
     },
+    "SearchUsers": {
+      "users": "Users",
+      "sort": {
+        "createdAt": "Sort by creation date",
+        "withIdeas": "Sort by more ideas",
+        "moreKarma": "Sort by more points",
+        "byName": "Sort by username"
+      }
+    },
     "karma": "Points",
     "ideas": "Published ideas: ",
-    "users": "Users",
     "buttonDeleteRoom": "Expel from the room",
     "buttonMeUserRoom": "Leave room",
     "confirm": "You are about to remove a user from this room",

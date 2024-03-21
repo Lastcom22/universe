@@ -18,7 +18,7 @@ import withNotification, { type WithNotificationProps } from '@/hof/withNotifica
 import ExtraFieldDisplay from '@/components/ui-component/ExtraFieldDisplay';
 import type { EdgeConfig } from '@/types/edge_config';
 
-type dataCity = {
+export type dataCity = {
   formattedAddress: string;
   latitude: number;
   longitude: number;

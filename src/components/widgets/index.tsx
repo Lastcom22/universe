@@ -6,9 +6,9 @@ import withLanguage from '@/hof/withLanguage';
 import type { PageToWidget, Prisma, Widget } from '@prisma/client';
 import { type ContestContent } from '@/components/ui-component/Widgets/Contests';
 import { type FeaturedContent } from '@/components/ui-component/Widgets/FeaturedIdeas';
-import HtmlFullWidthWidget from '../ui-component/Widgets/HtmlFullWidth';
 import {type EdgeConfig } from '@/types/edge_config';
 
+const HtmlFullWidthWidget = lazy(() => import('@/components/ui-component/Widgets/HtmlFullWidth'));
 const SlideVideo = lazy(() => import('@/components/ui-component/Widgets/SlideVideo'));
 const HTMLWidget = lazy(() => import('@/components/ui-component/Widgets/HTMLWidget'));
 const Counter = lazy(() => import('@/components/ui-component/Widgets/Counters'));

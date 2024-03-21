@@ -91,13 +91,59 @@ export const usersRouter = createTRPCRouter({
                     .optional()
                 })
                 .optional(),
+              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional(),
 
-              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
+              OR: z
+                .array(
+                  z.object({
+                    name: z
+                      .object({
+                        contains: z.string().optional(),
+                        mode: z.literal('insensitive').optional()
+                      })
+                      .optional(),
+                    details: z
+                      .object({
+                        OR: z
+                          .array(
+                            z.object({
+                              firstName: z
+                                .object({
+                                  contains: z.string().optional(),
+                                  mode: z.literal('insensitive').optional()
+                                })
+                                .optional(),
+                              firstLastName: z
+                                .object({
+                                  contains: z.string().optional(),
+                                  mode: z.literal('insensitive').optional()
+                                })
+                                .optional()
+                            })
+                          )
+                          .optional()
+                      })
+                      .optional()
+                  })
+                )
+                .optional()
               // End filter by being part of the object
 
               // Begin filter by date range
 
               // End filter by date range
+            })
+            .optional(),
+          sort: z
+            .object({
+              createdAt: z.enum(['asc', 'desc']).optional(),
+              ideas: z
+                .object({
+                  _count: z.enum(['asc', 'desc']).optional()
+                })
+                .optional(),
+              totalKarma: z.enum(['asc', 'desc']).optional(),
+              name: z.enum(['asc', 'desc']).optional()
             })
             .optional()
         })
@@ -108,6 +154,7 @@ export const usersRouter = createTRPCRouter({
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
+          orderBy: input?.sort ?? undefined,
           where: { ...input?.where, confirmed: true },
           include: {
             details: {
@@ -599,7 +646,11 @@ export const usersRouter = createTRPCRouter({
         totalKarma: 'desc'
       },
       include: {
-        details: true,
+        details: {
+          include: {
+            cities: true
+          }
+        },
         ideas: {
           where: {
             active: true

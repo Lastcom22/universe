@@ -1,10 +1,9 @@
-import type { User, Idea, UserDetails } from '@prisma/client';
+import type { User, Idea, UserDetails, Cities } from '@prisma/client';
 import NameWithInitial from '../NameWithInitial';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import React, { useState } from 'react';
-import { api } from '@/utils/api';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import { type EdgeConfig } from '@/types/edge_config';
@@ -15,7 +14,7 @@ import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 export interface UserCardProps {
   user: User & {
     ideas: Idea[];
-    details: UserDetails | null;
+    details: (UserDetails & {cities?: Cities | null}) | null;
   };
   setting: EdgeConfig;
 }
@@ -26,11 +25,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
  const langUser = useUserLanguage();
   const showCity = setting.listings.show_locations === 'true';
   const show_complete_name = setting?.login.show_complete_name_instead_of_login === 'true';
-
-
   const t = useTranslations('ListUser');
-
-  const { data: cities } = showCity ? api.cities.getCityById.useQuery(user.details?.id ?? '') : {data: null};
   const imageUser = user.details?.image ?? user.image;
   const [isHovered, setIsHovered] = useState(false);
 
@@ -56,7 +51,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
           </div>
           <hr className="absolute left-24 top-16 mt-2 w-1/2" />
           <div className="">
-            {showCity && <p className="label-text-xs absolute bottom-8 left-24">{cities?.name ?? ''}</p>}
+            {showCity && <p className="label-text-xs absolute bottom-8 left-24">{user.details?.cities?.name ?? ''}</p>}
             <p className="absolute bottom-3 left-24">
               {t('ideas')}
               {user.ideas?.length ?? '0'}

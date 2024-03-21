@@ -1,6 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
+
+import { env } from '@/env.mjs';
+
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 interface LocationData {
   formattedAddress: string;
@@ -8,12 +11,19 @@ interface LocationData {
   longitude: number;
 }
 
-export const fetchNewCityData = async (newCity: string, NameCountry: string, geoname: boolean): Promise<LocationData> => {
-  if(geoname) {
+export const fetchNewCityData = async (
+  newCity: string,
+  NameCountry: string,
+  geoname: boolean,
+  inServer?: boolean
+): Promise<LocationData> => {
+  if (geoname) {
     try {
-      const apiUrl = `/api/fetchNewCityData?newCity=${encodeURIComponent(newCity)}&NameCountry=${encodeURIComponent(NameCountry)}`;
+      const apiUrl = `${inServer ? env.NEXTAUTH_URL : ''}/api/fetchNewCityData?newCity=${encodeURIComponent(
+        newCity
+      )}&NameCountry=${encodeURIComponent(NameCountry)}`;
       const response = await fetch(apiUrl);
-  
+
       if (response.ok) {
         const result = await response.json();
         return result;
@@ -25,14 +35,13 @@ export const fetchNewCityData = async (newCity: string, NameCountry: string, geo
       console.error('Error al obtener datos de geocodificación:', error);
       throw error;
     }
-  }else {
+  } else {
     const data = {
       formattedAddress: `${newCity}, ${NameCountry}`,
       latitude: 0,
       longitude: 0
-    } as LocationData
+    } as LocationData;
 
-    return data
+    return data;
   }
-  
 };
