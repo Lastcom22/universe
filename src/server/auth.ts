@@ -111,7 +111,8 @@ export const authOptions: NextAuthOptions = {
       name: 'Credentials',
       credentials: {
         email: { label: 'Email', placeholder: 'Email', type: 'text' },
-        password: { label: 'Password', type: 'password' }
+        password: { label: 'Password', type: 'password' },
+        type: { label: 'type', type: 'text' }
       },
       async authorize(credentials) {
         const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
@@ -145,9 +146,11 @@ export const authOptions: NextAuthOptions = {
           throw new Error('Invalid login type configuration');
         }
 
-        if (userFound && userFound.isSSO) {
+        if (userFound && userFound.isSSO && credentials?.type === 'token') {
           return userFound;
         }
+
+        if(userFound?.isSSO) throw new Error('userIsSSO');
         
         if (!userFound || !credentials || !userFound.salt) throw new Error('userNotFound');
         const salt = userFound.salt;

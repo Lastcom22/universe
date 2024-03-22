@@ -1,9 +1,7 @@
-/* eslint-disable @typescript-eslint/no-floating-promises */
-/* eslint-disable @typescript-eslint/await-thenable */
 import { LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import type { Provider } from 'next-auth/providers';
-import { getProviders, signIn } from 'next-auth/react';
+import { getProviders } from 'next-auth/react';
 import { lazy, type ReactElement } from 'react';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -12,8 +10,6 @@ import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
 import { getTokenProps } from '@/utils/loginWithToken/userWithToken';
 import { type User } from '@prisma/client';
-import { useRouter } from 'next/router';
-import { useTranslations } from 'next-intl';
 
 type LoginProps = {
   providers: Provider[];
@@ -23,40 +19,22 @@ type LoginProps = {
 };
 
 const LoginComponent = lazy(() => import('@/components/authentication/login'));
-const clientRTVE = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe-rtve'; 
+const LoginRtve = lazy(() => import('@/components/authentication/login/loginRtve'));
+const LoginSantalucia = lazy(() => import('@/components/authentication/login/loginSantalucia'));
+
+const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
 
 const Login = ({ providers, setting, user, error }: LoginProps) => {
-  const router = useRouter();
-  const t = useTranslations('Login');
-  const LoginError = router.query.error as string;
-
-  if (clientRTVE) {
-    const loginType = setting?.login.type === 'username';
-    if (user) {
-      signIn('credentials', {
-        email: loginType ? user.name : user.email,
-        password: '',
-        redirect: false
-      })
-        .then(() => {
-          router.push('/').catch((err) => console.log(err));
-        })
-        .catch((err) => console.error(err));
-    } else {
-      if (error) {
-        router.replace(`/login?error=${error}`);
-      }
+  switch (client) {
+    case 'universe-rtve': {
+      return <LoginRtve error={error} setting={setting} user={user} />;
     }
-
-    return (
-      <>
-        {LoginError && t(LoginError)}
-        <h3 className="font-semibold">Para iniciar sesión, accede a través de Intranet</h3>
-      </>
-    );
+    case 'universe_santalucia': {
+      return <LoginSantalucia settings={setting.login} providers={providers} />
+    }
+    default:
+      return <LoginComponent providers={providers} settings={setting.login} />;
   }
-
-  return <LoginComponent providers={providers} settings={setting.login} />;
 };
 
 Login.getLayout = function getLayout(page: ReactElement) {
@@ -74,7 +52,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const tokenHash = context.query.token as string;
 
-  if (tokenHash && clientRTVE) {
+  if (tokenHash && client === 'universe-rtve') {
     try {
       const { user, error } = await getTokenProps(tokenHash);
       return {
