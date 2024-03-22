@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from 'react';
 import CredentialsLogin from '../CredentialsLogin';
 import { type Provider } from 'next-auth/providers';
 import { type EdgeConfig } from '@/types/edge_config';
-import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 
 const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; settings: EdgeConfig['login'] }) => {
