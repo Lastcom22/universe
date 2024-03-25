@@ -274,8 +274,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         contest: r.contest.map((c) => ({
           ...c,
           startDate: c.startDate.getTime(),
-          voteDate: c.voteDate?.getTime(),
-          deliberationDate: c.deliberationDate?.getDate(),
+          voteDate: c.voteDate?.getTime() ?? null,
+          deliberationDate: c.deliberationDate?.getDate() ?? null,
           endDate: c.endDate.getTime()
         })),
         users: r.users.map((u) => ({

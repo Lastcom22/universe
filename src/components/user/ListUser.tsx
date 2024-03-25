@@ -281,7 +281,7 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
         />
          {isLoading && <>Cargando...</>}
         {!isLoading && users && users.length > 0 ? (
-         <div className="grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
+         <div className="grid lg:grid-cols-4 gap-x-4 gap-y-12 sm:grid-cols-1 md:grid-cols-2">
          {users?.map((user) => {
            return <UserCard key={`user-${user.id}`} user={user} setting={settings} />;
          })}

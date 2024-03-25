@@ -2,20 +2,18 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
-
 import { env } from '@/env.mjs';
 import pick from 'lodash/pick';
 import { type GetServerSidePropsContext } from 'next';
 
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
-
 export const getUserLocale = async (context: GetServerSidePropsContext) => {
-  const {getServerAuthSession} = await import('@/server/auth')
-  const {prisma} = await import('@/server/db')
+  const { getServerAuthSession } = await import('@/server/auth');
+  const { prisma } = await import('@/server/db');
 
   const availableLanguages = ['ES', 'EN', 'IT'];
-  
+
   const session = await getServerAuthSession(context);
   let userLocale = langDefault;
   if (session?.user) {
@@ -28,7 +26,7 @@ export const getUserLocale = async (context: GetServerSidePropsContext) => {
     if (details && details.language && availableLanguages.includes(details.language)) {
       userLocale = details.language;
     } else {
-      userLocale = langDefault; 
+      userLocale = langDefault;
     }
   }
   return userLocale;
@@ -40,6 +38,13 @@ export const getUserLocaleMessages = async (context: GetServerSidePropsContext, 
 };
 
 export const getLocaleMessages = async (locale?: string, messageList?: string[]) => {
-  const messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
+  let messages;
+
+  if (client === 'universe_santalucia') {
+    messages = await import(`../../translations/santalucia/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  } else {
+    messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  }
   return pick(messages, messageList ?? []);
 };

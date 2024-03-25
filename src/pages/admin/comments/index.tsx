@@ -26,6 +26,7 @@ import { convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { useTranslations } from 'next-intl';
 
 type FullComment = Comment & {
   user: User & { details: UserDetails; createdAt: number; updatedAt: number };
@@ -38,6 +39,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const localeText = LangDataGrid();
+  const t = useTranslations('AdminComments')
 
   const id = router.query.id;
 
@@ -74,10 +76,10 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
 
   const columns: GridColDef<FullComment>[] = [
     { field: 'id', headerName: 'ID', width: 200, pinnable: true },
-    { field: 'body', headerName: 'Comment', width: 200 },
+    { field: 'body', headerName: t('Comment'), width: 200 },
     {
       field: 'idea',
-      headerName: 'Idea',
+      headerName: t('idea'),
       width: 200,
       renderCell(params) {
         const idea = params.row;
@@ -96,7 +98,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
     },
     {
       field: 'user',
-      headerName: 'Creador del comentario',
+      headerName: t('user'),
       width: 200,
       valueGetter(params) {
         const user = params.value as User;
@@ -105,7 +107,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
     },
     {
       field: 'isContribution',
-      headerName: 'Contribution',
+      headerName: t('isContribution'),
       type: 'boolean',
       valueGetter(params) {
         const Contribution = params.value as string;
@@ -115,13 +117,13 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
     {
       field: 'actions',
       type: 'actions',
-      headerName: 'Actions',
+      headerName: t('actions'),
       getActions: (params) => {
         return [
           <GridActionsCellItem
             showInMenu
             key={'delete'}
-            label="Delete"
+            label={t("Delete")}
             onClick={() => {
               doDelete(params.id as string, params.row.idea.id);
             }}

@@ -222,16 +222,15 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
 
   return (
     <div>
-      <div className={`${cmsDisabled ? 'sm:mt-[-128px] max-sm:mt-[-55px]': 'mt-[-55px]'} w-full`}>
-        <div className="inset-x-0 z-50 sm:fixed">
-          <div className={`relative flex flex-wrap text-xs sm:mt-8 sm:justify-center ${cmsDisabled ? '' : 'sm:bg-neutral-200 py-4 p-2'}  lg:mt-0 lg:gap-3 max-sm:py-4 `}>
+      <div className={`${cmsDisabled ? 'sm:mt-[-138px] max-sm:mt-[-55px]': 'mt-[-55px]'} w-full`}>
+        <div className={`inset-x-0 ${cmsDisabled ? 'z-50': 'z-10'} sm:fixed md:fixed`}>
+          <div className={`relative flex flex-wrap text-xs sm:justify-center ${cmsDisabled ? '' : 'sm:bg-neutral-200 py-4 p-2'} lg:mt-0 lg:gap-3 max-sm:py-4 `}>
             {multilanguage && (
               <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
                 {t('filters.language')}
                 {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
               </div>
             )}
-
             <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
               {t('filters.Category')}
               {openCategory ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}

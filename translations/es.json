@@ -2095,6 +2095,14 @@
       "footer_item": "Elementos del pie de página"
     }
   },
+  "AdminComments": {
+    "idea": "Idea",
+    "user": "Creador del comentario",
+    "isContribution": "Contribution",
+    "actions":"Acciones",
+    "Delete": "Eliminar",
+    "Comment": "Comentario"
+  },
   "AdminUsers": {
     "updatedAt": "Última modificación",
     "createdAt": "Fecha de creación",

@@ -49,6 +49,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false' && !variant;
 
   const roomDisabled = settings?.rooms.disabled === 'true';
+
   if (isLoading) return <Loader />;
 
   const filteredMenu = variant
@@ -71,9 +72,21 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
     ? [
         {
           ...pageMenu,
-          children: pageMenu.children?.filter((link) => {
-            return !(link.id === 'room' && roomDisabled);
-          })
+          children: [
+            ...(pageMenu.children?.filter((link) => !((link.id === 'room' && roomDisabled) || link.id === 'how-it-works')) || []),
+            ...(formatMenuItems(
+              menuList
+                ?.filter((p) => !p.parentId)
+                .map((m) => ({
+                  ...m,
+                  title: translate<FullMenuContent>(m).text,
+                  children: m.children.map((ch) => ({
+                    ...ch,
+                    title: translate<FullMenuContent>(ch).text,
+                  }))
+                })) ?? []
+            )?.flatMap(item => item.children || []) || [])
+          ]
         }
       ]
     : formatMenuItems(

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { ExpertFormType, PrismaClient } from '@prisma/client';
 import karmaPoints from './data/karmaPoints.json';
+
 const prisma = new PrismaClient();
 
 const createKarma = async () => {

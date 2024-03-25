@@ -23,7 +23,7 @@ const config = {
       },
       margin: {
         '22': '6.5rem', 
-      }
+      },
 
     }
   },
