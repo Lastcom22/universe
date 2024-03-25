@@ -29,7 +29,7 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
         enableColorOnDark
         position="fixed"
         color="inherit"
-        className={lineHeader ? 'border-b-2 border-headerLine bg-body' : ''}
+        className={`${lineHeader ? 'border-b-2 border-headerLine bg-body' : ''} bg-header`}
         elevation={0}
         sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
       >

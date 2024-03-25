@@ -219,10 +219,11 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
   if (!settings || loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
     return <div>Cargando...</div>;
   }
+  //138 55
 
   return (
     <div>
-      <div className={`${cmsDisabled ? 'sm:mt-[-138px] max-sm:mt-[-55px]': 'mt-[-55px]'} w-full`}>
+      <div className={`${cmsDisabled ? 'sm:mt-[-145px] max-sm:mt-[-60px]': 'mt-[-55px]'} w-full`}>
         <div className={`inset-x-0 ${cmsDisabled ? 'z-50': 'z-10'} sm:fixed md:fixed`}>
           <div className={`relative flex flex-wrap text-xs sm:justify-center ${cmsDisabled ? '' : 'sm:bg-neutral-200 py-4 p-2'} lg:mt-0 lg:gap-3 max-sm:py-4 `}>
             {multilanguage && (
