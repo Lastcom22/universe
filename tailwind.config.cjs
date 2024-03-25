@@ -16,7 +16,8 @@ const config = {
         headerAnalytics: '#252e3d',
         body: process.env.NEXT_PUBLIC_BODY ?? '#f5f5f5',
         headerLine: process.env.NEXT_PUBLIC_LINE_HEADER_COLOR ?? '',
-        cicleLife: process.env.NEXT_PUBLIC_CICLE_LIFE_COLOR ?? ''
+        cicleLife: process.env.NEXT_PUBLIC_CICLE_LIFE_COLOR ?? '',
+        header: process.env.NEXT_PUBLIC_HEADER_COLOR ?? process.env.NEXT_PUBLIC_BODY ?? '#f5f5f5'
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']

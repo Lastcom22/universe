@@ -109,7 +109,7 @@ const MainLayout = ({
           position="fixed"
           color="inherit"
           elevation={0}
-          className={lineHeader ? 'border-b-2 border-headerLine bg-body' : ''}
+          className={`${lineHeader ? 'border-b-2 border-headerLine' : ''} bg-header`}
           classes={{ root: 'z-40' }}
           sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
         >
