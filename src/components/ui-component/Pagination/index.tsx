@@ -57,7 +57,7 @@ const Pagination = ({
           {!isLast && <PaginationButton label={t('button.next')} icon={faAngleRight as IconProp} onClick={nextPage} iconEnd />}
           {!isLast && <PaginationButton label={t('button.last')} icon={faAnglesRight as IconProp} onClick={lastPage} iconEnd />}
         </div>
-        <p>
+        <p className="my-5">
           {t('show')}{' '}
           <b>
             {currentPage * elementsPerPage + 1} - {viewing}
