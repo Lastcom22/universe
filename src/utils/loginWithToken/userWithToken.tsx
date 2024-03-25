@@ -15,7 +15,7 @@ type user = {
 };
 
 export async function getTokenProps(tokenHash: string) {
-  const privateKey = fs.readFileSync(`src/config/${env.NEXT_PUBLIC_CONFIG_CLIENT}/rtve-private.pem`, 'utf-8');
+  const privateKey = fs.readFileSync(`src/config/certs/${env.NEXT_PUBLIC_CONFIG_CLIENT}/rtve-private.pem`, 'utf-8');
   const dateNow = new Date();
 
   const key = crypto.createPrivateKey(privateKey);
