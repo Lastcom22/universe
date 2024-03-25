@@ -95,6 +95,7 @@ const MainLayout = ({
   const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
   const lineHeader = env.NEXT_PUBLIC_LINE_HEADER_COLOR;
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+  const isHotusa = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
 
   return (
     <>
@@ -111,7 +112,7 @@ const MainLayout = ({
           elevation={0}
           className={`${lineHeader ? 'border-b-2 border-headerLine' : ''} bg-header`}
           classes={{ root: 'z-40' }}
-          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
+          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '' :  'cover' }}
         >
           <Toolbar sx={{ p: '10px' }}>
             <Header empty={empty} settings={settings} />

@@ -177,10 +177,10 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   return (
     <>
       {fullWidth && (
-        <div className="rounded-lg border shadow-md hover:shadow-lg">
+        <div className="rounded-lg border shadow-md hover:shadow-lg bg-white">
           <Link href={`/ideas/${idea?.id ?? ''}/view`}>
             <div className="grid grid-cols-2 gap-4 ">
-              <div className="relative h-60 overflow-hidden">
+              <div className="relative h-60 overflow-hidden ">
                 <div>
                   <div className="justify-items-end px-2 py-2 text-white" style={{ background: colorCard }}>
                     <div className="flex justify-between">
@@ -197,7 +197,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                   className="object-contain max-sm:h-full"
                 />
               </div>
-              <div className="pr-3">
+              <div className="pr-3 ">
                 <p className="pt-3 text-xs">{idea.category.name}</p>
                 <h3 className="pt-4">{translations}</h3>
                 <HTMLEllipsis unsafeHTML={descTranslations} maxLine={2} ellipsis="..." basedOn="letters" className="pt-10 text-sm" />

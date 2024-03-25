@@ -12,6 +12,7 @@ interface Props {
 }
 const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
 const lineHeader = env.NEXT_PUBLIC_LINE_HEADER_COLOR;
+const isHotusa = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
 
 // ==============================|| MINIMAL LAYOUT ||============================== //
 
@@ -31,7 +32,7 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
         color="inherit"
         className={`${lineHeader ? 'border-b-2 border-headerLine bg-body' : ''} bg-header`}
         elevation={0}
-        sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white' }}
+        sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '' :  'cover' }}
       >
         <Toolbar sx={{ p: '10px' }}>
           <Header empty={emptyHeader} unauthorized={unauthorized} settings={settings}/>
