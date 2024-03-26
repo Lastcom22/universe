@@ -32,7 +32,7 @@ const NavGroup = ({ item, level }: NavGroupProps) => {
           p: 1,
           my: 0.5,
           mr: 1,
-          color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#ffff')
+          color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF')
         }}
       >
         {items}

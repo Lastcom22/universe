@@ -1,40 +1,19 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import { env } from '@/env.mjs';
 import { type NavItemType } from '@/types';
+import items from 'prisma/data/idea-menu.json';
+
+type clientCustom = 'universe_sgs';
+
+const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
+const menuCustom: clientCustom[] = ['universe_sgs'];
+const isClientCustom = menuCustom.includes(client as clientCustom);
+
+const childrenMenu = isClientCustom ? items[client as clientCustom] : items.default;
 
 const pages: NavItemType = {
   id: 'menu',
   type: 'group',
-  children: [
-    {
-      id: 'explore',
-      title: 'Explorar Ideas',
-      type: 'item',
-      url: '/ideas'
-    },
-    {
-      id: 'concursos',
-      title: 'Concursos',
-      type: 'item',
-      url: '/contests'
-    },
-
-    {
-      id: 'room',
-      title: 'Salas',
-      type: 'item',
-      url: '/rooms'
-    },
-    {
-      id: 'users',
-      title: 'Usuarios',
-      type: 'item',
-      url: '/users'
-    },
-    {
-      id: 'how-it-works',
-      title: '¿Cómo Funciona?',
-      type: 'item',
-      url: '/faq'
-    }
-  ]
+  children: childrenMenu
 };
 export default pages;
