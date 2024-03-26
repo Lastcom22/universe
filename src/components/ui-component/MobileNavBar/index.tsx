@@ -47,7 +47,7 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
       ...pages,
       children: [
         ...(pages.children?.filter((link) => !((link.id === 'room' && roomDisabled) || link.id === 'how-it-works')) || []),
-        ...(formatMenuItems(
+        ...(cmsDisabled ? formatMenuItems(
           menuList
             ?.filter((p) => !p.parentId)
             .map((m) => ({
@@ -58,13 +58,14 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
                 title: translate<FullMenuContent>(ch).text,
               }))
             })) ?? []
-        )?.flatMap(item => item.children || []) || [])
+        )?.flatMap(item => item.children || []) || []: [])
+
       ]
     }
   ];
 
   useEffect(() => {
-    const isTrue = pages.children?.find((x) => x.url === router.pathname || router.pathname === '/ideation');
+    const isTrue = pages.children?.find((x) => x.url === router.pathname || router.asPath === '/ideation');
     setMenuideation(isTrue ? true : false);
   }, [router]);
 
@@ -131,7 +132,7 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
                         </Accordion>
                       ) : listItem.url === '/ideation' && menuIdeation && !cmsDisabled ? (
                         <>
-                          <div className="h-1 w-full bg-red-500"></div>
+                          <div className="h-1 w-full bg-secondary"></div>
                           <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
                             <ListItem>
                               <ListItemText primary={listItem.title} />
@@ -139,7 +140,7 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
                           </Link>
                           {filteredLinks[0]?.children?.map((x) => (
                             <Link key={x.id ?? 'k'} href={x.url ?? ''} onClick={() => setOpen(false)}>
-                              <ListItem>
+                              <ListItem className='ml-4'>
                                 <ListItemText primary={t(x.id)} />
                               </ListItem>
                             </Link>
