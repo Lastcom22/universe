@@ -20,7 +20,7 @@ const [ideas, contest, users] = isLoading || !data ? [0, 0, 0] : data;
       }
 
   return (
-    <section className="bg-body py-12 px-4 mb-9">
+    <section className="bg-gray-200 py-12 px-4 mb-9">
     <div className="container mx-auto">
       <div className="flex flex-wrap justify-center -mx-4">
         <div className="w-full lg:w-1/3 px-4 mb-4 lg:mb-0">

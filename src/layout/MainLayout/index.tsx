@@ -36,7 +36,6 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
     };
   }, []);
 
-
   //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
@@ -53,15 +52,20 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
       <div className="flex w-full justify-center gap-4 bg-neutral-200 p-3 text-sm ">
         <div className="flex gap-4 text-sm sm:w-2/3 sm:items-center sm:justify-center">
           {filteredLinks?.map((item) => {
+            const isActive = router.pathname === item.url;
             return (
-              <Link className="max-sm:hidden max-md:hidden" href={item.url ?? ''} key={item.id}>
+              <Link
+                className={`max-md:hidden max-sm:hidden ${isActive ? 'border-t-2 border-secondary' : ''}`}
+                href={item.url ?? ''}
+                key={item.id}
+              >
                 {t(item.id)}
               </Link>
             );
           })}
         </div>
         <div className="flex max-sm:w-full sm:justify-end">
-          <Button 
+          <Button
             className="bg-secondary p-2 text-xs capitalize text-white hover:bg-secondaryDark max-sm:w-full"
             onClick={() => {
               router.push('/ideas/activity-choose').catch((err) => console.log(err));
@@ -112,13 +116,13 @@ const MainLayout = ({
           elevation={0}
           className={`${lineHeader ? 'border-b-2 border-headerLine' : ''} bg-header`}
           classes={{ root: 'z-40' }}
-          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '' :  'cover' }}
+          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '' : 'cover' }}
         >
           <Toolbar sx={{ p: '10px' }}>
             <Header empty={empty} settings={settings} />
           </Toolbar>
         </AppBar>
-        <div className={`${cmsDisabled ? 'bottom-0': 'max-sm:bottom-0 sm:ideation-top'} fixed z-20 w-full `}>
+        <div className={`${cmsDisabled ? 'bottom-0' : 'sm:ideation-top max-sm:bottom-0'} fixed z-20 w-full `}>
           {withMenu && <MenuPage withCmsMenu={withCmsMenu} settings={settings} />}
         </div>
         {widgets && (
