@@ -32,8 +32,9 @@ const NavGroup = ({ item, level }: NavGroupProps) => {
           p: 1,
           my: 0.5,
           mr: 1,
-          color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF')
+          color: item.id !== 'cms' ? pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') : 'white'
         }}
+        
       >
         {items}
       </List>
