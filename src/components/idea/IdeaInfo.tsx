@@ -26,7 +26,7 @@ const IdeaInfo = ({
 
   return (
     <>
-      <Collapse in={true} timeout="auto" className="my-4 cursor-pointer rounded-lg py-1 px-4">
+      <Collapse in={true} timeout="auto" className="my-4 rounded-lg py-1 px-4">
         <InputText
           title={t('title.title')}
           required={true}
@@ -35,7 +35,7 @@ const IdeaInfo = ({
             manageValues({ langId: language.id, title: val });
           }}
           value={languageInfo?.info.title}
-          className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+          className="rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
           type="search"
           placeholder={t('title.description')}
           subtitle={t('title.subtitle')}

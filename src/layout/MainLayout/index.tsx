@@ -38,6 +38,7 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
 
   //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+  const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
 
   if (cmsDisabled && !isMobile) return <></>;
 
@@ -66,7 +67,7 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
         </div>
         <div className="flex max-sm:w-full sm:justify-end">
           <Button
-            className="bg-secondary p-2 text-xs capitalize text-white hover:bg-secondaryDark max-sm:w-full"
+            className={`${isHackia ? 'bg-[#ff6200] hover:bg-[#E45801]' : 'bg-secondary'} p-2 text-xs capitalize text-white hover:bg-secondaryDark max-sm:w-full`}
             onClick={() => {
               router.push('/ideas/activity-choose').catch((err) => console.log(err));
             }}
