@@ -294,7 +294,7 @@ export default ConfigAbuseReport;
 ConfigAbuseReport.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigAbuseReport.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

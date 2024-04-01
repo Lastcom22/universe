@@ -119,7 +119,38 @@
       }
     }
   },
-
+  "PlatformTitle": {
+    "/ideas": "Ideas",
+    "/contests": "Concursos",
+    "/users": "Usuarios",
+    "/rooms": "Salas",
+    "admin": {
+      "admin": "Home",
+      "users": "Usuarios",
+      "ideas": "Ideas",
+      "category": "Categorías",
+      "status": "Estados",
+      "comments": "Comentarios",
+      "expertArea": "Area de Expertos",
+      "paginas": "Páginas",
+      "cms":"CMS",
+      "menu": "Menu",
+      "createPage": "Crear Página",
+      "addItem": "Crear Elemento",
+      "widgets": "Widgets",
+      "updatePage": "Actualizar Página",
+      "pagina": "Página",
+      "updateItems": "Actualizar Elemento",
+      "items": "Elemento",
+      "footer": "Elementos del pie de página",
+      "rooms": "Salas",
+      "room": "Sala",
+      "requestAccess":"Solicitudes de acceso",
+      "settings": "Ajustes",
+      "notifications": "Notificaciones",
+      "areaAdmin": "Area de administración"
+    }
+  },
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",
     "rate_our_software": "Evalúa nuestro software en"

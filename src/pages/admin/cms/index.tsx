@@ -305,7 +305,7 @@ export default AdminCms;
 AdminCms.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCms.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='paginas' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );

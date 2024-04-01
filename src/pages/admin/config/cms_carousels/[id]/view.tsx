@@ -14,7 +14,7 @@ function Page({ id }: { id: string }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
   );
 };
 

@@ -92,7 +92,7 @@ const ConfigRanking = () => {
 export default ConfigRanking;
 ConfigRanking.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigRanking.getLayout = function getLayout(page: ReactElement) {
- return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
+ return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
 }
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

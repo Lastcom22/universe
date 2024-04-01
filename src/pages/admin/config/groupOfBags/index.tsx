@@ -100,7 +100,7 @@ const ConfigGroupBags = () => {
 export default ConfigGroupBags;
 ConfigGroupBags.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigGroupBags.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

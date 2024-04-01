@@ -15,7 +15,7 @@ function Page({userExtraField}: {userExtraField: UserExtraField}) {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms}>{page}</Layout>;
 };
 
 Page.messages = ['ViewPermission', 'CreateEditExtraFields', 'Unauthorized', ...Layout.messages];

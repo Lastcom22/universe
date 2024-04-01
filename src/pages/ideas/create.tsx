@@ -22,7 +22,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
-  const contestId = context.query.contestId as string;
+  const contestId = context.query.contestId as string | undefined;
 
   if (!contestId && setting.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso') {
     return {
@@ -36,7 +36,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      contestId,
+      contestId: contestId ?? '',
       setting
     }
   };

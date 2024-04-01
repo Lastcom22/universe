@@ -59,7 +59,7 @@ const CreateQuestion = ({ id }: { id: string }) => {
 export default CreateQuestion;
 CreateQuestion.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 CreateQuestion.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

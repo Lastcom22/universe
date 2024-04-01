@@ -17,7 +17,7 @@ function Page({ status, setting }: { status: statusAndGroup; setting: EdgeConfig
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

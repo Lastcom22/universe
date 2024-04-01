@@ -51,7 +51,7 @@ export default EditPage;
 
 EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='pagina' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

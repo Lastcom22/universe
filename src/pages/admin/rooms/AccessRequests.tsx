@@ -27,7 +27,7 @@ export default Page;
 Page.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='requestAccess' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

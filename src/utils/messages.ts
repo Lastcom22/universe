@@ -43,7 +43,9 @@ export const getLocaleMessages = async (locale?: string, messageList?: string[])
 
   if (client === 'universe_santalucia') {
     messages = await import(`../../translations/santalucia/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
-  } else {
+  } else if (client === 'universe_hackia'){
+    messages = await import(`../../translations/hackia/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  }else {
     messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
   }
   return pick(messages, messageList ?? []);

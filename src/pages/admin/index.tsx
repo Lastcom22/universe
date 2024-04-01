@@ -157,7 +157,6 @@ interface CommentInfo {
 }
 
 const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo; reportAbuse: AbuseReport }) => {
-
   return (
     <>
       <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} reportAbuse={reportAbuse} />
@@ -168,7 +167,7 @@ const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: I
 export default Admin;
 
 Admin.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.DASHBOARD}>{page}</Layout>;
+  return <Layout namePage='admin' variant={LAYOUT.cms} guard={GUARDS.DASHBOARD}>{page}</Layout>;
 };
 
 Admin.messages = ['Admin', ...Layout.messages];

@@ -16,7 +16,7 @@ const CreatePage = () => {
 export default CreatePage;
 CreatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreatePage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='createPage' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
