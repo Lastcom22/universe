@@ -627,6 +627,12 @@
       "select_category": "Selecciona una categoria",
       "send_idea": "Crear una iddea",
       "save_draft": "Guardar borrador",
+      "type": {
+        "title": "Tipo de iddea:",
+        "idea": "Iddea",
+        "positive": "Experiencia Positiva",
+        "improvable": "Experiencia Mejorable"
+      },
       "title": {
         "title": "Título",
         "description": "Escriba el contenido del titulo",
@@ -685,6 +691,12 @@
       },
       "flashMessage": {
         "title": "Por favor revise todos los campos requeridos!"
+      },
+      "type": {
+        "title": "Tipo de iddea:",
+        "idea": "Iddea",
+        "positive": "Experiencia Positiva",
+        "improvable": "Experiencia Mejorable"
       },
       "select_category": "Selecciona una categoria",
       "send_idea": "Crear una iddea",

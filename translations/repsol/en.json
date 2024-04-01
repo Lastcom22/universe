@@ -1,0 +1,2355 @@
+{
+    "Cookie": {
+      "buttonAccept": "Accept",
+      "cookieText": "This website uses cookies to enhance the user experience."
+    },
+    "ConfirmEmail": {
+      "info": "A message with a confirmation link has been sent to your email. Open the link to activate your account.",
+      "title": "You have to confirm your account to continue.",
+      "btnSent": "Resend the email",
+      "btnCounter": "Forward in {counter} seconds"
+    },
+    "Login": {
+      "expired": "Login token has already expired",
+      "decryptionError": "Invalid Token. The token is not well formed or does not contain the required information.",
+      "sendEmailChangePassword": "You will receive an email with instructions on how to reset your password in a few minutes.",
+      "userConfirmad": "Confirm your email",
+      "InvalidEmail": "Invalid Email",
+      "requiredPassword": "Required Password",
+      "InvalidUserName": "Invalid username",
+      "userNotFound": "User not found",
+      "notmatchPassword": "password or email does not match",
+      "title": "Sign in",
+      "google": "Sign in with Google",
+      "azure": "Sign in with Azure",
+      "InitSSO": "Or sign in with:",
+      "Email": "Email",
+      "password": "Password",
+      "necessary": "Necessary",
+      "forgottenPass": "Have you forgotten your password?",
+      "remember": "Remember me",
+      "createAccount": "Don't have an account yet?",
+      "register": "Register",
+      "sign_up": {
+        "email": "Email",
+        "errors": {
+          "required": "This field is required",
+          "email": {
+            "required": "Email is required",
+            "invalid": "Enter a valid email address",
+            "invalidDomain": "the email domain has to be {domain}"
+          },
+          "userName": {
+            "required": "Username is required",
+            "notAvailable": "Username is already registered",
+            "noSpaces": "Please check that there are no blank spaces."
+          },
+          "password": {
+            "required": "Password is required",
+            "invalid": "The password must be greater than 8 characters",
+            "invalidChars": "At least one of these characters {chars} is required"
+          },
+          "passwordConfirm": {
+            "required": "Password confirmation is required",
+            "mismatch": "Passwords do not match"
+          },
+          "country": "Country is required",
+          "city": "City is required",
+          "lang": "Language is required"
+        },
+        "emailNotAVailable": "The email is already registered",
+        "flashMessage": {
+          "title": "Please check the errors below:"
+        },
+        "userName": "UserName",
+        "createAccount": "Create an account",
+        "password": "Password",
+        "labelCountry": "Choose a country",
+        "passwordConfirm": "Confirm Password",
+        "name": "Name",
+        "lastname": "last Name",
+        "country": "Country",
+        "city": "City",
+        "descLanguage": "Select the language in which you want to view the Innovation Community. Only the interface will change.",
+        "lang": "Interface language",
+        "checkboxDesc": "If you are not interested in taking part in analyzes or questionnaires of a commercial nature to obtain your opinion about certain products and services offered through this Website in order to manage, improve and expand the products and services offered therein, please Please check the attached box.",
+        "login": "Do you already have an account?",
+        "linklogin": "Login",
+        "register": "Sign In",
+        "consentPart1": "Clicking ",
+        "consentPart": "Sign In ",
+        "consentPart2": "I accept the ",
+        "privacyPolicy": "Privacy Policy ",
+        "consentPart3": "and the ",
+        "termsOfUse": "Terms of use ",
+        "consentPart4": "that I have read and understand"
+      }
+    },
+    "changePassword": {
+      "infoChangePass": "To complete the account activation process, please change your password.",
+      "tokenInvalid": "This token is invalid, please check or try again later.",
+      "successChangePass": "The password has been successfully changed!",
+      "tokenExpired": "The link has expired. Please request a new one.",
+      "tokenUsed": "The link has already been used. Please request a new one.",
+      "errorToken": "An error occurred while processing the link. Please try again or request a new one.",
+      "changePassword": "Change your password",
+      "confirmPassword": "Confirm the new password",
+      "title": "New password",
+      "Email": "Email",
+      "createAccount": "Don't have an account yet?",
+      "send": "Send instructions",
+      "register": "Register",
+      "necessary": "Necessary",
+      "isSso": "Sorry, you cannot change the password for this account. This email is associated with a user registered through a Single Sign-On (SSO) process.",
+      "userNotFound": "User not found",
+      "InvalidEmail": "Invalid email",
+      "activeAcount": "I haven't received the confirmation instructions",
+      "desc": "Enter the email associated with your account, and we'll send you instructions to change your password. You have only 1 hour to make the change.",
+      "errors": {
+        "password": {
+          "required": "Password is required",
+          "invalid": "The password must be at least 8 characters",
+          "invalidChars": "At least one of these characters {chars} is required"
+        },
+        "passwordConfirm": {
+          "required": "Password confirmation is required",
+          "mismatch": "Passwords do not match"
+        }
+      }
+    },
+    "PlatformTitle": {
+      "/ideas": "Ideas",
+      "/contests": "Contests",
+      "/users": "Users",
+      "/rooms": "Rooms",
+      "admin": {
+          "admin": "Home",
+          "users": "Users",
+          "ideas": "Ideas",
+          "category": "Categories",
+          "status": "Status",
+          "comments": "Comments",
+          "expertArea": "Expert Area",
+          "paginas": "Pages",
+          "cms": "CMS",
+          "menu": "Menu",
+          "createPage": "Create Page",
+          "addItem": "Create Item",
+          "widgets": "Widgets",
+          "updatePage": "Update Page",
+          "pagina": "Page",
+          "updateItems": "Update Item",
+          "items": "Items",
+          "footer": "Footer Items",
+          "rooms": "Rooms",
+          "room": "Room",
+          "requestAccess": "Access Requests",
+          "settings": "Settings",
+          "notifications": "Notifications",
+          "areaAdmin": "Admin Area"
+      }
+  },
+    "Footer": {
+      "copyright": "Copyright © 2023. All Rights Reserved.",
+      "rate_our_software": "Rate our software at"
+    },
+    "Edit": {
+      "flashMessage": {
+        "title": "Cannot be updated. Please review all required fields!"
+      },
+      "create_city_error": "There was an error creating the city, please try again.",
+      "account": "Account",
+      "password": "Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password",
+      "successChangePass": "The password has been changed successfully!",
+      "errors": {
+        "password": {
+          "incorrect": "Incorrect password",
+          "required": "Password is required",
+          "invalid": "The new password must be at least 8 characters",
+          "invalidChars": "At least one of these characters {chars} is required"
+        },
+        "passwordConfirm": {
+          "required": "Confirmation of the password is required",
+          "mismatch": "Passwords do not match"
+        }
+      },
+      "profile": "Profile",
+      "language": "Language",
+      "ui-language": "Interface language",
+      "helper-language": "Select the language in which you want to see Innovation Community. It will only change the interface",
+      "save": "Save",
+      "username": "Username",
+      "email": "Email",
+      "name": "Name",
+      "lastname": "Lastname",
+      "second-lastname": "Second lastname",
+      "bio": "Bio",
+      "web": "Web",
+      "country": "Country",
+      "city": "City",
+      "labelCountry": "Choose a country",
+      "labelCity": "Choose a City",
+      "profile_image": "Profile image"
+    },
+    "Header": {
+      "innovacion": "innovacion",
+      "menu": {
+        "explore": "Explore Ideas",
+        "concursos": "Contests",
+        "room": "Rooms",
+        "users": "Users",
+        "how-it-works": "How it works?",
+        "share_idea": "Share Idea"
+      },
+      "withCms": {
+        "program": "The Program",
+        "intra": "Intrapreneurship",
+        "projects": "Projects",
+        "reports": "Reports",
+        "hub": "Idea Hub"
+      },
+      "cms": {
+        "logo": "Innovation Community",
+        "room": "Rooms",
+        "users": "Users",
+        "ideas": "Ideas",
+        "categories": "Categories",
+        "comments": "Comments",
+        "expert-area": "Expert Area",
+        "cms": "Cms",
+        "cms-menu": "Cms Menu",
+        "config": "Config",
+        "home": "Home",
+        "cities": "Cities",
+        "tags": "Tags",
+        "language": "Languages",
+        "karma": "Karma",
+        "status": "Status",
+        "portal": "Portal",
+        "page": "Pages",
+        "cms-footer-menu": "Footer Menu Items",
+        "accessrequest": "Access Requests",
+        "rooms": "Rooms",
+        "Gbags": "Groups of Bags",
+        "bags": "Bags",
+        "report_type": "Abuse Report Types",
+        "reportedContent": "Reported Content",
+        "csv": "CSV Reports",
+        "notifications": "Notifications",
+        "roles": "Roles",
+        "permissions": "Permissions",
+        "expert-area-forms": "Assessment Questionnaires",
+        "ideaExtraField": "Idea Extra Fields",
+        "userExtraField": "User Extra Fields"
+      },
+      "ProfileSection": {
+        "login": "Login",
+        "register":"Sign up",
+        "admin-area": "Admin Area",
+        "expert-area": "Expert Area",
+        "analytics": "Analytics",
+        "profile": "Your profile",
+        "settings": "Settings",
+        "help": "Help",
+        "exit": "Exit",
+        "metabo": "Metabo"
+      }
+    },
+    "IdeaComponent": {
+      "translations": "See translation",
+      "voted": "Voted idea"
+    },
+    "Analytics": {
+      "Header": {
+        "logo": "Innovation Community",
+        "admin": "Administration Area",
+        "community": "Innovation Community",
+        "expert": "Your Expert Area",
+        "out": "Log Out"
+      },
+      "day": "30 days",
+      "month": "6 months",
+      "allTime": "All Time",
+      "viewGeneral": "General View",
+      "ParticipationAndTalent": "Participation and Talent",
+      "ActividadInnovacion": "Innovation Activity",
+      "funnelInnovation": "Innovation Funnel",
+      "QualityIdeas": "Quality of Ideas",
+      "generalView": {
+        "csv": {
+          "download": "Download CSV",
+          "publishedIdeas": "Published Ideas",
+          "usersActive": "Active Users",
+          "ideasEvolved": "Evolved Ideas",
+          "ideasInFinalStage": "Ideas in Final Stage",
+          "userWithIdeas": "Users with Published Ideas",
+          "ideasInContest": "Ideas in Contests"
+        },      
+        "ideaToContest": "% within contest",
+        "FinalStage": "% of the total ideas",
+        "ideaFinalOrOutputStage": "% are in the final or Output stage",
+        "user": "Users",
+        "userBy": "Users by",
+        "PublishedIdeas": "Published Ideas",
+        "infoIdea": "You can encourage users to participate by publishing ",
+        "newContest": "a new contest",
+        "linkContest": "contest",
+        "tooltipUser": "Have had some form of activity in the selected period",
+        "infoUser": "% have shared ideas",
+        "userActive": "Active Users",
+        "Ideas": "Ideas by",
+        "day": "days",
+        "week": "weeks",
+        "month": "months",
+        "years": "years",
+        "tooltipIdea": "In stages of the innovation funnel other than the initial one",
+        "infoIdeaEvo": "You can review some ",
+        "titleIdeas": "Evolved Ideas",
+        "textLink": "ideas",
+        "tooltip": "These are the ones that are final stage",
+        "title4": "Ideas in Final Stage"
+      },
+      "ParticipationAndTalentConten": {
+        "csv":{
+          "download": "Download CSV",
+          "usersActive": "Active Users",
+          "totalRecords": "Total Records",
+          "confirmedUsers": "Confirmed Users",
+          "usersWithIdeas": "Users with Ideas",
+          "usersWithOnlyVotesOrComments": "Users with Only Votes or Comments",
+          "readersOnly": "Readers Only"
+        },
+        "users":"Users",
+        "rest": "Rest",
+        "commentsByTime": "Comentarios by",
+        "likesByTime": "Vote by",
+        "day": "days",
+        "week": "weeks",
+        "month": "months",
+        "years": "years",
+        "CreativeCapacity": "Creative Capacity",
+        "Thoughts": "Out of the Box Thinking",
+        "PotentialUtility": "Potential Utility",
+        "tooltiCard1": "Have had some form of activity in the selected period",
+        "infoCard1": "% have shared ideas",
+        "userConfirmad": "% confirmed",
+        "titleCard1": "Active Users",
+        "infoCard2": "You can encourage users to participate by publishing ",
+        "textCrad2": "A new contest",
+        "titleCard2": "Total Records",
+        "CommunityTalent": "Community Talent",
+        "city": "City",
+        "IndependentTimePeriod": "Independent of the time period",
+        "Creativity": "Creativity",
+        "textInfo": "Improves the number of ideator users. Also, the number of ideas that match the expressed needs, to find more implementable ones.",
+        "Collaboration": "Collaboration",
+        "textInfoColaboration": "Low level of collaboration. Promotes interaction between users, including more qualitative contributions, such as idea contributions or group ideas.",
+        "Entrepreneurship": "Entrepreneurship",
+        "textinfoEntrepre": "The average ideation aligns with corporate needs. However, its potential is low due to limited participation and collaborative work.",
+        "Engagement": "Engagement Index",
+        "UserEngagement": "Read-Only Users",
+        "donnut2": "With only votes and/or comments",
+        "donnut3": "With ideas",
+        "IndividualTalent": "Individual Talent",
+        "MoreParticipatoryUsers": "More Participatory Users",
+        "tabUser": "User",
+        "tabKarma": "Points",
+        "tabCity": "Origin",
+        "view": "View",
+        "UserIdea": "Users with the Most Ideas",
+        "ideasEvolutions": "evolved ideas",
+        "tadIdea": "Ideas",
+        "titleCollaboration": "Collaboration",
+        "tooltipCard3": "Ideas published by a group of authors",
+        "titleCard3": "Group Ideas",
+        "titlecard4": "Comments",
+        "infocard5": "out of a total of ",
+        "tooltipCard5": "Only contributions accepted by an author against the total (accepted, rejected, and pending)",
+        "titlecard5": "Accepted Contributions",
+        "titleCard6": "Ideas with Contributions",
+        "titleCard7": "Votes"
+      },
+      "InnovationActivity": {
+        "users":"Users",
+        "rest": "Rest",
+        "thereAreNoUsers": " There are no users in this ranking for the selected period",
+        "IdeasOutActivity": "Ideas outside other innovation activities",
+        "totalUserAndActive": "% of users in the room",
+        "from": "From the ",
+        "until": " until",
+        "day": "days",
+        "week": "weeks",
+        "month": "months",
+        "years": "years",
+        "ideasRange": "Ideas por",
+        "contest": "Contests",
+        "room": "Rooms",
+        "category": "Category",
+        "others": "others",
+        "tooltipCard1": "In the selected period",
+        "titleCard2": "Active Contests",
+        "tooltip2": "With ideas in the selected period",
+        "titleCard3": "Active Categories",
+        "titleCard4": "Active Bags",
+        "titlesCard5": "Ideas out of Activities",
+        "tooltip3": "Created outside of contests and rooms",
+        "autocompletlabel": "View Report on an Innovation Activity",
+        "flashMessage": "Please select an innovation activity",
+        "roomIdeas": "Ideas in the Room",
+        "ideasRCategory": "Ideas by Categories",
+        "usersRoom": "Most Participative Users",
+        "user": "User",
+        "karma": "Points",
+        "tooltipTabKarma": "The sum of points earned by creating ideas, comments, and votes.",
+        "origins": "Origin",
+        "tooltipTabtank": "By thanking a user's participation, you increase their engagement.",
+        "View": "View",
+        "ideasInBags": "Ideas in Bags",
+        "ideasInContest": "Ideas in Contests",
+        "ideasCategory": "Ideas by Categories",
+        "donnut1": "Without ideas, votes, or comments",
+        "donnut2": "With only votes and/or comments",
+        "donnut3": "With ideas",
+        "CardTitle1": "Ideas in the Period",
+        "CardTitle2": "Visits",
+        "CardTitle3": "Total Ideas",
+        "CardTitle4": "Comments",
+        "CardTitle5": "Votes",
+        "CardTitle6": "Potential Participants",
+        "ContestAll": "Total Contests",
+        "userActive": "Active Users",
+        "ideasOut": "Ideas out of Other Activities"
+      },
+      "FunnelInnovation": {
+        "categories": "Categories",
+        "Contest": "Contests",
+        "descArrowTime": "Average time in which ideas move to the next stage.",
+        "averageTimeInplanted": "Time to market: ",
+        "ActivitySummary": "Activity Summary",
+        "textCircule": "Ideas",
+        "infoCircule": "Have entered",
+        "ArrowWithText1": "days",
+        "infoCircule2": "Have been refined",
+        "infoCircule3": "Have been planned or implemented",
+        "tooltipInfo": "Average time for ideas from being shared to being planned or implemented.",
+        "sectionFunnel": "Innovation Funnel",
+        "init": "Initial Stage",
+        "arrowTootip": "Average time ideas take to move to the next stage.",
+        "stage2": "Refinement Stage",
+        "TooltipInfoStage2": "Average time ideas take to move to the next stage.",
+        "day": "days",
+        "FinalStage": "Final Stage",
+        "Pranified": "Planned",
+        "Implemented": "Implemented",
+        "Awarded": "Awarded",
+        "ExitStage": "Exit Stage",
+        "future": "Future",
+        "Archived": "Archived",
+        "Expert": "Experts",
+        "desExpert": "Review experts' activity and workload.",
+        "tabName": "Name",
+        "tabArea": "Your area consists of",
+        "tabIdeas": "Ideas in the area",
+        "tabEvolved": "Evolved Ideas",
+        "tabIdeasEvaluated": "Evaluated Ideas",
+        "activity": "Last Activity",
+        "FormatRelativeDate": {
+          "day": "day",
+          "days": "days",
+          "month": "month",
+          "months": "months",
+          "year": "year",
+          "years": "years",
+          "hour": "hour",
+          "hours": "hours",
+          "minute": "minute",
+          "minutes": "minutes",
+          "second": "second",
+          "seconds": "seconds",
+          "tiemeFormat": "{time} {range} ago",
+          "timeFuture": "in {time} {range}"
+        }
+      },
+      "ViewQualityOfIdeas": {
+        "day": "day",
+        "month": "month",
+        "year": "year",
+        "ideas":" Ideas",
+        "rest": "Rest",
+        "ROILatent": "Cumulative Latent ROI by",
+        "ROIImplantado": "Implemented ROI accumulated by",
+        "titleRoi": "Return of investment",
+        "voted": "Voted",
+        "comments": "Comments",
+        "nullIdeaTag": "There are no ideas with tags in this period",
+        "nullTagvoted": "There are no ideas with tags and votes in this period",
+        "nullTagComments": "There are no ideas commented with tags in this period",
+        "EvaluateStageRefining": "...in refining stage",
+        "EvaluateFinalStage": "...in final stage",
+        "EvaluateOutputStage": "...in exit stage",
+        "AverageScore": "Average score: ",
+        "equivalentTo": "equivalent to",
+        "FeasibilityEvaluation": "Feasibility Evaluation",
+        "TechnicalEvaluation": "Technical Evaluation",
+        "infoTechnical": "Below is the total of evaluated ideas, by stages, their average score, and point distribution.",
+        "IdeasEvaluate": "Evaluated Ideas",
+        "IdeasWithAttachments": "Ideas with Attachments",
+        "IdeasNotRepeated": "Non-Repeated Ideas",
+        "titleTagsIdeas": "Most Used Tags",
+        "tooltipIdeasTags": "The most frequently used",
+        "titleTagsVote": "Most Voted Tags",
+        "tooltipIdeasVote": "Those accumulating the most votes on ideas where they appear",
+        "titleTagsCommnets": "Most Discussed Tags",
+        "tooltipCommnetsTags": "Those accumulating the most comments on ideas where they appear",
+        "ReturnOfInvestment": "Return on Investment"
+      }
+    },
+  
+    "modalDeleteMass": {
+      "title": "Delete",
+      "btn": "Mass actions",
+      "desc": "Are you sure to delete these elements?",
+      "Cancel": "Cancel"
+    },
+  
+    "AdminConfig": {
+      "details": "Details",
+      "ContentDetailsVideo": "Video Details",
+      "cardWidgetView": "Card Widget Details",
+      "ContentDetailsSlide": "Slide Details",
+      "Translations": "Translations",
+      "title": "Title",
+      "body": "Body",
+      "position": "Position",
+      "createArt": "Creation Date",
+      "updateArt": "Modification Date",
+      "imagen": "Image",
+      "urlVideo": "Video Link",
+      "view": "View",
+      "edit": "Edit",
+      "addCard": "Add Card",
+      "cardWidget": {
+        "flashMessage": {
+          "title": "Your card cannot be published. Please check all required fields!"
+        },
+        "create": "Create Card",
+        "position": "Position",
+        "imagen": "Image",
+        "newWindows": "Open in a new window?",
+        "save": "Save changes",
+        "cancel": "Cancel",
+        "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+        "title": "Title",
+        "body": "Body",
+        "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page.",
+        "Url": "Url",
+        "textUrl": "Url text",
+        "updateTitle": "Update card",
+        "messageDialog": "Are you sure you want to delete the image?",
+        "textButton": "Confirm"
+      },
+      "UpdateCarrousel": {
+        "flashMessage": {
+          "title": "Your element cannot be modified. Please check all required fields!"
+        },
+        "updateSlide": "Update Slide",
+        "updateVideo": "Update Video",
+        "position": "Position",
+        "imagen": "Image",
+        "update": "Save",
+        "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+        "messageDialog": "Are you sure you want to delete the image?",
+        "textButton": "Confirm",
+        "title": "Title",
+        "body": "Body",
+        "cancel": "Cancel",
+        "UrlVideo": "Video URL",
+        "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page."
+      },
+      "CreateCarrousel": {
+        "flashMessage": {
+          "title": "Your element cannot be published. Please check all required fields!"
+        },
+        "createVideo": "Create Video",
+        "createSlide": "Create Slide",
+        "desVideo": "The URL can be an absolute address ( https://example.com/to/path ) or a relative address ( /to/path ). Only YouTube or Videmo URLs are accepted.",
+        "position": "Position",
+        "imagen": "Image",
+        "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+        "addVideo": "Add Video",
+        "addSlide": "Add Slide",
+        "cancel": "Cancel",
+        "title": "Title",
+        "body": "Body",
+        "UrlVideo": "Video URL",
+        "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page."
+      },
+      "SLIDE": "Slide",
+      "video": "Video",
+      "createdAt": "Creation Date",
+      "updatedAt": "Updated At",
+      "addSLIDE": "Add Slide",
+      "addVideo": "Add Video",
+      "createRanking": {
+        "create_ranking_error": "Error creating the ranking",
+        "add_ranking": "Create Ranking",
+        "id_tag": "User",
+        "position": "Position",
+        "save_tag": "Save",
+        "cancel_tag": "Cancel"
+      },
+      "rankin": {
+        "id": "ID",
+        "delete": "Delete",
+        "add_user": "Add New User",
+        "name": "Name",
+        "position": "Position",
+        "actions": "Actions"
+      },
+      "ConfigAbuseReport": {
+        "fieldId": "Id",
+        "fieldType": "Type",
+        "fieldElement": "Reported item",
+        "fieldStatus": "Status",
+        "fieldManaged": "Managed by",
+        "fieldReason": "Reason for removal",
+        "fieldComplaints": "Complaints",
+        "fieldAction": "Actions",
+        "comment": "Comment",
+        "idea": "Idea",
+        "user": "User",
+        "DELETE": "Delete",
+        "IGNORED": "Ignored",
+        "DENOUNCED": "Denounced",
+        "delete": "Remove reported content",
+        "userBlock": "Block user",
+        "view": "View",
+        "ignore": "Ignorar denuncia",
+        "confirmed": "Are you sure to perform this action?",
+        "Pending": "Pending",
+        "Reviewed": "Reviewed",
+        "viewComplaints": {
+          "title": "Content Complaint",
+          "element": "REPORTED ELEMENT",
+          "type": "Type:",
+          "status": "Status:",
+          "managedBy": "Managed by:",
+          "typeTab": "Complaint Type",
+          "reason": "Reason",
+          "userReport": "Reporting User",
+          "createdAt": "Creation Date"
+        }
+      },
+      "AbuseReportTypes": {
+        "fieldId": "Id",
+        "fieldTranslations": "Translations",
+        "fieldTypeName": "Type Name",
+        "fieldName": "Name",
+        "fieldCreated": "Created",
+        "fieldLastmodification": "Last modification",
+        "fieldAction": "Actions",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "addReportType": "Add Abuse Report Type",
+        "viewContent": {
+          "detailsView": "ABUSE REPORT TYPE DETAILS",
+          "TypeName": "Type Name",
+          "Translations": "Translations",
+          "details": "Details",
+          "title": "Name",
+          "createArt": "Creation date",
+          "updateArt": "Modification Date"
+        },
+        "CreateReportType": {
+          "flashMessage": {
+            "title": "Please review all required fields"
+          },
+          "AddAbuseReportType": "Add Abuse Report Type",
+          "TypeName": "Type name",
+          "Name": "Name",
+          "description": "Abuse report type name",
+          "SubTitle": "Abuse Report Type",
+          "guard": "Save Abuse report type",
+          "Cancel": "Cancel"
+        }
+      },
+      "Sacks": {
+        "fieldId": "Id",
+        "fieldTranslations": "Translations",
+        "fieldName": "Name",
+        "Visibility": "Visibility",
+        "Groupofsacks": "Group of Bag",
+        "Created": "Created",
+        "ideas": "Ideas",
+        "fieldAction": "Actions",
+        "addSacks": "add Bag",
+        "createSacks": {
+          "newBag": "New Bag",
+          "name": "Name",
+          "placeholderName": "Enter a name for the new bag",
+          "description": "Extra param description",
+          "placeholderDesc": "Enter information for the new bag",
+          "Visibilidad": "Visibilidad",
+          "Transparent": "Transparent",
+          "visibleToUsers": "Is the bag visible for the users?",
+          "listOfExploration": "The ideas in this bag ¿Are they visible in the list of exploration?",
+          "advancedExploration": "The ideas in this bag ¿Are they visible in the list of advanced exploration?",
+          "Opaque": "Opaque",
+          "Invisible": "Invisible",
+          "Armored": "Armored",
+          "Permissions": "Permissions",
+          "BlockVotes": "Block votes",
+          "BlockComments": "Block comments",
+          "BlockEdition": "Block edition",
+          "HidePending": "Hide pending ideas to be evaluated in the expert area",
+          "HideIdeasInSimilar": "Hide ideas in similar searches",
+          "BagGroup": "Bag group",
+          "Delete": "Delete",
+          "Create": "Create Bag"
+        }
+      },
+      "CSV": {
+        "name": "Name",
+        "description": "Description",
+        "NewMechanism": "New Mechanism?",
+        "fieldAction": "Actions",
+        "download": "Download"
+      },
+      "groupOfBags": {
+        "fieldId": "ID",
+        "fieldTranslations": "Translations",
+        "fieldName": "Name",
+        "bags": "Bags",
+        "problems": "Available in Problems",
+        "contest": "Available in Contests",
+        "outOfContest": "Out of Contest",
+        "position": "Position",
+        "fieldAction": "Actions",
+        "addGroupBags": "Add Bag Group",
+        "create": {
+          "newGroupBag": "Add Bag Group",
+          "name": "Name",
+          "placeholderName": "Enter a name for the bag group",
+          "disProblem": "Available in Problems",
+          "selectProblem": "Select a challenge",
+          "delete": "Delete",
+          "adProblem": "Add Challenge",
+          "availableOutOfContest": "Available out of contests",
+          "AvailableInContests": "Available in contests",
+          "addContest": "Add Contest",
+          "selectContest": "Select a contest",
+          "MinimumNumberOfSelections": "Minimum number of selections",
+          "MaximumNumberOfSelections": "Maximum number of selections",
+          "position": "Position",
+          "save": "Save Changes",
+          "cancel": "Cancel"
+        }
+      },
+      "CreateQuestionnaire": {
+        "NewQuestionsComponent": "Add a new evaluation questionnaire",
+        "title": "Title",
+        "active": "Active",
+        "type": "Type",
+        "save": "Save Changes",
+        "cancel": "Cancel"
+      },
+      "AddQuestions": "Add evaluation questionnaire",
+      "add_new_question": "Add new question",
+      "weight": "Weight",
+      "name": "Name",
+      "create_new_field": "Create new field",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "add_tag": "Add Tag",
+      "add_language": "Add Language",
+      "save_tag": "Save",
+      "cancel_tag": "Cancel",
+      "name_tag": "Name",
+      "color_tag": "Color (#45FF13)",
+      "abbreviation_language": "Abbreviation",
+      "active": "Active",
+      "actions": "Actions",
+      "addOptions": "Add Option for the Question",
+      "delete": "Delete",
+      "abbreviation": "Abbreviation",
+      "city": "City",
+      "karma": {
+        "title": "Edit action points",
+        "name": "Name",
+        "value": "Value",
+        "update": "Update",
+        "cancel": "Cancel"
+      },
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "add_city": "Add City",
+      "country": "Country",
+      "create_city_error": "There was an error creating the city, please try again.",
+      "create_language_error": "There was an error creating the language, please try again.",
+      "create_tag_error": "There was an error creating the tag, please try again."
+    },
+    "Ideation": {
+      "featured_idea": "Featured idea",
+      "most_recent": "Most recent",
+      "description": "",
+      "view_more_ideas": "View more ideas",
+      "create_idea": "Create an idea"
+    },
+    "Ideas": {
+      "filter_status": "Filter by status",
+      "description": "Explore ideas",
+      "openMap": "View Idea Map",
+      "closeMap": "Close Idea Map",
+      "filters": {
+        "others": "others",
+        "language": "by Language",
+        "Category": "by category",
+        "status": "by status",
+        "location": "by location",
+        "contest": "by contest",
+        "tags": "by tags",
+        "24h": "24 hours",
+        "7day": "7 days",
+        "30day": "30 days",
+        "advice": "Sorry, there are no results for your search",
+        "seeMore": "See More",
+        "seeLess": "See Less",
+        "featuredIdea": "Featured Idea",
+        "winningIdea": "Ideas Ganadora",
+        "participatingIdea": "Ideas participantes"
+      },
+      "sort": {
+        "recent": "Order by recent",
+        "most_commented": "Order by more commented",
+        "least_commented": "Order by less commented",
+        "most_viewed": "Order by more viewed",
+        "least_viewed": "Order by less viewed"
+      }
+    },
+    "AbuseReport": {
+      "flashMessage": {
+        "title": "Your idea cannot be published. Please check all required fields!"
+      },
+      "title": "Report as Inappropriate",
+      "description": "Select the type of misuse you have detected and briefly explain why you think it is inappropriate.",
+      "type": "Type",
+      "descType": "Select a type",
+      "reason": "Reason",
+      "send": "Send Report"
+    },
+    "Idea": {
+      "title": "Idea"
+    },
+    "Pagination": {
+      "button": {
+        "first": "First",
+        "prev": "Previous",
+        "next": "Next",
+        "last": "Last"
+      },
+      "show": "Showing",
+      "ideas_of": "of",
+      "of": "of"
+    },
+    "IdeaInfo": {
+      "title": {
+        "title": "Title",
+        "description": "Write the content of the Title",
+        "subtitle": "We recommend you write a descriptive title and not too long."
+      },
+      "body": {
+        "title": "Body",
+        "description": "Write the body content",
+        "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
+      }
+    },
+    "DetailIdea": {
+      "duplicate": "This idea has been marked as duplicate content. Our editors will review your content to see if it really is duplicated.",
+      "createSuccess": "Your idea has been successfully created.",
+      "reportAbuse": "This page has been flagged as inappropriate. Our editors will review its content to see if it should be removed. Learn more"
+    },
+    "CreateIdea": {
+      "flashMessage": {
+        "title": "Your idea cannot be published. Please check all required fields!",
+        "errorImg": "Please choose another image with a correct format!"
+      },
+      "newLanguage": {
+        "title": "Select language to be added",
+        "description": "Selected language will be added to the idea"
+      },
+      "type": {
+        "title": "Idea Type:",
+        "idea": "Idea",
+        "positive": "Positive Experience",
+        "improvable": "Improvable Experience"
+      },    
+      "select_category": "Select category",
+      "send_idea": "Create an idea",
+      "save_draft": "Save Draft",
+      "title": {
+        "title": "Title",
+        "description": "Write the content of the Title",
+        "subtitle": "We recommend you write a descriptive title and not too long."
+      },
+      "body": {
+        "title": "Body",
+        "description": "Write the body content",
+        "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
+      },
+      "addImage": {
+        "title": "Add main image",
+        "description": "Write the body content",
+        "subtitle": "This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png. Max size: 1MB"
+      },
+      "addAttachment": {
+        "title": "Add attachments",
+        "subtitle": "You can add documents that add more value to your idea."
+      },
+      "category": {
+        "title": "Category",
+        "description": "Select a category",
+        "subtitle": "Select the category that best classifies your idea."
+      },
+      "language": {
+        "title": "Language",
+        "description": "Select a language",
+        "subtitle": "Language"
+      },
+      "tags": {
+        "title": "Tags",
+        "description": "Select a tag",
+        "subtitle": "Add keywords, separated by commas, to make it easier to find your idea."
+      },
+      "users": {
+        "title": "Are you sharing this idea on behalf of a group?",
+        "description": "Add authors",
+        "subtitle": "Users added as authors may modify or complete the idea and recite the appropriate attribution"
+      },
+      "advice": {
+        "paraph_1": "The users added as authors will be notified and from that moment they will be able to edit the idea.",
+        "strong": "Important:",
+        "paraph_2": "You can not add new authors once the idea has been published."
+      },
+      "upload_image_error": "There was an error uploading the image, please try again.",
+      "upload_attachments_error": "There was an error uploading the attachments, please try again."
+    },
+    "UpdateIdea": {
+      "attachments": {
+        "title": "Attachment Name",
+        "delete": "¿Delete?"
+      },
+      "newLanguage": {
+        "title": "Select language to be added",
+        "description": "Selected language will be added to the idea"
+      },
+      "flashMessage": {
+        "title": "The action cannot be performed. Please review all required fields!"
+      },
+      "type": {
+        "title": "Idea Type:",
+        "idea": "Idea",
+        "positive": "Positive Experience",
+        "improvable": "Improvable Experience"
+      },  
+      "select_category": "Select category",
+      "send_idea": "Update an idea",
+      "save_draft": "Save Draft",
+      "title": {
+        "title": "Title",
+        "description": "Write the content of the Title",
+        "subtitle": "We recommend you write a descriptive title and not too long."
+      },
+      "body": {
+        "title": "Body",
+        "description": "Write the body content",
+        "subtitle": "Remember that the search engine is oriented by words included in the description of your idea."
+      },
+      "addImage": {
+        "title": "Add main image",
+        "description": "Write the body content",
+        "subtitle": "This image is the first thing that is seen when entering your idea, choose a clear image. Allowed formats: .jpg, .png. Max size: 1MB"
+      },
+      "addAttachment": {
+        "title": "Add attachments",
+        "subtitle": "You can add documents that add more value to your idea."
+      },
+      "category": {
+        "title": "Category",
+        "description": "Select a category",
+        "subtitle": "Select the category that best classifies your idea."
+      },
+      "language": {
+        "title": "Language",
+        "description": "Select a language",
+        "subtitle": "Language"
+      },
+      "tags": {
+        "title": "Tags",
+        "description": "Select a tag",
+        "subtitle": "Add keywords, separated by commas, to make it easier to find your idea."
+      },
+      "users": {
+        "title": "Are you sharing this idea on behalf of a group?",
+        "description": "Add authors",
+        "subtitle": "Users added as authors may modify or complete the idea and recite the appropriate attribution"
+      },
+      "advice": {
+        "paraph_1": "The users added as authors will be notified and from that moment they will be able to edit the idea.",
+        "strong": "Important:",
+        "paraph_2": "You can not add new authors once the idea has been published."
+      },
+      "modalDelete": {
+        "messageDialog": "Are you sure to delete the image?",
+        "textButton": "Confirm"
+      }
+    },
+    "AcceptContribution": {
+      "title_alert": "Steps to add a contribution",
+      "paragraph_1_alert": "Edit some of the fields of your idea, trying to add the suggested content.",
+      "paragraph_2_alert": "When updating your idea, the author of your contribution will be recognized as a contributor to the idea and their comment will be displayed in a highlighted way.",
+      "sugested_contribution": "Sugested Contribution"
+    },
+    "NotFoundPage": {
+      "title": "Not found",
+      "message": "We are sorry the page you are looking for does not exist."
+    },
+    "Unauthorized": {
+      "title": "Unauthorized",
+      "message": "We are sorry, you are unauthorized to see the page you are looking for."
+    },
+    "IdeaDetail": {
+      "viewTranslations":"See translation",
+      "manage": "Manage",
+      "share": "Share",
+      "vote": "Vote Idea",
+      "favorite": "Mark as favorite",
+      "UnMarkFavorite": "Unmark as favorite",
+      "edit": "Edit",
+      "stateEdit": "This idea cannot be edited at this time due to its status.",
+      "stateVote": "This idea cannot be voted on at this time due to its status.",
+      "titleViewSimilarIdea": "Related ideas",
+      "ideaDuplicate": "This idea has been marked as duplicate of",
+      "mainIdea": "This idea has several duplicates",
+      "duplicated": "Report as duplicate",
+      "inappropriate": "Denounce as inappropriate",
+      "contest": "Contest",
+      "type": "Type",
+      "description": "Description",
+      "attachments": "Attachments",
+      "mute-notifications": "Mute notifications",
+      "participate-label": "Participant",
+      "name-attachments": "See Attached"
+    },
+    "IdeaInfoAuthor": {
+      "created-by": "Created by"
+    },
+    "Ideacontributor": {
+      "users": "Contributors"
+    },
+    "IdeaLifeCycle": {
+      "FormatRelativeDate": {
+        "day": "day",
+        "days": "days",
+        "month": "month",
+        "months": "months",
+        "year": "year",
+        "years": "years",
+        "hour": "hour",
+        "hours": "hours",
+        "minute": "minute",
+        "minutes": "minutes",
+        "second": "second",
+        "seconds": "seconds",
+        "tiemeFormat": "{time} {range} ago",
+        "timeFuture": "in {time} {range}"
+      },
+      "created-at-title": "Life cycle state",
+      "created-at-since": "",
+      "created-at-time": " idea marked as"
+    },
+    "IdeaEvaluations": {
+      "button-average-score": "Average score",
+      "title-evaluation-viability": "Viability evaluation",
+      "average_tech_revision": "Average tech score: ",
+      "average_viability_revision": "Average viability score: ",
+      "title-evaluation-technical": "Technical evaluation",
+      "total_score": "Total Score",
+      "invalid_idea": "Invalid idea",
+      "comment": "Comment: ",
+      "no-evaluations": "No evaluations yet"
+    },
+    "IdeaTags": {
+      "tags": "Tags"
+    },
+    "IdeaComment": {
+      "viewTranslations": "See translation",
+      "publicCommentsTitle": "To maintain the high quality of the content, you must log in to leave a comment",
+      "singIn": "Sing In",
+      "FormatRelativeDate": {
+        "day": "day",
+        "days": "days",
+        "month": "month",
+        "months": "months",
+        "year": "year",
+        "years": "years",
+        "hour": "hour",
+        "hours": "hours",
+        "minute": "minute",
+        "minutes": "minutes",
+        "second": "second",
+        "seconds": "seconds",
+        "tiemeFormat": "{time} {range} ago",
+        "timeFuture": "in {time} {range}"
+      },
+      "ErrorCommentState": "This idea cannot be commented on at this time due to its status.",
+      "comment-delete-button": "Delete",
+      "comment-delete-message": "Are you sure you want to delete the comment?",
+      "comment-info-additional": "If you think you can contribute relevant content that increases the value of the idea, try sending a contribution.",
+      "comment-info": "Express your personal opinion here or show support on the idea. You can also ask the author for more information or details that help to better understand the idea.",
+      "comment-placeholder": "My opinion on the idea is....",
+      "comment-send": "Send comment",
+      "comment-title": "Comments",
+      "comment-Expert": "Expert comments",
+      "contribution-info-additional": "Tips for a good contribution: Contribute suggestions for improvement in a clear and concrete way. You can also suggest possible applications of the idea to other areas or sectors.",
+      "contribution-info": "The contribution is a relevant input on the content of the idea to improve it and increase its value. The author of the idea will review your contribution and can validate it so that it is displayed in a prominent way. If accepted, you will receive recognition as a contributor",
+      "contribution-placeholder": "My contribution to the idea is....",
+      "contribution-send": "Send contribution",
+      "contribution-title": "Contributions",
+      "contribution-title-singular": "Contribution ",
+      "accept_contributtion": "Accept the contribution and edit the idea",
+      "reject_contribution": "Ignore conttribution"
+    },
+    "Home": {
+      "IdeaImplantada": "Implemented Idea",
+      "seeIdeas": "See Ideas",
+      "ranking": {
+        "SeccionRanking": "Innovator Ranking",
+        "seeUser": "See All Users"
+      },
+      "counters": {
+        "ideas": "Shared Ideas",
+        "contests": "Launched Contests",
+        "innovators": "Innovators"
+      },
+      "last_ideas_header": "Last Ideas",
+      "featured_ideas_header": "Featured Ideas",
+      "title": "Universe",
+      "description": "<p>Only the minimum of <code>{locale}</code> messages are loaded to render this page.</p><p>These namespaces are available:</p>",
+      "secondary": "See all reports",
+      "video": {
+        "h1": "Welcome to #Innova",
+        "h2": "Welcome to the corporate innovation program of our organization",
+        "h4": "Here you can access all the information on activities in the area as well as reports, events, the startup observatory and participate with your ideas.",
+        "button": "Discover the innovation program"
+      },
+      "horizontalCards": {
+        "title": "What are we doing?",
+        "first": {
+          "title": "Startups",
+          "description": "We have a list of startups with which we can collaborate to revolutionize our sector"
+        },
+        "second": {
+          "title": "Trend Reports",
+          "description": "Check out the reports and get inspired by the latest innovation trends"
+        },
+        "third": {
+          "title": "Intrapreneurship",
+          "description": "We have an intrapreneurship program so you can carry out projects with your colleagues"
+        },
+        "fourth": {
+          "title": "Events",
+          "description": "Consult, train and participate in the most relevant events in our sector"
+        }
+      },
+      "featuredReports": {
+        "title": "Featured Reports",
+        "card": {
+          "title": "Insurtech trends by Finnovating",
+          "description": "Find out how the insurtech sector in Spain is evolving.",
+          "description2": "An analysis of the x-tech sectors in Spain, as well as the evolution and current state of the insurtech sector in Spain, and the main trends and success stories of the sector and the competition.",
+          "button": "Download report",
+          "button2": "See all reports"
+        }
+      },
+      "ideationCommunity": {
+        "title": "Ideation Community",
+        "card": {
+          "titleL": "Share",
+          "titleM": "Make Them Real",
+          "titleR": "Win Prizes",
+          "descriptionL": "We want to hear your ideas on how to improve our sales processes, what new lines of business we could address, on how to improve the experience of our customers and how to make your day to day in the company better and better",
+          "descriptionM": "We want to make your ideas come true. That is why we have designed a life cycle of ideas in which your idea will go through different stages, from the moment it is published until it is carried out or archived",
+          "descriptionR": "We want to make you a participant in the actions that are taken in our company, so by sharing your ideas with us, in addition to being able to see your idea come true, you have the chance to win prizes",
+          "button": "Participate"
+        }
+      },
+      "challenge": {
+        "title": "We have an active challenge where you can share your ideas:",
+        "box": {
+          "boxTitle": "Digital transformation in the sector 2021",
+          "barTitle": "Final",
+          "idea": "Ideas",
+          "button": "See Contest"
+        }
+      },
+      "featuredIdea": "Featured Idea"
+    },
+    "Intrapreneurship": {
+      "title": "Intrapreneurship",
+      "subtitle": "We have an intrapreneurship program so you can meet and carry out projects with your colleagues",
+      "section": {
+        "first": {
+          "title": "Projects 2019",
+          "subtitle": "Learn about the projects our teams are working on this year",
+          "card": {
+            "first": {
+              "title": "New Recruitment",
+              "description": "Adaptation of the recruitment model to recommendations"
+            },
+            "second": {
+              "title": "Dates +",
+              "description": "Monetize the digital data of our clients through the identification of data that per..."
+            },
+            "third": {
+              "title": "Financing Application",
+              "description": "Through this application, those customers who have more than one contracted service can fin..."
+            },
+            "fourth": {
+              "title": "Customer Experience Application",
+              "description": "Through this application, those customers who have more than one contracted service can fin..."
+            }
+          }
+        },
+        "second": {
+          "title": "Proyects 2018 ",
+          "subtitle": "Learn about the projects our teams are working on this year",
+          "card": {
+            "first": {
+              "title": "As a service",
+              "description": "Large companies are APIfication, creating portals for APIs"
+            },
+            "second": {
+              "title": "Virtual agent",
+              "description": "We use AI to service our customers"
+            },
+            "third": {
+              "title": "Loyalty",
+              "description": "Customer loyalty is in our DNA and has been one of our drivers of growth"
+            },
+            "fourth": {
+              "title": "Open Data",
+              "description": "The business world is already openly talking about the value of data"
+            }
+          }
+        }
+      }
+    },
+    "Contest": {
+      "withoutContestActive": "Currently, there are no active contests.",
+      "contest": "Contests",
+      "Filter": "by contest type",
+      "newLanguage": {
+        "title": "Select language to be added",
+        "description": "Selected language will be added to the contest"
+      },
+      "flashMessage": {
+        "title": "Your constest cannot be published. Please check all required fields!"
+      },
+      "create_contest": "Create a contest",
+      "modalDelete": {
+        "messageDialog": "Are you sure to delete the image?",
+        "textButton": "Confirm"
+      },
+      "notificationsSend": "Notifications Sent/To Send",
+      "ideaCounter": "Ideas",
+      "finished": "Finished contest",
+      "next-concurso-ideas": "Soon you will be able to post your ideas",
+      "contest-time-left": "for the contest to start",
+      "button": "Share idea",
+      "lastest-ideas": "No results found",
+      "lastest-ideas-title": "Latest ideas",
+      "winner-idea-title": "Winner idea",
+      "contest-days-left": "days for the contest to start",
+      "active-contest": "Active",
+      "planned-contest": "Planned",
+      "finished-contest": "Finished",
+      "by-contest-type": "By contest type",
+      "start": "Start",
+      "vote": "Vote",
+      "deliberating": "Deliberating",
+      "deliberation": "Deliberation",
+      "end": "End",
+      "days_to_share_ideas": "days to share ideas",
+      "ideas": "Ideas ",
+      "view_contest": "View contest",
+      "private": "Private",
+      "contestStage": {
+        "title": " Contest Phases",
+        "subtitleNext": " for the start of the contest",
+        "subtitleActive": " left for the contest to end",
+        "subtitleFinished": " Contest ended",
+        "minutes": " minutes ",
+        "hours": " hours ",
+        "hour": " hour",
+        "days": " days",
+        "day": " day",
+        "months": " months",
+        "month": " month",
+        "lastest-ideas": "We are sorry, there are no results for your search.",
+        "start": "Start, ",
+        "voting": "Voting, ",
+        "deliberation": "Deliberation, ",
+        "end": "End",
+        "barTitle": {
+          "ended": "Ended",
+          "planned": "Planned",
+          "active": "Start Phase",
+          "vote": "Voting",
+          "deliberating": "Deliberation",
+          "finished": "Finished"
+        }
+      },
+      "FormatRelativeDate": {
+        "day": "day",
+        "days": "days",
+        "month": "month",
+        "months": "months",
+        "year": "year",
+        "years": "years",
+        "hour": "hour",
+        "hours": "hours",
+        "minute": "minute",
+        "minutes": "minutes",
+        "second": "second",
+        "seconds": "seconds",
+        "tiemeFormat": "{time} {range} ago",
+        "timeFuture": "in {time} {range}"
+      },
+      "visibilityStatus": {
+        "button": "Private",
+        "title": "Privacy",
+        "rooms": "Explore rooms"
+      },
+      "title": {
+        "title": "Title"
+      },
+      "description": {
+        "title": "Description",
+        "description": "Add contest description"
+      },
+      "additionalInformation": {
+        "title": "Additional information",
+        "description": "Add additional description"
+      },
+      "room": {
+        "title": "Room",
+        "description": "Choose a room",
+        "subtitle": "Select a room to restrict the contest to users in that room"
+      },
+      "addImage": {
+        "title": "Contest image",
+        "subtitle": "Recommended size 1280px x 450px"
+      },
+      "addLegalBases": {
+        "title": "Legal Bases"
+      },
+      "startDate": {
+        "title": "Start date"
+      },
+      "endDate": {
+        "title": "End date"
+      },
+      "voteDate": {
+        "title": "Vote date",
+        "subtitle": "(optional) In this phase you will not be able to share new ideas or modify the participating ideas. You will only be able to vote on ideas"
+      },
+      "deliberationDate": {
+        "title": "Deliberation Date",
+        "subtitle": "(optional): In this phase you will not be able to share new ideas, nor modify or vote on the participating ideas. During this phase the winners are decided."
+      },
+      "category": {
+        "title": "Category",
+        "description": "Write category name"
+      },
+      "visibility": {
+        "title": "Visibility",
+        "subtitle": "A private contest will only be visible to users who have the access link to the contest.",
+        "public": "Public",
+        "private": "Private"
+      },
+      "privateIdeation": {
+        "true": "Yes",
+        "false": "No",
+        "title": "Private ideation",
+        "subtitle": "The ideas will only be shown to the admin and the owner of the contest, the rest will only see their own ideas"
+      },
+      "save": "Save",
+      "upload_image_error": "There was an error uploading the image, please try again.",
+      "upload_legal_bases_error": "There was an error uploading the legal bases, please try again.",
+      "create_contest_error": "There was an error creating the contest, please try again.",
+      "update_contest_error": "There was an error updating the contest, please try again."
+    },
+    "CreatePermission": {
+      "title": {
+        "title": "Title"
+      },
+      "identifier": {
+        "title": "identifier"
+      },
+      "roles": {
+        "title": "Select roles"
+      },
+      "description": {
+        "role": "Select a role"
+      },
+      "save": "Save",
+      "users": {
+        "description": "Select a user"
+      },
+      "user-permission": {
+        "title": "Select users"
+      }
+    },
+    "UpdatePermission": {
+      "title": {
+        "title": "Title"
+      },
+      "identifier": {
+        "title": "identifier"
+      },
+      "roles": {
+        "title": "Select roles"
+      },
+      "description": {
+        "role": "Select a role"
+      },
+      "save": "Save",
+      "users": {
+        "description": "Select a user"
+      },
+      "user-permission": {
+        "title": "Select users"
+      }
+    },
+    "Permissions": {
+      "permissions": "Permissions",
+      "write_name_identifier_filter": "Write name or indentifier to filter",
+      "permission-delete-message": "Are you sure you want to delete the permission?",
+      "permission-delete-button": "Delete"
+    },
+    "ViewPermission": {
+      "roles": {
+        "name": "Role",
+        "identification": "Identification"
+      },
+      "permission-delete-message": "Are you sure you want to delete the permission?",
+      "permission-delete-button": "Delete",
+      "users": "Users"
+    },
+    "UpdateRole": {
+      "users": {
+        "title": "Users",
+        "subtitle": "Add here the users you want to get the role",
+        "description": "List of users"
+      },
+      "permissions": {
+        "title": "Select permissions",
+        "subtitle": "Add the permissions which you want the users to have",
+        "description": "List of permissions"
+      },
+      "save": "Save"
+    },
+    "ViewRole": {
+      "permission": "Permissions",
+      "user": "Users"
+    },
+    "IndexRole": {
+      "title": "Roles"
+    },
+  
+    "Room": {
+      "withoutExtrafields": {
+        "title": "Without extrafields"
+      },
+      "freeIdeation": {
+        "title": "Ideas outside of contest"
+      },
+      "flashMessage": {
+        "title": "Your room cannot be published. Please check all required fields!"
+      },
+      "newLanguage": {
+        "title": "Select language to be added",
+        "description": "Selected language will be added to the room"
+      },
+      "modalDelete": {
+        "messageDialog": "Are you sure to delete the image?",
+        "textButton": "Confirm"
+      },
+      "title": {
+        "title": "Title"
+      },
+      "description": {
+        "title": "Description",
+        "description": "Description only visible to room members"
+      },
+      "publicDescription": {
+        "title": "Public Description",
+        "description": "Visible description in room list"
+      },
+      "category": {
+        "title": "Category",
+        "description": "Select a category"
+      },
+      "image": {
+        "title": "Room image",
+        "subtitle": "Recommended size 1280px x 450px"
+      },
+      "access": {
+        "title": "Access policy",
+        "direct": "Direct access",
+        "petition": "By request or invitation",
+        "invitation": "By invitation only"
+      },
+      "secret": {
+        "title": "Secret",
+        "true": "Yes",
+        "false": "No"
+      },
+      "save": "Save",
+      "create_room_error": "There was an error creating the room, please try again.",
+      "update_room_error": "There was an error update the room, please try again."
+    },
+    "ViewRoom": {
+      "successJoin": "You are now a member of this room!",
+      "lastest-ideas": "No results found",
+      "room_member_added": "Member has been added",
+      "room_left": "You have left the room",
+      "sidebar": {
+        "ideas": "Ideas ",
+        "users": "Members",
+        "see-all": "See all",
+        "see-less": "See less",
+        "contest": "Contest",
+        "addParticipant": "Add",
+        "addPartitcipantsTitle": "Add participants",
+        "addPartitcipantsSubtitle": "Add participants",
+        "addPartitcipantsDescription": "Here you can add some partticipants to the room but not remove it",
+        "leaveRoom": "Abandonar sala",
+        "requests": "Awaiting requests"
+      },
+      "button": "Share idea",
+      "error_getting_room": "No se ha cargado la sala",
+      "error_update_room": "No se ha podido actualizar la sala"
+    },
+    "RoomList": {
+      "join_room": "Join",
+      "onlyInvited": "By invitation only",
+      "create_room": "Create a room",
+      "room": "Rooms",
+      "Filter": "by access policies",
+      "view_room": "Go to room",
+      "users": " Users",
+      "ideas": " Ideas",
+      "contest": " Contest",
+      "filterOfPolicyAccess": "Por politica de acceso",
+      "requestAccess": "Request Access",
+      "requestAlready": "You have already requested access",
+      "optonsRoomAccess": {
+        "direct": "Acceso directo",
+        "invitation": "Por invitación",
+        "petition": "Por petición"
+      },
+      "roomAccess": {
+        "direct": "If you feel like it you can participate without any wait",
+        "invitation": "You can only participate in this room via invitation",
+        "petition": "You can participate in this room via invitation or requesting access"
+      }
+    },
+    "ChooseActivity": {
+      "room": "Rooms",
+      "choose": "Where do you want to share your idea?",
+      "contest": "Contest",
+      "freeIdeation": "Free ideation",
+      "titleFreeIdeation": "Share your ideas in one of the community categories.",
+      "CardChoose": {
+        "CreateIdea": "Participate"
+      }
+    },
+    "ExpertArea": {
+      "title": "Expert Area",
+      "tag-advance": "Label and advance state",
+      "test": "Test",
+      "review": "Review",
+      "ideas": "ideas",
+      "ideas-in-status": "ideas en estado ",
+      "untested-ideas": "untested ideas",
+      "idea-suggestions": "idea suggestions",
+      "new-ideas": "New ideas",
+      "of-total-ideas-received": "of the total ideas received",
+      "new-comments-on": "New comments on",
+      "new-votes-in": "New votes in",
+      "changed-state": "have changed state",
+      "txtInfoIdea": "Activity of ideas in the last week",
+      "ViewIdeasRepor": "Review",
+      "TextIdeasReport": "suggestions for similar ideas to review",
+      "secctionIdea": "Dynamize your area",
+      "flashMessageExpert": "In this section you can see all the ideas belonging to your area of ​​expertise. It is displayed by creation date but you can use the sort options to filter them."
+    },
+    "ViewUser": {
+      "points": "Your points",
+      "views": "Views",
+      "comments": "Comments",
+      "contributions": "Accepted contributions",
+      "ideas": "Published ideas",
+      "featured": "Featured ideas",
+      "winner": "Winner ideas",
+      "favorite": "Favorites",
+      "vote": "Votes",
+      "room": "Room partitipation",
+      "report": "Report as inappropriate",
+      "reportAbuse": "This page has been flagged as inappropriate. Our editors will review its content to see if it should be removed. Learn more",
+      "tab": {
+        "ideas": "Ideas",
+        "rooms": "Rooms",
+        "favorites": "Favorites",
+        "draft": "Drafts",
+        "followers": "My followers",
+        "following": "Following",
+        "follow": "Followers",
+        "clearFollowing": "No Following to show",
+        "clearFollowers": "No followers to show",
+        "comments": "Comments"
+      },
+      "tags": "Idea tags"
+    },
+    "ListUser": {
+      "filters": {
+        "advice": "Sorry, there are no results for your search",
+        "24h": "24 hours",
+        "7day": "7 days",
+        "30day": "30 days",
+        "innovative": "Show only innovative",
+        "forDate": "By Dates",
+        "forTypeUser": "By User Type"
+      },
+      "SearchUsers": {
+        "users": "Users",
+        "sort": {
+          "createdAt": "Sort by creation date",
+          "withIdeas": "Sort by more ideas",
+          "moreKarma": "Sort by more points",
+          "byName": "Sort by username"
+        }
+      },
+      "karma": "Points",
+      "ideas": "Published ideas: ",
+      "buttonDeleteRoom": "Expel from the room",
+      "buttonMeUserRoom": "Leave room",
+      "confirm": "You are about to remove a user from this room",
+      "member-date": "Member since"
+    },
+    "WidgetNotificationList": {
+      "read_all": "Mark all as read",
+      "see_all": "See all notifications",
+      "notNotification": "You have no new notifications",
+      "TooltipRead": "Mark as read",
+      "TooltipUnRead": "Mark as unread"
+    },
+    "AllNotifications": {
+      "no-notifications": "No Notifications to show",
+      "notifications-title": "Your Notifications"
+    },
+    "Notification": {
+      "active": "Active",
+      "save": "Save",
+      "edit": "Edit",
+      "create_notification": "Create Notification",
+      "create_notification_error": "There was an error creating the notification, please try again.",
+      "notifications": "Notifications",
+      "notification-delete-message": "Are you sure you want to delete the notification?",
+      "notification-delete-button": "Delete",
+      "subject": {
+        "title": "Subject",
+        "description": "Write email subject"
+      },
+      "link": {
+        "title": "Link",
+        "description": "Write link without host"
+      },
+      "text": {
+        "title": "Text in profile",
+        "description": "Write text of the notification"
+      },
+      "email": {
+        "title": "Email",
+        "description": "Write email of the notification"
+      },
+      "name": {
+        "title": "Name",
+        "description": "Write name of the notification"
+      },
+      "diffTime": {
+        "title": "Time to send",
+        "description": "Time to send, in days"
+      },
+      "code": {
+        "title": "Code",
+        "description": "Select notification type"
+      },
+      "query": {
+        "title": "User query",
+        "description": "Select user query type"
+      },
+      "newLanguage": {
+        "title": "Select language to be added",
+        "description": "Selected language will be added to the notification"
+      },
+      "sendDate": {
+        "title": "Send date",
+        "subtitle": "Sending date for one time notifications"
+      },
+      "users": {
+        "title": "Users to be notificated",
+        "description": "Add users",
+        "subtitle": "These will only be taken into account if the query is 'select users'"
+      },
+      "related_with_idea": "Related with the idea",
+      "related_with_contest": "Related with the contest",
+      "related_with_room": "Related with the room",
+      "select_users": "Select users",
+      "all_users": "All users",
+      "is_expert": "Experts",
+      "use_only_once": "Use automatically"
+    },
+    "ListRoomInvitation": {
+      "approve": "Accept",
+      "reject": "Reject",
+      "publishedIdeas": "Published ideas: ",
+      "roomRequests": "Pending requests in ",
+      "FormatRelativeDate": {
+        "day": "day",
+        "days": "days",
+        "month": "month",
+        "months": "months",
+        "year": "year",
+        "years": "years",
+        "hour": "hour",
+        "hours": "hours",
+        "minute": "minute",
+        "minutes": "minutes",
+        "second": "second",
+        "seconds": "seconds",
+        "tiemeFormat": "{time} {range} ago",
+        "timeFuture": "in {time} {range}"
+      }
+    },
+    "CreateEditExtraFields": {
+      "title": "Title",
+      "class": "Class",
+      "optionsDetails": "one,two,three",
+      "placeholder": "Placeholder",
+      "description": "Description",
+      "type": "Type",
+      "options": "Options",
+      "identification": "Identification",
+      "required": "Required",
+      "send": "Send",
+      "edit": "Edit",
+      "delete": "Delete",
+      "create": "Create extra field",
+      "view": "View",
+      "details": "Extra field details",
+      "page-title": "Idea Extra Fields",
+      "id": "id",
+      "createdAt": "Created At ",
+      "updatedAt": "Updated At ",
+      "default": "Options",
+      "hide": "Hide In View",
+      "actions": "Actions"
+    },
+    "AdminCms": {
+      "chooseType": "Select the type",
+      "points": "By Points",
+      "manual": "Manual",
+      "seeUser": "View Users",
+      "translations": "Translations",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "actions": "Actions",
+      "Link": "Link",
+      "tooltipHome": "Home Page",
+      "tooltipCollection": "Collection Page",
+      "tooltipSimple": "Simple Page",
+      "tooltipRepository": "Repository Page",
+      "type": "Type",
+      "YEAH": "YEAH",
+      "pageName": "Page",
+      "Attached": "attachments",
+      "Translations": "Translations",
+      "pageDetails": "Page Details",
+      "ContentDetails": "Content Details",
+      "linkedPage": "Nest element in",
+      "No": "NO",
+      "tooltipDirectory": "Directory Page",
+      "archived": "Archive",
+      "article": "Article",
+      "modal": "Article Modal",
+      "linkPage": "Link",
+      "video": "Video",
+      "add": "Add",
+      "update_btn": "Update",
+      "add_page_btn": "Add Page",
+      "add_page_simple": "Add Page Simple",
+      "add_page_Repository": "Add Page Repository",
+      "add_page_directory": "Add directory page",
+      "add_page_collection": "Add collection page",
+      "add_repository_item_btn": "Add repository item",
+      "select_repository_item_type": "Select Repository Item Type",
+      "add_menu_item_btn": "Add menu item",
+      "menuSelect": "Ideation menu displayed",
+      "emailSelect": "Show It In Mail",
+      "Slug": "Slug",
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDeleteItems": "Are you sure you want to delete this item?",
+      "confrimDelete": "Are you sure you want to delete this page?",
+      "createArt": "Creation date",
+      "updateArt": "Modification date",
+      "imagen": "Imagen",
+      "add_file_btn": "Add file to repository",
+      "update_link_btn": "Update link to repository",
+      "update_file_btn": "Update file to repository",
+      "tag-categories-select": "Select Category",
+      "add_link_btn": "Add link to repository",
+      "add_widget_title": "Widgets",
+      "add_widget_cancel": "Cancel",
+      "select_widget": "Select Widget",
+      "add_widget_btn": "Add Widget",
+      "addFile": "Add File",
+      "addLink": "add link",
+      "addArticle": "Add article",
+      "addModalArticle": "add modal article",
+      "addVideo": "add video",
+      "tooltipIdeation": "Ideation Page",
+      "see": "See",
+      "select_contest_label": "Select Contest",
+      "select_spotlight_label": "Select Featured Ideas",
+      "select_spotlight_max_label": "Select Featured Ideas, max 4",
+      "menu-item-title": "Title",
+      "menu-item-url": "Url",
+      "menu-item-position": "Position",
+      "menu-item-type-select": "Select Menu Item Type",
+      "menu-item-parent-select": "Select Menu Item Parent",
+      "menu-item-type-menu-item": "Menu Item",
+      "menu-item-type-ideation": "Ideation",
+      "menu-item-slug": "Slug",
+      "title": "Title",
+      "body": "Body",
+      "name": "Name",
+      "url": "Url",
+      "position": "position",
+      "max_100_chars": "Max 100 characters",
+      "remove_repository_item_title": "Deleting Repository Item",
+      "remove_repository_item": "Are you sure you want to remove {name}?",
+      "remove_repository_item_cancel": "Cancel",
+      "remove_repository_item_remove": "Remove",
+      "content": "Content",
+      "categories": "Categories",
+      "details": "Details",
+      "featuredIdea": "Featured Idea",
+      "page_directoryAndCollection": {
+        "flashMessage": {
+          "title": "Please review all required fields"
+        },
+        "updateRepository": "Update page Repository",
+        "add_page_simple": "Add Page Simple",
+        "add_link": "Add Link",
+        "add_article": "Add Article",
+        "add_Modal": "Add Modal",
+        "add_video": "Add Video",
+        "addFile": "Add File",
+        "updateFile": "Update File",
+        "update_link": "Update Link",
+        "update_article": "Update Article",
+        "update_Modal": "Update Modal",
+        "update_video": "Update Video",
+        "updatePageSimple": "Update simple page",
+        "updatePageDirectory": "Update Page directory",
+        "updatePageCollection": "Update Page Collection",
+        "menu-item-slug": "Slug",
+        "charactersMax": "It must be a brief explanation (maximum 400 characters) of the content that will be on that page.",
+        "menu-item-title": "Title",
+        "title": "Add directory page",
+        "checkboxMenu": "Ideation menu displayed",
+        "checkboxMenuDesc": "This option will cause the ideation menu (Explore ideas, Contests, Rooms, etc.) to be displayed when you visit this page",
+        "checkboxEmail": "Show it in mail",
+        "addPage": "Save page",
+        "addCategory": "Save Category",
+        "cancel": "Cancel",
+        "menu-item-body": "Body",
+        "menu-item-position": "Position",
+        "categoryTitle": "Category",
+        "tagsTitle": "Tags",
+        "TitleLink": "Crate item Link",
+        "TitleLinkUpdate": "Update item Link",
+        "editItemRepositoryArchive": "Edit Archive",
+        "subtitleTag": "Add keywords, separated by commas, to make it easier to find your item.",
+        "menu-item-image": "Image",
+        "menu-item-archived": "Archive",
+        "subtitleimagen": "Recommended dimensions: 1280x720 (width x height)",
+        "menu-item-NestedElement": "Nest Element in",
+        "titleCollection": "Add Collection Page",
+        "AddItemsArchiveRepository": "Add Item Archive",
+        "titleRepository": "Add Repository Page",
+        "titleCategory": "Add Category in Page",
+        "modalDelete": {
+          "messageDialog": "Are you sure to delete the image?",
+          "textButton": "Confirm"
+        }
+      },
+      "category": {
+        "create_category": "Create Category",
+        "description": "Category"
+      },
+      "page": {
+        "path": "Path: ",
+        "title": "Title: ",
+        "type": "Type: ",
+        "createdAt": "Created At: ",
+        "updatedAt": "Updated At: "
+      }
+    },
+    "AdminExpertArea": {
+      "comment": "Comment: ",
+      "flashMessage": {
+       "title": "You must complete the entire assessment."
+      },
+      "similarIdeas": {
+        "btncancel": "Cancel",
+        "ideasRelated": "Related ideas",
+        "viewIdea": "See idea",
+        "ideaMain": "Main idea of: ",
+        "reportBy": "Reported by ",
+        "ideaDuplicate": "Duplicate idea of: ",
+        "content": "Content: ",
+        "idea": "Ideas",
+        "ManageIdeas": "Manage Similar Ideas",
+        "IsSimilarIdea": "Do you think this idea is similar to another existing one? ",
+        "createArt": "Created on ",
+        "markRelated": "Mark as Related",
+        "UnmarkRelated": "Unmark as Related",
+        "markPrincipal": "Mark as Principal",
+        "UnmarkPrincipal": "Unmark as Principal",
+        "DiscardSuggestion": "Discard Suggestion",
+        "MarkAsRelated": "Mark as Related",
+        "descRelated": " indicates that the suggested idea is thematically similar to the evaluated idea. Both will be displayed as related ideas in the view of ideas.",
+        "descDiscard": " removes the idea from the list of similar ideas because it is considered to have its own value and is not related.",
+        "MarkAsPrimary": "Mark as Principal",
+        "descPrimary": " indicates that the idea being evaluated is a duplicate of the suggested idea and will be marked as such. The suggested idea will be displayed as the principal idea.",
+        "btnConfrim": "Confirm and close the window"
+      },
+      "user": "Users",
+      "Votes": "Votes",
+      "Comments": "Comments",
+      "State": "Status",
+      "Authors": "Authors",
+      "Content": "Content",
+      "viewIdea": "See idea",
+      "category": "Category",
+      "general": "General",
+      "viability_revision": "Viability Rev.",
+      "tech_revision": "Tech Rev.",
+      "comment_historic": "Commentary Historic",
+      "historic": "Historic",
+      "revisions": "Revisions",
+      "modify": "Modify",
+      "save": "Revise",
+      "revision_added": "Revision added",
+      "no_active_form": "No active forms",
+      "experts_have_review": "experts have revised this idea",
+      "experts_have_review_invalid": "experts have marked this idea as invalid",
+      "expert_has_review": "expert has revised this idea",
+      "expert_has_review_invalid": "expert has marked this idea as invalid",
+      "average_viability_revision": "Average viability score",
+      "average_tech_revision": "Average tech score",
+      "all_revisions": "All Revisions",
+      "invalid_idea": "Invalid idea",
+      "total_score": "Total Score",
+      "answers": "Answers",
+      "status": "Status",
+      "general_module": {
+        "titleROI": "Return on Investment (ROI, €)",
+        "DecROI": "Enter the estimated or real economic value (€) that the idea would generate",
+        "description-Categories": "You can change the category of the idea",
+        "description-status": "Evolve the idea in its life cycle",
+        "comment": "Add a comment",
+        "placeholderComment": "Write your comment here...",
+        "descriptionComment": "Add a comment to your status change assessment. Comments in the initial status of Received will not be recorded, it is It is necessary to evolve the status of the contribution to include a comment.",
+        "tags": "Tags",
+        "Tag": "Tag",
+        "tagDesc": "You can add a tag to the idea",
+        "descriptionTags": "Press enter after adding",
+        "subtitleTags": "Add keywords, separated by commas, to make it easier to find your idea.",
+        "extrafield": "Test idea extra field"
+      },
+      "viabilityTab": {
+        "Comments": "Comments",
+        "placeholderComment": "Write your comment here...",
+        "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
+      },
+      "techTab": {
+        "Comments": "Comments",
+        "placeholderComment": "Write your comment here...",
+        "descriptionComment": "Add your comment about the feasibility of the idea. It will only be visible by other experts"
+      },
+      "commentHistoric": {
+        "commentsExpert": "State change comment",
+        "commentsUser": "Comment the Users",
+        "Comments": "New comment",
+        "placeholderComment": "Write your comment here...",
+        "descriptionComment": "Comment visible by all users who can see the idea",
+        "save": "New comment"
+      },
+      "historicTab": {
+        "FormatRelativeDate": {
+          "day": "day",
+          "days": "days",
+          "month": "month",
+          "months": "months",
+          "year": "year",
+          "years": "years",
+          "hour": "hour",
+          "hours": "hours",
+          "minute": "minute",
+          "minutes": "minutes",
+          "second": "second",
+          "seconds": "seconds",
+          "tiemeFormat": "{time} {range} ago",
+          "timeFuture": "in {time} {range}"
+        },
+        "time1": "1 day ago",
+        "time2": "day ago",
+        "title": "History of idea management",
+        "historicCategory": "Historical categories",
+        "historicategoryChange": "The idea was changed to the category",
+        "descripciónCategory": "The idea was created by the author within the category",
+        "by": "by ",
+        "titleStatus": "Historical lifecycle state changes",
+        "descripciónStatus": "The idea was marked as",
+        "descripCreate": "The idea was created and the status was assigned"
+      },
+      "grid": {
+        "title": "Title",
+        "ideasSimilares": "Manage Similar Ideas",
+        "btnFilter": "Suggested as similar",
+        "category": "Category",
+        "status": "Status",
+        "createdAt": "Created date",
+        "evaluated": "Evaluated",
+        "contest": "Contest",
+        "Room": "Room",
+        "updatedAt": "Last modification",
+        "actions": "Actions",
+        "evaluate": "Evaluate",
+        "createdBy": "Created By",
+        "room": {
+          "title": "Name",
+          "AccessPolicy": "Access Policy",
+          "members": "Members",
+          "ideas": "Ideas ",
+          "contest": "Contest",
+          "secret": "Secret",
+          "IdeasOfContes": "Ideas outside of contest",
+          "actions": "Actions",
+          "view": "View",
+          "edit": "Edit",
+          "delete": "Delete",
+          "INVITATION": "BY INVITATION ONLY",
+          "DIRECT": "DIRECT ACCESS",
+          "PETITION": "BY REQUEST OR INVITATION",
+          "not": "NO",
+          "yes": "YEAH",
+          "room": "Rooms",
+          "userSolict": "User making the request",
+          "managed": "Managed",
+          "createdAt": "Created At ",
+          "accept": "Accept",
+          "deny": "deny",
+          "createRoom": "Create Room"
+        }
+      }
+    },
+    "Cms": {
+      "FilterCategory": "Filter by category",
+      "FilterTags": "Filter by Tags",
+      "FilterType": "Filter by Type",
+      "search": "Search",
+      "searchPlaceh": "Search by term",
+      "sortRelevance": "Sort by relevance",
+      "sortRecent": "Sort by most recent",
+      "sortOldest": "Sort by oldest",
+      "sort": "Sort by",
+      "ATTACHMENT": "Attachment",
+      "LINK": "Link",
+      "open_link": "Open Link",
+      "download": "Download",
+      "published_at": "Published at",
+      "page": "Page",
+      "of": "of",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "Admin": {
+      "role": "Rol",
+      "category": "Category",
+      "ideas": {
+        "ideas": "Ideas",
+        "published": "Published",
+        "draft": "Draft Ideas",
+        "deleted": "Deleted Ideas",
+        "promising": "Promising Ideas"
+      },
+      "users": {
+        "users": "Users",
+        "total": "Total users",
+        "confirmed": "Confirmed users",
+        "no_confirmed": "Unconfirmed users",
+        "anonymous": "Anonimized users",
+        "blocked": "Blocked users",
+        "special": "Users with special roles"
+      },
+      "comments": {
+        "comments": "Comments",
+        "total": "Total comments",
+        "contribute": "Contribution comments",
+        "commentIdea": "Comments in ideas"
+      },
+      "reported": {
+        "reported": "Reported content",
+        "pending": "Reported content pending review",
+        "reviewed": "Reported content reviewed",
+        "duplicated": "Reported ideas as duplicated"
+      },
+      "cms": {
+        "cms": "Content Management System (CMS)",
+        "pages": "Pages",
+        "menu_item": "Menu items",
+        "footer_item": "Footer items"
+      }
+    },
+    "AdminComments": {
+      "idea": "Idea",
+      "user": "Comment Creator",
+      "isContribution": "Contribution",
+      "actions": "Actions",
+      "Delete": "Delete",
+      "Comment": "Comment"
+    },
+    "AdminUsers": {
+      "updatedAt": "Last modification",
+      "createdAt": "Created date",
+      "edit": "Edit",
+      "save": "Save changes",
+      "dialogTitle": "Are you sure you want to perform this action?",
+      "block": "Block",
+      "unblock": "Unblock",
+      "anonymize": "Anonymize",
+      "unanonymize": "Remove anonymization",
+      "reward": "Reward",
+      "penalize": "Penalize",
+      "id": "Id",
+      "avatar": "Profile image",
+      "email": "Email",
+      "name": "Name",
+      "firstLastName": "First lastname",
+      "secondLastName": "Second lastname",
+      "ideas": "Ideas",
+      "username": "Username",
+      "actions": "Actions",
+      "comments": "Comments",
+      "details": "Details",
+      "karma": "Karma",
+      "activation_link": "Activation link",
+      "titleVerified": "verified",
+      "verified": "Email already verified",
+      "view": "View",
+      "role": "Role",
+      "category": "Category",
+      "expert_of": "Expert of",
+      "Contest": "Contests",
+      "ModalMass": {
+        "btn": "Mass Actions",
+        "addRoom": "Add selected users to a room",
+        "delRoom": "Remove selected users from a room",
+        "titleAdd": "Choose a room to add selected users to",
+        "TitleDel": "Choose a room to remove selected users from",
+        "cancel": "Cancel",
+        "save": "Save"
+      }
+    },
+    "ActivateUser": {
+      "error_message": "Please check if your email has already been verified or try again later",
+      "account_verified_message": "Your email has been successfully verified and validated!",
+      "go_to_login": "Go to login",
+      "successfully_activated": "Email address verified",
+      "error_activating": "Something has happened while verifying your email address"
+    },
+    "ModalReportDuplicateIdea": {
+      "title": "Report as Duplicate Content",
+      "subTitle": "Tell us the main idea",
+      "selectIdeas": "Select one of the suggested ideas:",
+      "send": "Send"
+    },
+    "UserInfo": {
+      "member-date": "Member since",
+      "tooltipAdd": "Follow",
+      "tooltipDel": "Stop following"
+    },
+    "AdminIdeas": {
+      "id": "Id",
+      "title": "Title",
+      "name": "Name",
+      "size": "Size",
+      "type": "Type",
+      "createdBy": "Created By",
+      "state": "Life cycle state",
+      "category": "Category",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At",
+      "details": "Details",
+      "content": "Content",
+      "attachment": "Attachments",
+      "edit": "Edit",
+      "save": "Save changes",
+      "feature": "Featured",
+      "modalMass": {
+        "btn": "Mass Actions",
+        "menuStatus": "Change Status",
+        "menuCategory": "Change Category",
+        "menuRoom": "Add to Room",
+        "menuExpRoom": "Extract from Room",
+        "menuTag": "Add Tag",
+        "menuExpTag": "Remove Tag",
+        "menuContest": "Add to Contest",
+        "menuExpContest": "Remove from Contest",
+        "delete": "Delete",
+        "dialogTitle": "Are you sure you want to perform this action?",
+        "status": "Status",
+        "cancel": "Cancel",
+        "Save": "Save",
+        "category": "Category",
+        "room": "Rooms",
+        "tags": "Tags",
+        "contest": "Contest"
+      },
+      "viewRoom": {
+        "details": "Details",
+        "content": "Content",
+        "attachment": "Attachments",
+        "roomDetail": "ROOM DETAILS",
+        "Translations": "Translations",
+        "title": "Name",
+        "AccessPolicy": "Access Policy",
+        "members": "Members",
+        "ideas": "Ideas ",
+        "categories": "Categories",
+        "contest": "Contest",
+        "secret": "Secret",
+        "INVITATION": "BY INVITATION ONLY",
+        "DIRECT": "DIRECT ACCESS",
+        "PETITION": "BY REQUEST OR INVITATION",
+        "not": "NO",
+        "yes": "YEAH",
+        "imagen": "Imagen",
+        "descriptionPublic": "Public Description",
+        "description": "Description",
+        "createArt": "Creation date",
+        "updateArt": "Modification date",
+        "leaveTheRoom": "Expel idea from room",
+        "delete": "Delete",
+        "nameUser": "Username",
+        "category": "Category",
+        "deleteuser": "Expel user from the room",
+        "confirm": "Are you sure to perform this action?",
+        "editRoom": "Edit Room",
+        "deleteRoom": "Delete Room"
+      }
+    },
+    "AdminCategories": {
+      "flashMessage": {
+        "title": "The action cannot be performed. Please review all required fields!"
+      },
+      "name": "Name",
+      "edit": "Edit",
+      "add": "Add",
+      "save": "Save",
+      "title": "Category",
+      "color": "Color",
+      "contest_exclusive": "Contest exclusive",
+      "image": "Image",
+      "room_exclusive": "Room exclusive",
+      "selectable": "Selectable",
+      "ideas": "Ideas",
+      "view": "View"
+    },
+  
+    "AdminStatus": {
+      "flashMessage": {
+        "title": "The action cannot be performed. Please review all required fields!"
+      },
+      "hideIdeas": "Hide ideas",
+      "notification": "Notification",
+      "titleNotifications": "Notification",
+      "infoNotifications": "%title: Idea Name; %secondTitle: Previous State Name; %comment: Expert Comment; %id: Idea ID; %icon: icon url; %user: Name User",
+      "active": "Active",
+      "edit": "Edit",
+      "add": "Add",
+      "save": "Save",
+      "title": "Status",
+      "image": "Image",
+      "ideas": "Ideas",
+      "name": "Name",
+      "order": "Order",
+      "vote": "Vote",
+      "comment": "Comment",
+      "contribute": "Contribute",
+      "actions": "Actions",
+      "CycleGroup": "Life cycle group",
+      "delete": "Delete",
+      "view": "View",
+      "cancel": "Cancel",
+      "createStatus": "Create Status",
+      "EditStatus": "Update Status",
+      "permissions": "Permissions",
+      "detailsImage": "A 60 x 60 pixel image is recommended",
+      "details": "Details",
+      "detailsStatus": "Details Status",
+      "update": "Update",
+      "modalDelete": {
+        "messageDialog": "Are you sure to delete the image?",
+        "textButton": "Confirm"
+      }
+    },
+  
+    "FormatRelativeDate": {
+      "day": "day",
+      "days": "days",
+      "month": "month",
+      "months": "months",
+      "year": "year",
+      "years": "years",
+      "hour": "hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "second": "second",
+      "seconds": "seconds",
+      "tiemeFormat": "{time} {range} ago",
+      "timeFuture": "in {time} {range}"
+    }
+  }
+  

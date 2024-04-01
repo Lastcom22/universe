@@ -119,7 +119,7 @@ const MainLayout = ({
           elevation={0}
           className={`${lineHeader ? 'border-b-2 border-headerLine' : ''} bg-header`}
           classes={{ root: 'z-40' }}
-          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '' : 'cover' }}
+          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '540px' : 'cover' }}
         >
           <Toolbar sx={{ p: '10px' }}>
             <Header empty={empty} settings={settings} />

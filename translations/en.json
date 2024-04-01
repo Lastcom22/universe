@@ -880,6 +880,12 @@
       "title": "Select language to be added",
       "description": "Selected language will be added to the idea"
     },
+    "type": {
+      "title": "Idea Type:",
+      "idea": "Idea",
+      "positive": "Positive Experience",
+      "improvable": "Improvable Experience"
+    },    
     "select_category": "Select category",
     "send_idea": "Create an idea",
     "save_draft": "Save Draft",
@@ -943,6 +949,12 @@
     "flashMessage": {
       "title": "The action cannot be performed. Please review all required fields!"
     },
+    "type": {
+      "title": "Idea Type:",
+      "idea": "Idea",
+      "positive": "Positive Experience",
+      "improvable": "Improvable Experience"
+    },  
     "select_category": "Select category",
     "send_idea": "Update an idea",
     "save_draft": "Save Draft",

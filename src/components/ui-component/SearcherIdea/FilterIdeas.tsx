@@ -225,7 +225,7 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
 
   return (
     <div>
-      <div className={`${cmsDisabled ? 'sm:mt-[-145px] max-sm:mt-[-55px]': 'mt-[-68px]'} w-full`} style={{color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF')}}>
+      <div className={`${cmsDisabled ? 'sm:mt-[-145px] max-sm:mt-[-43px]': 'sm:mt-[-68px] max-sm:mt-[-43px]'} w-full`} style={{color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF')}}>
         <div className={`inset-x-0 ${cmsDisabled ? 'z-50': 'z-10'} sm:fixed md:fixed`}>
           <div className={`relative flex flex-wrap text-xs sm:justify-center ${cmsDisabled ? '' : 'sm:bg-neutral-200 py-4 p-2'} lg:mt-0 lg:gap-3 max-sm:py-4 `}>
             {multilanguage && (

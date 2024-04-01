@@ -201,6 +201,7 @@ model Idea {
   totalViews        Int                 @default(0)
   isPromising       Boolean             @default(false)
   state             IdeaState           @default(DRAFT)
+  type              IdeaType            @default(IDEA)
   totalVotes        Int                 @default(0)
   languageId        String
   attachments       AttachmentIdea[]
@@ -814,6 +815,12 @@ enum IdeaState {
   PUBLISHED
   DRAFT
   DELETED
+}
+
+enum IdeaType {
+  IDEA
+  POSITIVE
+  IMPROVABLE
 }
 
 enum RoomAccess {

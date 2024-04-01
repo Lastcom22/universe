@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { IdeaState, RoleName } from '@prisma/client';
+import { IdeaState, IdeaType, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
 
@@ -735,6 +735,7 @@ export const ideasRouter = createTRPCRouter({
   create: protectedProcedure
     .input(
       z.object({
+        type: z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]),
         categoryId: z.string(),
         languageId: z.string(),
         contestId: z.string().optional(),
@@ -1013,6 +1014,7 @@ export const ideasRouter = createTRPCRouter({
       z.object({
         id: z.string(),
         categoryId: z.string(),
+        type: z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]),
         languageId: z.string(),
         tags: z.array(z.string()),
         authors: z.array(z.string()),
@@ -1134,6 +1136,7 @@ export const ideasRouter = createTRPCRouter({
 
         const ideaUpdated = await tx.idea.update({
           data: {
+            type: data.type ?? 'IDEA',
             categoryId: categoryId,
             languageId: languageId,
             state: data.state,
