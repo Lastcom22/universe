@@ -17,7 +17,7 @@ const AddItemsArticle = ({id}: {id: string}) => {
 export default AddItemsArticle;
 AddItemsArticle.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AddItemsArticle.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='addItem' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

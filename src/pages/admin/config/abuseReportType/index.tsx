@@ -161,7 +161,7 @@ export default app;
 app.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 app.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

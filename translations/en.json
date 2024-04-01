@@ -117,6 +117,38 @@
       }
     }
   },
+  "PlatformTitle": {
+    "/ideas": "Ideas",
+    "/contests": "Contests",
+    "/users": "Users",
+    "/rooms": "Rooms",
+    "admin": {
+        "admin": "Home",
+        "users": "Users",
+        "ideas": "Ideas",
+        "category": "Categories",
+        "status": "Status",
+        "comments": "Comments",
+        "expertArea": "Expert Area",
+        "paginas": "Pages",
+        "cms": "CMS",
+        "menu": "Menu",
+        "createPage": "Create Page",
+        "addItem": "Create Item",
+        "widgets": "Widgets",
+        "updatePage": "Update Page",
+        "pagina": "Page",
+        "updateItems": "Update Item",
+        "items": "Items",
+        "footer": "Footer Items",
+        "rooms": "Rooms",
+        "room": "Room",
+        "requestAccess": "Access Requests",
+        "settings": "Settings",
+        "notifications": "Notifications",
+        "areaAdmin": "Admin Area"
+    }
+},
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",
     "rate_our_software": "Rate our software at"

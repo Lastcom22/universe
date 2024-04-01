@@ -44,7 +44,7 @@ export default UpdatePage;
 UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 UpdatePage.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='updatePage' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );

@@ -15,7 +15,7 @@ function Page({ KarmaPoints }: { KarmaPoints: Karma }) {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-    return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+    return <Layout namePage='settings' variant={LAYOUT.cms}>{page}</Layout>;
 };
 
 Page.messages = ['AdminConfig', ...Layout.messages];

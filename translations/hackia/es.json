@@ -119,7 +119,38 @@
         }
       }
     },
-  
+    "PlatformTitle": {
+      "/ideas": "Ideas",
+      "/contests": "Concursos",
+      "/users": "Usuarios",
+      "/rooms": "Salas",
+      "admin": {
+        "admin": "Home",
+        "users": "Usuarios",
+        "ideas": "Ideas",
+        "category": "Área Compañías",
+        "status": "Estados",
+        "comments": "Comentarios",
+        "expertArea": "Area de embajadores",
+        "paginas": "Páginas",
+        "cms":"CMS",
+        "menu": "Menu",
+        "createPage": "Crear Página",
+        "addItem": "Crear Elemento",
+        "widgets": "Widgets",
+        "updatePage": "Actualizar Página",
+        "pagina": "Página",
+        "updateItems": "Actualizar Elemento",
+        "items": "Elemento",
+        "footer": "Elementos del pie de página",
+        "rooms": "Salas",
+        "room": "Sala",
+        "requestAccess":"Solicitudes de acceso",
+        "settings": "Ajustes",
+        "notifications": "Notificaciones",
+        "areaAdmin": "Area de administración"
+      }
+    },
     "Footer": {
       "copyright": "Copyright © 2023. All Rights Reserved.",
       "rate_our_software": "Evalúa nuestro software en"
@@ -182,15 +213,15 @@
         "hub": "Ideas Hub"
       },
       "cms": {
-        "FilterCategory": "Filtrar por categoría",
+        "FilterCategory": "Filtrar área compañía",
         "FilterTags": "Filtrar por Etiquetas",
         "logo": "Comunidad de Innovación",
         "users": "Usuarios",
         "ideas": "Ideas",
         "room": "Salas",
-        "categories": "Categorias",
+        "categories": "Área Compañía",
         "comments": "Comentarios",
-        "expert-area": "Área de Expertos",
+        "expert-area": "Área de Embajadores",
         "cms": "Cms",
         "cms-menu": "Elementos del menú",
         "config": "Configuración",
@@ -518,7 +549,7 @@
       "filters": {
         "others": "otros",
         "language": "por Idioma",
-        "Category": "por categoría",
+        "Category": "por área compañía",
         "status": "por estado",
         "location": "por ubicación",
         "contest": "por concurso",
@@ -593,7 +624,7 @@
         "title": "Selecciona el idioma a añadir",
         "description": "El idioma seleccionado será añadido a la idea"
       },
-      "select_category": "Selecciona una categoria",
+      "select_category": "Selecciona una Área Compañía",
       "send_idea": "Crear una idea",
       "save_draft": "Guardar borrador",
       "title": {
@@ -616,9 +647,9 @@
         "subtitle": "Puedes añadir documentos que aporten más valor a tu idea."
       },
       "category": {
-        "title": "Categoría",
-        "description": "Seleccione una categoria",
-        "subtitle": "Selecciona la categoría que mejor clasifique tu idea."
+        "title": "Área Compañía",
+        "description": "Seleccione una Área Compañía",
+        "subtitle": "Selecciona la Área Compañía que mejor clasifique tu idea."
       },
       "language": {
         "title": "Idioma",
@@ -655,7 +686,7 @@
       "flashMessage": {
         "title": "Por favor revise todos los campos requeridos!"
       },
-      "select_category": "Selecciona una categoria",
+      "select_category": "Selecciona una Área Compañía",
       "send_idea": "Crear una idea",
       "save_draft": "Guardar borrador",
       "title": {
@@ -678,9 +709,9 @@
         "subtitle": "Puedes añadir documentos que aporten más valor a tu idea."
       },
       "category": {
-        "title": "Categoría",
-        "description": "Seleccione una categoria",
-        "subtitle": "Selecciona la categoría que mejor clasifique tu idea."
+        "title": "Área Compañía",
+        "description": "Seleccione una Área Compañía",
+        "subtitle": "Selecciona la Área Compañía que mejor clasifique tu idea."
       },
       "language": {
         "title": "Idioma",
@@ -837,18 +868,18 @@
         "contest": "Concursos",
         "room": "Salas",
         "others": "otros",
-        "category": "Categorías",
+        "category": "Área Compañías",
         "tooltipCard1": "En el periodo seleccionado",
         "titleCard2": "Concursos activos ",
         "tooltip2": "Con ideas en el periodo seleccionado",
-        "titleCard3": "Categorías activas ",
+        "titleCard3": "Área Compañías activas ",
         "titleCard4": "Sacos activos ",
         "titlesCard5": "Ideas fuera de actividades ",
         "tooltip3": "Creadas fuera de concursos y salas",
         "autocompletlabel": "Ver reporte sobre una actividad de innovación",
         "flashMessage": "Por favor, selecciona una actividad de innovación",
         "roomIdeas": "Ideas en la Sala",
-        "ideasRCategory": "Ideas por categorías",
+        "ideasRCategory": "Ideas área compañías",
         "usersRoom": "Usuarios más participativos",
         "user": "Usuario",
         "karma": "Puntos",
@@ -858,7 +889,7 @@
         "View": "Ver",
         "ideasInBags": "Ideas en el saco",
         "ideasInContest": "Ideas en el concurso",
-        "ideasCategory": "Ideas por categorías",
+        "ideasCategory": "Ideas por área compañías",
         "donnut1": "Sin ideas, votos o comentarios",
         "donnut2": "Con sólo votos y/o comentarios",
         "donnut3": "Con ideas",
@@ -873,7 +904,7 @@
         "ideasOut": "Ideas fuera de otras actividades"
       },
       "FunnelInnovation": {
-        "categories": "Categorias",
+        "categories": "Área Compañía",
         "descArrowTime": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.",
         "averageTimeInplanted": "Tiempo Promedio: ",
         "ActivitySummary": "Resumen de actividad",
@@ -897,7 +928,7 @@
         "ExitStage": "Etapa de salida",
         "future": "A futuro",
         "Archived": "Archivada",
-        "Expert": "Expertos",
+        "Expert": "Embajadores",
         "desExpert": "Revisa la actividad y carga de trabajo de los embajadores.",
         "tabName": "Nombre",
         "tabArea": "Su área está compuesta por",
@@ -1326,8 +1357,8 @@
         "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas, ni modificar ni votar las ideas participantes. Durante esta fase se deciden los ganadores."
       },
       "category": {
-        "title": "Categoría",
-        "description": "Escribe el nombre de la categoría"
+        "title": "Área Compañía",
+        "description": "Escribe el nombre de la Área Compañía"
       },
       "visibility": {
         "title": "Visibilidad",
@@ -1454,7 +1485,7 @@
         "description": "Descripción visible en los listados de salas"
       },
       "category": {
-        "title": "Categoría",
+        "title": "Área Compañía",
         "description": "Selecciona una categoria"
       },
       "image": {
@@ -1533,7 +1564,7 @@
       }
     },
     "ExpertArea": {
-      "title": "Área de Experto",
+      "title": "Área de Embajador",
       "tag-advance": "Etiquetar y avanzar de estado",
       "test": "Evaluar",
       "review": "Revisar",
@@ -1675,7 +1706,7 @@
       "related_with_room": "Relacionados con la sala",
       "select_users": "Seleccionar usuarios",
       "all_users": "Todos los usuarios",
-      "is_expert": "Expertos",
+      "is_expert": "Embajadores",
       "use_only_once": "Utilizar automaticamente"
     },
     "ListRoomInvitation": {
@@ -1914,7 +1945,7 @@
       "Authors": "Autores",
       "Content": "Contenido",
       "viewIdea": "Ver idea",
-      "category": "Categoría",
+      "category": "Área Compañía",
       "general": "General",
       "viability_revision": "Eval. Viabilidad",
       "tech_revision": "Eval. Técnica",
@@ -1939,7 +1970,7 @@
       "general_module": {
         "titleROI": "Retorno de la Inversión (ROI, €)",
         "DecROI": "Ingresa el valor económico estimado o real (€) que generaría la idea",
-        "description-Categories": "Puedes cambiar la categoría de la idea",
+        "description-Categories": "Puedes cambiar la Área Compañía de la idea",
         "description-status": "Haz evolucionar la idea en su ciclo de vida",
         "comment": "Añade un comentario",
         "placeholderComment": "Escriba aqui su comentario...",
@@ -1988,9 +2019,9 @@
         },
         "time2": "dia",
         "title": "Histórico de gestión de la idea",
-        "historicCategory": "Histórico categorías",
-        "historicategoryChange": "La idea se cambió a la categoría",
-        "descripciónCategory": "La idea fue creada por el autor dentro de la categoría",
+        "historicCategory": "Histórico Área Compañías",
+        "historicategoryChange": "La idea se cambió a la Área Compañía",
+        "descripciónCategory": "La idea fue creada por el autor dentro de la Área Compañía",
         "by": "por ",
         "titleStatus": "Histórico cambios de estado del ciclo de vida",
         "descripciónStatus": "La idea fue marcada como",
@@ -1998,7 +2029,7 @@
       },
       "grid": {
         "title": "Título",
-        "category": "Categoría",
+        "category": "Área Compañía",
         "ideasSimilares": "Gestionar ideas similares",
         "btnFilter": "Sugeridas como similares",
         "status": "Estado",
@@ -2038,7 +2069,7 @@
       }
     },
     "Cms": {
-      "FilterCategory": "Filtrar por categoría",
+      "FilterCategory": "Filtrar por área compañía",
       "FilterTags": "Filtrar por tags",
       "FilterType": "Filtrar por tipo",
       "search": "Buscar",
@@ -2059,7 +2090,7 @@
     },
     "Admin": {
       "role": "Rol",
-      "category": "Categoria",
+      "category": "Área Compañía",
       "ideas": {
         "ideas": "ideas",
         "published": "Publicadas",
@@ -2165,7 +2196,7 @@
       "size": "Tamaño",
       "type": "Tipo",
       "state": "Estado del ciclo de vida",
-      "category": "Categoria",
+      "category": "Área Compañía",
       "createdAt": "Fecha de creación",
       "updatedAt": "Última modificación",
       "details": "Detalles",
@@ -2177,7 +2208,7 @@
       "modalMass": {
         "btn": "Acciones en masa",
         "menuStatus": "Cambiar de estado",
-        "menuCategory": "Cambiar de categoría",
+        "menuCategory": "Cambiar de Área Compañía",
         "menuRoom": "Añadir a una sala",
         "menuExpRoom": "Extraer de la sala",
         "menuTag": "Añadir pegatina",
@@ -2189,7 +2220,7 @@
         "status": "Estado",
         "cancel": "Cancelar",
         "Save": "Guardar",
-        "category": "Categoria",
+        "category": "Área Compañía",
         "room": "Salas",
         "tags": "Etiquetas",
         "contest": "Concurso"
@@ -2220,7 +2251,7 @@
         "leaveTheRoom": "Expulsar idea de la sala",
         "delete": "Eliminar",
         "nameUser": "Nombre de Usuario",
-        "category": "Categoría",
+        "category": "Área Compañía",
         "deleteuser": "Expulsar usuario de la sala",
         "confirm": "¿Estás seguro de realizar esta acción?",
         "editRoom": "Editar Sala",
@@ -2235,7 +2266,7 @@
       "edit": "Editar",
       "add": "Añadir",
       "save": "Guardar",
-      "title": "Categoria",
+      "title": "Área Compañía",
       "color": "Color",
       "contest_exclusive": "Exclusiva para concursos",
       "image": "Imagen",
@@ -2251,7 +2282,7 @@
       "hideIdeas": "Ocultar ideas",
       "notification": "Notificación",
       "titleNotifications": "Notificación",
-      "infoNotifications": " %title: Nombre de la Idea; %secondTitle: Nombre del Estado Anterior; %comment: Comentario del Experto; %id: ID de la Idea; %icon URL del icono; %user: Nombre del usuario",
+      "infoNotifications": " %title: Nombre de la Idea; %secondTitle: Nombre del Estado Anterior; %comment: Comentario del Embajador; %id: ID de la Idea; %icon URL del icono; %user: Nombre del usuario",
       "active": "Activa",
       "edit": "Editar",
       "add": "Agregar",

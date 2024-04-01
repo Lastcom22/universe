@@ -21,7 +21,7 @@ const AdminConfig = () => {
 export default AdminConfig;
 AdminConfig.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 AdminConfig.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

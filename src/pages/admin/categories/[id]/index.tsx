@@ -19,7 +19,7 @@ function Page({ category }: { category: Category }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
+    <Layout namePage='category' variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
       {page}
     </Layout>
   );
