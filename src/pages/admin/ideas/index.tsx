@@ -283,7 +283,7 @@ export default AdminIdeas;
 AdminIdeas.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminIdeas.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='ideas' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

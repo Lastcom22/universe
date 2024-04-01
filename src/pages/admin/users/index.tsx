@@ -172,7 +172,7 @@ export default AdminUsers;
 
 AdminUsers.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='users' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

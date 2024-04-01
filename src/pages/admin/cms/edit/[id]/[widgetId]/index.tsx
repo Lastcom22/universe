@@ -106,7 +106,7 @@ export default EditPage;
 EditPage.messages = ['AdminCms', 'AdminConfig', 'IdeaComponent', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='widgets' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );

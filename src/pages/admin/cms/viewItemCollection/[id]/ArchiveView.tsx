@@ -27,7 +27,7 @@ const ViewItem = ({id, item}: {id: string, item: PagesCollectionItems}) => {
 export default ViewItem;
 ViewItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 ViewItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='items' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 

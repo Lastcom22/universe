@@ -17,7 +17,7 @@ const AddItemsVideo = ({id}: {id: string}) => {
 export default AddItemsVideo;
 AddItemsVideo.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AddItemsVideo.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='addItem' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

@@ -117,7 +117,13 @@ const UpdateIdea = ({
   }, [valuesExtraFromIdeas, ideaExtraFields]);
 
   const categories: SelectInput[] =
-    categoryData?.reduce((acc, item) => {
+    categoryData?.filter((cat) => {
+      if (idea.ideaToContest.length <= 0 && !idea.roomId ) {
+        return !cat.contestExclusive && !cat.roomExclusive;
+      }
+      return true;
+    })
+    .reduce((acc, item) => {
       return [...acc, { value: item.id, text: item.name }];
     }, [] as SelectInput[]) ?? [];
 

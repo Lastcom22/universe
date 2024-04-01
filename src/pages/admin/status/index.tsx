@@ -161,7 +161,7 @@ export default AdminStatus;
 AdminStatus.messages = ['AdminStatus', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminStatus.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

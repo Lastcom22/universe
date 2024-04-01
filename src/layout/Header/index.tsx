@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Box } from '@mui/material';
 import Link from 'next/link';
 import Logo from '@/components/ui-component/Logo';
@@ -21,7 +22,7 @@ const Header = ({ empty, unauthorized, settings }: { empty?: boolean; unauthoriz
     : dynamic(() => import('@/layout/Header/ProfileSection/PublicProfile'));
 
   return (
-    <div className="flex w-full justify-items-center">
+    <div className="flex w-full justify-items-center h-[72px]">
       <div className="header-height m-auto flex w-full max-w-6xl flex-row max-sm:hidden">
         {/* logo */}
         <Box

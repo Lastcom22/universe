@@ -144,7 +144,7 @@ export default CreateMenuItem;
 CreateMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='menu' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );

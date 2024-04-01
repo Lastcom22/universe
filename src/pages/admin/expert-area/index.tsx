@@ -391,7 +391,7 @@ export default AdminExpertArea;
 AdminExpertArea.messages = ['AdminExpertArea', 'FormatRelativeDate', 'Unauthorized', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
+    <Layout namePage='expertArea' variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
       {page}
     </Layout>
   );

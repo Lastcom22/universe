@@ -154,7 +154,7 @@ export default AdminCategories;
 AdminCategories.messages = ['AdminCategories', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminCategories.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='category' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

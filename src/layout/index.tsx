@@ -38,7 +38,7 @@ const getGuard = (guard: string) => {
   return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard;
 };
 
-export default function Layout({ variant = LAYOUT.main, requiredUser = false, children, guard = GUARDS.AUTH }: Props) {
+export default function Layout({ variant = LAYOUT.main, namePage, requiredUser = false, children, guard = GUARDS.AUTH }: Props) {
   const GuardComponent = getGuard(guard);
   const settings = children.props.setting as EdgeConfig;
   const clearHeaderInPage = settings?.cms?.pages_have_a_clean_layout === 'true';
@@ -83,7 +83,7 @@ export default function Layout({ variant = LAYOUT.main, requiredUser = false, ch
     ),
     [LAYOUT.cms]: (
       <GuardComponent>
-        <CmsLayout settings={settings}>
+        <CmsLayout settings={settings} namePage={namePage}>
           {children}
           <CookieConsentComponent />
         </CmsLayout>
@@ -118,4 +118,4 @@ export default function Layout({ variant = LAYOUT.main, requiredUser = false, ch
   return layouts[variant]!;
 }
 
-Layout.messages = ['Header', 'Layout', 'Cookie', 'Analytics', ...MainLayout.messages];
+Layout.messages = ['Header', 'Layout', 'Cookie', 'PlatformTitle', 'Analytics', ...MainLayout.messages];

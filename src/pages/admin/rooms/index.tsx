@@ -219,7 +219,7 @@ export default AdminRooms;
 AdminRooms.messages = ['AdminExpertArea', 'modalDeleteMass', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminRooms.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='rooms' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

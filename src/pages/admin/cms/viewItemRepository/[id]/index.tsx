@@ -21,7 +21,7 @@ export default ViewItemRepository;
 ViewItemRepository.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 ViewItemRepository.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='items' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
