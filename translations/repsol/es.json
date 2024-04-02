@@ -120,18 +120,18 @@
       }
     },
     "PlatformTitle": {
-      "/ideas": "Ideas",
-      "/contests": "Concursos",
+      "/ideas": "Aportaciones",
+      "/contests": "Retos",
       "/users": "Usuarios",
       "/rooms": "Salas",
       "admin": {
         "admin": "Home",
         "users": "Usuarios",
-        "ideas": "Ideas",
+        "ideas": "Aportaciones",
         "category": "Categorías",
         "status": "Estados",
         "comments": "Comentarios",
-        "expertArea": "Area de Expertos",
+        "expertArea": "Área embajadores",
         "paginas": "Páginas",
         "cms":"CMS",
         "menu": "Menu",
@@ -198,30 +198,30 @@
     "Header": {
       "innovacion": "innovacion",
       "menu": {
-        "explore": "Explorar Ideas",
-        "concursos": "Concursos",
+        "explore": "Explorar Aportaciones",
+        "concursos": "Retos",
         "room": "Salas",
         "users": "Usuarios",
         "how-it-works": "¿Cómo funciona?",
-        "share_idea": "Compartir una idea"
+        "share_idea": "Compartir una aportación"
       },
       "withCms": {
         "program": "El Programa",
         "intra": "Intraemprendimiento",
         "projects": "Proyectos",
         "reports": "Informes",
-        "hub": "Ideas Hub"
+        "hub": "Aportaciones Hub"
       },
       "cms": {
         "FilterCategory": "Filtrar por categoría",
         "FilterTags": "Filtrar por Etiquetas",
         "logo": "Comunidad de Innovación",
         "users": "Usuarios",
-        "ideas": "Ideas",
+        "ideas": "Aportaciones",
         "room": "Salas",
         "categories": "Categorias",
         "comments": "Comentarios",
-        "expert-area": "Área de Expertos",
+        "expert-area": "Área embajadores",
         "cms": "Cms",
         "cms-menu": "Elementos del menú",
         "config": "Configuración",
@@ -245,14 +245,14 @@
         "roles": "Roles",
         "permissions": "Permisos",
         "expert-area-forms": "Cuestionarios de evaluación",
-        "ideaExtraField": "Extra Fields de idea",
+        "ideaExtraField": "Extra Fields de aportación",
         "userExtraField": "Extra Fields de usuario"
       },
       "ProfileSection": {
         "login": "Iniciar sesión",
         "register": "Registrarse",
         "admin-area": "Área de administración",
-        "expert-area": "Tu área de experto",
+        "expert-area": "Tu área de embajador",
         "analytics": "Analytics",
         "profile": "Tu perfil",
         "settings": "Ajustes",
@@ -365,7 +365,7 @@
         "fieldComplaints": "Denuncias",
         "fieldAction": "Acciones",
         "comment": "Comentario",
-        "idea": "Idea",
+        "idea": "Aportación",
         "user": "Usuario",
         "DELETE": "Borrado",
         "IGNORED": "Ignorado",
@@ -418,7 +418,7 @@
         "Visibility": "Visibilidad",
         "Groupofsacks": "Grupo de sacos",
         "Created": "Creado",
-        "ideas": "Ideas",
+        "ideas": "Aportaciones",
         "fieldAction": "Acciones",
         "addSacks": "Añadir Sacos",
         "createSacks": {
@@ -430,8 +430,8 @@
           "Visibilidad": "Visibilidad",
           "Transparent": "Transparente",
           "visibleToUsers": "¿El saco es visible para los usuarios?",
-          "listOfExploration": "¿Las ideas en este saco son visibles en la lista de exploración?",
-          "advancedExploration": "¿Las ideas en este saco son visibles en la lista de exploración avanzada?",
+          "listOfExploration": "¿Las aportaciones en este saco son visibles en la lista de exploración?",
+          "advancedExploration": "¿Las aportaciones en este saco son visibles en la lista de exploración avanzada?",
           "Opaque": "Opaco",
           "Invisible": "Invisible",
           "Armored": "Blindados",
@@ -439,8 +439,8 @@
           "BlockVotes": "Bloquear votos",
           "BlockComments": "Bloquear comentarios",
           "BlockEdition": "Bloquear edición",
-          "HidePending": "Ocultar ideas pendientes por evaluar en el área de expertos",
-          "HideIdeasInSimilar": "Ocultar ideas en búsquedas similares",
+          "HidePending": "Ocultar aportaciones pendientes por evaluar en el área embajadores",
+          "HideIdeasInSimilar": "Ocultar aportaciones en búsquedas similares",
           "BagGroup": "Grupo de sacos",
           "Delete": "Eliminar",
           "Create": "Crear Saco"
@@ -459,8 +459,8 @@
         "fieldName": "Nombre",
         "bags": "Sacos",
         "problems": "Disponible en los problemas",
-        "contest": "Disponible en los concursos",
-        "outOfContest": "fuera de concurso",
+        "contest": "Disponible en los retos",
+        "outOfContest": "fuera de reto",
         "position": "Posición",
         "fieldAction": "Acciones",
         "addGroupBags": "Añadir Grupo de Sacos",
@@ -472,10 +472,10 @@
           "selectProblem": "Seleccione un reto",
           "delete": "Eliminar",
           "adProblem": "Añadir reto",
-          "availableOutOfContest": "Disponible fuera de los concursos",
-          "AvailableInContests": "Disponible en los concursos",
-          "addContest": "Añadir Concurso",
-          "selectContest": "Selecciona un concurso",
+          "availableOutOfContest": "Disponible fuera de los retos",
+          "AvailableInContests": "Disponible en los retos",
+          "addContest": "Añadir Reto",
+          "selectContest": "Selecciona un reto",
           "MinimumNumberOfSelections": "Número mínimo de selecciones",
           "MaximumNumberOfSelections": "Número máximo de selecciones",
           "position": "Posición",
@@ -527,11 +527,11 @@
       "create_tag_error": "Hubo un error al crear la etiqueta, inténtalo de nuevo."
     },
     "Ideation": {
-      "featured_idea": "Idea destacada",
+      "featured_idea": "Aportación destacada",
       "most_recent": "Más recientes",
       "description": "",
-      "view_more_ideas": "Ver más ideas",
-      "create_idea": "Crear una idea"
+      "view_more_ideas": "Ver más aportaciones",
+      "create_idea": "Crear una aportación"
     },
     "AbuseReport": {
       "title": "Denunciar como inapropiado",
@@ -543,16 +543,20 @@
     },
     "Ideas": {
       "filter_status": "Filtrar por estado",
-      "description": "Explorar ideas",
-      "openMap": "Ver mapa de ideas",
-      "closeMap": "Cerrar Mapa de ideas",
+      "description": "Explorar aportaciones",
+      "openMap": "Ver mapa de aportaciones",
+      "closeMap": "Cerrar Mapa de aportaciones",
       "filters": {
+        "type": "por tipo de aportación",
+        "idea": "Aportación",
+        "positive": "Experiencia Positiva",
+        "improvable": "Experiencia Mejorable",
         "others": "otros",
         "language": "por Idioma",
-        "Category": "por categoría",
+        "Category": "por productos y servicios",
         "status": "por estado",
         "location": "por ubicación",
-        "contest": "por concurso",
+        "contest": "por reto",
         "tags": "por etiquetas",
         "24h": "24 horas",
         "7day": "7 días",
@@ -560,9 +564,9 @@
         "advice": "Lo siento, no hay resultados para tu búsqueda",
         "seeMore": "Ver Más",
         "seeLess": "Ver Menos",
-        "featuredIdea": "Idea Destacada",
-        "winningIdea": "Idea Ganadora",
-        "participatingIdea": "Ideas Participantes"
+        "featuredIdea": "Aportación Destacada",
+        "winningIdea": "Aportación Ganadora",
+        "participatingIdea": "Aportaciones Participantes"
       },
   
       "sort": {
@@ -574,7 +578,7 @@
       }
     },
     "Idea": {
-      "title": "Idea"
+      "title": "Aportación"
     },
     "Pagination": {
       "button": {
@@ -589,8 +593,8 @@
     },
     "ModalReportDuplicateIdea": {
       "title": "Reportar como contenido duplicado",
-      "subTitle": "Indícanos la idea principal",
-      "selectIdeas": "Selecciona una de las ideas sugeridas: ",
+      "subTitle": "Indícanos la aportación principal",
+      "selectIdeas": "Selecciona una de las aportaciones sugeridas: ",
       "send": "Enviar"
     },
     "modalDeleteMass": {
@@ -608,30 +612,30 @@
       "body": {
         "title": "Cuerpo",
         "description": "Escribe el contenido del cuerpo",
-        "subtitle": "Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+        "subtitle": "Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu aportación."
       }
     },
     "DetailIdea": {
-      "duplicate": "Esta idea ha sido marcada como contenido duplicado. Nuestros editores revisarán su contenido para ver si realmente está duplicado.",
-      "createSuccess": "Tu idea se ha creado correctamente.",
+      "duplicate": "Esta aportación ha sido marcada como contenido duplicado. Nuestros editores revisarán su contenido para ver si realmente está duplicado.",
+      "createSuccess": "Tu aportación se ha creado correctamente.",
       "reportAbuse": " Esta página ha sido marcada como inapropiada. Nuestros editores revisarán su contenido para ver si debe eliminarse. Más información"
     },
     "CreateIdea": {
       "flashMessage": {
-        "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
+        "title": "Tu aportación no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
       },
       "newLanguage": {
         "title": "Selecciona el idioma a añadir",
-        "description": "El idioma seleccionado será añadido a la idea"
+        "description": "El idioma seleccionado será añadido a la aportación"
       },
       "type": {
-        "title": "Tipo de idea:",
-        "idea": "Idea",
+        "title": "Tipo de aportación:",
+        "idea": "Aportación",
         "positive": "Experiencia Positiva",
         "improvable": "Experiencia Mejorable"
       },
       "select_category": "Selecciona una categoria",
-      "send_idea": "Crear una idea",
+      "send_idea": "Crear una aportación",
       "save_draft": "Guardar borrador",
       "title": {
         "title": "Título",
@@ -641,21 +645,21 @@
       "body": {
         "title": "Cuerpo",
         "description": "Escriba el contenido del cuerpo",
-        "subtitle": "Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+        "subtitle": "Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu aportación."
       },
       "addImage": {
         "title": "Añadir imagen principal",
         "description": "Escriba el contenido del cuerpo",
-        "subtitle": "Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png. Tamaño máximo: 1MB."
+        "subtitle": "Esta imagen es lo primero que se ve al entrar en tu aportación, escoge una imagen nítida. Formatos permitidos: .jpg, .png. Tamaño máximo: 1MB."
       },
       "addAttachment": {
         "title": "Añadir adjuntos",
-        "subtitle": "Puedes añadir documentos que aporten más valor a tu idea."
+        "subtitle": "Puedes añadir documentos que aporten más valor a tu aportación."
       },
       "category": {
         "title": "Categoría",
         "description": "Seleccione una categoria",
-        "subtitle": "Selecciona la categoría que mejor clasifique tu idea."
+        "subtitle": "Selecciona la categoría que mejor clasifique tu aportación."
       },
       "language": {
         "title": "Idioma",
@@ -665,17 +669,17 @@
       "tags": {
         "title": "Tags",
         "description": "Seleccione una etiqueta",
-        "subtitle": "Añade palabras clave, separadas por comas, para facilitar la búsqueda de tu idea."
+        "subtitle": "Añade palabras clave, separadas por comas, para facilitar la búsqueda de tu aportación."
       },
       "users": {
-        "title": "¿Estás compartiendo esta idea en nombre de un grupo?",
+        "title": "¿Estás compartiendo esta aportación en nombre de un grupo?",
         "description": "Añadir autores",
-        "subtitle": "Los usuarios agregados como autores pueden modificar o completar la idea y citar la atribución apropiada"
+        "subtitle": "Los usuarios agregados como autores pueden modificar o completar la aportación y citar la atribución apropiada"
       },
       "advice": {
-        "paraph_1": "Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
+        "paraph_1": "Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la aportación.",
         "strong": "Importante:",
-        "paraph_2": "No se pueden añadir nuevos autores una vez publicada la idea."
+        "paraph_2": "No se pueden añadir nuevos autores una vez publicada la aportación."
       },
       "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
       "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez."
@@ -687,19 +691,19 @@
       },
       "newLanguage": {
         "title": "Selecciona el idioma a añadir",
-        "description": "El idioma seleccionado será añadido a la idea"
+        "description": "El idioma seleccionado será añadido a la aportación"
       },
       "flashMessage": {
         "title": "Por favor revise todos los campos requeridos!"
       },
       "type": {
-        "title": "Tipo de idea:",
-        "idea": "Idea",
+        "title": "Tipo de aportación:",
+        "idea": "Aportación",
         "positive": "Experiencia Positiva",
         "improvable": "Experiencia Mejorable"
       },
       "select_category": "Selecciona una categoria",
-      "send_idea": "Crear una idea",
+      "send_idea": "Crear una aportación",
       "save_draft": "Guardar borrador",
       "title": {
         "title": "Título",
@@ -709,21 +713,21 @@
       "body": {
         "title": "Cuerpo",
         "description": "Escriba el contenido del cuerpo",
-        "subtitle": "Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu idea."
+        "subtitle": "Recuerda que el buscador se orienta por palabras incluidas en la descripción de tu aportación."
       },
       "addImage": {
         "title": "Añadir imagen principal",
         "description": "Escriba el contenido del cuerpo",
-        "subtitle": "Esta imagen es lo primero que se ve al entrar en tu idea, escoge una imagen nítida. Formatos permitidos: .jpg, .png. Tamaño máximo: 1MB."
+        "subtitle": "Esta imagen es lo primero que se ve al entrar en tu aportación, escoge una imagen nítida. Formatos permitidos: .jpg, .png. Tamaño máximo: 1MB."
       },
       "addAttachment": {
         "title": "Añadir adjuntos",
-        "subtitle": "Puedes añadir documentos que aporten más valor a tu idea."
+        "subtitle": "Puedes añadir documentos que aporten más valor a tu aportación."
       },
       "category": {
         "title": "Categoría",
         "description": "Seleccione una categoria",
-        "subtitle": "Selecciona la categoría que mejor clasifique tu idea."
+        "subtitle": "Selecciona la categoría que mejor clasifique tu aportación."
       },
       "language": {
         "title": "Idioma",
@@ -733,17 +737,17 @@
       "tags": {
         "title": "Tags",
         "description": "Seleccione una etiqueta",
-        "subtitle": "Añade palabras clave, separadas por comas, para facilitar la búsqueda de tu idea."
+        "subtitle": "Añade palabras clave, separadas por comas, para facilitar la búsqueda de tu aportación."
       },
       "users": {
-        "title": "¿Estás compartiendo esta idea en nombre de un grupo?",
+        "title": "¿Estás compartiendo esta aportación en nombre de un grupo?",
         "description": "Añadir autores",
-        "subtitle": "Los usuarios agregados como autores pueden modificar o completar la idea y citar la atribución apropiada"
+        "subtitle": "Los usuarios agregados como autores pueden modificar o completar la aportación y citar la atribución apropiada"
       },
       "advice": {
-        "paraph_1": "Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la idea.",
+        "paraph_1": "Los usuarios agregados como autores serán notificados y desde ese momento podrán editar la aportación.",
         "strong": "Importante:",
-        "paraph_2": "No se pueden añadir nuevos autores una vez publicada la idea."
+        "paraph_2": "No se pueden añadir nuevos autores una vez publicada la aportación."
       },
       "modalDelete": {
         "messageDialog": "¿Estás seguro de eliminar la imagen?",
@@ -752,14 +756,15 @@
     },
     "IdeaComponent": {
       "translations": "Ver Traducción",
-      "voted": "Votar idea"
+      "vote": "Votar aportación",
+      "voted": "Aportación votada"
     },
     "Analytics": {
       "Header": {
         "logo": "Comunidad de Innovación",
         "admin": "Área de administración",
         "community": "Comunidad de innovación",
-        "expert": "Tu área de experto",
+        "expert": "Tu área de embajador",
         "out": "Salir"
       },
       "day": "30 dias",
@@ -769,40 +774,40 @@
       "ParticipationAndTalent": "Participacion y talento",
       "ActividadInnovacion": "Actividad de innovacion",
       "funnelInnovation": "Embudo de innovacion",
-      "QualityIdeas": "Calidad de las ideas",
+      "QualityIdeas": "Calidad de las aportaciones",
       "generalView": {
         "csv": {
           "download": "Descargar CSV",
-          "publishedIdeas": "Ideas publicadas",
+          "publishedIdeas": "Aportaciones publicadas",
           "usersActive": "Usuarios activos",
-          "ideasEvolved": "Ideas evolucionadas",
+          "ideasEvolved": "Aportaciones evolucionadas",
           "ideasInFinalStage": "Aportaciones en etapa final",
-          "userWithIdeas": "Usuarios con ideas publicadas",
-          "ideasInContest": "ideas en retos"
+          "userWithIdeas": "Usuarios con aportaciones publicadas",
+          "ideasInContest": "aportaciones en retos"
         },
-        "ideaToContest": "% dentro de concurso",
-        "FinalStage": "% del total de ideas",
+        "ideaToContest": "% dentro de reto",
+        "FinalStage": "% del total de aportaciones",
         "ideaFinalOrOutputStage": "% están en la etapa final o de salida",
         "user": "Usuarios",
         "userBy": "Usuarios por",
-        "PublishedIdeas": "Ideas publicadas",
+        "PublishedIdeas": "Aportaciones publicadas",
         "infoIdea": "Puedes motivar a los usuarios a participar publicando ",
-        "newContest": "un nuevo concurso",
-        "linkContest": "concurso",
+        "newContest": "un nuevo reto",
+        "linkContest": "reto",
         "tooltipUser": "Han tenido algún tipo de actividad en el perido seleccionado",
-        "infoUser": "% han compartido ideas ",
+        "infoUser": "% han compartido aportaciones ",
         "userActive": "Usuarios activos ",
-        "Ideas": "Ideas por",
+        "Ideas": "Aportaciones por",
         "day": "dias",
         "week": "semanas",
         "month": "meses",
         "years": "años",
         "tooltipIdea": "En etapas del embudo de innovación que no sea la inicial",
         "infoIdeaEvo": "Puedes revisar algunas ",
-        "titleIdeas": "Ideas evolucionadas ",
-        "textLink": "ideas",
+        "titleIdeas": "Aportaciones evolucionadas ",
+        "textLink": "aportaciones",
         "tooltip": "Estas son las que están en la etapa final",
-        "title4": "Ideas en etapa final "
+        "title4": "Aportaciones en etapa final "
       },
       "ParticipationAndTalentConten": {
         "csv": {
@@ -810,7 +815,7 @@
           "usersActive": "Usuarios Activos",
           "totalRecords": "Total de Registros",
           "confirmedUsers": "Usuarios Confirmados",
-          "usersWithIdeas": "Usuarios con Ideas",
+          "usersWithIdeas": "Usuarios con Aportaciones",
           "usersWithOnlyVotesOrComments": "Usuarios solo con Votos o Comentarios",
           "readersOnly": "Solo Lectores"
         },
@@ -826,49 +831,49 @@
         "Thoughts": "Pensamientos out of the box",
         "PotentialUtility": "Utilidad Potencial",
         "tooltiCard1": "Han tenido algún tipo de actividad en el perido seleccionado",
-        "infoCard1": "% han compartido ideas ",
+        "infoCard1": "% han compartido aportaciones ",
         "userConfirmad": "% confirmados",
         "titleCard1": "Usuarios activos ",
         "infoCard2": "Puedes motivar a los usuarios a participar publicando ",
-        "textCrad2": "Un nuevo concurso ",
+        "textCrad2": "Un nuevo reto ",
         "titleCard2": "Total registros ",
         "CommunityTalent": "Talento de la comunidad",
         "city": "Ciudad",
         "IndependentTimePeriod": "Independiente al periodo temporal",
         "Creativity": "Creatividad",
-        "textInfo": "Mejora el número de usuarios ideadores. También el de ideas ajustadas a las necesidades expuestas, para hallar más implantables.",
+        "textInfo": "Mejora el número de usuarios aportadores. También el de aportaciones ajustadas a las necesidades expuestas, para hallar más implantables.",
         "Collaboration": "Colaboración",
-        "textInfoColaboration": "Grado de colaboración bajo. Promueve la interacción entre usuarios, incluida la más cualitativa, como contribuciones sobre ideas o ideas grupales.",
+        "textInfoColaboration": "Grado de colaboración bajo. Promueve la interacción entre usuarios, incluida la más cualitativa, como contribuciones sobre aportaciones o aportaciones grupales.",
         "Entrepreneurship": "Emprendimiento",
-        "textinfoEntrepre": "El promedio de ideación se ajusta a las necesidades corporativas. Pero su potencial es bajo por la escasa participación y trabajo colaborativo.",
+        "textinfoEntrepre": "El promedio de aportación se ajusta a las necesidades corporativas. Pero su potencial es bajo por la escasa participación y trabajo colaborativo.",
         "Engagement": "Engagement index",
         "UserEngagement": "Usuarios sólo lectores",
         "donnut2": "Con sólo votos y/o comentarios",
-        "donnut3": "Con ideas",
+        "donnut3": "Con aportaciones",
         "IndividualTalent": "Talento individual",
         "MoreParticipatoryUsers": "Usuarios más participativos",
         "tabUser": "Usuario",
         "tabKarma": "Puntos",
         "tabCity": "Origen",
         "view": "Ver",
-        "UserIdea": "Usuarios con más ideas",
-        "ideasEvolutions": "ideas evolucionadas",
-        "tadIdea": "Ideas",
+        "UserIdea": "Usuarios con más aportaciones",
+        "ideasEvolutions": "aportaciones evolucionadas",
+        "tadIdea": "Aportaciones",
         "titleCollaboration": "Colaboración",
-        "tooltipCard3": "Ideas publicadas por un grupo de autores",
-        "titleCard3": "Ideas grupales ",
+        "tooltipCard3": "Aportaciones publicadas por un grupo de autores",
+        "titleCard3": "Aportaciones grupales ",
         "titlecard4": "Comentarios ",
         "infocard5": "de un total de ",
         "tooltipCard5": "Solo las contribuciones aceptadas por un autor contra el total (aceptadas, rechazadas y pendientes)",
         "titlecard5": "Contribuciones aceptadas ",
-        "titleCard6": "Ideas con contribuciones ",
+        "titleCard6": "Aportaciones con contribuciones ",
         "titleCard7": "Votos "
       },
       "InnovationActivity": {
         "users":"Usuarios",
         "rest": "Resto",
         "thereAreNoUsers": "No hay usuarios en este ranking para el periodo seleccionado",
-        "IdeasOutActivity": "Ideas fuera de otras actividades de innovación",
+        "IdeasOutActivity": "Aportaciones fuera de otras actividades de innovación",
         "totalUserAndActive": "% de los usuarios en la sala",
         "from": "Desde el ",
         "until": " hasta",
@@ -876,62 +881,62 @@
         "week": "semanas",
         "month": "meses",
         "years": "años",
-        "ideasRange": "Ideas por",
-        "contest": "Concursos",
+        "ideasRange": "Aportaciones por",
+        "contest": "Retos",
         "room": "Salas",
         "others": "otros",
         "category": "Categorías",
         "tooltipCard1": "En el periodo seleccionado",
-        "titleCard2": "Concursos activos ",
-        "tooltip2": "Con ideas en el periodo seleccionado",
+        "titleCard2": "Retos activos ",
+        "tooltip2": "Con aportaciones en el periodo seleccionado",
         "titleCard3": "Categorías activas ",
         "titleCard4": "Sacos activos ",
-        "titlesCard5": "Ideas fuera de actividades ",
-        "tooltip3": "Creadas fuera de concursos y salas",
+        "titlesCard5": "Aportaciones fuera de actividades ",
+        "tooltip3": "Creadas fuera de retos y salas",
         "autocompletlabel": "Ver reporte sobre una actividad de innovación",
         "flashMessage": "Por favor, selecciona una actividad de innovación",
-        "roomIdeas": "Ideas en la Sala",
-        "ideasRCategory": "Ideas por categorías",
+        "roomIdeas": "Aportaciones en la Sala",
+        "ideasRCategory": "Aportaciones por categorías",
         "usersRoom": "Usuarios más participativos",
         "user": "Usuario",
         "karma": "Puntos",
-        "tooltipTabKarma": "La suma de los puntos ganados por crear ideas, comentarios y votos.",
+        "tooltipTabKarma": "La suma de los puntos ganados por crear aportaciones, comentarios y votos.",
         "origins": "Origen",
         "tooltipTabtank": "Al agradecer la participación de un usuario, incrementas su engagement.",
         "View": "Ver",
-        "ideasInBags": "Ideas en el saco",
-        "ideasInContest": "Ideas en el concurso",
-        "ideasCategory": "Ideas por categorías",
-        "donnut1": "Sin ideas, votos o comentarios",
+        "ideasInBags": "Aportaciones en el saco",
+        "ideasInContest": "Aportaciones en el reto",
+        "ideasCategory": "Aportaciones por categorías",
+        "donnut1": "Sin aportaciones, votos o comentarios",
         "donnut2": "Con sólo votos y/o comentarios",
-        "donnut3": "Con ideas",
-        "CardTitle1": "Ideas en el período ",
+        "donnut3": "Con aportaciones",
+        "CardTitle1": "Aportaciones en el período ",
         "CardTitle2": "Visitas ",
-        "CardTitle3": "Ideas totales ",
+        "CardTitle3": "Aportaciones totales ",
         "CardTitle4": "Comentarios ",
         "CardTitle5": "Votos ",
         "CardTitle6": "Posibles participantes ",
-        "ContestAll": "Concursos totales",
+        "ContestAll": "Retos totales",
         "userActive": "Usuarios activos ",
-        "ideasOut": "Ideas fuera de otras actividades"
+        "ideasOut": "Aportaciones fuera de otras actividades"
       },
       "FunnelInnovation": {
         "categories": "Categorias",
-        "descArrowTime": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.",
+        "descArrowTime": "Tiempo promedio en el que las aportaciones pasan a la siguiente etapa.",
         "averageTimeInplanted": "Tiempo Promedio: ",
         "ActivitySummary": "Resumen de actividad",
-        "textCircule": "Ideas",
-        "Contest": "Concursos",
+        "textCircule": "Aportaciones",
+        "Contest": "Retos",
         "infoCircule": "Han entrado",
         "ArrowWithText1": "días",
         "infoCircule2": "Se han refinado",
         "infoCircule3": "Se han planificado o implantado",
-        "tooltipInfo": "Tiempo promedio de las ideas desde que se comparten hasta que son planificadas o implantadas.",
+        "tooltipInfo": "Tiempo promedio de las aportaciones desde que se comparten hasta que son planificadas o implantadas.",
         "sectionFunnel": "Embudo de innovación",
         "init": "Etapa Inicial",
-        "arrowTootip": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.",
+        "arrowTootip": "Tiempo promedio en el que las aportaciones pasan a la siguiente etapa.",
         "stage2": " Etapa de refinado",
-        "TooltipInfoStage2": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.",
+        "TooltipInfoStage2": "Tiempo promedio en el que las aportaciones pasan a la siguiente etapa.",
         "day": "dias",
         "FinalStage": "Etapa final",
         "Pranified": "Pranificada",
@@ -940,13 +945,13 @@
         "ExitStage": "Etapa de salida",
         "future": "A futuro",
         "Archived": "Archivada",
-        "Expert": "Expertos",
-        "desExpert": "Revisa la actividad y carga de trabajo de los expertos.",
+        "Expert": "Embajadores",
+        "desExpert": "Revisa la actividad y carga de trabajo de los embajadores.",
         "tabName": "Nombre",
         "tabArea": "Su área está compuesta por",
-        "tabIdeas": "ideas en su área",
-        "tabEvolved": "Ideas evolucionadas",
-        "tabIdeasEvaluated": "Ideas evaluadas",
+        "tabIdeas": "aportaciones en su área",
+        "tabEvolved": "Aportaciones evolucionadas",
+        "tabIdeasEvaluated": "Aportaciones evaluadas",
         "activity": "Última actividad",
         "FormatRelativeDate": {
           "day": "día",
@@ -970,7 +975,7 @@
         "day": "dia",
         "month": "mes",
         "year": "año",
-        "ideas":" Ideas",
+        "ideas":" Aportaciones",
         "rest": "Resto",
         "ROILatent": "ROI Latente acumulado por",
         "ROIImplantado": "ROI implantado acumulado por",
@@ -978,32 +983,32 @@
         "voted": "Votos",
         "comments": "Comentarios",
         "EvaluateStageRefining": "... en etapa de refinado",
-        "nullIdeaTag": "No hay ideas con tags en este periodo",
-        "nullTagvoted": "No hay ideas con tags y votos en este periodo",
-        "nullTagComments": "No hay ideas comentadas con tags en este periodo",
+        "nullIdeaTag": "No hay aportaciones con tags en este periodo",
+        "nullTagvoted": "No hay aportaciones con tags y votos en este periodo",
+        "nullTagComments": "No hay aportaciones comentadas con tags en este periodo",
         "EvaluateFinalStage": "... en etapa final",
         "EvaluateOutputStage": "... en etapa de salida",
         "AverageScore": "Puntuación media: ",
         "equivalentTo": "equivale al",
         "FeasibilityEvaluation": "Evaluación de viabilidad",
         "TechnicalEvaluation": "Evaluación técnica",
-        "infoTechnical": "A continuación el total de ideas evaluadas, por etapas, su puntuación media y distribución de puntos",
-        "IdeasEvaluate": "Ideas evaluadas",
-        "IdeasWithAttachments": "Ideas con adjuntos",
-        "IdeasNotRepeated": "Ideas no repetidas",
+        "infoTechnical": "A continuación el total de aportaciones evaluadas, por etapas, su puntuación media y distribución de puntos",
+        "IdeasEvaluate": "Aportaciones evaluadas",
+        "IdeasWithAttachments": "Aportaciones con adjuntos",
+        "IdeasNotRepeated": "Aportaciones no repetidas",
         "titleTagsIdeas": "Tags más utilizados",
         "tooltipIdeasTags": "Los mas repetidos",
         "titleTagsVote": "Tags más valorados",
-        "tooltipIdeasVote": "Los que acumulan más votos en las ideas en las que aparecen",
+        "tooltipIdeasVote": "Los que acumulan más votos en las aportaciones en las que aparecen",
         "titleTagsCommnets": "Tags más debatidos",
-        "tooltipCommnetsTags": "Los que acumulan más comentarios en las ideas en las que aparecen",
+        "tooltipCommnetsTags": "Los que acumulan más comentarios en las aportaciones en las que aparecen",
         "ReturnOfInvestment": "Retorno de la inversión"
       }
     },
     "AcceptContribution": {
       "title_alert": "Pasos para añadir una contribucion",
-      "paragraph_1_alert": "Edita alguno los campos de tu idea, intentando añadir los contenidos sugeridos.",
-      "paragraph_2_alert": "Al actualizar tu idea el autor de tu contribucion sera reconocido como contribuidor de la idea y su comentario se mostrará de manera resaltada.",
+      "paragraph_1_alert": "Edita alguno los campos de tu aportación, intentando añadir los contenidos sugeridos.",
+      "paragraph_2_alert": "Al actualizar tu aportación el autor de tu contribucion sera reconocido como contribuidor de la aportación y su comentario se mostrará de manera resaltada.",
       "sugested_contribution": "Contribucion Sugerida"
     },
     "NotFoundPage": {
@@ -1018,18 +1023,18 @@
       "viewTranslations": "Ver Traducción",
       "manage": "Gestionar",
       "share": "Compartir",
-      "vote": "Votar idea",
+      "vote": "Votar aportación",
       "favorite": "Marcar como favorita",
       "UnMarkFavorite": "Desmarcar como favorita",
       "edit": "Editar",
-      "stateEdit": "Esta idea no puede ser editada en este momento debido a su estado.",
-      "stateVote": "Esta idea no puede ser votada en este momento debido a su estado.",
-      "titleViewSimilarIdea": "Ideas relacionadas",
-      "ideaDuplicate": "Esta idea ha sido marcada como duplicada de",
-      "mainIdea": "Esta idea tiene varias duplicadas",
+      "stateEdit": "Esta aportación no puede ser editada en este momento debido a su estado.",
+      "stateVote": "Esta aportación no puede ser votada en este momento debido a su estado.",
+      "titleViewSimilarIdea": "Aportaciones relacionadas",
+      "ideaDuplicate": "Esta aportación ha sido marcada como duplicada de",
+      "mainIdea": "Esta aportación tiene varias duplicadas",
       "duplicated": "Reportar como duplicada",
       "inappropriate": "Denunciar como inapropiado",
-      "contest": "Concurso",
+      "contest": "Reto",
       "type": "Tipo",
       "description": "Descripción",
       "attachments": "Adjuntos",
@@ -1063,13 +1068,13 @@
   
       "created-at-title": "Estado del ciclo de vida",
       "created-at-since": "Hace",
-      "created-at-time": " idea marcada como"
+      "created-at-time": " aportación marcada como"
     },
     "IdeaEvaluations": {
       "average_tech_revision": "Puntuación técnica promedio: ",
       "average_viability_revision": "Puntuación de viabilidad promedio: ",
       "total_score": "Puntuación total",
-      "invalid_idea": "Idea inválida",
+      "invalid_idea": "Aportación inválida",
       "comment": "Comentario: ",
       "button-average-score": "Puntuación promedio",
       "title-evaluation-viability": "Evaluación de viabilidad",
@@ -1099,45 +1104,45 @@
         "tiemeFormat": "hace {time} {range}",
         "timeFuture": "En {time} {range}"
       },
-      "ErrorCommentState": "Esta idea no puede ser comentada en este momento debido a su estado.",
+      "ErrorCommentState": "Esta aportación no puede ser comentada en este momento debido a su estado.",
       "comment-delete-button": "Borrar",
       "comment-delete-message": "¿Estás seguro que quieres eliminar el comentario?",
-      "comment-info-additional": "Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
-      "comment-info": "Expresa aquí tu opinión personal o muestra de apoyo sobre la idea. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la idea.",
-      "comment-placeholder": "Mi opinion sobre la idea es....",
+      "comment-info-additional": "Si crees que puedes aportar contenido relevante que aumente el valor de la aportación, prueba a enviar una contribución.",
+      "comment-info": "Expresa aquí tu opinión personal o muestra de apoyo sobre la aportación. También puedes solicitar al autor más información o detalles que ayuden a entender mejor la aportación.",
+      "comment-placeholder": "Mi opinion sobre la aportación es....",
       "comment-send": "Enviar comentario",
       "comment-title": "Comentarios",
-      "comment-Expert": "Comentarios de expertos",
-      "contribution-info-additional": "Consejos para una buena contribución: Aporta sugerencias de mejora de forma clara y concreta. También puedes sugerir posibles aplicaciones de la idea a otros ámbitos o sectores.",
-      "contribution-info": "La contribución es una aportación relevante sobre el contenido de la idea para mejorarla e incrementar su valor. El autor de la idea revisará tu contribución y podrá validarla para que se muestre de una manera destacada. Si es aceptada, recibirás reconocimiento como contribuidor.",
-      "contribution-placeholder": "Mi contribución a la idea es....",
+      "comment-Expert": "Comentarios de embajadores",
+      "contribution-info-additional": "Consejos para una buena contribución: Aporta sugerencias de mejora de forma clara y concreta. También puedes sugerir posibles aplicaciones de la aportación a otros ámbitos o sectores.",
+      "contribution-info": "La contribución es una aportación relevante sobre el contenido de la aportación para mejorarla e incrementar su valor. El autor de la aportación revisará tu contribución y podrá validarla para que se muestre de una manera destacada. Si es aceptada, recibirás reconocimiento como contribuidor.",
+      "contribution-placeholder": "Mi contribución a la aportación es....",
       "contribution-send": "Enviar contribución",
       "contribution-title": "Contribuciones",
       "contribution-title-singular": "Contribución ",
-      "accept_contributtion": "Aceptar la contribución y editar la idea",
+      "accept_contributtion": "Aceptar la contribución y editar la aportación",
       "reject_contribution": "Ignorar contribución"
     },
     "Home": {
-      "IdeaImplantada": "Idea Implantada",
-      "seeIdeas": "Ver Ideas",
+      "IdeaImplantada": "Aportación Implantada",
+      "seeIdeas": "Ver Aportaciones",
       "ranking": {
         "SeccionRanking": "Ranking de innovadores",
         "seeUser": "Ver todos los usuarios"
       },
       "counters": {
-        "ideas": "Ideas compartidas",
-        "contests": "Concursos lanzados",
+        "ideas": "Aportaciones compartidas",
+        "contests": "Retos lanzados",
         "innovators": "Innovadores"
       },
-      "last_ideas_header": "Última Ideas",
-      "featured_ideas_header": "Ideas Destacadas",
+      "last_ideas_header": "Última Aportaciones",
+      "featured_ideas_header": "Aportaciones Destacadas",
       "title": "Universe",
       "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
       "secondary": "Ver todos los informes",
       "video": {
         "h1": "Te damos la bienvenida a #Innova",
         "h2": "Bienvenido al programa corporativo de innovación de nuestra organización",
-        "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus ideas",
+        "h4": "Aquí podrás acceder a toda la información sobre actividades del área así como a informes, eventos, observatorio de startups y participar con tus aportaciones",
         "button": "Descubre el programa de innovación"
       },
       "horizontalCards": {
@@ -1170,27 +1175,27 @@
         }
       },
       "ideationCommunity": {
-        "title": "Comunidad de ideación",
+        "title": "Comunidad de aportación",
         "card": {
-          "titleL": "Comparte tus ideas",
+          "titleL": "Comparte tus aportaciones",
           "titleM": "Hazlas realidad",
           "titleR": "Gana premios",
-          "descriptionL": "Queremos escuchar tus ideas sobre cómo mejorar nuestros procesos de venta, qué nuevas líneas de negocio podríamos abordar, sobre cómo mejorar la experiencia de nuestros clientes y cómo hacer que tu día a día en la compañía sea cada vez mejor",
-          "descriptionM": "Queremos hacer realidad tus ideas. Por eso hemos diseñado un ciclo de vida de las ideas en el que tu idea pasará por diferentes estados, desde que se publique hasta que se lleve a cabo o se archive",
-          "descriptionR": "Queremos hacerte partícipe de las acciones que se toman en nuestra compañía, por eso al compartir tus ideas con nosotros, además de poder ver tu idea echa realidad, tienes la posibilidad de ganar premios",
+          "descriptionL": "Queremos escuchar tus aportaciones sobre cómo mejorar nuestros procesos de venta, qué nuevas líneas de negocio podríamos abordar, sobre cómo mejorar la experiencia de nuestros clientes y cómo hacer que tu día a día en la compañía sea cada vez mejor",
+          "descriptionM": "Queremos hacer realidad tus aportaciones. Por eso hemos diseñado un ciclo de vida de las aportaciones en el que tu aportación pasará por diferentes estados, desde que se publique hasta que se lleve a cabo o se archive",
+          "descriptionR": "Queremos hacerte partícipe de las acciones que se toman en nuestra compañía, por eso al compartir tus aportaciones con nosotros, además de poder ver tu aportación echa realidad, tienes la posibilidad de ganar premios",
           "button": "Participa"
         }
       },
       "challenge": {
-        "title": "Tenemos un reto activo en el que puedes compartir tus ideas:",
+        "title": "Tenemos un reto activo en el que puedes compartir tus aportaciones:",
         "box": {
           "boxTitle": "TRANSFORMACIÓN DIGITAL EN EL SECTOR 2021",
           "barTitle": "Final",
-          "idea": "Ideas",
-          "button": "Ver Concurso"
+          "idea": "Aportaciones",
+          "button": "Ver Reto"
         }
       },
-      "featuredIdea": "Featured Idea"
+      "featuredIdea": "Featured Aportación"
     },
     "Intrapreneurship": {
       "title": "Intraemprendimiento",
@@ -1243,16 +1248,16 @@
       }
     },
     "Contest": {
-      "withoutContestActive": "Actualmente, no hay concursos activos.",
-      "contest": "Concursos",
+      "withoutContestActive": "Actualmente, no hay retos activos.",
+      "contest": "Retos",
       "newLanguage": {
         "title": "Selecciona el idioma a añadir",
-        "description": "El idioma seleccionado será añadido al concurso"
+        "description": "El idioma seleccionado será añadido al reto"
       },
       "flashMessage": {
-        "title": "Tu concurso no puede ser publicado. ¡Por favor revise todos los campos requeridos!"
+        "title": "Tu reto no puede ser publicado. ¡Por favor revise todos los campos requeridos!"
       },
-      "create_contest": "Crear un concurso",
+      "create_contest": "Crear un reto",
       "modalDelete": {
         "messageDialog": "¿Estás seguro de eliminar la imagen?",
         "textButton": "Confirmar"
@@ -1274,19 +1279,19 @@
         "timeFuture": "En {time} {range}"
       },
       "notificationsSend": "Notificaciones Enviadas/Por Enviar",
-      "ideaCounter": "Ideas ",
-      "finished": "Concurso finalizado",
-      "next-concurso-ideas": "En breve podrás publicar tus ideas",
-      "contest-time-left": "para que empiece el concurso",
-      "button": "Comparte tu idea",
+      "ideaCounter": "Aportaciones ",
+      "finished": "Reto finalizado",
+      "next-concurso-ideas": "En breve podrás publicar tus aportaciones",
+      "contest-time-left": "para que empiece el reto",
+      "button": "Comparte tu aportación",
       "lastest-ideas": "No results found",
-      "lastest-ideas-title": "Ideas más recientes",
-      "winner-idea-title": "Idea ganadora",
+      "lastest-ideas-title": "Aportaciones más recientes",
+      "winner-idea-title": "Aportación ganadora",
       "contestStage": {
-        "title": "Fase del concurso",
-        "subtitleNext": " para el inicio del concurso",
-        "subtitleActive": " para que termine el concurso",
-        "subtitleFinished": "Concurso finalizado ",
+        "title": "Fase del reto",
+        "subtitleNext": " para el inicio del reto",
+        "subtitleActive": " para que termine el reto",
+        "subtitleFinished": "Reto finalizado ",
         "minutes": " minutos ",
         "hours": " horas ",
         "hour": " hora ",
@@ -1313,18 +1318,18 @@
         "title": "Privacidad",
         "rooms": "Explorar salas"
       },
-      "contest-days-left": "días para que empiece el concurso",
+      "contest-days-left": "días para que empiece el reto",
       "active-contest": "Activo",
       "planned-contest": "Proximo",
       "finished-contest": "Finalizado",
-      "Filter": "por tipo de concurso",
-      "by-contest-type": "Por tipo de concurso",
+      "Filter": "por tipo de reto",
+      "by-contest-type": "Por tipo de reto",
       "start": "Inicio",
       "deliberation": "Deliberación",
       "end": "Final",
-      "days_to_share_ideas": "días para compartir ideas",
-      "ideas": "Ideas ",
-      "view_contest": "Ver concurso",
+      "days_to_share_ideas": "días para compartir aportaciones",
+      "ideas": "Aportaciones ",
+      "view_contest": "Ver reto",
       "private": "Privado",
       "vote": "Votación",
       "deliberating": "Deliberación",
@@ -1342,13 +1347,13 @@
       "room": {
         "title": "Sala",
         "description": "Seleccionar sala",
-        "subtitle": "Seleccione una sala para restringir el concurso a los usuarios de esa sala",
+        "subtitle": "Seleccione una sala para restringir el reto a los usuarios de esa sala",
         "flashMessage": {
-          "title": "Tu idea no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
+          "title": "Tu aportación no puede ser publicada. ¡Por favor revise todos los campos requeridos!"
         }
       },
       "addImage": {
-        "title": "Imagen del concurso",
+        "title": "Imagen del reto",
         "subtitle": "Tamaño recomendado 1280px x 450px"
       },
       "addLegalBases": {
@@ -1362,11 +1367,11 @@
       },
       "voteDate": {
         "title": "Fase de votación",
-        "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas ni modificar las ideas participantes. Únicamente se podrá votar las ideas."
+        "subtitle": "(opcional): En esta fase no se podrán compartir nuevas aportaciones ni modificar las aportaciones participantes. Únicamente se podrá votar las aportaciones."
       },
       "deliberationDate": {
         "title": "Fase de deliberación",
-        "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas, ni modificar ni votar las ideas participantes. Durante esta fase se deciden los ganadores."
+        "subtitle": "(opcional): En esta fase no se podrán compartir nuevas aportaciones, ni modificar ni votar las aportaciones participantes. Durante esta fase se deciden los ganadores."
       },
       "category": {
         "title": "Categoría",
@@ -1374,21 +1379,21 @@
       },
       "visibility": {
         "title": "Visibilidad",
-        "subtitle": "Un concurso privado sólo será visible para los usuarios que tengan el link de acceso al concurso.",
+        "subtitle": "Un reto privado sólo será visible para los usuarios que tengan el link de acceso al reto.",
         "public": "Público",
         "private": "Privado"
       },
       "privateIdeation": {
         "true": "Sí",
         "false": "No",
-        "title": "Ideación privada",
-        "subtitle": "Las idea solo se mostraran al admin y al propietario del concurso, el resto solo veran sus ideas."
+        "title": "aportación privada",
+        "subtitle": "Las aportación solo se mostraran al admin y al propietario del reto, el resto solo veran sus aportaciones."
       },
       "save": "Guardar",
       "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
       "upload_legal_bases_error": "Ocurrió un error subiendo las bases legales, por favor pruebe otra vez.",
-      "create_contest_error": "Ocurrió un error creando el concurso, por favor pruebe otra vez.",
-      "update_contest_error": "Ocurrió un error actualizando el concurso, por favor pruebe otra vez."
+      "create_contest_error": "Ocurrió un error creando el reto, por favor pruebe otra vez.",
+      "update_contest_error": "Ocurrió un error actualizando el reto, por favor pruebe otra vez."
     },
     "CreatePermission": {
       "title": {
@@ -1472,7 +1477,7 @@
         "title": "Sin extracampos"
       },
       "freeIdeation": {
-        "title": "Ideas fuera de concursos"
+        "title": "Aportaciones fuera de retos"
       },
       "flashMessage": {
         "title": "Por favor revise todos los campos requeridos!!"
@@ -1525,11 +1530,11 @@
       "room_member_added": "Se ha añadido un miembro",
       "room_left": "Has abandonado la sala",
       "sidebar": {
-        "ideas": "Ideas",
+        "ideas": "Aportaciones",
         "users": "Miembros",
         "see-all": "Ver todos",
         "see-less": "Ver menos",
-        "contest": "Concurso",
+        "contest": "Reto",
         "addParticipant": "Añadir",
         "addPartitcipantsTitle": "Añadir participantes",
         "addPartitcipantsSubtitle": "Añadir participantes",
@@ -1537,7 +1542,7 @@
         "requests": "Solicitudes pendientes",
         "leaveRoom": "Abandonar sala"
       },
-      "button": "Compartir idea",
+      "button": "Compartir aportación",
       "error_getting_room": "The room is not loaded",
       "error_update_room": "The room cant be updated"
     },
@@ -1548,8 +1553,8 @@
       "view_room": "Ir a sala",
       "join_room": "Unirme",
       "users": " Usuarios",
-      "ideas": " Ideas",
-      "contest": " Concursos",
+      "ideas": " Aportaciones",
+      "contest": " Retos",
       "filterOfPolicyAccess": "Access Policy",
       "requestAccess": "Solicitar acceso",
       "requestAlready": "Ya has solicitado acceso",
@@ -1567,33 +1572,33 @@
     },
     "ChooseActivity": {
       "room": "Salas",
-      "choose": "Dónde quieres compartir tu idea?",
-      "contest": "Concurso",
-      "freeIdeation": "Ideacion Libre",
-      "titleFreeIdeation": "Comparta sus ideas en una de las categorías de la comunidad.",
+      "choose": "Dónde quieres compartir tu aportación?",
+      "contest": "Reto",
+      "freeIdeation": "aportación Libre",
+      "titleFreeIdeation": "Comparta sus aportaciones en una de las categorías de la comunidad.",
       "CardChoose": {
         "CreateIdea": "Participar"
       }
     },
     "ExpertArea": {
-      "title": "Área de Experto",
+      "title": "Área de Embajador",
       "tag-advance": "Etiquetar y avanzar de estado",
       "test": "Evaluar",
       "review": "Revisar",
-      "ideas": "ideas",
-      "ideas-in-status": "ideas en estado ",
-      "untested-ideas": "ideas sin evaluar",
-      "idea-suggestions": "sugerencias de ideas similares",
-      "new-ideas": "Ideas nuevas",
-      "of-total-ideas-received": "del total de ideas recibidas",
+      "ideas": "aportaciones",
+      "ideas-in-status": "aportaciones en estado ",
+      "untested-ideas": "aportaciones sin evaluar",
+      "idea-suggestions": "sugerencias de aportaciones similares",
+      "new-ideas": "Aportaciones nuevas",
+      "of-total-ideas-received": "del total de aportaciones recibidas",
       "new-comments-on": "Comentarios nuevos en",
       "new-votes-in": "Votos nuevos en",
       "changed-state": "han cambiado de estado",
-      "txtInfoIdea": "Actividad de ideas en la última semana.",
+      "txtInfoIdea": "Actividad de aportaciones en la última semana.",
       "ViewIdeasRepor": "Revisar",
-      "TextIdeasReport": "Sugerencias de ideas similares por revisar",
+      "TextIdeasReport": "Sugerencias de aportaciones similares por revisar",
       "secctionIdea": "Dinamiza tu área",
-      "flashMessageExpert": "En esta sección puedes ver todas las ideas pertenecientes a tu área de experto. Se muestra por fecha de creación pero puedes utilizar las opciones de ordenación para filtrarlas."
+      "flashMessageExpert": "En esta sección puedes ver todas las aportaciones pertenecientes a tu área de embajador. Se muestra por fecha de creación pero puedes utilizar las opciones de ordenación para filtrarlas."
     },
     "ViewUser": {
       "reportAbuse": " Esta página ha sido marcada como inapropiada. Nuestros editores revisarán su contenido para ver si debe eliminarse. Más información",
@@ -1601,15 +1606,15 @@
       "views": "Vistas",
       "comments": "Comentarios",
       "contributions": "Contribuciones aceptada",
-      "ideas": "Ideas publicadas",
-      "featured": "Ideas destacadas",
-      "winner": "Ideas ganadoras",
+      "ideas": "Aportaciones publicadas",
+      "featured": "Aportaciones destacadas",
+      "winner": "Aportaciones ganadoras",
       "favorite": "Favoritas",
       "vote": "Votos",
       "room": "Participación en Salas",
       "report": "Denunciar como inapropiado",
       "tab": {
-        "ideas": "Ideas",
+        "ideas": "Aportaciones",
         "rooms": "Salas",
         "favorites": "Favoritos",
         "draft": "Borradores",
@@ -1620,7 +1625,7 @@
         "clearFollowers": "No hay seguidores para mostrar",
         "comments": "Comentarios"
       },
-      "tags": "Tags de las ideas"
+      "tags": "Tags de las aportaciones"
     },
     "ListUser": {
       "filters": {
@@ -1636,13 +1641,13 @@
         "users": "Usuarios",
         "sort": {
         "createdAt": "Ordenar por fecha de creación",
-        "withIdeas": "Ordenar por más ideas",
+        "withIdeas": "Ordenar por más aportaciones",
         "moreKarma": "Ordenar por más puntos",
         "byName": "Ordenar por nombre de usuario"
         }
       },
       "karma": "Puntos",
-      "ideas": "Ideas publicadas: ",
+      "ideas": "Aportaciones publicadas: ",
       "buttonDeleteRoom": "Expulsar de la sala",
       "buttonMeUserRoom": "Salir de la sala",
       "confirm": "Estás a punto de sacar a un usuario de esta sala",
@@ -1713,18 +1718,18 @@
         "description": "Añade usuarios",
         "subtitle": "Estos usuarios sólo se tendrán en cuenta si la query es 'seleccionar usuarios'"
       },
-      "related_with_idea": "Relacionados con la idea",
-      "related_with_contest": "Relacionados con el concurso",
+      "related_with_idea": "Relacionados con la aportación",
+      "related_with_contest": "Relacionados con el reto",
       "related_with_room": "Relacionados con la sala",
       "select_users": "Seleccionar usuarios",
       "all_users": "Todos los usuarios",
-      "is_expert": "Expertos",
+      "is_expert": "Embajadores",
       "use_only_once": "Utilizar automaticamente"
     },
     "ListRoomInvitation": {
       "approve": "Aceptar",
       "reject": "Rechazar",
-      "publishedIdeas": "Ideas publicadas: ",
+      "publishedIdeas": "Aportaciones publicadas: ",
       "roomRequests": "Solicitudes pendientes en ",
       "FormatRelativeDate": {
         "day": "día",
@@ -1759,7 +1764,7 @@
       "create": "Añadir extra field",
       "view": "Ver",
       "details": "Detalles de extra field",
-      "page-title": "Idea Extra Fields",
+      "page-title": "Aportación Extra Fields",
       "id": "id",
       "createdAt": "Creado ",
       "updatedAt": "Última modificación",
@@ -1790,7 +1795,7 @@
       "Attached": "Adjuntos",
       "Translations": "Traducciones",
       "pageDetails": "Detalles de la página",
-      "tooltipIdeation": "Pagina de Ideacion",
+      "tooltipIdeation": "Pagina de aportación",
       "ContentDetails": "Detalles del contenido",
       "linkedPage": "Anidar elemento en",
       "No": "NO",
@@ -1801,7 +1806,7 @@
       "link": "Enlace",
       "video": "Video",
       "add_page_simple": "Agregar Página Simple",
-      "menuSelect": "Menú de Ideación Mostrado",
+      "menuSelect": "Menú de aportación Mostrado",
       "emailSelect": "Mostrar en Correo",
       "Slug": "Slug",
       "view": "Ver",
@@ -1832,16 +1837,16 @@
       "tag-categories-select": "Selecciona Categoría",
       "select_widget": "Selecciona Widget",
       "add_widget_btn": "Añadir Widget",
-      "select_contest_label": "Selecciona Concurso",
-      "select_spotlight_label": "Selecciona ideas destacadas",
-      "select_spotlight_max_label": "Selecciona ideas destacadas, máximo 4",
+      "select_contest_label": "Selecciona Reto",
+      "select_spotlight_label": "Selecciona aportaciones destacadas",
+      "select_spotlight_max_label": "Selecciona aportaciones destacadas, máximo 4",
       "menu-item-title": "Titulo",
       "menu-item-url": "Url",
       "menu-item-position": "Posición",
       "menu-item-parent-select": "Selecciona el elemento de menu padre",
       "menu-item-type-select": "Selecciona el tipo de elemento de menu",
       "menu-item-type-menu-item": "Elemento de menu",
-      "menu-item-type-ideation": "Ideación",
+      "menu-item-type-ideation": "Aportación",
       "menu-item-slug": "Ruta",
       "add_page_directory": "Agregar página de directorio",
       "add_page_collection": "Agregar página de colección",
@@ -1885,8 +1890,8 @@
         "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página.",
         "menu-item-title": "Título",
         "title": "Agregar página de directorio",
-        "checkboxMenu": "Menú de ideación mostrado",
-        "checkboxMenuDesc": "Esta opción hará que se muestre el menú de ideación (Explorar ideas, Concursos, Salas, etc.) cuando visite esta página.",
+        "checkboxMenu": "Menú de aportación mostrado",
+        "checkboxMenuDesc": "Esta opción hará que se muestre el menú de aportación (Explorar aportaciones, Retos, Salas, etc.) cuando visite esta página.",
         "checkboxEmail": "Mostrarlo en correo",
         "addPage": "Guardar página",
         "cancel": "Cancelar",
@@ -1909,7 +1914,7 @@
         "create_category": "Crear Categoría",
         "description": "Categoria"
       },
-      "featuredIdea": "Idea Destacada",
+      "featuredIdea": "Aportación Destacada",
       "content": "Contenido",
       "categories": "Categorias",
       "details": "Detalles",
@@ -1926,17 +1931,22 @@
       "flashMessage": {
         "title": "Debe completar toda la evaluación."
       },
+      "type": {
+        "idea": "Aportación",
+        "positive": "Experiencia Positiva",
+        "improvable": "Experiencia Mejorable"
+      },
       "similarIdeas": {
         "btncancel": "Descartar",
-        "ideasRelated": "Ideas relacionadas: ",
-        "viewIdea": "Ver idea",
-        "ideaMain": "Idea principal de: ",
+        "ideasRelated": "Aportaciones relacionadas: ",
+        "viewIdea": "Ver aportación",
+        "ideaMain": "Aportación principal de: ",
         "reportBy": "Reportada por",
-        "ideaDuplicate": "Idea duplicada de: ",
+        "ideaDuplicate": "Aportación duplicada de: ",
         "content": "Contenido: ",
-        "idea": "Ideas",
-        "ManageIdeas": "Gestionar ideas similares",
-        "IsSimilarIdea": "¿Crees que esta idea es similar de otra ya existente? ",
+        "idea": "Aportaciones",
+        "ManageIdeas": "Gestionar aportaciones similares",
+        "IsSimilarIdea": "¿Crees que esta aportación es similar de otra ya existente? ",
         "createArt": "Creada el ",
         "markRelated": "Marcar Como relacionada",
         "markPrincipal": "Marcar como principal",
@@ -1944,10 +1954,10 @@
         "UnmarkPrincipal": "Desmarcar como Principal",
         "DiscardSuggestion": "Descartar sugerencia",
         "MarkAsRelated": "Marcar como relacionada",
-        "descRelated": " indica que la idea sugerida tiene similitud temática con la idea evaluada. Ambas pasarán a mostrarse como ideas relacionadas en la vista de las ideas.",
-        "descDiscard": " elimina la idea del listado de ideas similares por considerarse que tiene valor propio y no está relacionada.",
+        "descRelated": " indica que la aportación sugerida tiene similitud temática con la aportación evaluada. Ambas pasarán a mostrarse como aportaciones relacionadas en la vista de las aportaciones.",
+        "descDiscard": " elimina la aportación del listado de aportaciones similares por considerarse que tiene valor propio y no está relacionada.",
         "MarkAsPrimary": "Marcar como principal",
-        "descPrimary": " indica que la idea que se está evaluando es un duplicado de la idea sugerida y pasará a marcarse como tal. La idea sugerida se mostrará como idea principal.",
+        "descPrimary": " indica que la aportación que se está evaluando es un duplicado de la aportación sugerida y pasará a marcarse como tal. La aportación sugerida se mostrará como aportación principal.",
         "btnConfrim": "Confirmar y cerrar la ventana"
       },
       "user": "Usuarios",
@@ -1956,7 +1966,7 @@
       "State": "Estado",
       "Authors": "Autores",
       "Content": "Contenido",
-      "viewIdea": "Ver idea",
+      "viewIdea": "Ver aportación",
       "category": "Categoría",
       "general": "General",
       "viability_revision": "Eval. Viabilidad",
@@ -1968,48 +1978,48 @@
       "save": "Evaluar",
       "revision_added": "Evaluación añadida",
       "no_active_form": "No hay formularios activos",
-      "experts_have_review_invalid": "expertos han descalificado esta idea",
-      "experts_have_review": "expertos han evaluado esta idea",
-      "expert_has_review_invalid": "experto ha descalificado esta idea",
-      "expert_has_review": "experto ha evaluado esta idea",
+      "experts_have_review_invalid": "embajadores han descalificado esta aportación",
+      "experts_have_review": "embajadores han evaluado esta aportación",
+      "expert_has_review_invalid": "embajador ha descalificado esta aportación",
+      "expert_has_review": "embajador ha evaluado esta aportación",
       "average_viability_revision": "Puntuación de viabilidad media",
       "average_tech_revision": "Puntuación técnica media",
       "all_revisions": "Todas las evaluaciones",
       "total_score": "Puntuación Total",
-      "invalid_idea": "Idea Invalida",
+      "invalid_idea": "Aportación Invalida",
       "answers": "Respuestas",
       "status": "Estado",
       "general_module": {
         "titleROI": "Retorno de la Inversión (ROI, €)",
-        "DecROI": "Ingresa el valor económico estimado o real (€) que generaría la idea",
-        "description-Categories": "Puedes cambiar la categoría de la idea",
-        "description-status": "Haz evolucionar la idea en su ciclo de vida",
+        "DecROI": "Ingresa el valor económico estimado o real (€) que generaría la aportación",
+        "description-Categories": "Puedes cambiar la categoría de la aportación",
+        "description-status": "Haz evolucionar la aportación en su ciclo de vida",
         "comment": "Añade un comentario",
         "placeholderComment": "Escriba aqui su comentario...",
         "descriptionComment": "Añade un comentario a tu evaluación de cambio de estado. Los comentarios en estado inicial de Recibida no se registrarán, es necesario evolucionar de estado la aportación para incluir un comentario.",
         "tags": "Tags",
         "Tag": "Etiqueta",
-        "tagDesc": "Puedes agregar una etiqueta a la idea",
+        "tagDesc": "Puedes agregar una etiqueta a la aportación",
         "descriptionTags": "Presione ENTER luego de añadir tags",
-        "subtitleTags": "Puedes añadir tags, separados por comas, que faciliten la búsqueda de la idea",
-        "extrafield": "Test idea extra field"
+        "subtitleTags": "Puedes añadir tags, separados por comas, que faciliten la búsqueda de la aportación",
+        "extrafield": "Test aportación extra field"
       },
       "viabilityTab": {
         "Comments": "Comentarios",
         "placeholderComment": "Escriba aqui su comentario...",
-        "descriptionComment": "Añade tu comentario sobre la viabilidad de la idea. Sólo será visible por otros expertos"
+        "descriptionComment": "Añade tu comentario sobre la viabilidad de la aportación. Sólo será visible por otros embajadores"
       },
       "techTab": {
         "Comments": "Comentarios",
         "placeholderComment": "Escriba aqui su comentario...",
-        "descriptionComment": "Añade tu comentario sobre la viabilidad de la idea. Sólo será visible por otros expertos"
+        "descriptionComment": "Añade tu comentario sobre la viabilidad de la aportación. Sólo será visible por otros embajadores"
       },
       "commentHistoric": {
         "commentsExpert": "Comentario de cambio de estado",
         "commentsUser": "Comentarios de usuario",
         "Comments": "Nuevo comentario",
         "placeholderComment": "Escriba aqui su comentario...",
-        "descriptionComment": "Comentario visible por todos los usuarios que puedan ver la idea",
+        "descriptionComment": "Comentario visible por todos los usuarios que puedan ver la aportación",
         "save": "Neevo comentario"
       },
       "historicTab": {
@@ -2030,23 +2040,23 @@
           "timeFuture": "En {time} {range}"
         },
         "time2": "dia",
-        "title": "Histórico de gestión de la idea",
+        "title": "Histórico de gestión de la aportación",
         "historicCategory": "Histórico categorías",
-        "historicategoryChange": "La idea se cambió a la categoría",
-        "descripciónCategory": "La idea fue creada por el autor dentro de la categoría",
+        "historicategoryChange": "La aportación se cambió a la categoría",
+        "descripciónCategory": "La aportación fue creada por el autor dentro de la categoría",
         "by": "por ",
         "titleStatus": "Histórico cambios de estado del ciclo de vida",
-        "descripciónStatus": "La idea fue marcada como",
-        "descripCreate": "La idea fue creada y se asignó el estado"
+        "descripciónStatus": "La aportación fue marcada como",
+        "descripCreate": "La aportación fue creada y se asignó el estado"
       },
       "grid": {
         "title": "Título",
         "category": "Categoría",
-        "ideasSimilares": "Gestionar ideas similares",
+        "ideasSimilares": "Gestionar aportaciones similares",
         "btnFilter": "Sugeridas como similares",
         "status": "Estado",
         "evaluated": "Evaluadas",
-        "contest": "Concurso",
+        "contest": "Reto",
         "Room": "Sala",
         "createdAt": "Fecha de creación",
         "updatedAt": "Última modificación",
@@ -2057,10 +2067,10 @@
           "title": "Nombre",
           "AccessPolicy": "Política de Acceso",
           "members": "Miembros",
-          "ideas": "Ideas",
-          "contest": "Concurso",
+          "ideas": "Aportaciones",
+          "contest": "Reto",
           "secret": "Secreto",
-          "IdeasOfContes": "Ideas fuera del concurso",
+          "IdeasOfContes": "Aportaciones fuera del reto",
           "actions": "Acciones",
           "view": "Ver",
           "edit": "Editar",
@@ -2104,11 +2114,11 @@
       "role": "Rol",
       "category": "Categoria",
       "ideas": {
-        "ideas": "ideas",
+        "ideas": "aportaciones",
         "published": "Publicadas",
-        "draft": "Ideas en borrador",
+        "draft": "Aportaciones en borrador",
         "deleted": "Borradas",
-        "promising": "Ideas prometedoras"
+        "promising": "Aportaciones prometedoras"
       },
       "users": {
         "users": "Usuarios",
@@ -2123,13 +2133,13 @@
         "comments": "Comentarios",
         "total": "Comentarios totales",
         "contribute": "Comentarios de Contribucion",
-        "commentIdea": "Comentarios en ideas"
+        "commentIdea": "Comentarios en aportaciones"
       },
       "reported": {
         "reported": "Contenido denunciado",
         "pending": "Contenido denunciado pendiente de revisión",
         "reviewed": "Contenido denunciado revisado",
-        "duplicated": "Ideas reportadas como duplicadas"
+        "duplicated": "Aportaciones reportadas como duplicadas"
       },
       "cms": {
         "cms": "Gestor de contenidos (CMS)",
@@ -2139,7 +2149,7 @@
       }
     },
     "AdminComments": {
-      "idea": "Idea",
+      "idea": "Aportación",
       "user": "Creador del comentario",
       "isContribution": "Contribution",
       "actions":"Acciones",
@@ -2164,7 +2174,7 @@
       "name": "Nombre",
       "firstLastName": "Primer apellido",
       "secondLastName": "Segundo apellido",
-      "ideas": "Ideas",
+      "ideas": "Aportaciones",
       "comments": "Comentarios",
       "details": "Detalles",
       "karma": "Karma",
@@ -2177,7 +2187,7 @@
       "role": "Rol",
       "category": "Category",
       "expert_of": "Expert of",
-      "Contest": "Concursos",
+      "Contest": "Retos",
       "ModalMass": {
         "btn": "Acciones en masa",
         "addRoom": "Añadir usuarios seleccionados a una sala",
@@ -2217,6 +2227,11 @@
       "edit": "Editar",
       "save": "Guardar cambios",
       "feature": "Destacar",
+      "IDEA": "Aportación",
+      "POSITIVE": "Experiencia Positiva",
+      "IMPROVABLE": "Experiencia Mejorable",
+      "comments":"Comentarios",
+      "voted":"Votos",
       "modalMass": {
         "btn": "Acciones en masa",
         "menuStatus": "Cambiar de estado",
@@ -2225,8 +2240,8 @@
         "menuExpRoom": "Extraer de la sala",
         "menuTag": "Añadir pegatina",
         "menuExpTag": "Quitar pegatina",
-        "menuContest": "Añadir a un concurso",
-        "menuExpContest": "Sacar de un concurso",
+        "menuContest": "Añadir a un reto",
+        "menuExpContest": "Sacar de un reto",
         "delete": "Eliminar",
         "dialogTitle": "¿Estás seguro de realizar esta acción?",
         "status": "Estado",
@@ -2235,7 +2250,7 @@
         "category": "Categoria",
         "room": "Salas",
         "tags": "Etiquetas",
-        "contest": "Concurso"
+        "contest": "Reto"
       },
       "viewRoom": {
         "details": "Detalles",
@@ -2246,8 +2261,8 @@
         "title": "Nombre",
         "AccessPolicy": "Política de Acceso",
         "members": "Miembros",
-        "ideas": "Ideas",
-        "contest": "Concurso",
+        "ideas": "Aportaciones",
+        "contest": "Reto",
         "categories": "Categorias",
         "secret": "Secreto",
         "INVITATION": "SOLO POR INVITACIÓN",
@@ -2260,7 +2275,7 @@
         "description": "Descripción",
         "createArt": "Fecha de Creación",
         "updateArt": "Fecha de Modificación",
-        "leaveTheRoom": "Expulsar idea de la sala",
+        "leaveTheRoom": "Expulsar Aportación de la sala",
         "delete": "Eliminar",
         "nameUser": "Nombre de Usuario",
         "category": "Categoría",
@@ -2280,28 +2295,28 @@
       "save": "Guardar",
       "title": "Categoria",
       "color": "Color",
-      "contest_exclusive": "Exclusiva para concursos",
+      "contest_exclusive": "Exclusiva para retos",
       "image": "Imagen",
       "room_exclusive": "Exclusiva para salas",
       "selectable": "Seleccionable",
-      "ideas": "Ideas",
+      "ideas": "Aportaciones",
       "view": "Ver"
     },
     "AdminStatus": {
       "flashMessage": {
         "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
       },
-      "hideIdeas": "Ocultar ideas",
+      "hideIdeas": "Ocultar aportaciones",
       "notification": "Notificación",
       "titleNotifications": "Notificación",
-      "infoNotifications": " %title: Nombre de la Idea; %secondTitle: Nombre del Estado Anterior; %comment: Comentario del Experto; %id: ID de la Idea; %icon URL del icono; %user: Nombre del usuario",
+      "infoNotifications": " %title: Nombre de la Aportación; %secondTitle: Nombre del Estado Anterior; %comment: Comentario del Embajador; %id: ID de la Aportación; %icon URL del icono; %user: Nombre del usuario",
       "active": "Activa",
       "edit": "Editar",
       "add": "Agregar",
       "save": "Guardar",
       "title": "Estado",
       "image": "Imagen",
-      "ideas": "Ideas",
+      "ideas": "Aportaciones",
       "name": "Nombre",
       "order": "Orden",
       "vote": "Voto",

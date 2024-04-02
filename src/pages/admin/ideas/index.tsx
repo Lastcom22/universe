@@ -11,7 +11,7 @@ import {
   GridToolbar,
   GridToolbarContainer,
   type GridRowSelectionModel,
-  type GridRowId,
+  type GridRowId
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -45,7 +45,7 @@ export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => Stri
 const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categories: Category[]; status: LifeCycle[] }) => {
   const langUser = useUserLanguage();
   const router = useRouter();
-  const { state } = router.query as {state?: string};
+  const { state } = router.query as { state?: string };
 
   const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
@@ -55,20 +55,22 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
-      ...(state ? {
-        filter: {
-          filterModel: {
-           items: [
-             {
-               field: 'state',
-               operator: 'is',
-               value: state.toLocaleUpperCase(),
-             },
-           ]
+      ...(state
+        ? {
+            filter: {
+              filterModel: {
+                items: [
+                  {
+                    field: 'state',
+                    operator: 'is',
+                    value: state.toLocaleUpperCase()
+                  }
+                ]
+              }
+            }
           }
-         },
-      }: {}),
-     
+        : {}),
+
       pinnedColumns: {
         left: ['__check__']
       }
@@ -76,7 +78,10 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   });
 
   const doDelete = (id: string) => {
-    deleteMutation.mutateAsync({ id: id }).then(()=> router.reload()).catch((err) => console.log(err));
+    deleteMutation
+      .mutateAsync({ id: id })
+      .then(() => router.reload())
+      .catch((err) => console.log(err));
   };
 
   const redirect = (url: string) => () => {
@@ -134,7 +139,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       headerClassName: 'text-blue-500',
       type: 'singleSelect',
       valueOptions() {
-        return categories.map((category)=> category.name) ?? []
+        return categories.map((category) => category.name) ?? [];
       },
       valueGetter(params: GridValueFormatterParams<Category>) {
         return params.value.name;
@@ -204,7 +209,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       headerClassName: 'text-blue-500',
       type: 'singleSelect',
       valueOptions() {
-        return status.map((status)=> status.name) ?? []
+        return status.map((status) => status.name) ?? [];
       },
       valueGetter(params: GridValueFormatterParams<LifeCycle>) {
         return params.value.name;
@@ -258,7 +263,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   };
   return (
     <>
-      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]" >
+      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={ideas}
@@ -270,7 +275,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
           rowCount={ideas.length}
           onRowSelectionModelChange={handleGetSelectedIds}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: CustomToolbar }}
         />
@@ -283,7 +288,7 @@ export default AdminIdeas;
 AdminIdeas.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminIdeas.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='ideas' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="ideas" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -294,7 +299,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const userSession = await getServerAuthSession(context);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-  if(!userSession){
+  if (!userSession) {
     return {
       redirect: {
         permanent: false,
@@ -315,8 +320,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-
   const ideas = await prisma.idea.findMany({
+    orderBy: {
+      createdAt: 'desc'
+    },
     include: {
       ideaInfo: {
         include: {
@@ -329,7 +336,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       revisions: {
         include: {
           expertField: {
-            include:{
+            include: {
               questions: true
             }
           }
@@ -345,8 +352,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       ideas: ideas.map((i) => ({
         ...i,
         category: {
-         ...i.category,
-         createdAt: i.category.createdAt.getTime(),
+          ...i.category,
+          createdAt: i.category.createdAt.getTime()
         },
         createdAt: i.createdAt.getTime(),
         updatedAt: i.updatedAt.getTime(),
@@ -357,12 +364,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           emailVerified: i.createdBy.emailVerified?.getTime() ?? null,
           passwordUpdatedAt: i.createdBy.passwordUpdatedAt?.getTime() ?? null
         },
-        revisions: i.revisions.map((r)=> ({
+        revisions: i.revisions.map((r) => ({
           ...r,
           createdAt: r.createdAt.getTime()
         }))
       })),
-      categories: categories.map((cat)=> ({
+      categories: categories.map((cat) => ({
         ...cat,
         createdAt: cat.createdAt.getTime()
       })),

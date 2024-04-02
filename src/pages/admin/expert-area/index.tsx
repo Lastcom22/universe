@@ -464,6 +464,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       active: true,
       state: 'PUBLISHED'
     },
+    orderBy: {
+    createdAt: 'desc'
+    },
     include: {
       ideaInfo: {
         include: {

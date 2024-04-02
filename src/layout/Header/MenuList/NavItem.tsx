@@ -38,13 +38,13 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
 
   return (
     <>
-      <ListItemButton {...listItemProps} disabled={item.disabled} className="py-1">
+      <ListItemButton {...listItemProps} disabled={item.disabled} className="py-1 px-2">
         <ListItemText
           primary={
             <Typography
               noWrap
               style={{ textTransform: 'none' }}
-              className={`${item.title === 'LIVE' ? 'font-bold text-secondary' : ''} text-md flex`}
+              className={`${item.title === 'LIVE' ? 'font-bold text-secondary' : ''} text-sm ${parentId === 'cms' ? 'font-bold flex hover:text-orange-400' : 'px-2'}`}
               variant={isSelected ? 'h5' : 'body1'}
             >
               {parentId === 'cms' || (parentId === 'menu' && !esCuid(item.id)) ? t(item.id) : item.title}

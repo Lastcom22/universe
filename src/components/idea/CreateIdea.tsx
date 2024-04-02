@@ -367,7 +367,7 @@ const CreateIdea = ({
                 onChange={onImageUpload}
                 inputProps={{ multiple: false, accept: ['image/*'] }}
               />
-              <div>{isRepsol && <InputTypeIdea update={false} setType={setType} value={type} />}</div>
+              <div>{isRepsol && <InputTypeIdea traslations='CreateIdea.type' setType={setType} value={type} />}</div>
               <InputCategory categories={categories} setCategory={setCategory} select={!readioButtons} />
               <AutocompleteWithTitleFreesolo
                 title={t('tags.title')}

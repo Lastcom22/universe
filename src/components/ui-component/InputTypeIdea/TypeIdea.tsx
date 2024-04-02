@@ -4,13 +4,13 @@ import { useTranslations } from 'next-intl';
 import { type IdeaType } from '@prisma/client';
 
 type props = {
-  update: boolean;
+  traslations: string;
   setType: (value: IdeaType) => void;
   value: string;
 };
 
-const InputTypeIdea = ({ update, value, setType }: props) => {
-  const t = useTranslations(update ? 'UpdateIdea.type' : 'CreateIdea.type');
+const InputTypeIdea = ({traslations, value, setType }: props) => {
+  const t = useTranslations(traslations);
   const types = [
     { value: 'IDEA', text: 'idea' },
     { value: 'POSITIVE', text: 'positive' },

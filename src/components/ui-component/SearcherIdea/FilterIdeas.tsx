@@ -11,7 +11,7 @@ import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { Collapse, IconButton } from '@mui/material';
 import { api } from '@/utils/api';
-import { type Prisma } from '@prisma/client';
+import { IdeaType, type Prisma } from '@prisma/client';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ChipFilter from '../ChipFilter';
@@ -38,8 +38,9 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
   //settings
   const multilanguage = settings?.features_activation.multilanguage === 'true';
   const showFilterTags = settings.misc.idea_label_filter === 'true';
-  const showFilterOthers = settings.misc.other_filter === 'true'; 
+  const showFilterOthers = settings.misc.other_filter === 'true';
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const { data: session } = useSession();
 
@@ -108,6 +109,7 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
   const [dateFilter, setDateFilter] = useState({ gte: '', end: '' });
 
   const [openLanguage, setOpenLanguage] = useState(false);
+  const [openType, setOpenType] = useState(false);
   const [openOthers, setOpenOthers] = useState(false);
   const [openCategory, setOpenCategory] = useState(false);
   const [openStatus, setOpenStatus] = useState(false);
@@ -135,6 +137,12 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
     { name: t('filters.7day'), value: 7, active: false },
     { name: t('filters.30day'), value: 30, active: false }
   ]);
+
+  const filterType = [
+    { name: t('filters.idea'), value: IdeaType.IDEA },
+    { name: t('filters.positive'), value: IdeaType.POSITIVE },
+    { name: t('filters.improvable'), value: IdeaType.IMPROVABLE }
+  ];
 
   useEffect(() => {
     let cumulativeFilter: any = { AND: [] };
@@ -164,6 +172,9 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
     }
     if (activeFilters['date'] && activeFilters['date'].length > 0) {
       cumulativeFilter.AND.push({ createdAt: { gte: dateFilter.gte, lte: dateFilter.end } });
+    }
+    if (activeFilters['type'] && activeFilters['type'].length > 0) {
+      cumulativeFilter.AND.push({ type: { in: activeFilters['type'] } });
     }
     if (activeFilters['others'] && activeFilters['others'].length > 0) {
       activeFilters['others'].includes('winningIdea') && cumulativeFilter.AND.push({ ideaToContest: { some: { isWinner: true } } });
@@ -218,21 +229,39 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
     }
   };
 
-  if (!settings || loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
+  if (loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
     return <div>Cargando...</div>;
   }
   //138 55
 
   return (
     <div>
-      <div className={`${cmsDisabled ? 'sm:mt-[-145px] max-sm:mt-[-43px]': 'sm:mt-[-68px] max-sm:mt-[-43px]'} w-full`} style={{color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF')}}>
-        <div className={`inset-x-0 ${cmsDisabled ? 'z-50': 'z-10'} sm:fixed md:fixed`}>
-          <div className={`relative flex flex-wrap text-xs sm:justify-center ${cmsDisabled ? '' : 'sm:bg-neutral-200 py-4 p-2'} lg:mt-0 lg:gap-3 max-sm:py-4 `}>
-            {multilanguage && (
-              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
-                {t('filters.language')}
-                {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-              </div>
+      <div
+        className={`${cmsDisabled ? 'max-sm:mt-[-43px] sm:mt-[-145px]' : 'max-sm:mt-[-43px] sm:mt-[-68px]'} w-full`}
+        style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}
+      >
+        <div className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} sm:fixed md:fixed`}>
+          <div
+            className={`relative flex flex-wrap text-xs sm:justify-center ${
+              cmsDisabled ? '' : 'p-2 py-4 sm:bg-neutral-200'
+            } max-sm:py-4 lg:mt-0 lg:gap-3 `}
+          >
+            {isRepsol ? (
+              <>
+                <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
+                  {t('filters.type')}
+                  {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+                </div>
+              </>
+            ) : (
+              <>
+                {multilanguage && (
+                  <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
+                    {t('filters.language')}
+                    {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+                  </div>
+                )}
+              </>
             )}
             <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
               {t('filters.Category')}
@@ -423,6 +452,20 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
                     label={key.name}
                     onDelete={() => handleFilterClick(key.id, 'tagIdea')}
                     onClick={() => handleFilterClick(key.id, 'tagIdea')}
+                  />
+                </div>
+              ))}
+            </div>
+          </Collapse>
+          <Collapse in={openType} timeout="auto" className="bg-neutral-200">
+            <div className="flex flex-wrap justify-center p-4 ">
+              {filterType.map((item, index) => (
+                <div key={index} className="mb-2 mr-2">
+                  <ChipFilter
+                    active={activeFilters['type']?.includes(item.value) ?? false}
+                    label={item.name}
+                    onDelete={() => handleFilterClick(item.value, 'type')}
+                    onClick={() => handleFilterClick(item.value, 'type')}
                   />
                 </div>
               ))}

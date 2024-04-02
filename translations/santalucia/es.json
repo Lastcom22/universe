@@ -752,7 +752,8 @@
     },
     "IdeaComponent": {
       "translations": "Ver Traducción",
-      "voted": "Votar iddea"
+      "vote": "Votar iddea",
+      "voted": "Iddea votada"
     },
     "Analytics": {
       "Header": {

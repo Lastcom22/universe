@@ -12,8 +12,10 @@ import AutocompleteWithTitleFreesolo from '@/components/ui-component/Autocomplet
 import { TextareaAutosize } from '@mui/material';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
-import { ExtraFieldType } from '@prisma/client';
+import { ExtraFieldType, type IdeaType } from '@prisma/client';
 import ExtraFieldDisplay from '../../ExtraFieldDisplay';
+import { env } from '@/env.mjs';
+import InputTypeIdea from '../../InputTypeIdea/TypeIdea';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -42,12 +44,16 @@ const GeneralTab = ({
   const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
   const update = api.ideas.update.useMutation();
 
+  //settings 
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState(idea.tags.map((x) => x.name) ?? []);
   const [category, setCategory] = useState(idea?.categoryId ?? '');
   const [tag, setTag] = useState(idea.tagId ?? '');
   const [ROI, setROI] = useState(idea.ROI ?? '');
+  const [type, setType] = useState<IdeaType>(idea.type);
   const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
   const [loading, setLoading] = useState(false);
   const [comment, setComment] = useState(idea.lifeCycleHistoric[0]?.comment ?? '');
@@ -96,6 +102,7 @@ const GeneralTab = ({
     update
       .mutateAsync({
         id: idea.id,
+        type,
         statusId: lifeCycle,
         categoryId: category,
         listToAddTags: toAddTags,
@@ -239,6 +246,8 @@ const GeneralTab = ({
           </Typography>
         </div>
       </div>
+
+      <div>{isRepsol && <InputTypeIdea traslations='AdminExpertArea.type' setType={setType} value={type} />}</div>
 
       <div className="my-4 w-full">
         <div className="mb-2 border-b">

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api } from '@/utils/api';
 import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
 import { useRouter } from 'next/router';
-import { type Prisma } from '@prisma/client';
+import type { IdeaType, Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
 import { type EdgeConfig } from '@/types/edge_config';
@@ -32,6 +32,9 @@ export type FilterType = {
     };
     tagId?: {
       in: string[];
+    };
+    type?: {
+      in: IdeaType[]
     };
     categoryId?: {
       in: string[];

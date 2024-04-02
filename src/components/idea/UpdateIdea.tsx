@@ -459,7 +459,7 @@ const UpdateIdea = ({
                 images={uploadedImages}
                 removeImgCallback={removeImgCallback}
               />
-               <div>{isRepsol && <InputTypeIdea update setType={setType} value={type} />}</div>
+               <div>{isRepsol && <InputTypeIdea traslations='UpdateIdea.type' setType={setType} value={type} />}</div>
               <InputCategory
                 categories={categories}
                 update
