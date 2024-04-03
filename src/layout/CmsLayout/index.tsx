@@ -14,7 +14,7 @@ const CmsLayout = ({ children, settings, namePage }: { children: ReactNode; sett
         <title>{title}</title>
         <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
       </Head>
-      <div className="m-auto w-full bg-body">
+      <div className="m-auto w-full bg-[#ededed]">
         <AppBar enableColorOnDark position="fixed" color="inherit" className="bg-blue-500 text-white" elevation={0}>
           <Toolbar>
             <Header settings={settings}/>

@@ -1680,6 +1680,14 @@
         "title": "Subject",
         "description": "Write email subject"
       },
+      "EmailsToExternalExperts": {
+        "title": "External emails",
+        "description": "Write emails separated by commas ','"
+      },
+      "excluded_categories": {
+        "title": "Excluded categories",
+        "description": "Select the categories to be ignored by this notification"
+      },
       "link": {
         "title": "Link",
         "description": "Write link without host"

@@ -1043,8 +1043,8 @@ export const ideasRouter = createTRPCRouter({
           z.object({
             languageId: z.string(),
             info: z.object({
-              title: z.string(),
-              description: z.string()
+              title: z.string().optional(),
+              description: z.string().optional()
             })
           })
         )
@@ -1234,6 +1234,9 @@ export const ideasRouter = createTRPCRouter({
                       id: contestId
                     }
                   }
+                },
+                include: {
+                  details: true
                 }
               })
             : await ctx.prisma.user.findMany({
@@ -1243,6 +1246,9 @@ export const ideasRouter = createTRPCRouter({
                       id: categoryId
                     }
                   }
+                },
+                include: {
+                  details: true
                 }
               });
 
@@ -1417,7 +1423,14 @@ export const ideasRouter = createTRPCRouter({
             id: input.id
           },
           include: {
-            status: true
+            status: true,
+            ideaInfo: {
+              include: {
+                language: true
+              }
+            },
+            createdBy: true,
+            category: true
           }
         });
 
@@ -1498,6 +1511,14 @@ export const ideasRouter = createTRPCRouter({
               ofUsers: oldIdea?.createdById,
               objectType: 'idea'
             });
+
+            if (ideaUpdated.status.name.includes('Comunicada') && (ideaUpdated.type === 'IMPROVABLE' || ideaUpdated.type === 'POSITIVE' )) {
+               await CreateNotificationRepsol({
+                codeNotification: 'NotificationToExternalExperts',
+                idea: ideaUpdated,
+                tx: tx
+               })
+            }
           }
         }
 

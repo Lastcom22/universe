@@ -1,7 +1,17 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { type AlertColor, FormControl, FormControlLabel, FormLabel, Radio, RadioGroup, Typography, TextareaAutosize, CircularProgress } from '@mui/material';
+import {
+  type AlertColor,
+  FormControl,
+  FormControlLabel,
+  FormLabel,
+  Radio,
+  RadioGroup,
+  Typography,
+  TextareaAutosize,
+  CircularProgress
+} from '@mui/material';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
@@ -36,7 +46,6 @@ const ViabilityTab = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [openFlash]);
-  
 
   useEffect(() => {
     if (form && session?.user) {
@@ -55,8 +64,8 @@ const ViabilityTab = ({
   }, [form, session]);
 
   const CreateComment = async () => {
-    if(Object.values(viabilityOptions).every((value) => value !== null)){
-      setOpenFlash(false)
+    if (Object.values(viabilityOptions).every((value) => value !== null)) {
+      setOpenFlash(false);
       try {
         if (!session?.user || !form) {
           return;
@@ -69,7 +78,7 @@ const ViabilityTab = ({
           type: 'REVISION',
           userId: session.user.id
         });
-  
+
         await doAddRevision(commentObject.id);
       } catch (error) {
         console.error(error);
@@ -77,10 +86,9 @@ const ViabilityTab = ({
       } finally {
         setSaving(false);
       }
-    }else {
-      setOpenFlash(true)
+    } else {
+      setOpenFlash(true);
     }
-    
   };
 
   const doAddRevision = async (idComment: string) => {
@@ -127,7 +135,9 @@ const ViabilityTab = ({
           return (
             <div key={q.id} className={'flex-1'}>
               <FormControl>
-              <FormLabel>{q.name}: {q.weight} ({getPercentage(q.weight, total, elems)})</FormLabel>
+                <FormLabel>
+                  {q.name}: {q.weight} ({getPercentage(q.weight, total, elems)})
+                </FormLabel>
                 <RadioGroup
                   className="text-xs"
                   value={viabilityOptions[q.id] ?? ''}
@@ -160,10 +170,12 @@ const ViabilityTab = ({
       </div>
       {saving && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className='text-secondary' />
+          <CircularProgress className="text-secondary" />
         </div>
       )}
-      <Button label={t('save')} disabled={saving} onClick={CreateComment} />
+      <div className="my-5 mt-8 flex justify-end">
+        <Button label={t('save')} disabled={saving} onClick={CreateComment} />
+      </div>
     </div>
   );
 };

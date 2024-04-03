@@ -739,6 +739,8 @@ model Notification {
   sent                NotificationUser[]
 
   excluded_categories Category[]
+  
+  externalEmails      String?
 
   timeDifference      Int @default(0)
 }
@@ -759,30 +761,31 @@ model NotificationToLanguage {
 }
 
 model NotificationUser {
-  id String @id @default(cuid())
+  id String       @id @default(cuid())
 
-  createdAt DateTime @default(now())
+  createdAt       DateTime @default(now())
 
-  seen   Boolean   @default(false)
-  seenAt DateTime?
+  seen            Boolean   @default(false)
+  seenAt          DateTime?
 
-  sent        Boolean   @default(false)
-  sentAt      DateTime?
-  sendingDate DateTime?
+  sent            Boolean   @default(false)
+  sentAt          DateTime?
+  sendingDate     DateTime?
 
-  text         String
-  link         String
-  emailSubject String
-  emailText    String
+  text            String
+  link            String
+  emailSubject    String
+  emailText       String
 
-  notificationId String
-  notification   Notification @relation(fields: [notificationId], references: [id])
+  notificationId  String
+  notification    Notification @relation(fields: [notificationId], references: [id])
 
-  userId       String
-  user         User   @relation(fields: [userId], references: [id])
+  userId          String?
+  user            User?   @relation(fields: [userId], references: [id])
+  externalEmail   String?
 
-  contestId    String?
-  Contest      Contest?   @relation(fields: [contestId], references: [id])
+  contestId       String?
+  Contest         Contest?   @relation(fields: [contestId], references: [id])
 }
 
 enum ContestVisibility {

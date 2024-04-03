@@ -282,7 +282,9 @@ const GeneralTab = ({
           })}
         </div>
       </div>
-      <Button disabled={loading} label={t('save')} onClick={doSave} />
+      <div className='flex justify-end my-5 mt-8'>
+      <Button disabled={loading} label={t('save')} onClick={doSave}/>
+      </div>
       {loading && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
           <CircularProgress className="text-secondary" />

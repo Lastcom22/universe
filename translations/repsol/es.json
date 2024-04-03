@@ -1673,6 +1673,14 @@
       "notifications": "Notificaciones",
       "permission-delete-button": "Borrar",
       "permission-delete-message": "¿Estás seguro que quieres eliminar la notificación?",
+      "EmailsToExternalExperts": {
+        "title": "Correos externos",
+        "description": "Escriba los correos separados por comas ','"
+      },
+      "excluded_categories": {
+        "title": "Categorías excluidas",
+        "description": "Seleccione las categorías para ser ignoradas por esta notificación"
+      },
       "subject": {
         "title": "Asunto",
         "description": "Escribe el asunto del email"
