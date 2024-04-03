@@ -6,6 +6,7 @@ import { IdeaState, IdeaType, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import CreateNotificationRepsol from '@/utils/notifications/createNotificationRepsol';
+import { env } from '@/env.mjs';
 
 export const ideasRouter = createTRPCRouter({
   getAllMap: publicProcedure.query(({ ctx }) => {
@@ -1511,13 +1512,18 @@ export const ideasRouter = createTRPCRouter({
               ofUsers: oldIdea?.createdById,
               objectType: 'idea'
             });
+            const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
-            if (ideaUpdated.status.name.includes('Comunicada') && (ideaUpdated.type === 'IMPROVABLE' || ideaUpdated.type === 'POSITIVE' )) {
-               await CreateNotificationRepsol({
+            if (
+              ideaUpdated.status.name.includes('Comunicada') &&
+              (ideaUpdated.type === 'IMPROVABLE' || ideaUpdated.type === 'POSITIVE') &&
+              isRepsol
+            ) {
+              await CreateNotificationRepsol({
                 codeNotification: 'NotificationToExternalExperts',
                 idea: ideaUpdated,
                 tx: tx
-               })
+              });
             }
           }
         }
@@ -1702,7 +1708,13 @@ export const ideasRouter = createTRPCRouter({
           idIdeas.map(async (idea) => {
             const oldIdea = await tx.idea.findUnique({
               where: { id: idea },
-              include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
+              include: {
+                lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 },
+                ideaInfo: { include: { language: true } },
+                createdBy: true,
+                category: true,
+                status: true
+              }
             });
             const newStatus = await tx.lifeCycle.findUnique({
               where: { id: idStatus }
@@ -1723,6 +1735,16 @@ export const ideasRouter = createTRPCRouter({
                 }
               });
 
+              await tx.lifeCycleHistoric.create({
+                data: {
+                  ideaId: idea,
+                  diffTime: isNaN(diffDays - 1) ? 0 : diffDays - 1,
+                  oldStatusId: oldIdea.statusId,
+                  userId: ctx.session.user.id,
+                  statusId: idStatus
+                }
+              });
+
               await createNotification({
                 tx: tx,
                 notificationCodes: [idStatus],
@@ -1735,15 +1757,15 @@ export const ideasRouter = createTRPCRouter({
                 objectType: 'idea'
               });
 
-              await tx.lifeCycleHistoric.create({
-                data: {
-                  ideaId: idea,
-                  diffTime: isNaN(diffDays - 1) ? 0 : diffDays - 1,
-                  oldStatusId: oldIdea.statusId,
-                  userId: ctx.session.user.id,
-                  statusId: idStatus
-                }
-              });
+              const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+
+              if (newStatus?.name.includes('Comunicada') && (oldIdea.type === 'IMPROVABLE' || oldIdea.type === 'POSITIVE') && isRepsol) {
+                await CreateNotificationRepsol({
+                  codeNotification: 'NotificationToExternalExperts',
+                  idea: oldIdea,
+                  tx: tx
+                });
+              }
             }
           })
         );
