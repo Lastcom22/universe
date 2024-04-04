@@ -27,7 +27,7 @@ export const notificationRouter = createTRPCRouter({
     )
     .query(({ ctx, input }) => {
       if (!input.id) return;
-      return ctx.prisma.notification.findUniqueOrThrow({ where: { id: input.id }, include: { info: true } });
+      return ctx.prisma.notification.findUniqueOrThrow({ where: { id: input.id }, include: { info: true, excluded_categories: true } });
     }),
 
   update: protectedProcedure
@@ -46,17 +46,25 @@ export const notificationRouter = createTRPCRouter({
           })
         ),
         name: z.string(),
+        emailsToExternal: z.string().optional(),
+        listToDeleteCategories: z.array(z.string()),
+        listToAddCategories: z.array(z.string()),
         timeDifference: z.number(),
         code: z.string(),
         active: z.boolean()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { languagesInfo, id, ...data } = input;
+      const { languagesInfo, listToAddCategories, listToDeleteCategories, id, emailsToExternal, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         await tx.notificationToLanguage.deleteMany({ where: { notificationId: id } });
         await tx.notification.update({
           data: {
+            externalEmails: emailsToExternal,
+            excluded_categories: {
+              connect: listToAddCategories.map((c) => ({ id: c })),
+              disconnect: listToDeleteCategories.map((c) => ({ id: c }))
+            },
             info: {
               createMany: {
                 data: languagesInfo.map((lang) => {

@@ -79,7 +79,6 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
         src={userData?.details?.image ?? user?.image ?? ''}
         sx={{
           margin: '8px 0 8px 8px !important',
-          cursor: 'pointer',
           borderRadius: '27px',
           transition: 'all .2s ease-in-out'
         }}
@@ -88,7 +87,7 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
         aria-haspopup="true"
         color="inherit"
         onClick={handleToggle}
-        className="self-center"
+        className="self-center sm:cursor-pointer"
       />
       <Popper
         placement="bottom-end"

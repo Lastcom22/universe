@@ -35,7 +35,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="relative rounded border-2 bg-white px-3 py-8 hover:shadow-md"
+          className="relative rounded-md border-2 bg-white px-3 py-8 hover:shadow-md"
         >
           <div>
             <NameWithInitial
@@ -52,7 +52,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
           <hr className="absolute left-24 top-16 mt-2 w-1/2" />
           <div className="">
             {showCity && <p className="label-text-xs absolute bottom-8 left-24">{user.details?.cities?.name ?? ''}</p>}
-            <p className="absolute bottom-3 left-24">
+            <p className="absolute bottom-3 left-24 text-xs">
               {t('ideas')}
               {user.ideas?.length ?? '0'}
             </p>

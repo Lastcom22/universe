@@ -11,9 +11,11 @@ import Button from '@/components/ui-component/Button';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { TextareaAutosize } from '@mui/material';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
-import { ExtraFieldType } from '@prisma/client';
+import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { ExtraFieldType, type IdeaType } from '@prisma/client';
 import ExtraFieldDisplay from '../../ExtraFieldDisplay';
+import { env } from '@/env.mjs';
+import InputTypeIdea from '../../InputTypeIdea/TypeIdea';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -38,9 +40,12 @@ const GeneralTab = ({
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
   const { data: tagData, isLoading: tagLoading } = api.tag.getAll.useQuery();
-  const { data: categories, isLoading: isLoadingCategories } = api.category.getAll.useQuery();
+  const { data: categoryData, isLoading: isLoadingCategories } = api.category.getAll.useQuery({idContest: idea.ideaToContest?.[0]?.contestId, idRoom: idea.roomId ?? undefined});
   const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
   const update = api.ideas.update.useMutation();
+
+  //settings 
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
@@ -48,6 +53,7 @@ const GeneralTab = ({
   const [category, setCategory] = useState(idea?.categoryId ?? '');
   const [tag, setTag] = useState(idea.tagId ?? '');
   const [ROI, setROI] = useState(idea.ROI ?? '');
+  const [type, setType] = useState<IdeaType>(idea.type);
   const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
   const [loading, setLoading] = useState(false);
   const [comment, setComment] = useState(idea.lifeCycleHistoric[0]?.comment ?? '');
@@ -55,6 +61,17 @@ const GeneralTab = ({
   const [errorCurrent, setErrorCurrent] = useState(false);
 
   const [extraField, setExtraField] = useState<ExtraFields[]>([]);
+
+  const categories: SelectInput[] =
+    categoryData?.filter((cat) => {
+      if (idea.ideaToContest && idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
+        return !cat.contestExclusive && !cat.roomExclusive;
+      }
+      return true;
+    })
+    .reduce((acc, item) => {
+      return [...acc, { value: item.id, text: item.name }];
+    }, [] as SelectInput[]) ?? [];
 
   const addTag = useCallback((val: string | string[]) => {
     const newTags = !Array.isArray(val) ? [val] : val;
@@ -96,6 +113,7 @@ const GeneralTab = ({
     update
       .mutateAsync({
         id: idea.id,
+        type,
         statusId: lifeCycle,
         categoryId: category,
         listToAddTags: toAddTags,
@@ -119,7 +137,7 @@ const GeneralTab = ({
           statusId: lifeCycle,
           status: lifeCycleData!.find((lcd) => lcd.id === lifeCycle)!,
           categoryId: category,
-          category: categories!.find((ct) => ct.id === category)!
+          category: categoryData!.find((ct) => ct.id === category)!
         });
         sendNotifications();
         return refetchIdea();
@@ -154,7 +172,7 @@ const GeneralTab = ({
                 containerClassName="mb-0"
                 id="select-category"
                 value={category}
-                options={categories?.map((c) => ({ text: c.name, value: c.id })) ?? []}
+                options={categories}
                 label={t('category')}
                 className="mt-2 "
                 onChange={(val) => setCategory(val)}
@@ -240,6 +258,8 @@ const GeneralTab = ({
         </div>
       </div>
 
+      <div>{isRepsol && <InputTypeIdea traslations='AdminExpertArea.type' setType={setType} value={type} />}</div>
+
       <div className="my-4 w-full">
         <div className="mb-2 border-b">
           {ideaExtraFields?.map((extra) => {
@@ -273,7 +293,9 @@ const GeneralTab = ({
           })}
         </div>
       </div>
-      <Button disabled={loading} label={t('save')} onClick={doSave} />
+      <div className='flex justify-end my-5 mt-8'>
+      <Button disabled={loading} label={t('save')} onClick={doSave}/>
+      </div>
       {loading && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
           <CircularProgress className="text-secondary" />

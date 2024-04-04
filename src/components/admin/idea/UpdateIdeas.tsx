@@ -3,7 +3,7 @@ import { api } from '@/utils/api';
 import { Tab, Tabs, Chip } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import type { AttachmentIdea, Category, IdeaToLanguage, Language, User } from '@prisma/client';
+import type { AttachmentIdea, Category, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
 import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
@@ -25,11 +25,13 @@ const AdminViewIdea = ({
     idea,
     languages,
     categories,
+    status,
     sendNotifications
   }: {
     idea: FullIdea & { category: Category; createdBy: User };
     languages: Language[];
     categories: Category[];
+    status: LifeCycle[];
   } & WithNotificationProps ) => {
     const router = useRouter();
     const t = useTranslations('AdminIdeas');
@@ -48,6 +50,7 @@ const AdminViewIdea = ({
       }, {} as { [key: string]: { title: string; infoId?: string; langId: string } })
     );
     const [category, setCategory] = useState(idea.categoryId);
+    const [state, setState] = useState(idea.statusId);
     const [featured, setFeatured] = useState(idea.featured);
 
     const update = api.ideas.update.useMutation();
@@ -113,6 +116,7 @@ const AdminViewIdea = ({
       update
         .mutateAsync({
           id: idea.id,
+          statusId: state,
           categoryId: category,
           featured,
           info: Object.values(data),
@@ -182,7 +186,14 @@ const AdminViewIdea = ({
               })}
               <TextEntry namespace={'AdminIdeas'} label={'createdBy'} value={idea.createdBy.name} className={'mt-2'} />
               <hr className=" " />
-              <TextEntry namespace={'AdminIdeas'} label={'state'} value={idea.state} />
+              <SelectEntry
+                namespace='AdminIdeas'
+                label={'state'}
+                options={status.map((c) => ({ label: c.name, id: c.id }))}
+                value={state}
+                setData={(val) => setState(val)}
+                editing={isUpdating}
+              />
               <hr className=" " />
               <CheckboxEntry namespace={'AdminIdeas'} label={'feature'} value={featured} editing={isUpdating} setData={(val) => setFeatured(val)} />
               <hr className=" " />
@@ -194,6 +205,15 @@ const AdminViewIdea = ({
                 setData={(val) => setCategory(val)}
                 editing={isUpdating}
               />
+              <hr className="AdminIdeas" />
+               <TextEntry namespace={'AdminIdeas'} label={'type'} value={t(idea.type)} className={'mt-2'} />
+              <hr className=" " />
+              <hr className="AdminIdeas" />
+               <TextEntry namespace={'AdminIdeas'} label={'voted'} value={idea.totalVotes} className={'mt-2'} />
+              <hr className=" " />
+              <hr className="AdminIdeas" />
+               <TextEntry namespace={'AdminIdeas'} label={'comments'} value={idea.totalComments} className={'mt-2'} />
+              <hr className=" " />
               <hr className="AdminIdeas" />
               <TextEntry namespace={'AdminIdeas'} label={'createdAt'} value={DateTimeFormat(new Date(idea.createdAt as unknown as number), langUser[1])} />
               <hr className=" " />

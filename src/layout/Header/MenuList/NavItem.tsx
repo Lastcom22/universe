@@ -6,7 +6,6 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
-import { useRouter } from 'next/router';
 
 interface NavItemProps {
   item: NavItemType;
@@ -15,11 +14,8 @@ interface NavItemProps {
 }
 const NavItem = ({ item, parentId }: NavItemProps) => {
   const t = useTranslations(`Header.${parentId}`);
-  const router = useRouter();
 
   const cuidRegex = /^[a-z0-9]{25}$/i;
-
-  const isActive = router.asPath === item.url;
 
   function esCuid(id?: string) {
     return cuidRegex.test(id ?? '');
@@ -42,12 +38,16 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
 
   return (
     <>
-      <ListItemButton {...listItemProps} disabled={item.disabled} className="py-1">
+      <ListItemButton {...listItemProps} disabled={item.disabled} className="py-1 px-2">
         <ListItemText
-        className={`${(parentId !== 'cms' && isActive) ? 'border-t-2 border-secondary' : ''}`}
           primary={
-            <Typography noWrap style={{ textTransform: 'none' }} className="text-md flex" variant={isSelected ? 'h5' : 'body1'}>
-              {(parentId === 'cms' || (parentId === 'menu' && !esCuid(item.id))) ? t(item.id) : item.title}
+            <Typography
+              noWrap
+              style={{ textTransform: 'none' }}
+              className={`${item.title === 'LIVE' ? 'font-bold text-secondary' : ''} text-sm ${parentId === 'cms' ? 'font-bold flex hover:text-orange-400' : 'px-2'}`}
+              variant={isSelected ? 'h5' : 'body1'}
+            >
+              {parentId === 'cms' || (parentId === 'menu' && !esCuid(item.id)) ? t(item.id) : item.title}
               {item.title === 'portal' && <ArrowOutwardIcon fontSize={'inherit'} />}
             </Typography>
           }

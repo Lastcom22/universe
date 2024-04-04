@@ -21,7 +21,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { ExtraFieldType, IdeaState } from '@prisma/client';
+import { ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
@@ -31,6 +31,8 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import FlashMessage from '@/utils/flash-messages/messages';
 import InputCategory from '../ui-component/CategoryIdea/InputCategory';
 import { type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
+import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 
 interface ExtraFieldsCreate {
   ideaExtraFieldId: string;
@@ -53,27 +55,34 @@ const CreateIdea = ({
   checkPermission,
   sendNotifications,
   getLanguageId
-}: { contestId?: string; setting: EdgeConfig; } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
+}: { contestId?: string; setting: EdgeConfig } & WithSnackbarProps &
+  WithUploadFileProps &
+  WithPermissionProps &
+  WithNotificationProps &
+  WithLanguageProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
   const languageId = getLanguageId();
 
   const roomId = router.query.roomId as string;
-  const { data: room } = roomId ? api.room.get.useQuery({ id: roomId }) : {data: null};
+  const { data: room } = roomId ? api.room.get.useQuery({ id: roomId }) : { data: null };
   const { data: categoryData } = api.category.getAll.useQuery({ idContest: contestId, idRoom: roomId });
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
-  //settings 
+  //settings
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
   const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([]);
 
   const [loading, setLoading] = useState(false);
+
+  const [type, setType] = useState<IdeaType>('IDEA');
 
   const [openFlash, setOpenFlash] = useState(false);
   const [errorImg, setErrorImg] = useState(false);
@@ -253,6 +262,7 @@ const CreateIdea = ({
       createIdeaMutation.reset();
       await createIdeaMutation
         .mutateAsync({
+          type,
           categoryId: category,
           contestId: contestId,
           languagesInfo: languageInputs,
@@ -357,7 +367,8 @@ const CreateIdea = ({
                 onChange={onImageUpload}
                 inputProps={{ multiple: false, accept: ['image/*'] }}
               />
-              <InputCategory categories={categories} setCategory={setCategory} select={!readioButtons}/>
+              <div>{isRepsol && <InputTypeIdea traslations='CreateIdea.type' setType={setType} value={type} />}</div>
+              <InputCategory categories={categories} setCategory={setCategory} select={!readioButtons} />
               <AutocompleteWithTitleFreesolo
                 title={t('tags.title')}
                 required={false}

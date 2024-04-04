@@ -173,7 +173,10 @@ const TechTab = ({
           <CircularProgress className="text-secondary" />
         </div>
       )}
-      <Button disabled={saving} label={t('save')} onClick={CreateComment} />
+        <div className='flex justify-end my-5 mt-8'>
+        <Button disabled={saving} label={t('save')} onClick={CreateComment} />
+        </div>
+      
     </div>
   );
 };

@@ -470,7 +470,8 @@ export const contestRouter = createTRPCRouter({
         image: z.string().optional(),
         legalBases: z.string().optional(),
         roomId: z.string().optional(),
-        categories: z.array(z.string()),
+        listToDeleteCategories: z.array(z.string()),
+        listToAddCategories: z.array(z.string()),
         visibility: z.enum([ContestVisibility.PUBLIC, ContestVisibility.PRIVATE]).optional(),
         startDate: z.date(),
         voteDate: z.date().optional(),
@@ -480,13 +481,14 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { roomId, categories, languagesInfo, id, ...data } = input;
+      const { roomId, listToDeleteCategories, listToAddCategories, languagesInfo, id, ...data } = input;
 
       const contest = {
         ...data,
         ...(data.image ? { image: data.image } : {}),
         categories: {
-          connect: categories.map((c) => ({ id: c }))
+          connect: listToAddCategories.map((c) => ({ id: c })),
+          disconnect: listToDeleteCategories.map((c) => ({ id: c }))
         },
         contestInfo: {
           createMany: {

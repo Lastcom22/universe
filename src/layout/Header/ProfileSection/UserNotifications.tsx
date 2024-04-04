@@ -36,7 +36,7 @@ const UserNotification = ({ id }: { id: string }) => {
         <StyledBadge badgeContent={notificationsCount} color="primary" overlap="circular">
           <FontAwesomeIcon
             icon={faBell as IconProp}
-            className="flex h-5 w-5 cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
+            className="flex h-5 w-5 sm:cursor-pointer self-center rounded-full bg-white p-2 text-secondary duration-200 hover:bg-secondary hover:text-white"
             onClick={OnclickNotifications}
             size="lg"
           />
@@ -46,7 +46,7 @@ const UserNotification = ({ id }: { id: string }) => {
             orientation="vertical"
             in={openNotifications}
             timeout="auto"
-            className="right-30 -translate-x-50 absolute -left-40 my-4 cursor-pointer rounded border-2 bg-white px-4 py-1 sm:-right-40 sm:-translate-x-40"
+            className="right-30 -translate-x-50 absolute -left-40 my-4 sm:cursor-pointer rounded border-2 bg-white px-4 py-1 sm:-right-40 sm:-translate-x-40 max-sm:w-80"
           >
             <WidgetNotificationList
               notifications={notifications}

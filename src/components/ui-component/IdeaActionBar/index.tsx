@@ -18,13 +18,17 @@ import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
 import type { Session } from 'next-auth';
 import { type EdgeConfig } from '@/types/edge_config';
 
-
-const IdeaActionBar = ({ idea, settings, session, sendNotifications }: { idea: IdeaView; settings: EdgeConfig; session: Session } & WithNotificationProps) => {
+const IdeaActionBar = ({
+  idea,
+  settings,
+  session,
+  sendNotifications
+}: { idea: IdeaView; settings: EdgeConfig; session: Session } & WithNotificationProps) => {
   const router = useRouter();
   const user = session.user;
 
+  //settings
   const ALLOW_AUTOVOTES = settings.votes.allow_autovotes === 'true';
-
   const SendToUser = settings.features_activation.send_to_friend === 'true';
 
   const ideaCreatedByCurrentUser = idea.createdById === user.id;
@@ -156,14 +160,13 @@ const IdeaActionBar = ({ idea, settings, session, sendNotifications }: { idea: I
             </Tooltip>
           </>
         )}
-        {
-          voteAllow && (
-            <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? '' : t('vote')}`}>
+        {voteAllow && (
+          <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? '' : t('vote')}`}>
             <div>
               <ButtonCircle
                 ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}
                 ideaViewClass={true}
-                classActive={`${ideaToUser?.hasVoted ? 'hover:cursor-no-drop' : ''}`}
+                classActive={`${ideaToUser?.hasVoted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''} `}
                 onlyOnceClick={false}
                 icon={faThumbsUp as IconProp}
                 active={ideaToUser?.hasVoted || !idea.status?.vote}
@@ -171,14 +174,14 @@ const IdeaActionBar = ({ idea, settings, session, sendNotifications }: { idea: I
               />
             </div>
           </Tooltip>
-          )
-        }
+        )}
         <Tooltip title={`${ideaToUser?.hasLiked ? t('UnMarkFavorite') : t('favorite')}`}>
           <div>
             <ButtonCircle
               ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
               ideaViewClass={true}
               onlyOnceClick={false}
+              classActive={`${ideaToUser?.hasLiked ? 'bg-secondaryDark text-white' : ''} `}
               icon={faHeart as IconProp}
               active={ideaToUser?.hasLiked}
               onClick={doLike}
