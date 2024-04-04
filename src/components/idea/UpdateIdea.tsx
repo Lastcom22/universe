@@ -78,7 +78,7 @@ const UpdateIdea = ({
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
-  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAll.useQuery({idContest: idea.ideaToContest[0]?.contestId, idRoom: idea.roomId ?? undefined});
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
@@ -122,7 +122,7 @@ const UpdateIdea = ({
 
   const categories: SelectInput[] =
     categoryData?.filter((cat) => {
-      if (idea.ideaToContest.length <= 0 && !idea.roomId ) {
+      if (idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
         return !cat.contestExclusive && !cat.roomExclusive;
       }
       return true;

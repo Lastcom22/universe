@@ -38,7 +38,7 @@ const UpdateRoom = ({ toggleToast, settings, uploadFn, checkPermission, getLangu
   const id = router.query.id as string;
   const { data: room } = api.room.get.useQuery({ id: id });
   const updateRoomMutation = api.room.update.useMutation();
-  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAllAvailableForRoom.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
 
   const [accessType, setAccessType] = useState<RoomAccess>(room?.access ?? RoomAccess.DIRECT);

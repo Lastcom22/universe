@@ -11,7 +11,7 @@ import Button from '@/components/ui-component/Button';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { TextareaAutosize } from '@mui/material';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
+import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { ExtraFieldType, type IdeaType } from '@prisma/client';
 import ExtraFieldDisplay from '../../ExtraFieldDisplay';
 import { env } from '@/env.mjs';
@@ -40,7 +40,7 @@ const GeneralTab = ({
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
   const { data: tagData, isLoading: tagLoading } = api.tag.getAll.useQuery();
-  const { data: categories, isLoading: isLoadingCategories } = api.category.getAll.useQuery();
+  const { data: categoryData, isLoading: isLoadingCategories } = api.category.getAll.useQuery({idContest: idea.ideaToContest?.[0]?.contestId, idRoom: idea.roomId ?? undefined});
   const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
   const update = api.ideas.update.useMutation();
 
@@ -61,6 +61,17 @@ const GeneralTab = ({
   const [errorCurrent, setErrorCurrent] = useState(false);
 
   const [extraField, setExtraField] = useState<ExtraFields[]>([]);
+
+  const categories: SelectInput[] =
+    categoryData?.filter((cat) => {
+      if (idea.ideaToContest && idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
+        return !cat.contestExclusive && !cat.roomExclusive;
+      }
+      return true;
+    })
+    .reduce((acc, item) => {
+      return [...acc, { value: item.id, text: item.name }];
+    }, [] as SelectInput[]) ?? [];
 
   const addTag = useCallback((val: string | string[]) => {
     const newTags = !Array.isArray(val) ? [val] : val;
@@ -126,7 +137,7 @@ const GeneralTab = ({
           statusId: lifeCycle,
           status: lifeCycleData!.find((lcd) => lcd.id === lifeCycle)!,
           categoryId: category,
-          category: categories!.find((ct) => ct.id === category)!
+          category: categoryData!.find((ct) => ct.id === category)!
         });
         sendNotifications();
         return refetchIdea();
@@ -161,7 +172,7 @@ const GeneralTab = ({
                 containerClassName="mb-0"
                 id="select-category"
                 value={category}
-                options={categories?.map((c) => ({ text: c.name, value: c.id })) ?? []}
+                options={categories}
                 label={t('category')}
                 className="mt-2 "
                 onChange={(val) => setCategory(val)}

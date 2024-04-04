@@ -55,7 +55,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       },
       createdBy: true,
       category: true,
-      status: true
+      status: true,
+      ideaToContest: true
     }
   });
 
@@ -68,8 +69,44 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+  const categoryInRoom = {
+    where: {
+      active: true,
+      selectable: true,
+      rooms: {
+        some: {
+          id: idea.roomId ?? undefined
+        }
+      }
+    }
+  };
+
+  const categoryInContest = {
+    where: {
+      active: true,
+      selectable: true,
+      contests: {
+        some: {
+          id: idea.ideaToContest[0]?.contestId
+        }
+      }
+    }
+  };
+
+  const allCategory = {
+    where: {
+      roomExclusive: false,
+      contestExclusive: false
+    }
+  };
+
+  const where = idea.roomId ? categoryInRoom.where : idea.ideaToContest?.[0]?.contestId ? categoryInContest.where : allCategory.where;
+
+  const categories = await prisma.category.findMany({
+    where
+  });
+
   const languages = await prisma.language.findMany({ where: { active: true } });
-  const categories = await prisma.category.findMany({ where: { active: true } });
   const status = await prisma.lifeCycle.findMany({ where: { active: true } });
 
   return {

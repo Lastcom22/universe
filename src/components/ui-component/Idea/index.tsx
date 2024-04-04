@@ -377,7 +377,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     <ButtonCircle
                       ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                       ideaViewClass={false}
-                      classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''}`}
+                      classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''}`}
                       onlyOnceClick={false}
                       icon={faThumbsUp as IconProp}
                       active={voted}
