@@ -14,7 +14,7 @@ interface PropsButtonCircle {
 
 const ButtonCircle = ({ icon, active, onClick, onlyOnceClick,classActive, ideaViewClass, ideaCardClass }: PropsButtonCircle) => {
 	return (
-		<button className={`${active ? "text-primary" : `${ideaCardClass}`} ${classActive ?? ''} h-8 w-8 rounded-full m-1 max-sm:px-4 flex items-center justify-center ${ideaViewClass ? "shadow-lg" : "shadow-none bg-transparent"}`}
+		<button className={`${active ? "text-primary" : `${ideaCardClass}`} ${classActive ?? ''} h-8 w-8 rounded-full m-1 max-sm:px-4 flex items-center justify-center ${ideaViewClass ? "shadow-lg" : "shadow-none"}`}
 			onClick={onlyOnceClick && active ? () => false : onClick
 			}>
 			<FontAwesomeIcon icon={icon} size="sm" />

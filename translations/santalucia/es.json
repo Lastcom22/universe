@@ -1020,6 +1020,7 @@
       "manage": "Gestionar",
       "share": "Compartir",
       "vote": "Votar iddea",
+      "voted":"Iddea votada",
       "favorite": "Marcar como favorita",
       "UnMarkFavorite": "Desmarcar como favorita",
       "edit": "Editar",
@@ -2218,6 +2219,8 @@
       "edit": "Editar",
       "save": "Guardar cambios",
       "feature": "Destacar",
+      "comments":"Comentarios",
+      "voted":"Votos",
       "modalMass": {
         "btn": "Acciones en masa",
         "menuStatus": "Cambiar de estado",

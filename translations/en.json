@@ -260,7 +260,7 @@
   "IdeaComponent": {
     "translations": "See translation",
     "vote": "Vote idea",
-    "voted": "Vote idea"
+    "voted": "Voted idea"
   },
   "Analytics": {
     "Header": {
@@ -1026,6 +1026,7 @@
     "viewTranslations":"See translation",
     "manage": "Manage",
     "share": "Share",
+    "voted":"Voted idea",
     "vote": "Vote Idea",
     "favorite": "Mark as favorite",
     "UnMarkFavorite": "Unmark as favorite",
@@ -2228,6 +2229,8 @@
     "edit": "Edit",
     "save": "Save changes",
     "feature": "Featured",
+    "comments": "Comments",
+    "voted":"Votes",
     "modalMass": {
       "btn": "Mass Actions",
       "menuStatus": "Change Status",
