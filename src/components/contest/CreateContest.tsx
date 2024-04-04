@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
+import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
@@ -54,17 +54,19 @@ const CreateContest = ({
 
   const createContestMutation = api.contest.create.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
-  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAllAvailableForContests.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
 
   const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
   const [languageInputs, setLanguageInputs] = useState<ContestLanguageInputInfo[]>([]);
 
+  const onDeleteCategory = useCallback((val: AutocompleteInput) => {
+    setAutoCompleteValueCategory((autoCompleteValue) => autoCompleteValue.filter((cat) => val.id !== cat.id));
+  }, []);
+
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
-      categoryData
-        ?.filter((cat) => !cat.roomExclusive)
-        .map((category) => {
+      categoryData?.map((category) => {
           return { id: category.id, label: category.name };
         }) ?? []
     );
@@ -376,6 +378,7 @@ const CreateContest = ({
                   onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
                     setAutoCompleteValueCategory(value as AutocompleteInput[]);
                   }}
+                  onDelete={onDeleteCategory}
                   isOptionEqualToValue={(props, value) => value.id === props.id}
                   multiple={true}
                   options={categoryOptions}

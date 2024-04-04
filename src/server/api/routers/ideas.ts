@@ -2,9 +2,11 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { IdeaState, RoleName } from '@prisma/client';
+import { IdeaState, IdeaType, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
+import CreateNotificationRepsol from '@/utils/notifications/createNotificationRepsol';
+import { env } from '@/env.mjs';
 
 export const ideasRouter = createTRPCRouter({
   getAllMap: publicProcedure.query(({ ctx }) => {
@@ -82,6 +84,13 @@ export const ideasRouter = createTRPCRouter({
                         in: z.array(z.string())
                       })
                       .optional(),
+                    //type
+                    type: z
+                      .object({
+                        in: z.array(z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]))
+                      })
+                      .optional(),
+
                     //status
                     statusId: z
                       .object({
@@ -182,10 +191,7 @@ export const ideasRouter = createTRPCRouter({
                 ...(input?.filters ? [input?.filters] : []),
                 { active: true, state: 'PUBLISHED' },
                 {
-                  OR: [
-                    { roomId: null },
-                    { Room: { secret: false } }
-                  ]
+                  OR: [{ roomId: null }, { Room: { secret: false } }]
                 },
                 ...(!userAdmin
                   ? [
@@ -197,11 +203,8 @@ export const ideasRouter = createTRPCRouter({
                         ]
                       },
                       {
-                        OR: [
-                          { status: { hideIdeas: false } }, 
-                          ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])
-                        ]
-                      },
+                        OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
+                      }
                     ]
                   : [])
               ]
@@ -325,10 +328,7 @@ export const ideasRouter = createTRPCRouter({
                 ...(input?.filters ? [input?.filters] : []),
                 { active: true, state: 'PUBLISHED' },
                 {
-                  OR: [
-                    { roomId: null },
-                    { Room: { secret: false } }
-                  ]
+                  OR: [{ roomId: null }, { Room: { secret: false } }]
                 },
                 ...(!userAdmin
                   ? [
@@ -340,11 +340,8 @@ export const ideasRouter = createTRPCRouter({
                         ]
                       },
                       {
-                        OR: [
-                          { status: { hideIdeas: false } }, 
-                          ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])
-                        ]
-                      },
+                        OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
+                      }
                     ]
                   : [])
               ]
@@ -735,6 +732,7 @@ export const ideasRouter = createTRPCRouter({
   create: protectedProcedure
     .input(
       z.object({
+        type: z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]),
         categoryId: z.string(),
         languageId: z.string(),
         contestId: z.string().optional(),
@@ -857,28 +855,27 @@ export const ideasRouter = createTRPCRouter({
         : idea;
 
       //users experts
-      const UserExperts = await ctx.prisma.user.findMany({
-        where: {
-          categories: {
-            some: {
-              id: categoryId
+      const UserExperts = contestId
+        ? await ctx.prisma.user.findMany({
+            where: {
+              contests: {
+                some: {
+                  id: contestId
+                }
+              }
             }
-          }
-        }
-      });
-
-      const userExpertContest = await ctx.prisma.user.findMany({
-        where: {
-          contests: {
-            some: {
-              id: contestId
+          })
+        : await ctx.prisma.user.findMany({
+            where: {
+              categories: {
+                some: {
+                  id: categoryId
+                }
+              }
             }
-          }
-        }
-      });
+          });
 
       const expertsIds = UserExperts.map((experts) => experts.id);
-      const expertsIdsContest = userExpertContest.map((experts) => experts.id);
 
       return ctx.prisma.$transaction(
         async (tx) => {
@@ -984,7 +981,7 @@ export const ideasRouter = createTRPCRouter({
 
             await createNotification({
               tx: tx,
-              usersID: contestId ? expertsIdsContest : expertsIds,
+              usersID: expertsIds,
               notificationCodes: ['expertEvaluationScope'],
               objectType: 'idea',
               objectId: ideaCreated.id
@@ -1013,6 +1010,7 @@ export const ideasRouter = createTRPCRouter({
       z.object({
         id: z.string(),
         categoryId: z.string(),
+        type: z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]),
         languageId: z.string(),
         tags: z.array(z.string()),
         authors: z.array(z.string()),
@@ -1103,7 +1101,10 @@ export const ideasRouter = createTRPCRouter({
       };
 
       return ctx.prisma.$transaction(async (tx) => {
-        const oldIdea = await tx.idea.findUnique({ where: { id: id } });
+        const oldIdea = await tx.idea.findUnique({
+          where: { id: id },
+          include: { ideaInfo: { include: { language: true } }, status: true, ideaToContest: true }
+        });
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
         await tx.attachmentIdea.deleteMany({ where: { ideaId: id } });
@@ -1134,6 +1135,7 @@ export const ideasRouter = createTRPCRouter({
 
         const ideaUpdated = await tx.idea.update({
           data: {
+            type: data.type ?? 'IDEA',
             categoryId: categoryId,
             languageId: languageId,
             state: data.state,
@@ -1217,6 +1219,47 @@ export const ideasRouter = createTRPCRouter({
 
           // add points to contribution creator when it is accepted
           await addKarmaPoints(tx, contribution.userId, 'k-idea-accept-contribution');
+        }
+
+        //notifocation in state ampliar informacion
+
+        if (oldIdea?.status.name.includes('Ampliar información')) {
+          //users experts
+          const contestId = oldIdea.ideaToContest[0]?.contestId;
+
+          const UserExperts = contestId
+            ? await ctx.prisma.user.findMany({
+                where: {
+                  contests: {
+                    some: {
+                      id: contestId
+                    }
+                  }
+                },
+                include: {
+                  details: true
+                }
+              })
+            : await ctx.prisma.user.findMany({
+                where: {
+                  categories: {
+                    some: {
+                      id: categoryId
+                    }
+                  }
+                },
+                include: {
+                  details: true
+                }
+              });
+
+          await CreateNotificationRepsol({
+            tx,
+            idea: oldIdea,
+            newIdeaInfo: input.languagesInfo,
+            users: UserExperts,
+            codeNotification: 'ExpandInformationToExpert'
+          });
         }
 
         const returnValue = createIdeaLog({
@@ -1306,6 +1349,7 @@ export const ideasRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
+        type: z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]).optional(),
         tagId: z.string().optional(),
         Comment: z.string().optional(),
         ROI: z.string().optional(),
@@ -1354,6 +1398,7 @@ export const ideasRouter = createTRPCRouter({
 
         const ideaUpdated = await tx.idea.update({
           data: {
+            ...(input.type ? { type: input.type } : {}),
             ...(input.ROI ? { ROI: input.ROI } : {}),
             ...(input.statusId ? { statusId: input.statusId } : {}),
             ...(input.featured ? { featured: input.featured } : {}),
@@ -1379,7 +1424,14 @@ export const ideasRouter = createTRPCRouter({
             id: input.id
           },
           include: {
-            status: true
+            status: true,
+            ideaInfo: {
+              include: {
+                language: true
+              }
+            },
+            createdBy: true,
+            category: true
           }
         });
 
@@ -1427,14 +1479,16 @@ export const ideasRouter = createTRPCRouter({
               });
             }
           } else {
-            await tx.idea.update({
-              where: {
-                id: oldIdea?.id
-              },
-              data: {
-                totalComments: oldIdea.totalComments + 1
-              }
-            });
+            if (input.Comment) {
+              await tx.idea.update({
+                where: {
+                  id: oldIdea?.id
+                },
+                data: {
+                  totalComments: oldIdea.totalComments + 1
+                }
+              });
+            }
             await tx.lifeCycleHistoric.create({
               data: {
                 userId: ctx.session.user.id,
@@ -1458,6 +1512,19 @@ export const ideasRouter = createTRPCRouter({
               ofUsers: oldIdea?.createdById,
               objectType: 'idea'
             });
+            const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+
+            if (
+              ideaUpdated.status.name.includes('Comunicada') &&
+              (ideaUpdated.type === 'IMPROVABLE' || ideaUpdated.type === 'POSITIVE') &&
+              isRepsol
+            ) {
+              await CreateNotificationRepsol({
+                codeNotification: 'NotificationToExternalExperts',
+                idea: ideaUpdated,
+                tx: tx
+              });
+            }
           }
         }
 
@@ -1641,7 +1708,13 @@ export const ideasRouter = createTRPCRouter({
           idIdeas.map(async (idea) => {
             const oldIdea = await tx.idea.findUnique({
               where: { id: idea },
-              include: { lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 } }
+              include: {
+                lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 },
+                ideaInfo: { include: { language: true } },
+                createdBy: true,
+                category: true,
+                status: true
+              }
             });
             const newStatus = await tx.lifeCycle.findUnique({
               where: { id: idStatus }
@@ -1662,6 +1735,16 @@ export const ideasRouter = createTRPCRouter({
                 }
               });
 
+              await tx.lifeCycleHistoric.create({
+                data: {
+                  ideaId: idea,
+                  diffTime: isNaN(diffDays - 1) ? 0 : diffDays - 1,
+                  oldStatusId: oldIdea.statusId,
+                  userId: ctx.session.user.id,
+                  statusId: idStatus
+                }
+              });
+
               await createNotification({
                 tx: tx,
                 notificationCodes: [idStatus],
@@ -1674,15 +1757,15 @@ export const ideasRouter = createTRPCRouter({
                 objectType: 'idea'
               });
 
-              await tx.lifeCycleHistoric.create({
-                data: {
-                  ideaId: idea,
-                  diffTime: isNaN(diffDays - 1) ? 0 : diffDays - 1,
-                  oldStatusId: oldIdea.statusId,
-                  userId: ctx.session.user.id,
-                  statusId: idStatus
-                }
-              });
+              const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+
+              if (newStatus?.name.includes('Comunicada') && (oldIdea.type === 'IMPROVABLE' || oldIdea.type === 'POSITIVE') && isRepsol) {
+                await CreateNotificationRepsol({
+                  codeNotification: 'NotificationToExternalExperts',
+                  idea: oldIdea,
+                  tx: tx
+                });
+              }
             }
           })
         );

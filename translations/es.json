@@ -624,6 +624,12 @@
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido a la idea"
     },
+    "type": {
+      "title": "Tipo de idea:",
+      "idea": "Idea",
+      "positive": "Experiencia Positiva",
+      "improvable": "Experiencia Mejorable"
+    },
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
     "save_draft": "Guardar borrador",
@@ -686,6 +692,12 @@
     "flashMessage": {
       "title": "Por favor revise todos los campos requeridos!"
     },
+    "type": {
+      "title": "Tipo de idea:",
+      "idea": "Idea",
+      "positive": "Experiencia Positiva",
+      "improvable": "Experiencia Mejorable"
+    },
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
     "save_draft": "Guardar borrador",
@@ -740,7 +752,8 @@
   },
   "IdeaComponent": {
     "translations": "Ver Traducción",
-    "voted": "Votar idea"
+    "vote": "Votar idea",
+    "voted": "Idea votada"
   },
   "Analytics": {
     "Header": {

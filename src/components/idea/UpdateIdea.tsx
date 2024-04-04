@@ -23,7 +23,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import { type AttachmentIdea, ExtraFieldType, IdeaState } from '@prisma/client';
+import { type AttachmentIdea, ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
@@ -36,6 +36,8 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import InputCategory from '../ui-component/CategoryIdea/InputCategory';
 import { type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
+import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -74,8 +76,9 @@ const UpdateIdea = ({
 
   //settings
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
-  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAll.useQuery({idContest: idea.ideaToContest[0]?.contestId, idRoom: idea.roomId ?? undefined});
   const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
@@ -86,6 +89,7 @@ const UpdateIdea = ({
 
   const dialogRef = useRef();
   const [open, setOpen] = useState(false);
+  const [type, setType] = useState<IdeaType>(idea.type);
   const [imagePath, setImagePath] = useState<string>('');
   const [categoryId, setCategoryId] = useState<string>(idea.category.id);
 
@@ -118,7 +122,7 @@ const UpdateIdea = ({
 
   const categories: SelectInput[] =
     categoryData?.filter((cat) => {
-      if (idea.ideaToContest.length <= 0 && !idea.roomId ) {
+      if (idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
         return !cat.contestExclusive && !cat.roomExclusive;
       }
       return true;
@@ -186,7 +190,7 @@ const UpdateIdea = ({
       setLanguageInputs(input);
     }
   }
-
+  
   const updateIdea = async (extraParams: { state: 'PUBLISHED' | 'DRAFT' }) => {
     let imageUrl = '';
     let withImageSuccess = true;
@@ -280,6 +284,7 @@ const UpdateIdea = ({
 
       await updateIdeaMutation
         .mutateAsync({
+          type,
           id: idea.id,
           categoryId: categoryId ?? '',
           languagesInfo: languageInputs,
@@ -454,6 +459,7 @@ const UpdateIdea = ({
                 images={uploadedImages}
                 removeImgCallback={removeImgCallback}
               />
+               <div>{isRepsol && <InputTypeIdea traslations='UpdateIdea.type' setType={setType} value={type} />}</div>
               <InputCategory
                 categories={categories}
                 update

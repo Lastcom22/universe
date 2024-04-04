@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
+import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
@@ -54,7 +54,7 @@ const UpdateContest = ({
 
   const updateContestMutation = api.contest.update.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
-  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAllAvailableForContests.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
 
   const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
@@ -117,6 +117,8 @@ const UpdateContest = ({
   const [visibility, setVisibility] = useState<string>(contest.visibility);
   const [privateIdeation, setPrivateIdeation] = useState<string>(contest.privateIdeation.toString());
   const [openFlash, setOpenFlash] = useState(false);
+  const [toAddCategories, setToAddCategories] = useState<AutocompleteInput[]>([]);
+  const [deletedCategories, setDeletedCategories] = useState<AutocompleteInput[]>([]);
 
   const [loading, setLoading] = useState(false);
   const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>(
@@ -157,6 +159,18 @@ const UpdateContest = ({
       }, [] as SelectInput[]) ?? []
     );
   }, [languageData, languageIds]);
+
+  const deleteCategory = useCallback((val: AutocompleteInput) => {
+    setDeletedCategories((prev) => [...prev, val]);
+    setAutoCompleteValueCategory((autoCompleteValue) => autoCompleteValue.filter((filterCategories) => val.id !== filterCategories.id));
+  }, []);
+
+  const addCategory = useCallback((val: AutocompleteInput | AutocompleteInput[]) => {
+    const newCategory = !Array.isArray(val) ? [val] : val;
+    setToAddCategories(newCategory);
+    setAutoCompleteValueCategory(newCategory);
+  }, []);
+
 
   const updateContest = async () => {
     setLoading(true);
@@ -209,7 +223,8 @@ const UpdateContest = ({
           image: imageUrl || contest.image || undefined,
           legalBases: legalBaseUrl,
           roomId: room,
-          categories: autoCompleteValueCategory.map((cat) => cat.id),
+          listToDeleteCategories: deletedCategories.map((cat) => cat.id),
+          listToAddCategories: toAddCategories.map((cat) => cat.id),
           startDate: startDate.current?.value ? new Date(startDate.current.value) : now,
           endDate: endDate.current?.value ? new Date(endDate.current.value) : week,
           voteDate: voteDate.current?.value ? new Date(voteDate.current?.value) : undefined,
@@ -423,8 +438,9 @@ const UpdateContest = ({
                   id="category-of-contest"
                   value={autoCompleteValueCategory}
                   onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                    setAutoCompleteValueCategory(value as AutocompleteInput[]);
+                    addCategory(value as AutocompleteInput[]);
                   }}
+                  onDelete={deleteCategory}
                   isOptionEqualToValue={(props, value) => value.id === props.id}
                   multiple={true}
                   options={categoryOptions}

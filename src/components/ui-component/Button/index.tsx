@@ -24,7 +24,7 @@ const Button = ({ label, primary, white, disabled, onClick, iconLeft, iconRight,
 	${classSize ?? 'px-3 py-2'}
   rounded text-xs font-normal shadow-md shadow-slate-400
 	`}
-      style={{ color: disabled ? '#000000' : '#ffffff' }}
+      style={{ color: (disabled || white) ? '#000000' : '#ffffff' }}
       type={type}
       onClick={onClick}
       disabled={disabled}

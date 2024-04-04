@@ -39,6 +39,7 @@ import Button from '../Button';
 import FilterComponent from './FilterIdeas';
 import Advice from '../Advice';
 import { type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -94,6 +95,8 @@ function sortIdeas(order: OrderBy) {
     return fieldA < fieldB ? -1 * (order.direction === 'asc' ? 1 : -1) : fieldA > fieldB ? 1 * (order.direction === 'asc' ? 1 : -1) : 0;
   };
 }
+
+const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
 function SearchIdea({ loading, expert, settings, details, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
@@ -164,18 +167,24 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
 
   return (
     <>
-      {!expert && <div><FilterComponent filter={appliedFilters} setFilter={handleFilterChange} settings={settings} /></div>}
+      {!expert && (
+        <div>
+          <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} settings={settings} />
+        </div>
+      )}
       <div>
         <div className="my-8 grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-4">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
           <div className="p-9 ">
-            <Button
-              classButton="text-white"
-              onClick={() => setOpenMap(!openMap)}
-              iconRight={faMapLocation}
-              type="submit"
-              label={openMap ? t('closeMap') : t('openMap')}
-            />
+            {!isRepsol && (
+              <Button
+                classButton="text-white"
+                onClick={() => setOpenMap(!openMap)}
+                iconRight={faMapLocation}
+                type="submit"
+                label={openMap ? t('closeMap') : t('openMap')}
+              />
+            )}
           </div>
           <div className="flex items-center gap-0">
             <InputText

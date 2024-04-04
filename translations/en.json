@@ -259,7 +259,8 @@
   },
   "IdeaComponent": {
     "translations": "See translation",
-    "voted": "Voted idea"
+    "vote": "Vote idea",
+    "voted": "Vote idea"
   },
   "Analytics": {
     "Header": {
@@ -481,7 +482,7 @@
       "ROILatent": "Cumulative Latent ROI by",
       "ROIImplantado": "Implemented ROI accumulated by",
       "titleRoi": "Return of investment",
-      "voted": "Voted",
+      "voted": "Vote",
       "comments": "Comments",
       "nullIdeaTag": "There are no ideas with tags in this period",
       "nullTagvoted": "There are no ideas with tags and votes in this period",
@@ -499,7 +500,7 @@
       "IdeasNotRepeated": "Non-Repeated Ideas",
       "titleTagsIdeas": "Most Used Tags",
       "tooltipIdeasTags": "The most frequently used",
-      "titleTagsVote": "Most Voted Tags",
+      "titleTagsVote": "Most Vote Tags",
       "tooltipIdeasVote": "Those accumulating the most votes on ideas where they appear",
       "titleTagsCommnets": "Most Discussed Tags",
       "tooltipCommnetsTags": "Those accumulating the most comments on ideas where they appear",
@@ -880,6 +881,12 @@
       "title": "Select language to be added",
       "description": "Selected language will be added to the idea"
     },
+    "type": {
+      "title": "Idea Type:",
+      "idea": "Idea",
+      "positive": "Positive Experience",
+      "improvable": "Improvable Experience"
+    },    
     "select_category": "Select category",
     "send_idea": "Create an idea",
     "save_draft": "Save Draft",
@@ -943,6 +950,12 @@
     "flashMessage": {
       "title": "The action cannot be performed. Please review all required fields!"
     },
+    "type": {
+      "title": "Idea Type:",
+      "idea": "Idea",
+      "positive": "Positive Experience",
+      "improvable": "Improvable Experience"
+    },  
     "select_category": "Select category",
     "send_idea": "Update an idea",
     "save_draft": "Save Draft",
@@ -1018,7 +1031,7 @@
     "UnMarkFavorite": "Unmark as favorite",
     "edit": "Edit",
     "stateEdit": "This idea cannot be edited at this time due to its status.",
-    "stateVote": "This idea cannot be voted on at this time due to its status.",
+    "stateVote": "This idea cannot be vote on at this time due to its status.",
     "titleViewSimilarIdea": "Related ideas",
     "ideaDuplicate": "This idea has been marked as duplicate of",
     "mainIdea": "This idea has several duplicates",

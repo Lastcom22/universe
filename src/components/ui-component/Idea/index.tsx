@@ -35,7 +35,6 @@ import { CircularProgress, Tooltip } from '@mui/material';
 import ButtonCircle from '../ButtonCircle';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import NameWithInitialAuthors from '../ImageTextComp/AuthorsMax';
 import { type EdgeConfig } from '@/types/edge_config';
@@ -84,7 +83,6 @@ export interface IdeaProps {
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
 const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
-  const router = useRouter();
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComponent');
   const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
@@ -101,6 +99,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   const configTranslations = settings?.features_activation.google_translations === 'true';
   const ALLOW_AUTOVOTES = settings?.votes.allow_autovotes === 'true';
   const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
 
   useMemo(() => {
@@ -120,6 +119,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   const user = data?.user;
   const voteIdea = api.ideaToUser.addVote.useMutation();
   const ideaInteraction = idea.userInteractions?.find((interaction) => interaction.userId === user?.id);
+  
+  const [voted, setVoted] = useState(ideaInteraction?.hasVoted ?? false);
 
   if (!idea || !idea.ideaInfo) {
     return null;
@@ -137,7 +138,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
           return val;
         })
         .then(() => {
-          router.reload();
+          setVoted(true)
         })
         .catch((err) => {
           console.log(err);
@@ -258,14 +259,15 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
 
               {idea.status?.vote && user && voteAllow && (
                 <div className="flex- none flex items-center border-l align-middle">
-                  <Tooltip title={t('voted')}>
+                  <Tooltip title={voted ? t('vote') : t('voted')}>
                     <ButtonCircle
                       ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                       ideaViewClass={false}
                       onlyOnceClick={false}
+                      classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''}`}
                       icon={faThumbsUp as IconProp}
-                      active={ideaInteraction?.hasVoted}
-                      onClick={!ideaInteraction?.hasVoted ? doVote : undefined}
+                      active={voted}
+                      onClick={!voted ? doVote : undefined}
                     />
                   </Tooltip>
                 </div>
@@ -369,17 +371,17 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
             )}
 
             {idea.status?.vote && user && voteAllow && (
-              <div className="flex- none flex items-center border-l border-l-neutral-300 align-middle">
-                <Tooltip title={ideaInteraction?.hasVoted ? '' : t('voted')}>
+              <div className="flex items-center border-l border-l-neutral-300 align-middle ">
+                <Tooltip title={voted ? t('voted') : t('vote')}>
                   <div>
                     <ButtonCircle
                       ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                       ideaViewClass={false}
-                      classActive={`${ideaInteraction?.hasVoted ? 'hover:cursor-no-drop' : ''}`}
+                      classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''}`}
                       onlyOnceClick={false}
                       icon={faThumbsUp as IconProp}
-                      active={ideaInteraction?.hasVoted}
-                      onClick={!ideaInteraction?.hasVoted ? doVote : undefined}
+                      active={voted}
+                      onClick={!voted ? doVote : undefined}
                     />
                   </div>
                 </Tooltip>

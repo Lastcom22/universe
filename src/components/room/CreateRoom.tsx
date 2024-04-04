@@ -60,7 +60,7 @@ const CreateRoom = ({
   const [freeIdeation, setFreeIdeation] = useState(true);
 
   const createRoomMutation = api.room.create.useMutation();
-  const { data: categoryData } = api.category.getAll.useQuery();
+  const { data: categoryData } = api.category.getAllAvailableForRoom.useQuery();
   const { data: languageData } = api.language.getAll.useQuery();
 
   const [languageInputs, setLanguageInputs] = useState<RoomLanguageInputInfo[]>([]);
@@ -98,9 +98,7 @@ const CreateRoom = ({
 
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
-      categoryData
-        ?.filter((cat) => !cat.contestExclusive)
-        .map((category) => {
+      categoryData?.map((category) => {
           return { id: category.id, label: category.name };
         }) ?? []
     );
