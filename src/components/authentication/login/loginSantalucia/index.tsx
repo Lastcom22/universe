@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Button from '@/components/ui-component/Button';
 import { Tooltip } from '@mui/material';
@@ -5,6 +6,7 @@ import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import { useEffect, useRef, useState } from 'react';
 import CredentialsLogin from '../CredentialsLogin';
 import { type Provider } from 'next-auth/providers';
+import { signIn } from 'next-auth/react';
 import { type EdgeConfig } from '@/types/edge_config';
 import Link from 'next/link';
 
@@ -17,9 +19,9 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
   const scrollRef = useRef<HTMLDivElement>(null);
   const credentialsProvider: Provider | undefined = providersList.find((provider) => provider.id === 'credentials');
 
-  const yyx:Provider | undefined = providersList.find((p)=>p.id === 'boxyhq-saml');
+  const SamlProvider: Provider | undefined = providersList.find((p) => p.id === 'boxyhq-saml');
 
-  console.log(yyx) 
+
   useEffect(() => {
     if (loginCredentials && credentialsProvider && settings) {
       setIsVisible(true);
@@ -34,7 +36,7 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
     <div className="sm:w-1/4">
       <div className="mb-20">
         <h3 className="ont-medium my-6 font-serif text-3xl no-underline">Accede sin contraseña</h3>
-        <Button label="Acceso a túiddeas" classButton="w-full" />
+        <Button label="Acceso a túiddeas" classButton="w-full" onClick={()=> signIn(SamlProvider?.id)}/>
       </div>
       <div className="mb-6">
         <div className="flex">
@@ -61,7 +63,12 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
           </div>
         )}
       </div>
-      <p className='mt-9' >Si no puedes acceder contacta a: <Link href={'mailto:tuiddeas@tuiddeas.es'} className='text-blue-500'>tuiddeas@tuiddeas.es</Link></p>
+      <p className="mt-9">
+        Si no puedes acceder contacta a:
+        <Link href={'mailto:tuiddeas@tuiddeas.es'} className="text-blue-500">
+          tuiddeas@tuiddeas.es
+        </Link>
+      </p>
     </div>
   );
 };
