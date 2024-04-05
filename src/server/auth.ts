@@ -5,6 +5,7 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import EmailProvider from 'next-auth/providers/email';
 import AzureProvider from 'next-auth/providers/azure-ad';
+import BoxyHQSAMLProvider from "next-auth/providers/boxyhq-saml"
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
@@ -14,6 +15,23 @@ import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
 
 /**
+ * BoxyHQSAMLProvider({
+      authorization: { params: { SAMLRequest: 'fZFRT4MwEMe/Cm99ggIDtzVAQraYLJnGbOqDL6aWI2tSWuy1ot9eYDHOh5nc0+V3v/v3WiDvVM9q7076AO8e0AU1Ilgnjd4Yjb4DewT7IQU8HfYlOTnXI6N0GIbIedk0wDECpJOHcoEk2I4Oqfkk+MVbjJBrx5UXkk88b1qkCikJdtuSvIJYr/N4wcMWljzM4C0P1/HNOmzyVbZcLZKUZ8mIInrYaXSjqiRpnGZhPFb+mGRskbE0eyHBM1icV6dRTILPTmlkU7iSeKuZ4SiRad4BMifYsb7bsxFk/OfNlyP9/zO9Nc4Io0hVTDSb09nqyoUKegkV57vfj9Ld9sEoKb6CWikzbCxwByVx1gMJbo3tuLseI4mSuSObsJ1R5jX2IGQroSG0Oi/9+7/VNw==' } },
+      issuer: `https://fs.santalucia.es/adfs/ls`,
+      clientId: 'dummy',
+      clientSecret: 'dummy',
+      httpOptions: {
+        timeout: 30000,
+      },
+    }),
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
  * object and keep type safety.
  *
@@ -97,6 +115,15 @@ export const authOptions: NextAuthOptions = {
     GoogleProvider({
       clientId: env.GOOGLE_CLIENT_ID,
       clientSecret: env.GOOGLE_CLIENT_SECRET
+    }),
+    BoxyHQSAMLProvider({
+      authorization: { params: { SAMLRequest: 'fZFRT4MwEMe/Cm99ggIDtzVAQraYLJnGbOqDL6aWI2tSWuy1ot9eYDHOh5nc0+V3v/v3WiDvVM9q7076AO8e0AU1Ilgnjd4Yjb4DewT7IQU8HfYlOTnXI6N0GIbIedk0wDECpJOHcoEk2I4Oqfkk+MVbjJBrx5UXkk88b1qkCikJdtuSvIJYr/N4wcMWljzM4C0P1/HNOmzyVbZcLZKUZ8mIInrYaXSjqiRpnGZhPFb+mGRskbE0eyHBM1icV6dRTILPTmlkU7iSeKuZ4SiRad4BMifYsb7bsxFk/OfNlyP9/zO9Nc4Io0hVTDSb09nqyoUKegkV57vfj9Ld9sEoKb6CWikzbCxwByVx1gMJbo3tuLseI4mSuSObsJ1R5jX2IGQroSG0Oi/9+7/VNw==' } },
+      issuer: `https://fs.santalucia.es/adfs/ls`,
+      clientId: 'dummy',
+      clientSecret: 'dummy',
+      httpOptions: {
+        timeout: 30000,
+      },
     }),
     AzureProvider({
       clientId: env.AZURE_CLIENT_ID,
