@@ -138,11 +138,13 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
     { name: t('filters.30day'), value: 30, active: false }
   ]);
 
-  const filterType = [
-    { name: t('filters.idea'), value: IdeaType.IDEA },
-    { name: t('filters.positive'), value: IdeaType.POSITIVE },
-    { name: t('filters.improvable'), value: IdeaType.IMPROVABLE }
-  ];
+  const filterType = isRepsol
+    ? [
+        { name: t('filters.idea'), value: IdeaType.IDEA },
+        { name: t('filters.positive'), value: IdeaType.POSITIVE },
+        { name: t('filters.improvable'), value: IdeaType.IMPROVABLE }
+      ]
+    : [];
 
   useEffect(() => {
     let cumulativeFilter: any = { AND: [] };

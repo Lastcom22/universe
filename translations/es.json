@@ -1018,6 +1018,7 @@
   "IdeaDetail": {
     "viewTranslations": "Ver Traducción",
     "manage": "Gestionar",
+    "voted":"Idea votada",
     "share": "Compartir",
     "vote": "Votar idea",
     "favorite": "Marcar como favorita",
@@ -2218,6 +2219,8 @@
     "edit": "Editar",
     "save": "Guardar cambios",
     "feature": "Destacar",
+    "comments":"Comentarios",
+    "voted":"Votos",
     "modalMass": {
       "btn": "Acciones en masa",
       "menuStatus": "Cambiar de estado",

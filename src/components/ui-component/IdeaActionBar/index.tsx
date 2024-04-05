@@ -161,7 +161,7 @@ const IdeaActionBar = ({
           </>
         )}
         {voteAllow && (
-          <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? '' : t('vote')}`}>
+          <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? t('voted') : t('vote')}`}>
             <div>
               <ButtonCircle
                 ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}

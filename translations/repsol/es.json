@@ -1027,6 +1027,7 @@
       "favorite": "Marcar como favorita",
       "UnMarkFavorite": "Desmarcar como favorita",
       "edit": "Editar",
+      "voted":"Aportación votada",
       "stateEdit": "Esta aportación no puede ser editada en este momento debido a su estado.",
       "stateVote": "Esta aportación no puede ser votada en este momento debido a su estado.",
       "titleViewSimilarIdea": "Aportaciones relacionadas",
