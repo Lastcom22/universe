@@ -3,6 +3,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { getServerSession, type NextAuthOptions, type DefaultSession } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
+import OssoProvider from "next-auth/providers/osso";
 import EmailProvider from 'next-auth/providers/email';
 import AzureProvider from 'next-auth/providers/azure-ad';
 import BoxyHQSAMLProvider from "next-auth/providers/boxyhq-saml"
@@ -117,13 +118,19 @@ export const authOptions: NextAuthOptions = {
       clientSecret: env.GOOGLE_CLIENT_SECRET
     }),
     BoxyHQSAMLProvider({
-      authorization: { params: { SAMLRequest: 'fZFRT4MwEMe/Cm99ggIDtzVAQraYLJnGbOqDL6aWI2tSWuy1ot9eYDHOh5nc0+V3v/v3WiDvVM9q7076AO8e0AU1Ilgnjd4Yjb4DewT7IQU8HfYlOTnXI6N0GIbIedk0wDECpJOHcoEk2I4Oqfkk+MVbjJBrx5UXkk88b1qkCikJdtuSvIJYr/N4wcMWljzM4C0P1/HNOmzyVbZcLZKUZ8mIInrYaXSjqiRpnGZhPFb+mGRskbE0eyHBM1icV6dRTILPTmlkU7iSeKuZ4SiRad4BMifYsb7bsxFk/OfNlyP9/zO9Nc4Io0hVTDSb09nqyoUKegkV57vfj9Ld9sEoKb6CWikzbCxwByVx1gMJbo3tuLseI4mSuSObsJ1R5jX2IGQroSG0Oi/9+7/VNw==' } },
-      issuer: `https://fs.santalucia.es/adfs/ls`,
+      authorization: { params: { SAMLRequest: env.SAMLREQUEST_CLIENT } },
+      issuer: env.NEXTAUTH_ISSUER ?? 'https://',
       clientId: 'dummy',
       clientSecret: 'dummy',
       httpOptions: {
         timeout: 30000,
       },
+    }),
+    OssoProvider({
+     issuer: env.NEXTAUTH_ISSUER ?? 'https://',
+     authorization: { params: { SAMLRequest: env.SAMLREQUEST_CLIENT, PartnerSpId: env.PARTNERSPID}},
+     clientId: 'dummy',
+     clientSecret: 'dummy'
     }),
     AzureProvider({
       clientId: env.AZURE_CLIENT_ID,
@@ -205,6 +212,9 @@ export const authOptions: NextAuthOptions = {
   session: {
     strategy: 'jwt',
     maxAge: sessionCookies
+  },
+  pages: {
+    signIn: '/'
   },
   secret: env.NEXTAUTH_SECRET
 };
