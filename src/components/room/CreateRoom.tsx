@@ -15,7 +15,7 @@ import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTit
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
-import { RoomAccess } from '@prisma/client';
+import { type Language, RoomAccess } from '@prisma/client';
 import RadioButtons, { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
@@ -38,11 +38,12 @@ export type RoomLanguageInputInfo = {
 
 const CreateRoom = ({
   settings,
+  languageData,
   toggleToast,
   uploadFn,
   checkPermission,
   getLanguageId
-}: {settings: EdgeConfig } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+}: {settings: EdgeConfig; languageData: Language[] } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Room');
   const router = useRouter();
 
@@ -61,7 +62,6 @@ const CreateRoom = ({
 
   const createRoomMutation = api.room.create.useMutation();
   const { data: categoryData } = api.category.getAllAvailableForRoom.useQuery();
-  const { data: languageData } = api.language.getAll.useQuery();
 
   const [languageInputs, setLanguageInputs] = useState<RoomLanguageInputInfo[]>([]);
 

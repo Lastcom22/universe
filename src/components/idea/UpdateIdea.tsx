@@ -23,7 +23,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import { type AttachmentIdea, ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
+import { type AttachmentIdea, ExtraFieldType, IdeaState, type IdeaType, type Language } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
@@ -57,13 +57,14 @@ type attachment = {
 const UpdateIdea = ({
   idea,
   setting,
+  languageData,
   fromContribution,
   idUserContribution,
   toggleToast,
   uploadFn,
   checkPermission,
   sendNotifications
-}: { idea: IdeaView; fromContribution: boolean; setting: EdgeConfig; idUserContribution?: string } & WithSnackbarProps &
+}: { idea: IdeaView; languageData: Language[]; fromContribution: boolean; setting: EdgeConfig; idUserContribution?: string } & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
   WithNotificationProps) => {
@@ -79,7 +80,6 @@ const UpdateIdea = ({
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const { data: categoryData } = api.category.getAll.useQuery({idContest: idea.ideaToContest[0]?.contestId, idRoom: idea.roomId ?? undefined});
-  const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
