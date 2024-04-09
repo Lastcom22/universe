@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
+import React, { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField, CircularProgress } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
 import { useRouter } from 'next/router';
 import { IconButton, Menu, MenuItem } from '@mui/material';
@@ -17,7 +17,7 @@ import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import { StyledTabs, StyledTab } from '../ui-component/tabs';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import { ContestVisibility } from '@prisma/client';
+import { ContestVisibility, type Language } from '@prisma/client';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import RadioButtons from '@/components/ui-component/RadioButtons';
@@ -34,16 +34,20 @@ import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const UpdateContest = ({
   setting,
   contest,
+  languageData,
   toggleToast,
   uploadFn,
   checkPermission,
   getLanguageId
-}: { contest: ContestUpdateType, setting: EdgeConfig } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+}: { contest: ContestUpdateType; setting: EdgeConfig; languageData: Language[] } & WithSnackbarProps &
+  WithUploadFileProps &
+  WithPermissionProps &
+  WithLanguageProps) => {
   const t = useTranslations('Contest');
   const disabledRoom = setting.rooms.disabled === 'true';
 
@@ -54,8 +58,7 @@ const UpdateContest = ({
 
   const updateContestMutation = api.contest.update.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
-  const { data: categoryData } = api.category.getAllAvailableForContests.useQuery();
-  const { data: languageData } = api.language.getAll.useQuery();
+  const { data: categoryData, isLoading: categoriesIsLoading } = api.category.getAllAvailableForContests.useQuery();
 
   const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
   const [languageInputs, setLanguageInputs] = useState<ContestLanguageInputInfo[]>(
@@ -78,7 +81,10 @@ const UpdateContest = ({
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
-        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? item.roomInfo[0]?.name ?? '' }];
+        return [
+          ...acc,
+          { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? item.roomInfo[0]?.name ?? '' }
+        ];
       }, [] as SelectInput[]) ?? []
     );
   }, [roomsList, language]);
@@ -171,7 +177,6 @@ const UpdateContest = ({
     setAutoCompleteValueCategory(newCategory);
   }, []);
 
-
   const updateContest = async () => {
     setLoading(true);
     let imageUrl = '';
@@ -180,10 +185,11 @@ const UpdateContest = ({
     let withLegalBasesSuccess = true;
 
     if (
-      [visibility, startDate.current?.value, endDate.current?.value].some(value => !value) ||
-      languageInputs.some(langInput =>
-        langInput.info.title === undefined || 
-        (roomDescriptions && (langInput.info.description === undefined || langInput.info.description === '<p><br></p>'))
+      [visibility, startDate.current?.value, endDate.current?.value].some((value) => !value) ||
+      languageInputs.some(
+        (langInput) =>
+          langInput.info.title === undefined ||
+          (roomDescriptions && (langInput.info.description === undefined || langInput.info.description === '<p><br></p>'))
       )
     ) {
       setOpenFlash(true);
@@ -423,7 +429,7 @@ const UpdateContest = ({
                   return (
                     <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <ContestInfo
-                       setting={setting}
+                        setting={setting}
                         language={lang}
                         manageValues={manageLanguageInputs}
                         removeLanguage={removeLanguage}
@@ -443,8 +449,23 @@ const UpdateContest = ({
                   onDelete={deleteCategory}
                   isOptionEqualToValue={(props, value) => value.id === props.id}
                   multiple={true}
+                  loading={categoriesIsLoading}
                   options={categoryOptions}
-                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                  renderInput={(params: AutocompleteRenderInputParams) => (
+                    <TextField
+                      {...params}
+                      InputProps={{
+                        ...params.InputProps,
+                        endAdornment: (
+                          <React.Fragment>
+                            {categoriesIsLoading ? <CircularProgress color="inherit" size={20} /> : null}
+                            {params.InputProps.endAdornment}
+                          </React.Fragment>
+                        )
+                      }}
+                      label={t('category.description')}
+                    />
+                  )}
                   containerClassName=""
                 />
               </div>

@@ -7,9 +7,11 @@ import React from "react";
 import { env } from "@/env.mjs";
 import { get } from "@vercel/edge-config";
 import {type EdgeConfig } from "@/types/edge_config";
+import { prisma } from "@/server/db";
+import { type Language } from "@prisma/client";
 
-function Page({setting}: {setting: EdgeConfig}) {
-  return <CreateRoom settings={setting} />
+function Page({setting, language}: {setting: EdgeConfig; language: Language[]}) {
+  return <CreateRoom languageData={language} settings={setting} />
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -35,10 +37,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       };
 }
 
+const language = await prisma.language.findMany({
+  where: {
+    active: true
+  }
+});
+
   return {
     props: {
       messages,
-      setting
+      setting,
+      language
     }
   };
 }

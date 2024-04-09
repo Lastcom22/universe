@@ -24,13 +24,10 @@ const config = {
     domains: [
       "storage.googleapis.com",
       "lh3.googleusercontent.com",
-      "imagenes.diariodenavarra.es"
+      "imagenes.diariodenavarra.es",
+      "www.google.com"
     ],
     minimumCacheTTL: 1500000
-  },
-  webpack: (config) => {
-    config.externals = [...config.externals, "canvas"]
-    return config
   }
 };
 export default config;

@@ -9,9 +9,10 @@ import { getServerAuthSession } from '@/server/auth';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import { type Language } from '@prisma/client';
 
-function Page({ idea, setting }: { idea: IdeaView; setting: EdgeConfig }) {
-  return <UpdateIdea idea={idea} fromContribution={false} setting={setting} />;
+function Page({ idea, setting, language }: { idea: IdeaView; setting: EdgeConfig; language: Language[] }) {
+  return <UpdateIdea languageData={language} idea={idea} fromContribution={false} setting={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -72,10 +73,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+  const language = await prisma.language.findMany({
+    where: {
+      active: true
+    }
+  });
+
   return {
     props: {
       messages,
       setting,
+      language,
       idea: {
         ...ideaDb,
         category: {
