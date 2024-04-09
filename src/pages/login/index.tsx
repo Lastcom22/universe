@@ -21,7 +21,8 @@ type LoginProps = {
 const LoginComponent = lazy(() => import('@/components/authentication/login'));
 const LoginRtve = lazy(() => import('@/components/authentication/login/loginRtve'));
 const LoginSantalucia = lazy(() => import('@/components/authentication/login/loginSantalucia'));
-const LoginDoleo = lazy(() => import('@/components/authentication/login/loginDeoleo')); 
+const LoginDoleo = lazy(() => import('@/components/authentication/login/loginDeoleo'));
+const LoginHackiaAndRepsol = lazy(() => import('@/components/authentication/login/loginHackiaAndRepsol'));
 
 const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
 
@@ -31,10 +32,14 @@ const Login = ({ providers, setting, user, error }: LoginProps) => {
       return <LoginRtve error={error} setting={setting} user={user} />;
     }
     case 'universe_santalucia': {
-      return <LoginSantalucia settings={setting.login} providers={providers} />
+      return <LoginSantalucia settings={setting.login} providers={providers} />;
     }
     case 'universe_deoleo': {
-      return <LoginDoleo providers={providers} setting={setting.login}/>
+      return <LoginDoleo providers={providers} setting={setting.login} />;
+    }
+    case 'universe_hackia':
+    case 'universe_repsol': {
+      return <LoginHackiaAndRepsol providers={providers} setting={setting.login} />;
     }
     default:
       return <LoginComponent providers={providers} settings={setting.login} />;
