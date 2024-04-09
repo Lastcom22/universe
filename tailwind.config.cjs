@@ -11,7 +11,7 @@ const config = {
         primary: process.env.NEXT_PUBLIC_PRIMARY ?? '',
         primaryDark: process.env.NEXT_PUBLIC_PRIMARY_DARK ?? '',
         secondary: process.env.NEXT_PUBLIC_SECONDARY ?? '',
-        secondaryDark: '#221C5B',
+        secondaryDark: process.env.NEXT_PUBLIC_SECONDARY_DARK ?? '',
         tertiary: process.env.NEXT_PUBLIC_TERTIARY ?? '',
         headerAnalytics: '#252e3d',
         body: process.env.NEXT_PUBLIC_BODY ?? '#f5f5f5',

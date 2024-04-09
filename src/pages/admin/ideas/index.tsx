@@ -321,6 +321,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   });
 
   const ideas = await prisma.idea.findMany({
+    where: {
+      active: true
+    },
     orderBy: {
       createdAt: 'desc'
     },
