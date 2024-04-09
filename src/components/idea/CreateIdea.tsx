@@ -21,7 +21,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
+import { ExtraFieldType, IdeaState, type Language, type IdeaType } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
@@ -50,12 +50,13 @@ type attachment = {
 const CreateIdea = ({
   contestId,
   setting,
+  languageData,
   toggleToast,
   uploadFn,
   checkPermission,
   sendNotifications,
   getLanguageId
-}: { contestId?: string; setting: EdgeConfig } & WithSnackbarProps &
+}: { contestId?: string; setting: EdgeConfig; languageData: Language[] } & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
   WithNotificationProps &
@@ -67,7 +68,6 @@ const CreateIdea = ({
   const roomId = router.query.roomId as string;
   const { data: room } = roomId ? api.room.get.useQuery({ id: roomId }) : { data: null };
   const { data: categoryData } = api.category.getAll.useQuery({ idContest: contestId, idRoom: roomId });
-  const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();

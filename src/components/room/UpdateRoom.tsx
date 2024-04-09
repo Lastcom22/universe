@@ -11,7 +11,7 @@ import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTit
 import { type AutocompleteRenderInputParams, TextField, FormControlLabel, Checkbox, Divider } from '@mui/material';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
-import { RoomAccess } from '@prisma/client';
+import { type Language, RoomAccess } from '@prisma/client';
 import RadioButtons, { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
@@ -29,7 +29,7 @@ import { StyledTab, StyledTabs } from '../ui-component/tabs';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { type EdgeConfig } from '@/types/edge_config';
 
-const UpdateRoom = ({ toggleToast, settings, uploadFn, checkPermission, getLanguageId }: {settings: EdgeConfig} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermission, getLanguageId }: {settings: EdgeConfig; languageData: Language[]} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Room');
   const router = useRouter();
   const language = getLanguageId();
@@ -39,7 +39,6 @@ const UpdateRoom = ({ toggleToast, settings, uploadFn, checkPermission, getLangu
   const { data: room } = api.room.get.useQuery({ id: id });
   const updateRoomMutation = api.room.update.useMutation();
   const { data: categoryData } = api.category.getAllAvailableForRoom.useQuery();
-  const { data: languageData } = api.language.getAll.useQuery();
 
   const [accessType, setAccessType] = useState<RoomAccess>(room?.access ?? RoomAccess.DIRECT);
   const [loading, setLoading] = useState(false);
