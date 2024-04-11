@@ -128,6 +128,26 @@
         "type": "item",
         "url": "/users"
       }
+    ],
+    "universe_uc3m": [
+      {
+        "id": "explore",
+        "title": "Explorar Ideas",
+        "type": "item",
+        "url": "/ideas"
+      },
+      {
+        "id": "concursos",
+        "title": "Concursos",
+        "type": "item",
+        "url": "/contests"
+      },
+      {
+        "id": "room",
+        "title": "Salas",
+        "type": "item",
+        "url": "/rooms"
+      }
     ]
   }
   

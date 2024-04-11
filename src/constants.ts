@@ -33,5 +33,6 @@ export const GUARDS = {
   EXPERT: 'expert',
   GUEST: 'GUEST',
   PAGES: 'pages',
-  REPOSITORIES: 'repositories'
+  REPOSITORIES: 'repositories',
+  SimplePage: 'simplePage'
 };

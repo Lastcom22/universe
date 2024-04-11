@@ -14,6 +14,7 @@ import { type Role } from '@prisma/client';
 import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
+import fs from 'fs'
 
 /**
  * BoxyHQSAMLProvider({
@@ -124,6 +125,8 @@ export const authOptions: NextAuthOptions = {
       clientSecret: 'dummy',
       httpOptions: {
         timeout: 30000,
+        cert: fs.readFileSync('src/config/certs/universe-rtve/rtve-private.pem')
+        //key: fs.readFileSync('server_key.pem')
       },
     }),
     OssoProvider({

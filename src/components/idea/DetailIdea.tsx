@@ -43,7 +43,7 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
         console.log(err);
       });
 
-      if(ideaData?.seenFirst === false){
+      if(!ideaData?.seenFirst){
         seenIdeaFirtTime.mutate({ id: idIdea });
       }
     }
