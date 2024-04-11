@@ -3,10 +3,9 @@ import { api } from '@/utils/api';
 import { Tab, Tabs, Chip } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import type { AttachmentIdea, Category, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
+import type { AttachmentIdea, Category, LifeCycle, User } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
 import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
-import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import parse from 'html-react-parser';
 import { useRouter } from 'next/router';
 import TextEntry from '@/components/ui-component/Admin/TextEntry';
@@ -24,32 +23,26 @@ const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
 const AdminViewIdea = ({
   idea,
-  languages,
   categories,
   status,
   sendNotifications
 }: {
   idea: FullIdea & { category: Category; createdBy: User };
-  languages: Language[];
   categories: Category[];
   status: LifeCycle[];
 } & WithNotificationProps) => {
   const router = useRouter();
   const t = useTranslations('AdminIdeas');
   const [isUpdating, setIsUpdating] = useState(router.query.hasOwnProperty('edit'));
-  const translate = useLocalizeOrDefault();
   const [tab, setTab] = useState(0);
   const localeText = LangDataGrid();
   const langUser = useUserLanguage();
 
   const [loading, setLoading] = useState(false);
 
-  const [data, setData] = useState(
-    languages.reduce((acc, lang) => {
-      const ideaInfo = idea.ideaInfo.find((info) => info.languageId === lang.id) ?? { title: '', id: '' };
-      return { ...acc, [lang.abbreviation]: { ...ideaInfo, langId: lang.id, infoId: ideaInfo.id } };
-    }, {} as { [key: string]: { title: string; infoId?: string; langId: string } })
-  );
+  const [title, setTitle] = useState(idea.title);
+  const [description, setDescription] = useState(idea.description);
+
   const [category, setCategory] = useState(idea.categoryId);
   const [state, setState] = useState(idea.statusId);
   const [featured, setFeatured] = useState(idea.featured);
@@ -120,7 +113,8 @@ const AdminViewIdea = ({
         statusId: state,
         categoryId: category,
         featured,
-        info: Object.values(data),
+        title,
+        description,
         createdById: idea.createdById
       })
       .then((val) => {
@@ -138,8 +132,6 @@ const AdminViewIdea = ({
         setLoading(false);
       });
   };
-
-  const translated = translate<IdeaToLanguage & { language: Language }>(idea);
 
   return (
     <>
@@ -166,26 +158,26 @@ const AdminViewIdea = ({
           <div className="flex flex-col gap-2">
             <TextEntry namespace={'AdminIdeas'} label={'id'} value={idea.id} />
             <hr className=" " />
-            {Object.keys(data).map((lang) => {
-              if (!data[lang]) {
-                return;
-              }
-              const item = data[lang];
-              return (
-                <div key={lang}>
-                  <h3>{lang}</h3>
-                  <TextEntry
-                    namespace={'AdminIdeas'}
-                    label={'title'}
-                    value={item?.title ?? ''}
-                    editing={isUpdating}
-                    setData={(val) => setData((prev) => ({ ...prev, [lang]: { ...(prev[lang] ?? { langId: '' }), title: val ?? '' } }))}
-                  />
+            <div>
+              <TextEntry
+                namespace={'AdminIdeas'}
+                label={'title'}
+                value={title ?? ''}
+                editing={isUpdating}
+                setData={(val) => setTitle(val)}
+              />
 
-                  <hr className=" " />
-                </div>
-              );
-            })}
+              <hr className=" " />
+
+              <TextEntry
+                namespace={'AdminIdeas'}
+                label={'description'}
+                value={description ?? ''}
+                editing={isUpdating}
+                setData={(val) => setDescription(val)}
+              />
+              <hr className=" " />
+            </div>
             <TextEntry namespace={'AdminIdeas'} label={'createdBy'} value={idea.createdBy.name} className={'mt-2'} />
             <hr className=" " />
             <SelectEntry
@@ -241,7 +233,7 @@ const AdminViewIdea = ({
           </div>
         </TabPanel>
         <TabPanel value={tab} index={1}>
-          {parse(translated.description)}
+          {parse(description)}
         </TabPanel>
         <TabPanel value={tab} index={2}>
           {idea?.attachments && (

@@ -53,8 +53,7 @@ export const roomRouter = createTRPCRouter({
                       }
                     }
                   }
-                },
-                ideaInfo: true
+                }
               }
             },
             roomInvitations: {
@@ -76,7 +75,6 @@ export const roomRouter = createTRPCRouter({
                     idea: {
                       include: {
                         attachments: true,
-                        ideaInfo: true,
                         createdBy: true,
                         category: true,
                         status: true,
@@ -281,8 +279,7 @@ export const roomRouter = createTRPCRouter({
                   }
                 }
               }
-            },
-            ideaInfo: true
+            }
           }
         },
         users: {
@@ -334,8 +331,7 @@ export const roomRouter = createTRPCRouter({
                       }
                     },
                     authors: true,
-                    tags: true,
-                    ideaInfo: true
+                    tags: true
                   }
                 }
               }

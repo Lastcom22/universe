@@ -2,39 +2,32 @@ import { Collapse } from '@mui/material';
 import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
-import { type Language } from '@prisma/client';
-
-export type IdeaLanguageInputInfo = {
-  languageId: string;
-  info: {
-    title?: string | undefined;
-    description?: string | undefined;
-  };
+export type IdeaInputInfo = {
+  title: string
+  description: string;
+  setTitle: (val: string) => void;
+  setDescription: (val: string) => void;
 };
 
 const IdeaInfo = ({
-  language,
-  languageInfo,
-  manageValues,
-}: {
-  language: Language;
-  languageInfo?: IdeaLanguageInputInfo;
-  manageValues: ({ langId, title, description }: { langId: string; title?: string; description?: string }) => void;
-  removeLanguage: (id: string) => void;
-}) => {
+  title,
+  description,
+  setTitle,
+  setDescription
+}: IdeaInputInfo) => {
   const t = useTranslations('IdeaInfo');
 
   return (
     <>
-      <Collapse in={true} timeout="auto" className="my-4 rounded-lg py-1 px-4">
+      <Collapse in={true} timeout="auto" className="my-4 rounded-lg px-4 py-1">
         <InputText
           title={t('title.title')}
           required={true}
-          id={`create-idea-title-${language.id}`}
+          id={`create-idea-title`}
           onChange={(val: string) => {
-            manageValues({ langId: language.id, title: val });
+            setTitle(val);
           }}
-          value={languageInfo?.info.title}
+          value={title}
           className="rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
           type="search"
           placeholder={t('title.description')}
@@ -44,11 +37,11 @@ const IdeaInfo = ({
           title={t('body.title')}
           required={true}
           theme="snow"
-          textValue={languageInfo?.info.description}
+          textValue={description}
           changeText={(val: string) => {
-            manageValues({ langId: language.id, description: val });
+            setDescription(val);
           }}
-          id={`create-idea-description-${language.id}`}
+          id={`create-idea-description`}
           placeholder={t('body.description')}
           selectorContainer={t('body.description')}
           subtitle={t('body.subtitle')}

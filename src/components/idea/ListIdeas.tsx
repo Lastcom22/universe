@@ -12,14 +12,10 @@ type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
 export type FilterType = {
   AND: {
-    ideaInfo?: {
-      some: {
-        OR?: {
-          title?: { contains?: string; mode: 'insensitive' };
-          description?: { contains?: string; mode: 'insensitive' };
-        }[];
-      };
-    };
+    OR?: {
+      title?: { contains?: string; mode: 'insensitive' };
+      description?: { contains?: string; mode: 'insensitive' };
+    }[];
     statusId?: {
       in: string[];
     };

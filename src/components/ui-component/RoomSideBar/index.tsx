@@ -39,7 +39,6 @@ const RoomSideBar = ({
   const { data: dataUser } = useSession();
 
   //settings 
-  const show_complete_name = setting?.login.show_complete_name_instead_of_login === 'true';
 
   const { data: usersData } = api.users.getAll.useQuery();
   const addParticipantsToRoom = api.room.addParticipants.useMutation();
@@ -131,8 +130,6 @@ const RoomSideBar = ({
       .finally(() => setLoading(false));
   };
 
-  console.log(show_complete_name)
-
   return (
     <>
       <div className="flex w-1/4 flex-col rounded pb-8 pt-5 max-sm:w-full">
@@ -194,11 +191,11 @@ const RoomSideBar = ({
                         <NameWithInitial
                           image={imageUser}
                           onlyInitial={true}
-                          name={NameUser(user, show_complete_name)}
+                          name={NameUser(user, setting)}
                           classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`}
                         />
                       </div>
-                      <div className="ml-2 flex items-center text-sm">{NameUser(user, show_complete_name)}</div>
+                      <div className="ml-2 flex items-center text-sm">{NameUser(user, setting)}</div>
                     </div>
                   </>
                 );

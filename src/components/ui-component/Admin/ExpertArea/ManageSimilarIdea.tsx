@@ -24,7 +24,6 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import withSnackbar from '@/hoc/withSnackbar';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
-import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
@@ -45,20 +44,18 @@ const ManageSimilarIdeasModal = ({
   open,
   evaluatingIdea,
   setOpen,
-  getLanguageId,
   sendNotifications
 }: {
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   updateIdea: (idea: FullIdea) => void;
-} & WithLanguageProps &
+} &
   WithNotificationProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
 
   const t = useTranslations('AdminExpertArea.similarIdeas');
   const router = useRouter();
-  const langId = getLanguageId();
 
   const [ideasRelations, setIdeasRelations] = useState<string[]>([]);
   const [ideasMains, setIdeasMains] = useState<string[]>([]);
@@ -89,14 +86,10 @@ const ManageSimilarIdeasModal = ({
 
     if (value.trim() !== '') {
       const searchCondition = {
-        ideaInfo: {
-          some: {
-            OR: [
-              { title: { contains: value, mode: 'insensitive' as const } },
-              { description: { contains: value, mode: 'insensitive' as const } }
-            ]
-          }
-        }
+        OR: [
+          { title: { contains: value, mode: 'insensitive' as const } },
+          { description: { contains: value, mode: 'insensitive' as const } }
+        ]
       };
 
       newFilters.AND.push(searchCondition);
@@ -244,7 +237,7 @@ const ManageSimilarIdeasModal = ({
       }}
     >
       <DialogTitle sx={{ m: 0, p: 2 }}>
-        {data?.ideaInfo.find((info) => info.languageId === langId)?.title ?? data?.ideaInfo[0]?.title ?? ''}
+        {data?.title ?? ''}
         <IconButton
           aria-label="close"
           onClick={() => {
@@ -270,7 +263,7 @@ const ManageSimilarIdeasModal = ({
           <b>{t('content')} </b>
           <div className="line-clamp-3 max-h-20 overflow-hidden">
             {' '}
-            {parse(data?.ideaInfo.find((info) => info.languageId === langId)?.description ?? data?.ideaInfo[0]?.description ?? '')}
+            {parse(data?.description ?? '')}
           </div>
         </div>
         <Divider />
@@ -288,11 +281,10 @@ const ManageSimilarIdeasModal = ({
                 <div>
                   <h3>{t('ideasRelated')}</h3>
                   {relationshipsForIdea?.map((rel) => {
-                    const ideaInfo = rel.otherIdea.ideaInfo.find((i) => i.languageId === langId) ?? rel.otherIdea.ideaInfo[0];
                     return (
                       <div className="my-5" key={rel.otherIdea.id}>
                         <a href={`/ideas/${rel.otherIdea.id}/view`} target="_blank" className="text-blue-500 hover:text-secondary">
-                          {ideaInfo?.title}
+                          {rel.otherIdea?.title}
                         </a>
                         <div className="mt-3">
                           <Button
@@ -311,13 +303,11 @@ const ManageSimilarIdeasModal = ({
               {data?.mainIdea && data.mainIdea.length > 0 && (
                 <div className="my-5">
                   <h3>{t('ideaMain')} </h3>
-
                   {data?.mainIdea?.map((main) => {
-                    const ideaInfoMain = main.duplicateIdea.ideaInfo.find((i) => i.languageId === langId) ?? main.duplicateIdea.ideaInfo[0];
                     return (
                       <div className="my-5" key={main.id}>
                         <a href={`/ideas/${main.duplicateIdea.id}/view`} target="_blank" className="text-blue-500 hover:text-secondary">
-                          {ideaInfoMain?.title}
+                          {main.duplicateIdea?.title}
                         </a>
                         <div className="mt-3">
                           <Button variant="contained" className="bg-white text-black" onClick={() => HandelDeleteMainAndDuplicate(main.id)}>
@@ -333,14 +323,11 @@ const ManageSimilarIdeasModal = ({
               {data?.duplicateIdea && data.duplicateIdea.length > 0 && (
                 <div className="my-5">
                   <h3>{t('ideaDuplicate')} </h3>
-
                   {data?.duplicateIdea?.map((duplicate) => {
-                    const ideaInfoDuplicate =
-                      duplicate.mainIdea.ideaInfo.find((i) => i.languageId === langId) ?? duplicate.mainIdea.ideaInfo[0];
                     return (
                       <div className="my-5" key={duplicate.id}>
                         <a href={`/ideas/${duplicate.mainIdea.id}/view`} target="_blank" className="text-blue-500 hover:text-secondary">
-                          {ideaInfoDuplicate?.title}
+                          { duplicate.mainIdea?.title}
                         </a>
                         <div className="mt-3">
                           <Button
@@ -377,7 +364,7 @@ const ManageSimilarIdeasModal = ({
                                 <Typography>
                                   {ideasRelations.includes(ideaReport.id) && <FileCopyIcon fontSize="small" />}
                                   {ideasMains.includes(ideaReport.id) && <ContentCopyIcon fontSize="small" />}
-                                  {ideaReport.ideaInfo.find((i) => i.languageId === langId)?.title ?? ideaReport.ideaInfo[0]?.title ?? ''}
+                                  {ideaReport?.title ?? ''}
                                   <a href={`/ideas/${ideaReport.id}/view`}>
                                     <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
                                   </a>
@@ -467,7 +454,7 @@ const ManageSimilarIdeasModal = ({
                                     {ideasRelations.includes(idea.id) && <FileCopyIcon fontSize="small" />}
                                     {ideasMains.includes(idea.id) && <ContentCopyIcon fontSize="small" />}
 
-                                    {idea.ideaInfo[0]?.title ?? ''}
+                                    {idea?.title ?? ''}
                                     <a href={`/ideas/${idea.id}/view`}>
                                       <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
                                     </a>
@@ -564,4 +551,4 @@ const ManageSimilarIdeasModal = ({
   );
 };
 
-export default withSnackbar(withLanguage(withNotification(ManageSimilarIdeasModal)));
+export default withSnackbar(withNotification(ManageSimilarIdeasModal));

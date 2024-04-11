@@ -61,7 +61,6 @@ export const contestRouter = createTRPCRouter({
                 idea: {
                   include: {
                     attachments: true,
-                    ideaInfo: true,
                     authors: true,
                     createdBy: true,
                     comments: true,
@@ -127,7 +126,6 @@ export const contestRouter = createTRPCRouter({
           include: {
             idea: {
               include: {
-                ideaInfo: true,
                 attachments: true,
                 authors: true,
                 createdBy: true,

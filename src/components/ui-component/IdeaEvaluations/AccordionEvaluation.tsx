@@ -39,7 +39,6 @@ const AccordionEvaluate = ({
 }) => {
   const t = useTranslations('IdeaEvaluations');
   //setings
-  const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
 
 
   const hasAnyInvalid = useMemo(() => {
@@ -59,12 +58,12 @@ const AccordionEvaluate = ({
                   onlyInitial
                   classSize="w-16 h-16 py-3 px-5 text-2xl text-3xl"
                   classNameForName="text-base absolute top-3 left-24 w-40 pt-1 truncate ..."
-                  name={NameUser(user, show_complete_name)}
+                  name={NameUser(user, settings)}
                   key={`user-${user.id}`}
                 />
               </div>
               <div>
-                <Typography className="max-w-xs whitespace-nowrap">{NameUser(user, show_complete_name)}</Typography>
+                <Typography className="max-w-xs whitespace-nowrap">{NameUser(user, settings)}</Typography>
               </div>
             </div>
             <div className="my-5">

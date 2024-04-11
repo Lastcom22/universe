@@ -6,7 +6,7 @@ import { useState } from 'react';
 import parse from 'html-react-parser';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
-import type { RoomToLanguage, Language, IdeaToLanguage, Room, User, Contest, Category } from '@prisma/client';
+import type { RoomToLanguage, Language, Room, User, Contest, Category } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useRouter } from 'next/router';
@@ -284,13 +284,12 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
               </TableHead>
               <TableBody>
                 {room.ideas.map((i) => {
-                  const translatedIdea = translate<IdeaToLanguage & { language: Language }>(i);
                   return (
                     <TableRow key={i.id}>
                       <>
                         <TableCell align="left">
                           <div className="flex items-center">
-                            <span> <Link href={`/admin/ideas/${i.id}`} className="text-blue-700 hover:text-orange-500">{translatedIdea?.title ?? ''}</Link></span>
+                            <span> <Link href={`/admin/ideas/${i.id}`} className="text-blue-700 hover:text-orange-500">{i?.title ?? ''}</Link></span>
                           </div>
                         </TableCell>
                         <TableCell align="left"><Link href={`/admin/users/${i.createdBy.id}/view`} className="text-blue-700 hover:text-orange-500">{i.createdBy.name ?? ''}</Link></TableCell>

@@ -1,27 +1,16 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { env } from '@/env.mjs';
-import type {
-  Category,
-  Idea,
-  IdeaToLanguage,
-  Language,
-  LifeCycle,
-  Notification,
-  NotificationToLanguage,
-  Prisma,
-  User,
-  UserDetails
-} from '@prisma/client';
+import type { Category, Idea, LifeCycle, Notification, NotificationToLanguage, Prisma, User, UserDetails } from '@prisma/client';
 import { replace } from '@/utils/replace';
-import { type IdeaLanguageInputInfo } from '@/components/idea/IdeaInfo';
 import NameUser from '../formatUserName/nameFormat';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type UserNotificatios = User & {
   details?: UserDetails | null;
 };
 
 type IdeaNotification = Idea & {
-  ideaInfo: (IdeaToLanguage & { language: Language })[];
   status: LifeCycle;
   createdBy?: User;
   category?: Category;
@@ -38,7 +27,7 @@ type props = {
   tx: Prisma.TransactionClient;
   idea: IdeaNotification;
   users?: UserNotificatios[];
-  newIdeaInfo?: IdeaLanguageInputInfo[];
+  newIdeaInfo?: { title: string; description: string };
 };
 
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
@@ -119,17 +108,18 @@ const CreateNotificationRepsol = async ({ tx, newIdeaInfo, codeNotification, ide
   const data = await Promise.all(
     users.map(async (us) => {
       const languageAbbr = us.details?.language.toUpperCase() ?? langDefault;
+      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
       const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
-      const ideaInfo = idea.ideaInfo.find((x) => x.languageId === languageId) ?? idea.ideaInfo[0];
-      const newInfoIdeaLang = newIdeaInfo ? newIdeaInfo?.find((x) => x.languageId === languageId) ?? newIdeaInfo[0] : undefined;
+      const ideaInfo = { title: idea.title, description: idea.description };
+      const newInfoIdeaLang = newIdeaInfo ? newIdeaInfo : undefined;
 
       const [text, textEmail, subject, link] = replaceNotificationInfo({
-        newBody: newInfoIdeaLang?.info.description ?? '',
+        newBody: newInfoIdeaLang?.description ?? '',
         oldBody: ideaInfo?.description ?? '',
         statusName: idea.status.name,
-        userName: NameUser(us, true),
+        userName: NameUser(us, settings),
         titleIdea: ideaInfo?.title ?? '',
 
         defaultText: notInfo?.defaultText ?? '',
@@ -171,7 +161,7 @@ const NotificationsExternal = async ({ idea, tx, notification }: NotificationsEx
     emails.map(async (email) => {
       const languageId = (await tx.language.findUnique({ where: { abbreviation: langDefault } }))?.id;
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
-      const ideaInfo = idea.ideaInfo.find((x) => x.languageId === languageId) ?? idea.ideaInfo[0];
+      const ideaInfo = { title: idea.title, description: idea.description };
 
       const [text, textEmail, subject, link] = replaceNotificationInfo({
         titleIdea: ideaInfo?.title ?? '',

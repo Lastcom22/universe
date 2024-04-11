@@ -27,7 +27,6 @@ interface UserInfoProps {
 const UserInfo = ({ user, settings }: UserInfoProps) => {
 
   //settings
-  const show_complete_name = settings.login.show_complete_name_instead_of_login === 'true';
   const showLocation = settings.listings.show_locations === 'true';
 
   const { data: cities } = showLocation ? api.cities.getCityById.useQuery(user?.details?.id ?? '') : {data: null};
@@ -93,7 +92,7 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
             classSize={`w-20 h-20 text-3xl ${imageUser ? '' : 'py-5 px-8'}`}
             image={imageUser}
             classNameForName="w-full text-2xl px-1 ml-3 sm:ml-3"
-            name={NameUser(user, show_complete_name)}
+            name={NameUser(user, settings)}
             onlyInitial={false}
             key={`user-${user.id}`}
           />

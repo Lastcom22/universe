@@ -88,7 +88,7 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
         ''
       )}
       <div className="flex w-full max-w-6xl flex-col">
-        <BreadcrumbsIdea id={idIdea} name={ideaData?.ideaInfo[0]?.title ?? 'none'} />
+        <BreadcrumbsIdea id={idIdea} name={ideaData?.title ?? 'none'} />
         <div className="mb-24 flex flex-col sm:flex-row">
           <IdeaDetail idea={ideaData} userMeId={user?.id} settings={setting}/>
           <SidebarIdeaDetail idea={ideaData}  settings={setting}/>
