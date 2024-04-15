@@ -69,7 +69,7 @@ const NextContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
           />
         </Link>
         <div className="mt-3 py-5 pl-5 text-xs text-primary">
-          <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto" />
+          <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto mr-1" />
           <span>
             {daysLeft} {t('contest-days-left')}
           </span>
