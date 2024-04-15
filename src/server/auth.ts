@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { type GetServerSidePropsContext } from 'next';
 import { getServerSession, type NextAuthOptions, type DefaultSession } from 'next-auth';
@@ -15,6 +17,9 @@ import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
 import fs from 'fs'
+import { identityProvider } from '@/utils/identityProvider'
+import { serviceProvider } from "@/utils/serviceProvider";
+import { type IdentityProvider } from 'saml2-js';
 
 /**
  * BoxyHQSAMLProvider({
@@ -55,6 +60,15 @@ declare module 'next-auth' {
     role: Role | null;
   }
 }
+
+interface userssss {
+  attributes: {
+    uid: string[]
+  }
+
+}
+
+
 const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
 const sessionCookies = settings.login.session_cookies_expires ? parseInt(settings.login.session_cookies_expires) : 30 * 24 * 60 * 60;
@@ -114,6 +128,50 @@ export const authOptions: NextAuthOptions = {
   },
   adapter: PrismaAdapter(prisma),
   providers: [
+    CredentialsProvider({
+      id: 'saml',
+      name: 'SAML',
+      credentials: {},
+      authorize: async ({ samlBody } : any) => {
+        samlBody = JSON.parse(decodeURIComponent(samlBody as string));
+        const postAssert = (identityProvider: IdentityProvider, samlBody: any) =>
+          new Promise((resolve, reject) => {
+            serviceProvider.post_assert(
+              identityProvider,
+              { request_body: samlBody },
+              (error, response) => {
+                if (error) {
+                  reject(error);
+                }
+                resolve(response);
+              }
+            );
+          });
+    
+        try {
+          const { user } = await postAssert(identityProvider, samlBody) as { user: userssss};
+          // Asegurarse de extraer los valores correctamente del array
+          const uid = user.attributes.uid ? user.attributes.uid[0] : null;
+          // Devolver un objeto de usuario adecuado para NextAuth
+
+          const matadata = serviceProvider.create_metadata();
+          console.log(matadata);
+
+          const userttt = await prisma.user.findUnique({
+            where:{
+              id: uid!
+            },
+            include: {
+              role: true
+            }
+          })
+          return userttt
+        } catch (error) {
+          console.error(error);
+          return null;
+        }
+      }
+    }),
     GoogleProvider({
       clientId: env.GOOGLE_CLIENT_ID,
       clientSecret: env.GOOGLE_CLIENT_SECRET

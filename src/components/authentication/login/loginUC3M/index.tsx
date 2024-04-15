@@ -6,7 +6,6 @@ import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import { useEffect, useRef, useState } from 'react';
 import CredentialsLogin from '../CredentialsLogin';
 import { type Provider } from 'next-auth/providers';
-import { signIn } from 'next-auth/react';
 import { type EdgeConfig } from '@/types/edge_config';
 import Link from 'next/link';
 
@@ -18,9 +17,6 @@ const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: E
   const [isVisible, setIsVisible] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const credentialsProvider: Provider | undefined = providersList.find((provider) => provider.id === 'credentials');
-
-  const SamlProvider: Provider | undefined = providersList.find((p) => p.id === 'boxyhq-saml');
-
 
   useEffect(() => {
     if (loginCredentials && credentialsProvider && settings) {
@@ -36,7 +32,9 @@ const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: E
     <div className="sm:w-1/4">
       <div className="mb-20">
         <h3 className="ont-medium my-6 font-serif text-3xl no-underline">Accede sin contraseña</h3>
-        <Button label="Acceso a túiddeas" classButton="w-full" onClick={()=> signIn(SamlProvider?.id)}/>
+        <Link href={'/api/auth/login/saml'}>
+          <Button label="Acceso a túiddeas" classButton="w-full" />
+        </Link>
       </div>
       <div className="mb-6">
         <div className="flex">
