@@ -35,7 +35,7 @@ NotFoundPage.getLayout = function getLayout(page: ReactElement) {
 
 NotFoundPage.messages = ['NotFoundPage', 'Header', ...Layout.messages];
 
-export async function getStaticProps() {
+export async function getServerSideProps() {
   const messages = await getLocaleMessages(locale, NotFoundPage.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   return {
