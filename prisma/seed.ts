@@ -157,7 +157,7 @@ async function main() {
     data: {
       name: 'USER',
       permissions: {
-        connect: permissionExpertAndUser.map(permission => ({ id: permission.id }))
+        connect: permissionExpertAndUser.map((permission) => ({ id: permission.id }))
       }
     }
   });
@@ -197,13 +197,11 @@ async function main() {
     }
   });
 
-
-  
   const cms = await prisma.role.create({
     data: {
       name: 'CMS',
       permissions: {
-        connect: permissionCms.map(permission => ({ id: permission.id }))
+        connect: permissionCms.map((permission) => ({ id: permission.id }))
       }
     }
   });
@@ -212,7 +210,7 @@ async function main() {
     data: {
       name: 'EXPERT',
       permissions: {
-        connect: permissionExpertAndUser.map(permission => ({ id: permission.id }))
+        connect: permissionExpertAndUser.map((permission) => ({ id: permission.id }))
       }
     }
   });
@@ -224,12 +222,12 @@ async function main() {
       }
     }
   });
-  
+
   const backoffice = await prisma.role.create({
     data: {
       name: 'BACKOFFICE',
       permissions: {
-        connect: permissionBackOffice.map(permission => ({ id: permission.id }))
+        connect: permissionBackOffice.map((permission) => ({ id: permission.id }))
       }
     }
   });
@@ -304,7 +302,6 @@ async function main() {
         }
       }
     }
-
   });
 
   const lifeCycledSelected = await prisma.lifeCycle.create({
@@ -338,7 +335,6 @@ async function main() {
         }
       }
     }
-
   });
 
   const lifeCycledImprove = await prisma.lifeCycle.create({
@@ -372,7 +368,6 @@ async function main() {
         }
       }
     }
-
   });
 
   const lifeCycledPlanned = await prisma.lifeCycle.create({
@@ -406,7 +401,6 @@ async function main() {
         }
       }
     }
-
   });
 
   const lifeCycledImplanted = await prisma.lifeCycle.create({
@@ -440,7 +434,6 @@ async function main() {
         }
       }
     }
-
   });
 
   const lifeCycledArchived = await prisma.lifeCycle.create({
@@ -474,7 +467,6 @@ async function main() {
         }
       }
     }
-
   });
 
   const lifeCycledFuture = await prisma.lifeCycle.create({
@@ -508,7 +500,6 @@ async function main() {
         }
       }
     }
-
   });
 
   const contest = await prisma.contest.create({
@@ -535,9 +526,8 @@ async function main() {
 
   const ideaTest = await prisma.idea.create({
     data: {
-      description:
-      "Hide when guests come over lick arm hair for throw down all the stuff in the kitchen pooping rainbow while flying in a toasted bread costume in space. Claw your carpet in places everyone can see - why hide my amazing artistic clawing skills?. Lick the curtain just to be annoying flex claws on the human's belly and purr like a lawnmower but have secret plans why dog in house? i'm the sole ruler of this home and its inhabitants smelly, stupid dogs, inferior furballs time for night-hunt, human freakout and growl at dogs in my sleep mouse hell is other people. Destroy dog chase little red dot someday it will be mine! eat all the power cords so lick human with sandpaper tongue munch on tasty moths vommit food and eat it again small kitty warm kitty little balls of fur. Funny little cat chirrup noise shaking upright tail when standing next to you eat half my food and ask for more. Bleghbleghvomit my furball really tie the room together run at 3am eat a rug and furry furry hairs everywhere oh no human coming lie on counter don't get off counter but howl on top of tall thing. Fish i must find my red catnip fishy fish tuxedo cats always looking dapper look at dog hiiiiiisssss yet jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans. What the heck just happened, something feels fishy good morning sunshine hunt anything that moves, but if it fits, i sits i vomit in the bed in the middle of the night, and ask for petting stinky cat. Stuff and things lick arm hair. Kitty run to human with blood on mouth from frenzied attack on poor innocent mouse, don't i look cute? love to play with owner's hair tie yet hopped up on catnip, climb leg. Spill litter box, scratch at owner, destroy all furniture, especially couch. Nyan nyan goes the cat, scraaaaape scraaaape goes the walls when the cat murders them with its claws annoy the old grumpy cat, start a fight and then retreat to wash when i lose sleep on my human's head and find a way to fit in tiny box and leave hair everywhere. Lick master's hand at first then bite because im moody ptracy, so milk the cow try to hold own back foot to clean it but foot reflexively kicks you in face, go into a rage and bite own foot, hard meow meow pee in shoe, or roll over and sun my belly yet my water bowl is clean and freshly replenished, so i'll drink from the toilet. I show my fluffy belly but it's a trap! if you pet it i will tear up your hand sleeping in the box give me some of your food give me some of your food give me some of your food meh, i don't want it missing until dinner time.",
-    title: 'Idea Test',
+      description:"Hide when guests come over lick arm hair for throw down all the stuff in the kitchen pooping rainbow while flying in a toasted bread costume in space. Claw your carpet in places everyone can see - why hide my amazing artistic clawing skills?. Lick the curtain just to be annoying flex claws on the human's belly and purr like a lawnmower but have secret plans why dog in house? i'm the sole ruler of this home and its inhabitants smelly, stupid dogs, inferior furballs time for night-hunt, human freakout and growl at dogs in my sleep mouse hell is other people. Destroy dog chase little red dot someday it will be mine! eat all the power cords so lick human with sandpaper tongue munch on tasty moths vommit food and eat it again small kitty warm kitty little balls of fur. Funny little cat chirrup noise shaking upright tail when standing next to you eat half my food and ask for more. Bleghbleghvomit my furball really tie the room together run at 3am eat a rug and furry furry hairs everywhere oh no human coming lie on counter don't get off counter but howl on top of tall thing. Fish i must find my red catnip fishy fish tuxedo cats always looking dapper look at dog hiiiiiisssss yet jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans. What the heck just happened, something feels fishy good morning sunshine hunt anything that moves, but if it fits, i sits i vomit in the bed in the middle of the night, and ask for petting stinky cat. Stuff and things lick arm hair. Kitty run to human with blood on mouth from frenzied attack on poor innocent mouse, don't i look cute? love to play with owner's hair tie yet hopped up on catnip, climb leg. Spill litter box, scratch at owner, destroy all furniture, especially couch. Nyan nyan goes the cat, scraaaaape scraaaape goes the walls when the cat murders them with its claws annoy the old grumpy cat, start a fight and then retreat to wash when i lose sleep on my human's head and find a way to fit in tiny box and leave hair everywhere. Lick master's hand at first then bite because im moody ptracy, so milk the cow try to hold own back foot to clean it but foot reflexively kicks you in face, go into a rage and bite own foot, hard meow meow pee in shoe, or roll over and sun my belly yet my water bowl is clean and freshly replenished, so i'll drink from the toilet. I show my fluffy belly but it's a trap! if you pet it i will tear up your hand sleeping in the box give me some of your food give me some of your food give me some of your food meh, i don't want it missing until dinner time.",
+      title: 'Idea Test',
       createdById: userUser.id,
       updatedById: userUser.id,
       categoryId: categoryTest.id,
@@ -558,7 +548,7 @@ async function main() {
 
   const ideaConcurso = await prisma.idea.create({
     data: {
-      description: 'test ideaaa!!',
+      description: 'test Idea In contest',
       title: 'Idea Concurso',
       createdById: adminUser.id,
       updatedById: adminUser.id,
@@ -700,7 +690,7 @@ async function main() {
     const techForm = await tx.expertForm.create({
       data: { type: ExpertFormType.TECH, name: 'Evaluación técnica' }
     });
-  
+
     // Crear expertFormQuestion para "Alineamiento estratégico" en el form "Tech"
     const strategyAlign = await tx.expertFormQuestion.create({
       data: {
@@ -719,7 +709,7 @@ async function main() {
         }
       }
     });
-  
+
     // Crear expertFormQuestion para "Satisfacción empleados" en el form "Tech"
     const employeeSatisfaction = await tx.expertFormQuestion.create({
       data: {
@@ -738,7 +728,7 @@ async function main() {
         }
       }
     });
-  
+
     // Crear expertFormQuestion para "Satisfacción clientes" en el form "Tech"
     const clientSatisfaction = await tx.expertFormQuestion.create({
       data: {
@@ -813,34 +803,55 @@ async function main() {
       }
     });
   });
- 
 
-  function generateEmailContent(title: string, body: string, textUrl: string, url: string) {
+  function generateEmailContent({
+    title,
+    body,
+    secondBody,
+    textUrl,
+    url
+  }: {
+    title: string;
+    secondBody?: string;
+    body: string;
+    textUrl: string;
+    url: string;
+  }) {
     const emailContent = `
-  <table style="max-width: 600px; margin: 0 auto; background-color: #e5e5e5; padding: 28px;">         <tr> 
-  <td style="text-align: center;"> 
-  <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;"> 
-  </td> 
-  </tr> 
-  <tr>
-  <td style="padding: 20px;">
-  <h3 style="font-weight: bold; margin-bottom: 23px">${title}</h3>
-  <p>${body}</p>
-  </td> 
-  </tr>         
-  <tr>
-  <td style="text-align: center; padding: 20px;">
-  <a href="%server${url}" style="display: inline-block; background-color: #e7572c; color: #fff; padding: 10px 20px; text-decoration: none;">${textUrl}</a>
-  </td>         
-  </tr>   
-  </table>      
-  <table style="max-width: 600px; margin: 0 auto; background-color: #fff; padding: 20px; margin-top: 20px;">
-  <tr> 
-  <td>             
-  <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;">            
-  </td>         
-  </tr>     
-  </table>
+    <div style="background-color: #f0f0f0; padding: 25px">
+    <div class="email-container" style="max-width: 600px; margin: 20px auto; padding: 20px; background-color: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+        <table role="presentation" style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="text-align: center; padding: 15px;">
+                    <img src="https://storage.googleapis.com/universe-2024/acronimo_nombre3l.png?GoogleAccessId=universe%40universe-414808.iam.gserviceaccount.com&Expires=1744197421&Signature=ZrbtVeaenCGEoaDXyyARII03cc5uF4Ax%2BPUKuEJbMzAAl6maAuQ3UIkHx6r3sgAtQch3w4%2FfoL3llb7ZWuSSI8MtLTWRV5UtuXlYoVFf6WRabojFFnchRV%2BCrWHBrirKBIQJU8f3ntZ7c7yQNapzgTCRP1lLAOnXtqcuVYIpmpVIhUoPDg3ZeR0yLx%2F7cMfldJNcGVRvsrpafqmoJ2HK0wyWM8b%2BI2pFCVYHVJ2%2FKFfDPaQtf4dOVJwPYIbp8sjByvcAz2qiZDuydlUlC9DazMmvm1rJklD8AC7GqtjKPJS3fZqCSQZ3HcGgaOZ2EVAvxy8sf2aWC%2FXFQULIPyrDrA%3D%3D" alt="logo de Comunidad de Innovación" style="width: 200px; height: auto; margin-bottom: 23px;">
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 20px 40px; text-align: center;">
+                    <h1 style="font-size: 26px; color: #252e3d; margin: 0 0 25px;">${title}</h1>
+                  ${body}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 20px 40px; text-align: center;">
+                    <a href=${url} style="background-color: #2A2465; color: #ffffff; padding: 10px 20px; border-radius: 3px; text-decoration: none; display: inline-block;">${textUrl}</a>
+                    ${secondBody ?? ''}
+                    </td>
+            </tr>
+            <tr>
+                <td style="padding: 20px 40px; text-align: center; border-top: 1px solid #f0f0f0;">
+                    <img src="https://storage.googleapis.com/universe-2024/acronimo_nombre3l.png?GoogleAccessId=universe%40universe-414808.iam.gserviceaccount.com&Expires=1744197421&Signature=ZrbtVeaenCGEoaDXyyARII03cc5uF4Ax%2BPUKuEJbMzAAl6maAuQ3UIkHx6r3sgAtQch3w4%2FfoL3llb7ZWuSSI8MtLTWRV5UtuXlYoVFf6WRabojFFnchRV%2BCrWHBrirKBIQJU8f3ntZ7c7yQNapzgTCRP1lLAOnXtqcuVYIpmpVIhUoPDg3ZeR0yLx%2F7cMfldJNcGVRvsrpafqmoJ2HK0wyWM8b%2BI2pFCVYHVJ2%2FKFfDPaQtf4dOVJwPYIbp8sjByvcAz2qiZDuydlUlC9DazMmvm1rJklD8AC7GqtjKPJS3fZqCSQZ3HcGgaOZ2EVAvxy8sf2aWC%2FXFQULIPyrDrA%3D%3D" alt="logo de Comunidad de Innovación" style="width: 200px; height: auto; margin: auto; margin-top: 73px; ">
+                </td>
+            </tr>
+            <tr>
+                <td style="text-align: center; padding: 40px 10px;">
+                    <p><small>copyright © 2024. All Rights Reserved.</small></p>
+                    <p><small>Powered by ideas4all Innovation</small></p>
+                </td>
+            </tr>
+        </table>
+    </div>
+    </div>
   `;
     return emailContent;
   }
@@ -903,180 +914,293 @@ async function main() {
   </tr>     
 </table>
   `;
-  return email;
+    return email;
   }
 
   const notificationNoticePriorToStartContest = await prisma.notification.create({
     data: {
-      name: 'Reto programado: %title faltan dos días para que comience',
+      name: 'Reto programado: faltan dos días para que comience.',
       oneTimeNotification: false,
       code: 'NoticePriorToStartContest',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/contests/%id/view',
-          defaultSubject: 'contest',
-          defaultText: 'El nuevo reto %title comenzará en dos días',
-          defaultEmailText: generateEmailContent(
-            'El nuevo reto %title comenzará en dos días',
-            'Te recordamos que el nuevo desafío %title de comenzará dentro de dos días. A partir de ese momento estará visible en la Comunidad y los usuarios podrán participar con sus ideas. Puedes modificar el contenido del desafío o ajustar sus condiciones antes de que comience.',
-            'Ver reto',
-            '/contests/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'El nuevo reto está a punto de comenzar',
+            defaultText: 'El nuevo reto %title comenzará en dos días',
+            defaultEmailText: generateEmailContent({
+              title: '¡El nuevo reto está a punto de comenzar!',
+              body: `<p>El nuevo reto <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> comenzará en dos días.</p>`,
+              textUrl: 'Ver reto',
+              url: '%server/contests/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'New Challenge Starting Soon',
+            defaultText: 'The new challenge %title will start in two days',
+            defaultEmailText: generateEmailContent({
+              title: 'New Challenge Starting Soon!',
+              body: `<p>The new challenge <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> will start in two days.</p>`,
+              textUrl: 'View Challenge',
+              url: '%server/contests/%id/view'
+            })
+          }
+        ]
       }
     }
   });
 
   const notificationInitContest = await prisma.notification.create({
     data: {
-      name: 'Nuevo reto en….',
+      name: 'El reto ha iniciado',
       oneTimeNotification: false,
       code: 'ContestInit',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/contests/%id/view',
-          defaultSubject: 'contest',
-          defaultText: 'Participa en el nuevo reto %title',
-          defaultEmailText: generateEmailContent(
-            'Participa en el nuevo reto %title',
-            'Ya puedes participar en el reto %title de %user . Descubre en qué consiste este nuevo reto y participa compartiendo tus ideas.',
-            'Participar en el reto',
-            '/contests/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'El reto ha iniciado',
+            defaultText: 'Participa en el nuevo reto %title',
+            defaultEmailText: generateEmailContent({
+              title: '¡El reto ha iniciado!',
+              body: `<p>Ya puedes participar en el reto <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>. Descubre en qué consiste este nuevo reto y participa compartiendo tus ideas.</p>`,
+              textUrl: 'Participar en el reto',
+              url: '%server/contests/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'Challenge Has Started',
+            defaultText: 'Participate in the new challenge %title',
+            defaultEmailText: generateEmailContent({
+              title: 'The Challenge Has Started!',
+              body: `<p>You can now participate in the challenge <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>. Find out what this new challenge involves and join by sharing your ideas.</p>`,
+              textUrl: 'Participate in the Challenge',
+              url: '%server/contests/%id/view'
+            })
+          }
+        ]
       }
     }
   });
 
   const NotificationHalfOfTheParticipationPhaseContest = await prisma.notification.create({
     data: {
-      name: '¿Participas ya en el reto: %title?',
+      name: '¿Participas ya en el reto?',
       oneTimeNotification: false,
       code: 'HalfOfTheParticipationPhaseContest',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/contests/%id/view',
-          defaultSubject: 'contest',
-          defaultText: 'Recuerda que aún puedes participar en el reto %title',
-          defaultEmailText: generateEmailContent(
-            'Recuerda que aún puedes participar en el reto %title',
-            'El reto %title sigue en marcha, por eso queremos recordarte que si aún no has participado todavía estás a tiempo de hacerlo. Pero si ya estás participando, recuerda que además puedes interactuar con las propuestas compartidas por otros usuarios.',
-            'Acceder al reto',
-            '/contests/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: '¿Participas ya en el reto?',
+            defaultText: 'Recuerda que aún puedes participar en el reto %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Recuerda que aún puedes participar en el reto %title',
+              body: `<p>El reto <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> sigue en marcha, por eso queremos recordarte que si aún no has participado todavía estás a tiempo de hacerlo. Pero si ya estás participando, recuerda que además puedes interactuar con las propuestas compartidas por otros usuarios.</p>`,
+              textUrl: 'Acceder al reto',
+              url: '%server/contests/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'Are You Participating in the Challenge Yet?',
+            defaultText: 'Remember that you can still participate in the challenge %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Remember You Can Still Participate in the Challenge %title',
+              body: `<p>The challenge <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> is ongoing, and we want to remind you that if you haven't participated yet, there is still time to do so. If you're already participating, remember that you can also interact with proposals shared by other users.</p>`,
+              textUrl: 'Access the Challenge',
+              url: '%server/contests/%id/view'
+            })
+          }
+        ]
       }
     }
   });
+
   const NotificationInitVotingContest = await prisma.notification.create({
     data: {
-      name: 'Vota por tus ideas favoritas del reto de %title',
+      name: 'Vota por tus ideas favoritas del reto',
       oneTimeNotification: false,
       code: 'InitVotingContest',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/contests/%id/view',
-          defaultSubject: 'contest',
-          defaultText: 'Comienza la fase de votación del reto %title',
-          defaultEmailText: generateEmailContent(
-            'Comienza la fase de votación del reto %title',
-            'El reto %title ha entrado en la fase de votación de ideas. Durante ésta fase del reto ya no se pueden aportar ideas nuevas, es una fase únicamente de votación. Todas las ideas que participan en el reto pueden ser votadas.',
-            'Entrar y votar',
-            '/contests/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'Vota por tus ideas favoritas del reto',
+            defaultText: 'Comienza la fase de votación del reto %title',
+            defaultEmailText: generateEmailContent({
+              title: '¡Comienza la fase de votación del reto %title!',
+              body: `<p>El reto <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha entrado en la fase de votación de ideas. Durante esta fase del reto ya no se pueden aportar ideas nuevas, es una fase únicamente de votación. Todas las ideas que participan en el reto pueden ser votadas.</p>`,
+              textUrl: 'Entrar y votar',
+              url: '%server/contests/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'Vote for Your Favorite Ideas in the Challenge',
+            defaultText: 'The voting phase of the challenge %title has begun',
+            defaultEmailText: generateEmailContent({
+              title: 'The Voting Phase of the Challenge %title Has Begun!',
+              body: `<p>The challenge <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has now entered the voting phase. During this phase, no new ideas can be submitted; it is solely for voting. All ideas participating in the challenge are eligible for votes.</p>`,
+              textUrl: 'Enter and Vote',
+              url: '%server/contests/%id/view'
+            })
+          }
+        ]
       }
     }
   });
+
   const NotificationInitDeliberationInContest = await prisma.notification.create({
     data: {
-      name: 'Comienza la fase de deliberación del reto %title',
+      name: 'Comienza la fase de deliberación del reto',
       oneTimeNotification: false,
       code: 'InitDeliberationInContest',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/contests/%id/view',
-          defaultSubject: 'contest',
-          defaultText: 'El Jurado está deliberando sobre el reto de %title',
-          defaultEmailText: generateEmailContent(
-            'El Jurado está deliberando sobre el reto de %title',
-            'Te informamos que el Jurado ha comenzado a deliberar sobre las ideas finalistas del reto %title. En breve anunciaremos su decisión.',
-            'Ver ideas finalista',
-            '/contests/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'Fase de deliberación del reto',
+            defaultText: 'El Jurado está deliberando sobre el reto de %title',
+            defaultEmailText: generateEmailContent({
+              title: '¡El Jurado está deliberando sobre el reto de %title!',
+              body: `<p>Te informamos que el Jurado ha comenzado a deliberar sobre las ideas finalistas del reto <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>. En breve anunciaremos su decisión.</p>`,
+              textUrl: 'Ver ideas finalista',
+              url: '%server/contests/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'Deliberation Phase of the Challenge',
+            defaultText: 'The jury is deliberating on the challenge %title',
+            defaultEmailText: generateEmailContent({
+              title: 'The Jury is Deliberating on the Challenge %title!',
+              body: `<p>We are informing you that the jury has begun deliberating on the finalist ideas of the challenge <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>. We will announce their decision shortly.</p>`,
+              textUrl: 'View Finalist Ideas',
+              url: '%server/contests/%id/view'
+            })
+          }
+        ]
       }
     }
   });
 
   const AdvanceNoticeAtTheEndOfTheContest = await prisma.notification.create({
     data: {
-      name: 'Está a punto de terminar el reto %title',
+      name: 'Está a punto de terminar el reto',
       oneTimeNotification: false,
       code: 'AdvanceNoticeAtTheEndOfTheContest',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/contests/%id/view',
-          defaultSubject: 'contest',
-          defaultText: 'El reto está a punto de finalizar',
-          defaultEmailText: generateEmailContent(
-            'El reto está a punto de finalizar',
-            'Ya no queda nada para que el reto %title finalice, así que entra y participa. Cuando finalice permanece muy atento para conocer al ganador o ganadores',
-            'Acceder al reto',
-            '/contests/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'El reto está a punto de finalizar',
+            defaultText: 'El reto %title está a punto de finalizar',
+            defaultEmailText: generateEmailContent({
+              title: '¡El reto está a punto de finalizar!',
+              body: `<p>Ya no queda nada para que el reto <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> finalice, así que entra y participa. Cuando finalice permanece muy atento para conocer al ganador o ganadores.</p>`,
+              textUrl: 'Acceder al reto',
+              url: '%server/contests/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'The Challenge is About to End',
+            defaultText: 'The challenge %title is about to end',
+            defaultEmailText: generateEmailContent({
+              title: 'The Challenge is About to End!',
+              body: `<p>There’s little time left before the challenge <a href="%server/contests/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ends, so make sure to participate now. Stay alert to find out who the winners will be once it concludes.</p>`,
+              textUrl: 'Access the Challenge',
+              url: '%server/contests/%id/view'
+            })
+          }
+        ]
       }
     }
   });
+
   const DateEndContest = await prisma.notification.create({
     data: {
-      name: 'Reto finalizado en',
+      name: 'Reto finalizado',
       oneTimeNotification: false,
       code: 'DateEndContest',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/contests/%id/view',
-          defaultSubject: 'contest',
-          defaultText: 'El reto %title ha terminado',
-          defaultEmailText: generateEmailContent(
-            'El reto %title ha terminado',
-            'El reto de %title ha terminado. Queremos agradecerte tu participación y te invitamos a conocer todas las ideas que han participado.',
-            'Ver ideas que han participado',
-            '/contests/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'Reto finalizado',
+            defaultText: 'El reto %title ha terminado',
+            defaultEmailText: generateEmailContent({
+              title: 'El reto %title ha terminado',
+              body: `<p>El reto de %title ha terminado. Queremos agradecerte tu participación y te invitamos a conocer todas las ideas que han participado.</p>`,
+              textUrl: 'Ver ideas que han participado',
+              url: '%server/contests/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/contests/%id/view',
+            defaultSubject: 'Challenge Ended',
+            defaultText: 'The challenge %title has ended',
+            defaultEmailText: generateEmailContent({
+              title: 'The Challenge %title Has Ended',
+              body: `<p>The challenge %title has ended. We thank you for your participation and invite you to view all the ideas that were submitted.</p>`,
+              textUrl: 'View Submitted Ideas',
+              url: '%server/contests/%id/view'
+            })
+          }
+        ]
       }
     }
   });
 
-
-
   const RelatedIdea = await prisma.notification.create({
     data: {
-      name: 'Un experto marca tu idea %title como similar',
+      name: 'Un experto marca tu idea como similar',
       oneTimeNotification: false,
       code: 'RelatedIdea',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText: 'Hay una idea muy similar a la tuya ¡Descúbrela!',
-          defaultEmailText: generateEmailContent(
-            'Un experto marca tu idea %title como similar',
-            'Un experto de la comunidad ha considerado que tu idea %title tiene una temática muy similar a la %secondTitle y por tanto las ha marcado como ideas relacionadas. Esto significa que a partir de ahora al visitar cualquiera de las dos ideas, la otra se mostrará como relacionada.mEntra y descubre esta idea similar a la tuya, puedes votarla, comentarla o contribuir a ella.',
-            'Ver mi idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Un experto marca tu idea como similar',
+            defaultText: 'Hay una idea muy similar a la tuya ¡Descúbrela!',
+            defaultEmailText: generateEmailContent({
+              title: 'Hay una idea muy similar a la tuya ¡Descúbrela!',
+              body: `<p>Un experto de la comunidad ha considerado que tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> tiene una temática muy similar a la <a href="%server/ideas/%secondid/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%secondTitle</a> y por tanto las ha marcado como ideas relacionadas. Esto significa que a partir de ahora al visitar cualquiera de las dos ideas, la otra se mostrará como relacionada. Entra y descubre esta idea similar a la tuya, puedes votarla, comentarla o contribuir a ella.</p>`,
+              textUrl: 'Ver mi idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'An Expert Marks Your Idea as Similar',
+            defaultText: 'There is an idea very similar to yours – Discover it!',
+            defaultEmailText: generateEmailContent({
+              title: 'There is an Idea Very Similar to Yours – Discover It!',
+              body: `<p>An expert in the community has considered that your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> is thematically very similar to <a href="%server/ideas/%secondid/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%secondTitle</a> and has therefore marked them as related ideas. This means that from now on, visiting either of the two ideas will show the other as related. Enter and discover this idea similar to yours; you can vote on it, comment, or contribute to it.</p>`,
+              textUrl: 'View My Idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
@@ -1087,18 +1211,32 @@ async function main() {
       oneTimeNotification: false,
       code: 'ReceiveCommentOnIdea',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText: 'El usuario %user ha comentado tu idea %title',
-          defaultEmailText: generateEmailContent(
-            'El usuario %user ha comentado tu idea %title',
-            'El usuario %user ha comentado tu idea %title',
-            'Ver comentario',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Han comentado tu idea',
+            defaultText: 'El usuario %user ha comentado tu idea %title',
+            defaultEmailText: generateEmailContent({
+              title: 'El usuario %user ha comentado tu idea %title',
+              body: `<p>Descubre lo que el usuario %user ha dicho sobre tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> y considera responder a su comentario para enriquecer la discusión.</p>`,
+              textUrl: 'Ver comentario',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Someone Has Commented on Your Idea',
+            defaultText: 'User %user has commented on your idea %title',
+            defaultEmailText: generateEmailContent({
+              title: 'User %user has commented on your idea %title',
+              body: `<p>Find out what user %user has said about your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> and consider responding to their comment to enrich the discussion.</p>`,
+              textUrl: 'View Comment',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
@@ -1109,18 +1247,32 @@ async function main() {
       oneTimeNotification: false,
       code: 'IdeaDuplicate',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText: 'Un experto ha marcado tu idea %title como duplicada',
-          defaultEmailText: generateEmailContent(
-            'Un experto ha marcado tu idea %title como duplicada',
-            'Un experto de la comunidad ha marcado tu idea %title como duplicada de otra idea compartida por otro usuario. La idea principal es esta: X. Muchas veces varias personas tienen la misma idea, se llama creatividad paralela. En este caso tu idea no será borrada, simplemente será mostrada al resto de la comunidad como idea duplicada de la idea principal.',
-            'Visita tu idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Un experto ha marcado tu idea como duplicada',
+            defaultText: 'Un experto ha marcado tu idea %title como duplicada',
+            defaultEmailText: generateEmailContent({
+              title: 'Un experto ha marcado tu idea como duplicada',
+              body: `<p>Un experto de la comunidad ha marcado tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> como duplicada de otra idea compartida por otro usuario. La idea principal es esta: <a href="%server/ideas/%secondid/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%secondTitle</a>. Muchas veces varias personas tienen la misma idea, se llama creatividad paralela. En este caso tu idea no será borrada, simplemente será mostrada al resto de la comunidad como idea duplicada de la idea principal.</p>`,
+              textUrl: 'Visita tu idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'An Expert Has Marked Your Idea as Duplicate',
+            defaultText: 'An expert has marked your idea %title as duplicate',
+            defaultEmailText: generateEmailContent({
+              title: 'An Expert Has Marked Your Idea as Duplicate',
+              body: `<p>An expert in the community has marked your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> as a duplicate of another idea shared by another user. The main idea is this: <a href="%server/ideas/%secondid/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%secondTitle</a>. Often several people have the same idea, known as parallel creativity. In this case, your idea will not be deleted but will be displayed to the community as a duplicate of the main idea.</p>`,
+              textUrl: 'Visit Your Idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
@@ -1130,18 +1282,32 @@ async function main() {
       oneTimeNotification: false,
       code: 'CreateIdea',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText: 'Gracias por tu idea %title',
-          defaultEmailText: generateEmailContent(
-            'Gracias por tu idea %title',
-            'Tu idea %title ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.',
-            'Quiero ver mi idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Gracias por tu idea',
+            defaultText: 'Gracias por tu idea %title',
+            defaultEmailText: generateEmailContent({
+              title: '¡Gracias por tu idea %title!',
+              body: `<p>Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.</p>`,
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Thank You for Your Idea',
+            defaultText: 'Thank you for your idea %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Thank You for Your Idea %title!',
+              body: `<p>Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been successfully received and will soon be evaluated by the category expert. In the meantime, your idea will be displayed in all general listings, can receive new votes and comments, other users can build upon it, and you can edit it at any time to improve it.</p>`,
+              textUrl: 'View My Idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
@@ -1152,18 +1318,32 @@ async function main() {
       oneTimeNotification: false,
       code: 'CreateIdeaInRoom',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText: 'Gracias por tu idea %title se ha guardado dentro de la sala',
-          defaultEmailText: generateEmailContent(
-            'Gracias por tu idea %title se ha guardado dentro de la sala',
-            'Tu idea %title ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.',
-            'Quiero ver mi idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Gracias por tu idea en sala',
+            defaultText: 'Gracias por tu idea %title se ha guardado dentro de la sala',
+            defaultEmailText: generateEmailContent({
+              title: '¡Gracias por tu idea %title se ha guardado dentro de la sala!',
+              body: `<p>Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.</p>`,
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Thank You for Your Idea in the Room',
+            defaultText: 'Thank you for your idea %title, it has been saved within the room',
+            defaultEmailText: generateEmailContent({
+              title: 'Thank You for Your Idea %title, It Has Been Saved Within the Room',
+              body: `<p>Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been successfully received and will soon be evaluated by the category expert. In the meantime, your idea will be displayed in all general listings, can receive new votes and comments, other users can build upon it, and you can edit it at any time to improve it.</p>`,
+              textUrl: 'View My Idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
@@ -1174,18 +1354,32 @@ async function main() {
       oneTimeNotification: false,
       code: 'ReceiveVoteOnIdea',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText: 'Has recibido un voto de %user en tu idea %title',
-          defaultEmailText: generateEmailContent(
-            'Has recibido un voto de %user en tu idea %title',
-            'Has recibido un voto de %user en tu idea %title',
-            'Quiero ver mi idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Has recibido un voto en tu idea',
+            defaultText: 'Has recibido un voto de %user en tu idea %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Has recibido un voto de %user en tu idea %title',
+              body: `<p>¡Felicidades! Has recibido un nuevo voto de %user en tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>. Esto podría ayudar a aumentar la visibilidad y el impacto de tu propuesta. ¡Consulta la idea y ve quién más está interactuando con ella!</p>`,
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'You Have Received a Vote on Your Idea',
+            defaultText: 'You have received a vote from %user on your idea %title',
+            defaultEmailText: generateEmailContent({
+              title: 'You Have Received a Vote from %user on Your Idea %title',
+              body: `<p>Congratulations! You have received a new vote from %user on your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>. This could help increase the visibility and impact of your proposal. Check out the idea to see who else is interacting with it!</p>`,
+              textUrl: 'View My Idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
@@ -1196,18 +1390,32 @@ async function main() {
       oneTimeNotification: false,
       code: 'RequestToEnterTheRoom',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/rooms/%id/awaitingRequests',
-          defaultSubject: 'room',
-          defaultText: 'El usuario %user ha solicitado entrar a la sala %title',
-          defaultEmailText: generateEmailContent(
-            'El usuario %user ha solicitado entrar a la sala %title',
-            'El usuario %user ha solicitado entrar a la sala %title',
-            'Gestionar solicitudes',
-            '/rooms/%id/awaitingRequests'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/rooms/%id/awaitingRequests',
+            defaultSubject: 'Solicitud para entrar a sala',
+            defaultText: 'El usuario %user ha solicitado entrar a la sala %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Solicitud para entrar a sala',
+              body: `<p>El usuario %user ha solicitado entrar a la sala <a href="%server/rooms/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>.</p>`,
+              textUrl: 'Gestionar solicitudes',
+              url: '%server/rooms/%id/awaitingRequests'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/rooms/%id/awaitingRequests',
+            defaultSubject: 'Request to Enter Room',
+            defaultText: 'User %user has requested to enter the room %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Request to Enter Room',
+              body: `<p>User %user has requested to enter the room <a href="%server/rooms/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>.</p>`,
+              textUrl: 'Manage Requests',
+              url: '%server/rooms/%id/awaitingRequests'
+            })
+          }
+        ]
       }
     }
   });
@@ -1218,18 +1426,32 @@ async function main() {
       oneTimeNotification: false,
       code: 'RoomAccessRequestAdded',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/rooms/%id/view',
-          defaultSubject: 'room',
-          defaultText: '¡Puedes participar en la sala %title!',
-          defaultEmailText: generateEmailContent(
-            '¡Puedes participar en la sala %title!',
-            'Tu solicitud para entrar a la sala %title ha sido aceptada por el admin %user ya puedes paraticipar',
-            'Ver sala',
-            '/rooms/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/rooms/%id/view',
+            defaultSubject: '¡Puedes participar en la sala!',
+            defaultText: '¡Puedes participar en la sala %title!',
+            defaultEmailText: generateEmailContent({
+              title: '¡Puedes participar en la sala!',
+              body: `<p>¡Enhorabuena! Desde ahora, puedes participar en la sala <a href="%server/rooms/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>.</p>`,
+              textUrl: 'Ver sala',
+              url: '%server/rooms/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/rooms/%id/view',
+            defaultSubject: 'You can now participate in the room!',
+            defaultText: 'You can now participate in the room %title!',
+            defaultEmailText: generateEmailContent({
+              title: 'You can now participate in the room!',
+              body: `<p>Congratulations! You can now participate in the room <a href="%server/rooms/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>.</p>`,
+              textUrl: 'View room',
+              url: '%server/rooms/%id/view'
+            })
+          }
+        ]
       }
     }
   });
@@ -1240,18 +1462,32 @@ async function main() {
       oneTimeNotification: false,
       code: 'RoomAccessRequestRejected',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/rooms',
-          defaultSubject: 'room',
-          defaultText: 'Tu solicitud para entrar a la sala %title ha sido rechazada por el admin ',
-          defaultEmailText: generateEmailContent(
-            'Tu solicitud para entrar a la sala %title ha sido rechazada por el admin ',
-            'Tu solicitud para entrar a la sala %title ha sido rechazada por el admin',
-            'Ver mas salas',
-            '/rooms'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/rooms',
+            defaultSubject: 'Solicitud para la sala rechazada',
+            defaultText: 'Tu solicitud para entrar a la sala %title ha sido rechazada por un administrador.',
+            defaultEmailText: generateEmailContent({
+              title: 'Tu solicitud para entrar a la sala %title ha sido rechazada',
+              body: `<p>Pero no te preocupes, puedes ver más salas <a href="%server/rooms" style="color: #2A2465; text-decoration: none; font-weight: bold;">Explorar salas</a>.</p>`,
+              textUrl: 'Explorar salas',
+              url: '%server/rooms'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/rooms',
+            defaultSubject: 'Room application rejected',
+            defaultText: 'Your request to join the room %title has been rejected by an administrator.',
+            defaultEmailText: generateEmailContent({
+              title: 'Your request to join the room %title has been rejected',
+              body: `<p>However, do not worry, you can explore more rooms <a href="%server/rooms" style="color: #2A2465; text-decoration: none; font-weight: bold;">Explore rooms</a>.</p>`,
+              textUrl: 'Explore rooms',
+              url: '%server/rooms'
+            })
+          }
+        ]
       }
     }
   });
@@ -1262,171 +1498,287 @@ async function main() {
       oneTimeNotification: false,
       code: 'AddedYouToARoom',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/rooms/%id/view',
-          defaultSubject: 'room',
-          defaultText: 'EL usuario %user te ha añadido a la sala %title',
-          defaultEmailText: generateEmailContent(
-            'EL usuario %user te ha añadido a la sala %title',
-            'EL usuario %user te ha añadido a la sala %title',
-            'Ver sala',
-            '/rooms/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/rooms/%id/view',
+            defaultSubject: 'Perteneces a una nueva sala',
+            defaultText: 'El usuario %user te ha añadido a la sala %title',
+            defaultEmailText: generateEmailContent({
+              title: '¡Ya puedes participar en la sala %title!',
+              body: `<p>El usuario %user te ha añadido a la sala <a href="%server/rooms/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>.</p>`,
+              textUrl: 'Ver sala',
+              url: '%server/rooms/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/rooms/%id/view',
+            defaultSubject: 'You belong in a new room',
+            defaultText: 'User %user has added you to the room %title',
+            defaultEmailText: generateEmailContent({
+              title: 'You can now participate in the room %title!',
+              body: `<p>User %user has added you to the room <a href="%server/rooms/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a>.</p>`,
+              textUrl: 'View room',
+              url: '%server/rooms/%id/view'
+            })
+          }
+        ]
       }
     }
   });
+
   const ExpelledYouFromARoom = await prisma.notification.create({
     data: {
       name: 'Expulsado de una sala',
       oneTimeNotification: false,
       code: 'ExpelledYouFromARoom',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/rooms',
-          defaultSubject: 'room',
-          defaultText: 'has sido expuldado de la sala %title ',
-          defaultEmailText: generateEmailContent(
-            'has sido expuldado de la sala %title ',
-            'has sido expuldado de la sala %title',
-            'Ver mas salas',
-            '/rooms'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/rooms',
+            defaultSubject: 'Expulsado de sala',
+            defaultText: 'Has sido expulsado de la sala %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Ya no eres miembro de esta sala',
+              body: `<p>Has sido expulsado de la sala %title. <a href="%server/rooms" style="color: #2A2465; text-decoration: none; font-weight: bold;">Ver más salas</a></p>`,
+              textUrl: 'Ver otras salas',
+              url: '%server/rooms'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/rooms',
+            defaultSubject: 'Expelled from Room',
+            defaultText: 'You have been expelled from the room %title',
+            defaultEmailText: generateEmailContent({
+              title: 'You are no longer a member of this room',
+              body: `<p>You have been expelled from the room %title. <a href="%server/rooms" style="color: #2A2465; text-decoration: none; font-weight: bold;">Explore more rooms</a></p>`,
+              textUrl: 'Explore other rooms',
+              url: '%server/rooms'
+            })
+          }
+        ]
       }
     }
   });
+
   const IAbandonedRoom = await prisma.notification.create({
     data: {
-      name: 'han abandonado la sala',
+      name: 'Un usuario ha abandonado la sala.',
       oneTimeNotification: false,
       code: 'IAbandonedRoom',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/rooms/%id/listUsers',
-          defaultSubject: 'room',
-          defaultText: 'El usuario %user ha abanadonado la sala %title ',
-          defaultEmailText: generateEmailContent(
-            'El usuario %user ha abanadonado la sala %title ',
-            'El usuario %user ha abanadonado la sala %title',
-            'Ver usuarios de la sala',
-            '/rooms/%id/listUsers'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/rooms/%id/listUsers',
+            defaultSubject: 'Usuario ha abandonado la sala',
+            defaultText: 'El usuario %user ha abandonado la sala %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Un usuario ha abandonado la sala',
+              body: `<p>El usuario %user ha abandonado la sala <b>%title</b>.</p>`,
+              textUrl: 'Ver lista de usuarios',
+              url: '%server/rooms/%id/listUsers'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/rooms/%id/listUsers',
+            defaultSubject: 'User Has Left the Room',
+            defaultText: 'User %user has left the room %title',
+            defaultEmailText: generateEmailContent({
+              title: 'A User Has Left the Room',
+              body: `<p>User %user has left the room <b>%title</b>.</p>`,
+              textUrl: 'View User List',
+              url: '%server/rooms/%id/listUsers'
+            })
+          }
+        ]
       }
     }
   });
 
   const RegistrationConfirmation = await prisma.notification.create({
     data: {
-      name: 'Bienvenido',
+      name: 'Confirmar mi cuenta',
       oneTimeNotification: false,
       code: 'RegistrationConfirmation',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/rooms/%id/listUsers',
-          defaultSubject: 'user',
-          defaultText: 'Tu email hacido confirmado',
-          defaultEmailText: generateEmailContent(
-            'Tu email hacido confirmado',
-            'Puedes confirmar tu cuenta pinchando en el siguiente link, es imprescindible para finalizar el proceso de registro.',
-            'Confirmar Email',
-            '#'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas',
+            defaultSubject: 'Confirmación de correo electrónico',
+            defaultText: '¡Bienvenido! Ya puedes explorar ideas.',
+            defaultEmailText: generateEmailContent({
+              title: 'Bienvenido %user',
+              body: `<p>Puedes confirmar tu cuenta pinchando en el siguiente enlace, es imprescindible para finalizar el proceso de registro:</p> <a href="%server/activate/%id" style="color: #2A2465; text-decoration: none; font-weight: bold;">Confirmar Email</a>`,
+              textUrl: 'Confirmar Email',
+              url: '%server/activate/%id'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas',
+            defaultSubject: 'Email Confirmation',
+            defaultText: 'Welcome! You can now explore ideas.',
+            defaultEmailText: generateEmailContent({
+              title: 'Welcome %user',
+              body: `<p>Please confirm your account by clicking on the following link, which is essential to complete the registration process: <a href="%server/activate/%id" style="color: #2A2465; text-decoration: none; font-weight: bold;">Confirm Email</a></p>`,
+              textUrl: 'Confirm Email',
+              url: '%server/activate/%id'
+            })
+          }
+        ]
       }
     }
   });
   const IdeaInContest = await prisma.notification.create({
     data: {
-      name: 'idea en concurso',
+      name: 'Idea en Reto',
       oneTimeNotification: false,
       code: 'IdeaInContest',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText: 'Tu idea %title participa en el reto %secondTitle',
-          defaultEmailText: generateEmailContent(
-            'Tu idea %title participa en el reto %secondTitle',
-            'Tu idea %title participa en el reto %secondTitle',
-            'Ver idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Tu idea participa en el reto',
+            defaultText: 'Tu idea %title participa en el reto %secondTitle',
+            defaultEmailText: generateEmailContent({
+              title: 'Ya participas en el reto %secondTitle',
+              body: `<p>Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> participa en el reto <b>%secondTitle</b>.</p>`,
+              textUrl: 'Ver Idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Your Idea Participates in the Challenge',
+            defaultText: 'Your idea %title is participating in the challenge %secondTitle',
+            defaultEmailText: generateEmailContent({
+              title: "You're Participating in the Challenge %secondTitle",
+              body: `<p>Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> is participating in the challenge <b>%secondTitle</b>.</p>`,
+              textUrl: 'View Idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
 
   const FeaturedIdea = await prisma.notification.create({
     data: {
-      name: 'idea destacada',
+      name: 'Idea destacada',
       oneTimeNotification: false,
       code: 'FeaturedIdea',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText:
-            '¡Enhorabuena! Tu idea %title ha llamado la atención de la comunidad, y por eso ha sido destacada en su página principal.',
-          defaultEmailText: generateEmailContent(
-            '¡Enhorabuena! Tu idea %title ha llamado la atención de la comunidad, y por eso ha sido destacada en su página principal.',
-            '¡Enhorabuena! Tu idea %title ha llamado la atención de la comunidad, y por eso ha sido destacada en su página principal.',
-            'Ver idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: '¡Idea destacada!',
+            defaultText:
+              '¡Enhorabuena! Tu idea %title ha llamado la atención de la comunidad, y por eso ha sido destacada en su página principal.',
+            defaultEmailText: generateEmailContent({
+              title: '¡Enhorabuena!',
+              body: `<p>Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha llamado la atención de la comunidad, y por eso ha sido destacada en su página principal.</p>`,
+              textUrl: 'Ver Idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Featured Idea!',
+            defaultText:
+              'Congratulations! Your idea %title has captured the community’s attention, and as a result, it has been featured on the homepage.',
+            defaultEmailText: generateEmailContent({
+              title: 'Congratulations!',
+              body: `<p>Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has captured the community’s attention, and as a result, it has been featured on the homepage.</p>`,
+              textUrl: 'View Idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
 
   const ReceiveContributionOnIdea = await prisma.notification.create({
     data: {
-      name: 'contribucion resivida',
+      name: 'Contribución recibida',
       oneTimeNotification: false,
       code: 'ReceiveContributionOnIdea',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText:
-            'El usuario %user ha sugerido una contribución a tu idea %title. Puedes aceptarla e incorporarla a tu idea o ignorarla.',
-          defaultEmailText: generateEmailContent(
-            'El usuario %user ha sugerido una contribución a tu idea %title. Puedes aceptarla e incorporarla a tu idea o ignorarla.',
-            'El usuario %user ha sugerido una contribución a tu idea %title. Puedes aceptarla e incorporarla a tu idea o ignorarla.',
-            'Aceptar o ignorar contribución',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Nueva contribución',
+            defaultText:
+              'El usuario %user ha sugerido una contribución a tu idea %title. Puedes aceptarla e incorporarla a tu idea o ignorarla.',
+            defaultEmailText: generateEmailContent({
+              title: 'El usuario <b>%user</b> ha sugerido una contribución a tu idea <b>%title</b>',
+              body: `<p>Puedes aceptarla e incorporarla a tu idea o ignorarla.</p>`,
+              textUrl: 'Aceptar o ignorar contribución',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'New Contribution',
+            defaultText:
+              'User %user has suggested a contribution to your idea %title. You can accept it and incorporate it into your idea, or ignore it.',
+            defaultEmailText: generateEmailContent({
+              title: 'User <b>%user</b> has suggested a contribution to your idea <b>%title</b>',
+              body: `<p>You can accept it and incorporate it into your idea, or ignore it.</p>`,
+              textUrl: 'Accept or Ignore Contribution',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
 
   const AcceptedContributionOnIdea = await prisma.notification.create({
     data: {
-      name: 'contribucion Aceptada',
+      name: 'Contribución Aceptada',
       oneTimeNotification: false,
       code: 'AcceptedContributionOnIdea',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'idea',
-          defaultText: 'Tu contribución a la idea %title ha sido aceptada por el autor.',
-          defaultEmailText: generateEmailContent(
-            'Tu contribución a la idea %title ha sido aceptada por el autor.',
-            'Tu contribución a la idea %title ha sido aceptada por el autor.',
-            'Ver idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Contribución Aceptada',
+            defaultText: 'Tu contribución a la idea %title ha sido aceptada por el autor.',
+            defaultEmailText: generateEmailContent({
+              title: 'Contribución Aceptada',
+              body: `<p>Tu contribución a la idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido aceptada por el autor.</p>`,
+              textUrl: 'Ver Idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Contribution Accepted',
+            defaultText: 'Your contribution to the idea %title has been accepted by the author.',
+            defaultEmailText: generateEmailContent({
+              title: 'Contribution Accepted',
+              body: `<p>Your contribution to the idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been accepted by the author.</p>`,
+              textUrl: 'View Idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
@@ -1437,40 +1789,68 @@ async function main() {
       oneTimeNotification: false,
       code: 'expertEvaluationScope',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/admin/expert-area',
-          defaultSubject: 'category',
-          defaultText: 'Nueva idea %title en tu ámbito de evaluación',
-          defaultEmailText: generateEmailContent(
-            'Nueva idea %title en tu ámbito de evaluación',
-            'Nueva idea %title en tu ámbito de evaluación',
-            'Ir a mi Área de Experto',
-            '/admin/expert-area'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/admin/expert-area',
+            defaultSubject: 'Nueva idea en tu ámbito de evaluación',
+            defaultText: 'Nueva idea %title en tu ámbito de evaluación',
+            defaultEmailText: generateEmailContent({
+              title: '¡Nueva idea en tu ámbito de evaluación!',
+              body: `<p>La idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> está en tu ámbito de evaluación.</p>`,
+              textUrl: 'Ir a mi Área de Experto',
+              url: '%server/admin/expert-area'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/admin/expert-area',
+            defaultSubject: 'New Idea in Your Evaluation Scope',
+            defaultText: 'New idea %title in your evaluation scope',
+            defaultEmailText: generateEmailContent({
+              title: 'New Idea in Your Evaluation Scope!',
+              body: `<p>The idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> is in your evaluation scope.</p>`,
+              textUrl: 'Go to My Expert Area',
+              url: '%server/admin/expert-area'
+            })
+          }
+        ]
       }
     }
   });
 
   const expertChangeEvaluationScope = await prisma.notification.create({
     data: {
-      name: 'Cambio de categoria',
+      name: 'Cambió de categoría',
       oneTimeNotification: false,
       code: 'expertChangeEvaluationScope',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/admin/expert-area',
-          defaultSubject: 'category',
-          defaultText: 'Tienes una aportación que ha sido reasignada desde %secondTitle a tu área de experto %title',
-          defaultEmailText: generateEmailContent(
-            'Tienes una aportación que ha sido reasignada desde %secondTitle a tu área de experto %title',
-            'Tienes una aportación que ha sido reasignada desde %secondTitle a tu área de experto %title',
-            'Ir a mi Área de Experto',
-            '/admin/expert-area'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/admin/expert-area',
+            defaultSubject: 'Idea cambió de categoría',
+            defaultText: 'Tienes una idea que ha sido reasignada desde %secondTitle a tu área de experto %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Una idea cambió de categoría',
+              body: `<p>Tienes una idea que ha sido reasignada desde <b>%secondTitle</b> a tu área de experto <b>%title</b>.</p>`,
+              textUrl: 'Ir a mi Área de Experto',
+              url: '%server/admin/expert-area'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/admin/expert-area',
+            defaultSubject: 'Idea Changed Category',
+            defaultText: 'You have an idea that has been reassigned from %secondTitle to your expert area %title',
+            defaultEmailText: generateEmailContent({
+              title: 'An Idea Changed Category',
+              body: `<p>You have an idea that has been reassigned from <b>%secondTitle</b> to your expert area <b>%title</b>.</p>`,
+              textUrl: 'Go to My Expert Area',
+              url: '%server/admin/expert-area'
+            })
+          }
+        ]
       }
     }
   });
@@ -1481,22 +1861,71 @@ async function main() {
       oneTimeNotification: false,
       code: 'InvitationToCo-create',
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/view',
-          defaultSubject: 'Invitación a cocrear una idea',
-          defaultText: 'El usuario %user te ha invitado a co-editar la idea %title',
-          defaultEmailText: generateEmailContent(
-            'El usuario %user te ha invitado a co-editar la idea %title',
-            'El usuario %user  te ha invitado a co-editar la idea %title. Ahora podrás trabajar en esta iniciativa como un autor más de la misma. Aporta valor y colabora en la construcción de esta idea junto a tus compañeros..',
-            'Co-editar la idea',
-            '/ideas/%id/view'
-          )
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Invitación a cocrear una idea',
+            defaultText: 'El usuario %user te ha invitado a co-editar la idea %title',
+            defaultEmailText: generateEmailContent({
+              title: 'Te han invitado a co-editar',
+              body: `<p>El usuario <b>%user</b> te ha invitado a co-editar la idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a></p>`,
+              textUrl: 'Co-editar la idea',
+              url: '%server/ideas/%id/view'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Invitation to Co-create an Idea',
+            defaultText: 'User %user has invited you to co-edit the idea %title',
+            defaultEmailText: generateEmailContent({
+              title: "You've been invited to co-edit",
+              body: `<p>User <b>%user</b> has invited you to co-edit the idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a></p>`,
+              textUrl: 'Co-edit the idea',
+              url: '%server/ideas/%id/view'
+            })
+          }
+        ]
       }
     }
   });
 
+  const ChangePassword = await prisma.notification.create({
+    data: {
+      name: 'Cambio de contraseña',
+      oneTimeNotification: false,
+      code: 'InvitationToCo-create',
+      info: {
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/',
+            defaultSubject: 'Cambio de contraseña',
+            defaultText: 'Solicitud de cambio de contraseña',
+            defaultEmailText: generateEmailContent({
+              title: 'Hola %user!, Estas son las instrucciones de recuperación de contraseña',
+              body: `<p>Alguien ha solicitado cambiar tu contraseña. Puedes realizar el cambio pinchando en el siguiente enlace:</p>`,
+              textUrl: 'Cambiar contraseña',
+              url: '%server/users/changePassword/%token/%id'
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/',
+            defaultSubject: 'Password Change',
+            defaultText: 'Password change request',
+            defaultEmailText: generateEmailContent({
+              title: 'Hello %user!, Here are your password recovery instructions',
+              body: `<p>Someone has requested to change your password. You can make the change by clicking on the following link:</p>`,
+              textUrl: 'Change Password',
+              url: '%server/users/changePassword/%token/%id'
+            })
+          }
+        ]
+      }
+    }
+  });
 }
 
 main()
