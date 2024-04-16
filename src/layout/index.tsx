@@ -17,8 +17,12 @@ import ExpertGuard from '@/utils/route-guard/ExpertGuard';
 import { type EdgeConfig } from '@/types/edge_config';
 import RepositoryGuard from '@/utils/route-guard/RepositoryGuard';
 import PagesGuard from '@/utils/route-guard/PageGuard';
+import { useSession } from 'next-auth/react';
+import Loader from '@/components/ui-component/Loader';
 
 const BaseGuard = ({ children }: { children: ReactElement | null }): JSX.Element => {
+  const { status } = useSession();
+  if (status === 'loading') return <Loader/>
   return <>{children}</>;
 };
 
@@ -33,7 +37,7 @@ const getGuard = (guard: string) => {
     [GUARDS.GUEST]: GuestGuard,
     [GUARDS.REPOSITORIES]: RepositoryGuard,
     [GUARDS.PAGES]: PagesGuard,
-    [GUARDS.SimplePage]: PagesGuard
+    [GUARDS.SimplePage]: BaseGuard
   };
 
   return guardComponents.hasOwnProperty(guard) ? guardComponents[guard]! : BaseGuard;
