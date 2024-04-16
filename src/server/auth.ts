@@ -12,7 +12,7 @@ import BoxyHQSAMLProvider from "next-auth/providers/boxyhq-saml"
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
-import { type Role } from '@prisma/client';
+import { RoleName, type Role } from '@prisma/client';
 import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
@@ -62,9 +62,9 @@ declare module 'next-auth' {
 }
 
 interface userssss {
-  attributes: {
-    uid: string[]
-  }
+  email: string;
+  name: string;
+
 
 }
 
@@ -151,21 +151,21 @@ export const authOptions: NextAuthOptions = {
         try {
           const { user } = await postAssert(identityProvider, samlBody) as { user: userssss};
           // Asegurarse de extraer los valores correctamente del array
-          const uid = user.attributes.uid ? user.attributes.uid[0] : null;
+          
           // Devolver un objeto de usuario adecuado para NextAuth
+          const roleUser = await prisma.role.findFirst({ where: { name: RoleName.USER } });
 
-          const matadata = serviceProvider.create_metadata();
-          console.log(matadata);
-
-          const userttt = await prisma.user.findUnique({
-            where:{
-              id: uid!
-            },
-            include: {
+          const createUser = await prisma.user.create({
+            data: {
+              email: user.email,
+              name:  user.name,
+              roleId: roleUser?.id
+            },include: {
               role: true
             }
           })
-          return userttt
+
+          return createUser
         } catch (error) {
           console.error(error);
           return null;

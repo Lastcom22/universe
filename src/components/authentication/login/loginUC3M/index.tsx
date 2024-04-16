@@ -33,14 +33,14 @@ const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: E
       <div className="mb-20">
         <h3 className="ont-medium my-6 font-serif text-3xl no-underline">Accede sin contraseña</h3>
         <Link href={'/api/auth/login/saml'}>
-          <Button label="Acceso a túiddeas" classButton="w-full" />
+          <Button label="Acceso con sso" classButton="w-full" />
         </Link>
       </div>
       <div className="mb-6">
         <div className="flex">
           <h3 className="my-6 font-serif text-3xl font-medium no-underline">Iniciar sesión</h3>
           <Tooltip
-            title={'Personal del Colectivo de Negocio de Vida y Pensiones, Santalucia Servicios Compartidos, Unicorp Vida, Pelayo Vida'}
+            title={'Accede mediante el sso de UC3M'}
             placement="top-end"
             arrow
           >
@@ -49,7 +49,7 @@ const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: E
         </div>
         <Button
           primary
-          label="Acceso a túiideas para el Negocio de Vida y Pensiones"
+          label="Acceso por credenciales"
           onClick={() => setLoginCredentials((prev) => !prev)}
           classButton="w-full"
         />
@@ -63,8 +63,8 @@ const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: E
       </div>
       <p className="mt-9">
         Si no puedes acceder contacta a:
-        <Link href={'mailto:tuiddeas@tuiddeas.es'} className="text-blue-500">
-          tuiddeas@tuiddeas.es
+        <Link href={'mailto:test@test.com'} className="text-blue-500">
+             test@test.com
         </Link>
       </p>
     </div>

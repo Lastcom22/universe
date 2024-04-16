@@ -23,7 +23,7 @@ const LoginRtve = lazy(() => import('@/components/authentication/login/loginRtve
 const LoginSantalucia = lazy(() => import('@/components/authentication/login/loginSantalucia'));
 const LoginDoleo = lazy(() => import('@/components/authentication/login/loginDeoleo'));
 const LoginHackiaAndRepsol = lazy(() => import('@/components/authentication/login/loginHackiaAndRepsol'));
-//const LoginUC3M = lazy(()=> import('@/components/authentication/login/loginUC3M'))
+const LoginUC3M = lazy(()=> import('@/components/authentication/login/loginUC3M'))
 
 const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
 
@@ -42,9 +42,9 @@ const Login = ({ providers, setting, user, error }: LoginProps) => {
     case 'universe_repsol': {
       return <LoginHackiaAndRepsol providers={providers} setting={setting.login} />;
     }
-    // case 'universe_uc3m': {
-    //   return <LoginUC3M settings={setting.login} providers={providers} />
-    // }
+    case 'universe_uc3m': {
+      return <LoginUC3M settings={setting.login} providers={providers} />
+    }
     default:
       return <LoginComponent providers={providers} settings={setting.login} />;
   }
