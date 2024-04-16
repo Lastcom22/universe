@@ -15,12 +15,8 @@ import type {
   RepositoryCategoryToTranslation
 } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
-import { type ReactElement } from 'react';
+import { lazy, type ReactElement } from 'react';
 import { env } from '@/env.mjs';
-import ViewLinkItem from './ViewLinkItem';
-import ViewFileItem from './ViewFileItem';
-import ViewArticleItem from './ViewArticle';
-import ViewVideoItem from './ViewVideo';
 import { useTranslations } from 'next-intl';
 import {type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
@@ -37,6 +33,11 @@ type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
+
+const ViewArticleItem = lazy(()=> import('@/components/ItemPage/ViewArticle'));
+const ViewLinkItem = lazy(()=> import('@/components/ItemPage/ViewLinkItem'));
+const ViewFileItem = lazy(()=> import('@/components/ItemPage/ViewFileItem'));
+const ViewVideoItem = lazy(()=> import('@/components/ItemPage/ViewVideo'));
 
 const CmsViewItem = ({
   repositoryItem,

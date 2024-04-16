@@ -1,0 +1,74 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import Button from '@/components/ui-component/Button';
+import { Tooltip } from '@mui/material';
+import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
+import { useEffect, useRef, useState } from 'react';
+import CredentialsLogin from '../CredentialsLogin';
+import { type Provider } from 'next-auth/providers';
+import { type EdgeConfig } from '@/types/edge_config';
+import Link from 'next/link';
+
+const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: EdgeConfig['login'] }) => {
+  const [loginCredentials, setLoginCredentials] = useState(false);
+
+  const providersList = Object.values(providers);
+
+  const [isVisible, setIsVisible] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const credentialsProvider: Provider | undefined = providersList.find((provider) => provider.id === 'credentials');
+
+  useEffect(() => {
+    if (loginCredentials && credentialsProvider && settings) {
+      setIsVisible(true);
+      scrollRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      setIsVisible(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [loginCredentials, credentialsProvider, settings]);
+
+  return (
+    <div className="sm:w-1/4">
+      <div className="mb-20">
+        <h3 className="ont-medium my-6 font-serif text-3xl no-underline">Accede sin contraseña</h3>
+        <Link href={'/api/auth/login/saml'}>
+          <Button label="Acceso con sso" classButton="w-full" />
+        </Link>
+      </div>
+      <div className="mb-6">
+        <div className="flex">
+          <h3 className="my-6 font-serif text-3xl font-medium no-underline">Iniciar sesión</h3>
+          <Tooltip
+            title={'Accede mediante el sso de UC3M'}
+            placement="top-end"
+            arrow
+          >
+            <HelpRoundedIcon className="my-auto mb-11 text-lg text-gray-500" />
+          </Tooltip>
+        </div>
+        <Button
+          primary
+          label="Acceso por credenciales"
+          onClick={() => setLoginCredentials((prev) => !prev)}
+          classButton="w-full"
+        />
+      </div>
+      <div ref={scrollRef}>
+        {isVisible && (
+          <div>
+            <CredentialsLogin provider={credentialsProvider!} settings={settings} />
+          </div>
+        )}
+      </div>
+      <p className="mt-9">
+        Si no puedes acceder contacta a:
+        <Link href={'mailto:test@test.com'} className="text-blue-500">
+             test@test.com
+        </Link>
+      </p>
+    </div>
+  );
+};
+
+export default LoginUC3M;

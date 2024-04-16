@@ -47,6 +47,7 @@ export type EdgeConfig = {
     readonly_name_and_last_name_profile: string; // true o false
     change_password_in_settings: string; // true o false
     readonly_location_on_profile: string; // true o false
+    anonymize_users: string; // true o false
   };
   contest: {
     contest_description: string; // true o false

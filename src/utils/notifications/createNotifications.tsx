@@ -4,6 +4,9 @@
 import { type NotificationToLanguage, type Prisma, type User, type Notification, type UserDetails } from '@prisma/client';
 import { replace } from '@/utils/replace';
 import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
+import NameUser from '../formatUserName/nameFormat';
 
 
 export type FilterUsers = {
@@ -26,7 +29,7 @@ interface ObjectType {
 }
 
 const objectTypeMap: { [key: string]: ObjectType } = {
-  idea: { fieldId: 'ideaId', entity: 'ideaToLanguage', field: 'title' },
+  idea: { fieldId: 'id', entity: 'Idea', field: 'title' },
   room: { fieldId: 'roomId', entity: 'roomToLanguage', field: 'name' },
   contest: { fieldId: 'contestId', entity: 'contestToLanguage', field: 'title' },
   category: { fieldId: 'id', entity: 'Category', field: 'name' },
@@ -123,6 +126,7 @@ const createNotificationSending = async ({
   const data = await Promise.all(
     users.map(async (us) => {
       const languageAbbr = us.details?.language.toUpperCase() ?? langDefault;
+      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
       const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
@@ -130,7 +134,7 @@ const createNotificationSending = async ({
       if (!objectTypeToLanguage) {
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
-          userName: `<b>${ofUser?.name ?? ''}</b>`,
+          userName: `<b>${NameUser(ofUser, settings) ?? ''}</b>`,
           objectName: `<b>${objectType ?? ''}</b>`,
           nameServer: hostname,
           comment: comment,
@@ -161,7 +165,7 @@ const createNotificationSending = async ({
           [objectToLanguage.fieldId]: IdObject,
         };
         
-        if (objectToLanguage.entity !== 'Category' && objectToLanguage.entity !== 'LifeCycle') {
+        if (objectToLanguage.entity !== 'Category' && objectToLanguage.entity !== 'LifeCycle' && objectToLanguage.entity !== 'Idea') {
           where['languageId'] = languageId;
         }
         
@@ -196,7 +200,7 @@ const createNotificationSending = async ({
         const hostname = process.env.NEXTAUTH_URL;
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
-          userName: `<b>${ofUser?.name ?? ''}</b>`,
+          userName: `<b>${NameUser(ofUser, settings) ?? ''}</b>`,
           objectName: `<b>${result[objectTypeToLanguage.field]! as string ?? objectType}</b>`,
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -226,7 +230,7 @@ const createNotificationSending = async ({
       const [text, textEmail, subject, link] = replaceNotificationInfo({
         objectId,
         secondObjectId,
-        userName: `<b>${ofUser?.name ?? ''}</b>`,
+        userName: `<b>${NameUser(ofUser, settings) ?? ''}</b>`,
         objectName: `<b>${result[objectTypeToLanguage.field]! as string ?? objectType}</b>`,
         secondObjectName: `<b>${Resultsecond[secondObjectTypeToLanguage.field]! as string ?? secondObjectType}</b>`,
         defaultText: notInfo?.defaultText ?? '',

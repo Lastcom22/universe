@@ -16,7 +16,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Comment, Idea, IdeaToLanguage, User, UserDetails } from '@prisma/client';
+import type { Comment, Idea, User, UserDetails } from '@prisma/client';
 import Link from 'next/link';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import { prisma } from '@/server/db';
@@ -30,7 +30,7 @@ import { useTranslations } from 'next-intl';
 
 type FullComment = Comment & {
   user: User & { details: UserDetails; createdAt: number; updatedAt: number };
-  idea: Idea & { ideaInfo: IdeaToLanguage[]; createdAt: number; updatedAt: number };
+  idea: Idea & { createdAt: number; updatedAt: number };
 };
 
 const AdminComments = ({ comments }: { comments: FullComment[] }) => {
@@ -91,8 +91,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
       },
       valueGetter(params) {
         const idea = params.value as IdeaView;
-        const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
-        return ideaInfo?.title;
+        return idea?.title;
         
       }
     },
@@ -191,11 +190,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       type: 'IDEA'
     },
     include: {
-      idea: {
-        include: {
-          ideaInfo: true
-        }
-      },
+      idea: true,
       user: {
         include: {
           details: true

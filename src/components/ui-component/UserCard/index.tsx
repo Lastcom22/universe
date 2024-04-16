@@ -24,7 +24,6 @@ const UserCard = ({ user, setting }: UserCardProps) => {
  //settings
  const langUser = useUserLanguage();
   const showCity = setting.listings.show_locations === 'true';
-  const show_complete_name = setting?.login.show_complete_name_instead_of_login === 'true';
   const t = useTranslations('ListUser');
   const imageUser = user.details?.image ?? user.image;
   const [isHovered, setIsHovered] = useState(false);
@@ -42,7 +41,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
               image={imageUser}
               classSize={`w-16 h-16 ${!imageUser ? 'py-3 px-5' : ''} text-2xl text-3xl`}
               classNameForName=" text-base absolute top-3 left-24 w-40 pt-1 truncate ..."
-              name={NameUser(user, show_complete_name)}
+              name={NameUser(user, setting)}
               key={`user-${user.id}`}
             />
             <div className="label-text-xs absolute left-24 top-12 text-primary">

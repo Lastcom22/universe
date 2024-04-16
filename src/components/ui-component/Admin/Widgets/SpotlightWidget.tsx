@@ -7,8 +7,6 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle/index';
 import IdeaComponent from '@/components/ui-component/Idea';
-import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import type { Language, IdeaToLanguage } from '@prisma/client';
 import {type EdgeConfig } from '@/types/edge_config';
 
 const SpotlightWidget = ({
@@ -21,7 +19,6 @@ const SpotlightWidget = ({
   updateFn: (content: { ids: AutocompleteInput[] }) => void;
 }) => {
   const { data, isLoading } = api.ideas.getAll.useQuery();
-  const translate = useLocalizeOrDefault();
 
   const [selected, setSelected] = useState(content?.ids ?? []);
   const t = useTranslations('AdminCms');
@@ -51,7 +48,7 @@ const SpotlightWidget = ({
         options={
           selected.length < 4
             ? ideas
-                .map((idea) => ({ id: idea.id, label: translate<IdeaToLanguage & { language: Language }>(idea).title }))
+                .map((idea) => ({ id: idea.id, label: idea.title ?? '' }))
                 .filter((idea) => !selected.find((s) => s.id === idea.id))
             : []
         }

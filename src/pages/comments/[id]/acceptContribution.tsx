@@ -15,10 +15,8 @@ import { type IdeaView } from '@/components/ui-component/Idea';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
-import { prisma } from '@/server/db';
-import { type Language } from '@prisma/client';
 
-const AcceptContribution = ({ setting, language }: { setting: EdgeConfig; language: Language[] }) => {
+const AcceptContribution = ({ setting }: { setting: EdgeConfig}) => {
   const router = useRouter();
   const t = useTranslations('AcceptContribution');
   const [showAlert, setShowAlert] = useState(true);
@@ -53,7 +51,7 @@ const AcceptContribution = ({ setting, language }: { setting: EdgeConfig; langua
               <div className="w-full rounded border border-y-0 border-l-4 border-r-0 border-primary bg-[#e8e8e8] p-8 text-sm shadow-md">
                 <h1 className="pb-2">{t('sugested_contribution')}</h1>
                 <div className="mb-5 flex flex-row">
-                  <div className="flex-1 items-start text-secondary">{commentData?.user.name}</div>
+                  <div className="flex-1 items-start text-secondary">{commentData?.user.name ?? '' as string}</div>
                   <span className="ml-auto rounded bg-transparent p-1 text-xs text-black">
                     {commentData?.createdAt.toLocaleDateString('es-ES')}
                   </span>
@@ -67,7 +65,6 @@ const AcceptContribution = ({ setting, language }: { setting: EdgeConfig; langua
             {commentData.idea && (
               <div className="w-3/5 max-sm:w-full">
                 <UpdateIdea
-                  languageData={language}
                   idea={commentData.idea as IdeaView}
                   setting={setting}
                   fromContribution={true}
@@ -103,17 +100,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AcceptContribution.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-  const language = await prisma.language.findMany({
-    where: {
-      active: true
-    }
-  });
-
   return {
     props: {
       messages,
-      setting,
-      language
+      setting
     }
   };
 }

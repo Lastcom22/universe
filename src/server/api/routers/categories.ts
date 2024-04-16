@@ -142,7 +142,6 @@ export const categoryRouter = createTRPCRouter({
               }
             },
             include: {
-              ideaInfo: true,
               ideaToContest: true,
               status: {
                 include: {

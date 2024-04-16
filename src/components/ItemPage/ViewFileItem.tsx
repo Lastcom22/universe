@@ -7,7 +7,6 @@ import { faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { pdfjs } from 'react-pdf';
-import type { FullRepositoryItem } from '.';
 import PopoverSocialMediaRepository from '@/components/ui-component/PopoverSocialMedia/shareInRepository';
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
@@ -16,8 +15,9 @@ import { pickColorBasedOnBackground } from '@/utils/color';
 import { env } from '@/env.mjs';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type FullRepositoryItem } from '@/pages/[slug]/[item]';
 
-const PdfViewer = dynamic(() => import('../../../components/ui-component/PdfViewer/ViewItem'));
+const PdfViewer = dynamic(() => import('@/components/ui-component/PdfViewer/ViewItem'));
 
 const ViewFileItem = ({
   repositoryItem,

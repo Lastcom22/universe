@@ -11,8 +11,6 @@ import NameUser from '@/utils/formatUserName/nameFormat';
 const IdeaInfoCreatedPanel = ({ idea, settings }: { idea: IdeaView; settings: EdgeConfig }) => {
   const t = useTranslations('IdeaInfoAuthor');
 
-  const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
-
   return (
     <div className="mb-5 rounded border bg-white shadow-md">
       <p className="p-2 text-base">{t('created-by')}</p>
@@ -25,9 +23,9 @@ const IdeaInfoCreatedPanel = ({ idea, settings }: { idea: IdeaView; settings: Ed
             <div key={user.id} className="flex flex-row max-sm:flex-wrap hover:shadow-md">
                 <div className="m-1
                 rounded-full bg-primary text-center text-white ">
-                  <NameWithInitial onlyInitial={true} image={imageUser} name={NameUser(user, show_complete_name)} classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`} />
+                  <NameWithInitial onlyInitial={true} image={imageUser} name={NameUser(user, settings)} classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`} />
                 </div>
-                <div className="ml-2 flex items-center text-sm">{NameUser(user, show_complete_name)}</div>
+                <div className="ml-2 flex items-center text-sm">{NameUser(user, settings)}</div>
               </div>
             </Link>
               

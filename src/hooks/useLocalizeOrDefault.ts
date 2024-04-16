@@ -7,9 +7,6 @@ import { env } from '@/env.mjs';
 export interface WithTranslations {
   translations: { lang: Language }[];
 }
-export interface WithIdeaInfo {
-  ideaInfo: { language: Language }[];
-}
 export interface WithContestInfo {
   contestInfo: { language: Language }[];
 }
@@ -28,7 +25,7 @@ const useLocalizeOrDefault = () => {
     return abbreviation ?? langDefault;
   }, [abbreviation]);
 
-  return <T extends { lang?: Language; language?: Language }>(data: WithTranslations | WithIdeaInfo | WithRoomInfo | WithPageInfo | WithContestInfo) => {
+  return <T extends { lang?: Language; language?: Language }>(data: WithTranslations | WithRoomInfo | WithPageInfo | WithContestInfo) => {
     let translation = null;
 
     const locale = getLanguage();
@@ -38,12 +35,6 @@ const useLocalizeOrDefault = () => {
       translation = castedData.translations.find((tr) => tr.lang.abbreviation === locale.toUpperCase());
       if (!translation && castedData.translations.length) {
         translation = castedData.translations[0];
-      }
-    } else if (data.hasOwnProperty('ideaInfo')) {
-      const castedData = data as WithIdeaInfo;
-      translation = castedData.ideaInfo.find((tr) => tr.language.abbreviation === locale.toUpperCase());
-      if (!translation && castedData.ideaInfo.length) {
-        translation = castedData.ideaInfo[0];
       }
     } else if (data.hasOwnProperty('roomInfo')) {
       const castedData = data as WithRoomInfo;

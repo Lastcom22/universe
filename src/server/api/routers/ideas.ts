@@ -24,8 +24,7 @@ export const ideasRouter = createTRPCRouter({
               }
             }
           }
-        },
-        ideaInfo: true
+        }
       }
     });
   }),
@@ -42,29 +41,23 @@ export const ideasRouter = createTRPCRouter({
               AND: z
                 .array(
                   z.object({
-                    ideaInfo: z
-                      .object({
-                        some: z.object({
-                          OR: z
-                            .array(
-                              z.object({
-                                title: z
-                                  .object({
-                                    contains: z.string().optional(),
-                                    mode: z.literal('insensitive')
-                                  })
-                                  .optional(),
-                                description: z
-                                  .object({
-                                    contains: z.string().optional(),
-                                    mode: z.literal('insensitive')
-                                  })
-                                  .optional()
-                              })
-                            )
+                    OR: z
+                      .array(
+                        z.object({
+                          title: z
+                            .object({
+                              contains: z.string().optional(),
+                              mode: z.literal('insensitive')
+                            })
+                            .optional(),
+                          description: z
+                            .object({
+                              contains: z.string().optional(),
+                              mode: z.literal('insensitive')
+                            })
                             .optional()
                         })
-                      })
+                      )
                       .optional(),
                     //language
                     languageId: z
@@ -246,20 +239,12 @@ export const ideasRouter = createTRPCRouter({
             },
             mainIdea: {
               include: {
-                duplicateIdea: {
-                  include: {
-                    ideaInfo: true
-                  }
-                }
+                duplicateIdea: true
               }
             },
             duplicateIdea: {
               include: {
-                mainIdea: {
-                  include: {
-                    ideaInfo: true
-                  }
-                }
+                mainIdea: true
               }
             },
             similarIdeasA: true,
@@ -312,11 +297,6 @@ export const ideasRouter = createTRPCRouter({
               include: {
                 user: true,
                 category: true
-              }
-            },
-            ideaInfo: {
-              include: {
-                language: true
               }
             }
           }
@@ -387,20 +367,12 @@ export const ideasRouter = createTRPCRouter({
         },
         mainIdea: {
           include: {
-            duplicateIdea: {
-              include: {
-                ideaInfo: true
-              }
-            }
+            duplicateIdea: true
           }
         },
         duplicateIdea: {
           include: {
-            mainIdea: {
-              include: {
-                ideaInfo: true
-              }
-            }
+            mainIdea: true
           }
         },
         managedSimilar: {
@@ -440,11 +412,6 @@ export const ideasRouter = createTRPCRouter({
           include: {
             user: true,
             category: true
-          }
-        },
-        ideaInfo: {
-          include: {
-            language: true
           }
         },
         revisions: {
@@ -528,20 +495,12 @@ export const ideasRouter = createTRPCRouter({
       include: {
         mainIdea: {
           include: {
-            duplicateIdea: {
-              include: {
-                ideaInfo: true
-              }
-            }
+            duplicateIdea: true
           }
         },
         duplicateIdea: {
           include: {
-            mainIdea: {
-              include: {
-                ideaInfo: true
-              }
-            }
+            mainIdea: true
           }
         },
         AbuseReport: {
@@ -622,11 +581,6 @@ export const ideasRouter = createTRPCRouter({
             },
             user: true,
             comment: true
-          }
-        },
-        ideaInfo: {
-          include: {
-            language: true
           }
         },
         lifeCycleHistoric: {
@@ -735,6 +689,8 @@ export const ideasRouter = createTRPCRouter({
         type: z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]),
         categoryId: z.string(),
         languageId: z.string(),
+        title: z.string(),
+        description: z.string(),
         contestId: z.string().optional(),
         tags: z.array(z.string()),
         authors: z.array(z.string()),
@@ -754,20 +710,11 @@ export const ideasRouter = createTRPCRouter({
             ideaExtraFieldId: z.string(),
             value: z.string()
           })
-        ),
-        languagesInfo: z.array(
-          z.object({
-            languageId: z.string(),
-            info: z.object({
-              title: z.string().optional(),
-              description: z.string().optional()
-            })
-          })
         )
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { categoryId, contestId, roomId, listExtraFields, languageId, tags, authors, languagesInfo, ...data } = input;
+      const { categoryId, contestId, roomId, listExtraFields, languageId, tags, authors, ...data } = input;
 
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
@@ -831,13 +778,6 @@ export const ideasRouter = createTRPCRouter({
                 type: att.type,
                 path: att.path
               };
-            })
-          }
-        },
-        ideaInfo: {
-          createMany: {
-            data: languagesInfo.map((lang) => {
-              return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
             })
           }
         }
@@ -1009,6 +949,8 @@ export const ideasRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
+        title: z.string(),
+        description: z.string(),
         categoryId: z.string(),
         type: z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]),
         languageId: z.string(),
@@ -1039,20 +981,11 @@ export const ideasRouter = createTRPCRouter({
               id: z.string().optional()
             })
           )
-          .optional(),
-        languagesInfo: z.array(
-          z.object({
-            languageId: z.string(),
-            info: z.object({
-              title: z.string().optional(),
-              description: z.string().optional()
-            })
-          })
-        )
+          .optional()
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, idUserContribution, listExtraFields, contributionId, languagesInfo, ...data } = input;
+      const { id, categoryId, languageId, idUserContribution, listExtraFields, contributionId, ...data } = input;
 
       const idea = {
         ...data,
@@ -1103,10 +1036,9 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({
           where: { id: id },
-          include: { ideaInfo: { include: { language: true } }, status: true, ideaToContest: true }
+          include: { status: true, ideaToContest: true }
         });
         //There is no upsertMany so we have to delete all of them and createMany
-        await tx.ideaToLanguage.deleteMany({ where: { ideaId: id } });
         await tx.attachmentIdea.deleteMany({ where: { ideaId: id } });
 
         listExtraFields?.map(async (data) => {
@@ -1162,20 +1094,10 @@ export const ideasRouter = createTRPCRouter({
                   };
                 })
               }
-            },
-            ideaInfo: {
-              createMany: {
-                data: languagesInfo.map((lang) => {
-                  return { languageId: lang.languageId, title: lang.info.title || '', description: lang.info.description || '' };
-                })
-              }
             }
           },
           where: {
             id: id
-          },
-          include: {
-            ideaInfo: true
           }
         });
 
@@ -1256,7 +1178,7 @@ export const ideasRouter = createTRPCRouter({
           await CreateNotificationRepsol({
             tx,
             idea: oldIdea,
-            newIdeaInfo: input.languagesInfo,
+            newIdeaInfo: {title: input.title, description: input.description},
             users: UserExperts,
             codeNotification: 'ExpandInformationToExpert'
           });
@@ -1353,6 +1275,8 @@ export const ideasRouter = createTRPCRouter({
         tagId: z.string().optional(),
         Comment: z.string().optional(),
         ROI: z.string().optional(),
+        title: z.string().optional(),
+        description: z.string().optional(),
         statusId: z.string().optional(),
         listToDeleteTags: z.array(z.string()).optional(),
         listToAddTags: z.array(z.string()).optional(),
@@ -1398,6 +1322,8 @@ export const ideasRouter = createTRPCRouter({
 
         const ideaUpdated = await tx.idea.update({
           data: {
+            ...(input.title ? { title: input.title } : {}),
+            ...(input.description ? { description: input.description } : {}),
             ...(input.type ? { type: input.type } : {}),
             ...(input.ROI ? { ROI: input.ROI } : {}),
             ...(input.statusId ? { statusId: input.statusId } : {}),
@@ -1425,11 +1351,6 @@ export const ideasRouter = createTRPCRouter({
           },
           include: {
             status: true,
-            ideaInfo: {
-              include: {
-                language: true
-              }
-            },
             createdBy: true,
             category: true
           }
@@ -1585,27 +1506,6 @@ export const ideasRouter = createTRPCRouter({
           usersID: [oldIdea?.createdById ?? ''],
           objectType: 'idea'
         });
-
-        await Promise.all(
-          input.info
-            ? input.info.map((info) =>
-                tx.ideaToLanguage.upsert({
-                  create: {
-                    ideaId: input.id,
-                    languageId: info.langId,
-                    title: info.title,
-                    description: ''
-                  },
-                  update: {
-                    title: info.title
-                  },
-                  where: {
-                    id: info.infoId
-                  }
-                })
-              )
-            : [new Promise((res) => res(null))]
-        );
       });
     }),
 
@@ -1710,7 +1610,6 @@ export const ideasRouter = createTRPCRouter({
               where: { id: idea },
               include: {
                 lifeCycleHistoric: { orderBy: { createdAt: 'desc' }, take: 1 },
-                ideaInfo: { include: { language: true } },
                 createdBy: true,
                 category: true,
                 status: true
