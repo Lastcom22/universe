@@ -10,8 +10,8 @@ import {
   LinkedinShareButton,
   LinkedinIcon
 } from 'react-share';
+import type { FullRepositoryItem } from '@/pages/[slug]/[item]';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import {type FullRepositoryItem } from '@/types/test';
 
 const PopoverSocialMediaRepository = ({ item, getLanguageId }: { item: FullRepositoryItem } & WithLanguageProps) => {
   const language = getLanguageId();
