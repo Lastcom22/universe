@@ -6,10 +6,8 @@ import Layout from '@/layout';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
-import { prisma } from '@/server/db';
-import { type Language } from '@prisma/client';
-function Page({ setting, language, contestId }: { setting: EdgeConfig; language: Language[]; contestId?: string }) {
-  return <CreateIdea languageData={language} contestId={contestId?.length ? contestId : undefined} setting={setting} />;
+function Page({ setting, contestId }: { setting: EdgeConfig; contestId?: string }) {
+  return <CreateIdea contestId={contestId?.length ? contestId : undefined} setting={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -35,16 +33,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
-  const language = prisma.language.findMany({
-    where: {
-      active: true
-    }
-  }) 
-
   return {
     props: {
       messages,
-      language,
       contestId: contestId ?? '',
       setting
     }

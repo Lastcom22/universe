@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import type {
-  IdeaToLanguage,
   Idea,
   User,
   Category,
@@ -46,7 +45,6 @@ import NameUser from '@/utils/formatUserName/nameFormat';
 import { useTranslations } from 'next-intl';
 
 export type IdeaView = Idea & {
-  ideaInfo: IdeaToLanguage[];
   authors: (User & { details?: UserDetails | null })[];
   createdBy: User & { details?: UserDetails | null };
   contributor?: (User & {details?: UserDetails | null})[];
@@ -61,8 +59,8 @@ export type IdeaView = Idea & {
   ideaToContest: (IdeaToContest & { contest: Contest & { contestInfo: ContestToLanguage[] } })[];
   valueExtraField: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
   lifeCycleHistoric: (LifeCycleHistoric & { user: User & { details?: UserDetails | null }; status: LifeCycle })[];
-  mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea & { ideaInfo: IdeaToLanguage[] } })[];
-  duplicateIdea?: (IdeasDuplicate & { mainIdea: Idea & { ideaInfo: IdeaToLanguage[] } })[];
+  mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea })[];
+  duplicateIdea?: (IdeasDuplicate & { mainIdea: Idea  })[];
 };
 
 export type LifeCycleGroupView = LifeCycleGroup & {
@@ -85,26 +83,23 @@ const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComponent');
-  const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
-
   const [possibleTranslation, setPossibleTranslation] = useState(false);
-  const [translations, setTranslations] = useState<string>(ideaInfo?.title ?? '');
+  const [translations, setTranslations] = useState<string>(idea?.title ?? '');
   const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
   const [isTranslations, setIsTranslations] = useState(false);
-  const [descTranslations, setDescTranslations] = useState<string>(ideaInfo?.description ?? '');
+  const [descTranslations, setDescTranslations] = useState<string>(idea?.description ?? '');
 
   const LangUser = langUser[1] || langDefault;
 
   //config
   const configTranslations = settings?.features_activation.google_translations === 'true';
   const ALLOW_AUTOVOTES = settings?.votes.allow_autovotes === 'true';
-  const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
 
   useMemo(() => {
     if (configTranslations) {
-      const dataTranslations = googleTranslations(ideaInfo?.title ?? '');
+      const dataTranslations = googleTranslations(idea?.title ?? '');
       dataTranslations
         .then((r) => {
           if (r.detectedLanguage !== LangUser.toLocaleLowerCase()) {
@@ -113,7 +108,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
         })
         .catch((err) => console.log(err));
     }
-  }, [LangUser, ideaInfo?.title, configTranslations]);
+  }, [LangUser, idea?.title, configTranslations]);
 
   const { data } = useSession();
   const user = data?.user;
@@ -122,7 +117,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   
   const [voted, setVoted] = useState(ideaInteraction?.hasVoted ?? false);
 
-  if (!idea || !idea.ideaInfo) {
+  if (!idea) {
     return null;
   }
 
@@ -161,8 +156,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
         return result.translatedText;
       };
 
-      const titleTranslations = await translate(ideaInfo?.title ?? '');
-      const descriptionTranslations = await translate(ideaInfo?.description ?? '');
+      const titleTranslations = await translate(idea?.title ?? '');
+      const descriptionTranslations = await translate(idea?.description ?? '');
 
       setTranslations(titleTranslations);
       setDescTranslations(descriptionTranslations);
@@ -233,7 +228,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 {idea.authors.length === 1 ? (
                   <NameWithInitial
                     image={idea.createdBy?.details?.image ?? idea.createdBy?.image}
-                    name={NameUser(idea.createdBy, show_complete_name)}
+                    name={NameUser(idea.createdBy, settings)}
                     withInitialSize="w-auto"
                     classSize="w-8 h-8 pt-1"
                     classNameForName="label-text-xs pl-1 w-24 truncate ..."
@@ -347,7 +342,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               {idea.authors.length === 1 ? (
                 <NameWithInitial
                   image={idea.createdBy?.details?.image ?? idea.createdBy?.image}
-                  name={NameUser(idea.createdBy, show_complete_name)}
+                  name={NameUser(idea.createdBy, settings)}
                   withInitialSize="w-auto"
                   classSize="w-8 h-8 pt-1"
                   classNameForName="label-text-xs pl-1 w-24 truncate ..."

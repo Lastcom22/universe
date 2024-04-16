@@ -124,8 +124,8 @@ const PresentContestComponent = ({
             </div>
             <div className="mt-3 flex flex-row	justify-between pl-6 pr-8">
               <div className="ml-2 text-primary max-sm:pr-4">
-                <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto" />
-                <span className="text-xs ">
+                <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto mr-1" />
+                <span className="text-xs">
                   {daysLeft} {t('days_to_share_ideas')}
                 </span>
               </div>

@@ -15,7 +15,6 @@ import type {
   LifeCycle,
   Comment as prismaComment,
   Prisma,
-  IdeaToLanguage,
   IdeaToContest,
   ValueExtraField,
   LifeCycleHistoric,
@@ -56,7 +55,6 @@ type IdeaProps = {
   authors: User[];
   tags: IdeaTag[];
   lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
-  ideaInfo: IdeaToLanguage[];
 } & Idea;
 
 interface Props {
@@ -76,8 +74,8 @@ function ideaContainsText(text: string) {
   const lowerText = text.toLowerCase();
 
   return (idea: IdeaProps) => {
-    const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0]!;
-    return ideaInfo?.title?.toLowerCase().includes(lowerText) || ideaInfo?.description?.toLowerCase().includes(lowerText);
+
+    return idea?.title?.toLowerCase().includes(lowerText) || idea?.description?.toLowerCase().includes(lowerText);
   };
 }
 
@@ -147,14 +145,10 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
     setFilters(() => {
       return [
         {
-          ideaInfo: {
-            some: {
-              OR: [
-                { title: { contains: value, mode: 'insensitive' as const } },
-                { description: { contains: value, mode: 'insensitive' as const } }
-              ]
-            }
-          }
+          OR: [
+            { title: { contains: value, mode: 'insensitive' as const } },
+            { description: { contains: value, mode: 'insensitive' as const } }
+          ]
         }
       ];
     });

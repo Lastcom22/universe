@@ -111,8 +111,7 @@ export const commentRouter = createTRPCRouter({
             status: true,
             category: true,
             authors: true,
-            tags: true,
-            ideaInfo: true
+            tags: true
           }
         },
         user: true

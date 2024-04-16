@@ -13,7 +13,6 @@ import { env } from '@/env.mjs';
 
 function Page({
   idea,
-  languages,
   categories,
   status
 }: {
@@ -22,7 +21,7 @@ function Page({
   categories: Category[];
   status: LifeCycle[];
 }) {
-  return <AdminViewIdea status={status} idea={idea} languages={languages} categories={categories} />;
+  return <AdminViewIdea status={status} idea={idea} categories={categories} />;
 }
 
 export default Page;
@@ -48,11 +47,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     },
     include: {
       attachments: true,
-      ideaInfo: {
-        include: {
-          language: true
-        }
-      },
       createdBy: true,
       category: true,
       status: true,
@@ -106,7 +100,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     where
   });
 
-  const languages = await prisma.language.findMany({ where: { active: true } });
   const status = await prisma.lifeCycle.findMany({ where: { active: true } });
 
   return {
@@ -114,7 +107,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       setting,
       status,
-      languages,
       categories: categories.map((cat) => ({
         ...cat,
         createdAt: cat.createdAt.getTime()

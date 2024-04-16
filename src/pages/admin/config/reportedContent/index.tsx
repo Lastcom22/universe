@@ -16,16 +16,13 @@ import {
   type User,
   type Comment,
   type Idea,
-  type IdeaToLanguage,
   TypeItemReport,
-  type Language,
   StatusItemReport,
   type Complaints
 } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { Button } from '@mui/material';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
@@ -35,7 +32,7 @@ type abuseReport = AbuseReport & {
   User: User | null;
   ManagedBy: User | null;
   Comment: Comment | null;
-  idea: (Idea & { ideaInfo: (IdeaToLanguage & { language: Language })[] }) | null;
+  idea: Idea | null;
   Complaints: Complaints[];
 };
 
@@ -55,8 +52,6 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
     reviewed ? abuseReport?.filter((abus) => abus.Managed) : abuseReport?.filter((abus) => !abus.Managed)
   );
   const [activeButton, setActiveButton] = useState(reviewed ? true : false);
-
-  const translate = useLocalizeOrDefault();
 
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
@@ -154,10 +149,9 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
             </Link>
           );
         } else if (params.row.type === 'IDEA' && params.row.idea) {
-          const translated = translate<IdeaToLanguage & { language: Language }>(params.row.idea);
           return (
             <Link href={`/admin/ideas/${params.row.ideaId ?? ''}`} className="hover:text-secondary">
-              {translated.title}
+              {params.row.idea.title ?? ''}
             </Link>
           );
         } else if (params.row.type === 'USER' && params.row.User) {
@@ -310,15 +304,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       ManagedBy: true,
       Comment: true,
-      idea: {
-        include: {
-          ideaInfo: {
-            include: {
-              language: true
-            }
-          }
-        }
-      },
+      idea: true,
       User: true,
       Complaints: true
     }

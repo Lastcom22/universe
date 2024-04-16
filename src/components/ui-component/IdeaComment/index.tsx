@@ -31,7 +31,6 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
   const [hasMoreComments, setHasMoreComments] = useState(true);
 
   //setting
-  const show_complete_name = settings.login.show_complete_name_instead_of_login === 'true';
   const contributionsActive = settings.abstract.allow_construct_on_ideas === 'true';
 
 
@@ -190,7 +189,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
                   key={`comment-${i}`}
                   image={imageUser}
                   body={comment.comment ?? ''}
-                  userName={NameUser(comment.user, show_complete_name)}
+                  userName={NameUser(comment.user, settings)}
                   idUser={comment.user.id ?? ''}
                 />
               );

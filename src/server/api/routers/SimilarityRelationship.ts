@@ -138,11 +138,6 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                   user: true,
                   status: true
                 }
-              },
-              ideaInfo: {
-                include: {
-                  language: true
-                }
               }
             }
           },
@@ -186,11 +181,6 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                 include: {
                   user: true,
                   status: true
-                }
-              },
-              ideaInfo: {
-                include: {
-                  language: true
                 }
               }
             }

@@ -23,8 +23,6 @@ export interface PopoverSocialMediaProps {
 
 const PopoverSocialMedia = ({ idea, anchorEl, open, closePopover }: PopoverSocialMediaProps) => {
 
-    const ideaInfo = idea.ideaInfo.find(x => x.languageId === idea.languageId) || idea.ideaInfo[0]
-
     function sharedIdea() {
         console.log('compartidoooo')
     }
@@ -47,8 +45,8 @@ const PopoverSocialMedia = ({ idea, anchorEl, open, closePopover }: PopoverSocia
                 <div className='p-1'>
                     <EmailShareButton
                         url={window.location.href}
-                        subject={ideaInfo?.title}
-                        body={ideaInfo?.description}
+                        subject={idea?.title}
+                        body={idea?.description}
                         onShareWindowClose={sharedIdea}
                     >
                         <EmailIcon size={24} round />
@@ -57,7 +55,7 @@ const PopoverSocialMedia = ({ idea, anchorEl, open, closePopover }: PopoverSocia
                 <div className='p-1'>
                     <FacebookShareButton
                         url={window.location.href}
-                        quote={ideaInfo?.description}>
+                        quote={idea?.description}>
                         <FacebookIcon size={24} round />
                     </FacebookShareButton>
                 </div>
@@ -65,14 +63,14 @@ const PopoverSocialMedia = ({ idea, anchorEl, open, closePopover }: PopoverSocia
                     <TwitterShareButton
                     hashtags={['ideas4All', 'ideas']}
                         url={window.location.href}
-                        title={ideaInfo?.title}>
+                        title={idea?.title}>
                         <TwitterIcon size={24} round />
                     </TwitterShareButton>
                 </div>
                 <div className='p-1'>
                     <PinterestShareButton
                         url={window.location.href}
-                        description={ideaInfo?.description}
+                        description={idea?.description}
                         media={idea.image ? idea.image : window.location.href}>
                         <PinterestIcon size={24} round />
                     </PinterestShareButton>
@@ -80,8 +78,8 @@ const PopoverSocialMedia = ({ idea, anchorEl, open, closePopover }: PopoverSocia
                 <div className='p-1'>
                     <LinkedinShareButton
                         url={window.location.href}
-                        title={ideaInfo?.title}
-                        summary={ideaInfo?.description}
+                        title={idea?.title}
+                        summary={idea?.description}
                         source={window.location.href} >
                         <LinkedinIcon size={24} round />
                     </LinkedinShareButton>

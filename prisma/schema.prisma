@@ -193,7 +193,8 @@ model Idea {
   updatedAt         DateTime            @updatedAt
   updatedById       String
   image             String?
-  ideaInfo          IdeaToLanguage[]
+  title             String
+  description       String
   categoryId        String
   statusId          String
   totalComments     Int                 @default(0)
@@ -285,18 +286,6 @@ model AttachmentIdea {
   idea   Idea @relation(fields: [ideaId], references: [id])
 }
 
-model IdeaToLanguage {
-  id          String @id @default(cuid())
-  title       String
-  description String
-
-  ideaId String
-  idea   Idea   @relation(fields: [ideaId], references: [id])
-
-  languageId String
-  language   Language @relation(fields: [languageId], references: [id])
-}
-
 model IdeaToUser {
   userId    String
   ideaId    String
@@ -351,7 +340,6 @@ model Language {
   abbreviation         String                            @unique
   active               Boolean                           @default(true)
   ideas                Idea[]
-  ideasInfo            IdeaToLanguage[]
   contestsInfo         ContestToLanguage[]
   roomsInfo            RoomToLanguage[]
   notificationsInfo    NotificationToLanguage[]

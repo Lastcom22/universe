@@ -7,11 +7,11 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import PopoverSocialMediaRepository from '@/components/ui-component/PopoverSocialMedia/shareInRepository';
 import { faLink } from '@fortawesome/free-solid-svg-icons';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import type { FullRepositoryItem } from '.';
 import { env } from '@/env.mjs';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type FullRepositoryItem } from '@/pages/[slug]/[item]';
 
 const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullRepositoryItem } & WithLanguageProps) => {
   const languageId = getLanguageId();
