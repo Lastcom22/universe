@@ -30,7 +30,6 @@ const config = {
   },
   plugins: [
     require('@tailwindcss/typography'),
-    require('@tailwindcss/line-clamp'),
     require('@tailwindcss/aspect-ratio'),
     plugin(function ({ addComponents, addBase, theme }) {
       addBase({

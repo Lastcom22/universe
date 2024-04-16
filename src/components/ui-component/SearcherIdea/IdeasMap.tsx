@@ -61,7 +61,7 @@ const Mapa = () => {
         lat: latitude + offset,
         lng: longitude + offset
       },
-      title: marker.ideaInfo[0]?.title ?? '',
+      title: marker.title ?? '',
       id: marker.id
     };
   });

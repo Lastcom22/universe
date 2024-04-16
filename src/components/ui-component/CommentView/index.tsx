@@ -32,7 +32,6 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
   //settings
   const configTranslations = settings.features_activation.google_translations === 'true';
   const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
-  const show_complete_name = settings.login.show_complete_name_instead_of_login === 'true';
 
 
   const langUser = useUserLanguage();
@@ -126,7 +125,7 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
               <NameWithInitial
                 image={imageUser}
                 onlyInitial
-                name={NameUser(comment.user, show_complete_name)}
+                name={NameUser(comment.user, settings)}
                 classSize={`w-16 h-16 ${!imageUser ? 'p-4' : ''}`}
               />
             </Link>
@@ -134,7 +133,7 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
           <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
             <div className="mb-2 flex flex-row">
               <Link href={`../../users/${comment?.user?.id}/view`}>
-                <div className="items-start text-secondary">{NameUser(comment.user, show_complete_name)}</div>
+                <div className="items-start text-secondary">{NameUser(comment.user, settings)}</div>
               </Link>
               <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">
                 {FormatRelativeDate(comment?.createdAt as unknown as string, t)}

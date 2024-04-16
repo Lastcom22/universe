@@ -19,9 +19,8 @@ import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import React from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Category, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
+import type { Category, LifeCycle, User } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
-import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
@@ -49,7 +48,6 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
 
   const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
-  const translate = useLocalizeOrDefault();
   const localeText = LangDataGrid();
 
   const initialState = useKeepGroupedColumnsHidden({
@@ -107,8 +105,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       width: 300,
       pinnable: true,
       valueGetter(params) {
-        const translated = translate<IdeaToLanguage & { language: Language }>(params.row);
-        return translated.title;
+        return params.row.title ?? '';
       }
     },
     {
@@ -321,15 +318,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   });
 
   const ideas = await prisma.idea.findMany({
+    where: {
+      active: true
+    },
     orderBy: {
       createdAt: 'desc'
     },
     include: {
-      ideaInfo: {
-        include: {
-          language: true
-        }
-      },
       createdBy: true,
       category: true,
       status: true,

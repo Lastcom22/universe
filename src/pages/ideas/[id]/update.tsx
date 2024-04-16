@@ -9,7 +9,6 @@ import { getServerAuthSession } from '@/server/auth';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
-
 function Page({ idea, setting }: { idea: IdeaView; setting: EdgeConfig }) {
   return <UpdateIdea idea={idea} fromContribution={false} setting={setting} />;
 }
@@ -31,7 +30,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const ideaDb = await prisma.idea.findUnique({
     where: { id: id as string },
     include: {
-      ideaInfo: true,
       authors: true,
       createdBy: true,
       category: true,

@@ -65,14 +65,10 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
 
     if (value.trim() !== '') {
       const searchCondition = {
-        ideaInfo: {
-          some: {
-            OR: [
-              { title: { contains: value, mode: 'insensitive' as const } },
-              { description: { contains: value, mode: 'insensitive' as const } }
-            ]
-          }
-        }
+        OR: [
+          { title: { contains: value, mode: 'insensitive' as const } },
+          { description: { contains: value, mode: 'insensitive' as const } }
+        ]
       };
 
       newFilters.AND.push(searchCondition);
@@ -81,7 +77,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
     setFilters(newFilters);
   };
 
-  const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
+  const [ideas] = isLoading ? [[], 0] : data ?? [[], 0];
 
   const handleClose = () => {
     onClose();
@@ -99,7 +95,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
           </div>
         </DialogTitle>
         <DialogContent className="w-full">
-          <h5 className='text-primaryDark'>{t('subTitle')}</h5>
+          <h5 className="text-primaryDark">{t('subTitle')}</h5>
           <div className="flex w-full gap-0">
             <InputText
               className="my-0 p-3"
@@ -115,28 +111,27 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
           </div>
           <Divider />
           <div>
-            <h4 className='text-primaryDark'>{t('selectIdeas')} </h4>
+            <h4 className="text-primaryDark">{t('selectIdeas')} </h4>
             <RadioGroup aria-label="ideas" name="ideas">
-              {totalIdeas - 1 > 0 &&
-                ideas
-                  .filter((i) => i.id !== idea.id)
-                  .slice(0, 9)
-                  .map((idea) => (
-                    <div key={idea.id}>
-                      <FormControlLabel
-                        value={idea.id}
-                        control={<Radio onChange={() => setIdeaReportId(idea.id)} checked={ideaReportId === idea.id} />}
-                        label={
-                          <Typography className='text-secondary'>
-                            <a href={`/ideas/${idea.id}/view`}>
-                              {idea.ideaInfo[0]?.title ?? ''}
-                              <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
-                            </a>
-                          </Typography>
-                        }
-                      />
-                    </div>
-                  ))}
+              {ideas
+                .filter((i) => i.id !== idea.id)
+                .slice(0, 9)
+                .map((idea) => (
+                  <div key={idea.id}>
+                    <FormControlLabel
+                      value={idea.id}
+                      control={<Radio onChange={() => setIdeaReportId(idea.id)} checked={ideaReportId === idea.id} />}
+                      label={
+                        <Typography className="text-secondary">
+                          <a href={`/ideas/${idea.id}/view`}>
+                            {idea.title ?? ''}
+                            <OpenInNewIcon style={{ marginLeft: '4px', color: 'black', fontSize: 15, verticalAlign: 'middle' }} />
+                          </a>
+                        </Typography>
+                      }
+                    />
+                  </div>
+                ))}
             </RadioGroup>
             {isLoading && (
               <Box sx={{ display: 'flex' }}>

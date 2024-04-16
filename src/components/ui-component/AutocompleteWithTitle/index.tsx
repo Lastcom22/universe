@@ -21,10 +21,11 @@ interface AutocompleteWithTitleProps {
   subtitle?: string;
   containerClassName?: string;
   required?: boolean;
+  loading?: boolean;
   advice?: JSX.Element;
   onDelete?: (value: AutocompleteInput) => void;
   isOptionEqualToValue?: (props: AutocompleteInput, value: AutocompleteInput) => boolean;
-  disabled?: boolean
+  disabled?: boolean;
 }
 
 const AutocompleteWithTitle = React.forwardRef(
@@ -37,6 +38,7 @@ const AutocompleteWithTitle = React.forwardRef(
     renderInput,
     title,
     subtitle,
+    loading,
     containerClassName,
     required,
     advice,
@@ -58,23 +60,31 @@ const AutocompleteWithTitle = React.forwardRef(
           renderInput={renderInput}
           aria-required={required}
           disabled={disabled}
+          loading={loading}
           renderTags={(values) =>
             values.map((value) => {
-              return <Chip
-                key={value.id}
-                label={value.label}
-                color={'secondary'}
-                onDelete={() => { onDelete?.(value); }}
-              />
-            }
-            )}
+              return (
+                <Chip
+                  key={value.id}
+                  label={value.label}
+                  color={'secondary'}
+                  onDelete={() => {
+                    onDelete?.(value);
+                  }}
+                />
+              );
+            })
+          }
         />
-        <p className="text-right label-text-xs text-primary ">{subtitle}</p>
+        <p className="label-text-xs text-right text-primary ">{subtitle}</p>
 
-        {advice && value.length > 0 && <Advice
-          parentClassName="w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border"
-          className="flex flex-1"
-          advice={advice} />}
+        {advice && value.length > 0 && (
+          <Advice
+            parentClassName="w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border"
+            className="flex flex-1"
+            advice={advice}
+          />
+        )}
       </div>
     );
   }

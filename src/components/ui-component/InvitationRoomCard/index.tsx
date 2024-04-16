@@ -22,7 +22,6 @@ interface InvitationProps {
 const InvitationRoomCard = ({invitation, settings, refetch, sendNotifications}: InvitationProps & WithNotificationProps) => {
     const t = useTranslations('ListRoomInvitation');
 
-    const show_complete_name = settings?.login.show_complete_name_instead_of_login === 'true';
 
     const updateRoom = api.room.addUserToRoom.useMutation();
     const manageInvitation = api.invitationRooms.manage.useMutation();
@@ -56,9 +55,9 @@ const InvitationRoomCard = ({invitation, settings, refetch, sendNotifications}: 
         <>
             <div className="rounded bg-white border-2 hover:shadow-md py-5 px-3">
                 <Link href={`/users/${invitation.user.id}/view`}>
-                <p className="w-36 absolute border-slate-100 ml-12 flex justify-end items-end mx-auto">{NameUser(invitation.user, show_complete_name)}</p>
+                <p className="w-36 absolute border-slate-100 ml-12 flex justify-end items-end mx-auto">{NameUser(invitation.user, settings)}</p>
                     <div className="relative">
-                        <NameWithInitial image={imageUser} classSize={`${!imageUser ? 'py-4 px-6' : ''} w-16 h-16 text-2xl`} classNameForName="text-sm pl-2" name={NameUser(invitation.user, show_complete_name)} onlyInitial={true} key={`user-${invitation.user.id}`} />
+                        <NameWithInitial image={imageUser} classSize={`${!imageUser ? 'py-4 px-6' : ''} w-16 h-16 text-2xl`} classNameForName="text-sm pl-2" name={NameUser(invitation.user, settings)} onlyInitial={true} key={`user-${invitation.user.id}`} />
                         <p className="text-xs text-primary absolute left-20 bottom-6">{FormatRelativeDate(invitation.createdAt as unknown as string, t)}</p>
                         <hr className="w-36 absolute  left-20 bottom-4 border-slate-100" />
                         <p className="absolute left-20 top-16 text-xs ">{`${t('publishedIdeas')} ${invitation.user.ideas?.length ?? '0'}`}</p>

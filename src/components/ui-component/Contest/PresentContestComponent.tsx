@@ -75,9 +75,9 @@ const PresentContestComponent = ({
   );
 
   return (
-    <div className="rounded border hover:shadow-md">
+    <div className="relative rounded border hover:shadow-md">
       <Link href={`/contests/${contest?.id ?? ''}/view`}>
-        <div className={oneColumn ? 'grid grid-cols-2 max-sm:grid-cols-1' : 'grid grid-cols-1'}>
+        <div className={oneColumn ? 'mb-24 grid grid-cols-2 max-sm:grid-cols-1 ' : 'mb-14 grid grid-cols-1'}>
           <div className="relative h-auto max-h-52 overflow-hidden">
             <div className="absolute top-5 rounded">
               <FontAwesomeIcon icon={faTrophy as IconProp} size="lg" className="ml-4 bg-primary p-2 text-white" />
@@ -124,8 +124,8 @@ const PresentContestComponent = ({
             </div>
             <div className="mt-3 flex flex-row	justify-between pl-6 pr-8">
               <div className="ml-2 text-primary max-sm:pr-4">
-                <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto" />
-                <span className="text-xs ">
+                <FontAwesomeIcon icon={faCalendar as IconProp} size="xs" className="m-auto mr-1" />
+                <span className="text-xs">
                   {daysLeft} {t('days_to_share_ideas')}
                 </span>
               </div>
@@ -136,7 +136,9 @@ const PresentContestComponent = ({
             </div>
           </div>
         </div>
-        </Link>
+      </Link>
+
+      <div className="absolute bottom-0 left-0 right-0">
         <div className="grid-row-2 grid border-t border-t-sky-500 bg-neutral-100 px-4 py-4">
           <div className="flex justify-between">
             <div>
@@ -146,8 +148,8 @@ const PresentContestComponent = ({
               </span>
             </div>
             <span>
-            <Link href={`/contests/${contest?.id ?? ''}/view`}>
-              <Button classButton="text-white"  label={t('view_contest')} />
+              <Link href={`/contests/${contest?.id ?? ''}/view`}>
+                <Button classButton="text-white" label={t('view_contest')} />
               </Link>
             </span>
           </div>
@@ -163,6 +165,7 @@ const PresentContestComponent = ({
             </span>
           </div>
         </div>
+      </div>
     </div>
   );
 };

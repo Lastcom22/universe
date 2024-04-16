@@ -51,13 +51,13 @@ const InvitationRoomList = ({setting, getLanguageId, checkPermission}: {setting:
   }
 
   const viewing = elementsPerPage * (currentPage + 1);
-  const ideaInfo = roomInfo?.roomInfo.find((x) => x.languageId === languageId) || roomInfo?.roomInfo[0];
+  const roomInfoLang = roomInfo?.roomInfo.find((x) => x.languageId === languageId) || roomInfo?.roomInfo[0];
 
 
   return (
     <div className="w-full max-w-6xl">
       <BreadcrumbsIdea />
-      <h2 className="mb-5">{ `${t('roomRequests')} ${ideaInfo?.name ?? ''}`}</h2>
+      <h2 className="mb-5">{ `${t('roomRequests')} ${roomInfoLang?.name ?? ''}`}</h2>
       <div className="grid sm:grid-cols-4 gap-4 grid-cols-1">
         {invitationsRooms.map((invitation) => {
           return (

@@ -31,7 +31,6 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
   //settings
   const configTranslations = settings.features_activation.google_translations === 'true';
   const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
-  const show_complete_name = settings.login.show_complete_name_instead_of_login === 'true';
 
   
   const langUser = useUserLanguage();
@@ -129,7 +128,7 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
             <NameWithInitial
               image={imageUser}
               onlyInitial={true}
-              name={NameUser(comment?.user, show_complete_name)}
+              name={NameUser(comment?.user, settings)}
               classSize={`w-16 h-16 ${!imageUser ? 'p-4' : ''}`}
             />
           </Link>
@@ -137,7 +136,7 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
           <div className="ms:flex-row mb-5 flex max-sm:flex-col sm:justify-between">
             <Link href={`../../users/${comment?.user?.id}/view`}>
-              <div className="flex-1 items-start text-secondary">{NameUser(comment?.user, show_complete_name)}</div>
+              <div className="flex-1 items-start text-secondary">{NameUser(comment?.user, settings)}</div>
             </Link>
             <div className="flex flex-row ">
               <span className="mx-3 rounded bg-gray-100 p-1 text-xs text-black sm:ml-auto">

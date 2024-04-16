@@ -107,11 +107,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           )
         },
         include: {
-          ideaInfo: {
-            include: {
-              language: true
-            }
-          },
           ideaToContest: {
             include: {
               contest: true
@@ -183,11 +178,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               ideaToContest: {
                 include: {
                   contest: true
-                }
-              },
-              ideaInfo: {
-                include: {
-                  language: true
                 }
               },
               authors: true,

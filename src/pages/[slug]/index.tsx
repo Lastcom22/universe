@@ -121,7 +121,7 @@ appPage.getLayout = function getLayout(page: ReactElement) {
   const guardMapping: Record<PageTypes, string> = {
     COLLECTION: GUARDS.PAGES,
     DIRECTORY: GUARDS.PAGES,
-    SIMPLE: GUARDS.GUEST,
+    SIMPLE: GUARDS.SimplePage,
     REPOSITORY: GUARDS.REPOSITORIES,
     PAGE: ''
   };

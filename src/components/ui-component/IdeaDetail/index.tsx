@@ -27,9 +27,8 @@ const IdeaDetail = ({
   getLanguageId
 }: { idea: IdeaView; userMeId?: string; settings: EdgeConfig } & WithLanguageProps) => {
   const t = useTranslations('IdeaDetail');
-  const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
   const [possibleTranslation, setPossibleTranslation] = useState(false);
-  const [translations, setTranslations] = useState<string | null>(ideaInfo?.title ?? '');
+  const [translations, setTranslations] = useState<string | null>(idea?.title ?? '');
   const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
   const [isTranslations, setIsTranslations] = useState(false);
   const [descTranslations, setDescTranslations] = useState<string | null>('');
@@ -59,7 +58,7 @@ const IdeaDetail = ({
 
   useMemo(() => {
     if (configTranslations) {
-      const dataTranslations = googleTranslations(ideaInfo?.title ?? '');
+      const dataTranslations = googleTranslations(idea?.title ?? '');
       dataTranslations
         .then((r) => {
           if (r.detectedLanguage !== LangUser.toLocaleLowerCase()) {
@@ -68,7 +67,7 @@ const IdeaDetail = ({
         })
         .catch((err) => console.log(err));
     }
-  }, [LangUser, ideaInfo?.title, configTranslations]);
+  }, [LangUser, idea?.title, configTranslations]);
 
   const asynTranslations = async () => {
     try {
@@ -79,8 +78,8 @@ const IdeaDetail = ({
         return result.translatedText;
       };
   
-      const titleTranslations = await translate(ideaInfo?.title ?? '');
-      const descriptionTranslations = await translate(ideaInfo?.description ?? '');
+      const titleTranslations = await translate(idea?.title ?? '');
+      const descriptionTranslations = await translate(idea?.description ?? '');
   
       setTranslations(titleTranslations);
       setDescTranslations(descriptionTranslations);
@@ -99,7 +98,7 @@ const IdeaDetail = ({
         <div className="bg-white shadow-md max-sm:mt-7">
           <div className="h-auto max-h-96 w-auto bg-slate-100">
             <Image
-              alt={ideaInfo?.title ?? ''}
+              alt={idea?.title ?? ''}
               src={idea.image || idea.category.image || ''}
               className="align-center m-auto h-auto max-h-96 w-auto border bg-transparent text-center"
               width={0}
@@ -108,7 +107,7 @@ const IdeaDetail = ({
             />
           </div>
           <div className="rounded-b p-10">
-            <div className="mb-5">{parse(ideaInfo?.description ?? '')}</div>
+            <div className="mb-5">{parse(idea?.description ?? '')}</div>
           </div>
           {possibleTranslation &&
             (isTranslations ? (
@@ -148,7 +147,7 @@ const IdeaDetail = ({
           </div>
           {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) &&
             ComplaintsForUser && (
-              <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondary sm:w-1/2 sm:text-end">
+              <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondary sm:w-1/2 sm:text-end max-sm:mb-8">
                 <Link href={`../../ideas/${idea.id}/abuse_reports`}>
                   {t('inappropriate')}
                   <span className="px-2">

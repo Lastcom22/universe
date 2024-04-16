@@ -9,6 +9,7 @@
 /** @type {import("next").NextConfig} */
 const config = {
   reactStrictMode: true,
+  staticPageGenerationTimeout: 2000,
 
   /**
    * If you have the "experimental: { appDir: true }" setting enabled, then you
@@ -24,13 +25,10 @@ const config = {
     domains: [
       "storage.googleapis.com",
       "lh3.googleusercontent.com",
-      "imagenes.diariodenavarra.es"
+      "imagenes.diariodenavarra.es",
+      "www.google.com"
     ],
     minimumCacheTTL: 1500000
-  },
-  webpack: (config) => {
-    config.externals = [...config.externals, "canvas"]
-    return config
   }
 };
 export default config;

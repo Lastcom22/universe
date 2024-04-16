@@ -26,7 +26,7 @@ import { FILETYPES_DOC } from '@/utils/config';
 import { type AttachmentIdea, ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
+import IdeaInfo from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { faTrash } from '@fortawesome/free-solid-svg-icons';
@@ -63,7 +63,12 @@ const UpdateIdea = ({
   uploadFn,
   checkPermission,
   sendNotifications
-}: { idea: IdeaView; fromContribution: boolean; setting: EdgeConfig; idUserContribution?: string } & WithSnackbarProps &
+}: {
+  idea: IdeaView;
+  fromContribution: boolean;
+  setting: EdgeConfig;
+  idUserContribution?: string;
+} & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
   WithNotificationProps) => {
@@ -78,8 +83,10 @@ const UpdateIdea = ({
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
-  const { data: categoryData } = api.category.getAll.useQuery({idContest: idea.ideaToContest[0]?.contestId, idRoom: idea.roomId ?? undefined});
-  const { data: languageData } = api.language.getAll.useQuery();
+  const { data: categoryData } = api.category.getAll.useQuery({
+    idContest: idea.ideaToContest[0]?.contestId,
+    idRoom: idea.roomId ?? undefined
+  });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
@@ -92,6 +99,9 @@ const UpdateIdea = ({
   const [type, setType] = useState<IdeaType>(idea.type);
   const [imagePath, setImagePath] = useState<string>('');
   const [categoryId, setCategoryId] = useState<string>(idea.category.id);
+
+  const [title, setTitle] = useState(idea.title);
+  const [description, setDescription] = useState(idea.description);
 
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedAttachmentIds, setDeletedAttachmentIds] = useState<string[]>([]);
@@ -121,15 +131,16 @@ const UpdateIdea = ({
   }, [valuesExtraFromIdeas, ideaExtraFields]);
 
   const categories: SelectInput[] =
-    categoryData?.filter((cat) => {
-      if (idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
-        return !cat.contestExclusive && !cat.roomExclusive;
-      }
-      return true;
-    })
-    .reduce((acc, item) => {
-      return [...acc, { value: item.id, text: item.name }];
-    }, [] as SelectInput[]) ?? [];
+    categoryData
+      ?.filter((cat) => {
+        if (idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
+          return !cat.contestExclusive && !cat.roomExclusive;
+        }
+        return true;
+      })
+      .reduce((acc, item) => {
+        return [...acc, { value: item.id, text: item.name }];
+      }, [] as SelectInput[]) ?? [];
 
   const arrayAuthors = useMemo(() => {
     return (
@@ -138,12 +149,6 @@ const UpdateIdea = ({
       }) ?? ([] as AutocompleteInput[])
     );
   }, [usersData]);
-
-  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(
-    idea.ideaInfo.map((info) => {
-      return { languageId: info.languageId, info: { title: info.title, description: info.description } };
-    })
-  );
 
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
@@ -157,12 +162,6 @@ const UpdateIdea = ({
     idea.authors.map((x) => ({ id: x.id, label: x.email ?? '' })) ?? ([] as AutocompleteInput[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>(idea?.ideaInfo?.map((x) => x.languageId) ?? []);
-
-  useEffect(() => {
-    setLanguageIds((prev) => [...prev, ...(idea?.ideaInfo?.map((x) => x.languageId) ?? [])]);
-  }, [idea]);
-
   useMemo(() => {
     if (openFlash) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -174,35 +173,13 @@ const UpdateIdea = ({
     setOldAttachment(oldAttachments?.filter((a) => a.id !== id) ?? []);
   };
 
-  function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
-
-    if (!langInput) {
-      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }];
-      setLanguageInputs(input);
-    } else {
-      const newLangInput = {
-        languageId: langInput.languageId,
-        info: { title: title || langInput.info.title, description: description || langInput.info.description }
-      };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
-      setLanguageInputs(input);
-    }
-  }
-  
   const updateIdea = async (extraParams: { state: 'PUBLISHED' | 'DRAFT' }) => {
     let imageUrl = '';
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
     setLoading(true);
 
-    if (
-      !categoryId ||
-      !languageInputs[0]?.info.title ||
-      !languageInputs[0]?.info.description ||
-      languageInputs[0]?.info.description === '<p><br></p>'
-    ) {
+    if (!categoryId || !title || !description || description === '<p><br></p>') {
       setOpenFlash(true);
       setLoading(false);
       return;
@@ -287,7 +264,8 @@ const UpdateIdea = ({
           type,
           id: idea.id,
           categoryId: categoryId ?? '',
-          languagesInfo: languageInputs,
+          title,
+          description,
           languageId: idea.languageId ?? '',
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((author) => author.id),
@@ -411,10 +389,6 @@ const UpdateIdea = ({
     setOpen(false);
   };
 
-  const removeLanguage = (id: string) => {
-    setLanguageIds((prev) => prev.filter((x) => x !== id));
-  };
-
   const isAllowed = checkPermission('update_idea');
 
   return (
@@ -434,20 +408,9 @@ const UpdateIdea = ({
           <div className="flex justify-center">
             <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 ${contributionId ? '' : 'sm:w-4/6'} `}>
               {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
-              {languageData
-                ?.filter((x) => languageIds.includes(x.id))
-                .map((lang) => {
-                  return (
-                    <div key={`${lang.id}`}>
-                      <IdeaInfo
-                        language={lang}
-                        languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
-                        manageValues={manageLanguageInputs}
-                        removeLanguage={removeLanguage}
-                      />
-                    </div>
-                  );
-                })}
+              <div>
+                <IdeaInfo title={title} description={description} setDescription={setDescription} setTitle={setTitle} />
+              </div>
               <InputFieldWithTitle
                 title={t('addImage.title')}
                 required={false}
@@ -459,7 +422,7 @@ const UpdateIdea = ({
                 images={uploadedImages}
                 removeImgCallback={removeImgCallback}
               />
-               <div>{isRepsol && <InputTypeIdea traslations='UpdateIdea.type' setType={setType} value={type} />}</div>
+              <div>{isRepsol && <InputTypeIdea traslations="UpdateIdea.type" setType={setType} value={type} />}</div>
               <InputCategory
                 categories={categories}
                 update

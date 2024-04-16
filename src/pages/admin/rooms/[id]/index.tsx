@@ -77,11 +77,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               active: true
             },
             include: {
-              ideaInfo: {
-                include: {
-                  language: true
-                }
-              },
               createdBy: true,
               category: true,
               comments: true

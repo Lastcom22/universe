@@ -20,7 +20,6 @@ import type {
   Idea,
   IdeaTag,
   IdeaToContest,
-  IdeaToLanguage,
   IdeaToUser,
   Language,
   LifeCycle,
@@ -30,7 +29,6 @@ import type {
   User
 } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
-import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import withSnackbar from '@/hoc/withSnackbar';
 import ViabilityTab from './ViabilityTab';
 import TechTab from './TechTab';
@@ -52,9 +50,6 @@ export type FullField = ExpertFormField & {
 export type FullIdea = Idea & {
   category: Category;
   comments: Array<Comment & { user: User }>;
-  ideaInfo: (IdeaToLanguage & {
-    language: Language;
-  })[];
   createdBy: User;
   ideaToContest?: (IdeaToContest & { contest: Contest & { contestInfo: (ContestToLanguage & { language: Language })[] } })[];
   status: LifeCycle;
@@ -78,8 +73,7 @@ const RevisionModal = ({
   setting,
   setOpen,
   toggleToast,
-  updateIdea,
-  getLanguageId
+  updateIdea
 }: {
   open: boolean;
   setting: EdgeConfig;
@@ -87,13 +81,12 @@ const RevisionModal = ({
   setOpen: (opn: boolean) => void;
   toggleToast: (msg: string, sev?: AlertColor) => void;
   updateIdea: (idea: FullIdea) => void;
-} & WithLanguageProps) => {
+}) => {
   const [evaluationTab, setEvalutaionTab] = useState(0);
   const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
   const t = useTranslations('AdminExpertArea');
   const { data: userMe } = api.users.me.useQuery();
 
-  const LanguageId = getLanguageId();
 
   if(!userMe)return <>...</>
 
@@ -112,7 +105,7 @@ const RevisionModal = ({
       {IsAuthorizedEvaluate(data, userMe) && (
         <>
           <DialogTitle sx={{ m: 0, p: 2 }}>
-            {data?.ideaInfo.find((info) => info.languageId === LanguageId)?.title ?? data?.ideaInfo[0]?.title ?? ''}
+            {data?.title ?? ''}
             <IconButton
               aria-label="close"
               onClick={() => {
@@ -130,7 +123,7 @@ const RevisionModal = ({
           </DialogTitle>
           <Divider />
           <DialogContent>
-            {data && <InfoIdea idea={data} lang={LanguageId} />}
+            {data && <InfoIdea idea={data} />}
             <Tabs
               value={evaluationTab}
               onChange={(_, val: number) => setEvalutaionTab(val)}
@@ -208,4 +201,4 @@ const RevisionModal = ({
   );
 };
 
-export default withSnackbar(withLanguage(RevisionModal));
+export default withSnackbar(RevisionModal);

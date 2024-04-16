@@ -18,7 +18,7 @@ import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
-import { RoleName, type Category, type Contest, type ContestToLanguage, type IdeaToLanguage, type Language, type LifeCycle, type Room, type RoomToLanguage } from '@prisma/client';
+import { RoleName, type Category, type Contest, type ContestToLanguage, type Language, type LifeCycle, type Room, type RoomToLanguage } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
@@ -142,7 +142,7 @@ const AdminExpertArea = ({
       width: 300,
       pinnable: true,
       valueGetter(params) {
-        return localize<IdeaToLanguage & { language: Language }>(params.row)?.title ?? '';
+        return params.row?.title ?? '';
       }
     },
     {
@@ -468,11 +468,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     createdAt: 'desc'
     },
     include: {
-      ideaInfo: {
-        include: {
-          language: true
-        }
-      },
       Room: {
         include: {
           roomInfo: {

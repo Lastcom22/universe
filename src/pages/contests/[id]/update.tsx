@@ -3,7 +3,7 @@ import { type GetServerSidePropsContext } from "next";
 import { type ReactElement } from "react";
 import Layout from "@/layout";
 import { prisma } from "@/server/db";
-import type { Category, Contest, ContestToLanguage, Room, RoomToLanguage } from "@prisma/client";
+import type { Category, Contest, ContestToLanguage, Language, Room, RoomToLanguage } from "@prisma/client";
 import UpdateContest from "@/components/contest/UpdateContest";
 import {type EdgeConfig } from "@/types/edge_config";
 import { env } from "@/env.mjs";
@@ -11,8 +11,8 @@ import { get } from "@vercel/edge-config";
 
 export type ContestUpdateType = Contest & {contestInfo: ContestToLanguage[], room: Room & {roomInfo: RoomToLanguage[]}, categories: Category[]}
 
-function Page({setting, contest}: {setting: EdgeConfig,contest: ContestUpdateType}) {
-  return <UpdateContest contest={contest} setting={setting}/>
+function Page({setting, language, contest}: {setting: EdgeConfig, language: Language[]; contest: ContestUpdateType}) {
+  return <UpdateContest languageData={language} contest={contest} setting={setting}/>
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -52,10 +52,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+  const language = await prisma.language.findMany({
+    where: {
+      active: true
+    }
+  });
+
   return {
     props: {
       messages,
       setting,
+      language,
       contest: {
         ...contestDb,
         startDate: contestDb.startDate.getTime(),
