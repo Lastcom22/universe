@@ -8,13 +8,13 @@ import {type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 
 const Home = () => {
-  return <></>;
+  return <>new tes</>;
 };
 
 Home.getLayout = function getLayout(page: ReactElement) {
   return (
     <>
-      <Layout variant={LAYOUT.widgets}>{page}</Layout>
+      <Layout variant={LAYOUT.main}>{page}</Layout>
     </>
   );
 };

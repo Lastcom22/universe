@@ -1,3 +1,4 @@
+import type { RepositoryItemFull } from '@/pages/[slug]';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { PageRepositoryItemType, type Language, type PageItemToTranslation } from '@prisma/client';
 import Link from 'next/link';
@@ -11,7 +12,6 @@ import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
-import { type RepositoryItemFull } from '@/types/test';
 
 const RepositoryItemView = ({ slug, item, bucketName }: { slug: string; item: RepositoryItemFull; bucketName: string }) => {
   const getLocalized = useLocalizeOrDefault();
