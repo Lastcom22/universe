@@ -5,10 +5,8 @@ import { type GetServerSidePropsContext } from 'next';
 import { getServerSession, type NextAuthOptions, type DefaultSession } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
-import OssoProvider from "next-auth/providers/osso";
 import EmailProvider from 'next-auth/providers/email';
 import AzureProvider from 'next-auth/providers/azure-ad';
-import BoxyHQSAMLProvider from "next-auth/providers/boxyhq-saml"
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
@@ -16,7 +14,6 @@ import { RoleName, type Role } from '@prisma/client';
 import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
-import fs from 'fs'
 import { identityProvider } from '@/utils/identityProvider'
 import { serviceProvider } from "@/utils/serviceProvider";
 import { type IdentityProvider } from 'saml2-js';
@@ -176,23 +173,23 @@ export const authOptions: NextAuthOptions = {
       clientId: env.GOOGLE_CLIENT_ID,
       clientSecret: env.GOOGLE_CLIENT_SECRET
     }),
-    BoxyHQSAMLProvider({
-      authorization: { params: { SAMLRequest: env.SAMLREQUEST_CLIENT } },
-      issuer: env.NEXTAUTH_ISSUER ?? 'https://',
-      clientId: 'dummy',
-      clientSecret: 'dummy',
-      httpOptions: {
-        timeout: 30000,
-        cert: fs.readFileSync('src/config/certs/universe-rtve/rtve-private.pem')
-        //key: fs.readFileSync('server_key.pem')
-      },
-    }),
-    OssoProvider({
-     issuer: env.NEXTAUTH_ISSUER ?? 'https://',
-     authorization: { params: { SAMLRequest: env.SAMLREQUEST_CLIENT, PartnerSpId: env.PARTNERSPID}},
-     clientId: 'dummy',
-     clientSecret: 'dummy'
-    }),
+    // BoxyHQSAMLProvider({
+    //   authorization: { params: { SAMLRequest: env.SAMLREQUEST_CLIENT } },
+    //   issuer: env.NEXTAUTH_ISSUER ?? 'https://',
+    //   clientId: 'dummy',
+    //   clientSecret: 'dummy',
+    //   httpOptions: {
+    //     timeout: 30000,
+    //     cert: fs.readFileSync('src/config/certs/universe-rtve/rtve-private.pem')
+    //     //key: fs.readFileSync('server_key.pem')
+    //   },
+    // }),
+    // OssoProvider({
+    //  issuer: env.NEXTAUTH_ISSUER ?? 'https://',
+    //  authorization: { params: { SAMLRequest: env.SAMLREQUEST_CLIENT, PartnerSpId: env.PARTNERSPID}},
+    //  clientId: 'dummy',
+    //  clientSecret: 'dummy'
+    // }),
     AzureProvider({
       clientId: env.AZURE_CLIENT_ID,
       clientSecret: env.AZURE_CLIENT_SECRET,
