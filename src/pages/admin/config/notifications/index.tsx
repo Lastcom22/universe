@@ -15,7 +15,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout namePage='notifications' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
-Page.messages = ['Notification', ...Layout.messages];
+Page.messages = ['Notification', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 
