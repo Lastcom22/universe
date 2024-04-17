@@ -143,7 +143,7 @@ const sendNotificationsMonth = async ({
     votedToUser: us.HistoricVoted?.length ?? 0,
     votesReceived: us.ideas?.reduce((acc, elem) => acc + elem.HistoricVoted.length, 0) ?? 0,
     commentsReceived: us.ideas?.reduce((acc, elem) => acc + elem.comments.length, 0) ?? 0,
-    userName: NameUser(us, settings) ?? '',
+    userName: NameUser(us, settings, true) ?? '',
     ExpertUser: ExpertUser,
     languageAbbr: languageAbbr,
 

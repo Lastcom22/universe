@@ -1739,6 +1739,7 @@
       "use_only_once": "Use automatically"
     },
     "ListRoomInvitation": {
+      "noUsers": "There are no requests",
       "approve": "Accept",
       "reject": "Reject",
       "publishedIdeas": "Published contributions: ",

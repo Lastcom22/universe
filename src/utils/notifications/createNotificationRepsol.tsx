@@ -119,7 +119,7 @@ const CreateNotificationRepsol = async ({ tx, newIdeaInfo, codeNotification, ide
         newBody: newInfoIdeaLang?.description ?? '',
         oldBody: ideaInfo?.description ?? '',
         statusName: idea.status.name,
-        userName: NameUser(us, settings),
+        userName: NameUser(us, settings, true),
         titleIdea: ideaInfo?.title ?? '',
 
         defaultText: notInfo?.defaultText ?? '',

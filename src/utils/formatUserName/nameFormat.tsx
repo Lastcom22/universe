@@ -2,9 +2,9 @@ import {type EdgeConfig } from "@/types/edge_config";
 import type { User, UserDetails } from "@prisma/client";
 
 
-const NameUser = (user?: User & { details?: UserDetails | null } | null, settings?: EdgeConfig | undefined) => {
+const NameUser = (user?: User & { details?: UserDetails | null } | null, settings?: EdgeConfig | undefined, requiredName?: boolean) => {
    const showComplete = settings?.login.show_complete_name_instead_of_login === 'true';
-   const userAnonymize = settings?.profile.anonymize_users === 'true';
+   const userAnonymize = (settings?.profile.anonymize_users === 'true' && !requiredName);
 
     const firstName = user?.details?.firstName ?? '';
     const firstLastName = user?.details?.firstLastName ?? '';

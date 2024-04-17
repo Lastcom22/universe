@@ -46,6 +46,8 @@ export const DuplicateIdeasRouter = createTRPCRouter({
           tx: tx,
           notificationCodes: ['IdeaDuplicate'],
           objectId: id,
+          secondObjectId: idMain,
+          secondObjectType: 'idea',
           usersID: [input.createById],
           objectType: 'idea'
         });
