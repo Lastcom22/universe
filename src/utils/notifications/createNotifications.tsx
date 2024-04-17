@@ -134,7 +134,7 @@ const createNotificationSending = async ({
       if (!objectTypeToLanguage) {
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
-          userName: `<b>${NameUser(ofUser, settings) ?? ''}</b>`,
+          userName: `<b>${NameUser(ofUser, settings, true) ?? ''}</b>`,
           objectName: `<b>${objectType ?? ''}</b>`,
           nameServer: hostname,
           comment: comment,
@@ -200,7 +200,7 @@ const createNotificationSending = async ({
         const hostname = process.env.NEXTAUTH_URL;
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
-          userName: `<b>${NameUser(ofUser, settings) ?? ''}</b>`,
+          userName: `<b>${NameUser(ofUser, settings, true) ?? ''}</b>`,
           objectName: `<b>${result[objectTypeToLanguage.field]! as string ?? objectType}</b>`,
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -230,7 +230,7 @@ const createNotificationSending = async ({
       const [text, textEmail, subject, link] = replaceNotificationInfo({
         objectId,
         secondObjectId,
-        userName: `<b>${NameUser(ofUser, settings) ?? ''}</b>`,
+        userName: `<b>${NameUser(ofUser, settings, true) ?? ''}</b>`,
         objectName: `<b>${result[objectTypeToLanguage.field]! as string ?? objectType}</b>`,
         secondObjectName: `<b>${Resultsecond[secondObjectTypeToLanguage.field]! as string ?? secondObjectType}</b>`,
         defaultText: notInfo?.defaultText ?? '',
