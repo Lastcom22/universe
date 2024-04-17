@@ -1736,6 +1736,7 @@
       "use_only_once": "Utilizar automaticamente"
     },
     "ListRoomInvitation": {
+      "noUsers": "No hay solicitudes",
       "approve": "Aceptar",
       "reject": "Rechazar",
       "publishedIdeas": "Aportaciones publicadas: ",

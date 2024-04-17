@@ -30,11 +30,11 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
   const { data: userMe } = api.users.me.useQuery();
 
   const idIdea = router.query.id as string;
+  const ideaCreateSuccess = router.query.success;
 
   const { data: ideaData, isLoading, refetch } = api.ideas.get.useQuery({ id: idIdea });
 
   const increaseViews = api.ideas.increaseViews.useMutation();
-  const seenIdeaFirtTime = api.ideas.seenIdeaFirtTime.useMutation();
 
   useOnMountEffect(() => {
     if (user) {
@@ -42,10 +42,6 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
       refetch().catch((err) => {
         console.log(err);
       });
-
-      if(!ideaData?.seenFirst){
-        seenIdeaFirtTime.mutate({ id: idIdea });
-      }
     }
   }, []);
 
@@ -77,7 +73,7 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
   return (
     <>
       {ideaData.reportDuplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
-      {!ideaData.seenFirst && user?.id === ideaData.createdById ? (
+      {ideaCreateSuccess ? (
         <FlashMessage open={true} severity="success" title={t('createSuccess')} />
       ) : (
         ''

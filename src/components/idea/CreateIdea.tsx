@@ -247,7 +247,7 @@ const CreateIdea = ({
           sendNotifications();
           return val;
         })
-        .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err)))
+        .then((idea) => router.push(`/ideas/${idea.id}/view?success=true`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     }

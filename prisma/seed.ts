@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { ExpertFormType, PrismaClient } from '@prisma/client';
 import karmaPoints from './data/karmaPoints.json';
+import countries from './data/countries.json';
 
 const prisma = new PrismaClient();
 
@@ -245,35 +246,35 @@ async function main() {
 
   const lifeCycleGroupInitial = await prisma.lifeCycleGroup.create({
     data: {
-      name: 'Initial stage',
+      name: 'Etapa inicial',
       order: 0
     }
   });
 
   const lifeCycleGroupRefined = await prisma.lifeCycleGroup.create({
     data: {
-      name: 'Refined stage',
+      name: 'Etapa refinada',
       order: 1
     }
   });
 
   const lifeCycleGroupFinal = await prisma.lifeCycleGroup.create({
     data: {
-      name: 'Final stage',
+      name: 'Etapa final',
       order: 2
     }
   });
 
   const lifeCycleGroupOutput = await prisma.lifeCycleGroup.create({
     data: {
-      name: 'Output stage',
+      name: 'Etapa de salida',
       order: 3
     }
   });
 
   const lifeCycleInitial = await prisma.lifeCycle.create({
     data: {
-      name: 'received',
+      name: 'Recibida',
       order: 0,
       edit: true,
       comment: true,
@@ -293,23 +294,44 @@ async function main() {
       name: 'Notificación del estado Initial',
       oneTimeNotification: false,
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/update',
-          defaultSubject: 'Cambio de estado',
-          defaultText: 'Tu idea %title cambio al estado: "received"',
-          defaultEmailText: notificationsLifeCycle('received')
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Gracias por tu idea',
+            defaultText: 'Gracias por tu idea %title',
+            defaultEmailText: notificationsLifeCycle({
+              title: "¡Gracias por tu idea %title!",
+              body: `Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.`,
+              textUrl: "Quiero ver mi idea",
+              url: "%server/ideas/%id/view",
+              noComment: true
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Thank You for Your Idea',
+            defaultText: 'Thank you for your idea %title',
+            defaultEmailText: notificationsLifeCycle({
+              title: "Thank you for your idea %title!",
+              body: `Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been successfully received and will soon be evaluated by the category expert. In the meantime, your idea will be displayed in all general listings, may receive new votes and comments, other users can build upon it, and you can edit it at any time to improve it.`,
+              textUrl: "I want to see my idea",
+              url: "%server/ideas/%id/view",
+              noComment: true
+            })
+          }
+        ]
       }
     }
   });
 
   const lifeCycledSelected = await prisma.lifeCycle.create({
     data: {
-      name: 'selected',
-      edit: true,
+      name: 'Seleccionada',
+      edit: false,
       comment: true,
-      contribute: true,
+      contribute: false,
       vote: true,
       order: 1,
       LifeCycleGroup: {
@@ -323,23 +345,42 @@ async function main() {
   const notificationLifeCycleSelected = await prisma.notification.create({
     data: {
       code: lifeCycledSelected.id,
-      name: 'Notificación del estado selected',
+      name: 'Notificación del estado Seleccionada',
       oneTimeNotification: false,
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/update',
-          defaultSubject: 'Cambio de estado',
-          defaultText: 'Tu idea %title cambio al estado: "selected"',
-          defaultEmailText: notificationsLifeCycle('selected')
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Enhorabuena, tu idea %title está seleccionada',
+            defaultText: 'Tu idea %title ha cambiado al estado: "Seleccionada"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Tu idea "%title" ha pasado de "%secondTitle" a "seleccionada"',
+              body: `¡Enhorabuena! Los expertos de la categoría han seleccionado tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> para que el Comité o los Sponsors valoren su implantación. Tu idea podrá seguir recibiendo nuevos votos y comentarios. Pero a partir de este momento no podrás editarla y no se podrá construir sobre ella.`,
+              textUrl: "Quiero ver mi idea",
+              url: "%server/ideas/%id/view"
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Congratulations, your idea %title has been selected',
+            defaultText: 'Your idea %title has changed to the state: "Selected"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Your idea "%title" has moved from "%secondTitle" to "selected"',
+              body: `Congratulations! The category experts have selected your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> for the Committee or Sponsors to assess its implementation. Your idea can still receive new votes and comments. However, from this moment on, you will not be able to edit it, and no further building on it will be possible.`,
+              textUrl: "I want to see my idea",
+              url: "%server/ideas/%id/view"
+            })
+          }
+        ]
       }
     }
   });
 
   const lifeCycledImprove = await prisma.lifeCycle.create({
     data: {
-      name: 'to improve',
+      name: 'Necesita mejorar',
       order: 2,
       edit: true,
       comment: true,
@@ -356,27 +397,46 @@ async function main() {
   const notificationLifeCycleImprove = await prisma.notification.create({
     data: {
       code: lifeCycledImprove.id,
-      name: 'Notificación del estado to improve',
+      name: 'Notificación del estado Necesita mejorar',
       oneTimeNotification: false,
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/update',
-          defaultSubject: 'Cambio de estado',
-          defaultText: 'Tu idea %title cambio al estado: "to improve"',
-          defaultEmailText: notificationsLifeCycle('to improve')
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Tu idea %title ha cambiado al estado: "Necesita mejorar"',
+            defaultText: 'Tu idea %title ha cambiado al estado: <b>"Necesita mejorar"</b>',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Tu idea "%title" ha pasado de "%secondTitle" a "Necesita mejorar"',
+              body: `¡Enhorabuena! Los expertos de la categoría consideran que tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> es prometedora y por tanto, ideas4all ya se está fijando en ella de manera especial. Sin embargo, para que pueda seguir avanzando hasta su implantación es necesario que la refines un poco más. Cualquier minuto que dediques a mejorarla merece la pena y por eso te animamos a que lo hagas. Mientras tanto, podrá seguir recibiendo nuevos votos y comentarios.`,
+              textUrl: "Quiero ver mi idea",
+              url: "%server/ideas/%id/view"
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Your idea %title has changed to the state: "to Improve"',
+            defaultText: 'Your idea %title has changed to the state: <b>"to Improve"</b>',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Your idea "%title" has moved from "%secondTitle" to "to Improve"',
+              body: `Congratulations! The category experts believe your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> holds promise and thus, ideas4all is now paying special attention to it. However, for it to progress further towards implementation, it needs some refinement. Any time you spend improving it is worthwhile, and we encourage you to do so. In the meantime, it will continue to receive new votes and comments.`,
+              textUrl: "I want to see my idea",
+              url: "%server/ideas/%id/view"
+            })
+          }
+        ]
       }
     }
   });
 
   const lifeCycledPlanned = await prisma.lifeCycle.create({
     data: {
-      name: 'planned',
+      name: 'Planificada',
       order: 3,
       edit: false,
       comment: true,
-      contribute: true,
+      contribute: false,
       vote: true,
       LifeCycleGroup: {
         connect: {
@@ -389,27 +449,46 @@ async function main() {
   const notificationLifeCyclePlanned = await prisma.notification.create({
     data: {
       code: lifeCycledPlanned.id,
-      name: 'Notificación del estado planned',
+      name: 'Notificación del estado Planificada',
       oneTimeNotification: false,
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/update',
-          defaultSubject: 'Cambio de estado',
-          defaultText: 'Tu idea %title cambio al estado: "planned"',
-          defaultEmailText: notificationsLifeCycle('planned')
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Tu idea ha cambiado al estado: Planificada',
+            defaultText: 'Tu idea %title ha cambiado al estado: "Planificada"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Tu idea "%title" ha pasado de "%secondTitle" a "Planificada"',
+              body: `¡Enhorabuena! El Comité o los Sponsors han decidido planificar tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> para su implantación. A partir de este momento no podrás editarla ni se podrá construir sobre ella. Pero sí podrá seguir recibiendo nuevos votos y comentarios.`,
+              textUrl: "Quiero ver mi idea",
+              url: "%server/ideas/%id/view"
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Your idea has changed to the state: Planned',
+            defaultText: 'Your idea %title has changed to the state: "Planned"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Your idea "%title" has moved from "%secondTitle" to "Planned"',
+              body: `Congratulations! The Committee or Sponsors have decided to plan your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> for implementation. From this point on, you will not be able to edit it nor will it be possible to build upon it. However, it will still be able to receive new votes and comments.`,
+              textUrl: "I want to see my idea",
+              url: "%server/ideas/%id/view"
+            })
+          }
+        ]
       }
     }
   });
 
   const lifeCycledImplanted = await prisma.lifeCycle.create({
     data: {
-      name: 'implanted',
-      edit: true,
-      comment: true,
-      contribute: true,
-      vote: true,
+      name: 'Implantada',
+      edit: false,
+      comment: false,
+      contribute: false,
+      vote: false,
       order: 4,
       LifeCycleGroup: {
         connect: {
@@ -422,23 +501,42 @@ async function main() {
   const notificationLifeCycleImplanted = await prisma.notification.create({
     data: {
       code: lifeCycledImplanted.id,
-      name: 'Notificación del estado implanted',
+      name: 'Notificación del estado Implantada',
       oneTimeNotification: false,
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/update',
-          defaultSubject: 'Cambio de estado',
-          defaultText: 'Tu idea %title cambio al estado: "implanted"',
-          defaultEmailText: notificationsLifeCycle('implanted')
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Enhorabuena, tu idea está Implantada',
+            defaultText: 'Enhorabuena, tu idea %title ha cambiado al estado: "Implantada"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Tu idea "%title" ha pasado de "%secondTitle" a "Implantada"',
+              body: `¡Enhorabuena Innovador! Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido implantada con éxito. Para evitar que sea modificada ya no podrás editarla. Tampoco se podrá construir sobre ella ni podrá seguir recibiendo nuevos votos ni comentarios.`,
+              textUrl: "Quiero ver mi idea",
+              url: "%server/ideas/%id/view"
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Congratulations, your idea is now Implemented',
+            defaultText: 'Congratulations, your idea %title has changed to the state: "Implemented"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Your idea "%title" has moved from "%secondTitle" to "Implemented"',
+              body: `Congratulations Innovator! Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been successfully implemented. To prevent any modifications, you will no longer be able to edit it. It also cannot be built upon further, nor will it continue to receive new votes or comments.`,
+              textUrl: "I want to see my idea",
+              url: "%server/ideas/%id/view"
+            })
+          }
+        ]
       }
     }
   });
 
   const lifeCycledArchived = await prisma.lifeCycle.create({
     data: {
-      name: 'archived',
+      name: 'Archivada',
       edit: true,
       comment: true,
       contribute: true,
@@ -455,23 +553,42 @@ async function main() {
   const notificationLifeCycleArchived = await prisma.notification.create({
     data: {
       code: lifeCycledArchived.id,
-      name: 'Notificación del estado archived',
+      name: 'Notificación del estado Archivada',
       oneTimeNotification: false,
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/update',
-          defaultSubject: 'Cambio de estado',
-          defaultText: 'Tu idea %title cambio al estado: "archived"',
-          defaultEmailText: notificationsLifeCycle('archived')
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Tu idea ha cambiado al estado Archivada',
+            defaultText: 'Tu idea %title ha cambiado al estado: "Archivada"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Tu idea "%title" ha pasado de "%secondTitle" a "Archivada"',
+              body: `Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido archivada. Revisa los comentarios para conocer el motivo por el que ha sido archivada, si no está indicado puedes preguntar al experto de la categoría.`,
+              textUrl: "Quiero ver mi idea",
+              url: "%server/ideas/%id/view"
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Your idea has changed to the state Archived',
+            defaultText: 'Your idea %title has changed to the state: "Archived"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Your idea "%title" has moved from "%secondTitle" to "Archived"',
+              body: `Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been archived. Check the comments to understand why it was archived, or you can ask the category expert if it's not specified.`,
+              textUrl: "I want to see my idea",
+              url: "%server/ideas/%id/view"
+            })
+          }
+        ]
       }
     }
   });
 
   const lifeCycledFuture = await prisma.lifeCycle.create({
     data: {
-      name: 'to future',
+      name: 'A futuro',
       edit: true,
       comment: true,
       contribute: true,
@@ -488,16 +605,35 @@ async function main() {
   const notificationLifeCycleFuture = await prisma.notification.create({
     data: {
       code: lifeCycledFuture.id,
-      name: 'Notificación del estado Future',
+      name: 'Notificación del estado A futuro',
       oneTimeNotification: false,
       info: {
-        create: {
-          languageId: languageTestEs.id,
-          defaultLink: '/ideas/%id/update',
-          defaultSubject: 'Cambio de estado',
-          defaultText: 'Tu idea %title cambio al estado: "Future"',
-          defaultEmailText: notificationsLifeCycle('Future')
-        }
+        create: [
+          {
+            languageId: languageTestEs.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Tu idea ha cambiado al estado: A futuro',
+            defaultText: 'Tu idea %title ha cambiado al estado: "A futuro"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Tu idea "%title" ha pasado de "%secondTitle" a "A futuro"',
+              body: `Aunque tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido clasificada de interés para la compañía, no es posible llevarla a la práctica en este momento. Sin embargo, la dejamos almacenada en este estado para poder retomarla cuando se den las condiciones apropiadas. Mientras tanto, podrá seguir recibiendo votos y comentarios. Otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento`,
+              textUrl: "Quiero ver mi idea",
+              url: "%server/ideas/%id/view"
+            })
+          },
+          {
+            languageId: languageTest.id,
+            defaultLink: '/ideas/%id/view',
+            defaultSubject: 'Your idea has changed to the state: For the Future',
+            defaultText: 'Your idea %title has changed to the state: "For the Future"',
+            defaultEmailText: notificationsLifeCycle({
+              title: 'Your idea "%title" has moved from "%secondTitle" to "For the Future"',
+              body: `While your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been classified as of interest to the company, it cannot be implemented at this moment. However, we are keeping it stored in this state so we can revisit it when conditions are right. In the meantime, it will continue to receive votes and comments. Other users can build on it, and you can edit it at any time`,
+              textUrl: "I want to see my idea",
+              url: "%server/ideas/%id/view"
+            })
+          }
+        ]
       }
     }
   });
@@ -526,7 +662,7 @@ async function main() {
 
   const ideaTest = await prisma.idea.create({
     data: {
-      description:"Hide when guests come over lick arm hair for throw down all the stuff in the kitchen pooping rainbow while flying in a toasted bread costume in space. Claw your carpet in places everyone can see - why hide my amazing artistic clawing skills?. Lick the curtain just to be annoying flex claws on the human's belly and purr like a lawnmower but have secret plans why dog in house? i'm the sole ruler of this home and its inhabitants smelly, stupid dogs, inferior furballs time for night-hunt, human freakout and growl at dogs in my sleep mouse hell is other people. Destroy dog chase little red dot someday it will be mine! eat all the power cords so lick human with sandpaper tongue munch on tasty moths vommit food and eat it again small kitty warm kitty little balls of fur. Funny little cat chirrup noise shaking upright tail when standing next to you eat half my food and ask for more. Bleghbleghvomit my furball really tie the room together run at 3am eat a rug and furry furry hairs everywhere oh no human coming lie on counter don't get off counter but howl on top of tall thing. Fish i must find my red catnip fishy fish tuxedo cats always looking dapper look at dog hiiiiiisssss yet jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans. What the heck just happened, something feels fishy good morning sunshine hunt anything that moves, but if it fits, i sits i vomit in the bed in the middle of the night, and ask for petting stinky cat. Stuff and things lick arm hair. Kitty run to human with blood on mouth from frenzied attack on poor innocent mouse, don't i look cute? love to play with owner's hair tie yet hopped up on catnip, climb leg. Spill litter box, scratch at owner, destroy all furniture, especially couch. Nyan nyan goes the cat, scraaaaape scraaaape goes the walls when the cat murders them with its claws annoy the old grumpy cat, start a fight and then retreat to wash when i lose sleep on my human's head and find a way to fit in tiny box and leave hair everywhere. Lick master's hand at first then bite because im moody ptracy, so milk the cow try to hold own back foot to clean it but foot reflexively kicks you in face, go into a rage and bite own foot, hard meow meow pee in shoe, or roll over and sun my belly yet my water bowl is clean and freshly replenished, so i'll drink from the toilet. I show my fluffy belly but it's a trap! if you pet it i will tear up your hand sleeping in the box give me some of your food give me some of your food give me some of your food meh, i don't want it missing until dinner time.",
+      description: "Hide when guests come over lick arm hair for throw down all the stuff in the kitchen pooping rainbow while flying in a toasted bread costume in space. Claw your carpet in places everyone can see - why hide my amazing artistic clawing skills?. Lick the curtain just to be annoying flex claws on the human's belly and purr like a lawnmower but have secret plans why dog in house? i'm the sole ruler of this home and its inhabitants smelly, stupid dogs, inferior furballs time for night-hunt, human freakout and growl at dogs in my sleep mouse hell is other people. Destroy dog chase little red dot someday it will be mine! eat all the power cords so lick human with sandpaper tongue munch on tasty moths vommit food and eat it again small kitty warm kitty little balls of fur. Funny little cat chirrup noise shaking upright tail when standing next to you eat half my food and ask for more. Bleghbleghvomit my furball really tie the room together run at 3am eat a rug and furry furry hairs everywhere oh no human coming lie on counter don't get off counter but howl on top of tall thing. Fish i must find my red catnip fishy fish tuxedo cats always looking dapper look at dog hiiiiiisssss yet jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans. What the heck just happened, something feels fishy good morning sunshine hunt anything that moves, but if it fits, i sits i vomit in the bed in the middle of the night, and ask for petting stinky cat. Stuff and things lick arm hair. Kitty run to human with blood on mouth from frenzied attack on poor innocent mouse, don't i look cute? love to play with owner's hair tie yet hopped up on catnip, climb leg. Spill litter box, scratch at owner, destroy all furniture, especially couch. Nyan nyan goes the cat, scraaaaape scraaaape goes the walls when the cat murders them with its claws annoy the old grumpy cat, start a fight and then retreat to wash when i lose sleep on my human's head and find a way to fit in tiny box and leave hair everywhere. Lick master's hand at first then bite because im moody ptracy, so milk the cow try to hold own back foot to clean it but foot reflexively kicks you in face, go into a rage and bite own foot, hard meow meow pee in shoe, or roll over and sun my belly yet my water bowl is clean and freshly replenished, so i'll drink from the toilet. I show my fluffy belly but it's a trap! if you pet it i will tear up your hand sleeping in the box give me some of your food give me some of your food give me some of your food meh, i don't want it missing until dinner time.",
       title: 'Idea Test',
       createdById: userUser.id,
       updatedById: userUser.id,
@@ -548,7 +684,7 @@ async function main() {
 
   const ideaConcurso = await prisma.idea.create({
     data: {
-      description: 'test Idea In contest',
+      description: 'test Idea!!!! contest',
       title: 'Idea Concurso',
       createdById: adminUser.id,
       updatedById: adminUser.id,
@@ -640,49 +776,10 @@ async function main() {
     }
   });
 
+
   const coutriesAll = await prisma.countries.createMany({
-    data: [
-      {
-        name: 'Afghanistan',
-        code: 'AF'
-      },
-      {
-        name: 'Albania',
-        code: 'AL'
-      },
-      {
-        name: 'Algeria',
-        code: 'DZ'
-      },
-      {
-        name: 'Andorra',
-        code: 'AD'
-      },
-      {
-        name: 'Angola',
-        code: 'AO'
-      },
-      {
-        name: 'Antigua and Barbuda',
-        code: 'AG'
-      },
-      {
-        name: 'Argentina',
-        code: 'AR'
-      },
-      {
-        name: 'El Salvador',
-        code: 'SV'
-      },
-      {
-        name: 'España',
-        code: 'ES'
-      },
-      {
-        name: 'Portugal',
-        code: 'PO'
-      }
-    ]
+   data: countries,
+   skipDuplicates: true
   });
 
   await prisma.$transaction(async (tx) => {
@@ -855,65 +952,75 @@ async function main() {
   `;
     return emailContent;
   }
-
-  function notificationsLifeCycle(name: string) {
-    const email = `
-  <table style="max-width: 600px; margin: 0 auto; background-color: #e5e5e5; padding: 28px;">
-  <tr> 
-    <td style="text-align: center; padding: 20px;"> 
-      <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;">
-    </td> 
-  </tr> 
-  <tr>
-    <td style="padding: 20px;">
-      <h2 style="font-weight: bold; margin-bottom: 0.5em;">¡Hola %user!</h2>
-      <h3>Tu idea "%title" ha pasado de "%secondTitle" a "${name}"</h3>
-    </td>
-  </tr>    
-  <tr>
-    <td style="padding: 20px;">
-      <div style="display: flex;">
-        <div style="margin-right: 20px;">
-          <img src="%icon" alt="logo del estado" style="max-width: 150px;">
-        </div>
-        <div style="flex: 1;">
-          <p>
-            ¡Enhorabuena! Los expertos de la categoría consideran que tu
-            idea "%title" es prometedora y por tanto, ideas4all ya se está
-            fijando en ella de manera especial. Sin embargo, para que
-            pueda seguir avanzando hasta su implantación es necesario
-            que la refines un poco más. Cualquier minuto que dediques a
-            mejorarla merece la pena y por eso te animamos a que lo
-            hagas. Mientras tanto, podrá seguir recibiendo nuevos votos y
-            comentarios.
-          </p>
-        </div>
+  //Tu idea "%title" ha pasado de "%secondTitle" a "${name}"
+  function notificationsLifeCycle({
+    title,
+    body,
+    noComment,
+    url,
+    textUrl
+  }: {
+    title: string;
+    url: string;
+    textUrl: string;
+    body: string;
+    noComment?: boolean;
+  }) {
+    // Parte inicial del correo
+    let email = `
+<table style="max-width: 600px; margin: 0 auto; background-color: #e5e5e5; padding: 28px;">
+<tr> 
+  <td style="text-align: center; padding: 20px;"> 
+    <img src="https://storage.googleapis.com/universe-2024/acronimo_nombre3l.png?GoogleAccessId=universe%40universe-414808.iam.gserviceaccount.com&Expires=1744197421&Signature=ZrbtVeaenCGEoaDXyyARII03cc5uF4Ax%2BPUKuEJbMzAAl6maAuQ3UIkHx6r3sgAtQch3w4%2FfoL3llb7ZWuSSI8MtLTWRV5UtuXlYoVFf6WRabojFFnchRV%2BCrWHBrirKBIQJU8f3ntZ7c7yQNapzgTCRP1lLAOnXtqcuVYIpmpVIhUoPDg3ZeR0yLx%2F7cMfldJNcGVRvsrpafqmoJ2HK0wyWM8b%2BI2pFCVYHVJ2%2FKFfDPaQtf4dOVJwPYIbp8sjByvcAz2qiZDuydlUlC9DazMmvm1rJklD8AC7GqtjKPJS3fZqCSQZ3HcGgaOZ2EVAvxy8sf2aWC%2FXFQULIPyrDrA%3D%3D" alt="logo de Comunidad de Innovación" style="max-width: 150px;">
+  </td> 
+</tr> 
+<tr>
+  <td style="padding: 20px;">
+    <h2 style="font-weight: bold; margin-bottom: 0.5em;color: #2A2465;">¡Hola %user!</h2>
+    <h3>${title}</h3>
+  </td>
+</tr>    
+<tr>
+  <td style="padding: 20px;">
+    <div style="display: flex;">
+      <div style="margin-right: 20px;">
+        <img src="%icon" alt="logo del estado" style="max-width: 150px;">
       </div>
-    </td>
-  </tr>     
-  <tr>
-    <td style="padding: 20px;">
-      <b>Comentario de experto:</b>
-      <p>
-        %comment
-      </p>
-    </td>
-  </tr>   
-  <tr>
-    <td style="text-align: center; padding: 20px;">
-      <a href="%server/ideas/%id/update" style="display: inline-block; background-color: #e7572c; color: #fff; padding: 10px 20px; text-decoration: none;">Quiero editar mi idea</a>
-    </td>       
-  </tr>
+      <div style="flex: 1;">
+        <p>${body}</p>
+      </div>
+    </div>
+  </td>
+</tr>`;
+
+    // Condición para añadir comentario solo si noComment no es true
+    if (!noComment) {
+      email += `
+<tr>
+  <td style="padding: 20px;">
+    <b>Comentario de experto:</b>
+    <p>%comment</p>
+  </td>
+</tr>`;
+    }
+
+    // Parte final del correo
+    email += `
+<tr>
+  <td style="text-align: center; padding: 20px;">
+    <a href="${url}" style="display: inline-block; background-color: #2A2465; color: #fff; padding: 10px 20px; text-decoration: none;">${textUrl}</a>
+  </td>       
+</tr>
 </table>
 
-<table style="max-width: 600px; margin: 0 auto; background-color: #fff; padding: 20px; margin-top: 20px;">
-  <tr> 
-    <td>             
-      <img src="https://www.ideas4allinnovation.es/wp-content/uploads/2023/09/cropped-Logo-ideas4all-Innovation-2048x562.png" alt="logo de Comunidad de Innovación" style="max-width: 150px;">            
-    </td>         
-  </tr>     
+<table style="max-width: 600px; margin: 0 auto; padding: 20px; margin-top: 20px;">
+<tr> 
+  <td>             
+    <img src="https://storage.googleapis.com/universe-2024/acronimo_nombre3l.png?GoogleAccessId=universe%40universe-414808.iam.gserviceaccount.com&Expires=1744197421&Signature=ZrbtVeaenCGEoaDXyyARII03cc5uF4Ax%2BPUKuEJbMzAAl6maAuQ3UIkHx6r3sgAtQch3w4%2FfoL3llb7ZWuSSI8MtLTWRV5UtuXlYoVFf6WRabojFFnchRV%2BCrWHBrirKBIQJU8f3ntZ7c7yQNapzgTCRP1lLAOnXtqcuVYIpmpVIhUoPDg3ZeR0yLx%2F7cMfldJNcGVRvsrpafqmoJ2HK0wyWM8b%2BI2pFCVYHVJ2%2FKFfDPaQtf4dOVJwPYIbp8sjByvcAz2qiZDuydlUlC9DazMmvm1rJklD8AC7GqtjKPJS3fZqCSQZ3HcGgaOZ2EVAvxy8sf2aWC%2FXFQULIPyrDrA%3D%3D" alt="logo de Comunidad de Innovación" style="max-width: 150px;">            
+  </td>         
+</tr>     
 </table>
-  `;
+`;
     return email;
   }
 
@@ -1269,41 +1376,6 @@ async function main() {
               title: 'An Expert Has Marked Your Idea as Duplicate',
               body: `<p>An expert in the community has marked your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> as a duplicate of another idea shared by another user. The main idea is this: <a href="%server/ideas/%secondid/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%secondTitle</a>. Often several people have the same idea, known as parallel creativity. In this case, your idea will not be deleted but will be displayed to the community as a duplicate of the main idea.</p>`,
               textUrl: 'Visit Your Idea',
-              url: '%server/ideas/%id/view'
-            })
-          }
-        ]
-      }
-    }
-  });
-  const CreateIdea = await prisma.notification.create({
-    data: {
-      name: 'Gracias por tu idea',
-      oneTimeNotification: false,
-      code: 'CreateIdea',
-      info: {
-        create: [
-          {
-            languageId: languageTestEs.id,
-            defaultLink: '/ideas/%id/view',
-            defaultSubject: 'Gracias por tu idea',
-            defaultText: 'Gracias por tu idea %title',
-            defaultEmailText: generateEmailContent({
-              title: '¡Gracias por tu idea %title!',
-              body: `<p>Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.</p>`,
-              textUrl: 'Quiero ver mi idea',
-              url: '%server/ideas/%id/view'
-            })
-          },
-          {
-            languageId: languageTest.id,
-            defaultLink: '/ideas/%id/view',
-            defaultSubject: 'Thank You for Your Idea',
-            defaultText: 'Thank you for your idea %title',
-            defaultEmailText: generateEmailContent({
-              title: 'Thank You for Your Idea %title!',
-              body: `<p>Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been successfully received and will soon be evaluated by the category expert. In the meantime, your idea will be displayed in all general listings, can receive new votes and comments, other users can build upon it, and you can edit it at any time to improve it.</p>`,
-              textUrl: 'View My Idea',
               url: '%server/ideas/%id/view'
             })
           }
