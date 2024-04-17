@@ -7,7 +7,7 @@ import { type IdentityProvider } from "saml2-js";
 export default async (req: NextApiRequest, res: NextApiResponse) => {
     if (req.method === "POST") {
         try {
-            const response = await fetch("http://localhost:3000/api/auth/csrf");
+            const response = await fetch("https://ideasestrategia.uc3m.es/api/auth/csrf");
             if (!response.ok) {
                 throw new Error('Respuesta de red no fue ok.');
             }
