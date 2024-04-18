@@ -50,7 +50,7 @@ export async function createUserUc3mWithSSO(samlUser: samlUser) {
                             },
                             {
                                 value: samlUser.attributes.campus?.[0] ?? 'error',
-                                userExtraFieldId: 'clv5avx0u0000jl0fw3kmhuw6'
+                                userExtraFieldId: 'clv5flvyj0000mk0frvp8xdag'
                             }
                         ]
                     }
