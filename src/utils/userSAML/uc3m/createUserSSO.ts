@@ -6,12 +6,15 @@ export type samlUser = {
         nombre?: string[];
         ePA?: string[];
         apellidos?: string[];
+        campus?: string[];
     }
 }
 
 
 export async function createUserUc3mWithSSO(samlUser: samlUser) {
     try {
+       // if (!samlUser.attributes.mail_uc3m[0]) return null
+
         let userFound = await prisma.user.findUnique({
             where: {
                 email: samlUser.attributes.mail_uc3m[0]
@@ -24,7 +27,7 @@ export async function createUserUc3mWithSSO(samlUser: samlUser) {
         if (!userFound) {
             userFound = await prisma.user.create({
                 data: {
-                    email: samlUser.attributes.mail_uc3m[0],
+                    email: samlUser.attributes.mail_uc3m[0] ?? 'test@gmail.com',
                     name: samlUser.attributes.apellidos?.[0],
                     confirmed: true,
                     emailVerified: new Date(),
@@ -40,10 +43,16 @@ export async function createUserUc3mWithSSO(samlUser: samlUser) {
                         }
                     },
                     valueExtraFields: {
-                        create: {
-                            value: samlUser.attributes.ePA?.[0] ?? 'error',
-                            userExtraFieldId: 'clv4igcal0000js0foylhlnos',
-                        }
+                        create: [
+                            {
+                                value: samlUser.attributes.ePA?.[0] ?? 'error',
+                                userExtraFieldId: 'clv4igcal0000js0foylhlnos'
+                            },
+                            {
+                                value: samlUser.attributes.campus?.[0] ?? 'error',
+                                userExtraFieldId: 'clv5avx0u0000jl0fw3kmhuw6'
+                            }
+                        ]
                     }
                 },
                 include: {

@@ -141,8 +141,6 @@ export const authOptions: NextAuthOptions = {
     
         try {
           const { user } = await postAssert(identityProvider, samlBody) as { user: samlUser};
-          
-          console.log(user);
 
           const userFound = await createUserUc3mWithSSO(user)
 
