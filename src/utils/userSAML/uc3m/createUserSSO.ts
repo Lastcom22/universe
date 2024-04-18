@@ -2,7 +2,7 @@ import { prisma } from "@/server/db";
 
 export type samlUser = {
     attributes: {
-        mail_uc3m?: string[];
+        mail_uc3m: string[];
         nombre?: string[];
         ePA?: string[];
         apellidos?: string[];
@@ -13,11 +13,12 @@ export type samlUser = {
 
 export async function createUserUc3mWithSSO(samlUser: samlUser) {
     try {
-       // if (!samlUser.attributes.mail_uc3m[0]) return null
+
+        if (!samlUser.attributes.mail_uc3m[0]) return null
 
         let userFound = await prisma.user.findFirst({
             where: {
-                email: samlUser.attributes.mail_uc3m?.[0] ?? ''
+                email: samlUser.attributes.mail_uc3m[0]
             },
             include: {
                 role: true
@@ -27,7 +28,7 @@ export async function createUserUc3mWithSSO(samlUser: samlUser) {
         if (!userFound) {
             userFound = await prisma.user.create({
                 data: {
-                    email: samlUser.attributes.mail_uc3m?.[0] ?? 'test@gmail.com',
+                    email: samlUser.attributes.mail_uc3m[0],
                     name: samlUser.attributes.apellidos?.[0],
                     confirmed: true,
                     emailVerified: new Date(),
