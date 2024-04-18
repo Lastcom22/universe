@@ -14,7 +14,7 @@ import { type Role } from '@prisma/client';
 import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
-import { identityProvider } from '@/utils/identityProvider'
+import { identityProvider } from '@/utils/identityProvider';
 import { serviceProvider } from "@/utils/serviceProvider";
 import { type IdentityProvider } from 'saml2-js';
 import { createUserUc3mWithSSO, type samlUser } from '@/utils/userSAML/uc3m/createUserSSO';
@@ -142,6 +142,7 @@ export const authOptions: NextAuthOptions = {
         try {
           const { user } = await postAssert(identityProvider, samlBody) as { user: samlUser};
           
+          console.log(user);
 
           const userFound = await createUserUc3mWithSSO(user)
 
