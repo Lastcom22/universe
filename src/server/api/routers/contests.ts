@@ -54,6 +54,7 @@ export const contestRouter = createTRPCRouter({
       return ctx.prisma.contest
         .findMany({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
+          orderBy: { startDate: 'desc' },
           include: {
             contestInfo: true,
             ideas: {
@@ -184,9 +185,9 @@ export const contestRouter = createTRPCRouter({
       include: {
         ideas: {
           where: {
-           idea: {
-            active: true
-           }
+            idea: {
+              active: true
+            }
           }
         }
       }

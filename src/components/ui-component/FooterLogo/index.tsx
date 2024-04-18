@@ -3,14 +3,15 @@ import Image from 'next/image';
 
 const footerLogo = env.NEXT_PUBLIC_LOGO_FOOTER;
 const footerSecondary = env.NEXT_PUBLIC_LOGO_FOOTER_SECONDARY;
+const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
 const FooterLogo = () => {
   if (!footerLogo) return <></>;
   const small = footerLogo.includes('rtve');
   return (
-    <div className={`flex items-center justify-center  ${footerSecondary ? 'w-72' : ''}`}>
+    <div className={`flex items-center justify-center ${isUc3m ? 'w-[400px]' : ''} ${footerSecondary ? 'w-72' : ''}`}>
       <div className={`${small ? 'mx-auto w-1/2' : ''} `}>
-        <Image src={footerLogo} alt="ideas4all" width={180} height={102} priority className="object-cover" />
+        <Image src={footerLogo} alt="ideas4all" width={900} height={900} priority className={`object-cover ${isUc3m ? ' h-7 w-96' : ''}`} />
       </div>
       {footerSecondary && (
         <div className={`${small ? 'mx-auto w-1/2' : ''} `}>
