@@ -15,7 +15,7 @@ export async function createUserUc3mWithSSO(samlUser: samlUser) {
     try {
        // if (!samlUser.attributes.mail_uc3m[0]) return null
 
-        let userFound = await prisma.user.findUnique({
+        let userFound = await prisma.user.findFirst({
             where: {
                 email: samlUser.attributes.mail_uc3m[0]
             },
