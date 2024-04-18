@@ -190,7 +190,7 @@ const UpdateNotification = ({
           <div className="pb-10">
             <h2>
               {notification?.code}
-              <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={t('active')} />
+              <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={active ? t('active') : t('deactivated')} />
             </h2>
           </div>
           <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
