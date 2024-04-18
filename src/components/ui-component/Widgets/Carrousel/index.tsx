@@ -57,8 +57,8 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
         modules={[Pagination, Navigation, A11y, Autoplay]}
         style={{
           height: '400px',
-          '--swiper-navigation-color': env.NEXT_PUBLIC_SECONDARY,
-          '--swiper-pagination-color': env.NEXT_PUBLIC_SECONDARY
+          '--swiper-navigation-color': '#f2f1f1',
+          '--swiper-pagination-color': '#f2f1f1'
         } as React.CSSProperties}
       >
         {data?.map((carr) => {
@@ -71,7 +71,8 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
                   carr.textAlign === 'TEXT_LEFT' ? 'start' : carr.textAlign === 'TEXT_RIGHT' ? 'end' : 'center'
                 }`}
                 style={{
-                  background: carr.image ? `url(${carr.image}) center/cover no-repeat` : env.NEXT_PUBLIC_TERTIARY
+                  background: carr.image ? `url(${carr.image}) no-repeat` : env.NEXT_PUBLIC_TERTIARY,
+                  backgroundSize: '100% 95%'
                 }}
               >
                 <div>
