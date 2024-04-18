@@ -1666,7 +1666,9 @@
     "notifications-title": "Your Notifications"
   },
   "Notification": {
-    "active": "Active",
+    "active": "Activated",
+    "deactivated": "Deactivated",
+    "status": "Status",
     "save": "Save",
     "edit": "Edit",
     "create_notification": "Create Notification",

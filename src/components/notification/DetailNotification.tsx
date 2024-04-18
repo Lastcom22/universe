@@ -30,24 +30,27 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
     <div className="w-full">
       <div className="py-8">
         <h1 className="relative mb-2 text-2xl font-semibold">
-          {notification?.name}{' '}
+          {notification?.name}
           <FontAwesomeIcon
-            title={t('active')}
+            title={notification?.active ? t('active') : t('deactivated')}
             icon={notification?.active ? (faCheckSquare as IconProp) : (faTimesRectangle as IconProp)}
             size="xs"
-            className="absolute right-0 top-0 mb-1 pl-4 text-green-500"
+            className={`absolute right-0 top-0 mb-1 pl-4 ${notification?.active ? 'text-green-500' : 'text-red-500'} `}
           />
         </h1>
         <p className="mb-5">
           <b>{t('code.title')}: </b>
           {notification?.code}
         </p>
+        <p className="mb-5 flex">
+          <b className='mr-1'>{t('status')}:  </b>
+          {notification?.active ? <p className="text-green-500">{t('active')}</p> : <p className="text-red-500">{t('deactivated')}</p>}
+        </p>
       </div>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         {!isAllowed && <NotAuthorized />}
         {isAllowed && (
           <>
-
             {notification?.info.map((x) => {
               return (
                 <div className="mb-4 mt-9 rounded-lg border p-4 shadow-lg" key={x.id}>
@@ -60,14 +63,13 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
                     <b>{t('link.title')}: </b>
                     {x.defaultLink}
                   </p>
-                  {
-                    notification?.code === 'NoticePriorToStartContest' || notification?.code === 'AdvanceNoticeAtTheEndOfTheContest' && (
+                  {notification?.code === 'NoticePriorToStartContest' ||
+                    (notification?.code === 'AdvanceNoticeAtTheEndOfTheContest' && (
                       <p className="mb-2">
-                      <b>{t('diffTime.title')}: </b>
-                      {notification.timeDifference}
-                    </p>
-                    )
-                  }
+                        <b>{t('diffTime.title')}: </b>
+                        {notification.timeDifference}
+                      </p>
+                    ))}
                   <p className="mb-2">
                     <b>{t('text.title')}: </b>
                     <div className="prose">{parse(x.defaultText)}</div>
@@ -91,8 +93,6 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
           </>
         )}
       </div>
-
-
     </div>
   );
 };

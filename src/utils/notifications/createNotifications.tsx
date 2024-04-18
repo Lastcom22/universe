@@ -322,7 +322,7 @@ const createNotification = async ({
  
   if (idNotification) {
     const notification = await tx.notification.findFirst({
-      where: { id: idNotification },
+      where: { id: idNotification, active: true },
       include: { info: true }
     });
 
@@ -350,7 +350,7 @@ const createNotification = async ({
   }
   const returnValue = notificationCodes.map(async (code) => {
     const notification = await tx.notification.findFirst({
-      where: { code: code, oneTimeNotification: false },
+      where: { code: code, oneTimeNotification: false, active: true },
       include: { info: true }
     });
     
