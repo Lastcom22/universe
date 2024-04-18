@@ -3,7 +3,6 @@ import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
-import { RoleName } from '@prisma/client';
 import createNotification from '@/utils/notifications/createNotifications';
 import { comparePasswords, generateSalt, hashPassword } from '@/utils/passwordHash/passwordUtils';
 import { generateUniqueToken } from '@/utils/tokens/generateUniqueToken';
@@ -309,7 +308,6 @@ export const usersRouter = createTRPCRouter({
       const salt = generateSalt();
 
       const hashedPassword = hashPassword(input.password, salt);
-      const roleUser = await ctx.prisma.role.findFirst({ where: { name: RoleName.USER } });
 
       const createUser = async (cityId: string) => {
         const newUser = await ctx.prisma.user.create({
@@ -318,7 +316,11 @@ export const usersRouter = createTRPCRouter({
             password: hashedPassword,
             salt: salt,
             name: input.userName,
-            roleId: roleUser?.id,
+            role: {
+              connect: {
+                name: 'USER'
+              }
+            },
             isSSO: false,
             details: {
               create: {
