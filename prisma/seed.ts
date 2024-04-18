@@ -1967,7 +1967,7 @@ async function main() {
     data: {
       name: 'Cambio de contraseña',
       oneTimeNotification: false,
-      code: 'InvitationToCo-create',
+      code: 'ChangePasswordToken',
       info: {
         create: [
           {

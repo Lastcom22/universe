@@ -22,7 +22,7 @@ const ListNotification = ({ checkPermission }: WithPermissionProps) => {
 
   return (
     <>
-      {!isAllowed && <NotAuthorized />}
+      {isAllowed === false && <NotAuthorized />}
       {isAllowed && (
         <>
           <div className="justify-first flex w-2/3">
@@ -55,7 +55,7 @@ const ListNotification = ({ checkPermission }: WithPermissionProps) => {
                     }
                   >
                     <ListItemText>
-                    <div style={{ wordBreak: 'break-all' }}> {not.name} ({not.code})</div>
+                    <div style={{ wordBreak: 'break-all' }} className={`${!not.active ? 'text-red-500' : ''}`}> {not.name} ({not.code})</div>
                     </ListItemText>
                   </ListItem>
                 );
