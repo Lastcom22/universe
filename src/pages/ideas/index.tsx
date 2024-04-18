@@ -23,17 +23,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
-  const onlyIdeasIncontes = setting.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
-
-  if (onlyIdeasIncontes) {
-    return {
-      redirect: {
-        permanent: false,
-        destination: '/404'
-      }
-    };
-  }
-
   return {
     props: {
       messages,

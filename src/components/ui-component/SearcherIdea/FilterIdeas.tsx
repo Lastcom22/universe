@@ -20,6 +20,7 @@ import { useSession } from 'next-auth/react';
 import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import { pickColorBasedOnBackground } from '@/utils/color';
+import Loader from '../Loader';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
@@ -232,7 +233,7 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
   };
 
   if (loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
-    return <div>Cargando...</div>;
+    return <Loader />;
   }
   //138 55
 

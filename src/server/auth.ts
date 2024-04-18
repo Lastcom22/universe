@@ -10,13 +10,14 @@ import AzureProvider from 'next-auth/providers/azure-ad';
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
-import { RoleName, type Role } from '@prisma/client';
+import { type Role } from '@prisma/client';
 import { comparePasswords } from '@/utils/passwordHash/passwordUtils';
 import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
-import { identityProvider } from '@/utils/identityProvider'
+import { identityProvider } from '@/utils/identityProvider';
 import { serviceProvider } from "@/utils/serviceProvider";
 import { type IdentityProvider } from 'saml2-js';
+import { createUserUc3mWithSSO, type samlUser } from '@/utils/userSAML/uc3m/createUserSSO';
 
 /**
  * BoxyHQSAMLProvider({
@@ -56,13 +57,6 @@ declare module 'next-auth' {
     //   // ...other properties
     role: Role | null;
   }
-}
-
-interface userssss {
-  email: string;
-  name: string;
-
-
 }
 
 
@@ -146,23 +140,11 @@ export const authOptions: NextAuthOptions = {
           });
     
         try {
-          const { user } = await postAssert(identityProvider, samlBody) as { user: userssss};
-          // Asegurarse de extraer los valores correctamente del array
-          
-          // Devolver un objeto de usuario adecuado para NextAuth
-          const roleUser = await prisma.role.findFirst({ where: { name: RoleName.USER } });
+          const { user } = await postAssert(identityProvider, samlBody) as { user: samlUser};
 
-          const createUser = await prisma.user.create({
-            data: {
-              email: user.email,
-              name:  user.name,
-              roleId: roleUser?.id
-            },include: {
-              role: true
-            }
-          })
+          const userFound = await createUserUc3mWithSSO(user)
 
-          return createUser
+          return userFound
         } catch (error) {
           console.error(error);
           return null;
