@@ -5,8 +5,7 @@ import { z } from 'zod';
  * built with invalid env vars.
  */
 const server = z.object({
-  POSTGRES_PRISMA_URL: z.string().url(),
-  POSTGRES_URL_NON_POOLING: z.string().url(),
+  DATABASE_URL: z.string().url(),
   NODE_ENV: z.enum(['development', 'test', 'production']),
   NEXTAUTH_SECRET: process.env.NODE_ENV === 'production' ? z.string().min(1) : z.string().min(1).optional(),
   SAMLREQUEST_CLIENT: z.string().optional(),
@@ -101,8 +100,7 @@ const processEnv = {
   SSO_SP_KEY: process.env.SSO_SP_KEY,
   SSO_SP_CERT: process.env.SSO_SP_CERT,
 
-  POSTGRES_PRISMA_URL: process.env.POSTGRES_PRISMA_URL,
-  POSTGRES_URL_NON_POOLING: process.env.POSTGRES_URL_NON_POOLING,
+  DATABASE_URL: process.env.DATABASE_URL,
   NODE_ENV: process.env.NODE_ENV,
   NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
   NEXTAUTH_URL: process.env.NEXTAUTH_URL,

@@ -1662,7 +1662,9 @@
     "notifications-title": "Tus Notificaciones"
   },
   "Notification": {
-    "active": "Activa",
+    "active": "Activada",
+    "deactivated": "Desactivada",
+    "status": "Estado",
     "save": "Guardar",
     "edit": "Editar",
     "create_notification": "Create Notification",
@@ -1724,6 +1726,7 @@
     "use_only_once": "Utilizar automaticamente"
   },
   "ListRoomInvitation": {
+    "noUsers": "No hay solicitudes",
     "approve": "Aceptar",
     "reject": "Rechazar",
     "publishedIdeas": "Ideas publicadas: ",

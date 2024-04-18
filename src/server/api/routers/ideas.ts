@@ -911,7 +911,7 @@ export const ideasRouter = createTRPCRouter({
               await createNotification({
                 tx: tx,
                 usersID: [ctx.session.user.id],
-                notificationCodes: ['CreateIdea'],
+                notificationCodes: [initialStatus.id],
                 objectType: 'idea',
                 objectId: ideaCreated.id
               });
