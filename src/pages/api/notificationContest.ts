@@ -2,7 +2,7 @@
 import { prisma } from '@/server/db';
 import createNotification from '@/utils/notifications/createNotifications';
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { startOfDay, addDays } from 'date-fns';
+import { startOfDay, addDays, isFuture } from 'date-fns';
 
 async function sendNotification(notificationCodes: string[], objectId: string, sendingDate: Date | null) {
   console.log(`Sending notification for contest ${objectId}`);
@@ -115,17 +115,24 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const midDate = startOfDay(new Date(startDate.getTime() + (endDate.getTime() - startDate.getTime()) / 2));
       const twoDaysBeforeEnd = addDays(endDate, -(advanceNoticeSetting?.timeDifference ?? 2));
 
-      await sendNotification(['ContestInit'], contest.id, contest.startDate);
-
-      await sendNotification(['InitVotingContest'], contest.id, contest.voteDate);
-
-      await sendNotification(['InitDeliberationInContest'], contest.id, contest.deliberationDate);
-
-      await sendNotification(['DateEndContest'], contest.id, contest.endDate);
-
-      await sendNotification(['HalfOfTheParticipationPhaseContest'], contest.id, midDate);
-
-      await sendNotification(['AdvanceNoticeAtTheEndOfTheContest'], contest.id, twoDaysBeforeEnd);
+      if (isFuture(new Date(contest.startDate))) {
+        await sendNotification(['ContestInit'], contest.id, contest.startDate);
+      }
+      if (contest.voteDate && isFuture(new Date(contest.voteDate))) {
+        await sendNotification(['InitVotingContest'], contest.id, contest.voteDate);
+      }
+      if (contest.deliberationDate && isFuture(new Date(contest.deliberationDate))) {
+        await sendNotification(['InitDeliberationInContest'], contest.id, contest.deliberationDate);
+      }
+      if (isFuture(new Date(contest.endDate))) {
+        await sendNotification(['DateEndContest'], contest.id, contest.endDate);
+      }
+      if (isFuture(new Date(midDate))) {
+        await sendNotification(['HalfOfTheParticipationPhaseContest'], contest.id, midDate);
+      }
+      if (isFuture(new Date(twoDaysBeforeEnd))) {
+        await sendNotification(['AdvanceNoticeAtTheEndOfTheContest'], contest.id, twoDaysBeforeEnd);
+      }
     }
     res.status(200).json({ message: `Notifications sent successfully` });
   } catch (error) {
