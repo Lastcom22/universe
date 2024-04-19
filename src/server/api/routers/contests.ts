@@ -349,9 +349,6 @@ export const contestRouter = createTRPCRouter({
           : contest;
 
       const notificationToStartContest = await ctx.prisma.notification.findFirst({ where: { code: 'NoticePriorToStartContest' } });
-      const AdvanceNoticeAtTheEndOfTheContest = await ctx.prisma.notification.findFirst({
-        where: { code: 'AdvanceNoticeAtTheEndOfTheContest' }
-      });
 
       return ctx.prisma.$transaction(
         async (tx) => {
@@ -370,29 +367,6 @@ export const contestRouter = createTRPCRouter({
               objectType: 'contest'
             });
           }
-
-          //noti 2 dias para que finalize
-          if (AdvanceNoticeAtTheEndOfTheContest) {
-            const twoDayEndDate = new Date(data.endDate);
-            twoDayEndDate.setDate(twoDayEndDate.getDate() - AdvanceNoticeAtTheEndOfTheContest?.timeDifference || 2);
-            await createNotification({
-              tx: tx,
-              notificationCodes: ['AdvanceNoticeAtTheEndOfTheContest'],
-              objectId: contestCreated.id,
-              sendingDate: twoDayEndDate,
-              objectType: 'contest'
-            });
-          }
-
-          //noti fin de contests
-
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['DateEndContest'],
-            objectId: contestCreated.id,
-            sendingDate: data.endDate,
-            objectType: 'contest'
-          });
 
           await createObjectLog({
             tx: tx,
@@ -482,6 +456,52 @@ export const contestRouter = createTRPCRouter({
           objectType: 'Contest',
           userId: ctx.session.user.id
         }).catch((err) => console.log(err));
+
+
+        const notificationToStartContest = await ctx.prisma.notification.findFirst({
+          where: { code: 'NoticePriorToStartContest' }
+        });
+      
+        if (!notificationToStartContest) {
+          console.log("No notification configuration found for 'NoticePriorToStartContest'");
+          return contestUpdated;
+        }
+      
+        const notificationDate = new Date(input.startDate);
+        notificationDate.setDate(notificationDate.getDate() - (notificationToStartContest.timeDifference ?? 2));
+      
+        const notificationsUser = await ctx.prisma.notificationUser.findFirst({
+          where: {
+            notificationId: notificationToStartContest.id,
+            userId: ctx.session.user.id,
+            contestId: id,
+          }
+        });
+        if (notificationsUser && notificationsUser.sent) {
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['NoticePriorToStartContest'],
+            objectId: id,
+            usersID: [ctx.session.user.id],
+            sendingDate: notificationDate,
+            objectType: 'contest'
+          });
+        } else if (notificationsUser) {
+          await ctx.prisma.notificationUser.update({
+            where: { id: notificationsUser.id },
+            data: { sendingDate: notificationDate }
+          });
+        } else {
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['NoticePriorToStartContest'],
+            objectId: id,
+            usersID: [ctx.session.user.id],
+            sendingDate: notificationDate,
+            objectType: 'contest'
+          });
+        }
+        
         return contestUpdated;
       });
     }),

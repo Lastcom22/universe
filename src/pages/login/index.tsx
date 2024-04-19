@@ -64,6 +64,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const tokenHash = context.query.token as string;
+  const skip_sso = context.query.skip_sso === 'true';
 
   if (tokenHash && client === 'universe-rtve') {
     try {
@@ -85,6 +86,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       };
     }
+  }
+
+  if(client === 'universe_uc3m' && !skip_sso){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/api/auth/login/saml'
+      }
+    };
   }
 
   return {
