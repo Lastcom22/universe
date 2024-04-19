@@ -10,6 +10,7 @@ import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
 import { getTokenProps } from '@/utils/loginWithToken/userWithToken';
 import { type User } from '@prisma/client';
+import { getServerAuthSession } from '@/server/auth';
 
 type LoginProps = {
   providers: Provider[];
@@ -64,8 +65,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const tokenHash = context.query.token as string;
+  const skip_sso = context.query.skip_sso === 'true';
+  const userSession = await getServerAuthSession(context);
 
-  if (tokenHash && client === 'universe-rtve') {
+
+  if (tokenHash && client === 'universe-rtve' && !userSession) {
     try {
       const { user, error } = await getTokenProps(tokenHash);
       return {
@@ -85,6 +89,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       };
     }
+  }
+
+  if(client === 'universe_uc3m' && !skip_sso && !userSession){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/api/auth/login/saml'
+      }
+    };
   }
 
   return {

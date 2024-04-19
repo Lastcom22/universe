@@ -40,7 +40,7 @@ const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: E
         <div className="flex">
           <h3 className="my-6 font-serif text-3xl font-medium no-underline">Iniciar sesión</h3>
           <Tooltip
-            title={'Accede mediante el sso de UC3M'}
+            title={'Accede mediante credenciales'}
             placement="top-end"
             arrow
           >
@@ -63,8 +63,8 @@ const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: E
       </div>
       <p className="mt-9">
         Si no puedes acceder contacta a:
-        <Link href={'mailto:test@test.com'} className="text-blue-500">
-             test@test.com
+        <Link href={'mailto: ideasplanestrategico@uc3m.es'} className="text-blue-500">
+          ideasplanestrategico@uc3m.es
         </Link>
       </p>
     </div>

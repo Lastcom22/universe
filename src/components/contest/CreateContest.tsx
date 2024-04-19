@@ -25,7 +25,6 @@ import RadioButtons from '@/components/ui-component/RadioButtons';
 import { FILETYPES_DOC } from '@/utils/config';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
-import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
@@ -35,6 +34,7 @@ import { type ContestLanguageInputInfo } from './ContestInfo';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { StyledTabs, StyledTab } from '../ui-component/tabs';
 import { type EdgeConfig } from '@/types/edge_config';
+import withNotificationCreateContest, { type WithNotificationContestProps } from '@/hof/withNotificationContest';
 
 const CreateContest = ({
   setting,
@@ -43,13 +43,14 @@ const CreateContest = ({
   uploadFn,
   checkPermission,
   getLanguageId,
-  sendNotifications
+  createNotificationsContest
 }: { setting: EdgeConfig; languageData: Language[] } & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
   WithLanguageProps &
   WithPermissionProps &
-  WithNotificationProps) => {
+  WithNotificationContestProps
+) => {
   const t = useTranslations('Contest');
   const disabledRoom = setting.rooms.disabled === 'true';
 
@@ -217,7 +218,7 @@ const CreateContest = ({
         })
         .then((contest) => {
           router.push(`/contests/${contest.id}/view`).catch((err) => console.log(err));
-          sendNotifications();
+          createNotificationsContest();
         })
         .catch((err) => console.log(err))
         .finally(() => {
@@ -532,4 +533,4 @@ const CreateContest = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withNotification(withLanguage(CreateContest)))));
+export default withSnackbar(withUploadFile(withPermission(withNotificationCreateContest(withLanguage(CreateContest)))));

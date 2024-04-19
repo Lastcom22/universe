@@ -3,6 +3,7 @@ import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/
 import { ContestVisibility, RoleName } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
+import { isFuture } from 'date-fns';
 
 const zDatesFilter = {
   startDate: z
@@ -349,95 +350,26 @@ export const contestRouter = createTRPCRouter({
           : contest;
 
       const notificationToStartContest = await ctx.prisma.notification.findFirst({ where: { code: 'NoticePriorToStartContest' } });
-      const AdvanceNoticeAtTheEndOfTheContest = await ctx.prisma.notification.findFirst({
-        where: { code: 'AdvanceNoticeAtTheEndOfTheContest' }
-      });
 
       return ctx.prisma.$transaction(
         async (tx) => {
           const contestCreated = await tx.contest.create({ data: contestWithRoom });
 
-          //noti inicio de concurso
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['ContestInit'],
-            objectId: contestCreated.id,
-            ofUsers: ctx.session.user.id,
-            sendingDate: data.startDate,
-            objectType: 'contest'
-          });
-          //noti inicio de votacion
-          if (data.voteDate) {
-            await createNotification({
-              tx: tx,
-              notificationCodes: ['InitVotingContest'],
-              objectId: contestCreated.id,
-              sendingDate: data.voteDate,
-              objectType: 'contest'
-            });
-          }
-
-          //noti inicio de deliberacion
-          if (data.deliberationDate) {
-            await createNotification({
-              tx: tx,
-              notificationCodes: ['InitDeliberationInContest'],
-              objectId: contestCreated.id,
-              sendingDate: data.deliberationDate,
-              objectType: 'contest'
-            });
-          }
-
           //noti faltando 2 dias para que comienze
           if (notificationToStartContest) {
             const startDate = new Date(data.startDate);
             startDate.setDate(startDate.getDate() - notificationToStartContest?.timeDifference || 2);
-            await createNotification({
-              tx: tx,
-              notificationCodes: ['NoticePriorToStartContest'],
-              objectId: contestCreated.id,
-              usersID: [ctx.session.user.id],
-              sendingDate: startDate,
-              objectType: 'contest'
-            });
+            if(isFuture(new Date(startDate))){
+              await createNotification({
+                tx: tx,
+                notificationCodes: ['NoticePriorToStartContest'],
+                objectId: contestCreated.id,
+                usersID: [ctx.session.user.id],
+                sendingDate: startDate,
+                objectType: 'contest'
+              });
+            }
           }
-
-          //noti mitad del concurso
-          const differenceTime = data.endDate.getTime() - data.startDate.getTime();
-          const halfDifference = differenceTime / 2;
-
-          const HalfTime = new Date(data.startDate.getTime() + halfDifference);
-
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['HalfOfTheParticipationPhaseContest'],
-            objectId: contestCreated.id,
-            sendingDate: HalfTime,
-            objectType: 'contest'
-          });
-
-          //noti 2 dias para que finalize
-          if (AdvanceNoticeAtTheEndOfTheContest) {
-            const twoDayEndDate = new Date(data.endDate);
-            twoDayEndDate.setDate(twoDayEndDate.getDate() - AdvanceNoticeAtTheEndOfTheContest?.timeDifference || 2);
-            await createNotification({
-              tx: tx,
-              notificationCodes: ['AdvanceNoticeAtTheEndOfTheContest'],
-              objectId: contestCreated.id,
-              sendingDate: twoDayEndDate,
-              objectType: 'contest'
-            });
-          }
-
-          //noti fin de contests
-
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['DateEndContest'],
-            objectId: contestCreated.id,
-            sendingDate: data.endDate,
-            objectType: 'contest'
-          });
 
           await createObjectLog({
             tx: tx,
@@ -527,6 +459,53 @@ export const contestRouter = createTRPCRouter({
           objectType: 'Contest',
           userId: ctx.session.user.id
         }).catch((err) => console.log(err));
+
+        const notificationToStartContest = await ctx.prisma.notification.findFirst({
+          where: { code: 'NoticePriorToStartContest' }
+        });
+
+        if (!notificationToStartContest) {
+          console.log("No notification configuration found for 'NoticePriorToStartContest'");
+          return contestUpdated;
+        }
+
+        const notificationDate = new Date(input.startDate);
+        notificationDate.setDate(notificationDate.getDate() - (notificationToStartContest.timeDifference ?? 2));
+
+        if (isFuture(new Date(notificationDate))) {
+          const notificationsUser = await ctx.prisma.notificationUser.findFirst({
+            where: {
+              notificationId: notificationToStartContest.id,
+              userId: ctx.session.user.id,
+              contestId: id
+            }
+          });
+          if (notificationsUser && notificationsUser.sent) {
+            await createNotification({
+              tx: tx,
+              notificationCodes: ['NoticePriorToStartContest'],
+              objectId: id,
+              usersID: [ctx.session.user.id],
+              sendingDate: notificationDate,
+              objectType: 'contest'
+            });
+          } else if (notificationsUser) {
+            await ctx.prisma.notificationUser.update({
+              where: { id: notificationsUser.id },
+              data: { sendingDate: notificationDate }
+            });
+          } else {
+            await createNotification({
+              tx: tx,
+              notificationCodes: ['NoticePriorToStartContest'],
+              objectId: id,
+              usersID: [ctx.session.user.id],
+              sendingDate: notificationDate,
+              objectType: 'contest'
+            });
+          }
+        }
+
         return contestUpdated;
       });
     }),
