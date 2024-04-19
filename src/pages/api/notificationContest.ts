@@ -2,7 +2,7 @@
 import { prisma } from '@/server/db';
 import createNotification from '@/utils/notifications/createNotifications';
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { startOfDay, isSameDay, addDays } from 'date-fns';
+import { startOfDay, addDays } from 'date-fns';
 
 async function sendNotification(notificationCodes: string[], objectId: string, sendingDate: Date | null) {
   console.log(`Sending notification for contest ${objectId}`);
@@ -44,19 +44,16 @@ async function sendNotification(notificationCodes: string[], objectId: string, s
   } else {
     const usersWithoutNotification = await prisma.user.findMany({
       where: {
-        confirmed: true,
-        isBlocked: false,
-        anonymous: false,
-        notifications: {
-          none: {
-            contestId: objectId,
-            notification: {
-              code: {
-                in: notificationCodes
+        AND: [
+          { confirmed: true, isBlocked: false, anonymous: false },
+          {
+            notifications: {
+              none: {
+                AND: [{ contestId: objectId }, { notification: { code: { in: notificationCodes } } }]
               }
             }
           }
-        }
+        ]
       }
     });
 
@@ -82,29 +79,26 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const contests = await prisma.contest.findMany({
       where: {
+        active: true,
         OR: [
           {
             startDate: {
-              gte: today,
-              lte: addDays(today, 1)
+              gte: today
             }
           },
           {
             voteDate: {
-              gte: today,
-              lte: addDays(today, 1)
+              gte: today
             }
           },
           {
             deliberationDate: {
-              gte: today,
-              lte: addDays(today, 1)
+              gte: today
             }
           },
           {
             endDate: {
-              gte: today,
-              lte: addDays(today, 1)
+              gte: today
             }
           }
         ]
@@ -118,29 +112,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     for (const contest of contests) {
       const startDate = startOfDay(new Date(contest.startDate));
       const endDate = startOfDay(new Date(contest.endDate));
-      const voteDate = contest.voteDate ? startOfDay(new Date(contest.voteDate)) : null;
-      const deliberationDate = contest.deliberationDate ? startOfDay(new Date(contest.deliberationDate)) : null;
       const midDate = startOfDay(new Date(startDate.getTime() + (endDate.getTime() - startDate.getTime()) / 2));
       const twoDaysBeforeEnd = addDays(endDate, -(advanceNoticeSetting?.timeDifference ?? 2));
 
-      if (isSameDay(startDate, today)) {
-        await sendNotification(['ContestInit'], contest.id, contest.startDate);
-      }
-      if (voteDate && isSameDay(voteDate, today)) {
-        await sendNotification(['InitVotingContest'], contest.id, contest.voteDate);
-      }
-      if (deliberationDate && isSameDay(deliberationDate, today)) {
-        await sendNotification(['InitDeliberationInContest'], contest.id, contest.deliberationDate);
-      }
-      if (isSameDay(endDate, today)) {
-        await sendNotification(['DateEndContest'], contest.id, contest.endDate);
-      }
-      if (isSameDay(midDate, today)) {
-        await sendNotification(['HalfOfTheParticipationPhaseContest'], contest.id, midDate);
-      }
-      if (isSameDay(twoDaysBeforeEnd, today)) {
-        await sendNotification(['AdvanceNoticeAtTheEndOfTheContest'], contest.id, twoDaysBeforeEnd);
-      }
+      await sendNotification(['ContestInit'], contest.id, contest.startDate);
+
+      await sendNotification(['InitVotingContest'], contest.id, contest.voteDate);
+
+      await sendNotification(['InitDeliberationInContest'], contest.id, contest.deliberationDate);
+
+      await sendNotification(['DateEndContest'], contest.id, contest.endDate);
+
+      await sendNotification(['HalfOfTheParticipationPhaseContest'], contest.id, midDate);
+
+      await sendNotification(['AdvanceNoticeAtTheEndOfTheContest'], contest.id, twoDaysBeforeEnd);
     }
     res.status(200).json({ message: `Notifications sent successfully` });
   } catch (error) {
