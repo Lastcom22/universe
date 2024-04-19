@@ -12,6 +12,7 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import { getLogger } from '@/utils/logging/logUtils';
 import MuiLicense from '@/contexts/MUILicense';
 import Loader from '@/components/ui-component/Loader';
+import { Analytics } from '@vercel/analytics/react';
 
 const openSans = Open_Sans({ subsets: ['latin'] });
 
@@ -46,6 +47,7 @@ function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } 
             <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
             </Suspense>
           </div>
+          <Analytics />
         </ErrorBoundary>
       </MuiLicense>
     </NextIntlProvider>
