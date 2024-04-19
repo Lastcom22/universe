@@ -35,6 +35,7 @@ import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { type EdgeConfig } from '@/types/edge_config';
+import withNotificationCreateContest, { type WithNotificationContestProps } from '@/hof/withNotificationContest';
 
 const UpdateContest = ({
   setting,
@@ -43,11 +44,13 @@ const UpdateContest = ({
   toggleToast,
   uploadFn,
   checkPermission,
-  getLanguageId
+  getLanguageId,
+  createNotificationsContest
 }: { contest: ContestUpdateType; setting: EdgeConfig; languageData: Language[] } & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
-  WithLanguageProps) => {
+  WithLanguageProps &
+  WithNotificationContestProps) => {
   const t = useTranslations('Contest');
   const disabledRoom = setting.rooms.disabled === 'true';
 
@@ -239,7 +242,10 @@ const UpdateContest = ({
           privateIdeation: privateIdeation === 'true',
           id: contest.id
         })
-        .then((contest) => router.push(`/contests/${contest.id}/view`))
+        .then((contest) => {
+          createNotificationsContest();
+          router.push(`/contests/${contest.id}/view`).catch((err) => console.log(err));
+        })
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
@@ -598,4 +604,4 @@ const UpdateContest = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withLanguage(UpdateContest))));
+export default withSnackbar(withUploadFile(withPermission(withNotificationCreateContest(withLanguage(UpdateContest)))));

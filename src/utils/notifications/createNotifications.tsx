@@ -282,7 +282,6 @@ const createNotification = async ({
   objectType,
   sendingDate,
   ofUsers,
-  idNotification,
   usersID
 }: {
   tx: Prisma.TransactionClient;
@@ -296,7 +295,6 @@ const createNotification = async ({
   secondObjectId?: string;
   secondObjectType?: string;
   sendingDate?: Date;
-  idNotification?: string;
   usersID?: string[];
 }) => {
   const sendDateDefault = new Date();
@@ -320,34 +318,10 @@ const createNotification = async ({
     }
   });
  
-  if (idNotification) {
-    const notification = await tx.notification.findFirst({
-      where: { id: idNotification, active: true },
-      include: { info: true }
-    });
-
-    if (!notification) {
-      return;
-    }
-    return await createNotificationSending({
-      tx: tx,
-      notification: notification,
-      objectId: objectId,
-      objectType: objectType,
-      secondObjectType: secondObjectType,
-      secondObjectId: secondObjectId,
-      comment: comment,
-      token: token,
-      icon: icon,
-
-      users: NewUsers,
-      ofUser: ofUser,
-      sendDate: sendingDate ?? sendDateDefault
-    });
-  }
   if (!notificationCodes || notificationCodes.length === 0) {
     return;
   }
+
   const returnValue = notificationCodes.map(async (code) => {
     const notification = await tx.notification.findFirst({
       where: { code: code, oneTimeNotification: false, active: true },
@@ -360,6 +334,11 @@ const createNotification = async ({
 
     if (!usersID){
       const AllUsers = await tx.user.findMany({
+        where: {
+          anonymous: false,
+          confirmed: true,
+          isBlocked: false
+        },
        include: {
         details: true
        }

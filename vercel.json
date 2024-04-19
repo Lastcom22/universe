@@ -10,6 +10,10 @@
     {
         "path": "/api/generateWeeklyNotifications",
         "schedule": "0 7 * * 1"
+    },
+    {
+        "path": "/api/notificationContest",
+        "schedule": "0 0,8,16 * * *"
     }
 ]
 }
