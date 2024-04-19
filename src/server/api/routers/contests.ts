@@ -357,37 +357,6 @@ export const contestRouter = createTRPCRouter({
         async (tx) => {
           const contestCreated = await tx.contest.create({ data: contestWithRoom });
 
-          //noti inicio de concurso
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['ContestInit'],
-            objectId: contestCreated.id,
-            ofUsers: ctx.session.user.id,
-            sendingDate: data.startDate,
-            objectType: 'contest'
-          });
-          //noti inicio de votacion
-          if (data.voteDate) {
-            await createNotification({
-              tx: tx,
-              notificationCodes: ['InitVotingContest'],
-              objectId: contestCreated.id,
-              sendingDate: data.voteDate,
-              objectType: 'contest'
-            });
-          }
-
-          //noti inicio de deliberacion
-          if (data.deliberationDate) {
-            await createNotification({
-              tx: tx,
-              notificationCodes: ['InitDeliberationInContest'],
-              objectId: contestCreated.id,
-              sendingDate: data.deliberationDate,
-              objectType: 'contest'
-            });
-          }
-
           //noti faltando 2 dias para que comienze
           if (notificationToStartContest) {
             const startDate = new Date(data.startDate);
@@ -401,20 +370,6 @@ export const contestRouter = createTRPCRouter({
               objectType: 'contest'
             });
           }
-
-          //noti mitad del concurso
-          const differenceTime = data.endDate.getTime() - data.startDate.getTime();
-          const halfDifference = differenceTime / 2;
-
-          const HalfTime = new Date(data.startDate.getTime() + halfDifference);
-
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['HalfOfTheParticipationPhaseContest'],
-            objectId: contestCreated.id,
-            sendingDate: HalfTime,
-            objectType: 'contest'
-          });
 
           //noti 2 dias para que finalize
           if (AdvanceNoticeAtTheEndOfTheContest) {
