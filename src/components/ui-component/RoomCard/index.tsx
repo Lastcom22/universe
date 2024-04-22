@@ -32,10 +32,27 @@ const RoomCard = ({
   const t = useTranslations('RoomList');
   const { data: userSession } = useSession();
 
+  const roomPublicJoin = api.invitationRooms.roomPublicJoin.useMutation();
+
   const [petitionButtton, setPetitionButton] = useState(invitations?.find((inv) => inv.userId === userSession?.user.id) !== undefined);
 
+  const userInRoom = room.users.some((roomUs) => roomUs.id === userSession?.user.id);
+  const roomPublic = room.access === RoomAccess.DIRECT;
+  const [btnIsLoading, setBtnIsLoading] = useState(false);
+
   const goToRoom = (id: string) => {
-    router.push(`/rooms/${id}/view`).catch((err) => console.log(err));
+    if (!userInRoom && roomPublic) {
+      setBtnIsLoading(true);
+      roomPublicJoin
+        .mutateAsync({
+          idRoom: room.id
+        })
+        .then(() => router.push(`/rooms/${id}/view?success=true`))
+        .catch((err) => console.log(err));
+    } else {
+      router.push(`/rooms/${id}/view`).catch((err) => console.log(err));
+    }
+    setBtnIsLoading(false);
   };
 
   const roomAccessTypeText = {
@@ -82,10 +99,16 @@ const RoomCard = ({
     return false;
   };
 
-
   const renderAccessButton = () => {
     if (canAccessRoom()) {
-      return <Button classButton="text-white" onClick={() => goToRoom(room.id)} label={t('view_room')} />;
+      return (
+        <Button
+          classButton="text-white"
+          disabled={btnIsLoading}
+          onClick={() => goToRoom(room.id)}
+          label={!userInRoom && roomPublic ? t('join_room') : t('view_room')}
+        />
+      );
     } else if (room.access === RoomAccess.PETITION) {
       return (
         <Button
@@ -103,21 +126,21 @@ const RoomCard = ({
   return (
     <div className="relative rounded border bg-white shadow-md">
       <div className="relative overflow-hidden bg-cover bg-center sm:h-48">
-        <Link href={room.access === RoomAccess.DIRECT ? `/rooms/${room.id ?? ''}/view` : '/rooms'}>
+        <Link href={userInRoom ? `/rooms/${room.id ?? ''}/view` : '/rooms'}>
           <Image alt={roomInfo?.name ?? ''} src={room.image || '/assets/images/room.png'} width={600} height={0} className="w-full" />
           <div className="absolute top-2 rounded">
             <FontAwesomeIcon icon={faComment as IconProp} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />
           </div>
+          <div className="label-text-xs absolute bottom-0 right-1 rounded bg-primary p-1 text-center text-white">
+            {t(roomAccessTypeText[room.access])}
+          </div>
         </Link>
       </div>
-      <div className="label-text-xs absolute right-1 top-28 rounded bg-primary p-1 text-white sm:top-44">
-        {t(roomAccessTypeText[room.access])}
-      </div>
       <div className="w-full p-4">
-        <h3 className="mb-5 text-secondary">{roomInfo?.name}</h3>
-        <HTMLEllipsis unsafeHTML={roomInfo?.description ?? ''} maxLine={2} ellipsis="..." basedOn="letters" className="mb-10" />
+        <HTMLEllipsis unsafeHTML={roomInfo?.name} maxLine={1} ellipsis="..." basedOn="letters" className="text-lg text-secondary" />
+        <HTMLEllipsis unsafeHTML={roomInfo?.description ?? ''} maxLine={2} ellipsis="..." basedOn="letters" className="mb-20 mt-3" />
       </div>
-      <div className="bottom-0 grid w-full grid-cols-2 border-t-black bg-neutral-100 px-3 py-4 text-sm">
+      <div className="absolute bottom-0 grid w-full grid-cols-2 border-t-black bg-neutral-100 px-3 py-4 text-sm">
         <div className="pt-2">
           <span className="mr-2 max-sm:block">
             <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" />
@@ -127,8 +150,8 @@ const RoomCard = ({
             <FontAwesomeIcon icon={faUsers as IconProp} size="xs" />
             {t('users')} {room.users?.length ?? '0'}
           </span>
-          {room.contest.length > 0 && (
-            <span className='max-sm:block'>
+          {room.contest?.length > 0 && (
+            <span className="max-sm:block">
               <FontAwesomeIcon icon={faComments as IconProp} size="xs" />
               {t('contest')} {room.contest?.length ?? '0'}
             </span>

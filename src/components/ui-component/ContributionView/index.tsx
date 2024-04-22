@@ -9,18 +9,40 @@ import { useTranslations } from 'next-intl';
 import NameWithInitial from '../NameWithInitial';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 import { useRouter } from 'next/router';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import ModalConfirmationDelete from '../ModalConfirmationDelete';
+import { env } from '@/env.mjs';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import { googleTranslations } from '@/services/googleTranslateService';
+import Image from 'next/image';
+import { CircularProgress } from '@mui/material';
+import {type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
 
 interface Props {
   comment: CommentIdeaView;
   userId?: string;
+  settings: EdgeConfig;
 }
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
-const ContributionView = ({ comment, userId }: Props) => {
+const ContributionView = ({ comment, userId, settings }: Props) => {
+
+  //settings
+  const configTranslations = settings.features_activation.google_translations === 'true';
+  const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
+
+  
+  const langUser = useUserLanguage();
   const t = useTranslations('IdeaComment');
   const router = useRouter();
   const [open, setOpen] = useState(false);
+
+  const [possibleTranslation, setPossibleTranslation] = useState(false);
+  const [translations, setTranslations] = useState<string | null>('');
+  const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
+
+  const LangUser = langUser[1] || langDefault;
 
   const ignoreContribution = api.comment.ignoreContribution.useMutation();
 
@@ -57,6 +79,39 @@ const ContributionView = ({ comment, userId }: Props) => {
     await deleteCommentMutate.mutateAsync({ commentId: commentId, ideaId: ideaId });
   };
 
+  const imageUser = comment.user.details?.image ?? comment.user.image;
+
+  useMemo(() => {
+    if(configTranslations){
+      const dataTranslations = googleTranslations(comment.body);
+      dataTranslations
+        .then((r) => {
+          if (r.detectedLanguage !== LangUser.toLocaleLowerCase()) {
+            setPossibleTranslation(true);
+          }
+        })
+        .catch((err) => console.log(err));
+    }
+   
+  }, [LangUser, comment.body, configTranslations]);
+
+  const asynTranslations = () => {
+    setIsLoadingTranslations(true);
+    if (!translations) {
+      const dataTranslations = googleTranslations(comment.body, LangUser.toLocaleLowerCase());
+
+      dataTranslations
+        .then((r) => {
+          setTranslations(r.translatedText);
+          setIsLoadingTranslations(false);
+        })
+        .catch((err) => console.log(err));
+    } else {
+      setTranslations('');
+      setIsLoadingTranslations(false);
+    }
+  };
+
   return (
     <div className="mt-10">
       <ModalConfirmationDelete
@@ -70,13 +125,18 @@ const ContributionView = ({ comment, userId }: Props) => {
       <div className="flex flex-row">
         <div className="m-1 rounded-full text-center text-xl text-white max-sm:py-4">
           <Link href={`../../users/${comment?.user?.id}/view`}>
-            <NameWithInitial onlyInitial={true} name={comment?.user.name ?? ''} classSize="w-16 h-16 p-4" />
+            <NameWithInitial
+              image={imageUser}
+              onlyInitial={true}
+              name={NameUser(comment?.user, settings)}
+              classSize={`w-16 h-16 ${!imageUser ? 'p-4' : ''}`}
+            />
           </Link>
         </div>
         <div className="w-full rounded border bg-white p-8 text-sm shadow-md">
           <div className="ms:flex-row mb-5 flex max-sm:flex-col sm:justify-between">
             <Link href={`../../users/${comment?.user?.id}/view`}>
-              <div className="flex-1 items-start text-secondary">{comment?.user.name}</div>
+              <div className="flex-1 items-start text-secondary">{NameUser(comment?.user, settings)}</div>
             </Link>
             <div className="flex flex-row ">
               <span className="mx-3 rounded bg-gray-100 p-1 text-xs text-black sm:ml-auto">
@@ -93,6 +153,28 @@ const ContributionView = ({ comment, userId }: Props) => {
           <hr />
           <div className="mt-2 flex flex-col">
             <p>{comment?.body}</p>
+            {possibleTranslation && (
+              <div className="mb-1 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
+                <p className="text-xs underline">{t('viewTranslations')}</p>
+              </div>
+            )}
+            {translations && (
+              <>
+                <p className="font-thin italic">{translations}</p>
+                <Image
+                  src={'/assets/images/powered-by-google-translations.png'}
+                  alt="error img google"
+                  width={200}
+                  height={200}
+                  className="w-1/12"
+                />
+              </>
+            )}
+            {isLoadingTranslations && (
+              <span className="m-2">
+                <CircularProgress size={15} />
+              </span>
+            )}
 
             <div className="ml-auto mt-2 flex max-sm:flex-col max-sm:gap-3 sm:flex-row">
               {!comment?.accepted && (
@@ -120,9 +202,11 @@ const ContributionView = ({ comment, userId }: Props) => {
                   <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
                 </p>
               ) : (
-                <Link href={`../../comments/${comment?.id}/abuseReport`}>
-                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
-                </Link>
+                ComplaintsForUser && (
+                  <Link href={`../../comments/${comment?.id}/abuseReport`}>
+                    <FontAwesomeIcon icon={faTriangleExclamation as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
+                  </Link>
+                )
               )}
             </div>
           </div>

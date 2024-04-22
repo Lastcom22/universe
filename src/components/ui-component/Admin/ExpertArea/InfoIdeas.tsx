@@ -9,7 +9,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faDownload, faFile } from '@fortawesome/free-solid-svg-icons';
 
-const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
+const InfoIdea = ({ idea }: { idea: FullIdea; }) => {
   const t = useTranslations('AdminExpertArea');
   const [hovered, setHovered] = useState<number | null>(null);
   return (
@@ -56,7 +56,7 @@ const InfoIdea = ({ idea, lang }: { idea: FullIdea; lang: string }) => {
         </Typography>
         <div className="line-clamp-3 max-h-20 overflow-hidden">
           <Typography variant="subtitle1">
-            {parse(idea?.ideaInfo?.find((idea) => idea.languageId === lang)?.description ?? idea?.ideaInfo[0]?.description ?? '')}
+            {parse(idea?.description ?? '')}
           </Typography>
         </div>
       </div>

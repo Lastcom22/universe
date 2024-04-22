@@ -29,6 +29,9 @@ import Link from 'next/link';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import {type EdgeConfig } from '@/types/edge_config';
 
 export type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -202,6 +205,9 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
           checkboxSelection
           rowCount={totalRooms}
           onRowSelectionModelChange={handleGetSelectedIds}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>
@@ -213,7 +219,7 @@ export default AdminRooms;
 AdminRooms.messages = ['AdminExpertArea', 'modalDeleteMass', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminRooms.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='rooms' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -221,6 +227,19 @@ AdminRooms.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminRooms.messages);
+
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+  const disabledRoom = setting.rooms.disabled === 'true';
+
+  if(disabledRoom) {
+    return {
+        redirect: {
+          permanent: false,
+          destination: '/404'
+        }
+      };
+}
 
   const rooms = await prisma.room.findMany({
     where: {
@@ -243,6 +262,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       rooms: rooms.map((r) => ({
         ...r,
         createdAt: r.createdAt.getTime(),
@@ -254,15 +274,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         contest: r.contest.map((c) => ({
           ...c,
           startDate: c.startDate.getTime(),
-          voteDate: c.voteDate?.getTime(),
-          deliberationDate: c.deliberationDate?.getDate(),
+          voteDate: c.voteDate?.getTime() ?? null,
+          deliberationDate: c.deliberationDate?.getDate() ?? null,
           endDate: c.endDate.getTime()
         })),
         users: r.users.map((u) => ({
           ...u,
           createdAt: u.createdAt.getTime(),
           updatedAt: u.updatedAt.getTime(),
-          emailVerified: u.emailVerified?.getTime() ?? null
+          emailVerified: u.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null
         }))
       })),
       totalRooms

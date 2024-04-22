@@ -14,6 +14,8 @@ import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 const ConfigRanking = () => {
   const t = useTranslations('AdminConfig.rankin');
@@ -90,15 +92,16 @@ const ConfigRanking = () => {
 export default ConfigRanking;
 ConfigRanking.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigRanking.getLayout = function getLayout(page: ReactElement) {
- return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
+ return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
 }
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigRanking.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

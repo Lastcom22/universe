@@ -1,4 +1,4 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications';
 import { z } from 'zod';
 
@@ -83,7 +83,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
         throw new Error('No se pudieron crear las relaciones');
       }
     }),
-  getRelationWithIdea: protectedProcedure
+  getRelationWithIdea: publicProcedure
     .input(
       z.object({
         id: z.string()
@@ -122,18 +122,21 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                   }
                 }
               },
-              createdBy: true,
-              authors: true,
+              createdBy: {
+                include: {
+                  details: true
+                }
+              },
+              authors: {
+                include: {
+                  details: true
+                }
+              },
               tags: true,
               lifeCycleHistoric: {
                 include: {
                   user: true,
                   status: true
-                }
-              },
-              ideaInfo: {
-                include: {
-                  language: true
                 }
               }
             }
@@ -163,18 +166,21 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                   }
                 }
               },
-              createdBy: true,
-              authors: true,
+              createdBy: {
+                include: {
+                  details: true
+                }
+              },
+              authors: {
+                include: {
+                  details: true
+                }
+              },
               tags: true,
               lifeCycleHistoric: {
                 include: {
                   user: true,
                   status: true
-                }
-              },
-              ideaInfo: {
-                include: {
-                  language: true
                 }
               }
             }

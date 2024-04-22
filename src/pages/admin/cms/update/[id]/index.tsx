@@ -14,6 +14,10 @@ import { type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS
 import PageCollectionUpdate from '@/components/admin/cms/pageCollection/UpdatePage';
 import RepositoryUpdate from '@/components/admin/cms/pageRepository/UpdataPage';
 import PageDirectoryUpdate from '@/components/admin/cms/PageDirectory/UpdatePage';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const UpdatePage = ({
   page
@@ -40,7 +44,7 @@ export default UpdatePage;
 UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 UpdatePage.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='updatePage' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -48,6 +52,8 @@ UpdatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
   const { id } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -89,37 +95,45 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  if ((cmsDisabled && (page.type === 'COLLECTION' || page.type === 'DIRECTORY'))){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    }
+  }
+
   const formattedPage = {
     ...page,
-    createdAt: formatter.format(page.createdAt),
-    updatedAt: formatter.format(page.updatedAt),
+    createdAt: DateTimeFormat(page.createdAt),
+    updatedAt: DateTimeFormat(page.updatedAt),
     repositoryItems: page.repositoryItems.map((item) => ({
       ...item,
-      createdAt: formatter.format(item.createdAt),
-      updatedAt: formatter.format(item.updatedAt),
+      createdAt: DateTimeFormat(item.createdAt),
+      updatedAt: DateTimeFormat(item.updatedAt),
       attachments: item.attachments.map((at) => ({
         ...at,
-        createdAt: formatter.format(at.createdAt),
-        updatedAt: formatter.format(at.updatedAt)
+        createdAt: DateTimeFormat(at.createdAt),
+        updatedAt: DateTimeFormat(at.updatedAt)
       }))
     })),
     PagesCollectionItems: page.PagesCollectionItems.map((item) => ({
       ...item,
-      createdAt: formatter.format(item.createdAt),
-      updatedAt: formatter.format(item.updatedAt),
+      createdAt: DateTimeFormat(item.createdAt),
+      updatedAt: DateTimeFormat(item.updatedAt),
       attachments: item.attachments.map((at) => ({
         ...at,
-        createdAt: formatter.format(at.createdAt),
-        updatedAt: formatter.format(at.updatedAt)
+        createdAt: DateTimeFormat(at.createdAt),
+        updatedAt: DateTimeFormat(at.updatedAt)
       }))
     })),
     directory: page.directory.map((item) => ({
       ...item,
       directoryPage: {
         ...item.directoryPage,
-        createdAt: formatter.format(item.directoryPage.createdAt),
-        updatedAt: formatter.format(item.directoryPage.updatedAt)
+        createdAt: DateTimeFormat(item.directoryPage.createdAt),
+        updatedAt: DateTimeFormat(item.directoryPage.updatedAt)
       }
     }))
   };
@@ -127,6 +141,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       page: formattedPage
     }
   };

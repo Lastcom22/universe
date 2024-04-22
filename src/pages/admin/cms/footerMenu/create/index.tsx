@@ -13,6 +13,8 @@ import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
   const t = useTranslations('AdminCms');
@@ -88,16 +90,22 @@ const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
 export default CreateMenuItem;
 CreateMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='footer' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreateMenuItem.messages);
-  const languages = await prisma.language.findMany();
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const languages = await prisma.language.findMany({
+    where: {
+      active: true
+    }
+  });
 
   return {
     props: {
       messages,
+      setting,
       languages
     }
   };

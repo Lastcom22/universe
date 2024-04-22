@@ -11,7 +11,7 @@ import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTit
 import { type AutocompleteRenderInputParams, TextField, FormControlLabel, Checkbox, Divider } from '@mui/material';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import Button from '@/components/ui-component/Button';
-import { RoomAccess } from '@prisma/client';
+import { type Language, RoomAccess } from '@prisma/client';
 import RadioButtons, { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
@@ -27,17 +27,18 @@ import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import { StyledTab, StyledTabs } from '../ui-component/tabs';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermission, getLanguageId }: {settings: EdgeConfig; languageData: Language[]} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Room');
   const router = useRouter();
   const language = getLanguageId();
+  const descriptionRoom = settings.rooms.rooms_description === 'true';
 
   const id = router.query.id as string;
   const { data: room } = api.room.get.useQuery({ id: id });
   const updateRoomMutation = api.room.update.useMutation();
-  const { data: categoryData } = api.category.getAll.useQuery();
-  const { data: languageData } = api.language.getAll.useQuery();
+  const { data: categoryData } = api.category.getAllAvailableForRoom.useQuery();
 
   const [accessType, setAccessType] = useState<RoomAccess>(room?.access ?? RoomAccess.DIRECT);
   const [loading, setLoading] = useState(false);
@@ -156,7 +157,16 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
     if (
       accessType === null ||
       secretRoom === '' ||
-      languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.publicDescription || input?.info.description === '<p><br></p>' || input?.info.publicDescription === '<p><br></p>')
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => {
+        const isDescriptionInvalid = descriptionRoom && (!input?.info.description || input?.info.description === '<p><br></p>');
+        return (
+          !input?.info.name ||
+          isDescriptionInvalid ||
+          !input?.info.publicDescription ||
+          input?.info.publicDescription === '<p><br></p>'
+        );
+      })
     ) {
       setOpenFlash(true);
       return;
@@ -363,7 +373,7 @@ const UpdateRoom = ({ toggleToast, uploadFn, checkPermission, getLanguageId }: W
                   return (
                     <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <div key={`${lang.id}`}>
-                        <RoomInfo language={lang} manageValues={manageLanguageInputs}  info={languageInputs.find((x) => x.languageId === lang.id)}/>
+                        <RoomInfo settings={settings} language={lang} manageValues={manageLanguageInputs}  info={languageInputs.find((x) => x.languageId === lang.id)}/>
                       </div>
                     </TabPanel>
                   );

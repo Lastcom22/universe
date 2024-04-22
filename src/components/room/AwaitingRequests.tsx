@@ -9,9 +9,14 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import { useTranslations } from 'next-intl';
 import NotAuthorized from '../ui-component/NotAuthorized';
+import { type EdgeConfig } from '@/types/edge_config';
+import Advice from '../ui-component/Advice';
 
-
-const InvitationRoomList = ({getLanguageId, checkPermission}: WithLanguageProps & WithPermissionProps) => {
+const InvitationRoomList = ({
+  setting,
+  getLanguageId,
+  checkPermission
+}: { setting: EdgeConfig } & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('ListRoomInvitation');
   const isAllowed = checkPermission('create_room');
@@ -34,11 +39,11 @@ const InvitationRoomList = ({getLanguageId, checkPermission}: WithLanguageProps 
     roomId: roomId
   });
 
+  const { data: roomInfo, isLoading: isLoadingRoom } = api.room.get.useQuery({ id: roomId });
+
   if (!isAllowed) {
     return <NotAuthorized />;
   }
-
-  const {data: roomInfo, isLoading: isLoadingRoom} = api.room.get.useQuery({id: roomId})
 
   const [invitationsRooms, totalInvitationsRooms] = isLoading ? [[], 0] : invitationsRoomsData ?? [[], 0];
 
@@ -50,25 +55,33 @@ const InvitationRoomList = ({getLanguageId, checkPermission}: WithLanguageProps 
   }
 
   const viewing = elementsPerPage * (currentPage + 1);
-  const ideaInfo = roomInfo?.roomInfo.find((x) => x.languageId === languageId) || roomInfo?.roomInfo[0];
-
+  const roomInfoLang = roomInfo?.roomInfo.find((x) => x.languageId === languageId) || roomInfo?.roomInfo[0];
 
   return (
     <div className="w-full max-w-6xl">
       <BreadcrumbsIdea />
-      <h2 className="mb-5">{ `${t('roomRequests')} ${ideaInfo?.name ?? ''}`}</h2>
-      <div className="grid sm:grid-cols-4 gap-4 grid-cols-1">
-        {invitationsRooms.map((invitation) => {
-          return (
-            <InvitationRoomCard
-              key={`invitation-${invitation.id}`}
-              invitation={invitation}
-              refetch={async () => {
-                await refetch();
-              }}
-            />
-          );
-        })}
+      <h2 className="mb-5">{`${t('roomRequests')} ${roomInfoLang?.name ?? ''}`}</h2>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+        {invitationsRooms.length > 0 ? (
+          invitationsRooms.map((invitation) => {
+            return (
+              <InvitationRoomCard
+                settings={setting}
+                key={`invitation-${invitation.id}`}
+                invitation={invitation}
+                refetch={async () => {
+                  await refetch();
+                }}
+              />
+            );
+          })
+        ) : (
+          <Advice
+            parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"
+            className="flex-1"
+            advice={t('noUsers')}
+          />
+        )}
       </div>
       <div className="mt-5 flex justify-end">
         <Pagination

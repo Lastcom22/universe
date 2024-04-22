@@ -1,42 +1,75 @@
-import type { User, Idea, UserDetails } from "@prisma/client";
-import NameWithInitial from "../NameWithInitial";
+import type { User, Idea, UserDetails, Cities } from '@prisma/client';
+import NameWithInitial from '../NameWithInitial';
 import { useTranslations } from 'next-intl';
-import Link from "next/link";
-import React from "react";
-import { api } from "@/utils/api";
+import Link from 'next/link';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import React, { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import type { IconProp } from '@fortawesome/fontawesome-svg-core';
+import { type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export interface UserCardProps {
-    user: User & {
-        ideas: Idea[];
-        details: UserDetails | null;
-    }
+  user: User & {
+    ideas: Idea[];
+    details: (UserDetails & {cities?: Cities | null}) | null;
+  };
+  setting: EdgeConfig;
 }
 
-const UserCard = ({ user }: UserCardProps) => {
-    const t = useTranslations('ListUser');
-    const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium' });
-    const { data: cities } = api.cities.getCityById.useQuery(user.details?.id ?? '');
 
+const UserCard = ({ user, setting }: UserCardProps) => {
+ //settings
+ const langUser = useUserLanguage();
+  const showCity = setting.listings.show_locations === 'true';
+  const t = useTranslations('ListUser');
+  const imageUser = user.details?.image ?? user.image;
+  const [isHovered, setIsHovered] = useState(false);
 
-    return (
-        <>
-            <Link href={`/users/${user.id}/view`}>
-                <div className="rounded bg-white border-2 hover:shadow-md relative py-8 px-3">
-                    <div>
-                        <NameWithInitial classSize="w-16 h-16 py-3 px-5 text-2xl text-3xl" classNameForName=" text-base absolute top-3 left-24 w-40 pt-1 truncate ..." name={user.name ?? ' '} key={`user-${user.id}`} />
-                        <div className="label-text-xs text-primary absolute top-12 left-24">
-                            {`${t('member-date')}: ${formatter.format(new Date(user.createdAt as unknown as number))}`}
-                        </div>
-                    </div>
-                    <hr className="w-1/2 absolute left-24 top-16 mt-2" />
-                    <div className="">
-                        <p className="absolute bottom-8 left-24 label-text-xs">{cities?.name ?? ''}</p>
-                        <p className="absolute left-24 bottom-3">{t("ideas")}{user.ideas?.length ?? '0'}</p>
-                    </div>
-                </div>
-            </Link >
-        </>
-    );
+  return (
+    <>
+      <Link href={`/users/${user.id}/view`}>
+        <div
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          className="relative rounded-md border-2 bg-white px-3 py-8 hover:shadow-md"
+        >
+          <div>
+            <NameWithInitial
+              image={imageUser}
+              classSize={`w-16 h-16 ${!imageUser ? 'py-3 px-5' : ''} text-2xl text-3xl`}
+              classNameForName=" text-base absolute top-3 left-24 w-40 pt-1 truncate ..."
+              name={NameUser(user, setting)}
+              key={`user-${user.id}`}
+            />
+            <div className="label-text-xs absolute left-24 top-12 text-primary">
+              {`${t('member-date')}: ${DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1], 'medium', true)}`}
+            </div>
+          </div>
+          <hr className="absolute left-24 top-16 mt-2 w-1/2" />
+          <div className="">
+            {showCity && <p className="label-text-xs absolute bottom-8 left-24">{user.details?.cities?.name ?? ''}</p>}
+            <p className="absolute bottom-3 left-24 text-xs">
+              {t('ideas')}
+              {user.ideas?.length ?? '0'}
+            </p>
+          </div>
+          {isHovered && (
+            <div className="absolute left-0 right-0 top-0 z-10 h-5 bg-secondary pl-3 transition-opacity">
+              <div className="flex justify-between">
+                <p className="text-white">
+                  {user.totalKarma ?? '0'} {t('karma')}
+                </p>
+                <FontAwesomeIcon icon={faArrowRight as IconProp} className="mr-2 mt-0.5 text-white hover:cursor-pointer" />
+              </div>
+            </div>
+          )}
+        </div>
+      </Link>
+    </>
+  );
 };
 
 export default UserCard;

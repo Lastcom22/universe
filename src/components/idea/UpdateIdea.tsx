@@ -4,11 +4,11 @@
 import { useRef, useState, useCallback, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
-import { TextField } from '@mui/material';
+import { Table, Paper, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField } from '@mui/material';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
@@ -23,15 +23,21 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import { ExtraFieldType, IdeaState } from '@prisma/client';
+import { type AttachmentIdea, ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
+import IdeaInfo from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import InputCategory from '../ui-component/CategoryIdea/InputCategory';
+import { type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
+import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -50,13 +56,19 @@ type attachment = {
 
 const UpdateIdea = ({
   idea,
+  setting,
   fromContribution,
   idUserContribution,
   toggleToast,
   uploadFn,
   checkPermission,
   sendNotifications
-}: { idea: IdeaView; fromContribution: boolean; idUserContribution?: string } & WithSnackbarProps &
+}: {
+  idea: IdeaView;
+  fromContribution: boolean;
+  setting: EdgeConfig;
+  idUserContribution?: string;
+} & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
   WithNotificationProps) => {
@@ -67,8 +79,14 @@ const UpdateIdea = ({
 
   const contributionId = fromContribution ? (router.query.id as string) : undefined;
 
-  const { data: categoryData } = api.category.getAll.useQuery();
-  const { data: languageData } = api.language.getAll.useQuery();
+  //settings
+  const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+
+  const { data: categoryData } = api.category.getAll.useQuery({
+    idContest: idea.ideaToContest[0]?.contestId,
+    idRoom: idea.roomId ?? undefined
+  });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
@@ -78,10 +96,16 @@ const UpdateIdea = ({
 
   const dialogRef = useRef();
   const [open, setOpen] = useState(false);
+  const [openDeleteIdea, setOpenDeleteIdeas] = useState(false);
+  const [type, setType] = useState<IdeaType>(idea.type);
   const [imagePath, setImagePath] = useState<string>('');
   const [categoryId, setCategoryId] = useState<string>(idea.category.id);
 
+  const [title, setTitle] = useState(idea.title);
+  const [description, setDescription] = useState(idea.description);
+
   const [toAddTags, setToAddTags] = useState<string[]>([]);
+  const [deletedAttachmentIds, setDeletedAttachmentIds] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
 
   const [openFlash, setOpenFlash] = useState(false);
@@ -90,6 +114,7 @@ const UpdateIdea = ({
   const [deletedAuthors, setDeletedAuthors] = useState<AutocompleteInput[]>([]);
 
   const updateIdeaMutation = api.ideas.updateWithContribution.useMutation();
+  const deleteIdeaMutation = api.ideas.delete.useMutation();
 
   useEffect(() => {
     if (valuesExtraFromIdeas) {
@@ -108,9 +133,16 @@ const UpdateIdea = ({
   }, [valuesExtraFromIdeas, ideaExtraFields]);
 
   const categories: SelectInput[] =
-    categoryData?.reduce((acc, item) => {
-      return [...acc, { value: item.id, text: item.name }];
-    }, [] as SelectInput[]) ?? [];
+    categoryData
+      ?.filter((cat) => {
+        if (idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
+          return !cat.contestExclusive && !cat.roomExclusive;
+        }
+        return true;
+      })
+      .reduce((acc, item) => {
+        return [...acc, { value: item.id, text: item.name }];
+      }, [] as SelectInput[]) ?? [];
 
   const arrayAuthors = useMemo(() => {
     return (
@@ -120,28 +152,17 @@ const UpdateIdea = ({
     );
   }, [usersData]);
 
-  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>(
-    idea.ideaInfo.map((info) => {
-      return { languageId: info.languageId, info: { title: info.title, description: info.description } };
-    })
-  );
-
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
   const [image, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(idea.image ? [idea.image] : [])]);
   const [attachment, setAttachment] = useState<File[]>([]);
+  const [oldAttachments, setOldAttachment] = useState<AttachmentIdea[] | null>(idea.attachments);
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(idea.tags.map((x) => x.name) ?? []);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>(
     idea.authors.map((x) => ({ id: x.id, label: x.email ?? '' })) ?? ([] as AutocompleteInput[])
   );
-
-  const [languageIds, setLanguageIds] = useState<string[]>(idea?.ideaInfo?.map((x) => x.languageId) ?? []);
-
-  useEffect(() => {
-    setLanguageIds((prev) => [...prev, ...(idea?.ideaInfo?.map((x) => x.languageId) ?? [])]);
-  }, [idea]);
 
   useMemo(() => {
     if (openFlash) {
@@ -149,22 +170,19 @@ const UpdateIdea = ({
     }
   }, [openFlash]);
 
-  function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
+  const deleteAttchments = (id: string) => {
+    setDeletedAttachmentIds((prevIds) => [...prevIds, id]);
+    setOldAttachment(oldAttachments?.filter((a) => a.id !== id) ?? []);
+  };
 
-    if (!langInput) {
-      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }];
-      setLanguageInputs(input);
-    } else {
-      const newLangInput = {
-        languageId: langInput.languageId,
-        info: { title: title || langInput.info.title, description: description || langInput.info.description }
-      };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
-      setLanguageInputs(input);
-    }
-  }
+  const deleteIdea = () => {
+    deleteIdeaMutation
+      .mutateAsync({
+        id: idea.id
+      })
+      .then(() => router.push('/ideas'))
+      .catch((err) => console.log(err));
+  };
 
   const updateIdea = async (extraParams: { state: 'PUBLISHED' | 'DRAFT' }) => {
     let imageUrl = '';
@@ -172,7 +190,7 @@ const UpdateIdea = ({
     let withAttachmentSuccess = true;
     setLoading(true);
 
-    if (!categoryId || !languageInputs[0]?.info.title || !languageInputs[0]?.info.description || languageInputs[0]?.info.description === '<p><br></p>') {
+    if (!categoryId || !title || !description || description === '<p><br></p>') {
       setOpenFlash(true);
       setLoading(false);
       return;
@@ -205,12 +223,14 @@ const UpdateIdea = ({
         )[0] ?? '';
     }
 
-    let processedFiles: attachment[] = idea.attachments.map((att) => ({
-      path: att.path,
-      name: att.name,
-      size: att.size,
-      type: att.type
-    }));
+    let processedFiles: attachment[] = idea.attachments
+      .filter((att) => !deletedAttachmentIds.includes(att.id))
+      .map((att) => ({
+        path: att.path,
+        name: att.name,
+        size: att.size,
+        type: att.type
+      }));
 
     if (attachment && attachment.length > 0) {
       const processedFilesPromises = attachment.map(async (file, index) => {
@@ -252,9 +272,11 @@ const UpdateIdea = ({
 
       await updateIdeaMutation
         .mutateAsync({
+          type,
           id: idea.id,
           categoryId: categoryId ?? '',
-          languagesInfo: languageInputs,
+          title,
+          description,
           languageId: idea.languageId ?? '',
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((author) => author.id),
@@ -371,6 +393,10 @@ const UpdateIdea = ({
     setOpen(false);
   };
 
+  const handleCloseDeleteIdea = () => {
+    setOpenDeleteIdeas(false);
+  };
+
   const deleteImage = () => {
     setUploadedImages((prev) => {
       return prev.filter((it) => it !== imagePath);
@@ -378,17 +404,13 @@ const UpdateIdea = ({
     setOpen(false);
   };
 
-  const removeLanguage = (id: string) => {
-    setLanguageIds((prev) => prev.filter((x) => x !== id));
-  };
-
   const isAllowed = checkPermission('update_idea');
 
   return (
     <>
-      {(isAllowed === false && idea.authors.some((aut)=> aut.id !== user?.id )) && <NotAuthorized />}
+      {isAllowed === false && idea.authors.some((aut) => aut.id !== user?.id) && <NotAuthorized />}
       {!idea.status?.edit && router.back()}
-      {(isAllowed || idea.authors.some((aut)=> aut.id === user?.id )) && idea.status?.edit && (
+      {(isAllowed || idea.authors.some((aut) => aut.id === user?.id)) && idea.status?.edit && (
         <div className="flex justify-center">
           <ModalConfirmationDelete
             ref={dialogRef}
@@ -398,23 +420,20 @@ const UpdateIdea = ({
             messageDialog={t('modalDelete.messageDialog')}
             textButton={t('modalDelete.textButton')}
           />
+          <ModalConfirmationDelete
+            ref={dialogRef}
+            open={openDeleteIdea}
+            closeModal={handleCloseDeleteIdea}
+            onConfirm={deleteIdea}
+            messageDialog={t('modalDelete.messageDeleteIdea')}
+            textButton={t('modalDelete.textButton')}
+          />
           <div className="flex justify-center">
-            <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400`}>
-            {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
-              {languageData
-                ?.filter((x) => languageIds.includes(x.id))
-                .map((lang) => {
-                  return (
-                    <div key={`${lang.id}`}>
-                      <IdeaInfo
-                        language={lang}
-                        languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
-                        manageValues={manageLanguageInputs}
-                        removeLanguage={removeLanguage}
-                      />
-                    </div>
-                  );
-                })}
+            <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 ${contributionId ? '' : 'sm:w-4/6'} `}>
+              {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+              <div>
+                <IdeaInfo title={title} description={description} setDescription={setDescription} setTitle={setTitle} />
+              </div>
               <InputFieldWithTitle
                 title={t('addImage.title')}
                 required={false}
@@ -426,15 +445,13 @@ const UpdateIdea = ({
                 images={uploadedImages}
                 removeImgCallback={removeImgCallback}
               />
-              <SelectWithTitle
-                title={t('category.title')}
-                required={true}
+              <div>{isRepsol && <InputTypeIdea traslations="UpdateIdea.type" setType={setType} value={type} />}</div>
+              <InputCategory
+                categories={categories}
+                update
                 ref={categoryName}
-                className="rounded-md border-2 px-4 focus:outline-none"
-                id="Category-select"
-                options={categories}
-                onChange={onChangeCategory}
-                subtitle={t('category.subtitle')}
+                setCategory={onChangeCategory}
+                select={!readioButtons}
                 value={categoryId}
               />
               <AutocompleteWithTitleFreesolo
@@ -461,6 +478,37 @@ const UpdateIdea = ({
                 defaultValue=""
                 inputProps={{ multiple: true, accept: FILETYPES_DOC }}
               />
+              {oldAttachments && oldAttachments.length > 0 && (
+                <div>
+                  <TableContainer component={Paper}>
+                    <Table size="small" aria-label="a dense table">
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{t('attachments.title')}</TableCell>
+                          <TableCell align="right">{t('attachments.delete')}</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {oldAttachments?.map((row) => (
+                          <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                            <TableCell component="th" scope="row">
+                              {row.name}
+                            </TableCell>
+                            <TableCell align="right">
+                              <FontAwesomeIcon
+                                icon={faTrash as IconProp}
+                                size="xs"
+                                onClick={() => deleteAttchments(row.id)}
+                                className="ml-auto mt-2 text-secondary hover:cursor-pointer"
+                              />
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </div>
+              )}
 
               <div className="mb-2 border-b">
                 {ideaExtraFields?.map((extra) => {
@@ -531,6 +579,17 @@ const UpdateIdea = ({
                     }}
                   />
                 </div>
+              </div>
+              <div className="mt-7">
+                <Button
+                  classButton="text-white w-32 bg-red-800 hover:bg-red-900"
+                  disabled={loading}
+                  iconRight={faTrash as IconProp}
+                  label={t('attachments.delete')}
+                  onClick={() => {
+                    setOpenDeleteIdeas(true);
+                  }}
+                />
               </div>
             </div>
           </div>

@@ -1,11 +1,9 @@
 import type { IdeaView } from '@/components/ui-component/Idea';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-const IdeaMainPanel = ({ idea, getLanguageId }: { idea: IdeaView } & WithLanguageProps) => {
-  const langId = getLanguageId();
+const IdeaMainPanel = ({ idea }: { idea: IdeaView } ) => {
   const t = useTranslations('IdeaDetail');
 
   return (
@@ -16,12 +14,10 @@ const IdeaMainPanel = ({ idea, getLanguageId }: { idea: IdeaView } & WithLanguag
         </div>
         <div className="px-4 py-1">
           {idea.mainIdea?.map((main) => {
-            const ideaInfo =
-              main.duplicateIdea.ideaInfo.find((x) => x.languageId === langId)?.title ?? main.duplicateIdea.ideaInfo[0]?.title;
             return (
               <div key={main.id} className="my-2">
                 <Link href={`../${main.duplicateIdea.id}/view`} target="_blank">
-                  <p className="text-sm text-secondary">{ideaInfo}</p>
+                  <p className="text-sm text-secondary">{main.duplicateIdea.title ?? ''}</p>
                 </Link>
               </div>
             );
@@ -32,4 +28,4 @@ const IdeaMainPanel = ({ idea, getLanguageId }: { idea: IdeaView } & WithLanguag
   );
 };
 
-export default withLanguage(IdeaMainPanel);
+export default IdeaMainPanel;

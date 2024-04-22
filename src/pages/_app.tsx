@@ -6,14 +6,13 @@ import { type Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
 import { Open_Sans } from 'next/font/google';
 import { type AbstractIntlMessages, NextIntlProvider } from 'next-intl';
-
 import { api } from '@/utils/api';
-
 import '@/styles/globals.css';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { getLogger } from '@/utils/logging/logUtils';
 import MuiLicense from '@/contexts/MUILicense';
 import Loader from '@/components/ui-component/Loader';
+import { Analytics } from '@vercel/analytics/react';
 
 const openSans = Open_Sans({ subsets: ['latin'] });
 
@@ -48,6 +47,7 @@ function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } 
             <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
             </Suspense>
           </div>
+          <Analytics />
         </ErrorBoundary>
       </MuiLicense>
     </NextIntlProvider>

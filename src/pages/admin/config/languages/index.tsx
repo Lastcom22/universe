@@ -14,6 +14,8 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { type Language } from '@prisma/client';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const ConfigLanguages = () => {
   const router = useRouter();
@@ -85,15 +87,16 @@ const ConfigLanguages = () => {
 export default ConfigLanguages;
 ConfigLanguages.messages = ['ConfigLanguages', ...Admin.messages, ...Layout.messages];
 ConfigLanguages.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigLanguages.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

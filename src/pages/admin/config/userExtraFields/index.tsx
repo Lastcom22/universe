@@ -6,13 +6,15 @@ import ListUserExtraField from '@/components/userExtraField/ListUserExtraField';
 import type { UserExtraField } from '@prisma/client';
 import { prisma } from '@/server/db';
 import { LAYOUT } from '@/constants';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 function Page({userExtraFields}: {userExtraFields: UserExtraField[]}) {
   return <ListUserExtraField userExtraFields={userExtraFields} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms}>{page}</Layout>;
 };
 
 Page.messages = ['Permissions', 'CreateEditExtraFields', 'Pagination', 'Unauthorized', ...Layout.messages];
@@ -21,7 +23,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const userExtraFields = await prisma.userExtraField.findMany({})
 
   if(!userExtraFields) {
@@ -36,6 +38,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       userExtraFields: userExtraFields.map((u) => ({
         ...u,
         createdAt: u.createdAt.getTime(),

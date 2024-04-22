@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Player from 'react-player';
+import { env } from '@/env.mjs';
 import { Navigation, Pagination, A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -42,7 +43,9 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
     <div className="mb-12 w-full">
       <Swiper
         pagination={{
-          type: 'progressbar'
+          type: 'bullets',
+          clickable: true,
+          clickableClass: 'text-black'
         }}
         autoplay={{
           delay: 4500,
@@ -52,7 +55,11 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
         navigation={true}
         className="mySwiper"
         modules={[Pagination, Navigation, A11y, Autoplay]}
-        style={{ height: '400px' }}
+        style={{
+          height: '400px',
+          '--swiper-navigation-color': '#f2f1f1',
+          '--swiper-pagination-color': '#f2f1f1'
+        } as React.CSSProperties}
       >
         {data?.map((carr) => {
           const info = carr.translations.find((x) => x.langId === languageId) ?? carr.translations[0];
@@ -60,11 +67,12 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
           return (
             <SwiperSlide key={carr.id}>
               <div
-                className={`flex h-96 w-full items-center justify-${
+                className={`flex h-96 w-full active:cursor-grab items-center justify-${
                   carr.textAlign === 'TEXT_LEFT' ? 'start' : carr.textAlign === 'TEXT_RIGHT' ? 'end' : 'center'
                 }`}
                 style={{
-                  background: carr.image ? `url(${carr.image}) center/cover no-repeat` : 'rgb(0,127,132)'
+                  background: carr.image ? `url(${carr.image}) no-repeat` : env.NEXT_PUBLIC_TERTIARY,
+                  backgroundSize: '100% 95%'
                 }}
               >
                 <div>
@@ -72,15 +80,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
                     <div>{parse(info?.body ?? '')}</div>
                   ) : (
                     <div>
-                      <Player
-                        url={info?.url ?? ''}
-                        initialWidth={400}
-                        width={playerWidth}
-                        height={350}
-                        controls={true}
-                        loop={true}
-                        light={true}
-                      ></Player>
+                      <Player url={info?.url ?? ''} width={playerWidth} height={350} controls={true} loop={true} light={true}></Player>
                     </div>
                   )}
                 </div>

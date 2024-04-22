@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import Video from '@/components/ui-component/Video';
-import { useLocale } from 'next-intl';
 import parse from 'html-react-parser';
 import { useState, useEffect } from 'react';
 import './SlideVideo.module.css';
@@ -8,12 +7,15 @@ import { type Prisma } from '@prisma/client';
 import ImgSildeVideo from '../../imgSildeVideo';
 import { faArrowDown } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 const videoUrl = '/assets/videos/video-slide.mp4';
 const imageResposive = '/assets/images/responsive-Video.png';
 
 const SlideVideo = ({ widget }: { widget: { type: string; content: Prisma.JsonValue } }) => {
-  const locale = useLocale().toUpperCase();
+  const langUser = useUserLanguage();
+  const locale = langUser[1]?.toUpperCase() ?? 'es';
+
   const widgetContent = widget.content as { [key: string]: { title: string; desc: string; type: string; url: string } };
   const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : { title: '', desc: '', url: '', type: '' };
   const [movil, setMovil] = useState(false);

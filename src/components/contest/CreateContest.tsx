@@ -2,14 +2,14 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
+import React, { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField, CircularProgress } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
 import { useRouter } from 'next/router';
 import { IconButton, Menu, MenuItem } from '@mui/material';
@@ -18,14 +18,13 @@ import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import { ContestVisibility } from '@prisma/client';
+import { ContestVisibility, type Language } from '@prisma/client';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import RadioButtons from '@/components/ui-component/RadioButtons';
 import { FILETYPES_DOC } from '@/utils/config';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
-import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
@@ -34,41 +33,58 @@ import ContestInfo from './ContestInfo';
 import { type ContestLanguageInputInfo } from './ContestInfo';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { StyledTabs, StyledTab } from '../ui-component/tabs';
+import { type EdgeConfig } from '@/types/edge_config';
+import withNotificationCreateContest, { type WithNotificationContestProps } from '@/hof/withNotificationContest';
 
 const CreateContest = ({
+  setting,
+  languageData,
   toggleToast,
   uploadFn,
   checkPermission,
   getLanguageId,
-  sendNotifications
-}: WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
+  createNotificationsContest
+}: { setting: EdgeConfig; languageData: Language[] } & WithSnackbarProps &
+  WithUploadFileProps &
+  WithPermissionProps &
+  WithLanguageProps &
+  WithPermissionProps &
+  WithNotificationContestProps
+) => {
   const t = useTranslations('Contest');
+  const disabledRoom = setting.rooms.disabled === 'true';
+
+  const roomDescriptions = setting.contest.contest_description === 'true';
 
   const router = useRouter();
   const languageId = getLanguageId();
 
   const createContestMutation = api.contest.create.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
-  const { data: categoryData } = api.category.getAll.useQuery();
-  const { data: languageData } = api.language.getAll.useQuery();
+  const { data: categoryData, isLoading: categoriesLoading } = api.category.getAllAvailableForContests.useQuery();
 
   const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
   const [languageInputs, setLanguageInputs] = useState<ContestLanguageInputInfo[]>([]);
 
+  const onDeleteCategory = useCallback((val: AutocompleteInput) => {
+    setAutoCompleteValueCategory((autoCompleteValue) => autoCompleteValue.filter((cat) => val.id !== cat.id));
+  }, []);
+
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
-      categoryData
-        ?.filter((cat) => !cat.roomExclusive)
-        .map((category) => {
-          return { id: category.id, label: category.name };
-        }) ?? []
+      categoryData?.map((category) => {
+        return { id: category.id, label: category.name };
+      }) ?? []
     );
   }, [categoryData]);
 
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
-        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === languageId)?.name ?? item.roomInfo[0]?.name ?? '' }];
+        return [
+          ...acc,
+          { value: item.id, text: item.roomInfo.find((x) => x.languageId === languageId)?.name ?? item.roomInfo[0]?.name ?? '' }
+        ];
       }, [] as SelectInput[]) ?? []
     );
   }, [roomsList, languageId]);
@@ -147,13 +163,11 @@ const CreateContest = ({
     let withLegalBasesSuccess = true;
 
     if (
-      visibility === '' ||
-      !startDate.current?.value ||
-      !endDate.current?.value ||
-      !languageInputs.every(
+      [visibility, startDate.current?.value, endDate.current?.value].some((value) => !value) ||
+      languageInputs.some(
         (langInput) =>
-          langInput.info.title !== undefined &&
-          (langInput.info.description !== undefined && langInput.info.description !== '<p><br></p>')
+          langInput.info.title === undefined ||
+          (roomDescriptions && (langInput.info.description === undefined || langInput.info.description === '<p><br></p>'))
       )
     ) {
       setOpenFlash(true);
@@ -204,7 +218,7 @@ const CreateContest = ({
         })
         .then((contest) => {
           router.push(`/contests/${contest.id}/view`).catch((err) => console.log(err));
-          sendNotifications();
+          createNotificationsContest();
         })
         .catch((err) => console.log(err))
         .finally(() => {
@@ -361,6 +375,7 @@ const CreateContest = ({
                         manageValues={manageLanguageInputs}
                         removeLanguage={removeLanguage}
                         info={languageInputs.find((x) => x.languageId === lang.id)}
+                        setting={setting}
                       />
                     </TabPanel>
                   );
@@ -373,26 +388,44 @@ const CreateContest = ({
                   onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
                     setAutoCompleteValueCategory(value as AutocompleteInput[]);
                   }}
+                  onDelete={onDeleteCategory}
                   isOptionEqualToValue={(props, value) => value.id === props.id}
                   multiple={true}
+                  loading={categoriesLoading}
                   options={categoryOptions}
-                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                  renderInput={(params: AutocompleteRenderInputParams) => (
+                    <TextField
+                      {...params}
+                      InputProps={{
+                        ...params.InputProps,
+                        endAdornment: (
+                          <React.Fragment>
+                            {categoriesLoading ? <CircularProgress color="inherit" size={20} /> : null}
+                            {params.InputProps.endAdornment}
+                          </React.Fragment>
+                        )
+                      }}
+                      label={t('category.description')}
+                    />
+                  )}
                   containerClassName=""
                 />
               </div>
-              <SelectWithTitle
-                title={t('room.title')}
-                label={t('room.description')}
-                required={false}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="room-select"
-                options={rooms}
-                containerClassName="border-b"
-                subtitle={t('room.subtitle')}
-                onChange={(val) => {
-                  setRoom(val);
-                }}
-              />
+              {!disabledRoom && (
+                <SelectWithTitle
+                  title={t('room.title')}
+                  label={t('room.description')}
+                  required={false}
+                  className="rounded-md border-2 px-4 focus:outline-none "
+                  id="room-select"
+                  options={rooms}
+                  containerClassName="border-b"
+                  subtitle={t('room.subtitle')}
+                  onChange={(val) => {
+                    setRoom(val);
+                  }}
+                />
+              )}
               <RadioButtons
                 options={visibilities}
                 title={t('visibility.title')}
@@ -500,4 +533,4 @@ const CreateContest = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withNotification(withLanguage(CreateContest)))));
+export default withSnackbar(withUploadFile(withPermission(withNotificationCreateContest(withLanguage(CreateContest)))));

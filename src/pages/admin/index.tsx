@@ -13,6 +13,9 @@ import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { IdeaState } from '@prisma/client';
 import { useTranslations } from 'next-intl';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 interface DashboardItemInfo {
   label: string;
@@ -154,7 +157,6 @@ interface CommentInfo {
 }
 
 const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo; reportAbuse: AbuseReport }) => {
-
   return (
     <>
       <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} reportAbuse={reportAbuse} />
@@ -165,13 +167,15 @@ const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: I
 export default Admin;
 
 Admin.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.DASHBOARD}>{page}</Layout>;
+  return <Layout namePage='admin' variant={LAYOUT.cms} guard={GUARDS.DASHBOARD}>{page}</Layout>;
 };
 
 Admin.messages = ['Admin', ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59');
+
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   const messages = await getUserLocaleMessages(context, Admin.messages);
 
@@ -290,6 +294,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       ideasInfo,
       userInfo,
       reportAbuse,

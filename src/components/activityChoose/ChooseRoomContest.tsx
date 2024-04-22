@@ -10,6 +10,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import RoomCardChoose from '../ui-component/RoomCard/ChooseRoomCard';
 import ContestCardChoose from '../ui-component/ContestCard/ChooseContestCard';
 import FreeIdeationCardChoose from '../ui-component/CardFreeIdeation/chooseFreeIdeation';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type DateFilter = { gte?: Date; lte?: Date };
 type StatusFilterType = {
@@ -21,9 +22,12 @@ type StatusFilterType = {
   }[];
 };
 
-const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
+const ChooseRoomContest = ({ settings, getLanguageId }: { settings: EdgeConfig } & WithLanguageProps) => {
   const router = useRouter();
   const t = useTranslations('ChooseActivity');
+
+  //settings
+  const only_contest = settings.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
 
   const currentPage = parseInt((router.query.page as string) ?? 0);
   const filter: RoomAccess | undefined = undefined;
@@ -69,14 +73,14 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
   }
 
   if (nullData) {
-    router.push("/ideas/create").catch((err) => console.log(err))
+    router.replace('/ideas/create').catch((err) => console.log(err));
     return null;
   }
 
   return (
     <div className="w-full max-w-6xl max-sm:w-80 max-sm:max-w-none">
       <h2 className="mb-8">{t('choose')}</h2>
-      {(filteredContestData && filteredContestData.length === 1 && newDataRooms && newDataRooms.length === 1) && (
+      {filteredContestData && filteredContestData.length === 1 && newDataRooms && newDataRooms.length === 1 && (
         <div className="grid grid-cols-3 gap-x-4 gap-y-12 max-sm:grid-cols-1">
           {filteredContestData.map((contest) => (
             <ContestCardChoose cardChoose={true} key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />
@@ -84,15 +88,12 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
           {newDataRooms.map((room) => (
             <RoomCardChoose cardChoose={true} key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />
           ))}
-          <FreeIdeationCardChoose cardChoose={true} />
+          {!only_contest && <FreeIdeationCardChoose cardChoose={true} />}
         </div>
-      )
-      }
-      {(filteredContestData && filteredContestData.length !== 1 || newDataRooms && newDataRooms.length !== 1) && (
+      )}
+      {((filteredContestData && filteredContestData.length !== 1) || (newDataRooms && newDataRooms.length !== 1)) && (
         <div className="mb-10">
-          {(filteredContestData && filteredContestData.length !== 0 &&
-            <h2 className="mb-3">{t('contest')}</h2>
-          )}
+          {filteredContestData && filteredContestData.length !== 0 && <h2 className="mb-3">{t('contest')}</h2>}
           <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
             {filteredContestData?.map((contest) => (
               <ContestCardChoose cardChoose={false} key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />
@@ -101,11 +102,9 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
         </div>
       )}
 
-      {(newDataRooms && newDataRooms.length !== 1 || filteredContestData && filteredContestData.length !== 1) && (
+      {((newDataRooms && newDataRooms.length !== 1) || (filteredContestData && filteredContestData.length !== 1)) && (
         <div className="mb-10">
-          {newDataRooms.length !== 0 && (
-            <h2 className="mb-3">{t('room')}</h2>
-          )}
+          {newDataRooms.length !== 0 && <h2 className="mb-3">{t('room')}</h2>}
           <div className="grid grid-cols-2 flex-wrap gap-x-4 gap-y-12 max-sm:grid-cols-1">
             {newDataRooms.map((room) => (
               <RoomCardChoose cardChoose={false} key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />
@@ -113,12 +112,16 @@ const ChooseRoomContest = ({ getLanguageId }: WithLanguageProps) => {
           </div>
         </div>
       )}
-      {(filteredContestData && filteredContestData.length !== 1 || newDataRooms && newDataRooms.length !== 1) && (
+      {((filteredContestData && filteredContestData.length !== 1) || (newDataRooms && newDataRooms.length !== 1)) && (
         <div>
-          <h2 className="mb-3">{t('freeIdeation')}</h2>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
-            <FreeIdeationCardChoose cardChoose={false} />
-          </div>
+          {!only_contest && (
+            <>
+              <h2 className="mb-3">{t('freeIdeation')}</h2>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-12 max-sm:grid-cols-1">
+                <FreeIdeationCardChoose cardChoose={false} />
+              </div>
+            </>
+          )}
         </div>
       )}
     </div>

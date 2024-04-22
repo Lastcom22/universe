@@ -25,6 +25,8 @@ import FormDialogUsers from '@/components/ui-component/ModalsMassActions/ModelUs
 import { convertRowIdsToStrings } from '../ideas';
 import { api } from '@/utils/api';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 export type FullUser = User & {
   role: Role;
@@ -156,6 +158,9 @@ const AdminUsers = ({ users }: { users: FullUser[] }) => {
           pagination
           checkboxSelection
           components={{ Toolbar: CustomToolbar }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           onRowSelectionModelChange={handleGetSelectedIds}
         />
       </div>
@@ -167,7 +172,7 @@ export default AdminUsers;
 
 AdminUsers.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='users' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -177,7 +182,7 @@ AdminUsers.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminUsers.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const users = await prisma.user.findMany({
     include: {
       role: true,
@@ -189,9 +194,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       users: users.map((u) => ({
         ...u,
         emailVerified: u.emailVerified?.getTime() ?? null,
+        passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null,
         createdAt: u.createdAt.getTime(),
         updatedAt: u.updatedAt.getTime(),
         ideas: u.ideas.map((i) => ({

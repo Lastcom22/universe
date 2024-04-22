@@ -13,6 +13,9 @@ import React, { useState, type ReactElement, useMemo } from 'react';
 import Admin from '..';
 import FlashMessage from '@/utils/flash-messages/messages';
 import Loader from '@/components/ui-component/Loader';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cmsMenuItems: CmsMenuItem[] }) => {
   const t = useTranslations('AdminCms');
@@ -141,7 +144,7 @@ export default CreateMenuItem;
 CreateMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='menu' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -149,19 +152,28 @@ CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreateMenuItem.messages);
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-  const cmsMenuItems = await prisma.cmsMenuItem.findMany();
-  const languages = await prisma.language.findMany();
+  const cmsMenuItems = await prisma.cmsMenuItem.findMany({
+    where: {
+      active: true
+    }
+  });
+  const languages = await prisma.language.findMany({
+    where: {
+      active: true
+    }
+  });
 
   const formattedItems = cmsMenuItems.map((menu) => ({
     ...menu,
-    createdAt: formatter.format(menu.createdAt),
-    updatedAt: formatter.format(menu.updatedAt)
+    createdAt: DateTimeFormat(menu.createdAt),
+    updatedAt: DateTimeFormat(menu.updatedAt)
   }));
   return {
     props: {
       messages,
+      setting,
       languages,
       cmsMenuItems: formattedItems
     }

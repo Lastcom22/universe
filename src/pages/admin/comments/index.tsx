@@ -16,7 +16,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Comment, Idea, IdeaToLanguage, User, UserDetails } from '@prisma/client';
+import type { Comment, Idea, User, UserDetails } from '@prisma/client';
 import Link from 'next/link';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import { prisma } from '@/server/db';
@@ -24,10 +24,13 @@ import { useRouter } from 'next/router';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import { useTranslations } from 'next-intl';
 
 type FullComment = Comment & {
   user: User & { details: UserDetails; createdAt: number; updatedAt: number };
-  idea: Idea & { ideaInfo: IdeaToLanguage[]; createdAt: number; updatedAt: number };
+  idea: Idea & { createdAt: number; updatedAt: number };
 };
 
 const AdminComments = ({ comments }: { comments: FullComment[] }) => {
@@ -36,6 +39,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const localeText = LangDataGrid();
+  const t = useTranslations('AdminComments')
 
   const id = router.query.id;
 
@@ -72,10 +76,10 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
 
   const columns: GridColDef<FullComment>[] = [
     { field: 'id', headerName: 'ID', width: 200, pinnable: true },
-    { field: 'body', headerName: 'Comment', width: 200 },
+    { field: 'body', headerName: t('Comment'), width: 200 },
     {
       field: 'idea',
-      headerName: 'Idea',
+      headerName: t('idea'),
       width: 200,
       renderCell(params) {
         const idea = params.row;
@@ -87,14 +91,13 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
       },
       valueGetter(params) {
         const idea = params.value as IdeaView;
-        const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
-        return ideaInfo?.title;
+        return idea?.title;
         
       }
     },
     {
       field: 'user',
-      headerName: 'Creador del comentario',
+      headerName: t('user'),
       width: 200,
       valueGetter(params) {
         const user = params.value as User;
@@ -103,7 +106,7 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
     },
     {
       field: 'isContribution',
-      headerName: 'Contribution',
+      headerName: t('isContribution'),
       type: 'boolean',
       valueGetter(params) {
         const Contribution = params.value as string;
@@ -113,13 +116,13 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
     {
       field: 'actions',
       type: 'actions',
-      headerName: 'Actions',
+      headerName: t('actions'),
       getActions: (params) => {
         return [
           <GridActionsCellItem
             showInMenu
             key={'delete'}
-            label="Delete"
+            label={t("Delete")}
             onClick={() => {
               doDelete(params.id as string, params.row.idea.id);
             }}
@@ -157,6 +160,9 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
           loading={loading}
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>
@@ -168,7 +174,7 @@ export default AdminComments;
 AdminComments.messages = ['AdminComments', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminComments.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='comments' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -176,6 +182,7 @@ AdminComments.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminComments.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const comments = await prisma.comment.findMany({
     where: {
@@ -183,11 +190,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       type: 'IDEA'
     },
     include: {
-      idea: {
-        include: {
-          ideaInfo: true
-        }
-      },
+      idea: true,
       user: {
         include: {
           details: true
@@ -199,6 +202,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       comments: comments.map((c) => ({
         ...c,
         createdAt: c.createdAt.getTime(),
@@ -206,7 +210,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...c.user,
           createdAt: c.user.createdAt.getTime(),
           updatedAt: c.user.updatedAt.getTime(),
-          emailVerified: c.user.emailVerified?.getTime() ?? null
+          emailVerified: c.user.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: c.user.passwordUpdatedAt?.getTime() ?? null
         },
         idea: {
           ...c.idea,

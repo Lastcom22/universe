@@ -8,6 +8,7 @@ import type { Contest, Room, IdeaToContest, Category, ContestToLanguage, RoomToL
 import ContestLastestIdeas from '@/components/ui-component/ContestsLastestIdeas';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type ContestProps = Contest & {
   contestInfo: ContestToLanguage[];
@@ -19,15 +20,13 @@ export type ContestProps = Contest & {
   categories: Category[];
 };
 
-const DetailContest = ({ getLanguageId }: WithLanguageProps) => {
+const DetailContest = ({setting, getLanguageId }: {setting: EdgeConfig} & WithLanguageProps) => {
   const router = useRouter();
   const now = new Date();
 
   const idContest = router.query.id as string;
 
   const { data: contestData, isLoading } = api.contest.get.useQuery({ id: idContest });
-
-  const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
 
   if (isLoading) {
     return <Loader />;
@@ -44,7 +43,7 @@ const DetailContest = ({ getLanguageId }: WithLanguageProps) => {
         
         <SidebarContestDetail contest={contestData} getLanguageId={getLanguageId}/>
       </div>
-      {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} lifeCycleGroupData={lifeCycleGroupData} />}
+      {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} setting={setting}/>}
     </div>
   );
 };

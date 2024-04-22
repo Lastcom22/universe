@@ -29,9 +29,9 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
 
   return (
     <>
-      <ListItemButton onClick={() => setOpen((prev) => !prev)}>
+      <ListItemButton onClick={() => setOpen((prev) => !prev)} className='py-1 px-2'>
         <ListItemText
-          primary={<Typography className='text-md'>{parentId === 'cms' ? t(menu.id): menu.title}</Typography>}
+          primary={<Typography className={`text-sm ${parentId === 'cms' ? 'font-bold flex hover:text-orange-400' : 'px-2'}`}>{parentId === 'cms' ? t(menu.id): menu.title}</Typography>}
           secondary={
             menu.caption && (
               <Typography variant="caption" display={'block'} gutterBottom>
@@ -42,7 +42,7 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
         />
         
         <Collapse in={open} timeout="auto" unmountOnExit>
-          <List className='absolute bg-white text-black top-[125%] left-0 shadow-md border-2 p-0 '
+          <List className='absolute bg-white text-gray-600 top-[125%] left-0 shadow-md border-2 p-0 '
             component="div"
             sx={{
               position: 'relative',

@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { ContestVisibility, RoleName } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
+import { isFuture } from 'date-fns';
 
 const zDatesFilter = {
   startDate: z
@@ -20,7 +21,7 @@ const zDatesFilter = {
 };
 
 export const contestRouter = createTRPCRouter({
-  getAll: protectedProcedure
+  getAll: publicProcedure
     .input(
       z
         .object({
@@ -41,19 +42,20 @@ export const contestRouter = createTRPCRouter({
         })
         .optional()
     )
-    .query(async({ ctx, input }) => {
-      const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
-      const userMe = await ctx.prisma.user.findUnique({
+    .query(async ({ ctx, input }) => {
+      const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
+      const userMe = await ctx.prisma.user.findFirst({
         where: {
-          id: ctx.session.user.id
-        }, 
+          id: ctx.session?.user.id
+        },
         include: {
           rooms: true
         }
-      })
+      });
       return ctx.prisma.contest
         .findMany({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
+          orderBy: { startDate: 'desc' },
           include: {
             contestInfo: true,
             ideas: {
@@ -61,7 +63,6 @@ export const contestRouter = createTRPCRouter({
                 idea: {
                   include: {
                     attachments: true,
-                    ideaInfo: true,
                     authors: true,
                     createdBy: true,
                     comments: true,
@@ -102,7 +103,7 @@ export const contestRouter = createTRPCRouter({
           }
         })
         .then((contest) => {
-          const contestFilters = contest.filter((c)=> !c.room || userMe?.rooms.some((r)=> r.id === c.room?.id))
+          const contestFilters = contest.filter((c) => !c.room || userMe?.rooms.some((r) => r.id === c.room?.id));
           if (userAdmin) {
             return contest;
           } else {
@@ -110,7 +111,7 @@ export const contestRouter = createTRPCRouter({
           }
         });
     }),
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
+  get: publicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const dataContest = await ctx.prisma.contest.findUniqueOrThrow({
       where: {
         id: input.id
@@ -118,10 +119,15 @@ export const contestRouter = createTRPCRouter({
       include: {
         contestInfo: true,
         ideas: {
+          where: {
+            OR: [
+              { idea: { status: { hideIdeas: false } } },
+              ...(ctx.session ? [{ idea: { authors: { some: { id: ctx.session?.user.id } } } }] : []) // Condición para el autor
+            ]
+          },
           include: {
             idea: {
               include: {
-                ideaInfo: true,
                 attachments: true,
                 authors: true,
                 createdBy: true,
@@ -163,32 +169,57 @@ export const contestRouter = createTRPCRouter({
       }
     });
 
+    if (!ctx.session) {
+      if (dataContest.privateIdeation) {
+        return {
+          ...dataContest,
+          totalIdeasToContest: dataContest.ideas.length,
+          ideas: []
+        };
+      }
+    }
+
+    const countIdeas = await ctx.prisma.contest.findFirstOrThrow({
+      where: {
+        id: input.id
+      },
+      include: {
+        ideas: {
+          where: {
+            idea: {
+              active: true
+            }
+          }
+        }
+      }
+    });
+
     const userData = await ctx.prisma.user.findFirstOrThrow({
       where: {
-        id: ctx.session.user.id
+        id: ctx.session?.user.id
       },
       include: {
         contests: true
       }
     });
 
-    const userAdmin = ctx.session.user.role?.name === RoleName.ADMIN;
+    const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
 
     const dataContestFiltered = {
       ...dataContest,
-      totalIdeasToContest: dataContest.ideas.length,
+      totalIdeasToContest: countIdeas.ideas.length,
       ideas: dataContest.ideas.filter(
         (idea) =>
           userData.contests.some((contUs) => idea.contestId === contUs.id) ||
-          idea.idea.authors.some((aut) => aut.id === ctx.session.user.id)
+          idea.idea.authors.some((aut) => aut.id === ctx.session?.user.id)
       )
     };
     const totalIdeasToContest = {
       ...dataContest,
-      totalIdeasToContest: dataContest.ideas.length
+      totalIdeasToContest: countIdeas.ideas.length
     };
 
-    return (dataContest.privateIdeation && !userAdmin) ? dataContestFiltered : totalIdeasToContest;
+    return dataContest.privateIdeation && !userAdmin ? dataContestFiltered : totalIdeasToContest;
   }),
 
   getContestAnalytics: protectedProcedure
@@ -319,105 +350,39 @@ export const contestRouter = createTRPCRouter({
           : contest;
 
       const notificationToStartContest = await ctx.prisma.notification.findFirst({ where: { code: 'NoticePriorToStartContest' } });
-      const AdvanceNoticeAtTheEndOfTheContest = await ctx.prisma.notification.findFirst({
-        where: { code: 'AdvanceNoticeAtTheEndOfTheContest' }
-      });
 
-      return ctx.prisma.$transaction(async (tx) => {
-        const contestCreated = await tx.contest.create({ data: contestWithRoom });
+      return ctx.prisma.$transaction(
+        async (tx) => {
+          const contestCreated = await tx.contest.create({ data: contestWithRoom });
 
-        //noti inicio de concurso
-        await createNotification({
-          tx: tx,
-          notificationCodes: ['ContestInit'],
-          objectId: contestCreated.id,
-          ofUsers: ctx.session.user.id,
-          sendingDate: data.startDate,
-          objectType: 'contest'
-        });
-        //noti inicio de votacion
-        if (data.voteDate) {
-          await createNotification({
+          //noti faltando 2 dias para que comienze
+          if (notificationToStartContest) {
+            const startDate = new Date(data.startDate);
+            startDate.setDate(startDate.getDate() - notificationToStartContest?.timeDifference || 2);
+            if(isFuture(new Date(startDate))){
+              await createNotification({
+                tx: tx,
+                notificationCodes: ['NoticePriorToStartContest'],
+                objectId: contestCreated.id,
+                usersID: [ctx.session.user.id],
+                sendingDate: startDate,
+                objectType: 'contest'
+              });
+            }
+          }
+
+          await createObjectLog({
             tx: tx,
-            notificationCodes: ['InitVotingContest'],
+            oldFields: '',
+            newFields: JSON.stringify(contestCreated),
             objectId: contestCreated.id,
-            sendingDate: data.voteDate,
-            objectType: 'contest'
-          });
-        }
-
-        //noti inicio de deliberacion
-        if (data.deliberationDate) {
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['InitDeliberationInContest'],
-            objectId: contestCreated.id,
-            sendingDate: data.deliberationDate,
-            objectType: 'contest'
-          });
-        }
-
-        //noti faltando 2 dias para que comienze
-        if (notificationToStartContest) {
-          const startDate = new Date(data.startDate);
-          startDate.setDate(startDate.getDate() - notificationToStartContest?.timeDifference || 2);
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['NoticePriorToStartContest'],
-            objectId: contestCreated.id,
-            usersID: [ctx.session.user.id],
-            sendingDate: startDate,
-            objectType: 'contest'
-          });
-        }
-
-        //noti mitad del concurso
-        const differenceTime = data.endDate.getTime() - data.startDate.getTime();
-        const halfDifference = differenceTime / 2;
-
-        const HalfTime = new Date(data.startDate.getTime() + halfDifference);
-
-        await createNotification({
-          tx: tx,
-          notificationCodes: ['HalfOfTheParticipationPhaseContest'],
-          objectId: contestCreated.id,
-          sendingDate: HalfTime,
-          objectType: 'contest'
-        });
-
-        //noti 2 dias para que finalize
-        if (AdvanceNoticeAtTheEndOfTheContest) {
-          const twoDayEndDate = new Date(data.endDate);
-          twoDayEndDate.setDate(twoDayEndDate.getDate() - AdvanceNoticeAtTheEndOfTheContest?.timeDifference || 2);
-          await createNotification({
-            tx: tx,
-            notificationCodes: ['AdvanceNoticeAtTheEndOfTheContest'],
-            objectId: contestCreated.id,
-            sendingDate: twoDayEndDate,
-            objectType: 'contest'
-          });
-        }
-
-        //noti fin de contests
-
-        await createNotification({
-          tx: tx,
-          notificationCodes: ['DateEndContest'],
-          objectId: contestCreated.id,
-          sendingDate: data.endDate,
-          objectType: 'contest'
-        });
-
-        await createObjectLog({
-          tx: tx,
-          oldFields: '',
-          newFields: JSON.stringify(contestCreated),
-          objectId: contestCreated.id,
-          objectType: 'Contest',
-          userId: ctx.session.user.id
-        }).catch((err) => console.log(err));
-        return contestCreated;
-      }, { maxWait: 20000, timeout: 60000 });
+            objectType: 'Contest',
+            userId: ctx.session.user.id
+          }).catch((err) => console.log(err));
+          return contestCreated;
+        },
+        { maxWait: 20000, timeout: 60000 }
+      );
     }),
   update: protectedProcedure
     .input(
@@ -436,7 +401,8 @@ export const contestRouter = createTRPCRouter({
         image: z.string().optional(),
         legalBases: z.string().optional(),
         roomId: z.string().optional(),
-        categories: z.array(z.string()),
+        listToDeleteCategories: z.array(z.string()),
+        listToAddCategories: z.array(z.string()),
         visibility: z.enum([ContestVisibility.PUBLIC, ContestVisibility.PRIVATE]).optional(),
         startDate: z.date(),
         voteDate: z.date().optional(),
@@ -446,13 +412,14 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { roomId, categories, languagesInfo, id, ...data } = input;
+      const { roomId, listToDeleteCategories, listToAddCategories, languagesInfo, id, ...data } = input;
 
       const contest = {
         ...data,
         ...(data.image ? { image: data.image } : {}),
         categories: {
-          connect: categories.map((c) => ({ id: c }))
+          connect: listToAddCategories.map((c) => ({ id: c })),
+          disconnect: listToDeleteCategories.map((c) => ({ id: c }))
         },
         contestInfo: {
           createMany: {
@@ -492,6 +459,53 @@ export const contestRouter = createTRPCRouter({
           objectType: 'Contest',
           userId: ctx.session.user.id
         }).catch((err) => console.log(err));
+
+        const notificationToStartContest = await ctx.prisma.notification.findFirst({
+          where: { code: 'NoticePriorToStartContest' }
+        });
+
+        if (!notificationToStartContest) {
+          console.log("No notification configuration found for 'NoticePriorToStartContest'");
+          return contestUpdated;
+        }
+
+        const notificationDate = new Date(input.startDate);
+        notificationDate.setDate(notificationDate.getDate() - (notificationToStartContest.timeDifference ?? 2));
+
+        if (isFuture(new Date(notificationDate))) {
+          const notificationsUser = await ctx.prisma.notificationUser.findFirst({
+            where: {
+              notificationId: notificationToStartContest.id,
+              userId: ctx.session.user.id,
+              contestId: id
+            }
+          });
+          if (notificationsUser && notificationsUser.sent) {
+            await createNotification({
+              tx: tx,
+              notificationCodes: ['NoticePriorToStartContest'],
+              objectId: id,
+              usersID: [ctx.session.user.id],
+              sendingDate: notificationDate,
+              objectType: 'contest'
+            });
+          } else if (notificationsUser) {
+            await ctx.prisma.notificationUser.update({
+              where: { id: notificationsUser.id },
+              data: { sendingDate: notificationDate }
+            });
+          } else {
+            await createNotification({
+              tx: tx,
+              notificationCodes: ['NoticePriorToStartContest'],
+              objectId: id,
+              usersID: [ctx.session.user.id],
+              sendingDate: notificationDate,
+              objectType: 'contest'
+            });
+          }
+        }
+
         return contestUpdated;
       });
     }),

@@ -33,18 +33,26 @@ import SpeedDialIcon from '@mui/material/SpeedDialIcon';
 import SpeedDialAction from '@mui/material/SpeedDialAction';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import {type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type prop = Page & {
   pageInfo?: (pageToLanguage & { language: Language })[];
   directory?: (Directory & { directoryPage: Page & { pageInfo?: (pageToLanguage & { language: Language })[] } })[];
 };
 
-const AdminCms = ({ pages }: { pages: prop[] }) => {
+const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
   const apiRef = useGridApiRef();
   const deleteMutation = api.pages.deletePage.useMutation();
   const localeText = LangDataGrid();
+
+  //settings 
+  const pageRepository = setting.cms.repositorios === 'true';
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
 
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
@@ -234,9 +242,15 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
     { icon: <FolderOpenIcon />, name: t('add_page_directory'), onclickB: () => createPage('create/pageDirectory') },
     { icon: <GridOnIcon />, name: t('add_page_collection'), onclickB: () => createPage('create/pageCollection') },
     { icon: <DescriptionIcon />, name: t('add_page_simple'), onclickB: () => createPage('create/pageSimple') },
-    { icon: <PhotoAlbumIcon />, name: t('add_page_Repository'), onclickB: () => createPage('create/pageRepository') }
+    ...(pageRepository
+      ? [{ icon: <PhotoAlbumIcon />, name: t('add_page_Repository'), onclickB: () => createPage('create/pageRepository') }]
+      : [])
   ];
-
+  
+  const action = cmsDisabled
+  ? actions.filter(action => action.name === t('add_page_simple') || action.name === t('add_page_Repository'))
+  : actions;
+  
   return (
     <>
       <div className="ml-7 w-full text-left">
@@ -255,6 +269,9 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
           columnVisibilityModel={{
             state: false
           }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: Toolbar }}
         />
 
@@ -267,7 +284,7 @@ const AdminCms = ({ pages }: { pages: prop[] }) => {
           onOpen={handleOpen}
           open={open}
         >
-          {actions.map((action) => (
+          {action.map((action) => (
             <SpeedDialAction
               sx={{ zIndex: 12 }}
               key={action.name}
@@ -288,7 +305,7 @@ export default AdminCms;
 AdminCms.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCms.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='paginas' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -296,6 +313,9 @@ AdminCms.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCms.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
 
   const pages = await prisma.page.findMany({
     where: {
@@ -326,18 +346,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const FiltersPages = cmsDisabled ? pages.filter((p) => p.type !== 'COLLECTION' && p.type !== 'DIRECTORY' ) : pages;
 
-  const formattedPages = pages.map((page) => ({
+
+  const formattedPages = FiltersPages.map((page) => ({
     ...page,
-    createdAt: formatter.format(page.createdAt),
-    updatedAt: formatter.format(page.updatedAt),
+    createdAt: DateTimeFormat(page.createdAt),
+    updatedAt: DateTimeFormat(page.updatedAt),
     directory: page.directory.map((di) => ({
       ...di,
       directoryPage: {
         ...di.directoryPage,
-        createdAt: formatter.format(di.directoryPage.createdAt),
-        updatedAt: formatter.format(di.directoryPage.updatedAt)
+        createdAt: DateTimeFormat(di.directoryPage.createdAt),
+        updatedAt: DateTimeFormat(di.directoryPage.updatedAt)
       }
     }))
   }));
@@ -345,6 +366,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       pages: formattedPages
     }
   };

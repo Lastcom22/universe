@@ -22,6 +22,8 @@ import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type MenuItem = CmsFooterMenuItem & { translations: (CmsFooterMenuItemTranslations & { lang: Language })[] };
 const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
@@ -67,7 +69,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     { field: 'id', headerName: 'ID', width: 200 },
     {
       field: 'name',
-      headerName: 'Name',
+      headerName: t('title'),
       valueGetter(params) {
         const translated = translate<CmsFooterMenuItemTranslations & { lang: Language }>(params.row);
         return translated.name;
@@ -75,7 +77,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     },
     {
       field: 'url',
-      headerName: 'Url',
+      headerName: t('url'),
       renderCell(params) {
         return (<Link className="text-blue-600" href={params.value}>{params.value}</Link>);
       },
@@ -86,7 +88,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     },
     {
       field: 'position',
-      headerName: 'Position',
+      headerName: t('menu-item-position'),
       type: 'number'
     },
 
@@ -94,11 +96,11 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/footerMenu/edit/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'edit'} label={t("edit")} onClick={redirect(`/admin/cms/footerMenu/edit/${params.id}`)} />,
         <GridActionsCellItem
           showInMenu
           key={'delete'}
-          label="Delete"
+          label={t("delete")}
           onClick={() => {
             doDelete(params.id as string);
           }}
@@ -132,6 +134,9 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
           columnVisibilityModel={{
             state: false
           }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: Toolbar }}
         />
       </div>
@@ -143,7 +148,7 @@ export default AdminCmsFooterMenu;
 AdminCmsFooterMenu.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCmsFooterMenu.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='footer' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -151,6 +156,7 @@ AdminCmsFooterMenu.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCmsFooterMenu.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const cmsMenuItems = await prisma.cmsFooterMenuItem.findMany({
     where: {
@@ -168,6 +174,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       cmsMenuItems
     }
   };

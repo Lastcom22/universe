@@ -6,6 +6,8 @@ import { GUARDS, LAYOUT } from '@/constants';
 import type { AbuseReport, AbuseReportType, AbuseReportTypeToLanguage, Complaints, User } from '@prisma/client';
 import ViewRepots from '@/components/admin/abuseReport/ViewReports';
 import { prisma } from '@/server/db';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 export type complaintsFull = Complaints & { abuseReportType: (AbuseReportType & {abuseReportTypeInfo: AbuseReportTypeToLanguage[]}); userReport: User; abuseReport: (AbuseReport & {ManagedBy?: User}) };
 
@@ -15,7 +17,7 @@ function Page({ reports }: { reports: complaintsFull[] }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -27,7 +29,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const complaintsData = await prisma.complaints.findMany({
@@ -61,6 +63,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       reports: complaintsData.map((rep) => ({
         ...rep,
         createdAt: rep.createdAt.getTime() ?? null,
@@ -73,6 +76,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         userReport: {
           ...rep.userReport,
           emailVerified: rep.userReport?.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: rep.userReport?.passwordUpdatedAt?.getTime() ?? null,
           createdAt: rep.userReport?.createdAt.getTime()  ?? null,
           updatedAt: rep.userReport?.updatedAt.getTime() ?? null
         },
@@ -81,6 +85,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ManagedBy: {
             ...rep.abuseReport.ManagedBy,
             emailVerified: rep.abuseReport.ManagedBy?.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: rep.abuseReport.ManagedBy?.passwordUpdatedAt?.getTime() ?? null,
             createdAt: rep.abuseReport.ManagedBy?.createdAt.getTime() ?? null,
             updatedAt: rep.abuseReport.ManagedBy?.updatedAt.getTime() ?? null
           },

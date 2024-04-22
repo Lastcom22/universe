@@ -11,6 +11,10 @@ import type {
   Karma
 } from '@prisma/client';
 import { replace } from '@/utils/replace';
+import { env } from '@/env.mjs';
+import NameUser from '../formatUserName/nameFormat';
+import { type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
 
 type communitySummary = {
   comments: number;
@@ -36,6 +40,9 @@ type UserProps = User & {
   ideas?: (Idea & { HistoricVoted: HistoricVoted[]; comments: Comment[] })[];
   details?: UserDetails | null;
 };
+
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+
 
 const replaceNotificationInfo = ({
   ideaToUser,
@@ -121,8 +128,8 @@ const sendNotificationsMonth = async ({
   }
 
   const us = user;
-
-  const languageAbbr = us.details?.language.toUpperCase() ?? 'ES';
+  const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const languageAbbr = us.details?.language.toUpperCase() ?? langDefault;
   const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
   const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
   const hostname = process.env.NEXTAUTH_URL;
@@ -136,7 +143,7 @@ const sendNotificationsMonth = async ({
     votedToUser: us.HistoricVoted?.length ?? 0,
     votesReceived: us.ideas?.reduce((acc, elem) => acc + elem.HistoricVoted.length, 0) ?? 0,
     commentsReceived: us.ideas?.reduce((acc, elem) => acc + elem.comments.length, 0) ?? 0,
-    userName: us.name ?? '',
+    userName: NameUser(us, settings, true) ?? '',
     ExpertUser: ExpertUser,
     languageAbbr: languageAbbr,
 
@@ -184,7 +191,8 @@ const CreateNotificationMonth = async ({
 
   const notification = await tx.notification.findFirst({
     where: {
-      code: codeNotification
+      code: codeNotification,
+      active: true
     },
     include: { info: true }
   });

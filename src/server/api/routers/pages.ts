@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { PageTypes, ItemPageCollectionTypes, PageRepositoryItemType } from '@prisma/client';
 import { z } from 'zod';
 
@@ -180,7 +180,7 @@ export const pageRouter = createTRPCRouter({
       });
     }),
 
-  getByPath: protectedProcedure
+  getByPath: publicProcedure
     .input(
       z.object({
         id: z.string().optional(),
@@ -392,7 +392,7 @@ export const pageRouter = createTRPCRouter({
     return ctx.prisma.tagsItems.findMany();
   }),
 
-  getByPageTags: protectedProcedure
+  getByPageTags: publicProcedure
     .input(
       z.object({
         PageId: z.string()
@@ -413,7 +413,7 @@ export const pageRouter = createTRPCRouter({
       });
     }),
 
-  getItemsCollections: protectedProcedure
+  getItemsCollections: publicProcedure
     .input(
       z
         .object({
@@ -459,23 +459,28 @@ export const pageRouter = createTRPCRouter({
         .optional()
     )
     .query(({ input, ctx }) => {
-      return ctx.prisma.pagesCollectionItems.findMany({
-        take: input?.take ?? 100,
-        skip: input?.skip ?? 0,
-        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
-        orderBy: { position: 'asc' },
-        include: {
-          attachments: true,
-          translations: {
-            include: {
-              lang: true
+      return ctx.prisma.$transaction([
+        ctx.prisma.pagesCollectionItems.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
+          orderBy: { position: 'asc' },
+          include: {
+            attachments: true,
+            translations: {
+              include: {
+                lang: true
+              }
             }
           }
-        }
-      });
+        }),
+        ctx.prisma.pagesCollectionItems.count({
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined
+        })
+      ]);
     }),
 
-  getItemsRepository: protectedProcedure
+  getItemsRepository: publicProcedure
     .input(
       z
         .object({
@@ -552,27 +557,32 @@ export const pageRouter = createTRPCRouter({
         .optional()
     )
     .query(({ input, ctx }) => {
-      return ctx.prisma.pageRepositoryItem.findMany({
-        take: input?.take ?? 100,
-        skip: input?.skip ?? 0,
-        orderBy: input?.sort ?? undefined,
-        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
+      return ctx.prisma.$transaction([
+        ctx.prisma.pageRepositoryItem.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          orderBy: input?.sort ?? undefined,
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
 
-        include: {
-          attachments: true,
-          categories: {
-            include: {
-              category: true
-            }
-          },
-          translations: {
-            include: {
-              lang: true
-            }
-          },
-          tags: true
-        }
-      });
+          include: {
+            attachments: true,
+            categories: {
+              include: {
+                category: true
+              }
+            },
+            translations: {
+              include: {
+                lang: true
+              }
+            },
+            tags: true
+          }
+        }),
+        ctx.prisma.pageRepositoryItem.count({
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined
+        })
+      ]);
     }),
 
   getCategoryItem: protectedProcedure
@@ -686,6 +696,25 @@ export const pageRouter = createTRPCRouter({
       };
       return ctx.prisma.pageRepositoryItem.create({ data: Item, include: { translations: true, attachments: true } });
     }),
+
+    getCountersWitgets: publicProcedure.query(({ctx})=> {
+      return ctx.prisma.$transaction([
+        ctx.prisma.idea.count({
+          where: {
+            state: 'PUBLISHED'
+          }
+        }),
+        ctx.prisma.contest.count(),
+        ctx.prisma.user.count({
+          where: {
+            ideas: {
+              some: {}
+            }
+          }
+        })
+      ])
+    }),
+
 
   getAllItem: protectedProcedure
     .input(

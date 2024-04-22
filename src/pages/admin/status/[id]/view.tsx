@@ -7,14 +7,17 @@ import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
 import ViewStatus from '@/components/admin/status/viewStatus/view';
 import {type statusAndGroup } from './edit';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function Page({ status }: { status: statusAndGroup }) {
-  return <ViewStatus status={status} />;
+function Page({ status, setting }: { status: statusAndGroup; setting: EdgeConfig }) {
+  return <ViewStatus status={status} settings={setting}/>;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -25,7 +28,7 @@ Page.messages = ['AdminStatus', 'Notification', ...Admin.messages, ...Layout.mes
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const status = await prisma.lifeCycle.findUnique({
@@ -48,6 +51,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       status
     }
   };

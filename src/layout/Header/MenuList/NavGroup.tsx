@@ -2,6 +2,8 @@ import { type NavItemType } from '@/types';
 import { List, Typography } from '@mui/material';
 import NavItem from '@/layout/Header/MenuList/NavItem';
 import NavCollapse from '@/layout/Header/MenuList/NavCollapse';
+import { pickColorBasedOnBackground } from '@/utils/color';
+import { env } from '@/env.mjs';
 
 interface NavGroupProps {
   item: NavItemType;
@@ -27,10 +29,9 @@ const NavGroup = ({ item, level }: NavGroupProps) => {
         sx={{
           display: 'flex',
           alignItems: 'center',
-          p: 1,
-          my: 0.5,
-          mr: 1
+          color: item.id !== 'cms' ? pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') : 'white'
         }}
+        
       >
         {items}
       </List>

@@ -10,11 +10,13 @@ import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import { pdfjs } from 'react-pdf';
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const RepositoryItemView = ({ slug, item, bucketName }: { slug: string; item: RepositoryItemFull; bucketName: string }) => {
   const getLocalized = useLocalizeOrDefault();
   const [pdf, setPdf] = useState<string | null>(null);
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'short' });
+  const langUser = useUserLanguage();
   const translation = getLocalized<PageItemToTranslation & { lang: Language }>(item);
   const [typeFile, setTypeFile] = useState<string>('');
 
@@ -24,14 +26,19 @@ const RepositoryItemView = ({ slug, item, bucketName }: { slug: string; item: Re
 
   useEffect(() => {
     item.attachments.map((att) => {
-      const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/${bucketName}/`, '')}`;
-      setTypeFile(att.type);
-      return fetch(path, {})
-        .then((val) => val.arrayBuffer())
-        .then((val) => {
-          const blob = new Blob([val], { type: att.type });
-          setPdf(URL.createObjectURL(blob));
-        });
+      if (att.type === 'application/pdf') {
+        const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(
+          `https://storage.googleapis.com/${bucketName}/`,
+          ''
+        )}`;
+        setTypeFile(att.type);
+        return fetch(path, {})
+          .then((val) => val.arrayBuffer())
+          .then((val) => {
+            const blob = new Blob([val], { type: att.type });
+            setPdf(URL.createObjectURL(blob));
+          });
+      }
     });
   }, [item, bucketName]);
 
@@ -77,7 +84,7 @@ const RepositoryItemView = ({ slug, item, bucketName }: { slug: string; item: Re
           <div className=" px-3 py-4 flex-1 m-2">
             <h3 className="h-8">{translation.title}</h3>
             <HTMLEllipsis unsafeHTML={translation.body} maxLine={2} ellipsis="..." basedOn="letters" className="mt-6 pt-10 text-sm" />
-            <p className="absolute right-2 top-80 text-right text-xs">{formatter.format(item.createdAt)}</p>
+            <p className="absolute right-2 top-80 text-right text-xs">{DateTimeFormat(item.createdAt, langUser[1], 'short', true)}</p>
           </div>
         </div>
       </div>

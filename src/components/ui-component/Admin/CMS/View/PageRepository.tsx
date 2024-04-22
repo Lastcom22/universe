@@ -40,6 +40,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import InputBase from '@mui/material/InputBase';
 import React, { useEffect, useState } from 'react';
 import { api } from '@/utils/api';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type RepositoryItemFull = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -97,8 +98,9 @@ const RepositoryView = ({
   slug,
   page,
   bucketName,
+  settings,
   getLanguageId
-}: { slug: string; categories: PageCategory[]; page: FullPage; bucketName: string } & WithLanguageProps) => {
+}: { slug: string; categories: PageCategory[]; page: FullPage; bucketName: string; settings: EdgeConfig } & WithLanguageProps) => {
   const t = useTranslations('Cms');
   const languageId = getLanguageId();
   const router = useRouter();
@@ -119,10 +121,10 @@ const RepositoryView = ({
 
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
-  const { data: tagData, isLoading } = api.pages.getByPageTags.useQuery({ PageId: page.id });
+  const { data: tagData, isLoading: loadingTags } = api.pages.getByPageTags.useQuery({ PageId: page.id });
 
-  const elementsPerPage = 15;
-  const { data: itemsData } = api.pages.getItemsRepository.useQuery({
+  const elementsPerPage = parseInt(settings.listings.contents_per_cms_page) ?? 15;
+  const { data: itemsData, isLoading } = api.pages.getItemsRepository.useQuery({
     idPage: page.id,
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
@@ -130,9 +132,9 @@ const RepositoryView = ({
     sort
   });
 
-  const viewing = elementsPerPage * (currentPage + 1);
+  const [items, totalItems] = isLoading ? [[], 0] : itemsData ?? [[], 0];
 
-  const totalItems = itemsData?.length ?? 0;
+  const viewing = elementsPerPage * (currentPage + 1);
 
   const filterByCategory = (catId: string, action: 'ADD' | 'DEL' = 'ADD') => {
     let newFilters = Categoryfilters;
@@ -213,7 +215,7 @@ const RepositoryView = ({
         <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
       <div className="flex flex-col lg:flex-row">
-        {isLoading ? (
+        {(isLoading || loadingTags) ? (
           <div className="w-full">
             <Box sx={{ display: 'flex', justifyContent: 'center', justifyItems: 'center' }}>
               <CircularProgress />
@@ -222,7 +224,7 @@ const RepositoryView = ({
         ) : (
           <div className="w-full">
             <div className="m-2 grid w-full grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-3">
-              {itemsData?.map((item) => (
+              {items.map((item) => (
                 <RepositoryItemView item={item} slug={slug} key={item.id} bucketName={bucketName} />
               ))}
             </div>

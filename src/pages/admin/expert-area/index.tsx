@@ -18,7 +18,7 @@ import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
-import { RoleName, type Category, type Contest, type ContestToLanguage, type IdeaToLanguage, type Language, type LifeCycle, type Room, type RoomToLanguage } from '@prisma/client';
+import { RoleName, type Category, type Contest, type ContestToLanguage, type Language, type LifeCycle, type Room, type RoomToLanguage } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
@@ -33,21 +33,29 @@ import { useTranslations } from 'next-intl';
 import ManageSilimarIdea from '@/components/ui-component/Admin/ExpertArea/ManageSimilarIdea';
 import { getServerAuthSession } from '@/server/auth';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const AdminExpertArea = ({
   ideas,
+  setting,
   categories,
   status,
   contest,
   room
 }: {
   ideas: FullIdea[];
+  setting: EdgeConfig;
   categories: Category[];
   status: LifeCycle[];
   contest: (Contest & { contestInfo: (ContestToLanguage & { language: Language })[] })[];
   room: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] })[];
 }) => {
   const router = useRouter();
+  const langUser = useUserLanguage();
 
   const [open, setOpen] = useState(false);
   const localeText = LangDataGrid();
@@ -69,7 +77,6 @@ const AdminExpertArea = ({
     isLoading: false
   };
   const apiRef = useGridApiRef();
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -135,7 +142,7 @@ const AdminExpertArea = ({
       width: 300,
       pinnable: true,
       valueGetter(params) {
-        return localize<IdeaToLanguage & { language: Language }>(params.row)?.title ?? '';
+        return params.row?.title ?? '';
       }
     },
     {
@@ -275,7 +282,7 @@ const AdminExpertArea = ({
       filterable: true,
       width: 200,
       valueGetter(params) {
-        return formatter.format(params.row.createdAt);
+        return DateTimeFormat(params.row.createdAt, langUser[1]);
       }
     },
     {
@@ -291,7 +298,7 @@ const AdminExpertArea = ({
       filterable: true,
       width: 200,
       valueGetter(params) {
-        return formatter.format(params.row.updatedAt);
+        return DateTimeFormat(params.row.updatedAt, langUser[1]);
       }
     },
     {
@@ -368,10 +375,13 @@ const AdminExpertArea = ({
             Room: false,
             reportDuplicate: false
           }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>
-      <RevisionModal open={open} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />
+      <RevisionModal open={open} setting={setting} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />
       <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea} />
     </>
   );
@@ -381,7 +391,7 @@ export default AdminExpertArea;
 AdminExpertArea.messages = ['AdminExpertArea', 'FormatRelativeDate', 'Unauthorized', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
+    <Layout namePage='expertArea' variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
       {page}
     </Layout>
   );
@@ -390,6 +400,16 @@ AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
   const userSession = await getServerAuthSession(context);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
+  if(!userSession){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   const categories = await prisma.category.findMany({
     where: {
@@ -444,12 +464,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       active: true,
       state: 'PUBLISHED'
     },
+    orderBy: {
+    createdAt: 'desc'
+    },
     include: {
-      ideaInfo: {
-        include: {
-          language: true
-        }
-      },
       Room: {
         include: {
           roomInfo: {
@@ -526,6 +544,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       ideas: userSession?.user.role?.name === RoleName.EXPERT ? filterIdeas : formatIdeas,
       categories: categories.map((cat) => ({
         ...cat,

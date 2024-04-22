@@ -3,12 +3,28 @@
     "buttonAccept": "Aceptar",
     "cookieText": "Este sitio web utiliza cookies para mejorar la experiencia del usuario."
   },
+  "ConfirmEmail": {
+    "info": "Se ha enviado un mensaje con un enlace de confirmación a tu correo electrónico. Abre el enlace para activar tu cuenta.",
+    "title": "Debes confirmar tu cuenta para continuar.",
+    "btnSent": "Reenviar el correo electrónico",
+    "btnCounter": "Reenviar en {counter} segundos"
+  },
   "Login": {
+    "expired": "El token de inicio de sesión ya ha expirado",
+    "decryptionError": "Token inválido. El token no está bien formado o no contiene la información requerida.",
+    "sendEmailChangePassword": "Recibirás un correo con instrucciones sobre cómo resetear tu contraseña en unos pocos minutos.",
+    "userConfirmad": "Confirma tu correo electrónico",
+    "InvalidEmail": "Correo electrónico inválido",
+    "requiredPassword": "Contraseña requerida",
+    "InvalidUserName": "Nombre de usuario invalido",
+    "userNotFound": "Usuario no encontrado",
+    "notmatchPassword": "La contraseña o el correo electrónico no coinciden",
     "title": "Iniciar sesion",
     "google": "Iniciar sesión con Google",
     "azure": "Iniciar sesión con Azure",
     "InitSSO": "O iniciar sesión con:",
     "Email": "Correo electrónico",
+    "userName": "Nombre de usuario",
     "password": "Contraseña",
     "necessary": "Necesario",
     "forgottenPass": "¿Has olvidado tu contraseña?",
@@ -17,13 +33,21 @@
     "register": "Registrarse",
     "sign_up": {
       "errors": {
+        "required": "Este campo es requerido",
         "email": {
           "required": "El correo electrónico es obligatorio",
-          "invalid": "Ingrese un correo electrónico válido"
+          "invalid": "Ingrese un correo electrónico válido",
+          "invalidDomain": "El dominio de correo electrónico tiene que ser {domain}"
+        },
+        "userName": {
+          "required": "El Nombre de usuario es obligatorio",
+          "notAvailable": "Debe ser un valor único. Este valor ya está en uso",
+          "noSpaces": "Por favor revisa que no existan espacios en blanco."
         },
         "password": {
           "required": "La contraseña es obligatoria",
-          "invalid": "La contraseña tiene que ser mayor a 5 caracteres"
+          "invalid": "La contraseña tiene que ser mayor a 8 caracteres",
+          "invalidChars": "Es obligatorio al menos uno de estos caracteres {chars}"
         },
         "passwordConfirm": {
           "required": "Se requiere la confirmación de la contraseña",
@@ -33,12 +57,13 @@
         "city": "Se requiere la ciudad",
         "lang": "Se requiere el idioma"
       },
+      "emailNotAVailable": "El correo electrónico ya esta registrado",
 
       "flashMessage": {
         "title": "Por favor, revisa los errores a continuación:"
       },
-
       "email": "Correo electrónico",
+      "userName": "Nombre de usuario",
       "createAccount": "Crear una cuenta",
       "password": "Contraseña",
       "labelCountry": "Seleccionar un país",
@@ -62,6 +87,70 @@
       "consentPart4": "que he leído y comprendo"
     }
   },
+  "changePassword": {
+    "infoChangePass": "Para terminar el proceso de activación de la cuenta, por favor cambié su contraseña.",
+    "tokenInvalid": "Este token es inválido, por favor revisa o intenta más tarde.",
+    "successChangePass": "¡La contraseña se ha modificado correctamente!",
+    "tokenExpired": "El enlace ha expirado. Por favor, solícita uno nuevo.",
+    "tokenUsed": "El enlace ya ha sido utilizado. Por favor, solicita uno nuevo.",
+    "errorToken": "Ha ocurrido un error al procesar el enlace. Por favor, intenta nuevamente o solicita uno nuevo.",
+    "changePassword": "Cambia tu contraseña",
+    "confirmPassword": "Confirme la nueva contraseña",
+    "title": "Nueva contraseña",
+    "Email": "Correo electrónico",
+    "createAccount": "¿Todavía no tienes cuenta?",
+    "send": "Enviar instrucciones",
+    "register": "Registrarse",
+    "necessary": "Necesario",
+    "isSso": "Lo siento, no puedes cambiar la contraseña para esta cuenta. Este correo electrónico está asociado a un usuario registrado mediante un proceso de inicio de sesión único (SSO)",
+    "userNotFound": "Usuario no encontrado",
+    "InvalidEmail": "Correo electrónico inválido",
+    "activeAcount": "No he recibido las instrucciones de confirmación",
+    "desc": "Ingresa el correo electrónico asociado a tu cuenta y te enviaremos las instrucciones para que puedas cambiar la contraseña, solo tienes 1 hora para realizar el cambio.",
+    "errors": {
+      "password": {
+        "required": "La contraseña es obligatoria",
+        "invalid": "La contraseña tiene que ser mayor a 8 caracteres",
+        "invalidChars": "Se requiere al menos uno de estos caracteres {chars}"
+      },
+      "passwordConfirm": {
+        "required": "Se requiere la confirmación de la contraseña",
+        "mismatch": "Las contraseñas no coinciden"
+      }
+    }
+  },
+  "PlatformTitle": {
+    "/ideas": "Ideas",
+    "/contests": "Concursos",
+    "/users": "Usuarios",
+    "/rooms": "Salas",
+    "admin": {
+      "admin": "Home",
+      "users": "Usuarios",
+      "ideas": "Ideas",
+      "category": "Categorías",
+      "status": "Estados",
+      "comments": "Comentarios",
+      "expertArea": "Area de Expertos",
+      "paginas": "Páginas",
+      "cms":"CMS",
+      "menu": "Menu",
+      "createPage": "Crear Página",
+      "addItem": "Crear Elemento",
+      "widgets": "Widgets",
+      "updatePage": "Actualizar Página",
+      "pagina": "Página",
+      "updateItems": "Actualizar Elemento",
+      "items": "Elemento",
+      "footer": "Elementos del pie de página",
+      "rooms": "Salas",
+      "room": "Sala",
+      "requestAccess":"Solicitudes de acceso",
+      "settings": "Ajustes",
+      "notifications": "Notificaciones",
+      "areaAdmin": "Area de administración"
+    }
+  },
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",
     "rate_our_software": "Evalúa nuestro software en"
@@ -72,6 +161,22 @@
     },
     "create_city_error": "There was an error creating the city, please try again.",
     "account": "Cuenta",
+    "password": "Contraseña",
+    "newPassword": "Nueva Contraseña",
+    "confirmPassword": "Confirme la nueva contraseña",
+    "successChangePass": "¡La contraseña se ha modificado correctamente!",
+    "errors": {
+      "password": {
+        "incorrect": "La contraseña es incorrecta",
+        "required": "La contraseña es obligatoria",
+        "invalid": "La nueva contraseña tiene que ser mayor a 8 caracteres",
+        "invalidChars": "Se requiere al menos uno de estos caracteres {chars}"
+      },
+      "passwordConfirm": {
+        "required": "Se requiere la confirmación de la contraseña",
+        "mismatch": "Las contraseñas no coinciden"
+      }
+    },
     "profile": "Perfil",
     "language": "Idiomas",
     "ui-language": "Idioma de la interfaz",
@@ -130,7 +235,7 @@
       "page": "Páginas",
       "cms-footer-menu": "Elementos del pie de página",
       "accessrequest": "Peticiones de acceso",
-      "rooms":"Salas",
+      "rooms": "Salas",
       "Gbags": "Grupos de sacos",
       "bags": "Sacos",
       "report_type": "Tipos de informes de abuso",
@@ -144,6 +249,8 @@
       "userExtraField": "Extra Fields de usuario"
     },
     "ProfileSection": {
+      "login": "Iniciar sesión",
+      "register": "Registrarse",
       "admin-area": "Área de administración",
       "expert-area": "Tu área de experto",
       "analytics": "Analytics",
@@ -257,15 +364,15 @@
       "fieldReason": "Motivo de eliminación",
       "fieldComplaints": "Denuncias",
       "fieldAction": "Acciones",
-      "comment":"Comentario",
+      "comment": "Comentario",
       "idea": "Idea",
-      "user":"Usuario",
+      "user": "Usuario",
       "DELETE": "Borrado",
       "IGNORED": "Ignorado",
       "DENOUNCED": "Denunciado",
       "delete": "Eliminar contenido reportado",
       "userBlock": "Bloquear usuario",
-      "view":"Ver",
+      "view": "Ver",
       "ignore": "Ignore complaint",
       "confirmed": "¿Estás seguro de realizar esta acción?",
       "Pending": "Pendientes",
@@ -273,13 +380,13 @@
       "viewComplaints": {
         "title": "Denuncia de contenido",
         "element": "ELEMENTO DENUNCIADO",
-        "type":"Tipo:",
-        "status":"Estado:",
+        "type": "Tipo:",
+        "status": "Estado:",
         "managedBy": "Gestionada por:",
         "typeTab": "Tipo de denuncia",
         "reason": "Razon",
         "userReport": "Usuario que denuncia",
-        "createdAt":"Fecha de creación"
+        "createdAt": "Fecha de creación"
       }
     },
     "AbuseReportTypes": {
@@ -517,6 +624,12 @@
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido a la idea"
     },
+    "type": {
+      "title": "Tipo de idea:",
+      "idea": "Idea",
+      "positive": "Experiencia Positiva",
+      "improvable": "Experiencia Mejorable"
+    },
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
     "save_draft": "Guardar borrador",
@@ -568,12 +681,22 @@
     "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez."
   },
   "UpdateIdea": {
+    "attachments": {
+      "title": "Nombre de adjuntos",
+      "delete": "¿Borrar?"
+    },
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido a la idea"
     },
     "flashMessage": {
       "title": "Por favor revise todos los campos requeridos!"
+    },
+    "type": {
+      "title": "Tipo de idea:",
+      "idea": "Idea",
+      "positive": "Experiencia Positiva",
+      "improvable": "Experiencia Mejorable"
     },
     "select_category": "Selecciona una categoria",
     "send_idea": "Crear una idea",
@@ -624,8 +747,14 @@
     },
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "messageDeleteIdea": "¿Estás seguro de eliminar la idea?",
       "textButton": "Confirmar"
     }
+  },
+  "IdeaComponent": {
+    "translations": "Ver Traducción",
+    "vote": "Votar idea",
+    "voted": "Idea votada"
   },
   "Analytics": {
     "Header": {
@@ -644,10 +773,20 @@
     "funnelInnovation": "Embudo de innovacion",
     "QualityIdeas": "Calidad de las ideas",
     "generalView": {
+      "csv": {
+        "download": "Descargar CSV",
+        "publishedIdeas": "Ideas publicadas",
+        "usersActive": "Usuarios activos",
+        "ideasEvolved": "Ideas evolucionadas",
+        "ideasInFinalStage": "Aportaciones en etapa final",
+        "userWithIdeas": "Usuarios con ideas publicadas",
+        "ideasInContest": "ideas en concurso"
+      },
       "ideaToContest": "% dentro de concurso",
       "FinalStage": "% del total de ideas",
       "ideaFinalOrOutputStage": "% están en la etapa final o de salida",
       "user": "Usuarios",
+      "userBy": "Usuarios por",
       "PublishedIdeas": "Ideas publicadas",
       "infoIdea": "Puedes motivar a los usuarios a participar publicando ",
       "newContest": "un nuevo concurso",
@@ -668,6 +807,17 @@
       "title4": "Ideas en etapa final "
     },
     "ParticipationAndTalentConten": {
+      "csv": {
+        "download": "Descargar CSV",
+        "usersActive": "Usuarios Activos",
+        "totalRecords": "Total de Registros",
+        "confirmedUsers": "Usuarios Confirmados",
+        "usersWithIdeas": "Usuarios con Ideas",
+        "usersWithOnlyVotesOrComments": "Usuarios solo con Votos o Comentarios",
+        "readersOnly": "Solo Lectores"
+      },
+      "users":"Usuarios",
+      "rest": "Resto",
       "commentsByTime": "Comentarios por",
       "likesByTime": "Votos por",
       "day": "dias",
@@ -717,6 +867,8 @@
       "titleCard7": "Votos "
     },
     "InnovationActivity": {
+      "users":"Usuarios",
+      "rest": "Resto",
       "thereAreNoUsers": "No hay usuarios en este ranking para el periodo seleccionado",
       "IdeasOutActivity": "Ideas fuera de otras actividades de innovación",
       "totalUserAndActive": "% de los usuarios en la sala",
@@ -771,7 +923,7 @@
       "averageTimeInplanted": "Tiempo Promedio: ",
       "ActivitySummary": "Resumen de actividad",
       "textCircule": "Ideas",
-      "Contest":"Concursos",
+      "Contest": "Concursos",
       "infoCircule": "Han entrado",
       "ArrowWithText1": "días",
       "infoCircule2": "Se han refinado",
@@ -817,12 +969,14 @@
     },
 
     "ViewQualityOfIdeas": {
-      "day":"dia",
-      "month":"mes",
-      "year":"año",
+      "day": "dia",
+      "month": "mes",
+      "year": "año",
+      "ideas":" Ideas",
+      "rest": "Resto",
       "ROILatent": "ROI Latente acumulado por",
       "ROIImplantado": "ROI implantado acumulado por",
-      "titleRoi":"Retorno de la inversión",
+      "titleRoi": "Retorno de la inversión",
       "voted": "Votos",
       "comments": "Comentarios",
       "EvaluateStageRefining": "... en etapa de refinado",
@@ -863,7 +1017,9 @@
     "message": "Lo sentimos, no estás autorizado para ver la página que estás buscando."
   },
   "IdeaDetail": {
+    "viewTranslations": "Ver Traducción",
     "manage": "Gestionar",
+    "voted":"Idea votada",
     "share": "Compartir",
     "vote": "Votar idea",
     "favorite": "Marcar como favorita",
@@ -890,23 +1046,23 @@
   "Ideacontributor": {
     "users": "Contribuidores"
   },
-  "IdeaLifeCycle": { 
+  "IdeaLifeCycle": {
     "FormatRelativeDate": {
-    "day": "día",
-    "days": "días",
-    "month": "mes",
-    "months": "meses",
-    "year": "año",
-    "years": "años",
-    "hour": "hora",
-    "hours": "horas",
-    "minute": "minuto",
-    "minutes": "minutos",
-    "second": "segundo",
-    "seconds": "segundos",
-    "tiemeFormat": "hace {time} {range}",
-    "timeFuture": "En {time} {range}"
-  },
+      "day": "día",
+      "days": "días",
+      "month": "mes",
+      "months": "meses",
+      "year": "año",
+      "years": "años",
+      "hour": "hora",
+      "hours": "horas",
+      "minute": "minuto",
+      "minutes": "minutos",
+      "second": "segundo",
+      "seconds": "segundos",
+      "tiemeFormat": "hace {time} {range}",
+      "timeFuture": "En {time} {range}"
+    },
 
     "created-at-title": "Estado del ciclo de vida",
     "created-at-since": "Hace",
@@ -927,6 +1083,9 @@
     "tags": "Tags"
   },
   "IdeaComment": {
+    "viewTranslations": "Ver Traducción",
+    "publicCommentsTitle": "Para mantener la alta calidad de los contenidos, debes acceder para dejar un comentario",
+    "singIn": "Iniciar sección",
     "FormatRelativeDate": {
       "day": "día",
       "days": "días",
@@ -1087,6 +1246,8 @@
     }
   },
   "Contest": {
+    "withoutContestActive": "Actualmente, no hay concursos activos.",
+    "contest": "Concursos",
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido al concurso"
@@ -1312,10 +1473,10 @@
   "Room": {
     "withoutExtrafields": {
       "title": "Sin extracampos"
-     },
-     "freeIdeation": {
-       "title": "Ideas fuera de concursos"
-     },
+    },
+    "freeIdeation": {
+      "title": "Ideas fuera de concursos"
+    },
     "flashMessage": {
       "title": "Por favor revise todos los campos requeridos!!"
     },
@@ -1362,6 +1523,7 @@
     "update_room_error": "Ocurrió un error actualizando la sala, por favor pruebe otra vez."
   },
   "ViewRoom": {
+    "successJoin": "¡Ya perteneces a esta sala!",
     "lastest-ideas": "Lo sentimos, no hay resultados para tu búsqueda",
     "room_member_added": "Se ha añadido un miembro",
     "room_left": "Has abandonado la sala",
@@ -1385,7 +1547,9 @@
   "RoomList": {
     "onlyInvited": "Sólo por invitación",
     "create_room": "Crear una sala",
+    "room": "Salas",
     "view_room": "Ir a sala",
+    "join_room": "Unirme",
     "users": " Usuarios",
     "ideas": " Ideas",
     "contest": " Concursos",
@@ -1463,6 +1627,7 @@
   },
   "ListUser": {
     "filters": {
+      "advice": "Lo siento, no hay resultados para tu búsqueda",
       "24h": "24 horas",
       "7day": "7 dias",
       "30day": "30 dias",
@@ -1470,8 +1635,17 @@
       "forDate": "Por Fechas",
       "forTypeUser": "Por tipo de usuario"
     },
+    "SearchUsers": {
+      "users": "Usuarios",
+      "sort": {
+      "createdAt": "Ordenar por fecha de creación",
+      "withIdeas": "Ordenar por más ideas",
+      "moreKarma": "Ordenar por más puntos",
+      "byName": "Ordenar por nombre de usuario"
+      }
+    },
+    "karma": "Puntos",
     "ideas": "Ideas publicadas: ",
-    "users": "Usuarios",
     "buttonDeleteRoom": "Expulsar de la sala",
     "buttonMeUserRoom": "Salir de la sala",
     "confirm": "Estás a punto de sacar a un usuario de esta sala",
@@ -1489,7 +1663,9 @@
     "notifications-title": "Tus Notificaciones"
   },
   "Notification": {
-    "active": "Activa",
+    "active": "Activada",
+    "deactivated": "Desactivada",
+    "status": "Estado",
     "save": "Guardar",
     "edit": "Editar",
     "create_notification": "Create Notification",
@@ -1551,12 +1727,27 @@
     "use_only_once": "Utilizar automaticamente"
   },
   "ListRoomInvitation": {
+    "noUsers": "No hay solicitudes",
     "approve": "Aceptar",
     "reject": "Rechazar",
     "publishedIdeas": "Ideas publicadas: ",
     "roomRequests": "Solicitudes pendientes en ",
-    "sinceInvitation": "Hace ",
-    "timeInvitation": " días"
+    "FormatRelativeDate": {
+      "day": "día",
+      "days": "días",
+      "month": "mes",
+      "months": "meses",
+      "year": "año",
+      "years": "años",
+      "hour": "hora",
+      "hours": "horas",
+      "minute": "minuto",
+      "minutes": "minutos",
+      "second": "segundo",
+      "seconds": "segundos",
+      "tiemeFormat": "hace {time} {range}",
+      "timeFuture": "En {time} {range}"
+    }
   },
   "CreateEditExtraFields": {
     "title": "Titulo",
@@ -1578,7 +1769,9 @@
     "id": "id",
     "createdAt": "Creado ",
     "updatedAt": "Última modificación",
-    "default": "Opciones"
+    "default": "Opciones",
+    "hide": "Ocultar en la vista",
+    "actions": "Acciones"
   },
   "AdminCms": {
     "chooseType": "Seleccionar el tipo",
@@ -1682,6 +1875,7 @@
       "update_link": "Editar Enlace",
       "update_article": "Editar Articulo",
       "update_Modal": "Editar Modal",
+      "titleRepository": "Añadir Pagina Repositorio",
       "update_video": "Editar Video",
       "add_page_simple": "Add Page Simple",
       "titleCategory": "Añadir Categoria en la Pagina",
@@ -1704,6 +1898,7 @@
       "cancel": "Cancelar",
       "menu-item-body": "Cuerpo",
       "menu-item-position": "Posición",
+      "AddItemsArchiveRepository": "Añadir Archivo",
       "menu-item-image": "Imagen",
       "tagsTitle": "Tags",
       "categoryTitle": "Categorias",
@@ -1734,6 +1929,9 @@
   },
   "AdminExpertArea": {
     "comment": "Comentario: ",
+    "flashMessage": {
+      "title": "Debe completar toda la evaluación."
+    },
     "similarIdeas": {
       "btncancel": "Descartar",
       "ideasRelated": "Ideas relacionadas: ",
@@ -1946,6 +2144,14 @@
       "footer_item": "Elementos del pie de página"
     }
   },
+  "AdminComments": {
+    "idea": "Idea",
+    "user": "Creador del comentario",
+    "isContribution": "Contribution",
+    "actions":"Acciones",
+    "Delete": "Eliminar",
+    "Comment": "Comentario"
+  },
   "AdminUsers": {
     "updatedAt": "Última modificación",
     "createdAt": "Fecha de creación",
@@ -1989,6 +2195,9 @@
     }
   },
   "ActivateUser": {
+    "error_message": "Por favor revisa si tu correo ya ha sido verificado o vuelve a intentar más tarde",
+    "account_verified_message": "¡Tu correo electrónico ha sido verificado y validado exitosamente!",
+    "go_to_login": "Ir al inicio de sesión",
     "successfully_activated": "Dirección de correo verificada",
     "error_activating": "Ha ocurrido un error verificando la dirección de correo"
   },
@@ -2001,9 +2210,9 @@
     "id": "Id",
     "title": "Titulo",
     "createdBy": "Creado por",
-    "name":"Nombre",
+    "name": "Nombre",
     "size": "Tamaño",
-    "type":"Tipo",
+    "type": "Tipo",
     "state": "Estado del ciclo de vida",
     "category": "Categoria",
     "createdAt": "Fecha de creación",
@@ -2014,6 +2223,8 @@
     "edit": "Editar",
     "save": "Guardar cambios",
     "feature": "Destacar",
+    "comments":"Comentarios",
+    "voted":"Votos",
     "modalMass": {
       "btn": "Acciones en masa",
       "menuStatus": "Cambiar de estado",
@@ -2071,7 +2282,7 @@
     "flashMessage": {
       "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
     },
-    "name":"Nombre",
+    "name": "Nombre",
     "edit": "Editar",
     "add": "Añadir",
     "save": "Guardar",
@@ -2088,6 +2299,7 @@
     "flashMessage": {
       "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
     },
+    "hideIdeas": "Ocultar ideas",
     "notification": "Notificación",
     "titleNotifications": "Notificación",
     "infoNotifications": " %title: Nombre de la Idea; %secondTitle: Nombre del Estado Anterior; %comment: Comentario del Experto; %id: ID de la Idea; %icon URL del icono; %user: Nombre del usuario",

@@ -20,7 +20,7 @@ export const citiesRouter = createTRPCRouter({
     });
     }),
 
-    getCityById: protectedProcedure.input(z.string()).query(({ ctx, input }) => {
+    getCityById: publicProcedure.input(z.string()).query(({ ctx, input }) => {
       return ctx.prisma.cities.findFirst({
         where: {
           userDetails: {

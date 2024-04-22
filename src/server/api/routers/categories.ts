@@ -1,8 +1,8 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const categoryRouter = createTRPCRouter({
-  getAll: protectedProcedure
+  getAll: publicProcedure
     .input(
       z
         .object({
@@ -14,7 +14,7 @@ export const categoryRouter = createTRPCRouter({
         .optional()
     )
     .query(({ ctx, input }) => {
-      if (input?.idContest){
+      if (input?.idContest) {
         return ctx.prisma.category.findMany({
           where: {
             active: true,
@@ -35,15 +35,15 @@ export const categoryRouter = createTRPCRouter({
             contests: true
           }
         });
-      }else if (input?.idRoom) {
+      } else if (input?.idRoom) {
         return ctx.prisma.category.findMany({
           where: {
             active: true,
             selectable: true,
             rooms: {
-            some: {
-              id: input?.idRoom
-            }
+              some: {
+                id: input?.idRoom
+              }
             },
             createdAt: {
               gte: input?.gte,
@@ -56,7 +56,7 @@ export const categoryRouter = createTRPCRouter({
             contests: true
           }
         });
-      }else {
+      } else {
         return ctx.prisma.category.findMany({
           where: {
             active: true,
@@ -73,8 +73,50 @@ export const categoryRouter = createTRPCRouter({
           }
         });
       }
-    
     }),
+  getAllAvailableForContests: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.category.findMany({
+      where: {
+        active: true,
+        selectable: true,
+        OR: [
+          {
+            contestExclusive: true
+          },
+          {
+            roomExclusive: false
+          }
+        ]
+      },
+      include: {
+        ideas: true,
+        users: true,
+        contests: true
+      }
+    });
+  }),
+
+  getAllAvailableForRoom: protectedProcedure.query(({ ctx }) => {
+    return ctx.prisma.category.findMany({
+      where: {
+        active: true,
+        selectable: true,
+        OR: [
+          {
+            roomExclusive: true
+          },
+          {
+            contestExclusive: false
+          }
+        ]
+      },
+      include: {
+        ideas: true,
+        users: true,
+        contests: true
+      }
+    });
+  }),
 
   getCategoryAnalytics: protectedProcedure
     .input(
@@ -100,7 +142,6 @@ export const categoryRouter = createTRPCRouter({
               }
             },
             include: {
-              ideaInfo: true,
               ideaToContest: true,
               status: {
                 include: {

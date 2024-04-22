@@ -6,7 +6,7 @@ import { useState } from 'react';
 import parse from 'html-react-parser';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
-import type { RoomToLanguage, Language, IdeaToLanguage, Room, User, Contest, Category } from '@prisma/client';
+import type { RoomToLanguage, Language, Room, User, Contest, Category } from '@prisma/client';
 import TabPanel from '@/components/ui-component/TabPanel';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useRouter } from 'next/router';
@@ -24,6 +24,8 @@ import Image from 'next/image';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import Link from 'next/link';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -38,7 +40,7 @@ type roomFull = Room & {
 const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages: Language[] } & WithNotificationProps) => {
   const router = useRouter();
   const t = useTranslations('AdminIdeas.viewRoom');
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+  const langUser = useUserLanguage();
   const translate = useLocalizeOrDefault();
   const [tab, setTab] = useState(0);
   const leaveRoom = api.room.leaveRoom.useMutation();
@@ -191,7 +193,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('contest')}</TableCell>
-                  <TableCell align="left">{room.contest.length}</TableCell>
+                  <TableCell align="left">{room.contest?.length}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('imagen')}</TableCell>
@@ -246,8 +248,8 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                           <a>{u.name}</a>
                         </div>
                       </TableCell>
-                      <TableCell align="left">{formatter.format(new Date(u.createdAt))}</TableCell>
-                      <TableCell align="left">{formatter.format(new Date(u.updatedAt))}</TableCell>
+                      <TableCell align="left">{DateTimeFormat(new Date(u.createdAt), langUser[1])}</TableCell>
+                      <TableCell align="left">{DateTimeFormat(new Date(u.updatedAt), langUser[1])}</TableCell>
                       <TableCell align="left">
                       <Tooltip title={t('deleteuser')}>
                         <IconButton onClick={() => updateLeaveRoom(true, u.id)}>
@@ -282,20 +284,19 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
               </TableHead>
               <TableBody>
                 {room.ideas.map((i) => {
-                  const translatedIdea = translate<IdeaToLanguage & { language: Language }>(i);
                   return (
                     <TableRow key={i.id}>
                       <>
                         <TableCell align="left">
                           <div className="flex items-center">
-                            <span> <Link href={`/admin/ideas/${i.id}`} className="text-blue-700 hover:text-orange-500">{translatedIdea?.title ?? ''}</Link></span>
+                            <span> <Link href={`/admin/ideas/${i.id}`} className="text-blue-700 hover:text-orange-500">{i?.title ?? ''}</Link></span>
                           </div>
                         </TableCell>
                         <TableCell align="left"><Link href={`/admin/users/${i.createdBy.id}/view`} className="text-blue-700 hover:text-orange-500">{i.createdBy.name ?? ''}</Link></TableCell>
                         <TableCell align="left"><Link href={`/admin/categories/${i.category.id}`} className="text-blue-700 hover:text-orange-500">{i.category.name}</Link></TableCell>
                         <TableCell align="left">{i.totalLikes}</TableCell>
                         <TableCell align="left"><Link href={`/admin/comments/`} className="text-blue-700 hover:text-orange-500">{i.totalComments}</Link></TableCell>
-                        <TableCell align="left">{formatter.format(new Date(i.updatedAt))}</TableCell>
+                        <TableCell align="left">{DateTimeFormat(new Date(i.updatedAt), langUser[1])}</TableCell>
                         <TableCell align="left">
                           <IconButton aria-label="Example" onClick={(event) => handleClick(event, i)}>
                             <MoreVertIcon />

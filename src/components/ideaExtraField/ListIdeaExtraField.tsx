@@ -9,6 +9,8 @@ import { useGridApiRef } from '@mui/x-data-grid-premium';
 import type { IdeaExtraField } from "@prisma/client";
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import LangDataGrid from "@/utils/lang-datagrid/langDataGrid";
+import useUserLanguage from "@/hooks/useUserLanguage";
+import DateTimeFormat from "@/utils/dates/DateTimeFormat";
 
 const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraFields: IdeaExtraField[] } & WithPermissionProps) => {
     const t = useTranslations("CreateEditExtraFields");
@@ -22,7 +24,7 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
 
     const removeExtra = api.ideaExtraField.delete.useMutation()
 
-    const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+    const langUser = useUserLanguage();
 
     const removeExtraField = (id: string) => {
         removeExtra.mutateAsync({
@@ -42,29 +44,29 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
         { field: 'id', headerName: 'ID', width: 240 },
         {
             field: 'title',
-            headerName: 'Title',
+            headerName: t('title'),
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
                 return `${params.row.title ?? ''}`;
             }
         },
         {
             field: 'createdAt',
-            headerName: 'Created At',
+            headerName: t('createdAt'),
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
-                return `${formatter.format(new Date(params.row.createdAt)) ?? ''}`;
+                return `${DateTimeFormat(new Date(params.row.createdAt), langUser[1]) ?? ''}`;
             }
         },
         {
             field: 'updatedAt',
-            headerName: 'Updated At',
+            headerName: t('updatedAt'),
             valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
-                return `${formatter.format(new Date(params.row.updatedAt)) ?? ''}`;
+                return `${DateTimeFormat(new Date(params.row.updatedAt), langUser[1]) ?? ''}`;
             }
         },
         {
             field: 'actions',
             type: 'actions',
-            headerName: 'Actions',
+            headerName: t('actions'),
             getActions(params) {
                 return [
                     <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/config/ideaExtraFields/${params.id}/view`)} />,

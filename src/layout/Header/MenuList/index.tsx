@@ -8,6 +8,8 @@ import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/cli
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useSession } from 'next-auth/react';
 import userHasPermission from '@/menu-items/cms-menu-permissionUtils';
+import { type EdgeConfig } from '@/types/edge_config';
+import pageMenu from '@/menu-items/idea-menu';
 
 export type FullMenuContent = CmsMenuItemTranslations & {
   lang: Language;
@@ -37,42 +39,70 @@ export const formatMenuItems = (menuList: (CmsMenuItem & { children?: CmsMenuIte
     }
   ];
 };
-
-const MenuList = ({ variant }: { variant?: MenuListVariant }) => {
+const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: EdgeConfig }) => {
   const { data: menuList, isLoading } = api.cmsMenuItem.getAllMenuItems.useQuery();
   const translate = useLocalizeOrDefault();
   const { data: sessionData } = useSession();
   const userRole = sessionData?.user.role?.name;
 
+  //settings
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false' && !variant;
+
+  const roomDisabled = settings?.rooms.disabled === 'true';
+
   if (isLoading) return <Loader />;
 
   const filteredMenu = variant
-  ? menuItems[variant].map((menuItem) => {
-      if (menuItem.children && menuItem.children.length > 0) {
-        const filteredChildren = menuItem.children.filter((child) =>
-          userHasPermission(child.id, userRole)
-        );
-        return {
-          ...menuItem,
-          children: filteredChildren,
-        };
-      }
-      return menuItem;
-    })
-  : formatMenuItems(
-      menuList
-        ?.filter((p) => !p.parentId)
-        .map((m) => ({
-          ...m,
-          title: translate<FullMenuContent>(m).text,
-          children: m.children.map((ch) => ({
-            ...ch,
-            title: translate<FullMenuContent>(ch).text,
-          })),
-        })) ?? []
-    );
+    ? menuItems[variant].map((menuItem) => {
+        if (menuItem.children && menuItem.children.length > 0) {
+          const filteredChildren = menuItem.children.filter((child) => {
+            if (child.id === 'room' && roomDisabled) {
+              return false;
+            }
+            return userHasPermission(child.id, userRole);
+          });
+          return {
+            ...menuItem,
+            children: filteredChildren
+          };
+        }
+        return menuItem;
+      })
+    : cmsDisabled
+    ? [
+        {
+          ...pageMenu,
+          children: [
+            ...(pageMenu.children?.filter((link) => !((link.id === 'room' && roomDisabled) || link.id === 'how-it-works')) || []),
+            ...(formatMenuItems(
+              menuList
+                ?.filter((p) => !p.parentId)
+                .map((m) => ({
+                  ...m,
+                  title: translate<FullMenuContent>(m).text,
+                  children: m.children.map((ch) => ({
+                    ...ch,
+                    title: translate<FullMenuContent>(ch).text,
+                  }))
+                })) ?? []
+            )?.flatMap(item => item.children || []) || [])
+          ]
+        }
+      ]
+    : formatMenuItems(
+        menuList
+          ?.filter((p) => !p.parentId)
+          .map((m) => ({
+            ...m,
+            title: translate<FullMenuContent>(m).text,
+            children: m.children.map((ch) => ({
+              ...ch,
+              title: translate<FullMenuContent>(ch).text
+            }))
+          })) ?? []
+      );
 
-  const navItems = filteredMenu.map((item) => {
+  const navItems = filteredMenu?.map((item) => {
     if (item.type === 'group') {
       return <NavGroup key={item.id} item={item} />;
     }

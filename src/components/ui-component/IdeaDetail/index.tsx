@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import parse from 'html-react-parser';
@@ -6,18 +7,42 @@ import type { IdeaView } from '@/components/ui-component/Idea';
 import ModalComponent from '@/components/ui-component/ModalSimilarIdeas';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { useState } from 'react';
+import { googleTranslations } from '@/services/googleTranslateService';
+import { useMemo, useState } from 'react';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Link from 'next/link';
 import ExtraFieldView from '../ViewIdeaExtraField';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { type EdgeConfig } from '@/types/edge_config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import { env } from '@/env.mjs';
+import { CircularProgress } from '@mui/material';
 
-const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeId?: string } & WithLanguageProps) => {
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+
+const IdeaDetail = ({
+  idea,
+  userMeId,
+  settings,
+  getLanguageId
+}: { idea: IdeaView; userMeId?: string; settings: EdgeConfig } & WithLanguageProps) => {
   const t = useTranslations('IdeaDetail');
-  const ideaInfo = idea.ideaInfo.find((x) => x.languageId === idea.languageId) || idea.ideaInfo[0];
+  const [possibleTranslation, setPossibleTranslation] = useState(false);
+  const [translations, setTranslations] = useState<string | null>('');
+  const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
+  const [isTranslations, setIsTranslations] = useState(false);
+  const [descTranslations, setDescTranslations] = useState<string | null>('');
+
   const constet = idea.ideaToContest[0]?.contest;
   const langId = getLanguageId();
+  const langUser = useUserLanguage();
 
+  const LangUser = langUser[1] || langDefault;
+
+  //config
+  const configTranslations = settings.features_activation.google_translations === 'true';
+
+  const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
 
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -30,15 +55,50 @@ const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeI
   const handleCloseModal = () => {
     setOpenModal(false);
   };
-  
+
+  useMemo(() => {
+    if (configTranslations) {
+      const dataTranslations = googleTranslations(idea?.title ?? '');
+      dataTranslations
+        .then((r) => {
+          if (r.detectedLanguage !== LangUser.toLocaleLowerCase()) {
+            setPossibleTranslation(true);
+          }
+        })
+        .catch((err) => console.log(err));
+    }
+  }, [LangUser, idea?.title, configTranslations]);
+
+  const asynTranslations = async () => {
+    try {
+      setIsLoadingTranslations(true);
+
+      const translate = async (text: string) => {
+        const result = await googleTranslations(text, LangUser.toLocaleLowerCase());
+        return result.translatedText;
+      };
+
+      const titleTranslations = await translate(idea?.title ?? '');
+      const descriptionTranslations = await translate(idea?.description ?? '');
+
+      setTranslations(titleTranslations);
+      setDescTranslations(descriptionTranslations);
+
+      setIsTranslations(true);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsLoadingTranslations(false);
+    }
+  };
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
-        <h1 className="mb-5 text-xl ">{ideaInfo?.title}</h1>
+        {isTranslations ? <h1 className="mb-5 text-xl ">{translations}</h1> : <h1 className="mb-5 text-xl ">{idea?.title ?? ''}</h1>}
         <div className="bg-white shadow-md max-sm:mt-7">
           <div className="h-auto max-h-96 w-auto bg-slate-100">
             <Image
-              alt={ideaInfo?.title ?? ''}
+              alt={idea?.title ?? ''}
               src={idea.image || idea.category.image || ''}
               className="align-center m-auto h-auto max-h-96 w-auto border bg-transparent text-center"
               width={0}
@@ -47,15 +107,36 @@ const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeI
             />
           </div>
           <div className="rounded-b p-10">
-            <div className="mb-5">{parse(ideaInfo?.description ?? '')}</div>
+            <div className="mb-5">{parse(idea?.description ?? '')}</div>
           </div>
+          {possibleTranslation &&
+            (isTranslations ? (
+              <div className="m-6 mt-3">
+                <p className="font-thin italic">{parse(descTranslations ?? '')}</p>
+                <Image
+                  src={'/assets/images/powered-by-google-translations.png'}
+                  alt="error img google"
+                  width={200}
+                  height={200}
+                  className="w-1/12"
+                />
+              </div>
+            ) : (
+              <div className="m-6 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
+                <p className="text-xs underline">{t('viewTranslations')}</p>
+              </div>
+            ))}
+          {isLoadingTranslations && (
+            <span className="m-2">
+              <CircularProgress size={15} />
+            </span>
+          )}
         </div>
-
         {idea.valueExtraField.length > 0 && <ExtraFieldView idea={idea} />}
 
         <div className="mt-5 flex flex-row max-sm:flex-col max-sm:gap-3">
-          <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondaryDark">
-            {!idea.reportDuplicate && (
+          <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondary">
+            {!idea.reportDuplicate && userMeId && (
               <div onClick={handleOpenModal}>
                 {t('duplicated')}
                 <span className="px-2">
@@ -64,16 +145,17 @@ const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeI
               </div>
             )}
           </div>
-          {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) && (
-            <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondaryDark sm:w-1/2 sm:text-end">
-              <Link href={`../../ideas/${idea.id}/abuse_reports`}>
-                {t('inappropriate')}
-                <span className="px-2">
-                  <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
-                </span>
-              </Link>
-            </div>
-          )}
+          {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) &&
+            ComplaintsForUser && (
+              <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondary max-sm:mb-8 sm:w-1/2 sm:text-end">
+                <Link href={`../../ideas/${idea.id}/abuse_reports`}>
+                  {t('inappropriate')}
+                  <span className="px-2">
+                    <FontAwesomeIcon icon={faTriangleExclamation as IconProp} />
+                  </span>
+                </Link>
+              </div>
+            )}
         </div>
         {idea.attachments?.length !== 0 && (
           <div className="mt-10 sm:mt-20">
@@ -107,7 +189,12 @@ const IdeaDetail = ({ idea, userMeId, getLanguageId }: { idea: IdeaView; userMeI
             </div>
             <div>
               <Link href={`/contests/${constet?.id ?? ''}/view`}>
-                {constet && <span className="text-secondary"> {constet?.contestInfo.find((x)=> x.languageId === langId)?.title ?? constet?.contestInfo[0]?.title ?? ''}</span>}
+                {constet && (
+                  <span className="text-secondary">
+                    {' '}
+                    {constet?.contestInfo.find((x) => x.languageId === langId)?.title ?? constet?.contestInfo[0]?.title ?? ''}
+                  </span>
+                )}
               </Link>
             </div>
           </div>

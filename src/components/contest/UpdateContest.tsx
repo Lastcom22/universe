@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
+import React, { useRef, useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import InputText from '@/components/ui-component/InputText';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
-import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { type AutocompleteRenderInputParams, TextField, CircularProgress } from '@mui/material';
 import 'react-quill/dist/quill.snow.css';
 import { useRouter } from 'next/router';
 import { IconButton, Menu, MenuItem } from '@mui/material';
@@ -17,7 +17,7 @@ import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import { StyledTabs, StyledTab } from '../ui-component/tabs';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import { ContestVisibility } from '@prisma/client';
+import { ContestVisibility, type Language } from '@prisma/client';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { type RadioButtonInput } from '@/components/ui-component/RadioButtons';
 import RadioButtons from '@/components/ui-component/RadioButtons';
@@ -34,23 +34,34 @@ import { type ContestUpdateType } from '@/pages/contests/[id]/update';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { type EdgeConfig } from '@/types/edge_config';
+import withNotificationCreateContest, { type WithNotificationContestProps } from '@/hof/withNotificationContest';
 
 const UpdateContest = ({
+  setting,
   contest,
+  languageData,
   toggleToast,
   uploadFn,
   checkPermission,
-  getLanguageId
-}: { contest: ContestUpdateType } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+  getLanguageId,
+  createNotificationsContest
+}: { contest: ContestUpdateType; setting: EdgeConfig; languageData: Language[] } & WithSnackbarProps &
+  WithUploadFileProps &
+  WithPermissionProps &
+  WithLanguageProps &
+  WithNotificationContestProps) => {
   const t = useTranslations('Contest');
+  const disabledRoom = setting.rooms.disabled === 'true';
 
   const router = useRouter();
   const language = getLanguageId();
 
+  const roomDescriptions = setting.contest.contest_description === 'true';
+
   const updateContestMutation = api.contest.update.useMutation();
   const { data: roomData, isLoading: roomLoading } = api.room.getAll.useQuery({});
-  const { data: categoryData } = api.category.getAll.useQuery();
-  const { data: languageData } = api.language.getAll.useQuery();
+  const { data: categoryData, isLoading: categoriesIsLoading } = api.category.getAllAvailableForContests.useQuery();
 
   const [roomsList] = roomLoading ? [[], 0] : roomData ?? [[], 0];
   const [languageInputs, setLanguageInputs] = useState<ContestLanguageInputInfo[]>(
@@ -73,7 +84,10 @@ const UpdateContest = ({
   const rooms: SelectInput[] = useMemo(() => {
     return (
       roomsList?.reduce((acc, item) => {
-        return [...acc, { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? item.roomInfo[0]?.name ?? '' }];
+        return [
+          ...acc,
+          { value: item.id, text: item.roomInfo.find((x) => x.languageId === language)?.name ?? item.roomInfo[0]?.name ?? '' }
+        ];
       }, [] as SelectInput[]) ?? []
     );
   }, [roomsList, language]);
@@ -112,6 +126,8 @@ const UpdateContest = ({
   const [visibility, setVisibility] = useState<string>(contest.visibility);
   const [privateIdeation, setPrivateIdeation] = useState<string>(contest.privateIdeation.toString());
   const [openFlash, setOpenFlash] = useState(false);
+  const [toAddCategories, setToAddCategories] = useState<AutocompleteInput[]>([]);
+  const [deletedCategories, setDeletedCategories] = useState<AutocompleteInput[]>([]);
 
   const [loading, setLoading] = useState(false);
   const [autoCompleteValueCategory, setAutoCompleteValueCategory] = useState<AutocompleteInput[]>(
@@ -153,6 +169,17 @@ const UpdateContest = ({
     );
   }, [languageData, languageIds]);
 
+  const deleteCategory = useCallback((val: AutocompleteInput) => {
+    setDeletedCategories((prev) => [...prev, val]);
+    setAutoCompleteValueCategory((autoCompleteValue) => autoCompleteValue.filter((filterCategories) => val.id !== filterCategories.id));
+  }, []);
+
+  const addCategory = useCallback((val: AutocompleteInput | AutocompleteInput[]) => {
+    const newCategory = !Array.isArray(val) ? [val] : val;
+    setToAddCategories(newCategory);
+    setAutoCompleteValueCategory(newCategory);
+  }, []);
+
   const updateContest = async () => {
     setLoading(true);
     let imageUrl = '';
@@ -161,13 +188,11 @@ const UpdateContest = ({
     let withLegalBasesSuccess = true;
 
     if (
-      visibility === '' ||
-      !startDate.current?.value ||
-      !endDate.current?.value ||
-      !languageInputs.every(
+      [visibility, startDate.current?.value, endDate.current?.value].some((value) => !value) ||
+      languageInputs.some(
         (langInput) =>
-          langInput.info.title !== undefined &&
-          (langInput.info.description !== undefined && langInput.info.description !== '<p><br></p>')
+          langInput.info.title === undefined ||
+          (roomDescriptions && (langInput.info.description === undefined || langInput.info.description === '<p><br></p>'))
       )
     ) {
       setOpenFlash(true);
@@ -207,7 +232,8 @@ const UpdateContest = ({
           image: imageUrl || contest.image || undefined,
           legalBases: legalBaseUrl,
           roomId: room,
-          categories: autoCompleteValueCategory.map((cat) => cat.id),
+          listToDeleteCategories: deletedCategories.map((cat) => cat.id),
+          listToAddCategories: toAddCategories.map((cat) => cat.id),
           startDate: startDate.current?.value ? new Date(startDate.current.value) : now,
           endDate: endDate.current?.value ? new Date(endDate.current.value) : week,
           voteDate: voteDate.current?.value ? new Date(voteDate.current?.value) : undefined,
@@ -216,7 +242,10 @@ const UpdateContest = ({
           privateIdeation: privateIdeation === 'true',
           id: contest.id
         })
-        .then((contest) => router.push(`/contests/${contest.id}/view`))
+        .then((contest) => {
+          createNotificationsContest();
+          router.push(`/contests/${contest.id}/view`).catch((err) => console.log(err));
+        })
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     } else {
@@ -345,7 +374,7 @@ const UpdateContest = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-         {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           <ModalConfirmationDelete
             ref={dialogRef}
             open={open}
@@ -355,7 +384,7 @@ const UpdateContest = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className="flex justify-center">
-            <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
               <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
                 {languageData
                   ?.filter((x) => languageIds.includes(x.id))
@@ -406,6 +435,7 @@ const UpdateContest = ({
                   return (
                     <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <ContestInfo
+                        setting={setting}
                         language={lang}
                         manageValues={manageLanguageInputs}
                         removeLanguage={removeLanguage}
@@ -420,29 +450,47 @@ const UpdateContest = ({
                   id="category-of-contest"
                   value={autoCompleteValueCategory}
                   onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                    setAutoCompleteValueCategory(value as AutocompleteInput[]);
+                    addCategory(value as AutocompleteInput[]);
                   }}
+                  onDelete={deleteCategory}
                   isOptionEqualToValue={(props, value) => value.id === props.id}
                   multiple={true}
+                  loading={categoriesIsLoading}
                   options={categoryOptions}
-                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('category.description')} />}
+                  renderInput={(params: AutocompleteRenderInputParams) => (
+                    <TextField
+                      {...params}
+                      InputProps={{
+                        ...params.InputProps,
+                        endAdornment: (
+                          <React.Fragment>
+                            {categoriesIsLoading ? <CircularProgress color="inherit" size={20} /> : null}
+                            {params.InputProps.endAdornment}
+                          </React.Fragment>
+                        )
+                      }}
+                      label={t('category.description')}
+                    />
+                  )}
                   containerClassName=""
                 />
               </div>
-              <SelectWithTitle
-                title={t('room.title')}
-                label={t('room.description')}
-                required={false}
-                className="rounded-md border-2 px-4 focus:outline-none "
-                id="room-select"
-                options={rooms}
-                containerClassName="border-b"
-                subtitle={t('room.subtitle')}
-                value={room}
-                onChange={(val) => {
-                  setRoom(val);
-                }}
-              />
+              {!disabledRoom && (
+                <SelectWithTitle
+                  title={t('room.title')}
+                  label={t('room.description')}
+                  required={false}
+                  className="rounded-md border-2 px-4 focus:outline-none "
+                  id="room-select"
+                  options={rooms}
+                  containerClassName="border-b"
+                  subtitle={t('room.subtitle')}
+                  value={room}
+                  onChange={(val) => {
+                    setRoom(val);
+                  }}
+                />
+              )}
               <RadioButtons
                 options={visibilities}
                 title={t('visibility.title')}
@@ -556,4 +604,4 @@ const UpdateContest = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withLanguage(UpdateContest))));
+export default withSnackbar(withUploadFile(withPermission(withNotificationCreateContest(withLanguage(UpdateContest)))));

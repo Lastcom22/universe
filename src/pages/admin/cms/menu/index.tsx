@@ -22,6 +22,9 @@ import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const AdminCmsMenu = ({
   cmsMenuItems
@@ -66,19 +69,19 @@ const AdminCmsMenu = ({
     { field: 'id', headerName: 'ID', width: 200, pinnable: true },
     {
       field: 'title',
-      headerName: 'Title'
+      headerName: t('title')
     },
     {
       field: 'type',
-      headerName: 'Type'
+      headerName: t('type')
     },
     {
       field: 'createdAt',
-      headerName: 'Created At'
+      headerName: t('createdAt')
     },
     {
       field: 'url',
-      headerName: 'Url',
+      headerName: t('url'),
       renderCell(params) {
         return (
           <Link className="text-blue-600" href={params.value}>
@@ -93,15 +96,15 @@ const AdminCmsMenu = ({
     {
       field: 'position',
       type: 'number',
-      headerName: 'Position'
+      headerName: t('menu-item-position')
     },
 
     {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => { doDelete(params.id as string) }} />
+        <GridActionsCellItem showInMenu key={'edit'} label={t("edit")} onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'delete'} label={t("delete")} onClick={() => { doDelete(params.id as string) }} />
       ]
     }
   ];
@@ -131,6 +134,9 @@ const AdminCmsMenu = ({
           columnVisibilityModel={{
             state: false
           }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: Toolbar }}
         />
       </div>
@@ -141,11 +147,12 @@ const AdminCmsMenu = ({
 export default AdminCmsMenu;
 AdminCmsMenu.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCmsMenu.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='menu' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCmsMenu.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const cmsMenuItems = await prisma.cmsMenuItem.findMany({
     where:{
@@ -160,17 +167,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
-
   const formattedItems = cmsMenuItems.map((menu) => ({
     ...menu,
-    createdAt: formatter.format(menu.createdAt),
-    updatedAt: formatter.format(menu.updatedAt)
+    createdAt: DateTimeFormat(menu.createdAt),
+    updatedAt: DateTimeFormat(menu.updatedAt)
   }));
 
   return {
     props: {
       messages,
+      setting,
       cmsMenuItems: formattedItems
     }
   };

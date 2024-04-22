@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import 'react-quill/dist/quill.snow.css';
 import 'react-quill/dist/quill.bubble.css';
 import 'quill-mention/dist/quill.mention.css';
@@ -10,6 +11,14 @@ const ReactQuillDynamic = dynamic(() => import('react-quill'), { ssr: false });
 function emptyAction() {
   return;
 }
+
+
+type ToolbarOption =
+| string
+| { [key: string]: any };
+
+type ToolbarOptions = Array<Array<ToolbarOption>>;
+type ModuleOptions = Record<string, Array<Array<string | { [key: string]: any }>>>;
 
 type Props = {
   changeText?: (text: string) => void;
@@ -24,12 +33,14 @@ type Props = {
   required?: boolean;
   id: string;
   subtitle?: string;
+  removeHeight?: boolean;
 };
 
 const SimpleTextInput = ({
   changeText,
   placeholder,
   theme,
+  removeHeight,
   textValue,
   selectorContainer,
   className,
@@ -40,11 +51,23 @@ const SimpleTextInput = ({
   id,
   subtitle
 }: Props) => {
-  const modules: Record<string, string[][]> = {
-    toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],
-      ['link', 'clean']
-    ]
+
+
+const toolbarOptions: ToolbarOptions = [
+  ['bold', 'italic', 'underline', 'strike'],
+  ['blockquote', 'code-block'],
+  ['link', 'image', 'video', 'formula'],
+  [{ 'header': 1 }, { 'header': 2 }],
+  [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'list': 'check' }],
+  [{ 'size': ['small', false, 'large', 'huge'] }],
+  [{ 'color': [] }, { 'background': [] }],
+  [{ 'font': [] }],
+  [{ 'align': [] }],
+  ['clean']
+];
+
+  const modules: ModuleOptions = {
+    toolbar: toolbarOptions
   };
 
   return (
@@ -52,7 +75,7 @@ const SimpleTextInput = ({
       <TitleRequired id={id} title={title} required={required} />
       <ReactQuillDynamic
         modules={modules}
-        className={`${styles.quill ?? ''} ${theme === 'bubble' ? styles.quillBubble ?? '' : ''} ${className ?? ''}`}
+        className={`${!removeHeight ? styles.quill ?? '': ''} ${theme === 'bubble' ? styles.quillBubble ?? '' : ''} ${className ?? ''}`}
         theme={theme ?? 'snow'}
         placeholder={placeholder}
         defaultValue={textValue}

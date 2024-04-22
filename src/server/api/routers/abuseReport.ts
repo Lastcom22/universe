@@ -11,15 +11,7 @@ export const abuseReportRouter = createTRPCRouter({
       include: {
         ManagedBy: true,
         Comment: true,
-        idea: {
-          include: {
-            ideaInfo: {
-              include: {
-                language: true
-              }
-            }
-          }
-        },
+        idea: true,
         User: true,
         Complaints: true
       }

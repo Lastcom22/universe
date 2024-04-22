@@ -8,17 +8,21 @@ import { useRouter } from 'next/router';
 import { RoomAccess } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import Button from '@/components/ui-component/Button';
 import Link from 'next/link';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { Collapse } from '@mui/material';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import ChipFilter from '../ui-component/ChipFilter';
+import CircularButton from '../ui-component/ButtonCircle/CircularButtonBig';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPermissionProps) => {
+const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeConfig} & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('RoomList');
+
+  //settings 
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
   const isAllowed = checkPermission('create_room');
 
@@ -56,16 +60,16 @@ const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPe
 
   return (
     <>
-      <div className="inset-x-0 z-10 w-full sm:ideation-top sm:fixed sm:mt-14 sm:bg-neutral-200">
+      <div className={`inset-x-0 z-50 w-full sm:ideation-top ${cmsDisabled ? '-mt-10': 'sm:mt-14 sm:bg-neutral-200 max-sm:mt-[-43px]'} sm:fixed`}>
         <div className="w-10/12 p-2">
-          <div className="mx-auto flex w-64 border-t border-white pt-3 text-center text-sm">
+          <div className={`mx-auto flex w-64 ${cmsDisabled ? '': 'border-t border-white pt-3'} text-center text-sm`}>
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
               {t('Filter')}
               {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
             </div>
           </div>
         </div>
-        <Collapse in={open} timeout="auto" className="cursor-pointer rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
+        <Collapse in={open} timeout="auto" className="rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
           <div className="flex flex-wrap justify-center p-4 ">
             {filterOptions.map((st) => (
               <div key={st.value} className="mb-2 mr-2">
@@ -80,13 +84,18 @@ const ListRoom = ({ getLanguageId, checkPermission }: WithLanguageProps & WithPe
           </div>
         </Collapse>
       </div>
-      <div className="mt-8 w-full max-w-6xl">
-        <div className="flex w-full justify-end">
+      <div className={`${cmsDisabled ? 'sm:-mt-14': 'mt-8'} w-full max-w-6xl`}>
+      <div className="my-9 flex w-full justify-between">
+          <div>
+            <h2 className='font-medium'>{t('room')}</h2>
+          </div>
+          <div>
           {isAllowed && (
             <Link href={'/rooms/create'}>
-              <Button label={t('create_room')} classButton="text-white my-4 " />
+              <CircularButton tooltip={t('create_room')} />
             </Link>
           )}
+          </div>
         </div>
         <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2">
           {rooms.map((room) => {

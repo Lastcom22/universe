@@ -14,6 +14,8 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { Button } from '@mui/material';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 
 const ConfigGroupBags = () => {
@@ -98,15 +100,16 @@ const ConfigGroupBags = () => {
 export default ConfigGroupBags;
 ConfigGroupBags.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigGroupBags.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigGroupBags.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

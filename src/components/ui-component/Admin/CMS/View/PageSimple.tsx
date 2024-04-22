@@ -12,6 +12,7 @@ import type {
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import Widgets from '@/components/widgets';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -23,7 +24,7 @@ export type FullPage = Page & {
   PagesCollectionItems: CollectionItemFull[];
 };
 
-const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage; slug: string } & WithLanguageProps) => {
+const ViewPageSimple = ({ page, settings, slug, getLanguageId }: { page: FullPage; settings: EdgeConfig; slug: string } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
@@ -37,13 +38,13 @@ const ViewPageSimple = ({ page, slug, getLanguageId }: { page: FullPage; slug: s
           </div>
         )}
       </div>
-      <div className="mx-auto px-9">
+      <div className="mx-auto">
         <div>
-          <div className="mx-auto px-9">{parse(info?.description ?? '')}</div>
+          <div className="mx-auto">{parse(info?.description ?? '')}</div>
         </div>
       </div>
       <div className="mx-auto w-full max-w-6xl p-9">
-         <Widgets slug={slug} />
+         <Widgets slug={slug} settings={settings}/>
       </div>
     </div>
   );

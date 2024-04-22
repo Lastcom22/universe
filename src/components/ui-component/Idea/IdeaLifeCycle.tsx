@@ -1,14 +1,13 @@
-import { type LifeCycleGroupView } from '.';
 import React from 'react';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type SizeProp } from '@fortawesome/fontawesome-svg-core';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Image from 'next/image';
+import { api } from '@/utils/api';
 
 interface Props {
   currentCycle: string;
-  groupCycles: LifeCycleGroupView[];
   detailView?: boolean;
   size?: SizeProp | undefined;
   avatarSize?: string;
@@ -17,7 +16,12 @@ interface Props {
   width?: boolean;
 }
 
-const IdeaLifeCycle = ({ currentCycle, groupCycles, image, detailView, size, avatarSize, width }: Props) => {
+const IdeaLifeCycle = ({ currentCycle, image, detailView, size, avatarSize, width }: Props) => {
+  
+  const { data: groupCycles, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
+ 
+  if (lifeCycleGroupIsLoading || !groupCycles) return <>...</>;
+
   return (
     <div className="my-3 flex items-center justify-between">
       <div className={`${width ? 'sm:w-1/4' : 'w-2/4'} ${detailView ? 'mr-3' : ''}`}>
@@ -36,7 +40,7 @@ const IdeaLifeCycle = ({ currentCycle, groupCycles, image, detailView, size, ava
                 <div key={group?.id} className="align-center flex flex-row items-center">
                   {group.lifeCycle.filter((life) => life.name === currentCycle).length > 0 && (
                     <>
-                      <div className={`rounded-full bg-primary ${detailView ? 'h-4 w-4' : 'h-2 w-2'}`} title={`${group.name}`}></div>
+                      <div className={`rounded-full bg-cicleLife ${detailView ? 'h-4 w-4' : 'h-2 w-2'}`} title={`${group.name}`}></div>
                       <div className="m-1 self-center text-xs text-slate-400">
                         {index !== groupCycles.length - 2 ? <FontAwesomeIcon icon={faChevronRight as IconProp} size={size} /> : ''}
                       </div>

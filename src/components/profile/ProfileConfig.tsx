@@ -45,7 +45,7 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
         )[0] ?? '';
     }
 
-    if(!user?.id) return
+    if (!user?.id) return;
 
     const urlPattern = web.includes('http');
 

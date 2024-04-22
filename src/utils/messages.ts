@@ -2,18 +2,20 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
-
+import { env } from '@/env.mjs';
 import pick from 'lodash/pick';
 import { type GetServerSidePropsContext } from 'next';
 
+const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+
 export const getUserLocale = async (context: GetServerSidePropsContext) => {
-  const {getServerAuthSession} = await import('@/server/auth')
-  const {prisma} = await import('@/server/db')
+  const { getServerAuthSession } = await import('@/server/auth');
+  const { prisma } = await import('@/server/db');
 
   const availableLanguages = ['ES', 'EN', 'IT'];
-  
+
   const session = await getServerAuthSession(context);
-  let userLocale = 'ES';
+  let userLocale = langDefault;
   if (session?.user) {
     const details = await prisma.userDetails.findUnique({
       where: {
@@ -24,7 +26,7 @@ export const getUserLocale = async (context: GetServerSidePropsContext) => {
     if (details && details.language && availableLanguages.includes(details.language)) {
       userLocale = details.language;
     } else {
-      userLocale = 'ES'; 
+      userLocale = langDefault;
     }
   }
   return userLocale;
@@ -36,6 +38,19 @@ export const getUserLocaleMessages = async (context: GetServerSidePropsContext, 
 };
 
 export const getLocaleMessages = async (locale?: string, messageList?: string[]) => {
-  const messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? 'ES'}.json`);
+  const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
+  let messages;
+
+  if (client === 'universe_santalucia') {
+    messages = await import(`../../translations/santalucia/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  } else if (client === 'universe_hackia') {
+    messages = await import(`../../translations/hackia/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  } else if (client === 'universe_repsol') {
+    messages = await import(`../../translations/repsol/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  } else if (client === 'universe_uc3m') {
+    messages = await import(`../../translations/uc3m/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  } else {
+    messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
+  }
   return pick(messages, messageList ?? []);
 };

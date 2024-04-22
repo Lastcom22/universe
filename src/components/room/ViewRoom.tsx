@@ -4,7 +4,7 @@ import RoomSideBar from '@/components/ui-component/RoomSideBar';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
-import { type Room, type User, type Contest, type RoomToLanguage, type ContestToLanguage, RoomAccess } from '@prisma/client';
+import { type Room, type User, type Contest, type RoomToLanguage, type ContestToLanguage, RoomAccess, type UserDetails } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
@@ -14,22 +14,33 @@ import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import NotAuthorized from '../ui-component/NotAuthorized';
 import { useSession } from 'next-auth/react';
 import Advice from '../ui-component/Advice';
+import { useMemo, useState } from 'react';
+import FlashMessage from '@/utils/flash-messages/messages';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type RoomProps = Room & {
   ideas: IdeaView[];
-  users: User[];
+  users: (User & {details?: UserDetails | null})[];
   contest: (Contest & { contestInfo: ContestToLanguage[] })[];
   roomInfo: RoomToLanguage[];
 };
 
-const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
+const ViewRoom = ({ settings, toggleToast, getLanguageId, checkPermission }: {settings: EdgeConfig } & WithSnackbarProps & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('ViewRoom');
   const { data: userSession } = useSession();
 
+  const { success } = router.query;
+
   const roomId = router.query.id as string;
-  const { data: lifeCycleGroupData } = api.lifeCycleGroup.getAll.useQuery();
   const { data: roomData, isLoading, refetch } = api.room.get.useQuery({ id: roomId });
+  const [openFlash, setOpenFlash] = useState(false);
+
+  useMemo(() => {
+    if (success) {
+      setOpenFlash(true);
+    }
+  }, [success]);
 
   const isAllowed = checkPermission('create_room');
 
@@ -42,23 +53,22 @@ const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarP
   }
 
   const canAccessRoom = () => {
-   
     if (!userSession) {
       return false;
     }
-    const userInRoom = roomData?.users.some((roomUs)=> roomUs.id === userSession.user.id);
-  
+    const userInRoom = roomData?.users.some((roomUs) => roomUs.id === userSession.user.id);
+
     if (roomData.access === RoomAccess.DIRECT || isAllowed || userInRoom) {
-        return true;
+      return true;
     }
-  
+
     if (roomData.access === RoomAccess.PETITION) {
       return userInRoom;
     }
-  
+
     return false;
   };
-  
+
   if (!canAccessRoom()) {
     return <NotAuthorized />;
   }
@@ -66,10 +76,12 @@ const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarP
   return (
     <>
       <div className="flex w-full max-w-6xl flex-col">
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="success" title={t('successJoin')} />}
         <BreadcrumbsIdea id={roomId} name={roomData.roomInfo[0]?.name ?? 'none'} />
         <div className="mb-5 flex flex-row max-sm:flex-col ">
           <RoomDetail room={roomData} getLanguageId={getLanguageId} />
           <RoomSideBar
+            setting={settings}
             room={roomData}
             refetchDataRoom={async () => {
               await refetch();
@@ -80,7 +92,15 @@ const ViewRoom = ({ toggleToast, getLanguageId, checkPermission }: WithSnackbarP
         <div className="mt-14">
           <div className="my-6">
             <h2>{t('sidebar.ideas')}</h2>
-            {roomData.ideas.length > 0 ? <SearchList filteredIdeas={roomData.ideas} lifeCycleGroupData={lifeCycleGroupData} /> : <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5' className='flex-1' advice={t('lastest-ideas')} />}
+            {roomData.ideas.length > 0 ? (
+              <SearchList filteredIdeas={roomData.ideas} settings={settings}/>
+            ) : (
+              <Advice
+                parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5"
+                className="flex-1"
+                advice={t('lastest-ideas')}
+              />
+            )}
           </div>
         </div>
       </div>

@@ -6,11 +6,12 @@ import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
 import { type FilterType } from '@/components/idea/ListIdeas';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
-const ListIdeas = ({ expert }: { expert?: boolean }) => {
+const ListIdeas = ({ expert, setting }: { expert?: boolean; setting: EdgeConfig }) => {
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
@@ -24,8 +25,6 @@ const ListIdeas = ({ expert }: { expert?: boolean }) => {
     sort
   });
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
-  const { data: lifeCycleGroupData, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
-
   const [ideas, setIdeas] = useState(!isLoading && data ? data[0] ?? [] : []);
   const [totalIdeas, setTotalIdeas] = useState(!isLoading && data ? data[1] ?? 0 : 0);
 
@@ -54,11 +53,11 @@ const ListIdeas = ({ expert }: { expert?: boolean }) => {
     <>
       <div className="w-full max-w-6xl">
         <SearchIdea
+          settings={setting}
           expert
           details={ideas}
-          loading={isLoading || lifeCycleGroupIsLoading}
+          loading={isLoading}
           appliedFilters={(filters?.AND as IdeaWhereInput[]) ?? []}
-          lifeCycleGroupData={lifeCycleGroupData}
           handleFilterChange={setFilters}
           handleSortChange={handleSortChange}
         />

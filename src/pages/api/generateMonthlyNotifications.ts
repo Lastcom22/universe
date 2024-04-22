@@ -6,13 +6,31 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const users = await prisma.user.findMany();
 
   await prisma.$transaction(async (tx) => {
-    await Promise.all(users.map(async (user) => {
-      await CreateNotificationMonth({
-        tx: tx,
-        codeNotification: 'NotificationMonth',
-        usersId: user.id
-      });
-    }));
+    const currentDate = new Date();
+
+    await Promise.all(
+      users.map(async (user) => {
+        const existingNotification = await prisma.notificationUser.findFirst({
+          where: {
+            userId: user.id,
+            notification: {
+              code: 'NotificationMonth'
+            },
+            createdAt: {
+              gte: new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate()),
+              lt: new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + 1)
+            }
+          }
+        });
+        if (!existingNotification) {
+          await CreateNotificationMonth({
+            tx: tx,
+            codeNotification: 'NotificationMonth',
+            usersId: user.id
+          });
+        }
+      })
+    );
   });
 
   res.status(200).json({ success: true, message: 'Notificaciones enviadas' });

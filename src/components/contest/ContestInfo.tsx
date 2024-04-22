@@ -5,6 +5,7 @@ import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 import { Collapse } from '@mui/material';
 import { type Language } from '@prisma/client';
 import TitleRequired from '../ui-component/TitleRequired';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type ContestLanguageInputInfo = {
   languageId: string;
@@ -18,9 +19,11 @@ export type ContestLanguageInputInfo = {
 const ContestInfo = ({
   language,
   info,
+  setting,
   manageValues
 }: {
   language: Language;
+  setting: EdgeConfig;
   info?: ContestLanguageInputInfo;
   manageValues: ({
     langId,
@@ -50,16 +53,20 @@ const ContestInfo = ({
           type="search"
           value={info?.info.title}
         />
-        <SimpleTextInput
-          title={t('description.title')}
-          required={true}
-          theme="snow"
-          changeText={(txt) => manageValues({ langId: language.id, description: txt })}
-          id={`create-contest-description-${language.id}`}
-          placeholder={t('description.description')}
-          selectorContainer={t('description.description')}
-          textValue={info?.info.description}
-        />
+         {
+          setting.contest.contest_description === 'true' && (
+            <SimpleTextInput
+            title={t('description.title')}
+            required={true}
+            theme="snow"
+            changeText={(txt) => manageValues({ langId: language.id, description: txt })}
+            id={`create-contest-description-${language.id}`}
+            placeholder={t('description.description')}
+            selectorContainer={t('description.description')}
+            textValue={info?.info.description}
+          />
+          )
+         }
         <SimpleTextInput
           title={t('additionalInformation.title')}
           required={false}

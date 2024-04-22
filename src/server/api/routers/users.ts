@@ -3,8 +3,9 @@ import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
-import bcrypt from "bcrypt";
-import { RoleName } from '@prisma/client';
+import createNotification from '@/utils/notifications/createNotifications';
+import { comparePasswords, generateSalt, hashPassword } from '@/utils/passwordHash/passwordUtils';
+import { generateUniqueToken } from '@/utils/tokens/generateUniqueToken';
 
 const zRelatedFilter = {
   some: z
@@ -24,7 +25,7 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
-  getByIdeas: protectedProcedure.query(({ ctx }) => {
+  getByIdeas: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.$transaction([
       ctx.prisma.user.findMany({
         where: {
@@ -49,7 +50,7 @@ export const usersRouter = createTRPCRouter({
     ]);
   }),
 
-  getAll: protectedProcedure
+  getAll: publicProcedure
     .input(
       z
         .object({
@@ -89,13 +90,59 @@ export const usersRouter = createTRPCRouter({
                     .optional()
                 })
                 .optional(),
+              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional(),
 
-              rooms: z.object({ some: z.object({ id: z.string() }).optional() }).optional()
+              OR: z
+                .array(
+                  z.object({
+                    name: z
+                      .object({
+                        contains: z.string().optional(),
+                        mode: z.literal('insensitive').optional()
+                      })
+                      .optional(),
+                    details: z
+                      .object({
+                        OR: z
+                          .array(
+                            z.object({
+                              firstName: z
+                                .object({
+                                  contains: z.string().optional(),
+                                  mode: z.literal('insensitive').optional()
+                                })
+                                .optional(),
+                              firstLastName: z
+                                .object({
+                                  contains: z.string().optional(),
+                                  mode: z.literal('insensitive').optional()
+                                })
+                                .optional()
+                            })
+                          )
+                          .optional()
+                      })
+                      .optional()
+                  })
+                )
+                .optional()
               // End filter by being part of the object
 
               // Begin filter by date range
 
               // End filter by date range
+            })
+            .optional(),
+          sort: z
+            .object({
+              createdAt: z.enum(['asc', 'desc']).optional(),
+              ideas: z
+                .object({
+                  _count: z.enum(['asc', 'desc']).optional()
+                })
+                .optional(),
+              totalKarma: z.enum(['asc', 'desc']).optional(),
+              name: z.enum(['asc', 'desc']).optional()
             })
             .optional()
         })
@@ -106,7 +153,8 @@ export const usersRouter = createTRPCRouter({
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
-          where: input?.where,
+          orderBy: input?.sort ?? undefined,
+          where: { ...input?.where, confirmed: true },
           include: {
             details: {
               include: {
@@ -124,13 +172,13 @@ export const usersRouter = createTRPCRouter({
             }
           }
         }),
-        ctx.prisma.user.count({ where: input?.where })
+        ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } })
       ]);
     }),
-  me: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.user.findUniqueOrThrow({
+  me: publicProcedure.query(({ ctx }) => {
+    return ctx.prisma.user.findFirst({
       where: {
-        id: ctx.session.user.id
+        id: ctx.session?.user.id
       },
       include: {
         contests: true,
@@ -150,158 +198,363 @@ export const usersRouter = createTRPCRouter({
     });
   }),
 
+  checkUserNameAvailability: publicProcedure
+    .input(
+      z.object({
+        userName: z.string()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      try {
+        const user = await ctx.prisma.user.findFirst({
+          where: {
+            name: {
+              equals: input.userName,
+              mode: 'insensitive'
+            }
+          }
+        });
+        if (user) {
+          return { available: false };
+        } else {
+          return { available: true };
+        }
+      } catch (error) {
+        console.error(error);
+        throw new Error('Error al verificar la disponibilidad del correo electrónico');
+      }
+    }),
+
   checkEmailAvailability: publicProcedure
-  .input(
-    z.object({
-      email: z.string(),
-    })
-  )
-  .query(async ({ ctx, input }) => {
-    try {
+    .input(
+      z.object({
+        email: z.string()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      try {
+        const user = await ctx.prisma.user.findFirst({
+          where: {
+            email: {
+              equals: input.email,
+              mode: 'insensitive'
+            }
+          }
+        });
+        if (user) {
+          return { available: false };
+        } else {
+          return { available: true };
+        }
+      } catch (error) {
+        console.error(error);
+        throw new Error('Error al verificar la disponibilidad del correo electrónico');
+      }
+    }),
+
+  userFound: publicProcedure
+    .input(
+      z.object({
+        email: z.string()
+      })
+    )
+    .query(async ({ ctx, input }) => {
       const user = await ctx.prisma.user.findUnique({
         where: {
-          email: input.email,
-        },
-      });
-      if (user) {
-        return { available: false };
-      } else {
-        return { available: true };
-      }
-    } catch (error) {
-      console.error(error);
-      throw new Error('Error al verificar la disponibilidad del correo electrónico');
-    }
-  }),
-
-
-create: publicProcedure
-  .input(
-    z.object({
-      email: z.string(),
-      password: z.string(),
-      firstName: z.string().optional(),
-      firstLastName: z.string().optional(),
-      language: z.string(),
-      countryId: z.string().optional(),
-      cityName: z.string().optional(),
-      latitude: z.string().optional(),
-      longitude: z.string().optional(),
-      isCityNew: z.boolean().optional(),
-      cityId: z.string().optional()
-    })
-  )
-  .mutation(async ({ ctx, input }) => {
-    // Check if a user email already exists
-    const existingUser = await ctx.prisma.user.findUnique({
-      where: { email: input.email },
-    });
-
-    if (existingUser) {
-      throw new Error('Email already in use');
-    }
-
-    // Hash the password 
-    const saltRounds = 10;
-    const hashedPassword = await bcrypt.hash(input.password, saltRounds);
-    const roleUser = await ctx.prisma.role.findFirst({ where: {name: RoleName.USER } })
-    
-    
-    if (input.isCityNew) {
-      const createCity = await ctx.prisma.cities.create({ 
-        data:{
-          name: input.cityName ?? '',
-          countryId: input.countryId,
-          latitude: input.latitude ?? '',
-          longitude: input.longitude ?? ''
+          email: input.email
         }
+      });
+      return user;
+    }),
+
+  create: publicProcedure
+    .input(
+      z.object({
+        email: z.string(),
+        password: z.string(),
+        firstName: z.string().optional(),
+        userName: z.string(),
+        firstLastName: z.string().optional(),
+        language: z.string(),
+        countryId: z.string().optional(),
+        cityName: z.string().optional(),
+        latitude: z.string().optional(),
+        longitude: z.string().optional(),
+        isCityNew: z.boolean().optional(),
+        cityId: z.string().optional(),
+        extraFields: z
+          .array(
+            z.object({
+              userExtraFieldId: z.string(),
+              value: z.string(),
+              id: z.string().optional()
+            })
+          )
+          .optional()
       })
-
-      const newUser = await ctx.prisma.user.create({
-        data: {
-          email: input.email,
-          password: hashedPassword,
-          name: input.firstName,
-          roleId: roleUser?.id,
-          details: { create: {
-            firstName: input.firstName || '',
-            firstLastName: input.firstLastName || '' ,
-            language: input.language,
-            cityId: createCity.id
-          } }  
-        },
+    )
+    .mutation(async ({ ctx, input }) => {
+      // Check if a user email already exists
+      const { extraFields } = input;
+      const existingUser = await ctx.prisma.user.findUnique({
+        where: { email: input.email }
       });
 
-      return newUser;
-    } else {
-      const newUser = await ctx.prisma.user.create({
-        data: {
-          email: input.email,
-          password: hashedPassword,
-          name: input.firstName,
-          roleId: roleUser?.id,
-          details: { create: {
-            firstName: input.firstName || '',
-            firstLastName: input.firstLastName || '',
-            language: input.language,
-            cityId: input.cityId
-          } }  
-        },
-      });
-
-      return newUser
-    }
-
-  }),
-
-changePassword: publicProcedure
-  .input(
-    z.object({
-      userId: z.string(),
-      currentPassword: z.string(),
-      newPassword: z.string(),
-    })
-  )
-  .mutation(async ({ ctx, input }) => {
-    // Check if the user exists
-    const user = await ctx.prisma.user.findUnique({
-      where: { id: input.userId },
-    });
-
-    if (!user) {
-      throw new Error('User not found');
-    }
-
-    // Verify current password only if user is not null
-    if (user.password !== null) {
-      const isCurrentPasswordValid = await bcrypt.compare(
-        input.currentPassword,
-        user.password
-      );
-
-      if (!isCurrentPasswordValid) {
-        throw new Error('Current password is incorrect');
+      if (existingUser) {
+        throw new Error('Email already in use');
       }
-    } else {
-      throw new Error('User password is null'); // Handle this case appropriately
-    }
 
-    // Hash the new password
-    const saltRounds = 10;
-    const hashedNewPassword = await bcrypt.hash(input.newPassword, saltRounds);
+      // Hash the password
+      const salt = generateSalt();
 
-    // Update the user's password
-    const updatedUser = await ctx.prisma.user.update({
-      where: { id: input.userId },
-      data: {
-        password: hashedNewPassword,
-      },
-    });
+      const hashedPassword = hashPassword(input.password, salt);
 
-    return updatedUser;
-  }),
+      const createUser = async (cityId: string) => {
+        const newUser = await ctx.prisma.user.create({
+          data: {
+            email: input.email,
+            password: hashedPassword,
+            salt: salt,
+            name: input.userName,
+            role: {
+              connect: {
+                name: 'USER'
+              }
+            },
+            isSSO: false,
+            details: {
+              create: {
+                firstName: input.firstName || '',
+                firstLastName: input.firstLastName || '',
+                language: input.language,
+                cityId: cityId || ''
+              }
+            }
+          }
+        });
 
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+        await ctx.prisma.$transaction(async (tx) => {
+          extraFields?.map(async (data) => {
+            await tx.valueExtraField.upsert({
+              where: data.id ? { id: data.id } : { id: '' },
+              update: {
+                userExtraField: {
+                  connect: { id: data.userExtraFieldId }
+                },
+                user: {
+                  connect: { id: newUser.id }
+                },
+                value: data.value
+              },
+              create: {
+                userExtraField: {
+                  connect: { id: data.userExtraFieldId }
+                },
+                user: {
+                  connect: { id: newUser.id }
+                },
+                value: data.value
+              }
+            });
+          });
+
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['RegistrationConfirmation'],
+            usersID: [newUser.id],
+            objectType: 'user',
+            objectId: newUser.id,
+            ofUsers: newUser?.id
+          });
+        });
+
+        return true;
+      };
+
+      if (input.isCityNew) {
+        const createCity = await ctx.prisma.cities.create({
+          data: {
+            name: input.cityName ?? '',
+            countryId: input.countryId,
+            latitude: input.latitude ?? '',
+            longitude: input.longitude ?? ''
+          }
+        });
+
+        return createUser(createCity.id);
+      } else {
+        return createUser(input.cityId ?? '');
+      }
+    }),
+
+  sendNotificationValidate: publicProcedure
+    .input(
+      z.object({
+        email: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const user = await ctx.prisma.user.findUnique({
+        where: {
+          email: input.email
+        }
+      });
+
+      if (user) {
+        await ctx.prisma.$transaction(async (tx) => {
+          await createNotification({
+            tx: tx,
+            notificationCodes: ['RegistrationConfirmation'],
+            usersID: [user.id],
+            objectId: user.id,
+            objectType: 'user',
+            ofUsers: user?.id
+          });
+        });
+
+        return true;
+      }
+
+      return false;
+    }),
+
+  createTokenChangePassword: publicProcedure
+    .input(
+      z.object({
+        email: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        const token = generateUniqueToken();
+        const expiresAt = new Date();
+        expiresAt.setHours(expiresAt.getHours() + 1);
+
+        await ctx.prisma.$transaction(async (tx) => {
+          const user = await ctx.prisma.user.findUnique({
+            where: {
+              email: input.email
+            }
+          });
+
+          if (!user) throw new Error('User not Found');
+
+          await tx.passwordResetToken.create({
+            data: {
+              token,
+              expiresAt,
+              used: false,
+              userId: user.id
+            }
+          });
+
+          await createNotification({
+            tx,
+            notificationCodes: ['ChangePasswordToken'],
+            usersID: [user.id],
+            token: token,
+            objectId: user.id,
+            objectType: 'user',
+            ofUsers: user.id
+          });
+        });
+
+        return true;
+      } catch (error) {
+        console.error(error);
+        return false;
+      }
+    }),
+
+  changePasswordWithToken: publicProcedure
+    .input(
+      z.object({
+        activationAccount: z.boolean(),
+        userId: z.string(),
+        password: z.string(),
+        token: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const now = new Date();
+
+      await ctx.prisma.$transaction(async (tx) => {
+        const newSalt = generateSalt();
+        const hashedNewPassword = hashPassword(input.password, newSalt);
+
+        await tx.user.update({
+          where: {
+            id: input.userId
+          },
+          data: {
+            salt: newSalt,
+            password: hashedNewPassword,
+            passwordUpdatedAt: now
+          }
+        });
+
+        if (!input.activationAccount) {
+          await tx.passwordResetToken.update({
+            where: {
+              token: input.token
+            },
+            data: {
+              used: true
+            }
+          });
+        }
+      });
+    }),
+
+  changePasswordInProfile: publicProcedure
+    .input(
+      z.object({
+        userId: z.string(),
+        currentPassword: z.string(),
+        newPassword: z.string()
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      // Check if the user exists
+      const now = new Date();
+      const user = await ctx.prisma.user.findUnique({
+        where: { id: input.userId }
+      });
+
+      if (!user || !user.salt) {
+        throw new Error('User not found');
+      }
+
+      // Verify current password only if user is not null
+      const salt = user.salt;
+      if (user.password !== null) {
+        const isCurrentPasswordValid = comparePasswords(input.currentPassword, user.password, salt);
+
+        if (!isCurrentPasswordValid) {
+          throw new Error('Current password is incorrect');
+        }
+      } else {
+        throw new Error('User password is null'); // Handle this case appropriately
+      }
+
+      const newSalt = generateSalt();
+      // Hash the new password
+      const hashedNewPassword = hashPassword(input.newPassword, newSalt);
+
+      // Update the user's password
+      const updatedUser = await ctx.prisma.user.update({
+        where: { id: input.userId },
+        data: {
+          password: hashedNewPassword,
+          salt: newSalt,
+          passwordUpdatedAt: now
+        }
+      });
+
+      return updatedUser;
+    }),
+
+  get: publicProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.user.findUniqueOrThrow({
       where: {
         id: input.id
@@ -382,7 +635,7 @@ changePassword: publicProcedure
       }
     });
   }),
-  getUsersWithIdeas: protectedProcedure.query(async ({ ctx }) => {
+  getUsersWithIdeas: publicProcedure.query(async ({ ctx }) => {
     const usersWithIdeas = await ctx.prisma.user.findMany({
       where: {
         ideas: {
@@ -395,7 +648,11 @@ changePassword: publicProcedure
         totalKarma: 'desc'
       },
       include: {
-        details: true,
+        details: {
+          include: {
+            cities: true
+          }
+        },
         ideas: {
           where: {
             active: true
@@ -947,6 +1204,26 @@ changePassword: publicProcedure
       return usersActives;
     }),
 
+  allUser: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      return ctx.prisma.user.findMany({
+        where: {
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        }
+      });
+    }),
+
   userExpertAnalytics: protectedProcedure
     .input(
       z
@@ -1040,6 +1317,10 @@ changePassword: publicProcedure
     .query(async ({ ctx, input }) => {
       const usersActives = await ctx.prisma.user.findMany({
         where: {
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          },
           OR: [
             {
               IdeaToUser: {
@@ -1047,12 +1328,6 @@ changePassword: publicProcedure
                   AND: [
                     {
                       OR: [{ hasVoted: true }, { hasView: true }, { comment: true }]
-                    },
-                    {
-                      updatedAt: {
-                        gte: input?.gte,
-                        lte: input?.lte
-                      }
                     }
                   ]
                 }
@@ -1063,16 +1338,7 @@ changePassword: publicProcedure
                 {
                   ideas: {
                     some: {
-                      AND: [
-                        { active: true },
-                        {
-                          createdAt: {
-                            gte: input?.gte,
-                            lte: input?.lte
-                          }
-                        },
-                        { state: 'PUBLISHED' }
-                      ]
+                      AND: [{ active: true }, { state: 'PUBLISHED' }]
                     }
                   }
                 }

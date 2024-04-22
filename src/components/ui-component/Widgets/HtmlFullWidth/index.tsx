@@ -1,10 +1,12 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { useLocale } from 'next-intl';
 import parse from 'html-react-parser';
 import type { Prisma } from '@prisma/client';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 const HtmlFullWidthWidget = ({ widget }: { widget: { type: string; content: Prisma.JsonValue } }) => {
-  const locale = useLocale().toUpperCase();
+  const langUser = useUserLanguage();
+  const locale = langUser[1]?.toUpperCase() ?? 'es';
+
 
   const widgetContent = widget.content as {[key:string]: string}
 

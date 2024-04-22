@@ -11,7 +11,7 @@ import {
   GridToolbar,
   GridToolbarContainer,
   type GridRowSelectionModel,
-  type GridRowId,
+  type GridRowId
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -19,9 +19,8 @@ import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import React from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Category, IdeaToLanguage, Language, LifeCycle, User } from '@prisma/client';
+import type { Category, LifeCycle, User } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
-import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
@@ -34,36 +33,42 @@ import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import type { FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import FormDialog from '@/components/ui-component/ModalsMassActions/ModalIdeas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { getServerAuthSession } from '@/server/auth';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
 const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categories: Category[]; status: LifeCycle[] }) => {
-
+  const langUser = useUserLanguage();
   const router = useRouter();
-  const { state } = router.query as {state?: string};
+  const { state } = router.query as { state?: string };
 
   const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
-  const translate = useLocalizeOrDefault();
   const localeText = LangDataGrid();
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
-      ...(state ? {
-        filter: {
-          filterModel: {
-           items: [
-             {
-               field: 'state',
-               operator: 'is',
-               value: state.toLocaleUpperCase(),
-             },
-           ]
+      ...(state
+        ? {
+            filter: {
+              filterModel: {
+                items: [
+                  {
+                    field: 'state',
+                    operator: 'is',
+                    value: state.toLocaleUpperCase()
+                  }
+                ]
+              }
+            }
           }
-         },
-      }: {}),
-     
+        : {}),
+
       pinnedColumns: {
         left: ['__check__']
       }
@@ -71,7 +76,10 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   });
 
   const doDelete = (id: string) => {
-    deleteMutation.mutateAsync({ id: id }).then(()=> router.reload()).catch((err) => console.log(err));
+    deleteMutation
+      .mutateAsync({ id: id })
+      .then(() => router.reload())
+      .catch((err) => console.log(err));
   };
 
   const redirect = (url: string) => () => {
@@ -88,8 +96,6 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
 
   const calcAverage = useAverageIdeaRevisions();
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
-
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, pinnable: true },
     {
@@ -99,8 +105,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       width: 300,
       pinnable: true,
       valueGetter(params) {
-        const translated = translate<IdeaToLanguage & { language: Language }>(params.row);
-        return translated.title;
+        return params.row.title ?? '';
       }
     },
     {
@@ -131,7 +136,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       headerClassName: 'text-blue-500',
       type: 'singleSelect',
       valueOptions() {
-        return categories.map((category)=> category.name) ?? []
+        return categories.map((category) => category.name) ?? [];
       },
       valueGetter(params: GridValueFormatterParams<Category>) {
         return params.value.name;
@@ -201,7 +206,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       headerClassName: 'text-blue-500',
       type: 'singleSelect',
       valueOptions() {
-        return status.map((status)=> status.name) ?? []
+        return status.map((status) => status.name) ?? [];
       },
       valueGetter(params: GridValueFormatterParams<LifeCycle>) {
         return params.value.name;
@@ -214,7 +219,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       headerClassName: 'text-blue-500',
       type: 'Date',
       valueGetter(params) {
-        return formatter.format(new Date(params.value as unknown as number));
+        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
       }
     },
     {
@@ -255,7 +260,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   };
   return (
     <>
-      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]" >
+      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={ideas}
@@ -266,6 +271,9 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
           checkboxSelection
           rowCount={ideas.length}
           onRowSelectionModelChange={handleGetSelectedIds}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: '90vw' } }
+          }}
           components={{ Toolbar: CustomToolbar }}
         />
       </div>
@@ -277,7 +285,7 @@ export default AdminIdeas;
 AdminIdeas.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminIdeas.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="ideas" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -285,6 +293,17 @@ AdminIdeas.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminIdeas.messages);
+  const userSession = await getServerAuthSession(context);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
+  if (!userSession) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   const categories = await prisma.category.findMany({
     where: {
@@ -298,21 +317,21 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-
   const ideas = await prisma.idea.findMany({
+    where: {
+      active: true
+    },
+    orderBy: {
+      createdAt: 'desc'
+    },
     include: {
-      ideaInfo: {
-        include: {
-          language: true
-        }
-      },
       createdBy: true,
       category: true,
       status: true,
       revisions: {
         include: {
           expertField: {
-            include:{
+            include: {
               questions: true
             }
           }
@@ -324,11 +343,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       ideas: ideas.map((i) => ({
         ...i,
         category: {
-         ...i.category,
-         createdAt: i.category.createdAt.getTime(),
+          ...i.category,
+          createdAt: i.category.createdAt.getTime()
         },
         createdAt: i.createdAt.getTime(),
         updatedAt: i.updatedAt.getTime(),
@@ -336,14 +356,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...i.createdBy,
           createdAt: i.createdAt.getTime(),
           updatedAt: i.updatedAt.getTime(),
-          emailVerified: i.createdBy.emailVerified?.getTime() ?? null
+          emailVerified: i.createdBy.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: i.createdBy.passwordUpdatedAt?.getTime() ?? null
         },
-        revisions: i.revisions.map((r)=> ({
+        revisions: i.revisions.map((r) => ({
           ...r,
           createdAt: r.createdAt.getTime()
         }))
       })),
-      categories: categories.map((cat)=> ({
+      categories: categories.map((cat) => ({
         ...cat,
         createdAt: cat.createdAt.getTime()
       })),

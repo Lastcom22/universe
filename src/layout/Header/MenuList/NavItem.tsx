@@ -15,6 +15,12 @@ interface NavItemProps {
 const NavItem = ({ item, parentId }: NavItemProps) => {
   const t = useTranslations(`Header.${parentId}`);
 
+  const cuidRegex = /^[a-z0-9]{25}$/i;
+
+  function esCuid(id?: string) {
+    return cuidRegex.test(id ?? '');
+  }
+
   const isSelected = false;
   let itemTarget: LinkTarget = '_self';
   if (item.target) {
@@ -32,17 +38,17 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
 
   return (
     <>
-      <ListItemButton {...listItemProps} disabled={item.disabled} className='py-1'>
+      <ListItemButton {...listItemProps} disabled={item.disabled} className="py-1 px-2">
         <ListItemText
           primary={
             <Typography
               noWrap
               style={{ textTransform: 'none' }}
-              className='flex text-md'
+              className={`${item.title === 'LIVE' ? 'font-bold text-secondary' : ''} text-sm ${parentId === 'cms' ? 'font-bold flex hover:text-orange-400' : 'px-2'}`}
               variant={isSelected ? 'h5' : 'body1'}
             >
-              {parentId === 'cms' ? t(item.id) : item.title}
-              {item.title === 'portal' && (<ArrowOutwardIcon fontSize={'inherit'}/>)}
+              {parentId === 'cms' || (parentId === 'menu' && !esCuid(item.id)) ? t(item.id) : item.title}
+              {item.title === 'portal' && <ArrowOutwardIcon fontSize={'inherit'} />}
             </Typography>
           }
           secondary={

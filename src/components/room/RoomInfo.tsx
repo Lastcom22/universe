@@ -1,4 +1,3 @@
-
 import { useTranslations } from 'next-intl';
 import InputText from '@/components/ui-component/InputText';
 import 'react-quill/dist/quill.snow.css';
@@ -7,12 +6,15 @@ import { Collapse } from '@mui/material';
 import { type Language } from '@prisma/client';
 import { type RoomLanguageInputInfo } from './CreateRoom';
 import TitleRequired from '../ui-component/TitleRequired';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const RoomInfo = ({
+  settings,
   language,
   info,
-  manageValues,
+  manageValues
 }: {
+  settings: EdgeConfig;
   language: Language;
   info?: RoomLanguageInputInfo;
   manageValues: ({
@@ -31,8 +33,8 @@ const RoomInfo = ({
 
   return (
     <>
-     <TitleRequired id={`language-${language.id}`} title={language.name} required={false} />
-      <Collapse in={true} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 py-1 px-4">
+      <TitleRequired id={`language-${language.id}`} title={language.name} required={false} />
+      <Collapse in={true} timeout="auto" className="my-4 cursor-pointer rounded-lg bg-gray-100 px-4 py-1">
         <InputText
           title={t('title.title')}
           required={true}
@@ -42,16 +44,19 @@ const RoomInfo = ({
           type="search"
           value={info?.info.name}
         />
-        <SimpleTextInput
-          title={t('description.title')}
-          required={true}
-          theme="snow"
-          changeText={(txt) => manageValues({ langId: language.id, description: txt })}
-          id={`create-contest-description-${language.id}`}
-          placeholder={t('description.description')}
-          selectorContainer={t('description.description')}
-          textValue={info?.info.description}
-        />
+        {settings.rooms.rooms_description === 'true' && (
+          <SimpleTextInput
+            title={t('description.title')}
+            required={true}
+            theme="snow"
+            changeText={(txt) => manageValues({ langId: language.id, description: txt })}
+            id={`create-contest-description-${language.id}`}
+            placeholder={t('description.description')}
+            selectorContainer={t('description.description')}
+            textValue={info?.info.description}
+          />
+        )}
+
         <SimpleTextInput
           title={t('publicDescription.title')}
           required={true}

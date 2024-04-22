@@ -8,30 +8,28 @@ const config = {
   theme: {
     extend: {
       colors: {
-        primaryLight: '#1ed1d8',
-        primary: '#1CAFB5',
-        primaryDark: '#14777b',
-        primaryDarker: '#0f585b',
-        ColorHeaderMetabo: '#222222',
-        secondaryLight: '#ff4c17',
-        secondary: '#ce3e13',
-        secondaryDark: '#aa3411',
-        secondaryDarker: '#76250d',
+        primary: process.env.NEXT_PUBLIC_PRIMARY ?? '',
+        primaryDark: process.env.NEXT_PUBLIC_PRIMARY_DARK ?? '',
+        secondary: process.env.NEXT_PUBLIC_SECONDARY ?? '',
+        secondaryDark: process.env.NEXT_PUBLIC_SECONDARY_DARK ?? '',
+        tertiary: process.env.NEXT_PUBLIC_TERTIARY ?? '',
         headerAnalytics: '#252e3d',
-        body: '#f5f5f5'
+        body: process.env.NEXT_PUBLIC_BODY ?? '#f5f5f5',
+        headerLine: process.env.NEXT_PUBLIC_LINE_HEADER_COLOR ?? '',
+        cicleLife: process.env.NEXT_PUBLIC_CICLE_LIFE_COLOR ?? '',
+        header: process.env.NEXT_PUBLIC_HEADER_COLOR ?? '#ffffff'
       },
       fontFamily: {
         sans: ['Open Sans', 'sans-serif']
       },
       margin: {
         '22': '6.5rem', 
-      }
+      },
 
     }
   },
   plugins: [
     require('@tailwindcss/typography'),
-    require('@tailwindcss/line-clamp'),
     require('@tailwindcss/aspect-ratio'),
     plugin(function ({ addComponents, addBase, theme }) {
       addBase({

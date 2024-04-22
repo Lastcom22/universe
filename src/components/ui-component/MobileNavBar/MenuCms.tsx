@@ -13,20 +13,26 @@ import { useTranslations } from 'next-intl';
 import pages from '@/menu-items/cms-menu';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useSession } from 'next-auth/react';
-import {type NavItemType } from '@/types';
+import { type NavItemType } from '@/types';
 import userHasPermission from '@/menu-items/cms-menu-permissionUtils';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function MobileNavBarCMS() {
+function MobileNavBarCMS({ settings }: { settings: EdgeConfig }) {
   const [open, setOpen] = useState(false);
   const t = useTranslations(`Header`);
-
   const { data: sessionData } = useSession();
+
+  //settings
+  const roomDisabled = settings?.rooms.disabled === 'true';
+
   const userRole = sessionData?.user.role?.name;
 
   const filteredLinks = pages.children?.filter((link: NavItemType) => {
+    if (link.id === 'room' && roomDisabled) {
+      return false;
+    }
     return userHasPermission(link.id, userRole);
   });
-
 
   return (
     <div className="p-l-0 w-full flex-1">
@@ -48,7 +54,7 @@ function MobileNavBarCMS() {
           </Box>
           <Box>
             <IconButton size="large" edge="start" color="default" aria-label="menu" sx={{ ml: 2 }} onClick={() => setOpen(!open)}>
-              <FontAwesomeIcon icon={faBars as IconProp} size="xs" className='text-white' />
+              <FontAwesomeIcon icon={faBars as IconProp} size="xs" className="text-white" />
             </IconButton>
           </Box>
         </Toolbar>
@@ -65,7 +71,7 @@ function MobileNavBarCMS() {
                     </AccordionSummary>
                     <AccordionDetails>
                       {listItem.children?.map((col, colIndex) => (
-                        <Link key={colIndex} href={col.url ?? ''} onClick={()=>setOpen(false)}>
+                        <Link key={colIndex} href={col.url ?? ''} onClick={() => setOpen(false)}>
                           <ListItem key={colIndex}>
                             <ListItemText primary={col.title} />
                           </ListItem>
@@ -74,7 +80,7 @@ function MobileNavBarCMS() {
                     </AccordionDetails>
                   </Accordion>
                 ) : (
-                  <Link key={index} href={listItem.url ?? ''} onClick={()=>setOpen(false)}>
+                  <Link key={index} href={listItem.url ?? ''} onClick={() => setOpen(false)}>
                     <ListItem key={index}>
                       <ListItemText primary={listItem.title} />
                     </ListItem>

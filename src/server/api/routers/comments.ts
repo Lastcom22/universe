@@ -42,6 +42,29 @@ export const commentRouter = createTRPCRouter({
         }
       });
     }),
+    getContributions: protectedProcedure
+    .input(z.object({ ideaId: z.string()}))
+    .query(({ ctx, input }) => {
+      return ctx.prisma.comment.findMany({
+        where: {
+          ideaId: input.ideaId,
+          active: true,
+          isContribution: true
+        },
+        orderBy: {
+          createdAt: 'desc'
+        },
+        include: {
+          idea: true,
+          user: {
+            include: {
+              details: true
+            }
+          }
+        }
+      });
+    }),
+
   getCommentsIdea: protectedProcedure
     .input(z.object({ ideaId: z.string(), offset: z.number().optional(), take: z.number().optional() }))
     .query(({ ctx, input }) => {
@@ -49,7 +72,8 @@ export const commentRouter = createTRPCRouter({
         ctx.prisma.comment.findMany({
           where: {
             ideaId: input.ideaId,
-            active: true
+            active: true,
+            isContribution: false
           },
           orderBy: {
             createdAt: 'desc'
@@ -58,7 +82,11 @@ export const commentRouter = createTRPCRouter({
           skip: input.offset ?? 0,
           include: {
             idea: true,
-            user: true
+            user: {
+              include: {
+                details: true
+              }
+            }
           }
         }),
         ctx.prisma.comment.count({
@@ -83,8 +111,7 @@ export const commentRouter = createTRPCRouter({
             status: true,
             category: true,
             authors: true,
-            tags: true,
-            ideaInfo: true
+            tags: true
           }
         },
         user: true

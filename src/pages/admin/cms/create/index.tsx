@@ -9,6 +9,8 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '..';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -57,15 +59,17 @@ const CreatePage = () => {
 export default CreatePage;
 CreatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreatePage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='cms' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CreatePage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

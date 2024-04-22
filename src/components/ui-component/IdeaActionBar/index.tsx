@@ -1,12 +1,11 @@
+/* eslint-disable @typescript-eslint/no-floating-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { faCertificate, faPencil, faShareAlt, faThumbsUp, faHeart } from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 import type { IdeaView } from '@/components/ui-component/Idea';
-import type { IdeaToUserView } from '@/components/ui-component/Idea';
 import ButtonCircle from '@/components/ui-component/ButtonCircle';
 import { Tooltip } from '@mui/material';
 import { api } from '@/utils/api';
-import { useSession } from 'next-auth/react';
 import PopoverSocialMedia from '@/components/ui-component/PopoverSocialMedia';
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -16,25 +15,42 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
+import type { Session } from 'next-auth';
+import { type EdgeConfig } from '@/types/edge_config';
+import Loader from '../Loader';
 
 const IdeaActionBar = ({
   idea,
-  ideaToUser,
-  callbackUser,
+  settings,
+  session,
   sendNotifications
-}: { idea: IdeaView; ideaToUser?: IdeaToUserView; callbackUser: () => void } & WithNotificationProps) => {
+}: { idea: IdeaView; settings: EdgeConfig; session: Session } & WithNotificationProps) => {
   const router = useRouter();
+  const user = session.user;
+
+  //settings
+  const ALLOW_AUTOVOTES = settings.votes.allow_autovotes === 'true';
+  const SendToUser = settings.features_activation.send_to_friend === 'true';
+
+  const ideaCreatedByCurrentUser = idea.createdById === user.id;
+
+  const voteAllow = ideaCreatedByCurrentUser ? ALLOW_AUTOVOTES : true;
+
+  const { data: userMe } = api.users.me.useQuery();
+
+  const {
+    data: ideaToUser,
+    isLoading: ideaToUserIsLoading,
+    refetch: refetchUser
+  } = api.ideaToUser.get.useQuery({ userId: user.id, ideaId: idea.id });
 
   const t = useTranslations('IdeaDetail');
-  const { data } = useSession();
-  const user = data?.user;
   const voteIdea = api.ideaToUser.addVote.useMutation();
   const likeIdea = api.ideaToUser.addLike.useMutation();
   const silenceIdea = api.ideaSubscription.doSilence.useMutation();
 
   const [openPopover, setOpenPopover] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
-
 
   const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(e.currentTarget);
@@ -58,7 +74,7 @@ const IdeaActionBar = ({
           return val;
         })
         .then(() => {
-          callbackUser();
+          refetchUser();
         })
         .catch((err) => {
           console.log(err);
@@ -74,7 +90,7 @@ const IdeaActionBar = ({
           likeActivated: ideaToUser?.hasLiked as boolean
         })
         .then(() => {
-          callbackUser();
+          refetchUser();
         })
         .catch((err) => {
           console.log(err);
@@ -98,23 +114,25 @@ const IdeaActionBar = ({
     }
   };
 
+  if (ideaToUserIsLoading || !userMe) return <Loader />;
+
   return (
     <>
       <div className="fixed bottom-0 right-0 z-20 my-2 -mb-1 flex w-full flex-row justify-center bg-white p-3 max-sm:gap-3 sm:static sm:z-0 sm:mb-2 sm:justify-end sm:bg-transparent sm:p-0">
-       {IsAuthorizedEvaluate(idea) && (
-        <Tooltip title={t('manage')}>
-          <Link href={`/admin/expert-area?evaluate=${idea.id}`}>
-            <ButtonCircle
-              ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
-              ideaViewClass={true}
-              onlyOnceClick={false}
-              icon={faCertificate as IconProp}
-            />
-          </Link>
-        </Tooltip>
-       )}
-        {(idea.authors.some((aut)=> aut.id === user?.id)) && (
-          <Tooltip title={idea.status?.edit ? t('edit'): t('stateEdit')}>
+        {IsAuthorizedEvaluate(idea, userMe) && (
+          <Tooltip title={t('manage')}>
+            <Link href={`/admin/expert-area?evaluate=${idea.id}`}>
+              <ButtonCircle
+                ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
+                ideaViewClass={true}
+                onlyOnceClick={false}
+                icon={faCertificate as IconProp}
+              />
+            </Link>
+          </Tooltip>
+        )}
+        {idea.authors.some((aut) => aut.id === user?.id) && (
+          <Tooltip title={idea.status?.edit ? t('edit') : t('stateEdit')}>
             <Link href={`${idea.status?.edit ? `/ideas/${idea.id}/update` : '#'}`}>
               <ButtonCircle
                 ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
@@ -126,38 +144,45 @@ const IdeaActionBar = ({
             </Link>
           </Tooltip>
         )}
-        <PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
-        <Tooltip title={t('share')}>
-          <div>
-            <ButtonCircle
-              ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
-              ideaViewClass={true}
-              onlyOnceClick={false}
-              icon={faShareAlt as IconProp}
-              active={false}
-              onClick={handleClickPopover}
-            />
-          </div>
-        </Tooltip>
-        <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? '' : t('vote')}`}>
-          <div>
-            <ButtonCircle
-              ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}
-              ideaViewClass={true}
-              classActive={`${ideaToUser?.hasVoted ? 'hover:cursor-no-drop' : ''}`}
-              onlyOnceClick={false}
-              icon={faThumbsUp as IconProp}
-              active={ideaToUser?.hasVoted || !idea.status?.vote}
-              onClick={idea.status?.vote && !ideaToUser?.hasVoted ? doVote : undefined}
-            />
-          </div>
-        </Tooltip>
+        {SendToUser && (
+          <>
+            <PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
+            <Tooltip title={t('share')}>
+              <div>
+                <ButtonCircle
+                  ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
+                  ideaViewClass={true}
+                  onlyOnceClick={false}
+                  icon={faShareAlt as IconProp}
+                  active={false}
+                  onClick={handleClickPopover}
+                />
+              </div>
+            </Tooltip>
+          </>
+        )}
+        {voteAllow && (
+          <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? t('voted') : t('vote')}`}>
+            <div>
+              <ButtonCircle
+                ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}
+                ideaViewClass={true}
+                classActive={`${ideaToUser?.hasVoted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''} `}
+                onlyOnceClick={false}
+                icon={faThumbsUp as IconProp}
+                active={ideaToUser?.hasVoted || !idea.status?.vote}
+                onClick={idea.status?.vote && !ideaToUser?.hasVoted ? doVote : undefined}
+              />
+            </div>
+          </Tooltip>
+        )}
         <Tooltip title={`${ideaToUser?.hasLiked ? t('UnMarkFavorite') : t('favorite')}`}>
           <div>
             <ButtonCircle
               ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
               ideaViewClass={true}
               onlyOnceClick={false}
+              classActive={`${ideaToUser?.hasLiked ? 'bg-secondaryDark text-white' : ''} `}
               icon={faHeart as IconProp}
               active={ideaToUser?.hasLiked}
               onClick={doLike}

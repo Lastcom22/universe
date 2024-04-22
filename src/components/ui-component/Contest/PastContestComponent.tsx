@@ -9,6 +9,7 @@ import { type ContestProps } from '@/components/contest/DetailContest';
 import { ContestVisibility } from '@prisma/client';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import { useMemo } from 'react';
+import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 
 const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProps } & WithLanguageProps) => {
   const t = useTranslations('Contest');
@@ -30,21 +31,34 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
               <FontAwesomeIcon icon={faTrophy as IconProp} size="sm" className="ml-4 bg-white p-2 text-slate-500 max-sm:ml-1 -mt-3" />
             </div>
             {contest.visibility === ContestVisibility.PRIVATE && (
-              <div className="absolute top-5 right-4 max-sm: flex flex-col mt-1">
+              <div className="absolute top-2 right-4 flex flex-col mt-0.5">
                 <span className="label-text-xs bg-primary text-white p-1 rounded-sm z-10">
                   <FontAwesomeIcon icon={faLock as IconProp} /> {t('private')}
                 </span>
               </div>
             )}
             {contest.room && (
-              <div className="absolute top-5  right-20 rounded">
-                <FontAwesomeIcon icon={faComment as IconProp} size="sm" className="ml-4 bg-primary p-3 text-white" title={roomInfo?.name} />
+              <Link href={`/rooms/${contest.room.id}/view`}>
+              <div className="absolute right-20 top-2 rounded ">
+                <FontAwesomeIcon
+                  icon={faComment as IconProp}
+                  size="sm"
+                  className="hover:bg-primary-dark cursor-pointer rounded-full bg-primary p-2 text-white"
+                  title={roomInfo?.name}
+                />
               </div>
+            </Link>
             )}
             <div className='w-full'>
               <Image alt={contestInfo?.title ?? ''} src={contest.image || '/assets/images/contest.png'} width={600} height={0} className="w-full bg-cover" />
             </div>          </div>
-          <h3 className="h-20 px-5 py-5 text-secondary">{contestInfo?.title}</h3>
+            <HTMLEllipsis
+              unsafeHTML={contestInfo?.title}
+              maxLine={1}
+              ellipsis="..."
+              basedOn="letters"
+              className="h-20 px-5 py-5 text-secondary"
+            />
         </Link>
         <div className="pl-5 pb-5 text-xs text-primary">
           <FontAwesomeIcon icon={faCalendar as IconProp} size="sm" className="m-auto" />

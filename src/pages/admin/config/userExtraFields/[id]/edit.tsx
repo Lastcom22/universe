@@ -1,9 +1,11 @@
 import EditUserExtraField from "@/components/userExtraField/EditUserExtraField";
 import { LAYOUT } from "@/constants";
+import { env } from "@/env.mjs";
 import Layout from "@/layout"
 import { prisma } from "@/server/db";
 import { getUserLocaleMessages } from "@/utils/messages";
 import type { UserExtraField } from "@prisma/client";
+import { get } from "@vercel/edge-config";
 import type { GetServerSidePropsContext } from "next";
 import type { ReactElement } from "react"
 
@@ -12,7 +14,7 @@ function Page({userExtraField}: {userExtraField: UserExtraField}) {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-    return <Layout variant={LAYOUT.cms}>{page}</Layout>;
+    return <Layout namePage='settings' variant={LAYOUT.cms}>{page}</Layout>;
 };
 
 Page.messages = ['CreateEditExtraFields', ...Layout.messages];
@@ -21,7 +23,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
     const messages = await getUserLocaleMessages(context, Page.messages);
-
+    const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
     const { id } = context.query
 
     const userExtraField = await prisma.userExtraField.findUniqueOrThrow({
@@ -40,6 +42,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
         props: {
             messages,
+            setting,
             userExtraField: {
                 ...userExtraField,
                 createdAt: userExtraField.createdAt.getTime(),

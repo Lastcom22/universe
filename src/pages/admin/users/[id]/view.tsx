@@ -21,6 +21,10 @@ import SelectEntry from '@/components/ui-component/Admin/SelectEntry';
 import AvatarEntry from '@/components/ui-component/Admin/AvatarEntry';
 import AutocompleteWithTitle from '@/components/ui-component/AutocompleteWithTitle';
 import { type AutocompleteRenderInputParams, TextField } from '@mui/material';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const AdminViewUser = ({
   user,
@@ -38,8 +42,8 @@ const AdminViewUser = ({
   WithPermissionProps) => {
   const t = useTranslations('AdminUsers');
   const LangId = getLanguageId();
+  const langUser = useUserLanguage();
   const [isUpdating, setIsUpdating] = useState(false);
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const isAllowed = checkPermission('update_user');
 
   const [data, setData] = useState({
@@ -292,9 +296,9 @@ const AdminViewUser = ({
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'comments'} value={user.Comment.length} />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={formatter.format(new Date(user.createdAt as unknown as number))} />
+          <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1])} />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={formatter.format(new Date(user.updatedAt as unknown as number))} />
+          <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={DateTimeFormat(new Date(user.updatedAt as unknown as number), langUser[1])} />
           {(roleExpert === 'ADMIN' || roleExpert === 'EXPERT' || roleExpert === 'BACKOFFICE') && (
             <>
               <AutocompleteWithTitle
@@ -378,7 +382,7 @@ export default app;
 
 app.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='users' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -388,7 +392,7 @@ app.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, app.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const user = await prisma.user.findUnique({
@@ -425,6 +429,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       roles,
       contest: contest.map((contest) => ({
         ...contest,
@@ -454,6 +459,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: cat.createdAt.getTime()
         })),
         emailVerified: user.emailVerified?.getTime() ?? null,
+        passwordUpdatedAt: user.passwordUpdatedAt?.getTime() ?? null,
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),
         ideas: user.ideas.map((i) => ({

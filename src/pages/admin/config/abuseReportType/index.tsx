@@ -16,6 +16,10 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { Button, Chip } from '@mui/material';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const t = useTranslations('AdminConfig.AbuseReportTypes');
@@ -23,7 +27,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const localeText = LangDataGrid();
 
   const lanId = getLanguageId();
-  console.log(lanId);
+  const langUser = useUserLanguage();
 
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
@@ -40,7 +44,6 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const deleteFn = api.abuseReportType.delete.useMutation();
   const router = useRouter();
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const columns: GridColDef<AbuseReportType & { abuseReportTypeInfo: (AbuseReportTypeToLanguage & { language: Language })[] }>[] = [
     { field: 'id', headerName: tId, width: 80 },
@@ -75,7 +78,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
       width: 200,
       headerName: tfieldCreated,
       valueGetter(params) {
-        return `${formatter.format(new Date(params.row.createdAt)) ?? ''}`;
+        return `${DateTimeFormat(new Date(params.row.createdAt), langUser[1]) ?? ''}`;
       }
     },
     {
@@ -83,7 +86,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
       width: 200,
       headerName: tfieldLastmodification,
       valueGetter(params) {
-        return `${formatter.format(new Date(params.row.updatedAt)) ?? ''}`;
+        return `${DateTimeFormat(new Date(params.row.updatedAt), langUser[1]) ?? ''}`;
       }
     },
     {
@@ -138,6 +141,9 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
           initialState={initialState}
           pagination
           checkboxSelection
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           components={{ Toolbar: Toolbar }}
         />
       </div>
@@ -155,7 +161,7 @@ export default app;
 app.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 app.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -163,10 +169,12 @@ app.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, app.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

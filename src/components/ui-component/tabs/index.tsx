@@ -2,6 +2,7 @@ import * as React from 'react';
 import { styled } from '@mui/material/styles';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
+import { env } from '@/env.mjs';
 
 interface StyledTabsProps {
   children?: React.ReactNode;
@@ -23,7 +24,7 @@ export const StyledTabs = styled((props: StyledTabsProps) => (
   '& .MuiTabs-indicatorSpan': {
     maxWidth: 100,
     width: '100%',
-    backgroundColor: '#E95724',
+    backgroundColor: env.NEXT_PUBLIC_SECONDARY,
   },
 });
 
@@ -38,9 +39,8 @@ export const StyledTab = styled((props: StyledTabProps) => (
   fontWeight: theme.typography.fontWeightRegular,
   fontSize: theme.typography.pxToRem(15),
   marginRight: theme.spacing(1),
-  color: '##e5e5e5',
   '&.Mui-selected': {
-    color: '#E95724',
+    color: env.NEXT_PUBLIC_SECONDARY,
   },
   '&.Mui-focusVisible': {
     backgroundColor: 'rgba(100, 95, 228, 0.32)',

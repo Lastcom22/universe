@@ -11,7 +11,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   });
 
   notifications.map((not) => {
-    if(not.user.anonymous || not.user.isBlocked) return;
+    if(!not.user) {
+      if(not.externalEmail) {
+        doSendEmail({ subject: not.emailSubject, text: not.emailText, users: [not.externalEmail ?? ''] }).catch((err)=>console.log(err));
+      }
+      return;
+    }
+    if(not.user.anonymous || not.user.isBlocked || !not.user.confirmed) return;
     doSendEmail({ subject: not.emailSubject, text: not.emailText, users: [not.user.email ?? ''] }).catch((err)=>console.log(err));
   });
 

@@ -17,6 +17,8 @@ import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
 import { type roomFull } from '@/pages/admin/rooms';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 type props = RoomInvitation & { room: roomFull; user: User }
 
@@ -24,6 +26,7 @@ type props = RoomInvitation & { room: roomFull; user: User }
 const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }: { roomInvitation: props[]; totalRoomsInvitation: number } & WithNotificationProps) => {
   const updateRoom = api.room.addUserToRoom.useMutation();
   const manageInvitation = api.invitationRooms.manage.useMutation();
+  const langUser = useUserLanguage();
   const apiRef = useGridApiRef();
   const translate = useLocalizeOrDefault();
   const router = useRouter();
@@ -36,8 +39,6 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
     }
   });
   const localeText = LangDataGrid();
-
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const deleteInvitation = (invitation: string, MangeDelete?: boolean) => {
     manageInvitation.mutateAsync({
@@ -110,7 +111,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
       width: 200,
       type: 'Date',
       valueGetter(params) {
-        return formatter.format(new Date(params.value as unknown as number));
+        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
       }
     },
     {
@@ -152,6 +153,9 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
           rowCount={totalRoomsInvitation}
           columnVisibilityModel={{
             state: false
+          }}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
           }}
           components={{ Toolbar: Toolbar }}
         />

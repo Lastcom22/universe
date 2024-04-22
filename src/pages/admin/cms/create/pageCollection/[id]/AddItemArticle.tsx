@@ -5,6 +5,9 @@ import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../..';
 import Create from '@/components/admin/cms/pageCollection/AddItems/ItemArticle/create';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 
 const AddItemsArticle = ({id}: {id: string}) => {
@@ -14,16 +17,29 @@ const AddItemsArticle = ({id}: {id: string}) => {
 export default AddItemsArticle;
 AddItemsArticle.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AddItemsArticle.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='addItem' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AddItemsArticle.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   const { id } = context.query;
+
+  const cmsDisabled = setting.cms.innovation_portal_level === 'false';
+
+  if (cmsDisabled){
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    }
+  }
 
   return {
     props: {
       messages,
+      setting,
       id
     }
   };

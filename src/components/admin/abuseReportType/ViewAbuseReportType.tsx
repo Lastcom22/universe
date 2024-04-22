@@ -6,17 +6,19 @@ import React, { useState } from 'react';
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 const ViewAbuseReportTypes = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
   const { data, isLoading } = api.abuseReportType.getAbuseReportTypeById.useQuery(id);
 
   const t = useTranslations('AdminConfig.AbuseReportTypes.viewContent');
   const LanguageId = getLanguageId();
+  const langUser = useUserLanguage();
+
   const [tab, setTab] = useState(0);
 
   if (isLoading) return <>....</>;
-
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const infoItem = data?.abuseReportTypeInfo.find((x) => x.languageId === LanguageId) ?? data?.abuseReportTypeInfo[0];
 
@@ -57,11 +59,11 @@ const ViewAbuseReportTypes = ({ id, getLanguageId }: { id: string } & WithLangua
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('createArt')}</TableCell>
-                  <TableCell align="left">{formatter.format(new Date(data?.createdAt as unknown as string))}</TableCell>
+                  <TableCell align="left">{DateTimeFormat(new Date(data?.createdAt as unknown as string), langUser[1])}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('updateArt')}</TableCell>
-                  <TableCell align="left">{formatter.format(new Date(data?.updatedAt as unknown as string))}</TableCell>
+                  <TableCell align="left">{DateTimeFormat(new Date(data?.updatedAt as unknown as string), langUser[1])}</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

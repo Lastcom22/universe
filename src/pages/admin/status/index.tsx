@@ -25,6 +25,8 @@ import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalD
 import { convertRowIdsToStrings } from '../ideas';
 import { api } from '@/utils/api';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type statusWithCount = LifeCycle & {
   LifeCycleGroup: LifeCycleGroup;
@@ -145,6 +147,9 @@ const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; li
           pagination
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           slots={{ toolbar: CustomToolbar }}
         />
       </div>
@@ -156,7 +161,7 @@ export default AdminStatus;
 AdminStatus.messages = ['AdminStatus', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminStatus.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -164,6 +169,7 @@ AdminStatus.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminStatus.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const lifeCycleGroup = await prisma.lifeCycleGroup.findMany();
 
@@ -186,6 +192,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       status,
       lifeCycleGroup
     }

@@ -8,6 +8,9 @@ import Admin from '../..';
 import { type ReactElement } from 'react';
 import AdminViewRoom from '@/components/admin/room/ViewRoom'
 import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import {type EdgeConfig } from '@/types/edge_config';
 
  type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -32,7 +35,7 @@ export default Page;
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='room' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -42,6 +45,19 @@ Page.messages = ['AdminIdeas', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+  const disabledRoom = setting.rooms.disabled === 'true';
+
+  if(disabledRoom) {
+    return {
+        redirect: {
+          permanent: false,
+          destination: '/404'
+        }
+      };
+}
 
   const { id } = context.query;
 
@@ -61,11 +77,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               active: true
             },
             include: {
-              ideaInfo: {
-                include: {
-                  language: true
-                }
-              },
               createdBy: true,
               category: true,
               comments: true
@@ -90,6 +101,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       languages,
       room: {
         ...room,
@@ -110,7 +122,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               ...i.createdBy,
               createdAt: i.createdAt.getTime(),
               updatedAt: i.updatedAt.getTime(),
-              emailVerified: i.createdBy.emailVerified?.getTime() ?? null
+              emailVerified: i.createdBy.emailVerified?.getTime() ?? null,
+              passwordUpdatedAt: i.createdBy.passwordUpdatedAt?.getTime() ?? null
             },
             comments: i.comments.map((c)=> ({
               ...c,
@@ -128,7 +141,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             ...u,
             createdAt: u.createdAt.getTime(),
             updatedAt: u.updatedAt.getTime(),
-            emailVerified: u.emailVerified?.getTime() ?? null
+            emailVerified: u.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null
         }))
       },
 

@@ -27,6 +27,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         placeholder: z.string(),
         identification: z.string(),
         required: z.boolean(),
+        hide: z.boolean(),
         type: z.enum([
           ExtraFieldType.AUTOCOMPLETE,
           ExtraFieldType.BOOLEAN,
@@ -55,6 +56,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         description: z.string(),
         placeholder: z.string(),
         class: z.string().optional(),
+        hide: z.boolean(),
         identification: z.string(),
         required: z.boolean(),
         type: z.enum([

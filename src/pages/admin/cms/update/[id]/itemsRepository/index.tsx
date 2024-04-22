@@ -16,6 +16,10 @@ import React, { type ReactElement } from 'react';
 import Admin from '../../..';
 import UpdateItemArchiveRepository from '@/components/admin/cms/pageRepository/AddItems/itemArchive/UpdateArchive';
 import UpdateItemLinkRepository from '@/components/admin/cms/pageRepository/AddItems/addLink/UpdateLink';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const UpdatePage = ({
   items
@@ -39,7 +43,7 @@ export default UpdatePage;
 UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 UpdatePage.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='updateItems' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -47,7 +51,19 @@ UpdatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
   const { id } = context.query;
+
+  const repositoryActive = setting.cms.repositorios === 'true';
+
+  if(!repositoryActive) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   const items = await prisma.pageRepositoryItem.findUniqueOrThrow({
     where: {
@@ -76,22 +92,22 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+
   const formattedItems = {
     ...items,
-    createdAt: formatter.format(items?.createdAt),
-    updatedAt: formatter.format(items.updatedAt),
+    createdAt: DateTimeFormat(items?.createdAt),
+    updatedAt: DateTimeFormat(items.updatedAt),
     attachments: items.attachments.map((att) => ({
       ...att,
-      createdAt: formatter.format(att?.createdAt),
-      updatedAt: formatter.format(att?.updatedAt)
+      createdAt: DateTimeFormat(att?.createdAt),
+      updatedAt: DateTimeFormat(att?.updatedAt)
     })),
     categories: items.categories.map((cat) => ({
       ...cat,
       category: {
         ...cat.category,
-        createdAt: formatter.format(cat.category.createdAt),
-        updatedAt: formatter.format(cat.category.updatedAt)
+        createdAt: DateTimeFormat(cat.category.createdAt),
+        updatedAt: DateTimeFormat(cat.category.updatedAt)
       }
     }))
   };
@@ -99,6 +115,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       id,
       items: formattedItems
     }

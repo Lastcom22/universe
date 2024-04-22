@@ -17,10 +17,11 @@ import SearchIcon from '@mui/icons-material/Search';
 import ViewItemArticle from './cards/Article';
 import ViewItemModal from './cards/Modal';
 import ViewItemVideo from './cards/Video';
-import { Divider, IconButton, InputBase, Paper } from '@mui/material';
+import { Box, CircularProgress, Divider, IconButton, InputBase, Paper } from '@mui/material';
 import Pagination from '@/components/ui-component/Pagination';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -47,25 +48,30 @@ type Filter = {
   }[];
 };
 
-const ViewPageCollection = ({ page, bucketName, getLanguageId }: { page: FullPage; bucketName:string } & WithLanguageProps) => {
+const ViewPageCollection = ({
+  page,
+  bucketName,
+  settings,
+  getLanguageId
+}: { page: FullPage; bucketName: string; settings: EdgeConfig } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const router = useRouter();
 
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
   const [filters, setFilters] = useState<ItemsWhereInput>({ AND: [] });
 
-  const elementsPerPage = 15;
+  const elementsPerPage = parseInt(settings.listings.contents_per_cms_page) ?? 15;
 
-  const { data: itemsData } = api.pages.getItemsCollections.useQuery({
+  const { data: itemsData, isLoading } = api.pages.getItemsCollections.useQuery({
     idPage: page.id,
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
     filters: filters as Filter
   });
 
-  const viewing = elementsPerPage * (currentPage + 1);
+  const [items, totalItems] = isLoading ? [[], 0] : itemsData ?? [[], 0];
 
-  const totalItems = itemsData?.length ?? 0;
+  const viewing = elementsPerPage * (currentPage + 1);
 
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
 
@@ -113,25 +119,33 @@ const ViewPageCollection = ({ page, bucketName, getLanguageId }: { page: FullPag
           </IconButton>
         </Paper>
       </div>
-      <div className="m-0">
-        <div className="flex flex-1 flex-wrap">
-          {itemsData?.map((item) => (
-            <div key={item.id} className="w-full p-2 sm:w-1/4">
-              {item.type === 'ARCHIVE' ? (
-                <ViewItemArchive page={item} languageId={languageId} bucketName={bucketName}/>
-              ) : item.type === 'LINK' ? (
-                <ViewItemLink page={item} languageId={languageId} />
-              ) : item.type === 'ARTICLE' ? (
-                <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
-              ) : item.type === 'MODAL' ? (
-                <ViewItemModal page={item} languageId={languageId} />
-              ) : item.type === 'VIDEO' ? (
-                <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
-              ) : null}
-            </div>
-          ))}
+      {isLoading ? (
+        <div className="w-full">
+          <Box sx={{ display: 'flex', justifyContent: 'center', justifyItems: 'center' }}>
+            <CircularProgress />
+          </Box>
         </div>
-      </div>
+      ) : (
+        <div className="m-0">
+          <div className="flex flex-1 flex-wrap">
+            {items.map((item) => (
+              <div key={item.id} className="w-full p-2 sm:w-1/4">
+                {item.type === 'ARCHIVE' ? (
+                  <ViewItemArchive page={item} languageId={languageId} bucketName={bucketName} />
+                ) : item.type === 'LINK' ? (
+                  <ViewItemLink page={item} languageId={languageId} />
+                ) : item.type === 'ARTICLE' ? (
+                  <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
+                ) : item.type === 'MODAL' ? (
+                  <ViewItemModal page={item} languageId={languageId} />
+                ) : item.type === 'VIDEO' ? (
+                  <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <Pagination
         viewing={viewing > totalItems ? totalItems : viewing}
         total={totalItems}

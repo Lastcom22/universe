@@ -1,10 +1,9 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect } from 'react';
+import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
-import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
 import Button from '@/components/ui-component/Button';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import { TextField } from '@mui/material';
@@ -21,14 +20,18 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { ExtraFieldType, IdeaState } from '@prisma/client';
+import { ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
-import IdeaInfo, { type IdeaLanguageInputInfo } from './IdeaInfo';
+import IdeaInfo from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import FlashMessage from '@/utils/flash-messages/messages';
+import InputCategory from '../ui-component/CategoryIdea/InputCategory';
+import { type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
+import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 
 interface ExtraFieldsCreate {
   ideaExtraFieldId: string;
@@ -45,29 +48,40 @@ type attachment = {
 
 const CreateIdea = ({
   contestId,
+  setting,
   toggleToast,
   uploadFn,
   checkPermission,
   sendNotifications,
   getLanguageId
-}: { contestId?: string } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithNotificationProps & WithLanguageProps) => {
+}: { contestId?: string; setting: EdgeConfig } & WithSnackbarProps &
+  WithUploadFileProps &
+  WithPermissionProps &
+  WithNotificationProps &
+  WithLanguageProps) => {
   const t = useTranslations('CreateIdea');
   const router = useRouter();
   const languageId = getLanguageId();
 
   const roomId = router.query.roomId as string;
-  const { data: room } = api.room.get.useQuery({ id: roomId });
+  const { data: room } = roomId ? api.room.get.useQuery({ id: roomId }) : { data: null };
   const { data: categoryData } = api.category.getAll.useQuery({ idContest: contestId, idRoom: roomId });
-  const { data: languageData } = api.language.getAll.useQuery();
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData } = api.users.getAll.useQuery();
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
+  //settings
+  const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+
   const createIdeaMutation = api.ideas.create.useMutation();
 
-  const [languageInputs, setLanguageInputs] = useState<IdeaLanguageInputInfo[]>([]);
-
   const [loading, setLoading] = useState(false);
+
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+
+  const [type, setType] = useState<IdeaType>('IDEA');
 
   const [openFlash, setOpenFlash] = useState(false);
   const [errorImg, setErrorImg] = useState(false);
@@ -82,20 +96,13 @@ const CreateIdea = ({
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>([]);
 
-  const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
-  const [selectNewLanguage, setSelectNewLanguage] = useState<boolean>(false);
+  const deleteAuthor = useCallback((val: AutocompleteInput) => {
+    setAutoCompleteValueAuthor((autoCompleteValue) => autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id));
+  }, []);
 
-  useEffect(() => {
-    setLanguageIds((prev) => [...prev, languageId]);
-  }, [languageId]);
-
-  const languageOptions = useMemo(() => {
-    return (
-      languageData?.reduce((acc, elem) => {
-        return [...acc, ...(languageIds.includes(elem.id) ? [] : [{ value: elem.id, text: elem.name }])];
-      }, [] as SelectInput[]) ?? []
-    );
-  }, [languageData, languageIds]);
+  const deleteTag = useCallback((val: string) => {
+    setAutoCompleteValueTag((autoCompleteValue) => autoCompleteValue.filter((filterTag) => val !== filterTag));
+  }, []);
 
   //Transform array of categories into an array of {value: string, text: string} since it is what select needs to work properly
   const categories: SelectInput[] = useMemo(() => {
@@ -131,34 +138,12 @@ const CreateIdea = ({
     }
   }, [openFlash, errorImg]);
 
-  function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
-    const langInput = languageInputs.find((lang) => lang.languageId === langId);
-
-    if (!langInput) {
-      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }];
-      setLanguageInputs(input);
-    } else {
-      const newLangInput = {
-        languageId: langInput.languageId,
-        info: { title: title || langInput.info.title, description: description || langInput.info.description }
-      };
-      const inputClean = languageInputs.filter((lang) => lang.languageId !== langId);
-      const input = [...inputClean, newLangInput];
-      setLanguageInputs(input);
-    }
-  }
-
   const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
     setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
     let withAttachmentSuccess = true;
-    if (
-      category === '' ||
-      !languageInputs[0]?.info.title ||
-      !languageInputs[0]?.info.description ||
-      languageInputs[0]?.info.description === '<p><br></p>'
-    ) {
+    if (category === '' || !title || !description || description === '<p><br></p>') {
       setOpenFlash(true);
       setLoading(false);
       return;
@@ -239,9 +224,11 @@ const CreateIdea = ({
       createIdeaMutation.reset();
       await createIdeaMutation
         .mutateAsync({
+          type,
           categoryId: category,
           contestId: contestId,
-          languagesInfo: languageInputs,
+          description: description,
+          title: title,
           languageId: languageId,
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((x) => x.id),
@@ -260,7 +247,7 @@ const CreateIdea = ({
           sendNotifications();
           return val;
         })
-        .then((idea) => router.push(`/ideas/${idea.id}/view`).catch((err) => console.log(err)))
+        .then((idea) => router.push(`/ideas/${idea.id}/view?success=true`).catch((err) => console.log(err)))
         .catch((err) => console.log(err))
         .finally(() => setLoading(false));
     }
@@ -293,10 +280,6 @@ const CreateIdea = ({
     setAttachment(fileList);
   };
 
-  const removeLanguage = (id: string) => {
-    setLanguageIds((prev) => prev.filter((x) => x !== id));
-  };
-
   const isAllowed = checkPermission('create_idea');
   if (room && !room.freeIdeation) return <NotAuthorized />;
 
@@ -310,30 +293,9 @@ const CreateIdea = ({
 
           <div className="flex justify-center">
             <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
-              {languageData
-                ?.filter((x) => languageIds.includes(x.id))
-                .map((lang) => {
-                  return (
-                    <div key={`${lang.id}`}>
-                      <IdeaInfo language={lang} manageValues={manageLanguageInputs} removeLanguage={removeLanguage} />
-                    </div>
-                  );
-                })}
-              {selectNewLanguage && (
-                <SelectWithTitle
-                  title={t('newLanguage.title')}
-                  label={t('newLanguage.description')}
-                  required={false}
-                  onChange={(val) => {
-                    setLanguageIds((prev) => [...prev, val]);
-                    setSelectNewLanguage(false);
-                  }}
-                  className="rounded-md border-2 px-4 focus:outline-none "
-                  id="language-select"
-                  options={languageOptions}
-                  containerClassName="border-b"
-                />
-              )}
+              <div>
+                <IdeaInfo title={title} description={description} setDescription={setDescription} setTitle={setTitle} />
+              </div>
               <TextFieldWithTitle
                 title={t('addImage.title')}
                 required={false}
@@ -343,15 +305,8 @@ const CreateIdea = ({
                 onChange={onImageUpload}
                 inputProps={{ multiple: false, accept: ['image/*'] }}
               />
-              <SelectWithTitle
-                title={t('category.title')}
-                required={true}
-                onChange={(val) => setCategory(val)}
-                className="rounded-md border-2 px-4 focus:outline-none"
-                id="Category-select"
-                options={categories}
-                subtitle={t('category.subtitle')}
-              />
+              <div>{isRepsol && <InputTypeIdea traslations="CreateIdea.type" setType={setType} value={type} />}</div>
+              <InputCategory categories={categories} setCategory={setCategory} select={!readioButtons} />
               <AutocompleteWithTitleFreesolo
                 title={t('tags.title')}
                 required={false}
@@ -361,6 +316,7 @@ const CreateIdea = ({
                   setAutoCompleteValueTag(value as string[]);
                 }}
                 multiple={true}
+                onDelete={deleteTag}
                 options={optionsTags}
                 renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} title={t('tags.description')} />}
                 subtitle={t('tags.subtitle')}
@@ -410,6 +366,7 @@ const CreateIdea = ({
                     setAutoCompleteValueAuthor(value as AutocompleteInput[]);
                   }}
                   multiple={true}
+                  onDelete={deleteAuthor}
                   options={optionsAuthors}
                   renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
                   containerClassName=""

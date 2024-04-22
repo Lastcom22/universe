@@ -2,8 +2,9 @@ import { useState, useMemo } from 'react';
 import { api } from '@/utils/api';
 import SearchContest from '@/components/ui-component/SearcherContest/SearchContest';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const ListContest = ({getLanguageId}: WithLanguageProps) => {
+const ListContest = ({getLanguageId, settings}: {settings: EdgeConfig} & WithLanguageProps) => {
   const [status, setStatus] = useState<string[]>([]);
 
   type DateFilter = { gte?: Date; lte?: Date };
@@ -43,7 +44,7 @@ const ListContest = ({getLanguageId}: WithLanguageProps) => {
 
   return (
     <div className="w-full max-w-6xl">
-      <SearchContest details={data} loading={isLoading} filterStatusChange={filterStatusChange} status={status} getLanguageId={getLanguageId} />
+      <SearchContest details={data} settings={settings} loading={isLoading} filterStatusChange={filterStatusChange} status={status} getLanguageId={getLanguageId} />
     </div>
 
   );

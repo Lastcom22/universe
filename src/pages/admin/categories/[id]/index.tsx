@@ -9,6 +9,9 @@ import { type GetServerSidePropsContext } from 'next';
 import Admin from '../..';
 import type { Category } from '@prisma/client';
 import AdminViewCategory from '@/components/admin/categories/view';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 function Page({ category }: { category: Category }) {
   return <AdminViewCategory category={category} />;
@@ -16,7 +19,7 @@ function Page({ category }: { category: Category }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
+    <Layout namePage='category' variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
       {page}
     </Layout>
   );
@@ -27,6 +30,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   const { id } = context.query;
 
@@ -48,6 +52,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       category: {
         ...category,
         createdAt: category.createdAt.getTime()

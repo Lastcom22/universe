@@ -1,23 +1,22 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 /**
  * Specify your server-side environment variables schema here. This way you can ensure the app isn't
  * built with invalid env vars.
  */
 const server = z.object({
-  POSTGRES_PRISMA_URL: z.string().url(),
-  POSTGRES_URL_NON_POOLING: z.string().url(),
-  NODE_ENV: z.enum(["development", "test", "production"]),
-  NEXTAUTH_SECRET:
-    process.env.NODE_ENV === "production"
-      ? z.string().min(1)
-      : z.string().min(1).optional(),
+  DATABASE_URL: z.string().url(),
+  NODE_ENV: z.enum(['development', 'test', 'production']),
+  NEXTAUTH_SECRET: process.env.NODE_ENV === 'production' ? z.string().min(1) : z.string().min(1).optional(),
+  SAMLREQUEST_CLIENT: z.string().optional(),
+  PARTNERSPID: z.string().optional(),
+  NEXTAUTH_ISSUER: z.string().optional(),
   NEXTAUTH_URL: z.preprocess(
     // This makes Vercel deployments not fail if you don't set NEXTAUTH_URL
-    // Since NextAuth.js automatically uses the VERCEL_URL if present.
+    // Since NextAuth.js automatically uses the VERCEL_URL if present
     (str) => process.env.VERCEL_URL ?? str,
     // VERCEL_URL doesn't include `https` so it cant be validated as a URL
-    process.env.VERCEL ? z.string().min(1) : z.string().url(),
+    process.env.VERCEL ? z.string().min(1) : z.string().url()
   ),
   // Add `.min(1) on ID and SECRET if you want to make sure they're not empty
   GOOGLE_CLIENT_ID: z.string(),
@@ -31,18 +30,22 @@ const server = z.object({
 
   GCS_CREDENTIALS: z.string().optional(),
   GS_CREDS_TYPE: z.string().optional(),
-  GS_CREDS_PROJECT_ID: z.string().optional(), 
-  GS_CREDS_PRIVATE_KEY: z.string().optional(), 
-  GS_CREDS_CLIENT_EMAIL: z.string().optional(), 
-  GS_CREDS_CLIENT_ID: z.string().optional(), 
+  GS_CREDS_PROJECT_ID: z.string().optional(),
+  GS_CREDS_PRIVATE_KEY: z.string().optional(),
+  GS_CREDS_CLIENT_EMAIL: z.string().optional(),
+  GS_CREDS_CLIENT_ID: z.string().optional(),
   GS_CREDS_FROM_FILE: z.string(),
 
   SMTP_HOST: z.string(),
   SMTP_PORT: z.string(),
   SMTP_SECURE: z.string(),
   SMTP_USER: z.string(),
-  SMTP_PASSWORD: z.string()
+  SMTP_PASSWORD: z.string(),
 
+
+  SSO_IDP_KEY: z.string().optional(),
+  SSO_SP_KEY: z.string().optional(),
+  SSO_SP_CERT:  z.string().optional()
 });
 
 /**
@@ -51,8 +54,38 @@ const server = z.object({
  */
 const client = z.object({
   // NEXT_PUBLIC_CLIENTVAR: z.string().min(1),
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string(),
 
-  NEXT_PUBLIC_MUI_LICENCE: z.string()
+  NEXT_PUBLIC_MUI_LICENCE: z.string(),
+  NEXT_PUBLIC_PRIMARY: z.string(),
+  NEXT_PUBLIC_PRIMARY_DARK: z.string(),
+
+  NEXT_PUBLIC_SECONDARY: z.string(),
+  NEXT_PUBLIC_SECONDARY_DARK: z.string(),
+
+  NEXT_PUBLIC_TERTIARY: z.string(),
+
+  NEXT_PUBLIC_BODY: z.string(),
+
+  NEXT_PUBLIC_HEADER_COLOR: z.string().optional(),
+
+  NEXT_PUBLIC_LINE_HEADER_COLOR: z.string().optional(),
+
+  NEXT_PUBLIC_LOGO_FOOTER: z.string().optional(),
+  NEXT_PUBLIC_LOGO_FOOTER_SECONDARY: z.string().optional(),
+  NEXT_PUBLIC_LOGO_HEADER: z.string(),
+  NEXT_PUBLIC_FAVICON: z.string(),
+  NEXT_PUBLIC_HEADER_WRAPPER: z.string().optional(),
+  NEXT_PUBLIC_CICLE_LIFE_COLOR: z.string(),
+
+  //lang
+  NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE: z.string(),
+
+  //zoneTime
+  NEXT_PUBLIC_CONFIG_ZONETIME: z.string(),
+
+  //client
+  NEXT_PUBLIC_CONFIG_CLIENT: z.string()
 });
 
 /**
@@ -62,11 +95,20 @@ const client = z.object({
  * @type {Record<keyof z.infer<typeof server> | keyof z.infer<typeof client>, string | undefined>}
  */
 const processEnv = {
-  POSTGRES_PRISMA_URL: process.env.POSTGRES_PRISMA_URL,
-  POSTGRES_URL_NON_POOLING: process.env.POSTGRES_URL_NON_POOLING ,
+
+  SSO_IDP_KEY: process.env.SSO_IDP_KEY,
+  SSO_SP_KEY: process.env.SSO_SP_KEY,
+  SSO_SP_CERT: process.env.SSO_SP_CERT,
+
+  DATABASE_URL: process.env.DATABASE_URL,
   NODE_ENV: process.env.NODE_ENV,
   NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
   NEXTAUTH_URL: process.env.NEXTAUTH_URL,
+
+  SAMLREQUEST_CLIENT: process.env.SAMLREQUEST_CLIENT,
+  NEXTAUTH_ISSUER: process.env.NEXTAUTH_ISSUER,
+  PARTNERSPID: process.env.PARTNERSPID,
+
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   AZURE_CLIENT_ID: process.env.AZURE_CLIENT_ID,
@@ -75,6 +117,7 @@ const processEnv = {
   EMAIL_SERVER: process.env.EMAIL_SERVER,
   EMAIL_FROM: process.env.EMAIL_FROM,
   NEXT_PUBLIC_MUI_LICENCE: process.env.NEXT_PUBLIC_MUI_LICENCE,
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
   GCS_BUCKET_NAME: process.env.GCS_BUCKET_NAME,
   GCS_CREDENTIALS: process.env.GCS_CREDENTIALS,
   GS_CREDS_TYPE: process.env.GS_CREDS_TYPE,
@@ -89,6 +132,32 @@ const processEnv = {
   SMTP_USER: process.env.SMTP_USER,
   SMTP_PASSWORD: process.env.SMTP_PASSWORD,
   // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
+
+  //public
+  NEXT_PUBLIC_PRIMARY: process.env.NEXT_PUBLIC_PRIMARY,
+  NEXT_PUBLIC_PRIMARY_DARK: process.env.NEXT_PUBLIC_PRIMARY_DARK,
+  NEXT_PUBLIC_SECONDARY: process.env.NEXT_PUBLIC_SECONDARY,
+  NEXT_PUBLIC_SECONDARY_DARK: process.env.NEXT_PUBLIC_SECONDARY_DARK,
+  NEXT_PUBLIC_TERTIARY: process.env.NEXT_PUBLIC_TERTIARY,
+  NEXT_PUBLIC_BODY: process.env.NEXT_PUBLIC_BODY,
+  NEXT_PUBLIC_HEADER_COLOR: process.env.NEXT_PUBLIC_HEADER_COLOR,
+  NEXT_PUBLIC_LINE_HEADER_COLOR: process.env.NEXT_PUBLIC_LINE_HEADER_COLOR,
+  NEXT_PUBLIC_CICLE_LIFE_COLOR: process.env.NEXT_PUBLIC_CICLE_LIFE_COLOR,
+
+  NEXT_PUBLIC_LOGO_FOOTER: process.env.NEXT_PUBLIC_LOGO_FOOTER,
+  NEXT_PUBLIC_LOGO_FOOTER_SECONDARY: process.env.NEXT_PUBLIC_LOGO_FOOTER_SECONDARY,
+  NEXT_PUBLIC_LOGO_HEADER: process.env.NEXT_PUBLIC_LOGO_HEADER,
+  NEXT_PUBLIC_FAVICON: process.env.NEXT_PUBLIC_FAVICON,
+  NEXT_PUBLIC_HEADER_WRAPPER: process.env.NEXT_PUBLIC_HEADER_WRAPPER,
+
+  //lang
+  NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE: process.env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE,
+
+  //zonetime
+  NEXT_PUBLIC_CONFIG_ZONETIME: process.env.NEXT_PUBLIC_CONFIG_ZONETIME,
+
+  //client
+  NEXT_PUBLIC_CONFIG_CLIENT: process.env.NEXT_PUBLIC_CONFIG_CLIENT
 };
 
 // Don't touch the part below
@@ -103,7 +172,7 @@ const merged = server.merge(client);
 let env = /** @type {MergedOutput} */ (process.env);
 
 if (!!process.env.SKIP_ENV_VALIDATION == false) {
-  const isServer = typeof window === "undefined";
+  const isServer = typeof window === 'undefined';
 
   const parsed = /** @type {MergedSafeParseReturn} */ (
     isServer
@@ -112,26 +181,23 @@ if (!!process.env.SKIP_ENV_VALIDATION == false) {
   );
 
   if (parsed.success === false) {
-    console.error(
-      "❌ Invalid environment variables:",
-      parsed.error.flatten().fieldErrors,
-    );
-    throw new Error("Invalid environment variables");
+    console.error('❌ Invalid environment variables:', parsed.error.flatten().fieldErrors);
+    throw new Error('Invalid environment variables');
   }
 
   env = new Proxy(parsed.data, {
     get(target, prop) {
-      if (typeof prop !== "string") return undefined;
+      if (typeof prop !== 'string') return undefined;
       // Throw a descriptive error if a server-side env var is accessed on the client
       // Otherwise it would just be returning `undefined` and be annoying to debug
-      if (!isServer && !prop.startsWith("NEXT_PUBLIC_"))
+      if (!isServer && !prop.startsWith('NEXT_PUBLIC_'))
         throw new Error(
-          process.env.NODE_ENV === "production"
-            ? "❌ Attempted to access a server-side environment variable on the client"
-            : `❌ Attempted to access server-side environment variable '${prop}' on the client`,
+          process.env.NODE_ENV === 'production'
+            ? '❌ Attempted to access a server-side environment variable on the client'
+            : `❌ Attempted to access server-side environment variable '${prop}' on the client`
         );
       return target[/** @type {keyof typeof target} */ (prop)];
-    },
+    }
   });
 }
 

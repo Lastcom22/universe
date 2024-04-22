@@ -14,6 +14,8 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { Button } from '@mui/material';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 
 const ConfigSacks = () => {
@@ -96,15 +98,17 @@ const ConfigSacks = () => {
 export default ConfigSacks;
 ConfigSacks.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigSacks.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigSacks.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

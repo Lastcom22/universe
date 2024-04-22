@@ -25,6 +25,9 @@ import { Button } from '@mui/material';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
 import { convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import {type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type CategoryWithCount = Category & {
   _count: {
@@ -136,6 +139,9 @@ const AdminCategories = ({ categories }: { categories: CategoryWithCount[] }) =>
           initialState={initialState}
           pagination
           checkboxSelection
+          componentsProps={{
+            filterPanel: { sx: { maxWidth: "90vw" } }
+          }}
           onRowSelectionModelChange={handleGetSelectedIds}
           slots={{ toolbar: CustomToolbar }}
         />
@@ -148,7 +154,7 @@ export default AdminCategories;
 AdminCategories.messages = ['AdminCategories', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminCategories.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='category' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -156,6 +162,7 @@ AdminCategories.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCategories.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
   const categories = await prisma.category.findMany({
     where: {
@@ -173,6 +180,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       categories: categories.map((c) => ({
         ...c,
         createdAt: c.createdAt.getTime()

@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '../trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '../trpc';
 import { ExtraFieldType } from '@prisma/client';
 
 export const userExtraFieldRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
+  getAll: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.userExtraField.findMany();
   }),
   get: protectedProcedure
@@ -27,6 +27,7 @@ export const userExtraFieldRouter = createTRPCRouter({
         class: z.string().optional(),
         identification: z.string(),
         required: z.boolean(),
+        hide: z.boolean(),
         type: z.enum([
             ExtraFieldType.AUTOCOMPLETE,
             ExtraFieldType.BOOLEAN,
@@ -54,6 +55,7 @@ export const userExtraFieldRouter = createTRPCRouter({
         options: z.string().optional(),
         placeholder: z.string(),
         class: z.string().optional(),
+        hide: z.boolean(),
         identification: z.string(),
         required: z.boolean(),
         type: z.enum([

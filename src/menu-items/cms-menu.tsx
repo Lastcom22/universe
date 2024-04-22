@@ -16,6 +16,7 @@ const pages: NavItemType = {
       type: 'item',
       url: '/admin/ideas'
     },
+
     {
       id: 'room',
       title: 'Rooms',
@@ -34,8 +35,8 @@ const pages: NavItemType = {
           url: '/admin/rooms'
         }
       ]
-
     },
+
     {
       id: 'categories',
       title: 'Categorías',
@@ -126,12 +127,6 @@ const pages: NavItemType = {
           title: 'Tags',
           type: 'item',
           url: '/admin/config/tags'
-        },
-        {
-          id: 'csv',
-          title: 'CSV Reports',
-          type: 'item',
-          url: '/admin/config/CSV_Reports'
         },
         {
           id: 'language',

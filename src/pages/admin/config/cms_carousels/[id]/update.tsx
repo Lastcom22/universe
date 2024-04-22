@@ -7,6 +7,8 @@ import Admin from '../../..';
 import UpdateItems from '@/components/ui-component/Admin/CMS/Carrousel/CreateItems/Update';
 import { prisma } from '@/server/db';
 import type { CarouselToTranslation, Language, cms_carousels } from '@prisma/client';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
 
 type TranslatedItmes = CarouselToTranslation & { lang: Language };
 export type dataCarrousel = cms_carousels & { translations: TranslatedItmes[] };
@@ -17,7 +19,7 @@ function Page({ data }: { data: dataCarrousel }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
   );
 };
 
@@ -26,6 +28,7 @@ Page.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { id } = context.query;
 
@@ -54,6 +57,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       data: {
         ...ItemDb,
         createdAt: ItemDb.createdAt.getTime(),

@@ -2,8 +2,7 @@ import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
 import 'react-quill/dist/quill.snow.css';
 import InputText from '@/components/ui-component/InputText';
-import dynamic from 'next/dynamic';
-import TitleRequired from '@/components/ui-component/TitleRequired';
+import SimpleTextInput from '@/components/ui-component/SimpleTextInput';
 
 export type IdeaLanguageInputInfo = {
   languageId: string;
@@ -12,8 +11,6 @@ export type IdeaLanguageInputInfo = {
     description: string | undefined;
   };
 };
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-
 const PageRepositoryInfo = ({
   language,
   languageInfo,
@@ -24,14 +21,6 @@ const PageRepositoryInfo = ({
   manageValues: ({ langId, name, description }: { langId: string; name?: string; description?: string }) => void;
 }) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
-  const modules: Record<string, string[][]> = {
-    toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],
-      ['link', 'clean'],
-      ['code-block']
-    ]
-  };
-
 
   return (
     <div className='rounded-lg bg-slate-100 py-1 px-4'>
@@ -46,16 +35,20 @@ const PageRepositoryInfo = ({
         className="rounded-lg bg-slate-100 py-1 px-3"
         type="search"
       />
-      <TitleRequired required title={t('menu-item-body')} />
-      <ReactQuill
-        modules={modules}
-        onChange={(val: string) => {
+      <SimpleTextInput
+        title={t('menu-item-body')}
+        changeText={(val: string) => {
           manageValues({ langId: language.id, description: val });
         }}
-        value={languageInfo?.info.description}
-        className="rounded-md bg-inherit "
+        className="cursor-pointer rounded-md bg-inherit "
+        theme="snow"
+        required
+        removeHeight
+        textValue={languageInfo?.info.description}
+        placeholder='...'
+        subtitle={t('charactersMax')}
+        id='pagecollection'
       />
-      <p className="text-right label-text-xs text-primary">{t('charactersMax')}</p>
 
     </div>
   );

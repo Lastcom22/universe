@@ -15,13 +15,11 @@ import type {
   RepositoryCategoryToTranslation
 } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
-import { type ReactElement } from 'react';
+import { lazy, type ReactElement } from 'react';
 import { env } from '@/env.mjs';
-import ViewLinkItem from './ViewLinkItem';
-import ViewFileItem from './ViewFileItem';
-import ViewArticleItem from './ViewArticle';
-import ViewVideoItem from './ViewVideo';
 import { useTranslations } from 'next-intl';
+import {type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
 
 export type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -35,6 +33,11 @@ type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
+
+const ViewArticleItem = lazy(()=> import('@/components/ItemPage/ViewArticle'));
+const ViewLinkItem = lazy(()=> import('@/components/ItemPage/ViewLinkItem'));
+const ViewFileItem = lazy(()=> import('@/components/ItemPage/ViewFileItem'));
+const ViewVideoItem = lazy(()=> import('@/components/ItemPage/ViewVideo'));
 
 const CmsViewItem = ({
   repositoryItem,
@@ -66,6 +69,9 @@ CmsViewItem.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CmsViewItem.messages);
   const { slug, item } = context.query;
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const repositoriesWithoutAPageInBetween = setting.cms.repository_intermediate_page === 'false';
+
 
   const repositoryItem = await prisma.pageRepositoryItem.findUnique({
     where: {
@@ -121,6 +127,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
       props: {
         messages,
+        setting,
         slug,
         item,
         bucketName: env.GCS_BUCKET_NAME,
@@ -136,9 +143,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+if(repositoriesWithoutAPageInBetween){
+  return {
+    redirect: {
+      permanent: false,
+      destination: repositoryItem.attachments[0]?.path
+    }
+  }
+}
+
   return {
     props: {
       messages,
+      setting,
       slug,
       item,
       bucketName: env.GCS_BUCKET_NAME,

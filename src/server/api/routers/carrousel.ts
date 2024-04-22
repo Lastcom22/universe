@@ -1,9 +1,9 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { CarouselItemType, TextAlignType } from '@prisma/client';
 import { z } from 'zod';
 
 export const CarrouselRouter = createTRPCRouter({
-  getAll: protectedProcedure
+  getAll: publicProcedure
   .input(
     z.object({
       id: z.array(z.string())

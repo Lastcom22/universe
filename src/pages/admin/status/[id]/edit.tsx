@@ -7,6 +7,9 @@ import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
 import EditStatus from '@/components/admin/status/edit/edit';
 import type { LifeCycle, LifeCycleGroup, Notification, NotificationToLanguage } from '@prisma/client';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type statusAndGroup = LifeCycle & {
   LifeCycleGroup: LifeCycleGroup;
@@ -16,13 +19,13 @@ export type NotificationStatus = Notification & {
   info: NotificationToLanguage[]
 }
 
-function Page({ status, notification }: { status: statusAndGroup; notification:  NotificationStatus}) {
-  return <EditStatus status={status} notification={notification}/>;
+function Page({ status, notification, setting }: { status: statusAndGroup; notification:  NotificationStatus; setting: EdgeConfig}) {
+  return <EditStatus status={status} notification={notification} settings={setting}/>;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -33,6 +36,7 @@ Page.messages = ['AdminStatus', 'Notification', ...Admin.messages, ...Layout.mes
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { id } = context.query;
 
@@ -65,6 +69,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       status,
       notification
     }

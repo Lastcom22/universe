@@ -13,6 +13,9 @@ import { useRouter } from 'next/router';
 import React, { useState, type ReactElement, useMemo } from 'react';
 import Admin from '../../..';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const EditMenuItem = ({
   id,
@@ -147,11 +150,12 @@ export default EditMenuItem;
 
 EditMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='menu' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditMenuItem.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const menuItem = await prisma.cmsMenuItem.findUniqueOrThrow({
@@ -168,29 +172,37 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const cmsMenuItems = await prisma.cmsMenuItem.findMany();
-  const languages = await prisma.language.findMany();
+  const cmsMenuItems = await prisma.cmsMenuItem.findMany({
+    where: {
+      active: true
+    }
+  });
+  const languages = await prisma.language.findMany({
+    where: {
+      active: true
+    }
+  });
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
   const formattedItems = cmsMenuItems.map((menu) => ({
     ...menu,
-    createdAt: formatter.format(menu.createdAt),
-    updatedAt: formatter.format(menu.updatedAt),
+    createdAt: DateTimeFormat(menu.createdAt),
+    updatedAt: DateTimeFormat(menu.updatedAt),
   }));
 
   const formattedMenuItem = {...menuItem, 
-    createdAt: formatter.format(menuItem.createdAt),
-    updatedAt: formatter.format(menuItem.updatedAt),
+    createdAt: DateTimeFormat(menuItem.createdAt),
+    updatedAt: DateTimeFormat(menuItem.updatedAt),
     parent: {
     ...menuItem.parent,
-    createdAt: formatter.format(menuItem.parent?.createdAt),
-    updatedAt: formatter.format(menuItem.parent?.updatedAt),
+    createdAt: DateTimeFormat(menuItem.parent?.createdAt),
+    updatedAt: DateTimeFormat(menuItem.parent?.updatedAt),
     }
    
   }
   return {
     props: {
       messages,
+      setting,
       id,
       menuItem: formattedMenuItem,
       languages,

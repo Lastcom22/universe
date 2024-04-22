@@ -12,8 +12,9 @@ import ParticipationAndTalent from './ParticipationAndTalent/ParticipationAndTal
 import ActivityInnovation from './InnovationActivity/InnovationActivity';
 import FunnelInnovation from './FunnelInnovation/FunnelInnovation';
 import QualityOfIdeas from './qualityOfIdeas/ViewQualityOfIdeas';
+import { type EdgeConfig } from '@/types/edge_config';
 
-const Analytics = ({}: WithPermissionProps) => {
+const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
   const t = useTranslations('Analytics');
 
   const [value, setValue] = useState('1');
@@ -49,7 +50,7 @@ const Analytics = ({}: WithPermissionProps) => {
 
   const handelAllTime = (activep: string) => {
 
-    const currentDate = new Date('2023-01-01');
+    const currentDate = new Date(setting.ceo.release_date);
     const sixMonthsAgo = new Date(currentDate);
 
     const formattedStartDateStr = sixMonthsAgo.toISOString().substr(0, 10);

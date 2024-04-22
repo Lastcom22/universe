@@ -11,6 +11,8 @@ import Link from 'next/link';
 import { DataGridPremium, type GridColDef } from '@mui/x-data-grid-premium';
 import type { PageCollectionItemAttachment } from '@prisma/client';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
   const { data, isLoading } = api.pages.getAllItemRepository.useQuery({ id });
@@ -18,6 +20,7 @@ const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguag
 
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
+  const langUser = useUserLanguage();
   const [tab, setTab] = useState(0);
 
   if (isLoading) return <>....</>;
@@ -77,7 +80,6 @@ const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguag
     }
   ];
 
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   const infoItem = data?.translations.find((x) => x.langId === LanguageId) ?? data?.translations[0];
   const infoPage = data?.page.pageInfo.find((x) => x.languageId === LanguageId) ?? data?.page.pageInfo[0];
@@ -132,11 +134,11 @@ const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguag
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('createArt')}</TableCell>
-                  <TableCell align="left">{formatter.format(new Date(data?.createdAt as unknown as string))}</TableCell>
+                  <TableCell align="left">{DateTimeFormat(new Date(data?.createdAt as unknown as string), langUser[1])}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('updateArt')}</TableCell>
-                  <TableCell align="left">{formatter.format(new Date(data?.updatedAt as unknown as string))}</TableCell>
+                  <TableCell align="left">{DateTimeFormat(new Date(data?.updatedAt as unknown as string), langUser[1])}</TableCell>
                 </TableRow>
               </TableBody>
             </Table>
@@ -154,6 +156,9 @@ const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguag
                 rowCount={data?.attachments.length ?? 0}
                 columnVisibilityModel={{
                   state: false
+                }}
+                componentsProps={{
+                  filterPanel: { sx: { maxWidth: "90vw" } }
                 }}
                 components={{ Toolbar: Toolbar }}
               />

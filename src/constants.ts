@@ -1,15 +1,16 @@
 import { type ReactElement } from 'react';
 
-export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu' | 'analytics' | 'metabo';
+export type LAYOUT_OPTIONS = 'widgets' | 'main' | 'minimal' | 'noauth' | 'cms' | 'withoutMenu' | 'analytics' | 'pages' | 'pageWithMenu';
 
 export const LAYOUT = {
   widgets: 'widgets',
   main: 'main',
   noauth: 'noauth',
+  pages: 'pages',
+  pageWithMenu: 'pageWithMenu',
 
   minimal: 'minimal',
   cms: 'cms',
-  metabo: 'metabo',
   withoutMenu: 'withoutMenu',
   analytics: 'analytics'
 };
@@ -18,6 +19,8 @@ export interface Props {
   children: ReactElement;
   variant?: string;
   guard?: string;
+  requiredUser?: boolean;
+  namePage?: string;  
 }
 
 export const GUARDS = {
@@ -27,5 +30,9 @@ export const GUARDS = {
   AUTH: 'auth',
   Analytics: 'analytics',
   DASHBOARD: 'dashboard',
-  EXPERT: 'expert'
+  EXPERT: 'expert',
+  GUEST: 'GUEST',
+  PAGES: 'pages',
+  REPOSITORIES: 'repositories',
+  SimplePage: 'simplePage'
 };

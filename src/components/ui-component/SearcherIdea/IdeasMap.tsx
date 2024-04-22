@@ -1,9 +1,10 @@
-import { GoogleMap, useLoadScript, MarkerF, InfoWindow, MarkerClustererF } from '@react-google-maps/api';
+import { GoogleMap, MarkerF, useLoadScript, InfoWindow, MarkerClustererF } from '@react-google-maps/api';
 import { useState } from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
 import { api } from '@/utils/api';
 import Link from 'next/link';
+import { env } from '@/env.mjs';
 
 type MarkerType = {
   key?: string,
@@ -30,20 +31,17 @@ const Mapa = () => {
 
   const [mapCenter, setMapCenter] = useState(center); 
 
+  const { isLoaded, loadError } = useLoadScript({
+    googleMapsApiKey: env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+  });
 
+  if (loadError) return <div>Error al cargar el mapa</div>;
+  if (!isLoaded) return <div>Cargando el mapa</div>;
 
   const handleMarkerClick = (marker: MarkerType) => {
     setSelectedMarker(marker);
     setMapCenter({ lat: marker.position.lat ?? 0, lng: marker.position.lng ?? 0 }); 
   };
-
-
-  const { isLoaded, loadError } = useLoadScript({
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? ''
-  });
-
-  if (loadError) return <div>Error al cargar el mapa</div>;
-  if (!isLoaded) return <div>Cargando el mapa</div>;
 
   const zoom = 3;
   const mapContainerStyle = {
@@ -63,7 +61,7 @@ const Mapa = () => {
         lat: latitude + offset,
         lng: longitude + offset
       },
-      title: marker.ideaInfo[0]?.title ?? '',
+      title: marker.title ?? '',
       id: marker.id
     };
   });

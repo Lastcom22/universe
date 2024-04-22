@@ -4,8 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("POSTGRES_PRISMA_URL")
-  directUrl = env("POSTGRES_URL_NON_POOLING")
+  url      = env("DATABASE_URL")
 }
 
 model Example {
@@ -45,11 +44,15 @@ model User {
   id               String             @id @default(cuid())
   name             String?
   email            String?            @unique
+
   password         String?
+  salt             String?
 
   passwordUpdatedAt DateTime?
   
   emailVerified    DateTime?
+  isSSO            Boolean            @default(true)
+
   image            String?
   roleId           String?
   role             Role?              @relation(fields: [roleId], references: [id])
@@ -81,7 +84,7 @@ model User {
   revisions        ExpertAnswer[]
   totalKarma       Int                @default(0)
   karmaHistoric    UserToKarma[]
-  managedSimilar    managedSimilarIdeas[]
+  managedSimilar   managedSimilarIdeas[]
   ideaLogs         IdeaLog[]
   rankings         Ranking[]
   CycleHistoric    LifeCycleHistoric[]
@@ -95,6 +98,17 @@ model User {
 
 
   userReport       Complaints[]   @relation("userReport")
+
+  resetTokens PasswordResetToken[]
+}
+
+model PasswordResetToken {
+  id         String  @id @default(cuid())
+  token      String  @unique
+  expiresAt  DateTime
+  used       Boolean
+  userId     String
+  user       User    @relation(fields: [userId], references: [id])
 }
 
 model Follows {
@@ -150,6 +164,8 @@ model LifeCycle {
   contribute            Boolean             @default(false)
   edit                  Boolean             @default(false)
 
+  hideIdeas             Boolean             @default(false)
+
   active                Boolean             @default(true)
 }
 
@@ -176,7 +192,8 @@ model Idea {
   updatedAt         DateTime            @updatedAt
   updatedById       String
   image             String?
-  ideaInfo          IdeaToLanguage[]
+  title             String
+  description       String
   categoryId        String
   statusId          String
   totalComments     Int                 @default(0)
@@ -184,6 +201,7 @@ model Idea {
   totalViews        Int                 @default(0)
   isPromising       Boolean             @default(false)
   state             IdeaState           @default(DRAFT)
+  type              IdeaType            @default(IDEA)
   totalVotes        Int                 @default(0)
   languageId        String
   attachments       AttachmentIdea[]
@@ -267,18 +285,6 @@ model AttachmentIdea {
   idea   Idea @relation(fields: [ideaId], references: [id])
 }
 
-model IdeaToLanguage {
-  id          String @id @default(cuid())
-  title       String
-  description String
-
-  ideaId String
-  idea   Idea   @relation(fields: [ideaId], references: [id])
-
-  languageId String
-  language   Language @relation(fields: [languageId], references: [id])
-}
-
 model IdeaToUser {
   userId    String
   ideaId    String
@@ -333,7 +339,6 @@ model Language {
   abbreviation         String                            @unique
   active               Boolean                           @default(true)
   ideas                Idea[]
-  ideasInfo            IdeaToLanguage[]
   contestsInfo         ContestToLanguage[]
   roomsInfo            RoomToLanguage[]
   notificationsInfo    NotificationToLanguage[]
@@ -413,20 +418,21 @@ model IdeaToContest {
 }
 
 model Category {
-  id               String    @id @default(cuid())
-  image            String?
-  contestExclusive Boolean
-  roomExclusive    Boolean
-  selectable       Boolean
-  color            String
-  name             String
-  ideas            Idea[]
-  contests         Contest[]
-  rooms            Room[]
-  CategoryHistoric CategoryHistoric[]
-  users            User[]
-  createdAt        DateTime  @default(now())
-  active           Boolean             @default(true)
+  id                       String    @id @default(cuid())
+  image                    String?
+  contestExclusive         Boolean
+  roomExclusive            Boolean
+  selectable               Boolean
+  color                    String
+  name                     String
+  ideas                    Idea[]
+  contests                 Contest[]
+  rooms                    Room[]
+  CategoryHistoric         CategoryHistoric[]
+  users                    User[]
+  createdAt                DateTime  @default(now())
+  active                   Boolean             @default(true)
+  excluded_notification    Notification[]
 }
 
 model CategoryHistoric {
@@ -508,6 +514,7 @@ model UserExtraField {
   identification String
   description    String
   class          String?
+  hide           Boolean           @default(false) 
   required       Boolean
   options        String?
   createdAt      DateTime          @default(now())
@@ -525,6 +532,7 @@ model IdeaExtraField {
   options        String?
   required       Boolean
   class          String?
+  hide           Boolean           @default(false) 
   createdAt      DateTime          @default(now())
   updatedAt      DateTime          @default(now()) @updatedAt
 }
@@ -556,7 +564,7 @@ model Cities {
 
 model Countries {
   id        String @id @default(cuid())
-  name      String
+  name      String @unique
   code      String?
   Cities    Cities[]
 }
@@ -717,6 +725,10 @@ model Notification {
   info                NotificationToLanguage[]
   sent                NotificationUser[]
 
+  excluded_categories Category[]
+  
+  externalEmails      String?
+
   timeDifference      Int @default(0)
 }
 
@@ -736,30 +748,31 @@ model NotificationToLanguage {
 }
 
 model NotificationUser {
-  id String @id @default(cuid())
+  id String       @id @default(cuid())
 
-  createdAt DateTime @default(now())
+  createdAt       DateTime @default(now())
 
-  seen   Boolean   @default(false)
-  seenAt DateTime?
+  seen            Boolean   @default(false)
+  seenAt          DateTime?
 
-  sent        Boolean   @default(false)
-  sentAt      DateTime?
-  sendingDate DateTime?
+  sent            Boolean   @default(false)
+  sentAt          DateTime?
+  sendingDate     DateTime?
 
-  text         String
-  link         String
-  emailSubject String
-  emailText    String
+  text            String
+  link            String
+  emailSubject    String
+  emailText       String
 
-  notificationId String
-  notification   Notification @relation(fields: [notificationId], references: [id])
+  notificationId  String
+  notification    Notification @relation(fields: [notificationId], references: [id])
 
-  userId       String
-  user         User   @relation(fields: [userId], references: [id])
+  userId          String?
+  user            User?   @relation(fields: [userId], references: [id])
+  externalEmail   String?
 
-  contestId    String?
-  Contest      Contest?   @relation(fields: [contestId], references: [id])
+  contestId       String?
+  Contest         Contest?   @relation(fields: [contestId], references: [id])
 }
 
 enum ContestVisibility {
@@ -792,6 +805,12 @@ enum IdeaState {
   PUBLISHED
   DRAFT
   DELETED
+}
+
+enum IdeaType {
+  IDEA
+  POSITIVE
+  IMPROVABLE
 }
 
 enum RoomAccess {

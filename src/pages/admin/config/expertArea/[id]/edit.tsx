@@ -14,6 +14,8 @@ import { useRouter } from 'next/router';
 import { type ReactElement } from 'react';
 import Admin from '..';
 import { api } from '@/utils/api';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type FullQuestion = ExpertFormQuestion & { fields: ExpertFormField[] };
 
@@ -116,11 +118,12 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
 export default EditExpertForm;
 EditExpertForm.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 EditExpertForm.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditExpertForm.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { id } = context.query;
 
@@ -140,6 +143,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       form,
       id: id as string
     }

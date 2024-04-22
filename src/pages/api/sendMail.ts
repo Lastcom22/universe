@@ -17,7 +17,7 @@ export const doSendEmail = async ({ users, subject, text }: { users: string[]; s
     }
   });
 
-  const htmlBody = `<!DOCTYPE html><html><head></head><body><div>${decodeHTMLEntities(text)}</div></body></html>`
+  const htmlBody = `<!DOCTYPE html><html><head></head><body><div>${text}</div></body></html>`
 
   await transporter
     .sendMail({

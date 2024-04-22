@@ -17,14 +17,18 @@ import LoadingCircle from '../ui-component/LoadingCircle';
 import ClearIcon from '@mui/icons-material/Clear';
 import { type SelectInput } from '../ui-component/SelectWithTitle';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import ExcludeCategories from '../ui-component/Notification/ExcludeCategories';
+import { type AutocompleteInput } from '../ui-component/AutocompleteWithTitle';
 
-
-const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
+const UpdateNotification = ({
+  toggleToast,
+  checkPermission,
+  getLanguageId
+}: WithSnackbarProps & WithPermissionProps & WithLanguageProps) => {
   const t = useTranslations('Notification');
   const router = useRouter();
   const id = router.query.id as string;
   const languageId = getLanguageId();
-
 
   const { data: notification, isLoading } = api.notification.getById.useQuery({ id: id });
   const { data: languageData } = api.language.getAll.useQuery();
@@ -33,7 +37,6 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
-
 
   const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>(
     notification?.info.map((info) => {
@@ -55,7 +58,11 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
   const [active, setActive] = useState<boolean>(notification?.active ?? false);
   const [name, setName] = useState<string>(notification?.name ?? '');
   const [diffTime, setDiffTime] = useState<number>(notification?.timeDifference ?? 0);
+  const [emailsToExternal, setEmailsToExternal] = useState(notification?.externalEmails ?? '');
+  const [toAddCategories, setToAddCategories] = useState<AutocompleteInput[]>([]);
+  const [deletedCategories, setDeletedCategories] = useState<AutocompleteInput[]>([]);
 
+  console.log(emailsToExternal)
   useEffect(() => {
     setLanguageIds((prev) => [...prev, ...(notification?.info?.map((x) => x.languageId) ?? [])]);
   }, [notification]);
@@ -76,6 +83,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
     );
     setName(notification?.name ?? '');
     setActive(notification?.active ?? false);
+    setEmailsToExternal(notification?.externalEmails ?? '')
   }, [notification]);
 
   function manageLanguageInputs({
@@ -135,8 +143,6 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
     setAnchorEl(null);
   };
 
-  console.log(diffTime)
-
   const updateNotification = () => {
     updateNotificationMutation.reset();
     setLoading(true);
@@ -146,8 +152,11 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
         name: name,
         languagesInfo: languageInputs,
         active: active,
+        emailsToExternal: emailsToExternal,
         timeDifference: diffTime,
-        id: id
+        id: id,
+        listToDeleteCategories: deletedCategories.map((cat) => cat.id),
+        listToAddCategories: toAddCategories.map((cat) => cat.id)
       })
       .then(() => {
         router.push(`/admin/config/notifications/${id}/view`).catch((err) => console.log(err));
@@ -159,8 +168,6 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
       .finally(() => setLoading(false));
   };
 
-
-
   const removeLanguage = (id: string) => {
     setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
@@ -170,7 +177,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
   const isAllowed = checkPermission('update_notification');
 
   if (isLoading) {
-    return <>...........</>;
+    return <>...</>;
   }
 
   const ITEM_HEIGHT = 48;
@@ -183,7 +190,7 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
           <div className="pb-10">
             <h2>
               {notification?.code}
-              <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={t('active')} />
+              <Checkbox checked={active} onClick={() => setActive((prev) => !prev)} title={active ? t('active') : t('deactivated')} />
             </h2>
           </div>
           <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
@@ -258,20 +265,34 @@ const UpdateNotification = ({ toggleToast, checkPermission, getLanguageId }: Wit
               type="search"
               placeholder={t('name.description')}
             />
-            {
-              notification?.code === 'NoticePriorToStartContest' || notification?.code === 'AdvanceNoticeAtTheEndOfTheContest' && (
+            {notification?.code === 'NoticePriorToStartContest' ||
+              (notification?.code === 'AdvanceNoticeAtTheEndOfTheContest' && (
                 <InputText
-                title={t('diffTime.title')}
-                required={true}
-                id="create-notification-diffTime"
-                value={diffTime as unknown as string}
-                onChange={(val: string) => setDiffTime(parseInt(val))}
-                className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
-                type="number"
-                placeholder={t('diffTime.description')}
-              />
-              )
-            }
+                  title={t('diffTime.title')}
+                  required={true}
+                  id="create-notification-diffTime"
+                  value={diffTime as unknown as string}
+                  onChange={(val: string) => setDiffTime(parseInt(val))}
+                  className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
+                  type="number"
+                  placeholder={t('diffTime.description')}
+                />
+              ))}
+            {notification?.code === 'NotificationToExternalExperts' && (
+              <>
+                <InputText
+                  title={t('EmailsToExternalExperts.title')}
+                  required={true}
+                  id="create-notification-userExter"
+                  value={emailsToExternal}
+                  onChange={(val: string) => setEmailsToExternal(val)}
+                  className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
+                  type="text"
+                  subtitle={t('EmailsToExternalExperts.description')}
+                />
+                <ExcludeCategories setDeletedCategories={setDeletedCategories} setToAddCategories={setToAddCategories} notification={notification}/>
+              </>
+            )}
             <div className="flex w-full flex-1 flex-row justify-end">
               <Button
                 classButton="w-56 text-white"

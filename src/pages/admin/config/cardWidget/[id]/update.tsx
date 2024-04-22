@@ -7,6 +7,8 @@ import Admin from '../../..';
 import UpdateItemCardWidget from '@/components/ui-component/Admin/CMS/CardWidget/create/Update';
 import { prisma } from '@/server/db';
 import type { Language, cardWidget, translationsCardWidget } from '@prisma/client';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type TranslatesCardsWidget = translationsCardWidget & { lang: Language };
 export type dataWidgetCard = cardWidget & { translations: TranslatesCardsWidget[] };
@@ -17,7 +19,7 @@ function Page({ data }: { data: dataWidgetCard }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
   );
 };
 
@@ -26,6 +28,7 @@ Page.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { id } = context.query;
 
@@ -54,6 +57,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       data: {
         ...ItemDb,
         createdAt: ItemDb.createdAt.getTime(),

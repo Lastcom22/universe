@@ -12,6 +12,8 @@ import { type Karma } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { useRouter } from 'next/router';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 const ConfigKarma = () => {
   const router = useRouter();
@@ -80,7 +82,6 @@ const ConfigKarma = () => {
           columns={columns}
           processRowUpdate={(newRow) => {
             const nRow = newRow as Karma
-            console.log(nRow)
             UpdateKarma.mutateAsync({
               id: nRow.id,
               name: nRow.name,
@@ -102,15 +103,16 @@ const ConfigKarma = () => {
 export default ConfigKarma;
 ConfigKarma.messages = ['ConfigKarma', ...Admin.messages, ...Layout.messages];
 ConfigKarma.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigKarma.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   return {
     props: {
-      messages
+      messages,
+      setting
     }
   };
 }

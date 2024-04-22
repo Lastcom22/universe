@@ -12,7 +12,7 @@ import {
   TextareaAutosize,
   CircularProgress
 } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
@@ -20,6 +20,7 @@ import Button from '@/components/ui-component/Button';
 import { useSession } from 'next-auth/react';
 import { type FullIdea } from './RevisionModal';
 import { getPercentage } from '@/pages/admin/config/expertArea/[id]/edit';
+import FlashMessage from '@/utils/flash-messages/messages';
 
 const TechTab = ({
   idea,
@@ -33,11 +34,19 @@ const TechTab = ({
   const { data: form, isLoading } = api.revision.getTechForm.useQuery();
   const t = useTranslations('AdminExpertArea');
   const [saving, setSaving] = useState(false);
+  const [openFlash, setOpenFlash] = useState(false);
   const [comment, setComment] = useState('');
   const [techOptions, setTechOptions] = useState<{ [key: string]: string | null }>({});
   const addRevision = api.revision.submitReview.useMutation();
   const commentCreate = api.comment.create.useMutation();
   const { data: session } = useSession();
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
+  
 
   useEffect(() => {
     if (form && session?.user) {
@@ -56,27 +65,33 @@ const TechTab = ({
   }, [form, session]);
 
   const CreateComment = async () => {
-    try {
-      if (!session?.user || !form) {
-        return;
+    if(Object.values(techOptions).every((value) => value !== null)){
+      setOpenFlash(false)
+      try {
+        if (!session?.user || !form) {
+          return;
+        }
+  
+        setSaving(true);
+        const commentObject = await commentCreate.mutateAsync({
+          body: comment,
+          ideaId: idea.id,
+          isContribution: false,
+          type: 'REVISION',
+          userId: session.user.id
+        });
+  
+        await doAddRevision(commentObject.id);
+      } catch (error) {
+        console.error(error);
+        toggleToast(t('comment_error'), 'error');
+      } finally {
+        setSaving(false);
       }
-
-      setSaving(true);
-      const commentObject = await commentCreate.mutateAsync({
-        body: comment,
-        ideaId: idea.id,
-        isContribution: false,
-        type: 'REVISION',
-        userId: session.user.id
-      });
-
-      await doAddRevision(commentObject.id);
-    } catch (error) {
-      console.error(error);
-      toggleToast(t('comment_error'), 'error');
-    } finally {
-      setSaving(false);
+    }else {
+      setOpenFlash(true)
     }
+   
   };
 
   const doAddRevision = async (idComment: string) => {
@@ -117,6 +132,7 @@ const TechTab = ({
   return (
     <div>
       <h2>{form!.name}</h2>
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
       <div className="my-5 flex w-full justify-center gap-10 max-sm:flex-col">
         {form!.questions.map((q) => {
           return (
@@ -157,7 +173,10 @@ const TechTab = ({
           <CircularProgress className="text-secondary" />
         </div>
       )}
-      <Button disabled={saving} label={t('save')} onClick={CreateComment} />
+        <div className='flex justify-end my-5 mt-8'>
+        <Button disabled={saving} label={t('save')} onClick={CreateComment} />
+        </div>
+      
     </div>
   );
 };

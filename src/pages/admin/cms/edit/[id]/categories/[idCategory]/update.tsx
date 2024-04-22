@@ -7,6 +7,9 @@ import UpdateCategory from '@/components/admin/cms/pageRepository/category/updat
 import React, { type ReactElement } from 'react';
 import { prisma } from '@/server/db';
 import type{ Language, PageRepositoryCategory, RepositoryCategoryToTranslation } from '@prisma/client';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
 export type categoryRepositoryTranslation = PageRepositoryCategory & {
@@ -21,13 +24,14 @@ export default CategoryUpdate;
 CategoryUpdate.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CategoryUpdate.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage='category' variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
 };
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, CategoryUpdate.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { idCategory } = context.query;
 
@@ -43,16 +47,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
 
   return {
     props: {
       messages,
+      setting,
       IdCategory: idCategory,
       category: {
         ...category,
-        createdAt: formatter.format(category.createdAt),
-        updatedAt: formatter.format(category.updatedAt)
+        createdAt: DateTimeFormat(category.createdAt),
+        updatedAt: DateTimeFormat(category.updatedAt)
       }
     }
   };

@@ -1,24 +1,25 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { api } from '@/utils/api';
 import { type IdeaView } from '../Idea';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
-  const formatter = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
-
+  const langUser = useUserLanguage();
+  
   return (
     <div className="mt-5 rounded border bg-white p-10 shadow-md">
       {idea.valueExtraField.map(
         (extraFieldV) =>
           extraFieldV?.ideaExtraField &&
           (extraFieldV?.ideaExtraField?.type === 'DATE' ? (
-            <div key={extraFieldV.id} className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-5`}>
+            <div key={extraFieldV.id} className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-3 ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''}`}>
               <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
-              <span>: {formatter.format(new Date(extraFieldV.value))}</span>
+              <span>: {DateTimeFormat(new Date(extraFieldV.value), langUser[1])}</span>
             </div>
           ) : extraFieldV?.ideaExtraField?.type === 'CHECK' ? (
-            <div className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-5`}>
+            <div key={extraFieldV.id} className={`${extraFieldV?.ideaExtraField?.class ?? ''}  ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''}  mb-5`}>
               <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
               <span>
                 :
@@ -34,7 +35,7 @@ const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
               </span>
             </div>
           ) : (
-            <div className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-5`}>
+            <div key={extraFieldV.id} className={`${extraFieldV?.ideaExtraField?.class ?? ''}  ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''} mb-5`}>
               <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
               <span>: {extraFieldV.value}</span>
             </div>

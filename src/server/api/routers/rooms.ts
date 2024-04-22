@@ -53,8 +53,7 @@ export const roomRouter = createTRPCRouter({
                       }
                     }
                   }
-                },
-                ideaInfo: true
+                }
               }
             },
             roomInvitations: {
@@ -76,7 +75,6 @@ export const roomRouter = createTRPCRouter({
                     idea: {
                       include: {
                         attachments: true,
-                        ideaInfo: true,
                         createdBy: true,
                         category: true,
                         status: true,
@@ -107,7 +105,9 @@ export const roomRouter = createTRPCRouter({
             }
           }
         }),
-        ctx.prisma.room.count()
+        ctx.prisma.room.count({
+          where: { access: input.filter, active: true }
+        })
       ]);
     }),
 
@@ -241,12 +241,20 @@ export const roomRouter = createTRPCRouter({
         roomInfo: true,
         ideas: {
           where: {
-            active: true
+            active: true,
+            OR: [
+              { status: { hideIdeas: false } }, 
+              ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])
+            ]
           },
           include: {
             attachments: true,
             authors: true,
-            createdBy: true,
+            createdBy: {
+              include: {
+                details: true
+              }
+            },
             comments: true,
             category: true,
             status: true,
@@ -271,8 +279,7 @@ export const roomRouter = createTRPCRouter({
                   }
                 }
               }
-            },
-            ideaInfo: true
+            }
           }
         },
         users: {
@@ -324,8 +331,7 @@ export const roomRouter = createTRPCRouter({
                       }
                     },
                     authors: true,
-                    tags: true,
-                    ideaInfo: true
+                    tags: true
                   }
                 }
               }

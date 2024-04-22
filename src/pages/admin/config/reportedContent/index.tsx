@@ -16,24 +16,23 @@ import {
   type User,
   type Comment,
   type Idea,
-  type IdeaToLanguage,
   TypeItemReport,
-  type Language,
   StatusItemReport,
   type Complaints
 } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { Button } from '@mui/material';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type abuseReport = AbuseReport & {
   User: User | null;
   ManagedBy: User | null;
   Comment: Comment | null;
-  idea: (Idea & { ideaInfo: (IdeaToLanguage & { language: Language })[] }) | null;
+  idea: Idea | null;
   Complaints: Complaints[];
 };
 
@@ -53,8 +52,6 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
     reviewed ? abuseReport?.filter((abus) => abus.Managed) : abuseReport?.filter((abus) => !abus.Managed)
   );
   const [activeButton, setActiveButton] = useState(reviewed ? true : false);
-
-  const translate = useLocalizeOrDefault();
 
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({
@@ -152,10 +149,9 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
             </Link>
           );
         } else if (params.row.type === 'IDEA' && params.row.idea) {
-          const translated = translate<IdeaToLanguage & { language: Language }>(params.row.idea);
           return (
             <Link href={`/admin/ideas/${params.row.ideaId ?? ''}`} className="hover:text-secondary">
-              {translated.title}
+              {params.row.idea.title ?? ''}
             </Link>
           );
         } else if (params.row.type === 'USER' && params.row.User) {
@@ -292,7 +288,7 @@ export default ConfigAbuseReport;
 ConfigAbuseReport.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigAbuseReport.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -300,7 +296,7 @@ ConfigAbuseReport.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigAbuseReport.messages);
-
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const data = await prisma.abuseReport.findMany({
     where: {
       active: true
@@ -308,15 +304,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       ManagedBy: true,
       Comment: true,
-      idea: {
-        include: {
-          ideaInfo: {
-            include: {
-              language: true
-            }
-          }
-        }
-      },
+      idea: true,
       User: true,
       Complaints: true
     }
@@ -334,11 +322,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
+      setting,
       abuseReport: data.map((report) => ({
         ...report,
         ManagedBy: {
           ...report.ManagedBy,
           emailVerified: report.ManagedBy?.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: report.ManagedBy?.passwordUpdatedAt?.getTime() ?? null,
           createdAt: report.ManagedBy?.createdAt?.getTime() ?? null,
           updatedAt: report.ManagedBy?.updatedAt?.getTime() ?? null
         },
@@ -354,6 +344,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         User: {
           ...report.User,
           emailVerified: report.User?.emailVerified?.getTime() ?? null,
+          passwordUpdatedAt: report.User?.passwordUpdatedAt?.getTime() ?? null,
           createdAt: report.User?.createdAt?.getTime() ?? null,
           updatedAt: report.User?.updatedAt?.getTime() ?? null
         },

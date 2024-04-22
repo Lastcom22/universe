@@ -5,6 +5,8 @@ import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '../../..';
 import CarrouselItemView from '@/components/ui-component/Admin/CMS/Carrousel/viewItem/View';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 function Page({ id }: { id: string }) {
   return <CarrouselItemView id={id} />;
@@ -12,7 +14,7 @@ function Page({ id }: { id: string }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
+    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
   );
 };
 
@@ -21,12 +23,14 @@ Page.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const { id } = context.query;
 
   return {
     props: {
       messages,
+      setting,
       id
     }
   };

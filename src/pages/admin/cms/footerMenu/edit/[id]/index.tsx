@@ -13,6 +13,8 @@ import { useRouter } from 'next/router';
 import React, { useState, type ReactElement } from 'react';
 import Admin from '../../..';
 import FlashMessage from '@/utils/flash-messages/messages';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 type MenuItem = CmsFooterMenuItem & { translations: (CmsFooterMenuItemTranslations & { lang: Language })[] };
 
@@ -90,11 +92,12 @@ export default EditMenuItem;
 
 EditMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return <Layout namePage='footer' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditMenuItem.messages);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const { id } = context.query;
 
   const menuItem = await prisma.cmsFooterMenuItem.findUniqueOrThrow({
@@ -110,11 +113,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const languages = await prisma.language.findMany();
+  const languages = await prisma.language.findMany({
+    where: {
+      active: true
+    }
+  });
 
   return {
     props: {
       messages,
+      setting,
       id,
       menuItem,
       languages

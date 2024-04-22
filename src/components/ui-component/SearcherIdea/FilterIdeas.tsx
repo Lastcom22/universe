@@ -11,14 +11,21 @@ import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { Collapse, IconButton } from '@mui/material';
 import { api } from '@/utils/api';
-import { type Prisma } from '@prisma/client';
+import { IdeaType, type Prisma } from '@prisma/client';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ChipFilter from '../ChipFilter';
+import FilterStatus from './filters/status';
+import { useSession } from 'next-auth/react';
+import { type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
+import { pickColorBasedOnBackground } from '@/utils/color';
+import Loader from '../Loader';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
   filter: IdeaWhereInput[];
+  settings: EdgeConfig;
   setFilter: (newFilters: IdeaWhereInput) => void;
 };
 
@@ -26,14 +33,21 @@ type FilterState = {
   [languageName: string]: string[];
 };
 
-function FilterComponent({ setFilter }: ChildComponentProps) {
+function FilterComponent({ setFilter, settings }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
-  const { data: language, isLoading: loadingLanguage } = api.language.getAll.useQuery();
+  //settings
+  const multilanguage = settings?.features_activation.multilanguage === 'true';
+  const showFilterTags = settings.misc.idea_label_filter === 'true';
+  const showFilterOthers = settings.misc.other_filter === 'true';
+  const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+
+  const { data: session } = useSession();
+
+  const { data: language, isLoading: loadingLanguage } = multilanguage ? api.language.getAll.useQuery() : { data: null, isLoading: false };
 
   const { data: categorys, isLoading: loadingCategory } = api.category.getAll.useQuery();
-
-  const { data: status, isLoading: loadingStatus } = api.lifeCycle.getAll.useQuery();
 
   const { data: location, isLoading: loadingLocation } = api.users.getByIdeas.useQuery();
 
@@ -41,7 +55,7 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
 
   const { data: tags, isLoading: loadingTags } = api.ideaTags.getAll.useQuery();
 
-  const {data:tagsIdea, isLoading: loadingTagsIdea} = api.tag.getAll.useQuery();
+  const { data: tagsIdea, isLoading: loadingTagsIdea } = api.tag.getAll.useQuery();
 
   const dataCountry = location;
   const dataCity = location;
@@ -96,6 +110,7 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
   const [dateFilter, setDateFilter] = useState({ gte: '', end: '' });
 
   const [openLanguage, setOpenLanguage] = useState(false);
+  const [openType, setOpenType] = useState(false);
   const [openOthers, setOpenOthers] = useState(false);
   const [openCategory, setOpenCategory] = useState(false);
   const [openStatus, setOpenStatus] = useState(false);
@@ -124,6 +139,14 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
     { name: t('filters.30day'), value: 30, active: false }
   ]);
 
+  const filterType = isRepsol
+    ? [
+        { name: t('filters.idea'), value: IdeaType.IDEA },
+        { name: t('filters.positive'), value: IdeaType.POSITIVE },
+        { name: t('filters.improvable'), value: IdeaType.IMPROVABLE }
+      ]
+    : [];
+
   useEffect(() => {
     let cumulativeFilter: any = { AND: [] };
     if (activeFilters['category'] && activeFilters['category'].length > 0) {
@@ -148,10 +171,13 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
       cumulativeFilter.AND.push({ tags: { some: { id: { in: activeFilters['tag'] } } } });
     }
     if (activeFilters['tagIdea'] && activeFilters['tagIdea'].length > 0) {
-      cumulativeFilter.AND.push({ tagId: { in: activeFilters['tagIdea'] }  });
+      cumulativeFilter.AND.push({ tagId: { in: activeFilters['tagIdea'] } });
     }
     if (activeFilters['date'] && activeFilters['date'].length > 0) {
       cumulativeFilter.AND.push({ createdAt: { gte: dateFilter.gte, lte: dateFilter.end } });
+    }
+    if (activeFilters['type'] && activeFilters['type'].length > 0) {
+      cumulativeFilter.AND.push({ type: { in: activeFilters['type'] } });
     }
     if (activeFilters['others'] && activeFilters['others'].length > 0) {
       activeFilters['others'].includes('winningIdea') && cumulativeFilter.AND.push({ ideaToContest: { some: { isWinner: true } } });
@@ -206,50 +232,77 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
     }
   };
 
-  if (loadingLanguage || loadingCategory || loadingStatus || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
-    return <div>Cargando...</div>;
+  if (loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
+    return <Loader />;
   }
+  //138 55
 
   return (
     <div>
-      <div className="mt-[-55px] w-full">
-        <div className="sm:fixed inset-x-0 z-10">
-          <div className="relative sm:mt-8 flex flex-wrap p-2 py-4 text-xs sm:justify-center sm:bg-neutral-200 lg:mt-0 lg:gap-3">
-            <div className="flex hover: hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
-              {t('filters.language')}
-              {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
-            <div className="flex hover: hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
+      <div
+        className={`${cmsDisabled ? 'max-sm:mt-[-43px] sm:mt-[-145px]' : 'max-sm:mt-[-43px] sm:mt-[-68px]'} w-full`}
+        style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}
+      >
+        <div className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} sm:fixed md:fixed`}>
+          <div
+            className={`relative flex flex-wrap text-xs sm:justify-center ${
+              cmsDisabled ? '' : 'p-2 py-4 sm:bg-neutral-200'
+            } max-sm:py-4 lg:mt-0 lg:gap-3 `}
+          >
+            {isRepsol ? (
+              <>
+                <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
+                  {t('filters.type')}
+                  {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+                </div>
+              </>
+            ) : (
+              <>
+                {multilanguage && (
+                  <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
+                    {t('filters.language')}
+                    {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+                  </div>
+                )}
+              </>
+            )}
+            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
               {t('filters.Category')}
               {openCategory ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover: hover:text-secondary" onClick={() => setOpenStatus(!openStatus)}>
-              {t('filters.status')}
-              {openStatus ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
-            <div className="flex hover: hover:text-secondary" onClick={() => setOpenLocation(!openLocation)}>
+            {session && (
+              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenStatus(!openStatus)}>
+                {t('filters.status')}
+                {openStatus ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+              </div>
+            )}
+            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLocation(!openLocation)}>
               {t('filters.location')}
               {openLocation ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover: hover:text-secondary" onClick={() => setOpenContest(!openContest)}>
+            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenContest(!openContest)}>
               {t('filters.contest')}
               {openContest ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
             </div>
-            <div className="flex hover: hover:text-secondary" onClick={() => setOpenTags(!openTags)}>
-              {t('filters.tags')}
-              {openTags ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
-            <div className="flex hover: hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
-              {t('filters.others')}
-              {openOthers ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
+            {showFilterTags && (
+              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenTags(!openTags)}>
+                {t('filters.tags')}
+                {openTags ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+              </div>
+            )}
+            {showFilterOthers && (
+              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
+                {t('filters.others')}
+                {openOthers ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+              </div>
+            )}
           </div>
         </div>
         <div className="p-0.5">
-          <Collapse in={openLanguage} timeout="auto" className="w- sm:mt-12 bg-neutral-200">
+          <Collapse in={openLanguage} timeout="auto" className={`bg-neutral-200 ${cmsDisabled ? 'sm:mt-6' : 'sm:mt-12'}`}>
             <div className="flex flex-wrap justify-center p-2">
               {language?.slice(0, seeMore.openLanguage ? 10000 : 15).map((item, index) => (
-                <div key={index} className="mb-2 mr-2">
+                <div key={index} className="my-2 mr-2">
                   <ChipFilter
                     active={activeFilters['language']?.includes(item.id) ?? false}
                     label={item.name}
@@ -291,25 +344,8 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
             )}
           </Collapse>
           <Collapse in={openStatus} timeout="auto" className="bg-neutral-200">
-            <div className="flex flex-wrap justify-center p-4 ">
-              {status?.slice(0, seeMore.openStatus ? 10000 : 15).map((item, index) => (
-                <div key={index} className="mb-2 mr-2">
-                  <ChipFilter
-                    active={activeFilters['status']?.includes(item.id) ?? false}
-                    label={item.name}
-                    onDelete={() => handleFilterClick(item.id, 'status')}
-                    onClick={() => handleFilterClick(item.id, 'status')}
-                  />
-                </div>
-              ))}
-            </div>
-            {status && status?.length > 15 && (
-              <div className="flex items-center justify-end">
-                <IconButton onClick={() => setSeeMore({ ...seeMore, openStatus: !seeMore.openStatus })}>
-                  {seeMore.openStatus ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
-                </IconButton>
-                <h5>{seeMore.openStatus ? t('filters.seeLess') : t('filters.seeMore')}</h5>
-              </div>
+            {session && (
+              <FilterStatus seeMore={seeMore} setSeeMore={setSeeMore} handleFilterClick={handleFilterClick} activeFilters={activeFilters} />
             )}
           </Collapse>
           <Collapse in={openLocation} timeout="auto" className="bg-neutral-200">
@@ -419,6 +455,20 @@ function FilterComponent({ setFilter }: ChildComponentProps) {
                     label={key.name}
                     onDelete={() => handleFilterClick(key.id, 'tagIdea')}
                     onClick={() => handleFilterClick(key.id, 'tagIdea')}
+                  />
+                </div>
+              ))}
+            </div>
+          </Collapse>
+          <Collapse in={openType} timeout="auto" className="bg-neutral-200">
+            <div className="flex flex-wrap justify-center p-4 ">
+              {filterType.map((item, index) => (
+                <div key={index} className="mb-2 mr-2">
+                  <ChipFilter
+                    active={activeFilters['type']?.includes(item.value) ?? false}
+                    label={item.name}
+                    onDelete={() => handleFilterClick(item.value, 'type')}
+                    onClick={() => handleFilterClick(item.value, 'type')}
                   />
                 </div>
               ))}
