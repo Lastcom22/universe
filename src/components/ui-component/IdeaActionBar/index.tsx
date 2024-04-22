@@ -17,6 +17,7 @@ import withNotification, { type WithNotificationProps } from '@/hof/withNotifica
 import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
 import type { Session } from 'next-auth';
 import { type EdgeConfig } from '@/types/edge_config';
+import Loader from '../Loader';
 
 const IdeaActionBar = ({
   idea,
@@ -113,7 +114,7 @@ const IdeaActionBar = ({
     }
   };
 
-  if (ideaToUserIsLoading || !userMe) return <>...</>;
+  if (ideaToUserIsLoading || !userMe) return <Loader />;
 
   return (
     <>

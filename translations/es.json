@@ -747,6 +747,7 @@
     },
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "messageDeleteIdea": "¿Estás seguro de eliminar la idea?",
       "textButton": "Confirmar"
     }
   },
