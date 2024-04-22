@@ -38,6 +38,7 @@ import InputCategory from '../ui-component/CategoryIdea/InputCategory';
 import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
+import ButtonMui from '@mui/material/Button';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -581,15 +582,17 @@ const UpdateIdea = ({
                 </div>
               </div>
               <div className="mt-7">
-                <Button
-                  classButton="text-white w-32 bg-red-800 hover:bg-red-900"
-                  disabled={loading}
-                  iconRight={faTrash as IconProp}
-                  label={t('attachments.delete')}
+                <ButtonMui
+                  className="w-32 bg-red-800 text-white hover:bg-red-900"
                   onClick={() => {
                     setOpenDeleteIdeas(true);
                   }}
-                />
+                >
+                  {t('attachments.delete')}
+                  <span className="ml-2">
+                    <FontAwesomeIcon icon={faTrash} />
+                  </span>
+                </ButtonMui>
               </div>
             </div>
           </div>
