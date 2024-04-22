@@ -1067,6 +1067,8 @@ export const ideasRouter = createTRPCRouter({
 
         const ideaUpdated = await tx.idea.update({
           data: {
+            title: data.title,
+            description: data.description,
             type: data.type ?? 'IDEA',
             categoryId: categoryId,
             languageId: languageId,

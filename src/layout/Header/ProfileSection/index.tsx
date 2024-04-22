@@ -166,7 +166,7 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
                         />
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={<Typography variant="body2">{t('ProfileSection.help')}</Typography>} />
+                        <ListItemText primary={  <Link href={`/como funciona`}><Typography variant="body2">{t('ProfileSection.help')}</Typography></Link>} />
                       </ListItemButton>
                       <ListItemButton onClick={handleLogout}>
                         <ListItemText primary={<Typography variant="body2">{t('ProfileSection.exit')}</Typography>} />

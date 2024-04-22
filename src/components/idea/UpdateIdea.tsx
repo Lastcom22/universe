@@ -96,6 +96,7 @@ const UpdateIdea = ({
 
   const dialogRef = useRef();
   const [open, setOpen] = useState(false);
+  const [openDeleteIdea, setOpenDeleteIdeas] = useState(false);
   const [type, setType] = useState<IdeaType>(idea.type);
   const [imagePath, setImagePath] = useState<string>('');
   const [categoryId, setCategoryId] = useState<string>(idea.category.id);
@@ -113,6 +114,7 @@ const UpdateIdea = ({
   const [deletedAuthors, setDeletedAuthors] = useState<AutocompleteInput[]>([]);
 
   const updateIdeaMutation = api.ideas.updateWithContribution.useMutation();
+  const deleteIdeaMutation = api.ideas.delete.useMutation();
 
   useEffect(() => {
     if (valuesExtraFromIdeas) {
@@ -171,6 +173,15 @@ const UpdateIdea = ({
   const deleteAttchments = (id: string) => {
     setDeletedAttachmentIds((prevIds) => [...prevIds, id]);
     setOldAttachment(oldAttachments?.filter((a) => a.id !== id) ?? []);
+  };
+
+  const deleteIdea = () => {
+    deleteIdeaMutation
+      .mutateAsync({
+        id: idea.id
+      })
+      .then(() => router.push('/ideas'))
+      .catch((err) => console.log(err));
   };
 
   const updateIdea = async (extraParams: { state: 'PUBLISHED' | 'DRAFT' }) => {
@@ -382,6 +393,10 @@ const UpdateIdea = ({
     setOpen(false);
   };
 
+  const handleCloseDeleteIdea = () => {
+    setOpenDeleteIdeas(false);
+  };
+
   const deleteImage = () => {
     setUploadedImages((prev) => {
       return prev.filter((it) => it !== imagePath);
@@ -403,6 +418,14 @@ const UpdateIdea = ({
             closeModal={handleClose}
             onConfirm={deleteImage}
             messageDialog={t('modalDelete.messageDialog')}
+            textButton={t('modalDelete.textButton')}
+          />
+          <ModalConfirmationDelete
+            ref={dialogRef}
+            open={openDeleteIdea}
+            closeModal={handleCloseDeleteIdea}
+            onConfirm={deleteIdea}
+            messageDialog={t('modalDelete.messageDeleteIdea')}
             textButton={t('modalDelete.textButton')}
           />
           <div className="flex justify-center">
@@ -556,6 +579,17 @@ const UpdateIdea = ({
                     }}
                   />
                 </div>
+              </div>
+              <div className="mt-7">
+                <Button
+                  classButton="text-white w-32 bg-red-800 hover:bg-red-900"
+                  disabled={loading}
+                  iconRight={faTrash as IconProp}
+                  label={t('attachments.delete')}
+                  onClick={() => {
+                    setOpenDeleteIdeas(true);
+                  }}
+                />
               </div>
             </div>
           </div>
