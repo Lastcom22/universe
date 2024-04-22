@@ -1005,6 +1005,7 @@
       },
       "modalDelete": {
         "messageDialog": "Are you sure to delete the image?",
+        "messageDeleteIdea": "Are you sure to delete the idea?",
         "textButton": "Confirm"
       }
     },

@@ -28,7 +28,7 @@ const IdeaDetail = ({
 }: { idea: IdeaView; userMeId?: string; settings: EdgeConfig } & WithLanguageProps) => {
   const t = useTranslations('IdeaDetail');
   const [possibleTranslation, setPossibleTranslation] = useState(false);
-  const [translations, setTranslations] = useState<string | null>(idea?.title ?? '');
+  const [translations, setTranslations] = useState<string | null>('');
   const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
   const [isTranslations, setIsTranslations] = useState(false);
   const [descTranslations, setDescTranslations] = useState<string | null>('');
@@ -72,18 +72,18 @@ const IdeaDetail = ({
   const asynTranslations = async () => {
     try {
       setIsLoadingTranslations(true);
-  
+
       const translate = async (text: string) => {
         const result = await googleTranslations(text, LangUser.toLocaleLowerCase());
         return result.translatedText;
       };
-  
+
       const titleTranslations = await translate(idea?.title ?? '');
       const descriptionTranslations = await translate(idea?.description ?? '');
-  
+
       setTranslations(titleTranslations);
       setDescTranslations(descriptionTranslations);
-  
+
       setIsTranslations(true);
     } catch (err) {
       console.error(err);
@@ -94,7 +94,7 @@ const IdeaDetail = ({
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
-        <h1 className="mb-5 text-xl ">{translations}</h1>
+        {isTranslations ? <h1 className="mb-5 text-xl ">{translations}</h1> : <h1 className="mb-5 text-xl ">{idea?.title ?? ''}</h1>}
         <div className="bg-white shadow-md max-sm:mt-7">
           <div className="h-auto max-h-96 w-auto bg-slate-100">
             <Image
@@ -147,7 +147,7 @@ const IdeaDetail = ({
           </div>
           {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) &&
             ComplaintsForUser && (
-              <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondary sm:w-1/2 sm:text-end max-sm:mb-8">
+              <div className="max-sm-3 text-xs hover:cursor-pointer hover:text-secondary max-sm:mb-8 sm:w-1/2 sm:text-end">
                 <Link href={`../../ideas/${idea.id}/abuse_reports`}>
                   {t('inappropriate')}
                   <span className="px-2">
