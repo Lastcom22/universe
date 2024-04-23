@@ -21,6 +21,7 @@ const ContestCardChoose = ({ contest, getLanguageId, cardChoose }: { cardChoose:
     const language = getLanguageId();
     const contestInfo = useMemo(() => contest?.contestInfo.find((x) => x.languageId === language) || contest?.contestInfo[0], [language, contest]);
 
+    console.log(contestInfo)
     return (
         <div className="rounded shadow-md bg-white border relative">
             <div className={cardChoose ? "relative h-38 overflow-hidden bg-cover bg-center" : "relative h-48 overflow-hidden bg-cover bg-center"}>

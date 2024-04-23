@@ -4,10 +4,12 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import createNotification from '@/utils/notifications/createNotifications';
+import { env } from '@/env.mjs';
 
 export const commentRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.comment.findMany({
+  getAll: protectedProcedure.query(async({ ctx }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const result = await ctx.prisma.comment.findMany({
       where: {
         active: true
       },
@@ -16,6 +18,14 @@ export const commentRouter = createTRPCRouter({
         user: true
       }
     });
+
+    if (isUc3m){
+      result.forEach((comm)=> {
+        comm.user.name = null;
+        comm.user.email = null;
+      })
+    }
+    return result;
   }),
   getAllAnalytics: protectedProcedure
     .input(
@@ -42,33 +52,47 @@ export const commentRouter = createTRPCRouter({
         }
       });
     }),
-    getContributions: protectedProcedure
-    .input(z.object({ ideaId: z.string()}))
-    .query(({ ctx, input }) => {
-      return ctx.prisma.comment.findMany({
-        where: {
-          ideaId: input.ideaId,
-          active: true,
-          isContribution: true
-        },
-        orderBy: {
-          createdAt: 'desc'
-        },
-        include: {
-          idea: true,
-          user: {
-            include: {
-              details: true
-            }
+  getContributions: protectedProcedure.input(z.object({ ideaId: z.string() })).query(async ({ ctx, input }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const result = await ctx.prisma.comment.findMany({
+      where: {
+        ideaId: input.ideaId,
+        active: true,
+        isContribution: true
+      },
+      orderBy: {
+        createdAt: 'desc'
+      },
+      include: {
+        idea: true,
+        user: {
+          include: {
+            details: true
           }
         }
+      }
+    });
+
+    if (isUc3m) {
+      result.forEach((contri) => {
+        contri.user.name = null;
+        contri.user.email = null;
+        if (contri.user.details) {
+          contri.user.details.firstLastName = null;
+          contri.user.details.secondLastName = null;
+          contri.user.details.firstName = null;
+        }
       });
-    }),
+    }
+
+    return result;
+  }),
 
   getCommentsIdea: protectedProcedure
     .input(z.object({ ideaId: z.string(), offset: z.number().optional(), take: z.number().optional() }))
-    .query(({ ctx, input }) => {
-      return ctx.prisma.$transaction([
+    .query(async ({ ctx, input }) => {
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+      const result = await ctx.prisma.$transaction([
         ctx.prisma.comment.findMany({
           where: {
             ideaId: input.ideaId,
@@ -98,9 +122,24 @@ export const commentRouter = createTRPCRouter({
           }
         })
       ]);
+
+      if (isUc3m) {
+        result[0].forEach((comm) => {
+          comm.user.name = null;
+          comm.user.email = null;
+          if (comm.user.details) {
+            comm.user.details.firstLastName = null;
+            comm.user.details.secondLastName = null;
+            comm.user.details.firstName = null;
+          }
+        });
+      }
+
+      return result;
     }),
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
-    return ctx.prisma.comment.findUniqueOrThrow({
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(async({ ctx, input }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const result = await ctx.prisma.comment.findUniqueOrThrow({
       where: {
         id: input.id
       },
@@ -117,6 +156,17 @@ export const commentRouter = createTRPCRouter({
         user: true
       }
     });
+
+    if(isUc3m) {
+      result.user.name = null;
+      result.user.email = null;
+      result.idea.authors.forEach((au)=> {
+        au.name = null;
+        au.email = null;
+      })
+    }
+
+    return result;
   }),
 
   getCommentsByType: protectedProcedure

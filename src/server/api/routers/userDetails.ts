@@ -1,9 +1,24 @@
+import { env } from '@/env.mjs';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const userDetailsRouter = createTRPCRouter({
-  get: protectedProcedure.input(z.object({ userId: z.string() })).query(({ ctx, input }) => {
-    return ctx.prisma.userDetails.findUnique({ where: { userId: input.userId } });
+  get: protectedProcedure.input(z.object({ userId: z.string() })).query(async({ ctx, input }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m'; 
+    const result = await ctx.prisma.userDetails.findUnique({ where: { userId: input.userId } });
+
+    if (result) {
+
+      if (isUc3m) {
+        result.firstName = null;
+        result.firstLastName = null;
+        result.secondLastName = null;
+      }
+    }
+
+    return result
+
+    
   }),
   update: protectedProcedure
     .input(

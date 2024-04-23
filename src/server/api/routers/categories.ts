@@ -1,3 +1,4 @@
+import { env } from '@/env.mjs';
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
@@ -13,9 +14,10 @@ export const categoryRouter = createTRPCRouter({
         })
         .optional()
     )
-    .query(({ ctx, input }) => {
+    .query(async ({ ctx, input }) => {
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       if (input?.idContest) {
-        return ctx.prisma.category.findMany({
+        const result = await ctx.prisma.category.findMany({
           where: {
             active: true,
             selectable: true,
@@ -35,8 +37,17 @@ export const categoryRouter = createTRPCRouter({
             contests: true
           }
         });
+        if (isUc3m) {
+          result.forEach((cat) => {
+            cat.users.forEach((u) => {
+              u.name = null;
+              u.email = null;
+            });
+          });
+        }
+        return result;
       } else if (input?.idRoom) {
-        return ctx.prisma.category.findMany({
+        const resultR = await ctx.prisma.category.findMany({
           where: {
             active: true,
             selectable: true,
@@ -56,8 +67,18 @@ export const categoryRouter = createTRPCRouter({
             contests: true
           }
         });
+
+        if (isUc3m) {
+          resultR.forEach((cat) => {
+            cat.users.forEach((u) => {
+              u.name = null;
+              u.email = null;
+            });
+          });
+        }
+        return resultR;
       } else {
-        return ctx.prisma.category.findMany({
+        const resultD = await ctx.prisma.category.findMany({
           where: {
             active: true,
             selectable: true,
@@ -72,6 +93,16 @@ export const categoryRouter = createTRPCRouter({
             contests: true
           }
         });
+
+        if (isUc3m) {
+          resultD.forEach((cat) => {
+            cat.users.forEach((u) => {
+              u.name = null;
+              u.email = null;
+            });
+          });
+        }
+        return resultD;
       }
     }),
   getAllAvailableForContests: protectedProcedure.query(({ ctx }) => {
@@ -87,11 +118,6 @@ export const categoryRouter = createTRPCRouter({
             roomExclusive: false
           }
         ]
-      },
-      include: {
-        ideas: true,
-        users: true,
-        contests: true
       }
     });
   }),
@@ -109,11 +135,6 @@ export const categoryRouter = createTRPCRouter({
             contestExclusive: false
           }
         ]
-      },
-      include: {
-        ideas: true,
-        users: true,
-        contests: true
       }
     });
   }),

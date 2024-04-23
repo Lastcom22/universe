@@ -30,7 +30,7 @@ const RankingWidget = ({ widget, settings }: { widget: { type: string; content: 
   const t = useTranslations('Home.ranking');
 
   const { data: user, isLoading: loadingUsers } = api.users.getUsersWithIdeas.useQuery();
-  const { data: ranking, isLoading: loadingranking } = api.ranking.getAll.useQuery();
+  const { data: ranking, isLoading: loadingranking } = api.ranking.getAllInView.useQuery();
 
   if (loadingUsers || loadingranking) {
     return <Loader />;
