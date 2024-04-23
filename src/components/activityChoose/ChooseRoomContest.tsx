@@ -77,13 +77,15 @@ const ChooseRoomContest = ({ settings, getLanguageId }: { settings: EdgeConfig }
     return null;
   }
 
+  console.log(contestData)
+
   return (
     <div className="w-full max-w-6xl max-sm:w-80 max-sm:max-w-none">
       <h2 className="mb-8">{t('choose')}</h2>
       {filteredContestData && filteredContestData.length === 1 && newDataRooms && newDataRooms.length === 1 && (
         <div className="grid grid-cols-3 gap-x-4 gap-y-12 max-sm:grid-cols-1">
           {filteredContestData.map((contest) => (
-            <ContestCardChoose cardChoose={true} key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />
+            <ContestCardChoose cardChoose={false} key={`contest-${contest.id}`} contest={contest} getLanguageId={getLanguageId} />
           ))}
           {newDataRooms.map((room) => (
             <RoomCardChoose cardChoose={true} key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />

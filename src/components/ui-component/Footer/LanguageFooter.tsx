@@ -16,7 +16,6 @@ const SelectedLanguageFooter = ()=>{
     const { data: user, isLoading: loadingUser } = api.users.me.useQuery();
 
     const [selectedLanguage, setSelectedLanguage] = useState<string>(user?.details?.language ?? langDefault);
-
     useEffect(() => {
       if (!loadingUser && user) {
         setSelectedLanguage(user.details?.language ?? langDefault);

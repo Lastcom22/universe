@@ -73,6 +73,7 @@ const CreateIdea = ({
   //settings
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+  const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
@@ -356,24 +357,26 @@ const CreateIdea = ({
                   ))}
                 </div>
               )}
+              {!isUc3m && (
+                <div className="mb-2 border-b">
+                  <AutocompleteWithTitle
+                    title={t('users.title')}
+                    id="authors-of-ideas"
+                    value={autoCompleteValueAuthor}
+                    onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                      setAutoCompleteValueAuthor(value as AutocompleteInput[]);
+                    }}
+                    multiple={true}
+                    onDelete={deleteAuthor}
+                    options={optionsAuthors}
+                    renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                    containerClassName=""
+                    subtitle={t('users.subtitle')}
+                    advice={advice}
+                  />
+                </div>
+              )}
 
-              <div className="mb-2 border-b">
-                <AutocompleteWithTitle
-                  title={t('users.title')}
-                  id="authors-of-ideas"
-                  value={autoCompleteValueAuthor}
-                  onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                    setAutoCompleteValueAuthor(value as AutocompleteInput[]);
-                  }}
-                  multiple={true}
-                  onDelete={deleteAuthor}
-                  options={optionsAuthors}
-                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-                  containerClassName=""
-                  subtitle={t('users.subtitle')}
-                  advice={advice}
-                />
-              </div>
               <div className="flex flex-1 flex-row items-end">
                 <Button
                   classButton="bg-white !text-black"

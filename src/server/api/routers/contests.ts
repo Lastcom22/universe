@@ -4,6 +4,7 @@ import { ContestVisibility, RoleName } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import { isFuture } from 'date-fns';
+import { env } from '@/env.mjs';
 
 const zDatesFilter = {
   startDate: z
@@ -52,7 +53,8 @@ export const contestRouter = createTRPCRouter({
           rooms: true
         }
       });
-      return ctx.prisma.contest
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+      const result = await ctx.prisma.contest
         .findMany({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
           orderBy: { startDate: 'desc' },
@@ -110,8 +112,28 @@ export const contestRouter = createTRPCRouter({
             return contestFilters.filter((cont) => cont.visibility === 'PUBLIC');
           }
         });
+
+      if (isUc3m) {
+        result.forEach((contest) => {
+          contest.ideas.forEach((idea) => {
+            idea.idea.createdBy.name = null;
+            idea.idea.createdBy.email = null;
+            idea.idea.authors.forEach((author) => {
+              author.name = null;
+              author.email = null;
+            });
+            idea.idea.lifeCycleHistoric.forEach((lifeCycleH) => {
+              lifeCycleH.user.name = null;
+              lifeCycleH.user.email = null;
+            });
+          });
+        });
+      }
+
+      return result;
     }),
   get: publicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const dataContest = await ctx.prisma.contest.findUniqueOrThrow({
       where: {
         id: input.id
@@ -120,6 +142,10 @@ export const contestRouter = createTRPCRouter({
         contestInfo: true,
         ideas: {
           where: {
+            idea: {
+              active: true,
+              state: 'PUBLISHED'
+            },
             OR: [
               { idea: { status: { hideIdeas: false } } },
               ...(ctx.session ? [{ idea: { authors: { some: { id: ctx.session?.user.id } } } }] : []) // Condición para el autor
@@ -177,6 +203,21 @@ export const contestRouter = createTRPCRouter({
           ideas: []
         };
       }
+    }
+
+    if (isUc3m) {
+      dataContest.ideas.forEach((idea) => {
+        idea.idea.createdBy.name = null;
+        idea.idea.createdBy.email = null;
+        idea.idea.lifeCycleHistoric.forEach((lifeH) => {
+          lifeH.user.name = null;
+          lifeH.user.email = null;
+        });
+        idea.idea.authors.forEach((author) => {
+          author.name = null;
+          author.email = null;
+        });
+      });
     }
 
     const countIdeas = await ctx.prisma.contest.findFirstOrThrow({
@@ -359,7 +400,7 @@ export const contestRouter = createTRPCRouter({
           if (notificationToStartContest) {
             const startDate = new Date(data.startDate);
             startDate.setDate(startDate.getDate() - notificationToStartContest?.timeDifference || 2);
-            if(isFuture(new Date(startDate))){
+            if (isFuture(new Date(startDate))) {
               await createNotification({
                 tx: tx,
                 notificationCodes: ['NoticePriorToStartContest'],

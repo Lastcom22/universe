@@ -1,3 +1,4 @@
+import { env } from '@/env.mjs';
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications';
 import { z } from 'zod';
@@ -89,10 +90,10 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
         id: z.string()
       })
     )
-    .query(({ ctx, input }) => {
+    .query(async({ ctx, input }) => {
       const { id } = input;
-
-      return ctx.prisma.similarityRelationship.findMany({
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+      const result = await ctx.prisma.similarityRelationship.findMany({
         where: {
           OR: [{ ideaAId: id }, { ideaBId: id }]
         },
@@ -187,6 +188,53 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
           }
         }
       });
+
+      if(isUc3m) {
+        result.forEach((idea)=> {
+          idea.ideaA.createdBy.name = null;
+          idea.ideaA.createdBy.email = null;
+          if(idea.ideaA.createdBy.details){
+            idea.ideaA.createdBy.details.firstLastName = null;
+            idea.ideaA.createdBy.details.secondLastName = null;
+            idea.ideaA.createdBy.details.firstName = null;
+          }
+          idea.ideaA.authors.forEach((au)=> {
+            au.email = null;
+            au.name = null;
+            if(au.details){
+              au.details.firstLastName = null;
+              au.details.firstName = null;
+              au.details.secondLastName = null;
+            }
+          });
+          idea.ideaA.lifeCycleHistoric.forEach((lifeH)=> {
+            lifeH.user.name = null;
+            lifeH.user.email = null;
+          });
+
+          idea.ideaB.createdBy.name = null;
+          idea.ideaB.createdBy.email = null;
+          if(idea.ideaB.createdBy.details){
+            idea.ideaB.createdBy.details.firstLastName = null;
+            idea.ideaB.createdBy.details.secondLastName = null;
+            idea.ideaB.createdBy.details.firstName = null;
+          }
+          idea.ideaB.authors.forEach((au)=> {
+            au.email = null;
+            au.name = null;
+            if(au.details){
+              au.details.firstLastName = null;
+              au.details.firstName = null;
+              au.details.secondLastName = null;
+            }
+          });
+          idea.ideaB.lifeCycleHistoric.forEach((lifeH)=> {
+            lifeH.user.name = null;
+            lifeH.user.email = null;
+          });
+        })
+      }
+      return result
     }),
   delete: protectedProcedure.input(z.object({ id: z.string() })).mutation(({ ctx, input }) => {
     return ctx.prisma.similarityRelationship.delete({ where: { id: input.id } });

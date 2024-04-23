@@ -3,6 +3,7 @@ import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications';
+import { env } from '@/env.mjs';
 
 export const ideaToUserRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -13,8 +14,9 @@ export const ideaToUserRouter = createTRPCRouter({
       }
     });
   }),
-  get: protectedProcedure.input(z.object({ userId: z.string(), ideaId: z.string() })).query(({ ctx, input }) => {
-    return ctx.prisma.ideaToUser.findUnique({
+  get: protectedProcedure.input(z.object({ userId: z.string(), ideaId: z.string() })).query(async({ ctx, input }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const result = await ctx.prisma.ideaToUser.findUnique({
       where: {
         userId_ideaId: {
           ideaId: input.ideaId,
@@ -26,6 +28,14 @@ export const ideaToUserRouter = createTRPCRouter({
         user: true
       }
     });
+
+    if(isUc3m && result) {
+      result.user.name = null;
+      result.user.email = null;
+    }
+
+    return result;
+
   }),
   addVote: protectedProcedure
     .input(
