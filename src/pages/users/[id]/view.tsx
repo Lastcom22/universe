@@ -7,11 +7,11 @@ import ViewUser, { type FullUser } from '@/components/user/ViewUser';
 import { prisma } from '@/server/db';
 import { RoleName } from '@prisma/client';
 import { getServerAuthSession } from '@/server/auth';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 
- function Page({setting, user }: {setting: EdgeConfig, user: FullUser }) {
+function Page({ setting, user }: { setting: EdgeConfig; user: FullUser }) {
   return <ViewUser user={user} setting={setting} />;
 }
 
@@ -25,7 +25,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const userSession = await getServerAuthSession(context);
 
@@ -41,7 +41,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const userAdmin = (userData?.role?.name === RoleName.ADMIN);
+  const userAdmin = userData?.role?.name === RoleName.ADMIN;
 
   const user = await prisma.user.findFirst({
     where: {
@@ -91,20 +91,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                     ]
                   },
                   {
-                    OR: [
-                      { roomId: null },
-                      { Room: { secret: false } }
-                    ]
+                    OR: [{ roomId: null }, { Room: { secret: false } }]
                   },
                   {
-                    OR: [
-                      { status: { hideIdeas: false } }, 
-                      ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])
-                    ]
+                    OR: [{ status: { hideIdeas: false } }, ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])]
                   }
                 ]
-              }
-          )
+              })
         },
         include: {
           ideaToContest: {
@@ -156,20 +149,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                       ]
                     },
                     {
-                      OR: [
-                        { roomId: null },
-                        { Room: { secret: false } }
-                      ]
+                      OR: [{ roomId: null }, { Room: { secret: false } }]
                     },
                     {
-                      OR: [
-                        { status: { hideIdeas: false } }, 
-                        ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])
-                      ]
+                      OR: [{ status: { hideIdeas: false } }, ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])]
                     }
                   ]
-                }
-            )
+                })
           }
         },
         include: {
@@ -243,13 +229,23 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+  const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+
   return {
     props: {
       messages,
       setting,
       user: {
         ...user,
-        valueExtraFields: user.valueExtraFields.map((ex)=> ({
+        name: isUc3m ? null : user.name,
+        email: isUc3m ? null : user.email,
+        details: {
+          ...user.details,
+          firstName: isUc3m ? null : user.details?.firstName,
+          secondLastName: isUc3m ? null : user.details?.secondLastName,
+          firstLastName: isUc3m ? null : user.details?.firstLastName
+        },
+        valueExtraFields: user.valueExtraFields.map((ex) => ({
           ...ex,
           createdAt: ex.createdAt.getTime(),
           updatedAt: ex.updatedAt.getTime(),
@@ -275,21 +271,23 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         updatedAt: user.updatedAt.getTime(),
         emailVerified: user.emailVerified?.getTime() ?? null,
         passwordUpdatedAt: user.passwordUpdatedAt?.getTime() ?? null,
-        rooms: user.rooms.map((r)=> ({
-         ...r,
-         createdAt: r.createdAt.getTime(),
-         users: r.users.map((u)=> ({
-          ...u,
-          emailVerified: u.emailVerified?.getTime() ?? null,
-          passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null,
-          createdAt: u.createdAt.getTime(),
-          updatedAt: u.updatedAt.getTime()
-         })),
-         ideas: r.ideas.map((i)=> ({
-          ...i,
-          createdAt: i.createdAt.getTime(),
-          updatedAt: i.updatedAt.getTime()
-         }))
+        rooms: user.rooms.map((r) => ({
+          ...r,
+          createdAt: r.createdAt.getTime(),
+          users: r.users.map((u) => ({
+            ...u,
+            name: isUc3m ? null : u.name,
+            email: isUc3m ? null : u.email,
+            emailVerified: u.emailVerified?.getTime() ?? null,
+            passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null,
+            createdAt: u.createdAt.getTime(),
+            updatedAt: u.updatedAt.getTime()
+          })),
+          ideas: r.ideas.map((i) => ({
+            ...i,
+            createdAt: i.createdAt.getTime(),
+            updatedAt: i.updatedAt.getTime()
+          }))
         })),
         subscriptions: user.subscriptions.map((s) => ({
           ...s,
@@ -302,6 +300,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             },
             authors: s.idea.authors.map((a) => ({
               ...a,
+              name: isUc3m ? null : a.name,
+              email: isUc3m ? null : a.email,
               emailVerified: a.emailVerified?.getTime() ?? null,
               createdAt: a.createdAt.getTime(),
               updatedAt: a.updatedAt.getTime()
@@ -311,6 +311,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             })),
             createdBy: {
               ...s.idea.createdBy,
+              name: isUc3m ? null : s.idea.createdBy.name,
+              email: isUc3m ? null : s.idea.createdBy.email,
+              details: {
+                ...s.idea.createdBy.details,
+                firstName: isUc3m ? null : s.idea.createdBy.details?.firstName,
+                secondLastName: isUc3m ? null : s.idea.createdBy.details?.secondLastName,
+                firstLastName: isUc3m ? null : s.idea.createdBy.details?.firstLastName
+              },
               emailVerified: s.idea.createdBy.emailVerified?.getTime() ?? null,
               passwordUpdatedAt: s.idea.createdBy.passwordUpdatedAt?.getTime() ?? null,
               createdAt: s.idea.createdBy.createdAt.getTime(),
@@ -341,12 +349,20 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             ideas: f.follower.ideas.map((idea) => ({
               ...idea,
               createdAt: idea.createdAt.getTime(),
-              updatedAt: idea.updatedAt.getTime(),
+              updatedAt: idea.updatedAt.getTime()
             })),
             createdAt: f.follower.createdAt.getTime(),
             updatedAt: f.follower.updatedAt.getTime(),
+            name: isUc3m ? null : f.follower.name,
+            email: isUc3m ? null : f.follower.email,
+            details: {
+              ...f.follower.details,
+              firstName: isUc3m ? null : f.follower.details?.firstName,
+              secondLastName: isUc3m ? null : f.follower.details?.secondLastName,
+              firstLastName: isUc3m ? null : f.follower.details?.firstLastName
+            },
             emailVerified: f.follower.emailVerified?.getTime() ?? null,
-            passwordUpdatedAt: f.follower.passwordUpdatedAt?.getTime() ?? null,
+            passwordUpdatedAt: f.follower.passwordUpdatedAt?.getTime() ?? null
           }
         })),
         following: user.following.map((f) => ({
@@ -358,10 +374,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               createdAt: idea.createdAt.getTime(),
               updatedAt: idea.updatedAt.getTime()
             })),
+            name: isUc3m ? null : f.following.name,
+            email: isUc3m ? null : f.following.email,
+            details: {
+              ...f.following.details,
+              firstName: isUc3m ? null : f.following.details?.firstName,
+              secondLastName: isUc3m ? null : f.following.details?.secondLastName,
+              firstLastName: isUc3m ? null : f.following.details?.firstLastName
+            },
             createdAt: f.following.createdAt.getTime(),
             updatedAt: f.following.updatedAt.getTime(),
             emailVerified: f.following.emailVerified?.getTime() ?? null,
-            passwordUpdatedAt: f.following.passwordUpdatedAt?.getTime() ?? null,
+            passwordUpdatedAt: f.following.passwordUpdatedAt?.getTime() ?? null
           }
         })),
         Comment: user.Comment.map((com) => ({
@@ -369,6 +393,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: com.createdAt.getTime(),
           user: {
             ...com.user,
+            name: isUc3m ? null : com.user.name,
+            email: isUc3m ? null : com.user.email,
+            details: {
+              ...com.user.details,
+              firstName: isUc3m ? null : com.user.details?.firstName,
+              secondLastName: isUc3m ? null : com.user.details?.secondLastName,
+              firstLastName: isUc3m ? null : com.user.details?.firstLastName
+            },
             emailVerified: com.user.emailVerified?.getTime() ?? null,
             passwordUpdatedAt: com.user.passwordUpdatedAt?.getTime() ?? null,
             createdAt: com.user.createdAt.getTime(),
@@ -397,6 +429,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           },
           authors: idea.authors.map((a) => ({
             ...a,
+            name: isUc3m ? null : a.name,
+            email: isUc3m ? null : a.email,
             emailVerified: a.emailVerified?.getTime() ?? null,
             passwordUpdatedAt: a.passwordUpdatedAt?.getTime() ?? null,
             createdAt: a.createdAt.getTime(),
@@ -408,6 +442,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: idea.createdAt.getTime(),
           createdBy: {
             ...idea.createdBy,
+            name: isUc3m ? null : idea.createdBy.name,
+            email: isUc3m ? null : idea.createdBy.email,
+            details: {
+             ...idea.createdBy.details,
+             firstName: isUc3m ? null : idea.createdBy.details?.firstName,
+             secondLastName: isUc3m ? null : idea.createdBy.details?.secondLastName,
+             firstLastName: isUc3m ? null : idea.createdBy.details?.firstLastName
+            },
             emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
             passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null,
             createdAt: idea.createdBy.createdAt.getTime(),

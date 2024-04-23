@@ -6,6 +6,7 @@ import Layout from '@/layout';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import { prisma } from '@/server/db';
 
 function Page({ setting }: { setting: EdgeConfig }) {
   return <DetailIdea setting={setting} />;
@@ -37,6 +38,25 @@ export default Page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
+  const idIdea = context.query.id as string;
+
+  const idea = await prisma.idea.findFirst({
+    where: {
+      id: idIdea,
+      active: true
+    }
+  });
+
+  if (!idea) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
+
   return {
     props: {
       messages,

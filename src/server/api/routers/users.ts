@@ -6,6 +6,8 @@ import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import { comparePasswords, generateSalt, hashPassword } from '@/utils/passwordHash/passwordUtils';
 import { generateUniqueToken } from '@/utils/tokens/generateUniqueToken';
+import { env } from '@/env.mjs';
+import cleanUserData from '@/utils/cleanUserData';
 
 const zRelatedFilter = {
   some: z
@@ -25,8 +27,9 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
-  getByIdeas: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.$transaction([
+  getByIdeas: publicProcedure.query(async({ ctx }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const result = await ctx.prisma.$transaction([
       ctx.prisma.user.findMany({
         where: {
           createdByIdea: {
@@ -48,6 +51,21 @@ export const usersRouter = createTRPCRouter({
         }
       })
     ]);
+
+    if(isUc3m) {
+      result[0].forEach((user)=> {
+        user.name = null;
+        user.email = null;
+        if( user.details ) {
+          user.details.firstLastName = null;
+          user.details.secondLastName = null;
+          user.details.firstName = null;
+        }
+       
+      })
+    }
+
+    return result;
   }),
 
   getAll: publicProcedure
@@ -148,8 +166,9 @@ export const usersRouter = createTRPCRouter({
         })
         .optional()
     )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.$transaction([
+    .query(async({ ctx, input }) => {
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m'
+      const results = await ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
@@ -160,23 +179,39 @@ export const usersRouter = createTRPCRouter({
               include: {
                 cities: {
                   include: {
-                    Countries: true
-                  }
-                }
-              }
+                    Countries: true, 
+                  },
+                },
+              },
             },
             ideas: {
               where: {
-                active: true
-              }
-            }
-          }
+                active: true,
+              },
+            },
+          },
         }),
-        ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } })
+        ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } }),
       ]);
+
+      if(isUc3m) {
+        results[0].forEach((user) => {
+          user.name = null;
+          user.email = null;
+          if (user.details) {
+            user.details.firstName = null;
+            user.details.secondLastName = null;
+            user.details.firstLastName = null;
+          }
+        });
+      }
+     
+      return results;
     }),
-  me: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.user.findFirst({
+  me: publicProcedure.query(async({ ctx }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+
+    const result = await ctx.prisma.user.findFirst({
       where: {
         id: ctx.session?.user.id
       },
@@ -196,6 +231,14 @@ export const usersRouter = createTRPCRouter({
         }
       }
     });
+
+    let user = result; 
+
+    if (isUc3m && result) { 
+      user = cleanUserData(result);
+    }
+    
+    return user;
   }),
 
   checkUserNameAvailability: publicProcedure
@@ -554,8 +597,9 @@ export const usersRouter = createTRPCRouter({
       return updatedUser;
     }),
 
-  get: publicProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
-    return ctx.prisma.user.findUniqueOrThrow({
+  get: publicProcedure.input(z.object({ id: z.string() })).query(async({ ctx, input }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const result = await ctx.prisma.user.findUniqueOrThrow({
       where: {
         id: input.id
       },
@@ -634,8 +678,40 @@ export const usersRouter = createTRPCRouter({
         }
       }
     });
+    if(isUc3m) {
+      result.name = null;
+      result.email = null;
+      if(result.details){
+        result.details.firstName = null;
+        result.details.firstLastName = null;
+        result.details.secondLastName = null;
+      }
+      result.subscriptions.forEach((r)=> {
+       r.idea.createdBy.name = null;
+       r.idea.createdBy.email = null;
+       r.idea.comments.forEach((c)=> {
+        c.user.name = null;
+        c.user.email = null;
+       });
+       r.idea.authors.forEach((a)=> {
+        a.name = null;
+        a.email = null;
+       });
+      });
+      result.ideas.forEach((i)=> {
+        i.createdBy.name = null;
+        i.createdBy.email = null;
+        i.authors.forEach((author)=> {
+          author.name = null;
+          author.email = null;
+        })
+      })
+    }
+
+    return result;
   }),
   getUsersWithIdeas: publicProcedure.query(async ({ ctx }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const usersWithIdeas = await ctx.prisma.user.findMany({
       where: {
         ideas: {
@@ -660,6 +736,18 @@ export const usersRouter = createTRPCRouter({
         }
       }
     });
+
+    if(isUc3m) {
+      usersWithIdeas.forEach((us)=> {
+        us.name = null;
+        us.email = null;
+        if(us.details) {
+          us.details.firstLastName = null;
+          us.details.secondLastName = null;
+          us.details.firstName = null;
+        }
+      })
+    }
 
     return usersWithIdeas;
   }),

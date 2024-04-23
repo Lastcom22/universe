@@ -9,8 +9,9 @@ import CreateNotificationRepsol from '@/utils/notifications/createNotificationRe
 import { env } from '@/env.mjs';
 
 export const ideasRouter = createTRPCRouter({
-  getAllMap: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.idea.findMany({
+  getAllMap: publicProcedure.query(async ({ ctx }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const result = await ctx.prisma.idea.findMany({
       where: {
         active: true,
         state: 'PUBLISHED'
@@ -27,6 +28,18 @@ export const ideasRouter = createTRPCRouter({
         }
       }
     });
+    if (isUc3m) {
+      result.forEach((idea) => {
+        idea.createdBy.name = null;
+        idea.createdBy.email = null;
+        if (idea.createdBy.details) {
+          idea.createdBy.details.firstLastName = null;
+          idea.createdBy.details.firstName = null;
+          idea.createdBy.details.secondLastName = null;
+        }
+      });
+    }
+    return result;
   }),
 
   getAll: publicProcedure
@@ -172,36 +185,40 @@ export const ideasRouter = createTRPCRouter({
           contests: true
         }
       });
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
-      return ctx.prisma.$transaction([
+      const results = await ctx.prisma.$transaction([
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
           orderBy: input?.sort ?? undefined,
-          where:
-            {
-              AND: [
-                ...(input?.filters ? [input?.filters] : []),
-                { active: true, state: 'PUBLISHED' },
-                {
-                  OR: [{ roomId: null }, { Room: { secret: false } }]
-                },
-                ...(!userAdmin
-                  ? [
-                      {
-                        OR: [
-                          { ideaToContest: { every: { contest: { privateIdeation: false } } } },
-                          ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
-                          { ideaToContest: { some: { contestId: { in: userData?.contests.map((contest) => contest.id) } } } }
-                        ]
-                      },
-                      {
-                        OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
-                      }
-                    ]
-                  : [])
-              ]
-            } ?? undefined,
+          where: {
+            AND: [
+              ...(input?.filters ? [input?.filters] : []),
+              { active: true, state: 'PUBLISHED' },
+              {
+                OR: [{ roomId: null }, { Room: { secret: false } }]
+              },
+              ...(!userAdmin
+                ? [
+                    {
+                      OR: [
+                        { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+                        ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
+                        {
+                          ideaToContest: {
+                            some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
+                    }
+                  ]
+                : [])
+            ]
+          },
           include: {
             category: true,
             attachments: true,
@@ -302,32 +319,74 @@ export const ideasRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.idea.count({
-          where:
-            {
-              AND: [
-                ...(input?.filters ? [input?.filters] : []),
-                { active: true, state: 'PUBLISHED' },
-                {
-                  OR: [{ roomId: null }, { Room: { secret: false } }]
-                },
-                ...(!userAdmin
-                  ? [
-                      {
-                        OR: [
-                          { ideaToContest: { every: { contest: { privateIdeation: false } } } },
-                          ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
-                          { ideaToContest: { some: { contestId: { in: userData?.contests.map((contest) => contest.id) } } } }
-                        ]
-                      },
-                      {
-                        OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
-                      }
-                    ]
-                  : [])
-              ]
-            } ?? undefined
+          where: {
+            AND: [
+              ...(input?.filters ? [input?.filters] : []),
+              { active: true, state: 'PUBLISHED' },
+              {
+                OR: [{ roomId: null }, { Room: { secret: false } }]
+              },
+              ...(!userAdmin
+                ? [
+                    {
+                      OR: [
+                        { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+                        ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
+                        {
+                          ideaToContest: {
+                            some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
+                    }
+                  ]
+                : [])
+            ]
+          }
         })
       ]);
+
+      if (isUc3m) {
+        results[0].forEach((result) => {
+          result.createdBy.name = null;
+          result.createdBy.email = null;
+          if (result.createdBy?.details) {
+            result.createdBy.details.firstName = null;
+            result.createdBy.details.secondLastName = null;
+            result.createdBy.details.firstLastName = null;
+          }
+          result.authors.forEach((author) => {
+            author.name = null;
+            author.email = null;
+            if (author.details) {
+              author.details.firstName = null;
+              author.details.firstLastName = null;
+              author.details.secondLastName = null;
+            }
+          });
+          result.comments.forEach((comment) => {
+            comment.user.name = null;
+            comment.user.email = null;
+          });
+          result.revisions.forEach((r) => {
+            r.user.name = null;
+            r.user.email = null;
+          });
+          result.CategoryHistoric.forEach((hc) => {
+            hc.user.name = null;
+            hc.user.email = null;
+          });
+          result.lifeCycleHistoric.forEach((l) => {
+            l.user.name = null;
+            l.user.email = null;
+          });
+        });
+      }
+
+      return results;
     }),
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
@@ -486,9 +545,10 @@ export const ideasRouter = createTRPCRouter({
 
       return rangeIdeasOutActivity;
     }),
-  get: publicProcedure.input(z.object({ id: z.string().optional() })).query(({ ctx, input }) => {
+  get: publicProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
-    return ctx.prisma.idea.findUniqueOrThrow({
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const result = await ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
       },
@@ -595,6 +655,56 @@ export const ideasRouter = createTRPCRouter({
         }
       }
     });
+
+    if (isUc3m) {
+      result.createdBy.name = null;
+      result.createdBy.email = null;
+      if (result.createdBy.details) {
+        result.createdBy.details.firstLastName = null;
+        result.createdBy.details.secondLastName = null;
+        result.createdBy.details.firstName = null;
+      }
+      result.authors.forEach((author) => {
+        author.name = null;
+        author.email = null;
+        if (author.details) {
+          author.details.firstName = null;
+          author.details.secondLastName = null;
+          author.details.firstLastName = null;
+        }
+      });
+      result.CategoryHistoric.forEach((c) => {
+        c.user.name = null;
+        c.user.email = null;
+      });
+      result.lifeCycleHistoric.forEach((s) => {
+        s.user.name = null;
+        s.user.email = null;
+        if (s.user.details) {
+          s.user.details.firstName = null;
+          s.user.details.secondLastName = null;
+          s.user.details.firstLastName = null;
+        }
+      });
+      result.revisions.forEach((r) => {
+        r.user.name = null;
+        r.user.email = null;
+      });
+      result.comments.forEach((c) => {
+        c.user.name = null;
+        c.user.email = null;
+      });
+      result.contributor.forEach((c) => {
+        c.name = null;
+        c.email = null;
+        if (c.details) {
+          c.details.firstName = null;
+          c.details.secondLastName = null;
+          c.details.firstLastName = null;
+        }
+      });
+    }
+    return result;
   }),
 
   getIdeasWithContributor: protectedProcedure
@@ -1180,7 +1290,7 @@ export const ideasRouter = createTRPCRouter({
           await CreateNotificationRepsol({
             tx,
             idea: oldIdea,
-            newIdeaInfo: {title: input.title, description: input.description},
+            newIdeaInfo: { title: input.title, description: input.description },
             users: UserExperts,
             codeNotification: 'ExpandInformationToExpert'
           });

@@ -191,7 +191,6 @@ const IdeaDetail = ({
               <Link href={`/contests/${constet?.id ?? ''}/view`}>
                 {constet && (
                   <span className="text-secondary">
-                    {' '}
                     {constet?.contestInfo.find((x) => x.languageId === langId)?.title ?? constet?.contestInfo[0]?.title ?? ''}
                   </span>
                 )}

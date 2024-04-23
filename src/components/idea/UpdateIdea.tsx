@@ -83,6 +83,7 @@ const UpdateIdea = ({
   //settings
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+  const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
   const { data: categoryData } = api.category.getAll.useQuery({
     idContest: idea.ideaToContest[0]?.contestId,
@@ -542,24 +543,26 @@ const UpdateIdea = ({
                   );
                 })}
               </div>
+              {!isUc3m && (
+                <div className="mb-2 border-b">
+                  <AutocompleteWithTitle
+                    title={t('users.title')}
+                    id="authors-of-ideas"
+                    value={autoCompleteValueAuthor}
+                    onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
+                      addAuthor(value ?? []);
+                    }}
+                    multiple={true}
+                    onDelete={deleteAuthor}
+                    options={arrayAuthors}
+                    renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                    containerClassName=""
+                    subtitle={t('users.subtitle')}
+                    advice={advice}
+                  />
+                </div>
+              )}
 
-              <div className="mb-2 border-b">
-                <AutocompleteWithTitle
-                  title={t('users.title')}
-                  id="authors-of-ideas"
-                  value={autoCompleteValueAuthor}
-                  onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
-                    addAuthor(value ?? []);
-                  }}
-                  multiple={true}
-                  onDelete={deleteAuthor}
-                  options={arrayAuthors}
-                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-                  containerClassName=""
-                  subtitle={t('users.subtitle')}
-                  advice={advice}
-                />
-              </div>
               <div className="flex flex-1 flex-row items-end max-sm:gap-3">
                 <Button
                   classButton="bg-white !text-black"
