@@ -283,6 +283,7 @@ const UpdateIdea = ({
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((author) => author.id),
           image: imageUrl,
+          active: extraParams.state === 'DRAFT' ? false : true,
           attachments: processedFiles,
           idUserContribution: idUserContribution ?? undefined,
           contributionId: contributionId ?? undefined,

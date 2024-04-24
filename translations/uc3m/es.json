@@ -19,6 +19,7 @@
       "InvalidUserName": "Nombre de usuario invalido",
       "userNotFound": "Usuario no encontrado",
       "notmatchPassword": "La contraseña o el correo electrónico no coinciden",
+      "userIsSSO": "El correo ha sido registrado mediante un SSO",
       "title": "Iniciar sesion",
       "google": "Iniciar sesión con Google",
       "azure": "Iniciar sesión con Azure",
@@ -1248,6 +1249,7 @@
     "Contest": {
       "withoutContestActive": "Actualmente, no hay retos activos.",
       "contest": "Retos",
+      "viewAllIdeas": "Ver todas las ideas",
       "newLanguage": {
         "title": "Selecciona el idioma a añadir",
         "description": "El idioma seleccionado será añadido al reto"
@@ -1258,6 +1260,7 @@
       "create_contest": "Crear un reto",
       "modalDelete": {
         "messageDialog": "¿Estás seguro de eliminar la imagen?",
+        "messageDeleteContest": "¿Estás seguro de eliminar el reto?",
         "textButton": "Confirmar"
       },
       "FormatRelativeDate": {
@@ -1527,6 +1530,10 @@
       "lastest-ideas": "Lo sentimos, no hay resultados para tu búsqueda",
       "room_member_added": "Se ha añadido un miembro",
       "room_left": "Has abandonado la sala",
+      "modalDelete": {
+        "messageDialog": "¿Estás seguro de eliminar la sala?",
+        "textButton": "Confirmar"
+      },
       "sidebar": {
         "ideas": "Ideas",
         "users": "Miembros",
@@ -2156,6 +2163,7 @@
       "updatedAt": "Última modificación",
       "createdAt": "Fecha de creación",
       "edit": "Editar",
+      "confirm": "Confirmar",
       "dialogTitle": "¿Estás seguro de realizar esta acción?",
       "save": "Guardar cambios",
       "block": "Bloquear",

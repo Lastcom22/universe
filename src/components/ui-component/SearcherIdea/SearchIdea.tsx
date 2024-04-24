@@ -74,7 +74,6 @@ function ideaContainsText(text: string) {
   const lowerText = text.toLowerCase();
 
   return (idea: IdeaProps) => {
-
     return idea?.title?.toLowerCase().includes(lowerText) || idea?.description?.toLowerCase().includes(lowerText);
   };
 }
@@ -159,11 +158,13 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
     filterChangeCallback({ AND: filters.filter((item) => (Array.isArray(item) ? item.length : true)) });
   }, [filters, filterChangeCallback]);
 
+  const contestsIdFilter = router.query.contestid as string | undefined;
+
   return (
     <>
       {!expert && (
         <div>
-          <FilterComponent filter={appliedFilters} setFilter={handleFilterChange} settings={settings} />
+          <FilterComponent filter={appliedFilters} contestFilter={contestsIdFilter} setFilter={handleFilterChange} settings={settings} />
         </div>
       )}
       <div>

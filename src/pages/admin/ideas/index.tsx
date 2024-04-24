@@ -269,7 +269,6 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
           initialState={initialState}
           pagination
           checkboxSelection
-          rowCount={ideas.length}
           onRowSelectionModelChange={handleGetSelectedIds}
           componentsProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
@@ -319,7 +318,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const ideas = await prisma.idea.findMany({
     where: {
-      active: true
+      active: true,
+      state: 'PUBLISHED'
     },
     orderBy: {
       createdAt: 'desc'

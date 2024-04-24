@@ -230,6 +230,7 @@ const CreateIdea = ({
           contestId: contestId,
           description: description,
           title: title,
+          active: extraParams.state === 'DRAFT' ? false : true,
           languageId: languageId,
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((x) => x.id),

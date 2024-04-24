@@ -12,7 +12,7 @@ import withNotification, { type WithNotificationProps } from '@/hof/withNotifica
 import type { RoomProps } from '@/components/room/ViewRoom';
 import NameWithInitial from '@/components/ui-component/NameWithInitial';
 import AutocompleteWithTitle, { type AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
-import { type SyntheticEvent, useCallback, useMemo, useState } from 'react';
+import { type SyntheticEvent, useCallback, useMemo, useState, useRef } from 'react';
 import { api } from '@/utils/api';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
@@ -21,6 +21,7 @@ import { type WithLanguageProps } from '@/hof/withLanguage';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
+import ModalConfirmationDelete from '../ModalConfirmationDelete';
 
 const RoomSideBar = ({
   room,
@@ -47,8 +48,11 @@ const RoomSideBar = ({
 
   const [autoCompleteValueParticipants, setAutoCompleteValueParticipants] = useState<AutocompleteInput[]>([]);
   const [loading, setLoading] = useState(false);
+  const dialogRef = useRef();
 
   const language = getLanguageId();
+  const [open, setOpen] = useState(false);
+
 
   const isAllowed = checkPermission('create_room');
 
@@ -62,6 +66,11 @@ const RoomSideBar = ({
       query: { roomId: room.id }
     });
   };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
 
   const optionsParticipants = useMemo(() => {
     return (
@@ -93,9 +102,9 @@ const RoomSideBar = ({
       .finally(() => setLoading(false));
   };
 
-  const doDelete = (id: string) => {
+  const doDelete = () => {
     deleteMutation
-      .mutateAsync({ id: id })
+      .mutateAsync({ id: room.id })
       .then(() => {
         void router.push({
           pathname: '/rooms',
@@ -133,6 +142,14 @@ const RoomSideBar = ({
   return (
     <>
       <div className="flex w-1/4 flex-col rounded pb-8 pt-5 max-sm:w-full">
+      <ModalConfirmationDelete
+            ref={dialogRef}
+            open={open}
+            closeModal={handleClose}
+            onConfirm={doDelete}
+            messageDialog={t('modalDelete.messageDialog')}
+            textButton={t('modalDelete.textButton')}
+          />
         <div className={`mb-7 flex justify-end  ${!isAllowed ? 'mt-6 pt-4' : ''}`}>
           {isAllowed && (
             <>
@@ -153,7 +170,7 @@ const RoomSideBar = ({
                 ideaViewClass
                 icon={faTrash as IconProp}
                 active={false}
-                onClick={() => doDelete(room.id)}
+                onClick={() => setOpen(true)}
               />
             </>
           )}

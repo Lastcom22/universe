@@ -23,7 +23,8 @@ export const roomRouter = createTRPCRouter({
             roomInfo: true,
             ideas: {
               where: {
-                active: true
+                active: true,
+                state: 'PUBLISHED'
               },
               include: {
                 authors: true,
@@ -242,6 +243,7 @@ export const roomRouter = createTRPCRouter({
         ideas: {
           where: {
             active: true,
+            state: 'PUBLISHED',
             OR: [
               { status: { hideIdeas: false } }, 
               ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])

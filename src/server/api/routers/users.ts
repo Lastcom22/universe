@@ -170,7 +170,7 @@ export const usersRouter = createTRPCRouter({
       const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m'
       const results = await ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
-          take: input?.take ?? 100,
+          take: input?.take ?? 10000,
           skip: input?.skip ?? 0,
           orderBy: input?.sort ?? undefined,
           where: { ...input?.where, confirmed: true },
@@ -763,6 +763,7 @@ export const usersRouter = createTRPCRouter({
     )
     .query(async ({ ctx, input }) => {
       const userWithIdea = await ctx.prisma.user.findMany({
+        take: 10,
         where: {
           ideas: {
             some: {
@@ -833,6 +834,7 @@ export const usersRouter = createTRPCRouter({
     )
     .query(async ({ ctx, input }) => {
       const userWithIdea = await ctx.prisma.user.findMany({
+        take: 10,
         where: {
           ideas: {
             some: {
@@ -883,6 +885,7 @@ export const usersRouter = createTRPCRouter({
     )
     .query(async ({ ctx, input }) => {
       const userToKarma = await ctx.prisma.user.findMany({
+        take: 10,
         where: {
           karmaHistoric: {
             some: {

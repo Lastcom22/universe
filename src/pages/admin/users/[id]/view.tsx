@@ -25,6 +25,7 @@ import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import Link from 'next/link';
 
 const AdminViewUser = ({
   user,
@@ -230,6 +231,11 @@ const AdminViewUser = ({
         <Button className="border border-solid border-blue-500" onClick={() => doAnonymize()}>
           {t('anonymize')}
         </Button>
+        {!user.confirmed && (
+          <Link href={activationLink} target='_blank'>
+            <Button className="border border-solid border-blue-500">{t('confirm')}</Button>
+          </Link>
+        )}
         <Button
           className="border border-solid border-blue-500"
           onClick={() => {
@@ -286,7 +292,7 @@ const AdminViewUser = ({
             setData={(val: string) => setData((prev) => ({ ...prev, details: { ...prev.details, secondLastName: val } }))}
           />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'} label={'activation_link'} value={!user.emailVerified ? activationLink : t('verified')} />
+          <TextEntry namespace={'AdminUsers'} label={'activation_link'} value={!user.confirmed ? activationLink : t('verified')} />
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'email'} value={user.email} />
           <hr className=" " />
@@ -296,9 +302,17 @@ const AdminViewUser = ({
           <hr className=" " />
           <TextEntry namespace={'AdminUsers'} label={'comments'} value={user.Comment.length} />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'} label={'createdAt'} value={DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1])} />
+          <TextEntry
+            namespace={'AdminUsers'}
+            label={'createdAt'}
+            value={DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1])}
+          />
           <hr className=" " />
-          <TextEntry namespace={'AdminUsers'} label={'updatedAt'} value={DateTimeFormat(new Date(user.updatedAt as unknown as number), langUser[1])} />
+          <TextEntry
+            namespace={'AdminUsers'}
+            label={'updatedAt'}
+            value={DateTimeFormat(new Date(user.updatedAt as unknown as number), langUser[1])}
+          />
           {(roleExpert === 'ADMIN' || roleExpert === 'EXPERT' || roleExpert === 'BACKOFFICE') && (
             <>
               <AutocompleteWithTitle
@@ -382,7 +396,7 @@ export default app;
 
 app.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='users' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="users" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

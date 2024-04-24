@@ -26,6 +26,7 @@ type IdeaWhereInput = Prisma.IdeaWhereInput;
 type ChildComponentProps = {
   filter: IdeaWhereInput[];
   settings: EdgeConfig;
+  contestFilter?: string;
   setFilter: (newFilters: IdeaWhereInput) => void;
 };
 
@@ -33,7 +34,7 @@ type FilterState = {
   [languageName: string]: string[];
 };
 
-function FilterComponent({ setFilter, settings }: ChildComponentProps) {
+function FilterComponent({ setFilter, settings, contestFilter }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
   //settings
@@ -231,6 +232,12 @@ function FilterComponent({ setFilter, settings }: ChildComponentProps) {
       setActiveFilters(updatedFilters);
     }
   };
+
+  useEffect(() => {
+    if (contestFilter) {
+      handleFilterClick(contestFilter, 'contest');
+    }
+  }, [contestFilter]);
 
   if (loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
     return <Loader />;

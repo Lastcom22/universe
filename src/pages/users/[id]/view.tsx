@@ -74,7 +74,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       HistoricVoted: true,
       ideas: {
         where: {
-          active: true,
+          OR: [
+            {
+              active: true
+            },
+            {
+              state: 'DRAFT'
+            }
+          ],
           ...(userAdmin
             ? {}
             : {
@@ -445,10 +452,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             name: isUc3m ? null : idea.createdBy.name,
             email: isUc3m ? null : idea.createdBy.email,
             details: {
-             ...idea.createdBy.details,
-             firstName: isUc3m ? null : idea.createdBy.details?.firstName,
-             secondLastName: isUc3m ? null : idea.createdBy.details?.secondLastName,
-             firstLastName: isUc3m ? null : idea.createdBy.details?.firstLastName
+              ...idea.createdBy.details,
+              firstName: isUc3m ? null : idea.createdBy.details?.firstName,
+              secondLastName: isUc3m ? null : idea.createdBy.details?.secondLastName,
+              firstLastName: isUc3m ? null : idea.createdBy.details?.firstLastName
             },
             emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
             passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null,

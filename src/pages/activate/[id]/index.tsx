@@ -6,13 +6,14 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { prisma } from '@/server/db';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { LAYOUT } from '@/constants';
+import { GUARDS, LAYOUT } from '@/constants';
 import { type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import NewPassword from '@/components/user/password/newPassword';
 import { type passwordResetTokenWithUser } from '@/pages/users/changePassword/[...params]';
 import { type User } from '@prisma/client';
+import { getServerAuthSession } from '@/server/auth';
 
 function Page({
   success,
@@ -69,7 +70,7 @@ function Page({
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.noauth}>{page}</Layout>;
+  return <Layout variant={LAYOUT.base} guard={GUARDS.SimplePage}>{page}</Layout>;
 };
 
 Page.messages = ['ActivateUser', 'changePassword', ...Layout.messages];
@@ -80,6 +81,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const forceChangePassWord = setting.login.force_user_to_change_password === 'true';
+  const userSession = await getServerAuthSession(context);
+
+  const IsAdmin = userSession?.user.role?.name === 'ADMIN' && userSession?.user.confirmed;
 
   const { id } = context.query;
 
@@ -99,7 +103,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   }
   let success = false;
 
-  if (!user.emailVerified && forceChangePassWord && !user.passwordUpdatedAt) {
+  if (!user.emailVerified && (forceChangePassWord && !IsAdmin) && !user.passwordUpdatedAt) {
     return {
       props: {
         messages,
