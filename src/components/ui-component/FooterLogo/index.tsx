@@ -4,9 +4,10 @@ import Image from 'next/image';
 const footerLogo = env.NEXT_PUBLIC_LOGO_FOOTER;
 const footerSecondary = env.NEXT_PUBLIC_LOGO_FOOTER_SECONDARY;
 const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+const isSgs = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_sgs';
 
 const FooterLogo = () => {
-  if (!footerLogo) return <></>;
+  if (!footerLogo || isSgs) return <></>;
   const small = footerLogo.includes('rtve');
   return (
     <div className={`flex items-center justify-center ${isUc3m ? 'w-[400px]' : ''} ${footerSecondary ? 'w-72' : ''}`}>
