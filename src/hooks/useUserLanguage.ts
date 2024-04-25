@@ -13,7 +13,7 @@ const useUserLanguage = () => {
     const { data: details } = api.userDetails.get.useQuery({ userId: session?.user.id ?? '' });
     const { data: language } = api.language.getId.useQuery({ abbreviation: details?.language || langDefault});
 
-	return [language, details?.language]
+	return [language, details?.language || langDefault]
 }
 
 export default useUserLanguage

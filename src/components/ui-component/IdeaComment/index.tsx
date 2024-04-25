@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl';
 import type { IdeaView } from '@/components/ui-component/Idea';
 import { api } from '@/utils/api';
 import CommentView, { type CommentIdeaView } from '@/components/ui-component/CommentView';
-import ContributionView from '@/components/ui-component/ContributionView';
 import { useSession } from 'next-auth/react';
 import { useInView } from 'react-intersection-observer';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -18,8 +17,10 @@ import ViewCommentExpert from '../CommentView/commentExpert';
 import { useRouter } from 'next/router';
 import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
+import ContributionView from '@/components/ui-component/ContributionView';
 
 const TAKE = 3;
+
 
 const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; settings: EdgeConfig } & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
@@ -127,7 +128,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
 
   return (
     <>
-      {contributions?.map((contribution, i) => {
+      {contributions?.filter((c)=> c.accepted).map((contribution, i) => {
         return <ContributionView settings={settings} key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
       })}
       {isLoadingContribitions && <CircularProgress size={20} />}
@@ -203,6 +204,9 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
         </h2>
       </div>
       <div>
+      {contributions?.filter((c)=> !c.accepted).map((contribution, i) => {
+        return <ContributionView settings={settings} key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
+      })}
         {parsedComments?.comments
           ?.filter((idea) => idea.type === 'IDEA')
           .map((comment, i) => {

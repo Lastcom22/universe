@@ -2023,7 +2023,7 @@
         "Comments": "Nuevo comentario",
         "placeholderComment": "Escriba aqui su comentario...",
         "descriptionComment": "Comentario visible por todos los usuarios que puedan ver la idea",
-        "save": "Neevo comentario"
+        "save": "Nuevo comentario"
       },
       "historicTab": {
         "FormatRelativeDate": {
@@ -2054,6 +2054,16 @@
       },
       "grid": {
         "title": "Título",
+        "NameUser": "Nombre",
+        "lastname": "Apellido",
+        "country": "País",
+        "contributions": "Contribuciones",
+        "commentsExpert": "Comentarios de Expertos",
+        "city": "Ciudad",
+        "tag": "Etiqueta",
+        "views": "Vistas",
+        "url": "Enlace",
+        "body": "Cuerpo",
         "category": "Área Compañía",
         "ideasSimilares": "Gestionar ideas similares",
         "btnFilter": "Sugeridas como similares",
@@ -2160,6 +2170,21 @@
       "Comment": "Comentario"
     },
     "AdminUsers": {
+      "grid": {
+        "createdAt": "Fecha de creación",
+        "name": "Nombre",
+        "lastName": "Apellido",
+        "expert": "Áreas de evaluación",
+        "updatedAt": "Fecha de actualización",
+        "emailVerified": "Fecha de verificación",
+        "country": "País",
+        "city": "Ciudad",
+        "totalKarma": "Karma total",
+        "voted": "Votos",
+        "votedRecivid": "Votos recibidos",
+        "comments": "Comentarios",
+        "CommentResivid": "Comentarios recibidos"
+      },
       "updatedAt": "Última modificación",
       "createdAt": "Fecha de creación",
       "edit": "Editar",

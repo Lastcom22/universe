@@ -155,7 +155,7 @@ const CreateIdea = ({
         if (extra.required) {
           const requiredExtraField = extraField.find((value) => value.ideaExtraFieldId === extra.id);
 
-          if (!requiredExtraField || !requiredExtraField.value) {
+          if (!requiredExtraField || !requiredExtraField.value || requiredExtraField.value === '<p><br></p>') {
             console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
             setOpenFlash(true);
             setLoading(false);
@@ -342,6 +342,7 @@ const CreateIdea = ({
                     <ExtraFieldDisplay
                       options={extra.options ?? ''}
                       id={extra.id}
+                      descripcion={extra.description}
                       key={`extraField-${extra.id}`}
                       type={extra.type}
                       title={extra.title}
@@ -380,7 +381,7 @@ const CreateIdea = ({
 
               <div className="flex flex-1 flex-row items-end">
                 <Button
-                  classButton="bg-white !text-black"
+                  white
                   iconLeft={faFileLines as IconProp}
                   label={t('save_draft')}
                   onClick={() => {

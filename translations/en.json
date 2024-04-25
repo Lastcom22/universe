@@ -1266,7 +1266,7 @@
     "create_contest": "Create a contest",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
-      "messageDeleteContest": "Are you sure you can eliminate the challenge?",
+      "messageDeleteContest": "Are you sure you can eliminate the contest?",
       "textButton": "Confirm"
     },
     "notificationsSend": "Notifications Sent/To Send",
@@ -2057,6 +2057,16 @@
     },
     "grid": {
       "title": "Title",
+      "NameUser": "Name",
+      "lastname":"Last Name",
+      "country": "Country",
+      "city": "City",
+      "tag": "Tag",
+      "contributions": "Contributions",
+      "commentsExpert": "Comments Experts",
+      "views": "Views",
+      "url": "Url",
+      "body": "Body",
       "ideasSimilares": "Manage Similar Ideas",
       "btnFilter": "Suggested as similar",
       "category": "Category",
@@ -2163,6 +2173,21 @@
     "Comment": "Comment"
   },
   "AdminUsers": {
+    "grid": {
+     "createdAt":"Created At ",
+     "name":"Name",
+     "lastName": "lastName",
+     "expert":"Evaluation areas",
+     "updatedAt":"Updated At ",
+     "emailVerified": "Date of verification",
+     "country": "Country",
+     "city": "City",
+     "totalKarma": "Total Karma",
+     "voted": "Votes",
+     "votedRecivid": "Returned votes",
+     "comments": "Comments",
+     "CommentResivid": "Returned Comments"
+    },
     "updatedAt": "Last modification",
     "confirm": "Confirm",
     "createdAt": "Created date",

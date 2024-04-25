@@ -6,6 +6,7 @@ import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { IconButton } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 import type { ExpertForm, ExpertFormField, ExpertFormQuestion } from '@prisma/client';
 import { type GetServerSidePropsContext } from 'next';
 import { useTranslations } from 'next-intl';
@@ -59,7 +60,10 @@ const Question = ({ question, total, elems, id }: { question: FullQuestion; tota
     <div className="h-fit bg-white p-8 shadow-lg">
       <h2 className="text-lg font-semibold">
         {question.name} | {t('weight')}: {question.weight} ({getPercentage(question.weight, total, elems)})
-        <div className='grid justify-items-end '>
+        <div className='flex justify-end'>
+          <Link href={`/admin/config/expertArea/${question.id}/update`}>
+            <EditIcon className='text-green-500' />
+          </Link>
           <IconButton onClick={() => doDeleteQuestion(question.id)}>
             <DeleteIcon className='text-red-500' />
           </IconButton>

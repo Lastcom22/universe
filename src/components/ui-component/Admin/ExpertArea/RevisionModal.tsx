@@ -10,9 +10,11 @@ import type {
   AttachmentIdea,
   Category,
   CategoryHistoric,
+  Cities,
   Comment,
   Contest,
   ContestToLanguage,
+  Countries,
   ExpertAnswer,
   ExpertForm,
   ExpertFormField,
@@ -26,7 +28,10 @@ import type {
   LifeCycleHistoric,
   Room,
   RoomToLanguage,
-  User
+  Tags,
+  User,
+  UserDetails,
+  ValueExtraField
 } from '@prisma/client';
 import Loader from '@/components/ui-component/Loader';
 import withSnackbar from '@/hoc/withSnackbar';
@@ -50,13 +55,14 @@ export type FullField = ExpertFormField & {
 export type FullIdea = Idea & {
   category: Category;
   comments: Array<Comment & { user: User }>;
-  createdBy: User;
+  createdBy: User & { details?: (UserDetails & { cities?: Cities & { Countries?: Countries } }) | null; valueExtraFields?: ValueExtraField[] };
   ideaToContest?: (IdeaToContest & { contest: Contest & { contestInfo: (ContestToLanguage & { language: Language })[] } })[];
   status: LifeCycle;
   Room?: Room & { roomInfo: (RoomToLanguage & { language: Language })[] };
   attachments: AttachmentIdea[];
   userInteractions: IdeaToUser[];
   tags: IdeaTag[];
+  tag?: Tags;
   authors: User[];
   lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
   CategoryHistoric: (CategoryHistoric & { user: User; category: Category })[];
@@ -87,8 +93,7 @@ const RevisionModal = ({
   const t = useTranslations('AdminExpertArea');
   const { data: userMe } = api.users.me.useQuery();
 
-
-  if(!userMe)return <>...</>
+  if (!userMe) return <>...</>;
 
   return (
     <Dialog
@@ -101,7 +106,11 @@ const RevisionModal = ({
         setOpen(false);
       }}
     >
-      {IsAuthorizedEvaluate(data, userMe) === false && <div className='p-16'><NotAuthorized /></div>}
+      {IsAuthorizedEvaluate(data, userMe) === false && (
+        <div className="p-16">
+          <NotAuthorized />
+        </div>
+      )}
       {IsAuthorizedEvaluate(data, userMe) && (
         <>
           <DialogTitle sx={{ m: 0, p: 2 }}>

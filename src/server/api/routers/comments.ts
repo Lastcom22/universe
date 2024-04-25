@@ -146,6 +146,11 @@ export const commentRouter = createTRPCRouter({
       include: {
         idea: {
           include: {
+            ideaToContest: {
+             include: {
+              contest: true
+             }
+            },
             attachments: true,
             status: true,
             category: true,

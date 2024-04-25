@@ -17,7 +17,7 @@ interface Props {
 const Button = ({ label, primary, white, disabled, onClick, iconLeft, iconRight, classButton, classSize, type }: Props) => {
   return (
     <button
-      className={` hover:shadow-md ${primary ? 'hover:bg-primaryDark' : 'hover:bg-secondaryDark'} 
+      className={` hover:shadow-md ${primary ? 'hover:bg-primaryDark' : white ? 'hover:bg-slate-100' : 'hover:bg-secondaryDark'} 
 	${disabled ? 'bg-slate-300 cursor-not-allowed' : primary ? 'bg-primary' : white ? 'white' : 'bg-secondary'} 
 	${disabled ? 'hover:bg-slate-300' : primary ? 'hover:bg-accent-primary' : 'bg-accent-secondary'}
 	${classButton ?? ''}

@@ -2074,6 +2074,16 @@
       },
       "grid": {
         "title": "Title",
+        "NameUser": "Name",
+        "lastname":"Last Name",
+        "contributions": "Contributions",
+        "commentsExpert": "Comments Experts",
+        "country": "Country",
+        "city": "City",
+        "tag": "Tag",
+        "views": "Views",
+        "url": "Url",
+        "body": "Body",
         "ideasSimilares": "Manage Similar Contributions",
         "btnFilter": "Suggested as similar",
         "category": "Category",
@@ -2180,6 +2190,21 @@
       "Comment": "Comment"
     },
     "AdminUsers": {
+      "grid": {
+        "createdAt":"Created At ",
+        "name":"Name",
+        "lastName": "lastName",
+        "expert":"Evaluation areas",
+        "updatedAt":"Updated At ",
+        "emailVerified": "Date of verification",
+        "country": "Country",
+        "city": "City",
+        "totalKarma": "Total Karma",
+        "voted": "Votes",
+        "votedRecivid": "Returned votes",
+        "comments": "Comments",
+        "CommentResivid": "Returned Comments"
+       },
       "updatedAt": "Last modification",
       "createdAt": "Created date",
       "edit": "Edit",

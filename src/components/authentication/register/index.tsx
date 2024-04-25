@@ -166,7 +166,7 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
       userExtraFields.forEach((extra) => {
         if (extra.required) {
           const requiredExtraField = extraField.find((value) => value.userExtraFieldId === extra.id);
-          if (!requiredExtraField || !requiredExtraField.value) {
+          if (!requiredExtraField || !requiredExtraField.value || requiredExtraField.value === '<p><br></p>') {
             newErrors.extraField = `El campo extra requerido con ID ${extra.id} no tiene un valor.`;
             return;
           }
@@ -408,6 +408,7 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
                   <ExtraFieldDisplay
                     options={extra.options ?? ''}
                     id={extra.id}
+                    descripcion={extra.description}
                     type={extra.type}
                     title={extra.title}
                     require={extra.required}

@@ -15,7 +15,7 @@ import {
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { useState, type ReactElement } from 'react';
+import { useMemo, useState, type ReactElement } from 'react';
 import Admin from '..';
 import React from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
@@ -38,6 +38,7 @@ import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { usePathname } from 'next/navigation';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
@@ -49,10 +50,27 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
   const localeText = LangDataGrid();
+  const pathname = usePathname();
+
+  const basePath = useMemo(() => window.location.href.replace(pathname, ''), [pathname]);
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
+      columns: {
+        columnVisibilityModel: {
+          body: false,
+          url: false,
+          views: false,
+          tag: false,
+          room: false,
+          contest: false,
+          city: false,
+          country: false,
+          lastName: false,
+          nombre: false
+        }
+      },
       ...(state
         ? {
             filter: {
@@ -223,6 +241,127 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       }
     },
     {
+      field: 'nombre',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.NameUser'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const nameUser = params.row.createdBy.details?.firstName ?? '';
+        return nameUser;
+      }
+    },
+    {
+      field: 'lastName',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.lastname'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const lastName = params.row.createdBy.details?.firstLastName ?? '';
+        return lastName;
+      }
+    },
+    {
+      field: 'country',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.country'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const country = params.row.createdBy.details?.cities?.Countries?.name ?? '';
+        return country;
+      }
+    },
+    {
+      field: 'city',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.city'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const city = params.row.createdBy.details?.cities?.name ?? '';
+        return city;
+      }
+    },
+    {
+      field: 'contest',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.contest'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const contest =
+          params.row.ideaToContest?.[0]?.contest.contestInfo.find((c) => c.languageId === langUser[0])?.title ??
+          params.row.ideaToContest?.[0]?.contest.contestInfo[0]?.title ??
+          '';
+        return contest;
+      }
+    },
+    {
+      field: 'room',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.Room'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const room = params.row.Room?.roomInfo.find((r) => r.languageId === langUser[0])?.name ?? params.row.Room?.roomInfo[0]?.name ?? '';
+        return room;
+      }
+    },
+    {
+      field: 'tag',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.tag'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const tag = params.row.tag?.name ?? '';
+        return tag;
+      }
+    },
+    {
+      field: 'totalViews',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.views'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        return params.value as number ?? 0;
+      }
+    },
+    {
+      field: 'url',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.url'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const url = `${basePath}/ideas/${params.row.id}`;
+        return url;
+      }
+    },
+    {
+      field: 'description',
+      width: 150,
+      filterable: false,
+      headerName: t('grid.body'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        return params.value as string;
+      }
+    },
+    {
       field: 'actions',
       type: 'actions',
       headerClassName: 'text-blue-500',
@@ -325,7 +464,34 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       createdAt: 'desc'
     },
     include: {
-      createdBy: true,
+      tag: true,
+      Room: {
+        include: {
+          roomInfo: true
+        }
+      },
+      ideaToContest: {
+        include: {
+          contest: {
+            include: {
+              contestInfo: true
+            }
+          }
+        }
+      },
+      createdBy: {
+        include: {
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        }
+      },
       category: true,
       status: true,
       revisions: {
@@ -346,6 +512,29 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       setting,
       ideas: ideas.map((i) => ({
         ...i,
+        tag: i.tag
+        ? {
+            ...i.tag,
+            createdAt: i.tag?.createdAt?.getTime() ?? null,
+            updatedAt: i.tag?.updatedAt?.getTime() ?? null
+          }
+        : null,
+        Room: i.Room
+          ? {
+              ...i.Room,
+              createdAt: i.Room?.createdAt?.getTime() ?? null
+            }
+          : null,
+        ideaToContest: i.ideaToContest.map((ic) => ({
+          ...ic,
+          contest: {
+            ...ic.contest,
+            voteDate: ic.contest.voteDate?.getTime() ?? null,
+            deliberationDate: ic.contest.deliberationDate?.getTime() ?? null,
+            startDate: ic.contest.startDate.getTime(),
+            endDate: ic.contest.endDate.getTime()
+          }
+        })),
         category: {
           ...i.category,
           createdAt: i.category.createdAt.getTime()
