@@ -31,26 +31,6 @@
         "url": "/faq"
       }
     ],
-    "universe_sgs": [
-      {
-        "id": "concursos",
-        "title": "Concursos",
-        "type": "item",
-        "url": "/contests"
-      },
-      {
-        "id": "room",
-        "title": "Salas",
-        "type": "item",
-        "url": "/rooms"
-      },
-      {
-        "id": "users",
-        "title": "Usuarios",
-        "type": "item",
-        "url": "/users"
-      }
-    ],
     "universe_PackagingInnovationHub": [
       {
         "id": "explore",
