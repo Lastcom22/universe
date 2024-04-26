@@ -233,6 +233,7 @@ const UpdateContest = ({
           image: imageUrl || contest.image || undefined,
           legalBases: legalBaseUrl,
           roomId: room,
+          deleteImage: !uploadedImages.length,
           listToDeleteCategories: deletedCategories.map((cat) => cat.id),
           listToAddCategories: toAddCategories.map((cat) => cat.id),
           startDate: startDate.current?.value ? new Date(startDate.current.value) : now,

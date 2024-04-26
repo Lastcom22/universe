@@ -140,6 +140,7 @@ export const lifeCycleRouter = createTRPCRouter({
         edit: z.boolean(),
         contribute: z.boolean(),
         image: z.string().optional(),
+        deleteImage: z.boolean(),
         Comment: z.boolean()
       })
     )
@@ -159,6 +160,7 @@ export const lifeCycleRouter = createTRPCRouter({
             contribute: input.contribute,
             LifeCycleGroupId: input.LifeCycleGroupId,
             name: input.title,
+            ...(input.deleteImage ? { image: null } : {}),
             ...(input.image ? { image: input?.image } : {})
           }
         });

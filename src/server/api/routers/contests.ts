@@ -453,6 +453,7 @@ export const contestRouter = createTRPCRouter({
         visibility: z.enum([ContestVisibility.PUBLIC, ContestVisibility.PRIVATE]).optional(),
         startDate: z.date(),
         voteDate: z.date().optional(),
+        deleteImage: z.boolean(),
         deliberationDate: z.date().optional(),
         endDate: z.date(),
         id: z.string()
@@ -463,6 +464,7 @@ export const contestRouter = createTRPCRouter({
 
       const contest = {
         ...data,
+        ...(data.deleteImage ? {image: null}: {}),
         ...(data.image ? { image: data.image } : {}),
         categories: {
           connect: listToAddCategories.map((c) => ({ id: c })),

@@ -168,6 +168,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
           position,
           textAlign: alingText,
           image: imageUrl,
+          deleteImage: !uploadedImages.length,
           type: data?.type ?? 'SLIDE',
           translations: languageInputs
         })

@@ -177,6 +177,7 @@ const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWid
         id: data.id,
         position,
         image: imageUrl,
+        deleteImage: !uploadedImages.length,
         openNewWindows: newWindows,
         translations: languageInputs
       })

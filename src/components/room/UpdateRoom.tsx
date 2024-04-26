@@ -191,6 +191,7 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
           languagesInfo: languageInputs,
           image: imageUrl,
           withoutExtrafields,
+          deleteImage: !uploadedImages.length,
           freeIdeation,
           access: accessType,
           secret: secretRoom === 'true',

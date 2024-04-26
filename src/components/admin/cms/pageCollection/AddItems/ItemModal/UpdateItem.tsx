@@ -146,6 +146,7 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
         .mutateAsync({
           id: item.id,
           image: imageUrl,
+          deleteImage: !uploadedImages.length,
           position,
           type: 'MODAL',
           translations: languageInputs

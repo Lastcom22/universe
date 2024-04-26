@@ -95,6 +95,7 @@ export const CarrouselRouter = createTRPCRouter({
         id: z.string(),
         position: z.number(),
         image: z.string().optional(),
+        deleteImage: z.boolean(),
         type: z.enum([CarouselItemType.SLIDE, CarouselItemType.VIDEO]),
         translations: z.array(
           z.object({
@@ -131,6 +132,7 @@ export const CarrouselRouter = createTRPCRouter({
                 })
               }
             },
+            ...(input.deleteImage ? {image: null}: {}),
             ...(input.image ? { image: input.image}: {}),
             type: input.type,
             textAlign: input.textAlign

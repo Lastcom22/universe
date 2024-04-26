@@ -420,6 +420,7 @@ export const roomRouter = createTRPCRouter({
           })
         ),
         image: z.string().optional(),
+        deleteImage: z.boolean(),
         secret: z.boolean(),
         freeIdeation: z.boolean().optional(),
         withoutExtrafields: z.boolean().optional(),
@@ -435,6 +436,7 @@ export const roomRouter = createTRPCRouter({
 
       const room = {
         ...data,
+        ...(data.deleteImage ? {image: null} : {}),
         ...(image ? { image: image } : {}),
         categories: {
           connect: listToAddCategories.map((c) => ({ id: c })),

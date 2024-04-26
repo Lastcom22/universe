@@ -94,6 +94,7 @@ export const CardWidget = createTRPCRouter({
         id: z.string(),
         position: z.number(),
         image: z.string().optional(),
+        deleteImage: z.boolean(),
         openNewWindows: z.boolean().optional(),
         translations: z.array(
           z.object({
@@ -131,6 +132,7 @@ export const CardWidget = createTRPCRouter({
                 })
               }
             },
+            ...(input.deleteImage ? {image: null}: {}),
             ...(input.image ? { image: input.image}: {}),
             openNewPage: input.openNewWindows
           }
