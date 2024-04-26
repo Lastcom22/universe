@@ -47,7 +47,7 @@ export const getLocaleMessages = async (locale?: string, messageList?: string[])
     messages = await import(`../../translations/hackia/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
   } else if (client === 'universe_repsol') {
     messages = await import(`../../translations/repsol/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
-  } else if (client === 'universe_uc3m') {
+  } else if (client === 'universe_uc3m' || client === 'universe_sgs') {
     messages = await import(`../../translations/uc3m/${locale?.toLocaleLowerCase() ?? langDefault}.json`);
   } else {
     messages = await import(`../../translations/${locale?.toLocaleLowerCase() ?? langDefault}.json`);

@@ -86,7 +86,7 @@ const UpdateIdea = ({
   const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
   const { data: categoryData } = api.category.getAll.useQuery({
-    idContest: idea.ideaToContest[0]?.contestId,
+    idContest: idea.ideaToContest?.[0]?.contestId,
     idRoom: idea.roomId ?? undefined
   });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
@@ -203,7 +203,7 @@ const UpdateIdea = ({
         if (extra.required) {
           const requiredExtraField = extraField.find((value) => value.ideaExtraFieldId === extra.id);
 
-          if (!requiredExtraField || !requiredExtraField.value) {
+          if (!requiredExtraField || !requiredExtraField.value || requiredExtraField.value === '<p><br></p>') {
             console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
             setOpenFlash(true);
             setLoading(false);
@@ -283,6 +283,7 @@ const UpdateIdea = ({
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((author) => author.id),
           image: imageUrl,
+          active: extraParams.state === 'DRAFT' ? false : true,
           attachments: processedFiles,
           idUserContribution: idUserContribution ?? undefined,
           contributionId: contributionId ?? undefined,
@@ -518,6 +519,7 @@ const UpdateIdea = ({
                     <ExtraFieldDisplay
                       options={extra.options ?? ''}
                       id={extra.id}
+                      descripcion={extra.description}
                       key={`extraField-${extra.id}`}
                       type={extra.type}
                       title={extra.title}

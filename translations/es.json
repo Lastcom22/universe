@@ -18,6 +18,7 @@
     "requiredPassword": "Contraseña requerida",
     "InvalidUserName": "Nombre de usuario invalido",
     "userNotFound": "Usuario no encontrado",
+    "userIsSSO": "El correo ha sido registrado mediante un SSO",
     "notmatchPassword": "La contraseña o el correo electrónico no coinciden",
     "title": "Iniciar sesion",
     "google": "Iniciar sesión con Google",
@@ -1248,6 +1249,7 @@
   "Contest": {
     "withoutContestActive": "Actualmente, no hay concursos activos.",
     "contest": "Concursos",
+    "viewAllIdeas": "Ver todas las ideas",
     "newLanguage": {
       "title": "Selecciona el idioma a añadir",
       "description": "El idioma seleccionado será añadido al concurso"
@@ -1258,6 +1260,7 @@
     "create_contest": "Crear un concurso",
     "modalDelete": {
       "messageDialog": "¿Estás seguro de eliminar la imagen?",
+      "messageDeleteContest": "¿Estás seguro de eliminar el concurso?",
       "textButton": "Confirmar"
     },
     "FormatRelativeDate": {
@@ -1527,6 +1530,10 @@
     "lastest-ideas": "Lo sentimos, no hay resultados para tu búsqueda",
     "room_member_added": "Se ha añadido un miembro",
     "room_left": "Has abandonado la sala",
+    "modalDelete": {
+      "messageDialog": "¿Estás seguro de eliminar la sala?",
+      "textButton": "Confirmar"
+    },
     "sidebar": {
       "ideas": "Ideas",
       "users": "Miembros",
@@ -2016,7 +2023,7 @@
       "Comments": "Nuevo comentario",
       "placeholderComment": "Escriba aqui su comentario...",
       "descriptionComment": "Comentario visible por todos los usuarios que puedan ver la idea",
-      "save": "Neevo comentario"
+      "save": "Nuevo comentario"
     },
     "historicTab": {
       "FormatRelativeDate": {
@@ -2051,6 +2058,16 @@
       "ideasSimilares": "Gestionar ideas similares",
       "btnFilter": "Sugeridas como similares",
       "status": "Estado",
+      "NameUser": "Nombre",
+      "lastname": "Apellido",
+      "country": "País",
+      "contributions": "Contribuciones",
+      "commentsExpert": "Comentarios de Expertos",
+      "city": "Ciudad",
+      "tag": "Etiqueta",
+      "views": "Vistas",
+      "url": "Enlace",
+      "body": "Cuerpo",
       "evaluated": "Evaluadas",
       "contest": "Concurso",
       "Room": "Sala",
@@ -2153,8 +2170,24 @@
     "Comment": "Comentario"
   },
   "AdminUsers": {
+    "grid": {
+      "createdAt": "Fecha de creación",
+      "name": "Nombre",
+      "lastName": "Apellido",
+      "expert": "Áreas de evaluación",
+      "updatedAt": "Fecha de actualización",
+      "emailVerified": "Fecha de verificación",
+      "country": "País",
+      "city": "Ciudad",
+      "totalKarma": "Karma total",
+      "voted": "Votos",
+      "votedRecivid": "Votos recibidos",
+      "comments": "Comentarios",
+      "CommentResivid": "Comentarios recibidos"
+    },
     "updatedAt": "Última modificación",
     "createdAt": "Fecha de creación",
+    "confirm": "Confirmar",
     "edit": "Editar",
     "dialogTitle": "¿Estás seguro de realizar esta acción?",
     "save": "Guardar cambios",

@@ -44,7 +44,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const idea = await prisma.idea.findFirst({
     where: {
       id: idIdea,
-      active: true
+      OR: [
+        {
+          active: true
+        },
+        {
+          state: 'DRAFT'
+        }
+      ]
     }
   });
 

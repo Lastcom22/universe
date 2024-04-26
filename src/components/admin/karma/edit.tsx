@@ -45,7 +45,7 @@ const EditKarma = ({ KarmaPoints }: { KarmaPoints: Karma }) => {
           onChange={(ev) => setValue(parseInt(ev.target.value))}
         />
          <div className="flex w-full flex-row gap-2 pt-10">
-          <Button disabled={!name || !value } onClick={update} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500">
+          <Button disabled={!name } onClick={update} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-800">
             {t('update')}
           </Button>
 

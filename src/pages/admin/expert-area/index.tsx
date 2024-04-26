@@ -9,7 +9,8 @@ import {
   useKeepGroupedColumnsHidden,
   GridActionsCellItem,
   GridToolbarContainer,
-  GridToolbar
+  GridToolbar,
+  type GridValueGetterParams
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -18,7 +19,17 @@ import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
-import { RoleName, type Category, type Contest, type ContestToLanguage, type Language, type LifeCycle, type Room, type RoomToLanguage } from '@prisma/client';
+import {
+  RoleName,
+  type UserExtraField,
+  type Category,
+  type Contest,
+  type ContestToLanguage,
+  type Language,
+  type LifeCycle,
+  type Room,
+  type RoomToLanguage
+} from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
@@ -39,13 +50,16 @@ import { type EdgeConfig } from '@/types/edge_config';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
+type ColumnVisibilityModel = Record<string, boolean>;
+
 const AdminExpertArea = ({
   ideas,
   setting,
   categories,
   status,
   contest,
-  room
+  room,
+  userExtraFields
 }: {
   ideas: FullIdea[];
   setting: EdgeConfig;
@@ -53,6 +67,7 @@ const AdminExpertArea = ({
   status: LifeCycle[];
   contest: (Contest & { contestInfo: (ContestToLanguage & { language: Language })[] })[];
   room: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] })[];
+  userExtraFields: UserExtraField[]
 }) => {
   const router = useRouter();
   const langUser = useUserLanguage();
@@ -78,6 +93,11 @@ const AdminExpertArea = ({
   };
   const apiRef = useGridApiRef();
 
+  const extraColumnVisibility = userExtraFields.reduce((model, field) => {
+    model[`extraField-${field.id}`] = false;
+    return model;
+  }, {} as ColumnVisibilityModel);
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -97,7 +117,20 @@ const AdminExpertArea = ({
           }
         : {}),
       columns: {
-        orderedFields: ['createdAt']
+        orderedFields: ['createdAt'],
+        columnVisibilityModel: {
+          revisions: false,
+            ideaToContest: false,
+            Room: false,
+            reportDuplicate: false,
+            createdBy: false,
+            description: false,
+            tag: false,
+            totalViews: false,
+            totalContributions: false,
+            commentsExpert: false,
+            ...extraColumnVisibility
+        }
       },
       pinnedColumns: {
         left: ['__check__']
@@ -111,7 +144,6 @@ const AdminExpertArea = ({
       setOpen(true);
     }
   }, []);
-
 
   const localize = useLocalizeOrDefault();
 
@@ -132,6 +164,18 @@ const AdminExpertArea = ({
   const tcreatedAt = t('grid.createdAt');
   const tupdatedAt = t('grid.updatedAt');
   const tactions = t('grid.actions');
+
+  const extraColumns = userExtraFields.map((field) => ({
+    field: `extraField-${field.id}`,
+    headerName: field.title,
+    headerClassName: 'text-blue-500',
+    width: 100,
+    filterable: false,
+    valueGetter: (params: GridValueGetterParams<FullIdea>) => {
+      const userExtra = params.row.createdBy.valueExtraFields?.find((f) => f.userExtraFieldId === field.id);
+      return userExtra?.value ?? '';
+    }
+  }));
 
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
@@ -302,6 +346,74 @@ const AdminExpertArea = ({
       }
     },
     {
+      field: 'createdBy',
+      width: 150,
+      headerName: t('grid.NameUser'),
+      type: 'string',
+      headerClassName: 'text-blue-500',
+      filterable: false,
+      valueGetter(params) {
+        return params.value.name as string;
+      }
+    },
+    {
+      field: 'description',
+      width: 150,
+      headerName: t('grid.body'),
+      type: 'string',
+      headerClassName: 'text-blue-500',
+      filterable: false,
+      valueGetter(params) {
+        return params.value as string;
+      }
+    },
+    {
+      field: 'tag',
+      width: 150,
+      headerName: t('grid.tag'),
+      type: 'string',
+      filterable: false,
+      headerClassName: 'text-blue-500',
+      valueGetter(params) {
+        return (params.value?.name as string) ?? '';
+      }
+    },
+    {
+      field: 'totalViews',
+      width: 150,
+      headerClassName: 'text-blue-500',
+      filterable: false,
+      headerName: t('grid.views'),
+      type: 'string',
+      valueGetter(params) {
+        return params.value ?? 0;
+      }
+    },
+    {
+      field: 'totalContributions',
+      width: 150,
+      headerClassName: 'text-blue-500',
+      filterable: false,
+      headerName: t('grid.contributions'),
+      type: 'string',
+      valueGetter(params) {
+        return params.row.comments.length;
+      }
+    },
+    {
+      field: 'commentsExpert',
+      width: 150,
+      headerClassName: 'text-blue-500',
+      filterable: false,
+      headerName: t('grid.commentsExpert'),
+      type: 'string',
+      valueGetter(params) {
+        const commentsExpert = params.row.lifeCycleHistoric.filter((l)=> l.comment);
+        return commentsExpert.length;
+      }
+    },
+    ...extraColumns,
+    {
       field: 'actions',
       headerClassName: 'text-blue-500',
       headerName: tactions,
@@ -369,14 +481,8 @@ const AdminExpertArea = ({
           initialState={initialState}
           pagination
           checkboxSelection
-          columnVisibilityModel={{
-            revisions: false,
-            ideaToContest: false,
-            Room: false,
-            reportDuplicate: false
-          }}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: CustomToolbar }}
         />
@@ -391,7 +497,7 @@ export default AdminExpertArea;
 AdminExpertArea.messages = ['AdminExpertArea', 'FormatRelativeDate', 'Unauthorized', ...Admin.messages, ...Layout.messages];
 AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='expertArea' variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
+    <Layout namePage="expertArea" variant={LAYOUT.cms} guard={GUARDS.EXPERT}>
       {page}
     </Layout>
   );
@@ -402,7 +508,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const userSession = await getServerAuthSession(context);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-  if(!userSession){
+  if (!userSession) {
     return {
       redirect: {
         permanent: false,
@@ -436,6 +542,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const userExtraFields = await prisma.userExtraField.findMany();
+
   const userMe = await prisma.user.findUniqueOrThrow({
     where: {
       id: userSession?.user.id
@@ -465,9 +573,23 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       state: 'PUBLISHED'
     },
     orderBy: {
-    createdAt: 'desc'
+      createdAt: 'desc'
     },
     include: {
+      lifeCycleHistoric: true,
+      createdBy: {
+        include: {
+          valueExtraFields: true
+        }
+      },
+      tag: true,
+      comments: {
+        where: {
+          active: true,
+          type: 'IDEA',
+          isContribution: true
+        }
+      },
       Room: {
         include: {
           roomInfo: {
@@ -511,6 +633,33 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const formatIdeas = ideas.map((idea) => {
     return {
       ...idea,
+      createdBy: {
+        ...idea.createdBy,
+        valueExtraFields: idea.createdBy.valueExtraFields.map((valueExtra) => ({
+          ...valueExtra,
+          createdAt: valueExtra.createdAt.getTime(),
+          updatedAt: valueExtra.updatedAt.getTime()
+        })),
+        createdAt: idea.createdAt.getTime(),
+        updatedAt: idea.updatedAt.getTime(),
+        emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
+        passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null
+      },
+      tag: idea.tag
+      ? {
+          ...idea.tag,
+          createdAt: idea.tag.createdAt.getTime(),
+          updatedAt: idea.tag.updatedAt?.getTime()
+        }
+      : null,
+      comments: idea.comments.map((comm) => ({
+        ...comm,
+        createdAt: comm.createdAt.getTime()
+      })),
+      lifeCycleHistoric: idea.lifeCycleHistoric.map((cycleH)=> ({
+        ...cycleH,
+        createdAt: cycleH.createdAt.getTime()
+      })),
       Room: {
         ...idea.Room,
         createdAt: idea.Room?.createdAt.getTime() ?? null
@@ -561,7 +710,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       room: room.map((r) => ({
         ...r,
         createdAt: r.createdAt.getTime()
-      }))
+      })),
+      userExtraFields: userExtraFields.map((extra) => ({
+        ...extra,
+        updatedAt: extra.updatedAt.getTime(),
+        createdAt: extra.createdAt.getTime()
+      })),
     }
   };
 }

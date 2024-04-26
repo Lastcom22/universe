@@ -117,6 +117,14 @@ export default function Layout({ variant = LAYOUT.main, namePage, requiredUser =
           <CookieConsentComponent />
         </MainLayout>
       </GuardComponent>
+    ),
+    [LAYOUT.base]: (
+      <GuardComponent>
+        <MinimalLayout settings={settings} unauthorized>
+          {children}
+          <CookieConsentComponent />
+        </MinimalLayout>
+      </GuardComponent>
     )
   };
   if (!layouts.hasOwnProperty(variant)) return <></>;

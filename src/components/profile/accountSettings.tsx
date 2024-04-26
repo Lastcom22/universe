@@ -256,7 +256,7 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
       userExtraFields.forEach((extra) => {
         if (extra.required) {
           const requiredExtraField = extraField.find((value) => value.userExtraFieldId === extra.id);
-          if (!requiredExtraField || !requiredExtraField.value) {
+          if (!requiredExtraField || !requiredExtraField.value || requiredExtraField.value === '<p><br></p>') {
             console.log(`El campo extra requerido con ID ${extra.id} no tiene un valor.`);
             hasEmptyRequiredField = true;
           }
@@ -373,6 +373,7 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
                 id={extra.id}
                 type={extra.type}
                 title={extra.title}
+                descripcion={extra.description}
                 require={extra.required}
                 onChange={(value) =>
                   setExtraField((prev) => [

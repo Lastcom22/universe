@@ -73,7 +73,6 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ide
       info: [
         { label: t('ideas.published'), value: ideasInfo.published, link: '/admin/ideas?state=published' },
         { label: t('ideas.draft'), value: ideasInfo.draft, link: '/admin/ideas?state=draft' },
-        { label: t('ideas.deleted'), value: ideasInfo.deleted, link: '/admin/ideas?state=deleted'},
         { label: t('ideas.promising'), value: ideasInfo.promising, link: '/admin/ideas?state=promising'}
       ]
     },
@@ -132,7 +131,6 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ide
 interface IdeasInfo {
   published: number;
   draft: number;
-  deleted: number;
   promising: number;
 }
 
@@ -200,6 +198,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const ideas = await prisma.idea.groupBy({
     by: ['state'],
+    where: {
+     active: true
+    },
     _count: {
       state: true
     },
@@ -283,11 +284,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     withSpecialRoles: withSpecialRoles 
   };
   
-
   const ideasInfo: IdeasInfo = {
     published: ideas.find((idea) => idea.state === IdeaState.PUBLISHED)?._count.state ?? 0,
     draft: ideas.find((idea) => idea.state === IdeaState.DRAFT)?._count.state ?? 0,
-    deleted: ideas.find((idea) => idea.state === IdeaState.DELETED)?._count.state ?? 0,
     promising: 0
   };
 

@@ -8,6 +8,7 @@ export const LAYOUT = {
   noauth: 'noauth',
   pages: 'pages',
   pageWithMenu: 'pageWithMenu',
+  base: 'base',
 
   minimal: 'minimal',
   cms: 'cms',

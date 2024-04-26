@@ -267,6 +267,7 @@ const GeneralTab = ({
               <ExtraFieldDisplay
                 options={extra.options ?? ''}
                 id={extra.id}
+                descripcion={extra.description}
                 key={`extraField-${extra.id}`}
                 type={extra.type}
                 title={extra.title}
