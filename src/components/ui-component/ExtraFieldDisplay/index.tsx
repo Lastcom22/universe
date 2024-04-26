@@ -13,8 +13,8 @@ import {
 } from '@mui/material';
 import { type SyntheticEvent } from 'react';
 import CheckboxField from './checkboxChange';
-import TextAreaWithTitle from '../TextAreaWithTitle';
 import TitleRequired from '../TitleRequired';
+import SimpleTextInput from '../SimpleTextInput';
 
 interface Props {
   type: ExtraFieldType;
@@ -25,9 +25,10 @@ interface Props {
   placeholder: string;
   value: string;
   options: string;
+  descripcion: string;
 }
 
-const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, value, options }: Props) => {
+const ExtraFieldDisplay = ({ type, id, descripcion, title, require, onChange, placeholder, value, options }: Props) => {
   if (type === ExtraFieldType.CHECK) {
     return <CheckboxField required={require} title={title} onChange={onChange} options={options} value={value} />;
   }
@@ -90,14 +91,18 @@ const ExtraFieldDisplay = ({ type, id, title, require, onChange, placeholder, va
   }
   if (type === ExtraFieldType.LONGTEXT) {
     return (
-      <TextAreaWithTitle
-        title={title}
-        required={require}
-        id="create-contest-startDate"
-        value={value}
-        onChange={(val) => onChange(val as string | boolean | null)}
-        className="rounded-md border-2 px-4 py-2 focus:outline-none"
-      />
+      <SimpleTextInput
+      title={title}
+      required={require}
+      theme="snow"
+      textValue={value}
+      changeText={(val: string) => {
+        onChange(val)
+      }}
+      id={`create-idea-description`}
+      placeholder={placeholder}
+      subtitle={descripcion ?? ''}
+    />
     );
   } else {
     return null;

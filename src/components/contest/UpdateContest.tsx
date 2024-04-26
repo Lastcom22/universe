@@ -36,6 +36,7 @@ import InputFieldWithTitle from '../ui-component/InputFieldWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { type EdgeConfig } from '@/types/edge_config';
 import withNotificationCreateContest, { type WithNotificationContestProps } from '@/hof/withNotificationContest';
+import { DateZoneTime } from '@/utils/dates/dateContest';
 
 const UpdateContest = ({
   setting,
@@ -545,7 +546,7 @@ const UpdateContest = ({
                     ref={startDate}
                     className="rounded-md border-2 px-4 py-2 focus:outline-none"
                     type="datetime-local"
-                    defaultValue={new Date(contest.startDate).toISOString().substring(0, 16)}
+                    defaultValue={DateZoneTime({ date: contest.startDate })}
                   />
                 </div>
                 <div className="ml-2 w-2/4">
@@ -556,7 +557,7 @@ const UpdateContest = ({
                     ref={endDate}
                     className="rounded-md border-2 px-4 py-2 focus:outline-none"
                     type="datetime-local"
-                    defaultValue={new Date(contest.endDate).toISOString().substring(0, 16)}
+                    defaultValue={DateZoneTime({ date: contest.endDate })}
                   />
                 </div>
               </div>
@@ -570,7 +571,7 @@ const UpdateContest = ({
                     className="rounded-md border-2 px-4 py-2 focus:outline-none"
                     type="datetime-local"
                     subtitle={t('voteDate.subtitle')}
-                    defaultValue={contest.voteDate ? new Date(contest.voteDate).toISOString().substring(0, 16) : undefined}
+                    defaultValue={contest.voteDate ? DateZoneTime({ date: contest.voteDate }) : undefined}
                   />
                 </div>
                 <div className="ml-2 w-2/4">
@@ -582,7 +583,7 @@ const UpdateContest = ({
                     className="rounded-md border-2 px-4 py-2 focus:outline-none"
                     type="datetime-local"
                     subtitle={t('deliberationDate.subtitle')}
-                    defaultValue={contest.deliberationDate ? new Date(contest.deliberationDate).toISOString().substring(0, 16) : undefined}
+                    defaultValue={contest.deliberationDate ? DateZoneTime({ date: contest.deliberationDate }) : undefined}
                   />
                 </div>
               </div>

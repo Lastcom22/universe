@@ -11,22 +11,16 @@ import Advice from '@/components/ui-component/Advice';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
+import Button from '../Button';
+import Link from 'next/link';
 
-const IdeasList = ({
-  ideas,
-  setting,
-  isWinner
-}: {
-  ideas: IdeaView[];
-  setting: EdgeConfig;
-  isWinner?: boolean;
-}) => {
+const IdeasList = ({ ideas, setting, isWinner }: { ideas: IdeaView[]; setting: EdgeConfig; isWinner?: boolean }) => {
   return (
     <>
-      {ideas.map((idea) => {
+      {ideas.slice(0, 10).map((idea) => {
         return (
           <>
-            <IdeaComponent key={`idea-${idea.id}`} winner={isWinner} idea={idea} settings={setting}/>
+            <IdeaComponent key={`idea-${idea.id}`} winner={isWinner} idea={idea} settings={setting} />
           </>
         );
       })}
@@ -34,13 +28,7 @@ const IdeasList = ({
   );
 };
 
-export const ContestLastestIdeas = ({
-  contest,
-  setting
-}: {
-  contest: ContestProps;
-  setting: EdgeConfig;
-}) => {
+export const ContestLastestIdeas = ({ contest, setting }: { contest: ContestProps; setting: EdgeConfig }) => {
   const t = useTranslations('Contest');
   const now = new Date();
   const classifiedIdeas = useMemo(
@@ -60,20 +48,33 @@ export const ContestLastestIdeas = ({
   return (
     <>
       {contest.endDate < now && (
-        <div className='pb-5 mb-5'>
+        <div className="mb-5 pb-5">
           <ArticleWithTitle title={t('winner-idea-title')} />
           <div className="grid w-full grid-cols-1 gap-y-12">
-            <IdeasList ideas={classifiedIdeas.winner} isWinner setting={setting}/>
+            <IdeasList ideas={classifiedIdeas.winner} isWinner setting={setting} />
           </div>
         </div>
       )}
 
       <ArticleWithTitle title={t('lastest-ideas-title')} />
-      {!contest.ideas.length && <Advice parentClassName='flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5' className='flex-1' advice={t('lastest-ideas')} />}
+      {!contest.ideas.length && (
+        <Advice
+          parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5"
+          className="flex-1"
+          advice={t('lastest-ideas')}
+        />
+      )}
 
       <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
         <IdeasList ideas={classifiedIdeas.losser} setting={setting} />
       </div>
+      {classifiedIdeas.losser.length >= 10 && (
+        <div className="flex justify-end">
+          <Link href={`/ideas?contestid=${contest.id}`}>
+            <Button label={t('viewAllIdeas')} />
+          </Link>
+        </div>
+      )}
     </>
   );
 };

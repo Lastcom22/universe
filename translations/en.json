@@ -19,6 +19,7 @@
     "InvalidUserName": "Invalid username",
     "userNotFound": "User not found",
     "notmatchPassword": "password or email does not match",
+    "userIsSSO": "The email has been registered through an SSO",
     "title": "Sign in",
     "google": "Sign in with Google",
     "azure": "Sign in with Azure",
@@ -1253,6 +1254,7 @@
   "Contest": {
     "withoutContestActive": "Currently, there are no active contests.",
     "contest": "Contests",
+    "viewAllIdeas": "See all ideas",
     "Filter": "by contest type",
     "newLanguage": {
       "title": "Select language to be added",
@@ -1264,6 +1266,7 @@
     "create_contest": "Create a contest",
     "modalDelete": {
       "messageDialog": "Are you sure to delete the image?",
+      "messageDeleteContest": "Are you sure you can eliminate the contest?",
       "textButton": "Confirm"
     },
     "notificationsSend": "Notifications Sent/To Send",
@@ -1530,6 +1533,10 @@
     "lastest-ideas": "No results found",
     "room_member_added": "Member has been added",
     "room_left": "You have left the room",
+    "modalDelete": {
+      "messageDialog": "Are you sure to delete the room?",
+      "textButton": "Confirm"
+    },
     "sidebar": {
       "ideas": "Ideas ",
       "users": "Members",
@@ -2050,6 +2057,16 @@
     },
     "grid": {
       "title": "Title",
+      "NameUser": "Name",
+      "lastname":"Last Name",
+      "country": "Country",
+      "city": "City",
+      "tag": "Tag",
+      "contributions": "Contributions",
+      "commentsExpert": "Comments Experts",
+      "views": "Views",
+      "url": "Url",
+      "body": "Body",
       "ideasSimilares": "Manage Similar Ideas",
       "btnFilter": "Suggested as similar",
       "category": "Category",
@@ -2156,7 +2173,23 @@
     "Comment": "Comment"
   },
   "AdminUsers": {
+    "grid": {
+     "createdAt":"Created At ",
+     "name":"Name",
+     "lastName": "lastName",
+     "expert":"Evaluation areas",
+     "updatedAt":"Updated At ",
+     "emailVerified": "Date of verification",
+     "country": "Country",
+     "city": "City",
+     "totalKarma": "Total Karma",
+     "voted": "Votes",
+     "votedRecivid": "Returned votes",
+     "comments": "Comments",
+     "CommentResivid": "Returned Comments"
+    },
     "updatedAt": "Last modification",
+    "confirm": "Confirm",
     "createdAt": "Created date",
     "edit": "Edit",
     "save": "Save changes",

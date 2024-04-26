@@ -51,6 +51,25 @@ export const revisionRouter = createTRPCRouter({
         }
       });
     }),
+    updateQuestion: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        weight: z.number()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.expertFormQuestion.update({
+        where: {
+           id: input.id
+        },
+        data: {
+          name: input.name,
+          weight: input.weight
+        }
+      });
+    }),
   createField: protectedProcedure
     .input(
       z.object({

@@ -7,23 +7,40 @@ import { faPencil, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { type ContestProps } from '@/components/contest/DetailContest';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faBell } from '@fortawesome/free-regular-svg-icons';
+import ModalConfirmationDelete from '../ModalConfirmationDelete';
+import { useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 const ContestActionBar = ({ contest }: { contest: ContestProps }) => {
   const router = useRouter();
+  const dialogRef = useRef();
+  const t = useTranslations('Contest');
 
   const deleteMutation = api.contest.delete.useMutation();
+  const [open, setOpen] = useState(false);
 
-  const doDelete = (id: string) => {
+  const doDelete = () => {
     deleteMutation
-      .mutateAsync({ id: id })
+      .mutateAsync({ id: contest.id })
       .then(() => router.back())
       .catch((err) => console.log(err));
+  };
+
+  const handleClose = () => {
+    setOpen(false);
   };
 
   return (
     <div className="flex w-full flex-col rounded">
       <div className="flex flex-row justify-end pt-5">
-
+      <ModalConfirmationDelete
+            ref={dialogRef}
+            open={open}
+            closeModal={handleClose}
+            onConfirm={doDelete}
+            messageDialog={t('modalDelete.messageDeleteContest')}
+            textButton={t('modalDelete.textButton')}
+          />
       <Tooltip title="Ver Notificaciones">
           <Link href={`/contests/${contest.id}/notifications`}>
             <ButtonCircle
@@ -56,7 +73,7 @@ const ContestActionBar = ({ contest }: { contest: ContestProps }) => {
               ideaViewClass
               icon={faTrash as IconProp}
               active={false}
-              onClick={() => doDelete(contest.id)}
+              onClick={() => setOpen(true)}
             />
           </div>
         </Tooltip>

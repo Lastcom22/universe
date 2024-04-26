@@ -800,6 +800,7 @@ export const ideasRouter = createTRPCRouter({
         categoryId: z.string(),
         languageId: z.string(),
         title: z.string(),
+        active: z.boolean(),
         description: z.string(),
         contestId: z.string().optional(),
         tags: z.array(z.string()),
@@ -1062,6 +1063,7 @@ export const ideasRouter = createTRPCRouter({
         title: z.string(),
         description: z.string(),
         categoryId: z.string(),
+        active: z.boolean(),
         type: z.enum([IdeaType.IDEA, IdeaType.IMPROVABLE, IdeaType.POSITIVE]),
         languageId: z.string(),
         tags: z.array(z.string()),
@@ -1178,6 +1180,7 @@ export const ideasRouter = createTRPCRouter({
         const ideaUpdated = await tx.idea.update({
           data: {
             title: data.title,
+            active: data.active,
             description: data.description,
             type: data.type ?? 'IDEA',
             categoryId: categoryId,
@@ -1930,7 +1933,8 @@ export const ideasRouter = createTRPCRouter({
                 id: idea
               },
               data: {
-                active: false
+                active: false,
+                state: 'DELETED'
               }
             });
           })
