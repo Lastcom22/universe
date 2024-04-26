@@ -162,6 +162,7 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
         title: 'Page simple',
         path: slug,
         type: 'SIMPLE',
+        deleteImage: !uploadedImages.length,
         image: imageUrl,
         pageInfo: languageInputs,
         menu: menuShow,

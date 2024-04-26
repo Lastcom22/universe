@@ -1084,6 +1084,7 @@ export const ideasRouter = createTRPCRouter({
         listToAddTags: z.array(z.string()),
         listToDeleteAuthors: z.array(z.string()),
         listToAddAuthors: z.array(z.string()),
+        deleteImage: z.boolean().optional(),
         listExtraFields: z
           .array(
             z.object({
@@ -1186,6 +1187,7 @@ export const ideasRouter = createTRPCRouter({
             categoryId: categoryId,
             languageId: languageId,
             state: data.state,
+            ...(data.deleteImage ? {image: null } : {}),
             ...(data.image ? { image: data.image } : {}),
             tags: idea.tags,
             ...(contributionId && idUserContribution

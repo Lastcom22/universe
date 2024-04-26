@@ -104,6 +104,7 @@ export const pageRouter = createTRPCRouter({
           )
           .optional(),
         directoryId: z.string().optional(),
+        deleteImage: z.boolean(),
         menu: z.boolean().optional(),
         email: z.boolean().optional(),
         image: z.string().optional(),
@@ -116,6 +117,7 @@ export const pageRouter = createTRPCRouter({
       const updatedPage = {
         title: input.title,
         path: input.path,
+        ...(input.deleteImage ? { image: null } : {}),
         ...(input.image ? { image: input.image } : {}),
         type: input.type,
         menu: input.menu,
@@ -851,6 +853,7 @@ export const pageRouter = createTRPCRouter({
         id: z.string(),
         position: z.number().optional(),
         image: z.string().optional(),
+        deleteImage: z.boolean().optional(),
         type: z.enum([
           ItemPageCollectionTypes.ARCHIVE,
           ItemPageCollectionTypes.ARTICLE,
@@ -881,6 +884,7 @@ export const pageRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const updatedItem = {
+        ...(input.deleteImage ? { image: null } : {}),
         ...(input.image ? { image: input.image } : {}),
         position: input.position,
         type: input.type,
@@ -950,6 +954,7 @@ export const pageRouter = createTRPCRouter({
         listToDeleteTags: z.array(z.string()),
         listToAddTags: z.array(z.string()),
         image: z.string().optional(),
+        deleteImage: z.boolean().optional(),
         type: z.enum([PageRepositoryItemType.ATTACHMENT, PageRepositoryItemType.LINK]),
         openNewPage: z.boolean().optional(),
         ShowInScialNetwoks: z.boolean().optional(),
@@ -975,6 +980,7 @@ export const pageRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const updatedItem = {
+        ...(input.deleteImage ? { image: null } : {}),
         ...(input.image ? { image: input.image } : {}),
         position: input.position,
         type: input.type,

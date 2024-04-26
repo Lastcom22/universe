@@ -147,6 +147,7 @@ const UpdateItemArticle = ({ item, getLanguageId, uploadFn }: { item: PagesColle
         .mutateAsync({
           id: item.id,
           image: imageUrl,
+          deleteImage: !uploadedImages.length,
           position,
           type: 'ARTICLE',
           translations: languageInputs

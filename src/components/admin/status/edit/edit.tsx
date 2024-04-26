@@ -221,6 +221,7 @@ const EditStatus = ({
         active: activeNotifications,
         languagesInfo: languageInputs,
         idNotification: notification.id,
+        deleteImage: !uploadedImages.length,
         title, 
         hideIdeas,
         Comment: comment,

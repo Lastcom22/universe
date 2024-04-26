@@ -159,6 +159,7 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
         title: 'Page Repoaitory',
         path: slug,
         type: 'REPOSITORY',
+        deleteImage: !uploadedImages.length,
         image: imageUrl,
         pageInfo: languageInputs,
         menu: menuShow

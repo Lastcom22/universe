@@ -149,6 +149,7 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
         .mutateAsync({
           id: item.id,
           image: imageUrl,
+          deleteImage: !uploadedImages.length,
           position,
           openNewPage: newWindows,
           type: 'LINK',

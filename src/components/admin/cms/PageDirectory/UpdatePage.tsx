@@ -162,6 +162,7 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
         title: 'Page Directory',
         path: slug,
         type: 'DIRECTORY',
+        deleteImage: !uploadedImages.length,
         image: imageUrl,
         pageInfo: languageInputs,
         menu: menuShow,
