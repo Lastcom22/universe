@@ -167,6 +167,7 @@ const PageCollectionUpdate = ({ getLanguageId, uploadFn, page }: { page: props }
         title: 'Page Collection',
         path: slug,
         type: 'COLLECTION',
+        deleteImage: !uploadedImages.length,
         image: imageUrl,
         directoryId: nestedElement,
         pageInfo: languageInputs,

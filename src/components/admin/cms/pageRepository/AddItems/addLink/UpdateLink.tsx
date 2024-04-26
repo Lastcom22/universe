@@ -232,6 +232,7 @@ const UpdateItemLinkRepository = ({
           listToDeleteTags: operationsTags.toDelete,
           listToAddTags: operationsTags.toAdd,
           categoryId: category,
+          deleteImage: !uploadedImages.length,
           position,
           image: imageUrl,
           openNewPage: newWindows,
