@@ -4,7 +4,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback, lazy } from 'react';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
 import type {
   Idea,
@@ -33,7 +33,6 @@ import { Collapse } from '@mui/material';
 
 import InputText from '@/components/ui-component/InputText';
 import SelectWithTitle from '@/components/ui-component/SelectWithTitle';
-import Mapa from './IdeasMap';
 import Button from '../Button';
 import FilterComponent from './FilterIdeas';
 import Advice from '../Advice';
@@ -93,7 +92,9 @@ function sortIdeas(order: OrderBy) {
   };
 }
 
-const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
+const Mapa = lazy(() => import('./IdeasMap'));
+
+const mapDisabled = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
 function SearchIdea({ loading, expert, settings, details, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
@@ -171,7 +172,7 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
         <div className="my-8 grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-4">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
           <div className="p-9 ">
-            {!isRepsol && (
+            {!mapDisabled && (
               <Button
                 classButton="text-white"
                 onClick={() => setOpenMap(!openMap)}
