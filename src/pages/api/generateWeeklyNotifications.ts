@@ -1,6 +1,15 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { prisma } from '@/server/db';
 import CreateNotificationMonth from '@/utils/notifications/createNotificarionsMonthUsersAndExpertWleeky';
+import { endOfDay, startOfDay } from 'date-fns';
+
+function getPeriod() {
+  const currentDate = new Date();
+  const startOfPeriod = startOfDay(currentDate);
+  const endOfPeriod = endOfDay(currentDate);
+
+  return { startOfPeriod, endOfPeriod };
+}
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const users = await prisma.user.findMany({
@@ -12,7 +21,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   });
 
   await prisma.$transaction(async (tx) => {
-    const currentDate = new Date();
+    const { startOfPeriod, endOfPeriod } = getPeriod();
 
     await Promise.all(
       users.map(async (user) => {
@@ -23,8 +32,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
               code: 'ExpertWeekly'
             },
             createdAt: {
-              gte: new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate()),
-              lt: new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + 1)
+              gte: startOfPeriod,
+              lt: endOfPeriod
             }
           }
         });
@@ -33,6 +42,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             tx: tx,
             codeNotification: 'ExpertWeekly',
             usersId: user.id,
+            frequency: 'weekly',
             expert: true
           });
         }

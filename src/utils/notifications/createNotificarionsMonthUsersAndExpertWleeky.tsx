@@ -43,7 +43,6 @@ type UserProps = User & {
 
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
-
 const replaceNotificationInfo = ({
   ideaToUser,
   commentToUser,
@@ -128,7 +127,7 @@ const sendNotificationsMonth = async ({
   }
 
   const us = user;
-  const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const languageAbbr = us.details?.language.toUpperCase() ?? langDefault;
   const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
   const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
@@ -174,16 +173,23 @@ const CreateNotificationMonth = async ({
   tx,
   codeNotification,
   usersId,
+  frequency,
   expert
 }: {
   tx: Prisma.TransactionClient;
   codeNotification: string;
   usersId: string;
+  frequency: 'weekly' | 'monthly';
   expert?: boolean;
 }) => {
   const now = new Date();
   const lastMonthStartDate = new Date(now);
-  lastMonthStartDate.setMonth(now.getMonth() - 1);
+  if (frequency === 'weekly') {
+    lastMonthStartDate.setDate(now.getDate() - 7);
+  } else {
+    lastMonthStartDate.setMonth(now.getMonth() - 1);
+  }
+
   const oneWeekAgo = new Date(now);
   oneWeekAgo.setDate(now.getDate() - 7);
 
@@ -368,6 +374,7 @@ const CreateNotificationMonth = async ({
         },
         ideas: {
           where: {
+            active: true,
             createdAt: {
               gte: lastMonthStartDate,
               lte: now
@@ -390,7 +397,7 @@ const CreateNotificationMonth = async ({
                 },
                 isContribution: false,
                 type: 'IDEA',
-                active: true,
+                active: true
               }
             }
           }
@@ -453,7 +460,7 @@ const CreateNotificationMonth = async ({
       evaluations: uniqueIdeasCount
     };
 
-    if (user?.ideas.length === 0) {
+    if (user?.ideas.length === 0 && user.Comment.length === 0 && user.HistoricVoted.length === 0) {
       const notificationWithoutActivity = await tx.notification.findFirst({
         where: {
           code: 'NotificationWithoutActivity'

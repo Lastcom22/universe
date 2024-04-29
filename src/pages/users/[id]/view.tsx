@@ -248,9 +248,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         email: isUc3m ? null : user.email,
         details: {
           ...user.details,
-          firstName: isUc3m ? null : user.details?.firstName,
-          secondLastName: isUc3m ? null : user.details?.secondLastName,
-          firstLastName: isUc3m ? null : user.details?.firstLastName
+          firstName: isUc3m ? null : user.details?.firstName ?? null,
+          secondLastName: isUc3m ? null : user.details?.secondLastName ?? null,
+          firstLastName: isUc3m ? null : user.details?.firstLastName ?? null
         },
         valueExtraFields: user.valueExtraFields.map((ex) => ({
           ...ex,
@@ -322,9 +322,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               email: isUc3m ? null : s.idea.createdBy.email,
               details: {
                 ...s.idea.createdBy.details,
-                firstName: isUc3m ? null : s.idea.createdBy.details?.firstName,
-                secondLastName: isUc3m ? null : s.idea.createdBy.details?.secondLastName,
-                firstLastName: isUc3m ? null : s.idea.createdBy.details?.firstLastName
+                firstName: isUc3m ? null : s.idea.createdBy.details?.firstName ?? null,
+                secondLastName: isUc3m ? null : s.idea.createdBy.details?.secondLastName ?? null,
+                firstLastName: isUc3m ? null : s.idea.createdBy.details?.firstLastName ?? null
               },
               emailVerified: s.idea.createdBy.emailVerified?.getTime() ?? null,
               passwordUpdatedAt: s.idea.createdBy.passwordUpdatedAt?.getTime() ?? null,
@@ -364,9 +364,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             email: isUc3m ? null : f.follower.email,
             details: {
               ...f.follower.details,
-              firstName: isUc3m ? null : f.follower.details?.firstName,
-              secondLastName: isUc3m ? null : f.follower.details?.secondLastName,
-              firstLastName: isUc3m ? null : f.follower.details?.firstLastName
+              firstName: isUc3m ? null : f.follower.details?.firstName ?? null,
+              secondLastName: isUc3m ? null : f.follower.details?.secondLastName ?? null,
+              firstLastName: isUc3m ? null : f.follower.details?.firstLastName ?? null
             },
             emailVerified: f.follower.emailVerified?.getTime() ?? null,
             passwordUpdatedAt: f.follower.passwordUpdatedAt?.getTime() ?? null
@@ -385,9 +385,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             email: isUc3m ? null : f.following.email,
             details: {
               ...f.following.details,
-              firstName: isUc3m ? null : f.following.details?.firstName,
-              secondLastName: isUc3m ? null : f.following.details?.secondLastName,
-              firstLastName: isUc3m ? null : f.following.details?.firstLastName
+              firstName: isUc3m ? null : f.following.details?.firstName ?? null,
+              secondLastName: isUc3m ? null : f.following.details?.secondLastName ?? null,
+              firstLastName: isUc3m ? null : f.following.details?.firstLastName ?? null
             },
             createdAt: f.following.createdAt.getTime(),
             updatedAt: f.following.updatedAt.getTime(),
@@ -404,9 +404,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             email: isUc3m ? null : com.user.email,
             details: {
               ...com.user.details,
-              firstName: isUc3m ? null : com.user.details?.firstName,
-              secondLastName: isUc3m ? null : com.user.details?.secondLastName,
-              firstLastName: isUc3m ? null : com.user.details?.firstLastName
+              firstName: isUc3m ? null : com.user.details?.firstName ?? null,
+              secondLastName: isUc3m ? null : com.user.details?.secondLastName ?? null,
+              firstLastName: isUc3m ? null : com.user.details?.firstLastName ?? null
             },
             emailVerified: com.user.emailVerified?.getTime() ?? null,
             passwordUpdatedAt: com.user.passwordUpdatedAt?.getTime() ?? null,
@@ -453,9 +453,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             email: isUc3m ? null : idea.createdBy.email,
             details: {
               ...idea.createdBy.details,
-              firstName: isUc3m ? null : idea.createdBy.details?.firstName,
-              secondLastName: isUc3m ? null : idea.createdBy.details?.secondLastName,
-              firstLastName: isUc3m ? null : idea.createdBy.details?.firstLastName
+              firstName: isUc3m ? null : idea.createdBy.details?.firstName ?? null,
+              secondLastName: isUc3m ? null : idea.createdBy.details?.secondLastName ?? null,
+              firstLastName: isUc3m ? null : idea.createdBy.details?.firstLastName ?? null
             },
             emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
             passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null,
