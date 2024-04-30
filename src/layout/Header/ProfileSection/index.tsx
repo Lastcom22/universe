@@ -15,6 +15,7 @@ import { faLightbulb } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useRouter } from 'next/router';
+import { env } from '@/env.mjs';
 
 const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   const t = useTranslations('Header');
@@ -26,6 +27,14 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
 
   //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
+  const clientName = env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_sgs' | 'universe_uc3m';
+
+  const urlHelp = {
+    universe_uc3m: '/como funciona',
+    universe_sgs: '/ayuda'
+  };
+
+  const helpUrl = urlHelp[clientName] || '/Help';
 
   const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
 
@@ -54,8 +63,6 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
     }
     prevOpen.current = open;
   }, [open]);
-
-
 
   return (
     <>
@@ -166,7 +173,13 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
                         />
                       </ListItemButton>
                       <ListItemButton>
-                        <ListItemText primary={  <Link href={`/como funciona`}><Typography variant="body2">{t('ProfileSection.help')}</Typography></Link>} />
+                        <ListItemText
+                          primary={
+                            <Link href={helpUrl}>
+                              <Typography variant="body2">{t('ProfileSection.help')}</Typography>
+                            </Link>
+                          }
+                        />
                       </ListItemButton>
                       <ListItemButton onClick={handleLogout}>
                         <ListItemText primary={<Typography variant="body2">{t('ProfileSection.exit')}</Typography>} />

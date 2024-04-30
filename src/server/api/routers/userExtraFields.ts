@@ -4,7 +4,11 @@ import { ExtraFieldType } from '@prisma/client';
 
 export const userExtraFieldRouter = createTRPCRouter({
   getAll: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.userExtraField.findMany();
+    return ctx.prisma.userExtraField.findMany({
+      orderBy: {
+        position: 'asc'
+      }
+    });
   }),
   get: protectedProcedure
     .input(
@@ -25,6 +29,7 @@ export const userExtraFieldRouter = createTRPCRouter({
         description: z.string(),
         placeholder: z.string(),
         class: z.string().optional(),
+        position: z.number(),
         identification: z.string(),
         required: z.boolean(),
         hide: z.boolean(),
@@ -57,6 +62,7 @@ export const userExtraFieldRouter = createTRPCRouter({
         class: z.string().optional(),
         hide: z.boolean(),
         identification: z.string(),
+        position: z.number(),
         required: z.boolean(),
         type: z.enum([
           ExtraFieldType.AUTOCOMPLETE,

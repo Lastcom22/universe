@@ -1774,6 +1774,7 @@
     "CreateEditExtraFields": {
       "title": "Title",
       "class": "Class",
+      "position":"Position",
       "optionsDetails": "one,two,three",
       "placeholder": "Placeholder",
       "description": "Description",

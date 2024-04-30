@@ -19,6 +19,7 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
     const [typeUserExtraField, setTypeUserExtraField] = useState<ExtraFieldType>();
     const [classIdeaExtraField, setClassIdeaExtraField] = useState<string>();
     const [hidenInView, setHidenInView] = useState<boolean>();
+    const [position, setPosition] = useState(0);
     
     const userExtraFieldMutation = api.userExtraField.create.useMutation();
 
@@ -30,6 +31,7 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
             title: titleUserExtraField ?? '',
             required: requireUserExtraField ?? false,
             options: optionsValue,
+            position: position,
             hide: hidenInView ?? false,
             class: classIdeaExtraField ?? '',
             type: typeUserExtraField ?? ExtraFieldType.STRING
@@ -52,7 +54,7 @@ const CreateUserExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
             type={typeUserExtraField as ExtraFieldType} setType={(val) => setTypeUserExtraField(val as ExtraFieldType)}
             require={requireUserExtraField as boolean} setRequire={() => setRequireUserExtraField((prev) => !prev)}
             hide={hidenInView as boolean} setHide={() => setHidenInView((prev) => !prev)}
-          
+            position={position} setPosition={(val) => setPosition(val)}
             mutation={() => createUserExtraField()} />
     )
 }

@@ -68,6 +68,8 @@ interface Props {
   hide: boolean;
   setHide: () => void;
   mutation: () => void;
+  position: number;
+  setPosition: (val: number) => void;
 }
 
 const ExtraFieldsInput = ({
@@ -86,6 +88,8 @@ const ExtraFieldsInput = ({
   setDescription,
   type,
   setType,
+  position,
+  setPosition,
   require,
   setRequire,
   hide,
@@ -157,6 +161,13 @@ const ExtraFieldsInput = ({
         id="ideaExtraField-title"
         placeholder={t('class')}
         value={className}
+      />
+      <InputText
+        type="number"
+        title={t('position')}
+        onChange={(val: string) => setPosition(parseInt(val))}
+        id="ideaExtraField-number"
+        value={position}
       />
       <div>
         <FormControlLabel control={<Checkbox onChange={setRequire} value={require} checked={require} />} label={t('required')} />
