@@ -1,19 +1,20 @@
 {
-    "crons": [{
-        "path": "/api/notificationCron",
-        "schedule": "* * * * *"
+  "crons": [
+    {
+      "path": "/api/notificationCron",
+      "schedule": "* * * * *"
     },
     {
-        "path": "/api/generateMonthlyNotifications",
-        "schedule": "0 7 1 * *"
+      "path": "/api/generateMonthlyNotifications",
+      "schedule": "0 8 * * 1"
     },
     {
-        "path": "/api/generateWeeklyNotifications",
-        "schedule": "0 7 * * 1"
+      "path": "/api/generateWeeklyNotifications",
+      "schedule": "0 7 * * 1"
     },
     {
-        "path": "/api/notificationContest",
-        "schedule": "0 0,8,16 * * *"
+      "path": "/api/notificationContest",
+      "schedule": "0 0,8,16 * * *"
     }
-]
+  ]
 }

@@ -61,6 +61,7 @@ export type EdgeConfig = {
   };
   settings: {
     categories_as_radio_buttons: string; // true o false
+    frequency_notification_with_activity: string; //monthly o weekly
   };
   cms: {
     pages_have_a_clean_layout: string; // true o false
