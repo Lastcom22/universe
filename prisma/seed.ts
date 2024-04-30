@@ -301,10 +301,10 @@ async function main() {
             defaultSubject: 'Gracias por tu idea',
             defaultText: 'Gracias por tu idea %title',
             defaultEmailText: notificationsLifeCycle({
-              title: "¡Gracias por tu idea %title!",
+              title: '¡Gracias por tu idea %title!',
               body: `Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido recibida correctamente y en breve el experto de la categoría procederá a su evaluación. Mientras tanto, tu idea se mostrará en todos los listados generales, podrá recibir nuevos votos y comentarios, otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento para mejorarla.`,
-              textUrl: "Quiero ver mi idea",
-              url: "%server/ideas/%id/view",
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view',
               noComment: true
             })
           },
@@ -314,10 +314,10 @@ async function main() {
             defaultSubject: 'Thank You for Your Idea',
             defaultText: 'Thank you for your idea %title',
             defaultEmailText: notificationsLifeCycle({
-              title: "Thank you for your idea %title!",
+              title: 'Thank you for your idea %title!',
               body: `Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been successfully received and will soon be evaluated by the category expert. In the meantime, your idea will be displayed in all general listings, may receive new votes and comments, other users can build upon it, and you can edit it at any time to improve it.`,
-              textUrl: "I want to see my idea",
-              url: "%server/ideas/%id/view",
+              textUrl: 'I want to see my idea',
+              url: '%server/ideas/%id/view',
               noComment: true
             })
           }
@@ -357,8 +357,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Tu idea "%title" ha pasado de "%secondTitle" a "seleccionada"',
               body: `¡Enhorabuena! Los expertos de la categoría han seleccionado tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> para que el Comité o los Sponsors valoren su implantación. Tu idea podrá seguir recibiendo nuevos votos y comentarios. Pero a partir de este momento no podrás editarla y no se podrá construir sobre ella.`,
-              textUrl: "Quiero ver mi idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
             })
           },
           {
@@ -369,8 +369,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Your idea "%title" has moved from "%secondTitle" to "selected"',
               body: `Congratulations! The category experts have selected your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> for the Committee or Sponsors to assess its implementation. Your idea can still receive new votes and comments. However, from this moment on, you will not be able to edit it, and no further building on it will be possible.`,
-              textUrl: "I want to see my idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'I want to see my idea',
+              url: '%server/ideas/%id/view'
             })
           }
         ]
@@ -409,8 +409,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Tu idea "%title" ha pasado de "%secondTitle" a "Necesita mejorar"',
               body: `¡Enhorabuena! Los expertos de la categoría consideran que tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> es prometedora y por tanto, ideas4all ya se está fijando en ella de manera especial. Sin embargo, para que pueda seguir avanzando hasta su implantación es necesario que la refines un poco más. Cualquier minuto que dediques a mejorarla merece la pena y por eso te animamos a que lo hagas. Mientras tanto, podrá seguir recibiendo nuevos votos y comentarios.`,
-              textUrl: "Quiero ver mi idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
             })
           },
           {
@@ -421,8 +421,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Your idea "%title" has moved from "%secondTitle" to "to Improve"',
               body: `Congratulations! The category experts believe your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> holds promise and thus, ideas4all is now paying special attention to it. However, for it to progress further towards implementation, it needs some refinement. Any time you spend improving it is worthwhile, and we encourage you to do so. In the meantime, it will continue to receive new votes and comments.`,
-              textUrl: "I want to see my idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'I want to see my idea',
+              url: '%server/ideas/%id/view'
             })
           }
         ]
@@ -461,8 +461,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Tu idea "%title" ha pasado de "%secondTitle" a "Planificada"',
               body: `¡Enhorabuena! El Comité o los Sponsors han decidido planificar tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> para su implantación. A partir de este momento no podrás editarla ni se podrá construir sobre ella. Pero sí podrá seguir recibiendo nuevos votos y comentarios.`,
-              textUrl: "Quiero ver mi idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
             })
           },
           {
@@ -473,8 +473,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Your idea "%title" has moved from "%secondTitle" to "Planned"',
               body: `Congratulations! The Committee or Sponsors have decided to plan your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> for implementation. From this point on, you will not be able to edit it nor will it be possible to build upon it. However, it will still be able to receive new votes and comments.`,
-              textUrl: "I want to see my idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'I want to see my idea',
+              url: '%server/ideas/%id/view'
             })
           }
         ]
@@ -513,8 +513,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Tu idea "%title" ha pasado de "%secondTitle" a "Implantada"',
               body: `¡Enhorabuena Innovador! Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido implantada con éxito. Para evitar que sea modificada ya no podrás editarla. Tampoco se podrá construir sobre ella ni podrá seguir recibiendo nuevos votos ni comentarios.`,
-              textUrl: "Quiero ver mi idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
             })
           },
           {
@@ -525,8 +525,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Your idea "%title" has moved from "%secondTitle" to "Implemented"',
               body: `Congratulations Innovator! Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been successfully implemented. To prevent any modifications, you will no longer be able to edit it. It also cannot be built upon further, nor will it continue to receive new votes or comments.`,
-              textUrl: "I want to see my idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'I want to see my idea',
+              url: '%server/ideas/%id/view'
             })
           }
         ]
@@ -565,8 +565,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Tu idea "%title" ha pasado de "%secondTitle" a "Archivada"',
               body: `Tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido archivada. Revisa los comentarios para conocer el motivo por el que ha sido archivada, si no está indicado puedes preguntar al experto de la categoría.`,
-              textUrl: "Quiero ver mi idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
             })
           },
           {
@@ -577,8 +577,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Your idea "%title" has moved from "%secondTitle" to "Archived"',
               body: `Your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been archived. Check the comments to understand why it was archived, or you can ask the category expert if it's not specified.`,
-              textUrl: "I want to see my idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'I want to see my idea',
+              url: '%server/ideas/%id/view'
             })
           }
         ]
@@ -617,8 +617,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Tu idea "%title" ha pasado de "%secondTitle" a "A futuro"',
               body: `Aunque tu idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> ha sido clasificada de interés para la compañía, no es posible llevarla a la práctica en este momento. Sin embargo, la dejamos almacenada en este estado para poder retomarla cuando se den las condiciones apropiadas. Mientras tanto, podrá seguir recibiendo votos y comentarios. Otros usuarios podrán construir sobre ella y tú podrás editarla en cualquier momento`,
-              textUrl: "Quiero ver mi idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'Quiero ver mi idea',
+              url: '%server/ideas/%id/view'
             })
           },
           {
@@ -629,8 +629,8 @@ async function main() {
             defaultEmailText: notificationsLifeCycle({
               title: 'Your idea "%title" has moved from "%secondTitle" to "For the Future"',
               body: `While your idea <a href="%server/ideas/%id/view" style="color: #2A2465; text-decoration: none; font-weight: bold;">%title</a> has been classified as of interest to the company, it cannot be implemented at this moment. However, we are keeping it stored in this state so we can revisit it when conditions are right. In the meantime, it will continue to receive votes and comments. Other users can build on it, and you can edit it at any time`,
-              textUrl: "I want to see my idea",
-              url: "%server/ideas/%id/view"
+              textUrl: 'I want to see my idea',
+              url: '%server/ideas/%id/view'
             })
           }
         ]
@@ -662,7 +662,8 @@ async function main() {
 
   const ideaTest = await prisma.idea.create({
     data: {
-      description: "Hide when guests come over lick arm hair for throw down all the stuff in the kitchen pooping rainbow while flying in a toasted bread costume in space. Claw your carpet in places everyone can see - why hide my amazing artistic clawing skills?. Lick the curtain just to be annoying flex claws on the human's belly and purr like a lawnmower but have secret plans why dog in house? i'm the sole ruler of this home and its inhabitants smelly, stupid dogs, inferior furballs time for night-hunt, human freakout and growl at dogs in my sleep mouse hell is other people. Destroy dog chase little red dot someday it will be mine! eat all the power cords so lick human with sandpaper tongue munch on tasty moths vommit food and eat it again small kitty warm kitty little balls of fur. Funny little cat chirrup noise shaking upright tail when standing next to you eat half my food and ask for more. Bleghbleghvomit my furball really tie the room together run at 3am eat a rug and furry furry hairs everywhere oh no human coming lie on counter don't get off counter but howl on top of tall thing. Fish i must find my red catnip fishy fish tuxedo cats always looking dapper look at dog hiiiiiisssss yet jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans. What the heck just happened, something feels fishy good morning sunshine hunt anything that moves, but if it fits, i sits i vomit in the bed in the middle of the night, and ask for petting stinky cat. Stuff and things lick arm hair. Kitty run to human with blood on mouth from frenzied attack on poor innocent mouse, don't i look cute? love to play with owner's hair tie yet hopped up on catnip, climb leg. Spill litter box, scratch at owner, destroy all furniture, especially couch. Nyan nyan goes the cat, scraaaaape scraaaape goes the walls when the cat murders them with its claws annoy the old grumpy cat, start a fight and then retreat to wash when i lose sleep on my human's head and find a way to fit in tiny box and leave hair everywhere. Lick master's hand at first then bite because im moody ptracy, so milk the cow try to hold own back foot to clean it but foot reflexively kicks you in face, go into a rage and bite own foot, hard meow meow pee in shoe, or roll over and sun my belly yet my water bowl is clean and freshly replenished, so i'll drink from the toilet. I show my fluffy belly but it's a trap! if you pet it i will tear up your hand sleeping in the box give me some of your food give me some of your food give me some of your food meh, i don't want it missing until dinner time.",
+      description:
+        "Hide when guests come over lick arm hair for throw down all the stuff in the kitchen pooping rainbow while flying in a toasted bread costume in space. Claw your carpet in places everyone can see - why hide my amazing artistic clawing skills?. Lick the curtain just to be annoying flex claws on the human's belly and purr like a lawnmower but have secret plans why dog in house? i'm the sole ruler of this home and its inhabitants smelly, stupid dogs, inferior furballs time for night-hunt, human freakout and growl at dogs in my sleep mouse hell is other people. Destroy dog chase little red dot someday it will be mine! eat all the power cords so lick human with sandpaper tongue munch on tasty moths vommit food and eat it again small kitty warm kitty little balls of fur. Funny little cat chirrup noise shaking upright tail when standing next to you eat half my food and ask for more. Bleghbleghvomit my furball really tie the room together run at 3am eat a rug and furry furry hairs everywhere oh no human coming lie on counter don't get off counter but howl on top of tall thing. Fish i must find my red catnip fishy fish tuxedo cats always looking dapper look at dog hiiiiiisssss yet jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans. What the heck just happened, something feels fishy good morning sunshine hunt anything that moves, but if it fits, i sits i vomit in the bed in the middle of the night, and ask for petting stinky cat. Stuff and things lick arm hair. Kitty run to human with blood on mouth from frenzied attack on poor innocent mouse, don't i look cute? love to play with owner's hair tie yet hopped up on catnip, climb leg. Spill litter box, scratch at owner, destroy all furniture, especially couch. Nyan nyan goes the cat, scraaaaape scraaaape goes the walls when the cat murders them with its claws annoy the old grumpy cat, start a fight and then retreat to wash when i lose sleep on my human's head and find a way to fit in tiny box and leave hair everywhere. Lick master's hand at first then bite because im moody ptracy, so milk the cow try to hold own back foot to clean it but foot reflexively kicks you in face, go into a rage and bite own foot, hard meow meow pee in shoe, or roll over and sun my belly yet my water bowl is clean and freshly replenished, so i'll drink from the toilet. I show my fluffy belly but it's a trap! if you pet it i will tear up your hand sleeping in the box give me some of your food give me some of your food give me some of your food meh, i don't want it missing until dinner time.",
       title: 'Idea Test',
       createdById: userUser.id,
       updatedById: userUser.id,
@@ -776,10 +777,9 @@ async function main() {
     }
   });
 
-
   const coutriesAll = await prisma.countries.createMany({
-   data: countries,
-   skipDuplicates: true
+    data: countries,
+    skipDuplicates: true
   });
 
   await prisma.$transaction(async (tx) => {
@@ -899,6 +899,443 @@ async function main() {
         }
       }
     });
+  });
+
+  const notificationWithoutActivity = await prisma.notification.create({
+    data: {
+      code: 'NotificationWithoutActivity',
+      name: 'Sin actividad mensual',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          defaultLink: '/',
+          languageId: languageTestEs.id,
+          defaultSubject: 'Sin actividad mensual',
+          defaultText: 'Tu informe mensual ha sido generado y enviado a tu email',
+          defaultEmailText: `<div bgcolor="#f0f0f0" width="100%" style="margin:0;margin:0 auto!important;padding:0!important;height:100%!important;width:100%!important">
+        <center style="width:100%;background:#f0f0f0;padding-top:20px;text-align:left">
+        <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif"></div>
+        <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">‌</div>
+        <div style="max-width:600px;margin:auto">
+        
+        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;background:transparent;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody>
+        </tbody></table>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td align="center" bgcolor="#ffffff">
+        <img alt="" border="0" height="0" width="600" src="https://storage.googleapis.com/universe-2024/SGS%20BANNER%20NOTIFICACIONES-d6c6c4b0-179e-4e6a-8c1d-f1fddfac835a.PNG?GoogleAccessId=universe%40universe-414808.iam.gserviceaccount.com&Expires=1745945962&Signature=NJ%2FtDj%2BahlDEfgDwr624kwkd30ovHFZaQHkDB6eExpyfC8iOZBfzTCYMgd1a3koX4bY5aeel6bf0jPhnUl4WVbbk6O7Zlzpn2goxMIHllcbsdopLTCaGQCuZN8y%2FOBn1eY1t4%2BqNlPJ21PccPQpAkqMDOYn5%2Bqv25X5hsjas4r%2BbiAC49xenIj9nw%2FEE1axvnx72qvagJuLRURtGJUrQaMMtBPFiJspizSZiyQLT1z63kDuQQrsSPog87r8PHkvrssYSvFDyOoXYdLZfx5wrx7CUgKYyP5ahVF%2FmtCpTpVFWjqAEeh9t9unYnhejgEwwnABh5VMhZAj3MyW9zQCILA%3D%3D" style="width:100%;max-width:600px;height:auto;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:120%;color:#a2988d;margin:auto" class="CToWUd a6T" data-bit="iit" tabindex="0"><div class="a6S" dir="ltr" style="opacity: 0.01; left: 545px; top: 405.427px;"><div id=":19i" class="T-I J-J5-Ji aQv T-I-ax7 L3 a5q" role="button" tabindex="0" aria-label="Download attachment " jslog="91252; u014N:cOuCgd,Kr2w4b,xr6bB; 4:WyIjbXNnLWY6MTc4MTE5NDE5NDQyOTM2MDMxNyJd" data-tooltip-class="a1V" jsaction="JIbuQc:.CLIENT" data-tooltip="Download"><div class="akn"><div class="aSK J-J5-Ji aYr"></div></div></div></div>
+        </td>
+        </tr>
+        <tr>
+        <td bgcolor="#ffffff">
+        <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#000000">
+        <p style="margin:0;margin-bottom:20px">
+        ¡Hola %user!
+        </p>
+        
+        <h1 style="margin:0 0 25px;font-family:inherit;font-size:26px;line-height:125%;color:#000000;font-weight:normal">Así fue la semana pasada  en Innova</h1>
+        
+        <h2 style="margin:0 0 20px;font-family:inherit;font-size:21px;line-height:100%;color:#000000;font-weight:normal">
+        Esto es lo que está pasando en la comunidad
+        </h2>
+        <table style="table-layout:auto;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important;margin:0!important">
+        <tbody>
+        <tr style="font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        <td style="font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;padding:0 20px;vertical-align:middle">
+        <img alt="trophy" border="0" height="30" src="https://ci3.googleusercontent.com/meips/ADKq_NYclQyDkkPizDAm0dUnNpSBLmJkmHLwpKLxNCP4v6uq9uWXbLiU5bbCRtjl8u9tKt6C-gGlfjzWpQrBzn2HSMzPPUfDXQniP2egN8JZ_yTXYCz-Gb8XlqHiaC0GCoiCIqOJW7Gknwr4Jg8Sng=s0-d-e1-ft#https://innova.bpd.com.do/assets/accounts/bancopopular/mailer/icons/icon_lightbulb.png" width="30" class="CToWUd" data-bit="iit">
+        </td>
+        <td style="font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;padding-top:25px">
+        <p style="margin:0;color:#FF6600;font-weight:700;margin:5px 0;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        Se han compartido %ideas ideas en la comunidad
+        </p>
+        <p style="margin:0;color:#FF6600;font-weight:700;margin:5px 0;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        Se han emitido %votes votos en las ideas
+        </p>
+        <p style="margin:0;color:#FF6600;font-weight:700;margin:5px 0;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        Se han publicado %comments comentarios en la comunidad
+        </p>
+        <p style="margin:0;color:#FF6600;font-weight:700;margin:5px 0;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        Los expertos han procesado %evaluations ideas
+        </p>
+        <p style="margin:0">
+        <a href="%server/ideas" style="color:#000000;text-decoration:underline" target="_blank">Entra a visitar las ideas más recientes</a>
+        </p>
+        </td>
+        </tr>
+        </tbody>
+        </table>
+        <hr style="background-color:#f0f0f0;height:1px;border:0;margin:20px 0">
+        <h2 style="margin:0 0 20px;font-family:inherit;font-size:21px;line-height:100%;color:#FF6600;font-weight:normal">
+          ¡Uy! Esta semana se ha ido sin ideas, ¡contamos contigo para la próxima!
+        </h2>
+        <ul style="list-style:circle;padding-left:40px">
+        Sabemos que no siempre estamos creativos, pero incluso las iddeas más sencillas contribuyen, al igual que tus comentarios en las iddeas de otros usuarios. ¡Anímate a participar!
+        </ul>
+        
+        </td>
+        </tr>
+        <tr>
+        <td style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="table-layout:auto;margin:auto;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td style="padding-bottom:20px">
+        <a href="%server/ideas" style="background:#FF6600;" target="_blank" ><span style="margin:0;color:#fff;border:12px solid #FF6600;border-radius:3px;background:#FF6600;padding:0 20px;text-decoration:none!important;display:block!important">
+        Quiero contribuir
+        </span>
+        </a>
+        </td>
+        </tr>
+        </tbody></table>
+        </td>
+        </tr>
+        <tr>
+        <td style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#a2988d">
+        <p style="margin:0">Incluso una idea sencilla puede aportar algo nuevo. ¡Te escuchamos!</p>
+        
+        </td>
+        </tr>
+        <tr>
+        <td style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#a2988d">
+        <p style="margin:0;padding:0 0 10px">¡Muchas gracias!<br>Un saludo del equipo de Innova</p>
+        
+        </td>
+        </tr>
+        </tbody></table>
+        </td>
+        </tr>
+        <tr>
+        <td bgcolor="#ffffff">
+        <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td align="center" bgcolor="#ffffff" style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#a2988d;text-align:center;border-top:1px solid #f0f0f0;padding:0;height:60px;background-color:#fff">
+        <img alt="logo de Innova" border="0" height="0" width="300" src="https://universe-sgs-delta.vercel.app/_next/image?url=%2Fassets%2Fimages%2FUniverse_sgs%2Flogo-header.png&w=384&q=75" style="height:auto;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#a2988d;width:200px; margin:auto" class="CToWUd" data-bit="iit">
+        </td>
+        </tr>
+        </tbody></table>
+        </td>
+        </tr>
+        </tbody></table>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td style="padding:40px 10px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:12px;line-height:140%;text-align:center;color:#000000">
+        <p style="margin:0">
+        <small>copyright © 2022. All Rights Reserved.</small>
+        </p>
+        </td>
+        <td style="padding:40px 10px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:12px;line-height:140%;text-align:center;color:#000000">
+        <p style="margin:0">
+        <small>Powered by ideas4all Innovation</small>
+        </p>
+        </td>
+        </tr>
+        </tbody></table>
+        
+        </div>
+        </center>
+        </div>`
+        }
+      }
+    }
+  });
+
+  const NotificationMonth = await prisma.notification.create({
+    data: {
+      code: 'NotificationMonth',
+      name: 'Notificacion con la actividad mensual para el usuario',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          defaultLink: '/',
+          languageId: languageTestEs.id,
+          defaultSubject: 'Actividad mensual',
+          defaultText: 'Tu informe mensual ha sido generado y enviado a tu email',
+          defaultEmailText: `<div bgcolor="#f0f0f0" width="100%" style="margin:0;margin:0 auto!important;padding:0!important;height:100%!important;width:100%!important">
+        <center style="width:100%;background:#f0f0f0;padding-top:20px;text-align:left">
+        
+        
+        
+        <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif"></div>
+        <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">‌</div>
+        <div style="max-width:600px;margin:auto">
+        
+        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;background:transparent;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody>
+        </tbody></table>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td align="center" bgcolor="#ffffff">
+        <img alt="" border="0" height="0" width="600" src="https://storage.googleapis.com/universe-2024/SGS%20BANNER%20NOTIFICACIONES-d6c6c4b0-179e-4e6a-8c1d-f1fddfac835a.PNG?GoogleAccessId=universe%40universe-414808.iam.gserviceaccount.com&Expires=1745945962&Signature=NJ%2FtDj%2BahlDEfgDwr624kwkd30ovHFZaQHkDB6eExpyfC8iOZBfzTCYMgd1a3koX4bY5aeel6bf0jPhnUl4WVbbk6O7Zlzpn2goxMIHllcbsdopLTCaGQCuZN8y%2FOBn1eY1t4%2BqNlPJ21PccPQpAkqMDOYn5%2Bqv25X5hsjas4r%2BbiAC49xenIj9nw%2FEE1axvnx72qvagJuLRURtGJUrQaMMtBPFiJspizSZiyQLT1z63kDuQQrsSPog87r8PHkvrssYSvFDyOoXYdLZfx5wrx7CUgKYyP5ahVF%2FmtCpTpVFWjqAEeh9t9unYnhejgEwwnABh5VMhZAj3MyW9zQCILA%3D%3D" style="width:100%;max-width:600px;height:auto;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:120%;color:#a2988d;margin:auto" class="CToWUd a6T" data-bit="iit" tabindex="0"><div class="a6S" dir="ltr" style="opacity: 0.01; left: 545px; top: 405.427px;"><div id=":19i" class="T-I J-J5-Ji aQv T-I-ax7 L3 a5q" role="button" tabindex="0" aria-label="Download attachment " jslog="91252; u014N:cOuCgd,Kr2w4b,xr6bB; 4:WyIjbXNnLWY6MTc4MTE5NDE5NDQyOTM2MDMxNyJd" data-tooltip-class="a1V" jsaction="JIbuQc:.CLIENT" data-tooltip="Download"><div class="akn"><div class="aSK J-J5-Ji aYr"></div></div></div></div>
+        </td>
+        </tr>
+        <tr>
+        <td bgcolor="#ffffff">
+        <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#000000">
+        <p style="margin:0;margin-bottom:20px">
+        ¡Hola %user!
+        </p>
+        
+        <h1 style="margin:0 0 25px;font-family:inherit;font-size:26px;line-height:125%;color:#000000;font-weight:normal">Así fue la semana pasada  en Innova</h1>
+        
+        <h2 style="margin:0 0 20px;font-family:inherit;font-size:21px;line-height:100%;color:#000000;font-weight:normal">
+        Esto es lo que está pasando en la comunidad
+        </h2>
+        <table style="table-layout:auto;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important;margin:0!important">
+        <tbody>
+        <tr style="font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        <td style="font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;padding:0 20px;vertical-align:middle">
+        <img alt="trophy" border="0" height="30" src="https://ci3.googleusercontent.com/meips/ADKq_NYclQyDkkPizDAm0dUnNpSBLmJkmHLwpKLxNCP4v6uq9uWXbLiU5bbCRtjl8u9tKt6C-gGlfjzWpQrBzn2HSMzPPUfDXQniP2egN8JZ_yTXYCz-Gb8XlqHiaC0GCoiCIqOJW7Gknwr4Jg8Sng=s0-d-e1-ft#https://innova.bpd.com.do/assets/accounts/bancopopular/mailer/icons/icon_lightbulb.png" width="30" class="CToWUd" data-bit="iit">
+        </td>
+        <td style="font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;padding-top:25px">
+        <p style="margin:0;color:#FF6600;font-weight:700;margin:5px 0;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        Se han compartido %ideas ideas en la comunidad
+        </p>
+        <p style="margin:0;color:#FF6600;font-weight:700;margin:5px 0;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        Se han emitido %votes votos en las ideas
+        </p>
+        <p style="margin:0;color:#FF6600;font-weight:700;margin:5px 0;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        Se han publicado %comments comentarios en la comunidad
+        </p>
+        <p style="margin:0;color:#FF6600;font-weight:700;margin:5px 0;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif">
+        Los expertos han procesado %evaluations ideas
+        </p>
+        <p style="margin:0">
+        <a href="%server/ideas" style="color:#000000;text-decoration:underline" target="_blank">Entra a visitar las ideas más recientes</a>
+        </p>
+        </td>
+        </tr>
+        </tbody>
+        </table>
+        <hr style="background-color:#f0f0f0;height:1px;border:0;margin:20px 0">
+        <h2 style="margin:0 0 20px;font-family:inherit;font-size:21px;line-height:100%;color:#000000;font-weight:normal">
+        Aquí tienes el resumen de tu actividad de la anterior semana 
+        </h2>
+        <ul style="list-style:circle;padding-left:40px">
+        <li style="margin:0 0 5px 0">
+        Has compartido
+        <span style="margin:0;color:#FF6600;font-weight:700;margin:5px 0">%ideaToUser idea nueva</span>
+        </li>
+        <li style="margin:0 0 5px 0">
+        Has sumado
+        <span style="margin:0;color:#FF6600;font-weight:700;margin:5px 0">%karmaToUser puntos</span>
+        </li>
+        <li style="margin:0 0 5px 0">
+        Has realizado
+        <span style="margin:0;color:#FF6600;font-weight:700;margin:5px 0">%votedToUser votos, %commentToUser comentarios</span>
+        </li>
+        <li style="margin:0 0 5px 0">
+        Tus ideas han recibido
+        <span style="margin:0;color:#FF6600;font-weight:700;margin:5px 0">
+        %voteReceived votos, %commentReceived comentarios
+        </span>
+        </li>
+        </ul>
+        
+        </td>
+        </tr>
+        <tr>
+        <td style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="table-layout:auto;margin:auto;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td style="padding-bottom:20px">
+        <a href="%server/ideas" style="background:#FF6600;" target="_blank" ><span style="margin:0;color:#fff;border:12px solid #FF6600;border-radius:3px;background:#FF6600;padding:0 20px;text-decoration:none!important;display:block!important">
+        Quiero contribuir
+        </span>
+        </a>
+        </td>
+        </tr>
+        </tbody></table>
+        </td>
+        </tr>
+        <tr>
+        <td style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#a2988d">
+        <p style="margin:0">Incluso una idea sencilla puede aportar algo nuevo. ¡Te escuchamos!</p>
+        
+        </td>
+        </tr>
+        <tr>
+        <td style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#a2988d">
+        <p style="margin:0;padding:0 0 10px">¡Muchas gracias!<br>Un saludo del equipo de Innova</p>
+        
+        </td>
+        </tr>
+        </tbody></table>
+        </td>
+        </tr>
+        <tr>
+        <td bgcolor="#ffffff">
+        <table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td align="center" bgcolor="#ffffff" style="padding:20px 40px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#a2988d;text-align:center;border-top:1px solid #f0f0f0;padding:0;height:60px;background-color:#fff">
+        <img alt="logo de Innova" border="0" height="0" width="300" src="https://universe-sgs-delta.vercel.app/_next/image?url=%2Fassets%2Fimages%2FUniverse_sgs%2Flogo-header.png&w=384&q=75" style="height:auto;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:15px;line-height:140%;color:#a2988d;width:200px; margin:auto" class="CToWUd" data-bit="iit">
+        </td>
+        </tr>
+        </tbody></table>
+        </td>
+        </tr>
+        </tbody></table>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+        <tbody><tr>
+        <td style="padding:40px 10px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:12px;line-height:140%;text-align:center;color:#000000">
+        <p style="margin:0">
+        <small>copyright © 2022. All Rights Reserved.</small>
+        </p>
+        </td>
+        <td style="padding:40px 10px;font-family:&quot;NeoSansStd&quot;,Helvetica,Arial,sans-serif;font-size:12px;line-height:140%;text-align:center;color:#000000">
+        <p style="margin:0">
+        <small>Powered by ideas4all Innovation</small>
+        </p>
+        </td>
+        </tr>
+        </tbody></table>
+        
+        </div>
+        </center>
+        </div>`
+        }
+      }
+    }
+  });
+
+  const NotificationExpertWeekly = await prisma.notification.create({
+    data: {
+      code: 'ExpertWeekly',
+      name: 'Notificación semanal para expertos',
+      oneTimeNotification: false,
+      info: {
+        create: {
+          defaultLink: '/',
+          languageId: languageTestEs.id,
+          defaultText: 'Tu informe semanal de expertos ha sido generado y enviado a tu email',
+          defaultSubject: 'Informe de experto semanal',
+          defaultEmailText: `
+        <div bgcolor="#f0f0f0" width="100%" style="margin:0;margin:0 auto!important;padding:0!important;height:100%!important;width:100%!important">
+<center style="width:100%;background:#f0f0f0;padding-top:20px;text-align:left">
+
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;font-family:&quot;Roboto&quot;,Arial,sans-serif"></div>
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;font-family:&quot;Roboto&quot;,Arial,sans-serif">‌;</div>
+<div style="max-width:600px;margin:auto">
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;background:transparent;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+<tbody><tr>
+<td style="padding:15px 0;text-align:center">
+<img alt="logo de Innova" border="0" height="0" width="300" src="https://ci3.googleusercontent.com/meips/ADKq_NbqV2GtURZ9ul_QW91_2AuZf9XeMu4cAzXPyGgH2EUn5Yq4eFZ4KygK942eDclM2-NTtSyPuucoBVMfhj0odoUwziLxdBVJ2wKBihTKERKiusKMKTJ5mjMGUDS7hPeJbSw0f1C9SNjs65VGK455lNf6VjQOCPiU7bFamjRc9VfzQg=s0-d-e1-ft#https://innova.rtve.es/assets/accounts/rtve/mailer/logo.png?digest=ec2c808d07e48a8b1fffc88306ec999f4f9b19b1" style="height:auto;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:15px;line-height:140%;color:#302f2e;width:230px" class="CToWUd" data-bit="iit">
+</td>
+</tr>
+</tbody></table>
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+<tbody><tr>
+<td align="center" bgcolor="#ffffff">
+<img alt="" border="0" height="0" width="600" src="https://ci3.googleusercontent.com/meips/ADKq_NYN9lrF0-nJEJxEZkZVIsKlDcjXf3CbJQrqYOSG7VY16nbVo37lWfIcNv9bnoBuVWjskb_IbxRF9eoqK7UzzgFCBcgh1TrYjgphBTUabNfWZBvQ27_EgZC9goXG8RP2VhytPZY-xxV8835LVtGOWZl753c4nYqvyV-eSjPulhYKGpkD=s0-d-e1-ft#https://innova.rtve.es/assets/accounts/rtve/mailer/header.png?digest=ec2c808d07e48a8b1fffc88306ec999f4f9b19b1" style="width:100%;max-width:600px;height:auto;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:15px;line-height:120%;color:#302f2e;margin:auto" class="CToWUd a6T" data-bit="iit" tabindex="0"><div class="a6S" dir="ltr" style="opacity: 0.01; left: 545px; top: 1148.65px;"><div id=":ow" class="T-I J-J5-Ji aQv T-I-ax7 L3 a5q" role="button" tabindex="0" aria-label="Download attachment " jslog="91252; u014N:cOuCgd,Kr2w4b,xr6bB; 4:WyIjbXNnLWY6MTc4ODc5ODQwMzU1MzE4NDMwOCJd; 43:WyJpbWFnZS9qcGVnIl0." data-tooltip-class="a1V" jsaction="JIbuQc:.CLIENT" data-tooltip="Download"><div class="akn"><div class="aSK J-J5-Ji aYr"></div></div></div></div>
+</td>
+</tr>
+<tr>
+<td bgcolor="#ffffff">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+<tbody><tr>
+<td style="padding:20px 40px;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:15px;line-height:140%;color:#302f2e">
+<p style="margin:0;margin-bottom:20px">
+¡Hola experto!
+</p>
+
+<h1 style="margin:0 0 25px;font-family:inherit;font-size:26px;line-height:125%;color:#000;font-weight:normal">Esta es la actividad en tus ámbitos de la semana pasada.</h1>
+
+<h2 style="margin:0 0 20px;font-family:inherit;font-size:21px;line-height:100%;color:#000;font-weight:normal">En tus categorías</h2>
+<ul style="list-style:none;padding-left:30px">
+<li style="margin-bottom:5px">
+<span style="margin:0;color:#737578;font-weight:700;font-size:20px;margin-right:3px">%expertCategoryIdeas</span>
+ ideas nuevas.
+</li>
+<li style="margin-bottom:5px">
+<span style="margin:0;color:#737578;font-weight:700;font-size:20px;margin-right:3px">%expertCategoryComments</span>
+ comentarios nuevos en ideas.
+</li>
+<li style="margin-bottom:5px">
+<span style="margin:0;color:#737578;font-weight:700;font-size:20px;margin-right:3px">%expertCategoryvotes</span>
+ votos nuevos en ideas.
+</li>
+</ul>
+<hr style="background-color:#f0f0f0;height:1px;border:0;margin:20px 0">
+
+<h2 style="margin:0 0 20px;font-family:inherit;font-size:21px;line-height:100%;color:#000;font-weight:normal">En tus retos</h2>
+<ul style="list-style:none;padding-left:30px">
+<li style="margin-bottom:5px">
+<span style="margin:0;color:#737578;font-weight:700;font-size:20px;margin-right:3px">%expertContestIdeas</span>
+ ideas nuevas.
+</li>
+<li style="margin-bottom:5px">
+<span style="margin:0;color:#737578;font-weight:700;font-size:20px;margin-right:3px">%expertContestComments</span>
+ comentarios nuevos en ideas.
+</li>
+<li style="margin-bottom:5px">
+<span style="margin:0;color:#737578;font-weight:700;font-size:20px;margin-right:3px">%expertContestvotes</span>
+ votos nuevos en ideas.
+</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td style="padding:20px 40px;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:15px;line-height:140%;color:#302f2e">
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="table-layout:auto;margin:auto;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+<tbody><tr>
+<td style="padding-bottom:20px">
+<a href="%server/admin/expert-area" style="color:#ff8000;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:13px;line-height:110%;text-align:center;text-decoration:none;display:block;border-radius:3px;font-weight:bold;height:14px;text-decoration:none!important;background:#ff8000!important" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://click.pstmrk.it/3s/innova.rtve.es%252Fexperts_area%253Futm_campaign%253DExpertMailer%252Bnotify_last_activities_by_ambits%2526utm_content%253Dcall_to_action%2526utm_medium%253Demail%2526utm_source%253DExpertMailer.notify_last_activities_by_ambits%2526utm_term%253D20240122/HKs7/AtOyAQ/AQ/8974bcec-a12c-4291-a9f2-1fc18383423a/1/K9WZouhJ1D&amp;source=gmail&amp;ust=1706017498768000&amp;usg=AOvVaw1jeiMf5pdcxJpWEYKsIN6J"><span style="margin:0;color:#fff;border:12px solid #ff8000;border-radius:3px;background:#ff8000;padding:0 20px;text-decoration:none!important;display:block!important">
+Ir a mi Área de Experto
+</span>
+</a>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td style="padding:20px 40px;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:15px;line-height:140%;color:#302f2e">
+<p style="margin:0;padding:0 0 10px">Un saludo del equipo de Innova</p>
+
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td bgcolor="#ffffff">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+<tbody><tr>
+<td align="center" bgcolor="#ffffff" style="padding:20px 40px;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:15px;line-height:140%;color:#302f2e;text-align:center;border-top:1px solid #f0f0f0;padding:0;height:60px;background-color:#fff">
+<img alt="logo de Innova" border="0" height="0" width="600" src="https://ci3.googleusercontent.com/meips/ADKq_NbvprUyg_5yAl-LVYpywbphWPCya1J2PkgFyMDt_ROygg_wb4BzlotCsFQnqFfyd_h5nltfEM4C8KeFoucbqyIdJ3iiMkGmuNIgi--H3zox1OdviLL8I8GyGRS7N5HaVJrTn2hiaZLs1xMzf6E8Ltt0Q9oGguqJtVg3GSgmfre7cQES=s0-d-e1-ft#https://innova.rtve.es/assets/accounts/rtve/mailer/footer.png?digest=ec2c808d07e48a8b1fffc88306ec999f4f9b19b1" style="width:100%;height:auto;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:15px;line-height:120%;color:#302f2e;margin:auto" class="CToWUd" data-bit="iit">
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+<table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" width="100%" style="max-width:600px;border-spacing:0!important;border-collapse:collapse!important;table-layout:fixed!important;margin:0 auto!important">
+<tbody><tr>
+<td style="padding:40px 10px;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:12px;line-height:140%;text-align:center;color:#737578">
+<p style="margin:0">
+<small>copyright © 2024. All Rights Reserved.</small>
+</p>
+</td>
+<td style="padding:40px 10px;font-family:&quot;Roboto&quot;,Arial,sans-serif;font-size:12px;line-height:140%;text-align:center;color:#737578">
+<p style="margin:0">
+<small>Powered by ideas4all Innovation</small>
+</p>
+</td>
+</tr>
+</tbody></table>
+
+</div>
+
+
+</center>
+<img src="https://ci3.googleusercontent.com/meips/ADKq_NaOm-yt5n0JnLHWtjw5P2NRo_VZuOuPgwg-eeAa1EpzvzyD_79Cz6yfkQecr2Wk6nB_36IRMqknKfNOy2G6oVIszJdW7Sx-1VDeerBMO1DKQQLyakmPR6omUbb_fLU6qy0CuDkO3_dhSNVOn8xgBkrIsRGF3DAJ4az4aUwJ6kKbVB0NxIO5DBRB5ZicR-S0WF7xGHYiaqkStUoKBw-rLer7VHcy6qZBc8oDOai2YMcsWPaxqyF0HqJ7zAplcYNvjqEIYLyMDBmFNWtTolZRGusw2tXcz7XvWjiukFD-6AFVRhOVUFSYEts22cjMvng2ybMB5jReuWSWte2hXauC-CG8MwkIIDpB362m7-80T9MrEvGhe7Lo1KJqw17jSB3q1nlfaOZtn7CzR3cc0-J38UBqdyAhh-WlWb0okJ9SxkvA6_Zrq0heu4eLirxiwStEemParEc7CPar48pS6mkbFHqnxjLiGG31X8gGxsKdQ797yCIHPdvBde39EUBmp_fX5cQZ78MHe_w0QHp4q-gkHmEyNI3mr4u_AofVheorFD_1ZDnxWgTd-wC4M8O2MZ7x7oJi0B8Iix7VUkFplO-RWbHtV3lsMm9xkvCTP0sYwXAfaNui41QcXyMLCbfy53K4XCI7dF88sF1wTx7gaJm_ppM9PF9wdC37M7Pp1sS6nh6WTAwFVih410vnlemIsG_ZrUBVH6OunMtc17det5BxfE-sfhY_mhxc0VCYEo_2v3VivYvOPxVOwFpYDTMoCgjatuHVVvTJ1-jqHXqgDDZdHYKEmCaHhvS0rcD-1Uu1Dmh5e1uswDD0Kp6ELTfxGMfjZtvGcOw44IGQI1WXLo1OJ-DbGds1inNsdYJ5upI3xGA=s0-d-e1-ft#https://ea.pstmrk.it/open?m=v3_1.nrK1vJKmpTGEb3SpdMOSCQ.1MKGDGSE1mUwCjy2EucxTYxn9aeVqravNY6Vhe_3ikeoN8piVfeQekMie3rvtIK3pUqog0xONEDsngB7GmqJ7JcDf_w3Wk8Dae6xupvBX189-XDPwv4xY6UfNiti7Dp-OiScNJFe_B9t3h1UHypCmsqY9B1nf01lXp9SIycBi0jSRERHrgQsrwTnzQ91-CidWrOsBE4fduYmEhhWuBVWQes9xhjlXwItHKLQPqIsWG2GS4FbretGKhuy3OM8s58QgAaeMJcwv8JcIxbE0SIQXSF5PgUgxmYB1hZBDlmuCv9o5NSht5xI2yIjT4ISlKQBUWg4hZ35PGz6Z84J-aklrF9zX219-NUMQc0exZW9mB1BnI5OctbWJFep2R5FgiXs7K86vaFszerxK4KbI0b_oFzI30XyzhQBjhRM6H1Pdd5A0AK_BQYmY2Wv3U7D77REklt7IxLjOVNbViTOykvDhhMMr8KxrDmY5A0J6PFIZesRjK80BphrGOx3XporCypXPVAm7168agYF5bmOveFlPpZA_-RJyYvvX-AK6kY1xuztlos2nA4mjfbqGN1902cE" width="1" height="1" border="0" alt="" class="CToWUd" data-bit="iit"></div>`
+        }
+      }
+    }
   });
 
   function generateEmailContent({

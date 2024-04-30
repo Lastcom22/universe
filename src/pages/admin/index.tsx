@@ -205,6 +205,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       state: true
     },
   });
+  const ideasDRAFT = await prisma.idea.count({
+    where: {
+      state: 'DRAFT'
+    }
+  })
 
   const confirmedUsersCount = await prisma.user.count({
     where: {
@@ -286,7 +291,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   
   const ideasInfo: IdeasInfo = {
     published: ideas.find((idea) => idea.state === IdeaState.PUBLISHED)?._count.state ?? 0,
-    draft: ideas.find((idea) => idea.state === IdeaState.DRAFT)?._count.state ?? 0,
+    draft: ideasDRAFT,
     promising: 0
   };
 
