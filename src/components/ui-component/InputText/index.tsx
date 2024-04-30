@@ -15,7 +15,7 @@ interface InputTextProps {
   defaultValue?: string | number | readonly string[];
   subtitle?: string;
   name?: string;
-  value?: string;
+  value?: string | number;
   onChange?: (value: any) => void;
 }
 const InputText = React.forwardRef(

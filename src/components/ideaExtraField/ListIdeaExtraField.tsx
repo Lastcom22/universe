@@ -64,6 +64,14 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
             }
         },
         {
+            field: 'position',
+            headerName: t('position'),
+            type: 'number',
+            valueGetter(params: GridValueGetterParams<IdeaExtraField>) {
+                return params.value as number ?? 0;
+            } 
+        },
+        {
             field: 'actions',
             type: 'actions',
             headerName: t('actions'),

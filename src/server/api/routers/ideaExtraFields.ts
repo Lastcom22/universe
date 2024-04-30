@@ -4,7 +4,11 @@ import { ExtraFieldType } from '@prisma/client';
 
 export const ideaExtraFieldRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.ideaExtraField.findMany();
+    return ctx.prisma.ideaExtraField.findMany({
+      orderBy: {
+        position: 'asc'
+      }
+    });
   }),
   get: protectedProcedure
     .input(
@@ -25,6 +29,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         description: z.string(),
         class: z.string().optional(),
         placeholder: z.string(),
+        position: z.number(),
         identification: z.string(),
         required: z.boolean(),
         hide: z.boolean(),
@@ -55,6 +60,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         options: z.string().optional(),
         description: z.string(),
         placeholder: z.string(),
+        position: z.number(),
         class: z.string().optional(),
         hide: z.boolean(),
         identification: z.string(),
