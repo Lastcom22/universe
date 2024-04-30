@@ -18,6 +18,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
     const [optionsValue, setOptionsValue] = useState<string>(ideaExtraField?.options ?? '');
     const [typeIdeaExtraField, setTypeIdeaExtraField] = useState<ExtraFieldType>(ideaExtraField?.type ?? ExtraFieldType.STRING);
     const [hidenInView, setHidenInView] = useState<boolean>(ideaExtraField?.hide);
+    const [position, setPosition] = useState(ideaExtraField.position ?? 0);
 
     const ideaExtraFieldMutation = api.ideaExtraField.edit.useMutation();
 
@@ -29,6 +30,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
             placeholder: placeholderIdeaExtraField ?? '',
             title: titleIdeaExtraField ?? '',
             options: optionsValue ?? '',
+            position: position,
             class: classIdeaExtraField ?? '',
             required: requireIdeaExtraField ?? false,
             hide: hidenInView ?? false,
@@ -52,7 +54,7 @@ const EditIdeaExtraField = ({ ideaExtraField, checkPermission }: {ideaExtraField
             type={typeIdeaExtraField} setType={(val) => setTypeIdeaExtraField(val as ExtraFieldType)}
             require={requireIdeaExtraField} setRequire={() => setRequireIdeaExtraField((prev) => !prev)}
             hide={hidenInView} setHide={() => setHidenInView((prev) => !prev)}
-            mutation={() => editIdeaExtrEdit()} />
+            mutation={() => editIdeaExtrEdit()} position={position} setPosition={(val) => setPosition(val)} />
             }
         </>
     )

@@ -129,7 +129,7 @@
         "admin": "Home",
         "users": "Usuarios",
         "ideas": "Ideas",
-        "category": "Categorías",
+        "category": "Divisiones",
         "status": "Estados",
         "comments": "Comentarios",
         "expertArea": "Area de Expertos",
@@ -214,13 +214,13 @@
         "hub": "Ideas Hub"
       },
       "cms": {
-        "FilterCategory": "Filtrar por categoría",
+        "FilterCategory": "Filtrar por división",
         "FilterTags": "Filtrar por Etiquetas",
         "logo": "Comunidad de Innovación",
         "users": "Usuarios",
         "ideas": "Ideas",
         "room": "Salas",
-        "categories": "Categorias",
+        "categories": "Divisiones",
         "comments": "Comentarios",
         "expert-area": "Área de Expertos",
         "cms": "Cms",
@@ -550,7 +550,7 @@
       "filters": {
         "others": "otros",
         "language": "por Idioma",
-        "Category": "por categoría",
+        "Category": "por división",
         "status": "por estado",
         "location": "por ubicación",
         "contest": "por reto",
@@ -631,7 +631,7 @@
         "positive": "Experiencia Positiva",
         "improvable": "Experiencia Mejorable"
       },
-      "select_category": "Selecciona una categoria",
+      "select_category": "Selecciona una división",
       "send_idea": "Crear una idea",
       "save_draft": "Guardar borrador",
       "title": {
@@ -654,9 +654,9 @@
         "subtitle": "Puedes añadir documentos que aporten más valor a tu idea."
       },
       "category": {
-        "title": "Categoría",
-        "description": "Seleccione una categoria",
-        "subtitle": "Selecciona la categoría que mejor clasifique tu idea."
+        "title": "División",
+        "description": "Seleccione una división",
+        "subtitle": "Selecciona la división que mejor clasifique tu idea."
       },
       "language": {
         "title": "Idioma",
@@ -699,7 +699,7 @@
         "positive": "Experiencia Positiva",
         "improvable": "Experiencia Mejorable"
       },
-      "select_category": "Selecciona una categoria",
+      "select_category": "Selecciona una división",
       "send_idea": "Crear una idea",
       "save_draft": "Guardar borrador",
       "title": {
@@ -722,9 +722,9 @@
         "subtitle": "Puedes añadir documentos que aporten más valor a tu idea."
       },
       "category": {
-        "title": "Categoría",
-        "description": "Seleccione una categoria",
-        "subtitle": "Selecciona la categoría que mejor clasifique tu idea."
+        "title": "División",
+        "description": "Seleccione una división",
+        "subtitle": "Selecciona la división que mejor clasifique tu idea."
       },
       "language": {
         "title": "Idioma",
@@ -883,18 +883,18 @@
         "contest": "Retos",
         "room": "Salas",
         "others": "otros",
-        "category": "Categorías",
+        "category": "Divisiones",
         "tooltipCard1": "En el periodo seleccionado",
         "titleCard2": "Retos activos ",
         "tooltip2": "Con ideas en el periodo seleccionado",
-        "titleCard3": "Categorías activas ",
+        "titleCard3": "Divisiones activas ",
         "titleCard4": "Sacos activos ",
         "titlesCard5": "Ideas fuera de actividades ",
         "tooltip3": "Creadas fuera de retos y salas",
         "autocompletlabel": "Ver reporte sobre una actividad de innovación",
         "flashMessage": "Por favor, selecciona una actividad de innovación",
         "roomIdeas": "Ideas en la Sala",
-        "ideasRCategory": "Ideas por categorías",
+        "ideasRCategory": "Ideas por divisiones",
         "usersRoom": "Usuarios más participativos",
         "user": "Usuario",
         "karma": "Puntos",
@@ -904,7 +904,7 @@
         "View": "Ver",
         "ideasInBags": "Ideas en el saco",
         "ideasInContest": "Ideas en el reto",
-        "ideasCategory": "Ideas por categorías",
+        "ideasCategory": "Ideas por divisiones",
         "donnut1": "Sin ideas, votos o comentarios",
         "donnut2": "Con sólo votos y/o comentarios",
         "donnut3": "Con ideas",
@@ -919,7 +919,7 @@
         "ideasOut": "Ideas fuera de otras actividades"
       },
       "FunnelInnovation": {
-        "categories": "Categorias",
+        "categories": "Divisiones",
         "descArrowTime": "Tiempo promedio en el que las ideas pasan a la siguiente etapa.",
         "averageTimeInplanted": "Tiempo Promedio: ",
         "ActivitySummary": "Resumen de actividad",
@@ -1375,8 +1375,8 @@
         "subtitle": "(opcional): En esta fase no se podrán compartir nuevas ideas, ni modificar ni votar las ideas participantes. Durante esta fase se deciden los ganadores."
       },
       "category": {
-        "title": "Categoría",
-        "description": "Escribe el nombre de la categoría"
+        "title": "División",
+        "description": "Escribe el nombre de la división"
       },
       "visibility": {
         "title": "Visibilidad",
@@ -1503,8 +1503,8 @@
         "description": "Descripción visible en los listados de salas"
       },
       "category": {
-        "title": "Categoría",
-        "description": "Selecciona una categoria"
+        "title": "División",
+        "description": "Selecciona una división"
       },
       "image": {
         "title": "Imagen de la sala",
@@ -1580,7 +1580,7 @@
       "choose": "Dónde quieres compartir tu idea?",
       "contest": "Reto",
       "freeIdeation": "Ideacion Libre",
-      "titleFreeIdeation": "Comparta sus ideas en una de las categorías de la comunidad.",
+      "titleFreeIdeation": "Comparta sus ideas en una de las divisiones de la comunidad.",
       "CardChoose": {
         "CreateIdea": "Participar"
       }
@@ -1759,6 +1759,7 @@
     "CreateEditExtraFields": {
       "title": "Titulo",
       "class": "Class",
+      "position":"Posición",
       "optionsDetails": "uno,dos,tres",
       "placeholder": "Placeholder",
       "description": "Descripción",
@@ -1842,7 +1843,7 @@
       "update_link_btn": "Actualizar enlace",
       "update_file_btn": "Actualizar archivo",
       "add_widget_cancel": "Cancel",
-      "tag-categories-select": "Selecciona Categoría",
+      "tag-categories-select": "Selecciona División",
       "select_widget": "Selecciona Widget",
       "add_widget_btn": "Añadir Widget",
       "select_contest_label": "Selecciona Reto",
@@ -1970,7 +1971,7 @@
       "Authors": "Autores",
       "Content": "Contenido",
       "viewIdea": "Ver idea",
-      "category": "Categoría",
+      "category": "División",
       "general": "General",
       "viability_revision": "Eval. Viabilidad",
       "tech_revision": "Eval. Técnica",
@@ -1995,7 +1996,7 @@
       "general_module": {
         "titleROI": "Retorno de la Inversión (ROI, €)",
         "DecROI": "Ingresa el valor económico estimado o real (€) que generaría la idea",
-        "description-Categories": "Puedes cambiar la categoría de la idea",
+        "description-Categories": "Puedes cambiar la división de la idea",
         "description-status": "Haz evolucionar la idea en su ciclo de vida",
         "comment": "Añade un comentario",
         "placeholderComment": "Escriba aqui su comentario...",
@@ -2044,9 +2045,9 @@
         },
         "time2": "dia",
         "title": "Histórico de gestión de la idea",
-        "historicCategory": "Histórico categorías",
-        "historicategoryChange": "La idea se cambió a la categoría",
-        "descripciónCategory": "La idea fue creada por el autor dentro de la categoría",
+        "historicCategory": "Histórico divisiones",
+        "historicategoryChange": "La idea se cambió a la división",
+        "descripciónCategory": "La idea fue creada por el autor dentro de la división",
         "by": "por ",
         "titleStatus": "Histórico cambios de estado del ciclo de vida",
         "descripciónStatus": "La idea fue marcada como",
@@ -2064,7 +2065,7 @@
         "views": "Vistas",
         "url": "Enlace",
         "body": "Storytelling",
-        "category": "Categoría",
+        "category": "División",
         "ideasSimilares": "Gestionar ideas similares",
         "btnFilter": "Sugeridas como similares",
         "status": "Estado",
@@ -2104,7 +2105,7 @@
       }
     },
     "Cms": {
-      "FilterCategory": "Filtrar por categoría",
+      "FilterCategory": "Filtrar por división",
       "FilterTags": "Filtrar por tags",
       "FilterType": "Filtrar por tipo",
       "search": "Buscar",
@@ -2125,7 +2126,7 @@
     },
     "Admin": {
       "role": "Rol",
-      "category": "Categoria",
+      "category": "División",
       "ideas": {
         "ideas": "ideas",
         "published": "Publicadas",
@@ -2247,7 +2248,7 @@
       "size": "Tamaño",
       "type": "Tipo",
       "state": "Estado del ciclo de vida",
-      "category": "Categoria",
+      "category": "División",
       "createdAt": "Fecha de creación",
       "updatedAt": "Última modificación",
       "details": "Detalles",
@@ -2261,7 +2262,7 @@
       "modalMass": {
         "btn": "Acciones en masa",
         "menuStatus": "Cambiar de estado",
-        "menuCategory": "Cambiar de categoría",
+        "menuCategory": "Cambiar de división",
         "menuRoom": "Añadir a una sala",
         "menuExpRoom": "Extraer de la sala",
         "menuTag": "Añadir pegatina",
@@ -2273,7 +2274,7 @@
         "status": "Estado",
         "cancel": "Cancelar",
         "Save": "Guardar",
-        "category": "Categoria",
+        "category": "División",
         "room": "Salas",
         "tags": "Etiquetas",
         "contest": "Reto"
@@ -2289,7 +2290,7 @@
         "members": "Miembros",
         "ideas": "Ideas",
         "contest": "Reto",
-        "categories": "Categorias",
+        "categories": "Divisiones",
         "secret": "Secreto",
         "INVITATION": "SOLO POR INVITACIÓN",
         "DIRECT": "ACCESO DIRECTO",
@@ -2304,7 +2305,7 @@
         "leaveTheRoom": "Expulsar idea de la sala",
         "delete": "Eliminar",
         "nameUser": "Nombre de Usuario",
-        "category": "Categoría",
+        "category": "División",
         "deleteuser": "Expulsar usuario de la sala",
         "confirm": "¿Estás seguro de realizar esta acción?",
         "editRoom": "Editar Sala",
@@ -2319,7 +2320,7 @@
       "edit": "Editar",
       "add": "Añadir",
       "save": "Guardar",
-      "title": "Categoria",
+      "title": "División",
       "color": "Color",
       "contest_exclusive": "Exclusiva para retos",
       "image": "Imagen",

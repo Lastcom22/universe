@@ -62,6 +62,14 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: { userExtraFie
             }
         },
         {
+            field: 'position',
+            headerName: t('position'),
+            type: 'number',
+            valueGetter(params: GridValueGetterParams<UserExtraField>) {
+                return params.value as number ?? 0;
+            } 
+        },
+        {
             field: 'actions',
             type: 'actions',
             headerName: t('actions'),
