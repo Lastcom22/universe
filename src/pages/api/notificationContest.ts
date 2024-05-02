@@ -54,17 +54,19 @@ async function sendNotification(notificationCodes: string[], objectId: string, s
             }
           }
         ]
+      },
+      include: {
+        details: true
       }
     });
 
     if (usersWithoutNotification.length > 0) {
-      const usersID = usersWithoutNotification.map((u) => u.id);
       await prisma.$transaction(async (tx) => {
         await createNotification({
           tx: tx,
           notificationCodes: notificationCodes,
           objectId: objectId,
-          usersID,
+          users: usersWithoutNotification,
           sendingDate: sendingDate,
           objectType: 'contest'
         });

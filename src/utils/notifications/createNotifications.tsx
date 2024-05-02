@@ -284,6 +284,7 @@ const createNotification = async ({
   objectType,
   sendingDate,
   ofUsers,
+  users,
   usersID
 }: {
   tx: Prisma.TransactionClient;
@@ -298,6 +299,7 @@ const createNotification = async ({
   secondObjectType?: string;
   sendingDate?: Date;
   usersID?: string[];
+  users?: UserNotificatios[];
 }) => {
   const sendDateDefault = new Date();
   sendDateDefault.setMinutes(sendDateDefault.getMinutes() - 10);
@@ -335,7 +337,7 @@ const createNotification = async ({
     }
 
     if (!usersID){
-      const AllUsers = await tx.user.findMany({
+      const AllUsers = users ? users : await tx.user.findMany({
         where: {
           anonymous: false,
           confirmed: true,
