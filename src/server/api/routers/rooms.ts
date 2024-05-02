@@ -432,11 +432,11 @@ export const roomRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { listToDeleteCategories, listToAddCategories, languagesInfo, id, image, ...data } = input;
+      const { listToDeleteCategories, listToAddCategories, languagesInfo, id, image, deleteImage, ...data } = input;
 
       const room = {
         ...data,
-        ...(data.deleteImage ? {image: null} : {}),
+        ...(deleteImage ? {image: null} : {}),
         ...(image ? { image: image } : {}),
         categories: {
           connect: listToAddCategories.map((c) => ({ id: c })),

@@ -1671,6 +1671,8 @@
     },
     "Notification": {
       "active": "Activada",
+      "send": "Enviar",
+      "messageDialog": "¿Estás seguro de enviar esta notificación a todos los usuarios?",
       "deactivated": "Desactivada",
       "status": "Estado",
       "save": "Guardar",
