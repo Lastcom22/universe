@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import createNotification from '@/utils/notifications/createNotifications';
 import { z } from 'zod';
 
 export const notificationRouter = createTRPCRouter({
@@ -85,6 +86,15 @@ export const notificationRouter = createTRPCRouter({
           }
         });
       });
+    }),
+
+    sendCommunications: protectedProcedure.mutation(async({ctx})=> {
+      await ctx.prisma.$transaction(async (tx) => {
+        await createNotification({
+          tx: tx,
+          notificationCodes: ['CommunicationsToAllUsers'],
+        });
+      })
     }),
 
   delete: protectedProcedure

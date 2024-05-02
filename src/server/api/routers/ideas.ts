@@ -1098,7 +1098,7 @@ export const ideasRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { id, categoryId, languageId, idUserContribution, listExtraFields, contributionId, ...data } = input;
+      const { id, categoryId, languageId, idUserContribution, listExtraFields, contributionId, deleteImage, ...data } = input;
 
       const idea = {
         ...data,
@@ -1187,7 +1187,7 @@ export const ideasRouter = createTRPCRouter({
             categoryId: categoryId,
             languageId: languageId,
             state: data.state,
-            ...(data.deleteImage ? {image: null } : {}),
+            ...(deleteImage ? {image: null } : {}),
             ...(data.image ? { image: data.image } : {}),
             tags: idea.tags,
             ...(contributionId && idUserContribution
