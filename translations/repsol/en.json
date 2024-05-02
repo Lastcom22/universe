@@ -1677,6 +1677,8 @@
       "notifications-title": "Your Notifications"
     },
     "Notification": {
+      "send": "Send",
+      "messageDialog": "Are you sure to send this notification to all users?",
       "active": "Activated",
       "deactivated": "Deactivated",
       "status": "Status",

@@ -8,26 +8,57 @@ import Button from '@/components/ui-component/Button';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheckSquare, faTimesRectangle } from '@fortawesome/free-regular-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { useRef, useState } from 'react';
+import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
+import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 
-const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
+const DetailNotification = ({ checkPermission, sendNotifications }: WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('Notification');
   const router = useRouter();
-  const id = router.query.id as string;
+  const dialogRef = useRef();
+  const [open, setOpen] = useState(false);
 
+  const id = router.query.id as string;
   const { data: notification, isLoading } = api.notification.getById.useQuery({ id: id });
   const { data: languageData } = api.language.getAll.useQuery();
 
+  const sendNotification = api.notification.sendCommunications.useMutation();
+
   const isAllowed = checkPermission('view_notification');
+
+  const sendCommunications = () => {
+    sendNotification
+      .mutateAsync()
+      .then(() => {
+        sendNotifications();
+        setOpen(false);
+        window.alert('Las notificaciones se han enviado correctamente');
+      })
+      .catch((err) => console.log(err));
+  };
 
   const goToUpdate = () => {
     router.push(`/admin/config/notifications/${id}/update`).catch((err) => console.log(err));
   };
 
+  const handleClose = () => {
+    setOpen(false);
+  };
+
   if (isLoading) {
     return <></>;
   }
+
   return (
     <div className="w-full">
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={sendCommunications}
+        messageDialog={t('messageDialog')}
+        textButton={t('send')}
+      />
       <div className="py-8">
         <h1 className="relative mb-2 text-2xl font-semibold">
           {notification?.name}
@@ -43,7 +74,7 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
           {notification?.code}
         </p>
         <p className="mb-5 flex">
-          <b className='mr-1'>{t('status')}:  </b>
+          <b className="mr-1">{t('status')}: </b>
           {notification?.active ? <p className="text-green-500">{t('active')}</p> : <p className="text-red-500">{t('deactivated')}</p>}
         </p>
       </div>
@@ -81,7 +112,7 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
                 </div>
               );
             })}
-            <div className="flex w-full flex-1 flex-row justify-end">
+            <div className="flex w-full flex-1 flex-row justify-end gap-3">
               <Button
                 classButton="w-56 text-white"
                 label={t('edit')}
@@ -89,6 +120,15 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
                   goToUpdate();
                 }}
               />
+              {notification?.code === 'CommunicationsToAllUsers' && (
+                <Button
+                  classButton="w-56 text-white"
+                  label={t('send')}
+                  onClick={() => {
+                    setOpen(true);
+                  }}
+                />
+              )}
             </div>
           </>
         )}
@@ -97,4 +137,4 @@ const DetailNotification = ({ checkPermission }: WithPermissionProps) => {
   );
 };
 
-export default withPermission(DetailNotification);
+export default withPermission(withNotification(DetailNotification));

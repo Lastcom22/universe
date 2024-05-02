@@ -122,13 +122,15 @@ const createNotificationSending = async ({
   if (!notification || users.length === 0) {
     return;
   }
+  const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const languages = await tx.language.findMany();
+  const languagesMap = new Map(languages.map(lang => [lang.abbreviation, lang.id]));
 
   const data = await Promise.all(
     users.map(async (us) => {
-      const languageAbbr = us.details?.language.toUpperCase() ?? langDefault;
-      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
-
-      const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
+      const languageAbbr = us.details?.language?.toUpperCase() ?? langDefault;
+      const languageId = languagesMap.get(languageAbbr);
+      console.log(languageId)
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
       const hostname = process.env.NEXTAUTH_URL;
       if (!objectTypeToLanguage) {

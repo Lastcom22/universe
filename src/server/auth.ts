@@ -189,8 +189,6 @@ export const authOptions: NextAuthOptions = {
         type: { label: 'type', type: 'text' }
       },
       async authorize(credentials) {
-        const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
-  
         const loginType = settings.login.type || 'email';
       
         let userFound;

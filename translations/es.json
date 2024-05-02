@@ -1670,6 +1670,8 @@
     "notifications-title": "Tus Notificaciones"
   },
   "Notification": {
+    "send": "Enviar",
+    "messageDialog": "¿Estás seguro de enviar esta notificación a todos los usuarios?",
     "active": "Activada",
     "deactivated": "Desactivada",
     "status": "Estado",
