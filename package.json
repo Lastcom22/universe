@@ -8,8 +8,7 @@
     "dev": "next dev",
     "postinstall": "prisma generate",
     "lint": "next lint",
-    "start": "next start",
-    "seed": "ts-node prisma/seed.ts"
+    "start": "next start"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
