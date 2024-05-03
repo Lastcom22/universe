@@ -5,23 +5,24 @@ import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
-import { type FilterType } from '@/components/idea/ListIdeas';
 import { type EdgeConfig } from '@/types/edge_config';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
 const ListIdeas = ({ expert, setting }: { expert?: boolean; setting: EdgeConfig }) => {
+  //settings
+  const ideasPerPage = setting.listings.ideas_per_page;
+
   const router = useRouter();
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
-  const elementsPerPage = 8;
-  const { data, isLoading } = api.ideas.getAll.useQuery({
+  const elementsPerPage = parseInt(ideasPerPage);
+  const { data, isLoading } = api.ideas.getAllExperts.useQuery({
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
-    filters: filters as FilterType,
     sort
   });
   const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
