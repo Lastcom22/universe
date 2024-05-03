@@ -42,6 +42,59 @@ export const ideasRouter = createTRPCRouter({
     return result;
   }),
 
+  getIdeasExpert: protectedProcedure.query(async ({ ctx }) => {
+    const userIdSession = ctx.session.user.id;
+
+    const userSession = await ctx.prisma.user.findUnique({
+      where: {
+        id: userIdSession
+      },
+      include: {
+        categories: true,
+        contests: true
+      }
+    });
+
+    if (!userSession) return;
+
+    const getAllIdeas = await ctx.prisma.idea.findMany({
+      where: {
+        active: true,
+        state: 'PUBLISHED',
+        OR: [
+          {
+            AND: [
+              {
+                ideaToContest: {
+                  none: {}
+                },
+                categoryId: {
+                  in: userSession.categories.map((category) => category.id)
+                }
+              }
+            ]
+          },
+          {
+            ideaToContest: {
+              some: {
+                contest: {
+                  id: {
+                    in: userSession.contests.map((contest) => contest.id)
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      include: {
+        status: true
+      }
+    });
+
+    return getAllIdeas;
+  }),
+
   getAll: publicProcedure
     .input(
       z
@@ -388,6 +441,203 @@ export const ideasRouter = createTRPCRouter({
 
       return results;
     }),
+
+  getAllExperts: protectedProcedure
+    .input(
+      z.object({
+        take: z.number().optional(),
+        skip: z.number().optional(),
+        sort: z
+          .object({
+            totalComments: z.enum(['asc', 'desc']).optional(),
+            totalViews: z.enum(['asc', 'desc']).optional(),
+            createdAt: z.enum(['asc', 'desc']).optional()
+          })
+          .optional()
+      })
+    )
+    .query(async ({ input, ctx }) => {
+      const userIdSession = ctx.session.user.id;
+
+      const userSession = await ctx.prisma.user.findUnique({
+        where: {
+          id: userIdSession
+        },
+        include: {
+          categories: true,
+          contests: true
+        }
+      });
+
+      if (!userSession) return;
+
+      return ctx.prisma.$transaction([
+        ctx.prisma.idea.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          orderBy: input?.sort ?? undefined,
+          where: {
+            active: true,
+            state: 'PUBLISHED',
+            OR: [
+              {
+                AND: [
+                  {
+                    ideaToContest: {
+                      none: {}
+                    },
+                    categoryId: {
+                      in: userSession.categories.map((category) => category.id)
+                    }
+                  }
+                ]
+              },
+              {
+                ideaToContest: {
+                  some: {
+                    contest: {
+                      id: {
+                        in: userSession.contests.map((contest) => contest.id)
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          include: {
+            category: true,
+            attachments: true,
+            status: {
+              include: {
+                LifeCycleGroup: true
+              }
+            },
+            comments: {
+              where: {
+                active: true
+              },
+              include: {
+                user: true
+              }
+            },
+            userInteractions: true,
+            valueExtraField: {
+              include: {
+                ideaExtraField: true
+              }
+            },
+            ideaToContest: {
+              include: {
+                contest: {
+                  include: {
+                    contestInfo: {
+                      include: {
+                        language: true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            mainIdea: {
+              include: {
+                duplicateIdea: true
+              }
+            },
+            duplicateIdea: {
+              include: {
+                mainIdea: true
+              }
+            },
+            similarIdeasA: true,
+            similarIdeasB: true,
+            createdBy: {
+              include: {
+                details: true
+              }
+            },
+            authors: {
+              include: {
+                details: true
+              }
+            },
+            tags: true,
+            lifeCycleHistoric: {
+              include: {
+                user: true,
+                status: {
+                  include: {
+                    LifeCycleGroup: true
+                  }
+                }
+              }
+            },
+            revisions: {
+              include: {
+                expertField: {
+                  include: {
+                    questions: {
+                      include: {
+                        form: {
+                          include: {
+                            questions: {
+                              include: {
+                                fields: true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                user: true,
+                comment: true
+              }
+            },
+            CategoryHistoric: {
+              include: {
+                user: true,
+                category: true
+              }
+            }
+          }
+        }),
+        ctx.prisma.idea.count({
+          where: {
+            active: true,
+            state: 'PUBLISHED',
+            OR: [
+              {
+                AND: [
+                  {
+                    ideaToContest: {
+                      none: {}
+                    },
+                    categoryId: {
+                      in: userSession.categories.map((category) => category.id)
+                    }
+                  }
+                ]
+              },
+              {
+                ideaToContest: {
+                  some: {
+                    contest: {
+                      id: {
+                        in: userSession.contests.map((contest) => contest.id)
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        })
+      ]);
+    }),
+
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
 
@@ -1187,7 +1437,7 @@ export const ideasRouter = createTRPCRouter({
             categoryId: categoryId,
             languageId: languageId,
             state: data.state,
-            ...(deleteImage ? {image: null } : {}),
+            ...(deleteImage ? { image: null } : {}),
             ...(data.image ? { image: data.image } : {}),
             tags: idea.tags,
             ...(contributionId && idUserContribution
