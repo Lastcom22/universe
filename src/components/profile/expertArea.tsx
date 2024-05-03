@@ -6,7 +6,6 @@ import Loader from '@/components/ui-component/Loader';
 import { useTranslations } from 'next-intl';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
-import type { IdeaView } from '@/components/ui-component/Idea';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faCertificate, faCopy, faArrowRight, faComment, faThumbsUp, faRightLeft } from '@fortawesome/free-solid-svg-icons';
 import CardCountIdeaStatus from '@/components/ui-component/CardCountIdeaStatus';
@@ -20,6 +19,14 @@ import ListIdeas from '../idea/ideaExpert';
 import FlashMessage from '@/utils/flash-messages/messages';
 import CardEvaluate from '../ui-component/CardSummaryIdeas/CardEvaluate';
 import { type EdgeConfig } from '@/types/edge_config';
+import type { Idea, LifeCycle } from '@prisma/client';
+import Link from 'next/link';
+
+type ideaExpert = Idea & { status?: LifeCycle };
+
+type LifecycleCounts = {
+  [key: string]: number;
+};
 
 const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
   const t = useTranslations('ExpertArea');
@@ -32,45 +39,48 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
   const pastDate = new Date();
   pastDate.setDate(pastDate.getDate() - 7);
 
-  const { data: ideasData, isLoading: ideasIsLoading } = api.ideas.getAll.useQuery();
-  const { data: lifeCycleData, isLoading: lifeCycleIsLoading } = api.lifeCycle.getAll.useQuery();
+  const { data: ideasData, isLoading: ideasIsLoading } = api.ideas.getIdeasExpert.useQuery();
+  const { data: lifeCycleData, isLoading: lifeCycleIsLoading } = api.lifeCycle.getAllFromExpert.useQuery();
 
-  const { data: lifeCycleHistoricData, isLoading: lifeCycleHistoricIsLoading } = api.lifeCycleHistoric.getAll.useQuery();
+  const { data: lifeCycleHistoricData, isLoading: lifeCycleHistoricIsLoading } = api.lifeCycleHistoric.getAllFromExpert.useQuery();
   // get lf last week
   const lastLfHistoric = lifeCycleHistoricData?.filter((lf) => lf.createdAt > pastDate);
 
   // comments
-  const { data: commentsData, isLoading: commentsIsLoading } = api.comment.getAll.useQuery();
+  const { data: commentsData, isLoading: commentsIsLoading } = api.comment.getAllCommentsExpert.useQuery();
   const lastComments = commentsData?.filter((comment) => comment.createdAt > pastDate);
 
   // ideaToUser
-  const { data: ideaToUserData, isLoading: interactionsIsLoading } = api.comment.getAll.useQuery();
+  const { data: ideaToUserData, isLoading: interactionsIsLoading } = api.historicVoted.getAllFromExpert.useQuery();
   const lastIdeaToUser = ideaToUserData?.filter((itu) => itu.createdAt > pastDate);
 
   if (!ideasData) return <>....</>;
 
-  const { lifecycles, lastIdeas } = ideasData[0]?.reduce(
-    (acc, idea: IdeaView) => {
+  const { lastIdeas } = ideasData?.reduce(
+    (acc, idea: ideaExpert) => {
       return {
-        // get lifecycles ideas
-        lifecycles: [...acc.lifecycles, idea.status?.name ?? ''],
         //get ideas last week
         lastIdeas: [...acc.lastIdeas, ...(idea.createdAt > pastDate ? [idea] : [])]
       };
     },
-    { lifecycles: [] as string[], lastIdeas: [] as IdeaView[] }
-  ) || { lifecycles: [] as string[], lastIdeas: [] as IdeaView[] };
+    { lastIdeas: [] as ideaExpert[] }
+  ) || { lastIdeas: [] as ideaExpert[] };
 
   // iterate through lastIdeas and get the ideas that are also present in lastlfhistoric
 
-  const ideaslfhistoric = lastIdeas?.filter((idea: IdeaView) => lastLfHistoric?.find((hist) => hist.idea.id === idea.id));
-  const ideasWithComments = lastIdeas?.filter((idea: IdeaView) => lastComments?.find((comment) => comment.idea.id === idea.id));
+  const ideaslfhistoric = ideasData?.filter((idea: ideaExpert) => lastLfHistoric?.find((hist) => hist.idea.id === idea.id));
+  const ideasWithComments = ideasData?.filter((idea: ideaExpert) => lastComments?.find((comment) => comment.ideaId === idea.id));
 
-  const ideasWithIteractions = lastIdeas?.filter((idea: IdeaView) => lastIdeaToUser?.find((itu) => itu.idea.id === idea.id));
+  const ideasWithIteractions = ideasData?.filter((idea: ideaExpert) => lastIdeaToUser?.find((itu) => itu.idea.id === idea.id));
 
-  //const ideasUserCategory = ideasData?.[0].filter((idea: IdeaView) => userData?.categories?.find((category) => category.id === idea.categoryId));
+  const lifecycleCounts =
+    lifeCycleData?.reduce((acc: LifecycleCounts, lifecycle) => {
+      acc[lifecycle.name] = lifecycle.ideas.length;
+      return acc;
+    }, {} as LifecycleCounts) || [];
 
-  const labels = Array.from(new Set(lifecycles));
+  const labels = Object.keys(lifecycleCounts);
+  const dataPoints = Object.values(lifecycleCounts);
 
   ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
 
@@ -96,7 +106,7 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
     datasets: [
       {
         label: 'Ideas por estados',
-        data: lifeCycleData?.map((lf) => lf.ideas.length),
+        data: dataPoints,
         borderColor: 'rgb(151, 151, 151)',
         backgroundColor: 'rgba(245, 245, 245)'
       }
@@ -106,11 +116,17 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
   const RouterRedirect = () => {
     router.push({ pathname: '/admin/expert-area', query: { search: 'true' } }).catch((err) => console.log(err));
   };
-  const countIdeasReport = ideasData[0]?.filter((x) => x.reportDuplicate).length ?? 0;
+  const countIdeasReport = ideasData?.filter((x) => x.reportDuplicate).length ?? 0;
 
   if (ideasIsLoading || lifeCycleIsLoading || lifeCycleHistoricIsLoading || commentsIsLoading || interactionsIsLoading) {
     return <Loader />;
   }
+
+  const totalIdeas = lastIdeas?.length ?? 0;
+  const numIdeasStatusZero = lastIdeas?.filter((idea) => idea.status?.order === 0).length ?? 0;
+  const percentIdeasStatusZero = totalIdeas > 0 ? (numIdeasStatusZero / totalIdeas) * 100 : 0;
+  const roundedPercent = Math.round(percentIdeasStatusZero);
+
   return (
     <>
       {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0) && (
@@ -123,7 +139,9 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
               </div>
               <div className="grid gap-3 sm:grid-cols-4">
                 {lifeCycleData?.map((lifecycle) => (
-                  <CardCountIdeaStatus key={lifecycle.id} numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />
+                  <Link key={lifecycle.id} href={`/admin/expert-area?status=${lifecycle.name ?? ''}`}>
+                    <CardCountIdeaStatus numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />
+                  </Link>
                 ))}
               </div>
               <div className="mt-4 flex w-full justify-end p-3">
@@ -151,11 +169,11 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
           <div className=" grid w-full max-w-6xl gap-3 sm:grid-cols-4">
             <CardSummaryIdeas
               icon={faCertificate as IconProp}
-              numElements={lastIdeas?.length}
+              numElements={totalIdeas}
               textSecondary={t('new-ideas')}
               textSecondaryLeft={false}
               hasInfoPercent={true}
-              numPercent={0}
+              numPercent={roundedPercent}
               textPercent={t('of-total-ideas-received')}
             />
 
@@ -193,7 +211,7 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
           </div>
           <div className="my-6 rounded-lg border-solid p-4">
             <FlashMessage open={true} severity="info" title={t('flashMessageExpert')} />
-            <ListIdeas expert={true} setting={setting}/>
+            <ListIdeas expert={true} setting={setting} />
           </div>
         </>
       )}

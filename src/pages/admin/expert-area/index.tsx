@@ -67,7 +67,7 @@ const AdminExpertArea = ({
   status: LifeCycle[];
   contest: (Contest & { contestInfo: (ContestToLanguage & { language: Language })[] })[];
   room: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] })[];
-  userExtraFields: UserExtraField[]
+  userExtraFields: UserExtraField[];
 }) => {
   const router = useRouter();
   const langUser = useUserLanguage();
@@ -85,6 +85,7 @@ const AdminExpertArea = ({
     setStateIdeas((prev) => prev.map((id) => (id.id === idea.id ? idea : id)));
   };
   const similarFilter = router.query.search;
+  const statusFilter = router.query.status;
   const evaluateIdeaQuery = router.query.evaluate as string;
 
   const evaluations = {
@@ -101,6 +102,21 @@ const AdminExpertArea = ({
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
+      ...(statusFilter
+        ? {
+            filter: {
+              filterModel: {
+                items: [
+                  {
+                    field: 'status',
+                    operator: 'is',
+                    value: statusFilter
+                  }
+                ]
+              }
+            }
+          }
+        : {}),
       ...(similarFilter
         ? {
             filter: {
@@ -120,16 +136,16 @@ const AdminExpertArea = ({
         orderedFields: ['createdAt'],
         columnVisibilityModel: {
           revisions: false,
-            ideaToContest: false,
-            Room: false,
-            reportDuplicate: false,
-            createdBy: false,
-            description: false,
-            tag: false,
-            totalViews: false,
-            totalContributions: false,
-            commentsExpert: false,
-            ...extraColumnVisibility
+          ideaToContest: false,
+          Room: false,
+          reportDuplicate: false,
+          createdBy: false,
+          description: false,
+          tag: false,
+          totalViews: false,
+          totalContributions: false,
+          commentsExpert: false,
+          ...extraColumnVisibility
         }
       },
       pinnedColumns: {
@@ -408,7 +424,7 @@ const AdminExpertArea = ({
       headerName: t('grid.commentsExpert'),
       type: 'string',
       valueGetter(params) {
-        const commentsExpert = params.row.lifeCycleHistoric.filter((l)=> l.comment);
+        const commentsExpert = params.row.lifeCycleHistoric.filter((l) => l.comment);
         return commentsExpert.length;
       }
     },
@@ -646,17 +662,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null
       },
       tag: idea.tag
-      ? {
-          ...idea.tag,
-          createdAt: idea.tag.createdAt.getTime(),
-          updatedAt: idea.tag.updatedAt?.getTime()
-        }
-      : null,
+        ? {
+            ...idea.tag,
+            createdAt: idea.tag.createdAt.getTime(),
+            updatedAt: idea.tag.updatedAt?.getTime()
+          }
+        : null,
       comments: idea.comments.map((comm) => ({
         ...comm,
         createdAt: comm.createdAt.getTime()
       })),
-      lifeCycleHistoric: idea.lifeCycleHistoric.map((cycleH)=> ({
+      lifeCycleHistoric: idea.lifeCycleHistoric.map((cycleH) => ({
         ...cycleH,
         createdAt: cycleH.createdAt.getTime()
       })),
@@ -715,7 +731,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ...extra,
         updatedAt: extra.updatedAt.getTime(),
         createdAt: extra.createdAt.getTime()
-      })),
+      }))
     }
   };
 }
