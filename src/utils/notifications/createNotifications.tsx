@@ -1,13 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { type NotificationToLanguage, type Prisma, type User, type Notification, type UserDetails } from '@prisma/client';
+import type { NotificationToLanguage, Prisma, User, Notification, UserDetails, Contest, ContestToLanguage } from '@prisma/client';
 import { replace } from '@/utils/replace';
 import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
 import NameUser from '../formatUserName/nameFormat';
-
 
 export type FilterUsers = {
   email?: { in: string[] };
@@ -20,7 +19,7 @@ export type FilterUsers = {
 
 type UserNotificatios = User & {
   details?: UserDetails | null;
-}
+};
 
 interface ObjectType {
   fieldId: string;
@@ -41,7 +40,6 @@ type NotificationWithUserAndInfo = Notification & {
 };
 
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
-
 
 const replaceNotificationInfo = ({
   objectId,
@@ -65,9 +63,9 @@ const replaceNotificationInfo = ({
   comment?: string;
   token?: string;
   icon?: string;
-  secondObjectName?: string,
-  nameServer?: string,
-  secondObjectId?: string,
+  secondObjectName?: string;
+  nameServer?: string;
+  secondObjectId?: string;
   defaultEmailText: string;
   defaultSubject: string;
   defaultLink: string;
@@ -79,10 +77,10 @@ const replaceNotificationInfo = ({
       { initial: '%title', final: objectName },
       { initial: '%user', final: userName },
       { initial: '%secondTitle', final: secondObjectName },
-      { initial: '%server', final: nameServer},
-      { initial: '%comment', final: comment},
-      { initial: '%token', final: token},
-      { initial: '%icon', final: icon}
+      { initial: '%server', final: nameServer },
+      { initial: '%comment', final: comment },
+      { initial: '%token', final: token },
+      { initial: '%icon', final: icon }
     ])
   );
 };
@@ -94,6 +92,7 @@ const createNotificationSending = async ({
   objectType,
   comment,
   token,
+  contest,
   icon,
   secondObjectId,
   secondObjectType,
@@ -104,6 +103,7 @@ const createNotificationSending = async ({
   tx: Prisma.TransactionClient;
   notification: NotificationWithUserAndInfo;
   objectId?: string;
+  contest?: Contest & { contestInfo: ContestToLanguage[] };
   secondObjectId?: string;
   secondObjectType?: string;
   comment?: string;
@@ -114,7 +114,6 @@ const createNotificationSending = async ({
   users: UserNotificatios[];
   ofUser?: UserNotificatios | null;
 }) => {
-
   const objectTypeToLanguage = objectType ? objectTypeMap[objectType] : null;
 
   const secondObjectTypeToLanguage = secondObjectType ? objectTypeMap[secondObjectType] : null;
@@ -122,15 +121,15 @@ const createNotificationSending = async ({
   if (!notification || users.length === 0) {
     return;
   }
-  const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const languages = await tx.language.findMany();
-  const languagesMap = new Map(languages.map(lang => [lang.abbreviation, lang.id]));
+  const languagesMap = new Map(languages.map((lang) => [lang.abbreviation, lang.id]));
 
   const data = await Promise.all(
     users.map(async (us) => {
       const languageAbbr = us.details?.language?.toUpperCase() ?? langDefault;
       const languageId = languagesMap.get(languageAbbr);
-      console.log(languageId)
+      const contestInfo = contest?.contestInfo.find((c) => c.languageId === languageId) ?? contest?.contestInfo[0];
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
       const hostname = process.env.NEXTAUTH_URL;
       if (!objectTypeToLanguage) {
@@ -161,16 +160,15 @@ const createNotificationSending = async ({
         };
       }
 
-      const DataByLanguage = async(IdObject: string | undefined, objectToLanguage: ObjectType )=> {
-
+      const DataByLanguage = async (IdObject: string | undefined, objectToLanguage: ObjectType) => {
         const where = {
-          [objectToLanguage.fieldId]: IdObject,
+          [objectToLanguage.fieldId]: IdObject
         };
-        
+
         if (objectToLanguage.entity !== 'Category' && objectToLanguage.entity !== 'LifeCycle' && objectToLanguage.entity !== 'Idea') {
           where['languageId'] = languageId;
         }
-        
+
         const object = await (
           tx as unknown as {
             [key: string]: {
@@ -178,32 +176,60 @@ const createNotificationSending = async ({
             };
           }
         )[objectToLanguage.entity]!.findFirst({
-          where,
+          where
         });
 
-        if(!object){
+        if (!object) {
           const objectDefault = await (
             tx as unknown as { [key: string]: { findFirst: ({ where }: { where: unknown }) => Promise<{ [key: string]: unknown }> } }
           )[objectToLanguage.entity]!.findFirst({
             where: {
-              [objectToLanguage.fieldId]: IdObject,
+              [objectToLanguage.fieldId]: IdObject
             }
           });
 
-          return objectDefault
+          return objectDefault;
         }
 
-        return object
+        return object;
+      };
+
+      if (contestInfo && objectType === 'contest') {
+        const [text, textEmail, subject, link] = replaceNotificationInfo({
+          objectId,
+          userName: `<b>${NameUser(ofUser, settings, true) ?? ''}</b>`,
+          objectName: `<b>${contestInfo.title ?? ''}</b>`,
+          nameServer: hostname,
+          comment: comment,
+          token: token,
+          icon: icon,
+
+          defaultText: notInfo?.defaultText ?? '',
+          defaultEmailText: notInfo?.defaultEmailText ?? '',
+          defaultSubject: notInfo?.defaultSubject ?? '',
+          defaultLink: notInfo?.defaultLink ?? ''
+        });
+        return {
+          emailSubject: subject ?? '',
+          link: link ?? '',
+          emailText: textEmail ?? '',
+          text: text ?? '',
+          contestId: objectId,
+          notificationId: notification.id,
+          userId: us.id,
+          seen: false,
+          sent: false,
+          sendingDate: sendDate
+        };
       }
 
       if (!secondObjectTypeToLanguage) {
-
         const result = await DataByLanguage(objectId, objectTypeToLanguage);
         const hostname = process.env.NEXTAUTH_URL;
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
           userName: `<b>${NameUser(ofUser, settings, true) ?? ''}</b>`,
-          objectName: `<b>${result[objectTypeToLanguage.field]! as string ?? objectType}</b>`,
+          objectName: `<b>${(result[objectTypeToLanguage.field]! as string) ?? objectType}</b>`,
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
           nameServer: hostname,
@@ -213,7 +239,7 @@ const createNotificationSending = async ({
           defaultSubject: notInfo?.defaultSubject ?? '',
           defaultLink: notInfo?.defaultLink ?? ''
         });
-  
+
         return {
           emailSubject: subject ?? '',
           link: link ?? '',
@@ -233,8 +259,8 @@ const createNotificationSending = async ({
         objectId,
         secondObjectId,
         userName: `<b>${NameUser(ofUser, settings, true) ?? ''}</b>`,
-        objectName: `<b>${result[objectTypeToLanguage.field]! as string ?? objectType}</b>`,
-        secondObjectName: `<b>${Resultsecond[secondObjectTypeToLanguage.field]! as string ?? secondObjectType}</b>`,
+        objectName: `<b>${(result[objectTypeToLanguage.field]! as string) ?? objectType}</b>`,
+        secondObjectName: `<b>${(Resultsecond[secondObjectTypeToLanguage.field]! as string) ?? secondObjectType}</b>`,
         defaultText: notInfo?.defaultText ?? '',
         nameServer: hostname,
         comment: comment,
@@ -258,18 +284,10 @@ const createNotificationSending = async ({
       };
     })
   );
-  
-  if (objectType === 'contest') {
-    const contestData = data.map(item => ({ ...item, contestId: objectId }));
-    return tx.notificationUser.createMany({
-      data: contestData
-    });
-  } else {
-    return tx.notificationUser.createMany({
-      data: data
-    });
-  }
- 
+
+  return await tx.notificationUser.createMany({
+    data: data
+  });
 };
 
 const createNotification = async ({
@@ -284,6 +302,7 @@ const createNotification = async ({
   objectType,
   sendingDate,
   ofUsers,
+  contest,
   users,
   usersID
 }: {
@@ -291,6 +310,7 @@ const createNotification = async ({
   notificationCodes?: string[];
   objectId?: string;
   objectType?: string;
+  contest?: Contest & { contestInfo: ContestToLanguage[] };
   comment?: string;
   token?: string;
   icon?: string;
@@ -307,8 +327,8 @@ const createNotification = async ({
   const NewUsers = await tx.user.findMany({
     where: {
       id: {
-        in: usersID,
-      },
+        in: usersID
+      }
     },
     include: {
       details: true
@@ -321,7 +341,7 @@ const createNotification = async ({
       details: true
     }
   });
- 
+
   if (!notificationCodes || notificationCodes.length === 0) {
     return;
   }
@@ -331,23 +351,25 @@ const createNotification = async ({
       where: { code: code, oneTimeNotification: false, active: true },
       include: { info: true }
     });
-    
+
     if (!notification) {
       return;
     }
 
-    if (!usersID){
-      const AllUsers = users ? users : await tx.user.findMany({
-        where: {
-          anonymous: false,
-          confirmed: true,
-          isBlocked: false
-        },
-       include: {
-        details: true
-       }
-      });
-  
+    if (!usersID) {
+      const AllUsers = users
+        ? users
+        : await tx.user.findMany({
+            where: {
+              anonymous: false,
+              confirmed: true,
+              isBlocked: false
+            },
+            include: {
+              details: true
+            }
+          });
+
       await createNotificationSending({
         tx: tx,
         notification: notification,
@@ -356,6 +378,7 @@ const createNotification = async ({
         secondObjectType: secondObjectType,
         objectType: objectType,
         users: AllUsers,
+        contest: contest,
         comment: comment,
         token: token,
         icon: icon,
@@ -363,8 +386,7 @@ const createNotification = async ({
         ofUser: ofUser,
         sendDate: sendingDate ?? sendDateDefault
       });
-
-    }else {
+    } else {
       await createNotificationSending({
         tx: tx,
         notification: notification,
@@ -372,6 +394,7 @@ const createNotification = async ({
         secondObjectId: secondObjectId,
         secondObjectType: secondObjectType,
         objectType: objectType,
+        contest: contest,
         comment: comment,
         token: token,
         icon: icon,
@@ -381,8 +404,6 @@ const createNotification = async ({
         sendDate: sendingDate ?? sendDateDefault
       });
     }
-
-    
   });
   return Promise.all(returnValue);
 };
