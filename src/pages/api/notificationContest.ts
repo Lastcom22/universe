@@ -3,10 +3,12 @@ import { prisma } from '@/server/db';
 import createNotification from '@/utils/notifications/createNotifications';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { startOfDay, addDays, isFuture } from 'date-fns';
+import type { Contest, ContestToLanguage } from '@prisma/client';
 
-async function sendNotification(notificationCodes: string[], objectId: string, sendingDate: Date | null) {
-  console.log(`Sending notification for contest ${objectId}`);
+async function sendNotification(notificationCodes: string[], contest: Contest & {contestInfo: ContestToLanguage[]}, sendingDate: Date | null) {
+  console.log(`Sending notification for contest ${contest.id}`);
   if (!sendingDate || sendingDate === null) return;
+  const objectId = contest.id;
 
   const existingNotification = await prisma.notificationUser.findFirst({
     where: {
@@ -38,6 +40,7 @@ async function sendNotification(notificationCodes: string[], objectId: string, s
         notificationCodes: notificationCodes,
         objectId: objectId,
         sendingDate: sendingDate,
+        contest: contest,
         objectType: 'contest'
       });
     });
@@ -68,6 +71,7 @@ async function sendNotification(notificationCodes: string[], objectId: string, s
           objectId: objectId,
           users: usersWithoutNotification,
           sendingDate: sendingDate,
+          contest: contest,
           objectType: 'contest'
         });
       });
@@ -104,6 +108,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             }
           }
         ]
+      },
+      include: {
+        contestInfo: true
       }
     });
 
@@ -118,22 +125,22 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const twoDaysBeforeEnd = addDays(endDate, -(advanceNoticeSetting?.timeDifference ?? 2));
 
       if (isFuture(new Date(contest.startDate))) {
-        await sendNotification(['ContestInit'], contest.id, contest.startDate);
+        await sendNotification(['ContestInit'], contest, contest.startDate);
       }
       if (contest.voteDate && isFuture(new Date(contest.voteDate))) {
-        await sendNotification(['InitVotingContest'], contest.id, contest.voteDate);
+        await sendNotification(['InitVotingContest'], contest, contest.voteDate);
       }
       if (contest.deliberationDate && isFuture(new Date(contest.deliberationDate))) {
-        await sendNotification(['InitDeliberationInContest'], contest.id, contest.deliberationDate);
+        await sendNotification(['InitDeliberationInContest'], contest, contest.deliberationDate);
       }
       if (isFuture(new Date(contest.endDate))) {
-        await sendNotification(['DateEndContest'], contest.id, contest.endDate);
+        await sendNotification(['DateEndContest'], contest, contest.endDate);
       }
       if (isFuture(new Date(midDate))) {
-        await sendNotification(['HalfOfTheParticipationPhaseContest'], contest.id, midDate);
+        await sendNotification(['HalfOfTheParticipationPhaseContest'], contest, midDate);
       }
       if (isFuture(new Date(twoDaysBeforeEnd))) {
-        await sendNotification(['AdvanceNoticeAtTheEndOfTheContest'], contest.id, twoDaysBeforeEnd);
+        await sendNotification(['AdvanceNoticeAtTheEndOfTheContest'], contest, twoDaysBeforeEnd);
       }
     }
     res.status(200).json({ message: `Notifications sent successfully` });
