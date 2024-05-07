@@ -1,6 +1,5 @@
 import { env } from '@/env.mjs';
 import { Button } from '@mui/material';
-import { type Idea, type User } from '@prisma/client';
 import {
   isWithinInterval,
   differenceInMonths,
@@ -19,6 +18,18 @@ import * as XLSX from 'xlsx';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 type DateRangeType = 'day' | 'week' | 'month' | 'year';
+
+type Idea = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+type User = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+ }
 
 interface GeneralViewCSVProps {
   publishedIdeas: Idea[];

@@ -25,7 +25,7 @@ const ContestCardChoose = ({ contest, getLanguageId, cardChoose }: { cardChoose:
     return (
         <div className="rounded shadow-md bg-white border relative">
             <div className={cardChoose ? "relative h-38 overflow-hidden bg-cover bg-center" : "relative h-48 overflow-hidden bg-cover bg-center"}>
-                <Link href={`/contest/${contest.id ?? ''}/view`}>
+                <Link href={`/contests/${contest.id ?? ''}/view`}>
                     <Image alt={contestInfo?.title ?? ''} src={contest.image || '/assets/images/contest.png'} width={600} height={0} className="w-full" />
                     <div className="absolute top-2 rounded">
                         <FontAwesomeIcon icon={faComment as IconProp} size="lg" className="ml-4 bg-gray-700 p-2 text-white" />

@@ -15,7 +15,8 @@ export const tagToIdeaRouter = createTRPCRouter({
       .optional()
   ).query(async ({ ctx, input }) => {
     const ideasWithTag = await ctx.prisma.ideaTag.findMany({
-      include: {
+      select: {
+        name: true,
         ideas: {
           where: {
             createdAt: {
@@ -23,9 +24,20 @@ export const tagToIdeaRouter = createTRPCRouter({
               lte: input?.lte
             }
           },
-          include: {
-            comments: true,
-            HistoricVoted: true
+          select: {
+            id: true,
+            totalVotes: true,
+            totalComments: true,
+            comments: {
+              select: {
+                id: true
+              }
+            },
+            HistoricVoted: {
+              select: {
+                id: true
+              }
+            }
           }
         }
       }

@@ -14,13 +14,17 @@ import Image from 'next/image';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 import ParticipationAndTalentCSV from './BtnCSV';
 
+type User = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
   const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
-  const { data: userRegister, isLoading: userRegisterLoading } = api.users.getAll.useQuery({
-    where: { createdAt: { gte: rawDateStar, lte: rawDateEnd } }
-  });
+  const { data: userRegister, isLoading: userRegisterLoading } = api.users.allUser.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
   ChartJS.register(...registerables);
 
@@ -45,7 +49,7 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
 
   const withIdeas = UserToIdeas && userActive && (UserToIdeas?.length / userActive?.length) * 100;
 
-  const confirmedUser = userRegister[0]?.filter((user) => user.confirmed);
+  const confirmedUser = userRegister?.filter((user) => user.confirmed);
 
   //only Read
 
@@ -107,11 +111,11 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
         startDate={new Date(rawDateStar!)}
         endDate={new Date(rawDateEnd!)}
         userConfirmad={confirmedUser}
-        userReadOnly={uniqueUserRead}
-        userRegister={userRegister[0]}
+        userReadOnly={uniqueUserRead as User[]}
+        userRegister={userRegister}
         userWithIdeas={UserToIdeas}
         usersActive={userActive}
-        userWithVotedAndComm={uniqueUser}
+        userWithVotedAndComm={uniqueUser as User[]}
       />
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
         <CardGeneral
@@ -122,13 +126,15 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
           title={t('titleCard1')}
         />
         <CardGeneral
-          counter={userRegister[0]?.length ?? 0}
-          info={
-            userRegister[0]?.length > 0 ? `${(confirmedUser.length / userRegister[0]?.length) * 100}${t('userConfirmad')}` : t('infoCard2')
+          counter={userRegister.length ?? 0}
+          info = {
+            userRegister.length > 0
+              ? `${(confirmedUser.length / userRegister.length * 100).toFixed(0)}${t('userConfirmad')}`
+              : t('infoCard2')
           }
           url="/contests"
-          link={userRegister[0]?.length === 0 ? '/' : undefined}
-          textLink={userRegister[0]?.length === 0 ? t('textCrad2') : undefined}
+          link={userRegister.length === 0 ? '/' : undefined}
+          textLink={userRegister.length === 0 ? t('textCrad2') : undefined}
           title={t('titleCard2')}
         />
       </div>

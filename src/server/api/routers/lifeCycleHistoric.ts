@@ -82,18 +82,34 @@ export const lifeCycleHistoricRouter = createTRPCRouter({
             lte: input?.lte
           }
         },
-        include: {
-          idea: true,
+        select: {
+          id: true,
+          diffTime: true,
+          idea: {
+            select: {
+              id: true
+            }
+          },
           oldStatus: {
-            include: {
-              LifeCycleGroup: true
+            select: {
+              id: true,
+              LifeCycleGroup: {
+                select: {
+                  order: true
+                }
+              }
             }
           },
           status: {
-            include: {
-              LifeCycleGroup: true
+            select: {
+              id: true,
+              LifeCycleGroup: {
+                select: {
+                  order: true
+                }
+              }
             }
-          }
+          },
         },
         orderBy: {
           createdAt: 'asc'

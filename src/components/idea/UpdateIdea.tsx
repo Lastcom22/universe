@@ -146,14 +146,6 @@ const UpdateIdea = ({
         return [...acc, { value: item.id, text: item.name }];
       }, [] as SelectInput[]) ?? [];
 
-  const arrayAuthors = useMemo(() => {
-    return (
-      usersData?.[0].map((option) => {
-        return { id: option.id, label: option.email ?? '' };
-      }) ?? ([] as AutocompleteInput[])
-    );
-  }, [usersData]);
-
   const [loading, setLoading] = useState(false);
   const categoryName = useRef<HTMLSelectElement>(null);
   const [image, setImage] = useState<File[]>([]);
@@ -165,6 +157,17 @@ const UpdateIdea = ({
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>(
     idea.authors.map((x) => ({ id: x.id, label: x.email ?? '' })) ?? ([] as AutocompleteInput[])
   );
+
+  const arrayAuthors = useMemo(() => {
+    const selectedAuthorIds = new Set(autoCompleteValueAuthor.map((author) => author.id));
+    return (
+      usersData?.[0]
+        .filter((option) => !selectedAuthorIds.has(option.id))
+        .map((option) => {
+          return { id: option.id, label: option.email ?? '' };
+        }) ?? ([] as AutocompleteInput[])
+    );
+  }, [usersData, autoCompleteValueAuthor]);
 
   useMemo(() => {
     if (openFlash) {
@@ -192,7 +195,7 @@ const UpdateIdea = ({
     let withAttachmentSuccess = true;
     setLoading(true);
 
-    if (!categoryId || !title || !description || description === '<p><br></p>') {
+    if (!categoryId || !title || !description || description === '<p><br></p>' || !autoCompleteValueAuthor.length) {
       setOpenFlash(true);
       setLoading(false);
       return;
@@ -213,6 +216,7 @@ const UpdateIdea = ({
         }
       });
     }
+
     if (hasEmptyRequiredField) return;
 
     if (image && image.length > 0) {
@@ -343,8 +347,13 @@ const UpdateIdea = ({
   }, []);
 
   const deleteAuthor = useCallback((val: AutocompleteInput) => {
-    setDeletedAuthors((prev) => [...prev, val]);
-    setAutoCompleteValueAuthor((autoCompleteValue) => autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id));
+    setAutoCompleteValueAuthor((autoCompleteValue) => {
+      if (autoCompleteValue.length > 1) {
+        setDeletedAuthors((prev) => [...prev, val]);
+        return autoCompleteValue.filter((filterAuthors) => val.id !== filterAuthors.id);
+      }
+      return autoCompleteValue;
+    });
   }, []);
 
   const addAuthor = useCallback((val: AutocompleteInput | AutocompleteInput[]) => {
@@ -552,6 +561,7 @@ const UpdateIdea = ({
                     title={t('users.title')}
                     id="authors-of-ideas"
                     value={autoCompleteValueAuthor}
+                    disableClearable
                     onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
                       addAuthor(value ?? []);
                     }}

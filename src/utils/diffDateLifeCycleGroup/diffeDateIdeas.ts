@@ -1,6 +1,22 @@
-import type { Idea, LifeCycle, LifeCycleGroup, LifeCycleHistoric } from '@prisma/client';
+type onlyIdea = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
+type LifeCycleHistoric = {
+  id: string;
+  createdAt: Date;
+};
+type LifeCycle = {
+  order: number;
+  name: string;
+}
+type LifeCycleGroup = {
+  order: number;
+}
 
-type ExtendedIdea = Idea & {
+
+type ExtendedIdea = onlyIdea & {
   lifeCycleHistoric: (LifeCycleHistoric & {
     status: LifeCycle & { LifeCycleGroup: LifeCycleGroup };
   })[];

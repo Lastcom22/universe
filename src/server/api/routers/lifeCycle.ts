@@ -87,8 +87,14 @@ export const lifeCycleRouter = createTRPCRouter({
         where: {
           active: true
         },
-        include: {
-          LifeCycleGroup: true,
+        select: {
+          id: true,
+          name: true,
+          LifeCycleGroup: {
+            select: {
+              order: true
+            }
+          },
           ideas: {
             where: {
               active: true,
@@ -97,6 +103,10 @@ export const lifeCycleRouter = createTRPCRouter({
                 gte: input?.gte,
                 lte: input?.lte
               }
+            },
+            select: {
+              id: true,
+              createdAt: true
             }
           }
         }

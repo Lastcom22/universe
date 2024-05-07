@@ -20,7 +20,6 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import Paper from '@mui/material/Paper';
-import { api } from '@/utils/api';
 import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
@@ -28,9 +27,9 @@ import { useTranslations } from 'next-intl';
 
 const ViewBags = () => {
   const t = useTranslations('Analytics.InnovationActivity');
-  const { data: usersData, isLoading } = api.users.getAll.useQuery();
+  //const { data: usersData, isLoading } = api.users.getAll.useQuery();
 
-  const [users] = isLoading ? [[], 0] : usersData ?? [[], 0];
+  const users = [{ name: 'test', id: '1', ideas: [{ id: '1' }], details: undefined }];
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
@@ -43,13 +42,13 @@ const ViewBags = () => {
     setAnchorEl(null);
   };
 
-  const handleClick = (event: React.MouseEvent<HTMLElement>, row: User) => {
-    setAnchorEl(event.currentTarget);
-    setSelectedRow(row);
-  };
+  // const handleClick = (event: React.MouseEvent<HTMLElement>, row: User) => {
+  //   setAnchorEl(event.currentTarget);
+  //   setSelectedRow(row);
+  // };
 
   const HandleClickA = () => {
-    console.log(selectedRow?.id);
+    console.log(selectedRow?.id, setSelectedRow);
   };
 
   const options = {
@@ -101,14 +100,13 @@ const ViewBags = () => {
                 <TableRow>
                   <TableCell>{t('user')}</TableCell>
                   <TableCell align="right">
-                    {t('karma')} {' '}
+                    {t('karma')}{' '}
                     <Tooltip title={t('tooltipTabKarma')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
                   </TableCell>
                   <TableCell align="right"> {t('origins')} </TableCell>
                   <TableCell align="right">
-
                     <Tooltip title={t('tooltipTabtank')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
@@ -122,9 +120,9 @@ const ViewBags = () => {
                       {row.name}
                     </TableCell>
                     <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{row.details?.cities?.Countries?.name ?? ''}</TableCell>
+                    <TableCell align="right">{''}</TableCell>
                     <TableCell align="right">
-                      <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
+                      <IconButton aria-label="Example">
                         <MoreVertIcon />
                       </IconButton>
                     </TableCell>

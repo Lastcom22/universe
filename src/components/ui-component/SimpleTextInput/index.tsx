@@ -79,6 +79,7 @@ const toolbarOptions: ToolbarOptions = [
         theme={theme ?? 'snow'}
         placeholder={placeholder}
         defaultValue={textValue}
+        value={textValue}
         onChange={changeText}
         bounds={selectorContainer}
         onBlur={onBlur ?? emptyAction}

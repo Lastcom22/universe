@@ -13,10 +13,15 @@ import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
-import { type Idea } from '@prisma/client';
 import GeneralViewCSV from './BtnCSV';
+
+type onlyIdea = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
 interface typeObjetsItems {
-  [key: string]: Idea[];
+  [key: string]: onlyIdea[];
 }
 
 export type PropsAnalytic = {
@@ -29,13 +34,21 @@ export type PropsAnalytic = {
 const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.generalView');
 
-  const { data: ideasData, isLoading, error } = api.ideas.getAll.useQuery();
+  const {
+    data: dataIdea,
+    isLoading,
+    error
+  } = api.ideas.getAllAnalytics.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
+  });
+
+  const ideass = dataIdea ? dataIdea : [];
 
   const { data: users } = api.users.allUser.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
   const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
-  const [ideass, total] = isLoading ? [[], 0] : ideasData ?? [[], 0];
   const router = useRouter();
   if (error) {
     router.push('/notFound').catch((err) => console.error(err));
@@ -181,7 +194,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
           tooltip={t('tooltip')}
           icon={true}
           info={
-            IdeasStageFinal.length === 0 ? t('infoIdeaEvo') : `${((IdeasStageFinal.length / total) * 100).toFixed(0)}${t('FinalStage')}`
+            IdeasStageFinal.length === 0 ? t('infoIdeaEvo') : `${((IdeasStageFinal.length / ideass.length) * 100).toFixed(0)}${t('FinalStage')}`
           }
           title={t('title4')}
         />
