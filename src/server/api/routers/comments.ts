@@ -103,9 +103,21 @@ export const commentRouter = createTRPCRouter({
             lte: input?.lte
           }
         },
-        include: {
-          idea: true,
-          user: true
+        select: {
+          id: true,
+          createdAt: true,
+          isContribution: true,
+          accepted: true,
+          idea: {
+            select: {
+              id: true
+            }
+          },
+          user: {
+            select: {
+              id: true
+            }
+          }
         }
       });
     }),

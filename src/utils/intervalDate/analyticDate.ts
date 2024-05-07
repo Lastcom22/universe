@@ -1,10 +1,50 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
-import type { IdeaToContest, Idea, LifeCycle, Comment, LifeCycleGroup, HistoricVoted, User } from '@prisma/client';
+type User = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
 
-export interface DataFormatItemIdea extends Idea {
+type onlyIdea = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
+type LifeCycle = {
+  id: string;
+};
+type LifeCycleGroup = {
+  order: number;
+};
+type IdeaToContest = {
+  contestId: string;
+};
+type HistoricVoted = {
+  id: string;
+  createdAt: Date;
+  idea: {
+    id: string;
+  };
+  user: {
+    id: string;
+  };
+};
+type Comment = {
+  id: string;
+  createdAt: Date;
+  isContribution: boolean;
+  accepted: boolean;
+  idea: {
+    id: string;
+  };
+  user: {
+    id: string;
+  };
+};
+export interface DataFormatItemIdea extends onlyIdea {
   ideaToContest: IdeaToContest[];
-  status: LifeCycle & {LifeCycleGroup: LifeCycleGroup}
+  status: LifeCycle & { LifeCycleGroup: LifeCycleGroup };
 }
 export interface typeObjetsItems {
   [key: string]: DataFormatItemIdea[] | Comment[];
@@ -81,13 +121,12 @@ export const groupObjetsByInterval = <T extends DataFormatItemIdea[] | Comment[]
     }
 
     if (key !== undefined) {
-   
       if (create >= startDate && create <= endDate) {
         ObjetsItems[key]?.push(ObjectItm as any);
-          dataFormat.push(ObjectItm as any);
+        dataFormat.push(ObjectItm as any);
       }
     }
   });
 
-  return { ObjetsItems,dataFormat, interval};
+  return { ObjetsItems, dataFormat, interval };
 };

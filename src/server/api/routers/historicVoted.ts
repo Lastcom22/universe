@@ -72,9 +72,19 @@ export const historicVotedRouters = createTRPCRouter({
             lte: input?.lte
           }
         },
-        include: {
-          idea: true,
-          user: true
+        select: {
+          id: true,
+          createdAt: true,
+          idea: {
+            select: {
+              id: true
+            }
+          },
+          user: {
+            select: {
+              id: true
+            }
+          }
         }
       });
     })

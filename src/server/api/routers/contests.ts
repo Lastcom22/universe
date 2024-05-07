@@ -284,20 +284,65 @@ export const contestRouter = createTRPCRouter({
         where: {
           id: input?.id
         },
-        include: {
-          contestInfo: true,
-          categories: true,
+        select: {
+          id: true,
+          startDate: true,
+          voteDate: true,
+          deliberationDate: true,
+          endDate: true,
+          contestInfo: {
+            select: {
+              title: true,
+              languageId: true
+            }
+          },
+          categories: {
+            select: {
+              id: true,
+              name: true
+            }
+          },
           ideas: {
-            include: {
+            where: {
               idea: {
-                include: {
-                  status: {
-                    include: {
-                      LifeCycleGroup: true
+                active: true,
+                state: 'PUBLISHED',
+                createdAt: {
+                  gte: input?.gte,
+                  lte: input?.lte
+                }
+              }
+            },
+            select: {
+              idea: {
+                select: {
+                  id: true,
+                  createdAt: true,
+                  updatedAt: true,
+                  totalViews: true,
+                  totalComments: true,
+                  totalVotes: true,
+                  categoryId: true,
+                  ideaToContest: {
+                    select: {
+                      contestId: true
                     }
                   },
-                  ideaToContest: true,
-                  authors: true
+                  status: {
+                    select: {
+                      id: true,
+                      LifeCycleGroup: {
+                        select: {
+                          order: true
+                        }
+                      }
+                    }
+                  },
+                  authors: {
+                    select: {
+                      id: true
+                    }
+                  }
                 }
               }
             }
@@ -326,11 +371,17 @@ export const contestRouter = createTRPCRouter({
             gte: input?.gte
           }
         },
-        include: {
-          ideas: true,
+        select: {
+          id: true,
+          ideas: {
+            select: {
+              ideaId: true
+            }
+          },
           contestInfo: {
-            include: {
-              language: true
+            select: {
+              languageId: true,
+              title: true
             }
           }
         }

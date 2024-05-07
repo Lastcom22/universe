@@ -19,6 +19,7 @@ interface AutocompleteWithTitleProps {
   renderInput: (params: AutocompleteRenderInputParams) => React.ReactNode;
   title?: string;
   subtitle?: string;
+  disableClearable?: boolean;
   containerClassName?: string;
   required?: boolean;
   loading?: boolean;
@@ -38,6 +39,7 @@ const AutocompleteWithTitle = React.forwardRef(
     renderInput,
     title,
     subtitle,
+    disableClearable,
     loading,
     containerClassName,
     required,
@@ -57,6 +59,7 @@ const AutocompleteWithTitle = React.forwardRef(
           onChange={onChange}
           multiple={multiple}
           options={options}
+          disableClearable={disableClearable}
           renderInput={renderInput}
           aria-required={required}
           disabled={disabled}

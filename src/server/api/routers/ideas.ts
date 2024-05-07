@@ -95,6 +95,64 @@ export const ideasRouter = createTRPCRouter({
     return getAllIdeas;
   }),
 
+  getAllAnalytics: protectedProcedure
+    .input(
+      z.object({
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const allIdeas = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          }
+        },
+        select: {
+          id: true,
+          createdAt: true,
+          updatedAt: true,
+          ideaToContest: {
+            select: {
+              contestId: true
+            }
+          },
+          status: {
+            select: {
+              id: true,
+              LifeCycleGroup: {
+                select: {
+                  order: true
+                }
+              }
+            }
+          },
+          lifeCycleHistoric: {
+            select: {
+              id: true,
+              createdAt: true,
+              status: {
+                select: {
+                  order: true,
+                  name: true,
+                  LifeCycleGroup: {
+                    select: {
+                      order: true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      });
+      return allIdeas;
+    }),
+
   getAll: publicProcedure
     .input(
       z
@@ -781,11 +839,24 @@ export const ideasRouter = createTRPCRouter({
             lte: input?.lte
           }
         },
-        include: {
-          ideaToContest: true,
+        select: {
+          id: true,
+          roomId: true,
+          updatedAt: true,
+          createdAt: true,
+          ideaToContest: {
+            select: {
+              contestId: true
+            }
+          },
           status: {
-            include: {
-              LifeCycleGroup: true
+            select: {
+              id: true,
+              LifeCycleGroup: {
+                select: {
+                  order: true
+                }
+              }
             }
           }
         }
@@ -976,8 +1047,15 @@ export const ideasRouter = createTRPCRouter({
             lte: input?.lte
           }
         },
-        include: {
-          contributor: true
+        select: {
+          id: true,
+          createdAt: true,
+          updatedAt: true,
+          contributor: {
+            select: {
+              id: true
+            }
+          }
         }
       });
 
@@ -1004,8 +1082,15 @@ export const ideasRouter = createTRPCRouter({
             lte: input?.lte
           }
         },
-        include: {
-          authors: true
+        select: {
+          id: true,
+          createdAt: true,
+          updatedAt: true,
+          authors: {
+            select: {
+              id: true
+            }
+          }
         }
       });
 

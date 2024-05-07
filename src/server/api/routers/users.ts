@@ -27,7 +27,7 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
-  getByIdeas: publicProcedure.query(async({ ctx }) => {
+  getByIdeas: publicProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.$transaction([
       ctx.prisma.user.findMany({
@@ -52,17 +52,16 @@ export const usersRouter = createTRPCRouter({
       })
     ]);
 
-    if(isUc3m) {
-      result[0].forEach((user)=> {
+    if (isUc3m) {
+      result[0].forEach((user) => {
         user.name = null;
         user.email = null;
-        if( user.details ) {
+        if (user.details) {
           user.details.firstLastName = null;
           user.details.secondLastName = null;
           user.details.firstName = null;
         }
-       
-      })
+      });
     }
 
     return result;
@@ -166,8 +165,8 @@ export const usersRouter = createTRPCRouter({
         })
         .optional()
     )
-    .query(async({ ctx, input }) => {
-      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m'
+    .query(async ({ ctx, input }) => {
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const results = await ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
           take: input?.take ?? 10000,
@@ -179,22 +178,22 @@ export const usersRouter = createTRPCRouter({
               include: {
                 cities: {
                   include: {
-                    Countries: true, 
-                  },
-                },
-              },
+                    Countries: true
+                  }
+                }
+              }
             },
             ideas: {
               where: {
-                active: true,
-              },
-            },
-          },
+                active: true
+              }
+            }
+          }
         }),
-        ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } }),
+        ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } })
       ]);
 
-      if(isUc3m) {
+      if (isUc3m) {
         results[0].forEach((user) => {
           user.name = null;
           user.email = null;
@@ -205,10 +204,10 @@ export const usersRouter = createTRPCRouter({
           }
         });
       }
-     
+
       return results;
     }),
-  me: publicProcedure.query(async({ ctx }) => {
+  me: publicProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
     const result = await ctx.prisma.user.findFirst({
@@ -232,12 +231,12 @@ export const usersRouter = createTRPCRouter({
       }
     });
 
-    let user = result; 
+    let user = result;
 
-    if (isUc3m && result) { 
+    if (isUc3m && result) {
       user = cleanUserData(result);
     }
-    
+
     return user;
   }),
 
@@ -597,7 +596,7 @@ export const usersRouter = createTRPCRouter({
       return updatedUser;
     }),
 
-  get: publicProcedure.input(z.object({ id: z.string() })).query(async({ ctx, input }) => {
+  get: publicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.user.findUniqueOrThrow({
       where: {
@@ -678,34 +677,34 @@ export const usersRouter = createTRPCRouter({
         }
       }
     });
-    if(isUc3m) {
+    if (isUc3m) {
       result.name = null;
       result.email = null;
-      if(result.details){
+      if (result.details) {
         result.details.firstName = null;
         result.details.firstLastName = null;
         result.details.secondLastName = null;
       }
-      result.subscriptions.forEach((r)=> {
-       r.idea.createdBy.name = null;
-       r.idea.createdBy.email = null;
-       r.idea.comments.forEach((c)=> {
-        c.user.name = null;
-        c.user.email = null;
-       });
-       r.idea.authors.forEach((a)=> {
-        a.name = null;
-        a.email = null;
-       });
+      result.subscriptions.forEach((r) => {
+        r.idea.createdBy.name = null;
+        r.idea.createdBy.email = null;
+        r.idea.comments.forEach((c) => {
+          c.user.name = null;
+          c.user.email = null;
+        });
+        r.idea.authors.forEach((a) => {
+          a.name = null;
+          a.email = null;
+        });
       });
-      result.ideas.forEach((i)=> {
+      result.ideas.forEach((i) => {
         i.createdBy.name = null;
         i.createdBy.email = null;
-        i.authors.forEach((author)=> {
+        i.authors.forEach((author) => {
           author.name = null;
           author.email = null;
-        })
-      })
+        });
+      });
     }
 
     return result;
@@ -737,16 +736,16 @@ export const usersRouter = createTRPCRouter({
       }
     });
 
-    if(isUc3m) {
-      usersWithIdeas.forEach((us)=> {
+    if (isUc3m) {
+      usersWithIdeas.forEach((us) => {
         us.name = null;
         us.email = null;
-        if(us.details) {
+        if (us.details) {
           us.details.firstLastName = null;
           us.details.secondLastName = null;
           us.details.firstName = null;
         }
-      })
+      });
     }
 
     return usersWithIdeas;
@@ -1235,7 +1234,8 @@ export const usersRouter = createTRPCRouter({
             }
           ]
         },
-        include: {
+        select: {
+          id: true,
           ideas: {
             where: {
               active: true,
@@ -1249,6 +1249,11 @@ export const usersRouter = createTRPCRouter({
                   contestId: input?.idContest
                 }
               }
+            },
+            select: {
+              id: true,
+              createdAt: true,
+              updatedAt: true
             }
           },
           IdeaToUser: {
@@ -1265,11 +1270,17 @@ export const usersRouter = createTRPCRouter({
                     contestId: input?.idContest
                   }
                 }
-              }
+              },
             },
-            include: {
+            select: {
+              createdAt: true,
+              hasLiked: true,
+              hasView: true,
+              hasVoted: true,
+              comment: true,
               user: {
-                include: {
+                select: {
+                  id: true,
                   ideas: {
                     where: {
                       active: true,
@@ -1283,6 +1294,11 @@ export const usersRouter = createTRPCRouter({
                           contestId: input?.idContest
                         }
                       }
+                    },
+                    select: {
+                      id: true,
+                      createdAt: true,
+                      updatedAt: true
                     }
                   }
                 }
@@ -1311,6 +1327,12 @@ export const usersRouter = createTRPCRouter({
             gte: input?.gte,
             lte: input?.lte
           }
+        },
+        select: {
+          id: true,
+          confirmed: true,
+          createdAt: true,
+          updatedAt: true
         }
       });
     }),
@@ -1438,13 +1460,27 @@ export const usersRouter = createTRPCRouter({
           ]
         },
 
-        include: {
-          ideas: true,
+        select: {
+          id: true,
+          createdAt: true,
+          updatedAt: true,
+          ideas: {
+            select: {
+              id: true,
+              createdAt: true,
+              updatedAt: true
+            }
+          },
           IdeaToUser: {
             include: {
               user: {
-                include: {
-                  ideas: true
+                select: {
+                  id: true,
+                  ideas: {
+                    select: {
+                      id: true
+                    }
+                  }
                 }
               }
             }
