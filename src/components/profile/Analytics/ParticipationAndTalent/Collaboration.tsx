@@ -9,12 +9,24 @@ import { api } from '@/utils/api';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import CardGeneral from '@/components/ui-component/CardAnalyticsGeneral';
-import type { Comment } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
 import { CircularProgress } from '@mui/material';
 import Image from 'next/image';
+
+type Comment = {
+  id: string;
+  createdAt: Date;
+  isContribution: boolean;
+  accepted: boolean;
+  idea: {
+    id: string;
+  };
+  user: {
+    id: string;
+  };
+};
 
 interface GroupedComments {
   [key: string]: Comment[];

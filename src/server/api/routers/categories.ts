@@ -154,25 +154,49 @@ export const categoryRouter = createTRPCRouter({
         where: {
           id: input?.id
         },
-        include: {
+        select: {
+          id: true,
+          name: true,
           ideas: {
             where: {
+              active: true,
+              state: 'PUBLISHED',
               createdAt: {
                 gte: input?.gte,
                 lte: input?.lte
               }
             },
-            include: {
-              ideaToContest: true,
+            select: {
+              id: true,
+              createdAt: true,
+              updatedAt: true,
+              ideaToContest: {
+                select: {
+                  contestId: true
+                }
+              },
               status: {
-                include: {
-                  LifeCycleGroup: true
+                select: {
+                  id: true,
+                  LifeCycleGroup: {
+                    select: {
+                      order: true
+                    }
+                  }
                 }
               }
             }
           },
-          users: true,
-          contests: true
+          users: {
+            select: {
+              id: true
+            }
+          },
+          contests: {
+            select: {
+              id: true
+            }
+          }
         }
       });
     }),

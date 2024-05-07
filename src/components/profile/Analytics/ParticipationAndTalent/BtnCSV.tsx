@@ -1,5 +1,4 @@
 import { env } from '@/env.mjs';
-import { type User } from '@prisma/client';
 import {
   isWithinInterval,
   differenceInMonths,
@@ -19,7 +18,11 @@ import * as XLSX from 'xlsx';
 import { useTranslations } from 'next-intl';
 
 type DateRangeType = 'day' | 'week' | 'month' | 'year';
-
+ type User = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+ }
 interface ParticipationAndTalentPropsCSV {
   usersActive: User[];
   userRegister: User[];

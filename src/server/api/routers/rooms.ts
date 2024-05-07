@@ -130,9 +130,19 @@ export const roomRouter = createTRPCRouter({
             lte: input?.lte
           }
         },
-        include: {
-          ideas: true,
-          roomInfo: true
+        select: {
+          id: true,
+          ideas: {
+            select: {
+              id: true
+            }
+          },
+          roomInfo: {
+            select: {
+              languageId: true,
+              name: true
+            }
+          }
         }
       });
     }),
@@ -152,7 +162,7 @@ export const roomRouter = createTRPCRouter({
         where: {
           id: input?.id
         },
-        include: {
+        select: {
           ideas: {
             where: {
               active: true,
@@ -162,19 +172,50 @@ export const roomRouter = createTRPCRouter({
                 lte: input?.lte
               }
             },
-            include: {
-              ideaToContest: true,
+            select: {
+              id: true,
+              categoryId: true,
+              createdAt: true,
+              updatedAt: true,
+              ideaToContest: {
+                select: {
+                  contestId: true
+                }
+              },
               status: {
-                include: {
-                  LifeCycleGroup: true
+                select: {
+                  id: true,
+                  LifeCycleGroup: {
+                    select: {
+                      order: true
+                    }
+                  }
                 }
               }
             }
           },
-          users: true,
-          contest: true,
-          categories: true,
-          roomInfo: true,
+          users: {
+            select: {
+              id: true
+            }
+          },
+          contest: {
+            select: {
+              id: true
+            }
+          },
+          categories: {
+            select: {
+              id: true,
+              name: true
+            }
+          },
+          roomInfo: {
+            select: {
+              languageId: true,
+              name: true
+            }
+          },
         }
       });
 

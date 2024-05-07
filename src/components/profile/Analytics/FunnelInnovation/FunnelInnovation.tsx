@@ -29,9 +29,7 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     lte: rawDateEnd
   });
 
-  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAll.useQuery({
-    filters: { AND: [{ createdAt: { gte: rawDateStar, lte: rawDateEnd } }] }
-  });
+  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAllAnalytics.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
   if (isLoadingHistoryStatus || isLoadingIdeasAll || !historyStatus || isLoadingStatus) {
     return (
@@ -41,7 +39,8 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     );
   }
 
-  const [ideas, totalIdeas] = isLoadingIdeasAll ? [[], 0] : ideasAll ?? [[], 0];
+  const ideas = ideasAll ? ideasAll : [];
+  const totalIdeas = ideas.length;
 
   const BorderLinearProgress = styled(LinearProgress)(() => ({
     height: 20,
