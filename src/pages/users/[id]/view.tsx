@@ -49,6 +49,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     },
     include: {
       valueExtraFields: {
+        orderBy: {
+           userExtraField: {
+            position: 'asc'
+           }
+        },
         include: {
           userExtraField: true
         }
