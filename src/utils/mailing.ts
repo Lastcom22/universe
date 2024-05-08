@@ -1,5 +1,7 @@
 import { env } from '@/env.mjs';
 import postmark, { Models } from 'postmark';
+import nodemailer from 'nodemailer';
+import { decodeHTMLEntities } from './escapeHtmlEntities';
 
 export async function sendMail({ to, bcc, from, subject, htmlBody, cc, replyTo, textBody }: { to: string, from?: string, bcc?: string, subject: string, replyTo?: string, cc?: string, htmlBody?: string, textBody?: string }) {
   const client = new postmark.ServerClient(env.POSTMARK_API_KEY);
@@ -21,6 +23,36 @@ export async function sendMail({ to, bcc, from, subject, htmlBody, cc, replyTo, 
 
 
 export async function sendMails(emails: { to?: string, from?: string, bcc?: string, subject: string, replyTo?: string, cc?: string, htmlBody?: string, textBody?: string }[]) {
+  if (env.USE_SMTP === 'true') {
+    return sendMailsSMTP(emails);
+  }
+  return sendMailsPostmark(emails);
+}
+
+
+async function sendMailsSMTP(emails: { to?: string, from?: string, bcc?: string, subject: string, replyTo?: string, cc?: string, htmlBody?: string, textBody?: string }[]) {
+  // SMTP implementation
+  const transporter = nodemailer.createTransport({
+    host: env.SMTP_HOST,
+    port: Number(env.SMTP_PORT),
+    secure: env.SMTP_SECURE === 'true',
+    auth: {
+      user: env.SMTP_USER,
+      pass: env.SMTP_PASSWORD
+    }
+  });
+
+  return Promise.allSettled(emails.map((em) => {
+    return transporter.sendMail({
+      from: em.from ?? env.EMAIL_FROM,
+      bcc: em.bcc,
+      subject: decodeHTMLEntities(em.subject),
+      html: em.htmlBody
+    })
+  }))
+}
+
+async function sendMailsPostmark(emails: { to?: string, from?: string, bcc?: string, subject: string, replyTo?: string, cc?: string, htmlBody?: string, textBody?: string }[]) {
   const client = new postmark.ServerClient(env.POSTMARK_API_KEY);
 
   const msgs = emails.map(em => new Models.Message(
