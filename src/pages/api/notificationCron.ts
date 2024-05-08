@@ -1,29 +1,36 @@
 import { type NextApiRequest, type NextApiResponse } from 'next';
 import { prisma } from '@/server/db';
-import { doSendEmail } from './sendMail';
+import { encaseAsync, match } from '@/utils/functional';
+import { sendMails } from '@/utils/mailing';
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+async function sendAllNotifications() {
   const now = new Date();
-
-  try {
-    const notifications = await prisma.notificationUser.findMany({
+  return prisma.$transaction(async (tx) => {
+    const notifications = await tx.notificationUser.findMany({
       where: { AND: [{ sent: false }, { sendingDate: { lte: now } }] },
-      include: { user: true }
+      include: { user: true },
+      take: 50,
     });
 
-    const sendEmailPromises = notifications.map(not => {
-      if (!not.user) {
-        return not.externalEmail ? doSendEmail({ subject: not.emailSubject, text: not.emailText, users: [not.externalEmail] }) : Promise.resolve();
+
+    const htmlBody = (text: string) => `<!DOCTYPE html><html><head></head><body><div>${text}</div></body></html>`
+
+    const emails = notifications.map((noty) => {
+      if (!noty.user) {
+        return noty.externalEmail ? { subject: noty.emailSubject, htmlBody: htmlBody(noty.emailText), bcc: noty.externalEmail } : null
       }
-      if (not.user.anonymous || not.user.isBlocked || !not.user.confirmed) {
-        return Promise.resolve();
+      if (noty.user.anonymous || noty.user.isBlocked || !noty.user.confirmed) {
+        return null
       }
-      return doSendEmail({ subject: not.emailSubject, text: not.emailText, users: [not.user.email ?? ''] });
-    });
+      return { subject: noty.emailSubject, htmlBody: htmlBody(noty.emailText), bcc: noty.user.email ?? '' }
+    })
+    const emailsFiltered = emails.filter(x => x !== null).map(x => x!) // !u_u
+
+    console.log(`Sending ${emails.length} emails`)
+    const sendEmailPromises = await sendMails(emailsFiltered)
 
     await Promise.all(sendEmailPromises);
-
-    await prisma.notificationUser.updateMany({
+    await tx.notificationUser.updateMany({
       data: {
         sent: true,
         sentAt: now
@@ -31,9 +38,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       where: { id: { in: notifications.map(x => x.id) } }
     });
 
-    res.status(200).send(`Sent ${notifications.length} notifications`);
-  } catch (err) {
-    console.error(err);
-    res.status(500).send('Failed to send notifications due to an error.');
-  }
+    return notifications.length
+
+  });
+}
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+
+  const notifications = await encaseAsync(sendAllNotifications)()
+
+  match<number,Error, void, void>({
+    ok: (value) => res.status(200).send(`Sent ${value} notifications`),
+    err: (error) => res.status(500).send('Failed to send notifications due to an error.')
+  })(notifications)
+  
 }
