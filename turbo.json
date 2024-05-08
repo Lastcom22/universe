@@ -2,8 +2,9 @@
 	"$schema": "https://turbo.build/schema.json",
 	"pipeline": {
 	  "build": {
-		"outputs": [".next/**"]
+		"outputs": [".next/**", "!.next/cache/**"]
 	  },
+	  "type-check": {},
 	  "lint": {}
 	}
   }
