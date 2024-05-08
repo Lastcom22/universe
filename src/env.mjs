@@ -42,7 +42,7 @@ const server = z.object({
   SMTP_USER: z.string(),
   SMTP_PASSWORD: z.string(),
 
-  POSTMARK_API_KEY: z.string(),
+  POSTMARK_API_KEY: z.string().optional(),
   USE_SMTP: z.string().optional(),
 
   SSO_IDP_KEY: z.string().optional(),
