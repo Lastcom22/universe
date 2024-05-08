@@ -19,14 +19,13 @@ export const doSendEmail = async ({ users, subject, text }: { users: string[]; s
 
   const htmlBody = `<!DOCTYPE html><html><head></head><body><div>${text}</div></body></html>`
 
-  await transporter
+  return await transporter
     .sendMail({
       from: env.EMAIL_FROM,
       bcc: users,
       subject: decodeHTMLEntities(subject),
       html: htmlBody
     })
-    .catch((err) => console.log(err));
 };
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
@@ -35,7 +34,11 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   }
   const body: Body = req.body as Body;
 
-  doSendEmail({ users: body.users, subject: body.subject, text: body.text }).catch((err) => console.log(err));
-
-  res.status(200).send('');
+  doSendEmail({ users: body.users, subject: body.subject, text: body.text }).then(() => {
+    res.status(200).send('');
+  }).catch((err) => {
+    console.log(err)
+    res.status(500).send('Failed to send email')
+  }
+  )
 }
