@@ -901,6 +901,11 @@ export const ideasRouter = createTRPCRouter({
         },
         userInteractions: true,
         valueExtraField: {
+          orderBy: {
+            ideaExtraField: {
+              position: 'asc'
+            }
+          },
           include: {
             ideaExtraField: true
           }
