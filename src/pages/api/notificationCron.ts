@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { type NextApiRequest, type NextApiResponse } from 'next';
 import { prisma } from '@/server/db';
 import { encaseAsync, match } from '@/utils/functional';

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { env } from '@/env.mjs';
 import postmark, { Models } from 'postmark';
 import nodemailer from 'nodemailer';
