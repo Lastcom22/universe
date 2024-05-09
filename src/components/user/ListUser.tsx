@@ -234,7 +234,7 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
   return (
     <>
       <div
-        className={`inset-x-0 z-50 w-full sm:ideation-top sm:fixed ${cmsDisabled ? '-mt-10' : 'max-sm:-mt-10 sm:mt-14 sm:bg-neutral-200'}`}
+        className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top sm:fixed ${cmsDisabled ? '-mt-10' : 'max-sm:-mt-10 sm:mt-14 sm:bg-neutral-200'}`}
       >
         <div className="w-10/12 p-2">
           <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
