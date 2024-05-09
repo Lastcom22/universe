@@ -1565,9 +1565,9 @@
     "requestAlready": "Ya has solicitado acceso",
     "Filter": "por políticas de acceso",
     "optonsRoomAccess": {
-      "direct": "Direct Access",
-      "invitation": "By invitation",
-      "petition": "By petition"
+      "direct": "Acceso directo",
+      "invitation": "Por invitación",
+      "petition": "Por petición"
     },
     "roomAccess": {
       "direct": "Si te apetece puedes participar sin espera alguna",

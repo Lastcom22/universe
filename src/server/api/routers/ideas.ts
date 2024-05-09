@@ -1271,7 +1271,10 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(
         async (tx) => {
           const ideaCreated = await tx.idea.create({
-            data: { ...ideaWithRoom }
+            data: { ...ideaWithRoom },
+            include: {
+              status: true
+            }
           });
 
           if (initialStatus) {
@@ -1301,7 +1304,8 @@ export const ideasRouter = createTRPCRouter({
               notificationCodes: ['InvitationToCo-create'],
               objectType: 'idea',
               objectId: ideaCreated.id,
-              ofUsers: ctx.session.user.id
+              ofUsers: ctx.session.user.id,
+              icon: ideaCreated.status.image ?? ''
             });
           }
 
@@ -1346,7 +1350,8 @@ export const ideasRouter = createTRPCRouter({
                 objectId: ideaCreated.id,
                 objectType: 'idea',
                 secondObjectId: roomId,
-                secondObjectType: 'room'
+                secondObjectType: 'room',
+                icon: ideaCreated.status.image ?? ''
               });
             } else if (contestId) {
               await createNotification({
@@ -1356,7 +1361,8 @@ export const ideasRouter = createTRPCRouter({
                 objectId: ideaCreated.id,
                 objectType: 'idea',
                 secondObjectId: contestId,
-                secondObjectType: 'contest'
+                secondObjectType: 'contest',
+                icon: ideaCreated.status.image ?? ''
               });
             } else {
               await createNotification({
@@ -1364,7 +1370,8 @@ export const ideasRouter = createTRPCRouter({
                 usersID: [ctx.session.user.id],
                 notificationCodes: [initialStatus.id],
                 objectType: 'idea',
-                objectId: ideaCreated.id
+                objectId: ideaCreated.id,
+                icon: ideaCreated.status.image ?? ''
               });
             }
 
@@ -1375,7 +1382,8 @@ export const ideasRouter = createTRPCRouter({
               usersID: expertsIds,
               notificationCodes: ['expertEvaluationScope'],
               objectType: 'idea',
-              objectId: ideaCreated.id
+              objectId: ideaCreated.id,
+              icon: ideaCreated.status.image ?? ''
             });
 
             //extrafield

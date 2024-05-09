@@ -1572,9 +1572,9 @@
       "requestAccess": "Request Access",
       "requestAlready": "You have already requested access",
       "optonsRoomAccess": {
-        "direct": "Acceso directo",
-        "invitation": "Por invitación",
-        "petition": "Por petición"
+        "direct": "Direct Access",
+        "invitation": "By invitation",
+        "petition": "By petition"
       },
       "roomAccess": {
         "direct": "If you feel like it you can participate without any wait",
