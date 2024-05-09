@@ -1,4 +1,10 @@
 {
+  "functions": {
+    "src/pages/api/*.ts": {
+      "maxDuration": 60,
+      "memory": 2048
+    }
+  },
   "crons": [
     {
       "path": "/api/notificationCron",
