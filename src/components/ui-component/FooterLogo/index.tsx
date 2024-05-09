@@ -12,7 +12,14 @@ const FooterLogo = () => {
   return (
     <div className={`flex items-center justify-center ${isUc3m ? 'w-[400px]' : ''} ${footerSecondary ? 'w-72' : ''}`}>
       <div className={`${small ? 'mx-auto w-1/2' : ''} `}>
-        <Image src={footerLogo} alt="ideas4all" width={900} height={900} priority className={`object-cover ${isUc3m ? ' h-7 w-96' : ''}`} />
+        <Image
+          src={footerLogo}
+          alt="ideas4all"
+          width={isUc3m ? 900 : 180}
+          height={isUc3m ? 900 : 102}
+          priority
+          className={`object-cover ${isUc3m ? ' h-7 w-96' : ''}`}
+        />
       </div>
       {footerSecondary && (
         <div className={`${small ? 'mx-auto w-1/2' : ''} `}>
