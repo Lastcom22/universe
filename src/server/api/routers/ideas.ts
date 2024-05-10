@@ -1351,7 +1351,8 @@ export const ideasRouter = createTRPCRouter({
                 objectType: 'idea',
                 secondObjectId: roomId,
                 secondObjectType: 'room',
-                icon: ideaCreated.status.image ?? ''
+                icon: ideaCreated.status.image ?? '',
+                ofUsers: ctx.session.user.id
               });
             } else if (contestId) {
               await createNotification({
@@ -1362,7 +1363,8 @@ export const ideasRouter = createTRPCRouter({
                 objectType: 'idea',
                 secondObjectId: contestId,
                 secondObjectType: 'contest',
-                icon: ideaCreated.status.image ?? ''
+                icon: ideaCreated.status.image ?? '',
+                ofUsers: ctx.session.user.id
               });
             } else {
               await createNotification({
@@ -1371,7 +1373,8 @@ export const ideasRouter = createTRPCRouter({
                 notificationCodes: [initialStatus.id],
                 objectType: 'idea',
                 objectId: ideaCreated.id,
-                icon: ideaCreated.status.image ?? ''
+                icon: ideaCreated.status.image ?? '',
+                ofUsers: ctx.session.user.id
               });
             }
 
