@@ -9,38 +9,38 @@ import CreateNotificationRepsol from '@/utils/notifications/createNotificationRe
 import { env } from '@/env.mjs';
 
 export const ideasRouter = createTRPCRouter({
-  getAllMap: publicProcedure.query(async ({ ctx }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-    const result = await ctx.prisma.idea.findMany({
-      where: {
-        active: true,
-        state: 'PUBLISHED'
-      },
-      include: {
-        createdBy: {
-          include: {
-            details: {
-              include: {
-                cities: true
-              }
-            }
-          }
-        }
-      }
-    });
-    if (isUc3m) {
-      result.forEach((idea) => {
-        idea.createdBy.name = null;
-        idea.createdBy.email = null;
-        if (idea.createdBy.details) {
-          idea.createdBy.details.firstLastName = null;
-          idea.createdBy.details.firstName = null;
-          idea.createdBy.details.secondLastName = null;
-        }
-      });
-    }
-    return result;
-  }),
+  // getAllMap: publicProcedure.query(async ({ ctx }) => {
+  //   const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+  //   const result = await ctx.prisma.idea.findMany({
+  //     where: {
+  //       active: true,
+  //       state: 'PUBLISHED'
+  //     },
+  //     include: {
+  //       createdBy: {
+  //         include: {
+  //           details: {
+  //             include: {
+  //               cities: true
+  //             }
+  //           }
+  //         }
+  //       }
+  //     }
+  //   });
+  //   if (isUc3m) {
+  //     result.forEach((idea) => {
+  //       idea.createdBy.name = null;
+  //       idea.createdBy.email = null;
+  //       if (idea.createdBy.details) {
+  //         idea.createdBy.details.firstLastName = null;
+  //         idea.createdBy.details.firstName = null;
+  //         idea.createdBy.details.secondLastName = null;
+  //       }
+  //     });
+  //   }
+  //   return result;
+  // }),
 
   getIdeasExpert: protectedProcedure.query(async ({ ctx }) => {
     const userIdSession = ctx.session.user.id;
@@ -379,7 +379,11 @@ export const ideasRouter = createTRPCRouter({
             similarIdeasB: true,
             createdBy: {
               include: {
-                details: true
+                details: {
+                  include: {
+                    cities: true
+                  }
+                }
               }
             },
             authors: {
@@ -612,7 +616,11 @@ export const ideasRouter = createTRPCRouter({
             similarIdeasB: true,
             createdBy: {
               include: {
-                details: true
+                details: {
+                  include: {
+                    cities: true
+                  }
+                }
               }
             },
             authors: {

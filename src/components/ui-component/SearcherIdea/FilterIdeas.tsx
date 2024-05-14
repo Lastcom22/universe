@@ -50,61 +50,13 @@ function FilterComponent({ setFilter, settings, contestFilter }: ChildComponentP
 
   const { data: categorys, isLoading: loadingCategory } = api.category.getAll.useQuery();
 
-  const { data: location, isLoading: loadingLocation } = api.users.getByIdeas.useQuery();
+  const { data: location, isLoading: loadingLocation } = api.cities.getAllWithUsersFilter.useQuery();
 
   const { data: contest, isLoading: loadingContest } = api.contest.getAll.useQuery();
 
   const { data: tags, isLoading: loadingTags } = api.ideaTags.getAll.useQuery();
 
   const { data: tagsIdea, isLoading: loadingTagsIdea } = api.tag.getAll.useQuery();
-
-  const dataCountry = location;
-  const dataCity = location;
-
-  const uniqueCountrySet = new Set();
-  const uniqueCitySet = new Set();
-
-  dataCity?.forEach((array) => {
-    array.forEach((item) => {
-      const city = item?.details?.cities;
-      if (city) {
-        if (!uniqueCitySet.has(city.id)) {
-          uniqueCitySet.add(city.id);
-        }
-      }
-    });
-  });
-
-  const uniqueCity = Array.from(uniqueCitySet)
-    .map((countryId) => {
-      return dataCity
-        ?.map((array) => array.find((item) => item?.details?.cities?.id === countryId))
-        .filter(Boolean)
-        .map((item) => item?.details?.cities);
-    })
-    .flat();
-
-  //country
-
-  dataCountry?.forEach((array) => {
-    array.forEach((item) => {
-      const country = item?.details?.cities?.Countries;
-      if (country) {
-        if (!uniqueCountrySet.has(country.id)) {
-          uniqueCountrySet.add(country.id);
-        }
-      }
-    });
-  });
-
-  const uniqueCountries = Array.from(uniqueCountrySet)
-    .map((countryId) => {
-      return dataCountry
-        ?.map((array) => array.find((item) => item?.details?.cities?.Countries?.id === countryId))
-        .filter(Boolean)
-        .map((item) => item?.details?.cities?.Countries);
-    })
-    .flat();
 
   const [activeFilters, setActiveFilters] = useState<FilterState>({});
 
@@ -357,18 +309,18 @@ function FilterComponent({ setFilter, settings, contestFilter }: ChildComponentP
           </Collapse>
           <Collapse in={openLocation} timeout="auto" className="bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
-              {uniqueCountries?.slice(0, seeMore.openLocation ? 10000 : 15).map((item, index) => (
+              {location?.countries.slice(0, seeMore.openLocation ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
-                    active={activeFilters['location']?.includes(item!.id) ?? false}
-                    label={item!.name}
-                    onDelete={() => handleFilterClick(item!.id, 'location')}
-                    onClick={() => handleFilterClick(item!.id, 'location')}
+                    active={activeFilters['location']?.includes(item.id) ?? false}
+                    label={item.name}
+                    onDelete={() => handleFilterClick(item.id, 'location')}
+                    onClick={() => handleFilterClick(item.id, 'location')}
                   />
                 </div>
               ))}
             </div>
-            {uniqueCountries.length > 15 && (
+            {location?.countries && location?.countries.length > 15 && (
               <div className="flex items-center justify-end">
                 <IconButton onClick={() => setSeeMore({ ...seeMore, openLocation: !seeMore.openLocation })}>
                   {seeMore.openLocation ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
@@ -379,18 +331,18 @@ function FilterComponent({ setFilter, settings, contestFilter }: ChildComponentP
           </Collapse>
           <Collapse in={openLocation} timeout="auto" className="bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
-              {uniqueCity?.slice(0, seeMore.openCity ? 10000 : 15).map((item, index) => (
+              {location?.cities.slice(0, seeMore.openCity ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
-                    active={activeFilters['city']?.includes(item!.id) ?? false}
-                    label={item!.name}
-                    onDelete={() => handleFilterClick(item!.id, 'city')}
-                    onClick={() => handleFilterClick(item!.id, 'city')}
+                    active={activeFilters['city']?.includes(item.id) ?? false}
+                    label={item.name}
+                    onDelete={() => handleFilterClick(item.id, 'city')}
+                    onClick={() => handleFilterClick(item.id, 'city')}
                   />
                 </div>
               ))}
             </div>
-            {uniqueCity.length > 15 && (
+            {location?.cities && location?.cities.length > 15 && (
               <div className="flex items-center justify-end">
                 <IconButton onClick={() => setSeeMore({ ...seeMore, openCity: !seeMore.openCity })}>
                   {seeMore.openCity ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
