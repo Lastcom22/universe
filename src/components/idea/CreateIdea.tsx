@@ -46,15 +46,25 @@ type attachment = {
   type: string;
 };
 
+type FilterType = {
+  OR?: Array<{
+    name?: { contains: string, mode: 'insensitive' };
+    details?: {
+      OR?: Array<{ firstName?: { contains: string, mode: 'insensitive' } } | { firstLastName?: { contains: string, mode: 'insensitive' } }>;
+    };
+  }>;
+};
+
 const CreateIdea = ({
   contestId,
   setting,
+  userId,
   toggleToast,
   uploadFn,
   checkPermission,
   sendNotifications,
   getLanguageId
-}: { contestId?: string; setting: EdgeConfig } & WithSnackbarProps &
+}: { contestId?: string; setting: EdgeConfig; userId: string | undefined } & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
   WithNotificationProps &
@@ -63,11 +73,13 @@ const CreateIdea = ({
   const router = useRouter();
   const languageId = getLanguageId();
 
+  const [filtersUser, setFiltersUser] = useState<FilterType>({});
+
   const roomId = router.query.roomId as string;
   const { data: room } = roomId ? api.room.get.useQuery({ id: roomId }) : { data: null };
   const { data: categoryData } = api.category.getAll.useQuery({ idContest: contestId, idRoom: roomId });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
-  const { data: usersData } = api.users.getAll.useQuery();
+  const { data: usersData, isLoading: userIsLoading } = api.users.getAll.useQuery({where: filtersUser, take: 4});
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
   //settings
@@ -127,11 +139,30 @@ const CreateIdea = ({
 
   const optionsAuthors = useMemo(() => {
     return (
-      usersData?.[0].map((option) => {
+      usersData?.[0].filter((user)=> userId && user.id !== userId).map((option) => {
         return { id: option.id, label: option.email ?? '' };
       }) ?? []
     );
-  }, [usersData]);
+  }, [userId, usersData]);
+
+  const handleChangeFilter = (event: SyntheticEvent, value: string) => {
+    const newFilters: FilterType = {
+      OR: [
+        {
+          name: { contains: value, mode: 'insensitive' }
+        },
+        {
+          details: {
+            OR: [
+              { firstName: { contains: value, mode: 'insensitive' } },
+              { firstLastName: { contains: value, mode: 'insensitive' } }
+            ]
+          }
+        }
+      ]
+    };
+    setFiltersUser(newFilters);
+  };
 
   useMemo(() => {
     if (openFlash || errorImg) {
@@ -369,6 +400,8 @@ const CreateIdea = ({
                       setAutoCompleteValueAuthor(value as AutocompleteInput[]);
                     }}
                     multiple={true}
+                    loading={userIsLoading}
+                    onInputChange={handleChangeFilter}
                     onDelete={deleteAuthor}
                     options={optionsAuthors}
                     renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}

@@ -6,19 +6,19 @@ import { faCalendar, faLightbulb, faEye, faComment, faThumbsUp } from '@fortawes
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Button from '@/components/ui-component/Button';
-import { type ContestProps } from '@/components/contest/DetailContest';
 import { LinearProgress } from '@mui/material';
 import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { ContestVisibility } from '@prisma/client';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import { useMemo } from 'react';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
+import { type ContestPropsCard } from '../SearcherContest/SearchContest';
 
 const PresentContestComponent = ({
   contest,
   oneColumn,
   getLanguageId
-}: { contest: ContestProps; oneColumn: boolean } & WithLanguageProps) => {
+}: { contest: ContestPropsCard; oneColumn: boolean } & WithLanguageProps) => {
   const t = useTranslations('Contest');
 
   const totalInfo = contest.ideas?.reduce(
@@ -26,7 +26,7 @@ const PresentContestComponent = ({
       return {
         views: acc.views + elem.idea?.totalViews ?? 0,
         comments: acc.comments + elem.idea?.totalComments ?? 0,
-        likes: acc.likes + elem.idea?.totalLikes ?? 0
+        likes: acc.likes + elem.idea?.totalVotes ?? 0
       };
     },
     { views: 0, comments: 0, likes: 0 }

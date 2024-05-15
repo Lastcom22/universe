@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
+import {type ideaQualityOfIdeas } from '@/components/profile/Analytics/qualityOfIdeas/ViewQualityOfIdeas';
 import type { FormQuestion, FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import type { Comment, ExpertAnswer, ExpertFormField, User } from '@prisma/client';
 
@@ -20,7 +21,7 @@ export const calculateAverage = (
 };
 
 const useAverageIdeaRevisions = () => {
-  return (idea: FullIdea) => {
+  return (idea: FullIdea | ideaQualityOfIdeas) => {
     const revisions = idea.revisions.reduce(
       (acc, item) => ({ ...acc, [item.userId]: [...(acc.hasOwnProperty(item.userId) ? acc[item.userId]! : []), item] }),
       {} as {

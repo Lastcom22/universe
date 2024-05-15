@@ -26,82 +26,33 @@ export const roomRouter = createTRPCRouter({
                 active: true,
                 state: 'PUBLISHED'
               },
+              select: {
+                id: true
+              }
+            },
+            roomInvitations: {
+              where: {
+                managed: false
+              },
               include: {
-                authors: true,
-                createdBy: true,
-                comments: true,
-                category: true,
-                status: true,
-                tags: true,
-                attachments: true,
-                lifeCycleHistoric: {
-                  include: {
-                    user: true,
-                    status: true
-                  }
-                },
-                userInteractions: true,
-                valueExtraField: {
-                  include: {
-                    ideaExtraField: true
-                  }
-                },
-                ideaToContest: {
-                  include: {
-                    contest: {
-                      include: {
-                        contestInfo: true
-                      }
-                    }
+                user: {
+                  select: {
+                    id: true
                   }
                 }
               }
             },
-            roomInvitations: {
-              include: {
-                user: true
+            users: {
+              select: {
+                id: true
               }
             },
-            users: true,
             contest: {
               where: {
                 active: true
               },
-              include: {
-                contestInfo: true,
-                room: true,
-                ideas: {
-                  // y esto tmb
-                  include: {
-                    idea: {
-                      include: {
-                        attachments: true,
-                        createdBy: true,
-                        category: true,
-                        status: true,
-                        comments: true,
-                        userInteractions: true,
-                        valueExtraField: {
-                          include: {
-                            ideaExtraField: true
-                          }
-                        },
-                        ideaToContest: {
-                          include: {
-                            contest: true
-                          }
-                        },
-                        authors: true,
-                        tags: true
-                      }
-                    }
-                  }
-                },
-                categories: {
-                  where: {
-                    active: true
-                  }
-                }
+              select: {
+                id: true
               }
             }
           }
@@ -215,7 +166,7 @@ export const roomRouter = createTRPCRouter({
               languageId: true,
               name: true
             }
-          },
+          }
         }
       });
 
@@ -227,7 +178,7 @@ export const roomRouter = createTRPCRouter({
           ideas: {
             where: {
               active: true,
-              state: 'PUBLISHED',
+              state: 'PUBLISHED'
             }
           },
           users: {
@@ -285,10 +236,7 @@ export const roomRouter = createTRPCRouter({
           where: {
             active: true,
             state: 'PUBLISHED',
-            OR: [
-              { status: { hideIdeas: false } }, 
-              ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])
-            ]
+            OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
           },
           include: {
             attachments: true,
@@ -389,6 +337,57 @@ export const roomRouter = createTRPCRouter({
       }
     });
   }),
+  getRoomsListUser: protectedProcedure
+    .input(z.object({ id: z.string(), take: z.number().optional(), skip: z.number().optional() }))
+    .query(async ({ ctx, input }) => {
+      const roomWithUsers = await ctx.prisma.room.findUnique({
+        where: {
+          id: input.id
+        },
+        select: {
+          access: true,
+          users: {
+            take: input?.take ?? 5,
+            skip: input?.skip ?? 0,
+            select: {
+              id: true,
+              name: true,
+              image: true,
+              createdAt: true,
+              details: {
+                select: {
+                  firstLastName: true,
+                  secondLastName: true,
+                  firstName: true,
+                  image: true,
+                  cities: {
+                    select: {
+                      name: true,
+                      Countries: true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      });
+      const totalUsersCount = await ctx.prisma.user.count({
+        where: {
+          rooms: {
+            some: {
+              id: input.id
+            }
+          }
+        }
+      });
+
+      return {
+        access: roomWithUsers?.access,
+        users: roomWithUsers?.users,
+        totalUsersCount
+      };
+    }),
   create: protectedProcedure
     .input(
       z.object({
@@ -477,7 +476,7 @@ export const roomRouter = createTRPCRouter({
 
       const room = {
         ...data,
-        ...(deleteImage ? {image: null} : {}),
+        ...(deleteImage ? { image: null } : {}),
         ...(image ? { image: image } : {}),
         categories: {
           connect: listToAddCategories.map((c) => ({ id: c })),

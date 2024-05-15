@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import type { FullField, FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import type { FullField } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnalytics';
 import type { Comment, ExpertAnswer, User } from '@prisma/client';
 import { useMemo } from 'react';
@@ -12,6 +12,7 @@ import { Bubble } from 'react-chartjs-2';
 import { api } from '@/utils/api';
 import { CircularProgress } from '@mui/material';
 import Image from 'next/image';
+import { type ideaQualityOfIdeas } from './ViewQualityOfIdeas';
 
 type FieldData = { id: string; beneficio?: string; coste?: string; plazo?: string };
 
@@ -25,7 +26,7 @@ type Item = { id: number; Plazo: string; beneficio: string; coste: string };
 
 type GroupedData = Record<string, { data: Item[]; count: number }>;
 
-const SectionEvaluationViability = ({ ideas, title }: { ideas: FullIdea[]; title: string }) => {
+const SectionEvaluationViability = ({ ideas, title }: { ideas: ideaQualityOfIdeas[]; title: string }) => {
   const { data, isLoading } = api.expertFormField.expertFormQuestion.useQuery();
 
   ChartJS.register(...registerables);

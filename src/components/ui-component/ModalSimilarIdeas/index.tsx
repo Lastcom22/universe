@@ -39,7 +39,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
   const [loading, setLoading] = useState(false);
   const t = useTranslations(`ModalReportDuplicateIdea`);
 
-  const { data, isLoading } = api.ideas.getAll.useQuery({ filters: filters as FilterType });
+  const { data, isLoading } = api.ideas.getAll.useQuery({ filters: filters as FilterType, take: 9 });
 
   const markAsDuplicate = api.ideas.markAsDuplicate.useMutation();
 
@@ -115,7 +115,6 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
             <RadioGroup aria-label="ideas" name="ideas">
               {ideas
                 .filter((i) => i.id !== idea.id)
-                .slice(0, 9)
                 .map((idea) => (
                   <div key={idea.id}>
                     <FormControlLabel

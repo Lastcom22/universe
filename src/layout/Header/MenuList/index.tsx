@@ -3,7 +3,6 @@ import { Typography } from '@mui/material';
 import menuItems, { type MenuListVariant } from '@/menu-items/index';
 import NavGroup from '@/layout/Header/MenuList/NavGroup';
 import { api } from '@/utils/api';
-import Loader from '@/components/ui-component/Loader';
 import type { CmsMenuItem, CmsMenuItemTranslations, Language } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { useSession } from 'next-auth/react';
@@ -50,7 +49,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
 
   const roomDisabled = settings?.rooms.disabled === 'true';
 
-  if (isLoading) return <Loader />;
+  if(isLoading) return <></>
 
   const filteredMenu = variant
     ? menuItems[variant].map((menuItem) => {

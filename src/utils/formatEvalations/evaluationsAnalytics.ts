@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
+import {type ideaQualityOfIdeas } from '@/components/profile/Analytics/qualityOfIdeas/ViewQualityOfIdeas';
 import type { FormQuestion, FullField, FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
 import type { Comment, ExpertAnswer, ExpertFormField, User } from '@prisma/client';
@@ -19,7 +20,7 @@ const getMaxValueOfForm = (
   }, 0);
 };
 
-export const FormatEvaluationsTech = (idea: FullIdea, viabilidad?: boolean) => {
+export const FormatEvaluationsTech = (idea: FullIdea | ideaQualityOfIdeas, viabilidad?: boolean) => {
   const calcAverage = useAverageIdeaRevisions();
 
   const { techAverage, viabilityAverage, revisions } = calcAverage(idea);

@@ -13,6 +13,7 @@ const zDatesFilter = {
       gte: z.date().optional()
     })
     .optional(),
+    id: z.string().optional(),
   endDate: z
     .object({
       lte: z.date().optional(),
@@ -53,7 +54,6 @@ export const contestRouter = createTRPCRouter({
           rooms: true
         }
       });
-      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const result = await ctx.prisma.contest
         .findMany({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
@@ -69,35 +69,11 @@ export const contestRouter = createTRPCRouter({
               },
               include: {
                 idea: {
-                  include: {
-                    attachments: true,
-                    authors: true,
-                    createdBy: true,
-                    comments: true,
-                    category: true,
-                    status: true,
-                    tags: true,
-                    lifeCycleHistoric: {
-                      include: {
-                        user: true,
-                        status: true
-                      }
-                    },
-                    userInteractions: true,
-                    valueExtraField: {
-                      include: {
-                        ideaExtraField: true
-                      }
-                    },
-                    ideaToContest: {
-                      include: {
-                        contest: {
-                          include: {
-                            contestInfo: true
-                          }
-                        }
-                      }
-                    }
+                  select: {
+                    id: true,
+                    totalComments: true,
+                    totalViews: true,
+                    totalVotes: true
                   }
                 }
               }
@@ -118,23 +94,6 @@ export const contestRouter = createTRPCRouter({
             return contestFilters.filter((cont) => cont.visibility === 'PUBLIC');
           }
         });
-
-      if (isUc3m) {
-        result.forEach((contest) => {
-          contest.ideas.forEach((idea) => {
-            idea.idea.createdBy.name = null;
-            idea.idea.createdBy.email = null;
-            idea.idea.authors.forEach((author) => {
-              author.name = null;
-              author.email = null;
-            });
-            idea.idea.lifeCycleHistoric.forEach((lifeCycleH) => {
-              lifeCycleH.user.name = null;
-              lifeCycleH.user.email = null;
-            });
-          });
-        });
-      }
 
       return result;
     }),
@@ -511,11 +470,11 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { roomId, listToDeleteCategories, listToAddCategories, languagesInfo, id, deleteImage, ...data  } = input;
+      const { roomId, listToDeleteCategories, listToAddCategories, languagesInfo, id, deleteImage, ...data } = input;
 
       const contest = {
         ...data,
-        ...(deleteImage ? {image: null} : {}),
+        ...(deleteImage ? { image: null } : {}),
         ...(data.image ? { image: data.image } : {}),
         categories: {
           connect: listToAddCategories.map((c) => ({ id: c })),

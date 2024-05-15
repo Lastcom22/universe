@@ -1,5 +1,5 @@
 import React, { type SyntheticEvent } from 'react';
-import { Autocomplete } from '@mui/material';
+import { Autocomplete, type AutocompleteInputChangeReason } from '@mui/material';
 import { type AutocompleteRenderInputParams } from '@mui/material';
 import Advice from '@/components/ui-component/Advice';
 import TitleRequired from '@/components/ui-component/TitleRequired';
@@ -27,6 +27,7 @@ interface AutocompleteWithTitleProps {
   onDelete?: (value: AutocompleteInput) => void;
   isOptionEqualToValue?: (props: AutocompleteInput, value: AutocompleteInput) => boolean;
   disabled?: boolean;
+  onInputChange?: (event: SyntheticEvent, value: string, reason: AutocompleteInputChangeReason) => void;
 }
 
 const AutocompleteWithTitle = React.forwardRef(
@@ -44,6 +45,7 @@ const AutocompleteWithTitle = React.forwardRef(
     containerClassName,
     required,
     advice,
+    onInputChange,
     onDelete,
     isOptionEqualToValue,
     disabled
@@ -58,6 +60,7 @@ const AutocompleteWithTitle = React.forwardRef(
           isOptionEqualToValue={isOptionEqualToValue}
           onChange={onChange}
           multiple={multiple}
+          onInputChange={onInputChange}
           options={options}
           disableClearable={disableClearable}
           renderInput={renderInput}
