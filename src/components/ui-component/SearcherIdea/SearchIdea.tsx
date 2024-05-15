@@ -20,7 +20,9 @@ import type {
   LifeCycleHistoric,
   AttachmentIdea,
   Contest,
-  ContestToLanguage
+  ContestToLanguage,
+  UserDetails,
+  Cities
 } from '@prisma/client';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -43,7 +45,9 @@ type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
 type IdeaProps = {
-  createdBy: User;
+  createdBy: User & {
+    details: (UserDetails & { cities?: Cities | null }) | null;
+  };
   category: Category;
   attachments: AttachmentIdea[];
   status: LifeCycle;
@@ -215,9 +219,13 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
           </div>
         </div>
         <Collapse in={openMap}>
-          <div className="my-6">
-            <Mapa />
-          </div>
+          {
+            filteredIdeas && (
+              <div className="my-6">
+              <Mapa ideas={filteredIdeas}/>
+            </div>
+            )
+          }
         </Collapse>
         {loading && <>Cargando...</>}
         {!loading && filteredIdeas && filteredIdeas.length > 0 ? (

@@ -27,46 +27,6 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
-  getByIdeas: publicProcedure.query(async ({ ctx }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-    const result = await ctx.prisma.$transaction([
-      ctx.prisma.user.findMany({
-        where: {
-          createdByIdea: {
-            some: {
-              active: true
-            }
-          }
-        },
-        include: {
-          details: {
-            include: {
-              cities: {
-                include: {
-                  Countries: true
-                }
-              }
-            }
-          }
-        }
-      })
-    ]);
-
-    if (isUc3m) {
-      result[0].forEach((user) => {
-        user.name = null;
-        user.email = null;
-        if (user.details) {
-          user.details.firstLastName = null;
-          user.details.secondLastName = null;
-          user.details.firstName = null;
-        }
-      });
-    }
-
-    return result;
-  }),
-
   getAll: publicProcedure
     .input(
       z
