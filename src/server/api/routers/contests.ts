@@ -23,6 +23,19 @@ const zDatesFilter = {
 };
 
 export const contestRouter = createTRPCRouter({
+  getAllMass: protectedProcedure.query(({ctx})=> {
+
+    return ctx.prisma.contest.findMany({
+      where: {
+        active: true
+      },
+      select: {
+        id: true,
+        contestInfo: true
+      }
+    })
+
+  }),
   getAll: publicProcedure
     .input(
       z

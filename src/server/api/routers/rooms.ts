@@ -5,6 +5,18 @@ import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 
 export const roomRouter = createTRPCRouter({
+  getAllMass: protectedProcedure.query(({ctx})=> {
+
+    return ctx.prisma.room.findMany({
+      where: {
+        active: true
+      },
+      select: {
+        id: true,
+        roomInfo: true
+      }
+    })
+}),
   getAll: protectedProcedure
     .input(
       z.object({

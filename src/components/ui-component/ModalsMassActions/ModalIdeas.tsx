@@ -7,36 +7,18 @@ import DialogTitle from '@mui/material/DialogTitle';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { CircularProgress, Menu, MenuItem } from '@mui/material';
 import { api } from '@/utils/api';
-import SelectWithTitle from '../SelectWithTitle';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
+import ModalsMassActionsLifeCycle from './ModalIdeas/ActionsMassLifeCycle';
+import ModalsMassActionsCategory from './ModalIdeas/ActionsMassCategory';
+import ModalsMassActionsRooms from './ModalIdeas/ActionsMassRooms';
+import ModalsMassActionsTags from './ModalIdeas/ActionsMassTags';
+import ModalsMassActionsContest from './ModalIdeas/ActionMassContest';
 
 function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & WithNotificationProps) {
   const t = useTranslations(`AdminIdeas.modalMass`);
 
-  const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
-  const [lifeCycle, setLifeCycle] = React.useState('');
-
-  const { data: categories, isLoading: isLoadingCategories } = api.category.getAll.useQuery();
-  const [category, setCategory] = React.useState('');
-
-  const { data: room, isLoading: isLoadingRoom } = api.room.getAll.useQuery({});
-  const [roomId, setRoomId] = React.useState('');
-  const [rooms] = isLoadingRoom ? [[], 0] : room ?? [[], 0];
-
-
-  const { data: tagData, isLoading: tagLoading } = api.tag.getAll.useQuery();
-  const [tag, setTag] = React.useState('');
-
-  const { data: contest, isLoading: isLoadingContest } = api.contest.getAll.useQuery({});
-  const [contestId, setContestId] = React.useState('');
-
-  const changeStatus = api.ideas.updateStateMass.useMutation();
-  const changeCategory = api.ideas.updateCategoryMass.useMutation();
-  const changeRoom = api.ideas.updateRoomMass.useMutation();
-  const changeTag = api.ideas.updateTagMass.useMutation();
-  const updateContestMass = api.ideas.updateContestMass.useMutation();
   const DeleteIdeaMass = api.ideas.DeleteIdeaMass.useMutation();
 
   const router = useRouter();
@@ -62,70 +44,6 @@ function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & 
   const [openDelContest, setOpenDelContest] = React.useState(false);
 
   const [openDeleteIdea, setOpenDeleteIdeas] = React.useState(false);
-
-  const HandelStatus = () => {
-    setLoading(true);
-    changeStatus
-      .mutateAsync({
-        idIdeas: idsSelect,
-        idStatus: lifeCycle
-      })
-      .then(() => {
-        router.reload();
-        sendNotifications();
-      })
-      .catch((err) => console.log(err));
-  };
-
-  const HandelCategory = () => {
-    setLoading(true);
-    changeCategory
-      .mutateAsync({
-        idIdeas: idsSelect,
-        idCategory: category
-      })
-      .then(() => {
-        router.reload();
-        sendNotifications();
-      })
-      .catch((err) => console.log(err));
-  };
-
-  const HandelRoom = (action: boolean) => {
-    setLoading(true);
-    changeRoom
-      .mutateAsync({
-        idIdeas: idsSelect,
-        idRoom: roomId,
-        deleteRoom: action
-      })
-      .then(() => router.reload())
-      .catch((err) => console.log(err));
-  };
-
-  const HandelTag = (action: boolean) => {
-    setLoading(true);
-    changeTag
-      .mutateAsync({
-        idIdeas: idsSelect,
-        idTags: tag,
-        deleteTag: action
-      })
-      .then(() => router.reload())
-      .catch((err) => console.log(err));
-  };
-
-  const HandelContest = (action: boolean) => {
-    setLoading(true);
-    updateContestMass
-      .mutateAsync({
-        idIdeas: idsSelect,
-        idContest: contestId,
-        deleteContest: action
-      })
-      .then(() => router.reload())
-      .catch((err) => console.log(err));
-  };
 
   const HandelDeleteIdea = () => {
     setLoading(true);
@@ -175,131 +93,45 @@ function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & 
         <MenuItem onClick={() => setOpenDeleteIdeas(true)}>{t('delete')}</MenuItem>
       </Menu>
 
-      <Dialog disablePortal open={openState} onClose={() => setOpenState(false)}>
-        <DialogTitle>{t('dialogTitle')}</DialogTitle>
-        <DialogContent>
-          {!isLoadingLifeCycle && (
-            <>
-              <SelectWithTitle
-                containerClassName="mb-0"
-                id="select-status"
-                className="mt-1 text-xs"
-                value={lifeCycle}
-                onChange={(val) => setLifeCycle(val)}
-                options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
-                label={t('status')}
-              />
-            </>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenState(false)}>{t('cancel')}</Button>
-          <Button onClick={HandelStatus} disabled={!lifeCycle}>
-            {t('Save')}
-          </Button>
-          {loading && <CircularProgress className="text-blue-300" size={20} />}
-        </DialogActions>
-      </Dialog>
+      {openState && (
+        <ModalsMassActionsLifeCycle
+          sendNotifications={sendNotifications}
+          idsSelect={idsSelect}
+          openModal={openState}
+          closeModal={() => setOpenState(false)}
+        />
+      )}
 
-      <Dialog disablePortal open={openCategory} onClose={() => setOpenCategory(false)}>
-        <DialogTitle>{t('dialogTitle')}</DialogTitle>
-        <DialogContent>
-          {!isLoadingCategories && (
-            <div>
-              <SelectWithTitle
-                containerClassName="mb-0"
-                id="select-category"
-                value={category}
-                options={categories?.map((c) => ({ text: c.name, value: c.id })) ?? []}
-                label={t('category')}
-                onChange={(val) => setCategory(val)}
-              />
-            </div>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenCategory(false)}>{t('cancel')}</Button>
-          <Button onClick={HandelCategory} disabled={!category}>
-            {t('Save')}
-          </Button>
-          {loading && <CircularProgress className="text-blue-300" size={20} />}
-        </DialogActions>
-      </Dialog>
+      {openCategory && (
+        <ModalsMassActionsCategory
+          sendNotifications={sendNotifications}
+          idsSelect={idsSelect}
+          openModal={openCategory}
+          closeModal={() => setOpenCategory(false)}
+        />
+      )}
 
-      <Dialog disablePortal open={openNewRoom} onClose={() => setOpenNewRoom(false)}>
-        <DialogTitle>{t('dialogTitle')}</DialogTitle>
-        <DialogContent>
-          {!isLoadingRoom && !openDeleteRoom && (
-            <div>
-              <SelectWithTitle
-                containerClassName="mb-0"
-                id="select-category"
-                value={roomId}
-                options={rooms?.map((r) => ({ text: r.roomInfo[0]?.name ?? '', value: r.id })) ?? []}
-                label={t('room')}
-                onChange={(val) => setRoomId(val)}
-              />
-            </div>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenNewRoom(false)}>{t('cancel')}</Button>
-          <Button onClick={() => HandelRoom(openDeleteRoom)} disabled={openDeleteRoom ? false : !roomId}>
-            {t('Save')}
-          </Button>
-          {loading && <CircularProgress className="text-blue-300" size={20} />}
-        </DialogActions>
-      </Dialog>
+      {(openNewRoom || openDeleteRoom) && (
+        <ModalsMassActionsRooms
+          idsSelect={idsSelect}
+          openNewRoom={openNewRoom}
+          openDeleteRoom={openDeleteRoom}
+          setOpenNewRoom={() => setOpenNewRoom(false)}
+        />
+      )}
 
-      <Dialog disablePortal open={openTags} onClose={() => setOpenTags(false)}>
-        <DialogTitle>{t('dialogTitle')}</DialogTitle>
-        <DialogContent>
-          {!tagLoading && (
-            <div>
-              <SelectWithTitle
-                containerClassName="mb-0"
-                id="select-category"
-                value={tag}
-                options={tagData?.map((t) => ({ text: t.name, value: t.id })) ?? []}
-                label={t('tags')}
-                onChange={(val) => setTag(val)}
-              />
-            </div>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenTags(false)}>{t('cancel')}</Button>
-          <Button onClick={() => HandelTag(openDelTags)} disabled={openDelTags ? false : !tag}>
-            {t('Save')}
-          </Button>
-          {loading && <CircularProgress className="text-blue-300" size={20} />}
-        </DialogActions>
-      </Dialog>
+      {(openDelTags || openTags) && (
+        <ModalsMassActionsTags idsSelect={idsSelect} openDelTags={openDelTags} openTags={openTags} setOpenTags={() => setOpenTags(false)} />
+      )}
 
-      <Dialog disablePortal open={openContest} onClose={() => setOpenContest(false)}>
-        <DialogTitle>{t('dialogTitle')}</DialogTitle>
-        <DialogContent>
-          {!isLoadingContest && (
-            <div>
-              <SelectWithTitle
-                containerClassName="mb-0"
-                id="select-category"
-                value={contestId}
-                options={contest?.map((t) => ({ text: t.contestInfo[0]?.title ?? '', value: t.id })) ?? []}
-                label={t('contest')}
-                onChange={(val) => setContestId(val)}
-              />
-            </div>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setOpenContest(false)}>{t('cancel')}</Button>
-          <Button onClick={() => HandelContest(openDelContest)} disabled={openDelContest ? false : !contestId}>
-            {t('Save')}
-          </Button>
-          {loading && <CircularProgress className="text-blue-300" size={20} />}
-        </DialogActions>
-      </Dialog>
+      {(openContest || openDelContest) && (
+        <ModalsMassActionsContest
+          idsSelect={idsSelect}
+          openContest={openContest}
+          openDelContest={openDelContest}
+          setOpenContest={() => setOpenContest(false)}
+        />
+      )}
 
       <Dialog disablePortal open={openDeleteIdea} onClose={() => setOpenDeleteIdeas(false)}>
         <DialogTitle>{t('dialogTitle')}</DialogTitle>

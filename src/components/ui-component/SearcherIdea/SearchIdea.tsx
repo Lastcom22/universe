@@ -24,6 +24,7 @@ import Advice from '../Advice';
 import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import { type IdeaView } from '../Idea';
+import { type contentFilter } from '@/pages/ideas';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -31,6 +32,7 @@ interface Props {
   expert?: boolean;
   settings: EdgeConfig;
   loading: boolean;
+  contentFilter?: contentFilter;
   details: IdeaView[] | undefined;
   appliedFilters: IdeaWhereInput[];
   handleFilterChange: (newFilters: IdeaWhereInput) => void;
@@ -67,7 +69,7 @@ const Mapa = lazy(() => import('./IdeasMap'));
 
 const mapDisabled = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
-function SearchIdea({ loading, expert, settings, details, handleFilterChange, handleSortChange, appliedFilters }: Props) {
+function SearchIdea({ loading, expert, settings, details, contentFilter, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
 
@@ -134,9 +136,9 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
 
   return (
     <>
-      {!expert && (
+      {!expert && contentFilter && (
         <div>
-          <FilterComponent filter={appliedFilters} contestFilter={contestsIdFilter} setFilter={handleFilterChange} settings={settings} />
+          <FilterComponent contentFilter={contentFilter} filter={appliedFilters} contestFilter={contestsIdFilter} setFilter={handleFilterChange} settings={settings} />
         </div>
       )}
       <div>
