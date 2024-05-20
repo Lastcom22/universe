@@ -143,11 +143,16 @@ export const usersRouter = createTRPCRouter({
                 }
               }
             },
-            ideas: {
-              where: {
-                active: true
+            _count: {
+              select: {
+                ideas: {
+                  where: {
+                    active: true,
+                    state: 'PUBLISHED'
+                  }
+                }
               }
-            }
+            },
           }
         }),
         ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } })
@@ -672,12 +677,14 @@ export const usersRouter = createTRPCRouter({
   getUsersWithIdeas: publicProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const usersWithIdeas = await ctx.prisma.user.findMany({
+      take: 10,
       where: {
         ideas: {
           some: {
             active: true
           }
-        }
+        },
+        isBlocked: false
       },
       orderBy: {
         totalKarma: 'desc'
@@ -688,11 +695,16 @@ export const usersRouter = createTRPCRouter({
             cities: true
           }
         },
-        ideas: {
-          where: {
-            active: true
+        _count: {
+          select: {
+            ideas: {
+              where: {
+                active: true,
+                state: 'PUBLISHED'
+              }
+            }
           }
-        }
+        },
       }
     });
 

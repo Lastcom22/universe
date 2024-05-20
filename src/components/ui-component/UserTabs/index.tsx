@@ -10,7 +10,7 @@ import SearchList from '../SearcherIdea/SearchList';
 import React from 'react';
 import UserCard from '../UserCard';
 import { useSession } from 'next-auth/react';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 enum Sections {
   'ideas',
@@ -33,7 +33,6 @@ const Tab = ({
   sectionTarget: Sections;
   onClick: (section: Sections) => void;
 }) => {
-
   return (
     <li
       className={`
@@ -58,16 +57,30 @@ const StyledBadge = styled(Badge)<BadgeProps>(() => ({
 interface UserProps {
   user: User & {
     ideas: Idea[];
-    Comment: Comment[]
+    Comment: Comment[];
     rooms: Room[];
-    followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
-    following?: { following: User & { ideas: Idea[]; details: UserDetails | null } }[];
+    followers?: {
+      follower: User & {
+        _count: {
+          ideas: number;
+        };
+        details: UserDetails | null;
+      };
+    }[];
+    following?: {
+      following: User & {
+        _count: {
+          ideas: number;
+        };
+        details: UserDetails | null;
+      };
+    }[];
   };
   subscriptionIdeas: Idea[] | undefined;
   draftIdeas: Idea[] | undefined;
 }
 
-const UserTabs = ({setting, user, subscriptionIdeas, draftIdeas }: {setting: EdgeConfig} & UserProps) => {
+const UserTabs = ({ setting, user, subscriptionIdeas, draftIdeas }: { setting: EdgeConfig } & UserProps) => {
   const t = useTranslations('ViewUser');
   const [section, setSection] = useState<Sections>(Sections.ideas);
   const { data: session } = useSession();
@@ -111,12 +124,16 @@ const UserTabs = ({setting, user, subscriptionIdeas, draftIdeas }: {setting: Edg
 
       <div className="w-full">
         <Suspense>
-          {section === Sections.ideas && <SearchList settings={setting} filteredIdeas={user.ideas.filter((x) => x.state === 'PUBLISHED') as IdeaView[]} />}
+          {section === Sections.ideas && (
+            <SearchList settings={setting} filteredIdeas={user.ideas.filter((x) => x.state === 'PUBLISHED') as IdeaView[]} />
+          )}
           {section === Sections.rooms && <RoomListOfCards rooms={user.rooms} />}
           {section === Sections.fav && <SearchList settings={setting} filteredIdeas={subscriptionIdeas as IdeaView[]} />}
           {section === Sections.draft && <SearchList settings={setting} filteredIdeas={draftIdeas as IdeaView[]} />}
           {section === Sections.comments &&
-            user?.Comment.map((comment) => <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} settings={setting} />)}
+            user?.Comment.map((comment) => (
+              <CommentView key={`comments-${comment.id}`} comment={comment as CommentIdeaView} settings={setting} />
+            ))}
           {section === Sections.follow && (
             <>
               <div>

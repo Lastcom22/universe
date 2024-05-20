@@ -229,9 +229,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         include: {
           follower: {
             include: {
-              ideas: {
-                where: {
-                  active: true
+              _count: {
+                select: {
+                  ideas: {
+                    where: {
+                      active: true,
+                      state: 'PUBLISHED'
+                    }
+                  }
                 }
               },
               details: {
@@ -247,9 +252,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         include: {
           following: {
             include: {
-              ideas: {
-                where: {
-                  active: true
+              _count: {
+                select: {
+                  ideas: {
+                    where: {
+                      active: true,
+                      state: 'PUBLISHED'
+                    }
+                  }
                 }
               },
               details: {
@@ -380,11 +390,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...f,
           follower: {
             ...f.follower,
-            ideas: f.follower.ideas.map((idea) => ({
-              ...idea,
-              createdAt: idea.createdAt.getTime(),
-              updatedAt: idea.updatedAt.getTime()
-            })),
             createdAt: f.follower.createdAt.getTime(),
             updatedAt: f.follower.updatedAt.getTime(),
             name: isUc3m ? null : f.follower.name,
@@ -403,11 +408,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...f,
           following: {
             ...f.following,
-            ideas: f.following.ideas.map((idea) => ({
-              ...idea,
-              createdAt: idea.createdAt.getTime(),
-              updatedAt: idea.updatedAt.getTime()
-            })),
             name: isUc3m ? null : f.following.name,
             email: isUc3m ? null : f.following.email,
             details: {

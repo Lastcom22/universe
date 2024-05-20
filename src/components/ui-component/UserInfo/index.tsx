@@ -1,7 +1,7 @@
 import { faGear, faUserPlus, faUserMinus } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import NameWithInitial from '../NameWithInitial';
-import type { User, UserDetails, Idea } from '@prisma/client';
+import type { User, UserDetails } from '@prisma/client';
 import ButtonCircle from '../ButtonCircle';
 import ButtonCircleFollower from '../ButtonCircle/ButtonFollower';
 import { useRouter } from 'next/router';
@@ -18,18 +18,23 @@ import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 interface UserInfoProps {
   user: User & {
     details: UserDetails;
-    followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
+    followers?: {
+      follower: User & {
+        _count: {
+          ideas: number;
+        };
+        details: UserDetails | null;
+      };
+    }[];
   };
-  settings: EdgeConfig
+  settings: EdgeConfig;
 }
 
-
 const UserInfo = ({ user, settings }: UserInfoProps) => {
-
   //settings
   const showLocation = settings.listings.show_locations === 'true';
 
-  const { data: cities } = showLocation ? api.cities.getCityById.useQuery(user?.details?.id ?? '') : {data: null};
+  const { data: cities } = showLocation ? api.cities.getCityById.useQuery(user?.details?.id ?? '') : { data: null };
   const langUser = useUserLanguage();
   const t = useTranslations('UserInfo');
 
@@ -129,11 +134,11 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
         </div>
         <div className="mx-auto flex flex-col justify-center pb-3 sm:left-auto sm:top-64 sm:-mt-9 sm:ml-24 sm:w-1/4 sm:justify-normal">
           <p className="label-text-xs text-primary max-sm:my-1">{`${t('member-date')}: ${DateTimeFormat(
-            new Date(user.createdAt as unknown as number), langUser[1], 'medium'
+            new Date(user.createdAt as unknown as number),
+            langUser[1],
+            'medium'
           )}`}</p>
-          {
-            showLocation && <p className="label-text-xs">{cities?.name ?? ''}</p>
-          }
+          {showLocation && <p className="label-text-xs">{cities?.name ?? ''}</p>}
           <Link href={user?.details?.web ?? ''} target="_blank">
             <p className="label-text-xs text-secondary max-sm:my-2">{user?.details?.web ?? ''}</p>
           </Link>

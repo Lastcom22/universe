@@ -37,8 +37,22 @@ export type FullUser = User & {
   HistoricVoted: HistoricVoted[];
   rooms: Room[];
   categories: Category[];
-  followers?: { follower: User & { ideas: Idea[]; details: UserDetails | null } }[];
-  following?: { following: User & { ideas: Idea[]; details: UserDetails | null } }[];
+  followers?: {
+    follower: User & {
+      _count: {
+        ideas: number;
+      };
+      details: UserDetails | null;
+    };
+  }[];
+  following?: {
+    following: User & {
+      _count: {
+        ideas: number;
+      };
+      details: UserDetails | null;
+    };
+  }[];
   details: UserDetails;
   Comment: Comment[];
   AbuseReport: (AbuseReport & { Complaints: Complaints[] })[];

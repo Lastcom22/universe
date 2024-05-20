@@ -413,6 +413,97 @@ export const ideasRouter = createTRPCRouter({
       return results;
     }),
 
+  getIdeasImplanted: publicProcedure.query(async ({ ctx }) => {
+    const userData = await ctx.prisma.user.findFirst({
+      where: {
+        id: ctx.session?.user.id
+      },
+      include: {
+        contests: true
+      }
+    });
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
+
+    const results = await ctx.prisma.idea.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 8,
+      where: {
+        AND: [
+          { active: true, state: 'PUBLISHED' },
+          { status: { name: { in: ['implanted', 'implantado', 'implantato'] } } },
+          {
+            OR: [{ roomId: null }, { Room: { secret: false } }]
+          },
+          ...(!userAdmin
+            ? [
+                {
+                  OR: [
+                    { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+                    ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
+                    {
+                      ideaToContest: {
+                        some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
+                      }
+                    }
+                  ]
+                },
+                {
+                  OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
+                }
+              ]
+            : [])
+        ]
+      },
+      include: {
+        category: true,
+        status: {
+          include: {
+            LifeCycleGroup: true
+          }
+        },
+        userInteractions: true,
+        createdBy: {
+          include: {
+            details: {
+              include: {
+                cities: true
+              }
+            }
+          }
+        },
+        authors: {
+          include: {
+            details: true
+          }
+        }
+      }
+    });
+
+    if (isUc3m) {
+      results.forEach((result) => {
+        result.createdBy.name = null;
+        result.createdBy.email = null;
+        if (result.createdBy?.details) {
+          result.createdBy.details.firstName = null;
+          result.createdBy.details.secondLastName = null;
+          result.createdBy.details.firstLastName = null;
+        }
+        result.authors.forEach((author) => {
+          author.name = null;
+          author.email = null;
+          if (author.details) {
+            author.details.firstName = null;
+            author.details.firstLastName = null;
+            author.details.secondLastName = null;
+          }
+        });
+      });
+    }
+
+    return results;
+  }),
+
   getAllExperts: protectedProcedure
     .input(
       z.object({
