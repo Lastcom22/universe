@@ -97,10 +97,12 @@ export const ideasRouter = createTRPCRouter({
 
   getAllAnalytics: protectedProcedure
     .input(
-      z.object({
-        gte: z.string().optional(),
-        lte: z.string().optional()
-      })
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
     )
     .query(async ({ ctx, input }) => {
       const allIdeas = await ctx.prisma.idea.findMany({
@@ -114,6 +116,7 @@ export const ideasRouter = createTRPCRouter({
         },
         select: {
           id: true,
+          ROI: true,
           createdAt: true,
           updatedAt: true,
           ideaToContest: {
@@ -124,6 +127,7 @@ export const ideasRouter = createTRPCRouter({
           status: {
             select: {
               id: true,
+              name: true,
               LifeCycleGroup: {
                 select: {
                   order: true
@@ -332,51 +336,12 @@ export const ideasRouter = createTRPCRouter({
           },
           include: {
             category: true,
-            attachments: true,
             status: {
               include: {
                 LifeCycleGroup: true
               }
             },
-            comments: {
-              where: {
-                active: true
-              },
-              include: {
-                user: true
-              }
-            },
             userInteractions: true,
-            valueExtraField: {
-              include: {
-                ideaExtraField: true
-              }
-            },
-            ideaToContest: {
-              include: {
-                contest: {
-                  include: {
-                    contestInfo: {
-                      include: {
-                        language: true
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            mainIdea: {
-              include: {
-                duplicateIdea: true
-              }
-            },
-            duplicateIdea: {
-              include: {
-                mainIdea: true
-              }
-            },
-            similarIdeasA: true,
-            similarIdeasB: true,
             createdBy: {
               include: {
                 details: {
@@ -389,46 +354,6 @@ export const ideasRouter = createTRPCRouter({
             authors: {
               include: {
                 details: true
-              }
-            },
-            tags: true,
-            lifeCycleHistoric: {
-              include: {
-                user: true,
-                status: {
-                  include: {
-                    LifeCycleGroup: true
-                  }
-                }
-              }
-            },
-            revisions: {
-              include: {
-                expertField: {
-                  include: {
-                    questions: {
-                      include: {
-                        form: {
-                          include: {
-                            questions: {
-                              include: {
-                                fields: true
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                user: true,
-                comment: true
-              }
-            },
-            CategoryHistoric: {
-              include: {
-                user: true,
-                category: true
               }
             }
           }
@@ -481,22 +406,6 @@ export const ideasRouter = createTRPCRouter({
               author.details.firstLastName = null;
               author.details.secondLastName = null;
             }
-          });
-          result.comments.forEach((comment) => {
-            comment.user.name = null;
-            comment.user.email = null;
-          });
-          result.revisions.forEach((r) => {
-            r.user.name = null;
-            r.user.email = null;
-          });
-          result.CategoryHistoric.forEach((hc) => {
-            hc.user.name = null;
-            hc.user.email = null;
-          });
-          result.lifeCycleHistoric.forEach((l) => {
-            l.user.name = null;
-            l.user.email = null;
           });
         });
       }
@@ -569,51 +478,12 @@ export const ideasRouter = createTRPCRouter({
           },
           include: {
             category: true,
-            attachments: true,
             status: {
               include: {
                 LifeCycleGroup: true
               }
             },
-            comments: {
-              where: {
-                active: true
-              },
-              include: {
-                user: true
-              }
-            },
             userInteractions: true,
-            valueExtraField: {
-              include: {
-                ideaExtraField: true
-              }
-            },
-            ideaToContest: {
-              include: {
-                contest: {
-                  include: {
-                    contestInfo: {
-                      include: {
-                        language: true
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            mainIdea: {
-              include: {
-                duplicateIdea: true
-              }
-            },
-            duplicateIdea: {
-              include: {
-                mainIdea: true
-              }
-            },
-            similarIdeasA: true,
-            similarIdeasB: true,
             createdBy: {
               include: {
                 details: {
@@ -623,49 +493,10 @@ export const ideasRouter = createTRPCRouter({
                 }
               }
             },
+            ideaToContest: true,
             authors: {
               include: {
                 details: true
-              }
-            },
-            tags: true,
-            lifeCycleHistoric: {
-              include: {
-                user: true,
-                status: {
-                  include: {
-                    LifeCycleGroup: true
-                  }
-                }
-              }
-            },
-            revisions: {
-              include: {
-                expertField: {
-                  include: {
-                    questions: {
-                      include: {
-                        form: {
-                          include: {
-                            questions: {
-                              include: {
-                                fields: true
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                user: true,
-                comment: true
-              }
-            },
-            CategoryHistoric: {
-              include: {
-                user: true,
-                category: true
               }
             }
           }
@@ -907,7 +738,6 @@ export const ideasRouter = createTRPCRouter({
             user: true
           }
         },
-        userInteractions: true,
         valueExtraField: {
           orderBy: {
             ideaExtraField: {
@@ -1040,6 +870,115 @@ export const ideasRouter = createTRPCRouter({
     }
     return result;
   }),
+
+  getIdeasQualityOfIdeas: protectedProcedure
+    .input(
+      z.object({
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      return ctx.prisma.$transaction([
+        ctx.prisma.idea.findMany({
+          where: {
+            active: true,
+            state: 'PUBLISHED',
+            createdAt: {
+              gte: input.gte,
+              lte: input.lte
+            }
+          },
+          include: {
+            revisions: {
+              include: {
+                expertField: {
+                  include: {
+                    questions: {
+                      include: {
+                        form: {
+                          include: {
+                            questions: {
+                              include: {
+                                fields: true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                user: true,
+                comment: true
+              }
+            },
+            status: {
+              select: {
+                id: true,
+                LifeCycleGroup: {
+                  select: {
+                    order: true
+                  }
+                }
+              }
+            },
+            mainIdea: {
+              select: {
+                mainIdeaId: true
+              }
+            },
+            duplicateIdea: {
+              select: {
+                duplicateIdea: true
+              }
+            },
+            attachments: {
+              select: {
+                id: true
+              }
+            },
+            similarIdeasA: {
+              select: {
+                id: true
+              }
+            },
+            similarIdeasB: {
+              select: {
+                id: true
+              }
+            },
+            lifeCycleHistoric: {
+              select: {
+                id: true,
+                createdAt: true,
+                status: {
+                  select: {
+                    order: true,
+                    name: true,
+                    LifeCycleGroup: {
+                      select: {
+                        order: true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }),
+        ctx.prisma.idea.count({
+          where: {
+            active: true,
+            state: 'PUBLISHED',
+            createdAt: {
+              gte: input.gte,
+              lte: input.lte
+            }
+          }
+        })
+      ]);
+    }),
 
   getIdeasWithContributor: protectedProcedure
     .input(

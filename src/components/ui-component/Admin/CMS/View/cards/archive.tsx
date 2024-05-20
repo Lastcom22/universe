@@ -62,26 +62,22 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
   return (
     <div>
       <Link href={page.attachments[0]?.path ?? ''} target="_blank">
-        <Card className="my-8 h-80">
-          <CardActionArea>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105 hover:border">
+        <Card className="my-8 h-80 rounded-lg shadow-lg transition-shadow duration-300 hover:shadow-2xl">
+          <CardActionArea className="h-full">
+            <div className="relative flex h-full flex-col">
+              <div className="absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 transition-transform duration-300 hover:scale-105 hover:border">
                 <FontAwesomeIcon icon={getIconByFileType(typeFile as string)} size="sm" />
               </div>
               {typeFile === 'application/pdf' ? (
                 <PdfViewer maxHeight={170} pdf={pdf ?? ''} />
               ) : (
-                <div>
-                  <CardMedia component="img" image="/assets/images/cms_file.png" alt="green" className="h-auto object-cover" />
-                </div>
+                <CardMedia component="img" image="/assets/images/cms_file.png" alt="green" className="w-full h-40 rounded-t-lg object-cover" />
               )}
-              <CardContent className="z-10 hover:bg-white">
+              <CardContent className="z-10 flex flex-grow flex-col justify-between hover:bg-white">
                 <Typography gutterBottom variant="h6" component="div" className="line-clamp-1 overflow-hidden">
                   {parse(info?.title ?? '')}
                 </Typography>
-                <div>
-                  <Typography className="line-clamp-4 overflow-hidden text-2xl leading-4">{parse(info?.body ?? '')}</Typography>
-                </div>
+                <Typography className="line-clamp-4 overflow-hidden text-2xl leading-4">{parse(info?.body ?? '')}</Typography>
               </CardContent>
             </div>
           </CardActionArea>

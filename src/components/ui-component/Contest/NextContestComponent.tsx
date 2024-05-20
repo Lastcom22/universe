@@ -5,13 +5,13 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faCalendar, faLightbulb, faComment } from '@fortawesome/free-solid-svg-icons';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
-import { type ContestProps } from '@/components/contest/DetailContest';
 import { ContestVisibility } from '@prisma/client';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import { useMemo } from 'react';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
+import { type ContestPropsCard } from '../SearcherContest/SearchContest';
 
-const NextContestComponent = ({ contest, getLanguageId }: { contest: ContestProps } & WithLanguageProps) => {
+const NextContestComponent = ({ contest, getLanguageId }: { contest: ContestPropsCard } & WithLanguageProps) => {
   const t = useTranslations('Contest');
   const now = new Date();
   const daysLeft = Math.ceil((contest.startDate.getTime() - now.getTime()) / (1000 * 3600 * 24));

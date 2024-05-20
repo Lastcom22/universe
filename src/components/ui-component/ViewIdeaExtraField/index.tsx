@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
@@ -11,7 +12,7 @@ const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
 
   return (
     <div className="mt-5 rounded border bg-white p-10 shadow-md">
-      {idea.valueExtraField.map(
+      {idea.valueExtraField!.map(
         (extraFieldV) =>
           extraFieldV?.ideaExtraField &&
           (extraFieldV?.ideaExtraField?.type === 'DATE' ? (

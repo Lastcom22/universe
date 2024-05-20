@@ -14,9 +14,7 @@ const ReturnOfInvestment = () => {
   const [labels, setLabels] = useState<string[]>([]);
   const [interval, setInterval] = useState<string>('day');
 
-  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAll.useQuery();
-
-  const [ideas] = isLoadingIdeasAll ? [[], 0] : ideasAll ?? [[], 0];
+  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAllAnalytics.useQuery();
 
   useEffect(() => {
     const dataImplanted: number[] = [];
@@ -46,7 +44,7 @@ const ReturnOfInvestment = () => {
     while (date <= currentDate) {
       labels.push(getFormattedDate(date));
 
-      const ideasOnDate = ideas.filter((idea) => {
+      const ideasOnDate = ideasAll?.filter((idea) => {
         const ideaDate = new Date(idea.createdAt);
         if (interval === 'month') {
           return isSameMonth(ideaDate, date) && idea.ROI;
@@ -57,7 +55,7 @@ const ReturnOfInvestment = () => {
         }
       });
 
-      ideasOnDate.forEach((idea) => {
+      ideasOnDate?.forEach((idea) => {
         const roiNumeric = parseFloat(idea.ROI ?? '');
 
         if (!isNaN(roiNumeric)) {
@@ -82,7 +80,7 @@ const ReturnOfInvestment = () => {
     setLabels(labels);
     setDataImplanted(dataImplanted);
     setDataLatente(dataLatente);
-  }, [ideas]);
+  }, [ideasAll]);
 
   const optionsRoi = {
     responsive: true,
@@ -116,6 +114,8 @@ const ReturnOfInvestment = () => {
       }
     ]
   };
+
+  if(isLoadingIdeasAll) return <>...</>
 
   return (
     <div className="my-9">

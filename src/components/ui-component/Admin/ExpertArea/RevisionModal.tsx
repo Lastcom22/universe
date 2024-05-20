@@ -60,7 +60,7 @@ export type FullIdea = Idea & {
   status: LifeCycle;
   Room?: Room & { roomInfo: (RoomToLanguage & { language: Language })[] };
   attachments: AttachmentIdea[];
-  userInteractions: IdeaToUser[];
+  userInteractions?: IdeaToUser[];
   tags: IdeaTag[];
   tag?: Tags;
   authors: User[];

@@ -13,12 +13,23 @@ import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 import TagsToIdea from './TagsToIdea';
 import SectionEvaluationViability from './SectionEvaluationViability';
 import ReturnOfInvestment from './ROI';
+import type { Comment, ExpertAnswer, Idea, User } from '@prisma/client';
+import {type FullField } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+
+export type ideaQualityOfIdeas = Idea & {
+  revisions: (ExpertAnswer & {
+    expertField: FullField;
+    user: User;
+    comment: Comment;
+  })[];
+}
 
 const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ViewQualityOfIdeas');
 
-  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAll.useQuery({
-    filters: { AND: [{ createdAt: { gte: rawDateStar, lte: rawDateEnd } }] }
+  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getIdeasQualityOfIdeas.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd
   });
 
   const [ideas, totalIdeas] = isLoadingIdeasAll ? [[], 0] : ideasAll ?? [[], 0];
@@ -110,8 +121,8 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
   //DonnutData
 
-  const ideasWithAttachments = ideas.filter((idea)=> idea.attachments.length > 0)
-  const ideasWithoutAttachments = totalIdeas - ideasWithAttachments.length
+  const ideasWithAttachments = ideas.filter((idea) => idea.attachments.length > 0);
+  const ideasWithoutAttachments = totalIdeas - ideasWithAttachments.length;
 
   const optionDonnut = {
     cutout: '92%',
@@ -134,14 +145,12 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
   //Ideas not repeated
 
-  const IdeasNotRepeated = ideas.filter(idea =>
-    idea.mainIdea.length === 0 &&
-    idea.duplicateIdea.length === 0 &&
-    idea.similarIdeasA.length === 0 &&
-    idea.similarIdeasB.length === 0
+  const IdeasNotRepeated = ideas.filter(
+    (idea) =>
+      idea.mainIdea.length === 0 && idea.duplicateIdea.length === 0 && idea.similarIdeasA.length === 0 && idea.similarIdeasB.length === 0
   );
 
- const IdeasRepeated = totalIdeas - IdeasNotRepeated.length;
+  const IdeasRepeated = totalIdeas - IdeasNotRepeated.length;
 
   const dataDonutIdeasNotRepeated = {
     labels: [t('ideas'), t('rest')],
@@ -154,7 +163,6 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     ]
   };
 
-
   if (isLoadingIdeasAll) {
     return (
       <div className="flex justify-center">
@@ -162,7 +170,6 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       </div>
     );
   }
- 
 
   const FormatDataChartjs = (EvaluationsData: ({ techAverage: number; FormatFromUser?: number } | undefined)[]) => {
     const formatFromUserNumber = EvaluationsIdeas[0]?.FormatFromUser || 0;
@@ -203,7 +210,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   return (
     <div>
       <div className="mt-9">
-        <SectionEvaluationViability ideas={ideas} title={t('FeasibilityEvaluation')}/>
+        <SectionEvaluationViability ideas={ideas} title={t('FeasibilityEvaluation')} />
         <div className="my-9">
           <h3>{t('TechnicalEvaluation')}</h3>
           <h5>{t('infoTechnical')}</h5>
@@ -284,7 +291,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
           </div>
         </div>
       </div>
-      <TagsToIdea rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}/>
+      <TagsToIdea rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
 
       <Divider />
       <ReturnOfInvestment />

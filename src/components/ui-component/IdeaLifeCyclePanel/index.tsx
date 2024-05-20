@@ -13,7 +13,7 @@ const IdeaLifeCyclePanel = ({ idea }: { idea: IdeaView }) => {
 			<IdeaLifeCycle currentCycle={idea.status?.name ?? ''} image={idea.status?.image ?? ''} statusSize='h-3 w-3' detailView size='lg' />
 		</div>
 		<div className="text-xs bg-gray-100 p-4 text-primaryDark">
-			{idea.lifeCycleHistoric.map((his)=>(
+			{idea.lifeCycleHistoric?.map((his)=>(
 				<div key={his.id} className='my-2'>
 				<p className="label-text-xs text-gray-600">{FormatRelativeDate(his.createdAt as unknown as string ?? '', t)}{t('created-at-time')}</p>
 			    <span className="label-text-xs">{his.status?.name ?? ''}</span>

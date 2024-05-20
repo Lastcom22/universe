@@ -55,6 +55,15 @@ type attachment = {
   type: string;
 };
 
+type FilterType = {
+  OR?: Array<{
+    name?: { contains: string; mode: 'insensitive' };
+    details?: {
+      OR?: Array<{ firstName?: { contains: string; mode: 'insensitive' } } | { firstLastName?: { contains: string; mode: 'insensitive' } }>;
+    };
+  }>;
+};
+
 const UpdateIdea = ({
   idea,
   setting,
@@ -79,6 +88,7 @@ const UpdateIdea = ({
   const user = data?.user;
 
   const contributionId = fromContribution ? (router.query.id as string) : undefined;
+  const [filtersUser, setFiltersUser] = useState<FilterType>({});
 
   //settings
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
@@ -90,7 +100,7 @@ const UpdateIdea = ({
     idRoom: idea.roomId ?? undefined
   });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
-  const { data: usersData } = api.users.getAll.useQuery();
+  const { data: usersData, isLoading: userIsLoading } = api.users.getAll.useQuery({ where: filtersUser, take: 4 });
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
@@ -137,7 +147,7 @@ const UpdateIdea = ({
   const categories: SelectInput[] =
     categoryData
       ?.filter((cat) => {
-        if (idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
+        if (idea.ideaToContest!.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
           return !cat.contestExclusive && !cat.roomExclusive;
         }
         return true;
@@ -151,9 +161,9 @@ const UpdateIdea = ({
   const [image, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(idea.image ? [idea.image] : [])]);
   const [attachment, setAttachment] = useState<File[]>([]);
-  const [oldAttachments, setOldAttachment] = useState<AttachmentIdea[] | null>(idea.attachments);
+  const [oldAttachments, setOldAttachment] = useState<AttachmentIdea[] | null>(idea.attachments!);
 
-  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(idea.tags.map((x) => x.name) ?? []);
+  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(idea.tags!.map((x) => x.name) ?? []);
   const [autoCompleteValueAuthor, setAutoCompleteValueAuthor] = useState<AutocompleteInput[]>(
     idea.authors.map((x) => ({ id: x.id, label: x.email ?? '' })) ?? ([] as AutocompleteInput[])
   );
@@ -168,6 +178,22 @@ const UpdateIdea = ({
         }) ?? ([] as AutocompleteInput[])
     );
   }, [usersData, autoCompleteValueAuthor]);
+
+  const handleChangeFilter = (event: SyntheticEvent, value: string) => {
+    const newFilters: FilterType = {
+      OR: [
+        {
+          name: { contains: value, mode: 'insensitive' }
+        },
+        {
+          details: {
+            OR: [{ firstName: { contains: value, mode: 'insensitive' } }, { firstLastName: { contains: value, mode: 'insensitive' } }]
+          }
+        }
+      ]
+    };
+    setFiltersUser(newFilters);
+  };
 
   useMemo(() => {
     if (openFlash) {
@@ -229,8 +255,8 @@ const UpdateIdea = ({
         )[0] ?? '';
     }
 
-    let processedFiles: attachment[] = idea.attachments
-      .filter((att) => !deletedAttachmentIds.includes(att.id))
+    let processedFiles: attachment[] = idea
+      .attachments!.filter((att) => !deletedAttachmentIds.includes(att.id))
       .map((att) => ({
         path: att.path,
         name: att.name,
@@ -561,6 +587,8 @@ const UpdateIdea = ({
                     title={t('users.title')}
                     id="authors-of-ideas"
                     value={autoCompleteValueAuthor}
+                    onInputChange={handleChangeFilter}
+                    loading={userIsLoading}
                     disableClearable
                     onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
                       addAuthor(value ?? []);

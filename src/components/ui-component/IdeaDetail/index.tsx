@@ -33,7 +33,7 @@ const IdeaDetail = ({
   const [isTranslations, setIsTranslations] = useState(false);
   const [descTranslations, setDescTranslations] = useState<string | null>('');
 
-  const constet = idea.ideaToContest[0]?.contest;
+  const constet = idea.ideaToContest?.[0]?.contest;
   const langId = getLanguageId();
   const langUser = useUserLanguage();
 
@@ -132,7 +132,7 @@ const IdeaDetail = ({
             </span>
           )}
         </div>
-        {idea.valueExtraField.length > 0 && <ExtraFieldView idea={idea} />}
+        {idea.valueExtraField && idea.valueExtraField?.length > 0 && <ExtraFieldView idea={idea} />}
 
         <div className="mt-5 flex flex-row max-sm:flex-col max-sm:gap-3">
           <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondary">
@@ -161,7 +161,7 @@ const IdeaDetail = ({
           <div className="mt-10 sm:mt-20">
             <h2 className="mb-2">{t('attachments')}</h2>
             <div className="flex max-sm:flex-col sm:gap-3">
-              {idea.attachments.map((attachment, index: number) => {
+              {idea.attachments?.map((attachment, index: number) => {
                 return (
                   <div key={index} className="mb-4 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
                     <FontAwesomeIcon icon={hovered === index ? (faDownload as IconProp) : (faFile as IconProp)} className="pr-2" />
@@ -182,7 +182,7 @@ const IdeaDetail = ({
           </div>
         )}
 
-        {idea.ideaToContest.length > 0 && (
+        {idea.ideaToContest && idea.ideaToContest?.length > 0 && (
           <div className="mt-5 rounded border bg-white p-7 shadow-md">
             <div className="flex flex-row justify-between">
               <h4>{t('contest')}</h4>

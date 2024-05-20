@@ -6,6 +6,7 @@ import type { IdeaType, Prisma } from '@prisma/client';
 import Pagination from '@/components/ui-component/Pagination';
 import React from 'react';
 import { type EdgeConfig } from '@/types/edge_config';
+import { type contentFilter } from '@/pages/ideas';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
@@ -30,7 +31,7 @@ export type FilterType = {
       in: string[];
     };
     type?: {
-      in: IdeaType[]
+      in: IdeaType[];
     };
     categoryId?: {
       in: string[];
@@ -66,7 +67,7 @@ export type FilterType = {
   }[];
 };
 
-const ListIdeas = ({ settings }: { settings: EdgeConfig }) => {
+const ListIdeas = ({ settings, contentFilter }: { settings: EdgeConfig; contentFilter: contentFilter }) => {
   const ideasPerPage = settings.listings.ideas_per_page;
 
   const router = useRouter();
@@ -96,6 +97,7 @@ const ListIdeas = ({ settings }: { settings: EdgeConfig }) => {
     <>
       <div className="w-full max-w-6xl">
         <SearchIdea
+          contentFilter={contentFilter}
           settings={settings}
           details={ideas}
           loading={isLoading}

@@ -32,10 +32,10 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: props; langua
                 <FontAwesomeIcon icon={faNewspaper as IconProp} size="sm" />
               </div>
               <div>
-                <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green iguana" className="object-cover h-auto" />
+                <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green Article" className="object-cover w-full h-40" />
               </div>
             </div>
-            <CardContent className="z-10">
+            <CardContent className="z-10 hover:bg-white">
               <Typography gutterBottom variant="h6" component="div" className='line-clamp-1 overflow-hidden'>
                 {parse(info?.title ?? '')}
               </Typography>

@@ -1,0 +1,8 @@
+[
+    {
+        "origin": ["https://demos.ideas4all.com", "http://localhost:3000"],
+      "method": ["GET"],
+      "responseHeader": ["Content-Type"],
+      "maxAgeSeconds": 3600
+    }
+  ]

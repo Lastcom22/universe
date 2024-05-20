@@ -17,7 +17,7 @@ const SlideVideo = ({ widget }: { widget: { type: string; content: Prisma.JsonVa
   const locale = langUser[1]?.toUpperCase() ?? 'es';
 
   const widgetContent = widget.content as { [key: string]: { title: string; desc: string; type: string; url: string } };
-  const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : { title: '', desc: '', url: '', type: '' };
+  const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : widgetContent[0] ? widgetContent[0] :  { title: '', desc: '', url: '', type: '' };
   const [movil, setMovil] = useState(false);
 
   useEffect(() => {

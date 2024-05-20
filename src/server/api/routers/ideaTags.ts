@@ -8,7 +8,7 @@ export const IdeaTagRouter = createTRPCRouter({
           some: {
             active: true
           }
-        }
+        },
       }
     });
   }),

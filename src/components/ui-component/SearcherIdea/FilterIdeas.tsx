@@ -10,7 +10,6 @@ import { useTranslations } from 'next-intl';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { Collapse, IconButton } from '@mui/material';
-import { api } from '@/utils/api';
 import { IdeaType, type Prisma } from '@prisma/client';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
@@ -20,12 +19,13 @@ import { useSession } from 'next-auth/react';
 import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import { pickColorBasedOnBackground } from '@/utils/color';
-import Loader from '../Loader';
+import { type contentFilter } from '@/pages/ideas';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
   filter: IdeaWhereInput[];
   settings: EdgeConfig;
+  contentFilter: contentFilter;
   contestFilter?: string;
   setFilter: (newFilters: IdeaWhereInput) => void;
 };
@@ -34,8 +34,10 @@ type FilterState = {
   [languageName: string]: string[];
 };
 
-function FilterComponent({ setFilter, settings, contestFilter }: ChildComponentProps) {
+function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: ChildComponentProps) {
   const t = useTranslations('Ideas');
+
+  const { categorys, contest, language, location, tags, tagsIdea } = contentFilter;
 
   //settings
   const multilanguage = settings?.features_activation.multilanguage === 'true';
@@ -45,18 +47,6 @@ function FilterComponent({ setFilter, settings, contestFilter }: ChildComponentP
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const { data: session } = useSession();
-
-  const { data: language, isLoading: loadingLanguage } = multilanguage ? api.language.getAll.useQuery() : { data: null, isLoading: false };
-
-  const { data: categorys, isLoading: loadingCategory } = api.category.getAll.useQuery();
-
-  const { data: location, isLoading: loadingLocation } = api.cities.getAllWithUsersFilter.useQuery();
-
-  const { data: contest, isLoading: loadingContest } = api.contest.getAll.useQuery();
-
-  const { data: tags, isLoading: loadingTags } = api.ideaTags.getAll.useQuery();
-
-  const { data: tagsIdea, isLoading: loadingTagsIdea } = api.tag.getAll.useQuery();
 
   const [activeFilters, setActiveFilters] = useState<FilterState>({});
 
@@ -120,11 +110,11 @@ function FilterComponent({ setFilter, settings, contestFilter }: ChildComponentP
     if (activeFilters['contest'] && activeFilters['contest'].length > 0) {
       cumulativeFilter.AND.push({ ideaToContest: { some: { contestId: { in: activeFilters['contest'] } } } });
     }
-    if (activeFilters['tag'] && activeFilters['tag'].length > 0) {
-      cumulativeFilter.AND.push({ tags: { some: { id: { in: activeFilters['tag'] } } } });
-    }
     if (activeFilters['tagIdea'] && activeFilters['tagIdea'].length > 0) {
-      cumulativeFilter.AND.push({ tagId: { in: activeFilters['tagIdea'] } });
+      cumulativeFilter.AND.push({ tags: { some: { id: { in: activeFilters['tagIdea'] } } } });
+    }
+    if (activeFilters['tag'] && activeFilters['tag'].length > 0) {
+      cumulativeFilter.AND.push({ tagId: { in: activeFilters['tag'] } });
     }
     if (activeFilters['date'] && activeFilters['date'].length > 0) {
       cumulativeFilter.AND.push({ createdAt: { gte: dateFilter.gte, lte: dateFilter.end } });
@@ -191,9 +181,6 @@ function FilterComponent({ setFilter, settings, contestFilter }: ChildComponentP
     }
   }, [contestFilter]);
 
-  if (loadingLanguage || loadingCategory || loadingTagsIdea || loadingLocation || loadingContest || loadingTags) {
-    return <Loader />;
-  }
   //138 55
 
   return (

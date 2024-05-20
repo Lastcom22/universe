@@ -1,4 +1,3 @@
-import type { User, Idea, UserDetails, Cities, Countries } from '@prisma/client';
 import NameWithInitial from '../NameWithInitial';
 import { Divider, Button } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -12,19 +11,50 @@ import NameUser from '@/utils/formatUserName/nameFormat';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
+type UserDetails = {
+  firstLastName?: string | null;
+  secondLastName?: string | null;
+  firstName?: string | null;
+  image?: string | null;
+};
+
+type Cities = {
+  name?: string | null;
+}
+
+type Countries = {
+  name?: string | null;
+}
+
+type User = {
+  id: string
+  name?: string | null;
+  image?: string | null;
+  createdAt: Date;
+}
+
+export type userOnLyNames = User & {
+  details?: (UserDetails & { cities?: (Cities & { Countries?: Countries | null }) | null }) | null;
+};
+
 export interface UserCardProps {
-  user: User & {
-    ideas: Idea[];
-    details?: UserDetails & { cities?: Cities & { Countries?: Countries | null } | null } | null ;
-  };
+  user: userOnLyNames;
   meUser?: boolean;
   idRoom?: string;
   checkPermissionAd?: boolean;
-  refetch: () => Promise<void>
+  refetch: () => Promise<void>;
   settings: EdgeConfig;
 }
 
-const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, settings, refetch, sendNotifications }: UserCardProps & WithNotificationProps) => {
+const CardUserRoom = ({
+  user,
+  meUser = false,
+  idRoom,
+  checkPermissionAd,
+  settings,
+  refetch,
+  sendNotifications
+}: UserCardProps & WithNotificationProps) => {
   const t = useTranslations('ListUser');
   const langUser = useUserLanguage();
   const leaveRoom = api.room.leaveRoom.useMutation();
@@ -40,8 +70,9 @@ const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, setting
           expelled: expelled
         })
         .then(() => {
-          sendNotifications()
-          refetch().catch((err)=> console.log(err))})
+          sendNotifications();
+          refetch().catch((err) => console.log(err));
+        })
         .catch((err) => {
           console.log(err);
         });
@@ -52,18 +83,18 @@ const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, setting
 
   return (
     <>
-      <div className="relative rounded border-2 bg-white py-8 px-3 hover:shadow-md">
+      <div className="relative rounded border-2 bg-white px-3 py-8 hover:shadow-md">
         <Link href={`../../users/${user.id}/view`}>
           <div>
             <NameWithInitial
               image={imageUser}
-              classSize={`${!imageUser ? 'py-3 px-5': ''} w-16 h-16 text-2xl text-3xl`}
+              classSize={`${!imageUser ? 'py-3 px-5' : ''} w-16 h-16 text-2xl text-3xl`}
               classNameForName=" text-base absolute top-3 left-24 w-40 pt-1 truncate ..."
               name={NameUser(user, settings)}
               key={`user-${user.id}`}
             />
-            <div className="label-text-xs absolute top-12 left-24 text-primary">
-              {`${t('member-date')}: ${DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1], 'medium', true )}`}
+            <div className="label-text-xs absolute left-24 top-12 text-primary">
+              {`${t('member-date')}: ${DateTimeFormat(new Date(user.createdAt as unknown as number), langUser[1], 'medium', true)}`}
               <p className="label-text-xs text-black">{user.details?.cities?.Countries?.name}</p>
             </div>
           </div>
@@ -73,15 +104,21 @@ const CardUserRoom = ({ user, meUser = false, idRoom, checkPermissionAd, setting
           {checkPermissionAd ? (
             <>
               <Divider className="mt-2" />
-              <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={()=>updateLeaveRoom(true)}>
+              <Button
+                variant="outlined"
+                color="error"
+                className="mt-5 w-full"
+                startIcon={<DeleteIcon />}
+                onClick={() => updateLeaveRoom(true)}
+              >
                 {meUser ? t('buttonMeUserRoom') : t('buttonDeleteRoom')}
               </Button>
             </>
           ) : (
             meUser && (
-              <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={()=>updateLeaveRoom()}>
-              {t('buttonMeUserRoom')}
-            </Button>
+              <Button variant="outlined" color="error" className="mt-5 w-full" startIcon={<DeleteIcon />} onClick={() => updateLeaveRoom()}>
+                {t('buttonMeUserRoom')}
+              </Button>
             )
           )}
         </div>

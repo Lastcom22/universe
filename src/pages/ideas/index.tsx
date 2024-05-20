@@ -6,9 +6,27 @@ import Layout from '@/layout';
 import { type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import { prisma } from '@/server/db';
+import { getServerAuthSession } from '@/server/auth';
+import type { Category, Cities, ContestToLanguage, Countries, IdeaTag, Language, Tags } from '@prisma/client';
 
-function Page({ setting }: { setting: EdgeConfig }) {
-  return <ListIdeas settings={setting} />;
+export type contentFilter = {
+  language: Language[];
+  categorys: Category[];
+  location: {
+    cities: Cities[];
+    countries: Countries[] | [];
+  };
+  contest: {
+    id: string;
+    contestInfo: ContestToLanguage[];
+  }[];
+  tagsIdea: IdeaTag[];
+  tags: Tags[];
+};
+
+function Page({ setting, contentFilter }: { setting: EdgeConfig; contentFilter: contentFilter }) {
+  return <ListIdeas contentFilter={contentFilter} settings={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -22,11 +40,122 @@ export default Page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
+  const userSession = await getServerAuthSession(context);
+  const userId = userSession?.user.id ?? '3233333131212';
+
+  const multilanguage = setting?.features_activation.multilanguage === 'true';
+
+  const language = multilanguage
+    ? await prisma.language.findMany({
+        where: { active: true }
+      })
+    : null;
+
+  const categorys = await prisma.category.findMany({
+    where: {
+      active: true
+    }
+  });
+
+  const cities = await prisma.cities.findMany({
+    where: {
+      userDetails: {
+        some: {
+          user: {
+            createdByIdea: {
+              some: {
+                active: true
+              }
+            }
+          }
+        }
+      }
+    },
+    include: {
+      Countries: true
+    }
+  });
+
+  const countriesMap = new Map<string, Countries>();
+
+  const countries = cities.reduce<Countries[]>((acc, city) => {
+    const country = city.Countries;
+    if (country && country.name && !countriesMap.has(country.name)) {
+      countriesMap.set(country.name, country);
+      acc.push(country);
+    }
+    return acc;
+  }, []);
+
+  const contest = await prisma.contest.findMany({
+    where: {
+      active: true,
+      visibility: 'PUBLIC',
+      OR: [
+        {
+          roomId: null
+        },
+        {
+          room: {
+            users: {
+              some: {
+                id: userId
+              }
+            }
+          }
+        },
+        {
+          room: {
+            access: 'DIRECT'
+          }
+        }
+      ]
+    },
+    select: {
+      id: true,
+      contestInfo: true
+    }
+  });
+
+  const tagsIdea = await prisma.ideaTag.findMany({
+    where: {
+      ideas: {
+        some: {
+          active: true
+        }
+      }
+    }
+  });
+
+  const tags = await prisma.tags.findMany({
+    where: {
+      ideas: {
+        some: {
+          active: true
+        }
+      }
+    }
+  });
 
   return {
     props: {
       messages,
-      setting
+      setting,
+      contentFilter: {
+        language,
+        categorys: categorys.map((c) => ({
+          ...c,
+          createdAt: c.createdAt.getTime()
+        })),
+        location: { cities, countries },
+        contest,
+        tagsIdea,
+        tags: tags.map((t) => ({
+          ...t,
+          createdAt: t.createdAt.getTime(),
+          updatedAt: t.updatedAt.getTime()
+        }))
+      }
     }
   };
 }

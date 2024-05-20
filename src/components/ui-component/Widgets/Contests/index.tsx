@@ -10,7 +10,13 @@ export interface ContestContent {
 }
 
 const Contests = ({ widget, config }: { widget: WidgetType & { content: Prisma.JsonValue }; config: { getLanguageId: () => string } }) => {
-  const { data, isLoading } = api.contest.get.useQuery({ id: (widget.content as unknown as ContestContent).contestId });
+  const { data, isLoading } = api.contest.getAll.useQuery({
+    filters: { OR: [{ id: (widget.content as unknown as ContestContent).contestId }] }
+  });
+
+  const contest = data?.length ? data[0] : undefined;
+
+  if (!contest) return <></>;
 
   if (isLoading) {
     return <Loader />;
@@ -19,7 +25,12 @@ const Contests = ({ widget, config }: { widget: WidgetType & { content: Prisma.J
   return (
     <div className="container mx-auto max-w-6xl items-center justify-center gap-12 py-16 max-sm:px-4">
       {data && (
-        <PresentContestComponent key={`contest-${data?.id ?? 0}`} contest={data} oneColumn={true} getLanguageId={config.getLanguageId} />
+        <PresentContestComponent
+          key={`contest-${contest?.id ?? 0}`}
+          contest={contest}
+          oneColumn={true}
+          getLanguageId={config.getLanguageId}
+        />
       )}
     </div>
   );
