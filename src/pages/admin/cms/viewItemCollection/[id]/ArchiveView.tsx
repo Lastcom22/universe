@@ -4,7 +4,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../..';
-import ViewArchiveItem from '@/components/ui-component/Admin/CMS/View/itemsView/ArchveView';
+import ViewArchiveItem from '@/components/ui-component/Admin/CMS/View/itemsView/ArchiveView';
 import ItemsInfo from '@/components/ui-component/Admin/CMS/View/itemsView/ItemsInfo';
 import { prisma } from '@/server/db';
 import type{ PagesCollectionItems } from '@prisma/client';

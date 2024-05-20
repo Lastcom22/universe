@@ -80,8 +80,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     });
 
     res.status(200).json({ url, readUrl, filename: uniqueFilename });
-
-    res.status(200).json({ url, uniqueFilename });
+    
   } catch (error) {
     const customError = error as { message: string };
     res.status(500).json({ error: customError.message });

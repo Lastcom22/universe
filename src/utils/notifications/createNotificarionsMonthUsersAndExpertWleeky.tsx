@@ -138,8 +138,6 @@ export const sendNotificationsMonth = async ({
 
   const notificationsData = [];
 
-  console.log(users);
-
   for (const user of users) {
     if (!user) continue;
 

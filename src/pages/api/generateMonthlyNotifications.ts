@@ -96,14 +96,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     const notificationActivity = await prisma.notification.findFirst({
       where: {
-        code: 'NotificationMonth'
+        code: 'NotificationMonth',
+        active: true
       },
       include: { info: true }
     });
 
     const notificationWithoutActivity = await prisma.notification.findFirst({
       where: {
-        code: 'NotificationWithoutActivity'
+        code: 'NotificationWithoutActivity',
+        active: true
       },
       include: { info: true }
     });

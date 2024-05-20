@@ -50,7 +50,7 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
             <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105">
               <FontAwesomeIcon icon={faNewspaper as IconProp} size="sm" />
             </div>
-            <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green iguana" className="object-cover" />
+            <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green error" className="object-cover w-full h-40" />
           </div>
           <CardContent className="z-10">
             <Typography gutterBottom variant="h6" component="div" className='line-clamp-3 overflow-hidden'>
