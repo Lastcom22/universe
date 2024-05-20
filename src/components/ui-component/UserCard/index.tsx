@@ -1,4 +1,4 @@
-import type { User, Idea, UserDetails, Cities } from '@prisma/client';
+import type { User, UserDetails, Cities } from '@prisma/client';
 import NameWithInitial from '../NameWithInitial';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -13,16 +13,17 @@ import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 export interface UserCardProps {
   user: User & {
-    ideas: Idea[];
-    details: (UserDetails & {cities?: Cities | null}) | null;
+    _count: {
+      ideas: number;
+    };
+    details: (UserDetails & { cities?: Cities | null }) | null;
   };
   setting: EdgeConfig;
 }
 
-
 const UserCard = ({ user, setting }: UserCardProps) => {
- //settings
- const langUser = useUserLanguage();
+  //settings
+  const langUser = useUserLanguage();
   const showCity = setting.listings.show_locations === 'true';
   const t = useTranslations('ListUser');
   const imageUser = user.details?.image ?? user.image;
@@ -53,7 +54,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
             {showCity && <p className="label-text-xs absolute bottom-8 left-24">{user.details?.cities?.name ?? ''}</p>}
             <p className="absolute bottom-3 left-24 text-xs">
               {t('ideas')}
-              {user.ideas?.length ?? '0'}
+              {user._count.ideas ?? '0'}
             </p>
           </div>
           {isHovered && (

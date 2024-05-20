@@ -29,7 +29,16 @@ export const rankingRouter = createTRPCRouter({
       include: {
         user: {
           include: {
-            ideas: true,
+            _count: {
+              select: {
+                ideas: {
+                  where: {
+                    active: true,
+                    state: 'PUBLISHED'
+                  }
+                }
+              }
+            },
             details: {
               include: {
                 cities: true
