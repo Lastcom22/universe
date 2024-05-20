@@ -77,7 +77,7 @@ const ManageSimilarIdeasModal = ({
 
   const [expanded, setExpanded] = useState<string | false>(false);
 
-  const { data: ideasData, isLoading: isLoadingIdeas } = api.ideas.getAll.useQuery({ filters: filters as FilterType });
+  const { data: ideasData, isLoading: isLoadingIdeas } = api.ideas.getAll.useQuery({ filters: filters as FilterType, take: 2 });
 
   const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
 
@@ -442,7 +442,7 @@ const ManageSimilarIdeasModal = ({
                 <div>
                   <RadioGroup aria-label={t('idea')} name={t('idea')}>
                     {totalIdeas > 0 &&
-                      FiterIdeas.slice(0, 2).map((idea) => (
+                      FiterIdeas.map((idea) => (
                         <div key={idea.id}>
                           <Accordion expanded={expanded === idea.id} onChange={handleChangeAcord(idea.id)}>
                             <AccordionSummary aria-controls="panel1bh-content" id="panel1bh-header">

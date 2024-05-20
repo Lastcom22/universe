@@ -141,9 +141,41 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           active: true
         },
         include: {
+          roomInvitations: {
+            where: {
+              managed: false
+            },
+            include: {
+              user: {
+                select: {
+                  id: true
+                }
+              }
+            }
+          },
           roomInfo: true,
-          users: true,
-          ideas: true
+          users: {
+            select: {
+              id: true
+            }
+          },
+          contest: {
+            where: {
+              active: true
+            },
+            select: {
+              id: true
+            }
+          },
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED'
+            },
+            select: {
+              id: true
+            }
+          },
         }
       },
       subscriptions: {
@@ -285,21 +317,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         passwordUpdatedAt: user.passwordUpdatedAt?.getTime() ?? null,
         rooms: user.rooms.map((r) => ({
           ...r,
-          createdAt: r.createdAt.getTime(),
-          users: r.users.map((u) => ({
-            ...u,
-            name: isUc3m ? null : u.name,
-            email: isUc3m ? null : u.email,
-            emailVerified: u.emailVerified?.getTime() ?? null,
-            passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null,
-            createdAt: u.createdAt.getTime(),
-            updatedAt: u.updatedAt.getTime()
-          })),
-          ideas: r.ideas.map((i) => ({
+          roomInvitations: r.roomInvitations.map((i)=> ({
             ...i,
-            createdAt: i.createdAt.getTime(),
-            updatedAt: i.updatedAt.getTime()
-          }))
+            createdAt: i.createdAt.getTime()
+          })),
+          createdAt: r.createdAt.getTime()
         })),
         subscriptions: user.subscriptions.map((s) => ({
           ...s,

@@ -124,7 +124,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
     }
   };
 
-  const countComments = idea.lifeCycleHistoric.filter((item) => item.comment).length;
+  const countComments = idea.lifeCycleHistoric!.filter((item) => item.comment).length;
 
   return (
     <>
@@ -173,7 +173,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
           </div>
         </div>
       </div>
-      {idea.lifeCycleHistoric.length > 0 && (
+      {idea.lifeCycleHistoric!.length > 0 && (
         <>
           {countComments > 0 && (
             <div>
@@ -182,7 +182,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
               </h2>
             </div>
           )}
-          {idea.lifeCycleHistoric.map((comment, i) => {
+          {idea.lifeCycleHistoric!.map((comment, i) => {
             const imageUser = comment.user.details?.image ?? comment.user.image;
             if (comment.comment) {
               return (

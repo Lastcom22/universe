@@ -16,7 +16,7 @@ type MarkerType = {
 
 type ideaMap = Idea & {
   createdBy: User & {
-    details: (UserDetails & { cities?: Cities | null }) | null;
+    details?: (UserDetails & { cities?: Cities | null }) | null;
   };
 };
 

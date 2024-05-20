@@ -5,13 +5,13 @@ import { faCalendar, faLightbulb, faComment } from '@fortawesome/free-solid-svg-
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import { faTrophy, faLock } from '@fortawesome/free-solid-svg-icons';
-import { type ContestProps } from '@/components/contest/DetailContest';
 import { ContestVisibility } from '@prisma/client';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import { useMemo } from 'react';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
+import { type ContestPropsCard } from '../SearcherContest/SearchContest';
 
-const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProps } & WithLanguageProps) => {
+const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestPropsCard } & WithLanguageProps) => {
   const t = useTranslations('Contest');
   const language = getLanguageId();
 

@@ -1,32 +1,17 @@
 import * as React from 'react';
 import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogTitle from '@mui/material/DialogTitle';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { Menu, CircularProgress, MenuItem } from '@mui/material';
-import { api } from '@/utils/api';
-import SelectWithTitle from '../SelectWithTitle';
-import { useRouter } from 'next/router';
+import { Menu, MenuItem } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import ModalsMassActionsRoomsUsers from './ModalsMassUsers/ActionsModalRoom';
 
 export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) {
   const [open, setOpen] = React.useState(false);
 
   const t = useTranslations('AdminUsers.ModalMass');
 
-  const router = useRouter();
-  const [loading, setLoading] = React.useState(false);
-
   const [openAddRoom, setOpenAddRoom] = React.useState(false);
   const [DeleteRooms, setDeleteRooms] = React.useState(false);
-
-  const { data: room, isLoading: isLoadingRoom } = api.room.getAll.useQuery({});
-  const [roomId, setRoomId] = React.useState('');
-  const [rooms] = isLoadingRoom ? [[], 0] : room ?? [[], 0];
-
-  const updateMass = api.users.updateMass.useMutation();
 
   const anchorEl = React.useRef(null);
 
@@ -48,22 +33,10 @@ export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) 
     setDeleteRooms(actionDel);
   };
 
-  const HandelRoom = (action: boolean) => {
-    setLoading(true);
-    updateMass
-      .mutateAsync({
-        idUsers: idsSelect,
-        idRoom: roomId,
-        deleteInRoom: action
-      })
-      .then(() => router.reload())
-      .catch((err) => console.log(err));
-  };
-
   return (
     <React.Fragment>
       <Button variant="text" disabled={idsSelect.length <= 0} ref={anchorEl} onClick={handleClickMenu} endIcon={<ArrowDropDownIcon />}>
-      {t('btn')}
+        {t('btn')}
       </Button>
       <Menu
         anchorEl={anchorEl.current}
@@ -77,28 +50,9 @@ export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) 
         <MenuItem onClick={() => handleClickDialog(true)}>{t('delRoom')}</MenuItem>
       </Menu>
 
-      <Dialog open={openAddRoom} onClose={handleClose}>
-        <DialogTitle>{DeleteRooms ? t('TitleDel') : t('titleAdd')}</DialogTitle>
-        <DialogContent>
-          {!isLoadingRoom && (
-            <div>
-              <SelectWithTitle
-                containerClassName="mb-0"
-                id="select-category"
-                value={roomId}
-                options={rooms?.map((r) => ({ text: r.roomInfo[0]?.name ?? '', value: r.id })) ?? []}
-                label={'Room'}
-                onChange={(val) => setRoomId(val)}
-              />
-            </div>
-          )}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={CloseDialog}>{t('cancel')}</Button>
-          <Button onClick={() => HandelRoom(DeleteRooms)}>{t('save')}</Button>
-          {loading && <CircularProgress className="text-blue-300" size={20} />}
-        </DialogActions>
-      </Dialog>
+      {(DeleteRooms || openAddRoom) && (
+        <ModalsMassActionsRoomsUsers idsSelect={idsSelect} openDeleteRoom={DeleteRooms} openNewRoom={openAddRoom} handleClose={CloseDialog} />
+      )}
     </React.Fragment>
   );
 }

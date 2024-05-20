@@ -1,6 +1,6 @@
 import { type IdeaToContest, type Idea, type Category, RoleName, type User, type Contest, type Role } from '@prisma/client';
 
-type ideaEvaluate = Idea & { ideaToContest: IdeaToContest[]; category: Category };
+type ideaEvaluate = Idea & { ideaToContest?: IdeaToContest[]; category: Category };
 type userMe = User & { categories: Category[]; contests: Contest[]; role: Role | null };
 
 const IsAuthorizedEvaluate = (idea?: ideaEvaluate | null, userMe?: userMe | null) => {

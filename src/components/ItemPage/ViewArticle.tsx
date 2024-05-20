@@ -35,8 +35,8 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: {
               src={CollectionItem?.image ?? ''}
               width={500}
               height={500}
-              alt="Descripción de la imagen"
-              className="max-h-[402px] w-full "
+              alt="error de la imagen"
+              className="h-auto w-full "
             />
             )}
           </div>

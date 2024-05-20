@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
@@ -18,7 +19,7 @@ import React, { useState } from 'react';
 
 interface UserStatsProps {
   user: User & {
-    ideas: (Idea & { tags: IdeaTag[] })[];
+    ideas: (Idea & { tags?: IdeaTag[] })[];
     HistoricVoted: HistoricVoted[];
     subscriptions: (IdeaSubscription & { idea: Idea })[];
     rooms: Room[];
@@ -32,7 +33,7 @@ const UserStats = ({ user }: UserStatsProps) => {
   const [showTags, setShowTags] = useState(30);
 
   const listTagsSet = user.ideas.reduce((acc, elem) => {
-    return new Set([...acc, ...elem.tags.map((tag) => JSON.stringify(tag))]);
+    return new Set([...acc, ...elem.tags!.map((tag) => JSON.stringify(tag))]);
   }, new Set<string>());
 
   const listTags: IdeaTag[] = Array.from(listTagsSet).map((tagString) => JSON.parse(tagString) as IdeaTag);

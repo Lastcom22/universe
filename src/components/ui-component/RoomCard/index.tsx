@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLightbulb, faUsers, faComment, faComments } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
-import type { RoomProps } from '@/components/room/ViewRoom';
 import Image from 'next/image';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import Link from 'next/link';
@@ -14,17 +13,34 @@ import { type WithLanguageProps } from '@/hof/withLanguage';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import { useMemo, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { RoomAccess, type RoomInvitation } from '@prisma/client';
+import { type Room, RoomAccess, type RoomInvitation, type RoomToLanguage } from '@prisma/client';
 import { api } from '@/utils/api';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
+type User = {
+  id: string;
+}
+type Contest = {
+  id: string
+}
+
+export type RoomPropsCard = Room & {
+  ideas: {
+    id: string;
+  }[];
+  users: User[];
+  contest: Contest[];
+  roomInfo: RoomToLanguage[];
+  roomInvitations?: RoomInvitation[];
+};
+
+
 const RoomCard = ({
   room,
-  invitations,
   getLanguageId,
   checkPermission,
   sendNotifications
-}: { room: RoomProps; invitations?: RoomInvitation[] } & WithSnackbarProps &
+}: { room: RoomPropsCard; } & WithSnackbarProps &
   WithLanguageProps &
   WithPermissionProps &
   WithNotificationProps) => {
@@ -34,7 +50,7 @@ const RoomCard = ({
 
   const roomPublicJoin = api.invitationRooms.roomPublicJoin.useMutation();
 
-  const [petitionButtton, setPetitionButton] = useState(invitations?.find((inv) => inv.userId === userSession?.user.id) !== undefined);
+  const [petitionButtton, setPetitionButton] = useState(room.roomInvitations?.find((inv) => inv.userId === userSession?.user.id) !== undefined);
 
   const userInRoom = room.users.some((roomUs) => roomUs.id === userSession?.user.id);
   const roomPublic = room.access === RoomAccess.DIRECT;

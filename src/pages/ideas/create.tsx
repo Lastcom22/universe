@@ -6,8 +6,9 @@ import Layout from '@/layout';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
-function Page({ setting, contestId }: { setting: EdgeConfig; contestId?: string }) {
-  return <CreateIdea contestId={contestId?.length ? contestId : undefined} setting={setting} />;
+import { getServerAuthSession } from '@/server/auth';
+function Page({ setting, contestId, userId }: { setting: EdgeConfig; contestId?: string; userId: string | undefined }) {
+  return <CreateIdea contestId={contestId?.length ? contestId : undefined} setting={setting} userId={userId} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -21,6 +22,8 @@ export default Page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
+
+  const userSession = await getServerAuthSession(context);
 
   const contestId = context.query.contestId as string | undefined;
 
@@ -37,6 +40,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       contestId: contestId ?? '',
+      userId: userSession?.user.id,
       setting
     }
   };

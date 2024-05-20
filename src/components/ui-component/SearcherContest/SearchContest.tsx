@@ -8,7 +8,6 @@ import PastContestComponent from '@/components/ui-component/Contest/PastContestC
 import NextContestComponent from '@/components/ui-component/Contest/NextContestComponent';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
-import { type ContestProps } from '@/components/contest/DetailContest';
 import { type WithLanguageProps } from '@/hof/withLanguage';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import Link from 'next/link';
@@ -18,10 +17,26 @@ import CircularButton from '../ButtonCircle/CircularButtonBig';
 import Loader from '../Loader';
 import Advice from '../Advice';
 import { type EdgeConfig } from '@/types/edge_config';
+import type { Category, Contest, ContestToLanguage, IdeaToContest, Room, RoomToLanguage } from '@prisma/client';
+
+export type ContestPropsCard = Contest & {
+  contestInfo: ContestToLanguage[];
+  totalIdeasToContest?: number;
+  ideas: (IdeaToContest & {
+    idea: {
+      id: string;
+      totalComments: number;
+      totalViews: number;
+      totalVotes: number;
+    };
+  })[];
+  room: (Room & { roomInfo: RoomToLanguage[] }) | null;
+  categories: Category[];
+};
 
 interface Props {
   loading: boolean;
-  details: ContestProps[] | undefined;
+  details: ContestPropsCard[] | undefined;
   filterStatusChange: (value: string) => void;
   status: string[];
   settings: EdgeConfig;
@@ -36,9 +51,8 @@ function SearchContest({
   settings,
   getLanguageId
 }: Props & WithLanguageProps & WithPermissionProps) {
-  //settings 
+  //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
-
 
   const t = useTranslations('Contest');
   const [open, setOpen] = useState(false);
@@ -55,7 +69,7 @@ function SearchContest({
           next: status.length == 0 || status.includes('next') ? [...acc.next, ...(elem.startDate >= now ? [elem] : [])] : []
         };
       },
-      { active: [] as ContestProps[], past: [] as ContestProps[], next: [] as ContestProps[] }
+      { active: [] as ContestPropsCard[], past: [] as ContestPropsCard[], next: [] as ContestPropsCard[] }
     );
   }, [details, status]);
 
@@ -74,7 +88,11 @@ function SearchContest({
   return (
     <>
       <div>
-        <div className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${cmsDisabled ? '-mt-10' : 'sm:mt-14 sm:bg-neutral-200 max-sm:mt-[-43px]'} sm:fixed `}>
+        <div
+          className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${
+            cmsDisabled ? '-mt-10' : 'max-sm:mt-[-43px] sm:mt-14 sm:bg-neutral-200'
+          } sm:fixed `}
+        >
           <div className="w-10/12 p-2">
             <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
               <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
@@ -100,7 +118,7 @@ function SearchContest({
         </div>
         <div className={`${cmsDisabled ? 'sm:-mt-9' : 'mt-9'} flex w-full justify-between`}>
           <div>
-            <h2 className='font-medium'>{t('contest')}</h2>
+            <h2 className="font-medium">{t('contest')}</h2>
           </div>
           <div>
             {isAllowedToCreateaContest && (
@@ -134,12 +152,12 @@ function SearchContest({
                   })}
                 </div>
               </div>
-            ): (
+            ) : (
               <Advice
-              parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"
-              className="flex-1"
-              advice={t('withoutContestActive')}
-            />
+                parentClassName="flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 p-5 my-5"
+                className="flex-1"
+                advice={t('withoutContestActive')}
+              />
             )}
             {separatedContests?.next && separatedContests?.next.length > 0 && (
               <div className="sm:my-14">

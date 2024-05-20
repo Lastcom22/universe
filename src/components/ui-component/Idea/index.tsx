@@ -19,7 +19,8 @@ import type {
   Complaints,
   Contest,
   ContestToLanguage,
-  UserDetails
+  UserDetails,
+  Cities
 } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
@@ -46,19 +47,19 @@ import { useTranslations } from 'next-intl';
 
 export type IdeaView = Idea & {
   authors: (User & { details?: UserDetails | null })[];
-  createdBy: User & { details?: UserDetails | null };
+  createdBy: User & { details?: (UserDetails & { cities?: Cities | null }) | null };
   contributor?: (User & {details?: UserDetails | null})[];
   category: Category;
-  attachments: AttachmentIdea[];
+  attachments?: AttachmentIdea[];
   status?: LifeCycle;
-  comments: Comment[];
+  comments?: Comment[];
   AbuseReport?: (AbuseReport & { Complaints: Complaints[] })[];
-  tags: IdeaTag[];
+  tags?: IdeaTag[];
   managedSimilar?: managedSimilarIdeas & { user: User }[];
-  userInteractions: IdeaToUser[];
-  ideaToContest: (IdeaToContest & { contest: Contest & { contestInfo: ContestToLanguage[] } })[];
-  valueExtraField: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
-  lifeCycleHistoric: (LifeCycleHistoric & { user: User & { details?: UserDetails | null }; status: LifeCycle })[];
+  userInteractions?: IdeaToUser[];
+  ideaToContest?: (IdeaToContest & { contest?: Contest & { contestInfo: ContestToLanguage[] } })[];
+  valueExtraField?: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
+  lifeCycleHistoric?: (LifeCycleHistoric & { user: User & { details?: UserDetails | null }; status: LifeCycle })[];
   mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea })[];
   duplicateIdea?: (IdeasDuplicate & { mainIdea: Idea  })[];
 };

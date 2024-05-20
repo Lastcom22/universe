@@ -6,24 +6,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useState, useMemo, useRef, useEffect, useCallback, lazy } from 'react';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
-import type {
-  Idea,
-  IdeaTag,
-  Category,
-  User,
-  IdeaToUser,
-  LifeCycle,
-  Comment as prismaComment,
-  Prisma,
-  IdeaToContest,
-  ValueExtraField,
-  LifeCycleHistoric,
-  AttachmentIdea,
-  Contest,
-  ContestToLanguage,
-  UserDetails,
-  Cities
-} from '@prisma/client';
+import type { Idea, Prisma } from '@prisma/client';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
@@ -40,31 +23,17 @@ import FilterComponent from './FilterIdeas';
 import Advice from '../Advice';
 import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
+import { type IdeaView } from '../Idea';
+import { type contentFilter } from '@/pages/ideas';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
-
-type IdeaProps = {
-  createdBy: User & {
-    details: (UserDetails & { cities?: Cities | null }) | null;
-  };
-  category: Category;
-  attachments: AttachmentIdea[];
-  status: LifeCycle;
-  comments: prismaComment[];
-  userInteractions: IdeaToUser[];
-  ideaToContest: (IdeaToContest & { contest: Contest & { contestInfo: ContestToLanguage[] } })[];
-  valueExtraField: ValueExtraField[];
-  authors: User[];
-  tags: IdeaTag[];
-  lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
-} & Idea;
-
 interface Props {
   expert?: boolean;
   settings: EdgeConfig;
   loading: boolean;
-  details: IdeaProps[] | undefined;
+  contentFilter?: contentFilter;
+  details: IdeaView[] | undefined;
   appliedFilters: IdeaWhereInput[];
   handleFilterChange: (newFilters: IdeaWhereInput) => void;
   handleSortChange: (newSort: IdeaOrderByWithRelationInput) => void;
@@ -76,7 +45,7 @@ const DESC = 'desc';
 function ideaContainsText(text: string) {
   const lowerText = text.toLowerCase();
 
-  return (idea: IdeaProps) => {
+  return (idea: IdeaView) => {
     return idea?.title?.toLowerCase().includes(lowerText) || idea?.description?.toLowerCase().includes(lowerText);
   };
 }
@@ -100,7 +69,7 @@ const Mapa = lazy(() => import('./IdeasMap'));
 
 const mapDisabled = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
-function SearchIdea({ loading, expert, settings, details, handleFilterChange, handleSortChange, appliedFilters }: Props) {
+function SearchIdea({ loading, expert, settings, details, contentFilter, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
 
@@ -167,9 +136,9 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
 
   return (
     <>
-      {!expert && (
+      {!expert && contentFilter && (
         <div>
-          <FilterComponent filter={appliedFilters} contestFilter={contestsIdFilter} setFilter={handleFilterChange} settings={settings} />
+          <FilterComponent contentFilter={contentFilter} filter={appliedFilters} contestFilter={contestsIdFilter} setFilter={handleFilterChange} settings={settings} />
         </div>
       )}
       <div>
@@ -219,13 +188,11 @@ function SearchIdea({ loading, expert, settings, details, handleFilterChange, ha
           </div>
         </div>
         <Collapse in={openMap}>
-          {
-            filteredIdeas && (
-              <div className="my-6">
-              <Mapa ideas={filteredIdeas}/>
+          {filteredIdeas && (
+            <div className="my-6">
+              <Mapa ideas={filteredIdeas} />
             </div>
-            )
-          }
+          )}
         </Collapse>
         {loading && <>Cargando...</>}
         {!loading && filteredIdeas && filteredIdeas.length > 0 ? (

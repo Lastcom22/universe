@@ -1,7 +1,6 @@
 import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
-import RoomCard from '@/components/ui-component/RoomCard';
-import type { RoomProps } from './ViewRoom';
+import RoomCard, { type RoomPropsCard } from '@/components/ui-component/RoomCard';
 import Pagination from '@/components/ui-component/Pagination';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
@@ -30,8 +29,6 @@ const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeC
   const [filter, setFilter] = useState<RoomAccess>();
   const [open, setOpen] = useState(false);
 
-  const { data: invitationsListData } = api.invitationRooms.getALL.useQuery({});
-
   const filterOptions = [
     { value: RoomAccess.DIRECT, text: t('optonsRoomAccess.direct') },
     { value: RoomAccess.INVITATION, text: t('optonsRoomAccess.invitation') },
@@ -47,7 +44,6 @@ const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeC
   });
 
   const [rooms, totalRooms] = isLoading ? [[], 0] : roomsData ?? [[], 0];
-  const [invitationList] = isLoading ? [[], 0] : invitationsListData ?? [[], 0];
 
   if (isLoading) {
     return <Loader />;
@@ -99,9 +95,8 @@ const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeC
         </div>
         <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2">
           {rooms.map((room) => {
-            const invitationsOfRoom = invitationList?.filter((invitation) => invitation.roomId === room.id);
             return (
-              <RoomCard key={`room-${room.id}`} room={room as RoomProps} invitations={invitationsOfRoom} getLanguageId={getLanguageId} />
+              <RoomCard key={`room-${room.id}`} room={room as RoomPropsCard} getLanguageId={getLanguageId} />
             );
           })}
         </div>

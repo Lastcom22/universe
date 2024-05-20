@@ -17,8 +17,6 @@ import FormatIdeasDate from '@/utils/diffDateLifeCycleGroup/diffeDateIdeas';
 const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.FunnelInnovation');
 
-  console.log(rawDateStar, rawDateEnd)
-
   const { data: historyStatus, isLoading: isLoadingHistoryStatus } = api.lifeCycleHistoric.getAllAnalyticsRange.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd

@@ -9,7 +9,7 @@ async function sendAllNotifications() {
   const now = new Date();
   return prisma.$transaction(async (tx) => {
     const notifications = await tx.notificationUser.findMany({
-      where: { AND: [{ sent: false }, { sendingDate: { lte: now } }] },
+      where: { AND: [{ sent: false }, { sendingDate: { lte: now } }, {notification: {active: true}}] },
       include: { user: true },
       take: 50,
     });
