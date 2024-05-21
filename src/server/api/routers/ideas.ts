@@ -1426,19 +1426,17 @@ export const ideasRouter = createTRPCRouter({
               objectId: ideaCreated.id,
               icon: ideaCreated.status.image ?? ''
             });
-
-            //extrafield
-
-            await tx.valueExtraField.createMany({
-              data: listExtraFields.map((data) => {
-                return {
-                  ideaExtraFieldId: data.ideaExtraFieldId,
-                  ideaId: ideaCreated.id,
-                  value: data.value
-                };
-              })
-            });
           }
+          //extrafield
+          await tx.valueExtraField.createMany({
+            data: listExtraFields.map((data) => {
+              return {
+                ideaExtraFieldId: data.ideaExtraFieldId,
+                ideaId: ideaCreated.id,
+                value: data.value
+              };
+            })
+          });
 
           return ideaCreated;
         },
