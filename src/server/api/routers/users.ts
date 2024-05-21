@@ -671,7 +671,6 @@ export const usersRouter = createTRPCRouter({
         });
       });
     }
-
     return result;
   }),
   getUsersWithIdeas: publicProcedure.query(async ({ ctx }) => {
