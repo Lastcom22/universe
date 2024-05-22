@@ -17,6 +17,7 @@ type LoginProps = {
   setting: EdgeConfig;
   user?: User;
   error?: string;
+  skip_sso?: boolean;
 };
 
 const LoginComponent = lazy(() => import('@/components/authentication/login'));
@@ -24,15 +25,15 @@ const LoginRtve = lazy(() => import('@/components/authentication/login/loginRtve
 const LoginSantalucia = lazy(() => import('@/components/authentication/login/loginSantalucia'));
 const LoginDoleo = lazy(() => import('@/components/authentication/login/loginDeoleo'));
 const LoginHackiaAndRepsol = lazy(() => import('@/components/authentication/login/loginHackiaAndRepsol'));
-const LoginUC3M = lazy(()=> import('@/components/authentication/login/loginUC3M'))
+const LoginUC3M = lazy(() => import('@/components/authentication/login/loginUC3M'));
 
 const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
 
-const Login = ({ providers, setting, user, error }: LoginProps) => {
+const Login = ({ providers, setting, user, error, skip_sso }: LoginProps) => {
+  if (client === 'universe-rtve' && !skip_sso) {
+    return <LoginRtve error={error} setting={setting} user={user} />;
+  }
   switch (client) {
-    case 'universe-rtve': {
-      return <LoginRtve error={error} setting={setting} user={user} />;
-    }
     case 'universe_santalucia': {
       return <LoginSantalucia settings={setting.login} providers={providers} />;
     }
@@ -44,7 +45,7 @@ const Login = ({ providers, setting, user, error }: LoginProps) => {
       return <LoginHackiaAndRepsol providers={providers} setting={setting.login} />;
     }
     case 'universe_uc3m': {
-      return <LoginUC3M settings={setting.login} providers={providers} />
+      return <LoginUC3M settings={setting.login} providers={providers} />;
     }
     default:
       return <LoginComponent providers={providers} settings={setting.login} />;
@@ -68,7 +69,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const skip_sso = context.query.skip_sso === 'true';
   const userSession = await getServerAuthSession(context);
 
-
   if (tokenHash && client === 'universe-rtve' && !userSession) {
     try {
       const { user, error } = await getTokenProps(tokenHash);
@@ -91,7 +91,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   }
 
-  if(client === 'universe_uc3m' && !skip_sso && !userSession){
+  if (client === 'universe_uc3m' && !skip_sso && !userSession) {
     return {
       redirect: {
         permanent: false,
@@ -104,7 +104,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       providers,
-      setting
+      setting,
+      skip_sso: skip_sso ? true : false
     }
   };
 }
