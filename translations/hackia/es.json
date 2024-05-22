@@ -401,7 +401,7 @@
         "addReportType": "Añadir Abuse Report Type",
         "CreateReportType": {
           "flashMessage": {
-            "title": "No puede ser actualizado. ¡Por favor revise todos los campos requeridos!"
+            "title": "¡Por favor revise todos los campos requeridos!"
           },
           "AddAbuseReportType": "Añadir Abuse Report Type",
           "TypeName": "Tipo de Nombre",
@@ -413,6 +413,18 @@
         }
       },
       "Sacks": {
+        "details":"Detalles",
+        "description": "Descripción",
+        "createArt": "Fecha de creación",
+        "updateArt": "Fecha de modificación",
+        "view": "Ver",
+        "update": "Actualizar",
+        "delete": "Eliminar",
+        "votes": "Votos",
+        "comments": "Comentarios",
+        "visible": "Visibles",
+        "edit": "Editar",
+        "searchSimilar": "Buscar similar",
         "fieldId": "ID",
         "fieldTranslations": "Traducciones",
         "fieldName": "Nombre",
@@ -423,7 +435,10 @@
         "fieldAction": "Acciones",
         "addSacks": "Añadir Sacos",
         "createSacks": {
-          "newBag": "New Saco",
+          "flashMessage": {
+            "title": "¡Por favor revise todos los campos requeridos!"
+          },
+          "newBag": "Nuevo Saco",
           "name": "Nombre",
           "placeholderName": "Escriba un nombre para el nuevo saco",
           "description": "Descripción del parámetro adicional",
@@ -444,7 +459,9 @@
           "HideIdeasInSimilar": "Ocultar ideas en búsquedas similares",
           "BagGroup": "Grupo de sacos",
           "Delete": "Eliminar",
-          "Create": "Crear Saco"
+          "cancel": "Cancelar",
+          "Create": "Crear Saco",
+          "update":"Guardar"
         }
       },
       "CSV": {
@@ -453,36 +470,6 @@
         "NewMechanism": "¿Nuevo mecanismo?",
         "fieldAction": "Acciones",
         "download": "Descargar"
-      },
-      "groupOfBags": {
-        "fieldId": "ID",
-        "fieldTranslations": "Traducciones",
-        "fieldName": "Nombre",
-        "bags": "Sacos",
-        "problems": "Disponible en los problemas",
-        "contest": "Disponible en los concursos",
-        "outOfContest": "fuera de concurso",
-        "position": "Posición",
-        "fieldAction": "Acciones",
-        "addGroupBags": "Añadir Grupo de Sacos",
-        "create": {
-          "newGroupBag": "Añadir Grupo de sacos",
-          "name": "Nombre",
-          "placeholderName": "Escriba un nombre para el grupo de saco",
-          "disProblem": "Disponible en los problemas",
-          "selectProblem": "Seleccione un reto",
-          "delete": "Eliminar",
-          "adProblem": "Añadir reto",
-          "availableOutOfContest": "Disponible fuera de los concursos",
-          "AvailableInContests": "Disponible en los concursos",
-          "addContest": "Añadir Concurso",
-          "selectContest": "Selecciona un concurso",
-          "MinimumNumberOfSelections": "Número mínimo de selecciones",
-          "MaximumNumberOfSelections": "Número máximo de selecciones",
-          "position": "Posición",
-          "save": "Guardar cambios",
-          "cancel": "Cancelar"
-        }
       },
       "CreateQuestionnaire": {
         "NewQuestionsComponent": "Añadir un nuevo cuestionario de evaluaciones",

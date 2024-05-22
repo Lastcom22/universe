@@ -93,12 +93,6 @@ const pages: NavItemType = {
       type: 'collapse',
       children: [
         {
-          id: 'Gbags',
-          title: 'Group of bags',
-          type: 'item',
-          url: '/admin/config/groupOfBags'
-        },
-        {
           id: 'bags',
           title: 'Bags',
           type: 'item',

@@ -5,12 +5,12 @@ import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
-import CreateSacks from '@/components/admin/bags/CreateSacks';
+import CreateBag from '@/components/admin/bags/CreateBag';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 
 function Page() {
-  return <CreateSacks />;
+  return <CreateBag />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

@@ -679,6 +679,18 @@
       }
     },
     "Sacks": {
+      "details":"Details",
+      "description": "Description",
+      "createArt":"Creation Date",
+      "updateArt":"Modification Date",
+      "view":"View",
+      "update":"Update",
+      "delete":"Delete",
+      "votes": "Votes",
+      "comments":"Comments",
+      "visible": "Visibles",
+      "edit":"Edit",
+      "searchSimilar": "In search similar",
       "fieldId": "Id",
       "fieldTranslations": "Translations",
       "fieldName": "Name",
@@ -689,6 +701,9 @@
       "fieldAction": "Actions",
       "addSacks": "add Bag",
       "createSacks": {
+        "flashMessage": {
+          "title": "Please review all required fields"
+        },
         "newBag": "New Bag",
         "name": "Name",
         "placeholderName": "Enter a name for the new bag",
@@ -710,7 +725,9 @@
         "HideIdeasInSimilar": "Hide ideas in similar searches",
         "BagGroup": "Bag group",
         "Delete": "Delete",
-        "Create": "Create Bag"
+        "cancel": "Cancel",
+        "Create": "Create Bag",
+        "update":"Save"
       }
     },
     "CSV": {
@@ -719,36 +736,6 @@
       "NewMechanism": "New Mechanism?",
       "fieldAction": "Actions",
       "download": "Download"
-    },
-    "groupOfBags": {
-      "fieldId": "ID",
-      "fieldTranslations": "Translations",
-      "fieldName": "Name",
-      "bags": "Bags",
-      "problems": "Available in Problems",
-      "contest": "Available in Contests",
-      "outOfContest": "Out of Contest",
-      "position": "Position",
-      "fieldAction": "Actions",
-      "addGroupBags": "Add Bag Group",
-      "create": {
-        "newGroupBag": "Add Bag Group",
-        "name": "Name",
-        "placeholderName": "Enter a name for the bag group",
-        "disProblem": "Available in Problems",
-        "selectProblem": "Select a challenge",
-        "delete": "Delete",
-        "adProblem": "Add Challenge",
-        "availableOutOfContest": "Available out of contests",
-        "AvailableInContests": "Available in contests",
-        "addContest": "Add Contest",
-        "selectContest": "Select a contest",
-        "MinimumNumberOfSelections": "Minimum number of selections",
-        "MaximumNumberOfSelections": "Maximum number of selections",
-        "position": "Position",
-        "save": "Save Changes",
-        "cancel": "Cancel"
-      }
     },
     "CreateQuestionnaire": {
       "NewQuestionsComponent": "Add a new evaluation questionnaire",
