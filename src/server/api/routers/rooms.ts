@@ -5,8 +5,7 @@ import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 
 export const roomRouter = createTRPCRouter({
-  getAllMass: protectedProcedure.query(({ctx})=> {
-
+  getAllMass: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.room.findMany({
       where: {
         active: true
@@ -15,8 +14,8 @@ export const roomRouter = createTRPCRouter({
         id: true,
         roomInfo: true
       }
-    })
-}),
+    });
+  }),
   getAll: protectedProcedure
     .input(
       z.object({
@@ -33,13 +32,14 @@ export const roomRouter = createTRPCRouter({
           skip: input.skip ?? 0,
           include: {
             roomInfo: true,
-            ideas: {
-              where: {
-                active: true,
-                state: 'PUBLISHED'
-              },
+            _count: {
               select: {
-                id: true
+                ideas: {
+                  where: {
+                    active: true,
+                    state: 'PUBLISHED'
+                  }
+                }
               }
             },
             roomInvitations: {
@@ -237,18 +237,48 @@ export const roomRouter = createTRPCRouter({
     }),
 
   get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
-    return ctx.prisma.room.findUniqueOrThrow({
+    return ctx.prisma.room.findFirstOrThrow({
       where: {
-        id: input.id
+        id: input.id,
+        OR: [
+          {
+            users: {
+              some: {
+                id: ctx.session.user.id
+              }
+            }
+          },
+          {
+            access: 'DIRECT'
+          }
+        ]
       },
       include: {
         categories: true,
         roomInfo: true,
+        _count: {
+          select: {
+            users: true,
+            ideas: {
+              where: {
+                active: true,
+                state: 'PUBLISHED'
+              }
+            }
+          }
+        },
         ideas: {
           where: {
             active: true,
             state: 'PUBLISHED',
-            OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
+            AND: [
+              {
+                OR: [{ bagId: null }, { bag: { ideavisible: true } }]
+              },
+              {
+                OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
+              }
+            ]
           },
           include: {
             attachments: true,
@@ -258,6 +288,7 @@ export const roomRouter = createTRPCRouter({
                 details: true
               }
             },
+            bag: true,
             comments: true,
             category: true,
             status: true,
@@ -286,6 +317,10 @@ export const roomRouter = createTRPCRouter({
           }
         },
         users: {
+          take: 3,
+          orderBy: {
+            createdAt: 'desc'
+          },
           include: {
             ideas: {
               where: {

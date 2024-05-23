@@ -15,6 +15,7 @@ import ModalsMassActionsCategory from './ModalIdeas/ActionsMassCategory';
 import ModalsMassActionsRooms from './ModalIdeas/ActionsMassRooms';
 import ModalsMassActionsTags from './ModalIdeas/ActionsMassTags';
 import ModalsMassActionsContest from './ModalIdeas/ActionMassContest';
+import ModalsMassActionsBag from './ModalIdeas/ActionMassBag';
 
 function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & WithNotificationProps) {
   const t = useTranslations(`AdminIdeas.modalMass`);
@@ -43,6 +44,9 @@ function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & 
   const [openContest, setOpenContest] = React.useState(false);
   const [openDelContest, setOpenDelContest] = React.useState(false);
 
+  const [openBag, setOpenBag] = React.useState(false);
+  const [openDelBag, setOpenDelBag] = React.useState(false);
+
   const [openDeleteIdea, setOpenDeleteIdeas] = React.useState(false);
 
   const HandelDeleteIdea = () => {
@@ -69,6 +73,11 @@ function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & 
     setOpenDelContest(action);
   };
 
+  const handelmenuBag = (action: boolean) => {
+    setOpenBag(true);
+    setOpenDelBag(action);
+  };
+
   return (
     <React.Fragment>
       <Button variant="text" disabled={idsSelect.length <= 0} ref={anchorEl} onClick={handleClick} endIcon={<ArrowDropDownIcon />}>
@@ -90,6 +99,8 @@ function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & 
         <MenuItem onClick={() => handelmenuTags(true)}>{t('menuExpTag')}</MenuItem>
         <MenuItem onClick={() => handelmenuContest(false)}>{t('menuContest')}</MenuItem>
         <MenuItem onClick={() => handelmenuContest(true)}>{t('menuExpContest')}</MenuItem>
+        <MenuItem onClick={() => handelmenuBag(false)}>{t('AddBags')}</MenuItem>
+        <MenuItem onClick={() => handelmenuBag(true)}>{t('DelBag')}</MenuItem>
         <MenuItem onClick={() => setOpenDeleteIdeas(true)}>{t('delete')}</MenuItem>
       </Menu>
 
@@ -130,6 +141,15 @@ function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & 
           openContest={openContest}
           openDelContest={openDelContest}
           setOpenContest={() => setOpenContest(false)}
+        />
+      )}
+
+      {(openBag || openDelBag) && (
+        <ModalsMassActionsBag
+          idsSelect={idsSelect}
+          openBag={openBag}
+          openDelBag={openDelBag}
+          setOpenBag={() => setOpenBag(false)}
         />
       )}
 

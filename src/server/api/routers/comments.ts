@@ -7,7 +7,7 @@ import createNotification from '@/utils/notifications/createNotifications';
 import { env } from '@/env.mjs';
 
 export const commentRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(async({ ctx }) => {
+  getAll: protectedProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.comment.findMany({
       where: {
@@ -19,16 +19,16 @@ export const commentRouter = createTRPCRouter({
       }
     });
 
-    if (isUc3m){
-      result.forEach((comm)=> {
+    if (isUc3m) {
+      result.forEach((comm) => {
         comm.user.name = null;
         comm.user.email = null;
-      })
+      });
     }
     return result;
   }),
 
-  getAllCommentsExpert: protectedProcedure.query(async({ ctx }) => {
+  getAllCommentsExpert: protectedProcedure.query(async ({ ctx }) => {
     const userIdSession = ctx.session.user.id;
 
     const userSession = await ctx.prisma.user.findUnique({
@@ -39,9 +39,9 @@ export const commentRouter = createTRPCRouter({
         categories: true,
         contests: true
       }
-    })
+    });
 
-    if(!userSession) return;
+    if (!userSession) return;
 
     const result = await ctx.prisma.comment.findMany({
       where: {
@@ -49,36 +49,36 @@ export const commentRouter = createTRPCRouter({
         isContribution: false,
         idea: {
           active: true,
-            state: 'PUBLISHED',
-            OR: [
-              {
-                AND: [
-                  {
-                    ideaToContest: {
-                      none: {}
-                    },
-                    categoryId: {
-                      in: userSession.categories.map(category => category.id)
-                    }
+          state: 'PUBLISHED',
+          OR: [
+            {
+              AND: [
+                {
+                  ideaToContest: {
+                    none: {}
+                  },
+                  categoryId: {
+                    in: userSession.categories.map((category) => category.id)
                   }
-                ]
-              },
-              {
-                ideaToContest: {
-                  some: {
-                    contest: {
-                      id: {
-                        in: userSession.contests.map(contest => contest.id)
-                      }
+                }
+              ]
+            },
+            {
+              ideaToContest: {
+                some: {
+                  contest: {
+                    id: {
+                      in: userSession.contests.map((contest) => contest.id)
                     }
                   }
                 }
               }
-            ]
+            }
+          ]
         }
       },
       include: {
-        idea: true,
+        idea: true
       }
     });
     return result;
@@ -166,6 +166,7 @@ export const commentRouter = createTRPCRouter({
           where: {
             ideaId: input.ideaId,
             active: true,
+            type: 'IDEA',
             isContribution: false
           },
           orderBy: {
@@ -206,7 +207,7 @@ export const commentRouter = createTRPCRouter({
 
       return result;
     }),
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(async({ ctx, input }) => {
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.comment.findUniqueOrThrow({
       where: {
@@ -216,9 +217,9 @@ export const commentRouter = createTRPCRouter({
         idea: {
           include: {
             ideaToContest: {
-             include: {
-              contest: true
-             }
+              include: {
+                contest: true
+              }
             },
             attachments: true,
             status: true,
@@ -231,13 +232,13 @@ export const commentRouter = createTRPCRouter({
       }
     });
 
-    if(isUc3m) {
+    if (isUc3m) {
       result.user.name = null;
       result.user.email = null;
-      result.idea.authors.forEach((au)=> {
+      result.idea.authors.forEach((au) => {
         au.name = null;
         au.email = null;
-      })
+      });
     }
 
     return result;
@@ -282,8 +283,22 @@ export const commentRouter = createTRPCRouter({
         const idea = await tx.idea.findUniqueOrThrow({
           where: {
             id: ideaId
+          },
+          include: {
+            status: {
+              select: {
+                comment: true
+              }
+            },
+            bag: {
+              select: {
+                blockComments: true
+              }
+            }
           }
         });
+
+        if ((!idea.status.comment || idea.bag?.blockComments) && type === 'IDEA') return;
 
         const comment = await tx.comment.create({
           data: {

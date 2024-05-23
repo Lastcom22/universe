@@ -13,7 +13,7 @@ const zDatesFilter = {
       gte: z.date().optional()
     })
     .optional(),
-    id: z.string().optional(),
+  id: z.string().optional(),
   endDate: z
     .object({
       lte: z.date().optional(),
@@ -23,8 +23,7 @@ const zDatesFilter = {
 };
 
 export const contestRouter = createTRPCRouter({
-  getAllMass: protectedProcedure.query(({ctx})=> {
-
+  getAllMass: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.contest.findMany({
       where: {
         active: true
@@ -33,8 +32,7 @@ export const contestRouter = createTRPCRouter({
         id: true,
         contestInfo: true
       }
-    })
-
+    });
   }),
   getAll: publicProcedure
     .input(
@@ -119,14 +117,37 @@ export const contestRouter = createTRPCRouter({
       include: {
         contestInfo: true,
         ideas: {
+          take: 100,
           where: {
             idea: {
               active: true,
               state: 'PUBLISHED'
             },
-            OR: [
-              { idea: { status: { hideIdeas: false } } },
-              ...(ctx.session ? [{ idea: { authors: { some: { id: ctx.session?.user.id } } } }] : []) // Condición para el autor
+            AND: [
+              {
+                OR: [
+                  { idea: { status: { hideIdeas: false } } },
+                  ...(ctx.session ? [{ idea: { authors: { some: { id: ctx.session?.user.id } } } }] : []) // Condición para el autor
+                ]
+              },
+              {
+                OR: [{ idea: { bagId: null } }, { idea: { bag: { ideavisible: true } } }]
+              },
+              {
+                OR: [
+                  {
+                    contest: { privateIdeation: false }
+                  },
+                  {
+                    idea: {
+                      OR: [
+                        { ideaToContest: { some: { contest: { users: { some: { id: ctx.session?.user.id } } } } } },
+                        { authors: { some: { id: ctx.session?.user.id } } }
+                      ]
+                    }
+                  }
+                ]
+              }
             ]
           },
           include: {
@@ -134,6 +155,7 @@ export const contestRouter = createTRPCRouter({
               include: {
                 attachments: true,
                 authors: true,
+                bag: true,
                 createdBy: true,
                 comments: true,
                 category: true,
@@ -173,11 +195,31 @@ export const contestRouter = createTRPCRouter({
       }
     });
 
+    const ideas = await ctx.prisma.idea.aggregate({
+      where: {
+        ideaToContest: {
+          some: {
+            contestId: input.id
+          }
+        },
+        active: true,
+        state: 'PUBLISHED'
+      },
+      _count: {
+        _all: true
+      },
+      _sum: {
+        totalViews: true,
+        totalComments: true,
+        totalVotes: true
+      }
+    });
+
     if (!ctx.session) {
       if (dataContest.privateIdeation) {
         return {
           ...dataContest,
-          totalIdeasToContest: dataContest.ideas.length,
+          counts: ideas,
           ideas: []
         };
       }
@@ -198,47 +240,10 @@ export const contestRouter = createTRPCRouter({
       });
     }
 
-    const countIdeas = await ctx.prisma.contest.findFirstOrThrow({
-      where: {
-        id: input.id
-      },
-      include: {
-        ideas: {
-          where: {
-            idea: {
-              active: true
-            }
-          }
-        }
-      }
-    });
-
-    const userData = await ctx.prisma.user.findFirstOrThrow({
-      where: {
-        id: ctx.session?.user.id
-      },
-      include: {
-        contests: true
-      }
-    });
-
-    const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
-
-    const dataContestFiltered = {
+    return {
       ...dataContest,
-      totalIdeasToContest: countIdeas.ideas.length,
-      ideas: dataContest.ideas.filter(
-        (idea) =>
-          userData.contests.some((contUs) => idea.contestId === contUs.id) ||
-          idea.idea.authors.some((aut) => aut.id === ctx.session?.user.id)
-      )
+      counts: ideas
     };
-    const totalIdeasToContest = {
-      ...dataContest,
-      totalIdeasToContest: countIdeas.ideas.length
-    };
-
-    return dataContest.privateIdeation && !userAdmin ? dataContestFiltered : totalIdeasToContest;
   }),
 
   getContestAnalytics: protectedProcedure

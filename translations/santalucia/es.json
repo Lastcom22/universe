@@ -1091,6 +1091,7 @@
         "timeFuture": "En {time} {range}"
       },
       "ErrorCommentState": "Esta iddea no puede ser comentada en este momento debido a su estado.",
+      "ErrorCommentBag": "Esta idea no puede ser comentada por el saco al que pertenece",
       "comment-delete-button": "Borrar",
       "comment-delete-message": "¿Estás seguro que quieres eliminar el comentario?",
       "comment-info-additional": "Si crees que puedes aportar contenido relevante que aumente el valor de la iddea, prueba a enviar una contribución.",
@@ -2043,6 +2044,7 @@
         "descripCreate": "La iddea fue creada y se asignó el estado"
       },
       "grid": {
+        "bag": "Saco",
         "title": "Título",
         "NameUser": "Nombre",
         "lastname": "Apellido",
@@ -2249,6 +2251,9 @@
       "comments":"Comentarios",
       "voted":"Votos",
       "modalMass": {
+        "AddBags": "Añadir a sacos",
+        "DelBag": "Extraer de sacos",
+        "bags": "Sacos",
         "btn": "Acciones en masa",
         "menuStatus": "Cambiar de estado",
         "menuCategory": "Cambiar de categoría",

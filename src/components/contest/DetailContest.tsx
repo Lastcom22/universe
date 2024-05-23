@@ -10,9 +10,20 @@ import { type IdeaView } from '@/components/ui-component/Idea';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type EdgeConfig } from '@/types/edge_config';
 
+type counts = {
+  _count: {
+    _all: number | null
+  };
+  _sum: {
+    totalComments: number | null
+    totalViews: number | null
+    totalVotes: number | null
+  }
+}
+
 export type ContestProps = Contest & {
   contestInfo: ContestToLanguage[];
-  totalIdeasToContest?: number;
+  counts?: counts;
   ideas: (IdeaToContest & {
     idea: IdeaView;
   })[];
@@ -34,6 +45,8 @@ const DetailContest = ({setting, getLanguageId }: {setting: EdgeConfig} & WithLa
   if (!contestData) {
     return null;
   }
+
+  console.log(contestData)
 
   return (
     <div className="flex w-full max-w-6xl flex-col">

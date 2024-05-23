@@ -20,7 +20,8 @@ import type {
   Contest,
   ContestToLanguage,
   UserDetails,
-  Cities
+  Cities,
+  Bag
 } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
@@ -52,6 +53,7 @@ export type IdeaView = Idea & {
   category: Category;
   attachments?: AttachmentIdea[];
   status?: LifeCycle;
+  bag?: Bag | null;
   comments?: Comment[];
   AbuseReport?: (AbuseReport & { Complaints: Complaints[] })[];
   tags?: IdeaTag[];
@@ -253,7 +255,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 </div>
               )}
 
-              {idea.status?.vote && user && voteAllow && (
+              {idea.status?.vote && user && voteAllow && !idea.bag?.blockVotes && (
                 <div className="flex- none flex items-center border-l align-middle">
                   <Tooltip title={voted ? t('vote') : t('voted')}>
                     <ButtonCircle
@@ -366,7 +368,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               </div>
             )}
 
-            {idea.status?.vote && user && voteAllow && (
+            {idea.status?.vote && user && voteAllow && !idea.bag?.blockVotes && (
               <div className="flex items-center border-l border-l-neutral-300 align-middle ">
                 <Tooltip title={voted ? t('voted') : t('vote')}>
                   <div>

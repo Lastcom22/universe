@@ -1100,6 +1100,7 @@
         "timeFuture": "in {time} {range}"
       },
       "ErrorCommentState": "This contribution cannot be commented on at this time due to its status.",
+      "ErrorCommentBag": "This idea cannot be commented on by the bag it belongs to",
       "comment-delete-button": "Delete",
       "comment-delete-message": "Are you sure you want to delete the comment?",
       "comment-info-additional": "If you think you can contribute relevant content that increases the value of the contribution, try sending a contribution.",
@@ -2063,6 +2064,7 @@
         "descripCreate": "The contribution was created and the status was assigned"
       },
       "grid": {
+        "bag": "Bag",
         "title": "Title",
         "NameUser": "Name",
         "lastname":"Last Name",
@@ -2278,6 +2280,9 @@
       "comments":"Comments",
       "voted":"Vote",
       "modalMass": {
+        "AddBags": "Add a Bags",
+        "DelBag": "Remove from Bags",
+        "bags": "Bags",
         "btn": "Mass Actions",
         "menuStatus": "Change Status",
         "menuCategory": "Change Category",

@@ -13,7 +13,7 @@ const IdeaInfoContributor = ({ idea, settings }: { idea: IdeaView; settings: Edg
       <p className="p-2 text-base">{t('users')}</p>
       <div className="flex flex-wrap p-2">
         {idea.contributor?.map((user, i) => {
-           const imageUser = user.details?.image ?? user.image;
+          const imageUser = user.details?.image ?? user.image;
           return (
             <>
               <div key={`contributor-${i}`} className="flex flex-row hover:shadow-md max-sm:flex-wrap">
@@ -22,7 +22,12 @@ const IdeaInfoContributor = ({ idea, settings }: { idea: IdeaView; settings: Edg
                     className="m-1
                 rounded-full bg-primary text-center text-white "
                   >
-                    <NameWithInitial onlyInitial={true} name={NameUser(user, settings)} image={imageUser} classSize={`${!imageUser ? 'px-3 py-2': ''} h-10 w-10`} />
+                    <NameWithInitial
+                      onlyInitial={true}
+                      name={NameUser(user, settings)}
+                      image={imageUser}
+                      classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`}
+                    />
                   </div>
                 </Link>
               </div>

@@ -20,6 +20,10 @@ import { type EdgeConfig } from '@/types/edge_config';
 
 export type RoomProps = Room & {
   ideas: IdeaView[];
+  _count?: {
+    ideas: number | null
+    users: number | null
+  };
   users: (User & {details?: UserDetails | null})[];
   contest: (Contest & { contestInfo: ContestToLanguage[] })[];
   roomInfo: RoomToLanguage[];
@@ -49,7 +53,7 @@ const ViewRoom = ({ settings, toggleToast, getLanguageId, checkPermission }: {se
   }
   if (!roomData) {
     toggleToast('error_getting_room');
-    return null;
+    return <NotAuthorized />;
   }
 
   const canAccessRoom = () => {

@@ -114,6 +114,30 @@ export const bagsRouter = createTRPCRouter({
         }
       });
     }),
+  actionMass: protectedProcedure
+    .input(
+      z.object({
+        idBag: z.string(),
+        idIdeas: z.array(z.string()),
+        deleteBag: z.boolean()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      const { idBag, idIdeas, deleteBag } = input;
+
+      return ctx.prisma.$transaction(async (tx) => {
+        const updateData = deleteBag ? { bagId: null } : { bagId: idBag };
+
+        await tx.idea.updateMany({
+          where: {
+            id: {
+              in: idIdeas
+            }
+          },
+          data: updateData
+        });
+      });
+    }),
   delete: protectedProcedure
     .input(z.string())
     .mutation(({ ctx, input }) => ctx.prisma.bag.update({ where: { id: input }, data: { active: false } }))

@@ -32,6 +32,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       authors: true,
       createdBy: true,
+      bag: {
+        select: {
+          id: true,
+          blockEdit: true
+        }
+      },
       category: true,
       status: true,
       comments: true,
@@ -61,7 +67,10 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   }
 
   const accessAllowed = ideaDb.authors.some((aut) => aut.id === userSession?.user.id);
-  if(!accessAllowed){
+  const statusEdit = ideaDb.status.edit;
+  const bagEdit = ideaDb.bag?.blockEdit;
+
+  if(!accessAllowed || !statusEdit || bagEdit){
     return {
       redirect: {
         permanent: false,

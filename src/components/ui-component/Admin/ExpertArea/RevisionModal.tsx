@@ -8,6 +8,8 @@ import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import type {
   AttachmentIdea,
+  Bag,
+  BagToLanguage,
   Category,
   CategoryHistoric,
   Cities,
@@ -54,8 +56,12 @@ export type FullField = ExpertFormField & {
 };
 export type FullIdea = Idea & {
   category: Category;
+  bag?: (Bag & { bagInfo?: BagToLanguage[] }) | null;
   comments: Array<Comment & { user: User }>;
-  createdBy: User & { details?: (UserDetails & { cities?: Cities & { Countries?: Countries } | null }) | null; valueExtraFields?: ValueExtraField[] };
+  createdBy: User & {
+    details?: (UserDetails & { cities?: (Cities & { Countries?: Countries }) | null }) | null;
+    valueExtraFields?: ValueExtraField[];
+  };
   ideaToContest?: (IdeaToContest & { contest: Contest & { contestInfo: (ContestToLanguage & { language: Language })[] } })[];
   status: LifeCycle;
   Room?: Room & { roomInfo: (RoomToLanguage & { language: Language })[] };

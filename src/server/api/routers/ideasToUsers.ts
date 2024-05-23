@@ -14,7 +14,7 @@ export const ideaToUserRouter = createTRPCRouter({
       }
     });
   }),
-  get: protectedProcedure.input(z.object({ userId: z.string(), ideaId: z.string() })).query(async({ ctx, input }) => {
+  get: protectedProcedure.input(z.object({ userId: z.string(), ideaId: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.ideaToUser.findUnique({
       where: {
@@ -29,13 +29,12 @@ export const ideaToUserRouter = createTRPCRouter({
       }
     });
 
-    if(isUc3m && result) {
+    if (isUc3m && result) {
       result.user.name = null;
       result.user.email = null;
     }
 
     return result;
-
   }),
   addVote: protectedProcedure
     .input(
@@ -53,9 +52,20 @@ export const ideaToUserRouter = createTRPCRouter({
             id
           },
           include: {
-            authors: true
+            authors: true,
+            status: {
+              select: {
+                vote: true
+              }
+            },
+            bag: {
+              select: {
+                blockVotes: true
+              }
+            }
           }
         });
+        if (!idea.status.vote || idea.bag?.blockVotes) return;
         await tx.ideaToUser.upsert({
           create: {
             userId: userId,

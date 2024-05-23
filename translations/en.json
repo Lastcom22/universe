@@ -1096,6 +1096,7 @@
       "timeFuture": "in {time} {range}"
     },
     "ErrorCommentState": "This idea cannot be commented on at this time due to its status.",
+    "ErrorCommentBag": "This idea cannot be commented on by the bag it belongs to",
     "comment-delete-button": "Delete",
     "comment-delete-message": "Are you sure you want to delete the comment?",
     "comment-info-additional": "If you think you can contribute relevant content that increases the value of the idea, try sending a contribution.",
@@ -2047,6 +2048,7 @@
     },
     "grid": {
       "title": "Title",
+      "bag": "Bag",
       "NameUser": "Name",
       "lastname":"Last Name",
       "country": "Country",
@@ -2262,6 +2264,9 @@
       "menuStatus": "Change Status",
       "menuCategory": "Change Category",
       "menuRoom": "Add to Room",
+      "AddBags": "Add a Bags",
+      "DelBag": "Remove from Bags",
+      "bags": "Bags",
       "menuExpRoom": "Extract from Room",
       "menuTag": "Add Tag",
       "menuExpTag": "Remove Tag",
