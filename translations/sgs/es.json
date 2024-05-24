@@ -535,6 +535,7 @@
       "openMap": "Ver mapa de ideas",
       "closeMap": "Cerrar Mapa de ideas",
       "filters": {
+        "bags": "Sacos",
         "others": "otros",
         "language": "por Idioma",
         "Category": "por división",
@@ -857,6 +858,7 @@
       "InnovationActivity": {
         "users":"Usuarios",
         "rest": "Resto",
+        "bag":"Sacos",
         "thereAreNoUsers": "No hay usuarios en este ranking para el periodo seleccionado",
         "IdeasOutActivity": "Ideas fuera de otras actividades de innovación",
         "totalUserAndActive": "% de los usuarios en la sala",

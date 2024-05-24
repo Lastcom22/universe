@@ -350,11 +350,6 @@ export const contestRouter = createTRPCRouter({
         },
         select: {
           id: true,
-          ideas: {
-            select: {
-              ideaId: true
-            }
-          },
           contestInfo: {
             select: {
               languageId: true,

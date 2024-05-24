@@ -88,18 +88,17 @@ export const roomRouter = createTRPCRouter({
       return ctx.prisma.room.findMany({
         where: {
           active: true,
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
+          ideas: {
+            some: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
           }
         },
         select: {
           id: true,
-          ideas: {
-            select: {
-              id: true
-            }
-          },
           roomInfo: {
             select: {
               languageId: true,

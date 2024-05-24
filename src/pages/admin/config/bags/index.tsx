@@ -67,11 +67,48 @@ const ConfigSacks = () => {
         return name;
       }
     },
-    { field: 'ideavisible', type: 'boolean', headerName: t('visible'), width: 60 },
-    { field: 'blockVotes', type: 'boolean', headerName: t('votes'), width: 60 },
-    { field: 'blockComments', type: 'boolean', headerName: t('comments'), width: 60 },
-    { field: 'blockEdit', type: 'boolean', headerName: t('edit'), width: 60 },
-    { field: 'hideIdeasInSearchSimilar', type: 'boolean', headerName: t('searchSimilar'), width: 60 },
+    {
+      field: 'ideavisible',
+      type: 'boolean',
+      headerName: t('visible'),
+      width: 60
+    },
+    {
+      field: 'blockVotes',
+      type: 'boolean',
+      headerName: t('votes'),
+      width: 60,
+      valueGetter(params) {
+        return !params.value;
+      }
+    },
+    {
+      field: 'blockComments',
+      type: 'boolean',
+      headerName: t('comments'),
+      width: 60,
+      valueGetter(params) {
+        return !params.value;
+      }
+    },
+    {
+      field: 'blockEdit',
+      type: 'boolean',
+      headerName: t('edit'),
+      width: 60,
+      valueGetter(params) {
+        return !params.value;
+      }
+    },
+    {
+      field: 'hideIdeasInSearchSimilar',
+      type: 'boolean',
+      headerName: t('searchSimilar'),
+      width: 60,
+      valueGetter(params) {
+        return !params.value;
+      }
+    },
     {
       field: 'createdAt',
       width: 160,

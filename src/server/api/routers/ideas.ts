@@ -205,6 +205,11 @@ export const ideasRouter = createTRPCRouter({
                         in: z.array(z.string())
                       })
                       .optional(),
+                    bagId: z
+                      .object({
+                        in: z.array(z.string())
+                      })
+                      .optional(),
                     //type
                     type: z
                       .object({

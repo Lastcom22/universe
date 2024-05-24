@@ -503,8 +503,8 @@ const AdminExpertArea = ({
           components={{ Toolbar: CustomToolbar }}
         />
       </div>
-      <RevisionModal open={open} setting={setting} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />
-      <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea} />
+      {open && <RevisionModal open={open} setting={setting} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />}
+      {openManger && <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea} />}
     </>
   );
 };

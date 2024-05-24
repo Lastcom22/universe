@@ -26,6 +26,93 @@ export const bagsRouter = createTRPCRouter({
       }
     });
   }),
+  getAnalitics: protectedProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      })
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.bag.findUnique({
+        where: {
+          id: input.id,
+
+        },
+        select: {
+          bagInfo: {
+            select: {
+             id: true,
+             languageId: true,
+             name: true
+            }
+          },
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED',
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }},
+              select: {
+                id: true,
+                createdAt: true,
+                updatedAt: true,
+                ideaToContest: {
+                  select: {
+                    contestId: true
+                  }
+                },
+                status: {
+                  select: {
+                    id: true,
+                    LifeCycleGroup: {
+                      select: {
+                        order: true
+                      }
+                    }
+                  }
+                }
+              }
+          }
+        }
+      });
+    }),
+  getAllAnalyticsActive: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.bag.findMany({
+        where: {
+          active: true,
+          ideas: {
+            some: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          }
+        },
+        select: {
+          id: true,
+          bagInfo: {
+            select: {
+              languageId: true,
+              name: true
+            }
+          }
+        }
+      });
+    }),
   create: protectedProcedure
     .input(
       z.object({

@@ -375,6 +375,7 @@
     },
     "InnovationActivity": {
       "users":"Users",
+      "bag":"Bag",
       "rest": "Rest",
       "thereAreNoUsers": " There are no users in this ranking for the selected period",
       "IdeasOutActivity": "Ideas outside other innovation activities",
@@ -793,6 +794,7 @@
     "openMap": "View Idea Map",
     "closeMap": "Close Idea Map",
     "filters": {
+      "bags": "Bags",
       "others": "others",
       "language": "by Language",
       "Category": "by category",

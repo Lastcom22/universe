@@ -375,6 +375,7 @@
       },
       "InnovationActivity": {
         "users":"Users",
+        "bag":"Bag",
         "rest": "Rest",
         "thereAreNoUsers": " There are no users in this ranking for the selected period",
         "IdeasOutActivity": "Contributions outside other innovation activities",
@@ -793,6 +794,7 @@
       "openMap": "View Contribution Map",
       "closeMap": "Close Contribution Map",
       "filters": {
+        "bags": "Bags",
         "type": "by type of contribution",
         "idea": "Contribution",
         "positive": "Positive Experience",

@@ -113,7 +113,7 @@ const ManageSimilarIdeasModal = ({
 
   const { data: ideaReport, isLoading: loadingReport } = api.ideas.get.useQuery({ id: data?.managedSimilar[0]?.mainIdeaId });
 
-  const FiterIdeas = ideas.filter((f) => f.id !== data?.id);
+  const FiterIdeas = ideas.filter((f) => f.id !== data?.id && !f.bag?.hideIdeasInSearchSimilar);
 
   const deleteReport = () => {
     if (!data?.managedSimilar[0]?.id || !data?.id) {

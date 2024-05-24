@@ -535,6 +535,7 @@
       "openMap": "Ver mapa de aportaciones",
       "closeMap": "Cerrar Mapa de aportaciones",
       "filters": {
+        "bags": "Sacos",
         "type": "por tipo de aportación",
         "idea": "Aportación",
         "positive": "Experiencia Positiva",
@@ -861,6 +862,7 @@
       "InnovationActivity": {
         "users":"Usuarios",
         "rest": "Resto",
+        "bag":"Sacos",
         "thereAreNoUsers": "No hay usuarios en este ranking para el periodo seleccionado",
         "IdeasOutActivity": "Aportaciones fuera de otras actividades de innovación",
         "totalUserAndActive": "% de los usuarios en la sala",
