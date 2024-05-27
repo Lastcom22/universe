@@ -243,7 +243,7 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
             {
               bags && bags.length > 0 && (
                 <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenBag(!openBag)}>
-                {t('bags')}
+                {t('filters.bags')}
                 {openBag ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
               </div>
               )
