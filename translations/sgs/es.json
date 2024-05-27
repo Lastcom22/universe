@@ -401,7 +401,7 @@
         "addReportType": "Añadir Abuse Report Type",
         "CreateReportType": {
           "flashMessage": {
-            "title": "No puede ser actualizado. ¡Por favor revise todos los campos requeridos!"
+            "title": "¡Por favor revise todos los campos requeridos!"
           },
           "AddAbuseReportType": "Añadir Abuse Report Type",
           "TypeName": "Tipo de Nombre",
@@ -413,6 +413,18 @@
         }
       },
       "Sacks": {
+        "details":"Detalles",
+        "description": "Descripción",
+        "createArt": "Fecha de creación",
+        "updateArt": "Fecha de modificación",
+        "view": "Ver",
+        "update": "Actualizar",
+        "delete": "Eliminar",
+        "votes": "Votos",
+        "comments": "Comentarios",
+        "visible": "Visibles",
+        "edit": "Editar",
+        "searchSimilar": "Buscar similar",
         "fieldId": "ID",
         "fieldTranslations": "Traducciones",
         "fieldName": "Nombre",
@@ -423,7 +435,10 @@
         "fieldAction": "Acciones",
         "addSacks": "Añadir Sacos",
         "createSacks": {
-          "newBag": "New Saco",
+          "flashMessage": {
+            "title": "¡Por favor revise todos los campos requeridos!"
+          },
+          "newBag": "Nuevo Saco",
           "name": "Nombre",
           "placeholderName": "Escriba un nombre para el nuevo saco",
           "description": "Descripción del parámetro adicional",
@@ -444,7 +459,9 @@
           "HideIdeasInSimilar": "Ocultar ideas en búsquedas similares",
           "BagGroup": "Grupo de sacos",
           "Delete": "Eliminar",
-          "Create": "Crear Saco"
+          "cancel": "Cancelar",
+          "Create": "Crear Saco",
+          "update":"Guardar"
         }
       },
       "CSV": {
@@ -453,36 +470,6 @@
         "NewMechanism": "¿Nuevo mecanismo?",
         "fieldAction": "Acciones",
         "download": "Descargar"
-      },
-      "groupOfBags": {
-        "fieldId": "ID",
-        "fieldTranslations": "Traducciones",
-        "fieldName": "Nombre",
-        "bags": "Sacos",
-        "problems": "Disponible en los problemas",
-        "contest": "Disponible en los retos",
-        "outOfContest": "fuera de reto",
-        "position": "Posición",
-        "fieldAction": "Acciones",
-        "addGroupBags": "Añadir Grupo de Sacos",
-        "create": {
-          "newGroupBag": "Añadir Grupo de sacos",
-          "name": "Nombre",
-          "placeholderName": "Escriba un nombre para el grupo de saco",
-          "disProblem": "Disponible en los problemas",
-          "selectProblem": "Seleccione un reto",
-          "delete": "Eliminar",
-          "adProblem": "Añadir reto",
-          "availableOutOfContest": "Disponible fuera de los retos",
-          "AvailableInContests": "Disponible en los retos",
-          "addContest": "Añadir Reto",
-          "selectContest": "Selecciona un reto",
-          "MinimumNumberOfSelections": "Número mínimo de selecciones",
-          "MaximumNumberOfSelections": "Número máximo de selecciones",
-          "position": "Posición",
-          "save": "Guardar cambios",
-          "cancel": "Cancelar"
-        }
       },
       "CreateQuestionnaire": {
         "NewQuestionsComponent": "Añadir un nuevo cuestionario de evaluaciones",
@@ -548,6 +535,7 @@
       "openMap": "Ver mapa de ideas",
       "closeMap": "Cerrar Mapa de ideas",
       "filters": {
+        "bags": "Sacos",
         "others": "otros",
         "language": "por Idioma",
         "Category": "por división",
@@ -870,6 +858,7 @@
       "InnovationActivity": {
         "users":"Usuarios",
         "rest": "Resto",
+        "bag":"Sacos",
         "thereAreNoUsers": "No hay usuarios en este ranking para el periodo seleccionado",
         "IdeasOutActivity": "Ideas fuera de otras actividades de innovación",
         "totalUserAndActive": "% de los usuarios en la sala",
@@ -1104,6 +1093,7 @@
         "timeFuture": "En {time} {range}"
       },
       "ErrorCommentState": "Esta idea no puede ser comentada en este momento debido a su estado.",
+      "ErrorCommentBag": "Esta idea no puede ser comentada por el saco al que pertenece",
       "comment-delete-button": "Borrar",
       "comment-delete-message": "¿Estás seguro que quieres eliminar el comentario?",
       "comment-info-additional": "Si crees que puedes aportar contenido relevante que aumente el valor de la idea, prueba a enviar una contribución.",
@@ -2056,6 +2046,7 @@
         "descripCreate": "La idea fue creada y se asignó el estado"
       },
       "grid": {
+        "bag": "Saco",
         "title": "Título",
         "NameUser": "Nombre",
         "lastname": "Apellido",
@@ -2262,6 +2253,9 @@
       "comments":"Comentarios",
       "voted":"Votos",
       "modalMass": {
+        "AddBags": "Añadir a sacos",
+        "DelBag": "Extraer de sacos",
+        "bags": "Sacos",
         "btn": "Acciones en masa",
         "menuStatus": "Cambiar de estado",
         "menuCategory": "Cambiar de división",

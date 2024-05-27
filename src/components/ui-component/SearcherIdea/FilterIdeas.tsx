@@ -37,7 +37,7 @@ type FilterState = {
 function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
-  const { categorys, contest, language, location, tags, tagsIdea } = contentFilter;
+  const { categorys, contest, language, location, tags, tagsIdea, bags } = contentFilter;
 
   //settings
   const multilanguage = settings?.features_activation.multilanguage === 'true';
@@ -60,6 +60,7 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
   const [openLocation, setOpenLocation] = useState(false);
   const [openContest, setOpenContest] = useState(false);
   const [openTags, setOpenTags] = useState(false);
+  const [openBag, setOpenBag] = useState(false);
 
   const [seeMore, setSeeMore] = useState({
     openLanguage: false,
@@ -74,7 +75,7 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
 
   useMemo(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [openTags, openContest, openLocation, openCategory, openOthers, openStatus, openLanguage]);
+  }, [openTags, openContest, openLocation, openCategory, openOthers, openStatus, openLanguage, openBag]);
 
   const [filterDate, setFilterDate] = useState([
     { name: t('filters.24h'), value: 1, active: false },
@@ -115,6 +116,9 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
     }
     if (activeFilters['tag'] && activeFilters['tag'].length > 0) {
       cumulativeFilter.AND.push({ tagId: { in: activeFilters['tag'] } });
+    }
+    if (activeFilters['bag'] && activeFilters['bag'].length > 0) {
+      cumulativeFilter.AND.push({ bagId: { in: activeFilters['bag'] } });
     }
     if (activeFilters['date'] && activeFilters['date'].length > 0) {
       cumulativeFilter.AND.push({ createdAt: { gte: dateFilter.gte, lte: dateFilter.end } });
@@ -236,6 +240,14 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
                 {openTags ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
               </div>
             )}
+            {
+              bags && bags.length > 0 && (
+                <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenBag(!openBag)}>
+                {t('filters.bags')}
+                {openBag ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+              </div>
+              )
+            }
             {showFilterOthers && (
               <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
                 {t('filters.others')}
@@ -415,6 +427,20 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
                     label={item.name}
                     onDelete={() => handleFilterClick(item.value, 'type')}
                     onClick={() => handleFilterClick(item.value, 'type')}
+                  />
+                </div>
+              ))}
+            </div>
+          </Collapse>
+          <Collapse in={openBag} timeout="auto" className="bg-neutral-200">
+            <div className="flex flex-wrap justify-center p-4 ">
+              {bags.map((item, index) => (
+                <div key={index} className="mb-2 mr-2">
+                  <ChipFilter
+                    active={activeFilters['bag']?.includes(item.id) ?? false}
+                    label={item.bagInfo[0]?.name ?? ''}
+                    onDelete={() => handleFilterClick(item.id, 'bag')}
+                    onClick={() => handleFilterClick(item.id, 'bag')}
                   />
                 </div>
               ))}

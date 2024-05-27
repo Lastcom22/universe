@@ -11,7 +11,7 @@ import { Chart as ChartJS, registerables } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import Chip from '@mui/material/Chip';
 import React from 'react';
-import { IconButton, Menu, MenuItem } from '@mui/material';
+import { CircularProgress, IconButton, Menu, MenuItem } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -24,12 +24,33 @@ import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
+import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
+import { api } from '@/utils/api';
+import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
+import Link from 'next/link';
 
-const ViewBags = () => {
+const ViewBags = ({
+  dateStart,
+  dateEnd,
+  rawDateStar,
+  rawDateEnd,
+  id,
+  getLanguageId
+}: { id: string; dateStart: string; dateEnd: string; rawDateStar?: string; rawDateEnd?: string } & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
-  //const { data: usersData, isLoading } = api.users.getAll.useQuery();
+  const dateStartWithTime = `${dateStart}T00:00:00`;
+  const DateEnd = new Date(`${dateEnd}T23:59:59`);
 
-  const users = [{ name: 'test', id: '1', ideas: [{ id: '1' }], details: undefined }];
+  const DateStart = new Date(dateStartWithTime);
+
+  const LangId = getLanguageId();
+  const { data: dataBag, isLoading: isLoadingBag } = api.bag.getAnalitics.useQuery({ id, gte: rawDateStar, lte: rawDateEnd });
+
+  const { data: usersData, isLoading } = api.users.userToKarmaByBag.useQuery({
+    gte: rawDateStar,
+    lte: rawDateEnd,
+    idBag: id ?? ''
+  });
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
@@ -47,9 +68,24 @@ const ViewBags = () => {
   //   setSelectedRow(row);
   // };
 
-  const HandleClickA = () => {
-    console.log(selectedRow?.id, setSelectedRow);
+  const handleClick = (event: React.MouseEvent<HTMLElement>, row: User) => {
+    setAnchorEl(event.currentTarget);
+    setSelectedRow(row);
   };
+
+  if (isLoadingBag || !dataBag || isLoading) {
+    return (
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
+    );
+  }
+
+  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(dataBag.ideas, DateStart, DateEnd);
+
+  const labels = Object.keys(ideas);
+
+  const dataValues = labels.map((label) => ideas[label]?.length || 0);
 
   const options = {
     responsive: true,
@@ -61,11 +97,11 @@ const ViewBags = () => {
     }
   };
   const data = {
-    labels: [0, 1, 3, 4],
+    labels: labels,
     datasets: [
       {
-        label: 'Usuarios',
-        data: [2, 1, 5, 4],
+        label: `${t('ideasRange')} ${t(interval ?? 'years')}`,
+        data: dataValues,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
         borderColor: 'rgba(75,192,192,1)'
@@ -73,18 +109,21 @@ const ViewBags = () => {
     ]
   };
 
+ 
+
+  const infoBag = dataBag?.bagInfo.find((x) => x.languageId === LangId)?.name ?? dataBag?.bagInfo[0]?.name ?? '';
+
   return (
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
-          Test Bags *name*
+          {infoBag}
           <Chip label="Sacos" sx={{ backgroundColor: '#777777', color: 'white' }} onClick={() => console.log('click')} />
-          <h5>Desde el 13/10/2021 hasta 31/10/2023</h5>
         </h3>
       </div>
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1">
-          <CardGeneral counter={5} title={t('CardTitle3')} />
+          <CardGeneral counter={dataBag.ideas.length ?? 0} title={t('CardTitle3')} />
         </div>
 
         <div className="my-16">
@@ -100,7 +139,7 @@ const ViewBags = () => {
                 <TableRow>
                   <TableCell>{t('user')}</TableCell>
                   <TableCell align="right">
-                    {t('karma')}{' '}
+                    {t('karma')}
                     <Tooltip title={t('tooltipTabKarma')} placement="top-end" arrow>
                       <HelpRoundedIcon className="text-lg text-gray-500" />
                     </Tooltip>
@@ -114,30 +153,40 @@ const ViewBags = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {users.map((row) => (
-                  <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                    <TableCell component="th" scope="row">
-                      {row.name}
-                    </TableCell>
-                    <TableCell align="right">{row.ideas.length}</TableCell>
-                    <TableCell align="right">{''}</TableCell>
-                    <TableCell align="right">
-                      <IconButton aria-label="Example">
-                        <MoreVertIcon />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {usersData?.map((row) => {
+                  const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+                  return (
+                    <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                      <TableCell component="th" scope="row">
+                        {row.name}
+                      </TableCell>
+                      <TableCell align="right">{totalKarmas}</TableCell>
+                      <TableCell align="right">{row.details?.cities?.name ?? ''}</TableCell>
+                      <TableCell align="right">
+                        <IconButton aria-label="Example" onClick={(event) => handleClick(event, row)}>
+                          <MoreVertIcon />
+                        </IconButton>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
                 <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
-                  <MenuItem onClick={HandleClickA}>{t('tanks')}</MenuItem>
+                  <Link href={`/users/${selectedRow?.id ?? ''}/view`} target="_blank">
+                    <MenuItem>{t('View')}</MenuItem>
+                  </Link>
                 </Menu>
               </TableBody>
             </Table>
           </TableContainer>
+          {usersData && usersData.length <= 0 && (
+            <div className="my-4 flex justify-center">
+              <h5>{t('thereAreNoUsers')}</h5>
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 };
 
-export default ViewBags;
+export default withLanguage(ViewBags);

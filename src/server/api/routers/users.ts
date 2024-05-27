@@ -152,7 +152,7 @@ export const usersRouter = createTRPCRouter({
                   }
                 }
               }
-            },
+            }
           }
         }),
         ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } })
@@ -703,7 +703,7 @@ export const usersRouter = createTRPCRouter({
               }
             }
           }
-        },
+        }
       }
     });
 
@@ -1098,6 +1098,70 @@ export const usersRouter = createTRPCRouter({
       return userToKarma;
     }),
 
+    //KarmaToBag
+
+      //karmaToCategory
+  userToKarmaByBag: protectedProcedure
+  .input(
+    z
+      .object({
+        idBag: z.string().optional(),
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      })
+      .optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const userToKarma = await ctx.prisma.user.findMany({
+      take: 10,
+      where: {
+        karmaHistoric: {
+          some: {
+            origin: {
+              active: true,
+              state: 'PUBLISHED',
+              bagId: input?.idBag,
+            },
+            createdAt: {
+              gte: input?.gte,
+              lte: input?.lte
+            }
+          }
+        }
+      },
+      include: {
+        karmaHistoric: {
+          where: {
+            origin: {
+              active: true,
+              state: 'PUBLISHED',
+              bagId:  input?.idBag
+            },
+            createdAt: {
+              gte: input?.gte,
+              lte: input?.lte
+            }
+          },
+          include: {
+            karma: true
+          }
+        },
+        details: {
+          include: {
+            cities: true
+          }
+        }
+      },
+      orderBy: {
+        karmaHistoric: {
+          _count: 'desc'
+        }
+      }
+    });
+
+    return userToKarma;
+  }),
+
   //KarmaToroom
 
   userToKrmaByRoom: protectedProcedure
@@ -1241,7 +1305,7 @@ export const usersRouter = createTRPCRouter({
                     contestId: input?.idContest
                   }
                 }
-              },
+              }
             },
             select: {
               createdAt: true,
@@ -1303,6 +1367,7 @@ export const usersRouter = createTRPCRouter({
           id: true,
           confirmed: true,
           createdAt: true,
+          emailVerified: true,
           updatedAt: true
         }
       });
@@ -1401,10 +1466,6 @@ export const usersRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       const usersActives = await ctx.prisma.user.findMany({
         where: {
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
-          },
           OR: [
             {
               IdeaToUser: {
@@ -1412,6 +1473,12 @@ export const usersRouter = createTRPCRouter({
                   AND: [
                     {
                       OR: [{ hasVoted: true }, { hasView: true }, { comment: true }]
+                    },
+                    {
+                      updatedAt: {
+                        gte: input?.gte,
+                        lte: input?.lte
+                      }
                     }
                   ]
                 }
@@ -1424,6 +1491,12 @@ export const usersRouter = createTRPCRouter({
                     some: {
                       AND: [{ active: true }, { state: 'PUBLISHED' }]
                     }
+                  }
+                },
+                {
+                  createdAt: {
+                    gte: input?.gte,
+                    lte: input?.lte
                   }
                 }
               ]
@@ -1440,6 +1513,9 @@ export const usersRouter = createTRPCRouter({
               id: true,
               createdAt: true,
               updatedAt: true
+            },
+            orderBy: {
+              createdAt: 'desc'
             }
           },
           IdeaToUser: {
@@ -1447,9 +1523,11 @@ export const usersRouter = createTRPCRouter({
               user: {
                 select: {
                   id: true,
+                  createdAt: true,
+                  updatedAt: true,
                   ideas: {
                     select: {
-                      id: true
+                      id: true,
                     }
                   }
                 }

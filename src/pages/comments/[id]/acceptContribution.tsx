@@ -15,18 +15,28 @@ import { type IdeaView } from '@/components/ui-component/Idea';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import NotAuthorized from '@/components/ui-component/NotAuthorized';
+import Loader from '@/components/ui-component/Loader';
+import { getServerAuthSession } from '@/server/auth';
 
-const AcceptContribution = ({ setting }: { setting: EdgeConfig}) => {
+const AcceptContribution = ({ setting, SessionUserId }: { setting: EdgeConfig; SessionUserId?: string}) => {
   const router = useRouter();
   const t = useTranslations('AcceptContribution');
   const [showAlert, setShowAlert] = useState(true);
 
   const contributionId = router.query.id as string;
-  const { data: commentData } = api.comment.get.useQuery({ id: contributionId });
+  const { data: commentData, isLoading } = api.comment.get.useQuery({ id: contributionId });
 
   const hideAlert = () => {
     setShowAlert(false);
   };
+
+  if(isLoading) return <Loader />
+  const accessAllowed = commentData?.idea.authors.some((aut) => aut.id === SessionUserId);
+
+  const statusContrubitions = commentData?.idea.status.contribute;
+
+  if(!statusContrubitions || !accessAllowed) return <NotAuthorized />
 
   return (
     <>
@@ -88,6 +98,7 @@ AcceptContribution.messages = [
   'IdeaDetail',
   'IdeaInfo',
   'IdeaComments',
+  'Unauthorized',
   'IdeaComment',
   'UpdateIdea',
   'AcceptContribution',
@@ -99,11 +110,14 @@ export default AcceptContribution;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AcceptContribution.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const userSession = await getServerAuthSession(context);
+
 
   return {
     props: {
       messages,
-      setting
+      setting,
+      SessionUserId: userSession?.user.id
     }
   };
 }

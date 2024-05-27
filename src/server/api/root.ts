@@ -40,6 +40,7 @@ import { historicVotedRouters } from "./routers/historicVoted";
 import { expertFormQuestion } from "./routers/expertFormQuestion";
 import { abuseReportTypeRouter } from "./routers/abuseReportTypes";
 import { abuseReportRouter } from "./routers/abuseReport";
+import { bagsRouter } from "./routers/bags";
 /**
  * This is the primary router for your server.
  *
@@ -62,6 +63,7 @@ export const appRouter = createTRPCRouter({
   ideaSubscription: ideaSubscriptionRouter,
   contest: contestRouter,
   room: roomRouter,
+  bag: bagsRouter,
   role: roleRouter,
   permission: permissionRouter,
   pages: pageRouter,

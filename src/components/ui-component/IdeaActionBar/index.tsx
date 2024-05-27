@@ -116,6 +116,10 @@ const IdeaActionBar = ({
 
   if (ideaToUserIsLoading || !userMe) return <Loader />;
 
+  const isAuthor = idea.authors.some((aut) => aut.id === user?.id);
+  const canEdit = !idea.bag?.blockEdit && isAuthor;
+  const editUrl = idea.status?.edit ? `/ideas/${idea.id}/update` : '#';
+
   return (
     <>
       <div className="fixed bottom-0 right-0 z-20 my-2 -mb-1 flex w-full flex-row justify-center bg-white p-3 max-sm:gap-3 sm:static sm:z-0 sm:mb-2 sm:justify-end sm:bg-transparent sm:p-0">
@@ -131,19 +135,20 @@ const IdeaActionBar = ({
             </Link>
           </Tooltip>
         )}
-        {idea.authors.some((aut) => aut.id === user?.id) && (
-          <Tooltip title={idea.status?.edit ? t('edit') : t('stateEdit')}>
-            <Link href={`${idea.status?.edit ? `/ideas/${idea.id}/update` : '#'}`}>
-              <ButtonCircle
-                ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
-                ideaViewClass={true}
-                onlyOnceClick={false}
-                icon={faPencil as IconProp}
-                active={!idea.status?.edit}
-              />
-            </Link>
-          </Tooltip>
-        )}
+        {canEdit && (
+        <Tooltip title={idea.status?.edit ? t('edit') : t('stateEdit')}>
+          <Link href={editUrl}>
+            <ButtonCircle
+              ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
+              ideaViewClass={true}
+              onlyOnceClick={false}
+              icon={faPencil as IconProp}
+              active={!idea.status?.edit}
+            />
+          </Link>
+        </Tooltip>
+      )}
+       
         {SendToUser && (
           <>
             <PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
@@ -161,7 +166,7 @@ const IdeaActionBar = ({
             </Tooltip>
           </>
         )}
-        {voteAllow && (
+        {voteAllow && !idea.bag?.blockVotes && (
           <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? t('voted') : t('vote')}`}>
             <div>
               <ButtonCircle

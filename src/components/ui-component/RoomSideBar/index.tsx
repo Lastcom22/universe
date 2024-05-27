@@ -189,14 +189,14 @@ const RoomSideBar = ({
         <div className="flex flex-row rounded bg-white px-3 py-3 shadow-md">
           <h4>
             <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" className="mr-1" />
-            {t('sidebar.ideas')} <span className="text-primary"> {room.ideas.length} </span>
+            {t('sidebar.ideas')} <span className="text-primary"> {room._count?.ideas ?? 0} </span>
           </h4>
         </div>
         <div className="mt-5 rounded bg-white shadow-md">
           <div className="px-3 py-3">
             <h4>
               <FontAwesomeIcon icon={faUsers as IconProp} size="xs" className="mr-1" />
-              {t('sidebar.users')} {room.users.length}
+              {t('sidebar.users')} {room._count?.users ?? 0}
             </h4>
             <div className="flex flex-col gap-2 pt-3">
               {room.users.slice(0, 3).map((user) => {

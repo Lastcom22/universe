@@ -128,8 +128,8 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
 
   return (
     <>
-      {contributions?.filter((c)=> c.accepted).map((contribution, i) => {
-        return <ContributionView settings={settings} key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
+      {contributions?.filter((c)=> c.accepted).map((contribution) => {
+        return <ContributionView settings={settings} key={`contribution-${contribution.id}`} comment={contribution} userId={user?.id} />;
       })}
       {isLoadingContribitions && <CircularProgress size={20} />}
       <div className="mt-10">
@@ -145,8 +145,8 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
               </Box>
               <TabPanel value="1">
                 <FormCommentContribution
-                  commentposibility={idea.status?.comment}
-                  TooltipErrorComment={t('ErrorCommentState')}
+                  commentposibility={idea.status?.comment && !idea.bag?.blockComments}
+                  TooltipErrorComment={idea.bag?.blockComments ? t('ErrorCommentBag') : t('ErrorCommentState')}
                   ref={commentFormRef}
                   isContribution={false}
                   isPosting={isPosting}
@@ -182,12 +182,12 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
               </h2>
             </div>
           )}
-          {idea.lifeCycleHistoric!.map((comment, i) => {
+          {idea.lifeCycleHistoric!.map((comment) => {
             const imageUser = comment.user.details?.image ?? comment.user.image;
             if (comment.comment) {
               return (
                 <ViewCommentExpert
-                  key={`comment-${i}`}
+                  key={`comment-${comment.id}`}
                   image={imageUser}
                   body={comment.comment ?? ''}
                   userName={NameUser(comment.user, settings)}
@@ -204,13 +204,13 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
         </h2>
       </div>
       <div>
-      {contributions?.filter((c)=> !c.accepted).map((contribution, i) => {
-        return <ContributionView settings={settings} key={`contribution-${i}`} comment={contribution} userId={user?.id} />;
+      {contributions?.filter((c)=> !c.accepted).map((contribution) => {
+        return <ContributionView settings={settings} key={`contribution-${contribution.id}`} comment={contribution} userId={user?.id} />;
       })}
         {parsedComments?.comments
           ?.filter((idea) => idea.type === 'IDEA')
-          .map((comment, i) => {
-            return <CommentView key={`comment-${i}`} comment={comment} settings={settings} />;
+          .map((comment) => {
+            return <CommentView key={`comment-${comment.id}`} comment={comment} settings={settings} />;
           })}
         <div className="mb-7 mt-7 flex justify-center">{isLoading && <CircularProgress size={20} />}</div>
         <div ref={ref} />

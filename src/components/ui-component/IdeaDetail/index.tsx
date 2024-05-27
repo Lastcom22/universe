@@ -199,7 +199,7 @@ const IdeaDetail = ({
           </div>
         )}
       </div>
-      <ModalComponent idea={idea} open={openModal} onClose={handleCloseModal} />
+      {openModal && <ModalComponent idea={idea} open={openModal} onClose={handleCloseModal} />}
     </>
   );
 };

@@ -17,6 +17,12 @@ export type contentFilter = {
     cities: Cities[];
     countries: Countries[] | [];
   };
+  bags: {
+    id: string;
+    bagInfo: {
+      name: string;
+    }[];
+  }[];
   contest: {
     id: string;
     contestInfo: ContestToLanguage[];
@@ -137,6 +143,27 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const bags = await prisma.bag.findMany({
+    where: {
+      ideavisible: true,
+      active: true,
+      ideas: {
+        some: {
+          active: true,
+          state: 'PUBLISHED'
+        }
+      }
+    },
+    select: {
+      id: true,
+      bagInfo: {
+        select: {
+          name: true
+        }
+      }
+    }
+  });
+
   return {
     props: {
       messages,
@@ -150,6 +177,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         location: { cities, countries },
         contest,
         tagsIdea,
+        bags,
         tags: tags.map((t) => ({
           ...t,
           createdAt: t.createdAt.getTime(),

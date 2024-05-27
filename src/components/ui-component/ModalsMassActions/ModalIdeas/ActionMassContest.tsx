@@ -46,7 +46,7 @@ const ModalsMassActionsContest = ({ idsSelect, openContest, setOpenContest, open
           <div>
             <SelectWithTitle
               containerClassName="mb-0"
-              id="select-category"
+              id="select-contest"
               loading={isLoadingContest}
               value={contestId}
               options={contest?.map((t) => ({ text: t.contestInfo[0]?.title ?? '', value: t.id })) ?? []}
