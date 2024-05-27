@@ -205,6 +205,11 @@ export const ideasRouter = createTRPCRouter({
                         in: z.array(z.string())
                       })
                       .optional(),
+                    bagId: z
+                      .object({
+                        in: z.array(z.string())
+                      })
+                      .optional(),
                     //type
                     type: z
                       .object({
@@ -314,6 +319,9 @@ export const ideasRouter = createTRPCRouter({
               {
                 OR: [{ roomId: null }, { Room: { secret: false } }]
               },
+              {
+                OR: [{ bagId: null }, { bag: { ideavisible: true } }]
+              },
               ...(!userAdmin
                 ? [
                     {
@@ -342,6 +350,7 @@ export const ideasRouter = createTRPCRouter({
               }
             },
             userInteractions: true,
+            bag: true,
             createdBy: {
               include: {
                 details: {
@@ -365,6 +374,9 @@ export const ideasRouter = createTRPCRouter({
               { active: true, state: 'PUBLISHED' },
               {
                 OR: [{ roomId: null }, { Room: { secret: false } }]
+              },
+              {
+                OR: [{ bagId: null }, { bag: { ideavisible: true } }]
               },
               ...(!userAdmin
                 ? [
@@ -430,6 +442,9 @@ export const ideasRouter = createTRPCRouter({
       take: 8,
       where: {
         AND: [
+          {
+            OR: [{ bagId: null }, { bag: { ideavisible: true } }]
+          },
           { active: true, state: 'PUBLISHED' },
           { status: { name: { in: ['implanted', 'implantado', 'implantato'] } } },
           {
@@ -462,6 +477,7 @@ export const ideasRouter = createTRPCRouter({
             LifeCycleGroup: true
           }
         },
+        bag: true,
         userInteractions: true,
         createdBy: {
           include: {
@@ -569,6 +585,7 @@ export const ideasRouter = createTRPCRouter({
           },
           include: {
             category: true,
+            bag: true,
             status: {
               include: {
                 LifeCycleGroup: true
@@ -820,6 +837,7 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         category: true,
+        bag: true,
         status: true,
         comments: {
           where: {
@@ -2244,22 +2262,16 @@ export const ideasRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       const { idRoom, idIdeas, deleteRoom } = input;
       return ctx.prisma.$transaction(async (tx) => {
-        await Promise.all(
-          idIdeas.map(async (idea) => {
-            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+        const updateData = deleteRoom ? { roomId: null } : { roomId: idRoom };
 
-            if (oldIdea?.roomId !== idRoom) {
-              await tx.idea.update({
-                where: {
-                  id: idea
-                },
-                data: {
-                  roomId: deleteRoom ? null : idRoom
-                }
-              });
+        await tx.idea.updateMany({
+          where: {
+            id: {
+              in: idIdeas
             }
-          })
-        );
+          },
+          data: updateData
+        });
       });
     }),
 
@@ -2274,35 +2286,16 @@ export const ideasRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       const { idTags, idIdeas, deleteTag } = input;
       return ctx.prisma.$transaction(async (tx) => {
-        await Promise.all(
-          idIdeas.map(async (idea) => {
-            const oldIdea = await tx.idea.findFirst({ where: { id: idea } });
+        const updateData = deleteTag ? { tagId: null } : { tagId: idTags };
 
-            if (deleteTag) {
-              if (oldIdea?.tagId === idTags) {
-                await tx.idea.update({
-                  where: {
-                    id: idea
-                  },
-                  data: {
-                    tagId: null
-                  }
-                });
-              }
-            } else {
-              if (oldIdea?.tagId !== idTags) {
-                await tx.idea.update({
-                  where: {
-                    id: idea
-                  },
-                  data: {
-                    tagId: idTags
-                  }
-                });
-              }
+        await tx.idea.updateMany({
+          where: {
+            id: {
+              in: idIdeas
             }
-          })
-        );
+          },
+          data: updateData
+        });
       });
     }),
 

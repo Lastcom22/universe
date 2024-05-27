@@ -25,9 +25,12 @@ type Contest = {
 }
 
 export type RoomPropsCard = Room & {
-  ideas: {
+  ideas?: {
     id: string;
   }[];
+  _count?: {
+     ideas: number | null
+  };
   users: User[];
   contest: Contest[];
   roomInfo: RoomToLanguage[];
@@ -160,7 +163,7 @@ const RoomCard = ({
         <div className="pt-2">
           <span className="mr-2 max-sm:block">
             <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" />
-            {t('ideas')} {room.ideas?.length ?? '0'}
+            {t('ideas')} {room._count?.ideas ?? '0'}
           </span>
           <span className="mr-2 max-sm:block">
             <FontAwesomeIcon icon={faUsers as IconProp} size="xs" />

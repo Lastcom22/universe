@@ -23,7 +23,7 @@ const SidebarIdeaDetail = ({ settings, idea }: {settings: EdgeConfig} & IdeaProp
       <IdeaInfoCreatedPanel idea={idea} settings={settings}/>
       {idea.contributor && idea.contributor.length > 0 && <IdeaInfoContributor idea={idea} settings={settings} />}
       {user && <IdeaLifeCyclePanel idea={idea} />}
-      {idea.tags?.length && idea.tags?.length > 0 && (
+      {idea.tags && idea.tags?.length > 0 && (
         <div className="my-5">
           <IdeaTags idea={idea} />
         </div>

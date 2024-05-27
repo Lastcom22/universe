@@ -32,6 +32,7 @@ import InputCategory from '../ui-component/CategoryIdea/InputCategory';
 import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
+import Loader from '../ui-component/Loader';
 
 interface ExtraFieldsCreate {
   ideaExtraFieldId: string;
@@ -48,9 +49,9 @@ type attachment = {
 
 type FilterType = {
   OR?: Array<{
-    name?: { contains: string, mode: 'insensitive' };
+    name?: { contains: string; mode: 'insensitive' };
     details?: {
-      OR?: Array<{ firstName?: { contains: string, mode: 'insensitive' } } | { firstLastName?: { contains: string, mode: 'insensitive' } }>;
+      OR?: Array<{ firstName?: { contains: string; mode: 'insensitive' } } | { firstLastName?: { contains: string; mode: 'insensitive' } }>;
     };
   }>;
 };
@@ -76,10 +77,10 @@ const CreateIdea = ({
   const [filtersUser, setFiltersUser] = useState<FilterType>({});
 
   const roomId = router.query.roomId as string;
-  const { data: room } = roomId ? api.room.get.useQuery({ id: roomId }) : { data: null };
+  const { data: room, isLoading: isLoadingRoom } = roomId ? api.room.get.useQuery({ id: roomId }) : { data: null, isLoading: false };
   const { data: categoryData } = api.category.getAll.useQuery({ idContest: contestId, idRoom: roomId });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
-  const { data: usersData, isLoading: userIsLoading } = api.users.getAll.useQuery({where: filtersUser, take: 4});
+  const { data: usersData, isLoading: userIsLoading } = api.users.getAll.useQuery({ where: filtersUser, take: 4 });
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
   //settings
@@ -139,9 +140,11 @@ const CreateIdea = ({
 
   const optionsAuthors = useMemo(() => {
     return (
-      usersData?.[0].filter((user)=> userId && user.id !== userId).map((option) => {
-        return { id: option.id, label: option.email ?? '' };
-      }) ?? []
+      usersData?.[0]
+        .filter((user) => userId && user.id !== userId)
+        .map((option) => {
+          return { id: option.id, label: option.email ?? '' };
+        }) ?? []
     );
   }, [userId, usersData]);
 
@@ -153,10 +156,7 @@ const CreateIdea = ({
         },
         {
           details: {
-            OR: [
-              { firstName: { contains: value, mode: 'insensitive' } },
-              { firstLastName: { contains: value, mode: 'insensitive' } }
-            ]
+            OR: [{ firstName: { contains: value, mode: 'insensitive' } }, { firstLastName: { contains: value, mode: 'insensitive' } }]
           }
         }
       ]
@@ -314,7 +314,10 @@ const CreateIdea = ({
   };
 
   const isAllowed = checkPermission('create_idea');
-  if (room && !room.freeIdeation) return <NotAuthorized />;
+
+  if (isLoadingRoom) return <Loader />;
+
+  if ((room && !room.freeIdeation) || (roomId && !room)) return <NotAuthorized />;
 
   return (
     <>

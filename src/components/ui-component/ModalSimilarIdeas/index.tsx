@@ -114,7 +114,7 @@ const ModalComponent = ({ idea, open, onClose }: ModalComponentProps) => {
             <h4 className="text-primaryDark">{t('selectIdeas')} </h4>
             <RadioGroup aria-label="ideas" name="ideas">
               {ideas
-                .filter((i) => i.id !== idea.id)
+                .filter((i) => i.id !== idea.id && !i.bag?.hideIdeasInSearchSimilar)
                 .map((idea) => (
                   <div key={idea.id}>
                     <FormControlLabel

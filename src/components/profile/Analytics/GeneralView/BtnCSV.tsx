@@ -25,8 +25,19 @@ type Idea = {
   updatedAt: Date;
 }
 
+enum DateField {
+  CREATED_AT = 'createdAt',
+  UPDATED_AT = 'updatedAt',
+  IDEA_CREATED_AT = 'ideaCreatedAt',
+  USER_CONFIRMED = 'userConfirmed'
+}
+
 type User = {
   id: string;
+  ideas?: {
+    id: string;
+    createdAt: Date;
+  }[];
   createdAt: Date;
   updatedAt: Date;
  }
@@ -52,6 +63,19 @@ const GeneralViewCSV: React.FC<GeneralViewCSVProps> = ({
   startDate,
   endDate
 }) => {
+
+  const getRelevantDate = (user: User, dateField: DateField): Date => {
+    switch (dateField) {
+      case DateField.UPDATED_AT:
+        return user.updatedAt;
+      case DateField.IDEA_CREATED_AT:
+        return user.ideas?.[0]?.createdAt || user.createdAt;
+      default:
+        return user.createdAt;
+    }
+  };
+
+
   let dateRangeType: DateRangeType = 'day';
   const t = useTranslations('Analytics.generalView.csv');
   const monthsDifference = differenceInMonths(endDate, startDate);
@@ -64,7 +88,7 @@ const GeneralViewCSV: React.FC<GeneralViewCSVProps> = ({
     dateRangeType = 'year';
   }
 
-  const ItemOnDate = (item: User[] | Idea[], date: Date) => {
+  const ItemOnDate = (item: User[] | Idea[], date: Date, dateField: DateField = DateField.CREATED_AT) => {
     const startDateOfWeek = startOfWeek(date);
     const endDateOfWeek = endOfWeek(date);
     const startDateOfMonth = startOfMonth(date);
@@ -72,17 +96,24 @@ const GeneralViewCSV: React.FC<GeneralViewCSVProps> = ({
     const startDateOfYear = startOfYear(date);
     const endDateOfYear = endOfYear(date);
 
-    const usersOnDate = (item as User[]).filter((user) => {
+    const getInterval = () => {
       switch (dateRangeType) {
         case 'week':
-          return isWithinInterval(user.createdAt, { start: startDateOfWeek, end: endDateOfWeek });
+          return { start: startDateOfWeek, end: endDateOfWeek };
         case 'month':
-          return isWithinInterval(user.createdAt, { start: startDateOfMonth, end: endDateOfMonth });
+          return { start: startDateOfMonth, end: endDateOfMonth };
         case 'year':
-          return isWithinInterval(user.createdAt, { start: startDateOfYear, end: endDateOfYear });
+          return { start: startDateOfYear, end: endDateOfYear };
         default:
-          return isWithinInterval(user.createdAt, { start: startOfDay(date), end: endOfDay(date) });
+          return { start: startOfDay(date), end: endOfDay(date) };
       }
+    };
+
+    const interval = getInterval();
+
+    const usersOnDate = item.filter((user) => {
+      const relevantDate = getRelevantDate(user, dateField);
+      return isWithinInterval(relevantDate, interval);
     });
 
     return usersOnDate.length.toString();
@@ -142,19 +173,19 @@ const GeneralViewCSV: React.FC<GeneralViewCSVProps> = ({
 
   const downloadCsv = () => {
     dateRange.forEach((date) => {
-      const activeUser = ItemOnDate(publishedIdeas, date);
-      const registerUser = ItemOnDate(usersActive, date);
-      const confirmedUser = ItemOnDate(ideasEvolved, date);
-      const userWithIdea = ItemOnDate(ideasInFinalStage, date);
-      const userWithCommAndVoted = ItemOnDate(userWithIdeas, date);
-      const usersReadOnly = ItemOnDate(ideasInContest, date);
+      const ideaPublished = ItemOnDate(publishedIdeas, date);
+      const activeUsers = ItemOnDate(usersActive, date, DateField.UPDATED_AT);
+      const evolvedIdeas = ItemOnDate(ideasEvolved, date);
+      const finalStageIdeas = ItemOnDate(ideasInFinalStage, date);
+      const userWithIdea = ItemOnDate(userWithIdeas, date, DateField.IDEA_CREATED_AT);
+      const ideaInContest = ItemOnDate(ideasInContest, date);
 
-      csvData[1]?.push(activeUser);
-      csvData[2]?.push(registerUser);
-      csvData[3]?.push(confirmedUser);
-      csvData[4]?.push(userWithIdea);
-      csvData[5]?.push(userWithCommAndVoted);
-      csvData[6]?.push(usersReadOnly);
+      csvData[1]?.push(ideaPublished);
+      csvData[2]?.push(activeUsers);
+      csvData[3]?.push(evolvedIdeas);
+      csvData[4]?.push(finalStageIdeas);
+      csvData[5]?.push(userWithIdea);
+      csvData[6]?.push(ideaInContest);
     });
 
     csvData[0]?.push('Total');

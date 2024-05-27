@@ -10,7 +10,7 @@ import {
   endOfMonth,
   startOfYear,
   endOfYear,
-  format 
+  format
 } from 'date-fns';
 import Button from '@mui/material/Button';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
@@ -18,11 +18,24 @@ import * as XLSX from 'xlsx';
 import { useTranslations } from 'next-intl';
 
 type DateRangeType = 'day' | 'week' | 'month' | 'year';
- type User = {
+type User = {
   id: string;
   createdAt: Date;
   updatedAt: Date;
- }
+  emailVerified?: Date | null; 
+  ideas?: {
+    id: string;
+    createdAt: Date;
+  }[];
+};
+
+enum DateField {
+  CREATED_AT = 'createdAt',
+  UPDATED_AT = 'updatedAt',
+  IDEA_CREATED_AT = 'ideaCreatedAt',
+  USER_CONFIRMED = 'userConfirmed'
+}
+
 interface ParticipationAndTalentPropsCSV {
   usersActive: User[];
   userRegister: User[];
@@ -44,8 +57,20 @@ const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
   userWithVotedAndComm,
   usersActive
 }) => {
+  const getRelevantDate = (user: User, dateField: DateField): Date => {
+    switch (dateField) {
+      case DateField.UPDATED_AT:
+        return user.updatedAt;
+      case DateField.IDEA_CREATED_AT:
+        return user.ideas?.[0]?.createdAt || user.createdAt;
+      case DateField.USER_CONFIRMED:
+        return user.emailVerified || user.createdAt;
+      default:
+        return user.createdAt;
+    }
+  };
 
-  const t = useTranslations('Analytics.ParticipationAndTalentConten.csv')
+  const t = useTranslations('Analytics.ParticipationAndTalentConten.csv');
 
   let dateRangeType: DateRangeType = 'day';
   const monthsDifference = differenceInMonths(endDate, startDate);
@@ -58,7 +83,7 @@ const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
     dateRangeType = 'year';
   }
 
-  const usersOnDate = (user: User[], date: Date) => {
+  const usersOnDate = (user: User[], date: Date, dateField: DateField = DateField.CREATED_AT) => {
     const startDateOfWeek = startOfWeek(date);
     const endDateOfWeek = endOfWeek(date);
     const startDateOfMonth = startOfMonth(date);
@@ -66,17 +91,24 @@ const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
     const startDateOfYear = startOfYear(date);
     const endDateOfYear = endOfYear(date);
 
-    const usersOnDate = user.filter((user) => {
+    const getInterval = () => {
       switch (dateRangeType) {
         case 'week':
-          return isWithinInterval(user.createdAt, { start: startDateOfWeek, end: endDateOfWeek });
+          return { start: startDateOfWeek, end: endDateOfWeek };
         case 'month':
-          return isWithinInterval(user.createdAt, { start: startDateOfMonth, end: endDateOfMonth });
+          return { start: startDateOfMonth, end: endDateOfMonth };
         case 'year':
-          return isWithinInterval(user.createdAt, { start: startDateOfYear, end: endDateOfYear });
+          return { start: startDateOfYear, end: endDateOfYear };
         default:
-          return isWithinInterval(user.createdAt, { start: startOfDay(date), end: endOfDay(date) });
+          return { start: startOfDay(date), end: endOfDay(date) };
       }
+    };
+
+    const interval = getInterval();
+
+    const usersOnDate = user.filter((user) => {
+      const relevantDate = getRelevantDate(user, dateField);
+      return isWithinInterval(relevantDate, interval);
     });
 
     return usersOnDate.length.toString();
@@ -114,7 +146,11 @@ const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
           case 'week':
             return `Semana ${startOfWeek(date).toLocaleDateString()}`;
           case 'month':
-            return startOfMonth(date).toLocaleDateString('default', { month: 'long', year: 'numeric', timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME });
+            return startOfMonth(date).toLocaleDateString('default', {
+              month: 'long',
+              year: 'numeric',
+              timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME
+            });
           case 'year':
             return startOfYear(date).toLocaleDateString('default', { year: 'numeric', timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME });
           default:
@@ -127,20 +163,18 @@ const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
     [t('confirmedUsers')],
     [t('usersWithIdeas')],
     [t('usersWithOnlyVotesOrComments')],
-    [t('readersOnly')],
+    [t('readersOnly')]
   ];
-
- 
 
   const downloadCSV = () => {
     dateRange.forEach((date) => {
-      const activeUser = usersOnDate(usersActive, date);
-      const registerUser = usersOnDate(userRegister, date);
-      const confirmedUser = usersOnDate(userConfirmad, date);
-      const userWithIdea = usersOnDate(userWithIdeas, date);
-      const userWithCommAndVoted = usersOnDate(userWithVotedAndComm, date);
-      const usersReadOnly = usersOnDate(userReadOnly, date);
-  
+      const activeUser = usersOnDate(usersActive, date, DateField.UPDATED_AT);
+      const registerUser = usersOnDate(userRegister, date, DateField.CREATED_AT);
+      const confirmedUser = usersOnDate(userConfirmad, date, DateField.USER_CONFIRMED);
+      const userWithIdea = usersOnDate(userWithIdeas, date, DateField.IDEA_CREATED_AT);
+      const userWithCommAndVoted = usersOnDate(userWithVotedAndComm, date, DateField.UPDATED_AT);
+      const usersReadOnly = usersOnDate(userReadOnly, date, DateField.UPDATED_AT);
+
       csvData[1]?.push(activeUser);
       csvData[2]?.push(registerUser);
       csvData[3]?.push(confirmedUser);
@@ -148,7 +182,7 @@ const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
       csvData[5]?.push(userWithCommAndVoted);
       csvData[6]?.push(usersReadOnly);
     });
-  
+
     csvData[0]?.push('Total');
     // Iterar sobre cada columna de csvData
     for (let columnIndex = 1; columnIndex < csvData.length; columnIndex++) {
@@ -157,7 +191,7 @@ const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
         const numericValue = parseInt(value, 10) || 0; // Convertir a número, considerando valores no numéricos como 0
         return acc + numericValue;
       }, 0);
-  
+
       // Agregar la suma al final de la columna
       csvData[columnIndex]?.push(columnSum?.toString() ?? '0');
     }
@@ -169,28 +203,23 @@ const ParticipationAndTalentCSV: React.FC<ParticipationAndTalentPropsCSV> = ({
     ];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'participation_and_talent');
-  
-    XLSX.writeFile(wb, `participation_and_talent_${format(new Date(startDate), "yyyy-MM-dd")}_${format(new Date(endDate), "yyyy-MM-dd")}.xlsx`, { compression: true });
-  
-  }
 
- 
+    XLSX.writeFile(
+      wb,
+      `participation_and_talent_${format(new Date(startDate), 'yyyy-MM-dd')}_${format(new Date(endDate), 'yyyy-MM-dd')}.xlsx`,
+      { compression: true }
+    );
+  };
 
-return (
-  <>
-  <div className='flex justify-end'>
-      <Button
-      variant='outlined'
-      startIcon={<CloudDownloadIcon />}
-        onClick={downloadCSV}
-      >
-        {t('download')}
-      </Button>
+  return (
+    <>
+      <div className="flex justify-end">
+        <Button variant="outlined" startIcon={<CloudDownloadIcon />} onClick={downloadCSV}>
+          {t('download')}
+        </Button>
       </div>
-  </>
-)
-
-
+    </>
+  );
 };
 
-export default ParticipationAndTalentCSV
+export default ParticipationAndTalentCSV;

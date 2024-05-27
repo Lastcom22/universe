@@ -142,7 +142,7 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
           )}
         </div>
 
-        <div className="my-16">
+       <div className="my-16">
           <h4 className="mb-4">{t('usersRoom')}</h4>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 250 }} aria-label="simple table">

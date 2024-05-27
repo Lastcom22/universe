@@ -60,6 +60,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       columns: {
         columnVisibilityModel: {
           body: false,
+          bag: false,
           url: false,
           views: false,
           tag: false,
@@ -243,7 +244,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
     {
       field: 'nombre',
       width: 150,
-      filterable: false,
+      filterable: true,
       headerName: t('grid.NameUser'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -267,7 +268,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
     {
       field: 'country',
       width: 150,
-      filterable: false,
+      filterable: true,
       headerName: t('grid.country'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -279,7 +280,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
     {
       field: 'city',
       width: 150,
-      filterable: false,
+      filterable: true,
       headerName: t('grid.city'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -291,7 +292,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
     {
       field: 'contest',
       width: 150,
-      filterable: false,
+      filterable: true,
       headerName: t('grid.contest'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -306,7 +307,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
     {
       field: 'room',
       width: 150,
-      filterable: false,
+      filterable: true,
       headerName: t('grid.Room'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -316,9 +317,21 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       }
     },
     {
+      field: 'bag',
+      width: 150,
+      filterable: true,
+      headerName: t('grid.bag'),
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter(params) {
+        const bag = params.row.bag?.bagInfo?.find((r) => r.languageId === langUser[0])?.name ?? params.row.bag?.bagInfo?.[0]?.name ?? '';
+        return bag;
+      }
+    },
+    {
       field: 'tag',
       width: 150,
-      filterable: false,
+      filterable: true,
       headerName: t('grid.tag'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -330,10 +343,10 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
     {
       field: 'totalViews',
       width: 150,
-      filterable: false,
+      filterable: true,
       headerName: t('grid.views'),
       headerClassName: 'text-blue-500',
-      type: 'string',
+      type: 'number',
       valueGetter(params) {
         return params.value as number ?? 0;
       }
@@ -353,7 +366,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
     {
       field: 'description',
       width: 150,
-      filterable: false,
+      filterable: true,
       headerName: t('grid.body'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -465,6 +478,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     },
     include: {
       tag: true,
+      bag: {
+        select: {
+          id: true,
+          bagInfo: {
+            select: {
+              name: true
+            }
+          }
+        }
+      },
       Room: {
         include: {
           roomInfo: true

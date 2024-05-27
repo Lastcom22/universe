@@ -7,19 +7,19 @@ import TextAreaWithTitle from '@/components/ui-component/TextAreaWithTitle';
 export type IdeaLanguageInputInfo = {
   languageId: string;
   info: {
-    title: string | undefined;
+    name: string | undefined;
     description: string | undefined;
   };
 };
 
-const SacksInfo = ({
+const BagInfo = ({
   language,
   languageInfo,
   manageValues,
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
-  manageValues: ({ langId, title, description }: { langId: string; title?: string; description?: string }) => void;
+  manageValues: ({ langId, name, description }: { langId: string; name?: string; description?: string }) => void;
 }) => {
   const t = useTranslations('AdminConfig.Sacks.createSacks');
   return (
@@ -29,10 +29,10 @@ const SacksInfo = ({
         required={true}
         id={`create-bag-title-${language.id}`}
         onChange={(val: string) => {
-          manageValues({ langId: language.id, title: val });
+          manageValues({ langId: language.id, name: val });
         }}
-        value={languageInfo?.info.title}
-        className="cursor-pointer rounded-md border-2 bg-inherit px-4 py-2 focus:outline-none"
+        value={languageInfo?.info.name}
+        className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         type="search"
         placeholder={t('placeholderName')}
       />
@@ -44,7 +44,7 @@ const SacksInfo = ({
           manageValues({ langId: language.id, description: val });
         }}
         value={languageInfo?.info.description}
-        className="cursor-pointer border-2 bg-inherit px-4 py-2 min-h-20 focus:outline-none"
+        className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
         placeholder={t('placeholderDesc')}
         style={{ minHeight: '90px' }}
       />
@@ -52,4 +52,4 @@ const SacksInfo = ({
   );
 };
 
-export default SacksInfo;
+export default BagInfo;

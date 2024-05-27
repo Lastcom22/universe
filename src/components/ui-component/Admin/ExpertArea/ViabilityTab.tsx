@@ -79,7 +79,7 @@ const ViabilityTab = ({
           userId: session.user.id
         });
 
-        await doAddRevision(commentObject.id);
+        await doAddRevision(commentObject!.id);
       } catch (error) {
         console.error(error);
         toggleToast(t('comment_error'), 'error');

@@ -222,6 +222,8 @@ model Idea {
   contributor       User[]              @relation("ideaContributor")
   Room              Room?               @relation(fields: [roomId], references: [id])
   roomId            String?
+  bag               Bag?                @relation(fields: [bagId], references: [id])
+  bagId             String?
   valueExtraField   ValueExtraField[]
   tagId             String? 
   tag               Tags?               @relation(fields: [tagId], references: [id])
@@ -352,6 +354,7 @@ model Language {
   Carousel             CarouselToTranslation[]
   CardWidget           translationsCardWidget[]
   AbuseReportType      AbuseReportTypeToLanguage[]
+  BagToLanguage        BagToLanguage[]
 
 }
 
@@ -488,6 +491,33 @@ model RoomToLanguage {
 
   languageId String
   language   Language @relation(fields: [languageId], references: [id])
+}
+
+model Bag {
+  id                        String           @id @default(cuid())
+  bagInfo                   BagToLanguage[]
+  ideavisible               Boolean           @default(false)
+  blockVotes                Boolean           @default(false)
+  blockComments             Boolean           @default(false)
+  blockEdit                 Boolean           @default(false)
+  hideIdeasInSearchSimilar  Boolean           @default(false)
+
+  ideas                     Idea[]
+
+  createdAt                 DateTime          @default(now())
+  updatedAt                 DateTime          @default(now()) @updatedAt   
+
+  active                    Boolean           @default(true)        
+}
+
+model BagToLanguage {
+  id                String  @id @default(cuid())
+  name              String
+  description       String
+  bagId             String
+  bag               Bag     @relation(fields: [bagId], references: [id])
+  languageId        String
+  language          Language @relation(fields: [languageId], references: [id])
 }
 
 model Role {

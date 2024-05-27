@@ -105,6 +105,34 @@ export const categoryRouter = createTRPCRouter({
         return resultD;
       }
     }),
+  getAnalyticsActive: protectedProcedure
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.category.findMany({
+        where: {
+          active: true,
+          ideas: {
+            some: {
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            }
+          }
+        },
+        select: {
+          id: true,
+          name: true
+        }
+      });
+    }),
   getAllAvailableForContests: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.category.findMany({
       where: {

@@ -14,7 +14,7 @@ import FunnelInnovation from './FunnelInnovation/FunnelInnovation';
 import QualityOfIdeas from './qualityOfIdeas/ViewQualityOfIdeas';
 import { type EdgeConfig } from '@/types/edge_config';
 
-const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
+const Analytics = ({ setting }: { setting: EdgeConfig } & WithPermissionProps) => {
   const t = useTranslations('Analytics');
 
   const [value, setValue] = useState('1');
@@ -22,8 +22,8 @@ const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
   const [startDateProps, setStartDateProps] = useState('');
   const [endDateProps, setEndDateProps] = useState('');
 
-  const [rawDateEnd, setRawDateEnd] = useState<string>()
-  const [rawDateStar, setRawDateStar] = useState<string>()
+  const [rawDateEnd, setRawDateEnd] = useState<string>();
+  const [rawDateStar, setRawDateStar] = useState<string>();
 
   const handleChange = (event: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
@@ -41,15 +41,13 @@ const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
 
     startDate.current?.setAttribute('value', formattedStartDateStr);
 
-    setActive(activeP)
+    setActive(activeP);
 
-    setStartDateProps(formattedStartDateStr)
-    setRawDateStar(sixMonthsAgo.toISOString())
-
+    setStartDateProps(formattedStartDateStr);
+    setRawDateStar(sixMonthsAgo.toISOString());
   };
 
   const handelAllTime = (activep: string) => {
-
     const currentDate = new Date(setting.ceo.release_date);
     const sixMonthsAgo = new Date(currentDate);
 
@@ -57,21 +55,20 @@ const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
 
     startDate.current?.setAttribute('value', formattedStartDateStr);
 
-    setActive(activep)
+    setActive(activep);
 
-    setStartDateProps(formattedStartDateStr)
-    setRawDateStar(sixMonthsAgo.toISOString())
+    setStartDateProps(formattedStartDateStr);
+    setRawDateStar(sixMonthsAgo.toISOString());
+  };
 
-  }
-
-   useEffect(() => {
+  useEffect(() => {
     const currentDate = new Date();
     const formattedStartDate = new Date(currentDate);
     formattedStartDate.setMonth(formattedStartDate.getMonth() - 1);
     const formattedEndDate = currentDate;
 
-    setRawDateEnd(formattedEndDate.toISOString())
-    setRawDateStar(formattedStartDate.toISOString())
+    setRawDateEnd(formattedEndDate.toISOString());
+    setRawDateStar(formattedStartDate.toISOString());
 
     const formattedStartDateStr = formattedStartDate.toISOString().substr(0, 10);
     const formattedEndDateStr = formattedEndDate.toISOString().substr(0, 10);
@@ -82,38 +79,57 @@ const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
     EndDate.current?.setAttribute('value', formattedEndDateStr);
     EndDate.current?.setAttribute('max', formattedEndDateStr);
 
-    setStartDateProps(formattedStartDateStr)
-    setEndDateProps(formattedEndDateStr)
-
+    setStartDateProps(formattedStartDateStr);
+    setEndDateProps(formattedEndDateStr);
   }, []);
 
   const OnchangeStartDate = (val: string) => {
     setStartDateProps(val);
     const startDate = new Date(val);
     const DateStartISO = startDate.toISOString();
-    setRawDateStar(DateStartISO)
-  }
+    setRawDateStar(DateStartISO);
+  };
 
   const OnchangeEndDate = (val: string) => {
-    setEndDateProps(val)
+    setEndDateProps(val);
     const DateEnd = new Date(val);
-    DateEnd.setDate(DateEnd.getDate() + 1); 
+    DateEnd.setDate(DateEnd.getDate() + 1);
     const DateEndISO = DateEnd.toISOString();
-    setRawDateEnd(DateEndISO)
-  }
+    setRawDateEnd(DateEndISO);
+  };
+
+  if (!startDateProps || !endDateProps || !rawDateStar || !rawDateEnd) return <>...</>;
 
   return (
     <div className="w-full max-w-6xl">
-      <div className="lg:flex lg:justify-between ml-16 justify-center space-y-2">
+      <div className="ml-16 justify-center space-y-2 lg:flex lg:justify-between">
         <h3>Analytics</h3>
-        <div className="lg:flex lg:flex-wrap lg:items-center lg:space-x-1 space-y-2 space-x-2">
-          <Chip label={t('day')} variant="outlined"  sx={{ backgroundColor: active === 'day' ? '#007bff' : '', color: active === 'day' ? 'white' : 'black' }} onClick={()=> handleSixMonthsClick(1, 'day')} className='mt-1 hover:bg-blue-600'/>
-          <Chip label={t('month')} sx={{ backgroundColor: active === 'week' ? '#007bff' : '', color: active === 'week' ? 'white' : 'black'}} variant="outlined" onClick={()=> handleSixMonthsClick(6, 'week')} className=' hover:bg-blue-600' />
-          <Chip label={t('allTime')} sx={{ backgroundColor: active === 'all' ? '#007bff' : '', color: active === 'all' ? 'white' : 'black'}} variant="outlined"  onClick={() => handelAllTime('all')} className=' hover:bg-blue-600'/>
+        <div className="space-x-2 space-y-2 lg:flex lg:flex-wrap lg:items-center lg:space-x-1">
+          <Chip
+            label={t('day')}
+            variant="outlined"
+            sx={{ backgroundColor: active === 'day' ? '#007bff' : '', color: active === 'day' ? 'white' : 'black' }}
+            onClick={() => handleSixMonthsClick(1, 'day')}
+            className="mt-1 hover:bg-blue-600"
+          />
+          <Chip
+            label={t('month')}
+            sx={{ backgroundColor: active === 'week' ? '#007bff' : '', color: active === 'week' ? 'white' : 'black' }}
+            variant="outlined"
+            onClick={() => handleSixMonthsClick(6, 'week')}
+            className=" hover:bg-blue-600"
+          />
+          <Chip
+            label={t('allTime')}
+            sx={{ backgroundColor: active === 'all' ? '#007bff' : '', color: active === 'all' ? 'white' : 'black' }}
+            variant="outlined"
+            onClick={() => handelAllTime('all')}
+            className=" hover:bg-blue-600"
+          />
           <input
             className="rounded-md border border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]"
             required={true}
-            onChange={(val)=> OnchangeStartDate(val.target.value)}
+            onChange={(val) => OnchangeStartDate(val.target.value)}
             id="create-contest-startDate"
             ref={startDate}
             type="date"
@@ -121,7 +137,7 @@ const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
           <input
             className="rounded-md border border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]"
             required={true}
-            onChange={(val)=> OnchangeEndDate(val.target.value)}
+            onChange={(val) => OnchangeEndDate(val.target.value)}
             id="create-contest-startDate"
             ref={EndDate}
             type="date"
@@ -129,21 +145,21 @@ const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
         </div>
       </div>
       <Box sx={{ width: '100%', typography: 'body1', marginTop: '50px' }}>
-        <TabContext value={value} >
+        <TabContext value={value}>
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-            <TabList onChange={handleChange} scrollButtons='auto' variant="scrollable" allowScrollButtonsMobile>
+            <TabList onChange={handleChange} scrollButtons="auto" variant="scrollable" allowScrollButtonsMobile>
               <Tab sx={{ px: 6 }} label={t('viewGeneral')} value="1" />
-              <Tab label={t("ParticipationAndTalent")} value="2" />
+              <Tab label={t('ParticipationAndTalent')} value="2" />
               <Tab sx={{ px: 5 }} label={t('ActividadInnovacion')} value="3" />
-              <Tab label={t("funnelInnovation")} value="4" />
-              <Tab label={t("QualityIdeas")} value="5" />
+              <Tab label={t('funnelInnovation')} value="4" />
+              <Tab label={t('QualityIdeas')} value="5" />
             </TabList>
           </Box>
           <TabPanel value="1">
             <GeneralView dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
           <TabPanel value="2">
-            <ParticipationAndTalent dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}/>
+            <ParticipationAndTalent dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
           <TabPanel value="3">
             <ActivityInnovation dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
@@ -152,7 +168,7 @@ const Analytics = ({setting}: {setting: EdgeConfig} & WithPermissionProps) => {
             <FunnelInnovation dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
           <TabPanel value="5">
-            <QualityOfIdeas rawDateStar={rawDateStar} rawDateEnd={rawDateEnd}  />
+            <QualityOfIdeas rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
         </TabContext>
       </Box>

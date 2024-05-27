@@ -1,23 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import { useTranslations } from 'next-intl';
-import {
-  Button,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  FormControlLabel,
-  TableRow,
-  Paper,
-  RadioGroup,
-  Radio,
-  FormGroup,
-  Checkbox
-} from '@mui/material';
+import { Button, FormControlLabel, FormGroup, Checkbox, CircularProgress } from '@mui/material';
 import { api } from '@/utils/api';
-import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useRouter } from 'next/router';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
@@ -25,14 +11,14 @@ import ClearIcon from '@mui/icons-material/Clear';
 import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
-import SacksInfo from './infoToLanguage';
-import DoneIcon from '@mui/icons-material/Done';
-import CloseIcon from '@mui/icons-material/Close';
+import BagInfo from './infoToLanguage';
+import FlashMessage from '@/utils/flash-messages/messages';
+import type { bagUpdate } from '@/pages/admin/config/bags/[id]/update';
 
 type LanguageInputInfo = {
   languageId: string;
   info: {
-    title: string | undefined;
+    name: string | undefined;
     description: string | undefined;
   };
 };
@@ -41,35 +27,49 @@ type CheckboxData = {
   label: string;
 };
 
-const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLanguageProps) => {
+const UpdateBag = ({ bag, getLanguageId }:{bag: bagUpdate} & WithSnackbarProps & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   const { data: languageData } = api.language.getAll.useQuery();
+  const update = api.bag.update.useMutation();
 
   const router = useRouter();
   const t = useTranslations('AdminConfig.Sacks.createSacks');
-  const [visibilidad, setVisibilidad] = useState('');
-  const [groupBags, setgroupBags] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const [openFlash, setOpenFlash] = useState(false);
 
-  const [permissions, setPermissions] = useState<Record<string, boolean>>({
-    'BlockVotes': false,
-    'BlockComments': false,
-    'BlockEdit': false,
-    'HideIdeasEarrings': false,
-    'HideIdeasInSearch': false
+  const [permissions, setPermissions] = useState({
+    BlockVotes: bag.blockVotes,
+    BlockComments: bag.blockComments,
+    BlockEdit: bag.blockEdit,
+    HideIdeasInSearch: bag.hideIdeasInSearchSimilar,
+    visible: bag.ideavisible
   });
 
-  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([]);
+  const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>(
+    bag.bagInfo.map((info) => {
+      return {
+        languageId: info.languageId,
+        info: { name: info.name ?? '', description: info.description ?? '' }
+      };
+    }) ?? ([] as LanguageInputInfo[])
+  );
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
 
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
+
+  useMemo(() => {
+    if (openFlash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [openFlash]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -79,17 +79,17 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
     );
   }, [languageData, languageIds]);
 
-  function manageLanguageInputs({ langId, title, description }: { langId: string; title?: string; description?: string }) {
+  function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
     if (langInputIndex === -1) {
-      const input = [...languageInputs, { languageId: langId, info: { title: title, description: description } }];
+      const input = [...languageInputs, { languageId: langId, info: { name: name, description: description } }];
       setLanguageInputs(input);
     } else {
       const newLangInput = {
         languageId: langId,
         info: {
-          title: title !== undefined ? title : languageInputs[langInputIndex]?.info.title,
+          name: name !== undefined ? name : languageInputs[langInputIndex]?.info.name,
           description: description !== undefined ? description : languageInputs[langInputIndex]?.info.description
         }
       };
@@ -99,6 +99,30 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
       setLanguageInputs(input);
     }
   }
+
+  const CreateBag = () => {
+    setLoading(true);
+    if (languageInputs.length === 0 || languageInputs.some((input) => !input?.info.name || !input?.info.description)) {
+      setOpenFlash(true);
+      setLoading(false);
+      return;
+    }
+    update
+      .mutateAsync({
+        id: bag.id,
+        bagInfo: languageInputs,
+        blockComments: permissions.BlockComments,
+        blockEdit: permissions.BlockEdit,
+        blockVotes: permissions.BlockVotes,
+        hideIdeasInSearchSimilar: permissions.HideIdeasInSearch,
+        ideavisible: permissions.visible
+      })
+      .then(() => router.back())
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      });
+  };
 
   const removeLanguage = (id: string) => {
     setLanguageIds((prev) => prev.filter((x) => x !== id));
@@ -117,26 +141,25 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
     setAnchorEl(null);
   };
 
-
   const handleCheckboxChange = (id: string, checked: boolean) => {
     setPermissions({
-      ... permissions,
+      ...permissions,
       [id]: checked
     });
   };
 
   const checkboxData: CheckboxData[] = [
+    { id: 'visible', label: 'Visible' },
     { id: 'BlockVotes', label: t('BlockVotes') },
     { id: 'BlockComments', label: t('BlockComments') },
     { id: 'BlockEdit', label: t('BlockEdition') },
-    { id:  'HideIdeasEarrings', label: t('HidePending') },
-    { id:'HideIdeasInSearch', label: t('HideIdeasInSimilar') }
+    { id: 'HideIdeasInSearch', label: t('HideIdeasInSimilar') }
   ];
 
-  console.log({visibilidad, groupBags, permissions, languageInputs})
   const ITEM_HEIGHT = 48;
   return (
     <>
+      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('newBag')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
@@ -189,7 +212,7 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
             return (
               <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                 <InputLabel>{lang.name}</InputLabel>
-                <SacksInfo
+                <BagInfo
                   language={lang}
                   manageValues={manageLanguageInputs}
                   languageInfo={languageInputs.find((x) => x.languageId === lang.id)}
@@ -197,58 +220,15 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
               </TabPanel>
             );
           })}
-        <div>
-          <h4>{t('Visibilidad')}</h4>
-          <TableContainer component={Paper}>
-            <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHead>
-                <TableRow>
-                  <TableCell component="th" className="w-full" sx={{ width: '40px' }}></TableCell>
-                  <RadioGroup row onChange={(ev) => setVisibilidad(ev.target.defaultValue)}>
-                    <TableCell align="right" className="flex justify-items-end">
-                      <FormControlLabel className="mx-9" value="Armored" control={<Radio />} label={t('Armored')} />
-                      <FormControlLabel className="mx-9" value="Invisible" control={<Radio />} label={t('Invisible')} />
-                      <FormControlLabel className="mx-9" value="Opaque" control={<Radio />} label={t('Opaque')} />
-                      <FormControlLabel className="mx-8" value="Transparent" control={<Radio />} label={t('Transparent')} />
-                    </TableCell>
-                  </RadioGroup>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                <TableRow sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                  <TableCell align="left">{t('visibleToUsers')}</TableCell>
-                  <TableCell align="center">
-                    <DoneIcon className="mx-16" /> <DoneIcon className="mx-16" /> <CloseIcon className="mx-16" />{' '}
-                    <CloseIcon className="mx-16" />
-                  </TableCell>
-                </TableRow>
-                <TableRow sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                  <TableCell align="left">{t('listOfExploration')}</TableCell>
-                  <TableCell align="center">
-                    <DoneIcon className="mx-16" /> <CloseIcon className="mx-16" /> <DoneIcon className="mx-16" />{' '}
-                    <CloseIcon className="mx-16" />
-                  </TableCell>
-                </TableRow>
-                <TableRow sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                  <TableCell align="left">{t('advancedExploration')}</TableCell>
-                  <TableCell align="center">
-                    <DoneIcon className="mx-16" /> <DoneIcon className="mx-16" /> <DoneIcon className="mx-16" />{' '}
-                    <CloseIcon className="mx-16" />
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </div>
         <div className="my-9">
-          <h4>{t('Permissions')}</h4>
+          <h4 className="my-4 font-bold">{t('Permissions')}</h4>
           <FormGroup onChange={(ev) => console.log(ev)}>
             {checkboxData.map((checkbox) => (
               <FormControlLabel
                 key={checkbox.id}
                 control={
                   <Checkbox
-                    checked={ permissions[checkbox.id]}
+                    checked={permissions[checkbox.id as 'BlockVotes']}
                     onChange={(e) => handleCheckboxChange(checkbox.id, e.target.checked)}
                     name={checkbox.id.toString()}
                   />
@@ -259,36 +239,23 @@ const CreateSacks = ({ toggleToast, getLanguageId }: WithSnackbarProps & WithLan
           </FormGroup>
         </div>
 
-        <div>
-          <SelectWithTitle
-            title={t('BagGroup')}
-            required={false}
-            onChange={(val) => {
-              setgroupBags(val);
-            }}
-            className="rounded-md border-2 px-4 focus:outline-none "
-            id="language-select"
-            options={languageOptions}
-            containerClassName="border-b"
-          />
-        </div>
-
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            disabled={!languageInputs[0]?.info.title || !!languageInputs[0]?.info.description || !visibilidad}
-            onClick={()=> toggleToast('click')}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
-            {t('Create')}
+          <Button onClick={CreateBag} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
+            {t('update')}
           </Button>
 
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
-            {t('Delete')}
+            {t('cancel')}
           </Button>
         </div>
+        {loading && (
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );
 };
 
-export default withSnackbar(withLanguage(CreateSacks));
+export default withSnackbar(withLanguage(UpdateBag));

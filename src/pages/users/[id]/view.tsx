@@ -50,9 +50,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       valueExtraFields: {
         orderBy: {
-           userExtraField: {
+          userExtraField: {
             position: 'asc'
-           }
+          }
         },
         include: {
           userExtraField: true
@@ -93,6 +93,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
                 AND: [
                   {
                     OR: [
+                      { bagId: null },
+                      { bag: { ideavisible: true } },
+                      ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])
+                    ]
+                  },
+                  {
+                    OR: [
                       { ideaToContest: { every: { contest: { privateIdeation: false } } } },
                       ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : []),
                       {
@@ -115,6 +122,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ideaToContest: {
             include: {
               contest: true
+            }
+          },
+          bag: {
+            select: {
+              blockVotes: true
             }
           },
           authors: true,
@@ -175,7 +187,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             select: {
               id: true
             }
-          },
+          }
         }
       },
       subscriptions: {
@@ -185,6 +197,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               ? {}
               : {
                   AND: [
+                    {
+                      OR: [
+                        { bagId: null },
+                        { bag: { ideavisible: true } },
+                        ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])
+                      ]
+                    },
                     {
                       OR: [
                         { ideaToContest: { every: { contest: { privateIdeation: false } } } },
@@ -205,6 +224,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         include: {
           idea: {
             include: {
+              bag: {
+                select: {
+                  blockVotes: true
+                }
+              },
               ideaToContest: {
                 include: {
                   contest: true
@@ -327,7 +351,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         passwordUpdatedAt: user.passwordUpdatedAt?.getTime() ?? null,
         rooms: user.rooms.map((r) => ({
           ...r,
-          roomInvitations: r.roomInvitations.map((i)=> ({
+          roomInvitations: r.roomInvitations.map((i) => ({
             ...i,
             createdAt: i.createdAt.getTime()
           })),
