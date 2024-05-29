@@ -118,7 +118,7 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
     field: `extraField-${field.id}`,
     headerName: field.title,
     width: 100,
-    filterable: false,
+    filterable: true,
     valueGetter: (params: GridValueGetterParams<FullUser>) => {
       const userExtra = params.row.valueExtraFields.find((f) => f.userExtraFieldId === field.id);
       return userExtra?.value ?? '';
