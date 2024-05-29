@@ -46,12 +46,14 @@ export async function getTokenProps(tokenHash: string) {
       let user = await prisma.user.findFirst({
         where: {
           email: formattedData.email
+        },
+        include: {
+          role: true
         }
       });
 
       if (!user && formattedData?.email) {
         const newData = (await fetchNewCityData(formattedData.city ?? 'madrid', 'Spain' ?? '', true, true)) as dataCity;
-      
         let cities = await prisma.cities.findFirst({
           where: {
             name: {
@@ -84,6 +86,11 @@ export async function getTokenProps(tokenHash: string) {
             confirmed: true,
             name: userName,
             emailVerified: dateNow,
+            role: {
+              connect: {
+                name: 'USER'
+              }
+            },
             details: {
               create: {
                 firstName: formattedData.name,
@@ -91,24 +98,34 @@ export async function getTokenProps(tokenHash: string) {
                 cityId: cities.id
               }
             }
+          },
+          include: {
+            role: true
           }
         });
+      }
+      if (!user) {
+        return {
+          user: null,
+          error: 'userNotFound'
+        };
       }
 
       return {
         user: {
           ...user,
+          role: user?.role ?? null,
           createdAt: user?.createdAt.getTime(),
           updatedAt: user?.updatedAt.getTime(),
           emailVerified: user?.emailVerified?.getTime() ?? null,
           passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null
         },
-        error: ''
+        error: null
       };
     } else {
-      return { user: '', error: 'expired' };
+      return { error: 'expired' };
     }
   } catch (error) {
-    return { user: '', error: 'decryptionError' };
+    return { error: 'decryptionError' };
   }
 }
