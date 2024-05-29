@@ -11,7 +11,8 @@ import {
   GridToolbar,
   GridToolbarContainer,
   type GridRowSelectionModel,
-  type GridRowId
+  type GridRowId,
+  type GridValueGetterParams
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -19,7 +20,7 @@ import { useMemo, useState, type ReactElement } from 'react';
 import Admin from '..';
 import React from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Category, LifeCycle, User } from '@prisma/client';
+import type { Category, IdeaExtraField, IdeaTag, LifeCycle, User } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
@@ -42,7 +43,21 @@ import { usePathname } from 'next/navigation';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
-const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categories: Category[]; status: LifeCycle[] }) => {
+type ColumnVisibilityModel = {
+  [key: string]: boolean;
+};
+
+const AdminIdeas = ({
+  ideas,
+  categories,
+  status,
+  ideaExtraFields
+}: {
+  ideas: FullIdea[];
+  ideaExtraFields: IdeaExtraField[];
+  categories: Category[];
+  status: LifeCycle[];
+}) => {
   const langUser = useUserLanguage();
   const router = useRouter();
   const { state } = router.query as { state?: string };
@@ -54,6 +69,23 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
 
   const basePath = useMemo(() => window.location.href.replace(pathname, ''), [pathname]);
 
+  const extraColumns = ideaExtraFields.map((field) => ({
+    field: `extraField-${field.id}`,
+    headerName: field.title,
+    headerClassName: 'text-blue-500',
+    width: 100,
+    filterable: true,
+    valueGetter: (params: GridValueGetterParams<FullIdea>) => {
+      const userExtra = params.row.valueExtraField?.find((f) => f.ideaExtraFieldId === field.id);
+      return userExtra?.value ?? '';
+    }
+  }));
+  
+  const extraColumnsHide = extraColumns.reduce<ColumnVisibilityModel>((acc, column) => {
+    acc[column.field] = false;
+    return acc;
+  }, {});
+
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
@@ -64,12 +96,14 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
           url: false,
           views: false,
           tag: false,
+          tags: false,
           room: false,
           contest: false,
           city: false,
           country: false,
           lastName: false,
-          nombre: false
+          nombre: false,
+          ...extraColumnsHide
         }
       },
       ...(state
@@ -114,6 +148,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
   const [idRows, setIdRows] = useState<string[]>([]);
 
   const calcAverage = useAverageIdeaRevisions();
+
 
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, pinnable: true },
@@ -341,6 +376,19 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       }
     },
     {
+      field: 'tags',
+      width: 150,
+      filterable: true,
+      headerName: 'Tags',
+      headerClassName: 'text-blue-500',
+      type: 'string',
+      valueGetter: (params) => {
+        const categories = params.value as IdeaTag[] ?? [];
+        const categoryNames = categories.map((c) => c.name).join(', ');
+        return categoryNames;
+      }
+    },
+    {
       field: 'totalViews',
       width: 150,
       filterable: true,
@@ -348,7 +396,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
       headerClassName: 'text-blue-500',
       type: 'number',
       valueGetter(params) {
-        return params.value as number ?? 0;
+        return (params.value as number) ?? 0;
       }
     },
     {
@@ -374,6 +422,7 @@ const AdminIdeas = ({ ideas, categories, status }: { ideas: FullIdea[]; categori
         return params.value as string;
       }
     },
+    ...extraColumns,
     {
       field: 'actions',
       type: 'actions',
@@ -477,6 +526,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       createdAt: 'desc'
     },
     include: {
+      valueExtraField: true,
+      tags: true,
       tag: true,
       bag: {
         select: {
@@ -528,20 +579,26 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     }
   });
+  const ideaExtraFields = await prisma.ideaExtraField.findMany();
 
   return {
     props: {
       messages,
       setting,
+      ideaExtraFields: ideaExtraFields.map((extra) => ({
+        ...extra,
+        updatedAt: extra.updatedAt.getTime(),
+        createdAt: extra.createdAt.getTime()
+      })),
       ideas: ideas.map((i) => ({
         ...i,
         tag: i.tag
-        ? {
-            ...i.tag,
-            createdAt: i.tag?.createdAt?.getTime() ?? null,
-            updatedAt: i.tag?.updatedAt?.getTime() ?? null
-          }
-        : null,
+          ? {
+              ...i.tag,
+              createdAt: i.tag?.createdAt?.getTime() ?? null,
+              updatedAt: i.tag?.updatedAt?.getTime() ?? null
+            }
+          : null,
         Room: i.Room
           ? {
               ...i.Room,
@@ -562,6 +619,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...i.category,
           createdAt: i.category.createdAt.getTime()
         },
+        valueExtraField: i.valueExtraField.map((valueExtra) => ({
+          ...valueExtra,
+          createdAt: valueExtra.createdAt.getTime(),
+          updatedAt: valueExtra.updatedAt.getTime()
+        })),
         createdAt: i.createdAt.getTime(),
         updatedAt: i.updatedAt.getTime(),
         createdBy: {

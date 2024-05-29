@@ -8,15 +8,12 @@ import { type GetServerSidePropsContext } from 'next';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
-import { getTokenProps } from '@/utils/loginWithToken/userWithToken';
-import { type User } from '@prisma/client';
 import { getServerAuthSession } from '@/server/auth';
 
 type LoginProps = {
   providers: Provider[];
   setting: EdgeConfig;
-  user?: User;
-  error?: string;
+  tokenHash?: string;
   skip_sso?: boolean;
 };
 
@@ -29,9 +26,9 @@ const LoginUC3M = lazy(() => import('@/components/authentication/login/loginUC3M
 
 const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
 
-const Login = ({ providers, setting, user, error, skip_sso }: LoginProps) => {
+const Login = ({ providers, setting, tokenHash, skip_sso }: LoginProps) => {
   if (client === 'universe-rtve' && !skip_sso) {
-    return <LoginRtve error={error} setting={setting} user={user} />;
+    return <LoginRtve token={tokenHash} />;
   }
   switch (client) {
     case 'universe_santalucia': {
@@ -69,27 +66,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const skip_sso = context.query.skip_sso === 'true';
   const userSession = await getServerAuthSession(context);
 
-  if (tokenHash && client === 'universe-rtve' && !userSession) {
-    try {
-      const { user, error } = await getTokenProps(tokenHash);
-      return {
-        props: {
-          user,
-          messages,
-          providers,
-          setting,
-          error
-        }
-      };
-    } catch (error) {
-      return {
-        redirect: {
-          permanent: false,
-          destination: '/error'
-        }
-      };
-    }
-  }
 
   if (client === 'universe_uc3m' && !skip_sso && !userSession) {
     return {
@@ -104,6 +80,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       providers,
+      tokenHash: tokenHash ? tokenHash : null,
       setting,
       skip_sso: skip_sso ? true : false
     }

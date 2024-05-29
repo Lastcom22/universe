@@ -70,6 +70,7 @@ export type FullIdea = Idea & {
   tags: IdeaTag[];
   tag?: Tags;
   authors: User[];
+  valueExtraField?: ValueExtraField[];
   lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];
   CategoryHistoric: (CategoryHistoric & { user: User; category: Category })[];
   revisions: (ExpertAnswer & {
