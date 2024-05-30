@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { GUARDS, LAYOUT } from '@/constants';
@@ -40,8 +41,14 @@ import { get } from '@vercel/edge-config';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { usePathname } from 'next/navigation';
+import DOMPurify from 'dompurify';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
+
+export const stripHtml = (html: string) => {
+  const cleanHtml = DOMPurify.sanitize(html, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });
+  return cleanHtml as string;
+};
 
 type ColumnVisibilityModel = {
   [key: string]: boolean;
@@ -76,8 +83,8 @@ const AdminIdeas = ({
     width: 100,
     filterable: true,
     valueGetter: (params: GridValueGetterParams<FullIdea>) => {
-      const userExtra = params.row.valueExtraField?.find((f) => f.ideaExtraFieldId === field.id);
-      return userExtra?.value ?? '';
+      const ideaExtrafield = params.row.valueExtraField?.find((f) => f.ideaExtraFieldId === field.id);
+      return stripHtml(ideaExtrafield?.value ?? '');
     }
   }));
   
@@ -419,7 +426,7 @@ const AdminIdeas = ({
       headerClassName: 'text-blue-500',
       type: 'string',
       valueGetter(params) {
-        return params.value as string;
+        return stripHtml(params.value as string ?? '');
       }
     },
     ...extraColumns,

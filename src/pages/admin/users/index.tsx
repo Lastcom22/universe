@@ -34,7 +34,7 @@ import LightbulbIcon from '@mui/icons-material/Lightbulb';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 import FormDialogUsers from '@/components/ui-component/ModalsMassActions/ModelUsers';
-import { convertRowIdsToStrings } from '../ideas';
+import { convertRowIdsToStrings, stripHtml } from '../ideas';
 import { api } from '@/utils/api';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
@@ -121,7 +121,7 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
     filterable: true,
     valueGetter: (params: GridValueGetterParams<FullUser>) => {
       const userExtra = params.row.valueExtraFields.find((f) => f.userExtraFieldId === field.id);
-      return userExtra?.value ?? '';
+      return stripHtml(userExtra?.value ?? '');
     }
   }));
 
