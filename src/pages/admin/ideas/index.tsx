@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -45,9 +44,8 @@ import DOMPurify from 'dompurify';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
-export const stripHtml = (html: string) => {
-  const cleanHtml = DOMPurify.sanitize(html, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });
-  return cleanHtml as string;
+export const stripHtml = (html: string): string => {
+  return DOMPurify.sanitize(html, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });
 };
 
 type ColumnVisibilityModel = {
