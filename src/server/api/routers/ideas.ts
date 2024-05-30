@@ -328,11 +328,15 @@ export const ideasRouter = createTRPCRouter({
                       OR: [
                         { ideaToContest: { every: { contest: { privateIdeation: false } } } },
                         ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
-                        {
-                          ideaToContest: {
-                            some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
-                          }
-                        }
+                        ...(ctx.session
+                          ? [
+                              {
+                                ideaToContest: {
+                                  some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
+                                }
+                              }
+                            ]
+                          : [])
                       ]
                     },
                     {
@@ -384,11 +388,15 @@ export const ideasRouter = createTRPCRouter({
                       OR: [
                         { ideaToContest: { every: { contest: { privateIdeation: false } } } },
                         ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
-                        {
-                          ideaToContest: {
-                            some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
-                          }
-                        }
+                        ...(ctx.session
+                          ? [
+                              {
+                                ideaToContest: {
+                                  some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
+                                }
+                              }
+                            ]
+                          : [])
                       ]
                     },
                     {
