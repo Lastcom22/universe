@@ -48,7 +48,7 @@ const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
               className={`${extraFieldV?.ideaExtraField?.class ?? ''}  ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''} mb-5`}
             >
               <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
-              <span>: {parse(extraFieldV.value)}</span>
+              <span className='quill-content'>: {parse(extraFieldV.value)}</span>
             </div>
           ) : (
             <div

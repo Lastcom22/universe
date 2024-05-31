@@ -261,7 +261,7 @@ const ManageSimilarIdeasModal = ({
         )}
         <div className="mb-5 rounded p-4 shadow-md">
           <b>{t('content')} </b>
-          <div className="line-clamp-3 max-h-20 overflow-hidden">
+          <div className="line-clamp-3 max-h-20 overflow-hidden quill-content">
             {' '}
             {parse(data?.description ?? '')}
           </div>

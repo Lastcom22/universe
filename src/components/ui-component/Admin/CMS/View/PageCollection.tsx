@@ -78,7 +78,7 @@ const ViewPageCollection = ({
   return (
     <div>
       <div className=" p-4">
-        <h2 className="mb-4 text-2xl"> {parse(info?.name ?? '')}</h2>
+        <h2 className="mb-4 text-2xl quill-content"> {parse(info?.name ?? '')}</h2>
         <Divider className="my-6" />
         {page.image && (
           <Image
@@ -89,7 +89,7 @@ const ViewPageCollection = ({
             className="mx-auto my-auto h-96 object-contain"
           />
         )}
-        <div className="my-5 text-center">{parse(info?.description ?? '')}</div>
+        <div className="my-5 text-center quill-content">{parse(info?.description ?? '')}</div>
       </div>
       <div className="flex justify-end">
         <Paper className="mb-6" component="form" sx={{ p: '2px 4px', display: 'flex', alignItems: 'center' }}>

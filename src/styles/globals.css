@@ -8,4 +8,33 @@
 		--color-secondary: '#ce3e13';
 	}
 
+	.quill-content {
+		ol {
+		  @apply ml-8 list-decimal;
+		}
+	
+		ul {
+		  @apply ml-8 list-disc;
+		}
+		ul[data-checked='true'] {
+		  @apply ml-5;
+		}
+	
+		ul[data-checked='false'] {
+		  @apply ml-5;
+		}
+	
+		ul[data-checked='true'] li::before {
+		  content: '✓';
+		  color: green;
+		  margin-right: 8px;
+		}
+	
+		ul[data-checked='false'] li::before {
+		  content: '✗';
+		  color: red;
+		  margin-right: 8px;
+		}
+	  }
+
 }

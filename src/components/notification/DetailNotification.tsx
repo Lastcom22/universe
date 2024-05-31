@@ -105,7 +105,7 @@ const DetailNotification = ({ checkPermission, sendNotifications }: WithPermissi
                     <b>{t('text.title')}: </b>
                     <div className="prose">{parse(x.defaultText)}</div>
                   </p>
-                  <p>
+                  <p className='quill-content'>
                     <b>{t('email.title')}: </b>
                     {parse(x.defaultEmailText)}
                   </p>

@@ -18,8 +18,8 @@ const ViewPageDirectory = ({ id, bucketName, settings, getLanguageId }: { id: st
   return (
     <div>
       <div className="bg-gray-200 p-4">
-        <h2 className="mb-2 text-2xl font-bold">{parse(info?.name ?? '')}</h2>
-        <div className="my-5">{parse(info?.description ?? '')}</div>
+        <h2 className="mb-2 text-2xl font-bold quill-content">{parse(info?.name ?? '')}</h2>
+        <div className="my-5 quill-content">{parse(info?.description ?? '')}</div>
       </div>
       <div>
         {PageData?.collectionPage

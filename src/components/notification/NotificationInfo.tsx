@@ -106,7 +106,7 @@ const NotificationInfo = ({
             <p className="label-text-xs text-right text-primary">{t('email.description')}</p>
           </>
         )}
-        {viewing !== 'code' && parse(info?.info.defaultEmailText ?? '')}
+        {viewing !== 'code' && <div className='quill-content'>{parse(info?.info.defaultEmailText ?? '')}</div> }
       </Collapse>
     </>
   );

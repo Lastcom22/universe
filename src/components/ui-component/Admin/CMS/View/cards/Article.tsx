@@ -36,11 +36,11 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: props; langua
               </div>
             </div>
             <CardContent className="z-10 hover:bg-white">
-              <Typography gutterBottom variant="h6" component="div" className='line-clamp-1 overflow-hidden'>
+              <Typography gutterBottom variant="h6" component="div" className='line-clamp-1 overflow-hidden quill-content'>
                 {parse(info?.title ?? '')}
               </Typography>
               <div>
-                <Typography className="line-clamp-5 overflow-hidden text-2xl leading-4">{parse(info?.body ?? '')}</Typography>
+                <Typography className="line-clamp-5 overflow-hidden text-2xl leading-4 quill-content">{parse(info?.body ?? '')}</Typography>
               </div>
             </CardContent>
           </CardActionArea>
