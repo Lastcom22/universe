@@ -199,7 +199,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               <div className="pr-3 ">
                 <p className="pt-3 text-xs">{idea.category.name}</p>
                 <h3 className="pt-4">{translations}</h3>
-                <HTMLEllipsis unsafeHTML={descTranslations} maxLine={2} ellipsis="..." basedOn="letters" className="pt-10 text-sm" />
+                <HTMLEllipsis unsafeHTML={descTranslations} maxLine={2} ellipsis="..." basedOn="letters" className="pt-10 text-sm quill-content" />
               </div>
             </div>
             </Link>
@@ -309,10 +309,10 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               />
               <HTMLEllipsis
                 unsafeHTML={descTranslations}
-                maxLine={5}
+                maxLine={3}
                 ellipsis="..."
                 basedOn="letters"
-                className={`${isTranslations ? 'font-thin italic' : ''} text-sm`}
+                className={`${isTranslations ? 'font-thin italic' : ''} text-sm quill-content`}
               />
             </div>
           </Link>

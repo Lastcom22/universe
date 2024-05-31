@@ -74,10 +74,10 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
                 <CardMedia component="img" image="/assets/images/cms_file.png" alt="green" className="w-full h-40 rounded-t-lg object-cover" />
               )}
               <CardContent className="z-10 flex flex-grow flex-col justify-between hover:bg-white">
-                <Typography gutterBottom variant="h6" component="div" className="line-clamp-1 overflow-hidden">
+                <Typography gutterBottom variant="h6" component="div" className="line-clamp-1 overflow-hidden quill-content">
                   {parse(info?.title ?? '')}
                 </Typography>
-                <Typography className="line-clamp-4 overflow-hidden text-2xl leading-4">{parse(info?.body ?? '')}</Typography>
+                <Typography className="line-clamp-4 overflow-hidden text-2xl leading-4 quill-content">{parse(info?.body ?? '')}</Typography>
               </CardContent>
             </div>
           </CardActionArea>

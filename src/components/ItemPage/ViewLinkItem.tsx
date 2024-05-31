@@ -46,7 +46,7 @@ const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullR
 
         <hr className="ml-10 mt-10 " />
         <div className="px-10 py-10">
-          <div>{parse(info?.body ?? '')}</div>
+          <div className='quill-content'>{parse(info?.body ?? '')}</div>
           <div className="mt-5 text-xs">
             Published at: {repositoryItem?.createdAt ? DateTimeFormat(new Date(repositoryItem.createdAt), langUser[1]) : 'Fecha no disponible'}
           </div>

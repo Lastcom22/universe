@@ -74,6 +74,30 @@ const config = {
         '.ideation-top': {
           top: '92px',
         },
+        '.quill-content ol': {
+          marginLeft: '2rem',
+          listStyleType: 'decimal',
+        },
+        '.quill-content ul': {
+          marginLeft: '2rem',
+          listStyleType: 'disc',
+        },
+        '.quill-content ul[data-checked="true"]': {
+          marginLeft: '1.25rem',
+        },
+        '.quill-content ul[data-checked="false"]': {
+          marginLeft: '1.25rem',
+        },
+        '.quill-content ul[data-checked="true"] li::before': {
+          content: '"✓"',
+          color: 'green',
+          marginRight: '0.5rem',
+        },
+        '.quill-content ul[data-checked="false"] li::before': {
+          content: '"✗"',
+          color: 'red',
+          marginRight: '0.5rem',
+        },
       });
     })
   ]

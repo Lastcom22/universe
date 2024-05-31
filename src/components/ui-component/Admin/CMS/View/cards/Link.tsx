@@ -33,7 +33,7 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
               </div>
               <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green error" className="object-cover hover:bg-white w-full h-40" />
               <CardContent className="z-10 hover:bg-white max-h-fit">
-                <Typography gutterBottom variant="h6" component="div" className='hover:bg-white line-clamp-1 overflow-hidden'>
+                <Typography gutterBottom variant="h6" component="div" className='hover:bg-white line-clamp-1 overflow-hidden quill-content'>
                   {parse(info?.title ?? '')}
                 </Typography>
                 <HTMLEllipsis unsafeHTML={info?.body ?? ''} maxLine={5} ellipsis="..." basedOn="letters" className=" text-sm" />

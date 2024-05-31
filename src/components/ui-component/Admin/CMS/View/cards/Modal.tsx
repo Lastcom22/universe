@@ -53,14 +53,14 @@ const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: st
             <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green error" className="object-cover w-full h-40" />
           </div>
           <CardContent className="z-10">
-            <Typography gutterBottom variant="h6" component="div" className='line-clamp-3 overflow-hidden'>
+            <Typography gutterBottom variant="h6" component="div" className='line-clamp-3 overflow-hidden quill-content'>
               {parse(info?.title ?? '')}
             </Typography>
           </CardContent>
         </CardActionArea>
       </Card>
       <BootstrapDialog onClose={handleClose} open={open} >
-        <DialogTitle sx={{ m: 0, p: 2 }}>{parse(info?.title ?? '')}</DialogTitle>
+        <DialogTitle className='quill-content' sx={{ m: 0, p: 2 }}>{parse(info?.title ?? '')}</DialogTitle>
         <IconButton
           onClick={handleClose}
           sx={{

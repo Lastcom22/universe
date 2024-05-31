@@ -114,11 +114,11 @@ const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguag
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('title')}</TableCell>
-                  <TableCell align="left">{parse(infoItem?.title ?? '')}</TableCell>
+                  <TableCell align="left" className='quill-content'>{parse(infoItem?.title ?? '')}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('body')}</TableCell>
-                  <TableCell align="left">{parse(infoItem?.body ?? '')}</TableCell>
+                  <TableCell align="left" className='quill-content'>{parse(infoItem?.body ?? '')}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('position')}</TableCell>

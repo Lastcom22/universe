@@ -38,7 +38,7 @@ const ViewVideoItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: { r
         <div className="flex justify-end">
           <div className="rounded-lg bg-green-600 p-1 text-sm text-neutral-50">{FormatRelativeDate(isoString ?? '', t)}</div>
         </div>
-        <div className="mx-auto p-8 text-center">{parse(info?.body ?? '')}</div>
+        <div className="mx-auto p-8 text-center quill-content">{parse(info?.body ?? '')}</div>
       </div>
     </>
   );

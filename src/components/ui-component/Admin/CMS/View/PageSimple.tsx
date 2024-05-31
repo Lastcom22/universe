@@ -40,7 +40,7 @@ const ViewPageSimple = ({ page, settings, slug, getLanguageId }: { page: FullPag
       </div>
       <div className="mx-auto">
         <div>
-          <div className="mx-auto">{parse(info?.description ?? '')}</div>
+          <div className="mx-auto quill-content">{parse(info?.description ?? '')}</div>
         </div>
       </div>
       <div className="mx-auto w-full max-w-6xl p-9">

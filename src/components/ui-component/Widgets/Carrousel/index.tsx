@@ -77,7 +77,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
               >
                 <div>
                   {carr.type === 'SLIDE' ? (
-                    <div>{parse(info?.body ?? '')}</div>
+                    <div className='quill-content'>{parse(info?.body ?? '')}</div>
                   ) : (
                     <div>
                       <Player url={info?.url ?? ''} width={playerWidth} height={350} controls={true} loop={true} light={true}></Player>
