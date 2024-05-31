@@ -217,7 +217,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
               <TableBody>
                 <TableRow>
                   <TableCell align="left">{t('descriptionPublic')}</TableCell>
-                  <TableCell align="left">{parse(translated.publicDescription ?? '')}</TableCell>
+                  <TableCell align="left" className='quill-content'>{parse(translated.publicDescription ?? '')}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('description')}</TableCell>

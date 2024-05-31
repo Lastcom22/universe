@@ -53,7 +53,7 @@ const HTMLWidget = ({ content, langs, updateFn }: { content: HTMLContent; langs:
                   }}
                 />
               )}
-              {viewing !== 'code' && parse(getDataForLan(data, lan))}
+              {viewing !== 'code' && <div className='quill-content'>{parse(getDataForLan(data, lan))}</div>}
             </div>
           </TabPanel>
         );

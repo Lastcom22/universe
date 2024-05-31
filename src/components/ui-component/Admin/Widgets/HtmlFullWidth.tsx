@@ -53,7 +53,7 @@ const HtmlFullWidthWidget = ({ content, langs, updateFn }: { content: HTMLConten
                   }}
                 />
               )}
-              {viewing !== 'code' && parse(getDataForLan(data, lan))}
+              {viewing !== 'code' && <div className='quill-content'> {parse(getDataForLan(data, lan))} </div>}
             </div>
           </TabPanel>
         );

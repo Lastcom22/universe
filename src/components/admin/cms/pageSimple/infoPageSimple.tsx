@@ -61,7 +61,7 @@ const PageSimpleInfo = ({
             }}
           />
         )}
-        {viewing !== 'code' && parse(languageInfo?.info.description ?? '')}
+        {viewing !== 'code' && <div className='quill-content'> {parse(languageInfo?.info.description ?? '')}</div>}
       </div>
     </div>
   );

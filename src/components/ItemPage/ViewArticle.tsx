@@ -47,7 +47,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: {
           </div>
          
           </div>
-        <div className="p-8">
+        <div className="p-8 quill-content">
           
           {parse(info?.body ?? '')}
         </div>

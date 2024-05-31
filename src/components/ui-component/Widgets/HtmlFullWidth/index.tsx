@@ -13,7 +13,7 @@ const HtmlFullWidthWidget = ({ widget }: { widget: { type: string; content: Pris
   const keys = Object.keys(widgetContent);
   const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : keys.length ? widgetContent[keys[0]!]! : '';
 
-  return <div className="flex lg:mx-[-55px] mb-5">{parse(content)}</div>;
+  return <div className="flex lg:mx-[-55px] mb-5 quill-content">{parse(content)}</div>;
 };
 
 export default HtmlFullWidthWidget;

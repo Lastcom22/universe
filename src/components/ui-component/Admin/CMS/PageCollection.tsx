@@ -265,7 +265,7 @@ const CollectionPageEdit = ({
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('title')}</TableCell>
-                <TableCell align="left">{parse(info?.name ?? '')}</TableCell>
+                <TableCell align="left" className='quill-content'>{parse(info?.name ?? '')}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('linkedPage')}</TableCell>

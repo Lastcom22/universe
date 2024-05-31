@@ -39,7 +39,7 @@ const ViewNotificationsToContest = ({
                         <Link href={`/admin/config/notifications/${notification.notificationId}/view`}>
                           <h3 className="text-lg font-semibold hover:text-secondary">{notification.notification.name}</h3>
                         </Link>
-                        <p className="text-sm text-gray-500">{parse(notification.text)}</p>
+                        <p className="text-sm text-gray-500 quill-content">{parse(notification.text)}</p>
                       </div>
                       <p className="text-sm text-gray-500">{formatDate}</p>
                     </div>
