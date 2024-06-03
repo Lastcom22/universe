@@ -8,6 +8,8 @@ import { comparePasswords, generateSalt, hashPassword } from '@/utils/passwordHa
 import { generateUniqueToken } from '@/utils/tokens/generateUniqueToken';
 import { env } from '@/env.mjs';
 import cleanUserData from '@/utils/cleanUserData';
+import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
+import { type typeObjetsItemsGeneral } from '@/components/profile/Analytics/GeneralView/GeneralView';
 
 const zRelatedFilter = {
   some: z
@@ -1098,69 +1100,69 @@ export const usersRouter = createTRPCRouter({
       return userToKarma;
     }),
 
-    //KarmaToBag
+  //KarmaToBag
 
-      //karmaToCategory
+  //karmaToCategory
   userToKarmaByBag: protectedProcedure
-  .input(
-    z
-      .object({
-        idBag: z.string().optional(),
-        gte: z.string().optional(),
-        lte: z.string().optional()
-      })
-      .optional()
-  )
-  .query(async ({ ctx, input }) => {
-    const userToKarma = await ctx.prisma.user.findMany({
-      take: 10,
-      where: {
-        karmaHistoric: {
-          some: {
-            origin: {
-              active: true,
-              state: 'PUBLISHED',
-              bagId: input?.idBag,
-            },
-            createdAt: {
-              gte: input?.gte,
-              lte: input?.lte
+    .input(
+      z
+        .object({
+          idBag: z.string().optional(),
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const userToKarma = await ctx.prisma.user.findMany({
+        take: 10,
+        where: {
+          karmaHistoric: {
+            some: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                bagId: input?.idBag
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
             }
-          }
-        }
-      },
-      include: {
-        karmaHistoric: {
-          where: {
-            origin: {
-              active: true,
-              state: 'PUBLISHED',
-              bagId:  input?.idBag
-            },
-            createdAt: {
-              gte: input?.gte,
-              lte: input?.lte
-            }
-          },
-          include: {
-            karma: true
           }
         },
-        details: {
-          include: {
-            cities: true
+        include: {
+          karmaHistoric: {
+            where: {
+              origin: {
+                active: true,
+                state: 'PUBLISHED',
+                bagId: input?.idBag
+              },
+              createdAt: {
+                gte: input?.gte,
+                lte: input?.lte
+              }
+            },
+            include: {
+              karma: true
+            }
+          },
+          details: {
+            include: {
+              cities: true
+            }
+          }
+        },
+        orderBy: {
+          karmaHistoric: {
+            _count: 'desc'
           }
         }
-      },
-      orderBy: {
-        karmaHistoric: {
-          _count: 'desc'
-        }
-      }
-    });
+      });
 
-    return userToKarma;
-  }),
+      return userToKarma;
+    }),
 
   //KarmaToroom
 
@@ -1225,138 +1227,19 @@ export const usersRouter = createTRPCRouter({
       return userToKarma;
     }),
 
-  userToContest: protectedProcedure
-    .input(
-      z
-        .object({
-          idContest: z.string().optional(),
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(async ({ ctx, input }) => {
-      const usersActives = await ctx.prisma.user.findMany({
-        where: {
-          OR: [
-            {
-              IdeaToUser: {
-                some: {
-                  idea: {
-                    active: true,
-                    state: 'PUBLISHED',
-                    ideaToContest: {
-                      some: {
-                        contestId: input?.idContest
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            {
-              ideas: {
-                some: {
-                  active: true,
-                  state: 'PUBLISHED',
-                  ideaToContest: {
-                    some: {
-                      contestId: input?.idContest
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        select: {
-          id: true,
-          ideas: {
-            where: {
-              active: true,
-              state: 'PUBLISHED',
-              createdAt: {
-                gte: input?.gte,
-                lte: input?.lte
-              },
-              ideaToContest: {
-                some: {
-                  contestId: input?.idContest
-                }
-              }
-            },
-            select: {
-              id: true,
-              createdAt: true,
-              updatedAt: true
-            }
-          },
-          IdeaToUser: {
-            where: {
-              idea: {
-                active: true,
-                state: 'PUBLISHED',
-                createdAt: {
-                  gte: input?.gte,
-                  lte: input?.lte
-                },
-                ideaToContest: {
-                  some: {
-                    contestId: input?.idContest
-                  }
-                }
-              }
-            },
-            select: {
-              createdAt: true,
-              hasLiked: true,
-              hasView: true,
-              hasVoted: true,
-              comment: true,
-              user: {
-                select: {
-                  id: true,
-                  ideas: {
-                    where: {
-                      active: true,
-                      state: 'PUBLISHED',
-                      createdAt: {
-                        gte: input?.gte,
-                        lte: input?.lte
-                      },
-                      ideaToContest: {
-                        some: {
-                          contestId: input?.idContest
-                        }
-                      }
-                    },
-                    select: {
-                      id: true,
-                      createdAt: true,
-                      updatedAt: true
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      });
-
-      return usersActives;
-    }),
-
-  allUser: protectedProcedure
+  allUserDataAnalyticsGeneral: protectedProcedure
     .input(
       z
         .object({
           gte: z.string().optional(),
-          lte: z.string().optional()
+          lte: z.string().optional(),
+          dateStart: z.string().optional(),
+          dateEnd: z.string().optional()
         })
         .optional()
     )
     .query(async ({ ctx, input }) => {
-      return ctx.prisma.user.findMany({
+      const result = await ctx.prisma.user.findMany({
         where: {
           createdAt: {
             gte: input?.gte,
@@ -1371,6 +1254,27 @@ export const usersRouter = createTRPCRouter({
           updatedAt: true
         }
       });
+
+      const dateStartWithTime = `${input?.dateStart ?? ''}T00:00:00`;
+      const DateEnd = new Date(`${input?.dateEnd ?? ''}T23:59:59`);
+
+      const DateStart = new Date(dateStartWithTime);
+
+      const { ObjetsItems: ObjetUser }: { ObjetsItems: typeObjetsItemsGeneral; dataFormat: DataFormatItemIdea[]; interval: string } =
+        groupObjetsByInterval(result, DateStart, DateEnd) as {
+          ObjetsItems: typeObjetsItemsGeneral;
+          dataFormat: DataFormatItemIdea[];
+          interval: string;
+        };
+
+      const labelUser = Object.keys(ObjetUser);
+      const dataValuesUser = labelUser.map((label) => ObjetUser[label]?.length || 0);
+
+      return {
+        labelUser,
+        dataValuesUser,
+        userCount: result.length
+      };
     }),
 
   userExpertAnalytics: protectedProcedure
@@ -1454,91 +1358,6 @@ export const usersRouter = createTRPCRouter({
       return userExperts;
     }),
 
-  userActive: protectedProcedure
-    .input(
-      z
-        .object({
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(async ({ ctx, input }) => {
-      const usersActives = await ctx.prisma.user.findMany({
-        where: {
-          OR: [
-            {
-              IdeaToUser: {
-                some: {
-                  AND: [
-                    {
-                      OR: [{ hasVoted: true }, { hasView: true }, { comment: true }]
-                    },
-                    {
-                      updatedAt: {
-                        gte: input?.gte,
-                        lte: input?.lte
-                      }
-                    }
-                  ]
-                }
-              }
-            },
-            {
-              AND: [
-                {
-                  ideas: {
-                    some: {
-                      AND: [{ active: true }, { state: 'PUBLISHED' }]
-                    }
-                  }
-                },
-                {
-                  createdAt: {
-                    gte: input?.gte,
-                    lte: input?.lte
-                  }
-                }
-              ]
-            }
-          ]
-        },
-
-        select: {
-          id: true,
-          createdAt: true,
-          updatedAt: true,
-          ideas: {
-            select: {
-              id: true,
-              createdAt: true,
-              updatedAt: true
-            },
-            orderBy: {
-              createdAt: 'desc'
-            }
-          },
-          IdeaToUser: {
-            include: {
-              user: {
-                select: {
-                  id: true,
-                  createdAt: true,
-                  updatedAt: true,
-                  ideas: {
-                    select: {
-                      id: true,
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      });
-
-      return usersActives;
-    }),
 
   addPoints: protectedProcedure.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
     const { id, type } = input;

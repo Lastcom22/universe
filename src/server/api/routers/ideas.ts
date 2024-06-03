@@ -775,52 +775,33 @@ export const ideasRouter = createTRPCRouter({
       return null;
     }
   }),
-  getIdeasOutActivity: protectedProcedure
-    .input(
-      z
-        .object({
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(async ({ ctx, input }) => {
-      const IdeasOutActivity = await ctx.prisma.idea.findMany({
-        where: {
-          active: true,
-          state: 'PUBLISHED',
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
-          }
+  getIdeasOutActivityCount: protectedProcedure
+  .input(
+    z
+      .object({
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      })
+      .optional()
+  )
+  .query(async ({ ctx, input }) => {
+    const IdeasOutActivity = await ctx.prisma.idea.count({
+      where: {
+        active: true,
+        state: 'PUBLISHED',
+        createdAt: {
+          gte: input?.gte,
+          lte: input?.lte
         },
-        select: {
-          id: true,
-          roomId: true,
-          updatedAt: true,
-          createdAt: true,
-          ideaToContest: {
-            select: {
-              contestId: true
-            }
-          },
-          status: {
-            select: {
-              id: true,
-              LifeCycleGroup: {
-                select: {
-                  order: true
-                }
-              }
-            }
-          }
+        roomId: null,
+        ideaToContest: {
+          none: {}
         }
-      });
+      },
+    });
 
-      const rangeIdeasOutActivity = IdeasOutActivity.filter((idea) => !idea.roomId && idea.ideaToContest.length <= 0);
-
-      return rangeIdeasOutActivity;
-    }),
+    return IdeasOutActivity;
+  }),
   get: publicProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
@@ -1004,6 +985,9 @@ export const ideasRouter = createTRPCRouter({
             createdAt: {
               gte: input.gte,
               lte: input.lte
+            },
+            revisions: {
+              some: {}
             }
           },
           include: {
@@ -1095,77 +1079,6 @@ export const ideasRouter = createTRPCRouter({
           }
         })
       ]);
-    }),
-
-  getIdeasWithContributor: protectedProcedure
-    .input(
-      z
-        .object({
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(async ({ ctx, input }) => {
-      const ideasWithContributor = await ctx.prisma.idea.findMany({
-        where: {
-          active: true,
-          state: 'PUBLISHED',
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
-          }
-        },
-        select: {
-          id: true,
-          createdAt: true,
-          updatedAt: true,
-          contributor: {
-            select: {
-              id: true
-            }
-          }
-        }
-      });
-
-      const ideasWithinDateRangeWithContributor = ideasWithContributor.filter((idea) => idea.contributor.length > 0);
-
-      return ideasWithinDateRangeWithContributor;
-    }),
-  getAutorsWithIdeas: protectedProcedure
-    .input(
-      z
-        .object({
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(async ({ ctx, input }) => {
-      const ideasWithinDateRange = await ctx.prisma.idea.findMany({
-        where: {
-          active: true,
-          state: 'PUBLISHED',
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
-          }
-        },
-        select: {
-          id: true,
-          createdAt: true,
-          updatedAt: true,
-          authors: {
-            select: {
-              id: true
-            }
-          }
-        }
-      });
-
-      const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter((idea) => idea.authors.length > 1);
-
-      return ideasWithinDateRangeWithMultipleAuthors;
     }),
 
   getIdeasWithRevisions: protectedProcedure

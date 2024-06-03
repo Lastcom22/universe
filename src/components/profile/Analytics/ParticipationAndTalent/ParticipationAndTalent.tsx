@@ -9,22 +9,13 @@ import Collaboration from './Collaboration';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
-import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
 import Image from 'next/image';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
 import ParticipationAndTalentCSV from './BtnCSV';
 
-type User = {
-  id: string;
-  createdAt: Date;
-  updatedAt: Date;
-};
-
 const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
-  const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
-
-  const { data: userRegister, isLoading: userRegisterLoading } = api.users.allUser.useQuery({ gte: rawDateStar, lte: rawDateEnd });
+  const { data, isLoading } = api.analytics.getAllParticipationAndTalent.useQuery({ gte: rawDateStar, lte: rawDateEnd });
 
   ChartJS.register(...registerables);
 
@@ -37,7 +28,7 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
     }
   };
 
-  if (userActiveLoading || userRegisterLoading || !userRegister || !userActive) {
+  if (isLoading || !data) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
@@ -45,32 +36,18 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
     );
   }
 
-  const UserToIdeas = userActive?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
-
-  const withIdeas = UserToIdeas && userActive && (UserToIdeas?.length / userActive?.length) * 100;
-
-  const confirmedUser = userRegister?.filter((user) => user.confirmed);
-
-  //only Read
-
-  const userReadOnly = userActive
-    ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted))
-    .filter((user) => user.ideas.length === 0);
-
-  const uniqueUserRead = getUniqueUsers(userReadOnly);
-
-  const [totalOnlyRead, subtractionUser] = [uniqueUserRead.length, userActive.length - uniqueUserRead.length];
-
-  //comments and vote
-  const userCommentAnVote = userActive
-    ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted))
-    .filter((user) => user.user.ideas.length === 0);
-
-  //user unique
-  const user = userCommentAnVote.map((us) => us.user);
-  const uniqueUser = getUniqueUsers(user);
-
-  const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [uniqueUser.length, userActive.length - uniqueUser.length];
+  const {
+    subtractionUser,
+    totalOnlyRead,
+    subtractionUserCommentAnVote,
+    totalOnlyCommentAnVote,
+    UserToIdeas,
+    userActive,
+    confirmedUser,
+    userRegister,
+    withIdeas,
+    dataCSV
+  } = data;
 
   const dataDonutReadOnly = {
     labels: [t('users'), t('rest')],
@@ -98,7 +75,7 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
     labels: [t('users'), t('rest')],
     datasets: [
       {
-        data: [UserToIdeas.length, userActive.length - UserToIdeas.length],
+        data: [UserToIdeas, userActive - UserToIdeas],
         backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
         borderWidth: 2
       }
@@ -107,41 +84,28 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
 
   return (
     <div>
-      <ParticipationAndTalentCSV
-        startDate={new Date(rawDateStar!)}
-        endDate={new Date(rawDateEnd!)}
-        userConfirmad={confirmedUser}
-        userReadOnly={uniqueUserRead as User[]}
-        userRegister={userRegister}
-        userWithIdeas={UserToIdeas}
-        usersActive={userActive}
-        userWithVotedAndComm={uniqueUser as User[]}
-      />
+      <ParticipationAndTalentCSV startDate={new Date(rawDateStar!)} endDate={new Date(rawDateEnd!)} dataCSV={dataCSV} />
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
         <CardGeneral
-          counter={userActive?.length ?? 0}
+          counter={userActive ?? 0}
           tooltip={t('tooltiCard1')}
           icon={true}
           info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas.toFixed(0) || 0}${t('infoCard1')}`}
           title={t('titleCard1')}
         />
         <CardGeneral
-          counter={userRegister.length ?? 0}
-          info = {
-            userRegister.length > 0
-              ? `${(confirmedUser.length / userRegister.length * 100).toFixed(0)}${t('userConfirmad')}`
-              : t('infoCard2')
-          }
+          counter={userRegister ?? 0}
+          info={userRegister > 0 ? `${((confirmedUser / userRegister) * 100).toFixed(0)}${t('userConfirmad')}` : t('infoCard2')}
           url="/contests"
-          link={userRegister.length === 0 ? '/' : undefined}
-          textLink={userRegister.length === 0 ? t('textCrad2') : undefined}
+          link={userRegister === 0 ? '/' : undefined}
+          textLink={userRegister === 0 ? t('textCrad2') : undefined}
           title={t('titleCard2')}
         />
       </div>
 
       <Divider />
       <h3 className="mt-9">{t('Engagement')}</h3>
-      {userActive?.length <= 0 ? (
+      {userActive <= 0 ? (
         <>
           <Image
             alt={'error'}

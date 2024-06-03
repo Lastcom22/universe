@@ -18,9 +18,6 @@ import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
-import { rawFormat } from '@/utils/dates/rawFormat';
-import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
-import getUniqueUsers from '@/utils/formatUsers/uniqueUser';
 import Link from 'next/link';
 import Image from 'next/image';
 import { centerTextPlugin } from '@/utils/pluginsChartjs/pluginDoughnut';
@@ -35,50 +32,24 @@ type PropsAnalytic = {
   id?: string;
 };
 
-interface IdeasPorCategoria {
-  [categoryId: string]: number;
-}
 
 const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalytic & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
   const LangId = getLanguageId();
   const langUser = useUserLanguage();
 
-  const { data: dataContest, isLoading: isLoadingContest } = api.contest.getContestAnalytics.useQuery({
+  const { data, isLoading: isLoadingContest } = api.analytics.getAllInnovationActivityContest.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd,
     id: id ?? ''
   });
-
-  const { data: possibleUser, isLoading: isLoadingPossibleUser } = api.users.userToContest.useQuery({
-    idContest: id,
-    gte: rawDateStar,
-    lte: rawDateEnd
-  });
-
-  const dateStartContest = rawFormat((dataContest?.startDate as unknown as string) ?? '');
-  const dateEndContest = rawFormat((dataContest?.endDate as unknown as string) ?? '');
-
-  const filteredObjectsContest = dataContest?.ideas.filter(
-    (obj) => new Date(obj.idea.createdAt) >= new Date(rawDateStar ?? '') && new Date(obj.idea.createdAt) <= new Date(rawDateEnd ?? '')
-  );
-
-  const totalInfo = filteredObjectsContest?.reduce(
-    (acc, elem) => {
-      return {
-        views: acc.views + elem.idea?.totalViews ?? 0,
-        comments: acc.comments + elem.idea?.totalComments ?? 0,
-        voted: acc.voted + elem.idea?.totalVotes ?? 0
-      };
-    },
-    { views: 0, comments: 0, voted: 0 }
-  );
 
   const { data: usersData, isLoading } = api.users.userToKrmaByContest.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd,
     idContest: id ?? ''
   });
+
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
@@ -96,55 +67,18 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     setSelectedRow(row);
   };
 
-  const ideasInContest = dataContest?.ideas.map((idea) => idea.idea);
-
-  if (isLoadingContest || isLoading || !ideasInContest || isLoadingPossibleUser || !possibleUser){
+  if (isLoadingContest || isLoading || !data){
     return (
       <div className='flex justify-center'>
         <CircularProgress />
       </div>
     );
   }
+
+  const { dataValues,totalInfo, filteredObjectsContest, ideasInContest, interval, endDateContest, labels, startDateContest, DataCategory, UserToIdeas, contestInfo, possibleUser, labelsCategory, totalOnlyRead, subtractionUser, totalOnlyCommentAnVote, subtractionUserCommentAnVote } = data;
     
 
-  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(ideasInContest, new Date(dateStartContest), new Date(dateEndContest));
-
-  const labels = Object.keys(ideas);
-
-  const dataValues = labels.map((label) => ideas[label]?.length || 0);
-
-  const ideasPorCategoria: IdeasPorCategoria = {};
-
-  ideasInContest.forEach((idea) => {
-    const categoryId = idea.categoryId;
-    if (!ideasPorCategoria[categoryId]) {
-      ideasPorCategoria[categoryId] = 1;
-    } else {
-      ideasPorCategoria[categoryId]++;
-    }
-  });
-
-  //users index
-
-  const UserToIdeas = possibleUser?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
-
-  const userReadOnly = possibleUser
-    ?.filter((user) => user.IdeaToUser.every((fil) => fil.hasView && !fil.comment && !fil.hasVoted))
-    .filter((user) => user.ideas.length === 0);
-
-  const uniqueUserRead = getUniqueUsers(userReadOnly);
-
-  const [totalOnlyRead, subtractionUser] = [uniqueUserRead.length, possibleUser.length - uniqueUserRead.length];
-
-  const userCommentAnVote = possibleUser
-    ?.flatMap((user) => user.IdeaToUser.filter((fil) => fil.comment || fil.hasVoted))
-    .filter((user) => user.user.ideas.length === 0);
-
-  const userComment = userCommentAnVote.map((us) => us.user);
-  const uniqueUser = getUniqueUsers(userComment);
-
-  const [totalOnlyCommentAnVote, subtractionUserCommentAnVote] = [uniqueUser.length, possibleUser.length - uniqueUser.length];
-
+  
   //data in ideas
   const options = {
     responsive: true,
@@ -155,7 +89,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
       }
     }
   };
-  const data = {
+  const dataChart = {
     labels: labels,
     datasets: [
       {
@@ -170,10 +104,10 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
 
   //category data chart
 
-  const DataCategory = dataContest?.categories.map((categoria) => ideasPorCategoria[categoria.id] || 0);
+  
 
   const dataCategory = {
-    labels: dataContest?.categories.map((categoria) => categoria.name),
+    labels: labelsCategory,
     datasets: [
       {
         label: `Ideas`,
@@ -222,7 +156,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     labels: [t('users'), t('rest')],
     datasets: [
       {
-        data: [UserToIdeas.length, possibleUser.length - UserToIdeas.length],
+        data: [UserToIdeas, possibleUser - UserToIdeas],
         backgroundColor: ['rgb(231,87,44)', 'rgb(204,204,204)'],
         borderWidth: 2
       }
@@ -233,19 +167,19 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
-          {dataContest?.contestInfo.find((lan) => lan.languageId === LangId)?.title ?? dataContest?.contestInfo[0]?.title ?? ''}
+          {contestInfo?.find((lan) => lan.languageId === LangId)?.title ?? contestInfo?.[0]?.title ?? ''}
           <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }}  />
-          <h5>{`${t('from')} ${DateTimeFormat(dataContest?.startDate, langUser[1])} ${t('until')} ${DateTimeFormat(dataContest?.endDate, langUser[1])}`}</h5>
+          <h5>{`${t('from')} ${DateTimeFormat(startDateContest, langUser[1])} ${t('until')} ${DateTimeFormat(endDateContest, langUser[1])}`}</h5>
         </h3>
       </div>
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
-          <CardGeneral counter={dataContest?.ideas.length ?? 0} title={t('CardTitle3')} />
-          <CardGeneral counter={filteredObjectsContest?.length ?? 0} title={t('CardTitle1')} />
+          <CardGeneral counter={ideasInContest ?? 0} title={t('CardTitle3')} />
+          <CardGeneral counter={filteredObjectsContest ?? 0} title={t('CardTitle1')} />
           <CardGeneral counter={totalInfo?.views ?? 0} title={t('CardTitle2')} />
           <CardGeneral counter={totalInfo?.comments ?? 0} title={t('CardTitle4')} />
           <CardGeneral counter={totalInfo?.voted ?? 0} title={t('CardTitle5')} />
-          <CardGeneral counter={possibleUser?.length ?? 0} title={t('CardTitle6')} />
+          <CardGeneral counter={possibleUser ?? 0} title={t('CardTitle6')} />
         </div>
 
         <div className="my-16">
@@ -263,7 +197,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
             </>
           ) : (
             <>
-              <Line options={options} data={data} />
+              <Line options={options} data={dataChart} />
             </>
           )}
         </div>
@@ -289,7 +223,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
         </div>
         <div className="my-16">
           <h3 className="mt-9">{t('user')}</h3>
-          {possibleUser.length <= 0 ? (
+          {possibleUser <= 0 ? (
             <>
               <Image
                 alt={'error'}

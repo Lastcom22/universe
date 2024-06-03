@@ -12,12 +12,11 @@ import ArrowCircleDownRoundedIcon from '@mui/icons-material/ArrowCircleDownRound
 import TableExperts from './ExpertFunnel/TableExpert';
 import { api } from '@/utils/api';
 import { type PropsAnalytic } from '../GeneralView/GeneralView';
-import FormatIdeasDate from '@/utils/diffDateLifeCycleGroup/diffeDateIdeas';
 
 const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.FunnelInnovation');
 
-  const { data: historyStatus, isLoading: isLoadingHistoryStatus } = api.lifeCycleHistoric.getAllAnalyticsRange.useQuery({
+  const { data, isLoading } = api.analytics.getAllHistoricLifeCycle.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd
   });
@@ -27,9 +26,7 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     lte: rawDateEnd
   });
 
-  const { data: ideasAll, isLoading: isLoadingIdeasAll } = api.ideas.getAllAnalytics.useQuery({ gte: rawDateStar, lte: rawDateEnd });
-
-  if (isLoadingHistoryStatus || isLoadingIdeasAll || !historyStatus || isLoadingStatus) {
+  if (isLoading || isLoadingStatus || !data) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
@@ -37,8 +34,18 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     );
   }
 
-  const ideas = ideasAll ? ideasAll : [];
-  const totalIdeas = ideas.length;
+  const {
+    IdeasstatusResivid,
+    EnteredToImplantedAverage,
+    totalIdeas,
+    initialToOutputRange,
+    IdeasstatusRefined,
+    IdeasstatusExit,
+    refinedToOutputRange,
+    RefinedToImplantedAverage,
+    IdeasstatusFinal,
+    initialToImplantadRange
+  } = data;
 
   const BorderLinearProgress = styled(LinearProgress)(() => ({
     height: 20,
@@ -52,40 +59,13 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     }
   }));
 
-  const IdeasstatusResivid = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 0);
-  const IdeasstatusRefined = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 1);
-  const IdeasstatusFinal = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 2);
-  const IdeasstatusExit = ideas?.filter((idea) => idea.status.LifeCycleGroup.order === 3);
-
-  // EnteredToRefined
-  const fromEnteredToRefined = historyStatus.filter(
-    (hist) => hist.oldStatus?.LifeCycleGroup.order === 0 && hist.status.LifeCycleGroup.order === 1
-  );
-  const diffAverageEnteredToRefined = fromEnteredToRefined.reduce((acc, elem) => acc + (elem.diffTime || 0), 0);
-  const EnteredToImplantedAverage = fromEnteredToRefined.length > 0 ? diffAverageEnteredToRefined / fromEnteredToRefined.length : 0;
-  //RefinedToImplanted
-
-  const fromRefinedToImplanted = historyStatus.filter(
-    (hist) => hist.oldStatus?.LifeCycleGroup.order === 1 && hist.status.LifeCycleGroup.order === 2
-  );
-  const diffAverageRefinedToImplanted = fromRefinedToImplanted.reduce((acc, elem) => acc + (elem.diffTime || 0), 0);
-  const RefinedToImplantedAverage = fromRefinedToImplanted.length > 0 ? diffAverageRefinedToImplanted / fromRefinedToImplanted.length : 0;
-
-  //DiffExtra
-
-  const initialToOutputRange = FormatIdeasDate(ideas, 0, 3);
-
-  const refinedToOutputRange = FormatIdeasDate(ideas, 1, 3);
-
-  const initialToImplantadRange = FormatIdeasDate(ideas, 0, 2);
-
   return (
     <div>
       <h3>{t('ActivitySummary')}</h3>
       <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-6">
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#002e30" number={IdeasstatusResivid?.length ?? 0} text={t('textCircule')} />
+            <CircleWithNumber backgroundColor="#002e30" number={IdeasstatusResivid ?? 0} text={t('textCircule')} />
           </div>
           <h4 className="my-3 text-gray-500">{t('infoCircule')}</h4>
         </div>
@@ -98,7 +78,7 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#00777c" number={IdeasstatusRefined?.length ?? 0} text={t('textCircule')} />
+            <CircleWithNumber backgroundColor="#00777c" number={IdeasstatusRefined ?? 0} text={t('textCircule')} />
           </div>
           <h4 className="my-3 text-gray-500">{t('infoCircule2')}</h4>
         </div>
@@ -111,7 +91,7 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
         <div className="text-center">
           <div className="flex justify-center">
-            <CircleWithNumber backgroundColor="#00777c" number={IdeasstatusFinal?.length ?? 0} text={t('textCircule')} />
+            <CircleWithNumber backgroundColor="#00777c" number={IdeasstatusFinal ?? 0} text={t('textCircule')} />
           </div>
           <h4 className="my-3 text-gray-500">{t('infoCircule3')}</h4>
         </div>
@@ -131,13 +111,13 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
         <h3>{t('sectionFunnel')}</h3>
         <div className="my-9 grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
           <div className="space-y-10">
-            <TrapezoidDiv day={initialToOutputRange} width="400px" colorCircule="#002e30" number={IdeasstatusResivid?.length ?? 0}>
+            <TrapezoidDiv day={initialToOutputRange} width="400px" colorCircule="#002e30" number={IdeasstatusResivid ?? 0}>
               <div>
                 {t('init')}
                 {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 0).map((status) => (
                   <div className="mt-0 lg:mt-6" key={status.id}>
-                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas) * 100} />
-                    {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                    <BorderLinearProgress variant="determinate" value={(status._count.ideas / totalIdeas) * 100} />
+                    {`${status.name}: ${status._count.ideas} / ${totalIdeas}`}
                   </div>
                 ))}
               </div>
@@ -152,13 +132,13 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                 </div>
               </Tooltip>
             </div>
-            <TrapezoidDiv day={refinedToOutputRange} width="360px" number={IdeasstatusRefined?.length ?? 0} colorCircule="#00777c">
+            <TrapezoidDiv day={refinedToOutputRange} width="360px" number={IdeasstatusRefined ?? 0} colorCircule="#00777c">
               <div>
                 {t('stage2')}
                 {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 1).map((status) => (
                   <div className="mt-0 lg:mt-6" key={status.id}>
-                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas) * 100} />
-                    {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                    <BorderLinearProgress variant="determinate" value={(status._count.ideas / totalIdeas) * 100} />
+                    {`${status.name}: ${status._count.ideas} / ${totalIdeas}`}
                   </div>
                 ))}
               </div>
@@ -173,13 +153,13 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                 </div>
               </Tooltip>
             </div>
-            <TrapezoidDiv width="310px" number={IdeasstatusFinal?.length ?? 0} colorCircule="#00777c">
+            <TrapezoidDiv width="310px" number={IdeasstatusFinal ?? 0} colorCircule="#00777c">
               <div>
                 {t('FinalStage')}
                 {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 2).map((status) => (
                   <div className="mt-0 lg:mt-6" key={status.id}>
-                    <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas) * 100} />
-                    {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                    <BorderLinearProgress variant="determinate" value={(status._count.ideas / totalIdeas) * 100} />
+                    {`${status.name}: ${status._count.ideas} / ${totalIdeas}`}
                   </div>
                 ))}
               </div>
@@ -188,14 +168,14 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
           <div className="right-14 mt-16 flex space-x-4 sm:relative lg:absolute">
             <div>
-              <CircleWithNumber backgroundColor="#002e30" number={IdeasstatusExit?.length ?? 0} text="Ideas" />
+              <CircleWithNumber backgroundColor="#002e30" number={IdeasstatusExit ?? 0} text="Ideas" />
             </div>
             <div style={{ background: '#deded6', borderRadius: '8px' }} className={`w-[400px] p-4`}>
               <span>{t('ExitStage')}</span>
               {StatusWithIdeas?.filter((st) => st.LifeCycleGroup.order === 3).map((status) => (
                 <div className="mt-0 lg:mt-6" key={status.id}>
-                  <BorderLinearProgress variant="determinate" value={(status.ideas.length / totalIdeas) * 100} />
-                  {`${status.name}: ${status.ideas.length} / ${totalIdeas}`}
+                  <BorderLinearProgress variant="determinate" value={(status._count.ideas / totalIdeas) * 100} />
+                  {`${status.name}: ${status._count.ideas} / ${totalIdeas}`}
                 </div>
               ))}
             </div>

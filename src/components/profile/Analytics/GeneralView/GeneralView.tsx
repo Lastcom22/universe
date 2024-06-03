@@ -12,15 +12,14 @@ import { Line } from 'react-chartjs-2';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
-import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
 import GeneralViewCSV from './BtnCSV';
 
 type onlyIdea = {
   id: string;
   createdAt: Date;
   updatedAt: Date;
-}
-interface typeObjetsItems {
+};
+export interface typeObjetsItemsGeneral {
   [key: string]: onlyIdea[];
 }
 
@@ -35,31 +34,24 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
   const t = useTranslations('Analytics.generalView');
 
   const {
-    data: dataIdea,
+    data: dataAnalytics,
     isLoading,
     error
-  } = api.ideas.getAllAnalytics.useQuery({
+  } = api.analytics.getAllGeneral.useQuery({
     gte: rawDateStar,
-    lte: rawDateEnd
+    lte: rawDateEnd,
+    dateEnd,
+    dateStart
   });
 
-  const ideass = dataIdea ? dataIdea : [];
-
-  const { data: users } = api.users.allUser.useQuery({ gte: rawDateStar, lte: rawDateEnd });
-
-  const { data: userActive, isLoading: userActiveLoading } = api.users.userActive.useQuery({ gte: rawDateStar, lte: rawDateEnd });
+  const { data: users } = api.users.allUserDataAnalyticsGeneral.useQuery({ gte: rawDateStar, lte: rawDateEnd, dateEnd, dateStart });
 
   const router = useRouter();
   if (error) {
     router.push('/notFound').catch((err) => console.error(err));
   }
 
-  const dateStartWithTime = `${dateStart}T00:00:00`;
-  const DateEnd = new Date(`${dateEnd}T23:59:59`);
-
-  const DateStart = new Date(dateStartWithTime);
-
-  if (isLoading || userActiveLoading || !userActive || !users) {
+  if (isLoading || !users || !dataAnalytics) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
@@ -67,38 +59,12 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     );
   }
 
-  //ideas
+  //ideas and userActive
 
-  const { ObjetsItems, dataFormat, interval }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } =
-    groupObjetsByInterval(ideass, DateStart, DateEnd) as {
-      ObjetsItems: typeObjetsItems;
-      dataFormat: DataFormatItemIdea[];
-      interval: string;
-    };
-
-  const labels = Object.keys(ObjetsItems);
-
-  const IdeasEvolved = dataFormat.filter((ideas) => ideas.status.LifeCycleGroup.order > 0);
-
-  const IdeasFinalOrOutputStage = IdeasEvolved.filter((ideas) => ideas.status.LifeCycleGroup.order > 1);
-
-  const IdeasStageFinal = IdeasFinalOrOutputStage.filter((ideas) => ideas.status.LifeCycleGroup.order === 2);
-
-  const ideasToContest = dataFormat.filter((ideas) => ideas.ideaToContest.length > 0);
-
-  const dataValues = labels.map((label) => ObjetsItems[label]?.length || 0);
+  const {dataValues, ideasIncontest, interval, labels, totalIdeas, IdeasEvolved, IdeasFinalOrOutputStage, IdeasStageFinal, userActive, withIdeas, columnsCSV} = dataAnalytics;
 
   //user
-
-  const { ObjetsItems: ObjetUser }: { ObjetsItems: typeObjetsItems; dataFormat: DataFormatItemIdea[]; interval: string } =
-    groupObjetsByInterval(users, DateStart, DateEnd) as {
-      ObjetsItems: typeObjetsItems;
-      dataFormat: DataFormatItemIdea[];
-      interval: string;
-    };
-
-  const labelUser = Object.keys(ObjetUser);
-  const dataValuesUser = labelUser.map((label) => ObjetUser[label]?.length || 0);
+  const { dataValuesUser, labelUser, userCount } = users;
 
   const userData = {
     labels: labelUser,
@@ -137,23 +103,16 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     }
   };
 
-  const totalIdeas = dataValues.reduce((acc, elem) => acc + elem, 0);
 
-  const UserToIdeas = userActive?.filter((userToIdeas) => userToIdeas.ideas.length > 0);
 
-  const withIdeas = UserToIdeas && userActive && (UserToIdeas?.length / userActive?.length) * 100;
+ 
 
   return (
     <div>
-      <GeneralViewCSV
+     <GeneralViewCSV
         startDate={new Date(rawDateStar!)}
         endDate={new Date(rawDateEnd!)}
-        publishedIdeas={ideass}
-        usersActive={userActive}
-        userWithIdeas={UserToIdeas}
-        ideasEvolved={IdeasEvolved}
-        ideasInContest={ideasToContest}
-        ideasInFinalStage={IdeasStageFinal}
+        columnsCSV={columnsCSV}
       />
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <CardGeneral
@@ -162,39 +121,41 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
           url="/contest"
           link={totalIdeas === 0 ? t('linkContest') : undefined}
           textLink={totalIdeas === 0 ? t('newContest') : undefined}
-          info={totalIdeas === 0 ? t('infoIdea') : `${((ideasToContest.length / dataFormat.length) * 100).toFixed(0)}${t('ideaToContest')}`}
+          info={totalIdeas === 0 ? t('infoIdea') : `${ideasIncontest}${t('ideaToContest')}`}
           title={t('PublishedIdeas')}
         />
         <CardGeneral
-          counter={userActive?.length ?? 0}
+          counter={userActive ?? 0}
           tooltip={t('tooltipUser')}
           icon={true}
           info={`${isNaN(withIdeas ?? 0) ? '0' : withIdeas?.toFixed(0) || 0}${t('infoUser')}`}
           title={t('userActive')}
         />
         <CardGeneral
-          counter={IdeasEvolved.length}
-          link={IdeasEvolved.length === 0 ? '/' : undefined}
+          counter={IdeasEvolved}
+          link={IdeasEvolved === 0 ? '/' : undefined}
           url="/ideas"
-          textLink={IdeasEvolved.length === 0 ? t('Ideas') : undefined}
+          textLink={IdeasEvolved === 0 ? t('Ideas') : undefined}
           tooltip={t('tooltipIdea')}
           icon={true}
           info={
-            IdeasEvolved.length === 0
+            IdeasEvolved === 0
               ? t('infoIdeaEvo')
-              : `${((IdeasFinalOrOutputStage.length / IdeasEvolved.length) * 100).toFixed(0)}${t('ideaFinalOrOutputStage')}`
+              : `${((IdeasFinalOrOutputStage / IdeasEvolved) * 100).toFixed(0)}${t('ideaFinalOrOutputStage')}`
           }
           title={t('titleIdeas')}
         />
         <CardGeneral
-          counter={IdeasStageFinal.length}
-          link={IdeasStageFinal.length === 0 ? '/' : undefined}
+          counter={IdeasStageFinal}
+          link={IdeasStageFinal === 0 ? '/' : undefined}
           url="/ideas"
-          textLink={IdeasStageFinal.length === 0 ? t('textLink') : undefined}
+          textLink={IdeasStageFinal === 0 ? t('textLink') : undefined}
           tooltip={t('tooltip')}
           icon={true}
           info={
-            IdeasStageFinal.length === 0 ? t('infoIdeaEvo') : `${((IdeasStageFinal.length / ideass.length) * 100).toFixed(0)}${t('FinalStage')}`
+            IdeasStageFinal === 0
+              ? t('infoIdeaEvo')
+              : `${((IdeasStageFinal / totalIdeas) * 100).toFixed(0)}${t('FinalStage')}`
           }
           title={t('title4')}
         />
@@ -202,7 +163,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
       <Divider />
       <div className="my-16">
         <h4>{t('user')}</h4>
-        {users.length <= 0 ? (
+        {userCount <= 0 ? (
           <div className="w-full">
             <Image
               alt={'error'}
