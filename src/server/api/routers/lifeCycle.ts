@@ -95,19 +95,19 @@ export const lifeCycleRouter = createTRPCRouter({
               order: true
             }
           },
-          ideas: {
-            where: {
-              active: true,
-              state: 'PUBLISHED',
-              createdAt: {
-                gte: input?.gte,
-                lte: input?.lte
+          _count: {
+             select: {
+              ideas: {
+                where: {
+                  active: true,
+                  state: 'PUBLISHED',
+                  createdAt: {
+                    gte: input?.gte,
+                    lte: input?.lte
+                  }
+                }
               }
-            },
-            select: {
-              id: true,
-              createdAt: true
-            }
+             }
           }
         }
       });

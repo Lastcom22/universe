@@ -42,7 +42,7 @@ const ActivityInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, getLa
     lte: rawDateEnd
   });
 
-  const { data: ideasOutActivity, isLoading: isLoadingIdeasOutActivity } = api.ideas.getIdeasOutActivity.useQuery({
+  const { data: ideasOutActivity, isLoading: isLoadingIdeasOutActivity } = api.ideas.getIdeasOutActivityCount.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd
   });
@@ -102,7 +102,7 @@ const ActivityInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, getLa
         <CardGeneral counter={RoomActive?.length ?? 0} icon tooltip={t('tooltip2')} title="Salas activas " />
         <CardGeneral counter={categoryActive?.length ?? 0} icon tooltip={t('tooltip2')} title={t('titleCard3')} />
         <CardGeneral counter={bags?.length ?? 0} icon={true} tooltip={t('tooltip2')} title={t('titleCard4')} />
-        <CardGeneral counter={ideasOutActivity?.length ?? 0} icon tooltip={t('tooltip3')} title={t('titlesCard5')} />
+        <CardGeneral counter={ideasOutActivity ?? 0} icon tooltip={t('tooltip3')} title={t('titlesCard5')} />
       </div>
       <div className="my-6 flex justify-end">
         <Autocomplete
