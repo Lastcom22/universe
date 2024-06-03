@@ -23,7 +23,6 @@ import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
-import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -37,14 +36,11 @@ type PropsAnalytic = {
 const ViewOthers = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.InnovationActivity');
 
-  const dateStartWithTime = `${dateStart}T00:00:00`;
-  const DateEnd = new Date(`${dateEnd}T23:59:59`);
-
-  const DateStart = new Date(dateStartWithTime);
-
-  const { data: ideasOutActivity, isLoading: isLoadingIdeas } = api.ideas.getIdeasOutActivity.useQuery({
+  const { data, isLoading } = api.analytics.getAllIdeasOutActivity.useQuery({
     gte: rawDateStar,
-    lte: rawDateEnd
+    lte: rawDateEnd,
+    dateEnd,
+    dateStart
   });
 
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
@@ -52,7 +48,7 @@ const ViewOthers = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalyt
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
-  if (isLoadingIdeas || !ideasOutActivity) {
+  if (isLoading || !data) {
     return (
       <div className='flex justify-center'>
         <CircularProgress />
@@ -60,13 +56,8 @@ const ViewOthers = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalyt
     );
   }
 
-  const idIdeas = ideasOutActivity.flatMap((idea) => idea.id);
+  const { dataValues, interval, labels, userToKarma: usersData} = data;
 
-  const { data: usersData, isLoading } = api.users.userToKrmaByIdeasOutActivity.useQuery({
-    gte: rawDateStar,
-    lte: rawDateEnd,
-    idIdeas: idIdeas ?? ''
-  });
 
   ChartJS.register(...registerables);
 
@@ -79,12 +70,6 @@ const ViewOthers = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalyt
     setSelectedRow(row);
   };
 
-  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(ideasOutActivity, DateStart, DateEnd);
-
-  const labels = Object.keys(ideas);
-
-  const dataValues = labels.map((label) => ideas[label]?.length || 0);
-
   const options = {
     responsive: true,
     scales: {
@@ -94,7 +79,7 @@ const ViewOthers = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalyt
       }
     }
   };
-  const data = {
+  const dataChart = {
     labels: labels,
     datasets: [
       {
@@ -128,7 +113,7 @@ const ViewOthers = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalyt
             </>
           ) : (
             <>
-              <Line options={options} data={data} />
+              <Line options={options} data={dataChart} />
             </>
           )}
         </div>

@@ -15,7 +15,7 @@ import { type PropsAnalytic } from '../GeneralView/GeneralView';
 import { CircularProgress } from '@mui/material';
 import Image from 'next/image';
 
-type Comment = {
+export type CommentAnalytics = {
   id: string;
   createdAt: Date;
   isContribution: boolean;
@@ -28,41 +28,23 @@ type Comment = {
   };
 };
 
-interface GroupedComments {
+export interface GroupedComments {
   [key: string]: Comment[];
 }
 
 const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.ParticipationAndTalentConten');
 
-  const { data: historicVoted, isLoading: isLoadingVoted } = api.historicVoted.getAll.useQuery({
+  const { data, isLoading } = api.analytics.getAllCollaboration.useQuery({
     gte: rawDateStar,
-    lte: rawDateEnd
-  });
-
-  const { data: ideasWithMultipleAuthors, isLoading: isLoadingIdeasWithMultipleAuthors } = api.ideas.getAutorsWithIdeas.useQuery({
-    gte: rawDateStar,
-    lte: rawDateEnd
-  });
-
-  const { data: ideasWithContributor, isLoading: isLoadingIdeasWithContributor } = api.ideas.getIdeasWithContributor.useQuery({
-    gte: rawDateStar,
-    lte: rawDateEnd
+    lte: rawDateEnd,
+    dateEnd,
+    dateStart
   });
 
   ChartJS.register(...registerables);
 
-  const dateStartWithTime = `${dateStart}T00:00:00`;
-  const DateEnd = new Date(`${dateEnd}T23:59:59`);
-
-  const DateStart = new Date(dateStartWithTime);
-
-  const { data: commentsData, isLoading: commentsIsLoading } = api.comment.getAllAnalytics.useQuery({
-    gte: rawDateStar,
-    lte: rawDateEnd
-  });
-
-  if (commentsIsLoading || !commentsData || isLoadingIdeasWithContributor || isLoadingVoted || !historicVoted) {
+  if (isLoading || !data) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
@@ -70,25 +52,18 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
     );
   }
 
-  const OnlyComments = commentsData.filter((comm) => !comm.isContribution);
-
-  const allOnlyContubutions = commentsData.filter((contri) => contri.isContribution);
-
-  const contributionAccept = allOnlyContubutions.filter((accept) => accept.accepted);
-
-  const { ObjetsItems, dataFormat, interval }: { ObjetsItems: GroupedComments; dataFormat: Comment[]; interval: string } =
-    groupObjetsByInterval(OnlyComments, DateStart, DateEnd) as { ObjetsItems: GroupedComments; dataFormat: Comment[]; interval: string };
-
-  const { ObjetsItems: VotedData }: { ObjetsItems: GroupedComments } = groupObjetsByInterval(historicVoted, DateStart, DateEnd) as {
-    ObjetsItems: GroupedComments;
-  };
-
-  const labelsVoted = Object.keys(VotedData);
-
-  const labels = Object.keys(ObjetsItems);
-  const dataValues = labels.map((label) => ObjetsItems[label]?.length || 0);
-
-  const dataValuesVoted = labelsVoted.map((label) => VotedData[label]?.length || 0);
+  const {
+    ideasWithContributor,
+    ideasWithMultipleAuthors,
+    labels,
+    dataValues,
+    dataValuesVoted,
+    interval,
+    allOnlyContubutions,
+    contributionAccept,
+    dataFormat,
+    historicVoted
+  } = data;
 
   const options = {
     responsive: true,
@@ -99,7 +74,7 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
       }
     }
   };
-  const data = {
+  const dataChart = {
     labels: labels,
     datasets: [
       {
@@ -119,10 +94,6 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
     ]
   };
 
-  if (isLoadingIdeasWithMultipleAuthors) {
-    <>....</>;
-  }
-
   const commentsEmpty = dataValues?.every((value) => value === 0);
   const votedEmpty = dataValuesVoted?.every((value) => value === 0);
 
@@ -130,17 +101,17 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
     <div className="my-9">
       <h3>{t('titleCollaboration')}</h3>
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
-        <CardGeneral counter={ideasWithMultipleAuthors?.length ?? 0} icon={true} tooltip={t('tooltipCard3')} title={t('titleCard3')} />
-        <CardGeneral counter={dataFormat.length} icon={false} title={t('titlecard4')} />
+        <CardGeneral counter={ideasWithMultipleAuthors ?? 0} icon={true} tooltip={t('tooltipCard3')} title={t('titleCard3')} />
+        <CardGeneral counter={dataFormat} icon={false} title={t('titlecard4')} />
         <CardGeneral
-          counter={contributionAccept.length}
+          counter={contributionAccept}
           icon={true}
-          info={`${t('infocard5')}${allOnlyContubutions.length}`}
+          info={`${t('infocard5')}${allOnlyContubutions}`}
           tooltip={t('tooltipCard5')}
           title={t('titlecard5')}
         />
-        <CardGeneral counter={ideasWithContributor?.length ?? 0} icon={false} title={t('titleCard6')} />
-        <CardGeneral counter={historicVoted.length ?? 0} icon={false} title={t('titleCard7')} />
+        <CardGeneral counter={ideasWithContributor ?? 0} icon={false} title={t('titleCard6')} />
+        <CardGeneral counter={historicVoted ?? 0} icon={false} title={t('titleCard7')} />
       </div>
       <div className="mt-14">
         {commentsEmpty && votedEmpty ? (
@@ -156,7 +127,7 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
           </>
         ) : (
           <>
-            <Line options={options} data={data} />
+            <Line options={options} data={dataChart} />
           </>
         )}
       </div>

@@ -26,7 +26,6 @@ import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
-import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -38,27 +37,24 @@ type PropsAnalytic = {
   id?: string;
 };
 
-interface IdeasPorCategoria {
+export interface IdeasPorCategoria {
   [categoryId: string]: number;
 }
 
 const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalytic & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
 
-  const dateStartWithTime = `${dateStart}T00:00:00`;
-  const DateEnd = new Date(`${dateEnd}T23:59:59`);
-
-  const DateStart = new Date(dateStartWithTime);
-
   const lanId = getLanguageId();
 
-  const { data: roomInfo, isLoading: isLoadingRoom } = api.room.getAnalyticsRoom.useQuery({
+  const { data, isLoading } = api.analytics.getAllInnovationActivityRoom.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd,
-    id: id ?? ''
+    id: id ?? '',
+    dateEnd,
+    dateStart
   });
 
-  const { data: usersData, isLoading } = api.users.userToKrmaByRoom.useQuery({
+  const { data: usersData, isLoading: userIsLoading } = api.users.userToKrmaByRoom.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd,
     idRoom: id ?? ''
@@ -69,7 +65,7 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
-  if (isLoadingRoom || !roomInfo || isLoading) {
+  if (userIsLoading || !data || isLoading) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
@@ -88,26 +84,9 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
     setSelectedRow(row);
   };
 
-  //category ideas
-
-  const ideasPorCategoria: IdeasPorCategoria = {};
-
-  roomInfo?.ideas.forEach((idea) => {
-    const categoryId = idea.categoryId;
-    if (!ideasPorCategoria[categoryId]) {
-      ideasPorCategoria[categoryId] = 1;
-    } else {
-      ideasPorCategoria[categoryId]++;
-    }
-  });
+  const {dataRoomChart, dataValues, interval, labelsCategory, labels, contestInroom, userInRoom, roomInfo, totalIdeas, totalUsuariosActive} = data;
 
   //ideas chartjs
-
-  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(roomInfo?.ideas, DateStart, DateEnd);
-
-  const labels = Object.keys(ideas);
-
-  const dataValues = labels.map((label) => ideas[label]?.length || 0);
 
   const options = {
     responsive: true,
@@ -118,7 +97,7 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
       }
     }
   };
-  const data = {
+  const dataChart = {
     labels: labels,
     datasets: [
       {
@@ -131,10 +110,8 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
     ]
   };
 
-  const dataRoomChart = roomInfo?.categories.map((categoria) => ideasPorCategoria[categoria.id] || 0);
-
   const dataCategory = {
-    labels: roomInfo?.categories.map((categoria) => categoria.name),
+    labels: labelsCategory,
     datasets: [
       {
         label: `Ideas`,
@@ -150,19 +127,19 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
-          {roomInfo?.roomInfo.find((roo) => roo.languageId === lanId)?.name ?? roomInfo?.roomInfo[0]?.name ?? ''}
+          {roomInfo.find((roo) => roo.languageId === lanId)?.name ?? roomInfo[0]?.name ?? ''}
           <Chip label={t('room')} sx={{ backgroundColor: '#777777', color: 'white' }} />
         </h3>
       </div>
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <CardGeneral counter={roomInfo?.totalIdeas ?? 0} title={t('CardTitle3')} />
-          <CardGeneral counter={roomInfo?.contest.length ?? 0} title={t('ContestAll')} />
+          <CardGeneral counter={totalIdeas ?? 0} title={t('CardTitle3')} />
+          <CardGeneral counter={contestInroom ?? 0} title={t('ContestAll')} />
           <CardGeneral
-            counter={roomInfo?.totalUsuariosActive}
+            counter={totalUsuariosActive}
             info={
-              roomInfo?.totalUsuariosActive > 0
-                ? `${(roomInfo?.totalUsuariosActive / roomInfo.users.length) * 100}${t('totalUserAndActive')}`
+              totalUsuariosActive > 0
+                ? `${(totalUsuariosActive / userInRoom) * 100}${t('totalUserAndActive')}`
                 : undefined
             }
             title={t('userActive')}
@@ -184,7 +161,7 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
             </>
           ) : (
             <>
-              <Line options={options} data={data} />
+              <Line options={options} data={dataChart} />
             </>
           )}
         </div>

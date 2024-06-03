@@ -25,7 +25,6 @@ import type { User } from '@prisma/client';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import Tooltip from '@mui/material/Tooltip';
 import { useTranslations } from 'next-intl';
-import { groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -40,15 +39,13 @@ type PropsAnalytic = {
 const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: PropsAnalytic) => {
   const t = useTranslations('Analytics.InnovationActivity');
 
-  const dateStartWithTime = `${dateStart}T00:00:00`;
-  const DateEnd = new Date(`${dateEnd}T23:59:59`);
 
-  const DateStart = new Date(dateStartWithTime);
-
-  const { data: dataIdea, isLoading: isLoadingIdea } = api.category.getCategoryAnalytics.useQuery({
+  const { data: dataIdea, isLoading: isLoadingIdea } = api.analytics.getAllCategoryAnalytics.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd,
-    id: id ?? ''
+    id: id ?? '',
+    dateEnd,
+    dateStart
   });
 
   const { data: usersData, isLoading } = api.users.userToKrmaByCategory.useQuery({
@@ -73,7 +70,7 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
     setSelectedRow(row);
   };
 
-  if (isLoading || isLoadingIdea || !dataIdea || !dataIdea.ideas) {
+  if (isLoading || isLoadingIdea || !dataIdea || !dataIdea) {
     return (
       <div className='flex justify-center'>
       <CircularProgress />
@@ -81,11 +78,7 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
     );
   }
 
-  const { ObjetsItems: ideas, interval } = groupObjetsByInterval(dataIdea?.ideas, DateStart, DateEnd);
-
-  const labels = Object.keys(ideas);
-
-  const dataValues = labels.map((label) => ideas[label]?.length || 0);
+  const {labels, interval, dataValues, nameCategory, ideasInCategary} = dataIdea;
 
   const options = {
     responsive: true,
@@ -113,13 +106,13 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
         <h3 className="flex gap-4">
-          {dataIdea?.name}
+          {nameCategory}
           <Chip label="Category" sx={{ backgroundColor: '#777777', color: 'white' }} />
         </h3>
       </div>
       <div className="border border-black p-4">
         <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1">
-          <CardGeneral counter={dataIdea?.ideas.length ?? 0} title={t('CardTitle3')} />
+          <CardGeneral counter={ideasInCategary ?? 0} title={t('CardTitle3')} />
         </div>
 
         <div className="my-16">

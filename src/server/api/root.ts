@@ -41,6 +41,7 @@ import { expertFormQuestion } from "./routers/expertFormQuestion";
 import { abuseReportTypeRouter } from "./routers/abuseReportTypes";
 import { abuseReportRouter } from "./routers/abuseReport";
 import { bagsRouter } from "./routers/bags";
+import { analyticsCSV } from "./routers/analyticsCSV";
 /**
  * This is the primary router for your server.
  *
@@ -58,6 +59,7 @@ export const appRouter = createTRPCRouter({
   category: categoryRouter,
   language: languageRouter,
   tag: tagRouter,
+  analytics: analyticsCSV,
   SimilarityRelationship: SimilarityRelationshipRouter,
   duplicateIdea: DuplicateIdeasRouter,
   ideaSubscription: ideaSubscriptionRouter,
