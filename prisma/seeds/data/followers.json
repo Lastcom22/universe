@@ -1,0 +1,23 @@
+[
+    {
+      "name": "admin admin",
+      "id": 1,
+      "followers": [
+        {
+          "id": 253,
+          "name": "MERCEDES PAIS"
+        },
+        {
+          "id": 906,
+          "name": "MIGUEL LUCAS PRIETO"
+        }
+      ]
+    },
+    {
+      "name": "",
+      "id": 2,
+      "followers": [
+  
+      ]
+    }
+]

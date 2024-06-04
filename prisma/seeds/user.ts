@@ -3,36 +3,46 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { PrismaClient } from '@prisma/client';
-import users from './data/user.json';
-
+import voted from './data/voted.json';
+import coment from './data/comments.json';
+import followers from './data/followers.json';
 const prisma = new PrismaClient();
+
 
 async function main() {
   // Leer datos desde un archivo JSON exportado
 
   // Transformar los usuarios para el formato de createMany
-  const userData = users.map((user) => ({
-    email: user.email,
-    confirmed: user.confirmed_at ? true : false,
-    emailVerified: user.confirmed_at,
-    id: user.id.toString(),
-    name: user.login,
-    password: user.encrypted_password,
-    passwordUpdatedAt: user.password_updated_at,
-    salt: user.password_salt,
-    createdAt: user.created_at,
-    updatedAt: user.updated_at,
-    isSSO: user.email.includes('rtve') ? true : false,
-    totalKarma: user.karma_count,
-    roleId: 'cluu1dc8b000tvegoatbrqyki'
+  const uservoted = voted.map((voted) => ({
+    userId: voted.user_id,
+    hasVoted: true,
+    createdAt: voted.created_at,
+    updatedAt: voted.updated_at
+  }));
 
-}));
+  const userComment = coment.map((c) => ({
+    userId: c.user_id,
+    comment: true,
+    createdAt: c.created_at,
+    updatedAt: c.updated_at
+  }));
 
   // Crear los usuarios en la base de datos
-  await prisma.user.createMany({
-    data: userData,
-    skipDuplicates: true,
-  });
+
+
+const contributions = await prisma.abuseReportTypeToLanguage.createMany({
+data: {
+  abuseReportTypeId:,
+  title:,
+  languageId
+}
+});
+
+
+
+
+
+
 
   // Transformar los detalles para el formato de createMany
   const userDetailsData = users.map((user) => ({
@@ -41,15 +51,14 @@ async function main() {
     firstLastName: user.last_name,
     language: 'ES',
     web: user.web,
-    bio: user.bio,
+    bio: user.bio
   }));
 
   // Crear los detalles en la base de datos
   await prisma.userDetails.createMany({
     data: userDetailsData,
-    skipDuplicates: true,
+    skipDuplicates: true
   });
-
 
   console.log('Data migration completed.');
 }
