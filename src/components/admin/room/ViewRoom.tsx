@@ -294,7 +294,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                         </TableCell>
                         <TableCell align="left"><Link href={`/admin/users/${i.createdBy.id}/view`} className="text-blue-700 hover:text-orange-500">{i.createdBy.name ?? ''}</Link></TableCell>
                         <TableCell align="left"><Link href={`/admin/categories/${i.category.id}`} className="text-blue-700 hover:text-orange-500">{i.category.name}</Link></TableCell>
-                        <TableCell align="left">{i.totalLikes}</TableCell>
+                        <TableCell align="left">{i.totalVotes}</TableCell>
                         <TableCell align="left"><Link href={`/admin/comments/`} className="text-blue-700 hover:text-orange-500">{i.totalComments}</Link></TableCell>
                         <TableCell align="left">{DateTimeFormat(new Date(i.updatedAt), langUser[1])}</TableCell>
                         <TableCell align="left">

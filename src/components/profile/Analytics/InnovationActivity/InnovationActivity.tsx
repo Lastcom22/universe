@@ -52,7 +52,7 @@ const ActivityInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, getLa
     lte: rawDateEnd
   });
 
-  if (!contestActive || !RoomActive || !bags || !categoryActive || !ideasOutActivity || bagsLoading) {
+  if (isLoadingIdeasOutActivity || bagsLoading || isLoadinCategoryActive || isLoadingRoomActive || IsloadingContestActive) {
     return (
       <div className="flex justify-center">
         <CircularProgress />
@@ -61,28 +61,33 @@ const ActivityInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, getLa
   }
 
   const OptionsSelector: Option[] = [
-    ...contestActive.map((item) => ({
+    ...(contestActive ? contestActive.map((item) => ({
       category: t('contest'),
       type: 'contest',
       label: item.contestInfo.find((x) => x.languageId === LangId)?.title ?? item.contestInfo[0]?.title ?? '',
       id: item.id
-    })),
-    ...RoomActive.map((item) => ({
+    })) : []),
+    ...(RoomActive ? RoomActive.map((item) => ({
       category: t('room'),
       type: 'room',
       label: item?.roomInfo?.find((x) => x.languageId === LangId)?.name ?? item.roomInfo[0]?.name ?? '',
       id: item.id
-    })),
-    ...bags.map((item) => ({
+    })) : []),
+    ...(bags ? bags.map((item) => ({
       category: t('bag'),
       type: 'bag',
       label: item?.bagInfo?.find((x) => x.languageId === LangId)?.name ?? item.bagInfo[0]?.name ?? '',
       id: item.id
-    })),
-    ...categoryActive.map((item) => ({ category: t('category'), type: 'category', label: item.name ?? '', id: item.id })),
+    })) : []),
+    ...(categoryActive ? categoryActive.map((item) => ({
+      category: t('category'),
+      type: 'category',
+      label: item.name ?? '',
+      id: item.id
+    })) : []),
     { category: t('others'), type: 'others', label: t('ideasOut'), id: '210' }
   ];
-
+  
   const handleAutocompleteChange = (event: any, newValue: Option | null) => {
     setSelectedOption(newValue);
   };
