@@ -6,15 +6,18 @@ import { LAYOUT } from '@/constants';
 import { get } from '@vercel/edge-config';
 import {type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
+import { api } from '@/utils/api';
 
 const Home = () => {
+  const {data, isLoading } = api.historicVoted.getAlls.useQuery();
+  console.log(data)
   return <></>;
 };
 
 Home.getLayout = function getLayout(page: ReactElement) {
   return (
     <>
-      <Layout variant={LAYOUT.widgets}>{page}</Layout>
+      <Layout >{page}</Layout>
     </>
   );
 };

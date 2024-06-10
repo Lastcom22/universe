@@ -1,0 +1,72 @@
+[
+    {
+      "id": 1,
+      "created_at": "2017-01-11 08:23:34 UTC",
+      "updated_at": "2018-12-20 10:48:36 UTC",
+      "internal_name": "/images/default_images/icon-categorie-new-business",
+      "account_id": 1,
+      "selectable_in_front": true,
+      "concurso_exclusive": false,
+      "image_file_name": null,
+      "image_content_type": null,
+      "image_file_size": null,
+      "image_updated_at": null,
+      "name": "Comer y Beber"
+    },
+    {
+      "id": 2,
+      "created_at": "2017-01-11 08:23:34 UTC",
+      "updated_at": "2018-12-20 10:48:37 UTC",
+      "internal_name": "/images/default_images/icon-categorie-rrhh",
+      "account_id": 1,
+      "selectable_in_front": true,
+      "concurso_exclusive": false,
+      "image_file_name": null,
+      "image_content_type": null,
+      "image_file_size": null,
+      "image_updated_at": null,
+      "name": "Innovación y Tecnología"
+    },
+    {
+      "id": 3,
+      "created_at": "2017-01-11 08:23:34 UTC",
+      "updated_at": "2018-12-20 10:48:39 UTC",
+      "internal_name": "/images/default_images/icon-categorie-sales-process",
+      "account_id": 1,
+      "selectable_in_front": true,
+      "concurso_exclusive": false,
+      "image_file_name": null,
+      "image_content_type": null,
+      "image_file_size": null,
+      "image_updated_at": null,
+      "name": "Diseño interior e instalaciones"
+    },
+    {
+      "id": 4,
+      "created_at": "2017-01-11 08:23:34 UTC",
+      "updated_at": "2018-12-20 10:48:41 UTC",
+      "internal_name": "/images/default_images/icon-categorie-user-ex",
+      "account_id": 1,
+      "selectable_in_front": true,
+      "concurso_exclusive": false,
+      "image_file_name": null,
+      "image_content_type": null,
+      "image_file_size": null,
+      "image_updated_at": null,
+      "name": "Ocio, vida sana y actividades en el hotel"
+    },
+    {
+      "id": 5,
+      "created_at": "2017-02-28 17:36:23 UTC",
+      "updated_at": "2018-12-20 10:48:42 UTC",
+      "internal_name": null,
+      "account_id": 1,
+      "selectable_in_front": true,
+      "concurso_exclusive": false,
+      "image_file_name": null,
+      "image_content_type": null,
+      "image_file_size": null,
+      "image_updated_at": null,
+      "name": "Beneficios y Atención al Cliente"
+    }
+  ]

@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
-import voteds from './data/voted.json';
-import comments from './data/comments.json';
+import voteds from '../data/voted.json';
+import comments from '../data/comments.json';
 
 const prisma = new PrismaClient();
 

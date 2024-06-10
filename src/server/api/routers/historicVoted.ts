@@ -55,6 +55,7 @@ export const historicVotedRouters = createTRPCRouter({
     });
   }),
 
+
   getAll: protectedProcedure
     .input(
       z

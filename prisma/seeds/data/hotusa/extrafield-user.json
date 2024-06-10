@@ -1,0 +1,14 @@
+[
+    {
+      "id": 1,
+      "account_id": 1,
+      "canonical_name": "heard_about",
+      "position": 0,
+      "kind": "list",
+      "raw_options": "Redes sociales: Facebook, Twitter, Instagram,...;Anuncios Publicitarios;Página web Eurostars;Soy cliente;Soy empleado;Soy proveedor;Otros",
+      "required": false,
+      "enabled": true,
+      "user_fillable": true,
+      "name": "¿Dónde nos conociste?"
+    }
+  ]

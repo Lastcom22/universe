@@ -40,7 +40,7 @@ model Session {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-model User {
+model User {   //✅
   id               String             @id @default(cuid())
   name             String?
   email            String?            @unique
@@ -111,7 +111,7 @@ model PasswordResetToken {
   user       User    @relation(fields: [userId], references: [id])
 }
 
-model Follows {
+model Follows { ✅
   follower    User @relation("follower", fields: [followerId], references: [id])
   followerId  String
   following   User @relation("following", fields: [followingId], references: [id])
@@ -119,7 +119,7 @@ model Follows {
   @@id([followerId, followingId])
 }
 
-model UserDetails {
+model UserDetails { ✅
   id             String  @id @default(cuid())
   firstName      String?
   firstLastName  String?
@@ -142,14 +142,14 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-model LifeCycleGroup {
+model LifeCycleGroup { ✅
   id        String      @id @default(cuid())
   name      String
   order     Int         @default(0)
   lifeCycle LifeCycle[]
 }
 
-model LifeCycle {
+model LifeCycle { ✅
   id                    String              @id @default(cuid())
   name                  String
   order                 Int                 @default(0)
@@ -169,7 +169,7 @@ model LifeCycle {
   active                Boolean             @default(true)
 }
 
-model LifeCycleHistoric {
+model LifeCycleHistoric { ✅
   id          String     @id @default(cuid())
   statusId    String
   oldStatusId String?
@@ -185,7 +185,7 @@ model LifeCycleHistoric {
   comment     String?
 }
 
-model Idea {
+model Idea { ✅
   id                String              @id @default(cuid())
   createdAt         DateTime            @default(now())
   createdById       String
@@ -247,7 +247,7 @@ model Idea {
   AbuseReport       AbuseReport[]
 }
 
-model SimilarityRelationship {
+model SimilarityRelationship { ✅
   id      String    @id @default(cuid())
   ideaA   Idea      @relation("SimilarIdeasA", fields: [ideaAId], references: [id])
   ideaAId String
@@ -255,7 +255,7 @@ model SimilarityRelationship {
   ideaBId String
 }
 
-model IdeasDuplicate {
+model IdeasDuplicate { ✅
   id                String        @id @default(cuid())
   mainIdea          Idea          @relation("mainIdea", fields: [mainIdeaId], references: [id])
   mainIdeaId        String
@@ -263,7 +263,7 @@ model IdeasDuplicate {
   duplicateIdeaId   String
 }
 
-model managedSimilarIdeas {
+model managedSimilarIdeas { ✅
   id              String    @id @default(cuid())
   ideaId          String
   idea            Idea      @relation(fields: [ideaId], references: [id])
@@ -272,7 +272,7 @@ model managedSimilarIdeas {
   User            User      @relation(fields: [userId], references: [id])
 }
 
-model AttachmentIdea {
+model AttachmentIdea { ✅
   id String @id @default(cuid())
 
   name String
@@ -287,7 +287,7 @@ model AttachmentIdea {
   idea   Idea @relation(fields: [ideaId], references: [id])
 }
 
-model IdeaToUser {
+model IdeaToUser { ✅
   userId    String
   ideaId    String
   createdAt DateTime @default(now())
@@ -302,7 +302,7 @@ model IdeaToUser {
   @@id([userId, ideaId])
 }
 
-model HistoricVoted {
+model HistoricVoted { ✅
   id        String     @id     @default(cuid())
   createdAt DateTime   @default(now())
   userId    String
@@ -311,7 +311,7 @@ model HistoricVoted {
   user      User     @relation(fields: [userId], references: [id])
 }
 
-model Comment {
+model Comment { ✅
   id String @id @default(cuid())
 
   body           String  @db.Text
@@ -335,7 +335,7 @@ model Comment {
   AbuseReport       AbuseReport[]
 }
 
-model Language {
+model Language { ✅
   id                   String                            @id @default(cuid())
   name                 String
   abbreviation         String                            @unique
@@ -358,13 +358,13 @@ model Language {
 
 }
 
-model IdeaTag {
+model IdeaTag { ✅
   id    String @id @default(cuid())
   name  String @unique
   ideas Idea[] @relation("IdeaToIdeaTag")
 }
 
-model IdeaSubscription {
+model IdeaSubscription { ✅
   userId String
   ideaId String
   active Boolean @default(false)
@@ -376,7 +376,7 @@ model IdeaSubscription {
   @@id([userId, ideaId])
 }
 
-model Contest {
+model Contest { ✅
   id               String              @id @default(cuid())
   contestInfo      ContestToLanguage[]
   privateIdeation  Boolean             @default(true)
@@ -397,7 +397,7 @@ model Contest {
   active            Boolean             @default(true)
 }
 
-model ContestToLanguage {
+model ContestToLanguage { ✅
   id                    String  @id @default(cuid())
   title                 String
   description           String
@@ -410,7 +410,7 @@ model ContestToLanguage {
   language   Language @relation(fields: [languageId], references: [id])
 }
 
-model IdeaToContest {
+model IdeaToContest { ✅
   ideaId    String
   contestId String
   isWinner  Boolean @default(false)
@@ -420,7 +420,7 @@ model IdeaToContest {
   @@id([ideaId, contestId])
 }
 
-model Category {
+model Category { ✅
   id                       String    @id @default(cuid())
   image                    String?
   contestExclusive         Boolean
@@ -438,7 +438,7 @@ model Category {
   excluded_notification    Notification[]
 }
 
-model CategoryHistoric {
+model CategoryHistoric { ✅
   id          String    @id @default(cuid())
   categoryId  String
   ideaId      String
@@ -449,7 +449,7 @@ model CategoryHistoric {
   category    Category  @relation(fields: [categoryId], references: [id])
 }
 
-model Room {
+model Room { ✅
   id                  String           @id @default(cuid())
   roomInfo            RoomToLanguage[]
   contest             Contest[]
@@ -466,7 +466,7 @@ model Room {
   active              Boolean             @default(true)
 }
 
-model RoomInvitation {
+model RoomInvitation { ✅
   id        String     @id @default(cuid())
   type      RoomAccess
   createdAt DateTime
@@ -480,7 +480,7 @@ model RoomInvitation {
   managed Boolean @default(false)
 }
 
-model RoomToLanguage {
+model RoomToLanguage { ✅
   id                String  @id @default(cuid())
   name              String
   description       String
@@ -493,7 +493,7 @@ model RoomToLanguage {
   language   Language @relation(fields: [languageId], references: [id])
 }
 
-model Bag {
+model Bag { ❌
   id                        String           @id @default(cuid())
   bagInfo                   BagToLanguage[]
   ideavisible               Boolean           @default(false)
@@ -510,7 +510,7 @@ model Bag {
   active                    Boolean           @default(true)        
 }
 
-model BagToLanguage {
+model BagToLanguage { ❌
   id                String  @id @default(cuid())
   name              String
   description       String
@@ -520,14 +520,14 @@ model BagToLanguage {
   language          Language @relation(fields: [languageId], references: [id])
 }
 
-model Role {
+model Role { 🔵
   id          String       @id @default(cuid())
   name        RoleName     @unique
   users       User[]
   permissions Permission[]
 }
 
-model Permission {
+model Permission { 🔵
   id         String @id @default(cuid())
   name       String
   identifier String @unique
@@ -535,7 +535,7 @@ model Permission {
   users      User[]
 }
 
-model UserExtraField {
+model UserExtraField { ✅
   id             String            @id @default(cuid())
   title          String
   value          ValueExtraField[]
@@ -552,7 +552,7 @@ model UserExtraField {
   updatedAt      DateTime          @default(now()) @updatedAt
 }
 
-model IdeaExtraField {
+model IdeaExtraField { ❌
   id             String            @id @default(cuid())
   title          String
   value          ValueExtraField[]
@@ -569,7 +569,7 @@ model IdeaExtraField {
   updatedAt      DateTime          @default(now()) @updatedAt
 }
 
-model ValueExtraField {
+model ValueExtraField { ❌
   id               String          @id @default(cuid())
   value            String
   userExtraField   UserExtraField? @relation(fields: [userExtraFieldId], references: [id])
@@ -584,7 +584,7 @@ model ValueExtraField {
   updatedAt        DateTime        @default(now()) @updatedAt
 }
 
-model Cities {
+model Cities { ✅
   id        String @id @default(cuid())
   name      String
   countryId String? 
@@ -594,14 +594,14 @@ model Cities {
   userDetails UserDetails[]
 }
 
-model Countries {
+model Countries { ✅
   id        String @id @default(cuid())
   name      String @unique
   code      String?
   Cities    Cities[]
 }
 
-model Tags {
+model Tags { ✅
   id        String @id @default(cuid())
   name      String
   color     String
@@ -610,7 +610,7 @@ model Tags {
   updatedAt DateTime @default(now()) @updatedAt
 }
 
-model Karma {
+model Karma { ✅
   id         String        @id @default(cuid())
   name       String
   value      Int
@@ -618,7 +618,7 @@ model Karma {
   userKarmas UserToKarma[]
 }
 
-model UserToKarma {
+model UserToKarma { ✅
   id        String @id @default(cuid())
   userId    String
   user      User   @relation(fields: [userId], references: [id])
@@ -632,7 +632,7 @@ model UserToKarma {
   createdAt DateTime @default(now())
 }
 
-model IdeaLog {
+model IdeaLog { 🔵
   id String @id @default(cuid())
 
   ideaId String
@@ -647,7 +647,7 @@ model IdeaLog {
   date DateTime @default(now())
 }
 
-model ObjectLog {
+model ObjectLog { 🔵
   id String @id @default(cuid())
 
   objectId   String
@@ -676,7 +676,7 @@ enum StatusItemReport {
 }
 
 
-model AbuseReport {
+model AbuseReport { ✅
   id                  String @id @default(cuid())
   type                TypeItemReport
   status              StatusItemReport @default(DENOUNCED)
@@ -701,7 +701,7 @@ model AbuseReport {
          
 }
 
-model Complaints {
+model Complaints { ✅
   id  String @id @default(cuid())
 
   abuseReportTypeId   String
@@ -721,7 +721,7 @@ model Complaints {
   abuseReport         AbuseReport  @relation(fields: [abuseReportId], references: [id])
 }
 
-model AbuseReportType {
+model AbuseReportType { ✅
   id          String @id @default(cuid())
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @default(now()) @updatedAt
@@ -733,7 +733,7 @@ model AbuseReportType {
   active      Boolean    @default(true)
 }
 
-model AbuseReportTypeToLanguage {
+model AbuseReportTypeToLanguage { ✅
   id          String @id @default(cuid())
   title       String
   abuseReportTypeId String
@@ -743,7 +743,7 @@ model AbuseReportTypeToLanguage {
   
 }
 
-model Notification {
+model Notification { 🔵
   id                  String @id          @default(cuid())
  
   active              Boolean             @default(true)
@@ -764,7 +764,7 @@ model Notification {
   timeDifference      Int @default(0)
 }
 
-model NotificationToLanguage {
+model NotificationToLanguage { 🔵
   id String @id @default(cuid())
 
   defaultText      String
@@ -779,7 +779,7 @@ model NotificationToLanguage {
   language   Language @relation(fields: [languageId], references: [id])
 }
 
-model NotificationUser {
+model NotificationUser { 🔵
   id String       @id @default(cuid())
 
   createdAt       DateTime @default(now())
@@ -1254,7 +1254,7 @@ enum IdeaEvaluationComment {
 
 // this model won't have a create, due to the form only being created in the seed
 // a form cannot be created nor deleted. Its fields can be created and deleted but not updated
-model ExpertForm {
+model ExpertForm { ❌
   id String @id @default(cuid())
 
   name   String
@@ -1264,7 +1264,7 @@ model ExpertForm {
   questions ExpertFormQuestion[]
 }
 
-model ExpertFormQuestion {
+model ExpertFormQuestion { ❌
   id String @id @default(cuid())
 
   name   String
@@ -1275,7 +1275,7 @@ model ExpertFormQuestion {
   weight Int @default(0)
 }
 
-model ExpertFormField {
+model ExpertFormField { ❌
   id String @id @default(cuid())
 
   questionId String
@@ -1287,7 +1287,7 @@ model ExpertFormField {
   answers ExpertAnswer[]
 }
 
-model ExpertAnswer {
+model ExpertAnswer { ❌
 
   ideaId String
   idea   Idea   @relation(fields: [ideaId], references: [id])

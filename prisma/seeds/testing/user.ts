@@ -3,9 +3,9 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { PrismaClient } from '@prisma/client';
-import voted from './data/voted.json';
-import coment from './data/comments.json';
-import followers from './data/followers.json';
+import voted from '../data/voted.json';
+import coment from '../data/comments.json';
+import followers from '../data/followers.json';
 const prisma = new PrismaClient();
 
 
@@ -30,13 +30,27 @@ async function main() {
   // Crear los usuarios en la base de datos
 
 
-const contributions = await prisma.abuseReportTypeToLanguage.createMany({
+const contributions = await prisma.bag.createMany({
 data: {
-  abuseReportTypeId:,
-  title:,
-  languageId
+
 }
 });
+
+const fileName = "teléfono-y-cuchillo1.jpg";
+const encodedFileName = encodeURIComponent(fileName);
+console.log(encodedFileName); // "tel%C3%A9fono-y-cuchillo1.jpg"
+
+const com = await prisma.complaints.createMany({
+  data: {
+  abuseReportId: '',
+  abuseReportTypeId: '',
+  reason: '',
+  createdAt: '',
+  updatedAt: '',
+  userReportId: '',
+
+  }
+  });
 
 
 

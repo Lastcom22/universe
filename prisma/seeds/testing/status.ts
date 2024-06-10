@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { PrismaClient } from '@prisma/client';
-import status from './data/status.json';
+import status from '../data/status.json';
 
 const prisma = new PrismaClient();
 
