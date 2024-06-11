@@ -78,24 +78,27 @@ export const ideaToUserRouter = createTRPCRouter({
           throw new Error('User has already voted twice for this idea.');
         }
 
+        await tx.ideaToUser.upsert({
+          create: {
+            userId: userId,
+            ideaId: id,
+            hasView: true,
+            hasLiked: false,
+            comment: false,
+            hasVoted: true
+          },
+          update: {
+            hasVoted: true
+          },
+          where: {
+            userId_ideaId: { userId, ideaId: id }
+          }
+        });
+
         await tx.historicVoted.createMany({
           data: {
             ideaId: id,
             userId: userId
-          }
-        });
-
-        await tx.ideaSubscription.upsert({
-          create: {
-            userId: userId,
-            ideaId: id,
-            soft: true
-          },
-          update: {
-            soft: true
-          },
-          where: {
-            userId_ideaId: { userId, ideaId: id }
           }
         });
 
