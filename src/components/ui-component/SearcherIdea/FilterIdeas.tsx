@@ -37,7 +37,7 @@ type FilterState = {
 function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
-  const { categorys, contest, language, location, tags, tagsIdea, bags } = contentFilter;
+  const { categorys, contest, language, location, tags, tagsIdea, bags, lifeCycle } = contentFilter;
 
   //settings
   const multilanguage = settings?.features_activation.multilanguage === 'true';
@@ -303,7 +303,7 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
           </Collapse>
           <Collapse in={openStatus} timeout="auto" className="bg-neutral-200">
             {session && (
-              <FilterStatus seeMore={seeMore} setSeeMore={setSeeMore} handleFilterClick={handleFilterClick} activeFilters={activeFilters} />
+              <FilterStatus lifeCycles={lifeCycle} seeMore={seeMore} setSeeMore={setSeeMore} handleFilterClick={handleFilterClick} activeFilters={activeFilters} />
             )}
           </Collapse>
           <Collapse in={openLocation} timeout="auto" className="bg-neutral-200">

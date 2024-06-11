@@ -183,7 +183,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       _count: {
         select: {
-          ideas: true
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED'
+            }
+          }
         }
       },
       LifeCycleGroup: true

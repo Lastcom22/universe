@@ -1,10 +1,9 @@
-import { api } from '@/utils/api';
 import { useTranslations } from 'next-intl';
-import Loader from '../../Loader';
 import ChipFilter from '../../ChipFilter';
 import { IconButton } from '@mui/material';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import {type LifeCycle } from '@prisma/client';
 
 type SeeMore = {
   openLanguage: boolean;
@@ -26,19 +25,16 @@ type props = {
   setSeeMore: React.Dispatch<React.SetStateAction<SeeMore>>;
   handleFilterClick: (ObjectId: string, ObjetName: string) => void;
   activeFilters: FilterState;
+  lifeCycles: LifeCycle[];
 };
 
-const FilterStatus = ({seeMore,setSeeMore,handleFilterClick,activeFilters}: props ) => {
+const FilterStatus = ({seeMore,setSeeMore,handleFilterClick,activeFilters, lifeCycles}: props ) => {
   const t = useTranslations('Ideas');
-
-  const { data: status, isLoading: loadingStatus } = api.lifeCycle.getAll.useQuery();
-
-  if (loadingStatus) return <Loader />;
 
   return (
     <>
       <div className="flex flex-wrap justify-center p-4 ">
-        {status?.slice(0, seeMore.openStatus ? 10000 : 15).map((item, index) => (
+        {lifeCycles?.slice(0, seeMore.openStatus ? 10000 : 15).map((item, index) => (
           <div key={index} className="mb-2 mr-2">
             <ChipFilter
               active={activeFilters['status']?.includes(item.id) ?? false}
@@ -49,7 +45,7 @@ const FilterStatus = ({seeMore,setSeeMore,handleFilterClick,activeFilters}: prop
           </div>
         ))}
       </div>
-      {status && status?.length > 15 && (
+      {lifeCycles && lifeCycles?.length > 15 && (
         <div className="flex items-center justify-end">
           <IconButton onClick={() => setSeeMore({ ...seeMore, openStatus: !seeMore.openStatus })}>
             {seeMore.openStatus ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}

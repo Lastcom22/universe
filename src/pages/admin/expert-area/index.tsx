@@ -522,9 +522,11 @@ AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
   const userSession = await getServerAuthSession(context);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
-  if (!userSession) {
+  const expertAreaDisabled = setting?.features_activation.expert_area_disabled === 'true';
+
+  if (!userSession || expertAreaDisabled) {
     return {
       redirect: {
         permanent: false,

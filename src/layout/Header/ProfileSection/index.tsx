@@ -28,6 +28,7 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
   const clientName = env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_sgs' | 'universe_uc3m';
+  const expertArea = settings?.features_activation.expert_area_disabled === 'false';
 
   const urlHelp = {
     universe_uc3m: '/como funciona',
@@ -147,7 +148,7 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
                         </>
                       )}
 
-                      {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0) && (
+                      {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0 && expertArea) && (
                         <ListItemButton>
                           <Link href={`/expert-area`}>
                             <ListItemText primary={<Typography variant="body2">{t('ProfileSection.expert-area')}</Typography>} />

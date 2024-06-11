@@ -8,7 +8,7 @@ import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
 import { getServerAuthSession } from '@/server/auth';
-import type { Category, Cities, ContestToLanguage, Countries, IdeaTag, Language, Tags } from '@prisma/client';
+import type { Category, Cities, ContestToLanguage, Countries, IdeaTag, Language, LifeCycle, Tags } from '@prisma/client';
 
 export type contentFilter = {
   language: Language[];
@@ -27,6 +27,7 @@ export type contentFilter = {
     id: string;
     contestInfo: ContestToLanguage[];
   }[];
+  lifeCycle: LifeCycle[];
   tagsIdea: IdeaTag[];
   tags: Tags[];
 };
@@ -130,7 +131,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           active: true
         }
       }
-    }
+    },
+    orderBy: {
+      ideas: {
+        _count: 'asc'
+      }
+    },
+    take: 30
   });
 
   const tags = await prisma.tags.findMany({
@@ -164,6 +171,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const lifeCycle = userId ? await prisma.lifeCycle.findMany({where: {active: true}, orderBy: {order: 'asc'}}) : null;
+
   return {
     props: {
       messages,
@@ -178,6 +187,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         contest,
         tagsIdea,
         bags,
+        lifeCycle,
         tags: tags.map((t) => ({
           ...t,
           createdAt: t.createdAt.getTime(),

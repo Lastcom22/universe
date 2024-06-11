@@ -19,7 +19,7 @@ import { type GetServerSidePropsContext } from 'next';
 import { useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import { type Contest, type RoomToLanguage, type Language, type Idea, type User, type Room, RoomAccess } from '@prisma/client';
+import { type Contest, type RoomToLanguage, type Language, type Room, RoomAccess } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
@@ -37,9 +37,11 @@ export type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
     language: Language;
   })[];
-  users: User[];
+  _count: {
+    ideas: number;
+    users: number;
+  };
   contest: Contest[];
-  ideas: Idea[];
 }
 
 const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: number }) => {
@@ -117,8 +119,8 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       headerName: tsmembers,
       headerClassName: 'text-blue-500',
       type: 'number',
-      valueGetter(params: GridValueFormatterParams<User[]>) {
-        return params.value.length;
+      valueGetter(params) {
+        return params.row._count.users;
       }
     },
     {
@@ -126,8 +128,8 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       headerName: tsideas,
       headerClassName: 'text-blue-500',
       type: 'number',
-      valueGetter(params: GridValueFormatterParams<Idea[]>) {
-        return params.value.length;
+      valueGetter(params) {
+        return params.row._count.ideas;
       }
     },
 
@@ -251,8 +253,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           language: true
         }
       },
-      users: true,
-      ideas: true,
+      _count: {
+        select: {
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED'
+            }
+          },
+          users: true
+        }
+      },
       contest: true
     }
   });
@@ -266,24 +277,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       rooms: rooms.map((r) => ({
         ...r,
         createdAt: r.createdAt.getTime(),
-        ideas: r.ideas.map((i) => ({
-          ...i,
-          createdAt: i.createdAt.getTime(),
-          updatedAt: i.updatedAt.getTime(),
-        })),
         contest: r.contest.map((c) => ({
           ...c,
           startDate: c.startDate.getTime(),
           voteDate: c.voteDate?.getTime() ?? null,
           deliberationDate: c.deliberationDate?.getDate() ?? null,
           endDate: c.endDate.getTime()
-        })),
-        users: r.users.map((u) => ({
-          ...u,
-          createdAt: u.createdAt.getTime(),
-          updatedAt: u.updatedAt.getTime(),
-          emailVerified: u.emailVerified?.getTime() ?? null,
-          passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null
         }))
       })),
       totalRooms
