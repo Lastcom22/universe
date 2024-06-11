@@ -193,6 +193,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       subscriptions: {
         where: {
           idea: {
+            active: true,
+            state: 'PUBLISHED',
             ...(userAdmin
               ? {}
               : {

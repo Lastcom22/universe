@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { GUARDS, LAYOUT } from '@/constants';
@@ -6,13 +7,17 @@ import {
   DataGridPremium,
   type GridColDef,
   useKeepGroupedColumnsHidden,
-  type GridValueFormatterParams,
   GridActionsCellItem,
-  GridToolbar,
   GridToolbarContainer,
   type GridRowSelectionModel,
   type GridRowId,
-  type GridValueGetterParams
+  type GridValueGetterParams,
+  type GridFilterModel,
+  getGridNumericOperators,
+  getGridStringOperators,
+  GridToolbarColumnsButton,
+  GridToolbarFilterButton,
+  GridToolbarDensitySelector
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -20,7 +25,7 @@ import { useMemo, useState, type ReactElement } from 'react';
 import Admin from '..';
 import React from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Category, IdeaExtraField, IdeaTag, LifeCycle, User } from '@prisma/client';
+import type { Category, IdeaExtraField, LifeCycle } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
@@ -41,6 +46,7 @@ import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { usePathname } from 'next/navigation';
 import DOMPurify from 'dompurify';
+import ExportButton from '@/components/admin/idea/DescargarCVS';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
@@ -48,34 +54,78 @@ export const stripHtml = (html: string): string => {
   return DOMPurify.sanitize(html, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });
 };
 
+const filterOperators = [
+  'contains',
+  'is',
+  'not',
+  'equals',
+  'startsWith',
+  'endsWith',
+  'isEmpty',
+  'isNotEmpty',
+  '<',
+  '>',
+  '<=',
+  '>=',
+  '!=',
+  '='
+] as const;
+
+type FilterOperator = (typeof filterOperators)[number];
+
+type FilterItem = {
+  field: string;
+  operator: FilterOperator;
+  value?: string;
+};
+
+// Tipamos el modelo del filtro
+interface CustomGridFilterModel {
+  items: FilterItem[];
+  logicOperator: 'and' | 'or';
+}
+
 type ColumnVisibilityModel = {
   [key: string]: boolean;
 };
 
 const AdminIdeas = ({
-  ideas,
   categories,
   status,
   ideaExtraFields
 }: {
-  ideas: FullIdea[];
   ideaExtraFields: IdeaExtraField[];
   categories: Category[];
   status: LifeCycle[];
 }) => {
   const langUser = useUserLanguage();
-  const router = useRouter();
-  const { state } = router.query as { state?: string };
-
-  const deleteMutation = api.ideas.delete.useMutation();
   const apiRef = useGridApiRef();
   const localeText = LangDataGrid();
   const pathname = usePathname();
+  const router = useRouter();
+  const { state } = router.query as { state?: string };
+
+  const [paginationModel, setPaginationModel] = useState({
+    pageSize: 25,
+    page: 0
+  });
+
+  const [filterModel, setFilterModel] = useState<CustomGridFilterModel>({
+    items: [],
+    logicOperator: 'and'
+  });
+
+  const { data, isLoading } = api.ideas.getAllInAdmin.useQuery({
+    paginationModel,
+    filterModel
+  });
+
+  const deleteMutation = api.ideas.delete.useMutation();
 
   const basePath = useMemo(() => window.location.href.replace(pathname, ''), [pathname]);
 
   const extraColumns = ideaExtraFields.map((field) => ({
-    field: `extraField-${field.id}`,
+    field: `extraField.${field.id}`,
     headerName: field.title,
     headerClassName: 'text-blue-500',
     width: 100,
@@ -85,7 +135,7 @@ const AdminIdeas = ({
       return stripHtml(ideaExtrafield?.value ?? '');
     }
   }));
-  
+
   const extraColumnsHide = extraColumns.reduce<ColumnVisibilityModel>((acc, column) => {
     acc[column.field] = false;
     return acc;
@@ -154,12 +204,12 @@ const AdminIdeas = ({
 
   const calcAverage = useAverageIdeaRevisions();
 
-
   const columns: GridColDef<FullIdea>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, pinnable: true },
     {
       field: 'title',
       headerName: ttitle,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
       width: 300,
       pinnable: true,
@@ -182,28 +232,32 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'createdBy',
+      field: 'createdBy.name',
       headerName: t('grid.createdBy'),
       headerClassName: 'text-blue-500',
-      valueGetter(params: GridValueFormatterParams<User>) {
-        return params.value.name;
+      filterOperators: getGridStringOperators().filter(
+        (operator) => operator.value !== 'isAnyOf' && operator.value !== 'isEmpty' && operator.value !== 'isNotEmpty'
+      ),
+      valueGetter(params) {
+        return params.row.createdBy.name ?? '';
       }
     },
     {
-      field: 'category',
+      field: 'category.name',
       headerName: t('grid.category'),
       headerClassName: 'text-blue-500',
       type: 'singleSelect',
       valueOptions() {
         return categories.map((category) => category.name) ?? [];
       },
-      valueGetter(params: GridValueFormatterParams<Category>) {
-        return params.value.name;
+      valueGetter(params) {
+        return params.row.category.name;
       }
     },
     {
       field: 'averageViability',
       align: 'center',
+      filterable: false,
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       type: 'number',
@@ -219,6 +273,7 @@ const AdminIdeas = ({
     {
       field: 'averageTech',
       align: 'center',
+      filterable: false,
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       type: 'number',
@@ -232,8 +287,9 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'votes',
+      field: 'totalVotes',
       align: 'center',
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
@@ -246,8 +302,9 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'comments',
+      field: 'totalComments',
       align: 'center',
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       type: 'number',
@@ -260,20 +317,21 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'status',
+      field: 'status.name',
       headerName: tstatus,
       headerClassName: 'text-blue-500',
       type: 'singleSelect',
       valueOptions() {
         return status.map((status) => status.name) ?? [];
       },
-      valueGetter(params: GridValueFormatterParams<LifeCycle>) {
-        return params.value.name;
+      valueGetter(params) {
+        return params.row.status.name ?? '';
       }
     },
     {
       field: 'createdAt',
       width: 250,
+      filterable: false,
       headerName: t('grid.createdAt'),
       headerClassName: 'text-blue-500',
       type: 'Date',
@@ -284,7 +342,7 @@ const AdminIdeas = ({
     {
       field: 'nombre',
       width: 150,
-      filterable: true,
+      filterable: false,
       headerName: t('grid.NameUser'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -308,7 +366,7 @@ const AdminIdeas = ({
     {
       field: 'country',
       width: 150,
-      filterable: true,
+      filterable: false,
       headerName: t('grid.country'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -318,9 +376,12 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'city',
+      field: 'city.name',
       width: 150,
       filterable: true,
+      filterOperators: getGridStringOperators().filter(
+        (operator) => operator.value !== 'isAnyOf' && operator.value !== 'isEmpty' && operator.value !== 'isNotEmpty'
+      ),
       headerName: t('grid.city'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -330,9 +391,12 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'contest',
+      field: 'contest.name',
       width: 150,
       filterable: true,
+      filterOperators: getGridStringOperators().filter(
+        (operator) => operator.value !== 'isAnyOf' && operator.value !== 'isEmpty' && operator.value !== 'isNotEmpty'
+      ),
       headerName: t('grid.contest'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -345,9 +409,12 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'room',
+      field: 'room.name',
       width: 150,
       filterable: true,
+      filterOperators: getGridStringOperators().filter(
+        (operator) => operator.value !== 'isAnyOf' && operator.value !== 'isEmpty' && operator.value !== 'isNotEmpty'
+      ),
       headerName: t('grid.Room'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -357,9 +424,12 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'bag',
+      field: 'bag.name',
       width: 150,
       filterable: true,
+      filterOperators: getGridStringOperators().filter(
+        (operator) => operator.value !== 'isAnyOf' && operator.value !== 'isEmpty' && operator.value !== 'isNotEmpty'
+      ),
       headerName: t('grid.bag'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -369,9 +439,12 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'tag',
+      field: 'tag.name',
       width: 150,
       filterable: true,
+      filterOperators: getGridStringOperators().filter(
+        (operator) => operator.value !== 'isAnyOf' && operator.value !== 'isEmpty' && operator.value !== 'isNotEmpty'
+      ),
       headerName: t('grid.tag'),
       headerClassName: 'text-blue-500',
       type: 'string',
@@ -381,21 +454,25 @@ const AdminIdeas = ({
       }
     },
     {
-      field: 'tags',
+      field: 'tags.name',
       width: 150,
       filterable: true,
       headerName: 'Tags',
+      filterOperators: getGridStringOperators().filter(
+        (operator) => operator.value !== 'isAnyOf' && operator.value !== 'isEmpty' && operator.value !== 'isNotEmpty'
+      ),
       headerClassName: 'text-blue-500',
       type: 'string',
       valueGetter: (params) => {
-        const categories = params.value as IdeaTag[] ?? [];
-        const categoryNames = categories.map((c) => c.name).join(', ');
-        return categoryNames;
+        const tags = params.row.tags ?? [];
+        const tagsName = tags.map((c) => c.name).join(', ');
+        return tagsName;
       }
     },
     {
       field: 'totalViews',
       width: 150,
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       filterable: true,
       headerName: t('grid.views'),
       headerClassName: 'text-blue-500',
@@ -412,7 +489,7 @@ const AdminIdeas = ({
       headerClassName: 'text-blue-500',
       type: 'string',
       valueGetter(params) {
-        const url = `${basePath}/ideas/${params.row.id}`;
+        const url = `${basePath}/ideas/${params.row.id}/view`;
         return url;
       }
     },
@@ -420,11 +497,12 @@ const AdminIdeas = ({
       field: 'description',
       width: 150,
       filterable: true,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerName: t('grid.body'),
       headerClassName: 'text-blue-500',
       type: 'string',
       valueGetter(params) {
-        return stripHtml(params.value as string ?? '');
+        return stripHtml((params.value as string) ?? '');
       }
     },
     ...extraColumns,
@@ -457,7 +535,10 @@ const AdminIdeas = ({
   const CustomToolbar = () => {
     return (
       <GridToolbarContainer>
-        <GridToolbar />
+        <GridToolbarColumnsButton />
+        <GridToolbarFilterButton />
+        <GridToolbarDensitySelector />
+        <ExportButton basePath={basePath} ideaExtraFields={ideaExtraFields} langUser={langUser} t={t} />
         <div>
           <FormDialog idsSelect={idRows} />
         </div>
@@ -469,17 +550,24 @@ const AdminIdeas = ({
       <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
-          rows={ideas}
+          rows={(data?.ideas as FullIdea[]) ?? []}
+          pagination
+          paginationModel={paginationModel}
+          onPaginationModelChange={setPaginationModel}
+          rowCount={data?.totalIdeas ?? 0}
+          paginationMode="server"
           localeText={localeText}
           columns={columns}
+          loading={isLoading}
           initialState={initialState}
-          pagination
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
           componentsProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: CustomToolbar }}
+          filterModel={filterModel as GridFilterModel}
+          onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />
       </div>
     </>
@@ -522,68 +610,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const ideas = await prisma.idea.findMany({
-    where: {
-      active: true,
-      state: 'PUBLISHED'
-    },
-    orderBy: {
-      createdAt: 'desc'
-    },
-    include: {
-      valueExtraField: true,
-      tags: true,
-      tag: true,
-      bag: {
-        select: {
-          id: true,
-          bagInfo: {
-            select: {
-              name: true
-            }
-          }
-        }
-      },
-      Room: {
-        include: {
-          roomInfo: true
-        }
-      },
-      ideaToContest: {
-        include: {
-          contest: {
-            include: {
-              contestInfo: true
-            }
-          }
-        }
-      },
-      createdBy: {
-        include: {
-          details: {
-            include: {
-              cities: {
-                include: {
-                  Countries: true
-                }
-              }
-            }
-          }
-        }
-      },
-      category: true,
-      status: true,
-      revisions: {
-        include: {
-          expertField: {
-            include: {
-              questions: true
-            }
-          }
-        }
-      }
-    }
-  });
   const ideaExtraFields = await prisma.ideaExtraField.findMany();
 
   return {
@@ -594,54 +620,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ...extra,
         updatedAt: extra.updatedAt.getTime(),
         createdAt: extra.createdAt.getTime()
-      })),
-      ideas: ideas.map((i) => ({
-        ...i,
-        tag: i.tag
-          ? {
-              ...i.tag,
-              createdAt: i.tag?.createdAt?.getTime() ?? null,
-              updatedAt: i.tag?.updatedAt?.getTime() ?? null
-            }
-          : null,
-        Room: i.Room
-          ? {
-              ...i.Room,
-              createdAt: i.Room?.createdAt?.getTime() ?? null
-            }
-          : null,
-        ideaToContest: i.ideaToContest.map((ic) => ({
-          ...ic,
-          contest: {
-            ...ic.contest,
-            voteDate: ic.contest.voteDate?.getTime() ?? null,
-            deliberationDate: ic.contest.deliberationDate?.getTime() ?? null,
-            startDate: ic.contest.startDate.getTime(),
-            endDate: ic.contest.endDate.getTime()
-          }
-        })),
-        category: {
-          ...i.category,
-          createdAt: i.category.createdAt.getTime()
-        },
-        valueExtraField: i.valueExtraField.map((valueExtra) => ({
-          ...valueExtra,
-          createdAt: valueExtra.createdAt.getTime(),
-          updatedAt: valueExtra.updatedAt.getTime()
-        })),
-        createdAt: i.createdAt.getTime(),
-        updatedAt: i.updatedAt.getTime(),
-        createdBy: {
-          ...i.createdBy,
-          createdAt: i.createdAt.getTime(),
-          updatedAt: i.updatedAt.getTime(),
-          emailVerified: i.createdBy.emailVerified?.getTime() ?? null,
-          passwordUpdatedAt: i.createdBy.passwordUpdatedAt?.getTime() ?? null
-        },
-        revisions: i.revisions.map((r) => ({
-          ...r,
-          createdAt: r.createdAt.getTime()
-        }))
       })),
       categories: categories.map((cat) => ({
         ...cat,

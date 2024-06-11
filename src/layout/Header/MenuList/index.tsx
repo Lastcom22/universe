@@ -48,6 +48,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false' && !variant;
 
   const roomDisabled = settings?.rooms.disabled === 'true';
+  const expertAreaDisabled = settings?.features_activation.expert_area_disabled === 'true';
 
   if(isLoading) return <></>
 
@@ -55,7 +56,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
     ? menuItems[variant].map((menuItem) => {
         if (menuItem.children && menuItem.children.length > 0) {
           const filteredChildren = menuItem.children.filter((child) => {
-            if (child.id === 'room' && roomDisabled) {
+            if ((child.id === 'room' && roomDisabled) || (child.id === 'expert-area' && expertAreaDisabled) ) {
               return false;
             }
             return userHasPermission(child.id, userRole);

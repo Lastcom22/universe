@@ -29,6 +29,7 @@ const EditUserExtraField = ({ userExtraField, checkPermission }: { userExtraFiel
             placeholder: placeholderUserExtraField ?? '',
             title: titleUserExtraField ?? '',
             position: position,
+            options: optionsValue ?? '',
             class: classIdeaExtraField ?? '',
             required: requireUserExtraField ?? false,
             type: typeUserExtraField ?? ExtraFieldType.STRING,

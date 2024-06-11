@@ -8,7 +8,7 @@ const GeneralViewCSV: React.FC<{ columnsCSV: string[][]; startDate: Date; endDat
   // Crear la matriz para el informe CSV
   const csvData = columnsCSV;
 
-  const t = useTranslations();
+  const t = useTranslations('Analytics.ParticipationAndTalentConten.csv');
 
   const downloadCsv = () => {
     // Iterar sobre cada columna de csvData

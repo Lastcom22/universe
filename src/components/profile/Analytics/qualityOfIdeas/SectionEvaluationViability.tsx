@@ -3,20 +3,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import type { FullField } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
-import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnalytics';
-import type { Comment, ExpertAnswer, User } from '@prisma/client';
-import { useMemo } from 'react';
 import { Chart as ChartJS, registerables } from 'chart.js';
 import { Bubble } from 'react-chartjs-2';
 import { api } from '@/utils/api';
 import { CircularProgress } from '@mui/material';
 import Image from 'next/image';
-import { type ideaQualityOfIdeas } from './ViewQualityOfIdeas';
 
 type FieldData = { id: string; beneficio?: string; coste?: string; plazo?: string };
 
-type CategorizedData = {
+export type CategorizedData = {
   beneficio: Map<number, FieldData>;
   coste: Map<number, FieldData>;
   plazo: Map<number, FieldData>;
@@ -24,34 +19,12 @@ type CategorizedData = {
 
 type Item = { id: number; Plazo: string; beneficio: string; coste: string };
 
-type GroupedData = Record<string, { data: Item[]; count: number }>;
+export type GroupedData = Record<string, { data: Item[]; count: number }>;
 
-const SectionEvaluationViability = ({ ideas, title }: { ideas: ideaQualityOfIdeas[]; title: string }) => {
+const SectionEvaluationViability = ({groupedData, title }: { groupedData: GroupedData, title: string }) => {
   const { data, isLoading } = api.expertFormField.expertFormQuestion.useQuery();
 
   ChartJS.register(...registerables);
-
-  const viabilidad = useMemo(() => {
-    return ideas
-      .map((idea) => {
-        const { viabilityAverage, FormatFromUserViabilityAverage } = FormatEvaluationsTech(idea, true) as {
-          viabilityAverage: number;
-          FormatFromUserViabilityAverage: (ExpertAnswer & {
-            expertField: FullField;
-            user: User;
-            comment: Comment;
-          })[][];
-        };
-
-        if (!isNaN(viabilityAverage)) {
-          return {
-            viabilityAverage,
-            FormatFromUser: FormatFromUserViabilityAverage[0]
-          };
-        }
-      })
-      .filter((ide) => ide);
-  }, [ideas]);
 
   if (isLoading || !data) {
     return (
@@ -80,37 +53,7 @@ const SectionEvaluationViability = ({ ideas, title }: { ideas: ideaQualityOfIdea
 
   if (!labels_y || !labels_x || !labels_Plazo) return <></>;
 
-  const categorizedData: CategorizedData = viabilidad.reduce(
-    (acc, item) => {
-      const expertFields = item?.FormatFromUser;
-
-      if (!expertFields) return acc;
-
-      expertFields.forEach((field) => {
-        const category = field.expertField?.questions?.name;
-        const name = field.expertField?.name;
-        const id = field.ideaId;
-
-        if (category.includes('Beneficio') && name && id) {
-          if (!acc.beneficio.has(id)) {
-            acc.beneficio.set(id, { id, beneficio: name });
-          }
-        } else if (category.includes('Coste') && name && id) {
-          if (!acc.coste.has(id)) {
-            acc.coste.set(id, { id, coste: name });
-          }
-        } else if (category.includes('Plazo') && name && id) {
-          if (!acc.plazo.has(id)) {
-            acc.plazo.set(id, { id, plazo: name });
-          }
-        }
-      });
-
-      return acc;
-    },
-    { beneficio: new Map(), coste: new Map(), plazo: new Map() }
-  );
-
+  
   function getRandomColor(): string {
     const letters = '0123456789ABCDEF';
     let color = '#';
@@ -133,36 +76,6 @@ const SectionEvaluationViability = ({ ideas, title }: { ideas: ideaQualityOfIdea
     }
   });
 
-  // Formar el arreglo final
-  const formattedData = Array.from(categorizedData.beneficio).map(([id, beneficioObj]) => {
-    const costeObj = categorizedData.coste.get(id);
-    const plazoObj = categorizedData.plazo.get(id);
-
-    return {
-      id,
-      beneficio: beneficioObj.beneficio ?? 'No disponible',
-      coste: costeObj?.coste ?? 'No disponible',
-      Plazo: plazoObj?.plazo ?? 'No disponible'
-    };
-  });
-
-  const groupedData = formattedData.reduce((groups: GroupedData, item: Item) => {
-    const key = `${item.Plazo}_${item.beneficio}_${item.coste}`;
-
-    if (!groups[key]) {
-      groups[key] = {
-        data: [],
-        count: 0
-      };
-    }
-
-    if (groups[key]) {
-      groups[key]!.data.push(item);
-      groups[key]!.count++;
-    }
-
-    return groups;
-  }, {} as GroupedData);
 
   const titleY = data.find((q) => q.name.includes('Beneficio'))?.name ?? 'Beneficio';
   const titlex = data.find((q) => q.name.includes('Coste'))?.name ?? 'Coste';

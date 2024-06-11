@@ -95,68 +95,6 @@ export const ideasRouter = createTRPCRouter({
     return getAllIdeas;
   }),
 
-  getAllAnalytics: protectedProcedure
-    .input(
-      z
-        .object({
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(async ({ ctx, input }) => {
-      const allIdeas = await ctx.prisma.idea.findMany({
-        where: {
-          active: true,
-          state: 'PUBLISHED',
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
-          }
-        },
-        select: {
-          id: true,
-          ROI: true,
-          createdAt: true,
-          updatedAt: true,
-          ideaToContest: {
-            select: {
-              contestId: true
-            }
-          },
-          status: {
-            select: {
-              id: true,
-              name: true,
-              LifeCycleGroup: {
-                select: {
-                  order: true
-                }
-              }
-            }
-          },
-          lifeCycleHistoric: {
-            select: {
-              id: true,
-              createdAt: true,
-              status: {
-                select: {
-                  order: true,
-                  name: true,
-                  LifeCycleGroup: {
-                    select: {
-                      order: true
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      });
-      return allIdeas;
-    }),
-
   getAll: publicProcedure
     .input(
       z
@@ -431,6 +369,339 @@ export const ideasRouter = createTRPCRouter({
       }
 
       return results;
+    }),
+
+  getAllInAdmin: protectedProcedure
+    .input(
+      z.object({
+        paginationModel: z.object({
+          page: z.number().min(0).default(0),
+          pageSize: z.number().min(1).max(100).default(25)
+        }),
+        filterModel: z
+          .object({
+            logicOperator: z.enum(['and', 'or']).default('and'),
+            items: z
+              .array(
+                z.object({
+                  field: z.string(),
+                  operator: z.enum([
+                    'contains',
+                    'is',
+                    'not',
+                    'equals',
+                    'startsWith',
+                    'endsWith',
+                    'isEmpty',
+                    'isNotEmpty',
+                    '<',
+                    '>',
+                    '<=',
+                    '>=',
+                    '!=',
+                    '='
+                  ]),
+                  value: z.string().optional()
+                })
+              )
+              .optional()
+          })
+          .optional()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input.paginationModel;
+      const filterItems = input.filterModel?.items || [];
+      const logicOperator = input.filterModel?.logicOperator || 'AND';
+
+      const whereConditions = filterItems.map((filter) => {
+        if (filter.value) {
+          const [field, subfield] = filter.field.split('.') as [string, string | undefined];
+          let condition = {};
+
+          switch (filter.operator) {
+            case 'contains':
+              condition = { contains: filter.value, mode: 'insensitive' };
+              break;
+            case 'startsWith':
+              condition = { startsWith: filter.value, mode: 'insensitive' };
+              break;
+            case 'endsWith':
+              condition = { endsWith: filter.value, mode: 'insensitive' };
+              break;
+            case 'isEmpty':
+              condition = { equals: '' };
+              break;
+            case 'is':
+              condition = filter.value;
+              break;
+            case 'not':
+              condition = { not: filter.value };
+              break;
+            case 'isNotEmpty':
+              condition = { not: '' };
+              break;
+            case 'equals':
+              condition = { equals: filter.value, mode: 'insensitive' };
+              break;
+            case '<':
+              condition = { lt: Number(filter.value) };
+              break;
+            case '>':
+              condition = { gt: Number(filter.value) };
+              break;
+            case '<=':
+              condition = { lte: Number(filter.value) };
+              break;
+            case '>=':
+              condition = { gte: Number(filter.value) };
+              break;
+            case '!=':
+              condition = { not: Number(filter.value) };
+              break;
+            case '=':
+            default:
+              condition = { equals: Number(filter.value) };
+              break;
+          }
+
+          if (field === 'createdBy' && subfield === 'name') {
+            return { createdBy: { name: condition } };
+          } else if (field === 'category' && subfield === 'name') {
+            return { category: { name: condition } };
+          } else if (field === 'status' && subfield === 'name') {
+            return { status: { name: condition } };
+          } else if (field === 'contest' && subfield === 'name') {
+            return {
+              ideaToContest: {
+                some: {
+                  contest: {
+                    contestInfo: {
+                      some: {
+                        title: condition
+                      }
+                    }
+                  }
+                }
+              }
+            };
+          } else if (field === 'room' && subfield === 'name') {
+            return {
+              Room: {
+                roomInfo: {
+                  some: {
+                    name: condition
+                  }
+                }
+              }
+            };
+          } else if (field === 'city' && subfield === 'name') {
+            return {
+              createdBy: {
+                details: {
+                  cities: {
+                    name: condition
+                  }
+                }
+              }
+            };
+          } else if (field === 'bag' && subfield === 'name') {
+            return {
+              bag: {
+                bagInfo: {
+                  some: {
+                    name: condition
+                  }
+                }
+              }
+            };
+          } else if (field === 'tags' && subfield === 'name') {
+            return { tags: { some: { name: condition } } };
+          } else if (field === 'tag' && subfield === 'name') {
+            return { tag: { name: condition } };
+          } else if (field === 'extraField' && subfield) {
+            return {
+              valueExtraField: {
+                some: {
+                  ideaExtraFieldId: subfield,
+                  value: condition
+                }
+              }
+            };
+          } else if (subfield) {
+            return { [field]: { [subfield]: condition } };
+          } else {
+            return { [field]: condition };
+          }
+        }
+        return {};
+      });
+
+      const finalWhereCondition = {
+        active: true,
+        state: IdeaState.PUBLISHED,
+        [logicOperator.toUpperCase()]: whereConditions
+      };
+
+      const ideas = await ctx.prisma.idea.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        orderBy: {
+          createdAt: 'desc'
+        },
+        where: finalWhereCondition,
+        include: {
+          valueExtraField: true,
+          tags: true,
+          tag: true,
+          bag: {
+            select: {
+              id: true,
+              bagInfo: {
+                select: {
+                  name: true
+                }
+              }
+            }
+          },
+          Room: {
+            include: {
+              roomInfo: true
+            }
+          },
+          ideaToContest: {
+            include: {
+              contest: {
+                include: {
+                  contestInfo: true
+                }
+              }
+            }
+          },
+          createdBy: {
+            include: {
+              details: {
+                include: {
+                  cities: {
+                    include: {
+                      Countries: true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          category: true,
+          status: true,
+          revisions: {
+            include: {
+              expertField: {
+                include: {
+                  questions: true
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const totalIdeas = await ctx.prisma.idea.count({
+        where: finalWhereCondition
+      });
+
+      return {
+        ideas,
+        totalIdeas,
+        totalPages: Math.ceil(totalIdeas / pageSize)
+      };
+    }),
+
+    getAllInAdminPaginated: protectedProcedure.input(
+      z.object({
+        page: z.number().min(0).default(0),
+        pageSize: z.number().min(1).max(1000).default(100)
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input;
+  
+      const ideas = await ctx.prisma.idea.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        where: {
+          active: true,
+          state: 'PUBLISHED'
+        },
+        orderBy: {
+          createdAt: 'desc'
+        },
+        include: {
+          valueExtraField: true,
+          tags: true,
+          tag: true,
+          bag: {
+            select: {
+              id: true,
+              bagInfo: {
+                select: {
+                  name: true
+                }
+              }
+            }
+          },
+          Room: {
+            include: {
+              roomInfo: true
+            }
+          },
+          ideaToContest: {
+            include: {
+              contest: {
+                include: {
+                  contestInfo: true
+                }
+              }
+            }
+          },
+          createdBy: {
+            include: {
+              details: {
+                include: {
+                  cities: {
+                    include: {
+                      Countries: true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          category: true,
+          status: true,
+          revisions: {
+            include: {
+              expertField: {
+                include: {
+                  questions: true
+                }
+              }
+            }
+          }
+        }
+      });
+  
+      const totalIdeas = await ctx.prisma.idea.count({
+        where: {
+          active: true,
+          state: 'PUBLISHED'
+        }
+      });
+  
+      return {
+        ideas,
+        totalIdeas,
+        totalPages: Math.ceil(totalIdeas / pageSize)
+      };
     }),
 
   getIdeasImplanted: publicProcedure.query(async ({ ctx }) => {
@@ -776,32 +1047,32 @@ export const ideasRouter = createTRPCRouter({
     }
   }),
   getIdeasOutActivityCount: protectedProcedure
-  .input(
-    z
-      .object({
-        gte: z.string().optional(),
-        lte: z.string().optional()
-      })
-      .optional()
-  )
-  .query(async ({ ctx, input }) => {
-    const IdeasOutActivity = await ctx.prisma.idea.count({
-      where: {
-        active: true,
-        state: 'PUBLISHED',
-        createdAt: {
-          gte: input?.gte,
-          lte: input?.lte
-        },
-        roomId: null,
-        ideaToContest: {
-          none: {}
+    .input(
+      z
+        .object({
+          gte: z.string().optional(),
+          lte: z.string().optional()
+        })
+        .optional()
+    )
+    .query(async ({ ctx, input }) => {
+      const IdeasOutActivity = await ctx.prisma.idea.count({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input?.gte,
+            lte: input?.lte
+          },
+          roomId: null,
+          ideaToContest: {
+            none: {}
+          }
         }
-      },
-    });
+      });
 
-    return IdeasOutActivity;
-  }),
+      return IdeasOutActivity;
+    }),
   get: publicProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
@@ -968,118 +1239,6 @@ export const ideasRouter = createTRPCRouter({
     }
     return result;
   }),
-
-  getIdeasQualityOfIdeas: protectedProcedure
-    .input(
-      z.object({
-        gte: z.string().optional(),
-        lte: z.string().optional()
-      })
-    )
-    .query(async ({ ctx, input }) => {
-      return ctx.prisma.$transaction([
-        ctx.prisma.idea.findMany({
-          where: {
-            active: true,
-            state: 'PUBLISHED',
-            createdAt: {
-              gte: input.gte,
-              lte: input.lte
-            },
-            revisions: {
-              some: {}
-            }
-          },
-          include: {
-            revisions: {
-              include: {
-                expertField: {
-                  include: {
-                    questions: {
-                      include: {
-                        form: {
-                          include: {
-                            questions: {
-                              include: {
-                                fields: true
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                user: true,
-                comment: true
-              }
-            },
-            status: {
-              select: {
-                id: true,
-                LifeCycleGroup: {
-                  select: {
-                    order: true
-                  }
-                }
-              }
-            },
-            mainIdea: {
-              select: {
-                mainIdeaId: true
-              }
-            },
-            duplicateIdea: {
-              select: {
-                duplicateIdea: true
-              }
-            },
-            attachments: {
-              select: {
-                id: true
-              }
-            },
-            similarIdeasA: {
-              select: {
-                id: true
-              }
-            },
-            similarIdeasB: {
-              select: {
-                id: true
-              }
-            },
-            lifeCycleHistoric: {
-              select: {
-                id: true,
-                createdAt: true,
-                status: {
-                  select: {
-                    order: true,
-                    name: true,
-                    LifeCycleGroup: {
-                      select: {
-                        order: true
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }),
-        ctx.prisma.idea.count({
-          where: {
-            active: true,
-            state: 'PUBLISHED',
-            createdAt: {
-              gte: input.gte,
-              lte: input.lte
-            }
-          }
-        })
-      ]);
-    }),
 
   getIdeasWithRevisions: protectedProcedure
     .input(

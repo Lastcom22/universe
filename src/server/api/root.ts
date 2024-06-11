@@ -41,7 +41,7 @@ import { expertFormQuestion } from "./routers/expertFormQuestion";
 import { abuseReportTypeRouter } from "./routers/abuseReportTypes";
 import { abuseReportRouter } from "./routers/abuseReport";
 import { bagsRouter } from "./routers/bags";
-import { analyticsCSV } from "./routers/analyticsCSV";
+import { analyticsCSV } from "./routers/analytics";
 /**
  * This is the primary router for your server.
  *
