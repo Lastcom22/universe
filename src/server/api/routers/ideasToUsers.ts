@@ -66,22 +66,17 @@ export const ideaToUserRouter = createTRPCRouter({
           }
         });
         if (!idea.status.vote || idea.bag?.blockVotes) return;
-        await tx.ideaToUser.upsert({
-          create: {
-            userId: userId,
-            ideaId: id,
-            hasView: true,
-            hasLiked: false,
-            comment: false,
-            hasVoted: true
-          },
-          update: {
-            hasVoted: true
-          },
+
+        const existingVotes = await tx.historicVoted.count({
           where: {
-            userId_ideaId: { userId, ideaId: id }
+            ideaId: id,
+            userId: userId
           }
         });
+
+        if (existingVotes >= 1) {
+          throw new Error('User has already voted twice for this idea.');
+        }
 
         await tx.historicVoted.createMany({
           data: {
