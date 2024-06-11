@@ -66,6 +66,18 @@ export const ideaToUserRouter = createTRPCRouter({
           }
         });
         if (!idea.status.vote || idea.bag?.blockVotes) return;
+
+        const existingVotes = await tx.historicVoted.count({
+          where: {
+            ideaId: id,
+            userId: userId
+          }
+        });
+
+        if (existingVotes >= 1) {
+          throw new Error('User has already voted twice for this idea.');
+        }
+
         await tx.ideaToUser.upsert({
           create: {
             userId: userId,
@@ -87,20 +99,6 @@ export const ideaToUserRouter = createTRPCRouter({
           data: {
             ideaId: id,
             userId: userId
-          }
-        });
-
-        await tx.ideaSubscription.upsert({
-          create: {
-            userId: userId,
-            ideaId: id,
-            soft: true
-          },
-          update: {
-            soft: true
-          },
-          where: {
-            userId_ideaId: { userId, ideaId: id }
           }
         });
 
