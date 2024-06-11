@@ -24,11 +24,12 @@ function MobileNavBarCMS({ settings }: { settings: EdgeConfig }) {
 
   //settings
   const roomDisabled = settings?.rooms.disabled === 'true';
+  const expert_area_disabled = settings.features_activation.expert_area_disabled === 'true';
 
   const userRole = sessionData?.user.role?.name;
 
   const filteredLinks = pages.children?.filter((link: NavItemType) => {
-    if (link.id === 'room' && roomDisabled) {
+    if ((link.id === 'room' && roomDisabled) || (link.id === 'expert-area' && expert_area_disabled)) {
       return false;
     }
     return userHasPermission(link.id, userRole);
