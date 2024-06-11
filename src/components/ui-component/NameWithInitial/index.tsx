@@ -25,7 +25,7 @@ const NameWithInitial = ({ name, onlyInitial, image, className, classNameForName
             />
           </div>
         ) : (
-          <div className={`align-middle text-center rounded-full bg-primary text-white px-1 ${classSize ?? 'h-6 w-6'} ${className ?? ''}`}>{name?.charAt(0)}</div>
+          <div className={`align-middle text-center rounded-full bg-primary text-white px-1 ${classSize ?? 'h-6 w-6'} ${className ?? ''}`}>{name?.charAt(0).toUpperCase()}</div>
         )}
       </div>
       {!onlyInitial && <p className={`pt-2 ${classNameForName ?? 'text-xs'}`}>{name}</p>}

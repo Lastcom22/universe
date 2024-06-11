@@ -7,11 +7,18 @@ export const lifeCycleRouter = createTRPCRouter({
       where: {
         active: true
       },
+      orderBy: {
+        order: 'asc'
+      },
       include: {
-        ideas: {
-          where: {
-            active: true,
-            state: 'PUBLISHED'
+        _count: {
+          select: {
+            ideas: {
+              where: {
+                active: true,
+                state: 'PUBLISHED'
+              }
+            }
           }
         }
       }
@@ -38,35 +45,39 @@ export const lifeCycleRouter = createTRPCRouter({
         active: true
       },
       include: {
-        ideas: {
-          where: {
-            active: true,
-            state: 'PUBLISHED',
-            OR: [
-              {
-                AND: [
+        _count: {
+          select: {
+            ideas: {
+              where: {
+                active: true,
+                state: 'PUBLISHED',
+                OR: [
+                  {
+                    AND: [
+                      {
+                        ideaToContest: {
+                          none: {}
+                        },
+                        categoryId: {
+                          in: userSession.categories.map(category => category.id)
+                        }
+                      }
+                    ]
+                  },
                   {
                     ideaToContest: {
-                      none: {}
-                    },
-                    categoryId: {
-                      in: userSession.categories.map(category => category.id)
-                    }
-                  }
-                ]
-              },
-              {
-                ideaToContest: {
-                  some: {
-                    contest: {
-                      id: {
-                        in: userSession.contests.map(contest => contest.id)
+                      some: {
+                        contest: {
+                          id: {
+                            in: userSession.contests.map(contest => contest.id)
+                          }
+                        }
                       }
                     }
                   }
-                }
+                ]
               }
-            ]
+            }
           }
         }
       }

@@ -1,4 +1,3 @@
-import { env } from '@/env.mjs';
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
@@ -15,7 +14,6 @@ export const categoryRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
-      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       if (input?.idContest) {
         const result = await ctx.prisma.category.findMany({
           where: {
@@ -30,21 +28,8 @@ export const categoryRouter = createTRPCRouter({
               gte: input?.gte,
               lte: input?.lte
             }
-          },
-          include: {
-            ideas: true,
-            users: true,
-            contests: true
           }
         });
-        if (isUc3m) {
-          result.forEach((cat) => {
-            cat.users.forEach((u) => {
-              u.name = null;
-              u.email = null;
-            });
-          });
-        }
         return result;
       } else if (input?.idRoom) {
         const resultR = await ctx.prisma.category.findMany({
@@ -61,21 +46,7 @@ export const categoryRouter = createTRPCRouter({
               lte: input?.lte
             }
           },
-          include: {
-            ideas: true,
-            users: true,
-            contests: true
-          }
         });
-
-        if (isUc3m) {
-          resultR.forEach((cat) => {
-            cat.users.forEach((u) => {
-              u.name = null;
-              u.email = null;
-            });
-          });
-        }
         return resultR;
       } else {
         const resultD = await ctx.prisma.category.findMany({
@@ -87,21 +58,7 @@ export const categoryRouter = createTRPCRouter({
               lte: input?.lte
             }
           },
-          include: {
-            ideas: true,
-            users: true,
-            contests: true
-          }
         });
-
-        if (isUc3m) {
-          resultD.forEach((cat) => {
-            cat.users.forEach((u) => {
-              u.name = null;
-              u.email = null;
-            });
-          });
-        }
         return resultD;
       }
     }),
@@ -167,67 +124,6 @@ export const categoryRouter = createTRPCRouter({
     });
   }),
 
-  getCategoryAnalytics: protectedProcedure
-    .input(
-      z
-        .object({
-          id: z.string(),
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.category.findUnique({
-        where: {
-          id: input?.id
-        },
-        select: {
-          id: true,
-          name: true,
-          ideas: {
-            where: {
-              active: true,
-              state: 'PUBLISHED',
-              createdAt: {
-                gte: input?.gte,
-                lte: input?.lte
-              }
-            },
-            select: {
-              id: true,
-              createdAt: true,
-              updatedAt: true,
-              ideaToContest: {
-                select: {
-                  contestId: true
-                }
-              },
-              status: {
-                select: {
-                  id: true,
-                  LifeCycleGroup: {
-                    select: {
-                      order: true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          users: {
-            select: {
-              id: true
-            }
-          },
-          contests: {
-            select: {
-              id: true
-            }
-          }
-        }
-      });
-    }),
   create: protectedProcedure
     .input(
       z.object({

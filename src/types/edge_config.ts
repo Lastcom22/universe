@@ -32,6 +32,7 @@ export type EdgeConfig = {
     abuse_reports: string; // true o false
     send_to_friend: string; // true o false
     google_translations: string; // true o false
+    expert_area_disabled: string // true o false
   };
   votes: {
     allow_autovotes: string; // true o false

@@ -9,6 +9,9 @@ import type { CommentAnalytics, GroupedComments } from '@/components/profile/Ana
 import { type IdeasPorCategoria } from '@/components/profile/Analytics/InnovationActivity/ReportsInnovation/ViewRoom';
 import { rawFormat } from '@/utils/dates/rawFormat';
 import FormatIdeasDate from '@/utils/diffDateLifeCycleGroup/diffeDateIdeas';
+import { FormatEvaluationsTech } from '@/utils/formatEvalations/evaluationsAnalytics';
+import { FormatDataChartjs } from '@/utils/formatEvalations/formatDataChartjs';
+import { FormatDataSectionViability } from '@/utils/Analytics/SectionEvaluationViability';
 
 export const analyticsCSV = createTRPCRouter({
   getAllGeneral: protectedProcedure
@@ -1269,5 +1272,434 @@ export const analyticsCSV = createTRPCRouter({
         RefinedToImplantedAverage,
         totalIdeas: ideas.length
       };
+    }),
+
+  getIdeasEvaluations: protectedProcedure
+    .input(
+      z.object({
+        gte: z.string().optional(),
+        lte: z.string().optional()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const result = await ctx.prisma.$transaction([
+        ctx.prisma.idea.findMany({
+          where: {
+            active: true,
+            state: 'PUBLISHED',
+            createdAt: {
+              gte: input.gte,
+              lte: input.lte
+            },
+            revisions: {
+              some: {}
+            }
+          },
+          include: {
+            revisions: {
+              include: {
+                expertField: {
+                  include: {
+                    questions: {
+                      include: {
+                        form: {
+                          include: {
+                            questions: {
+                              include: {
+                                fields: true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                user: true,
+                comment: true
+              }
+            },
+            status: {
+              select: {
+                id: true,
+                LifeCycleGroup: {
+                  select: {
+                    order: true
+                  }
+                }
+              }
+            },
+            mainIdea: {
+              select: {
+                mainIdeaId: true
+              }
+            },
+            duplicateIdea: {
+              select: {
+                duplicateIdea: true
+              }
+            },
+            attachments: {
+              select: {
+                id: true
+              }
+            },
+            similarIdeasA: {
+              select: {
+                id: true
+              }
+            },
+            similarIdeasB: {
+              select: {
+                id: true
+              }
+            },
+            lifeCycleHistoric: {
+              select: {
+                id: true,
+                createdAt: true,
+                status: {
+                  select: {
+                    order: true,
+                    name: true,
+                    LifeCycleGroup: {
+                      select: {
+                        order: true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }),
+        ctx.prisma.idea.count({
+          where: {
+            active: true,
+            state: 'PUBLISHED',
+            createdAt: {
+              gte: input.gte,
+              lte: input.lte
+            }
+          }
+        })
+      ]);
+
+      const ideasWithAttachments = await ctx.prisma.idea.count({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          attachments: {
+            some: {}
+          },
+          createdAt: {
+            gte: input.gte,
+            lte: input.lte
+          }
+        }
+      });
+
+      const IdeasNotRepeated = await ctx.prisma.idea.count({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          createdAt: {
+            gte: input.gte,
+            lte: input.lte
+          },
+          mainIdea: {
+            none: {}
+          },
+          duplicateIdea: {
+            none: {}
+          },
+          similarIdeasA: {
+            none: {}
+          },
+          similarIdeasB: {
+            none: {}
+          }
+        }
+      });
+
+      const [ideas, totalIdeas] = result ? result ?? [[], 0] : [[], 0];
+
+      //Evaliations All ideas
+      const EvaluationsIdeas = () => {
+        return ideas
+          .map((idea) => {
+            const { techAverage, FormatFromUser } = FormatEvaluationsTech(idea) as { techAverage: number; FormatFromUser: number[] };
+
+            if (!isNaN(techAverage)) {
+              return {
+                techAverage,
+                FormatFromUser: FormatFromUser[0]
+              };
+            }
+          })
+          .filter((ide) => ide);
+      };
+
+      const evaluationAverageTotal = EvaluationsIdeas().reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
+
+      //Evaluations refining stage
+      const EvaluationsIdeaStageRefining = () => {
+        return ideas
+          .filter((ideStage) => ideStage.status.LifeCycleGroup.order === 1)
+          .map((idea) => {
+            const { techAverage, FormatFromUser } = FormatEvaluationsTech(idea) as { techAverage: number; FormatFromUser: number[] };
+
+            if (!isNaN(techAverage)) {
+              return {
+                techAverage,
+                FormatFromUser: FormatFromUser[0]
+              };
+            }
+          })
+          .filter((ide) => ide);
+      };
+
+      const TotalIdeasStageRefining = ideas.filter((ideStage) => ideStage.status.LifeCycleGroup.order === 1).length;
+
+      const evaluationAverageTotalStageRefining = EvaluationsIdeaStageRefining().reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
+
+      //Evaluations final stage
+
+      const EvaluationsIdeaFinalStage = () => {
+        return ideas
+          .filter((ideStage) => ideStage.status.LifeCycleGroup.order === 2)
+          .map((idea) => {
+            const { techAverage, FormatFromUser } = FormatEvaluationsTech(idea) as { techAverage: number; FormatFromUser: number[] };
+
+            if (!isNaN(techAverage)) {
+              return {
+                techAverage,
+                FormatFromUser: FormatFromUser[0]
+              };
+            }
+          })
+          .filter((ide) => ide);
+      };
+
+      const TotalIdeasFinalStage = ideas.filter((ideStage) => ideStage.status.LifeCycleGroup.order === 2).length;
+
+      const evaluationAverageTotalFinalStage = EvaluationsIdeaFinalStage().reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
+
+      //Evaluations output stage
+
+      const EvaluationsIdeaOutputStage = () => {
+        return ideas
+          .filter((ideStage) => ideStage.status.LifeCycleGroup.order === 3)
+          .map((idea) => {
+            const { techAverage, FormatFromUser } = FormatEvaluationsTech(idea) as { techAverage: number; FormatFromUser: number[] };
+
+            if (!isNaN(techAverage)) {
+              return {
+                techAverage,
+                FormatFromUser: FormatFromUser[0]
+              };
+            }
+          })
+          .filter((ide) => ide);
+      };
+
+      const TotalIdeasOutputStage = ideas.filter((ideStage) => ideStage.status.LifeCycleGroup.order === 3).length;
+
+      const evaluationAverageTotalOutputStage = EvaluationsIdeaOutputStage().reduce((acc, elem) => acc + (elem?.techAverage ?? 0), 0);
+
+      //ideas con adjuntos
+      const ideasWithoutAttachments = totalIdeas - ideasWithAttachments;
+
+      //ideas no repetidas
+
+      //Ideas not repeated
+      const IdeasRepeated = totalIdeas - IdeasNotRepeated;
+
+      //
+      const formatFromUserNumber = EvaluationsIdeas()[0]?.FormatFromUser || 0;
+      // dataEvaluations All ideas
+      const { dataByFormatFromUser: dataByAllIdeas, labels: labelsAllIdeas } = FormatDataChartjs(EvaluationsIdeas(), formatFromUserNumber);
+
+      // dataEvaluations StageRefining
+      const { dataByFormatFromUser: dataByStageRefining, labels: labelsStageRefining } = FormatDataChartjs(
+        EvaluationsIdeaStageRefining(),
+        formatFromUserNumber
+      );
+
+      // dataEvaluations FinalStage
+      const { dataByFormatFromUser: dataByFinalStage, labels: labelsFinalStage } = FormatDataChartjs(
+        EvaluationsIdeaFinalStage(),
+        formatFromUserNumber
+      );
+
+      // dataEvaluations OutputStage
+      const { dataByFormatFromUser: dataByOutputStage, labels: labelsOutputStage } = FormatDataChartjs(
+        EvaluationsIdeaOutputStage(),
+        formatFromUserNumber
+      );
+
+      const GroupedData = FormatDataSectionViability({ ideas: ideas });
+
+      return {
+        ideasWithoutAttachments,
+        ideasWithAttachments,
+        IdeasRepeated,
+        IdeasNotRepeated,
+        labelsAllIdeas,
+        dataByAllIdeas,
+        EvaluationsIdeas: EvaluationsIdeas().length,
+        totalIdeas,
+        evaluationAverageTotal,
+        formatFromUserNumber,
+        labelsStageRefining,
+        dataByStageRefining,
+        EvaluationsIdeaStageRefining: EvaluationsIdeaStageRefining().length,
+        TotalIdeasStageRefining,
+        evaluationAverageTotalStageRefining,
+        labelsFinalStage,
+        dataByFinalStage,
+        EvaluationsIdeaFinalStage: EvaluationsIdeaFinalStage().length,
+        TotalIdeasFinalStage,
+        evaluationAverageTotalFinalStage,
+        labelsOutputStage,
+        dataByOutputStage,
+        EvaluationsIdeaOutputStage: EvaluationsIdeaOutputStage().length,
+        TotalIdeasOutputStage,
+        evaluationAverageTotalOutputStage,
+        GroupedData
+      };
+    }),
+
+  getROIAnalytics: protectedProcedure
+    .input(
+      z.object({
+        gte: z.string()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const startDate = new Date(input?.gte);
+
+      const ideas = await ctx.prisma.idea.findMany({
+        where: {
+          active: true,
+          state: 'PUBLISHED',
+          ROI: {
+            not: null
+          }
+        },
+        select: {
+          id: true,
+          createdAt: true,
+          ROI: true,
+          status: {
+            select: {
+              name: true
+            }
+          }
+        }
+      });
+
+      const dataImplanted: number[] = [];
+      const dataLatente: number[] = [];
+      const labels: string[] = [];
+      let acumuladoImplanted = 0;
+      let acumuladoLatente = 0;
+
+      const currentDate = new Date();
+      currentDate.setDate(currentDate.getDate() + 1);
+
+      const timeDiff = currentDate.getTime() - startDate.getTime();
+
+      let interval: 'day' | 'month' | 'year';
+      if (timeDiff < 33 * 24 * 60 * 60 * 1000) {
+        interval = 'day';
+      } else if (timeDiff < 3000 * 24 * 60 * 60 * 1000) {
+        interval = 'month';
+      } else {
+        interval = 'year';
+      }
+
+      let date = startDate;
+      while (date <= currentDate) {
+        labels.push(getFormattedDate(date));
+
+        const ideasOnDate = ideas.filter((idea) => {
+          const ideaDate = new Date(idea.createdAt);
+          if (interval === 'month') {
+            return isSameMonth(ideaDate, date);
+          } else if (interval === 'year') {
+            return isSameYear(ideaDate, date);
+          } else {
+            return isSameDay(ideaDate, date);
+          }
+        });
+
+        ideasOnDate.forEach((idea) => {
+          const roiNumeric = parseFloat(idea.ROI ?? '');
+
+          if (!isNaN(roiNumeric)) {
+            if (
+              idea.status.name.toLowerCase().includes('implantado') ||
+              idea.status.name.toLowerCase().includes('implantato') ||
+              idea.status.name.toLowerCase().includes('implanted')
+            ) {
+              acumuladoImplanted += roiNumeric;
+            } else {
+              acumuladoLatente += roiNumeric;
+            }
+          }
+        });
+
+        dataImplanted.push(acumuladoImplanted);
+        dataLatente.push(acumuladoLatente);
+
+        date = getNextDate(date, interval);
+      }
+
+      return {
+        labels,
+        interval,
+        dataImplanted,
+        dataLatente
+      };
     })
 });
+
+function getFormattedDate(date: Date): string {
+  const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: '2-digit', day: '2-digit' };
+  return date.toLocaleDateString(undefined, options);
+}
+
+function isSameDay(date1: Date, date2: Date): boolean {
+  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth() && date1.getDate() === date2.getDate();
+}
+function isSameMonth(date1: Date, date2: Date): boolean {
+  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth();
+}
+
+function isSameYear(date1: Date, date2: Date): boolean {
+  return date1.getFullYear() === date2.getFullYear();
+}
+
+function getNextDate(date: Date, interval: 'day' | 'week' | 'month' | 'year'): Date {
+  const newDate = new Date(date);
+
+  switch (interval) {
+    case 'day':
+      newDate.setDate(newDate.getDate() + 1);
+      break;
+    case 'week':
+      newDate.setDate(newDate.getDate() + 7);
+      break;
+    case 'month':
+      newDate.setMonth(newDate.getMonth() + 1);
+      break;
+    case 'year':
+      newDate.setFullYear(newDate.getFullYear() + 1);
+      break;
+    default:
+      break;
+  }
+
+  return newDate;
+}

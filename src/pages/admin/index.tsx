@@ -222,6 +222,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       confirmed: false
     }
   });
+
+  const allUsers = await prisma.user.count();
   
   const anonymousUsersCount = await prisma.user.count({
     where: {
@@ -285,7 +287,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     noConfirmed: unconfirmedUsersCount,
     anonymous: anonymousUsersCount,
     blocked: blockedUsersCount,
-    total: confirmedUsersCount + unconfirmedUsersCount + anonymousUsersCount + blockedUsersCount,
+    total: allUsers,
     withSpecialRoles: withSpecialRoles 
   };
   

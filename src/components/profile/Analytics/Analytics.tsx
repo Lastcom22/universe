@@ -17,6 +17,8 @@ import { type EdgeConfig } from '@/types/edge_config';
 const Analytics = ({ setting }: { setting: EdgeConfig } & WithPermissionProps) => {
   const t = useTranslations('Analytics');
 
+  const release_date = setting.ceo.release_date;
+
   const [value, setValue] = useState('1');
   const [active, setActive] = useState<string | null>('day');
   const [startDateProps, setStartDateProps] = useState('');
@@ -168,7 +170,7 @@ const Analytics = ({ setting }: { setting: EdgeConfig } & WithPermissionProps) =
             <FunnelInnovation dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
           <TabPanel value="5">
-            <QualityOfIdeas rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
+            <QualityOfIdeas rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} release_date={release_date}/>
           </TabPanel>
         </TabContext>
       </Box>

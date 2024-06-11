@@ -75,7 +75,7 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
 
   const lifecycleCounts =
     lifeCycleData?.reduce((acc: LifecycleCounts, lifecycle) => {
-      acc[lifecycle.name] = lifecycle.ideas.length;
+      acc[lifecycle.name] = lifecycle._count.ideas;
       return acc;
     }, {} as LifecycleCounts) || [];
 
@@ -140,7 +140,7 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
               <div className="grid gap-3 sm:grid-cols-4">
                 {lifeCycleData?.map((lifecycle) => (
                   <Link key={lifecycle.id} href={`/admin/expert-area?status=${lifecycle.name ?? ''}`}>
-                    <CardCountIdeaStatus numIdeas={lifecycle.ideas.length} lifecycle={lifecycle} />
+                    <CardCountIdeaStatus numIdeas={lifecycle._count.ideas} lifecycle={lifecycle} />
                   </Link>
                 ))}
               </div>
