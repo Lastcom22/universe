@@ -7,6 +7,7 @@ import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import { getServerAuthSession } from '@/server/auth';
+import { prisma } from '@/server/db';
 function Page({ setting, contestId, userId }: { setting: EdgeConfig; contestId?: string; userId: string | undefined }) {
   return <CreateIdea contestId={contestId?.length ? contestId : undefined} setting={setting} userId={userId} />;
 }
@@ -34,6 +35,36 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         destination: '/404'
       }
     };
+  }
+
+  if (contestId) {
+    const now = new Date();
+    const contest = await prisma.contest.findFirst({
+      where: {
+        id: contestId,
+        OR: [
+          {
+            startDate: {
+              gt: now
+            }
+          },
+          {
+            endDate: {
+              lt: now
+            }
+          }
+        ]
+      }
+    });
+
+    if (contest) {
+      return {
+        redirect: {
+          permanent: false,
+          destination: '/404'
+        }
+      };
+    }
   }
 
   return {

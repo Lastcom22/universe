@@ -25,7 +25,8 @@ const config = {
       "storage.googleapis.com",
       "lh3.googleusercontent.com",
       "imagenes.diariodenavarra.es",
-      "www.google.com"
+      "www.google.com",
+      "ideas4all-hotusa.s3.eu-west-1.amazonaws.com"
     ],
     minimumCacheTTL: 1500000
   }
