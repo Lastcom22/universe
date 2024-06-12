@@ -46,8 +46,6 @@ const DetailContest = ({setting, getLanguageId }: {setting: EdgeConfig} & WithLa
     return null;
   }
 
-  console.log(contestData)
-
   return (
     <div className="flex w-full max-w-6xl flex-col">
       <BreadcrumbsIdea id={idContest} name={contestData?.contestInfo[0]?.title ?? 'none'}/>

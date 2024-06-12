@@ -77,6 +77,7 @@ const CreateIdea = ({
   const [filtersUser, setFiltersUser] = useState<FilterType>({});
 
   const roomId = router.query.roomId as string;
+  
   const { data: room, isLoading: isLoadingRoom } = roomId ? api.room.get.useQuery({ id: roomId }) : { data: null, isLoading: false };
   const { data: categoryData } = api.category.getAll.useQuery({ idContest: contestId, idRoom: roomId });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
