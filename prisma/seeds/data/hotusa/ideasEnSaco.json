@@ -1,0 +1,30 @@
+[
+    {
+      "id": 1,
+      "idea_id": 913,
+      "selective_category_id": 1,
+      "created_at": "2017-11-22 11:57:17 UTC",
+      "updated_at": "2017-11-22 11:57:17 UTC"
+    },
+    {
+      "id": 2,
+      "idea_id": 912,
+      "selective_category_id": 1,
+      "created_at": "2017-12-01 08:52:54 UTC",
+      "updated_at": "2017-12-01 08:52:54 UTC"
+    },
+    {
+      "id": 3,
+      "idea_id": 938,
+      "selective_category_id": 1,
+      "created_at": "2017-12-01 09:13:18 UTC",
+      "updated_at": "2017-12-01 09:13:18 UTC"
+    },
+    {
+      "id": 4,
+      "idea_id": 785,
+      "selective_category_id": 1,
+      "created_at": "2018-02-14 10:17:11 UTC",
+      "updated_at": "2018-02-14 10:17:11 UTC"
+    }
+  ]

@@ -5,7 +5,7 @@
 import { type Prisma, PrismaClient } from '@prisma/client';
 import usersData from '../data/hotusa/users.json';
 
-//clx3id27a000sve2seji1z6t0
+//clx3id27a000sve2seji1z6t0 role
 
 const prisma = new PrismaClient();
 

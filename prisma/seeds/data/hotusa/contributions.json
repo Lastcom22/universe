@@ -1,0 +1,200 @@
+[
+    {
+      "id": 1,
+      "comment_id": 877,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2019-02-08 10:44:07 UTC",
+      "updated_at": "2019-02-08 10:44:07 UTC",
+      "requester_id": 291,
+      "reviewer_id": null
+    },
+    {
+      "id": 2,
+      "comment_id": 932,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2019-03-09 11:26:04 UTC",
+      "updated_at": "2019-03-09 11:26:04 UTC",
+      "requester_id": 1336,
+      "reviewer_id": null
+    },
+    {
+      "id": 3,
+      "comment_id": 881,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2019-03-10 08:55:12 UTC",
+      "updated_at": "2019-03-10 08:55:12 UTC",
+      "requester_id": 1292,
+      "reviewer_id": null
+    },
+    {
+      "id": 4,
+      "comment_id": 935,
+      "account_id": 1,
+      "accepted_at": "2019-05-06 16:09:54 UTC",
+      "ignored_at": null,
+      "created_at": "2019-05-06 16:06:55 UTC",
+      "updated_at": "2019-05-06 16:09:54 UTC",
+      "requester_id": 395,
+      "reviewer_id": 395
+    },
+    {
+      "id": 5,
+      "comment_id": 937,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2019-05-19 16:47:36 UTC",
+      "updated_at": "2019-05-19 16:47:36 UTC",
+      "requester_id": 342,
+      "reviewer_id": null
+    },
+    {
+      "id": 6,
+      "comment_id": 948,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2019-06-19 16:47:35 UTC",
+      "updated_at": "2019-06-19 16:47:35 UTC",
+      "requester_id": 1440,
+      "reviewer_id": null
+    },
+    {
+      "id": 7,
+      "comment_id": 961,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2019-07-29 09:52:34 UTC",
+      "updated_at": "2019-07-29 09:52:34 UTC",
+      "requester_id": 395,
+      "reviewer_id": null
+    },
+    {
+      "id": 8,
+      "comment_id": 970,
+      "account_id": 1,
+      "accepted_at": "2019-12-16 18:36:32 UTC",
+      "ignored_at": null,
+      "created_at": "2019-12-15 19:23:11 UTC",
+      "updated_at": "2019-12-16 18:36:32 UTC",
+      "requester_id": 1579,
+      "reviewer_id": 264
+    },
+    {
+      "id": 9,
+      "comment_id": 978,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2020-05-23 19:08:34 UTC",
+      "updated_at": "2020-05-23 19:08:34 UTC",
+      "requester_id": 105,
+      "reviewer_id": null
+    },
+    {
+      "id": 10,
+      "comment_id": 982,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2020-05-23 19:35:38 UTC",
+      "updated_at": "2020-05-23 19:35:38 UTC",
+      "requester_id": 360,
+      "reviewer_id": null
+    },
+    {
+      "id": 11,
+      "comment_id": 1003,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2020-06-28 09:41:35 UTC",
+      "updated_at": "2020-06-28 09:41:35 UTC",
+      "requester_id": 112,
+      "reviewer_id": null
+    },
+    {
+      "id": 12,
+      "comment_id": 1000,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2020-06-29 14:34:06 UTC",
+      "updated_at": "2020-06-29 14:34:06 UTC",
+      "requester_id": 47,
+      "reviewer_id": null
+    },
+    {
+      "id": 13,
+      "comment_id": 1060,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2021-02-18 21:55:56 UTC",
+      "updated_at": "2021-02-18 21:55:56 UTC",
+      "requester_id": 280,
+      "reviewer_id": null
+    },
+    {
+      "id": 14,
+      "comment_id": 1069,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2021-09-07 16:55:26 UTC",
+      "updated_at": "2021-09-07 16:55:26 UTC",
+      "requester_id": 2069,
+      "reviewer_id": null
+    },
+    {
+      "id": 15,
+      "comment_id": 1075,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2021-09-07 17:24:45 UTC",
+      "updated_at": "2021-09-07 17:24:45 UTC",
+      "requester_id": 1661,
+      "reviewer_id": null
+    },
+    {
+      "id": 16,
+      "comment_id": 1090,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2021-09-07 20:06:39 UTC",
+      "updated_at": "2021-09-07 20:06:39 UTC",
+      "requester_id": 1642,
+      "reviewer_id": null
+    },
+    {
+      "id": 17,
+      "comment_id": 1089,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2021-09-07 21:18:36 UTC",
+      "updated_at": "2021-09-07 21:18:36 UTC",
+      "requester_id": 1922,
+      "reviewer_id": null
+    },
+    {
+      "id": 18,
+      "comment_id": 1170,
+      "account_id": 1,
+      "accepted_at": null,
+      "ignored_at": null,
+      "created_at": "2023-08-09 19:05:32 UTC",
+      "updated_at": "2023-08-09 19:05:32 UTC",
+      "requester_id": 2322,
+      "reviewer_id": null
+    }
+  ]
