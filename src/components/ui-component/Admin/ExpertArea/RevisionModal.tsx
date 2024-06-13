@@ -85,15 +85,13 @@ const RevisionModal = ({
   evaluatingIdea,
   setting,
   setOpen,
-  toggleToast,
-  updateIdea
+  toggleToast
 }: {
   open: boolean;
   setting: EdgeConfig;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
   toggleToast: (msg: string, sev?: AlertColor) => void;
-  updateIdea: (idea: FullIdea) => void;
 }) => {
   const [evaluationTab, setEvalutaionTab] = useState(0);
   const { data, isLoading, refetch } = api.ideas.getIdeaWithRevisions.useQuery({ id: evaluatingIdea ?? '' });
@@ -159,7 +157,6 @@ const RevisionModal = ({
               {data && (
                 <GeneralTab
                   idea={data}
-                  updateIdea={updateIdea}
                   refetchIdea={async () => {
                     await refetch();
                   }}

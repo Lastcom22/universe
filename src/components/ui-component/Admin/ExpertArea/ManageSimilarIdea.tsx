@@ -49,7 +49,6 @@ const ManageSimilarIdeasModal = ({
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
-  updateIdea: (idea: FullIdea) => void;
 } &
   WithNotificationProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });

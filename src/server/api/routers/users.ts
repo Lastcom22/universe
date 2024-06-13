@@ -29,6 +29,292 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
+  getAllInAdmin: protectedProcedure
+    .input(
+      z.object({
+        paginationModel: z.object({
+          page: z.number().min(0).default(0),
+          pageSize: z.number().min(1).max(100).default(25)
+        }),
+        filterModel: z
+          .object({
+            logicOperator: z.enum(['and', 'or']).default('and'),
+            items: z
+              .array(
+                z.object({
+                  field: z.string(),
+                  operator: z.enum([
+                    'contains',
+                    'is',
+                    'not',
+                    'equals',
+                    'startsWith',
+                    'endsWith',
+                    'isEmpty',
+                    'isNotEmpty',
+                    '<',
+                    '>',
+                    '<=',
+                    '>=',
+                    '!=',
+                    '='
+                  ]),
+                  value: z.string().optional()
+                })
+              )
+              .optional()
+          })
+          .optional()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input.paginationModel;
+      const filterItems = input.filterModel?.items || [];
+      const logicOperator = input.filterModel?.logicOperator || 'AND';
+
+      const whereConditions = filterItems.map((filter) => {
+        if (filter.value) {
+          const [field, subfield] = filter.field.split('.') as [string, string | undefined];
+          let condition = {};
+
+          switch (filter.operator) {
+            case 'contains':
+              condition = { contains: filter.value, mode: 'insensitive' };
+              break;
+            case 'startsWith':
+              condition = { startsWith: filter.value, mode: 'insensitive' };
+              break;
+            case 'endsWith':
+              condition = { endsWith: filter.value, mode: 'insensitive' };
+              break;
+            case 'isEmpty':
+              condition = { equals: '' };
+              break;
+            case 'is':
+              condition = filter.value;
+              break;
+            case 'not':
+              condition = { not: filter.value };
+              break;
+            case 'isNotEmpty':
+              condition = { not: '' };
+              break;
+            case 'equals':
+              condition = { equals: filter.value, mode: 'insensitive' };
+              break;
+            case '<':
+              condition = { lt: Number(filter.value) };
+              break;
+            case '>':
+              condition = { gt: Number(filter.value) };
+              break;
+            case '<=':
+              condition = { lte: Number(filter.value) };
+              break;
+            case '>=':
+              condition = { gte: Number(filter.value) };
+              break;
+            case '!=':
+              condition = { not: Number(filter.value) };
+              break;
+            case '=':
+            default:
+              condition = { equals: Number(filter.value) };
+              break;
+          }
+
+          if (field === 'username' && subfield === 'name') {
+            return { ['name']: condition };
+          } else if (field === 'confirmed') {
+            const booleanCondition = condition === 'true';
+            return { [field]: booleanCondition };
+          } else if (field === 'country' && subfield === 'name') {
+            return {
+              details: {
+                cities: {
+                  Countries: {
+                    name: condition
+                  }
+                }
+              }
+            };
+          } else if (field === 'city' && subfield === 'name') {
+            return {
+              details: {
+                cities: {
+                  name: condition
+                }
+              }
+            };
+          } else if (field === 'extraField' && subfield) {
+            return {
+              valueExtraFields: {
+                some: {
+                  userExtraFieldId: subfield,
+                  value: condition
+                }
+              }
+            };
+          } else if (subfield) {
+            return { [field]: { [subfield]: condition } };
+          } else {
+            return { [field]: condition };
+          }
+        }
+        return {};
+      });
+
+      const finalWhereCondition = {
+        [logicOperator.toUpperCase()]: whereConditions
+      };
+
+      const users = await ctx.prisma.user.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        where: finalWhereCondition,
+        orderBy: {
+          createdAt: 'desc'
+        },
+        include: {
+          role: true,
+          valueExtraFields: true,
+          _count: {
+            select: {
+              Comment: {
+                where: {
+                  active: true,
+                  isContribution: false,
+                  type: 'IDEA',
+                  idea: {
+                    active: true
+                  }
+                }
+              },
+              HistoricVoted: {
+                where: {
+                  idea: {
+                    active: true
+                  }
+                }
+              }
+            }
+          },
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED'
+            },
+            select: {
+              id: true,
+              totalVotes: true,
+              totalComments: true
+            }
+          },
+          categories: true,
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const totalUser = await ctx.prisma.user.count({ where: finalWhereCondition });
+
+      return {
+        users: users.map((u) => ({
+          ...u,
+          totalIdeas: u.ideas.length,
+          totalVoteInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalVotes, 0) ?? 0,
+          totalCommentsInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalComments, 0) ?? 0
+        })),
+        totalUser,
+        totalPages: Math.ceil(totalUser / pageSize)
+      };
+    }),
+
+  getAllExportDataInAdmin: protectedProcedure
+    .input(
+      z.object({
+        page: z.number().min(0).default(0),
+        pageSize: z.number().min(1).max(1000).default(100)
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input;
+
+      const users = await ctx.prisma.user.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        orderBy: {
+          createdAt: 'desc'
+        },
+        include: {
+          role: true,
+          valueExtraFields: true,
+          _count: {
+            select: {
+              Comment: {
+                where: {
+                  active: true,
+                  isContribution: false,
+                  type: 'IDEA',
+                  idea: {
+                    active: true
+                  }
+                }
+              },
+              HistoricVoted: {
+                where: {
+                  idea: {
+                    active: true
+                  }
+                }
+              }
+            }
+          },
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED'
+            },
+            select: {
+              id: true,
+              totalVotes: true,
+              totalComments: true
+            }
+          },
+          categories: true,
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const totalUser = await ctx.prisma.user.count();
+
+      return {
+        users: users.map((u) => ({
+          ...u,
+          totalIdeas: u.ideas.length,
+          totalVoteInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalVotes, 0) ?? 0,
+          totalCommentsInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalComments, 0) ?? 0
+        })),
+        totalUser,
+        totalPages: Math.ceil(totalUser / pageSize)
+      };
+    }),
+
   getAll: publicProcedure
     .input(
       z
@@ -1357,7 +1643,6 @@ export const usersRouter = createTRPCRouter({
 
       return userExperts;
     }),
-
 
   addPoints: protectedProcedure.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
     const { id, type } = input;

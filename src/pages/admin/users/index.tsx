@@ -7,9 +7,13 @@ import {
   type GridColDef,
   type GridValueGetterParams,
   GridToolbarContainer,
-  GridToolbar,
   type GridRowSelectionModel,
-  GridToolbarQuickFilter
+  GridToolbarQuickFilter,
+  type GridFilterModel,
+  getGridStringOperators,
+  GridToolbarColumnsButton,
+  GridToolbarFilterButton,
+  GridToolbarDensitySelector
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -34,13 +38,14 @@ import LightbulbIcon from '@mui/icons-material/Lightbulb';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 import FormDialogUsers from '@/components/ui-component/ModalsMassActions/ModelUsers';
-import { convertRowIdsToStrings, stripHtml } from '../ideas';
+import { type CustomGridFilterModel, convertRowIdsToStrings, stripHtml } from '../ideas';
 import { api } from '@/utils/api';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import useUserLanguage from '@/hooks/useUserLanguage';
+import ExportButtonUser from '@/components/admin/user/ExportData';
 
 export type FullUser = User & {
   role: Role;
@@ -52,17 +57,50 @@ export type FullUser = User & {
   details: (UserDetails & { cities?: Cities & { Countries: Countries } }) | null;
 };
 
-const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFields: UserExtraField[] }) => {
+export type UserInAdmin = User & {
+  role: Role | null;
+  valueExtraFields: ValueExtraField[];
+  details: (UserDetails & { cities?: (Cities & { Countries?: Countries | null }) | null }) | null;
+  categories: Category[];
+  totalIdeas: number;
+  totalVoteInIdeas: number;
+  totalCommentsInIdeas: number;
+  _count: {
+    Comment: number,
+    HistoricVoted: number
+  }
+}
+
+const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) => {
   const apiRef = useGridApiRef();
   const t = useTranslations('AdminUsers');
   const router = useRouter();
   const langUser = useUserLanguage();
   const localeText = LangDataGrid();
+
+  const [paginationModel, setPaginationModel] = useState({
+    pageSize: 25,
+    page: 0
+  });
+
+  const [filterModel, setFilterModel] = useState<CustomGridFilterModel>({
+    items: [],
+    logicOperator: 'and'
+  });
+
+
   const { state } = router.query as { state: string | undefined };
+
+  const {data: usersResult, isLoading } = api.users.getAllInAdmin.useQuery({
+    paginationModel,
+    filterModel
+  });
+
+  const { users } = usersResult ? usersResult : {users: []};
 
   const { data: role } = api.role.getAll.useQuery();
 
-  const filterUser = (state: string, users: FullUser[]) => {
+  const filterUser = (state: string, users: UserInAdmin[]) => {
     switch (state) {
       case 'confirmed':
         return users.filter((user) => user.confirmed);
@@ -79,7 +117,6 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
     }
   };
 
-  const filteredUsers = filterUser(state || '', users);
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -114,40 +151,46 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
     });
   };
 
+
+  const filteredUsers = filterUser(state || '', users);
+
   const extraColumns = userExtraFields.map((field) => ({
-    field: `extraField-${field.id}`,
+    field: `extraField.${field.id}`,
     headerName: field.title,
     width: 100,
     filterable: true,
-    valueGetter: (params: GridValueGetterParams<FullUser>) => {
+    valueGetter: (params: GridValueGetterParams<UserInAdmin>) => {
       const userExtra = params.row.valueExtraFields.find((f) => f.userExtraFieldId === field.id);
       return stripHtml(userExtra?.value ?? '');
     }
   }));
 
-  const columns: GridColDef<FullUser>[] = [
-    { field: 'id', headerName: 'ID', width: 240 },
+  const columns: GridColDef<UserInAdmin>[] = [
+    { field: 'id', headerName: 'ID',  filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'), width: 240 },
     {
-      field: 'fullName',
+      field: 'username.name',
       headerName: t('username'),
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       width: 300,
       valueGetter(params: GridValueGetterParams<User>) {
         return `${params.row.name ?? ''}`;
       }
     },
     {
-      field: 'ideas',
+      field: 'ideas.total',
       type: 'number',
+      filterable: false,
       renderHeader() {
         return <LightbulbIcon />;
       },
       valueGetter(params) {
-        return params.row.ideas.length;
+        return params.row.totalIdeas;
       }
     },
     {
       field: 'createdAt',
       width: 250,
+      filterable: false,
       headerName: t('grid.createdAt'),
       type: 'Date',
       valueGetter(params) {
@@ -166,7 +209,7 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
     },
     { field: 'email', headerName: 'Email', width: 250 },
     {
-      field: 'role',
+      field: 'role.name',
       headerName: t('role'),
       type: 'singleSelect',
       valueOptions() {
@@ -177,20 +220,22 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
       }
     },
     {
-      field: 'name',
+      field: 'details.firstName',
       width: 150,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerName: t('grid.name'),
       type: 'string',
-      filterable: false,
+      filterable: true,
       valueGetter(params) {
         const name = params.row.details?.firstName ?? '';
         return name;
       }
     },
     {
-      field: 'lastName',
+      field: 'details.firstLastName',
       width: 150,
-      filterable: false,
+      filterable: true,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerName: t('grid.lastName'),
       type: 'string',
       valueGetter(params) {
@@ -231,20 +276,20 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
       }
     },
     {
-      field: 'country',
+      field: 'country.name',
       width: 150,
-      filterable: false,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerName: t('grid.country'),
       type: 'string',
       valueGetter(params) {
-        const country = params.row.details?.cities?.Countries.name ?? '';
+        const country = params.row.details?.cities?.Countries?.name ?? '';
         return country;
       }
     },
     {
-      field: 'city',
+      field: 'city.name',
       width: 150,
-      filterable: false,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerName: t('grid.city'),
       type: 'string',
       valueGetter(params) {
@@ -270,7 +315,7 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
       headerName: t('grid.voted'),
       type: 'string',
       valueGetter(params) {
-        const voted = params.row.HistoricVoted.length ?? 0;
+        const voted = params.row._count.HistoricVoted ?? 0;
         return voted;
       }
     },
@@ -281,7 +326,7 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
       headerName: t('grid.votedRecivid'),
       type: 'string',
       valueGetter(params) {
-        const votedRecivid = params.row.ideas.reduce((acc, elem) => acc + elem.totalVotes, 0) ?? 0;
+        const votedRecivid = params.row.totalVoteInIdeas
         return votedRecivid;
       }
     },
@@ -292,7 +337,7 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
       headerName: t('grid.comments'),
       type: 'string',
       valueGetter(params) {
-        const comments = params.row.Comment.length ?? 0;
+        const comments = params.row._count.Comment ?? 0;
         return comments;
       }
     },
@@ -303,7 +348,7 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
       headerName: t('grid.CommentResivid'),
       type: 'string',
       valueGetter(params) {
-        const CommentResivid = params.row.ideas.reduce((acc, elem) => acc + elem.totalComments, 0) ?? 0;
+        const CommentResivid = params.row.totalCommentsInIdeas ?? 0;
         return CommentResivid;
       }
     },
@@ -326,7 +371,10 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
     return (
       <div className="flex justify-between">
         <GridToolbarContainer>
-          <GridToolbar />
+        <GridToolbarColumnsButton />
+        <GridToolbarFilterButton />
+        <GridToolbarDensitySelector />
+        <ExportButtonUser langUser={langUser} t={t} userExtraFields={userExtraFields} />
           <div>
             <FormDialogUsers idsSelect={idRows} />
           </div>
@@ -343,15 +391,22 @@ const AdminUsers = ({ users, userExtraFields }: { users: FullUser[]; userExtraFi
           apiRef={apiRef}
           rows={filteredUsers ?? []}
           localeText={localeText}
+          loading={isLoading}
           columns={columns}
           initialState={initialState}
           pagination
+          paginationModel={paginationModel}
+          onPaginationModelChange={setPaginationModel}
+          rowCount={usersResult?.totalUser ?? 0}
+          paginationMode="server"
           checkboxSelection
           components={{ Toolbar: CustomToolbar }}
           componentsProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           onRowSelectionModelChange={handleGetSelectedIds}
+          filterModel={filterModel as GridFilterModel}
+          onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />
       </div>
     </>
@@ -373,45 +428,6 @@ AdminUsers.messages = ['AdminUsers', ...Admin.messages, ...Layout.messages];
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminUsers.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
-  const users = await prisma.user.findMany({
-    include: {
-      role: true,
-      valueExtraFields: true,
-      ideas: {
-        where: {
-          active: true,
-          state: 'PUBLISHED'
-        }
-      },
-      Comment: {
-        where: {
-          active: true,
-          isContribution: false,
-          type: 'IDEA',
-          idea: {
-            active: true
-          }
-        }
-      },
-      HistoricVoted: {
-        where: {
-          idea: {
-            active: true
-          }
-        }
-      },
-      categories: true,
-      details: {
-        include: {
-          cities: {
-            include: {
-              Countries: true
-            }
-          }
-        }
-      }
-    }
-  });
 
   const userExtraFields = await prisma.userExtraField.findMany();
 
@@ -424,35 +440,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         updatedAt: extra.updatedAt.getTime(),
         createdAt: extra.createdAt.getTime()
       })),
-      users: users.map((u) => ({
-        ...u,
-        valueExtraFields: u.valueExtraFields.map((valueExtra) => ({
-          ...valueExtra,
-          createdAt: valueExtra.createdAt.getTime(),
-          updatedAt: valueExtra.updatedAt.getTime()
-        })),
-        Comment: u.Comment.map((comm) => ({
-          ...comm,
-          createdAt: comm.createdAt.getTime()
-        })),
-        categories: u.categories.map((c) => ({
-          ...c,
-          createdAt: c.createdAt.getTime()
-        })),
-        HistoricVoted: u.HistoricVoted.map((h) => ({
-          ...h,
-          createdAt: h.createdAt.getTime()
-        })),
-        emailVerified: u.emailVerified?.getTime() ?? null,
-        passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null,
-        createdAt: u.createdAt.getTime(),
-        updatedAt: u.updatedAt.getTime(),
-        ideas: u.ideas.map((i) => ({
-          ...i,
-          createdAt: i.createdAt.getTime(),
-          updatedAt: i.updatedAt.getTime()
-        }))
-      }))
     }
   };
 }

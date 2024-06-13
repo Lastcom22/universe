@@ -117,7 +117,7 @@ export const contestRouter = createTRPCRouter({
       include: {
         contestInfo: true,
         ideas: {
-          take: 100,
+          take: 20,
           where: {
             idea: {
               active: true,
