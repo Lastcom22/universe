@@ -140,7 +140,7 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
             </Link>
             <div className="flex flex-row ">
               <span className="mx-3 rounded bg-gray-100 p-1 text-xs text-black sm:ml-auto">
-                {FormatRelativeDate(comment?.createdAt as unknown as string, t)}
+                {FormatRelativeDate(comment?.createdAt as unknown as string, langUser[1] === 'EN')}
               </span>
               {comment?.accepted && (
                 <span className="flex items-center rounded bg-gray-100 p-1 ">

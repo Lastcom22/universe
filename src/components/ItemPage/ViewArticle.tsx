@@ -7,6 +7,7 @@ import type { Language, PageCollectionItemAttachment, PageItemCollectionToTransl
 import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
 //import type { PageItemToTranslation, Language } from '@prisma/client';
 
 type CollectionItemFull = PagesCollectionItems & {
@@ -14,10 +15,11 @@ type CollectionItemFull = PagesCollectionItems & {
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
 
-const ViewArticleItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
+const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const timestamp = CollectionItem?.createdAt ?? '';
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
+  const langUser = useUserLanguage();
 
   const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
   return (
@@ -43,7 +45,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: {
         </div>
         <div className='flex justify-end '>
           <div className='bg-primary p-1 rounded-lg text-neutral-50 text-sm'>
-          {FormatRelativeDate(isoString ?? '', t)}
+          {FormatRelativeDate(isoString ?? '', langUser[1] === 'EN')}
           </div>
          
           </div>

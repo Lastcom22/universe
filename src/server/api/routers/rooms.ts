@@ -257,6 +257,76 @@ export const roomRouter = createTRPCRouter({
       }
     });
   }),
+
+  getRoomsByUser: protectedProcedure
+    .input(z.object({ userId: z.string(), take: z.number().optional(), skip: z.number().optional() }))
+    .query(async ({ ctx, input }) => {
+      const results = await ctx.prisma.$transaction([
+        ctx.prisma.room.findMany({
+          take: input?.take ?? 100,
+          skip: input?.skip ?? 0,
+          where: {
+            active: true,
+            users: {
+              some: {
+                id: input.userId
+              }
+            }
+          },
+          include: {
+            roomInfo: true,
+            _count: {
+              select: {
+                ideas: {
+                  where: {
+                    active: true,
+                    state: 'PUBLISHED'
+                  }
+                }
+              }
+            },
+            roomInvitations: {
+              where: {
+                managed: false
+              },
+              include: {
+                user: {
+                  select: {
+                    id: true
+                  }
+                }
+              }
+            },
+            users: {
+              select: {
+                id: true
+              }
+            },
+            contest: {
+              where: {
+                active: true
+              },
+              select: {
+                id: true
+              }
+            }
+          }
+        }),
+        ctx.prisma.room.count({
+          where: {
+            users: {
+              some: {
+                id: input.userId
+              }
+            },
+            active: true
+          }
+        })
+      ]);
+
+      return results
+    }),
+
   getRoomsListUser: protectedProcedure
     .input(z.object({ id: z.string(), take: z.number().optional(), skip: z.number().optional() }))
     .query(async ({ ctx, input }) => {

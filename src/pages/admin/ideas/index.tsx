@@ -147,11 +147,11 @@ const AdminIdeas = ({
       columns: {
         columnVisibilityModel: {
           body: false,
-          bag: false,
+          ['bag.name']: false,
           url: false,
           views: false,
-          tag: false,
-          tags: false,
+          ['tag.name']: false,
+          ['tags.name']: false,
           room: false,
           contest: false,
           city: false,

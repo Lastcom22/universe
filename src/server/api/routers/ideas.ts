@@ -101,6 +101,9 @@ export const ideasRouter = createTRPCRouter({
         .object({
           take: z.number().optional(),
           skip: z.number().optional(),
+          userId: z.string().optional(),
+          draft: z.boolean().optional(),
+          fav: z.boolean().optional(),
           filters: z
             .object({
               id: z.union([z.string(), z.object({ in: z.array(z.string()) })]).optional(),
@@ -252,8 +255,21 @@ export const ideasRouter = createTRPCRouter({
           orderBy: input?.sort ?? undefined,
           where: {
             AND: [
+              ...(input?.userId && !input?.fav ? [{ authors: { some: { id: input.userId } } }] : []),
+              ...(input?.draft ? [{ state: 'DRAFT' as IdeaState }] : [{ active: true, state: 'PUBLISHED' as IdeaState }]),
               ...(input?.filters ? [input?.filters] : []),
-              { active: true, state: 'PUBLISHED' },
+              ...(input?.fav
+                ? [
+                    {
+                      subscriptions: {
+                        some: {
+                          userId: input?.userId,
+                          hard: true
+                        }
+                      }
+                    }
+                  ]
+                : []),
               {
                 OR: [{ roomId: null }, { Room: { secret: false } }]
               },
@@ -312,8 +328,21 @@ export const ideasRouter = createTRPCRouter({
         ctx.prisma.idea.count({
           where: {
             AND: [
+              ...(input?.userId && !input?.fav ? [{ authors: { some: { id: input.userId } } }] : []),
+              ...(input?.draft ? [{ state: 'DRAFT' as IdeaState }] : [{ active: true, state: 'PUBLISHED' as IdeaState }]),
               ...(input?.filters ? [input?.filters] : []),
-              { active: true, state: 'PUBLISHED' },
+              ...(input?.fav
+                ? [
+                    {
+                      subscriptions: {
+                        some: {
+                          userId: input?.userId,
+                          hard: true
+                        }
+                      }
+                    }
+                  ]
+                : []),
               {
                 OR: [{ roomId: null }, { Room: { secret: false } }]
               },

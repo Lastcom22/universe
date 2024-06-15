@@ -30,6 +30,7 @@ import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { type EdgeConfig } from '@/types/edge_config';
 import ExtraFieldViewUser from '../ui-component/ViewExtraFieldUser/ExtraFieldUser';
+import { type UserView, type userCountRelations, type userInfoCounts } from '@/pages/users/[id]/view';
 
 export type FullUser = User & {
   subscriptions: (IdeaSubscription & { idea: Idea & { ideaToContest: (IdeaToContest & { contest: Contest })[]; authors: User[] } })[];
@@ -59,13 +60,10 @@ export type FullUser = User & {
   valueExtraFields: (ValueExtraField & { userExtraField?: UserExtraField | null })[];
 };
 
-const ViewUser = ({ user, isLoading, setting }: { user: FullUser; isLoading?: boolean; setting: EdgeConfig }) => {
+const ViewUser = ({ user, isLoading, setting, userInfo }: {userInfo: userInfoCounts; user: UserView & {_count: userCountRelations}; isLoading?: boolean; setting: EdgeConfig }) => {
   const t = useTranslations('ViewUser');
   const { data: session } = useSession();
   const ComplaintsForUser = setting.features_activation.abuse_reports === 'true';
-
-  const subscriptionIdeas = user.subscriptions.map((sub) => sub.idea);
-  const draftIdeas = user.ideas.filter((idea) => idea.state === 'DRAFT');
 
   const userMeId = session?.user.id;
 
@@ -87,7 +85,7 @@ const ViewUser = ({ user, isLoading, setting }: { user: FullUser; isLoading?: bo
           </div>
         )}
         {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
-        <div className="mt-5">{user && <UserStats user={user} />}</div>
+        <div className="mt-5">{user && <UserStats user={user} userInfo={userInfo}/>}</div>
         {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) &&
           ComplaintsForUser && (
             <div className="mt-2 flex justify-end text-xs ">
@@ -101,7 +99,7 @@ const ViewUser = ({ user, isLoading, setting }: { user: FullUser; isLoading?: bo
           )}
 
         <div className="mt-20 rounded-t">
-          {user && <UserTabs user={user} subscriptionIdeas={subscriptionIdeas} setting={setting} draftIdeas={draftIdeas} />}
+          {user && <UserTabs user={user} setting={setting} userInfo={userInfo}/>}
         </div>
       </div>
     </>

@@ -13,6 +13,7 @@ import Button from "../Button";
 import { type EdgeConfig } from "@/types/edge_config";
 import NameUser from "@/utils/formatUserName/nameFormat";
 import { FormatRelativeDate } from "@/utils/dates/newDateFormat";
+import useUserLanguage from "@/hooks/useUserLanguage";
 interface InvitationProps {
     invitation: RoomInvitation & { room: Room, user: (User & { ideas: Idea[]; details?: UserDetails | null}) },
     refetch: () => Promise<void>
@@ -21,7 +22,7 @@ interface InvitationProps {
 
 const InvitationRoomCard = ({invitation, settings, refetch, sendNotifications}: InvitationProps & WithNotificationProps) => {
     const t = useTranslations('ListRoomInvitation');
-
+    const langUser = useUserLanguage();
 
     const updateRoom = api.room.addUserToRoom.useMutation();
     const manageInvitation = api.invitationRooms.manage.useMutation();
@@ -58,7 +59,7 @@ const InvitationRoomCard = ({invitation, settings, refetch, sendNotifications}: 
                 <p className="w-36 absolute border-slate-100 ml-12 flex justify-end items-end mx-auto">{NameUser(invitation.user, settings, true)}</p>
                     <div className="relative">
                         <NameWithInitial image={imageUser} classSize={`${!imageUser ? 'py-4 px-6' : ''} w-16 h-16 text-2xl`} classNameForName="text-sm pl-2" name={NameUser(invitation.user, settings, true)} onlyInitial={true} key={`user-${invitation.user.id}`} />
-                        <p className="text-xs text-primary absolute left-20 bottom-6">{FormatRelativeDate(invitation.createdAt as unknown as string, t)}</p>
+                        <p className="text-xs text-primary absolute left-20 bottom-6">{FormatRelativeDate(invitation.createdAt as unknown as string, langUser[1] === 'EN')}</p>
                         <hr className="w-36 absolute  left-20 bottom-4 border-slate-100" />
                         <p className="absolute left-20 top-16 text-xs ">{`${t('publishedIdeas')} ${invitation.user.ideas?.length ?? '0'}`}</p>
                     </div>

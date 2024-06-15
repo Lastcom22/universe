@@ -17,7 +17,6 @@ import {
   Box,
   CircularProgress
 } from '@mui/material';
-import type { FullIdea } from './RevisionModal';
 import CloseIcon from '@mui/icons-material/Close';
 import FileCopyIcon from '@mui/icons-material/FileCopy';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';

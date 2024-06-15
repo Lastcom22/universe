@@ -11,7 +11,9 @@ import {
   GridToolbarContainer,
   GridToolbar,
   type GridValueGetterParams,
-  type GridFilterModel
+  type GridFilterModel,
+  getGridStringOperators,
+  getGridNumericOperators
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -167,36 +169,6 @@ const AdminExpertArea = ({
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
-      ...(statusFilter
-        ? {
-            filter: {
-              filterModel: {
-                items: [
-                  {
-                    field: 'status',
-                    operator: 'is',
-                    value: statusFilter
-                  }
-                ]
-              }
-            }
-          }
-        : {}),
-      ...(similarFilter
-        ? {
-            filter: {
-              filterModel: {
-                items: [
-                  {
-                    field: 'reportDuplicate',
-                    operator: 'is',
-                    value: 'true'
-                  }
-                ]
-              }
-            }
-          }
-        : {}),
       columns: {
         orderedFields: ['createdAt'],
         columnVisibilityModel: {
@@ -258,12 +230,13 @@ const AdminExpertArea = ({
   }));
 
   const columns: GridColDef<ideaExpertArea>[] = [
-    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, pinnable: true },
+    { field: 'id', headerName: 'ID', filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'), headerClassName: 'text-blue-500', width: 100, pinnable: true },
     {
       field: 'title',
       headerName: ttitle,
       headerClassName: 'text-blue-500',
       width: 300,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       pinnable: true,
       valueGetter(params) {
         return params.row?.title ?? '';
@@ -274,6 +247,7 @@ const AdminExpertArea = ({
       headerName: tcategory,
       headerClassName: 'text-blue-500',
       width: 120,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       pinnable: true,
       type: 'singleSelect',
       valueOptions() {
@@ -330,6 +304,7 @@ const AdminExpertArea = ({
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       width: 20,
       type: 'number',
       renderHeader() {
@@ -340,6 +315,7 @@ const AdminExpertArea = ({
       field: 'totalComments',
       align: 'center',
       type: 'number',
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
@@ -433,6 +409,7 @@ const AdminExpertArea = ({
       width: 150,
       headerName: t('grid.NameUser'),
       type: 'string',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
       filterable: true,
       valueGetter(params) {
@@ -444,6 +421,7 @@ const AdminExpertArea = ({
       width: 150,
       headerName: t('grid.body'),
       type: 'string',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
       filterable: true,
       valueGetter(params) {
@@ -455,6 +433,7 @@ const AdminExpertArea = ({
       width: 150,
       headerName: t('grid.tag'),
       type: 'string',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       filterable: true,
       headerClassName: 'text-blue-500',
       valueGetter(params) {
@@ -466,6 +445,7 @@ const AdminExpertArea = ({
       width: 150,
       headerClassName: 'text-blue-500',
       filterable: true,
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerName: t('grid.views'),
       type: 'number',
       valueGetter(params) {

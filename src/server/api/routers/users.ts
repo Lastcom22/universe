@@ -10,6 +10,7 @@ import { env } from '@/env.mjs';
 import cleanUserData from '@/utils/cleanUserData';
 import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
 import { type typeObjetsItemsGeneral } from '@/components/profile/Analytics/GeneralView/GeneralView';
+import type { IdeaState, User, UserDetails } from '@prisma/client';
 
 const zRelatedFilter = {
   some: z
@@ -125,9 +126,17 @@ export const usersRouter = createTRPCRouter({
 
           if (field === 'username' && subfield === 'name') {
             return { ['name']: condition };
-          } else if (field === 'confirmed') {
+          } else if (field === 'confirmed' || field === 'isBlocked' || field === 'anonymous') {
             const booleanCondition = condition === 'true';
             return { [field]: booleanCondition };
+          } else if (field === 'special' && subfield === 'role') {
+            return {
+              role: {
+                name: {
+                  not: 'USER'
+                }
+              }
+            };
           } else if (field === 'country' && subfield === 'name') {
             return {
               details: {
@@ -1738,6 +1747,102 @@ export const usersRouter = createTRPCRouter({
           });
         }
       });
+    }),
+
+    getFollower: publicProcedure
+    .input(
+      z.object({
+        take: z.number().optional(),
+        skip: z.number().optional(),
+        userId: z.string(),
+        flag: z.enum(['following', 'followers'])
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+  
+      const whereCondition = input.flag === 'following'
+        ? { followingId: input.userId }
+        : { followerId: input.userId  };
+  
+      const includeCondition = input.flag === 'following'
+        ? {
+          follower: {
+              include: {
+                details: {
+                  include: {
+                    cities: {
+                      include: {
+                        Countries: true
+                      }
+                    }
+                  }
+                },
+                _count: {
+                  select: {
+                    ideas: {
+                      where: {
+                        active: true,
+                        state: 'PUBLISHED' as IdeaState
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        : {
+          following: {
+              include: {
+                details: {
+                  include: {
+                    cities: {
+                      include: {
+                        Countries: true
+                      }
+                    }
+                  }
+                },
+                _count: {
+                  select: {
+                    ideas: {
+                      where: {
+                        active: true,
+                        state: 'PUBLISHED' as IdeaState
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          };
+  
+      const results = await ctx.prisma.$transaction([
+        ctx.prisma.follows.findMany({
+          take: input?.take ?? 10000,
+          skip: input?.skip ?? 0,
+          where: whereCondition,
+          include: includeCondition
+        }),
+        ctx.prisma.follows.count({
+          where: whereCondition
+        })
+      ]);
+  
+      if (isUc3m) {
+        results[0].forEach((user) => {
+          const userDetails = input.flag === 'followers' ? (user as unknown as User & {following: User  & {details: UserDetails}}).following as User & {details: UserDetails} : (user as unknown as User & {follower: User  & {details: UserDetails}}).follower as User & {details: UserDetails};
+          userDetails.name = null;
+          userDetails.email = null;
+          if (userDetails.details) {
+            userDetails.details.firstName = null;
+            userDetails.details.secondLastName = null;
+            userDetails.details.firstLastName = null;
+          }
+        });
+      }
+  
+      return results;
     }),
 
   update: protectedProcedure

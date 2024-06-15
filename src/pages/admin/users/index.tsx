@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import {
@@ -17,7 +18,7 @@ import {
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import Admin from '..';
 import type {
@@ -66,10 +67,10 @@ export type UserInAdmin = User & {
   totalVoteInIdeas: number;
   totalCommentsInIdeas: number;
   _count: {
-    Comment: number,
-    HistoricVoted: number
-  }
-}
+    Comment: number;
+    HistoricVoted: number;
+  };
+};
 
 const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) => {
   const apiRef = useGridApiRef();
@@ -88,35 +89,69 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
     logicOperator: 'and'
   });
 
-
   const { state } = router.query as { state: string | undefined };
 
-  const {data: usersResult, isLoading } = api.users.getAllInAdmin.useQuery({
+  const { data: usersResult, isLoading } = api.users.getAllInAdmin.useQuery({
     paginationModel,
     filterModel
   });
 
-  const { users } = usersResult ? usersResult : {users: []};
+  const { users } = usersResult ? usersResult : { users: [] };
 
   const { data: role } = api.role.getAll.useQuery();
 
-  const filterUser = (state: string, users: UserInAdmin[]) => {
-    switch (state) {
-      case 'confirmed':
-        return users.filter((user) => user.confirmed);
-      case 'noConfirmed':
-        return users.filter((user) => !user.confirmed);
-      case 'anonymous':
-        return users.filter((user) => user.anonymous);
-      case 'blocked':
-        return users.filter((user) => user.isBlocked);
-      case 'withSpecialRoles':
-        return users.filter((user) => user.role?.name && user.role.name !== 'USER');
-      default:
-        return users;
+  const getDefaultFilters = () => {
+    const defaultFilters = [];
+
+    if (state === 'confirmed') {
+      defaultFilters.push({
+        field: 'confirmed',
+        operator: 'is' as const,
+        value: 'true'
+      });
     }
+
+    if (state === 'noConfirmed') {
+      defaultFilters.push({
+        field: 'confirmed',
+        operator: 'is' as const,
+        value: 'false'
+      });
+    }
+    if (state === 'anonymous') {
+      defaultFilters.push({
+        field: 'anonymous',
+        operator: 'is' as const,
+        value: 'true'
+      });
+    }
+    if (state === 'blocked') {
+      defaultFilters.push({
+        field: 'isBlocked',
+        operator: 'is' as const,
+        value: 'true'
+      });
+    }
+    if (state === 'withSpecialRoles') {
+      defaultFilters.push({
+        field: 'special.role',
+        operator: 'is' as const,
+        value: 'true'
+      });
+    }
+
+    return defaultFilters;
   };
 
+  useEffect(() => {
+    const defaultFilters = getDefaultFilters();
+    if (defaultFilters.length > 0) {
+      setFilterModel((prevModel) => ({
+        ...prevModel,
+        items: defaultFilters
+      }));
+    }
+  }, [state]);
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -130,11 +165,13 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
           voted: false,
           totalKarma: false,
           city: false,
-          country: false,
           updatedAt: false,
           expert: false,
           lastName: false,
-          name: false
+          name: false,
+          anonymous: false,
+          isBlocked: false,
+          ['special.role']: false
         }
       },
       pinnedColumns: {
@@ -151,9 +188,6 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
     });
   };
 
-
-  const filteredUsers = filterUser(state || '', users);
-
   const extraColumns = userExtraFields.map((field) => ({
     field: `extraField.${field.id}`,
     headerName: field.title,
@@ -166,7 +200,12 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
   }));
 
   const columns: GridColDef<UserInAdmin>[] = [
-    { field: 'id', headerName: 'ID',  filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'), width: 240 },
+    {
+      field: 'id',
+      headerName: 'ID',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
+      width: 240
+    },
     {
       field: 'username.name',
       headerName: t('username'),
@@ -326,7 +365,7 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
       headerName: t('grid.votedRecivid'),
       type: 'string',
       valueGetter(params) {
-        const votedRecivid = params.row.totalVoteInIdeas
+        const votedRecivid = params.row.totalVoteInIdeas;
         return votedRecivid;
       }
     },
@@ -352,6 +391,36 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
         return CommentResivid;
       }
     },
+    {
+      field: 'anonymous',
+      headerName: 'anonymous',
+      type: 'boolean',
+      headerAlign: 'center',
+      align: 'center',
+      valueGetter(params) {
+        return params.value as boolean;
+      }
+    },
+    {
+      field: 'isBlocked',
+      headerName: 'isBlocked',
+      type: 'boolean',
+      headerAlign: 'center',
+      align: 'center',
+      valueGetter(params) {
+        return params.value as boolean;
+      }
+    },
+    {
+      field: 'special.role',
+      headerName: 'Rol Especial',
+      type: 'boolean',
+      headerAlign: 'center',
+      align: 'center',
+      valueGetter(params) {
+        return params.row.role?.name !== 'USER';
+      }
+    },
     ...extraColumns,
     {
       field: 'actions',
@@ -371,10 +440,10 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
     return (
       <div className="flex justify-between">
         <GridToolbarContainer>
-        <GridToolbarColumnsButton />
-        <GridToolbarFilterButton />
-        <GridToolbarDensitySelector />
-        <ExportButtonUser langUser={langUser} t={t} userExtraFields={userExtraFields} />
+          <GridToolbarColumnsButton />
+          <GridToolbarFilterButton />
+          <GridToolbarDensitySelector />
+          <ExportButtonUser langUser={langUser} t={t} userExtraFields={userExtraFields} />
           <div>
             <FormDialogUsers idsSelect={idRows} />
           </div>
@@ -389,7 +458,7 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
       <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
-          rows={filteredUsers ?? []}
+          rows={users ?? []}
           localeText={localeText}
           loading={isLoading}
           columns={columns}
@@ -439,7 +508,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ...extra,
         updatedAt: extra.updatedAt.getTime(),
         createdAt: extra.createdAt.getTime()
-      })),
+      }))
     }
   };
 }

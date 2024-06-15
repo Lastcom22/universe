@@ -6,6 +6,7 @@ import Toolbar from '@/components/ui-component/Table/Toolbar';
 import { useTranslations } from 'next-intl';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 type PropsAnalytic = {
   rawDateStar?: string;
@@ -33,6 +34,7 @@ type UserExper = User & {
 const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const t = useTranslations('Analytics.FunnelInnovation');
   const localeText = LangDataGrid();
+  const langUser = useUserLanguage();
 
   const { data, isLoading } = api.users.userExpertAnalytics.useQuery({
     gte: rawDateStar,
@@ -134,7 +136,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       valueGetter(params: GridValueGetterParams<UserExper>) {
         const ideaLogs = params.row.ideaLogs.length > 0 ? params.row.ideaLogs[0]?.date : '';
         console.log(params.row);
-        const formatDate = FormatRelativeDate((ideaLogs as unknown as string) ?? '', t);
+        const formatDate = FormatRelativeDate((ideaLogs as unknown as string) ?? '', langUser[1] === 'EN');
         return formatDate;
       }
     }

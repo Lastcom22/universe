@@ -28,6 +28,147 @@ export const commentRouter = createTRPCRouter({
     return result;
   }),
 
+  getAllInAdmin: protectedProcedure
+    .input(
+      z.object({
+        paginationModel: z.object({
+          page: z.number().min(0).default(0),
+          pageSize: z.number().min(1).max(100).default(25)
+        }),
+        filterModel: z
+          .object({
+            logicOperator: z.enum(['and', 'or']).default('and'),
+            items: z
+              .array(
+                z.object({
+                  field: z.string(),
+                  operator: z.enum([
+                    'contains',
+                    'is',
+                    'not',
+                    'equals',
+                    'startsWith',
+                    'endsWith',
+                    'isEmpty',
+                    'isNotEmpty',
+                    '<',
+                    '>',
+                    '<=',
+                    '>=',
+                    '!=',
+                    '='
+                  ]),
+                  value: z.string().optional()
+                })
+              )
+              .optional()
+          })
+          .optional()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input.paginationModel;
+      const filterItems = input.filterModel?.items || [];
+      const logicOperator = input.filterModel?.logicOperator || 'AND';
+
+      const whereConditions = filterItems.map((filter) => {
+        if (filter.value) {
+          const [field, subfield] = filter.field.split('.') as [string, string | undefined];
+          let condition = {};
+
+          switch (filter.operator) {
+            case 'contains':
+              condition = { contains: filter.value, mode: 'insensitive' };
+              break;
+            case 'startsWith':
+              condition = { startsWith: filter.value, mode: 'insensitive' };
+              break;
+            case 'endsWith':
+              condition = { endsWith: filter.value, mode: 'insensitive' };
+              break;
+            case 'isEmpty':
+              condition = { equals: '' };
+              break;
+            case 'is':
+              condition = filter.value;
+              break;
+            case 'not':
+              condition = { not: filter.value };
+              break;
+            case 'isNotEmpty':
+              condition = { not: '' };
+              break;
+            case 'equals':
+              condition = { equals: filter.value, mode: 'insensitive' };
+              break;
+            case '<':
+              condition = { lt: Number(filter.value) };
+              break;
+            case '>':
+              condition = { gt: Number(filter.value) };
+              break;
+            case '<=':
+              condition = { lte: Number(filter.value) };
+              break;
+            case '>=':
+              condition = { gte: Number(filter.value) };
+              break;
+            case '!=':
+              condition = { not: Number(filter.value) };
+              break;
+            case '=':
+            default:
+              condition = { equals: Number(filter.value) };
+              break;
+          }
+
+          if (subfield) {
+            return { [field]: { [subfield]: condition } };
+          } else if (field === 'isContribution') {
+            const booleanCondition = condition === 'true';
+            return { [field]: booleanCondition };
+          } else {
+            return { [field]: condition };
+          }
+        }
+        return {};
+      });
+
+      const finalWhereCondition = {
+        active: true,
+        type: 'IDEA',
+        [logicOperator.toUpperCase()]: whereConditions
+      };
+
+      const comments = await ctx.prisma.comment.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        where: finalWhereCondition,
+        include: {
+          idea: {
+            select: {
+              id: true,
+              title: true
+            }
+          },
+          user: {
+            select: {
+              id: true,
+              email: true
+            }
+          }
+        }
+      });
+
+      const totalComments = await ctx.prisma.comment.count({ where: finalWhereCondition });
+
+      return {
+        comments: comments,
+        totalComments,
+        totalPages: Math.ceil(totalComments / pageSize)
+      };
+    }),
+
   getAllCommentsExpert: protectedProcedure.query(async ({ ctx }) => {
     const userIdSession = ctx.session.user.id;
 
@@ -392,32 +533,40 @@ export const commentRouter = createTRPCRouter({
           }
         });
 
-        await tx.comment.update({
-          data: {
-            active: false
-          },
+        const comment = await tx.comment.findUnique({
           where: {
             id: commentId
           }
         });
 
-        await createObjectLog({
-          tx: tx,
-          oldFields: { id: commentId },
-          newFields: { id: 'deleted' },
-          objectId: commentId,
-          objectType: 'Comment',
-          userId: ctx.session.user.id
-        }).catch((err) => console.log(err));
+        if (comment && comment.userId === ctx.session.user.id) {
+          await tx.comment.update({
+            data: {
+              active: false
+            },
+            where: {
+              id: commentId
+            }
+          });
 
-        return tx.idea.update({
-          data: {
-            totalComments: idea.totalComments - 1
-          },
-          where: {
-            id: ideaId
-          }
-        });
+          await createObjectLog({
+            tx: tx,
+            oldFields: { id: commentId },
+            newFields: { id: 'deleted' },
+            objectId: commentId,
+            objectType: 'Comment',
+            userId: ctx.session.user.id
+          }).catch((err) => console.log(err));
+
+          return tx.idea.update({
+            data: {
+              totalComments: idea.totalComments - 1
+            },
+            where: {
+              id: ideaId
+            }
+          });
+        }
       });
     }),
   ignoreContribution: protectedProcedure
@@ -473,18 +622,46 @@ export const commentRouter = createTRPCRouter({
   getCommentsUser: protectedProcedure
     .input(
       z.object({
+        take: z.number().optional(),
+        skip: z.number().optional(),
         userId: z.string()
       })
     )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.comment.findMany({
+    .query(async({ ctx, input }) => {
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+      const result = await ctx.prisma.comment.findMany({
+        take: input?.take ?? 100,
+        skip: input?.skip ?? 0,
         where: {
           userId: input.userId,
-          active: true
+          active: true,
+          isContribution: false,
+          type: 'IDEA',
         },
         include: {
           user: true
         }
       });
+
+      const comentsTotal = await ctx.prisma.comment.count({
+        where: {
+          userId: input.userId,
+          active: true,
+          isContribution: false,
+          type: 'IDEA',
+        }
+      })
+
+      if (isUc3m) {
+        result.forEach((comm) => {
+          comm.user.name = null;
+          comm.user.email = null;
+        });
+      }
+
+      return {
+        comments: result,
+        totalComments: comentsTotal
+      };
     })
 });

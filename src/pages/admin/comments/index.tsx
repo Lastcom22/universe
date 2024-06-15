@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -9,31 +10,37 @@ import {
   GridActionsCellItem,
   GridToolbarContainer,
   GridToolbar,
-  type GridRowSelectionModel
+  type GridRowSelectionModel,
+  type GridFilterModel,
+  getGridStringOperators
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
-import { useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Comment, Idea, User, UserDetails } from '@prisma/client';
+import type { Comment } from '@prisma/client';
 import Link from 'next/link';
-import { type IdeaView } from '@/components/ui-component/Idea';
-import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
-import { convertRowIdsToStrings } from '../ideas';
+import { type CustomGridFilterModel, convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { useTranslations } from 'next-intl';
 
 type FullComment = Comment & {
-  user: User & { details: UserDetails; createdAt: number; updatedAt: number };
-  idea: Idea & { createdAt: number; updatedAt: number };
+  user: {
+    id: string;
+    email: string | null;
+  };
+  idea: {
+    id: string;
+    title: string;
+  };
 };
 
-const AdminComments = ({ comments }: { comments: FullComment[] }) => {
+const AdminComments = () => {
   const apiRef = useGridApiRef();
   const deleteFn = api.comment.delete.useMutation();
   const [loading, setLoading] = useState(false);
@@ -43,7 +50,48 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
 
   const id = router.query.id;
 
-  const filterdata = id ? comments.filter((comm) => comm.id === id) : comments;
+
+  const getDefaultFilters = () => {
+    const defaultFilters = [];
+
+    if (id) {
+      defaultFilters.push({
+        field: 'id',
+        operator: 'equals' as const,
+        value: id as string
+      });
+    }
+
+    return defaultFilters;
+  };
+
+  useEffect(() => {
+    const defaultFilters = getDefaultFilters();
+    if (defaultFilters.length > 0) {
+      setFilterModel((prevModel) => ({
+        ...prevModel,
+        items: defaultFilters
+      }));
+    }
+  }, [id]);
+
+
+  const [paginationModel, setPaginationModel] = useState({
+    pageSize: 2,
+    page: 0
+  });
+
+  const [filterModel, setFilterModel] = useState<CustomGridFilterModel>({
+    items: [],
+    logicOperator: 'and'
+  });
+
+const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
+    paginationModel,
+    filterModel
+  });
+
+  const { comments } = data ? data : { comments: [] };
 
   const [idRows, setIdRows] = useState<string[]>([]);
 
@@ -75,11 +123,12 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
   };
 
   const columns: GridColDef<FullComment>[] = [
-    { field: 'id', headerName: 'ID', width: 200, pinnable: true },
+    { field: 'id', headerName: 'ID', filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'), width: 200, pinnable: true },
     { field: 'body', headerName: t('Comment'), width: 200 },
     {
-      field: 'idea',
+      field: 'idea.title',
       headerName: t('idea'),
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       width: 200,
       renderCell(params) {
         const idea = params.row;
@@ -90,17 +139,18 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
         );
       },
       valueGetter(params) {
-        const idea = params.value as IdeaView;
+        const idea = params.row.idea;
         return idea?.title;
         
       }
     },
     {
-      field: 'user',
+      field: 'user.email',
       headerName: t('user'),
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       width: 200,
       valueGetter(params) {
-        const user = params.value as User;
+        const user = params.row.user;
         return user.email;
       }
     },
@@ -153,17 +203,24 @@ const AdminComments = ({ comments }: { comments: FullComment[] }) => {
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
-          rows={filterdata}
+          rows={comments}
           columns={columns}
           initialState={initialState}
           pagination
-          loading={loading}
+          paginationModel={paginationModel}
+          onPaginationModelChange={setPaginationModel}
+          rowCount={data?.totalComments ?? 0}
+          paginationMode="server"
+          loading={loading || isLoading}
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
           componentsProps={{
             filterPanel: { sx: { maxWidth: "90vw" } }
           }}
           components={{ Toolbar: CustomToolbar }}
+
+          filterModel={filterModel as GridFilterModel}
+          onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />
       </div>
     </>
@@ -184,41 +241,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminComments.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-  const comments = await prisma.comment.findMany({
-    where: {
-      active: true,
-      type: 'IDEA'
-    },
-    include: {
-      idea: true,
-      user: {
-        include: {
-          details: true
-        }
-      }
-    }
-  });
+  
 
   return {
     props: {
       messages,
-      setting,
-      comments: comments.map((c) => ({
-        ...c,
-        createdAt: c.createdAt.getTime(),
-        user: {
-          ...c.user,
-          createdAt: c.user.createdAt.getTime(),
-          updatedAt: c.user.updatedAt.getTime(),
-          emailVerified: c.user.emailVerified?.getTime() ?? null,
-          passwordUpdatedAt: c.user.passwordUpdatedAt?.getTime() ?? null
-        },
-        idea: {
-          ...c.idea,
-          createdAt: c.idea.createdAt.getTime(),
-          updatedAt: c.idea.updatedAt.getTime()
-        }
-      }))
+      setting
     }
   };
 }
