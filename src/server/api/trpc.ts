@@ -133,7 +133,6 @@ const enforceUserAdmin = t.middleware(({ ctx, next }) => {
 });
 
 const publicOrPrivete = t.middleware(({ ctx, next }) => {
-  console.log(ctx.clientPublic)
   if (!ctx.clientPublic) {
     if (!ctx.session || !ctx.session.user) {
       throw new TRPCError({ code: 'UNAUTHORIZED' });

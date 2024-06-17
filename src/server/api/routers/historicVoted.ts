@@ -1,5 +1,4 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
-import { z } from 'zod';
 
 export const historicVotedRouters = createTRPCRouter({
   getAllFromExpert: protectedProcedure.query(async ({ ctx }) => {
@@ -53,39 +52,5 @@ export const historicVotedRouters = createTRPCRouter({
         idea: true
       }
     });
-  }),
-
-  getAll: protectedProcedure
-    .input(
-      z
-        .object({
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.historicVoted.findMany({
-        where: {
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
-          }
-        },
-        select: {
-          id: true,
-          createdAt: true,
-          idea: {
-            select: {
-              id: true
-            }
-          },
-          user: {
-            select: {
-              id: true
-            }
-          }
-        }
-      });
-    })
+  })
 });

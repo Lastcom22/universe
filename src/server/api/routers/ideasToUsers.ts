@@ -7,18 +7,12 @@ import { env } from '@/env.mjs';
 import AuthorizedToVote from '@/utils/IdeasActions/AuthorizedToVote';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import { nullifyPassword } from '@/utils/excludePassword';
 
 export const ideaToUserRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.ideaToUser.findMany({
-      include: {
-        idea: true,
-        user: true
-      }
-    });
-  }),
   get: protectedProcedure.input(z.object({ userId: z.string(), ideaId: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    if (input.userId !== ctx.session.user.id) return;
     const result = await ctx.prisma.ideaToUser.findUnique({
       where: {
         userId_ideaId: {
@@ -35,6 +29,10 @@ export const ideaToUserRouter = createTRPCRouter({
     if (isUc3m && result) {
       result.user.name = null;
       result.user.email = null;
+    }
+
+    if (result) {
+      result.user = nullifyPassword(result?.user);
     }
 
     return result;
@@ -60,17 +58,22 @@ export const ideaToUserRouter = createTRPCRouter({
           }
         });
 
-        const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+        const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
         const ALLOW_AUTOVOTES = settings.votes.allow_autovotes === 'true';
 
         const ideaCreatedByCurrentUser = idea.createdById === ctx.session.user.id;
 
         const voteAllow = ideaCreatedByCurrentUser ? ALLOW_AUTOVOTES : true;
-      
-        const AuthorizedvoteIdea = AuthorizedToVote({idea: idea, user: {id: ctx.session.user.id}, hasVoted: false, AUTOVOTES: voteAllow })
 
-        if(!AuthorizedvoteIdea.Authorized) throw new Error('Error')
+        const AuthorizedvoteIdea = AuthorizedToVote({
+          idea: idea,
+          user: { id: ctx.session.user.id },
+          hasVoted: false,
+          AUTOVOTES: voteAllow
+        });
+
+        if (!AuthorizedvoteIdea.Authorized) throw new Error('Error');
 
         const existingVotes = await tx.historicVoted.count({
           where: {

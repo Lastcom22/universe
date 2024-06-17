@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedureAdmin } from '@/server/api/trpc';
 
 export const permissionRouter = createTRPCRouter({
-  getAll: protectedProcedure
+  getAll: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -27,7 +27,7 @@ export const permissionRouter = createTRPCRouter({
       ]);
     }),
 
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
+  get: protectedProcedureAdmin.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.permission.findUnique({
       where: {
         id: input.id
@@ -38,7 +38,7 @@ export const permissionRouter = createTRPCRouter({
       }
     });
   }),
-  create: protectedProcedure
+  create: protectedProcedureAdmin
     .input(
       z.object({
         name: z.string(),
@@ -62,7 +62,7 @@ export const permissionRouter = createTRPCRouter({
 
       return ctx.prisma.permission.create({ data: permission });
     }),
-  update: protectedProcedure
+  update: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -91,7 +91,7 @@ export const permissionRouter = createTRPCRouter({
 
       return ctx.prisma.permission.update({ data: permission, where: { id: id } });
     }),
-    delete: protectedProcedure
+    delete: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string()

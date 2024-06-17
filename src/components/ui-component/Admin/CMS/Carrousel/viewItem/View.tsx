@@ -3,13 +3,13 @@ import TabPanel from '@/components/ui-component/TabPanel';
 import { Tab, Tabs } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
-import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
 import Image from 'next/image';
 import Link from 'next/link';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 const CarrouselItemView = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
   const { data, isLoading } = api.carrousel.getById.useQuery({ id });
@@ -56,11 +56,11 @@ const CarrouselItemView = ({ id, getLanguageId }: { id: string } & WithLanguageP
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('title')}</TableCell>
-                  <TableCell align="left" className='quill-content'>{parse(infoItem?.title ?? '')}</TableCell>
+                  <TableCell align="left" className='quill-content'>{ParceHtmlDOMPurify(infoItem?.title ?? '')}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('body')}</TableCell>
-                  <TableCell align="left" className='quill-content'>{parse(infoItem?.body ?? '')}</TableCell>
+                  <TableCell align="left" className='quill-content'>{ParceHtmlDOMPurify(infoItem?.body ?? '')}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('position')}</TableCell>

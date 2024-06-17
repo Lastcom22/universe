@@ -1,4 +1,4 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const lifeCycleRouter = createTRPCRouter({
@@ -269,7 +269,7 @@ export const lifeCycleRouter = createTRPCRouter({
     return ctx.prisma.lifeCycle.update({ where: { id: input }, data: { active: false } });
   }),
 
-  deleteMass: protectedProcedure
+  deleteMass: protectedProcedureAdmin
     .input(
       z.object({
         idStatus: z.array(z.string())

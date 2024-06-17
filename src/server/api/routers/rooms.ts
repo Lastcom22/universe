@@ -1,11 +1,12 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
 import { RoomAccess } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
+import { nullifyPassword } from '@/utils/excludePassword';
 
 export const roomRouter = createTRPCRouter({
-  getAllMass: protectedProcedure.query(({ ctx }) => {
+  getAllMass: protectedProcedureAdmin.query(({ ctx }) => {
     return ctx.prisma.room.findMany({
       where: {
         active: true
@@ -75,7 +76,7 @@ export const roomRouter = createTRPCRouter({
       ]);
     }),
 
-  getRoomAnalyticsActive: protectedProcedure
+  getRoomAnalyticsActive: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -109,8 +110,8 @@ export const roomRouter = createTRPCRouter({
       });
     }),
 
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(({ ctx, input }) => {
-    return ctx.prisma.room.findFirstOrThrow({
+  get: protectedProcedure.input(z.object({ id: z.string() })).query(async({ ctx, input }) => {
+    const result = await ctx.prisma.room.findFirstOrThrow({
       where: {
         id: input.id,
         OR: [
@@ -210,7 +211,7 @@ export const roomRouter = createTRPCRouter({
               }
             }
           }
-        },
+        },//
         contest: {
           where: {
             active: true
@@ -256,6 +257,30 @@ export const roomRouter = createTRPCRouter({
         }
       }
     });
+
+    result.ideas.forEach((idea) => {
+      idea.createdBy = nullifyPassword(idea.createdBy);
+      idea.authors.forEach((au) => {
+        nullifyPassword(au);
+      });
+      idea.lifeCycleHistoric.forEach((lif) => {
+        lif.user = nullifyPassword(lif.user)
+      })
+    });
+    result.users.forEach((user) => {
+      nullifyPassword(user);
+    });
+    result.contest.forEach((contest)=> {
+     contest.ideas.forEach((idea)=> {
+      idea.idea.createdBy = nullifyPassword(idea.idea.createdBy)
+      idea.idea.authors.forEach((au)=> {
+        nullifyPassword(au);
+      })
+     })
+    });
+
+    return result;
+
   }),
 
   getRoomsByUser: protectedProcedure
@@ -378,7 +403,7 @@ export const roomRouter = createTRPCRouter({
         totalUsersCount
       };
     }),
-  create: protectedProcedure
+  create: protectedProcedureAdmin
     .input(
       z.object({
         languagesInfo: z.array(
@@ -436,7 +461,7 @@ export const roomRouter = createTRPCRouter({
         return createdRoom;
       });
     }),
-  update: protectedProcedure
+  update: protectedProcedureAdmin
     .input(
       z.object({
         languagesInfo: z.array(
@@ -501,7 +526,7 @@ export const roomRouter = createTRPCRouter({
         return updatedRoom;
       });
     }),
-  delete: protectedProcedure
+  delete: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string()
@@ -522,7 +547,7 @@ export const roomRouter = createTRPCRouter({
         });
       });
     }),
-  addParticipants: protectedProcedure
+  addParticipants: protectedProcedureAdmin
     .input(z.object({ id: z.string(), participants: z.array(z.string()) }))
     .mutation(async ({ ctx, input }) => {
       const { participants } = input;
@@ -617,7 +642,7 @@ export const roomRouter = createTRPCRouter({
       return leaveRoom;
     }),
 
-  deleteMass: protectedProcedure
+  deleteMass: protectedProcedureAdmin
     .input(
       z.object({
         idRooms: z.array(z.string())
@@ -641,7 +666,7 @@ export const roomRouter = createTRPCRouter({
       });
     }),
 
-  addUserToRoom: protectedProcedure
+  addUserToRoom: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),

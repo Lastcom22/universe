@@ -1,12 +1,12 @@
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const tagRouter = createTRPCRouter({
-  getAll: publicProcedure.query(({ ctx }) => {
+  getAll: protectedProcedureAdmin.query(({ ctx }) => {
     return ctx.prisma.tags.findMany();
   }),
 
-  create: protectedProcedure.input(z.object({
+  create: protectedProcedureAdmin.input(z.object({
     name: z.string(),
     color: z.string()
   })).mutation(({ctx, input}) => {
@@ -18,6 +18,6 @@ export const tagRouter = createTRPCRouter({
     })
   }),
   
-  delete: protectedProcedure.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.tags.delete({where: {id: input}})})
+  delete: protectedProcedureAdmin.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.tags.delete({where: {id: input}})})
 });
   

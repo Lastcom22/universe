@@ -1,18 +1,18 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const karmaRouter = createTRPCRouter({
-  get: protectedProcedure.input(z.object({ code: z.string() })).query(({ ctx, input }) => {
+  get: protectedProcedureAdmin.input(z.object({ code: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.karma.findMany({
       where: {
         code: input.code
       },
     });
   }),
-  getAll: protectedProcedure.query(({ ctx }) => {
+  getAll: protectedProcedureAdmin.query(({ ctx }) => {
     return ctx.prisma.karma.findMany()
   }),
-  update: protectedProcedure
+  update: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),

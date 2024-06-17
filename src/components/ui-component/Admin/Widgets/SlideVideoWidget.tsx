@@ -10,6 +10,7 @@ import parse from 'html-react-parser';
 import React, { type BaseSyntheticEvent, useEffect, useState } from 'react';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import TextFieldWithTitle from '../../TextFieldWithTitle';
+import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 export type SlideVideoContent = {
   [key: string]: {
@@ -143,7 +144,7 @@ const SlideVideoWidget = ({
                   }}
                 />
               )}
-              {viewing !== 'code' && parse(data.hasOwnProperty(lan.abbreviation) ? data[lan.abbreviation]!.desc : '')}
+              {viewing !== 'code' && ParceHtmlDOMPurify(data.hasOwnProperty(lan.abbreviation) ? data[lan.abbreviation]!.desc : '')}
             </div>
 
             <TextFieldWithTitle

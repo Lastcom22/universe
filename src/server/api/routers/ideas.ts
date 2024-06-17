@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import { IdeaState, IdeaType, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
@@ -8,6 +8,7 @@ import createNotification from '@/utils/notifications/createNotifications';
 import CreateNotificationRepsol from '@/utils/notifications/createNotificationRepsol';
 import { env } from '@/env.mjs';
 import AuthorizedToEdit from '@/utils/IdeasActions/AuthorizedToEdit';
+import { nullifyPassword } from '@/utils/excludePassword';
 
 export const ideasRouter = createTRPCRouter({
   // getAllMap: publicProcedure.query(async ({ ctx }) => {
@@ -96,7 +97,7 @@ export const ideasRouter = createTRPCRouter({
     return getAllIdeas;
   }),
 
-  getAll: publicProcedure
+  getAll: protectedOrPublicProcedure
     .input(
       z
         .object({
@@ -239,16 +240,16 @@ export const ideasRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
-      const userData = await ctx.prisma.user.findFirst({
+      const userData = ctx.session?.user?.id ? await ctx.prisma.user.findFirst({
         where: {
           id: ctx.session?.user.id
         },
         include: {
           contests: true
         }
-      });
+      }) : undefined;
       const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-      const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
+      const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
       const results = await ctx.prisma.$transaction([
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,
@@ -407,10 +408,18 @@ export const ideasRouter = createTRPCRouter({
         });
       }
 
+      results[0].forEach((result) => {
+        result.createdBy = nullifyPassword(result.createdBy);
+        result.authors.forEach((au)=> {
+          nullifyPassword(au);
+        })
+
+      })
+
       return results;
     }),
 
-  getAllInAdmin: protectedProcedure
+  getAllInAdmin: protectedProcedureAdmin
     .input(
       z.object({
         paginationModel: z.object({
@@ -655,7 +664,7 @@ export const ideasRouter = createTRPCRouter({
       };
     }),
 
-  getAllInAdminPaginated: protectedProcedure
+  getAllInAdminPaginated: protectedProcedureAdmin
     .input(
       z.object({
         page: z.number().min(0).default(0),
@@ -983,6 +992,10 @@ export const ideasRouter = createTRPCRouter({
         }
       });
 
+      ideas.forEach((idea)=> {
+        idea.createdBy = nullifyPassword(idea.createdBy);
+      })
+
       const filterIdeas = ideas.filter(
         (i) =>
           (userMe?.categories.some((cat) => cat.id === i.categoryId) && i.ideaToContest.length <= 0) ||
@@ -998,17 +1011,17 @@ export const ideasRouter = createTRPCRouter({
       };
     }),
 
-  getIdeasImplanted: publicProcedure.query(async ({ ctx }) => {
-    const userData = await ctx.prisma.user.findFirst({
+  getIdeasImplanted: protectedOrPublicProcedure.query(async ({ ctx }) => {
+    const userData = ctx.session?.user?.id ? await ctx.prisma.user.findFirst({
       where: {
         id: ctx.session?.user.id
       },
       include: {
         contests: true
       }
-    });
+    }): undefined;
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-    const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
+    const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
 
     const results = await ctx.prisma.idea.findMany({
       orderBy: { createdAt: 'desc' },
@@ -1099,6 +1112,14 @@ export const ideasRouter = createTRPCRouter({
       });
     }
 
+    results.forEach((result) => {
+      result.createdBy = nullifyPassword(result.createdBy);
+      result.authors.forEach((au)=> {
+        nullifyPassword(au);
+      })
+
+    })
+
     return results;
   }),
 
@@ -1131,7 +1152,7 @@ export const ideasRouter = createTRPCRouter({
 
       if (!userSession) return;
 
-      return ctx.prisma.$transaction([
+      const results = await ctx.prisma.$transaction([
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
@@ -1231,6 +1252,16 @@ export const ideasRouter = createTRPCRouter({
           }
         })
       ]);
+
+      results[0].forEach((result) => {
+        result.createdBy = nullifyPassword(result.createdBy);
+        result.authors.forEach((au)=> {
+          nullifyPassword(au);
+        })
+
+      })
+
+      return results;
     }),
 
   getIdeaWithRevisions: protectedProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
@@ -1357,7 +1388,7 @@ export const ideasRouter = createTRPCRouter({
       return null;
     }
   }),
-  getIdeasOutActivityCount: protectedProcedure
+  getIdeasOutActivityCount: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1384,7 +1415,7 @@ export const ideasRouter = createTRPCRouter({
 
       return IdeasOutActivity;
     }),
-  get: publicProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
+  get: protectedOrPublicProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.idea.findUniqueOrThrow({
@@ -1548,37 +1579,29 @@ export const ideasRouter = createTRPCRouter({
         }
       });
     }
+
+    result.createdBy = nullifyPassword(result.createdBy);
+    result.authors.forEach((au)=> {
+      nullifyPassword(au)
+    });
+    result.CategoryHistoric.forEach((c) => {
+      c.user = nullifyPassword(c.user)
+    });
+    result.lifeCycleHistoric.forEach((s) => {
+      s.user = nullifyPassword(s.user)
+    });
+    result.revisions.forEach((r) => {
+      r.user = nullifyPassword(r.user)
+    });
+    result.comments.forEach((c) => {
+      c.user = nullifyPassword(c.user)
+    });
+    result.contributor.forEach((c) => {
+      nullifyPassword(c)
+    });
+
     return result;
   }),
-
-  getIdeasWithRevisions: protectedProcedure
-    .input(
-      z
-        .object({
-          gte: z.string().optional(),
-          lte: z.string().optional()
-        })
-        .optional()
-    )
-    .query(async ({ ctx, input }) => {
-      const ideasWithinDateRange = await ctx.prisma.idea.findMany({
-        where: {
-          active: true,
-          state: 'PUBLISHED',
-          createdAt: {
-            gte: input?.gte,
-            lte: input?.lte
-          }
-        },
-        include: {
-          authors: true
-        }
-      });
-
-      const ideasWithinDateRangeWithMultipleAuthors = ideasWithinDateRange.filter((idea) => idea.authors.length > 1);
-
-      return ideasWithinDateRangeWithMultipleAuthors;
-    }),
 
   create: protectedProcedure
     .input(
@@ -1619,6 +1642,23 @@ export const ideasRouter = createTRPCRouter({
           order: 0
         }
       });
+
+      if(contestId){
+        const now = new Date();
+        const contest = await ctx.prisma.contest.findUnique({
+          where: {
+          id: contestId
+          }
+        });
+
+        if(!contest) throw new Error('error');
+
+        const endDate = contest.voteDate ?? contest.deliberationDate ?? contest.endDate;
+
+        if(!(contest.startDate <= now && endDate >= now)) {
+          throw new Error('error');
+        }
+      }
 
       if (!initialStatus) {
         throw new Error('No initial status found');
@@ -2123,25 +2163,7 @@ export const ideasRouter = createTRPCRouter({
         return returnValue;
       });
     }),
-  seenIdeaFirtTime: protectedProcedure
-    .input(
-      z.object({
-        id: z.string()
-      })
-    )
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.$transaction(async (tx) => {
-        const idea = await tx.idea.update({
-          where: {
-            id: input.id
-          },
-          data: {
-            seenFirst: true
-          }
-        });
-        return idea;
-      });
-    }),
+
 
   increaseViews: protectedProcedure
     .input(
@@ -2427,7 +2449,7 @@ export const ideasRouter = createTRPCRouter({
       });
     }),
 
-  expelIdeaFromRoom: protectedProcedure
+  expelIdeaFromRoom: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string()
@@ -2467,6 +2489,8 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
         if (!oldIdea) return;
+
+        if(ctx.session.user.id !== oldIdea.createdById) return;
 
         await tx.idea.update({
           data: {
@@ -2512,7 +2536,7 @@ export const ideasRouter = createTRPCRouter({
       });
     }),
 
-  updateStateMass: protectedProcedure
+  updateStateMass: protectedProcedureAdmin
     .input(
       z.object({
         idStatus: z.string(),
@@ -2589,7 +2613,7 @@ export const ideasRouter = createTRPCRouter({
       });
     }),
 
-  updateCategoryMass: protectedProcedure
+  updateCategoryMass: protectedProcedureAdmin
     .input(
       z.object({
         idCategory: z.string(),
@@ -2647,7 +2671,7 @@ export const ideasRouter = createTRPCRouter({
       });
     }),
 
-  updateRoomMass: protectedProcedure
+  updateRoomMass: protectedProcedureAdmin
     .input(
       z.object({
         idRoom: z.string(),
@@ -2671,7 +2695,7 @@ export const ideasRouter = createTRPCRouter({
       });
     }),
 
-  updateTagMass: protectedProcedure
+  updateTagMass: protectedProcedureAdmin
     .input(
       z.object({
         idTags: z.string(),
@@ -2695,7 +2719,7 @@ export const ideasRouter = createTRPCRouter({
       });
     }),
 
-  DeleteIdeaMass: protectedProcedure
+  DeleteIdeaMass: protectedProcedureAdmin
     .input(
       z.object({
         idIdeas: z.array(z.string())
@@ -2720,7 +2744,7 @@ export const ideasRouter = createTRPCRouter({
       });
     }),
 
-  updateContestMass: protectedProcedure
+  updateContestMass: protectedProcedureAdmin
     .input(
       z.object({
         idContest: z.string(),

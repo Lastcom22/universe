@@ -3,10 +3,10 @@ import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
-import parse from 'html-react-parser';
 import CodeIcon from '@mui/icons-material/Code';
 import TitleRequired from '../ui-component/TitleRequired';
 import { useState } from 'react';
+import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 export type NotificationLanguageInputInfo = {
   languageId: string;
@@ -106,7 +106,7 @@ const NotificationInfo = ({
             <p className="label-text-xs text-right text-primary">{t('email.description')}</p>
           </>
         )}
-        {viewing !== 'code' && <div className='quill-content'>{parse(info?.info.defaultEmailText ?? '')}</div> }
+        {viewing !== 'code' && <div className='quill-content'>{ParceHtmlDOMPurify(info?.info.defaultEmailText ?? '')}</div> }
       </Collapse>
     </>
   );

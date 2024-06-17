@@ -1,11 +1,16 @@
 import { env } from '@/env.mjs';
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import {
+  createTRPCRouter,
+  protectedOrPublicProcedure,
+  protectedProcedureAdmin
+} from '@/server/api/trpc';
+import { nullifyPassword } from '@/utils/excludePassword';
 import createNotification from '@/utils/notifications/createNotifications';
 import { RoleName } from '@prisma/client';
 import { z } from 'zod';
 
 export const SimilarityRelationshipRouter = createTRPCRouter({
-  create: protectedProcedure
+  create: protectedProcedureAdmin
     .input(
       z.object({
         ideaBId: z.array(z.string()),
@@ -85,7 +90,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
         throw new Error('No se pudieron crear las relaciones');
       }
     }),
-  getRelationWithIdea: publicProcedure
+  getRelationWithIdea: protectedOrPublicProcedure
     .input(
       z.object({
         id: z.string()
@@ -94,42 +99,45 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       const { id } = input;
 
-      const userData = await ctx.prisma.user.findFirst({
-        where: {
-          id: ctx.session?.user.id
-        },
-        include: {
-          contests: true
-        }
-      });
+      const userData =
+        ctx.session && ctx.session.user
+          ? await ctx.prisma.user.findFirst({
+              where: {
+                id: ctx.session.user.id
+              },
+              include: {
+                contests: true
+              }
+            })
+          : undefined;
 
       const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-      const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
+      const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
       const result = await ctx.prisma.similarityRelationship.findMany({
         where: {
           ideaA: {
             active: true,
-            state: 'PUBLISHED',
+            state: 'PUBLISHED'
           },
           ideaB: {
             active: true,
-            state: 'PUBLISHED',
+            state: 'PUBLISHED'
           },
           AND: [
             {
-              OR: [{ ideaAId: id }, { ideaBId: id }],
+              OR: [{ ideaAId: id }, { ideaBId: id }]
             },
             {
-              OR: [{ ideaA: { roomId: null } }, { ideaA: { Room: { secret: false } } }],
+              OR: [{ ideaA: { roomId: null } }, { ideaA: { Room: { secret: false } } }]
             },
             {
-              OR: [{ ideaA: { bagId: null } }, { ideaA: { bag: { ideavisible: true } } }],
+              OR: [{ ideaA: { bagId: null } }, { ideaA: { bag: { ideavisible: true } } }]
             },
             {
-              OR: [{ ideaB: { roomId: null } }, { ideaB: { Room: { secret: false } } }],
+              OR: [{ ideaB: { roomId: null } }, { ideaB: { Room: { secret: false } } }]
             },
             {
-              OR: [{ ideaB: { bagId: null } }, { ideaB: { bag: { ideavisible: true } } }],
+              OR: [{ ideaB: { bagId: null } }, { ideaB: { bag: { ideavisible: true } } }]
             },
             ...(!userAdmin
               ? [
@@ -144,32 +152,32 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                             {
                               ideaA: {
                                 ideaToContest: {
-                                  some: { contestId: { in: userData?.contests.map((contest) => contest.id) } },
-                                },
-                              },
+                                  some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
+                                }
+                              }
                             },
                             {
                               ideaB: {
                                 ideaToContest: {
-                                  some: { contestId: { in: userData?.contests.map((contest) => contest.id) } },
-                                },
-                              },
-                            },
+                                  some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
+                                }
+                              }
+                            }
                           ]
-                        : []),
-                    ],
+                        : [])
+                    ]
                   },
                   {
                     OR: [
                       { ideaA: { status: { hideIdeas: false } } },
                       { ideaB: { status: { hideIdeas: false } } },
                       ...(ctx.session ? [{ ideaA: { authors: { some: { id: userData?.id } } } }] : []),
-                      ...(ctx.session ? [{ ideaB: { authors: { some: { id: userData?.id } } } }] : []),
-                    ],
-                  },
+                      ...(ctx.session ? [{ ideaB: { authors: { some: { id: userData?.id } } } }] : [])
+                    ]
+                  }
                 ]
-              : []),
-          ],
+              : [])
+          ]
         },
         include: {
           ideaA: {
@@ -310,9 +318,28 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
           });
         });
       }
+
+      result.forEach((idea) => {
+        idea.ideaA.createdBy = nullifyPassword(idea.ideaA.createdBy);
+        idea.ideaA.authors.forEach((au) => {
+          nullifyPassword(au);
+        });
+        idea.ideaA.lifeCycleHistoric.forEach((lifeH) => {
+          lifeH.user = nullifyPassword(lifeH.user);
+        });
+
+        idea.ideaB.createdBy = nullifyPassword(idea.ideaB.createdBy);
+        idea.ideaB.authors.forEach((au) => {
+          nullifyPassword(au);
+        });
+        idea.ideaB.lifeCycleHistoric.forEach((lifeH) => {
+          lifeH.user = nullifyPassword(lifeH.user);
+        });
+      });
+
       return result;
     }),
-  delete: protectedProcedure.input(z.object({ id: z.string() })).mutation(({ ctx, input }) => {
+  delete: protectedProcedureAdmin.input(z.object({ id: z.string() })).mutation(({ ctx, input }) => {
     return ctx.prisma.similarityRelationship.delete({ where: { id: input.id } });
   })
 });

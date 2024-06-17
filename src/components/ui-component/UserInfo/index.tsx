@@ -39,11 +39,9 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
   const saveFn = api.follows.create.useMutation();
   const deleteFollow = api.follows.delete.useMutation();
   const doSave = () => {
-    const followerId = session?.user.id ?? '';
     const followingId = user.id;
     saveFn
       .mutateAsync({
-        followerId,
         followingId
       })
       .then(() => {
@@ -55,11 +53,9 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
   };
 
   const deleteFOllow = () => {
-    const followerId = session?.user.id ?? '';
     const followingId = user.id;
     deleteFollow
       .mutateAsync({
-        followerId,
         followingId
       })
       .then(() => {
