@@ -46,11 +46,10 @@ export const ideaSubscriptionRouter = createTRPCRouter({
     .input(
       z.object({
         ideaId: z.string(),
-        userId: z.string(),
       })
     )
     .mutation(({ ctx, input }) => {
-      const { ideaId, userId } = input
+      const { ideaId } = input
 
       return ctx.prisma.ideaSubscription.update({
         data: {
@@ -58,7 +57,7 @@ export const ideaSubscriptionRouter = createTRPCRouter({
           soft: false
         },
         where: {
-          userId_ideaId: {userId, ideaId}
+          userId_ideaId: {userId: ctx.session.user.id, ideaId}
         }
       });
     })

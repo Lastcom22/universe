@@ -18,6 +18,8 @@ import IsAuthorizedEvaluate from '@/utils/evaluationPermissions/permissions';
 import type { Session } from 'next-auth';
 import { type EdgeConfig } from '@/types/edge_config';
 import Loader from '../Loader';
+import AuthorizedToEdit from '@/utils/IdeasActions/AuthorizedToEdit';
+import AuthorizedToVote from '@/utils/IdeasActions/AuthorizedToVote';
 
 const IdeaActionBar = ({
   idea,
@@ -66,8 +68,7 @@ const IdeaActionBar = ({
     if (user) {
       voteIdea
         .mutateAsync({
-          id: idea.id,
-          userId: user.id
+          id: idea.id
         })
         .then((val) => {
           sendNotifications();
@@ -86,7 +87,6 @@ const IdeaActionBar = ({
       likeIdea
         .mutateAsync({
           id: idea.id,
-          userId: user.id,
           likeActivated: ideaToUser?.hasLiked as boolean
         })
         .then(() => {
@@ -102,8 +102,7 @@ const IdeaActionBar = ({
     if (user) {
       silenceIdea
         .mutateAsync({
-          ideaId: idea.id,
-          userId: user.id
+          ideaId: idea.id
         })
         .then(() => {
           router.reload();
@@ -116,9 +115,8 @@ const IdeaActionBar = ({
 
   if (ideaToUserIsLoading || !userMe) return <Loader />;
 
-  const isAuthor = idea.authors.some((aut) => aut.id === user?.id);
-  const canEdit = !idea.bag?.blockEdit && isAuthor;
-  const editUrl = idea.status?.edit ? `/ideas/${idea.id}/update` : '#';
+  const EditIdea = AuthorizedToEdit({idea: idea, user: userMe })
+  const AuthorizedvoteIdea = AuthorizedToVote({idea:idea, user: userMe, hasVoted: ideaToUser?.hasVoted ?? false, AUTOVOTES: voteAllow })
 
   return (
     <>
@@ -135,15 +133,15 @@ const IdeaActionBar = ({
             </Link>
           </Tooltip>
         )}
-        {canEdit && (
-        <Tooltip title={idea.status?.edit ? t('edit') : t('stateEdit')}>
-          <Link href={editUrl}>
+        {EditIdea.message && (
+        <Tooltip title={t(EditIdea.message)}>
+          <Link href={EditIdea.Authorized ? `/ideas/${idea.id}/update` : '#'}>
             <ButtonCircle
               ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
               ideaViewClass={true}
               onlyOnceClick={false}
               icon={faPencil as IconProp}
-              active={!idea.status?.edit}
+              active={!EditIdea.Authorized}
             />
           </Link>
         </Tooltip>
@@ -166,17 +164,17 @@ const IdeaActionBar = ({
             </Tooltip>
           </>
         )}
-        {voteAllow && !idea.bag?.blockVotes && (
-          <Tooltip title={`${!idea.status?.vote ? t('stateVote') : ideaToUser?.hasVoted ? t('voted') : t('vote')}`}>
+        {AuthorizedvoteIdea.message && (
+          <Tooltip title={t(AuthorizedvoteIdea.message)}>
             <div>
               <ButtonCircle
                 ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}
                 ideaViewClass={true}
-                classActive={`${ideaToUser?.hasVoted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''} `}
+                classActive={`${ideaToUser?.hasVoted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''} ${!AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''}  `}
                 onlyOnceClick={false}
                 icon={faThumbsUp as IconProp}
-                active={ideaToUser?.hasVoted || !idea.status?.vote}
-                onClick={idea.status?.vote && !ideaToUser?.hasVoted ? doVote : undefined}
+                active={!AuthorizedvoteIdea.Authorized}
+                onClick={AuthorizedvoteIdea.Authorized ? doVote : undefined}
               />
             </div>
           </Tooltip>

@@ -14,14 +14,15 @@
  *
  * These allow you to access things when processing a request, like the database, the session, etc.
  */
-import { type CreateNextContextOptions } from "@trpc/server/adapters/next";
-import { type Session } from "next-auth";
+import { type CreateNextContextOptions } from '@trpc/server/adapters/next';
+import { type Session } from 'next-auth';
 
-import { getServerAuthSession } from "@/server/auth";
-import { prisma } from "@/server/db";
+import { getServerAuthSession } from '@/server/auth';
+import { prisma } from '@/server/db';
 
 type CreateContextOptions = {
   session: Session | null;
+  clientPublic: boolean;
 };
 
 /**
@@ -38,6 +39,7 @@ const createInnerTRPCContext = (opts: CreateContextOptions) => {
   return {
     session: opts.session,
     prisma,
+    clientPublic: opts.clientPublic
   };
 };
 
@@ -53,8 +55,11 @@ export const createTRPCContext = async (opts: CreateNextContextOptions) => {
   // Get the session from the server using the getServerSession wrapper function
   const session = await getServerAuthSession({ req, res });
 
+  const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
+
   return createInnerTRPCContext({
     session,
+    clientPublic: settings.login.portal_public_access === 'true'
   });
 };
 
@@ -63,14 +68,17 @@ export const createTRPCContext = async (opts: CreateNextContextOptions) => {
  *
  * This is where the tRPC API is initialized, connecting the context and transformer.
  */
-import { initTRPC, TRPCError } from "@trpc/server";
-import superjson from "superjson";
+import { initTRPC, TRPCError } from '@trpc/server';
+import superjson from 'superjson';
+import { get } from '@vercel/edge-config';
+import { env } from '@/env.mjs';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const t = initTRPC.context<typeof createTRPCContext>().create({
   transformer: superjson,
   errorFormatter({ shape }) {
     return shape;
-  },
+  }
 });
 
 /**
@@ -99,13 +107,44 @@ export const publicProcedure = t.procedure;
 /** Reusable middleware that enforces users are logged in before running the procedure. */
 const enforceUserIsAuthed = t.middleware(({ ctx, next }) => {
   if (!ctx.session || !ctx.session.user) {
-    throw new TRPCError({ code: "UNAUTHORIZED" });
+    throw new TRPCError({ code: 'UNAUTHORIZED' });
   }
   return next({
     ctx: {
       // infers the `session` as non-nullable
-      session: { ...ctx.session, user: ctx.session.user },
-    },
+      session: { ...ctx.session, user: ctx.session.user }
+    }
+  });
+});
+
+const enforceUserAdmin = t.middleware(({ ctx, next }) => {
+  if (!ctx.session || !ctx.session.user) {
+    throw new TRPCError({ code: 'UNAUTHORIZED' });
+  }
+  if (ctx.session.user.role?.name !== 'ADMIN' && ctx.session.user.role?.name !== 'BACKOFFICE') {
+    throw new TRPCError({ code: 'UNAUTHORIZED' });
+  }
+  return next({
+    ctx: {
+      // infers the `session` as non-nullable
+      session: { ...ctx.session, user: ctx.session.user }
+    }
+  });
+});
+
+const publicOrPrivete = t.middleware(({ ctx, next }) => {
+  console.log(ctx.clientPublic)
+  if (!ctx.clientPublic) {
+    if (!ctx.session || !ctx.session.user) {
+      throw new TRPCError({ code: 'UNAUTHORIZED' });
+    }
+  }
+
+  return next({
+    ctx: {
+      // infers the `session` as non-nullable
+      session: { ...ctx.session, user: ctx.session?.user }
+    }
   });
 });
 
@@ -117,5 +156,6 @@ const enforceUserIsAuthed = t.middleware(({ ctx, next }) => {
  *
  * @see https://trpc.io/docs/procedures
  */
+export const protectedProcedureAdmin = t.procedure.use(enforceUserAdmin);
 export const protectedProcedure = t.procedure.use(enforceUserIsAuthed);
-
+export const protectedOrPublicProcedure = t.procedure.use(publicOrPrivete);

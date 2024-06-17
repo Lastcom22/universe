@@ -45,11 +45,12 @@ import useUserLanguage from '@/hooks/useUserLanguage';
 import { env } from '@/env.mjs';
 import NameUser from '@/utils/formatUserName/nameFormat';
 import { useTranslations } from 'next-intl';
+import AuthorizedToVote from '@/utils/IdeasActions/AuthorizedToVote';
 
 export type IdeaView = Idea & {
   authors: (User & { details?: UserDetails | null })[];
   createdBy: User & { details?: (UserDetails & { cities?: Cities | null }) | null };
-  contributor?: (User & {details?: UserDetails | null})[];
+  contributor?: (User & { details?: UserDetails | null })[];
   category: Category;
   attachments?: AttachmentIdea[];
   status?: LifeCycle;
@@ -63,7 +64,7 @@ export type IdeaView = Idea & {
   valueExtraField?: (ValueExtraField & { ideaExtraField?: IdeaExtraField | null })[];
   lifeCycleHistoric?: (LifeCycleHistoric & { user: User & { details?: UserDetails | null }; status: LifeCycle })[];
   mainIdea?: (IdeasDuplicate & { duplicateIdea: Idea })[];
-  duplicateIdea?: (IdeasDuplicate & { mainIdea: Idea  })[];
+  duplicateIdea?: (IdeasDuplicate & { mainIdea: Idea })[];
 };
 
 export type LifeCycleGroupView = LifeCycleGroup & {
@@ -99,7 +100,6 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   const ALLOW_AUTOVOTES = settings?.votes.allow_autovotes === 'true';
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
-
   useMemo(() => {
     if (configTranslations) {
       const dataTranslations = googleTranslations(idea?.title ?? '');
@@ -117,7 +117,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   const user = data?.user;
   const voteIdea = api.ideaToUser.addVote.useMutation();
   const ideaInteraction = idea.userInteractions?.find((interaction) => interaction.userId === user?.id);
-  
+
   const [voted, setVoted] = useState(ideaInteraction?.hasVoted ?? false);
 
   if (!idea) {
@@ -128,15 +128,14 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
     if (user) {
       voteIdea
         .mutateAsync({
-          id: idea.id,
-          userId: user.id
+          id: idea.id
         })
         .then((val) => {
           sendNotifications();
           return val;
         })
         .then(() => {
-          setVoted(true)
+          setVoted(true);
         })
         .catch((err) => {
           console.log(err);
@@ -149,6 +148,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   const ideaCreatedByCurrentUser = idea.createdById === user?.id;
 
   const voteAllow = ideaCreatedByCurrentUser ? ALLOW_AUTOVOTES : true;
+
+  const AuthorizedvoteIdea = AuthorizedToVote({ idea: idea, user: { id: user?.id }, hasVoted: voted, AUTOVOTES: voteAllow });
 
   const asynTranslations = async () => {
     try {
@@ -176,7 +177,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   return (
     <>
       {fullWidth && (
-        <div className="rounded-lg border shadow-md hover:shadow-lg bg-white">
+        <div className="rounded-lg border bg-white shadow-md hover:shadow-lg">
           <Link href={`/ideas/${idea?.id ?? ''}/view`}>
             <div className="grid grid-cols-2 gap-4 ">
               <div className="relative h-60 overflow-hidden ">
@@ -199,11 +200,17 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               <div className="pr-3 ">
                 <p className="pt-3 text-xs">{idea.category.name}</p>
                 <h3 className="pt-4">{translations}</h3>
-                <HTMLEllipsis unsafeHTML={descTranslations} maxLine={2} ellipsis="..." basedOn="letters" className="pt-10 text-sm quill-content" />
+                <HTMLEllipsis
+                  unsafeHTML={descTranslations}
+                  maxLine={2}
+                  ellipsis="..."
+                  basedOn="letters"
+                  className="quill-content pt-10 text-sm"
+                />
               </div>
             </div>
-            </Link>
-            <div className='absolute -m-9 ml-4'>
+          </Link>
+          <div className="absolute -m-9 ml-4">
             {possibleTranslation &&
               (isTranslations ? (
                 <div className="ml-16">
@@ -225,52 +232,53 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                   <p className="ml-3 text-xs underline">{t('translations')}</p>
                 </div>
               ))}
+          </div>
+          <div className="grid grid-cols-3 border-t-2 bg-neutral-100">
+            <div className="w-4/5 p-2">
+              {idea.authors.length === 1 ? (
+                <NameWithInitial
+                  image={idea.createdBy?.details?.image ?? idea.createdBy?.image}
+                  name={NameUser(idea.createdBy, settings)}
+                  withInitialSize="w-auto"
+                  classSize="w-8 h-8 pt-1"
+                  classNameForName="label-text-xs pl-1 w-24 truncate ..."
+                />
+              ) : (
+                <NameWithInitialAuthors authors={idea.authors} />
+              )}
             </div>
-            <div className="grid grid-cols-3 border-t-2 bg-neutral-100">
-              <div className="w-4/5 p-2">
-                {idea.authors.length === 1 ? (
-                  <NameWithInitial
-                    image={idea.createdBy?.details?.image ?? idea.createdBy?.image}
-                    name={NameUser(idea.createdBy, settings)}
-                    withInitialSize="w-auto"
-                    classSize="w-8 h-8 pt-1"
-                    classNameForName="label-text-xs pl-1 w-24 truncate ..."
+            {user && (
+              <div className="border-l-2 sm:w-4/5 sm:pr-5">
+                {idea.status && (
+                  <IdeaLifeCycle
+                    currentCycle={idea.status.name}
+                    image={idea.status.image ?? ''}
+                    width
+                    avatarSize="h-8 w-8 py-1"
+                    statusSize="h-2 w-2"
+                    size="sm"
                   />
-                ) : (
-                  <NameWithInitialAuthors authors={idea.authors} />
                 )}
               </div>
-              {user && (
-                <div className="border-l-2 sm:w-4/5 sm:pr-5">
-                  {idea.status && (
-                    <IdeaLifeCycle
-                      currentCycle={idea.status.name}
-                      image={idea.status.image ?? ''}
-                      width
-                      avatarSize="h-8 w-8 py-1"
-                      statusSize="h-2 w-2"
-                      size="sm"
-                    />
-                  )}
-                </div>
-              )}
-
-              {idea.status?.vote && user && voteAllow && !idea.bag?.blockVotes && (
-                <div className="flex- none flex items-center border-l align-middle">
-                  <Tooltip title={voted ? t('vote') : t('voted')}>
-                    <ButtonCircle
-                      ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
-                      ideaViewClass={false}
-                      onlyOnceClick={false}
-                      classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''}`}
-                      icon={faThumbsUp as IconProp}
-                      active={voted}
-                      onClick={!voted ? doVote : undefined}
-                    />
-                  </Tooltip>
-                </div>
-              )}
-            </div>
+            )}
+            {AuthorizedvoteIdea.message && user && (
+              <div className="flex- none flex items-center border-l align-middle">
+                <Tooltip title={AuthorizedvoteIdea.message}>
+                  <ButtonCircle
+                    ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+                    ideaViewClass={false}
+                    onlyOnceClick={false}
+                    classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''} ${
+                      !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
+                    }`}
+                    icon={faThumbsUp as IconProp}
+                    active={!AuthorizedvoteIdea.Authorized}
+                    onClick={!AuthorizedvoteIdea.Authorized ? doVote : undefined}
+                  />
+                </Tooltip>
+              </div>
+            )}
+          </div>
         </div>
       )}
       {!fullWidth && (
@@ -312,7 +320,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 maxLine={3}
                 ellipsis="..."
                 basedOn="letters"
-                className={`${isTranslations ? 'font-thin italic' : ''} text-sm quill-content`}
+                className={`${isTranslations ? 'font-thin italic' : ''} quill-content text-sm`}
               />
             </div>
           </Link>
@@ -340,7 +348,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               ))}
           </div>
 
-          <div className="bg-neutral-100 h-18 flex flex-row rounded-b border-t border-t-neutral-300">
+          <div className="h-18 flex flex-row rounded-b border-t border-t-neutral-300 bg-neutral-100">
             <div className="flex w-2/5 flex-none flex-row items-center p-2">
               {idea.authors.length === 1 ? (
                 <NameWithInitial
@@ -367,23 +375,22 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 )}
               </div>
             )}
-
-            {idea.status?.vote && user && voteAllow && !idea.bag?.blockVotes && (
-              <div className="flex items-center border-l border-l-neutral-300 align-middle ">
-                <Tooltip title={voted ? t('voted') : t('vote')}>
-                  <div>
-                    <ButtonCircle
-                      ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
-                      ideaViewClass={false}
-                      classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''}`}
-                      onlyOnceClick={false}
-                      icon={faThumbsUp as IconProp}
-                      active={voted}
-                      onClick={!voted ? doVote : undefined}
-                    />
-                  </div>
-                </Tooltip>
-              </div>
+            {AuthorizedvoteIdea.message && user && (
+              <Tooltip title={t(AuthorizedvoteIdea.message)}>
+                <div className="flex- none flex items-center border-l align-middle">
+                  <ButtonCircle
+                    ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
+                    ideaViewClass={false}
+                    onlyOnceClick={false}
+                    classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark ${isRepsol ? 'text-gray-900' : 'text-white'}` : ''} ${
+                      !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
+                    }`}
+                    icon={faThumbsUp as IconProp}
+                    active={!AuthorizedvoteIdea.Authorized}
+                    onClick={!AuthorizedvoteIdea.Authorized ? doVote : undefined}
+                  />
+                </div>
+              </Tooltip>
             )}
           </div>
         </div>

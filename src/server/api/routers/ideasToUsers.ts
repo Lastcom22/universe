@@ -4,6 +4,9 @@ import addKarmaPoints from '@/utils/karma/karma-points';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications';
 import { env } from '@/env.mjs';
+import AuthorizedToVote from '@/utils/IdeasActions/AuthorizedToVote';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export const ideaToUserRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -39,12 +42,11 @@ export const ideaToUserRouter = createTRPCRouter({
   addVote: protectedProcedure
     .input(
       z.object({
-        id: z.string(),
-        userId: z.string()
+        id: z.string()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, userId } = input;
+      const { id } = input;
 
       return ctx.prisma.$transaction(async (tx) => {
         const idea = await tx.idea.findUniqueOrThrow({
@@ -53,24 +55,27 @@ export const ideaToUserRouter = createTRPCRouter({
           },
           include: {
             authors: true,
-            status: {
-              select: {
-                vote: true
-              }
-            },
-            bag: {
-              select: {
-                blockVotes: true
-              }
-            }
+            status: true,
+            bag: true
           }
         });
-        if (!idea.status.vote || idea.bag?.blockVotes) return;
+
+        const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+        const ALLOW_AUTOVOTES = settings.votes.allow_autovotes === 'true';
+
+        const ideaCreatedByCurrentUser = idea.createdById === ctx.session.user.id;
+
+        const voteAllow = ideaCreatedByCurrentUser ? ALLOW_AUTOVOTES : true;
+      
+        const AuthorizedvoteIdea = AuthorizedToVote({idea: idea, user: {id: ctx.session.user.id}, hasVoted: false, AUTOVOTES: voteAllow })
+
+        if(!AuthorizedvoteIdea.Authorized) throw new Error('Error')
 
         const existingVotes = await tx.historicVoted.count({
           where: {
             ideaId: id,
-            userId: userId
+            userId: ctx.session.user.id
           }
         });
 
@@ -80,7 +85,7 @@ export const ideaToUserRouter = createTRPCRouter({
 
         await tx.ideaToUser.upsert({
           create: {
-            userId: userId,
+            userId: ctx.session.user.id,
             ideaId: id,
             hasView: true,
             hasLiked: false,
@@ -91,14 +96,14 @@ export const ideaToUserRouter = createTRPCRouter({
             hasVoted: true
           },
           where: {
-            userId_ideaId: { userId, ideaId: id }
+            userId_ideaId: { userId: ctx.session.user.id, ideaId: id }
           }
         });
 
         await tx.historicVoted.createMany({
           data: {
             ideaId: id,
-            userId: userId
+            userId: ctx.session.user.id
           }
         });
 
@@ -114,7 +119,7 @@ export const ideaToUserRouter = createTRPCRouter({
             notificationCodes: ['ReceiveVoteOnIdea'],
             objectId: input.id,
             usersID: [idea.updatedById],
-            ofUsers: userId,
+            ofUsers: ctx.session.user.id,
             objectType: 'idea'
           });
         }
@@ -133,12 +138,11 @@ export const ideaToUserRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        userId: z.string(),
         likeActivated: z.boolean()
       })
     )
     .mutation(({ ctx, input }) => {
-      const { id, userId, likeActivated } = input;
+      const { id, likeActivated } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const idea = await tx.idea.findUniqueOrThrow({
           where: {
@@ -148,7 +152,7 @@ export const ideaToUserRouter = createTRPCRouter({
 
         await tx.ideaToUser.upsert({
           create: {
-            userId: userId,
+            userId: ctx.session.user.id,
             ideaId: id,
             hasView: true,
             comment: false,
@@ -159,13 +163,13 @@ export const ideaToUserRouter = createTRPCRouter({
             hasLiked: !likeActivated
           },
           where: {
-            userId_ideaId: { userId, ideaId: id }
+            userId_ideaId: { userId: ctx.session.user.id, ideaId: id }
           }
         });
 
         await tx.ideaSubscription.upsert({
           create: {
-            userId: userId,
+            userId: ctx.session.user.id,
             ideaId: id,
             hard: true
           },
@@ -173,7 +177,7 @@ export const ideaToUserRouter = createTRPCRouter({
             hard: !likeActivated
           },
           where: {
-            userId_ideaId: { userId, ideaId: id }
+            userId_ideaId: { userId: ctx.session.user.id, ideaId: id }
           }
         });
 

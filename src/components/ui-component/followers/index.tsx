@@ -25,8 +25,6 @@ const FollowerAndFollow = ({ userId, setting, flag }: { userId: string; setting:
 
   const viewing = elementsPerPage * (currentPage + 1);
 
-  console.log(users);
-
   return (
     <>
       {flag === 'followers' ? (

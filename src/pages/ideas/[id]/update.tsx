@@ -9,6 +9,7 @@ import { getServerAuthSession } from '@/server/auth';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import AuthorizedToEdit from '@/utils/IdeasActions/AuthorizedToEdit';
 function Page({ idea, setting }: { idea: IdeaView; setting: EdgeConfig }) {
   return <UpdateIdea idea={idea} fromContribution={false} setting={setting} />;
 }
@@ -32,12 +33,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       authors: true,
       createdBy: true,
-      bag: {
-        select: {
-          id: true,
-          blockEdit: true
-        }
-      },
+      bag: true,
       category: true,
       status: true,
       comments: true,
@@ -66,11 +62,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
-  const accessAllowed = ideaDb.authors.some((aut) => aut.id === userSession?.user.id);
-  const statusEdit = ideaDb.status.edit;
-  const bagEdit = ideaDb.bag?.blockEdit;
+  const EditIdea = AuthorizedToEdit({idea: ideaDb, user: {id: userSession?.user.id ?? null} })
 
-  if(!accessAllowed || !statusEdit || bagEdit){
+  if(!EditIdea.Authorized){
     return {
       redirect: {
         permanent: false,

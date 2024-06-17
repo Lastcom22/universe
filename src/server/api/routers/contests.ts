@@ -117,7 +117,7 @@ export const contestRouter = createTRPCRouter({
       include: {
         contestInfo: true,
         ideas: {
-          take: 20,
+          take: 10,
           where: {
             idea: {
               active: true,
@@ -402,12 +402,14 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { roomId, listToDeleteCategories, listToAddCategories, languagesInfo, id, deleteImage, ...data } = input;
+      const { roomId, listToDeleteCategories, voteDate, deliberationDate, listToAddCategories, languagesInfo, id, deleteImage, ...data } = input;
 
       const contest = {
         ...data,
         ...(deleteImage ? { image: null } : {}),
         ...(data.image ? { image: data.image } : {}),
+        deliberationDate: deliberationDate ? deliberationDate : null,
+        voteDate: voteDate ? voteDate : null,
         categories: {
           connect: listToAddCategories.map((c) => ({ id: c })),
           disconnect: listToDeleteCategories.map((c) => ({ id: c }))

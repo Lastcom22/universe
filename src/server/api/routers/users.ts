@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedure, protectedProcedureAdmin, publicProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import { comparePasswords, generateSalt, hashPassword } from '@/utils/passwordHash/passwordUtils';
@@ -11,6 +11,7 @@ import cleanUserData from '@/utils/cleanUserData';
 import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
 import { type typeObjetsItemsGeneral } from '@/components/profile/Analytics/GeneralView/GeneralView';
 import type { IdeaState, User, UserDetails } from '@prisma/client';
+import { nullifyPassword } from '@/utils/excludePassword';
 
 const zRelatedFilter = {
   some: z
@@ -30,7 +31,7 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
-  getAllInAdmin: protectedProcedure
+  getAllInAdmin: protectedProcedureAdmin
     .input(
       z.object({
         paginationModel: z.object({
@@ -246,7 +247,7 @@ export const usersRouter = createTRPCRouter({
       };
     }),
 
-  getAllExportDataInAdmin: protectedProcedure
+  getAllExportDataInAdmin: protectedProcedureAdmin
     .input(
       z.object({
         page: z.number().min(0).default(0),
@@ -324,7 +325,7 @@ export const usersRouter = createTRPCRouter({
       };
     }),
 
-  getAll: publicProcedure
+  getAll: protectedOrPublicProcedure
     .input(
       z
         .object({
@@ -467,14 +468,18 @@ export const usersRouter = createTRPCRouter({
         });
       }
 
-      return results;
+      const filteredUsers = results[0].map(user => nullifyPassword(user));
+
+      return [filteredUsers, results[1]] as const;
     }),
-  me: publicProcedure.query(async ({ ctx }) => {
+  me: protectedOrPublicProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+
+    if(!ctx.session?.user?.id) return undefined;
 
     const result = await ctx.prisma.user.findFirst({
       where: {
-        id: ctx.session?.user.id
+        id: ctx.session.user.id
       },
       include: {
         contests: true,
@@ -497,6 +502,10 @@ export const usersRouter = createTRPCRouter({
 
     if (isUc3m && result) {
       user = cleanUserData(result);
+    }
+
+    if(user) {
+      user = nullifyPassword(user)
     }
 
     return user;
@@ -568,7 +577,7 @@ export const usersRouter = createTRPCRouter({
           email: input.email
         }
       });
-      return user;
+      return user ? nullifyPassword(user) : user;
     }),
 
   create: publicProcedure
@@ -810,7 +819,7 @@ export const usersRouter = createTRPCRouter({
       });
     }),
 
-  changePasswordInProfile: publicProcedure
+  changePasswordInProfile: protectedProcedure
     .input(
       z.object({
         userId: z.string(),
@@ -855,10 +864,10 @@ export const usersRouter = createTRPCRouter({
         }
       });
 
-      return updatedUser;
+      return updatedUser ? nullifyPassword(updatedUser) : updatedUser;
     }),
 
-  get: publicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
+  get: protectedOrPublicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.user.findUniqueOrThrow({
       where: {
@@ -879,63 +888,6 @@ export const usersRouter = createTRPCRouter({
           where: {
             active: true
           }
-        },
-        rooms: {
-          where: {
-            active: true
-          }
-        },
-        subscriptions: {
-          include: {
-            idea: {
-              include: {
-                authors: true,
-                createdBy: true,
-                comments: {
-                  include: {
-                    user: true,
-                    idea: true
-                  }
-                },
-                category: true,
-                tags: true,
-                userInteractions: true,
-                valueExtraField: {
-                  include: {
-                    ideaExtraField: true
-                  }
-                },
-                ideaToContest: {
-                  include: {
-                    contest: true
-                  }
-                }
-              }
-            }
-          }
-        },
-        ideas: {
-          where: {
-            active: true
-          },
-          include: {
-            authors: true,
-            createdBy: true,
-            comments: true,
-            category: true,
-            tags: true,
-            userInteractions: true,
-            valueExtraField: {
-              include: {
-                ideaExtraField: true
-              }
-            },
-            ideaToContest: {
-              include: {
-                contest: true
-              }
-            }
-          }
         }
       }
     });
@@ -947,30 +899,11 @@ export const usersRouter = createTRPCRouter({
         result.details.firstLastName = null;
         result.details.secondLastName = null;
       }
-      result.subscriptions.forEach((r) => {
-        r.idea.createdBy.name = null;
-        r.idea.createdBy.email = null;
-        r.idea.comments.forEach((c) => {
-          c.user.name = null;
-          c.user.email = null;
-        });
-        r.idea.authors.forEach((a) => {
-          a.name = null;
-          a.email = null;
-        });
-      });
-      result.ideas.forEach((i) => {
-        i.createdBy.name = null;
-        i.createdBy.email = null;
-        i.authors.forEach((author) => {
-          author.name = null;
-          author.email = null;
-        });
-      });
     }
-    return result;
+    return result ? nullifyPassword(result) : result;
   }),
-  getUsersWithIdeas: publicProcedure.query(async ({ ctx }) => {
+
+  getUsersWithIdeas: protectedOrPublicProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const usersWithIdeas = await ctx.prisma.user.findMany({
       take: 10,
@@ -1016,10 +949,14 @@ export const usersRouter = createTRPCRouter({
       });
     }
 
-    return usersWithIdeas;
+
+      const filteredUsers = usersWithIdeas.map(user => nullifyPassword(user));
+ 
+
+    return filteredUsers;
   }),
 
-  userWithIdeasEvolved: protectedProcedure
+  userWithIdeasEvolved: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1090,7 +1027,7 @@ export const usersRouter = createTRPCRouter({
       return userWithIdea;
     }),
 
-  userWithIdeas: protectedProcedure
+  userWithIdeas: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1141,7 +1078,7 @@ export const usersRouter = createTRPCRouter({
       return userWithIdea;
     }),
 
-  userToKarma: protectedProcedure
+  userToKarma: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1197,7 +1134,7 @@ export const usersRouter = createTRPCRouter({
 
   //IdeasOutActivity
 
-  userToKrmaByIdeasOutActivity: protectedProcedure
+  userToKrmaByIdeasOutActivity: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1264,7 +1201,7 @@ export const usersRouter = createTRPCRouter({
 
   //karmaToContest
 
-  userToKrmaByContest: protectedProcedure
+  userToKrmaByContest: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1334,7 +1271,7 @@ export const usersRouter = createTRPCRouter({
     }),
 
   //karmaToCategory
-  userToKrmaByCategory: protectedProcedure
+  userToKrmaByCategory: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1398,7 +1335,7 @@ export const usersRouter = createTRPCRouter({
   //KarmaToBag
 
   //karmaToCategory
-  userToKarmaByBag: protectedProcedure
+  userToKarmaByBag: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1461,7 +1398,7 @@ export const usersRouter = createTRPCRouter({
 
   //KarmaToroom
 
-  userToKrmaByRoom: protectedProcedure
+  userToKrmaByRoom: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1522,7 +1459,7 @@ export const usersRouter = createTRPCRouter({
       return userToKarma;
     }),
 
-  allUserDataAnalyticsGeneral: protectedProcedure
+  allUserDataAnalyticsGeneral: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1572,7 +1509,7 @@ export const usersRouter = createTRPCRouter({
       };
     }),
 
-  userExpertAnalytics: protectedProcedure
+  userExpertAnalytics: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1653,14 +1590,14 @@ export const usersRouter = createTRPCRouter({
       return userExperts;
     }),
 
-  addPoints: protectedProcedure.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
+  addPoints: protectedProcedureAdmin.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
     const { id, type } = input;
     return ctx.prisma.$transaction(async (tx) => {
       await addKarmaPoints(tx, id, type);
     });
   }),
 
-  updateMass: protectedProcedure
+  updateMass: protectedProcedureAdmin
     .input(
       z.object({
         idRoom: z.string(),
@@ -1705,7 +1642,7 @@ export const usersRouter = createTRPCRouter({
       });
     }),
 
-  anonymous: protectedProcedure
+  anonymous: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -1749,7 +1686,7 @@ export const usersRouter = createTRPCRouter({
       });
     }),
 
-    getFollower: publicProcedure
+    getFollower: protectedOrPublicProcedure
     .input(
       z.object({
         take: z.number().optional(),
@@ -1841,8 +1778,10 @@ export const usersRouter = createTRPCRouter({
           }
         });
       }
+
+        const filteredUsers = results[0].map(user => nullifyPassword(user as unknown as User));
   
-      return results;
+      return [filteredUsers, results[1]] as const;
     }),
 
   update: protectedProcedure
@@ -1883,6 +1822,9 @@ export const usersRouter = createTRPCRouter({
       const { id, details, deleteCategory, deleteContest, categories, contest, extraFields, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
+
+        if (user?.id !== ctx.session.user.id && ctx.session.user.role?.name !== 'ADMIN') throw new Error('Error');
+
         extraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
             where: data.id ? { id: data.id } : { id: '' },
@@ -1965,7 +1907,7 @@ export const usersRouter = createTRPCRouter({
           objectType: 'User',
           userId: ctx.session.user.id
         });
-        return userUpdated;
+        return userUpdated ? nullifyPassword(userUpdated) : userUpdated;
       });
     }),
   isAuthorized: protectedProcedure

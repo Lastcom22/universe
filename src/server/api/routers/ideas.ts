@@ -7,6 +7,7 @@ import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import CreateNotificationRepsol from '@/utils/notifications/createNotificationRepsol';
 import { env } from '@/env.mjs';
+import AuthorizedToEdit from '@/utils/IdeasActions/AuthorizedToEdit';
 
 export const ideasRouter = createTRPCRouter({
   // getAllMap: publicProcedure.query(async ({ ctx }) => {
@@ -308,6 +309,15 @@ export const ideasRouter = createTRPCRouter({
               }
             },
             userInteractions: true,
+            ideaToContest: {
+              include: {
+                contest: {
+                  include: {
+                    contestInfo: true
+                  }
+                }
+              }
+            },
             bag: true,
             createdBy: {
               include: {
@@ -1042,6 +1052,15 @@ export const ideasRouter = createTRPCRouter({
         },
         bag: true,
         userInteractions: true,
+        ideaToContest: {
+          include: {
+            contest: {
+              include: {
+                contestInfo: true
+              }
+            }
+          }
+        },
         createdBy: {
           include: {
             details: {
@@ -1164,7 +1183,15 @@ export const ideasRouter = createTRPCRouter({
                 }
               }
             },
-            ideaToContest: true,
+            ideaToContest: {
+              include: {
+                contest: {
+                  include: {
+                    contestInfo: true
+                  }
+                }
+              }
+            },
             authors: {
               include: {
                 details: true
@@ -1918,8 +1945,13 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({
           where: { id: id },
-          include: { status: true, ideaToContest: true }
+          include: { status: true, authors: true, ideaToContest: {include: {contest: true}}, bag: true }
         });
+
+        const EditIdea = AuthorizedToEdit({idea: oldIdea, user: {id: ctx.session.user.id ?? null} });
+
+        if (!contributionId && !EditIdea.Authorized) throw new Error('Error');
+
         //There is no upsertMany so we have to delete all of them and createMany
         await tx.attachmentIdea.deleteMany({ where: { ideaId: id } });
 
