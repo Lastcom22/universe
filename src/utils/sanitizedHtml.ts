@@ -12,7 +12,7 @@ export const ParceHtmlDOMPurify = (data: string) => {
         ALLOWED_ATTR: [
           'abbr', 'align', 'alt', 'axis', 'border', 'cellpadding', 'cellspacing', 'cite', 'class', 'clear', 'color', 'cols', 'colspan', 
           'compact', 'coords', 'datetime', 'dir', 'headers', 'height', 'hreflang', 'hspace', 'id', 'ismap', 'lang', 'longdesc', 
-          'name', 'noshade', 'nowrap', 'rel', 'rev', 'rows', 'rowspan', 'rules', 'scope', 'shape', 'span', 'start', 'summary', 'tabindex', 
+          'name', 'noshade', 'nowrap', 'href', 'rel', 'rev', 'rows', 'rowspan', 'rules', 'scope', 'shape', 'span', 'start', 'summary', 'tabindex', 
           'target', 'title', 'type', 'usemap', 'valign', 'value', 'vspace', 'width', 'style', 'src', 'fill', 'viewBox', 'xmlns', 'width', 
           'height', 'onmouseover', 'onmouseout', 'stroke-linecap', 'd', 'stroke-linejoin', 'transform', 'stroke', 'stroke-width', 'version', 'xml:space', 'xmlns:xlink'
         ],

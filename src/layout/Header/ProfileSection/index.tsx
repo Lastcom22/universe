@@ -27,12 +27,14 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
 
   //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
-  const clientName = env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_sgs' | 'universe_uc3m';
+  const clientName = env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_sgs' | 'universe_uc3m' | 'universe_hotusa';
   const expertArea = settings?.features_activation.expert_area_disabled === 'false';
 
   const urlHelp = {
     universe_uc3m: '/como funciona',
-    universe_sgs: '/ayuda'
+    universe_sgs: '/ayuda',
+    universe_hotusa: '/us'
+
   };
 
   const helpUrl = urlHelp[clientName] || '/Help';
