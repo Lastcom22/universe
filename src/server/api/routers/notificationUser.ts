@@ -1,4 +1,4 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const notificationUserRouter = createTRPCRouter({
@@ -10,6 +10,7 @@ export const notificationUserRouter = createTRPCRouter({
     )
     .query(({ ctx, input }) => {
       if (!input.userId) return;
+      if (input.userId !== ctx.session.user.id) return;
 
       const where = { AND: [{ userId: input.userId }, { seen: false }, { sent: true }] };
       return ctx.prisma.$transaction([
@@ -28,6 +29,7 @@ export const notificationUserRouter = createTRPCRouter({
     )
     .query(({ ctx, input }) => {
       if (!input.userId) return;
+      if (input.userId !== ctx.session.user.id) return;
 
       const where = { AND: [{ userId: input.userId }, { sent: true }] };
       return ctx.prisma.$transaction([
@@ -40,7 +42,7 @@ export const notificationUserRouter = createTRPCRouter({
         ctx.prisma.notificationUser.count({ where })
       ]);
     }),
-  createMany: protectedProcedure
+  createMany: protectedProcedureAdmin
     .input(
       z.object({
         users: z.array(z.string()).optional(),

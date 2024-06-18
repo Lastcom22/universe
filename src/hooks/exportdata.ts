@@ -2,7 +2,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect } from 'react';
 import * as XLSX from 'xlsx';
-import { api } from '@/utils/api'; // Ajusta esto según tu configuración
+import { api } from '@/utils/api';
 import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import useAverageIdeaRevisions from './useAverageIdeaRevisions';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';

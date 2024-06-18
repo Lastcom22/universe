@@ -100,6 +100,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           expiresAt: validateToken?.expiresAt.getTime(),
           user: {
             ...validateToken?.user,
+            password: null,
+            salt: null,
             emailVerified: validateToken?.user.emailVerified?.getTime() ?? null,
             passwordUpdatedAt: validateToken?.user.passwordUpdatedAt?.getTime() ?? null,
             createdAt: validateToken?.user.createdAt.getTime(),

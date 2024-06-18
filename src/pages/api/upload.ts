@@ -13,7 +13,7 @@ const generateUniqueFilename = (originalFilename: string | undefined) => {
     const baseName = nameParts.join('.'); 
     
     const uniqueName = `${baseName}-${uuidv4()}`;
-    return extension ? `${uniqueName}.${extension}` : uniqueName;
+    return extension ? `uploads/${uniqueName}.${extension}` : uniqueName;
   };
 
 

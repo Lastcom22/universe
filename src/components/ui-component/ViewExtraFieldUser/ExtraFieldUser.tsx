@@ -3,9 +3,9 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
-import { type FullUser } from '@/components/user/ViewUser';
+import { type UserView } from '@/pages/users/[id]/view';
 
-const ExtraFieldViewUser = ({ user }: { user: FullUser }) => {
+const ExtraFieldViewUser = ({ user }: { user: UserView }) => {
   const langUser = useUserLanguage();
 
   return (

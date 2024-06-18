@@ -14,41 +14,18 @@ import {
   faThermometer,
   faComments
 } from '@fortawesome/free-solid-svg-icons';
-import type { Idea, User, IdeaTag, HistoricVoted, IdeaSubscription, Room, Comment } from '@prisma/client';
 import React, { useState } from 'react';
+import { type UserView, type userCountRelations, type userInfoCounts } from '@/pages/users/[id]/view';
 
 interface UserStatsProps {
-  user: User & {
-    ideas: (Idea & { tags?: IdeaTag[] })[];
-    HistoricVoted: HistoricVoted[];
-    subscriptions: (IdeaSubscription & { idea: Idea })[];
-    rooms: Room[];
-    Comment: Comment[];
-  };
+  user: UserView & { _count: userCountRelations };
+  userInfo: userInfoCounts;
 }
 
-const UserStats = ({ user }: UserStatsProps) => {
+const UserStats = ({ user, userInfo }: UserStatsProps) => {
   const t = useTranslations('ViewUser');
 
   const [showTags, setShowTags] = useState(30);
-
-  const listTagsSet = user.ideas.reduce((acc, elem) => {
-    return new Set([...acc, ...elem.tags!.map((tag) => JSON.stringify(tag))]);
-  }, new Set<string>());
-
-  const listTags: IdeaTag[] = Array.from(listTagsSet).map((tagString) => JSON.parse(tagString) as IdeaTag);
-
-  const totalViews = user.ideas.reduce((acc, elem) => elem.totalViews + acc, 0);
-
-  const totalIdeasFeatured = user.ideas.filter((idea) => idea.featured);
-
-  const totalVoted = user.HistoricVoted;
-
-  const favoriteIdeas = user.subscriptions;
-
-  const comments = user.Comment.filter((com) => !com.isContribution).length;
-
-  const contributionsAccepted = user.Comment.filter((com) => com.isContribution && com.accepted).length;
 
   return (
     <div className="rounded border bg-white p-5 shadow-md">
@@ -60,25 +37,25 @@ const UserStats = ({ user }: UserStatsProps) => {
           </div>
           <div>
             <FontAwesomeIcon icon={faEye as IconProp} size="xs" className="mr-1 text-primary" />
-            <span>{`${t('views')}: ${totalViews}`}</span>
+            <span>{`${t('views')}: ${userInfo.totalViews}`}</span>
           </div>
           <div>
             <FontAwesomeIcon icon={faComment as IconProp} size="xs" className="mr-1 text-primary" />
-            <span>{`${t('comments')}: ${comments}`}</span>
+            <span>{`${t('comments')}: ${user._count.Comment}`}</span>
           </div>
           <div>
             <FontAwesomeIcon icon={faCodeFork as IconProp} size="xs" className="mr-1 text-primary" />
-            <span>{`${t('contributions')}: ${contributionsAccepted}`}</span>
+            <span>{`${t('contributions')}: ${userInfo.contributionsAcceptedCount}`}</span>
           </div>
         </div>
         <div className="mr-6 flex basis-1/3 flex-col border-r-2 border-slate-200 max-sm:border-0">
           <div>
             <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" className="mr-1 text-primary" />
-            <span>{`${t('ideas')}: ${user.ideas.length}`}</span>
+            <span>{`${t('ideas')}: ${userInfo.IdeasPublished}`}</span>
           </div>
           <div>
             <FontAwesomeIcon icon={faStar as IconProp} size="xs" className="mr-1 text-primary" />
-            <span>{`${t('featured')}: ${totalIdeasFeatured.length}`}</span>
+            <span>{`${t('featured')}: ${userInfo.totalIdeasFeatured}`}</span>
           </div>
           <div>
             <FontAwesomeIcon icon={faTrophy as IconProp} size="xs" className="mr-1 text-primary" />
@@ -88,32 +65,32 @@ const UserStats = ({ user }: UserStatsProps) => {
         <div className="flex basis-1/3 flex-col">
           <div>
             <FontAwesomeIcon icon={faHeart as IconProp} size="xs" className="mr-1 text-primary" />
-            <span>{`${t('favorite')}: ${favoriteIdeas.length}`}</span>
+            <span>{`${t('favorite')}: ${user._count.subscriptions}`}</span>
           </div>
           <div>
             <FontAwesomeIcon icon={faThumbsUp as IconProp} size="xs" className="mr-1 text-primary" />
-            <span>{`${t('vote')}: ${totalVoted.length}`}</span>
+            <span>{`${t('vote')}: ${user._count.HistoricVoted}`}</span>
           </div>
           <div>
             <FontAwesomeIcon icon={faComments as IconProp} size="xs" className="mr-1 text-primary" />
-            <span>{`${t('room')}: ${user.rooms.length}`}</span>
+            <span>{`${t('room')}: ${user._count.rooms}`}</span>
           </div>
         </div>
       </div>
-      {listTags.length > 0 && (
+      {user.usedLabels.length > 0 && (
         <div className="flex w-full flex-row">
           <div className="mt-5">
             <p>{t('tags')}</p>
             <div className="flex flex-wrap space-x-1 p-1">
-              {listTags.slice(0, showTags).map((tag) => (
+              {user.usedLabels.slice(0, showTags).map((tag) => (
                 <div key={tag.id}>
                   <span className="label-text-xs mr-2 rounded border border-slate-500 p-1 text-gray-800" key={tag.id}>
                     {tag.name}
                   </span>
                 </div>
               ))}
-              {listTags.length > 30 && showTags !== listTags.length && (
-                <div className="text-lg hover:cursor-pointer" onClick={() => setShowTags(listTags.length)}>
+              {user.usedLabels.length > 30 && showTags !== user.usedLabels.length && (
+                <div className="text-lg hover:cursor-pointer" onClick={() => setShowTags(user.usedLabels.length)}>
                   <b>...</b>
                 </div>
               )}

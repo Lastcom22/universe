@@ -46,7 +46,7 @@ import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { usePathname } from 'next/navigation';
 import DOMPurify from 'dompurify';
-import ExportButton from '@/components/admin/idea/DescargarCVS';
+import ExportButton from '@/components/admin/idea/ExportCVS';
 
 export const convertRowIdsToStrings = (ids: GridRowId[]) => ids.map((id) => String(id));
 
@@ -80,7 +80,7 @@ type FilterItem = {
 };
 
 // Tipamos el modelo del filtro
-interface CustomGridFilterModel {
+export interface CustomGridFilterModel {
   items: FilterItem[];
   logicOperator: 'and' | 'or';
 }
@@ -147,11 +147,11 @@ const AdminIdeas = ({
       columns: {
         columnVisibilityModel: {
           body: false,
-          bag: false,
+          ['bag.name']: false,
           url: false,
           views: false,
-          tag: false,
-          tags: false,
+          ['tag.name']: false,
+          ['tags.name']: false,
           room: false,
           contest: false,
           city: false,
@@ -205,7 +205,14 @@ const AdminIdeas = ({
   const calcAverage = useAverageIdeaRevisions();
 
   const columns: GridColDef<FullIdea>[] = [
-    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, pinnable: true },
+    {
+      field: 'id',
+      headerName: 'ID',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
+      headerClassName: 'text-blue-500',
+      width: 100,
+      pinnable: true
+    },
     {
       field: 'title',
       headerName: ttitle,

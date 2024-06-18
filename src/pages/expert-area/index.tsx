@@ -15,7 +15,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout requiredUser>{page}</Layout>;
 };
 
-Page.messages = ['ExpertArea', 'Ideas', 'Pagination', ...Layout.messages];
+Page.messages = ['ExpertArea', 'Ideas', 'IdeaComponent', 'Pagination', ...Layout.messages];
 
 export default Page;
 

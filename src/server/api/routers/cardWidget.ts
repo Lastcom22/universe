@@ -1,8 +1,8 @@
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const CardWidget = createTRPCRouter({
-  getAll: publicProcedure
+  getAll: protectedOrPublicProcedure
   .input(
     z.object({
       id: z.array(z.string())
@@ -27,7 +27,7 @@ export const CardWidget = createTRPCRouter({
       }
     });
   }),
-  getById: publicProcedure
+  getById: protectedOrPublicProcedure
   .input(
     z.object({
       id: z.string()

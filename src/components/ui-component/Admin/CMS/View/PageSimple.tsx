@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import React from 'react';
-import parse from 'html-react-parser';
 import type {
   Language,
   Page,
@@ -13,6 +12,7 @@ import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import Widgets from '@/components/widgets';
 import { type EdgeConfig } from '@/types/edge_config';
+import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -40,7 +40,7 @@ const ViewPageSimple = ({ page, settings, slug, getLanguageId }: { page: FullPag
       </div>
       <div className="mx-auto">
         <div>
-          <div className="mx-auto quill-content">{parse(info?.description ?? '')}</div>
+          <div className="mx-auto quill-content">{ParceHtmlDOMPurify(info?.description ?? '')}</div>
         </div>
       </div>
       <div className="mx-auto w-full max-w-6xl p-9">

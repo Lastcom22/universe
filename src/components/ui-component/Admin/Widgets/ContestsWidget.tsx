@@ -33,7 +33,7 @@ const ContestsWidget = ({ content, updateFn, getLanguageId }: { content: dataCon
     <>
       <SelectWithTitle
         label={t('select_contest_label')}
-        options={data?.map((contest) => ({
+        options={data?.contest.map((contest) => ({
           value: contest.id,
           text: contest.contestInfo.find((x) => x.languageId === language)?.title || contest.contestInfo[0]?.title || 'Título no disponible'
         })) ?? []}        

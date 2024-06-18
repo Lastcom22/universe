@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { faPencil, faLightbulb, faUsers, faTrophy, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
@@ -23,6 +24,16 @@ import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
 import ModalConfirmationDelete from '../ModalConfirmationDelete';
 
+
+type FilterType = {
+  OR?: Array<{
+    name?: { contains: string; mode: 'insensitive' };
+    details?: {
+      OR?: Array<{ firstName?: { contains: string; mode: 'insensitive' } } | { firstLastName?: { contains: string; mode: 'insensitive' } }>;
+    };
+  }>;
+};
+
 const RoomSideBar = ({
   room,
   setting,
@@ -39,9 +50,11 @@ const RoomSideBar = ({
   const router = useRouter();
   const { data: dataUser } = useSession();
 
+  const [filtersUser, setFiltersUser] = useState<FilterType>({});
+
   //settings 
 
-  const { data: usersData } = api.users.getAll.useQuery();
+  const { data: usersData } = api.users.getAll.useQuery({ where: filtersUser, take: 4 });
   const addParticipantsToRoom = api.room.addParticipants.useMutation();
   const leaveRoom = api.room.leaveRoom.useMutation();
   const deleteMutation = api.room.delete.useMutation();
@@ -71,14 +84,34 @@ const RoomSideBar = ({
     setOpen(false);
   };
 
+  const userId = dataUser?.user.id;
 
   const optionsParticipants = useMemo(() => {
     return (
-      usersData?.[0].map((option) => {
-        return { id: option.id, label: option.email ?? '' };
-      }) ?? []
+      usersData?.[0]
+        .filter((user) => userId && user.id !== userId)
+        .map((option) => {
+          return { id: option.id, label: option.email ?? '' };
+        }) ?? []
     );
-  }, [usersData]);
+  }, [userId, usersData]);
+
+  const handleChangeFilter = (event: SyntheticEvent, value: string) => {
+    const newFilters: FilterType = {
+      OR: [
+        {
+          name: { contains: value, mode: 'insensitive' }
+        },
+        {
+          details: {
+            OR: [{ firstName: { contains: value, mode: 'insensitive' } }, { firstLastName: { contains: value, mode: 'insensitive' } }]
+          }
+        }
+      ]
+    };
+    setFiltersUser(newFilters);
+  };
+
 
   const updateRoom = () => {
     addParticipantsToRoom.reset();
@@ -238,6 +271,7 @@ const RoomSideBar = ({
                   }}
                   onDelete={deleteParticipants}
                   multiple={true}
+                  onInputChange={handleChangeFilter}
                   options={optionsParticipants}
                   renderInput={(params: AutocompleteRenderInputParams) => (
                     <TextField {...params} label={t('sidebar.addPartitcipantsSubtitle')} />

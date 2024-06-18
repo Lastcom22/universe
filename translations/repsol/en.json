@@ -261,7 +261,10 @@
     "IdeaComponent": {
       "translations": "See translation",
       "vote": "Vote contribution",
-      "voted": "Voted contribution"
+      "voted": "Voted contribution",
+      "allowedAUTOVOTES": "Auto votes are not allowed.",
+      "bagVote": "You cannot vote, as it belongs to a bag that does not allow votes.",
+      "errorvotedcontest": "You cannot vote, as the challenge is not currently in the voting stage."
     },
     "Analytics": {
       "Header": {
@@ -1025,6 +1028,11 @@
       "favorite": "Mark as favorite",
       "UnMarkFavorite": "Unmark as favorite",
       "edit": "Edit",
+      "errorEditBag": "You cannot edit at this time, because it is in a bag that does not allow editing.",
+      "errorEditContest": "You cannot edit at this time, because you are in a stage of the Challenge that does not allow editing",
+      "allowedAUTOVOTES": "Auto votes are not allowed.",
+      "bagVote": "You cannot vote, as it belongs to a bag that does not allow votes.",
+      "errorvotedcontest": "You cannot vote, as the challenge is not currently in the voting stage.",
       "stateEdit": "This contribution cannot be edited at this time due to its status.",
       "stateVote": "This contribution cannot be vote on at this time due to its status.",
       "titleViewSimilarIdea": "Related contributions",

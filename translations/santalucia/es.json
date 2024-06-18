@@ -743,7 +743,10 @@
     "IdeaComponent": {
       "translations": "Ver Traducción",
       "vote": "Votar iddea",
-      "voted": "Iddea votada"
+      "voted": "Iddea votada",
+      "allowedAUTOVOTES": "No están permitidos los auto votos.",
+      "bagVote": "No puedes votar, ya que pertenece a un saco que no permite votos.",
+      "errorvotedcontest": "No puedes votar, ya que actualmente el concurso no está en la etapa de votación."
     },
     "Analytics": {
       "Header": {
@@ -1012,6 +1015,11 @@
       "share": "Compartir",
       "vote": "Votar iddea",
       "voted":"Iddea votada",
+      "errorEditBag": "No puedes editar en este momento, debido a que se encuentra en un saco que no permite la edición.",
+      "errorEditContest": "No puedes editar en este momento, debido a que se encuentra en una etapa del Concurso que no permite la edición",
+      "allowedAUTOVOTES": "No están permitidos los auto votos.",
+      "bagVote": "No puedes votar, ya que pertenece a un saco que no permite votos.",
+      "errorvotedcontest": "No puedes votar, ya que actualmente el concurso no está en la etapa de votación.",
       "favorite": "Marcar como favorita",
       "UnMarkFavorite": "Desmarcar como favorita",
       "edit": "Editar",

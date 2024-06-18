@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '../trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '../trpc';
 import { ExtraFieldType } from '@prisma/client';
 
 export const ideaExtraFieldRouter = createTRPCRouter({
@@ -10,18 +10,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
       }
     });
   }),
-  get: protectedProcedure
-    .input(
-      z.object({
-        id: z.string()
-      })
-    )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.ideaExtraField.findUniqueOrThrow({
-        where: { id: input.id }
-      });
-    }),
-  create: protectedProcedure
+  create: protectedProcedureAdmin
     .input(
       z.object({
         title: z.string(),
@@ -53,7 +42,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       return ctx.prisma.ideaExtraField.create({ data: input });
     }),
-  edit: protectedProcedure
+  edit: protectedProcedureAdmin
     .input(
       z.object({
         title: z.string(),
@@ -90,7 +79,7 @@ export const ideaExtraFieldRouter = createTRPCRouter({
         data: data
       });
     }),
-  delete: protectedProcedure
+  delete: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string()

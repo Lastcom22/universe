@@ -33,6 +33,7 @@ export const userDetailsRouter = createTRPCRouter({
       if (!input.bio && !input.web && !input.image) {
         return
       }
+      if (input.id !== ctx.session.user.id && ctx.session.user.role?.name !== 'ADMIN') throw new Error('Error');
       return ctx.prisma.userDetails.update({
         data: {
           ...(input.bio ? { bio: input.bio } : {}),

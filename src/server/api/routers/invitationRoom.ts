@@ -1,10 +1,10 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications';
 import { RoomAccess } from '@prisma/client';
 import { z } from 'zod';
 
 export const inivitationRoomRouter = createTRPCRouter({
-  getALL: protectedProcedure.input(z.object({ take: z.number().optional(), skip: z.number().optional() })).query(({ ctx, input }) => {
+  getALL: protectedProcedureAdmin.input(z.object({ take: z.number().optional(), skip: z.number().optional() })).query(({ ctx, input }) => {
     return ctx.prisma.$transaction([
       ctx.prisma.roomInvitation.findMany({
         take: input.take ?? 100,
@@ -28,7 +28,7 @@ export const inivitationRoomRouter = createTRPCRouter({
       })
     ]);
   }),
-  getRoom: protectedProcedure
+  getRoom: protectedProcedureAdmin
     .input(z.object({ take: z.number().optional(), skip: z.number().optional(), roomId: z.string().optional() }))
     .query(({ ctx, input }) => {
       return ctx.prisma.$transaction([
@@ -85,17 +85,6 @@ export const inivitationRoomRouter = createTRPCRouter({
         });
       }
     }),
-  delete: protectedProcedure
-    .input(
-      z.object({
-        invitationId: z.string()
-      })
-    )
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.roomInvitation.delete({
-        where: { id: input.invitationId }
-      });
-    }),
   create: protectedProcedure
     .input(
       z.object({
@@ -140,7 +129,7 @@ export const inivitationRoomRouter = createTRPCRouter({
 
       return invitation;
     }),
-  manage: protectedProcedure
+  manage: protectedProcedureAdmin
     .input(
       z.object({
         invitationId: z.string(),

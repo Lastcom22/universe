@@ -2,10 +2,12 @@ import type { IdeaView } from '@/components/ui-component/Idea';
 import IdeaLifeCycle from '@/components/ui-component/Idea/IdeaLifeCycle';
 import { useTranslations } from 'next-intl';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 const IdeaLifeCyclePanel = ({ idea }: { idea: IdeaView }) => {
 
 	const t = useTranslations('IdeaLifeCycle');
+	const langUser = useUserLanguage();
 
 	return <div className="rounded border shadow-md bg-white max-sm:flex sm:flex-wrap flex-col">
 		<p className='p-2'>{t("created-at-title")}</p>
@@ -15,7 +17,7 @@ const IdeaLifeCyclePanel = ({ idea }: { idea: IdeaView }) => {
 		<div className="text-xs bg-gray-100 p-4 text-primaryDark">
 			{idea.lifeCycleHistoric?.map((his)=>(
 				<div key={his.id} className='my-2'>
-				<p className="label-text-xs text-gray-600">{FormatRelativeDate(his.createdAt as unknown as string ?? '', t)}{t('created-at-time')}</p>
+				<p className="label-text-xs text-gray-600">{FormatRelativeDate(his.createdAt as unknown as string ?? '', langUser[1] === 'EN')}{t('created-at-time')}</p>
 			    <span className="label-text-xs">{his.status?.name ?? ''}</span>
 				</div>
 			))}

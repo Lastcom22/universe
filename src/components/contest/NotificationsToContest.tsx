@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import BreadcrumbsIdea from '../ui-component/Breadcrumbs';
 import Link from 'next/link';
 import NotAuthorized from '../ui-component/NotAuthorized';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 const ViewNotificationsToContest = ({
   uniqueNotifications,
@@ -18,6 +19,7 @@ const ViewNotificationsToContest = ({
   contestName?: string;
 } & WithPermissionProps) => {
   const t = useTranslations('Contest');
+  const langUser = useUserLanguage();
 
   const isAllowed = checkPermission('update_contest');
 
@@ -31,7 +33,7 @@ const ViewNotificationsToContest = ({
             <h2 className="mb-8 text-2xl font-semibold">{t('notificationsSend')}</h2>
             <ul className="divide-y divide-gray-300">
               {uniqueNotifications.map((notification, index) => {
-                const formatDate = FormatRelativeDate((notification.sendingDate as unknown as string) ?? '', t);
+                const formatDate = FormatRelativeDate((notification.sendingDate as unknown as string) ?? '', langUser[1] === 'EN');
                 return (
                   <li key={index} className="py-4">
                     <div className="flex items-center justify-between">

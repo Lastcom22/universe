@@ -17,7 +17,6 @@ import {
   Box,
   CircularProgress
 } from '@mui/material';
-import type { FullIdea } from './RevisionModal';
 import CloseIcon from '@mui/icons-material/Close';
 import FileCopyIcon from '@mui/icons-material/FileCopy';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
@@ -49,7 +48,6 @@ const ManageSimilarIdeasModal = ({
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
-  updateIdea: (idea: FullIdea) => void;
 } &
   WithNotificationProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });

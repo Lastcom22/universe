@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedureAdmin } from '@/server/api/trpc';
 import createNotification from '@/utils/notifications/createNotifications';
 import { z } from 'zod';
 
 export const notificationRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
+  getAll: protectedProcedureAdmin.query(({ ctx }) => {
     return ctx.prisma.notification.findMany();
   }),
-  get: protectedProcedure
+  get: protectedProcedureAdmin
     .input(
       z.object({
         code: z.string()
@@ -20,7 +20,7 @@ export const notificationRouter = createTRPCRouter({
         include: { info: true }
       });
     }),
-  getById: protectedProcedure
+  getById: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string()
@@ -31,7 +31,7 @@ export const notificationRouter = createTRPCRouter({
       return ctx.prisma.notification.findUniqueOrThrow({ where: { id: input.id }, include: { info: true, excluded_categories: true } });
     }),
 
-  update: protectedProcedure
+  update: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -88,7 +88,7 @@ export const notificationRouter = createTRPCRouter({
       });
     }),
 
-    sendCommunications: protectedProcedure.mutation(async({ctx})=> {
+    sendCommunications: protectedProcedureAdmin.mutation(async({ctx})=> {
       await ctx.prisma.$transaction(async (tx) => {
         await createNotification({
           tx: tx,
@@ -97,7 +97,7 @@ export const notificationRouter = createTRPCRouter({
       })
     }),
 
-  delete: protectedProcedure
+  delete: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string()

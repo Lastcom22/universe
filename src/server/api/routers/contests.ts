@@ -1,10 +1,11 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { ContestVisibility, RoleName } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import { isFuture } from 'date-fns';
 import { env } from '@/env.mjs';
+import { nullifyPassword } from '@/utils/excludePassword';
 
 const zDatesFilter = {
   startDate: z
@@ -23,7 +24,7 @@ const zDatesFilter = {
 };
 
 export const contestRouter = createTRPCRouter({
-  getAllMass: protectedProcedure.query(({ ctx }) => {
+  getAllMass: protectedProcedureAdmin.query(({ ctx }) => {
     return ctx.prisma.contest.findMany({
       where: {
         active: true
@@ -34,7 +35,7 @@ export const contestRouter = createTRPCRouter({
       }
     });
   }),
-  getAll: publicProcedure
+  getAll: protectedOrPublicProcedure
     .input(
       z
         .object({
@@ -56,19 +57,23 @@ export const contestRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
-      const userAdmin = ctx.session?.user.role?.name === RoleName.ADMIN;
-      const userMe = await ctx.prisma.user.findFirst({
-        where: {
-          id: ctx.session?.user.id
-        },
-        include: {
-          rooms: true
-        }
-      });
+      const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
+      const userMe = ctx.session?.user?.id
+        ? await ctx.prisma.user.findFirst({
+            where: {
+              id: ctx.session?.user.id
+            },
+            include: {
+              rooms: true
+            }
+          })
+        : undefined;
       const result = await ctx.prisma.contest
         .findMany({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
           orderBy: { startDate: 'desc' },
+          take: input?.take ?? 1000,
+          skip: input?.skip ?? 0,
           include: {
             contestInfo: true,
             ideas: {
@@ -106,9 +111,15 @@ export const contestRouter = createTRPCRouter({
           }
         });
 
-      return result;
+      const countContest = await ctx.prisma.contest.count({
+        where: {
+          active: true
+        }
+      });
+
+      return { contest: result, count: countContest };
     }),
-  get: publicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
+  get: protectedOrPublicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const dataContest = await ctx.prisma.contest.findUniqueOrThrow({
       where: {
@@ -117,7 +128,7 @@ export const contestRouter = createTRPCRouter({
       include: {
         contestInfo: true,
         ideas: {
-          take: 100,
+          take: 10,
           where: {
             idea: {
               active: true,
@@ -127,7 +138,7 @@ export const contestRouter = createTRPCRouter({
               {
                 OR: [
                   { idea: { status: { hideIdeas: false } } },
-                  ...(ctx.session ? [{ idea: { authors: { some: { id: ctx.session?.user.id } } } }] : []) // Condición para el autor
+                  ...(ctx.session.user ? [{ idea: { authors: { some: { id: ctx.session?.user?.id } } } }] : []) // Condición para el autor
                 ]
               },
               {
@@ -141,8 +152,8 @@ export const contestRouter = createTRPCRouter({
                   {
                     idea: {
                       OR: [
-                        { ideaToContest: { some: { contest: { users: { some: { id: ctx.session?.user.id } } } } } },
-                        { authors: { some: { id: ctx.session?.user.id } } }
+                        { ideaToContest: { some: { contest: { users: { some: { id: ctx.session?.user?.id } } } } } },
+                        { authors: { some: { id: ctx.session?.user?.id } } }
                       ]
                     }
                   }
@@ -240,14 +251,23 @@ export const contestRouter = createTRPCRouter({
       });
     }
 
+    dataContest.ideas.forEach((idea) => {
+      idea.idea.createdBy = nullifyPassword(idea.idea.createdBy);
+      idea.idea.lifeCycleHistoric.forEach((lifeH) => {
+        lifeH.user = nullifyPassword(lifeH.user);
+      });
+      idea.idea.authors.forEach((author) => {
+        nullifyPassword(author);
+      });
+    });
+
     return {
       ...dataContest,
       counts: ideas
     };
   }),
 
-
-  getAnalyticsActive: protectedProcedure
+  getAnalyticsActive: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -279,7 +299,7 @@ export const contestRouter = createTRPCRouter({
       });
     }),
 
-  create: protectedProcedure
+  create: protectedProcedureAdmin
     .input(
       z.object({
         languagesInfo: z.array(
@@ -373,7 +393,7 @@ export const contestRouter = createTRPCRouter({
         { maxWait: 20000, timeout: 60000 }
       );
     }),
-  update: protectedProcedure
+  update: protectedProcedureAdmin
     .input(
       z.object({
         languagesInfo: z.array(
@@ -402,12 +422,15 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { roomId, listToDeleteCategories, listToAddCategories, languagesInfo, id, deleteImage, ...data } = input;
+      const { roomId, listToDeleteCategories, voteDate, deliberationDate, listToAddCategories, languagesInfo, id, deleteImage, ...data } =
+        input;
 
       const contest = {
         ...data,
         ...(deleteImage ? { image: null } : {}),
         ...(data.image ? { image: data.image } : {}),
+        deliberationDate: deliberationDate ? deliberationDate : null,
+        voteDate: voteDate ? voteDate : null,
         categories: {
           connect: listToAddCategories.map((c) => ({ id: c })),
           disconnect: listToDeleteCategories.map((c) => ({ id: c }))
@@ -500,7 +523,7 @@ export const contestRouter = createTRPCRouter({
         return contestUpdated;
       });
     }),
-  delete: protectedProcedure
+  delete: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string()
@@ -516,7 +539,6 @@ export const contestRouter = createTRPCRouter({
             sent: false
           }
         });
-
         await createObjectLog({
           tx: tx,
           oldFields: { id: input.id },

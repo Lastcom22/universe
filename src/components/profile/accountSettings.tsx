@@ -90,7 +90,6 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
   const geoname = settings.login.geoname === 'true';
   const allMandatoryfield = settings.login.make_all_fillable_fields_mandatory === 'true';
 
-  console.log(geoname)
 
   const t = useTranslations('Edit');
   const [state, dispatch] = useReducer(reducer, {

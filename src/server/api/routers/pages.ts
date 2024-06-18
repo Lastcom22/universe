@@ -703,14 +703,22 @@ export const pageRouter = createTRPCRouter({
       return ctx.prisma.$transaction([
         ctx.prisma.idea.count({
           where: {
-            state: 'PUBLISHED'
+            state: 'PUBLISHED',
+            active: true
           }
         }),
-        ctx.prisma.contest.count(),
+        ctx.prisma.contest.count({
+          where: {
+            active: true
+          }
+        }),
         ctx.prisma.user.count({
           where: {
             ideas: {
-              some: {}
+              some: {
+                active: true,
+                state: 'PUBLISHED'
+              }
             }
           }
         })
