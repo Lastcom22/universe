@@ -1,8 +1,8 @@
-import { createTRPCRouter, protectedProcedureAdmin } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const tagRouter = createTRPCRouter({
-  getAll: protectedProcedureAdmin.query(({ ctx }) => {
+  getAll: protectedProcedure.query(({ ctx }) => {
     return ctx.prisma.tags.findMany();
   }),
 

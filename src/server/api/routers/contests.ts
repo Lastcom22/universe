@@ -58,18 +58,22 @@ export const contestRouter = createTRPCRouter({
     )
     .query(async ({ ctx, input }) => {
       const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
-      const userMe = ctx.session?.user?.id ? await ctx.prisma.user.findFirst({
-        where: {
-          id: ctx.session?.user.id
-        },
-        include: {
-          rooms: true
-        }
-      }): undefined;
+      const userMe = ctx.session?.user?.id
+        ? await ctx.prisma.user.findFirst({
+            where: {
+              id: ctx.session?.user.id
+            },
+            include: {
+              rooms: true
+            }
+          })
+        : undefined;
       const result = await ctx.prisma.contest
         .findMany({
           where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
           orderBy: { startDate: 'desc' },
+          take: input?.take ?? 1000,
+          skip: input?.skip ?? 0,
           include: {
             contestInfo: true,
             ideas: {
@@ -107,7 +111,13 @@ export const contestRouter = createTRPCRouter({
           }
         });
 
-      return result;
+      const countContest = await ctx.prisma.contest.count({
+        where: {
+          active: true
+        }
+      });
+
+      return { contest: result, count: countContest };
     }),
   get: protectedOrPublicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
@@ -248,7 +258,7 @@ export const contestRouter = createTRPCRouter({
       });
       idea.idea.authors.forEach((author) => {
         nullifyPassword(author);
-      })
+      });
     });
 
     return {
@@ -256,7 +266,6 @@ export const contestRouter = createTRPCRouter({
       counts: ideas
     };
   }),
-
 
   getAnalyticsActive: protectedProcedureAdmin
     .input(
@@ -413,7 +422,8 @@ export const contestRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { roomId, listToDeleteCategories, voteDate, deliberationDate, listToAddCategories, languagesInfo, id, deleteImage, ...data } = input;
+      const { roomId, listToDeleteCategories, voteDate, deliberationDate, listToAddCategories, languagesInfo, id, deleteImage, ...data } =
+        input;
 
       const contest = {
         ...data,

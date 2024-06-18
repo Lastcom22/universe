@@ -76,7 +76,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const { id } = context.query;
 
-  const userData = await prisma.user.findFirst({
+  const userData = userSession?.user.id ? await prisma.user.findFirst({
     where: {
       id: userSession?.user.id ?? ''
     },
@@ -84,7 +84,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       contests: true,
       role: true
     }
-  });
+  }): undefined;
 
   const userAdmin = userData?.role?.name === RoleName.ADMIN;
 
@@ -276,6 +276,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         isFollowing: isFollowing ? true : false,
         name: isUc3m ? null : user.name,
         email: isUc3m ? null : user.email,
+        password: null,
+        salt: null,
         details: {
           ...user.details,
           firstName: isUc3m ? null : user.details?.firstName ?? null,

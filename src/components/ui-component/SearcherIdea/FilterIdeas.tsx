@@ -374,18 +374,18 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
           </Collapse>
           <Collapse in={openTags} timeout="auto" className="  bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
-              {tags?.slice(0, seeMore.openTags ? 10000 : 15).map((item, index) => (
+              {tagsIdea?.slice(0, seeMore.openTags ? 10000 : 15).map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
-                    active={activeFilters['tag']?.includes(item.id) ?? false}
+                    active={activeFilters['tagIdea']?.includes(item.id) ?? false}
                     label={item.name}
-                    onDelete={() => handleFilterClick(item.id, 'tag')}
-                    onClick={() => handleFilterClick(item.id, 'tag')}
+                    onDelete={() => handleFilterClick(item.id, 'tagIdea')}
+                    onClick={() => handleFilterClick(item.id, 'tagIdea')}
                   />
                 </div>
               ))}
             </div>
-            {tags && tags?.length > 15 && (
+            {tagsIdea && tagsIdea?.length > 15 && (
               <div className="flex items-center justify-end">
                 <IconButton onClick={() => setSeeMore({ ...seeMore, openTags: !seeMore.openTags })}>
                   {seeMore.openTags ? <ArrowUpwardIcon sx={{ fontSize: 20 }} /> : <ArrowDownwardIcon sx={{ fontSize: 20 }} />}
@@ -406,13 +406,13 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
                   />
                 </div>
               ))}
-              {tagsIdea?.map((key) => (
+              {tags?.map((key) => (
                 <div key={key.id} className="mb-2 mr-2">
                   <ChipFilter
-                    active={activeFilters['tagIdea']?.includes(key.id) ?? false}
+                    active={activeFilters['tag']?.includes(key.id) ?? false}
                     label={key.name}
-                    onDelete={() => handleFilterClick(key.id, 'tagIdea')}
-                    onClick={() => handleFilterClick(key.id, 'tagIdea')}
+                    onDelete={() => handleFilterClick(key.id, 'tag')}
+                    onClick={() => handleFilterClick(key.id, 'tag')}
                   />
                 </div>
               ))}

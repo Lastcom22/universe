@@ -387,7 +387,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     }`}
                     icon={faThumbsUp as IconProp}
                     active={!AuthorizedvoteIdea.Authorized}
-                    onClick={!AuthorizedvoteIdea.Authorized ? doVote : undefined}
+                    onClick={AuthorizedvoteIdea.Authorized ? doVote : undefined}
                   />
                 </div>
               </Tooltip>

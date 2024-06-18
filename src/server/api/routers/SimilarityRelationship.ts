@@ -2,7 +2,7 @@ import { env } from '@/env.mjs';
 import {
   createTRPCRouter,
   protectedOrPublicProcedure,
-  protectedProcedureAdmin
+  protectedProcedure
 } from '@/server/api/trpc';
 import { nullifyPassword } from '@/utils/excludePassword';
 import createNotification from '@/utils/notifications/createNotifications';
@@ -10,7 +10,7 @@ import { RoleName } from '@prisma/client';
 import { z } from 'zod';
 
 export const SimilarityRelationshipRouter = createTRPCRouter({
-  create: protectedProcedureAdmin
+  create: protectedProcedure
     .input(
       z.object({
         ideaBId: z.array(z.string()),
@@ -339,7 +339,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
 
       return result;
     }),
-  delete: protectedProcedureAdmin.input(z.object({ id: z.string() })).mutation(({ ctx, input }) => {
+  delete: protectedProcedure.input(z.object({ id: z.string() })).mutation(({ ctx, input }) => {
     return ctx.prisma.similarityRelationship.delete({ where: { id: input.id } });
   })
 });

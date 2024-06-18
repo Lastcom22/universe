@@ -1,5 +1,4 @@
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
-import type { Countries } from '@prisma/client';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin, publicProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const citiesRouter = createTRPCRouter({
@@ -9,41 +8,6 @@ export const citiesRouter = createTRPCRouter({
         Countries: true
       }
     });
-  }),
-
-  getAllWithUsersFilter: publicProcedure.query(async ({ ctx }) => {
-    const cities = await ctx.prisma.cities.findMany({
-      where: {
-        userDetails: {
-          some: {
-            user: {
-              createdByIdea: {
-                some: {
-                  active: true
-                }
-              }
-            }
-          }
-        }
-      },
-      include: {
-        Countries: true
-      }
-    });
-  
-    const countriesMap = new Map<string, Countries>();
-  
-    const countries = cities.reduce<Countries[]>((acc, city) => {
-     
-      const country = city.Countries; 
-    if (country && country.name && !countriesMap.has(country.name)) {
-      countriesMap.set(country.name, country);
-      acc.push(country);
-    }
-      return acc;
-    }, []);
-  
-    return { cities, countries };
   }),
 
   getCityByCountryId: publicProcedure.input(z.string()).query(({ ctx, input }) => {
@@ -92,7 +56,7 @@ export const citiesRouter = createTRPCRouter({
         }
       });
     }),
-  delete: protectedProcedure.input(z.string()).mutation(({ ctx, input }) => {
+  delete: protectedProcedureAdmin.input(z.string()).mutation(({ ctx, input }) => {
     return ctx.prisma.cities.delete({ where: { id: input } });
   })
 });

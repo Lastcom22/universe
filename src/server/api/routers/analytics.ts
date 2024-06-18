@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '../trpc';
+import { createTRPCRouter, protectedProcedureAdmin } from '../trpc';
 import { type DataFormatItemIdea, groupObjetsByInterval } from '@/utils/intervalDate/analyticDate';
 import { type typeObjetsItemsGeneral } from '@/components/profile/Analytics/GeneralView/GeneralView';
 import { formatDataCSVGeneral } from '@/utils/Analytics/FormatDataCsvGeneral';
@@ -14,7 +14,7 @@ import { FormatDataChartjs } from '@/utils/formatEvalations/formatDataChartjs';
 import { FormatDataSectionViability } from '@/utils/Analytics/SectionEvaluationViability';
 
 export const analyticsCSV = createTRPCRouter({
-  getAllGeneral: protectedProcedure
+  getAllGeneral: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -214,7 +214,7 @@ export const analyticsCSV = createTRPCRouter({
       };
     }),
 
-  getAllParticipationAndTalent: protectedProcedure
+  getAllParticipationAndTalent: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -367,7 +367,7 @@ export const analyticsCSV = createTRPCRouter({
       };
     }),
 
-  getAllCollaboration: protectedProcedure
+  getAllCollaboration: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -504,7 +504,7 @@ export const analyticsCSV = createTRPCRouter({
       };
     }),
 
-  getAllInnovationActivityRoom: protectedProcedure
+  getAllInnovationActivityRoom: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -665,7 +665,7 @@ export const analyticsCSV = createTRPCRouter({
         userInRoom: roomInfo.users.length
       };
     }),
-  getAllInnovationActivityContest: protectedProcedure
+  getAllInnovationActivityContest: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -934,7 +934,7 @@ export const analyticsCSV = createTRPCRouter({
       };
     }),
 
-  getAllIdeasOutActivity: protectedProcedure
+  getAllIdeasOutActivity: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1046,7 +1046,7 @@ export const analyticsCSV = createTRPCRouter({
       };
     }),
 
-  getAllCategoryAnalytics: protectedProcedure
+  getAllCategoryAnalytics: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1129,7 +1129,7 @@ export const analyticsCSV = createTRPCRouter({
       };
     }),
 
-  getAllHistoricLifeCycle: protectedProcedure
+  getAllHistoricLifeCycle: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1274,7 +1274,7 @@ export const analyticsCSV = createTRPCRouter({
       };
     }),
 
-  getIdeasEvaluations: protectedProcedure
+  getIdeasEvaluations: protectedProcedureAdmin
     .input(
       z.object({
         gte: z.string().optional(),
@@ -1570,7 +1570,7 @@ export const analyticsCSV = createTRPCRouter({
       };
     }),
 
-  getROIAnalytics: protectedProcedure
+  getROIAnalytics: protectedProcedureAdmin
     .input(
       z.object({
         gte: z.string()

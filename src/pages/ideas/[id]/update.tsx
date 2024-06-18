@@ -73,6 +73,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+
+
   return {
     props: {
       messages,
@@ -87,6 +89,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         updatedAt: ideaDb.createdAt.getTime(),
         createdBy: {
           ...ideaDb.createdBy,
+          password: null,
+          salt: null,
           createdAt: ideaDb.createdBy.createdAt.getTime(),
           updatedAt: ideaDb.createdBy.updatedAt.getTime(),
           emailVerified: ideaDb.createdBy.emailVerified?.getTime() ?? null,
@@ -105,6 +109,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         authors: ideaDb.authors.map((x) => {
           return {
             ...x,
+            password: null,
+            salt: null,
             createdAt: x.createdAt.getTime(),
             updatedAt: x.updatedAt.getTime(),
             emailVerified: x.emailVerified?.getTime() ?? null,

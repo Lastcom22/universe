@@ -2,6 +2,8 @@ export type EdgeConfig = {
   home: {
     title: string; // titulo de la plataforma
     subTitle: string; // tutulo del cliente
+    description: string; // descri
+    url: string; // url de la app
     power_by: string; // true o false
     footer_account_link: string; //link
     footer_capterra: string; // true o false
