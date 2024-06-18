@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-
 import { env } from '@/env.mjs';
 import pick from 'lodash/pick';
 import { type GetServerSidePropsContext } from 'next';
