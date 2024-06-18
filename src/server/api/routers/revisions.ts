@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { ExpertFormType } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 
@@ -34,7 +34,7 @@ export const revisionRouter = createTRPCRouter({
       }
     });
   }),
-  createQuestion: protectedProcedure
+  createQuestion: protectedProcedureAdmin
     .input(
       z.object({
         formId: z.string(),
@@ -51,7 +51,7 @@ export const revisionRouter = createTRPCRouter({
         }
       });
     }),
-    updateQuestion: protectedProcedure
+    updateQuestion: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -70,7 +70,7 @@ export const revisionRouter = createTRPCRouter({
         }
       });
     }),
-  createField: protectedProcedure
+  createField: protectedProcedureAdmin
     .input(
       z.object({
         questionId: z.string(),
@@ -87,7 +87,7 @@ export const revisionRouter = createTRPCRouter({
         }
       });
     }),
-  activateForm: protectedProcedure
+  activateForm: protectedProcedureAdmin
     .input(z.object({id:z.string(), active: z.boolean().optional()}))
     .mutation(({ ctx, input }) => {
       return ctx.prisma.expertForm.update({
@@ -157,7 +157,7 @@ export const revisionRouter = createTRPCRouter({
         });
       });
     }),  
-    deleteField: protectedProcedure
+    deleteField: protectedProcedureAdmin
     .input(z.string())
     .mutation(({ ctx, input }) => {
       return ctx.prisma.expertFormField.delete({
@@ -166,7 +166,7 @@ export const revisionRouter = createTRPCRouter({
         }
       })
     }),
-    deleteQuestion: protectedProcedure
+    deleteQuestion: protectedProcedureAdmin
     .input(z.string())
     .mutation(({ ctx, input }) => {
       return ctx.prisma.expertFormQuestion.delete({

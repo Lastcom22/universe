@@ -1,10 +1,11 @@
 import { env } from '@/env.mjs';
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
+import { nullifyPassword } from '@/utils/excludePassword';
 import { z } from 'zod';
 
 export const rankingRouter = createTRPCRouter({
-  getAll: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.ranking.findMany({
+  getAll: protectedOrPublicProcedure.query(async({ ctx }) => {
+    const result = await ctx.prisma.ranking.findMany({
       include: {
         user: {
           include: {
@@ -21,9 +22,13 @@ export const rankingRouter = createTRPCRouter({
         position: 'asc',
       }
     });
+    result.forEach((u)=> {
+      u.user = nullifyPassword(u.user);
+    })
+
   }),
 
-  getAllInView: publicProcedure.query(async({ ctx }) => {
+  getAllInView: protectedOrPublicProcedure.query(async({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.ranking.findMany({
       include: {
@@ -63,10 +68,15 @@ export const rankingRouter = createTRPCRouter({
         }
       })
     }
+
+    result.forEach((u)=> {
+      u.user = nullifyPassword(u.user)
+    })
+
     return result;
   }),
 
-  create: protectedProcedure.input(z.object({
+  create: protectedProcedureAdmin.input(z.object({
     id: z.string(),
     position: z.string(),
   })).mutation(({ctx, input}) => {
@@ -78,6 +88,6 @@ export const rankingRouter = createTRPCRouter({
     })
   }),
 
-  delete: protectedProcedure.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.ranking.delete({where: {id: input}})})
+  delete: protectedProcedureAdmin.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.ranking.delete({where: {id: input}})})
 
 });

@@ -1,4 +1,4 @@
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin, publicProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const languageRouter = createTRPCRouter({
@@ -26,7 +26,7 @@ export const languageRouter = createTRPCRouter({
     return ctx.prisma.language.findUniqueOrThrow({ where: { abbreviation: input.abbreviation.toUpperCase() } }).then((val) => val.id);
   }),
   
-  create: protectedProcedure
+  create: protectedProcedureAdmin
     .input(
       z.object({
         name: z.string(),
@@ -44,7 +44,7 @@ export const languageRouter = createTRPCRouter({
       });
     }),
 
-  activate: protectedProcedure
+  activate: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),

@@ -4,7 +4,6 @@ import { env } from '@/env.mjs';
 import { Navigation, Pagination, A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
-import parse from 'html-react-parser';
 import 'swiper/css/pagination';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -12,6 +11,7 @@ import { api } from '@/utils/api';
 import Loader from '@/components/ui-component/Loader';
 import { type Prisma } from '@prisma/client';
 import { type contentCarrousel } from '../../Admin/CMS/Carrousel/View';
+import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content: Prisma.JsonValue } } & WithLanguageProps) => {
   const widgetContent = widget.content as { ids: contentCarrousel[] };
@@ -77,7 +77,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
               >
                 <div>
                   {carr.type === 'SLIDE' ? (
-                    <div className='quill-content'>{parse(info?.body ?? '')}</div>
+                    <div className='quill-content'>{ParceHtmlDOMPurify(info?.body ?? '')}</div>
                   ) : (
                     <div>
                       <Player url={info?.url ?? ''} width={playerWidth} height={350} controls={true} loop={true} light={true}></Player>

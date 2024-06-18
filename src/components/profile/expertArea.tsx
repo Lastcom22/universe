@@ -73,8 +73,10 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
 
   const ideasWithIteractions = ideasData?.filter((idea: ideaExpert) => lastIdeaToUser?.find((itu) => itu.idea.id === idea.id));
 
+  const sortedLifeCycleData = lifeCycleData?.sort((a, b) => a.order - b.order);
+
   const lifecycleCounts =
-    lifeCycleData?.reduce((acc: LifecycleCounts, lifecycle) => {
+    sortedLifeCycleData?.reduce((acc: LifecycleCounts, lifecycle) => {
       acc[lifecycle.name] = lifecycle._count.ideas;
       return acc;
     }, {} as LifecycleCounts) || [];

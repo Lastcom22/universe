@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedureAdmin, publicProcedure } from '@/server/api/trpc';
 import { RoleName } from '@prisma/client';
+import { nullifyPassword } from '@/utils/excludePassword';
 
 export const roleRouter = createTRPCRouter({
   getAll: publicProcedure.query(({ ctx }) => {
@@ -14,8 +15,8 @@ export const roleRouter = createTRPCRouter({
         name: z.enum([RoleName.ADMIN, RoleName.USER, RoleName.EXPERT, RoleName.BACKOFFICE, RoleName.CMS]).optional()
       })
     )
-    .query(({ ctx, input }) => {
-      return ctx.prisma.role.findFirst({
+    .query(async({ ctx, input }) => {
+      const result = await ctx.prisma.role.findFirst({
         where: {
           OR: [{ id: input.id }, { name: input.name }]
         },
@@ -24,9 +25,15 @@ export const roleRouter = createTRPCRouter({
           permissions: true
         }
       });
+
+      result?.users.forEach((u)=> {
+        nullifyPassword(u);
+      })
+
+      return result
     }),
 
-  update: protectedProcedure
+  update: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),

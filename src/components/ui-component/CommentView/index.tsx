@@ -17,7 +17,7 @@ import { env } from '@/env.mjs';
 import { googleTranslations } from '@/services/googleTranslateService';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import Image from 'next/image';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
 export type CommentIdeaView = Comment & {
   user: User & { details?: UserDetails | null };
@@ -26,13 +26,10 @@ export type CommentIdeaView = Comment & {
 
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
-
 const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings: EdgeConfig }) => {
-  
   //settings
   const configTranslations = settings.features_activation.google_translations === 'true';
   const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
-
 
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComment');
@@ -40,7 +37,6 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
   const [possibleTranslation, setPossibleTranslation] = useState(false);
   const [translations, setTranslations] = useState<string | null>('');
   const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
-
 
   const LangUser = langUser[1] || langDefault;
 
@@ -136,7 +132,7 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
                 <div className="items-start text-secondary">{NameUser(comment.user, settings)}</div>
               </Link>
               <div className="ml-auto rounded bg-gray-100 p-2 text-xs text-black">
-                {FormatRelativeDate(comment?.createdAt as unknown as string, t)}
+                {FormatRelativeDate(comment?.createdAt as unknown as string, langUser[1] === 'EN')}
               </div>
             </div>
             <hr />
@@ -166,16 +162,16 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
               </span>
             )}
             <div className="flex flex-row justify-end">
-              <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
-                {isDeleting && (
-                  <span className="m-1 justify-end">
-                    <CircularProgress size={15} />
-                  </span>
-                )}
-                {comment.userId == user?.id && (
+              {comment.userId == user?.id && (
+                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                  {isDeleting && (
+                    <span className="m-1 justify-end">
+                      <CircularProgress size={15} />
+                    </span>
+                  )}
                   <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
-                )}
-              </p>
+                </p>
+              )}
               <p className="hover:cursor-pointer">
                 {comment.userId !== user?.id && ComplaintsForUser && (
                   <Link href={`../../comments/${comment?.id}/abuseReport`}>

@@ -14,7 +14,7 @@ const Contests = ({ widget, config }: { widget: WidgetType & { content: Prisma.J
     filters: { OR: [{ id: (widget.content as unknown as ContestContent).contestId }] }
   });
 
-  const contest = data?.length ? data[0] : undefined;
+  const contest = data?.contest.length ? data.contest[0] : undefined;
 
   if (!contest) return <></>;
 

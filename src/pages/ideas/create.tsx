@@ -42,28 +42,22 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     const contest = await prisma.contest.findFirst({
       where: {
         id: contestId,
-        OR: [
-          {
-            startDate: {
-              gt: now
-            }
-          },
-          {
-            endDate: {
-              lt: now
-            }
-          }
-        ]
       }
     });
 
     if (contest) {
-      return {
-        redirect: {
-          permanent: false,
-          destination: '/404'
-        }
-      };
+      const endDate = contest.voteDate ?? contest.deliberationDate ?? contest.endDate;
+
+      if(!(contest.startDate <= now && endDate >= now)) {
+        return {
+          redirect: {
+            permanent: false,
+            destination: '/404'
+          }
+        };
+      }
+
+     
     }
   }
 

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
 import { z } from 'zod';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedure, protectedProcedureAdmin, publicProcedure } from '@/server/api/trpc';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import { comparePasswords, generateSalt, hashPassword } from '@/utils/passwordHash/passwordUtils';
@@ -10,6 +10,8 @@ import { env } from '@/env.mjs';
 import cleanUserData from '@/utils/cleanUserData';
 import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
 import { type typeObjetsItemsGeneral } from '@/components/profile/Analytics/GeneralView/GeneralView';
+import type { IdeaState, User, UserDetails } from '@prisma/client';
+import { nullifyPassword } from '@/utils/excludePassword';
 
 const zRelatedFilter = {
   some: z
@@ -29,7 +31,301 @@ const zRelatedFilter = {
 };
 
 export const usersRouter = createTRPCRouter({
-  getAll: publicProcedure
+  getAllInAdmin: protectedProcedureAdmin
+    .input(
+      z.object({
+        paginationModel: z.object({
+          page: z.number().min(0).default(0),
+          pageSize: z.number().min(1).max(100).default(25)
+        }),
+        filterModel: z
+          .object({
+            logicOperator: z.enum(['and', 'or']).default('and'),
+            items: z
+              .array(
+                z.object({
+                  field: z.string(),
+                  operator: z.enum([
+                    'contains',
+                    'is',
+                    'not',
+                    'equals',
+                    'startsWith',
+                    'endsWith',
+                    'isEmpty',
+                    'isNotEmpty',
+                    '<',
+                    '>',
+                    '<=',
+                    '>=',
+                    '!=',
+                    '='
+                  ]),
+                  value: z.string().optional()
+                })
+              )
+              .optional()
+          })
+          .optional()
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input.paginationModel;
+      const filterItems = input.filterModel?.items || [];
+      const logicOperator = input.filterModel?.logicOperator || 'AND';
+
+      const whereConditions = filterItems.map((filter) => {
+        if (filter.value) {
+          const [field, subfield] = filter.field.split('.') as [string, string | undefined];
+          let condition = {};
+
+          switch (filter.operator) {
+            case 'contains':
+              condition = { contains: filter.value, mode: 'insensitive' };
+              break;
+            case 'startsWith':
+              condition = { startsWith: filter.value, mode: 'insensitive' };
+              break;
+            case 'endsWith':
+              condition = { endsWith: filter.value, mode: 'insensitive' };
+              break;
+            case 'isEmpty':
+              condition = { equals: '' };
+              break;
+            case 'is':
+              condition = filter.value;
+              break;
+            case 'not':
+              condition = { not: filter.value };
+              break;
+            case 'isNotEmpty':
+              condition = { not: '' };
+              break;
+            case 'equals':
+              condition = { equals: filter.value, mode: 'insensitive' };
+              break;
+            case '<':
+              condition = { lt: Number(filter.value) };
+              break;
+            case '>':
+              condition = { gt: Number(filter.value) };
+              break;
+            case '<=':
+              condition = { lte: Number(filter.value) };
+              break;
+            case '>=':
+              condition = { gte: Number(filter.value) };
+              break;
+            case '!=':
+              condition = { not: Number(filter.value) };
+              break;
+            case '=':
+            default:
+              condition = { equals: Number(filter.value) };
+              break;
+          }
+
+          if (field === 'username' && subfield === 'name') {
+            return { ['name']: condition };
+          } else if (field === 'confirmed' || field === 'isBlocked' || field === 'anonymous') {
+            const booleanCondition = condition === 'true';
+            return { [field]: booleanCondition };
+          } else if (field === 'special' && subfield === 'role') {
+            return {
+              role: {
+                name: {
+                  not: 'USER'
+                }
+              }
+            };
+          } else if (field === 'country' && subfield === 'name') {
+            return {
+              details: {
+                cities: {
+                  Countries: {
+                    name: condition
+                  }
+                }
+              }
+            };
+          } else if (field === 'city' && subfield === 'name') {
+            return {
+              details: {
+                cities: {
+                  name: condition
+                }
+              }
+            };
+          } else if (field === 'extraField' && subfield) {
+            return {
+              valueExtraFields: {
+                some: {
+                  userExtraFieldId: subfield,
+                  value: condition
+                }
+              }
+            };
+          } else if (subfield) {
+            return { [field]: { [subfield]: condition } };
+          } else {
+            return { [field]: condition };
+          }
+        }
+        return {};
+      });
+
+      const finalWhereCondition = {
+        [logicOperator.toUpperCase()]: whereConditions
+      };
+
+      const users = await ctx.prisma.user.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        where: finalWhereCondition,
+        orderBy: {
+          createdAt: 'desc'
+        },
+        include: {
+          role: true,
+          valueExtraFields: true,
+          _count: {
+            select: {
+              Comment: {
+                where: {
+                  active: true,
+                  isContribution: false,
+                  type: 'IDEA',
+                  idea: {
+                    active: true
+                  }
+                }
+              },
+              HistoricVoted: {
+                where: {
+                  idea: {
+                    active: true
+                  }
+                }
+              }
+            }
+          },
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED'
+            },
+            select: {
+              id: true,
+              totalVotes: true,
+              totalComments: true
+            }
+          },
+          categories: true,
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const totalUser = await ctx.prisma.user.count({ where: finalWhereCondition });
+
+      return {
+        users: users.map((u) => ({
+          ...u,
+          totalIdeas: u.ideas.length,
+          totalVoteInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalVotes, 0) ?? 0,
+          totalCommentsInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalComments, 0) ?? 0
+        })),
+        totalUser,
+        totalPages: Math.ceil(totalUser / pageSize)
+      };
+    }),
+
+  getAllExportDataInAdmin: protectedProcedureAdmin
+    .input(
+      z.object({
+        page: z.number().min(0).default(0),
+        pageSize: z.number().min(1).max(1000).default(100)
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input;
+
+      const users = await ctx.prisma.user.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        orderBy: {
+          createdAt: 'desc'
+        },
+        include: {
+          role: true,
+          valueExtraFields: true,
+          _count: {
+            select: {
+              Comment: {
+                where: {
+                  active: true,
+                  isContribution: false,
+                  type: 'IDEA',
+                  idea: {
+                    active: true
+                  }
+                }
+              },
+              HistoricVoted: {
+                where: {
+                  idea: {
+                    active: true
+                  }
+                }
+              }
+            }
+          },
+          ideas: {
+            where: {
+              active: true,
+              state: 'PUBLISHED'
+            },
+            select: {
+              id: true,
+              totalVotes: true,
+              totalComments: true
+            }
+          },
+          categories: true,
+          details: {
+            include: {
+              cities: {
+                include: {
+                  Countries: true
+                }
+              }
+            }
+          }
+        }
+      });
+
+      const totalUser = await ctx.prisma.user.count();
+
+      return {
+        users: users.map((u) => ({
+          ...u,
+          totalIdeas: u.ideas.length,
+          totalVoteInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalVotes, 0) ?? 0,
+          totalCommentsInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalComments, 0) ?? 0
+        })),
+        totalUser,
+        totalPages: Math.ceil(totalUser / pageSize)
+      };
+    }),
+
+  getAll: protectedOrPublicProcedure
     .input(
       z
         .object({
@@ -172,14 +468,18 @@ export const usersRouter = createTRPCRouter({
         });
       }
 
-      return results;
+      const filteredUsers = results[0].map(user => nullifyPassword(user));
+
+      return [filteredUsers, results[1]] as const;
     }),
-  me: publicProcedure.query(async ({ ctx }) => {
+  me: protectedOrPublicProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+
+    if(!ctx.session?.user?.id) return undefined;
 
     const result = await ctx.prisma.user.findFirst({
       where: {
-        id: ctx.session?.user.id
+        id: ctx.session.user.id
       },
       include: {
         contests: true,
@@ -202,6 +502,10 @@ export const usersRouter = createTRPCRouter({
 
     if (isUc3m && result) {
       user = cleanUserData(result);
+    }
+
+    if(user) {
+      user = nullifyPassword(user)
     }
 
     return user;
@@ -273,7 +577,7 @@ export const usersRouter = createTRPCRouter({
           email: input.email
         }
       });
-      return user;
+      return user ? nullifyPassword(user) : user;
     }),
 
   create: publicProcedure
@@ -515,7 +819,7 @@ export const usersRouter = createTRPCRouter({
       });
     }),
 
-  changePasswordInProfile: publicProcedure
+  changePasswordInProfile: protectedProcedure
     .input(
       z.object({
         userId: z.string(),
@@ -560,10 +864,10 @@ export const usersRouter = createTRPCRouter({
         }
       });
 
-      return updatedUser;
+      return updatedUser ? nullifyPassword(updatedUser) : updatedUser;
     }),
 
-  get: publicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
+  get: protectedOrPublicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.user.findUniqueOrThrow({
       where: {
@@ -584,63 +888,6 @@ export const usersRouter = createTRPCRouter({
           where: {
             active: true
           }
-        },
-        rooms: {
-          where: {
-            active: true
-          }
-        },
-        subscriptions: {
-          include: {
-            idea: {
-              include: {
-                authors: true,
-                createdBy: true,
-                comments: {
-                  include: {
-                    user: true,
-                    idea: true
-                  }
-                },
-                category: true,
-                tags: true,
-                userInteractions: true,
-                valueExtraField: {
-                  include: {
-                    ideaExtraField: true
-                  }
-                },
-                ideaToContest: {
-                  include: {
-                    contest: true
-                  }
-                }
-              }
-            }
-          }
-        },
-        ideas: {
-          where: {
-            active: true
-          },
-          include: {
-            authors: true,
-            createdBy: true,
-            comments: true,
-            category: true,
-            tags: true,
-            userInteractions: true,
-            valueExtraField: {
-              include: {
-                ideaExtraField: true
-              }
-            },
-            ideaToContest: {
-              include: {
-                contest: true
-              }
-            }
-          }
         }
       }
     });
@@ -652,30 +899,11 @@ export const usersRouter = createTRPCRouter({
         result.details.firstLastName = null;
         result.details.secondLastName = null;
       }
-      result.subscriptions.forEach((r) => {
-        r.idea.createdBy.name = null;
-        r.idea.createdBy.email = null;
-        r.idea.comments.forEach((c) => {
-          c.user.name = null;
-          c.user.email = null;
-        });
-        r.idea.authors.forEach((a) => {
-          a.name = null;
-          a.email = null;
-        });
-      });
-      result.ideas.forEach((i) => {
-        i.createdBy.name = null;
-        i.createdBy.email = null;
-        i.authors.forEach((author) => {
-          author.name = null;
-          author.email = null;
-        });
-      });
     }
-    return result;
+    return result ? nullifyPassword(result) : result;
   }),
-  getUsersWithIdeas: publicProcedure.query(async ({ ctx }) => {
+
+  getUsersWithIdeas: protectedOrPublicProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const usersWithIdeas = await ctx.prisma.user.findMany({
       take: 10,
@@ -721,10 +949,14 @@ export const usersRouter = createTRPCRouter({
       });
     }
 
-    return usersWithIdeas;
+
+      const filteredUsers = usersWithIdeas.map(user => nullifyPassword(user));
+ 
+
+    return filteredUsers;
   }),
 
-  userWithIdeasEvolved: protectedProcedure
+  userWithIdeasEvolved: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -795,7 +1027,7 @@ export const usersRouter = createTRPCRouter({
       return userWithIdea;
     }),
 
-  userWithIdeas: protectedProcedure
+  userWithIdeas: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -846,7 +1078,7 @@ export const usersRouter = createTRPCRouter({
       return userWithIdea;
     }),
 
-  userToKarma: protectedProcedure
+  userToKarma: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -902,7 +1134,7 @@ export const usersRouter = createTRPCRouter({
 
   //IdeasOutActivity
 
-  userToKrmaByIdeasOutActivity: protectedProcedure
+  userToKrmaByIdeasOutActivity: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -969,7 +1201,7 @@ export const usersRouter = createTRPCRouter({
 
   //karmaToContest
 
-  userToKrmaByContest: protectedProcedure
+  userToKrmaByContest: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1039,7 +1271,7 @@ export const usersRouter = createTRPCRouter({
     }),
 
   //karmaToCategory
-  userToKrmaByCategory: protectedProcedure
+  userToKrmaByCategory: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1103,7 +1335,7 @@ export const usersRouter = createTRPCRouter({
   //KarmaToBag
 
   //karmaToCategory
-  userToKarmaByBag: protectedProcedure
+  userToKarmaByBag: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1166,7 +1398,7 @@ export const usersRouter = createTRPCRouter({
 
   //KarmaToroom
 
-  userToKrmaByRoom: protectedProcedure
+  userToKrmaByRoom: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1227,7 +1459,7 @@ export const usersRouter = createTRPCRouter({
       return userToKarma;
     }),
 
-  allUserDataAnalyticsGeneral: protectedProcedure
+  allUserDataAnalyticsGeneral: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1277,7 +1509,7 @@ export const usersRouter = createTRPCRouter({
       };
     }),
 
-  userExpertAnalytics: protectedProcedure
+  userExpertAnalytics: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -1358,15 +1590,14 @@ export const usersRouter = createTRPCRouter({
       return userExperts;
     }),
 
-
-  addPoints: protectedProcedure.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
+  addPoints: protectedProcedureAdmin.input(z.object({ id: z.string(), type: z.string() })).mutation(({ ctx, input }) => {
     const { id, type } = input;
     return ctx.prisma.$transaction(async (tx) => {
       await addKarmaPoints(tx, id, type);
     });
   }),
 
-  updateMass: protectedProcedure
+  updateMass: protectedProcedureAdmin
     .input(
       z.object({
         idRoom: z.string(),
@@ -1411,7 +1642,7 @@ export const usersRouter = createTRPCRouter({
       });
     }),
 
-  anonymous: protectedProcedure
+  anonymous: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -1455,6 +1686,104 @@ export const usersRouter = createTRPCRouter({
       });
     }),
 
+    getFollower: protectedOrPublicProcedure
+    .input(
+      z.object({
+        take: z.number().optional(),
+        skip: z.number().optional(),
+        userId: z.string(),
+        flag: z.enum(['following', 'followers'])
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+  
+      const whereCondition = input.flag === 'following'
+        ? { followingId: input.userId }
+        : { followerId: input.userId  };
+  
+      const includeCondition = input.flag === 'following'
+        ? {
+          follower: {
+              include: {
+                details: {
+                  include: {
+                    cities: {
+                      include: {
+                        Countries: true
+                      }
+                    }
+                  }
+                },
+                _count: {
+                  select: {
+                    ideas: {
+                      where: {
+                        active: true,
+                        state: 'PUBLISHED' as IdeaState
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        : {
+          following: {
+              include: {
+                details: {
+                  include: {
+                    cities: {
+                      include: {
+                        Countries: true
+                      }
+                    }
+                  }
+                },
+                _count: {
+                  select: {
+                    ideas: {
+                      where: {
+                        active: true,
+                        state: 'PUBLISHED' as IdeaState
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          };
+  
+      const results = await ctx.prisma.$transaction([
+        ctx.prisma.follows.findMany({
+          take: input?.take ?? 10000,
+          skip: input?.skip ?? 0,
+          where: whereCondition,
+          include: includeCondition
+        }),
+        ctx.prisma.follows.count({
+          where: whereCondition
+        })
+      ]);
+  
+      if (isUc3m) {
+        results[0].forEach((user) => {
+          const userDetails = input.flag === 'followers' ? (user as unknown as User & {following: User  & {details: UserDetails}}).following as User & {details: UserDetails} : (user as unknown as User & {follower: User  & {details: UserDetails}}).follower as User & {details: UserDetails};
+          userDetails.name = null;
+          userDetails.email = null;
+          if (userDetails.details) {
+            userDetails.details.firstName = null;
+            userDetails.details.secondLastName = null;
+            userDetails.details.firstLastName = null;
+          }
+        });
+      }
+
+        const filteredUsers = results[0].map(user => nullifyPassword(user as unknown as User));
+  
+      return [filteredUsers, results[1]] as const;
+    }),
+
   update: protectedProcedure
     .input(
       z.object({
@@ -1493,6 +1822,9 @@ export const usersRouter = createTRPCRouter({
       const { id, details, deleteCategory, deleteContest, categories, contest, extraFields, ...data } = input;
       return ctx.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: input.id } });
+
+        if (user?.id !== ctx.session.user.id && ctx.session.user.role?.name !== 'ADMIN') throw new Error('Error');
+
         extraFields?.map(async (data) => {
           await tx.valueExtraField.upsert({
             where: data.id ? { id: data.id } : { id: '' },
@@ -1575,7 +1907,7 @@ export const usersRouter = createTRPCRouter({
           objectType: 'User',
           userId: ctx.session.user.id
         });
-        return userUpdated;
+        return userUpdated ? nullifyPassword(userUpdated) : userUpdated;
       });
     }),
   isAuthorized: protectedProcedure

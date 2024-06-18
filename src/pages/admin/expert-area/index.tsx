@@ -10,7 +10,10 @@ import {
   GridActionsCellItem,
   GridToolbarContainer,
   GridToolbar,
-  type GridValueGetterParams
+  type GridValueGetterParams,
+  type GridFilterModel,
+  getGridStringOperators,
+  getGridNumericOperators
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -19,19 +22,25 @@ import Admin from '..';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
-import {
-  RoleName,
-  type UserExtraField,
-  type Category,
-  type Contest,
-  type ContestToLanguage,
-  type Language,
-  type LifeCycle,
-  type Room,
-  type RoomToLanguage
+import type {
+  UserExtraField,
+  Category,
+  Contest,
+  ContestToLanguage,
+  Language,
+  LifeCycle,
+  Room,
+  RoomToLanguage,
+  Tags,
+  ValueExtraField,
+  IdeaToContest,
+  User,
+  Idea,
+  ExpertAnswer,
+  Comment
 } from '@prisma/client';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import RevisionModal, { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import RevisionModal, { type FullField } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import ShieldIcon from '@mui/icons-material/Shield';
 import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
@@ -49,11 +58,31 @@ import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type CustomGridFilterModel } from '../ideas';
 
 type ColumnVisibilityModel = Record<string, boolean>;
 
+type ideaExpertArea = Idea & {
+  _count: {
+    lifeCycleHistoric: number;
+    comments: number;
+  };
+  createdBy: User & {
+    valueExtraFields?: ValueExtraField[];
+  };
+  tag: Tags | null;
+  Room?: Room & { roomInfo: (RoomToLanguage & { language: Language })[] } | null;
+  status: LifeCycle;
+  ideaToContest?: (IdeaToContest & { contest: Contest & { contestInfo: (ContestToLanguage & { language: Language })[] } })[];
+  category: Category;
+  revisions: (ExpertAnswer & {
+    expertField: FullField;
+    user: User;
+    comment: Comment;
+  })[];
+};
+
 const AdminExpertArea = ({
-  ideas,
   setting,
   categories,
   status,
@@ -61,7 +90,6 @@ const AdminExpertArea = ({
   room,
   userExtraFields
 }: {
-  ideas: FullIdea[];
   setting: EdgeConfig;
   categories: Category[];
   status: LifeCycle[];
@@ -74,64 +102,73 @@ const AdminExpertArea = ({
 
   const [open, setOpen] = useState(false);
   const localeText = LangDataGrid();
-  const [openManger, setOpenManager] = useState(false);
-  const [stateIdeas, setStateIdeas] = useState(ideas);
-  const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
+  const [openManger, setOpenManager] = useState(false)
   const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
   const [managerIdea, setManagerIdea] = useState<string | null>(null);
   const calcAverage = useAverageIdeaRevisions();
 
-  const updateIdea = (idea: FullIdea) => {
-    setStateIdeas((prev) => prev.map((id) => (id.id === idea.id ? idea : id)));
-  };
-  const similarFilter = router.query.search;
-  const statusFilter = router.query.status;
+  const [paginationModel, setPaginationModel] = useState({
+    pageSize: 25,
+    page: 0
+  });
+
+  const [filterModel, setFilterModel] = useState<CustomGridFilterModel>({
+    items: [],
+    logicOperator: 'and'
+  });
+
+  const { data, isLoading } = api.ideas.getIdeasInExpertAreaAdmin.useQuery({
+    paginationModel,
+    filterModel
+  });
+
+  const similarFilter = router.query.search as string;
+  const statusFilter = decodeURIComponent(router.query.status as string || '');
   const evaluateIdeaQuery = router.query.evaluate as string;
 
-  const evaluations = {
-    data: [],
-    isLoading: false
-  };
   const apiRef = useGridApiRef();
 
   const extraColumnVisibility = userExtraFields.reduce((model, field) => {
-    model[`extraField-${field.id}`] = false;
+    model[`extraField.${field.id}`] = false;
     return model;
   }, {} as ColumnVisibilityModel);
+
+
+  const getDefaultFilters = () => {
+    const defaultFilters = [];
+  
+    if (statusFilter) {
+      defaultFilters.push({
+        field: 'status.name',
+        operator: 'is' as const,
+        value: statusFilter,
+      });
+    }
+  
+    if (similarFilter) {
+      defaultFilters.push({
+        field: 'reportDuplicate',
+        operator: 'is' as const,
+        value: 'true',
+      });
+    }
+  
+    return defaultFilters;
+  };
+  
+  useEffect(() => {
+    const defaultFilters = getDefaultFilters();
+    if (defaultFilters.length > 0) {
+      setFilterModel((prevModel) => ({
+        ...prevModel,
+        items: defaultFilters,
+      }));
+    }
+  }, [statusFilter, similarFilter]);
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
     initialState: {
-      ...(statusFilter
-        ? {
-            filter: {
-              filterModel: {
-                items: [
-                  {
-                    field: 'status',
-                    operator: 'is',
-                    value: statusFilter
-                  }
-                ]
-              }
-            }
-          }
-        : {}),
-      ...(similarFilter
-        ? {
-            filter: {
-              filterModel: {
-                items: [
-                  {
-                    field: 'reportDuplicate',
-                    operator: 'is',
-                    value: 'true'
-                  }
-                ]
-              }
-            }
-          }
-        : {}),
       columns: {
         orderedFields: ['createdAt'],
         columnVisibilityModel: {
@@ -182,34 +219,35 @@ const AdminExpertArea = ({
   const tactions = t('grid.actions');
 
   const extraColumns = userExtraFields.map((field) => ({
-    field: `extraField-${field.id}`,
+    field: `extraField.${field.id}`,
     headerName: field.title,
     headerClassName: 'text-blue-500',
     width: 100,
-    filterable: false,
-    valueGetter: (params: GridValueGetterParams<FullIdea>) => {
+    valueGetter: (params: GridValueGetterParams<ideaExpertArea>) => {
       const userExtra = params.row.createdBy.valueExtraFields?.find((f) => f.userExtraFieldId === field.id);
       return userExtra?.value ?? '';
     }
   }));
 
-  const columns: GridColDef<FullIdea>[] = [
-    { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 100, filterable: false, pinnable: true },
+  const columns: GridColDef<ideaExpertArea>[] = [
+    { field: 'id', headerName: 'ID', filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'), headerClassName: 'text-blue-500', width: 100, pinnable: true },
     {
       field: 'title',
       headerName: ttitle,
       headerClassName: 'text-blue-500',
       width: 300,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       pinnable: true,
       valueGetter(params) {
         return params.row?.title ?? '';
       }
     },
     {
-      field: 'category',
+      field: 'category.name',
       headerName: tcategory,
       headerClassName: 'text-blue-500',
       width: 120,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       pinnable: true,
       type: 'singleSelect',
       valueOptions() {
@@ -224,13 +262,14 @@ const AdminExpertArea = ({
         );
       },
       valueGetter(params) {
-        return params.value.name;
+        return params.row.category.name;
       }
     },
     {
       field: 'averageViability',
       align: 'center',
       hideable: false,
+      filterable: false,
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       type: 'number',
@@ -246,6 +285,7 @@ const AdminExpertArea = ({
     {
       field: 'averageTech',
       align: 'center',
+      filterable: false,
       hideable: false,
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
@@ -264,6 +304,7 @@ const AdminExpertArea = ({
       align: 'center',
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       width: 20,
       type: 'number',
       renderHeader() {
@@ -274,6 +315,7 @@ const AdminExpertArea = ({
       field: 'totalComments',
       align: 'center',
       type: 'number',
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
       headerAlign: 'center',
       width: 20,
@@ -282,7 +324,7 @@ const AdminExpertArea = ({
       }
     },
     {
-      field: 'status',
+      field: 'status.name',
       headerClassName: 'text-blue-500',
       headerName: tstatus,
       pinnable: true,
@@ -295,7 +337,7 @@ const AdminExpertArea = ({
       }
     },
     {
-      field: 'revisions',
+      field: 'revisions.name',
       headerName: t('grid.evaluated'),
       headerClassName: 'text-blue-500',
       width: 20,
@@ -306,7 +348,7 @@ const AdminExpertArea = ({
       }
     },
     {
-      field: 'ideaToContest',
+      field: 'contest.name',
       headerName: t('grid.contest'),
       type: 'singleSelect',
       headerClassName: 'text-blue-500',
@@ -322,7 +364,7 @@ const AdminExpertArea = ({
       }
     },
     {
-      field: 'Room',
+      field: 'room.name',
       headerName: t('grid.Room'),
       type: 'singleSelect',
       headerClassName: 'text-blue-500',
@@ -339,7 +381,7 @@ const AdminExpertArea = ({
       field: 'createdAt',
       headerClassName: 'text-blue-500',
       headerName: tcreatedAt,
-      filterable: true,
+      filterable: false,
       width: 200,
       valueGetter(params) {
         return DateTimeFormat(params.row.createdAt, langUser[1]);
@@ -348,6 +390,7 @@ const AdminExpertArea = ({
     {
       field: 'reportDuplicate',
       type: 'boolean',
+      headerClassName: 'text-blue-500',
       headerName: t('grid.btnFilter'),
       width: 200
     },
@@ -355,21 +398,22 @@ const AdminExpertArea = ({
       field: 'updatedAt',
       headerClassName: 'text-blue-500',
       headerName: tupdatedAt,
-      filterable: true,
+      filterable: false,
       width: 200,
       valueGetter(params) {
         return DateTimeFormat(params.row.updatedAt, langUser[1]);
       }
     },
     {
-      field: 'createdBy',
+      field: 'createdBy.name',
       width: 150,
       headerName: t('grid.NameUser'),
       type: 'string',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
-      filterable: false,
+      filterable: true,
       valueGetter(params) {
-        return params.value.name as string;
+        return params.row.createdBy.name as string;
       }
     },
     {
@@ -377,30 +421,33 @@ const AdminExpertArea = ({
       width: 150,
       headerName: t('grid.body'),
       type: 'string',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerClassName: 'text-blue-500',
-      filterable: false,
+      filterable: true,
       valueGetter(params) {
         return params.value as string;
       }
     },
     {
-      field: 'tag',
+      field: 'tag.name',
       width: 150,
       headerName: t('grid.tag'),
       type: 'string',
-      filterable: false,
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
+      filterable: true,
       headerClassName: 'text-blue-500',
       valueGetter(params) {
-        return (params.value?.name as string) ?? '';
+        return (params.row.tag?.name as string) ?? '';
       }
     },
     {
       field: 'totalViews',
       width: 150,
       headerClassName: 'text-blue-500',
-      filterable: false,
+      filterable: true,
+      filterOperators: getGridNumericOperators().filter((operator) => operator.value !== 'isAnyOf'),
       headerName: t('grid.views'),
-      type: 'string',
+      type: 'number',
       valueGetter(params) {
         return params.value ?? 0;
       }
@@ -413,7 +460,7 @@ const AdminExpertArea = ({
       headerName: t('grid.contributions'),
       type: 'string',
       valueGetter(params) {
-        return params.row.comments.length;
+        return params.row._count.comments;
       }
     },
     {
@@ -424,8 +471,8 @@ const AdminExpertArea = ({
       headerName: t('grid.commentsExpert'),
       type: 'string',
       valueGetter(params) {
-        const commentsExpert = params.row.lifeCycleHistoric.filter((l) => l.comment);
-        return commentsExpert.length;
+        const commentsExpert = params.row._count.lifeCycleHistoric;
+        return commentsExpert;
       }
     },
     ...extraColumns,
@@ -436,43 +483,24 @@ const AdminExpertArea = ({
       headerAlign: 'center',
       type: 'actions',
       getActions(params) {
-        const isExpertContest = user?.contests.find(
-          (cont) => params.row.ideaToContest && params.row.ideaToContest?.some((ideaCont) => ideaCont.contestId === cont.id)
-        );
-        const isExpertCategory = user?.categories.find(
-          (c) => c.id === params.row.categoryId && params.row.ideaToContest && params.row.ideaToContest?.length <= 0
-        );
-        if (isExpertCategory || isExpertContest || user?.role?.name === RoleName.ADMIN) {
-          return [
-            <GridActionsCellItem
-              showInMenu
-              key={'evaluate'}
-              label={t('grid.evaluate')}
-              onClick={() => {
-                evaluateIdea(params.row.id);
-              }}
-            />,
-            <GridActionsCellItem
-              showInMenu
-              key={'anotherAction'}
-              label={t('grid.ideasSimilares')}
-              onClick={() => {
-                ManagerIdea(params.row.id);
-              }}
-            />
-          ];
-        } else {
-          return [
-            <GridActionsCellItem
-              showInMenu
-              key={'anotherAction'}
-              label={t('grid.ideasSimilares')}
-              onClick={() => {
-                ManagerIdea(params.row.id);
-              }}
-            />
-          ];
-        }
+        return [
+          <GridActionsCellItem
+            showInMenu
+            key={'evaluate'}
+            label={t('grid.evaluate')}
+            onClick={() => {
+              evaluateIdea(params.row.id);
+            }}
+          />,
+          <GridActionsCellItem
+            showInMenu
+            key={'anotherAction'}
+            label={t('grid.ideasSimilares')}
+            onClick={() => {
+              ManagerIdea(params.row.id);
+            }}
+          />
+        ];
       }
     }
   ];
@@ -491,20 +519,26 @@ const AdminExpertArea = ({
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
-          rows={stateIdeas ?? []}
-          loading={evaluations.isLoading || isLoadingUser}
+          rows={data?.ideas as ideaExpertArea[] ?? []}
+          loading={isLoading}
           columns={columns}
           initialState={initialState}
           pagination
+          paginationModel={paginationModel}
+          onPaginationModelChange={setPaginationModel}
+          rowCount={data?.totalIdeas ?? 0}
+          paginationMode="server"
           checkboxSelection
           componentsProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: CustomToolbar }}
+          filterModel={filterModel as GridFilterModel}
+          onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />
       </div>
-      {open && <RevisionModal open={open} setting={setting} evaluatingIdea={evaluatingIdea} setOpen={setOpen} updateIdea={updateIdea} />}
-      {openManger && <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} updateIdea={updateIdea} />}
+      {open && <RevisionModal open={open} setting={setting} evaluatingIdea={evaluatingIdea} setOpen={setOpen} />}
+      {openManger && <ManageSilimarIdea open={openManger} evaluatingIdea={managerIdea} setOpen={setOpenManager} />}
     </>
   );
 };
@@ -522,7 +556,7 @@ AdminExpertArea.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminExpertArea.messages);
   const userSession = await getServerAuthSession(context);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const expertAreaDisabled = setting?.features_activation.expert_area_disabled === 'true';
 
@@ -551,7 +585,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     where: {
       active: true
     },
-    include: {
+    select: {
+      id: true,
       contestInfo: {
         include: {
           language: true
@@ -562,21 +597,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const userExtraFields = await prisma.userExtraField.findMany();
 
-  const userMe = await prisma.user.findUniqueOrThrow({
-    where: {
-      id: userSession?.user.id
-    },
-    include: {
-      categories: true,
-      contests: true
-    }
-  });
-
   const room = await prisma.room.findMany({
     where: {
       active: true
     },
-    include: {
+    select: {
+      id: true,
       roomInfo: {
         include: {
           language: true
@@ -585,150 +611,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const ideas = await prisma.idea.findMany({
-    where: {
-      active: true,
-      state: 'PUBLISHED'
-    },
-    orderBy: {
-      createdAt: 'desc'
-    },
-    include: {
-      lifeCycleHistoric: true,
-      createdBy: {
-        include: {
-          valueExtraFields: true
-        }
-      },
-      tag: true,
-      comments: {
-        where: {
-          active: true,
-          type: 'IDEA',
-          isContribution: true
-        }
-      },
-      Room: {
-        include: {
-          roomInfo: {
-            include: {
-              language: true
-            }
-          }
-        }
-      },
-      status: true,
-      ideaToContest: {
-        include: {
-          contest: {
-            include: {
-              contestInfo: {
-                include: {
-                  language: true
-                }
-              }
-            }
-          }
-        }
-      },
-      category: true,
-      revisions: {
-        include: {
-          expertField: {
-            include: {
-              questions: {
-                include: {
-                  form: true
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  });
-
-  const formatIdeas = ideas.map((idea) => {
-    return {
-      ...idea,
-      createdBy: {
-        ...idea.createdBy,
-        valueExtraFields: idea.createdBy.valueExtraFields.map((valueExtra) => ({
-          ...valueExtra,
-          createdAt: valueExtra.createdAt.getTime(),
-          updatedAt: valueExtra.updatedAt.getTime()
-        })),
-        createdAt: idea.createdAt.getTime(),
-        updatedAt: idea.updatedAt.getTime(),
-        emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
-        passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null
-      },
-      tag: idea.tag
-        ? {
-            ...idea.tag,
-            createdAt: idea.tag.createdAt.getTime(),
-            updatedAt: idea.tag.updatedAt?.getTime()
-          }
-        : null,
-      comments: idea.comments.map((comm) => ({
-        ...comm,
-        createdAt: comm.createdAt.getTime()
-      })),
-      lifeCycleHistoric: idea.lifeCycleHistoric.map((cycleH) => ({
-        ...cycleH,
-        createdAt: cycleH.createdAt.getTime()
-      })),
-      Room: {
-        ...idea.Room,
-        createdAt: idea.Room?.createdAt.getTime() ?? null
-      },
-      ideaToContest: idea.ideaToContest.map((toContest) => ({
-        ...toContest,
-        contest: {
-          ...toContest.contest,
-          deliberationDate: toContest.contest.deliberationDate?.getTime() ?? null,
-          endDate: toContest.contest.endDate.getTime(),
-          startDate: toContest.contest.startDate.getTime(),
-          voteDate: toContest.contest.voteDate?.getDate() ?? null
-        }
-      })),
-      category: {
-        ...idea.category,
-        createdAt: idea.category.createdAt.getTime()
-      },
-      createdAt: idea.createdAt.getTime(),
-      updatedAt: idea.updatedAt.getTime(),
-      revisions: idea.revisions.map((r) => ({ ...r, createdAt: r.createdAt.getTime() }))
-    };
-  });
-
-  const filterIdeas = formatIdeas.filter(
-    (i) =>
-      (userMe?.categories.some((cat) => cat.id === i.categoryId) && i.ideaToContest.length <= 0) ||
-      userMe?.contests.some((con) => i.ideaToContest?.some((ideaC) => ideaC.contestId === con.id))
-  );
-
   return {
     props: {
       messages,
       setting,
-      ideas: userSession?.user.role?.name === RoleName.EXPERT ? filterIdeas : formatIdeas,
       categories: categories.map((cat) => ({
         ...cat,
         createdAt: cat.createdAt.getTime()
       })),
       status,
-      contest: contest.map((cont) => ({
-        ...cont,
-        deliberationDate: cont.deliberationDate?.getTime() ?? null,
-        endDate: cont.endDate.getTime(),
-        startDate: cont.startDate.getTime(),
-        voteDate: cont.voteDate?.getTime() ?? null
-      })),
-      room: room.map((r) => ({
-        ...r,
-        createdAt: r.createdAt.getTime()
-      })),
+      contest,
+      room,
       userExtraFields: userExtraFields.map((extra) => ({
         ...extra,
         updatedAt: extra.updatedAt.getTime(),

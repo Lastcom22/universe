@@ -56,15 +56,15 @@ const ViewBag = ({ bag, getLanguageId }: { bag: bagView } & WithLanguageProps) =
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('comments')}</TableCell>
-                  <TableCell align="left">{bag.blockComments ? <CheckIcon /> : <CloseIcon />}</TableCell>
+                  <TableCell align="left">{bag.blockComments ? <CloseIcon /> : <CheckIcon />}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('edit')}</TableCell>
-                  <TableCell align="left">{bag.blockEdit ? <CheckIcon /> : <CloseIcon />}</TableCell>
+                  <TableCell align="left">{bag.blockEdit ?  <CloseIcon /> : <CheckIcon />}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('votes')}</TableCell>
-                  <TableCell align="left">{bag.blockVotes ? <CheckIcon /> : <CloseIcon />}</TableCell>
+                  <TableCell align="left">{bag.blockVotes ? <CloseIcon /> : <CheckIcon />}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('visible')}</TableCell>
@@ -72,7 +72,7 @@ const ViewBag = ({ bag, getLanguageId }: { bag: bagView } & WithLanguageProps) =
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('searchSimilar')}</TableCell>
-                  <TableCell align="left">{bag.hideIdeasInSearchSimilar ? <CheckIcon /> : <CloseIcon />}</TableCell>
+                  <TableCell align="left">{bag.hideIdeasInSearchSimilar ? <CloseIcon /> : <CheckIcon />}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('createArt')}</TableCell>

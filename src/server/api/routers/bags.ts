@@ -1,8 +1,8 @@
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const bagsRouter = createTRPCRouter({
-  getAll: protectedProcedure.query(({ ctx }) => {
+  getAll: protectedProcedureAdmin.query(({ ctx }) => {
     return ctx.prisma.bag.findMany({
       where: {
         active: true
@@ -26,7 +26,7 @@ export const bagsRouter = createTRPCRouter({
       }
     });
   }),
-  getAnalitics: protectedProcedure
+  getAnalitics: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -80,7 +80,7 @@ export const bagsRouter = createTRPCRouter({
         }
       });
     }),
-  getAllAnalyticsActive: protectedProcedure
+  getAllAnalyticsActive: protectedProcedureAdmin
     .input(
       z
         .object({
@@ -113,7 +113,7 @@ export const bagsRouter = createTRPCRouter({
         }
       });
     }),
-  create: protectedProcedure
+  create: protectedProcedureAdmin
     .input(
       z.object({
         ideavisible: z.boolean().optional(),
@@ -152,7 +152,7 @@ export const bagsRouter = createTRPCRouter({
         data: info
       });
     }),
-  update: protectedProcedure
+  update: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -201,7 +201,7 @@ export const bagsRouter = createTRPCRouter({
         }
       });
     }),
-  actionMass: protectedProcedure
+  actionMass: protectedProcedureAdmin
     .input(
       z.object({
         idBag: z.string(),
@@ -225,7 +225,7 @@ export const bagsRouter = createTRPCRouter({
         });
       });
     }),
-  delete: protectedProcedure
+  delete: protectedProcedureAdmin
     .input(z.string())
     .mutation(({ ctx, input }) => ctx.prisma.bag.update({ where: { id: input }, data: { active: false } }))
 });

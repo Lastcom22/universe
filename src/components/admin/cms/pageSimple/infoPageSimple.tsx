@@ -2,9 +2,9 @@ import { useTranslations } from 'next-intl';
 import { TextareaAutosize, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { type Language } from '@prisma/client';
 import CodeIcon from '@mui/icons-material/Code';
-import parse from 'html-react-parser';
 import InputText from '@/components/ui-component/InputText';
 import React, { useState } from 'react';
+import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 export type IdeaLanguageInputInfo = {
   languageId: string;
@@ -61,7 +61,7 @@ const PageSimpleInfo = ({
             }}
           />
         )}
-        {viewing !== 'code' && <div className='quill-content'> {parse(languageInfo?.info.description ?? '')}</div>}
+        {viewing !== 'code' && <div className='quill-content'> {ParceHtmlDOMPurify(languageInfo?.info.description ?? '')}</div>}
       </div>
     </div>
   );

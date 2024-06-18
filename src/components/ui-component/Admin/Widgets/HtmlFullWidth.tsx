@@ -4,8 +4,8 @@ import { Tab, Tabs, TextareaAutosize, ToggleButton, ToggleButtonGroup } from '@m
 import type { Language } from '@prisma/client';
 import React, { useEffect, useState } from 'react';
 import CodeIcon from '@mui/icons-material/Code';
-import parse from 'html-react-parser';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
+import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 export type HTMLContent = {
   [key: string]: string
@@ -53,7 +53,7 @@ const HtmlFullWidthWidget = ({ content, langs, updateFn }: { content: HTMLConten
                   }}
                 />
               )}
-              {viewing !== 'code' && <div className='quill-content'> {parse(getDataForLan(data, lan))} </div>}
+              {viewing !== 'code' && <div className='quill-content'> {ParceHtmlDOMPurify(getDataForLan(data, lan))} </div>}
             </div>
           </TabPanel>
         );

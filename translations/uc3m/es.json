@@ -743,7 +743,10 @@
     "IdeaComponent": {
       "translations": "Ver Traducción",
       "vote": "Votar idea",
-      "voted": "Idea votada"
+      "voted": "Idea votada",
+      "allowedAUTOVOTES": "No están permitidos los auto votos.",
+      "bagVote": "No puedes votar, ya que pertenece a un saco que no permite votos.",
+      "errorvotedcontest": "No puedes votar, ya que actualmente el Reto no está en la etapa de votación."
     },
     "Analytics": {
       "Header": {
@@ -1017,6 +1020,11 @@
       "edit": "Editar",
       "stateEdit": "Esta idea no puede ser editada en este momento debido a su estado.",
       "stateVote": "Esta idea no puede ser votada en este momento debido a su estado.",
+      "errorEditBag": "No puedes editar en este momento, debido a que se encuentra en un saco que no permite la edición.",
+      "errorEditContest": "No puedes editar en este momento, debido a que se encuentra en una etapa del Reto que no permite la edición",
+      "allowedAUTOVOTES": "No están permitidos los auto votos.",
+      "bagVote": "No puedes votar, ya que pertenece a un saco que no permite votos.",
+      "errorvotedcontest": "No puedes votar, ya que actualmente el Reto no está en la etapa de votación.",
       "titleViewSimilarIdea": "Ideas relacionadas",
       "ideaDuplicate": "Esta idea ha sido marcada como duplicada de",
       "mainIdea": "Esta idea tiene varias duplicadas",

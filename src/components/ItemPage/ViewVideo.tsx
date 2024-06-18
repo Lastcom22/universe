@@ -8,16 +8,18 @@ import parse from 'html-react-parser';
 import type { Language, PageCollectionItemAttachment, PageItemCollectionToTranslation, PagesCollectionItems } from '@prisma/client';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
 
-const ViewVideoItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
+const ViewVideoItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const timestamp = CollectionItem?.createdAt ?? '';
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
+  const langUser = useUserLanguage();
 
   const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
 
@@ -36,7 +38,7 @@ const ViewVideoItem = ({ repositoryItem: CollectionItem, t, getLanguageId }: { r
           </div>
         </div>
         <div className="flex justify-end">
-          <div className="rounded-lg bg-green-600 p-1 text-sm text-neutral-50">{FormatRelativeDate(isoString ?? '', t)}</div>
+          <div className="rounded-lg bg-green-600 p-1 text-sm text-neutral-50">{FormatRelativeDate(isoString ?? '', langUser[1] === 'EN')}</div>
         </div>
         <div className="mx-auto p-8 text-center quill-content">{parse(info?.body ?? '')}</div>
       </div>

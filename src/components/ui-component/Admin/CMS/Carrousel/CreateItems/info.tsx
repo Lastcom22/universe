@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl';
 import { type Language } from '@prisma/client';
 import InputText from '@/components/ui-component/InputText';
-import parse from 'html-react-parser';
 import CodeIcon from '@mui/icons-material/Code';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 import { TextareaAutosize, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useState } from 'react';
+import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 export type IdeaLanguageInputInfo = {
   languageId: string;
@@ -68,7 +68,7 @@ const AddItemInfo = ({
                   }}
                 />
               )}
-              {viewing !== 'code' && <div className='quill-content'>{parse(languageInfo?.info.description ?? '')}</div> }
+              {viewing !== 'code' && <div className='quill-content'>{ParceHtmlDOMPurify(languageInfo?.info.description ?? '')}</div> }
             </div>
         </>
       ) : (

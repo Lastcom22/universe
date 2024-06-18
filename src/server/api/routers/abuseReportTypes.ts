@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 
 export const abuseReportTypeRouter = createTRPCRouter({
   getAll: protectedProcedure.query(({ ctx }) => {
@@ -32,7 +32,7 @@ export const abuseReportTypeRouter = createTRPCRouter({
     });
   }),
 
-  create: protectedProcedure
+  create: protectedProcedureAdmin
     .input(
       z.object({
         typeName: z.string(),
@@ -69,7 +69,7 @@ export const abuseReportTypeRouter = createTRPCRouter({
       });
     }),
 
-  Update: protectedProcedure
+  Update: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -109,7 +109,7 @@ export const abuseReportTypeRouter = createTRPCRouter({
       });
     }),
 
-  delete: protectedProcedure.input(z.string()).mutation(({ ctx, input }) => {
+  delete: protectedProcedureAdmin.input(z.string()).mutation(({ ctx, input }) => {
     return ctx.prisma.abuseReportType.update({
       where: { id: input },
       data: {

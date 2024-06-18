@@ -15,7 +15,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['Contest', 'Unauthorized', ...Layout.messages];
+Page.messages = ['Contest', 'Pagination', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 

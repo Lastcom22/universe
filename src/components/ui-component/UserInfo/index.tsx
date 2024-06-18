@@ -1,7 +1,6 @@
 import { faGear, faUserPlus, faUserMinus } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import NameWithInitial from '../NameWithInitial';
-import type { User, UserDetails } from '@prisma/client';
 import ButtonCircle from '../ButtonCircle';
 import ButtonCircleFollower from '../ButtonCircle/ButtonFollower';
 import { useRouter } from 'next/router';
@@ -14,19 +13,10 @@ import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
+import { type UserView } from '@/pages/users/[id]/view';
 
 interface UserInfoProps {
-  user: User & {
-    details: UserDetails;
-    followers?: {
-      follower: User & {
-        _count: {
-          ideas: number;
-        };
-        details: UserDetails | null;
-      };
-    }[];
-  };
+  user: UserView;
   settings: EdgeConfig;
 }
 
@@ -40,9 +30,7 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
 
   const { data: session } = useSession();
 
-  const following = user.followers?.map((followerData) => followerData.follower);
-
-  const [isFollow, setIsFollow] = useState(following?.some((follower) => follower.id === session?.user.id)) ?? false;
+  const [isFollow, setIsFollow] = useState(user.isFollowing) ?? false;
 
   const isUser = user.id === session?.user.id;
 
@@ -51,11 +39,9 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
   const saveFn = api.follows.create.useMutation();
   const deleteFollow = api.follows.delete.useMutation();
   const doSave = () => {
-    const followerId = session?.user.id ?? '';
     const followingId = user.id;
     saveFn
       .mutateAsync({
-        followerId,
         followingId
       })
       .then(() => {
@@ -67,11 +53,9 @@ const UserInfo = ({ user, settings }: UserInfoProps) => {
   };
 
   const deleteFOllow = () => {
-    const followerId = session?.user.id ?? '';
     const followingId = user.id;
     deleteFollow
       .mutateAsync({
-        followerId,
         followingId
       })
       .then(() => {

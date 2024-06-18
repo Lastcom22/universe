@@ -27,12 +27,10 @@ interface ExtraFields {
 
 const GeneralTab = ({
   idea,
-  updateIdea,
   refetchIdea,
   sendNotifications
 }: {
   idea: FullIdea;
-  updateIdea: (idea: FullIdea) => void;
   refetchIdea: () => Promise<void>;
 } & WithNotificationProps) => {
   const t = useTranslations('AdminExpertArea');
@@ -132,13 +130,6 @@ const GeneralTab = ({
         })
       })
       .then(() => {
-        updateIdea({
-          ...idea,
-          statusId: lifeCycle,
-          status: lifeCycleData!.find((lcd) => lcd.id === lifeCycle)!,
-          categoryId: category,
-          category: categoryData!.find((ct) => ct.id === category)!
-        });
         sendNotifications();
         return refetchIdea();
       })

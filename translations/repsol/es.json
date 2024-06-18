@@ -747,7 +747,10 @@
     "IdeaComponent": {
       "translations": "Ver Traducción",
       "vote": "Votar aportación",
-      "voted": "Aportación votada"
+      "voted": "Aportación votada",
+      "allowedAUTOVOTES": "No están permitidos los auto votos.",
+      "bagVote": "No puedes votar, ya que pertenece a un saco que no permite votos.",
+      "errorvotedcontest": "No puedes votar, ya que actualmente el reto no está en la etapa de votación."
     },
     "Analytics": {
       "Header": {
@@ -1015,6 +1018,11 @@
       "manage": "Gestionar",
       "share": "Compartir",
       "vote": "Votar aportación",
+      "errorEditBag": "No puedes editar en este momento, debido a que se encuentra en un saco que no permite la edición.",
+      "errorEditContest": "No puedes editar en este momento, debido a que se encuentra en una etapa del Reto que no permite la edición",
+      "allowedAUTOVOTES": "No están permitidos los auto votos.",
+      "bagVote": "No puedes votar, ya que pertenece a un saco que no permite votos.",
+      "errorvotedcontest": "No puedes votar, ya que actualmente el reto no está en la etapa de votación.",
       "favorite": "Marcar como favorita",
       "UnMarkFavorite": "Desmarcar como favorita",
       "edit": "Editar",

@@ -9,6 +9,7 @@ import { getServerAuthSession } from '@/server/auth';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import AuthorizedToEdit from '@/utils/IdeasActions/AuthorizedToEdit';
 function Page({ idea, setting }: { idea: IdeaView; setting: EdgeConfig }) {
   return <UpdateIdea idea={idea} fromContribution={false} setting={setting} />;
 }
@@ -32,12 +33,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       authors: true,
       createdBy: true,
-      bag: {
-        select: {
-          id: true,
-          blockEdit: true
-        }
-      },
+      bag: true,
       category: true,
       status: true,
       comments: true,
@@ -66,11 +62,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
-  const accessAllowed = ideaDb.authors.some((aut) => aut.id === userSession?.user.id);
-  const statusEdit = ideaDb.status.edit;
-  const bagEdit = ideaDb.bag?.blockEdit;
+  const EditIdea = AuthorizedToEdit({idea: ideaDb, user: {id: userSession?.user.id ?? null} })
 
-  if(!accessAllowed || !statusEdit || bagEdit){
+  if(!EditIdea.Authorized){
     return {
       redirect: {
         permanent: false,
@@ -78,6 +72,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
+
+
 
   return {
     props: {
@@ -93,6 +89,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         updatedAt: ideaDb.createdAt.getTime(),
         createdBy: {
           ...ideaDb.createdBy,
+          password: null,
+          salt: null,
           createdAt: ideaDb.createdBy.createdAt.getTime(),
           updatedAt: ideaDb.createdBy.updatedAt.getTime(),
           emailVerified: ideaDb.createdBy.emailVerified?.getTime() ?? null,
@@ -111,6 +109,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         authors: ideaDb.authors.map((x) => {
           return {
             ...x,
+            password: null,
+            salt: null,
             createdAt: x.createdAt.getTime(),
             updatedAt: x.updatedAt.getTime(),
             emailVerified: x.emailVerified?.getTime() ?? null,

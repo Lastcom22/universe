@@ -1,8 +1,8 @@
-import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const categoryRouter = createTRPCRouter({
-  getAll: publicProcedure
+  getAll: protectedProcedure
     .input(
       z
         .object({
@@ -62,7 +62,7 @@ export const categoryRouter = createTRPCRouter({
         return resultD;
       }
     }),
-  getAnalyticsActive: protectedProcedure
+  getAnalyticsActive: protectedProcedureAdmin
     .input(
       z
         .object({

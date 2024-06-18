@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { StatusItemReport, TypeItemReport } from '@prisma/client';
 
 export const abuseReportRouter = createTRPCRouter({
@@ -70,7 +70,7 @@ export const abuseReportRouter = createTRPCRouter({
         });
       }
     }),
-  manager: protectedProcedure
+  manager: protectedProcedureAdmin
     .input(z.object({ id: z.string(), status: z.enum([StatusItemReport.DELETE, StatusItemReport.IGNORED]) }))
     .mutation(async ({ ctx, input }) => {
       return ctx.prisma.abuseReport.update({
