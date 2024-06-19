@@ -26,24 +26,25 @@ export interface WidgetType {
   position: number;
   widgetId: string;
   pageId: string;
+  id: string;
 }
 
  const instanciateWidget = (widget: WidgetType, settings: EdgeConfig, config: { getLanguageId: () => string }) => {
   const widgets = new Map<string, ReactElement>([
-    ['lastIdeas', <LastIdeas key={`lastIdeas-${widget.widgetId}`} widget={widget} settings={settings}  />],
-    ['slideVideo', <SlideVideo key={`slideVideo-${widget.widgetId}`} widget={widget} />],
-    ['HTML', <HTMLWidget key={`HTMLWidget-${widget.widgetId}`} widget={widget} />],
-    ['htmlfullwidth', <HtmlFullWidthWidget key={`HTMLWidgetFullWidth-${widget.widgetId}`} widget={widget} />],
-    ['Contadores', <Counter key={`ContadoresWidget-${widget.widgetId}`} />],
-    ['Ranking', <RankingWidget key={`RankingWidget-${widget.widgetId}`} widget={widget} settings={settings} />],
-    ['Carrousel', <Carrousel key={`RankingWidget-${widget.widgetId}`} widget={widget}/>],
-    ['ideaimplantada', <IdeaImplantadaWidget key={`IdeaImplantadaWidget-${widget.widgetId}`} settings={settings} />],
+    ['lastIdeas', <LastIdeas key={`lastIdeas-${widget.id}`} widget={widget} settings={settings}  />],
+    ['slideVideo', <SlideVideo key={`slideVideo-${widget.id}`} widget={widget} />],
+    ['HTML', <HTMLWidget key={`HTMLWidget-${widget.id}`} widget={widget} />],
+    ['htmlfullwidth', <HtmlFullWidthWidget key={`HTMLWidgetFullWidth-${widget.id}`} widget={widget} />],
+    ['Contadores', <Counter key={`ContadoresWidget-${widget.id}`} />],
+    ['Ranking', <RankingWidget key={`RankingWidget-${widget.id}`} widget={widget} settings={settings} />],
+    ['Carrousel', <Carrousel key={`RankingWidget-${widget.id}`} widget={widget}/>],
+    ['ideaimplantada', <IdeaImplantadaWidget key={`IdeaImplantadaWidget-${widget.id}`} settings={settings} />],
     [
       'contests',
-      <Contest key={`contests-${widget.widgetId}`} widget={widget as WidgetType & { content: ContestContent }} config={config} />
+      <Contest key={`contests-${widget.id}`} widget={widget as WidgetType & { content: ContestContent }} config={config} />
     ],
-    ['cards', <CardWidget key={`RankingWidget-${widget.widgetId}`} widget={widget}/>],
-    ['spotlight', <FeaturedIdeas key={`featured-${widget.widgetId}`} widget={widget as WidgetType & { content: FeaturedContent }} setting={settings} />]
+    ['cards', <CardWidget key={`RankingWidget-${widget.id}`} widget={widget}/>],
+    ['spotlight', <FeaturedIdeas key={`featured-${widget.id}`} widget={widget as WidgetType & { content: FeaturedContent }} setting={settings} />]
   ]);
 
   return widgets.get(widget.type) ?? null;
@@ -65,7 +66,8 @@ function Widgets({ getLanguageId, slug, settings }: { getLanguageId: () => strin
             type: w.widget.label ?? '',
             position: w.position,
             widgetId: w.widgetId,
-            pageId: w.pageId
+            pageId: w.pageId,
+            id: w.id
           }))
           .sort((a, b) => a.position - b.position)
       );
@@ -73,7 +75,7 @@ function Widgets({ getLanguageId, slug, settings }: { getLanguageId: () => strin
   }, [data]);
 
   if (isLoading) return <Loader />;
-  return <div className={`${slug === undefined ? 'my-36': ''} mx-auto w-full max-w-6xl sm:p-2 md:p-4 lg:p-0`}>{widgetEntries.map((widget) => instanciateWidget(widget, settings, { getLanguageId }))}</div>;
+  return <div className={`${slug === undefined ? 'my-36': ''} mx-auto w-full sm:p-2 md:p-4 lg:p-0`}>{widgetEntries.map((widget) => instanciateWidget(widget, settings, { getLanguageId }))}</div>;
 }
 
 export default withLanguage(Widgets);

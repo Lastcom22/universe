@@ -299,27 +299,28 @@ export const pageRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        widgetId: z.string(),
         content: z.any().optional(),
         position: z.number().optional()
       })
     )
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.pageToWidget.update({
+    .mutation(async ({ ctx, input }) => {
+      const result = await ctx.prisma.pageToWidget.update({
         data: {
           ...(input.hasOwnProperty('content') ? { content: input.content } : {}),
           ...(input.hasOwnProperty('position') ? { position: input.position } : {})
         },
         where: {
-          pageId_widgetId: {
-            pageId: input.id,
-            widgetId: input.widgetId
-          }
+          id: input.id
+        },
+        include: {
+          widget: true
         }
       });
+
+      return result;
     }),
-  deleteWidGet: protectedProcedure.input(z.object({ id: z.string(), widgetId: z.string() })).mutation(({ ctx, input }) => {
-    return ctx.prisma.pageToWidget.delete({ where: { pageId_widgetId: { pageId: input.id, widgetId: input.widgetId } } });
+  deleteWidGet: protectedProcedure.input(z.object({ id: z.string() })).mutation(({ ctx, input }) => {
+    return ctx.prisma.pageToWidget.delete({ where: { id: input.id } });
   }),
   update: protectedProcedure
     .input(
@@ -331,6 +332,7 @@ export const pageRouter = createTRPCRouter({
         widgets: z
           .object({
             id: z.string(),
+            PageToWidgetId: z.string(),
             content: z.any().optional()
           })
           .optional(),
@@ -342,17 +344,9 @@ export const pageRouter = createTRPCRouter({
         ? input.action === 'ADD'
           ? {
               widgets: {
-                connectOrCreate: {
-                  where: {
-                    pageId_widgetId: {
-                      pageId: input.id,
-                      widgetId: input.widgets?.id
-                    }
-                  },
-                  create: {
-                    widgetId: input.widgets?.id,
-                    content: {}
-                  }
+                create: {
+                  widgetId: input.widgets?.id,
+                  content: {}
                 }
               }
             }
@@ -360,14 +354,11 @@ export const pageRouter = createTRPCRouter({
         : {};
 
       const widgetUpdate =
-        input.widgets && input.widgets.id
+        input.widgets && input.widgets.PageToWidgetId
           ? [
               ctx.prisma.pageToWidget.update({
                 where: {
-                  pageId_widgetId: {
-                    pageId: input.id,
-                    widgetId: input.widgets.id
-                  }
+                  id: input.widgets.PageToWidgetId
                 },
                 data: {
                   content: input.widgets.content
@@ -699,32 +690,31 @@ export const pageRouter = createTRPCRouter({
       return ctx.prisma.pageRepositoryItem.create({ data: Item, include: { translations: true, attachments: true } });
     }),
 
-    getCountersWitgets: publicProcedure.query(({ctx})=> {
-      return ctx.prisma.$transaction([
-        ctx.prisma.idea.count({
-          where: {
-            state: 'PUBLISHED',
-            active: true
-          }
-        }),
-        ctx.prisma.contest.count({
-          where: {
-            active: true
-          }
-        }),
-        ctx.prisma.user.count({
-          where: {
-            ideas: {
-              some: {
-                active: true,
-                state: 'PUBLISHED'
-              }
+  getCountersWitgets: publicProcedure.query(({ ctx }) => {
+    return ctx.prisma.$transaction([
+      ctx.prisma.idea.count({
+        where: {
+          state: 'PUBLISHED',
+          active: true
+        }
+      }),
+      ctx.prisma.contest.count({
+        where: {
+          active: true
+        }
+      }),
+      ctx.prisma.user.count({
+        where: {
+          ideas: {
+            some: {
+              active: true,
+              state: 'PUBLISHED'
             }
           }
-        })
-      ])
-    }),
-
+        }
+      })
+    ]);
+  }),
 
   getAllItem: protectedProcedure
     .input(

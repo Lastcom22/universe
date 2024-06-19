@@ -24,7 +24,7 @@ const LastIdeas = ({settings}: {settings: EdgeConfig; widget: { type: string; co
     void router.push(`/ideas/`);
   };
   return (
-    <>
+    <div className='sm:px-12 '>
       <h2 className="mb-9 mt-3 border-b pb-5 max-sm:p-3">{t('last_ideas_header')}</h2>
       <div className="grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0">
         {data[0].map((idea) => {
@@ -36,7 +36,7 @@ const LastIdeas = ({settings}: {settings: EdgeConfig; widget: { type: string; co
           <Button iconRight={faArrowRight as IconProp} classButton="justify-end" label={t('seeIdeas')} onClick={handelClick} />{' '}
         </div>
       )}
-    </>
+    </div>
   );
 };
 
