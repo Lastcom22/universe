@@ -31,15 +31,13 @@ import { type EdgeConfig } from '@/types/edge_config';
 
 
 const EditPage = ({
-  id,
   setting,
-  widgetId,
+  pageToWidget,
   widget,
   langs
 }: {
-  id: string;
   setting: EdgeConfig;
-  widgetId: string;
+  pageToWidget: string;
   widget: PageToWidget & { widget: Widget };
   langs: Language[];
 }) => {
@@ -69,11 +67,9 @@ const EditPage = ({
     setData(content);
   };
   const doUpdate = () => {
-    console.log(data);
     update
       .mutateAsync({
-        id: id,
-        widgetId: widgetId,
+        id: pageToWidget,
         content: data
       })
       .then(() => {
@@ -129,6 +125,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       widgets: {
+        where: {
+          id: widgetId as string
+        },
         include: {
           widget: true
         }
@@ -146,10 +145,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       setting,
-      id,
-      widgetId,
       langs,
-      widget: page.widgets.find((w) => w.widgetId === widgetId) ?? { content: '' }
+      widget: page.widgets.find((w) => w.id === widgetId) ?? { content: '' },
+      pageToWidget: page.widgets.find((w) => w.id === widgetId)?.id ?? ''
     }
   };
 }

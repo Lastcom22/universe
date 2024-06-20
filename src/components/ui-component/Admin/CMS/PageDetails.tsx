@@ -33,8 +33,9 @@ const PageDetails = ({
   const update = api.pages.update.useMutation();
   const [type, setType] = useState(page.type);
   const [path, setPath] = useState(page.path);
-  const [widget, setWidget] = useState<{ widgetId: string; content: Prisma.JsonValue }>({
+  const [widget, setWidget] = useState<{ widgetId: string; content: Prisma.JsonValue; PageToWidgetId: string }>({
     widgetId: bodyWidget?.widgetId ?? '',
+    PageToWidgetId: bodyWidget?.id ?? '',
     content: bodyWidget?.content ?? {}
   });
 
@@ -67,7 +68,7 @@ const PageDetails = ({
                 title,
                 path: path ?? undefined,
                 type: 'PAGE',
-                widgets: { id: widget.widgetId, content: widget?.content },
+                widgets: { id: widget.widgetId, PageToWidgetId: widget.PageToWidgetId, content: widget?.content },
                 action: 'UPD'
               })
               .then(() => router.reload())
@@ -104,7 +105,7 @@ const PageDetails = ({
           <HTMLWidget
             langs={languages}
             updateFn={(content) => {
-              setWidget({ widgetId: widget.widgetId, content: content });
+              setWidget({ widgetId: widget.widgetId, PageToWidgetId: widget.PageToWidgetId, content: content });
             }}
             content={widget?.content as unknown as HTMLContent}
           />

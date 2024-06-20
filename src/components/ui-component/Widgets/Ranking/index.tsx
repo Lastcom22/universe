@@ -24,11 +24,11 @@ const RankingWidget = ({ widget, settings }: { widget: { type: string; content: 
   const t = useTranslations('Home.ranking');
 
   return (
-    <>
+    <div className='sm:px-12 px-1'>
       <h3 className="mt-6 max-sm:mx-5">{t('SeccionRanking')}</h3>
       <Divider />
       <div className="my-10">{content.desc === 'manual' ? <CardManual settings={settings} /> : <CardForPoints settings={settings} />}</div>
-    </>
+    </div>
   );
 };
 
