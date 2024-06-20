@@ -140,8 +140,7 @@ const AddItem = ({
   const doUpdate = (newId: string) => {
     update
       .mutateAsync({
-        id: widget.pageId,
-        widgetId: widget.widgetId,
+        id: widget.id,
         content: { ids: [...ids, { id: newId }] }
       })
       .then(() => {

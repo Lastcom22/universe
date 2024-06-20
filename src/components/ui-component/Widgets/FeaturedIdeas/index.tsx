@@ -28,7 +28,7 @@ const FeaturedIdeas = ({ widget, setting }: { widget: WidgetType & { content: Fe
 
 
   return (
-    <div className="mb-10 max-sm:p-3">
+    <div className="mb-10 max-sm:p-3 px-14">
       <h2 className="mb-5 border-b pb-5">{t('featured_ideas_header')}</h2>
       <div className={`${total === 1 ? 'grid w-full grid-cols-1 gap-x-4 gap-y-12': 'grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0' }`}>
         {ideas.map((idea) => {

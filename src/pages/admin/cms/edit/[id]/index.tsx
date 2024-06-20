@@ -79,6 +79,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       PagesCollectionItems: {
+        orderBy: {
+          position: 'asc'
+        },
         where: {
           active: true
         },
@@ -88,11 +91,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       widgets: {
+        orderBy: {
+          position: 'asc'
+        },
         include: {
           widget: true
         }
       },
       repositoryItems: {
+        orderBy: {
+          position: 'asc'
+        },
         where:{
           active: true
         },

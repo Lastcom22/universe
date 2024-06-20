@@ -23,7 +23,7 @@ const IdeaImplantadaWidget = ({ settings }: { settings: EdgeConfig }) => {
   }
 
   return (
-    <div className="mb-6">
+    <div className="mb-6 sm:px-12">
       <h3 className="mt-6 max-sm:mx-2">{t('IdeaImplantada')}</h3>
       <Divider />
       <div className="grid w-full grid-cols-1 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0">

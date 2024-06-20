@@ -21,7 +21,8 @@ const CounterSection = () => {
   }
 
   return (
-    <section className={`${!isbpd ? 'bg-gray-200' : ''} mb-9 px-4 py-12 `}>
+    <div className='sm:px-12'>
+    <section className={`${!isbpd ? 'bg-gray-200' : ''} mb-9 px-6 py-12 `}>
       <div className="container mx-auto">
         <div className="-mx-4 flex flex-wrap justify-center">
           <div className="mb-4 w-full px-4 lg:mb-0 lg:w-1/3">
@@ -48,6 +49,7 @@ const CounterSection = () => {
         </div>
       </div>
     </section>
+    </div>
   );
 };
 

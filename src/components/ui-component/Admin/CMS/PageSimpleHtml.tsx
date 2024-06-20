@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import TabPanel from '@/components/ui-component/TabPanel';
 import { Tab, Tabs } from '@mui/material';
 import type { Language, Page, PageToWidget, Widget, pageToLanguage } from '@prisma/client';
 import { useTranslations } from 'next-intl';
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type Repository } from './RepositoryPageEdit';
@@ -39,12 +40,11 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
 
   const [widgetId, setWidgetId] = useState<string>('-1');
 
-  const removeWidget = (widgetId: string) => () => {
-    if (widgetId !== '-1') {
+  const removeWidget = (widgetToPageId: string) => () => {
+    if (widgetToPageId !== '-1') {
       deleteWidget
         .mutateAsync({
-          id,
-          widgetId: widgetId
+          id: widgetToPageId
         })
         .then(() => {
           router.reload();
@@ -62,7 +62,8 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
           id,
           type: 'SIMPLE',
           widgets: {
-            id: widgetId
+            id: widgetId,
+            PageToWidgetId: page.widgets.find((w)=> w.widgetId)?.id ?? ''
           },
           action: 'ADD'
         })
@@ -82,7 +83,7 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
     });
   };
 
-  const columns: GridColDef[] = [
+  const columns: GridColDef<WidgetType>[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
     {
       field: 'widget',
@@ -108,8 +109,8 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
       type: 'actions',
       headerName: 'Actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
+        <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.row.id}`)} />,
+        <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.row.id)} />
       ]
     }
   ];
@@ -119,7 +120,6 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
     setOpen(false);
   };
 
-  const formattedRows = useMemo(() => page.widgets.map((w) => ({ ...w, id: w.widgetId })), [page]);
   const info = page.pageInfo.find((x) => x.languageId === LanguageId) ?? page.pageInfo[0];
 
   return (
@@ -137,24 +137,26 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
             <DataGridPremium
               columns={columns}
               localeText={localeText}
-              rows={formattedRows}
+              rows={page.widgets ?? []}
               processRowUpdate={(newRow) => {
-                const castedRow = newRow as WidgetType & { id: string };
+                const castedRow = newRow ;
                 if (isNaN(castedRow.position)) {
-                  return;
+                  return castedRow;
                 }
-                updateWidget
+                return (
+                  updateWidget
                   .mutateAsync({
-                    id: castedRow.pageId,
-                    widgetId: castedRow.widgetId,
+                    id: castedRow.id,
                     position: castedRow.position
                   })
-                  .then(() => {
-                    router.reload();
+                  .then((data) => {
+                    return data
                   })
                   .catch((err) => {
                     console.error(err);
-                  });
+                    return castedRow;
+                  })
+                );
               }}
               onProcessRowUpdateError={(err) => {
                 console.log(err);
