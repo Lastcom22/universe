@@ -9,3 +9,15 @@
 	}
 
 }
+
+.hidden-content {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+	opacity: 0;
+  }
+  
+  .visible-content {
+	transition: max-height 0.3s ease-in, opacity 0.3s ease-in;
+	opacity: 1;
+  }

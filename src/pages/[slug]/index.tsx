@@ -66,6 +66,7 @@ const CmsPage = ({
   checkPermission
 }: { slug: string; page: FullPage; setting: EdgeConfig; bucketName: string } & WithPermissionProps) => {
   const isAllowed = checkPermission('create_page');
+  const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
 
   const handleOpenNewWindow = () => {
     const pageId = page.id ?? '';
@@ -79,7 +80,7 @@ const CmsPage = ({
     <div className="w-full" style={{ position: 'relative' }}>
       {isAllowed && (
         <div className="flex justify-end">
-          <div className="absolute sm:-mr-11 sm:-mt-4">
+          <div className="absolute sm:-mt-4 right-9">
             <IconButton
               className="h-9 w-9 rounded-full text-secondary shadow-lg hover:bg-secondary hover:text-white"
               aria-label="delete"
@@ -97,7 +98,7 @@ const CmsPage = ({
         {page.type === 'PAGE' && <Widgets slug={slug} settings={setting}/>}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} settings={setting}  />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName}  settings={setting}/>}
-        <div className="bg-white">{page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} settings={setting} />}</div>
+        <div className={`${isHackia ? '' : 'bg-white'}`}>{page.type === 'SIMPLE' && <ViewPageSimple isHackia={isHackia} page={page} slug={slug} settings={setting} />}</div>
       </div>
     </div>
   );
@@ -116,6 +117,7 @@ appPage.getLayout = function getLayout(page: ReactElement) {
    // Determine the layout variant based on the presence of a menu
   const variant = page.props.page.menu === false ? LAYOUT.pages : LAYOUT.pageWithMenu;
   const pageType = page.props.page.type as PageTypes;
+  const pageFullWidth = page.props.page.email as boolean;
 
   // Determine the guard based on the page type
   const guardMapping: Record<PageTypes, string> = {
@@ -128,7 +130,7 @@ appPage.getLayout = function getLayout(page: ReactElement) {
 
   const guard = guardMapping[pageType] || GUARDS.AUTH;
 
-  return <Layout variant={variant} guard={guard}>{page}</Layout>;
+  return <Layout variant={variant} fullWidth={pageFullWidth} guard={guard}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

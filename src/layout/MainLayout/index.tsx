@@ -88,12 +88,14 @@ const MainLayout = ({
   withMenu,
   settings,
   empty,
-  withCmsMenu
+  withCmsMenu,
+  fullWidth
 }: {
   children: ReactNode;
   settings: EdgeConfig;
   widgets?: boolean;
   withMenu?: boolean;
+  fullWidth?: boolean;
   withCmsMenu?: boolean;
   empty?: boolean;
 }) => {
@@ -147,8 +149,8 @@ const MainLayout = ({
         )}
         {!widgets && (
           <main className="bg-background flex min-h-screen flex-col items-center">
-            <div className="container flex max-w-6xl flex-col items-center justify-center gap-12 py-16 sm:mt-20">
-              <div className="mt-6 w-full p-4">
+            <div className={`container flex ${fullWidth ? '': 'max-w-6xl'} flex-col items-center justify-center gap-12 py-16 sm:mt-20`}>
+              <div className={`mt-6 w-full  ${fullWidth ? '': 'p-4'} `}>
                 <div>{children}</div>
               </div>
             </div>
