@@ -22,6 +22,7 @@ export interface Props {
   guard?: string;
   requiredUser?: boolean;
   namePage?: string;  
+  fullWidth?: boolean;
 }
 
 export const GUARDS = {

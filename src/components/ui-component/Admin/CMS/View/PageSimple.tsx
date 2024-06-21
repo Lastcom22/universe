@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-import React from 'react';
+import React, { useEffect } from 'react';
 import type {
   Language,
   Page,
@@ -24,13 +25,41 @@ export type FullPage = Page & {
   PagesCollectionItems: CollectionItemFull[];
 };
 
-const ViewPageSimple = ({ page, settings, slug, getLanguageId }: { page: FullPage; settings: EdgeConfig; slug: string } & WithLanguageProps) => {
+const ViewPageSimple = ({ page, settings, isHackia, slug, getLanguageId }: { page: FullPage; settings: EdgeConfig; slug: string; isHackia: boolean; } & WithLanguageProps) => {
   const languageId = getLanguageId();
+
+
+  useEffect(() => {
+    function toggleCollapse(event: Event) {
+      const button = event.target as HTMLElement;
+      const contentId = button.getAttribute('data-target');
+      if (contentId) {
+        const content = document.getElementById(contentId);
+        if (content) {
+          content.classList.toggle('hidden-content');
+          content.classList.toggle('visible-content');
+        }
+      }
+    }
+
+    // Agregar event listeners a los botones
+    const buttons = document.querySelectorAll('[data-toggle="collapse"]');
+    buttons.forEach((button) => {
+      button.addEventListener('click', toggleCollapse);
+    });
+
+    // Limpiar los event listeners cuando el componente se desmonta
+    return () => {
+      buttons.forEach((button) => {
+        button.removeEventListener('click', toggleCollapse);
+      });
+    };
+  }, []);
 
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
 
   return (
-    <div className="p-2 shadow-md">
+    <div className={`${isHackia ? '' : 'p-2 shadow-md'}`}>
       <div className="h-300 flex items-center justify-center">
         {page.image && (
           <div className="max-w-full">
