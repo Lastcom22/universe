@@ -2,37 +2,23 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-import { PrismaClient, Prisma } from '@prisma/client';
-import users from './seeds/data/hotusa/users.json';
+import { PrismaClient } from '@prisma/client';
+import departaments from './seeds/data/hackia/departamentes.json'
 
 const prisma = new PrismaClient();
-const BATCH_SIZE = 100; // Ajusta el tamaño del lote según sea necesario
 
 async function main() {
 
+  const departamentNames = departaments.map(departament => departament.name).join(', ');
 
-  const extrafieldValueFormatCode: Prisma.ValueExtraFieldCreateManyInput[] = users
-    .filter((u) => u.zip_code_id)
-    .map((u) => ({
-      userId: u.id.toString(),
-      value: u.zip_code_id.toString(),
-      userExtraFieldId: 'clxchrz0x0001lg0ck1dd5uzi',
-    }));
-
-  const allExtraFields = [
-    ...extrafieldValueFormatCode,
-  ];
-
-  for (let i = 0; i < allExtraFields.length; i += BATCH_SIZE) {
-    const batch = allExtraFields.slice(i, i + BATCH_SIZE);
-
-    await prisma.valueExtraField.createMany({
-      data: batch,
-      skipDuplicates: true,
-    });
-
-    console.log(`Processed batch ${i / BATCH_SIZE + 1}`);
-  }
+  const createOptionsExtraFieldDepartament = await prisma.userExtraField.update({
+    where: {
+      id: 'clxticba50000jy09xtms56y0',
+    },
+    data: {
+      options: departamentNames
+    }
+  })
 
   console.log('Data migration completed.');
 }

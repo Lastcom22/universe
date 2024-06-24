@@ -1,0 +1,232 @@
+[
+    {
+      "id": 1,
+      "country_id": 724,
+      "latitude": "40.4165",
+      "longitude": "-3.70256",
+      "created_at": "2022-12-14 15:42:39 UTC",
+      "updated_at": "2022-12-14 15:42:39 UTC",
+      "normalized": true,
+      "name": "Madrid"
+    },
+    {
+      "id": 2,
+      "country_id": 724,
+      "latitude": "40.32234",
+      "longitude": "-3.86496",
+      "created_at": "2023-01-30 11:17:14 UTC",
+      "updated_at": "2023-01-30 11:17:14 UTC",
+      "normalized": true,
+      "name": "Móstoles"
+    },
+    {
+      "id": 3,
+      "country_id": 724,
+      "latitude": "40.60092",
+      "longitude": "-3.70806",
+      "created_at": "2023-02-01 14:53:25 UTC",
+      "updated_at": "2023-02-01 14:53:25 UTC",
+      "normalized": true,
+      "name": "Tres Cantos"
+    },
+    {
+      "id": 4,
+      "country_id": 724,
+      "latitude": "38.68712",
+      "longitude": "-4.10734",
+      "created_at": "2023-02-08 06:34:41 UTC",
+      "updated_at": "2023-02-08 06:34:41 UTC",
+      "normalized": true,
+      "name": "Puertollano"
+    },
+    {
+      "id": 5,
+      "country_id": 724,
+      "latitude": "43.33333",
+      "longitude": "-3.1",
+      "created_at": "2023-02-15 15:41:50 UTC",
+      "updated_at": "2023-02-15 15:41:50 UTC",
+      "normalized": true,
+      "name": "San Julián de Muskiz"
+    },
+    {
+      "id": 6,
+      "country_id": 724,
+      "latitude": "41.18333",
+      "longitude": "1.21667",
+      "created_at": "2023-02-16 10:52:44 UTC",
+      "updated_at": "2023-02-16 10:52:44 UTC",
+      "normalized": true,
+      "name": "la Pobla de Mafumet"
+    },
+    {
+      "id": 7,
+      "country_id": 724,
+      "latitude": "39.46975",
+      "longitude": "-0.37739",
+      "created_at": "2023-02-18 07:03:27 UTC",
+      "updated_at": "2023-02-18 07:03:27 UTC",
+      "normalized": true,
+      "name": "Valencia"
+    },
+    {
+      "id": 8,
+      "country_id": 724,
+      "latitude": "43.37135",
+      "longitude": "-8.396",
+      "created_at": "2023-02-24 08:05:19 UTC",
+      "updated_at": "2023-02-24 08:05:19 UTC",
+      "normalized": true,
+      "name": "A Coruña"
+    },
+    {
+      "id": 9,
+      "country_id": 724,
+      "latitude": "42.43333",
+      "longitude": "-8.76667",
+      "created_at": "2023-02-28 01:05:05 UTC",
+      "updated_at": "2023-02-28 01:05:05 UTC",
+      "normalized": true,
+      "name": "Simes"
+    },
+    {
+      "id": 10,
+      "country_id": 724,
+      "latitude": "39.33635",
+      "longitude": "-5.84561",
+      "created_at": "2023-02-28 22:47:05 UTC",
+      "updated_at": "2023-02-28 22:47:05 UTC",
+      "normalized": true,
+      "name": "Santa Cruz de la Sierra"
+    },
+    {
+      "id": 11,
+      "country_id": 724,
+      "latitude": "37.60512",
+      "longitude": "-0.98623",
+      "created_at": "2023-03-01 06:43:07 UTC",
+      "updated_at": "2023-03-01 06:43:07 UTC",
+      "normalized": true,
+      "name": "Cartagena"
+    },
+    {
+      "id": 12,
+      "country_id": 724,
+      "latitude": "41.65518",
+      "longitude": "-4.72372",
+      "created_at": "2023-03-17 12:14:51 UTC",
+      "updated_at": "2023-03-17 12:14:51 UTC",
+      "normalized": true,
+      "name": "Valladolid"
+    },
+    {
+      "id": 13,
+      "country_id": 620,
+      "latitude": "38.71667",
+      "longitude": "-9.13333",
+      "created_at": "2023-03-24 11:45:39 UTC",
+      "updated_at": "2023-03-24 11:45:39 UTC",
+      "normalized": true,
+      "name": "Lisbon"
+    },
+    {
+      "id": 14,
+      "country_id": 724,
+      "latitude": "41.11667",
+      "longitude": "1.25",
+      "created_at": "2023-03-29 15:32:06 UTC",
+      "updated_at": "2023-03-29 15:32:06 UTC",
+      "normalized": true,
+      "name": "Tarragona"
+    },
+    {
+      "id": 15,
+      "country_id": 724,
+      "latitude": "39.46588",
+      "longitude": "-0.42589",
+      "created_at": "2023-03-30 15:34:05 UTC",
+      "updated_at": "2023-03-30 15:34:05 UTC",
+      "normalized": true,
+      "name": "Xirivella"
+    },
+    {
+      "id": 16,
+      "country_id": 724,
+      "latitude": "28.41397",
+      "longitude": "-16.54867",
+      "created_at": "2023-03-30 20:38:44 UTC",
+      "updated_at": "2023-03-30 20:38:44 UTC",
+      "normalized": true,
+      "name": "Puerto de la Cruz"
+    },
+    {
+      "id": 17,
+      "country_id": 724,
+      "latitude": "37.38283",
+      "longitude": "-5.97317",
+      "created_at": "2023-03-31 06:21:11 UTC",
+      "updated_at": "2023-03-31 06:21:11 UTC",
+      "normalized": true,
+      "name": "Seville"
+    },
+    {
+      "id": 18,
+      "country_id": 724,
+      "latitude": "41.38879",
+      "longitude": "2.15899",
+      "created_at": "2023-03-31 11:50:12 UTC",
+      "updated_at": "2023-03-31 11:50:12 UTC",
+      "normalized": true,
+      "name": "Barcelona"
+    },
+    {
+      "id": 19,
+      "country_id": 76,
+      "latitude": "-22.90642",
+      "longitude": "-43.18223",
+      "created_at": "2023-03-31 11:56:16 UTC",
+      "updated_at": "2023-03-31 11:56:16 UTC",
+      "normalized": true,
+      "name": "Rio de Janeiro"
+    },
+    {
+      "id": 20,
+      "country_id": 724,
+      "latitude": "36.68645",
+      "longitude": "-6.13606",
+      "created_at": "2023-03-31 19:21:04 UTC",
+      "updated_at": "2023-03-31 19:21:04 UTC",
+      "normalized": true,
+      "name": "Jerez de la Frontera"
+    },
+    {
+      "id": 21,
+      "country_id": 724,
+      "latitude": "43.26271",
+      "longitude": "-2.92528",
+      "created_at": "2023-04-17 13:04:12 UTC",
+      "updated_at": "2023-04-17 13:04:12 UTC",
+      "normalized": true,
+      "name": "Bilbao"
+    },
+    {
+      "id": 22,
+      "country_id": 724,
+      "latitude": "43.46472",
+      "longitude": "-3.80444",
+      "created_at": "2023-04-26 13:38:39 UTC",
+      "updated_at": "2023-04-26 13:38:39 UTC",
+      "normalized": true,
+      "name": "Santander"
+    },
+    {
+      "id": 23,
+      "country_id": 840,
+      "latitude": "36.58645",
+      "longitude": "-89.52785",
+      "created_at": "2023-07-12 14:45:36 UTC",
+      "updated_at": "2023-07-12 14:45:36 UTC",
+      "normalized": true,
+      "name": "New Madrid"
+    }
+  ]

@@ -13,6 +13,11 @@ export function generateSalt(): string {
 }
 
 export function comparePasswords(candidatePassword: string, hashedPassword: string, salt: string): boolean {
+
+  console.log(candidatePassword);
+  
   const hashedCandidatePassword = hashPassword(candidatePassword, salt);
+  console.log(hashedCandidatePassword);
+  console.log(hashedPassword);
   return hashedCandidatePassword === hashedPassword;
 }
