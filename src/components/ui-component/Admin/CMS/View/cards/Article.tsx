@@ -11,6 +11,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faNewspaper } from '@fortawesome/free-solid-svg-icons';
 import parse from 'html-react-parser';
 import Link from 'next/link';
+import { stripHtml } from '@/pages/admin/ideas';
 
 type props = PagesCollectionItems & {
   translations: (PageItemToTranslation & { lang: Language })[];
@@ -40,7 +41,7 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: props; langua
                 {parse(info?.title ?? '')}
               </Typography>
               <div>
-                <Typography className="line-clamp-5 overflow-hidden text-2xl leading-4 quill-content">{parse(info?.body ?? '')}</Typography>
+                <Typography className="line-clamp-4 overflow-hidden text-gray-500 text-sm leading-5 quill-content">{stripHtml(info?.body ?? '')}</Typography>
               </div>
             </CardContent>
           </CardActionArea>
