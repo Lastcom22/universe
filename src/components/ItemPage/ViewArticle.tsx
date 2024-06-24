@@ -8,6 +8,7 @@ import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 import useUserLanguage from '@/hooks/useUserLanguage';
+import { env } from '@/env.mjs';
 //import type { PageItemToTranslation, Language } from '@prisma/client';
 
 type CollectionItemFull = PagesCollectionItems & {
@@ -21,6 +22,8 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { re
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
   const langUser = useUserLanguage();
 
+  const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
+
   const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
   return (
     <>
@@ -29,6 +32,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { re
       </div>
 
       <div className="w-full bg-white p-10 shadow-md">
+        <h1 className={`${isHackia ? 'text-[#ff6200]' : 'text-secondary'} quill-content`}>{info?.title}</h1>
         <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">
           <div className="mt-5">

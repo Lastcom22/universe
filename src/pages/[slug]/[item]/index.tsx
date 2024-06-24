@@ -20,6 +20,7 @@ import { env } from '@/env.mjs';
 import { useTranslations } from 'next-intl';
 import {type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
+import { LAYOUT } from '@/constants';
 
 export type FullRepositoryItem = PageRepositoryItem & {
   attachments: PageRepositoryItemAttachment[];
@@ -63,7 +64,7 @@ export default CmsViewItem;
 
 CmsViewItem.messages = ['Cms', 'FormatRelativeDate', ...Layout.messages];
 CmsViewItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout>{page}</Layout>;
+  return <Layout variant={LAYOUT.pages}>{page}</Layout>;
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
