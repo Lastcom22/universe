@@ -22,6 +22,7 @@ import Pagination from '@/components/ui-component/Pagination';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import { type EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -57,6 +58,8 @@ const ViewPageCollection = ({
   const languageId = getLanguageId();
   const router = useRouter();
 
+  const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
+
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
   const [filters, setFilters] = useState<ItemsWhereInput>({ AND: [] });
 
@@ -78,7 +81,7 @@ const ViewPageCollection = ({
   return (
     <div>
       <div className=" p-4">
-        <h2 className="mb-4 text-2xl quill-content"> {parse(info?.name ?? '')}</h2>
+        <h2 className={`flex mb-4 text-2xl justify-center items-center ${isHackia ? 'text-[#ff6200]' : 'text-secondary'} quill-content`}> {parse(info?.name ?? '')}</h2>
         <Divider className="my-6" />
         {page.image && (
           <Image
@@ -137,7 +140,7 @@ const ViewPageCollection = ({
                 ) : item.type === 'ARTICLE' ? (
                   <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
                 ) : item.type === 'MODAL' ? (
-                  <ViewItemModal page={item} languageId={languageId} />
+                  <ViewItemModal isHackia={isHackia} page={item} languageId={languageId} />
                 ) : item.type === 'VIDEO' ? (
                   <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
                 ) : null}
