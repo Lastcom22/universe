@@ -102,6 +102,12 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
     ]
   };
 
+  const sortedUserToKarma = [...usersData ?? []].sort((a, b) => {
+    const totalKarmasA = a.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+    const totalKarmasB = b.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+    return totalKarmasB - totalKarmasA;
+  });
+
   return (
     <div>
       <div className="bg-headerAnalytics p-4 text-white">
@@ -157,7 +163,7 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
                 </TableRow>
               </TableHead>
               <TableBody>
-                {usersData?.map((row) => {
+                {sortedUserToKarma?.map((row) => {
                   const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
                   return (
                     <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>

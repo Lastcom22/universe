@@ -17,6 +17,7 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import { fetchNewCityData } from '@/utils/geocode/apiService';
 import LoadingCircle from '../ui-component/LoadingCircle';
 import { type EdgeConfig } from '@/types/edge_config';
+import { stripHtml } from '@/pages/admin/ideas';
 
 interface ExtraFieldsCreate {
   userExtraFieldId: string;
@@ -177,11 +178,11 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
       .mutateAsync({
         id: user!.id,
         email: state.email,
-        name: state.name,
+        name: stripHtml(state.name ?? ''),
         details: {
-          firstName: state.details?.firstName ?? '',
-          firstLastName: state.details?.firstLastName ?? '',
-          secondLastName: state.details?.secondLastName ?? '',
+          firstName: stripHtml(state.details?.firstName ?? ''),
+          firstLastName: stripHtml(state.details?.firstLastName ?? ''),
+          secondLastName: stripHtml(state.details?.secondLastName ?? ''),
           cityId: IdNewCity ?? selectedCityId ?? undefined
         },
         extraFields: extraField.map((extra) => {
